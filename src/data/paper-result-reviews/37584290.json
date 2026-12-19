@@ -1,0 +1,125 @@
+{
+  "pmid": "37584290",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Isatuximab plus carfilzomib and dexamethasone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Isa-Kd",
+      "evidence": "Briefly, 302 eligible patients with relapsed and/or refractory MM who had received one to three prior lines of therapy, were randomized 3:2 to receive Isa-Kd or Kd.",
+      "drugIds": [
+        "isatuximab",
+        "carfilzomib",
+        "dexamethasone"
+      ]
+    },
+    "Carfilzomib and dexamethasone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Kd",
+      "evidence": "Briefly, 302 eligible patients with relapsed and/or refractory MM who had received one to three prior lines of therapy, were randomized 3:2 to receive Isa-Kd or Kd.",
+      "drugIds": [
+        "carfilzomib",
+        "dexamethasone"
+      ]
+    }
+  },
+  "endpoints": {
+    "Very good partial response or better": {
+      "decision": "none",
+      "note": "The registry has no exact threshold for this response category."
+    },
+    "Very good partial response or better with no detectable residual disease": {
+      "decision": "none",
+      "note": "The joint response and residual disease outcome has no single registry label."
+    },
+    "Complete response or better": {
+      "decision": "none",
+      "note": "The registry has no exact threshold for this response category."
+    },
+    "Complete response or better with no detectable residual disease": {
+      "decision": "none",
+      "note": "The joint response and residual disease outcome has no single registry label."
+    },
+    "Any treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Among early relapse patients, rates of all-grade (98.4% [IsaKd], 97.8% [Kd]), grade ≥3 (83.6% [Isa-Kd], 80.4% [Kd]), and serious (68.9% [Isa-Kd], 65.2% [Kd]) treatment-emergent adverse events (TEAE) were similar between treatment arms (Table 2)."
+    },
+    "Definitive treatment discontinuation due to an adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Rates of TEAE leading to definitive treatment discontinuation (early relapse: 11.5% [Isa-Kd] vs. 13.0% [Kd]; late relapse: 13.7% [Isa-Kd] vs. 19.7% [Kd]) were similar in both treatment arms across both early and late relapse patients."
+    },
+    "Fatal treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Fatal (grade 5) TEAE during study treatment period in early relapse patients included cardiac failure in one (1.6%) patient, disease progression in one (1.6%) patient, and pneumonia and multiple non-site-specific injuries in one (1.6%) patient in the Isa-Kd arm; and acute myocardial infarction in one (2.2%) patient, disease progression in one (2.2%) patient, and COVID-19 in one (2.2%) patient in the Kd arm."
+    },
+    "Infusion reaction": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "All-grade TEAE reported more frequently with Isa-Kd (≥10% difference vs. Kd) included infusion reactions in early relapse (41.0% vs. 6.5%) and late relapse patients (50.0% vs. 1.4%), and upper respiratory tract infection (38.2% vs. 26.8%), fatigue (32.4% vs. 19.7%), dyspnea (36.3% vs. 22.5%), bronchitis (30.4% vs. 12.7%), cough (23.5% vs. 11.3%), and gastroenteritis (14.7% vs. 4.2%) in late relapse patients."
+    },
+    "Cardiac failure": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common all-grade TEAE were infusion reactions, and less than 10% of patients had all-grade cardiac failure across early (3.3% [Isa-Kd]; 8.7% [Kd]) and late relapse (4.9% [Isa-Kd]; 4.2% [Kd]) patients (Table 3)."
+    },
+    "Grade 3 or higher hypertension": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade ≥3 TEAE with different incidences between treatment arms included hypertension in early relapse (19.7% [Isa-Kd] vs. 28.3% [Kd]) and pneumonia in late relapse (18.6% [Isa-Kd] vs. 9.9% [Kd]) (Table 3)."
+    },
+    "Grade 3 anaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hematologic laboratory abnormalities reported more frequently in the Isa-Kd arm included grade 3 anemia (42.6% vs. 30.4%) in early relapse patients and grade 3 neutropenia in early (18.0% vs. 4.3%) and late relapse (13.7% vs. 8.5%) patients, and thrombocytopenia in early relapse patients (21.3% vs. 15.2%) with Isa-Kd versus Kd, respectively (Table 3)."
+    },
+    "Grade 3 neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hematologic laboratory abnormalities reported more frequently in the Isa-Kd arm included grade 3 anemia (42.6% vs. 30.4%) in early relapse patients and grade 3 neutropenia in early (18.0% vs. 4.3%) and late relapse (13.7% vs. 8.5%) patients, and thrombocytopenia in early relapse patients (21.3% vs. 15.2%) with Isa-Kd versus Kd, respectively (Table 3)."
+    },
+    "Grade 3 thrombocytopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hematologic laboratory abnormalities reported more frequently in the Isa-Kd arm included grade 3 anemia (42.6% vs. 30.4%) in early relapse patients and grade 3 neutropenia in early (18.0% vs. 4.3%) and late relapse (13.7% vs. 8.5%) patients, and thrombocytopenia in early relapse patients (21.3% vs. 15.2%) with Isa-Kd versus Kd, respectively (Table 3)."
+    },
+    "Grade 3 or higher pneumonia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade ≥3 TEAE with different incidences between treatment arms included hypertension in early relapse (19.7% [Isa-Kd] vs. 28.3% [Kd]) and pneumonia in late relapse (18.6% [Isa-Kd] vs. 9.9% [Kd]) (Table 3)."
+    },
+    "Upper respiratory tract infection": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "All-grade TEAE reported more frequently with Isa-Kd (≥10% difference vs. Kd) included infusion reactions in early relapse (41.0% vs. 6.5%) and late relapse patients (50.0% vs. 1.4%), and upper respiratory tract infection (38.2% vs. 26.8%), fatigue (32.4% vs. 19.7%), dyspnea (36.3% vs. 22.5%), bronchitis (30.4% vs. 12.7%), cough (23.5% vs. 11.3%), and gastroenteritis (14.7% vs. 4.2%) in late relapse patients."
+    },
+    "Fatigue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "All-grade TEAE reported more frequently with Isa-Kd (≥10% difference vs. Kd) included infusion reactions in early relapse (41.0% vs. 6.5%) and late relapse patients (50.0% vs. 1.4%), and upper respiratory tract infection (38.2% vs. 26.8%), fatigue (32.4% vs. 19.7%), dyspnea (36.3% vs. 22.5%), bronchitis (30.4% vs. 12.7%), cough (23.5% vs. 11.3%), and gastroenteritis (14.7% vs. 4.2%) in late relapse patients."
+    },
+    "Dyspnoea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "All-grade TEAE reported more frequently with Isa-Kd (≥10% difference vs. Kd) included infusion reactions in early relapse (41.0% vs. 6.5%) and late relapse patients (50.0% vs. 1.4%), and upper respiratory tract infection (38.2% vs. 26.8%), fatigue (32.4% vs. 19.7%), dyspnea (36.3% vs. 22.5%), bronchitis (30.4% vs. 12.7%), cough (23.5% vs. 11.3%), and gastroenteritis (14.7% vs. 4.2%) in late relapse patients."
+    },
+    "Bronchitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "All-grade TEAE reported more frequently with Isa-Kd (≥10% difference vs. Kd) included infusion reactions in early relapse (41.0% vs. 6.5%) and late relapse patients (50.0% vs. 1.4%), and upper respiratory tract infection (38.2% vs. 26.8%), fatigue (32.4% vs. 19.7%), dyspnea (36.3% vs. 22.5%), bronchitis (30.4% vs. 12.7%), cough (23.5% vs. 11.3%), and gastroenteritis (14.7% vs. 4.2%) in late relapse patients."
+    },
+    "Cough": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "All-grade TEAE reported more frequently with Isa-Kd (≥10% difference vs. Kd) included infusion reactions in early relapse (41.0% vs. 6.5%) and late relapse patients (50.0% vs. 1.4%), and upper respiratory tract infection (38.2% vs. 26.8%), fatigue (32.4% vs. 19.7%), dyspnea (36.3% vs. 22.5%), bronchitis (30.4% vs. 12.7%), cough (23.5% vs. 11.3%), and gastroenteritis (14.7% vs. 4.2%) in late relapse patients."
+    },
+    "Gastroenteritis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "All-grade TEAE reported more frequently with Isa-Kd (≥10% difference vs. Kd) included infusion reactions in early relapse (41.0% vs. 6.5%) and late relapse patients (50.0% vs. 1.4%), and upper respiratory tract infection (38.2% vs. 26.8%), fatigue (32.4% vs. 19.7%), dyspnea (36.3% vs. 22.5%), bronchitis (30.4% vs. 12.7%), cough (23.5% vs. 11.3%), and gastroenteritis (14.7% vs. 4.2%) in late relapse patients."
+    }
+  }
+}

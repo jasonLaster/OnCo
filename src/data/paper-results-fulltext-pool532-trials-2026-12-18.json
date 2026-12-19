@@ -1,0 +1,4039 @@
+{
+  "41891861": [
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "nAnalysed": 184,
+      "id": "41891861-lrc",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.19,
+      "confidenceInterval": {
+        "lower": 0.04,
+        "upper": 0.86,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.031,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "analysis": "primary",
+      "endpointDefinition": "No peritoneal tumour recurrence at 36 months. The hazard ratio compares recurrence, so lower favours HIPEC.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Results",
+        "text": "The locoregional control rate was improved with HIPEC compared with adjuvant chemotherapy alone (HR 0.19, 95% c.i. 0.04 to 0.86; P = 0.031)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "nAnalysed": 184,
+      "id": "41891861-os",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.99,
+      "confidenceInterval": {
+        "lower": 0.42,
+        "upper": 2.33,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.977,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Overall survival",
+        "text": "The Hazard Ratio (95% CI) was 0.99 ( 0.42 - 2.33 ). The HR was non significant (pvalue=0.977)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "nAnalysed": 184,
+      "id": "41891861-dfs",
+      "endpoint": "Disease-free survival",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.76,
+      "confidenceInterval": {
+        "lower": 0.42,
+        "upper": 1.4,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.382,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Disease-free survival",
+        "text": "The Hazard Ratio (95% CI) was 0.76 ( 0.42 - 1.4 ). The HR was non significant (pvalue=0.382)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "nAnalysed": 184,
+      "id": "41891861-lrc-rmst-12",
+      "endpoint": "Locoregional control",
+      "kind": "restricted-mean-time",
+      "groups": [
+        {
+          "group": "Surgery with mitomycin C HIPEC",
+          "n": 89,
+          "mean": 12,
+          "confidenceInterval": {
+            "lower": 12,
+            "upper": 12,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Surgery without HIPEC",
+          "n": 95,
+          "mean": 11.65,
+          "confidenceInterval": {
+            "lower": 11.33,
+            "upper": 11.98,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "restriction": {
+        "value": 12,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.039,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "analysis": "exploratory",
+      "difference": {
+        "value": 0.35
+      },
+      "sourceConflict": {
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Loco-regional control",
+        "text": "Differences between groups (HIPEC-Only surgery) in RMST at those time points were 0.346 (pvalue=0.038), 0.98 (pvalue=0.042) and 2.006 (pvalue=0.024) months, respectively.",
+        "note": "The appendix gives different permutation P values. This row uses the main Results."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Results",
+        "text": "The RMST (95% c.i.) was calculated at 12, 24, and 36 months in the control group obtaining 11.65 (11.33 to 11.98), 22.82 (21.95 to 23.7), and 33.5 (31.96 to 35.05) months, respectively. The RMST (95% c.i.) at 12, 24, and 36 months in the HIPEC group was 12 (12 to 12), 23.8 (23.53 to 24.08), and 35.51 (34.83 to 36.18) months, respectively. The differences in RMST between groups (HIPEC−control) at these time points were 0.35 (P = 0.039), 0.98 (P = 0.041) and 2.01 (P = 0.020) months, respectively (Fig. 2) (Suppl_S1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "nAnalysed": 184,
+      "id": "41891861-lrc-rmst-24",
+      "endpoint": "Locoregional control",
+      "kind": "restricted-mean-time",
+      "groups": [
+        {
+          "group": "Surgery with mitomycin C HIPEC",
+          "n": 89,
+          "mean": 23.8,
+          "confidenceInterval": {
+            "lower": 23.53,
+            "upper": 24.08,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Surgery without HIPEC",
+          "n": 95,
+          "mean": 22.82,
+          "confidenceInterval": {
+            "lower": 21.95,
+            "upper": 23.7,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "restriction": {
+        "value": 24,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.041,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "analysis": "exploratory",
+      "difference": {
+        "value": 0.98
+      },
+      "sourceConflict": {
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Loco-regional control",
+        "text": "Differences between groups (HIPEC-Only surgery) in RMST at those time points were 0.346 (pvalue=0.038), 0.98 (pvalue=0.042) and 2.006 (pvalue=0.024) months, respectively.",
+        "note": "The appendix gives different permutation P values. This row uses the main Results."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Results",
+        "text": "The RMST (95% c.i.) was calculated at 12, 24, and 36 months in the control group obtaining 11.65 (11.33 to 11.98), 22.82 (21.95 to 23.7), and 33.5 (31.96 to 35.05) months, respectively. The RMST (95% c.i.) at 12, 24, and 36 months in the HIPEC group was 12 (12 to 12), 23.8 (23.53 to 24.08), and 35.51 (34.83 to 36.18) months, respectively. The differences in RMST between groups (HIPEC−control) at these time points were 0.35 (P = 0.039), 0.98 (P = 0.041) and 2.01 (P = 0.020) months, respectively (Fig. 2) (Suppl_S1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "nAnalysed": 184,
+      "id": "41891861-lrc-rmst-36",
+      "endpoint": "Locoregional control",
+      "kind": "restricted-mean-time",
+      "groups": [
+        {
+          "group": "Surgery with mitomycin C HIPEC",
+          "n": 89,
+          "mean": 35.51,
+          "confidenceInterval": {
+            "lower": 34.83,
+            "upper": 36.18,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Surgery without HIPEC",
+          "n": 95,
+          "mean": 33.5,
+          "confidenceInterval": {
+            "lower": 31.96,
+            "upper": 35.05,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "restriction": {
+        "value": 36,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "analysis": "exploratory",
+      "difference": {
+        "value": 2.01
+      },
+      "sourceConflict": {
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Loco-regional control",
+        "text": "Differences between groups (HIPEC-Only surgery) in RMST at those time points were 0.346 (pvalue=0.038), 0.98 (pvalue=0.042) and 2.006 (pvalue=0.024) months, respectively.",
+        "note": "The appendix gives different permutation P values. This row uses the main Results."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Results",
+        "text": "The RMST (95% c.i.) was calculated at 12, 24, and 36 months in the control group obtaining 11.65 (11.33 to 11.98), 22.82 (21.95 to 23.7), and 33.5 (31.96 to 35.05) months, respectively. The RMST (95% c.i.) at 12, 24, and 36 months in the HIPEC group was 12 (12 to 12), 23.8 (23.53 to 24.08), and 35.51 (34.83 to 36.18) months, respectively. The differences in RMST between groups (HIPEC−control) at these time points were 0.35 (P = 0.039), 0.98 (P = 0.041) and 2.01 (P = 0.020) months, respectively (Fig. 2) (Suppl_S1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "nAnalysed": 184,
+      "id": "41891861-os-rmst-36",
+      "endpoint": "Overall survival",
+      "kind": "restricted-mean-time",
+      "groups": [
+        {
+          "group": "Surgery with mitomycin C HIPEC",
+          "n": 89,
+          "mean": 33.45,
+          "confidenceInterval": {
+            "lower": 31.84,
+            "upper": 35.06,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Surgery without HIPEC",
+          "n": 95,
+          "mean": 33.64,
+          "confidenceInterval": {
+            "lower": 32.08,
+            "upper": 35.2,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "restriction": {
+        "value": 36,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.86,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Results",
+        "text": "Three-year OS and DFS did not differ between patients assigned in the HIPEC and control groups. The OS and DFS RMSTs (95% c.i.) at 36 months were 33.64 (32.08 to 35.20) and 29.96 (27.67 to 32.26) months, respectively, in the control group and 33.45 (31.84 to 35.06) and 31.42 (29.38 to 33.45) months, respectively, in the HIPEC group; the differences were not significant (P = 0.86 and P = 0.35, respectively) (Fig. 3) (Suppl_S1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "nAnalysed": 184,
+      "id": "41891861-dfs-rmst-36",
+      "endpoint": "Disease-free survival",
+      "kind": "restricted-mean-time",
+      "groups": [
+        {
+          "group": "Surgery with mitomycin C HIPEC",
+          "n": 89,
+          "mean": 31.42,
+          "confidenceInterval": {
+            "lower": 29.38,
+            "upper": 33.45,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Surgery without HIPEC",
+          "n": 95,
+          "mean": 29.96,
+          "confidenceInterval": {
+            "lower": 27.67,
+            "upper": 32.26,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "restriction": {
+        "value": 36,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.35,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Results",
+        "text": "Three-year OS and DFS did not differ between patients assigned in the HIPEC and control groups. The OS and DFS RMSTs (95% c.i.) at 36 months were 33.64 (32.08 to 35.20) and 29.96 (27.67 to 32.26) months, respectively, in the control group and 33.45 (31.84 to 35.06) and 31.42 (29.38 to 33.45) months, respectively, in the HIPEC group; the differences were not significant (P = 0.86 and P = 0.35, respectively) (Fig. 3) (Suppl_S1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec-pt",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer, pathologically confirmed T4 colon cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "subgroup": {
+        "definition": "pathologically confirmed T4 colon cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-hipec"
+      },
+      "id": "41891861-pt-lrc",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.08,
+      "confidenceInterval": {
+        "lower": 0.01,
+        "upper": 0.65,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.017,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Results",
+        "text": "Subgroup analysis showed better locoregional control with the use of HIPEC for definitive pT4 colon cancer (HR 0.08; 95% c.i. 0.01 to 0.65; P = 0.017) and per protocol (receiving adjuvant chemotherapy) patients (HR 0.18, 0.04 to 0.83; P = 0.028). DFS did not reach statistical differences in these subgroups with the use of HIPEC; however, a trend in favour of HIPEC was shown in both subgroups: adjuvant therapy (HR 0.53, 0.26 to 1.06; P = 0.072) and pT4 stage (HR 0.54, 0.27 to 1.07; P = 0.079) (Suppl_1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec-pt",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer, pathologically confirmed T4 colon cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "subgroup": {
+        "definition": "pathologically confirmed T4 colon cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-hipec"
+      },
+      "id": "41891861-pt-dfs",
+      "endpoint": "Disease-free survival",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.54,
+      "confidenceInterval": {
+        "lower": 0.27,
+        "upper": 1.07,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.079,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Results",
+        "text": "Subgroup analysis showed better locoregional control with the use of HIPEC for definitive pT4 colon cancer (HR 0.08; 95% c.i. 0.01 to 0.65; P = 0.017) and per protocol (receiving adjuvant chemotherapy) patients (HR 0.18, 0.04 to 0.83; P = 0.028). DFS did not reach statistical differences in these subgroups with the use of HIPEC; however, a trend in favour of HIPEC was shown in both subgroups: adjuvant therapy (HR 0.53, 0.26 to 1.06; P = 0.072) and pT4 stage (HR 0.54, 0.27 to 1.07; P = 0.079) (Suppl_1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec-pp",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer, receipt of postoperative chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "subgroup": {
+        "definition": "receipt of postoperative chemotherapy",
+        "basis": "received-treatment",
+        "containedIn": "p532-hipec"
+      },
+      "analysisSet": "per-protocol",
+      "id": "41891861-pp-lrc",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.18,
+      "confidenceInterval": {
+        "lower": 0.04,
+        "upper": 0.83,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.028,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Results",
+        "text": "Subgroup analysis showed better locoregional control with the use of HIPEC for definitive pT4 colon cancer (HR 0.08; 95% c.i. 0.01 to 0.65; P = 0.017) and per protocol (receiving adjuvant chemotherapy) patients (HR 0.18, 0.04 to 0.83; P = 0.028). DFS did not reach statistical differences in these subgroups with the use of HIPEC; however, a trend in favour of HIPEC was shown in both subgroups: adjuvant therapy (HR 0.53, 0.26 to 1.06; P = 0.072) and pT4 stage (HR 0.54, 0.27 to 1.07; P = 0.079) (Suppl_1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec-pp",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer, receipt of postoperative chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "subgroup": {
+        "definition": "receipt of postoperative chemotherapy",
+        "basis": "received-treatment",
+        "containedIn": "p532-hipec"
+      },
+      "analysisSet": "per-protocol",
+      "id": "41891861-pp-dfs",
+      "endpoint": "Disease-free survival",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.53,
+      "confidenceInterval": {
+        "lower": 0.26,
+        "upper": 1.06,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.072,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Results",
+        "text": "Subgroup analysis showed better locoregional control with the use of HIPEC for definitive pT4 colon cancer (HR 0.08; 95% c.i. 0.01 to 0.65; P = 0.017) and per protocol (receiving adjuvant chemotherapy) patients (HR 0.18, 0.04 to 0.83; P = 0.028). DFS did not reach statistical differences in these subgroups with the use of HIPEC; however, a trend in favour of HIPEC was shown in both subgroups: adjuvant therapy (HR 0.53, 0.26 to 1.06; P = 0.072) and pT4 stage (HR 0.54, 0.27 to 1.07; P = 0.079) (Suppl_1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-adjusted-1",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.76,
+      "confidenceInterval": {
+        "lower": 0.42,
+        "upper": 1.4,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.379,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Perforation"
+        ]
+      },
+      "endpointDefinition": "Sensitivity analysis of recurrence with Perforation entered as a covariate. Each model adds one covariate to treatment.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "Perforation | 0.76 | 0.42 | 1.40 | 0.379"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-adjusted-2",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "lower": 0.43,
+        "upper": 1.47,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.459,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Well differentiated"
+        ]
+      },
+      "endpointDefinition": "Sensitivity analysis of recurrence with Well differentiated entered as a covariate. Each model adds one covariate to treatment.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "Well differentiated | 0.79 | 0.43 | 1.47 | 0.459"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-adjusted-3",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.81,
+      "confidenceInterval": {
+        "lower": 0.44,
+        "upper": 1.51,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.511,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Poorly differentiated"
+        ]
+      },
+      "endpointDefinition": "Sensitivity analysis of recurrence with Poorly differentiated entered as a covariate. Each model adds one covariate to treatment.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "Poorly differentiated | 0.81 | 0.44 | 1.51 | 0.511"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-adjusted-4",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.76,
+      "confidenceInterval": {
+        "lower": 0.42,
+        "upper": 1.4,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.386,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Right colon"
+        ]
+      },
+      "endpointDefinition": "Sensitivity analysis of recurrence with Right colon entered as a covariate. Each model adds one covariate to treatment.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "Right colon | 0.76 | 0.42 | 1.40 | 0.386"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-adjusted-5",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "lower": 0.43,
+        "upper": 1.46,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.457,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Left colon"
+        ]
+      },
+      "endpointDefinition": "Sensitivity analysis of recurrence with Left colon entered as a covariate. Each model adds one covariate to treatment.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "Left colon | 0.79 | 0.43 | 1.46 | 0.457"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-adjusted-6",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "lower": 0.42,
+        "upper": 1.4,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.388,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Mucinous"
+        ]
+      },
+      "endpointDefinition": "Sensitivity analysis of recurrence with Mucinous entered as a covariate. Each model adds one covariate to treatment.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "Mucinous | 0.77 | 0.42 | 1.40 | 0.388"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-adjusted-7",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.71,
+      "confidenceInterval": {
+        "lower": 0.39,
+        "upper": 1.31,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.274,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "pT4"
+        ]
+      },
+      "endpointDefinition": "Sensitivity analysis of recurrence with pT4 entered as a covariate. Each model adds one covariate to treatment.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "pT4 | 0.71 | 0.39 | 1.31 | 0.274"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-adjusted-8",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "lower": 0.41,
+        "upper": 1.37,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.343,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "pT4a"
+        ]
+      },
+      "endpointDefinition": "Sensitivity analysis of recurrence with pT4a entered as a covariate. Each model adds one covariate to treatment.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "pT4a | 0.75 | 0.41 | 1.37 | 0.343"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-adjusted-9",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.76,
+      "confidenceInterval": {
+        "lower": 0.41,
+        "upper": 1.39,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.372,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "pT4b"
+        ]
+      },
+      "endpointDefinition": "Sensitivity analysis of recurrence with pT4b entered as a covariate. Each model adds one covariate to treatment.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "pT4b | 0.76 | 0.41 | 1.39 | 0.372"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-adjusted-10",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "lower": 0.4,
+        "upper": 1.33,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.302,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "N0"
+        ]
+      },
+      "endpointDefinition": "Sensitivity analysis of recurrence with N0 entered as a covariate. Each model adds one covariate to treatment.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "N0 | 0.73 | 0.40 | 1.33 | 0.302"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-adjusted-11",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "lower": 0.41,
+        "upper": 1.38,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.356,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "N1"
+        ]
+      },
+      "endpointDefinition": "Sensitivity analysis of recurrence with N1 entered as a covariate. Each model adds one covariate to treatment.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "N1 | 0.75 | 0.41 | 1.38 | 0.356"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-adjusted-12",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.76,
+      "confidenceInterval": {
+        "lower": 0.42,
+        "upper": 1.4,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.383,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "N2"
+        ]
+      },
+      "endpointDefinition": "Sensitivity analysis of recurrence with N2 entered as a covariate. Each model adds one covariate to treatment.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "N2 | 0.76 | 0.42 | 1.40 | 0.383"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    },
+    {
+      "cohort": "p532-hipec",
+      "population": "HIPECT4, resectable clinical T4 N0–2 M0 colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "value": 36,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "41891861-lrc-adjusted-13",
+      "endpoint": "Locoregional control",
+      "kind": "relative-effect",
+      "group": "Surgery with mitomycin C HIPEC",
+      "referenceGroup": "Surgery without HIPEC",
+      "measure": "hazard-ratio",
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "lower": 0.42,
+        "upper": 1.4,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.387,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "With adjuvant therapy"
+        ]
+      },
+      "endpointDefinition": "Sensitivity analysis of recurrence with adjuvant therapy entered as a covariate. Each model adds one covariate to treatment.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13023033/",
+        "location": "Supplementary appendix, Supplementary_material.docx, page 1, Table 5",
+        "text": "With adjuvant therapy | 0.77 | 0.42 | 1.40 | 0.387"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 89 patients were assigned to the experimental arm (HIPEC followed by adjuvant chemotherapy) and 95 to adjuvant chemotherapy alone (Fig. 1). Table 1 shows the characteristics of the 184 included patients. In total, 96% of patients were followed for up to 36 months."
+      }
+    }
+  ],
+  "37584290": [
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-early",
+      "population": "IKEMA, multiple myeloma after early relapse",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "subgroup": {
+        "definition": "Early relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema"
+      },
+      "followUp": {
+        "value": 44,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "nAnalysed": 107,
+      "id": "37584290-early-pfs",
+      "endpoint": "Progression-free survival",
+      "kind": "relative-effect",
+      "timeOrigin": "not-stated",
+      "reader": "central",
+      "group": "Isatuximab plus carfilzomib and dexamethasone",
+      "referenceGroup": "Carfilzomib and dexamethasone",
+      "measure": "hazard-ratio",
+      "estimate": 0.662,
+      "confidenceInterval": {
+        "lower": 0.407,
+        "upper": 1.077,
+        "levelPercent": 95
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "At data cutoff, the PFS was longer for patients treated with Isa-Kd versus Kd, respectively, in both early relapse (median 24.7 vs. 17.2 months; HR=0.662, 95% CI: 0.407-1.077) and late relapse patients (median 42.7 vs. 21.9 months; HR=0.542, 95% CI: 0.355-0.826) (Figure 1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Baseline characteristics for early (n=107) and late relapse (n=176) patients are shown in Table 1. … In total, 61 of 179 (34.1%) patients in the Isa-Kd arm and 46 of 123 (37.4%) patients in the Kd arm were classified as early relapse. … At data cutoff (January 14, 2022), the median follow-up was 44 months."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-early",
+      "population": "IKEMA, multiple myeloma after early relapse",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "subgroup": {
+        "definition": "Early relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema"
+      },
+      "followUp": {
+        "value": 44,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "nAnalysed": 107,
+      "id": "37584290-early-median",
+      "endpoint": "Progression-free survival",
+      "kind": "median-time-to-event",
+      "timeOrigin": "not-stated",
+      "reader": "central",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "median": 24.7,
+          "n": 61
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "median": 17.2,
+          "n": 46
+        }
+      ],
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "At data cutoff, the PFS was longer for patients treated with Isa-Kd versus Kd, respectively, in both early relapse (median 24.7 vs. 17.2 months; HR=0.662, 95% CI: 0.407-1.077) and late relapse patients (median 42.7 vs. 21.9 months; HR=0.542, 95% CI: 0.355-0.826) (Figure 1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Baseline characteristics for early (n=107) and late relapse (n=176) patients are shown in Table 1. … In total, 61 of 179 (34.1%) patients in the Isa-Kd arm and 46 of 123 (37.4%) patients in the Kd arm were classified as early relapse. … At data cutoff (January 14, 2022), the median follow-up was 44 months."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-early-last",
+      "population": "IKEMA, multiple myeloma after early relapse, refractory to the last regimen",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "subgroup": {
+        "definition": "refractory to the last regimen",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-early"
+      },
+      "followUp": {
+        "value": 44,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "37584290-early-last-pfs",
+      "endpoint": "Progression-free survival",
+      "kind": "relative-effect",
+      "timeOrigin": "not-stated",
+      "reader": "central",
+      "group": "Isatuximab plus carfilzomib and dexamethasone",
+      "referenceGroup": "Carfilzomib and dexamethasone",
+      "measure": "hazard-ratio",
+      "estimate": 0.544,
+      "confidenceInterval": {
+        "lower": 0.313,
+        "upper": 0.944,
+        "levelPercent": 95
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "Among patients refractory to the last regimen, there was a similar treatment effect favoring Isa-Kd over Kd in early (HR=0.544, 95% CI: 0.313-0.944) and late relapse (HR=0.552, 95% CI: 0.279-1.093) patients (Figure 2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Baseline characteristics for early (n=107) and late relapse (n=176) patients are shown in Table 1. … In total, 61 of 179 (34.1%) patients in the Isa-Kd arm and 46 of 123 (37.4%) patients in the Kd arm were classified as early relapse. … At data cutoff (January 14, 2022), the median follow-up was 44 months."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-early-drug",
+      "population": "IKEMA, multiple myeloma after early relapse, refractory to an immunomodulatory agent or a proteasome inhibitor",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "subgroup": {
+        "definition": "refractory to an immunomodulatory agent or a proteasome inhibitor",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-early"
+      },
+      "followUp": {
+        "value": 44,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "37584290-early-drug-pfs",
+      "endpoint": "Progression-free survival",
+      "kind": "relative-effect",
+      "timeOrigin": "not-stated",
+      "reader": "central",
+      "group": "Isatuximab plus carfilzomib and dexamethasone",
+      "referenceGroup": "Carfilzomib and dexamethasone",
+      "measure": "hazard-ratio",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "lower": 0.359,
+        "upper": 1.069,
+        "levelPercent": 95
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "Similar treatment effect was also observed in early (median 21.5 vs. 14.8 months; HR=0.620, 95% CI: 0.359-1.069) and in late relapse (median PFS 42.7 vs. 16.2 months; HR=0.634, 95% CI: 0.334-1.202) patients who were refractory to an immunomodulatory agent or a proteasome inhibitor."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Baseline characteristics for early (n=107) and late relapse (n=176) patients are shown in Table 1. … In total, 61 of 179 (34.1%) patients in the Isa-Kd arm and 46 of 123 (37.4%) patients in the Kd arm were classified as early relapse. … At data cutoff (January 14, 2022), the median follow-up was 44 months."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-early-drug",
+      "population": "IKEMA, multiple myeloma after early relapse, refractory to an immunomodulatory agent or a proteasome inhibitor",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "subgroup": {
+        "definition": "refractory to an immunomodulatory agent or a proteasome inhibitor",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-early"
+      },
+      "followUp": {
+        "value": 44,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "37584290-early-drug-median",
+      "endpoint": "Progression-free survival",
+      "kind": "median-time-to-event",
+      "timeOrigin": "not-stated",
+      "reader": "central",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "median": 21.5
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "median": 14.8
+        }
+      ],
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "Similar treatment effect was also observed in early (median 21.5 vs. 14.8 months; HR=0.620, 95% CI: 0.359-1.069) and in late relapse (median PFS 42.7 vs. 16.2 months; HR=0.634, 95% CI: 0.334-1.202) patients who were refractory to an immunomodulatory agent or a proteasome inhibitor."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Baseline characteristics for early (n=107) and late relapse (n=176) patients are shown in Table 1. … In total, 61 of 179 (34.1%) patients in the Isa-Kd arm and 46 of 123 (37.4%) patients in the Kd arm were classified as early relapse. … At data cutoff (January 14, 2022), the median follow-up was 44 months."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-early",
+      "population": "IKEMA, multiple myeloma after early relapse",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "surrogate",
+      "subgroup": {
+        "definition": "Early relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema"
+      },
+      "followUp": {
+        "value": 44,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "nAnalysed": 107,
+      "id": "37584290-early-orr",
+      "endpoint": "Overall response",
+      "kind": "reported-percentage",
+      "assessment": "Final progression-free survival analysis",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 82,
+          "denominator": 61
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 82.6,
+          "denominator": 46
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "The ORR were 82.0% versus 82.6% in early relapse patients, and 90.4% versus 86.1% in late relapse patients with Isa-Kd versus Kd, respectively (Figure 3)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Baseline characteristics for early (n=107) and late relapse (n=176) patients are shown in Table 1. … In total, 61 of 179 (34.1%) patients in the Isa-Kd arm and 46 of 123 (37.4%) patients in the Kd arm were classified as early relapse. … At data cutoff (January 14, 2022), the median follow-up was 44 months."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-early",
+      "population": "IKEMA, multiple myeloma after early relapse",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "surrogate",
+      "subgroup": {
+        "definition": "Early relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema"
+      },
+      "followUp": {
+        "value": 44,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "nAnalysed": 107,
+      "id": "37584290-early-vgpr",
+      "endpoint": "Very good partial response or better",
+      "kind": "reported-percentage",
+      "assessment": "Final progression-free survival analysis",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 67.2,
+          "denominator": 61
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 52.2,
+          "denominator": 46
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "More patients achieved ≥VGPR (early relapse: 67.2% vs. 52.2%; late relapse: 76.0% vs. 58.3%), ≥CR (early relapse: 31.1% vs. 23.9%; late relapse: 52.9% vs. 30.6%), MRD- (early relapse: 24.6% vs. 15.2%; late relapse: 37.5% vs. 16.7%), MRD- ≥VGPR (early relapse: 24.6% vs. 13.0%; late relapse: 37.5% vs. 15.3%), MRD- ≥CR rates (early relapse: 18.0% vs. 10.9%; late relapse: 30.8% vs. 13.9%) with Isa-Kd versus Kd, respectively, regardless of early or late relapse."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Baseline characteristics for early (n=107) and late relapse (n=176) patients are shown in Table 1. … In total, 61 of 179 (34.1%) patients in the Isa-Kd arm and 46 of 123 (37.4%) patients in the Kd arm were classified as early relapse. … At data cutoff (January 14, 2022), the median follow-up was 44 months."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-early",
+      "population": "IKEMA, multiple myeloma after early relapse",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "surrogate",
+      "subgroup": {
+        "definition": "Early relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema"
+      },
+      "followUp": {
+        "value": 44,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "nAnalysed": 107,
+      "id": "37584290-early-cr",
+      "endpoint": "Complete response or better",
+      "kind": "reported-percentage",
+      "assessment": "Final progression-free survival analysis",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 31.1,
+          "denominator": 61
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 23.9,
+          "denominator": 46
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "More patients achieved ≥VGPR (early relapse: 67.2% vs. 52.2%; late relapse: 76.0% vs. 58.3%), ≥CR (early relapse: 31.1% vs. 23.9%; late relapse: 52.9% vs. 30.6%), MRD- (early relapse: 24.6% vs. 15.2%; late relapse: 37.5% vs. 16.7%), MRD- ≥VGPR (early relapse: 24.6% vs. 13.0%; late relapse: 37.5% vs. 15.3%), MRD- ≥CR rates (early relapse: 18.0% vs. 10.9%; late relapse: 30.8% vs. 13.9%) with Isa-Kd versus Kd, respectively, regardless of early or late relapse."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Baseline characteristics for early (n=107) and late relapse (n=176) patients are shown in Table 1. … In total, 61 of 179 (34.1%) patients in the Isa-Kd arm and 46 of 123 (37.4%) patients in the Kd arm were classified as early relapse. … At data cutoff (January 14, 2022), the median follow-up was 44 months."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-early",
+      "population": "IKEMA, multiple myeloma after early relapse",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "surrogate",
+      "subgroup": {
+        "definition": "Early relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema"
+      },
+      "followUp": {
+        "value": 44,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "nAnalysed": 107,
+      "id": "37584290-early-mrd",
+      "endpoint": "Measurable residual disease negativity",
+      "kind": "reported-percentage",
+      "assessment": "Final progression-free survival analysis",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 24.6,
+          "denominator": 61
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 15.2,
+          "denominator": 46
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "More patients achieved ≥VGPR (early relapse: 67.2% vs. 52.2%; late relapse: 76.0% vs. 58.3%), ≥CR (early relapse: 31.1% vs. 23.9%; late relapse: 52.9% vs. 30.6%), MRD- (early relapse: 24.6% vs. 15.2%; late relapse: 37.5% vs. 16.7%), MRD- ≥VGPR (early relapse: 24.6% vs. 13.0%; late relapse: 37.5% vs. 15.3%), MRD- ≥CR rates (early relapse: 18.0% vs. 10.9%; late relapse: 30.8% vs. 13.9%) with Isa-Kd versus Kd, respectively, regardless of early or late relapse."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Baseline characteristics for early (n=107) and late relapse (n=176) patients are shown in Table 1. … In total, 61 of 179 (34.1%) patients in the Isa-Kd arm and 46 of 123 (37.4%) patients in the Kd arm were classified as early relapse. … At data cutoff (January 14, 2022), the median follow-up was 44 months."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-early",
+      "population": "IKEMA, multiple myeloma after early relapse",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "surrogate",
+      "subgroup": {
+        "definition": "Early relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema"
+      },
+      "followUp": {
+        "value": 44,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "nAnalysed": 107,
+      "id": "37584290-early-mrd-vgpr",
+      "endpoint": "Very good partial response or better with no detectable residual disease",
+      "kind": "reported-percentage",
+      "assessment": "Final progression-free survival analysis",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 24.6,
+          "denominator": 61
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 13,
+          "denominator": 46
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "More patients achieved ≥VGPR (early relapse: 67.2% vs. 52.2%; late relapse: 76.0% vs. 58.3%), ≥CR (early relapse: 31.1% vs. 23.9%; late relapse: 52.9% vs. 30.6%), MRD- (early relapse: 24.6% vs. 15.2%; late relapse: 37.5% vs. 16.7%), MRD- ≥VGPR (early relapse: 24.6% vs. 13.0%; late relapse: 37.5% vs. 15.3%), MRD- ≥CR rates (early relapse: 18.0% vs. 10.9%; late relapse: 30.8% vs. 13.9%) with Isa-Kd versus Kd, respectively, regardless of early or late relapse."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Baseline characteristics for early (n=107) and late relapse (n=176) patients are shown in Table 1. … In total, 61 of 179 (34.1%) patients in the Isa-Kd arm and 46 of 123 (37.4%) patients in the Kd arm were classified as early relapse. … At data cutoff (January 14, 2022), the median follow-up was 44 months."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-early",
+      "population": "IKEMA, multiple myeloma after early relapse",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "surrogate",
+      "subgroup": {
+        "definition": "Early relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema"
+      },
+      "followUp": {
+        "value": 44,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "nAnalysed": 107,
+      "id": "37584290-early-mrd-cr",
+      "endpoint": "Complete response or better with no detectable residual disease",
+      "kind": "reported-percentage",
+      "assessment": "Final progression-free survival analysis",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 18,
+          "denominator": 61
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 10.9,
+          "denominator": 46
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "More patients achieved ≥VGPR (early relapse: 67.2% vs. 52.2%; late relapse: 76.0% vs. 58.3%), ≥CR (early relapse: 31.1% vs. 23.9%; late relapse: 52.9% vs. 30.6%), MRD- (early relapse: 24.6% vs. 15.2%; late relapse: 37.5% vs. 16.7%), MRD- ≥VGPR (early relapse: 24.6% vs. 13.0%; late relapse: 37.5% vs. 15.3%), MRD- ≥CR rates (early relapse: 18.0% vs. 10.9%; late relapse: 30.8% vs. 13.9%) with Isa-Kd versus Kd, respectively, regardless of early or late relapse."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Baseline characteristics for early (n=107) and late relapse (n=176) patients are shown in Table 1. … In total, 61 of 179 (34.1%) patients in the Isa-Kd arm and 46 of 123 (37.4%) patients in the Kd arm were classified as early relapse. … At data cutoff (January 14, 2022), the median follow-up was 44 months."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-early-safety",
+      "population": "IKEMA, multiple myeloma after early relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with early relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-early"
+      },
+      "id": "37584290-early-ae",
+      "endpoint": "Any treatment-emergent adverse event",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 98.4
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 97.8
+        }
+      ],
+      "assessment": "During study treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "Among early relapse patients, rates of all-grade (98.4% [IsaKd], 97.8% [Kd]), grade ≥3 (83.6% [Isa-Kd], 80.4% [Kd]), and serious (68.9% [Isa-Kd], 65.2% [Kd]) treatment-emergent adverse events (TEAE) were similar between treatment arms (Table 2)."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-early-safety",
+      "population": "IKEMA, multiple myeloma after early relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with early relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-early"
+      },
+      "id": "37584290-early-severe",
+      "endpoint": "Grade 3 or higher treatment-emergent adverse event",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 83.6
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 80.4
+        }
+      ],
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "Among early relapse patients, rates of all-grade (98.4% [IsaKd], 97.8% [Kd]), grade ≥3 (83.6% [Isa-Kd], 80.4% [Kd]), and serious (68.9% [Isa-Kd], 65.2% [Kd]) treatment-emergent adverse events (TEAE) were similar between treatment arms (Table 2)."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-early-safety",
+      "population": "IKEMA, multiple myeloma after early relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with early relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-early"
+      },
+      "id": "37584290-early-serious",
+      "endpoint": "Serious treatment-emergent adverse event",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 68.9
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 65.2
+        }
+      ],
+      "assessment": "During study treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "Among early relapse patients, rates of all-grade (98.4% [IsaKd], 97.8% [Kd]), grade ≥3 (83.6% [Isa-Kd], 80.4% [Kd]), and serious (68.9% [Isa-Kd], 65.2% [Kd]) treatment-emergent adverse events (TEAE) were similar between treatment arms (Table 2)."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-early-safety",
+      "population": "IKEMA, multiple myeloma after early relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with early relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-early"
+      },
+      "id": "37584290-early-stop",
+      "endpoint": "Definitive treatment discontinuation due to an adverse event",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 11.5
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 13
+        }
+      ],
+      "assessment": "During study treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "Rates of TEAE leading to definitive treatment discontinuation (early relapse: 11.5% [Isa-Kd] vs. 13.0% [Kd]; late relapse: 13.7% [Isa-Kd] vs. 19.7% [Kd]) were similar in both treatment arms across both early and late relapse patients."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-early-safety",
+      "population": "IKEMA, multiple myeloma after early relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with early relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-early"
+      },
+      "id": "37584290-early-fatal",
+      "endpoint": "Fatal treatment-emergent adverse event",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 4.9
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 6.5
+        }
+      ],
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 5
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "The rates of death were 4.9% [Isa-Kd] versus 6.5% [Kd] in early relapse patients and 5.9% [Isa-Kd] versus 2.8% [Kd] in late relapse patients."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-early-safety",
+      "population": "IKEMA, multiple myeloma after early relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with early relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-early"
+      },
+      "id": "37584290-early-infusion",
+      "endpoint": "Infusion reaction",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 41
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 6.5
+        }
+      ],
+      "assessment": "During study treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "All-grade TEAE reported more frequently with Isa-Kd (≥10% difference vs. Kd) included infusion reactions in early relapse (41.0% vs. 6.5%) and late relapse patients (50.0% vs. 1.4%), and upper respiratory tract infection (38.2% vs. 26.8%), fatigue (32.4% vs. 19.7%), dyspnea (36.3% vs. 22.5%), bronchitis (30.4% vs. 12.7%), cough (23.5% vs. 11.3%), and gastroenteritis (14.7% vs. 4.2%) in late relapse patients."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-early-safety",
+      "population": "IKEMA, multiple myeloma after early relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with early relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-early"
+      },
+      "id": "37584290-early-cardiac",
+      "endpoint": "Cardiac failure",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 3.3
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 8.7
+        }
+      ],
+      "assessment": "During study treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "The most common all-grade TEAE were infusion reactions, and less than 10% of patients had all-grade cardiac failure across early (3.3% [Isa-Kd]; 8.7% [Kd]) and late relapse (4.9% [Isa-Kd]; 4.2% [Kd]) patients (Table 3)."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-early-safety",
+      "population": "IKEMA, multiple myeloma after early relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with early relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-early"
+      },
+      "id": "37584290-early-htn",
+      "endpoint": "Grade 3 or higher hypertension",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 19.7
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 28.3
+        }
+      ],
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "Grade ≥3 TEAE with different incidences between treatment arms included hypertension in early relapse (19.7% [Isa-Kd] vs. 28.3% [Kd]) and pneumonia in late relapse (18.6% [Isa-Kd] vs. 9.9% [Kd]) (Table 3)."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-early-safety",
+      "population": "IKEMA, multiple myeloma after early relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with early relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-early"
+      },
+      "id": "37584290-early-anaemia",
+      "endpoint": "Grade 3 anaemia",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 42.6
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 30.4
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "Hematologic laboratory abnormalities reported more frequently in the Isa-Kd arm included grade 3 anemia (42.6% vs. 30.4%) in early relapse patients and grade 3 neutropenia in early (18.0% vs. 4.3%) and late relapse (13.7% vs. 8.5%) patients, and thrombocytopenia in early relapse patients (21.3% vs. 15.2%) with Isa-Kd versus Kd, respectively (Table 3)."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-early-safety",
+      "population": "IKEMA, multiple myeloma after early relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with early relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-early"
+      },
+      "id": "37584290-early-neutropenia",
+      "endpoint": "Grade 3 neutropenia",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 18
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 4.3
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "Hematologic laboratory abnormalities reported more frequently in the Isa-Kd arm included grade 3 anemia (42.6% vs. 30.4%) in early relapse patients and grade 3 neutropenia in early (18.0% vs. 4.3%) and late relapse (13.7% vs. 8.5%) patients, and thrombocytopenia in early relapse patients (21.3% vs. 15.2%) with Isa-Kd versus Kd, respectively (Table 3)."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-early-safety",
+      "population": "IKEMA, multiple myeloma after early relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with early relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-early"
+      },
+      "id": "37584290-early-platelet",
+      "endpoint": "Grade 3 thrombocytopenia",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 21.3
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 15.2
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "Hematologic laboratory abnormalities reported more frequently in the Isa-Kd arm included grade 3 anemia (42.6% vs. 30.4%) in early relapse patients and grade 3 neutropenia in early (18.0% vs. 4.3%) and late relapse (13.7% vs. 8.5%) patients, and thrombocytopenia in early relapse patients (21.3% vs. 15.2%) with Isa-Kd versus Kd, respectively (Table 3)."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late",
+      "population": "IKEMA, multiple myeloma after late relapse",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "subgroup": {
+        "definition": "Late relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema"
+      },
+      "followUp": {
+        "value": 44,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "nAnalysed": 176,
+      "id": "37584290-late-pfs",
+      "endpoint": "Progression-free survival",
+      "kind": "relative-effect",
+      "timeOrigin": "not-stated",
+      "reader": "central",
+      "group": "Isatuximab plus carfilzomib and dexamethasone",
+      "referenceGroup": "Carfilzomib and dexamethasone",
+      "measure": "hazard-ratio",
+      "estimate": 0.542,
+      "confidenceInterval": {
+        "lower": 0.355,
+        "upper": 0.826,
+        "levelPercent": 95
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "At data cutoff, the PFS was longer for patients treated with Isa-Kd versus Kd, respectively, in both early relapse (median 24.7 vs. 17.2 months; HR=0.662, 95% CI: 0.407-1.077) and late relapse patients (median 42.7 vs. 21.9 months; HR=0.542, 95% CI: 0.355-0.826) (Figure 1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Baseline characteristics for early (n=107) and late relapse (n=176) patients are shown in Table 1. … A total of 104 of 179 (58.1%) patients in the Isa-Kd arm and 72 of 123 (58.5%) patients in the Kd arm were classified as late relapse. … At data cutoff (January 14, 2022), the median follow-up was 44 months."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late",
+      "population": "IKEMA, multiple myeloma after late relapse",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "subgroup": {
+        "definition": "Late relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema"
+      },
+      "followUp": {
+        "value": 44,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "nAnalysed": 176,
+      "id": "37584290-late-median",
+      "endpoint": "Progression-free survival",
+      "kind": "median-time-to-event",
+      "timeOrigin": "not-stated",
+      "reader": "central",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "median": 42.7,
+          "n": 104
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "median": 21.9,
+          "n": 72
+        }
+      ],
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "At data cutoff, the PFS was longer for patients treated with Isa-Kd versus Kd, respectively, in both early relapse (median 24.7 vs. 17.2 months; HR=0.662, 95% CI: 0.407-1.077) and late relapse patients (median 42.7 vs. 21.9 months; HR=0.542, 95% CI: 0.355-0.826) (Figure 1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Baseline characteristics for early (n=107) and late relapse (n=176) patients are shown in Table 1. … A total of 104 of 179 (58.1%) patients in the Isa-Kd arm and 72 of 123 (58.5%) patients in the Kd arm were classified as late relapse. … At data cutoff (January 14, 2022), the median follow-up was 44 months."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late-last",
+      "population": "IKEMA, multiple myeloma after late relapse, refractory to the last regimen",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "subgroup": {
+        "definition": "refractory to the last regimen",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-late"
+      },
+      "followUp": {
+        "value": 44,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "37584290-late-last-pfs",
+      "endpoint": "Progression-free survival",
+      "kind": "relative-effect",
+      "timeOrigin": "not-stated",
+      "reader": "central",
+      "group": "Isatuximab plus carfilzomib and dexamethasone",
+      "referenceGroup": "Carfilzomib and dexamethasone",
+      "measure": "hazard-ratio",
+      "estimate": 0.552,
+      "confidenceInterval": {
+        "lower": 0.279,
+        "upper": 1.093,
+        "levelPercent": 95
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "Among patients refractory to the last regimen, there was a similar treatment effect favoring Isa-Kd over Kd in early (HR=0.544, 95% CI: 0.313-0.944) and late relapse (HR=0.552, 95% CI: 0.279-1.093) patients (Figure 2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Baseline characteristics for early (n=107) and late relapse (n=176) patients are shown in Table 1. … A total of 104 of 179 (58.1%) patients in the Isa-Kd arm and 72 of 123 (58.5%) patients in the Kd arm were classified as late relapse. … At data cutoff (January 14, 2022), the median follow-up was 44 months."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late-drug",
+      "population": "IKEMA, multiple myeloma after late relapse, refractory to an immunomodulatory agent or a proteasome inhibitor",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "subgroup": {
+        "definition": "refractory to an immunomodulatory agent or a proteasome inhibitor",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-late"
+      },
+      "followUp": {
+        "value": 44,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "37584290-late-drug-pfs",
+      "endpoint": "Progression-free survival",
+      "kind": "relative-effect",
+      "timeOrigin": "not-stated",
+      "reader": "central",
+      "group": "Isatuximab plus carfilzomib and dexamethasone",
+      "referenceGroup": "Carfilzomib and dexamethasone",
+      "measure": "hazard-ratio",
+      "estimate": 0.634,
+      "confidenceInterval": {
+        "lower": 0.334,
+        "upper": 1.202,
+        "levelPercent": 95
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "Similar treatment effect was also observed in early (median 21.5 vs. 14.8 months; HR=0.620, 95% CI: 0.359-1.069) and in late relapse (median PFS 42.7 vs. 16.2 months; HR=0.634, 95% CI: 0.334-1.202) patients who were refractory to an immunomodulatory agent or a proteasome inhibitor."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Baseline characteristics for early (n=107) and late relapse (n=176) patients are shown in Table 1. … A total of 104 of 179 (58.1%) patients in the Isa-Kd arm and 72 of 123 (58.5%) patients in the Kd arm were classified as late relapse. … At data cutoff (January 14, 2022), the median follow-up was 44 months."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late-drug",
+      "population": "IKEMA, multiple myeloma after late relapse, refractory to an immunomodulatory agent or a proteasome inhibitor",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "subgroup": {
+        "definition": "refractory to an immunomodulatory agent or a proteasome inhibitor",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-late"
+      },
+      "followUp": {
+        "value": 44,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "id": "37584290-late-drug-median",
+      "endpoint": "Progression-free survival",
+      "kind": "median-time-to-event",
+      "timeOrigin": "not-stated",
+      "reader": "central",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "median": 42.7
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "median": 16.2
+        }
+      ],
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "Similar treatment effect was also observed in early (median 21.5 vs. 14.8 months; HR=0.620, 95% CI: 0.359-1.069) and in late relapse (median PFS 42.7 vs. 16.2 months; HR=0.634, 95% CI: 0.334-1.202) patients who were refractory to an immunomodulatory agent or a proteasome inhibitor."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Baseline characteristics for early (n=107) and late relapse (n=176) patients are shown in Table 1. … A total of 104 of 179 (58.1%) patients in the Isa-Kd arm and 72 of 123 (58.5%) patients in the Kd arm were classified as late relapse. … At data cutoff (January 14, 2022), the median follow-up was 44 months."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late",
+      "population": "IKEMA, multiple myeloma after late relapse",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "surrogate",
+      "subgroup": {
+        "definition": "Late relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema"
+      },
+      "followUp": {
+        "value": 44,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "nAnalysed": 176,
+      "id": "37584290-late-orr",
+      "endpoint": "Overall response",
+      "kind": "reported-percentage",
+      "assessment": "Final progression-free survival analysis",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 90.4,
+          "denominator": 104
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 86.1,
+          "denominator": 72
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "The ORR were 82.0% versus 82.6% in early relapse patients, and 90.4% versus 86.1% in late relapse patients with Isa-Kd versus Kd, respectively (Figure 3)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Baseline characteristics for early (n=107) and late relapse (n=176) patients are shown in Table 1. … A total of 104 of 179 (58.1%) patients in the Isa-Kd arm and 72 of 123 (58.5%) patients in the Kd arm were classified as late relapse. … At data cutoff (January 14, 2022), the median follow-up was 44 months."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late",
+      "population": "IKEMA, multiple myeloma after late relapse",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "surrogate",
+      "subgroup": {
+        "definition": "Late relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema"
+      },
+      "followUp": {
+        "value": 44,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "nAnalysed": 176,
+      "id": "37584290-late-vgpr",
+      "endpoint": "Very good partial response or better",
+      "kind": "reported-percentage",
+      "assessment": "Final progression-free survival analysis",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 76,
+          "denominator": 104
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 58.3,
+          "denominator": 72
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "More patients achieved ≥VGPR (early relapse: 67.2% vs. 52.2%; late relapse: 76.0% vs. 58.3%), ≥CR (early relapse: 31.1% vs. 23.9%; late relapse: 52.9% vs. 30.6%), MRD- (early relapse: 24.6% vs. 15.2%; late relapse: 37.5% vs. 16.7%), MRD- ≥VGPR (early relapse: 24.6% vs. 13.0%; late relapse: 37.5% vs. 15.3%), MRD- ≥CR rates (early relapse: 18.0% vs. 10.9%; late relapse: 30.8% vs. 13.9%) with Isa-Kd versus Kd, respectively, regardless of early or late relapse."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Baseline characteristics for early (n=107) and late relapse (n=176) patients are shown in Table 1. … A total of 104 of 179 (58.1%) patients in the Isa-Kd arm and 72 of 123 (58.5%) patients in the Kd arm were classified as late relapse. … At data cutoff (January 14, 2022), the median follow-up was 44 months."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late",
+      "population": "IKEMA, multiple myeloma after late relapse",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "surrogate",
+      "subgroup": {
+        "definition": "Late relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema"
+      },
+      "followUp": {
+        "value": 44,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "nAnalysed": 176,
+      "id": "37584290-late-cr",
+      "endpoint": "Complete response or better",
+      "kind": "reported-percentage",
+      "assessment": "Final progression-free survival analysis",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 52.9,
+          "denominator": 104
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 30.6,
+          "denominator": 72
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "More patients achieved ≥VGPR (early relapse: 67.2% vs. 52.2%; late relapse: 76.0% vs. 58.3%), ≥CR (early relapse: 31.1% vs. 23.9%; late relapse: 52.9% vs. 30.6%), MRD- (early relapse: 24.6% vs. 15.2%; late relapse: 37.5% vs. 16.7%), MRD- ≥VGPR (early relapse: 24.6% vs. 13.0%; late relapse: 37.5% vs. 15.3%), MRD- ≥CR rates (early relapse: 18.0% vs. 10.9%; late relapse: 30.8% vs. 13.9%) with Isa-Kd versus Kd, respectively, regardless of early or late relapse."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Baseline characteristics for early (n=107) and late relapse (n=176) patients are shown in Table 1. … A total of 104 of 179 (58.1%) patients in the Isa-Kd arm and 72 of 123 (58.5%) patients in the Kd arm were classified as late relapse. … At data cutoff (January 14, 2022), the median follow-up was 44 months."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late",
+      "population": "IKEMA, multiple myeloma after late relapse",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "surrogate",
+      "subgroup": {
+        "definition": "Late relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema"
+      },
+      "followUp": {
+        "value": 44,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "nAnalysed": 176,
+      "id": "37584290-late-mrd",
+      "endpoint": "Measurable residual disease negativity",
+      "kind": "reported-percentage",
+      "assessment": "Final progression-free survival analysis",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 37.5,
+          "denominator": 104
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 16.7,
+          "denominator": 72
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "More patients achieved ≥VGPR (early relapse: 67.2% vs. 52.2%; late relapse: 76.0% vs. 58.3%), ≥CR (early relapse: 31.1% vs. 23.9%; late relapse: 52.9% vs. 30.6%), MRD- (early relapse: 24.6% vs. 15.2%; late relapse: 37.5% vs. 16.7%), MRD- ≥VGPR (early relapse: 24.6% vs. 13.0%; late relapse: 37.5% vs. 15.3%), MRD- ≥CR rates (early relapse: 18.0% vs. 10.9%; late relapse: 30.8% vs. 13.9%) with Isa-Kd versus Kd, respectively, regardless of early or late relapse."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Baseline characteristics for early (n=107) and late relapse (n=176) patients are shown in Table 1. … A total of 104 of 179 (58.1%) patients in the Isa-Kd arm and 72 of 123 (58.5%) patients in the Kd arm were classified as late relapse. … At data cutoff (January 14, 2022), the median follow-up was 44 months."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late",
+      "population": "IKEMA, multiple myeloma after late relapse",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "surrogate",
+      "subgroup": {
+        "definition": "Late relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema"
+      },
+      "followUp": {
+        "value": 44,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "nAnalysed": 176,
+      "id": "37584290-late-mrd-vgpr",
+      "endpoint": "Very good partial response or better with no detectable residual disease",
+      "kind": "reported-percentage",
+      "assessment": "Final progression-free survival analysis",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 37.5,
+          "denominator": 104
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 15.3,
+          "denominator": 72
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "More patients achieved ≥VGPR (early relapse: 67.2% vs. 52.2%; late relapse: 76.0% vs. 58.3%), ≥CR (early relapse: 31.1% vs. 23.9%; late relapse: 52.9% vs. 30.6%), MRD- (early relapse: 24.6% vs. 15.2%; late relapse: 37.5% vs. 16.7%), MRD- ≥VGPR (early relapse: 24.6% vs. 13.0%; late relapse: 37.5% vs. 15.3%), MRD- ≥CR rates (early relapse: 18.0% vs. 10.9%; late relapse: 30.8% vs. 13.9%) with Isa-Kd versus Kd, respectively, regardless of early or late relapse."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Baseline characteristics for early (n=107) and late relapse (n=176) patients are shown in Table 1. … A total of 104 of 179 (58.1%) patients in the Isa-Kd arm and 72 of 123 (58.5%) patients in the Kd arm were classified as late relapse. … At data cutoff (January 14, 2022), the median follow-up was 44 months."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late",
+      "population": "IKEMA, multiple myeloma after late relapse",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "surrogate",
+      "subgroup": {
+        "definition": "Late relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema"
+      },
+      "followUp": {
+        "value": 44,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "nAnalysed": 176,
+      "id": "37584290-late-mrd-cr",
+      "endpoint": "Complete response or better with no detectable residual disease",
+      "kind": "reported-percentage",
+      "assessment": "Final progression-free survival analysis",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 30.8,
+          "denominator": 104
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 13.9,
+          "denominator": 72
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "More patients achieved ≥VGPR (early relapse: 67.2% vs. 52.2%; late relapse: 76.0% vs. 58.3%), ≥CR (early relapse: 31.1% vs. 23.9%; late relapse: 52.9% vs. 30.6%), MRD- (early relapse: 24.6% vs. 15.2%; late relapse: 37.5% vs. 16.7%), MRD- ≥VGPR (early relapse: 24.6% vs. 13.0%; late relapse: 37.5% vs. 15.3%), MRD- ≥CR rates (early relapse: 18.0% vs. 10.9%; late relapse: 30.8% vs. 13.9%) with Isa-Kd versus Kd, respectively, regardless of early or late relapse."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Baseline characteristics for early (n=107) and late relapse (n=176) patients are shown in Table 1. … A total of 104 of 179 (58.1%) patients in the Isa-Kd arm and 72 of 123 (58.5%) patients in the Kd arm were classified as late relapse. … At data cutoff (January 14, 2022), the median follow-up was 44 months."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late-safety",
+      "population": "IKEMA, multiple myeloma after late relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with late relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-late"
+      },
+      "id": "37584290-late-ae",
+      "endpoint": "Any treatment-emergent adverse event",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 99
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 97.2
+        }
+      ],
+      "assessment": "During study treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "In late relapse patients, rates of all-grade TEAE (99.0% [Isa-Kd], 97.2% [Kd]) were similar between treatment arms, but rates of grade ≥3 (82.4% [Isa-Kd], 70.4% [Kd]) and serious TEAE (66.7% [Isa-Kd], 54.9% [Kd]) were higher in the Isa-Kd arm."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late-safety",
+      "population": "IKEMA, multiple myeloma after late relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with late relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-late"
+      },
+      "id": "37584290-late-severe",
+      "endpoint": "Grade 3 or higher treatment-emergent adverse event",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 82.4
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 70.4
+        }
+      ],
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "In late relapse patients, rates of all-grade TEAE (99.0% [Isa-Kd], 97.2% [Kd]) were similar between treatment arms, but rates of grade ≥3 (82.4% [Isa-Kd], 70.4% [Kd]) and serious TEAE (66.7% [Isa-Kd], 54.9% [Kd]) were higher in the Isa-Kd arm."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late-safety",
+      "population": "IKEMA, multiple myeloma after late relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with late relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-late"
+      },
+      "id": "37584290-late-serious",
+      "endpoint": "Serious treatment-emergent adverse event",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 66.7
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 54.9
+        }
+      ],
+      "assessment": "During study treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "In late relapse patients, rates of all-grade TEAE (99.0% [Isa-Kd], 97.2% [Kd]) were similar between treatment arms, but rates of grade ≥3 (82.4% [Isa-Kd], 70.4% [Kd]) and serious TEAE (66.7% [Isa-Kd], 54.9% [Kd]) were higher in the Isa-Kd arm."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late-safety",
+      "population": "IKEMA, multiple myeloma after late relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with late relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-late"
+      },
+      "id": "37584290-late-stop",
+      "endpoint": "Definitive treatment discontinuation due to an adverse event",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 13.7
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 19.7
+        }
+      ],
+      "assessment": "During study treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "Rates of TEAE leading to definitive treatment discontinuation (early relapse: 11.5% [Isa-Kd] vs. 13.0% [Kd]; late relapse: 13.7% [Isa-Kd] vs. 19.7% [Kd]) were similar in both treatment arms across both early and late relapse patients."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late-safety",
+      "population": "IKEMA, multiple myeloma after late relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with late relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-late"
+      },
+      "id": "37584290-late-fatal",
+      "endpoint": "Fatal treatment-emergent adverse event",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 5.9
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 2.8
+        }
+      ],
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 5
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "The rates of death were 4.9% [Isa-Kd] versus 6.5% [Kd] in early relapse patients and 5.9% [Isa-Kd] versus 2.8% [Kd] in late relapse patients."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late-safety",
+      "population": "IKEMA, multiple myeloma after late relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with late relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-late"
+      },
+      "id": "37584290-late-infusion",
+      "endpoint": "Infusion reaction",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 50
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 1.4
+        }
+      ],
+      "assessment": "During study treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "All-grade TEAE reported more frequently with Isa-Kd (≥10% difference vs. Kd) included infusion reactions in early relapse (41.0% vs. 6.5%) and late relapse patients (50.0% vs. 1.4%), and upper respiratory tract infection (38.2% vs. 26.8%), fatigue (32.4% vs. 19.7%), dyspnea (36.3% vs. 22.5%), bronchitis (30.4% vs. 12.7%), cough (23.5% vs. 11.3%), and gastroenteritis (14.7% vs. 4.2%) in late relapse patients."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late-safety",
+      "population": "IKEMA, multiple myeloma after late relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with late relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-late"
+      },
+      "id": "37584290-late-cardiac",
+      "endpoint": "Cardiac failure",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 4.9
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 4.2
+        }
+      ],
+      "assessment": "During study treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "The most common all-grade TEAE were infusion reactions, and less than 10% of patients had all-grade cardiac failure across early (3.3% [Isa-Kd]; 8.7% [Kd]) and late relapse (4.9% [Isa-Kd]; 4.2% [Kd]) patients (Table 3)."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late-safety",
+      "population": "IKEMA, multiple myeloma after late relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with late relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-late"
+      },
+      "id": "37584290-late-pneumonia",
+      "endpoint": "Grade 3 or higher pneumonia",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 18.6
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 9.9
+        }
+      ],
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "Grade ≥3 TEAE with different incidences between treatment arms included hypertension in early relapse (19.7% [Isa-Kd] vs. 28.3% [Kd]) and pneumonia in late relapse (18.6% [Isa-Kd] vs. 9.9% [Kd]) (Table 3)."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late-safety",
+      "population": "IKEMA, multiple myeloma after late relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with late relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-late"
+      },
+      "id": "37584290-late-neutropenia",
+      "endpoint": "Grade 3 neutropenia",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 13.7
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 8.5
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "Hematologic laboratory abnormalities reported more frequently in the Isa-Kd arm included grade 3 anemia (42.6% vs. 30.4%) in early relapse patients and grade 3 neutropenia in early (18.0% vs. 4.3%) and late relapse (13.7% vs. 8.5%) patients, and thrombocytopenia in early relapse patients (21.3% vs. 15.2%) with Isa-Kd versus Kd, respectively (Table 3)."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late-safety",
+      "population": "IKEMA, multiple myeloma after late relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with late relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-late"
+      },
+      "id": "37584290-late-urti",
+      "endpoint": "Upper respiratory tract infection",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 38.2
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 26.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "All-grade TEAE reported more frequently with Isa-Kd (≥10% difference vs. Kd) included infusion reactions in early relapse (41.0% vs. 6.5%) and late relapse patients (50.0% vs. 1.4%), and upper respiratory tract infection (38.2% vs. 26.8%), fatigue (32.4% vs. 19.7%), dyspnea (36.3% vs. 22.5%), bronchitis (30.4% vs. 12.7%), cough (23.5% vs. 11.3%), and gastroenteritis (14.7% vs. 4.2%) in late relapse patients."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late-safety",
+      "population": "IKEMA, multiple myeloma after late relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with late relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-late"
+      },
+      "id": "37584290-late-fatigue",
+      "endpoint": "Fatigue",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 32.4
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 19.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "All-grade TEAE reported more frequently with Isa-Kd (≥10% difference vs. Kd) included infusion reactions in early relapse (41.0% vs. 6.5%) and late relapse patients (50.0% vs. 1.4%), and upper respiratory tract infection (38.2% vs. 26.8%), fatigue (32.4% vs. 19.7%), dyspnea (36.3% vs. 22.5%), bronchitis (30.4% vs. 12.7%), cough (23.5% vs. 11.3%), and gastroenteritis (14.7% vs. 4.2%) in late relapse patients."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late-safety",
+      "population": "IKEMA, multiple myeloma after late relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with late relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-late"
+      },
+      "id": "37584290-late-dyspnoea",
+      "endpoint": "Dyspnoea",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 36.3
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 22.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "All-grade TEAE reported more frequently with Isa-Kd (≥10% difference vs. Kd) included infusion reactions in early relapse (41.0% vs. 6.5%) and late relapse patients (50.0% vs. 1.4%), and upper respiratory tract infection (38.2% vs. 26.8%), fatigue (32.4% vs. 19.7%), dyspnea (36.3% vs. 22.5%), bronchitis (30.4% vs. 12.7%), cough (23.5% vs. 11.3%), and gastroenteritis (14.7% vs. 4.2%) in late relapse patients."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late-safety",
+      "population": "IKEMA, multiple myeloma after late relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with late relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-late"
+      },
+      "id": "37584290-late-bronchitis",
+      "endpoint": "Bronchitis",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 30.4
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 12.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "All-grade TEAE reported more frequently with Isa-Kd (≥10% difference vs. Kd) included infusion reactions in early relapse (41.0% vs. 6.5%) and late relapse patients (50.0% vs. 1.4%), and upper respiratory tract infection (38.2% vs. 26.8%), fatigue (32.4% vs. 19.7%), dyspnea (36.3% vs. 22.5%), bronchitis (30.4% vs. 12.7%), cough (23.5% vs. 11.3%), and gastroenteritis (14.7% vs. 4.2%) in late relapse patients."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late-safety",
+      "population": "IKEMA, multiple myeloma after late relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with late relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-late"
+      },
+      "id": "37584290-late-cough",
+      "endpoint": "Cough",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 23.5
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 11.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "All-grade TEAE reported more frequently with Isa-Kd (≥10% difference vs. Kd) included infusion reactions in early relapse (41.0% vs. 6.5%) and late relapse patients (50.0% vs. 1.4%), and upper respiratory tract infection (38.2% vs. 26.8%), fatigue (32.4% vs. 19.7%), dyspnea (36.3% vs. 22.5%), bronchitis (30.4% vs. 12.7%), cough (23.5% vs. 11.3%), and gastroenteritis (14.7% vs. 4.2%) in late relapse patients."
+      }
+    },
+    {
+      "analysis": "post-hoc",
+      "cohort": "p532-ikema-late-safety",
+      "population": "IKEMA, multiple myeloma after late relapse, treated patients",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "subgroup": {
+        "definition": "Treated patients with late relapse",
+        "basis": "measured-characteristic",
+        "containedIn": "p532-ikema-late"
+      },
+      "id": "37584290-late-gastro",
+      "endpoint": "Gastroenteritis",
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Isatuximab plus carfilzomib and dexamethasone",
+          "percent": 14.7
+        },
+        {
+          "group": "Carfilzomib and dexamethasone",
+          "percent": 4.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10828790/",
+        "location": "Results",
+        "text": "All-grade TEAE reported more frequently with Isa-Kd (≥10% difference vs. Kd) included infusion reactions in early relapse (41.0% vs. 6.5%) and late relapse patients (50.0% vs. 1.4%), and upper respiratory tract infection (38.2% vs. 26.8%), fatigue (32.4% vs. 19.7%), dyspnea (36.3% vs. 22.5%), bronchitis (30.4% vs. 12.7%), cough (23.5% vs. 11.3%), and gastroenteritis (14.7% vs. 4.2%) in late relapse patients."
+      }
+    }
+  ],
+  "37589219": [
+    {
+      "cohort": "p532-kn-eortc",
+      "population": "KEYNOTE-564, renal cell carcinoma with a clear cell component after nephrectomy, treated with at least one questionnaire assessment",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "patient-reported",
+      "analysisSet": "evaluable",
+      "analysis": "secondary",
+      "id": "37589219-qol",
+      "endpoint": "Change in global health and quality of life",
+      "kind": "score-difference",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Placebo",
+      "groupSizes": [
+        {
+          "group": "Pembrolizumab",
+          "n": 484
+        },
+        {
+          "group": "Placebo",
+          "n": 493
+        }
+      ],
+      "instrument": "EORTC QLQ-C30 global health status/quality of life",
+      "difference": -2.5,
+      "confidenceInterval": {
+        "lower": -5.2,
+        "upper": 0.1,
+        "levelPercent": 95
+      },
+      "timepoint": "Change from baseline to week 52",
+      "measureUnit": "points",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10836324/",
+        "location": "Results",
+        "text": "No clinically meaningful between-group differences in LSM scores for pembrolizumab versus placebo were observed at week 52 for the EORTC QLQ-C30 GHS/QoL (difference in LSM –2.5; 95% CI –5.2 to 0.1), EORTC QLQ-C30 physical functioning (difference in LSM –0.9; 95% CI –2.7 to 1.0), and FKSI-DRS (difference in LSM –0.7; 95% CI –1.2 to –0.1) scores."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The PRO analysis included 484 patients in the pembrolizumab group and 493 patients in the placebo group for the EORTC QLQ-C30 and EQ VAS, and 483 and 493 patients, respectively, for the FKSI-DRS."
+      }
+    },
+    {
+      "cohort": "p532-kn-eortc",
+      "population": "KEYNOTE-564, renal cell carcinoma with a clear cell component after nephrectomy, treated with at least one questionnaire assessment",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "patient-reported",
+      "analysisSet": "evaluable",
+      "analysis": "exploratory",
+      "id": "37589219-qol-stable",
+      "endpoint": "Stable or improved global health and quality of life",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 54.3,
+          "denominator": 484
+        },
+        {
+          "group": "Placebo",
+          "percent": 67.5,
+          "denominator": 493
+        }
+      ],
+      "assessment": "Confirmed at consecutive visits during the study",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10836324/",
+        "location": "Results",
+        "text": "Most patient scores remained stable or improved in both the pembrolizumab and placebo groups for the EORTC QLQ-C30 GHS/QoL (pembrolizumab, 54.3%; placebo, 67.5%), EORTC QLQ-C30 physical functioning (pembrolizumab, 64.7%; placebo, 68.8%), and FKSI-DRS (pembrolizumab, 58.2%; placebo, 66.3%) (Fig. 3)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The PRO analysis included 484 patients in the pembrolizumab group and 493 patients in the placebo group for the EORTC QLQ-C30 and EQ VAS, and 483 and 493 patients, respectively, for the FKSI-DRS."
+      }
+    },
+    {
+      "cohort": "p532-kn-eortc",
+      "population": "KEYNOTE-564, renal cell carcinoma with a clear cell component after nephrectomy, treated with at least one questionnaire assessment",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "patient-reported",
+      "analysisSet": "evaluable",
+      "analysis": "exploratory",
+      "id": "37589219-qol-improvement",
+      "endpoint": "Difference in the proportion with improved global health and quality of life",
+      "kind": "score-difference",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Placebo",
+      "groupSizes": [
+        {
+          "group": "Pembrolizumab",
+          "n": 484
+        },
+        {
+          "group": "Placebo",
+          "n": 493
+        }
+      ],
+      "instrument": "EORTC QLQ-C30 global health status/quality of life",
+      "difference": -3,
+      "confidenceInterval": {
+        "lower": -7.3,
+        "upper": 1.2,
+        "levelPercent": 95
+      },
+      "timepoint": "Confirmed improvement at any time during the study",
+      "measureUnit": "percentage points",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10836324/",
+        "location": "Results",
+        "text": "Overall improvement rates between pembrolizumab and placebo were similar for the EORTC QLQ-C30 GHS/QoL (difference in percent improved versus placebo –3.0%; 95% CI –7.3 to 1.2), EORTC QLQ-C30 physical functioning scale (difference in percent improved versus placebo –0.4; 95% CI –4.2 to 3.5), and FKSI-DRS (difference in percent improved versus placebo –4.4%; 95% CI –8.3 to –0.7)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The PRO analysis included 484 patients in the pembrolizumab group and 493 patients in the placebo group for the EORTC QLQ-C30 and EQ VAS, and 483 and 493 patients, respectively, for the FKSI-DRS."
+      }
+    },
+    {
+      "cohort": "p532-kn-eortc",
+      "population": "KEYNOTE-564, renal cell carcinoma with a clear cell component after nephrectomy, treated with at least one questionnaire assessment",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "patient-reported",
+      "analysisSet": "evaluable",
+      "analysis": "secondary",
+      "id": "37589219-physical",
+      "endpoint": "Change in physical functioning",
+      "kind": "score-difference",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Placebo",
+      "groupSizes": [
+        {
+          "group": "Pembrolizumab",
+          "n": 484
+        },
+        {
+          "group": "Placebo",
+          "n": 493
+        }
+      ],
+      "instrument": "EORTC QLQ-C30 physical functioning",
+      "difference": -0.9,
+      "confidenceInterval": {
+        "lower": -2.7,
+        "upper": 1,
+        "levelPercent": 95
+      },
+      "timepoint": "Change from baseline to week 52",
+      "measureUnit": "points",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10836324/",
+        "location": "Results",
+        "text": "No clinically meaningful between-group differences in LSM scores for pembrolizumab versus placebo were observed at week 52 for the EORTC QLQ-C30 GHS/QoL (difference in LSM –2.5; 95% CI –5.2 to 0.1), EORTC QLQ-C30 physical functioning (difference in LSM –0.9; 95% CI –2.7 to 1.0), and FKSI-DRS (difference in LSM –0.7; 95% CI –1.2 to –0.1) scores."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The PRO analysis included 484 patients in the pembrolizumab group and 493 patients in the placebo group for the EORTC QLQ-C30 and EQ VAS, and 483 and 493 patients, respectively, for the FKSI-DRS."
+      }
+    },
+    {
+      "cohort": "p532-kn-eortc",
+      "population": "KEYNOTE-564, renal cell carcinoma with a clear cell component after nephrectomy, treated with at least one questionnaire assessment",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "patient-reported",
+      "analysisSet": "evaluable",
+      "analysis": "exploratory",
+      "id": "37589219-physical-stable",
+      "endpoint": "Stable or improved physical functioning",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 64.7,
+          "denominator": 484
+        },
+        {
+          "group": "Placebo",
+          "percent": 68.8,
+          "denominator": 493
+        }
+      ],
+      "assessment": "Confirmed at consecutive visits during the study",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10836324/",
+        "location": "Results",
+        "text": "Most patient scores remained stable or improved in both the pembrolizumab and placebo groups for the EORTC QLQ-C30 GHS/QoL (pembrolizumab, 54.3%; placebo, 67.5%), EORTC QLQ-C30 physical functioning (pembrolizumab, 64.7%; placebo, 68.8%), and FKSI-DRS (pembrolizumab, 58.2%; placebo, 66.3%) (Fig. 3)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The PRO analysis included 484 patients in the pembrolizumab group and 493 patients in the placebo group for the EORTC QLQ-C30 and EQ VAS, and 483 and 493 patients, respectively, for the FKSI-DRS."
+      }
+    },
+    {
+      "cohort": "p532-kn-eortc",
+      "population": "KEYNOTE-564, renal cell carcinoma with a clear cell component after nephrectomy, treated with at least one questionnaire assessment",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "patient-reported",
+      "analysisSet": "evaluable",
+      "analysis": "exploratory",
+      "id": "37589219-physical-improvement",
+      "endpoint": "Difference in the proportion with improved physical functioning",
+      "kind": "score-difference",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Placebo",
+      "groupSizes": [
+        {
+          "group": "Pembrolizumab",
+          "n": 484
+        },
+        {
+          "group": "Placebo",
+          "n": 493
+        }
+      ],
+      "instrument": "EORTC QLQ-C30 physical functioning",
+      "difference": -0.4,
+      "confidenceInterval": {
+        "lower": -4.2,
+        "upper": 3.5,
+        "levelPercent": 95
+      },
+      "timepoint": "Confirmed improvement at any time during the study",
+      "measureUnit": "percentage points",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10836324/",
+        "location": "Results",
+        "text": "Overall improvement rates between pembrolizumab and placebo were similar for the EORTC QLQ-C30 GHS/QoL (difference in percent improved versus placebo –3.0%; 95% CI –7.3 to 1.2), EORTC QLQ-C30 physical functioning scale (difference in percent improved versus placebo –0.4; 95% CI –4.2 to 3.5), and FKSI-DRS (difference in percent improved versus placebo –4.4%; 95% CI –8.3 to –0.7)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The PRO analysis included 484 patients in the pembrolizumab group and 493 patients in the placebo group for the EORTC QLQ-C30 and EQ VAS, and 483 and 493 patients, respectively, for the FKSI-DRS."
+      }
+    },
+    {
+      "cohort": "p532-kn-fksi",
+      "population": "KEYNOTE-564, renal cell carcinoma with a clear cell component after nephrectomy, treated with at least one questionnaire assessment",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "patient-reported",
+      "analysisSet": "evaluable",
+      "analysis": "secondary",
+      "id": "37589219-symptoms",
+      "endpoint": "Change in kidney cancer symptom score",
+      "kind": "score-difference",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Placebo",
+      "groupSizes": [
+        {
+          "group": "Pembrolizumab",
+          "n": 483
+        },
+        {
+          "group": "Placebo",
+          "n": 493
+        }
+      ],
+      "instrument": "FKSI-DRS",
+      "difference": -0.7,
+      "confidenceInterval": {
+        "lower": -1.2,
+        "upper": -0.1,
+        "levelPercent": 95
+      },
+      "timepoint": "Change from baseline to week 52",
+      "measureUnit": "points",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10836324/",
+        "location": "Results",
+        "text": "No clinically meaningful between-group differences in LSM scores for pembrolizumab versus placebo were observed at week 52 for the EORTC QLQ-C30 GHS/QoL (difference in LSM –2.5; 95% CI –5.2 to 0.1), EORTC QLQ-C30 physical functioning (difference in LSM –0.9; 95% CI –2.7 to 1.0), and FKSI-DRS (difference in LSM –0.7; 95% CI –1.2 to –0.1) scores."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The PRO analysis included 484 patients in the pembrolizumab group and 493 patients in the placebo group for the EORTC QLQ-C30 and EQ VAS, and 483 and 493 patients, respectively, for the FKSI-DRS."
+      }
+    },
+    {
+      "cohort": "p532-kn-fksi",
+      "population": "KEYNOTE-564, renal cell carcinoma with a clear cell component after nephrectomy, treated with at least one questionnaire assessment",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "patient-reported",
+      "analysisSet": "evaluable",
+      "analysis": "exploratory",
+      "id": "37589219-symptoms-stable",
+      "endpoint": "Stable or improved kidney cancer symptom score",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 58.2,
+          "denominator": 483
+        },
+        {
+          "group": "Placebo",
+          "percent": 66.3,
+          "denominator": 493
+        }
+      ],
+      "assessment": "Confirmed at consecutive visits during the study",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10836324/",
+        "location": "Results",
+        "text": "Most patient scores remained stable or improved in both the pembrolizumab and placebo groups for the EORTC QLQ-C30 GHS/QoL (pembrolizumab, 54.3%; placebo, 67.5%), EORTC QLQ-C30 physical functioning (pembrolizumab, 64.7%; placebo, 68.8%), and FKSI-DRS (pembrolizumab, 58.2%; placebo, 66.3%) (Fig. 3)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The PRO analysis included 484 patients in the pembrolizumab group and 493 patients in the placebo group for the EORTC QLQ-C30 and EQ VAS, and 483 and 493 patients, respectively, for the FKSI-DRS."
+      }
+    },
+    {
+      "cohort": "p532-kn-fksi",
+      "population": "KEYNOTE-564, renal cell carcinoma with a clear cell component after nephrectomy, treated with at least one questionnaire assessment",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "patient-reported",
+      "analysisSet": "evaluable",
+      "analysis": "exploratory",
+      "id": "37589219-symptoms-improvement",
+      "endpoint": "Difference in the proportion with improved kidney cancer symptom score",
+      "kind": "score-difference",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Placebo",
+      "groupSizes": [
+        {
+          "group": "Pembrolizumab",
+          "n": 483
+        },
+        {
+          "group": "Placebo",
+          "n": 493
+        }
+      ],
+      "instrument": "FKSI-DRS",
+      "difference": -4.4,
+      "confidenceInterval": {
+        "lower": -8.3,
+        "upper": -0.7,
+        "levelPercent": 95
+      },
+      "timepoint": "Confirmed improvement at any time during the study",
+      "measureUnit": "percentage points",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10836324/",
+        "location": "Results",
+        "text": "Overall improvement rates between pembrolizumab and placebo were similar for the EORTC QLQ-C30 GHS/QoL (difference in percent improved versus placebo –3.0%; 95% CI –7.3 to 1.2), EORTC QLQ-C30 physical functioning scale (difference in percent improved versus placebo –0.4; 95% CI –4.2 to 3.5), and FKSI-DRS (difference in percent improved versus placebo –4.4%; 95% CI –8.3 to –0.7)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The PRO analysis included 484 patients in the pembrolizumab group and 493 patients in the placebo group for the EORTC QLQ-C30 and EQ VAS, and 483 and 493 patients, respectively, for the FKSI-DRS."
+      }
+    },
+    {
+      "cohort": "p532-kn-vas",
+      "population": "KEYNOTE-564, renal cell carcinoma with a clear cell component after nephrectomy, treated with at least one questionnaire assessment",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "patient-reported",
+      "analysisSet": "evaluable",
+      "analysis": "exploratory",
+      "id": "37589219-vas",
+      "endpoint": "Change in self-rated health",
+      "kind": "score-difference",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Placebo",
+      "groupSizes": [
+        {
+          "group": "Pembrolizumab",
+          "n": 484
+        },
+        {
+          "group": "Placebo",
+          "n": 493
+        }
+      ],
+      "instrument": "EQ VAS",
+      "difference": -1.6,
+      "confidenceInterval": {
+        "lower": -3.6,
+        "upper": 0.4,
+        "levelPercent": 95
+      },
+      "timepoint": "Change from baseline to week 52",
+      "measureUnit": "points",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10836324/",
+        "location": "Results",
+        "text": "Similar results were observed for the EQ VAS (difference in LSM –1.6; 95% CI –3.6 to 0.4; Table 1) and the EORTC QLQ-C30 functioning and symptom subscales, including the nausea and vomiting symptom scale (difference in LSM –0.1; 95% CI –1.6 to 1.3) and the diarrhea single-item scale (difference in LSM 1.2; 95% CI –1.2 to 3.4) (Fig. 2A,B)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The PRO analysis included 484 patients in the pembrolizumab group and 493 patients in the placebo group for the EORTC QLQ-C30 and EQ VAS, and 483 and 493 patients, respectively, for the FKSI-DRS. … At week 52, completion rates were 62.8% (compliance, 85.4%) in the pembrolizumab group and 65.9% (compliance, 84.6%) in the placebo group for the EORTC QLQ-C30."
+      }
+    },
+    {
+      "cohort": "p532-kn-eortc",
+      "population": "KEYNOTE-564, renal cell carcinoma with a clear cell component after nephrectomy, treated with at least one questionnaire assessment",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "patient-reported",
+      "analysisSet": "evaluable",
+      "analysis": "exploratory",
+      "id": "37589219-nausea",
+      "endpoint": "Change in nausea and vomiting",
+      "kind": "score-difference",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Placebo",
+      "groupSizes": [
+        {
+          "group": "Pembrolizumab",
+          "n": 484
+        },
+        {
+          "group": "Placebo",
+          "n": 493
+        }
+      ],
+      "instrument": "EORTC QLQ-C30 nausea and vomiting",
+      "difference": -0.1,
+      "confidenceInterval": {
+        "lower": -1.6,
+        "upper": 1.3,
+        "levelPercent": 95
+      },
+      "timepoint": "Change from baseline to week 52",
+      "measureUnit": "points",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10836324/",
+        "location": "Results",
+        "text": "Similar results were observed for the EQ VAS (difference in LSM –1.6; 95% CI –3.6 to 0.4; Table 1) and the EORTC QLQ-C30 functioning and symptom subscales, including the nausea and vomiting symptom scale (difference in LSM –0.1; 95% CI –1.6 to 1.3) and the diarrhea single-item scale (difference in LSM 1.2; 95% CI –1.2 to 3.4) (Fig. 2A,B)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The PRO analysis included 484 patients in the pembrolizumab group and 493 patients in the placebo group for the EORTC QLQ-C30 and EQ VAS, and 483 and 493 patients, respectively, for the FKSI-DRS. … At week 52, completion rates were 62.8% (compliance, 85.4%) in the pembrolizumab group and 65.9% (compliance, 84.6%) in the placebo group for the EORTC QLQ-C30."
+      }
+    },
+    {
+      "cohort": "p532-kn-eortc",
+      "population": "KEYNOTE-564, renal cell carcinoma with a clear cell component after nephrectomy, treated with at least one questionnaire assessment",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "patient-reported",
+      "analysisSet": "evaluable",
+      "analysis": "exploratory",
+      "id": "37589219-diarrhoea",
+      "endpoint": "Change in diarrhoea",
+      "kind": "score-difference",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Placebo",
+      "groupSizes": [
+        {
+          "group": "Pembrolizumab",
+          "n": 484
+        },
+        {
+          "group": "Placebo",
+          "n": 493
+        }
+      ],
+      "instrument": "EORTC QLQ-C30 diarrhoea",
+      "difference": 1.2,
+      "confidenceInterval": {
+        "lower": -1.2,
+        "upper": 3.4,
+        "levelPercent": 95
+      },
+      "timepoint": "Change from baseline to week 52",
+      "measureUnit": "points",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10836324/",
+        "location": "Results",
+        "text": "Similar results were observed for the EQ VAS (difference in LSM –1.6; 95% CI –3.6 to 0.4; Table 1) and the EORTC QLQ-C30 functioning and symptom subscales, including the nausea and vomiting symptom scale (difference in LSM –0.1; 95% CI –1.6 to 1.3) and the diarrhea single-item scale (difference in LSM 1.2; 95% CI –1.2 to 3.4) (Fig. 2A,B)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The PRO analysis included 484 patients in the pembrolizumab group and 493 patients in the placebo group for the EORTC QLQ-C30 and EQ VAS, and 483 and 493 patients, respectively, for the FKSI-DRS. … At week 52, completion rates were 62.8% (compliance, 85.4%) in the pembrolizumab group and 65.9% (compliance, 84.6%) in the placebo group for the EORTC QLQ-C30."
+      }
+    }
+  ],
+  "37852850": [
+    {
+      "cohort": "p532-jav-m1",
+      "population": "JAVELIN Renal 101, untreated renal cell carcinoma metastatic at diagnosis",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "followUp": {
+        "value": 28,
+        "unit": "months",
+        "statistic": "minimum"
+      },
+      "timeOrigin": "not-stated",
+      "id": "37852850-pfs-interaction",
+      "endpoint": "Progression-free survival",
+      "kind": "interaction-test",
+      "contrast": "Avelumab plus axitinib versus sunitinib",
+      "modifier": "Prior cytoreductive nephrectomy",
+      "strata": [
+        "Prior cytoreductive nephrectomy",
+        "No prior cytoreductive nephrectomy"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.2,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11338067/",
+        "location": "Table 2",
+        "text": "Prior CN*treatment interaction | −0.38 | 0.27 | 0.2"
+      },
+      "context": {
+        "location": "Main text",
+        "text": "Data from the third interim analysis were analyzed (data cutoff April 28, 2020; minimum follow-up duration 28 mo). … Of 886 patients with advanced RCC enrolled in the trial, 412 were initially diagnosed with M1 disease and were included in this analysis. In the avelumab + axitinib and sunitinib arms, 126 and 147 patients had undergone prior CN, and 72 and 67 patients had not undergone prior CN, respectively."
+      }
+    },
+    {
+      "cohort": "p532-jav-combo",
+      "population": "JAVELIN Renal 101, untreated renal cell carcinoma metastatic at diagnosis, avelumab plus axitinib",
+      "groupBasis": "measured-characteristic",
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "followUp": {
+        "value": 28,
+        "unit": "months",
+        "statistic": "minimum"
+      },
+      "timeOrigin": "not-stated",
+      "id": "37852850-combo-pfs",
+      "endpoint": "Progression-free survival",
+      "kind": "relative-effect",
+      "group": "Prior cytoreductive nephrectomy",
+      "referenceGroup": "No prior cytoreductive nephrectomy",
+      "measure": "hazard-ratio",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "lower": 0.53,
+        "upper": 1.16,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Age",
+          "ECOG performance status",
+          "IMDC risk group",
+          "Geographic region",
+          "PD-L1 status"
+        ]
+      },
+      "subgroup": {
+        "definition": "Initially metastatic, assigned avelumab plus axitinib",
+        "basis": "assigned-treatment",
+        "containedIn": "p532-jav-m1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11338067/",
+        "location": "Main text",
+        "text": "After adjusting for imbalances in the baseline characteristics listed in Table 1, the HR for progression or death in the avelumab + axitinib arm in the prior CN subgroup versus the subgroup without prior CN was 0.79 (95% confidence interval [CI] 0.53–1.16)."
+      },
+      "context": {
+        "location": "Main text",
+        "text": "Data from the third interim analysis were analyzed (data cutoff April 28, 2020; minimum follow-up duration 28 mo). … Of 886 patients with advanced RCC enrolled in the trial, 412 were initially diagnosed with M1 disease and were included in this analysis. In the avelumab + axitinib and sunitinib arms, 126 and 147 patients had undergone prior CN, and 72 and 67 patients had not undergone prior CN, respectively."
+      }
+    },
+    {
+      "cohort": "p532-jav-sun",
+      "population": "JAVELIN Renal 101, untreated renal cell carcinoma metastatic at diagnosis, sunitinib",
+      "groupBasis": "measured-characteristic",
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "followUp": {
+        "value": 28,
+        "unit": "months",
+        "statistic": "minimum"
+      },
+      "timeOrigin": "not-stated",
+      "id": "37852850-sun-pfs",
+      "endpoint": "Progression-free survival",
+      "kind": "relative-effect",
+      "group": "Prior cytoreductive nephrectomy",
+      "referenceGroup": "No prior cytoreductive nephrectomy",
+      "measure": "hazard-ratio",
+      "estimate": 1.15,
+      "confidenceInterval": {
+        "lower": 0.77,
+        "upper": 1.7,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Age",
+          "ECOG performance status",
+          "IMDC risk group",
+          "Geographic region",
+          "PD-L1 status"
+        ]
+      },
+      "subgroup": {
+        "definition": "Initially metastatic, assigned sunitinib",
+        "basis": "assigned-treatment",
+        "containedIn": "p532-jav-m1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11338067/",
+        "location": "Main text",
+        "text": "In the sunitinib arm, the adjusted HR for progression or death in the prior CN subgroup versus the subgroup without prior CN was 1.15 (95% CI 0.77–1.70)."
+      },
+      "context": {
+        "location": "Main text",
+        "text": "Data from the third interim analysis were analyzed (data cutoff April 28, 2020; minimum follow-up duration 28 mo). … Of 886 patients with advanced RCC enrolled in the trial, 412 were initially diagnosed with M1 disease and were included in this analysis. In the avelumab + axitinib and sunitinib arms, 126 and 147 patients had undergone prior CN, and 72 and 67 patients had not undergone prior CN, respectively."
+      }
+    },
+    {
+      "cohort": "p532-jav-m1",
+      "population": "JAVELIN Renal 101, untreated renal cell carcinoma metastatic at diagnosis",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "followUp": {
+        "value": 28,
+        "unit": "months",
+        "statistic": "minimum"
+      },
+      "timeOrigin": "not-stated",
+      "id": "37852850-os-interaction",
+      "endpoint": "Overall survival",
+      "kind": "interaction-test",
+      "contrast": "Avelumab plus axitinib versus sunitinib",
+      "modifier": "Prior cytoreductive nephrectomy",
+      "strata": [
+        "Prior cytoreductive nephrectomy",
+        "No prior cytoreductive nephrectomy"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.2,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11338067/",
+        "location": "Table 3",
+        "text": "Prior CN*treatment interaction | −0.37 | 0.31 | 0.2"
+      },
+      "context": {
+        "location": "Main text",
+        "text": "Data from the third interim analysis were analyzed (data cutoff April 28, 2020; minimum follow-up duration 28 mo). … Of 886 patients with advanced RCC enrolled in the trial, 412 were initially diagnosed with M1 disease and were included in this analysis. In the avelumab + axitinib and sunitinib arms, 126 and 147 patients had undergone prior CN, and 72 and 67 patients had not undergone prior CN, respectively."
+      }
+    },
+    {
+      "cohort": "p532-jav-combo",
+      "population": "JAVELIN Renal 101, untreated renal cell carcinoma metastatic at diagnosis, avelumab plus axitinib",
+      "groupBasis": "measured-characteristic",
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "followUp": {
+        "value": 28,
+        "unit": "months",
+        "statistic": "minimum"
+      },
+      "timeOrigin": "not-stated",
+      "id": "37852850-combo-os",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "group": "Prior cytoreductive nephrectomy",
+      "referenceGroup": "No prior cytoreductive nephrectomy",
+      "measure": "hazard-ratio",
+      "estimate": 0.59,
+      "confidenceInterval": {
+        "lower": 0.38,
+        "upper": 0.93,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Age",
+          "ECOG performance status",
+          "IMDC risk group",
+          "Geographic region",
+          "PD-L1 status"
+        ]
+      },
+      "subgroup": {
+        "definition": "Initially metastatic, assigned avelumab plus axitinib",
+        "basis": "assigned-treatment",
+        "containedIn": "p532-jav-m1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11338067/",
+        "location": "Main text",
+        "text": "In addition, the adjusted HR for death in the prior CN subgroup versus the subgroup without prior CN was 0.59 (95% CI 0.38–0.93) in the avelumab + axitinib arm and 0.86 (95% CI 0.55–1.34) in the sunitinib arm."
+      },
+      "context": {
+        "location": "Main text",
+        "text": "Data from the third interim analysis were analyzed (data cutoff April 28, 2020; minimum follow-up duration 28 mo). … Of 886 patients with advanced RCC enrolled in the trial, 412 were initially diagnosed with M1 disease and were included in this analysis. In the avelumab + axitinib and sunitinib arms, 126 and 147 patients had undergone prior CN, and 72 and 67 patients had not undergone prior CN, respectively."
+      }
+    },
+    {
+      "cohort": "p532-jav-sun",
+      "population": "JAVELIN Renal 101, untreated renal cell carcinoma metastatic at diagnosis, sunitinib",
+      "groupBasis": "measured-characteristic",
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "followUp": {
+        "value": 28,
+        "unit": "months",
+        "statistic": "minimum"
+      },
+      "timeOrigin": "not-stated",
+      "id": "37852850-sun-os",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "group": "Prior cytoreductive nephrectomy",
+      "referenceGroup": "No prior cytoreductive nephrectomy",
+      "measure": "hazard-ratio",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "lower": 0.55,
+        "upper": 1.34,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Age",
+          "ECOG performance status",
+          "IMDC risk group",
+          "Geographic region",
+          "PD-L1 status"
+        ]
+      },
+      "subgroup": {
+        "definition": "Initially metastatic, assigned sunitinib",
+        "basis": "assigned-treatment",
+        "containedIn": "p532-jav-m1"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11338067/",
+        "location": "Main text",
+        "text": "In addition, the adjusted HR for death in the prior CN subgroup versus the subgroup without prior CN was 0.59 (95% CI 0.38–0.93) in the avelumab + axitinib arm and 0.86 (95% CI 0.55–1.34) in the sunitinib arm."
+      },
+      "context": {
+        "location": "Main text",
+        "text": "Data from the third interim analysis were analyzed (data cutoff April 28, 2020; minimum follow-up duration 28 mo). … Of 886 patients with advanced RCC enrolled in the trial, 412 were initially diagnosed with M1 disease and were included in this analysis. In the avelumab + axitinib and sunitinib arms, 126 and 147 patients had undergone prior CN, and 72 and 67 patients had not undergone prior CN, respectively."
+      }
+    },
+    {
+      "cohort": "p532-jav-m1",
+      "population": "JAVELIN Renal 101, untreated renal cell carcinoma metastatic at diagnosis",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "surrogate",
+      "analysis": "post-hoc",
+      "followUp": {
+        "value": 28,
+        "unit": "months",
+        "statistic": "minimum"
+      },
+      "id": "37852850-orr-interaction",
+      "endpoint": "Objective response",
+      "kind": "interaction-test",
+      "contrast": "Avelumab plus axitinib versus sunitinib",
+      "modifier": "Prior cytoreductive nephrectomy",
+      "strata": [
+        "Prior cytoreductive nephrectomy",
+        "No prior cytoreductive nephrectomy"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.6,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11338067/",
+        "location": "Table 4",
+        "text": "Prior CN*treatment interaction | 0.28 | 0.56 | 0.6"
+      },
+      "context": {
+        "location": "Main text",
+        "text": "Data from the third interim analysis were analyzed (data cutoff April 28, 2020; minimum follow-up duration 28 mo). … Of 886 patients with advanced RCC enrolled in the trial, 412 were initially diagnosed with M1 disease and were included in this analysis. In the avelumab + axitinib and sunitinib arms, 126 and 147 patients had undergone prior CN, and 72 and 67 patients had not undergone prior CN, respectively."
+      }
+    },
+    {
+      "cohort": "p532-jav-combo",
+      "population": "JAVELIN Renal 101, untreated renal cell carcinoma metastatic at diagnosis, avelumab plus axitinib",
+      "groupBasis": "measured-characteristic",
+      "endpointType": "surrogate",
+      "analysis": "post-hoc",
+      "followUp": {
+        "value": 28,
+        "unit": "months",
+        "statistic": "minimum"
+      },
+      "id": "37852850-combo-orr",
+      "endpoint": "Objective response",
+      "kind": "relative-effect",
+      "group": "Prior cytoreductive nephrectomy",
+      "referenceGroup": "No prior cytoreductive nephrectomy",
+      "measure": "odds-ratio",
+      "estimate": 2.67,
+      "confidenceInterval": {
+        "lower": 1.32,
+        "upper": 5.41,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "Age",
+          "ECOG performance status",
+          "IMDC risk group",
+          "Geographic region",
+          "PD-L1 status"
+        ]
+      },
+      "subgroup": {
+        "definition": "Initially metastatic, assigned avelumab plus axitinib",
+        "basis": "assigned-treatment",
+        "containedIn": "p532-jav-m1"
+      },
+      "sourceConflict": {
+        "location": "Table 4",
+        "text": "Prior CN vs no prior CN | HR (95% CI)",
+        "note": "The table heading says HR. The abstract, methods and results identify this logistic regression estimate as an odds ratio."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11338067/",
+        "location": "Main text",
+        "text": "The odds ratio for response in the prior CN subgroup versus the subgroup without prior CN was 2.67 (95% CI 1.32–5.41) in the avelumab + axitinib arm and 2.02 (95% CI 0.82–4.94) in the sunitinib arm."
+      },
+      "context": {
+        "location": "Main text",
+        "text": "Data from the third interim analysis were analyzed (data cutoff April 28, 2020; minimum follow-up duration 28 mo). … Of 886 patients with advanced RCC enrolled in the trial, 412 were initially diagnosed with M1 disease and were included in this analysis. In the avelumab + axitinib and sunitinib arms, 126 and 147 patients had undergone prior CN, and 72 and 67 patients had not undergone prior CN, respectively."
+      }
+    },
+    {
+      "cohort": "p532-jav-sun",
+      "population": "JAVELIN Renal 101, untreated renal cell carcinoma metastatic at diagnosis, sunitinib",
+      "groupBasis": "measured-characteristic",
+      "endpointType": "surrogate",
+      "analysis": "post-hoc",
+      "followUp": {
+        "value": 28,
+        "unit": "months",
+        "statistic": "minimum"
+      },
+      "id": "37852850-sun-orr",
+      "endpoint": "Objective response",
+      "kind": "relative-effect",
+      "group": "Prior cytoreductive nephrectomy",
+      "referenceGroup": "No prior cytoreductive nephrectomy",
+      "measure": "odds-ratio",
+      "estimate": 2.02,
+      "confidenceInterval": {
+        "lower": 0.82,
+        "upper": 4.94,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "Age",
+          "ECOG performance status",
+          "IMDC risk group",
+          "Geographic region",
+          "PD-L1 status"
+        ]
+      },
+      "subgroup": {
+        "definition": "Initially metastatic, assigned sunitinib",
+        "basis": "assigned-treatment",
+        "containedIn": "p532-jav-m1"
+      },
+      "sourceConflict": {
+        "location": "Table 4",
+        "text": "Prior CN vs no prior CN | HR (95% CI)",
+        "note": "The table heading says HR. The abstract, methods and results identify this logistic regression estimate as an odds ratio."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11338067/",
+        "location": "Main text",
+        "text": "The odds ratio for response in the prior CN subgroup versus the subgroup without prior CN was 2.67 (95% CI 1.32–5.41) in the avelumab + axitinib arm and 2.02 (95% CI 0.82–4.94) in the sunitinib arm."
+      },
+      "context": {
+        "location": "Main text",
+        "text": "Data from the third interim analysis were analyzed (data cutoff April 28, 2020; minimum follow-up duration 28 mo). … Of 886 patients with advanced RCC enrolled in the trial, 412 were initially diagnosed with M1 disease and were included in this analysis. In the avelumab + axitinib and sunitinib arms, 126 and 147 patients had undergone prior CN, and 72 and 67 patients had not undergone prior CN, respectively."
+      }
+    }
+  ]
+}

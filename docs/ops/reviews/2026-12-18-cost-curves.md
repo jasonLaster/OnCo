@@ -1023,3 +1023,35 @@ It is kept in `onco_modal.py`. Typecheck remains the largest Modal opportunity (
 Estimated Modal spend for 19 December is $6.77 against the $8 hold and $10 cap, with pools 569 to 571 finishing gates.
 The live Explorer build `0296df2cd` is an ancestor of `main` with no Explorer change since; Edition 33 and five-question
 AI search (0/5 fallback) were verified at 8:59 AM PT. `main`, `fork/main` and the PR 571 branch are all at `b2f0a0ed9`.
+
+## Delta, 19 December 10:00 AM PT
+
+The last full hour is 9 AM to 10 AM PT (28 jobs, $0.21). Seven of eight measured curves are ok against the active-hour
+median for the previous 24 hours; the 8 AM PT failed-job spike ($0.15, 30.2%) dropped back to $0.0054 (2.6%). Only jobs
+over memory request regressed for one hour (not two in a row).
+
+| Curve | 8 AM PT | 9 AM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.50 | 0.21 | 0.98 | ok |
+| Modal $ per job | 0.0054 | 0.0073 | 0.0086 | ok |
+| Failed jobs $ | 0.15 | 0.01 | 0.10 | ok |
+| Failed share of Modal $ | 30.2% | 2.6% | 9.4% | ok |
+| CPU used of requested | 107% | 110% | 93% | ok |
+| Jobs over memory request | 14.0% | 28.6% | 17.8% | regressed, first hour (8 of 28) |
+| Mean job wall seconds | 59 | 79 | 79 | ok |
+| Tokens per verified result | none | none | 95,104 | no ledger run in the hour |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Memory over request is a small-sample job mix.** All eight over-request jobs were typechecks (4 jobs at 10.9 to 11.2 GB
+on 10.2 to 10.75 GiB requests, all finishing in 122 to 147 s on cache hits) and gates/vitest runs (4 jobs at 6.1 to
+7.3 GB on 4 GiB requests). The sole failed job was one pool 569 `evals` check ($0.0054); pool 569's second gate batch and
+pool 571's gates passed, with no ledger merge yet.
+
+**Typecheck remains the largest Modal opportunity.** Through 10:00 AM PT on 19 December, 104 typecheck jobs account for
+$2.86 of the $7.08 estimated PT-day spend (40.4%), against the $8 hold and $10 cap. `@typescript/native-preview` (14 to
+38 s) still awaits the owner (`fb-31e9b10077b2327be28c76ae`).
+
+**Branch and live-build drift.** `main` and `fork/main` are equal at `795cab28f`, while PR 571
+(`fork/t3/structured-reasoning-graph-study`) lags by 8 commits at `291fcea0d`. Live `onco.jlast.io/build-id.txt` serves
+HTTP 200 at `04e295e90` (ancestor of `main`), one commit behind `795cab28f` which modified
+`packages/convex-explorer/src/evalData.ts`. Coordinator was asked to fast-forward PR 571 and redeploy Explorer.

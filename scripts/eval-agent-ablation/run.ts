@@ -50,8 +50,9 @@ export function selectTasks(set: string, only?: string): (Task | Decision | Char
   if (!Object.hasOwn(banks, set)) throw Error("Choose --set core, decisions, evidence, research, briefs, transfer, plans, judgment, pathways, charts, complex or holdout");
   const bank = banks[set as keyof typeof banks];
   if (only === undefined) return bank;
-  const selected = bank.filter(t => t.id === only);
-  if (!selected.length) throw Error("Unknown case in this question set");
+  const ids = new Set(only.split(",").map(s => s.trim()).filter(Boolean));
+  const selected = bank.filter(t => ids.has(t.id));
+  if (selected.length !== ids.size) throw Error("Unknown case in this question set");
   return selected;
 }
 

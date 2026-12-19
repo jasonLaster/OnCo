@@ -170,7 +170,7 @@ const spike: Spike = {
     { id: "phallcon", keyPapers: ["paper-phallcon-ponatinib-ph-all-jama-2024"] },
     { id: "d-alba", keyPapers: ["paper-d-alba-dasatinib-blinatumomab-nejm-2020", "paper-d-alba-long-term-jco-2024"] },
     { id: "tower", keyPapers: ["paper-blinatumomab-all-leukemia-n-engl-j-med-2017"] },
-    { id: "ino-vate", keyPapers: ["paper-ino-vate-inotuzumab-all-nejm-2016", "paper-ino-vate-final-report-cancer-2019", "paper-ino-vate-hepatic-lancet-haematol-2017"] },
+    { id: "ino-vate", keyPapers: ["paper-ino-vate-inotuzumab-all-nejm-2016", "paper-ino-vate-final-report-cancer-2019", "paper-ino-vate-hepatic-lancet-haematol-2017", "paper-ino-vate-molecular-profile-2024"] },
     { id: "eliana", keyPapers: ["paper-eliana-tisagenlecleucel-nejm-2018", "paper-eliana-three-year-jco-2023", "paper-eliana-five-year-jco-2026"] },
     { id: "aall0434", keyPapers: ["paper-aall0434-nelarabine-t-all-dunsmore-jco-2020"] },
   ],

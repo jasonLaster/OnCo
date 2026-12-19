@@ -35,6 +35,7 @@ const limits = {
   radConflict: "The pooled early cystitis count does not equal the sum of the printed arm counts. These arm counts need clarification.",
   radSerious: "These are events, so one participant may contribute more than once. Investigators considered only a minority probably related to treatment.",
   radSymptoms: "The trial was open label. Patients knew their assignment when rating symptoms and the difference did not persist at later assessments.",
+  radBowelLong: "The trial was open label, so participants knew their assignment when rating bowel symptoms at 1 and 10 years.",
   radUptake: "The policies had different treatment triggers and observation windows. Starting treatment does not measure control of prostate cancer.",
   radConcomitant: "This analysis selects patients who began radiation. Hormone therapy was sometimes chosen clinically and sometimes separately randomised.",
   radFatal: "The footnote covers the listed radiation toxicities. It does not rule out deaths from other causes or rare fatal harm.",
@@ -79,7 +80,7 @@ const additions: Record<string, SliceAddition> = {
       { id: "p100-rad-control", description: "RADICALS-RT participants assigned observation with early salvage radiotherapy.", n: 699, containedIn: "p100-rad-all", trial: "radicals-rt" },
       { id: "p100-rad-adj", description: "RADICALS-RT participants assigned adjuvant radiotherapy.", n: 697, containedIn: "p100-rad-all", trial: "radicals-rt" },
       { id: "p100-rad-early", description: "RADICALS-RT participants with early toxicity data after prostatectomy.", n: 1379, containedIn: "p100-rad-all", trial: "radicals-rt" },
-      { id: "p100-rad-late", description: "RADICALS-RT participants with late toxicity data after prostatectomy.", n: 1282, containedIn: "p100-rad-all", trial: "radicals-rt" },
+      { id: "p100-rad-late", description: "RADICALS-RT participants with late toxicity data after prostatectomy.", n: 1282, containedIn: "p542-rad-late", trial: "radicals-rt" },
     ],
   },
   "metastatic-nsclc": {
@@ -157,12 +158,13 @@ type Row = {
 const rows = new Map<string, Row>();
 for (const batch of Object.values(results)) for (const row of batch) rows.set(row.id, row);
 
-function cite(result: string, endpoint: Endpoint, design: keyof typeof contrasts, limit: keyof typeof limits, statement: string) {
+function cite(result: string, endpoint: Endpoint, design: keyof typeof contrasts, limit: keyof typeof limits, statement: string, head?: string) {
   const row = rows.get(result);
   if (!row) throw new Error("Missing Pool 100 result " + result);
   const { slice, situation, comparatorKind, ...arms } = contrasts[design];
   const data = additions[slice];
   const id = result + "-claim";
+  const cited = head ?? result;
   const single = comparatorKind === "none";
   const prognostic = design === "riskOp" || design === "riskWatch" || design === "sites";
   const inference: EvidenceLine["inference"] = prognostic ? "prognostic-association" :
@@ -182,10 +184,10 @@ function cite(result: string, endpoint: Endpoint, design: keyof typeof contrasts
   data.bindings.push({ result, population: situation, endpoint, ...arms, comparatorKind });
   data.claims.push({
     id, statement, situation, ...arms, outcome: { endpoint }, kind,
-    evidence: [{ result, direction: "supports", inference, applicability }],
+    evidence: [{ result: cited, direction: "supports", inference, applicability }],
   });
   data.defeaters.push({
-    id: id + (single ? "-no-control" : "-limit"), target: { claim: id }, basis: { result },
+    id: id + (single ? "-no-control" : "-limit"), target: { claim: id }, basis: { result: cited },
     kind: "undercutting", status: single ? "open" : "residual",
     statement: (single ? "This analysis has no concurrent treatment control. " : "") + note,
   });
@@ -387,16 +389,21 @@ cite("p100-rt-early-blood", "adverse-event", "rt", "rtHarm",
   "The trial found no significant difference in early haematological reactions between bicalutamide and placebo.");
 
 // RADICALS-RT. Compare timing policies, including participants who never required salvage treatment.
+// Head claims superseded by the long-term 7.8-year report (PMID 38583574, pool 542) cite only the latest cut.
 cite("p100-rad-bpfs-hr", "biochemical-or-clinical-failure", "rad", "radB",
-  "The hazard ratio for biochemical progression or another composite event with adjuvant versus early salvage radiation was 1.10.");
+  "In RADICALS-RT long-term follow-up, the hazard ratio for biochemical progression or another composite event with adjuvant versus early salvage radiation was 0.972 (95% confidence interval 0.758 to 1.247, p = 0.822).",
+  "38583574-bpfs-hr");
 cite("p100-rad-bpfs-events", "biochemical-or-clinical-failure", "rad", "radB",
-  "There were 87 biochemical progression events under the adjuvant policy and 82 under early salvage.");
+  "In RADICALS-RT long-term follow-up, biochemical progression events occurred in 125 of 697 men under the adjuvant policy and 135 of 699 under early salvage.",
+  "38583574-bpfs-events");
 cite("p100-rad-hormone-hr", "time-to-treatment", "rad", "radHormone",
-  "The hazard ratio for starting non-protocol hormone therapy under the adjuvant versus salvage policy was 0.88.");
+  "In RADICALS-RT long-term follow-up, the hazard ratio for starting non-protocol hormone therapy under the adjuvant versus salvage policy was 0.832 (95% confidence interval 0.589 to 1.176, p = 0.297).",
+  "38583574-hormone-hr");
 cite("p100-rad-hormone-5y", "treatment-received", "rad", "radHormone",
   "By 5 years, 7% under the adjuvant policy and 8% under the salvage policy had started non-protocol hormone therapy.");
 cite("p100-rad-hormone-events", "treatment-received", "rad", "radHormone",
-  "Among patients with a composite event, 42 started non-protocol hormone therapy under the adjuvant policy and 49 under salvage.");
+  "In RADICALS-RT long-term follow-up, 59 of 697 men started non-protocol hormone therapy under the adjuvant policy and 75 of 699 under salvage.",
+  "38583574-hormone-events");
 cite("p100-rad-ffdm", "distant-metastasis", "oneSalvage", "radImmature",
   "In the salvage policy group, freedom from distant metastases was 91% at 9 years.");
 cite("p100-rad-deaths", "overall-survival", "oneSalvage", "radImmature",
@@ -404,53 +411,76 @@ cite("p100-rad-deaths", "overall-survival", "oneSalvage", "radImmature",
 cite("p100-rad-pc", "prostate-cancer-mortality", "oneSalvage", "radImmature",
   "The early salvage group had 8 deaths attributed to prostate cancer at this analysis.");
 cite("p100-rad-started", "treatment-received", "oneAdj", "radUptake",
-  "In the adjuvant group, 647 of 697 started adjuvant radiation within the early treatment window.");
+  "In RADICALS-RT, 648 of 697 men in the adjuvant group reported starting radiation within 6 months.",
+  "38583574-started-adj");
 cite("p100-rad-salvage", "treatment-received", "oneSalvage", "radUptake",
   "In the salvage group, 223 of 699 started salvage radiation within five years.");
 cite("p100-rad-waiting", "treatment-received", "oneSalvage", "radUptake",
-  "In the salvage group, 58 of 699 met PSA failure criteria without reported radiation.");
+  "In RADICALS-RT long-term follow-up, 82 of 699 men in the salvage group met PSA failure criteria without reported salvage radiation.",
+  "38583574-waiting-salvage");
 cite("p100-rad-concomitant", "treatment-received", "treated", "radConcomitant",
-  "Among patients starting radiation, 154 of 649 under the adjuvant policy and 61 of 228 under salvage also received hormone therapy.");
+  "In RADICALS-RT long-term follow-up, among patients starting radiation, 156 of 650 under the adjuvant policy and 72 of 270 under salvage also received hormone therapy.",
+  "38583574-concomitant-ht");
 cite("p100-rad-ae-diarrhoea-3-early", "adverse-event", "rad", "radSafety",
-  "Before two years, grade 3 diarrhoea affected 10 of 682 under the adjuvant policy and 3 of 697 under salvage.");
+  "In RADICALS-RT long-term follow-up, before two years, grade 3 diarrhoea affected 12 of 682 men under the adjuvant policy and 4 of 697 under salvage.",
+  "38583574-ae-diarrhoea-3-early");
 cite("p100-rad-ae-diarrhoea-3-late", "adverse-event", "rad", "radSafety",
-  "From two years onwards, grade 3 diarrhoea affected 5 of 628 under the adjuvant policy and 2 of 654 under salvage.");
+  "In RADICALS-RT long-term follow-up, from two years onwards, grade 3 diarrhoea affected 5 of 662 men under the adjuvant policy and 2 of 681 under salvage.",
+  "38583574-ae-diarrhoea-3-late");
 cite("p100-rad-ae-diarrhoea-4-early", "adverse-event", "rad", "radSafety",
-  "Before two years, grade 4 diarrhoea affected 0 of 682 under the adjuvant policy and 0 of 697 under salvage.");
+  "In RADICALS-RT long-term follow-up, before two years, grade 4 diarrhoea affected 0 of 682 men under the adjuvant policy and 0 of 697 under salvage.",
+  "38583574-ae-diarrhoea-4-early");
 cite("p100-rad-ae-diarrhoea-4-late", "adverse-event", "rad", "radSafety",
-  "From two years onwards, grade 4 diarrhoea affected 1 of 628 under the adjuvant policy and 0 of 654 under salvage.");
+  "In RADICALS-RT long-term follow-up, from two years onwards, grade 4 diarrhoea affected 1 of 662 men under the adjuvant policy and 0 of 681 under salvage.",
+  "38583574-ae-diarrhoea-4-late");
 cite("p100-rad-ae-proctitis-3-early", "adverse-event", "rad", "radSafety",
-  "Before two years, grade 3 proctitis affected 8 of 682 under the adjuvant policy and 3 of 697 under salvage.");
+  "In RADICALS-RT long-term follow-up, before two years, grade 3 proctitis affected 8 of 682 men under the adjuvant policy and 3 of 697 under salvage.",
+  "38583574-ae-proctitis-3-early");
 cite("p100-rad-ae-proctitis-3-late", "adverse-event", "rad", "radSafety",
-  "From two years onwards, grade 3 proctitis affected 6 of 628 under the adjuvant policy and 1 of 654 under salvage.");
+  "In RADICALS-RT long-term follow-up, from two years onwards, grade 3 proctitis affected 8 of 662 men under the adjuvant policy and 2 of 681 under salvage.",
+  "38583574-ae-proctitis-3-late");
 cite("p100-rad-ae-proctitis-4-early", "adverse-event", "rad", "radSafety",
-  "Before two years, grade 4 proctitis affected 0 of 682 under the adjuvant policy and 0 of 697 under salvage.");
+  "In RADICALS-RT long-term follow-up, before two years, grade 4 proctitis affected 0 of 682 men under the adjuvant policy and 0 of 697 under salvage.",
+  "38583574-ae-proctitis-4-early");
 cite("p100-rad-ae-proctitis-4-late", "adverse-event", "rad", "radSafety",
-  "From two years onwards, grade 4 proctitis affected 0 of 628 under the adjuvant policy and 0 of 654 under salvage.");
-cite("p100-rad-ae-cystitis-3-early", "adverse-event", "rad", "radConflict",
-  "Before two years, grade 3 cystitis affected 11 of 682 under the adjuvant policy and 0 of 697 under salvage.");
+  "In RADICALS-RT long-term follow-up, from two years onwards, grade 4 proctitis affected 0 of 662 men under the adjuvant policy and 0 of 681 under salvage.",
+  "38583574-ae-proctitis-4-late");
+cite("p100-rad-ae-cystitis-3-early", "adverse-event", "rad", "radSafety",
+  "In RADICALS-RT long-term follow-up, before two years, grade 3 cystitis affected 14 of 682 men under the adjuvant policy and 6 of 697 under salvage.",
+  "38583574-ae-cystitis-3-early");
 cite("p100-rad-ae-cystitis-3-late", "adverse-event", "rad", "radSafety",
-  "From two years onwards, grade 3 cystitis affected 6 of 628 under the adjuvant policy and 4 of 654 under salvage.");
+  "In RADICALS-RT long-term follow-up, from two years onwards, grade 3 cystitis affected 7 of 662 men under the adjuvant policy and 7 of 681 under salvage.",
+  "38583574-ae-cystitis-3-late");
 cite("p100-rad-ae-cystitis-4-early", "adverse-event", "rad", "radSafety",
-  "Before two years, grade 4 cystitis affected 1 of 682 under the adjuvant policy and 0 of 697 under salvage.");
+  "In RADICALS-RT long-term follow-up, before two years, grade 4 cystitis affected 1 of 682 men under the adjuvant policy and 0 of 697 under salvage.",
+  "38583574-ae-cystitis-4-early");
 cite("p100-rad-ae-cystitis-4-late", "adverse-event", "rad", "radSafety",
-  "From two years onwards, grade 4 cystitis affected 0 of 628 under the adjuvant policy and 0 of 654 under salvage.");
+  "In RADICALS-RT long-term follow-up, from two years onwards, grade 4 cystitis affected 0 of 662 men under the adjuvant policy and 0 of 681 under salvage.",
+  "38583574-ae-cystitis-4-late");
 cite("p100-rad-ae-haematuria-3-early", "adverse-event", "rad", "radSafety",
-  "Before two years, grade 3 haematuria affected 20 of 682 under the adjuvant policy and 2 of 697 under salvage.");
+  "In RADICALS-RT long-term follow-up, before two years, grade 3 haematuria affected 24 of 682 men under the adjuvant policy and 5 of 697 under salvage.",
+  "38583574-ae-haematuria-3-early");
 cite("p100-rad-ae-haematuria-3-late", "adverse-event", "rad", "radSafety",
-  "From two years onwards, grade 3 haematuria affected 24 of 628 under the adjuvant policy and 2 of 654 under salvage.");
+  "In RADICALS-RT long-term follow-up, from two years onwards, grade 3 haematuria affected 30 of 662 men under the adjuvant policy and 5 of 681 under salvage.",
+  "38583574-ae-haematuria-3-late");
 cite("p100-rad-ae-haematuria-4-early", "adverse-event", "rad", "radSafety",
-  "Before two years, grade 4 haematuria affected 0 of 682 under the adjuvant policy and 0 of 697 under salvage.");
+  "In RADICALS-RT long-term follow-up, before two years, grade 4 haematuria affected 0 of 682 men under the adjuvant policy and 0 of 697 under salvage.",
+  "38583574-ae-haematuria-4-early");
 cite("p100-rad-ae-haematuria-4-late", "adverse-event", "rad", "radSafety",
-  "From two years onwards, grade 4 haematuria affected 0 of 628 under the adjuvant policy and 0 of 654 under salvage.");
+  "In RADICALS-RT long-term follow-up, from two years onwards, grade 4 haematuria affected 0 of 662 men under the adjuvant policy and 0 of 681 under salvage.",
+  "38583574-ae-haematuria-4-late");
 cite("p100-rad-ae-urethral-stricture-3-early", "adverse-event", "rad", "radSafety",
-  "Before two years, grade 3 urethral stricture affected 37 of 682 under the adjuvant policy and 27 of 697 under salvage.");
+  "In RADICALS-RT long-term follow-up, before two years, grade 3 urethral stricture affected 44 of 682 men under the adjuvant policy and 32 of 697 under salvage.",
+  "38583574-ae-urethral-stricture-3-early");
 cite("p100-rad-ae-urethral-stricture-3-late", "adverse-event", "rad", "radSafety",
-  "From two years onwards, grade 3 urethral stricture affected 26 of 628 under the adjuvant policy and 13 of 654 under salvage.");
+  "In RADICALS-RT long-term follow-up, from two years onwards, grade 3 urethral stricture affected 36 of 662 men under the adjuvant policy and 19 of 681 under salvage.",
+  "38583574-ae-urethral-stricture-3-late");
 cite("p100-rad-ae-urethral-stricture-4-early", "adverse-event", "rad", "radSafety",
-  "Before two years, grade 4 urethral stricture affected 2 of 682 under the adjuvant policy and 3 of 697 under salvage.");
+  "In RADICALS-RT long-term follow-up, before two years, grade 4 urethral stricture affected 2 of 682 men under the adjuvant policy and 3 of 697 under salvage.",
+  "38583574-ae-urethral-stricture-4-early");
 cite("p100-rad-ae-urethral-stricture-4-late", "adverse-event", "rad", "radSafety",
-  "From two years onwards, grade 4 urethral stricture affected 0 of 628 under the adjuvant policy and 3 of 654 under salvage.");
+  "In RADICALS-RT long-term follow-up, from two years onwards, grade 4 urethral stricture affected 0 of 662 men under the adjuvant policy and 3 of 681 under salvage.",
+  "38583574-ae-urethral-stricture-4-late");
 cite("p100-rad-stricture", "adverse-event", "rad", "radSafety",
   "Within 2 years, grade 3 or 4 urethral stricture affected 6% under the adjuvant policy and 4% under salvage.");
 cite("p100-rad-blood-early", "adverse-event", "rad", "radSafety",
@@ -462,15 +492,19 @@ cite("p100-rad-serious", "adverse-event", "rad", "radSerious",
 cite("p100-rad-related", "adverse-event", "oneRad", "radSerious",
   "Investigators judged 3 serious events probably treatment related.");
 cite("p100-rad-urinary", "urinary-incontinence", "rad", "radSymptoms",
-  "Patients assigned adjuvant radiation reported worse urinary symptoms at 1 year, with no clear difference later.");
-cite("p100-rad-bowel", "faecal-leakage", "rad", "radSymptoms",
-  "Patients assigned adjuvant radiation reported worse bowel symptoms at 1 year, with no clear difference later.");
+  "In RADICALS-RT long-term follow-up, patients assigned adjuvant radiation reported significantly worse urinary incontinence at 1 year (p = 0.001), with lessening difference at later timepoints.",
+  "38583574-urinary");
+cite("p100-rad-bowel", "faecal-leakage", "rad", "radBowelLong",
+  "In RADICALS-RT long-term follow-up, patients assigned adjuvant radiation reported significantly worse faecal incontinence at 1 year (p < 0.001) and still at 10 years (p = 0.017).",
+  "38583574-bowel");
 cite("p100-rad-fatal", "adverse-event", "rad", "radFatal",
-  "The radiation toxicity table reports no grade 5 events under either policy.");
+  "In RADICALS-RT long-term follow-up, the RTOG radiation toxicity table reports no grade 5 events under either policy.",
+  "38583574-fatal");
 cite("p100-rad-time-adj", "time-to-treatment", "oneAdj", "radUptake",
   "Among those starting early adjuvant radiation, the median time from surgery was 4.9 months.");
 cite("p100-rad-started-total", "treatment-received", "oneSalvage", "radUptake",
-  "The treatment timing paragraph reports 227 salvage starts after PSA failure by the analysis date.");
+  "In RADICALS-RT long-term follow-up, 270 of 699 men (39%) in the salvage policy group had started salvage radiation following PSA failure.",
+  "38583574-started-salvage");
 
 // CURB. Pooled estimates are limited to oligoprogressive breast cancer and NSCLC.
 cite("p100-curb-all-median", "progression-free-survival", "curb", "curbPfs",

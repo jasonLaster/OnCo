@@ -1,0 +1,143 @@
+{
+  "pmid": "40737595",
+  "reviewedBy": "Codex",
+  "endpoints": {
+    "Receipt of donor transplant": {
+      "decision": "none"
+    },
+    "Death before transplant": {
+      "decision": "none"
+    },
+    "Graft-versus-host disease-free, relapse-free survival": {
+      "decision": "none"
+    },
+    "Non-relapse mortality": {
+      "decision": "none"
+    },
+    "Relapse or progression": {
+      "decision": "none"
+    },
+    "Grade 2 to 4 acute graft-versus-host disease": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The incidences of acute GVHD grades 2 to 4 at day 120 were 21% (95% CI, 15-28) with DisC vs 20% with RIST (95% CI, 13-27; P = .82)."
+    },
+    "Moderate or severe chronic graft-versus-host disease": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The 1-year cumulative incidences of moderate/severe cGVHD and severe cGVHD were 17% (95% CI, 11-23) and 5% (95% CI, 1-9), respectively in the DisC arm, vs 26% (95% CI, 18-33) and 9% (95% CI, 4-14), respectively, in the RIST arm (Gray test, P = .08 for moderate/severe cGVHD, and P = .06 for severe GVHD)."
+    },
+    "Severe chronic graft-versus-host disease": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The 1-year cumulative incidences of moderate/severe cGVHD and severe cGVHD were 17% (95% CI, 11-23) and 5% (95% CI, 1-9), respectively in the DisC arm, vs 26% (95% CI, 18-33) and 9% (95% CI, 4-14), respectively, in the RIST arm (Gray test, P = .08 for moderate/severe cGVHD, and P = .06 for severe GVHD)."
+    }
+  },
+  "groups": {
+    "ECOG 0": {
+      "decision": "characteristic",
+      "characteristic": "performance-status"
+    },
+    "Favourable risk": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Intermediate risk": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Age over 60": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Age 60 or younger": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Male": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Female": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Adverse risk without TP lesions": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "TP53 lesions": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TP53"
+    },
+    "Relapse": {
+      "decision": "characteristic",
+      "characteristic": "response"
+    },
+    "Poor response": {
+      "decision": "characteristic",
+      "characteristic": "response"
+    },
+    "Secondary or therapy-related AML": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "De novo AML": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "ECOG at least 1": {
+      "decision": "characteristic",
+      "characteristic": "performance-status"
+    },
+    "HCT-CI at least 3": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "HCT-CI below 3": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Matched sibling donor": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Fully matched unrelated donor": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Other donor": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Adverse ELN risk": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Other ELN risk": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Under 5% marrow blasts": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Marrow blasts"
+    },
+    "5% to 20% marrow blasts or under 5% with extramedullary disease": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Marrow blasts"
+    },
+    "20% to under 50% marrow blasts": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Marrow blasts"
+    },
+    "At least 50% marrow blasts": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Marrow blasts"
+    }
+  }
+}

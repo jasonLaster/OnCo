@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { AgentScores, EvalTabs, HistoryScore, runUrl } from "./Evals";
 import { linkDifference, ModelSets, ScenarioTable, allIdsInReads, groupDecisions } from "./DecisionResults";
 import { briefRepeats, repeatedOutcomes } from "./BriefRepeats";
-import { evidenceBreakdown } from "./EvidenceResults";
+import { compareArms, evidenceBreakdown } from "./EvidenceResults";
 import { reviewPairs, skillSources } from "./SkillReview";
 import {
   briefTopics, compatibleRuns, evidenceOpus, evidenceTools, modelSuite, opusRun, researchTopics, sample,
@@ -547,4 +547,65 @@ it("keeps the two evidence links and the graph versus entities comparison paired
   expect(filtered()).toEqual([]);
   expect(html(<ModelSets run={bank} params={params} />)).toContain("Holdout charts");
   expect(html(<ModelSets run={bank} params={params} />)).toContain("Original charts");
+});
+
+it("renders the live arm comparison chart, arm-pair comparator, report banner, and side-by-side case cards", () => {
+  const holdoutKey = "e2db2134b1ef9d622e146b0a83ec334ef839d66d3c364fea9e1212f199deab30";
+  const holdoutRun = make(2, "Complex holdout charts", { key: holdoutKey, cases: 10 });
+  const caseInputs: EvalInput[] = [
+    { group: "Evidence chart", id: "mcl-transplant", title: "MCL?", topic: "Does skipping transplant have the same proof?" },
+    { group: "Eligibility chart", id: "pancreatic-sequence", title: "PDAC?", topic: "Does postoperative trial evidence fit?" },
+  ];
+  const caseRows: EvalCase[] = caseInputs.flatMap(({ id, group }, qIdx) =>
+    evidenceTools.map(([arm], aIdx): EvalCase => {
+      const answer = aIdx === 4 || (qIdx === 0 && aIdx === 3);
+      const sources = aIdx >= 2 && !(qIdx === 1 && aIdx === 4);
+      const pass = answer && sources;
+      return {
+        id,
+        group: group + " · " + arm,
+        state: pass ? "pass" : "miss",
+        detail: pass ? undefined : answer ? "Source (trial)" : "Decision (impact)",
+        metrics: [
+          count("Tool calls", aIdx * 8),
+          count("Empty lookups", aIdx ? 1 : 0),
+          fraction("Answer", Number(answer)),
+          fraction("Sources", Number(sources)),
+          fraction("Answer fields", answer ? 5 : 3, 5),
+          fraction("Clinical actions", answer ? 4 : 3, 4),
+          fraction("Evidence links", aIdx >= 3 ? 2 : 1, 2),
+          fraction("Evidence limit", Number(answer)),
+          fraction("Source roles", sources ? 4 : 2, 4),
+        ],
+      };
+    }),
+  );
+  const q = new URLSearchParams("suite=agent-ablation&set=holdout&grade=all&run=" + holdoutKey);
+  const breakdown = evidenceBreakdown(holdoutRun, caseRows, q)!;
+  expect(compareArms(breakdown.cases, "full-graph", "guided-graph")).toMatchObject({
+    gained: 0,
+    lost: 0,
+    tied: 2,
+    total: 2,
+  });
+  expect(compareArms(breakdown.cases, "bare", "guided-graph")).toMatchObject({
+    gained: 1,
+    lost: 0,
+    tied: 1,
+    total: 2,
+  });
+
+  const scoresHtml = html(<AgentScores selected={holdoutRun} rows={caseRows} params={q} />);
+  expect(scoresHtml).toContain("Report #1:");
+  expect(scoresHtml).toContain('href="/evals/reports/complex-charts-graph-skill"');
+  expect(scoresHtml).toContain('aria-label="Grouped bar chart comparing tool arms on this run"');
+  expect(scoresHtml).toContain("Calls (Empty)");
+  expect(scoresHtml).toContain("Compare two arms");
+
+  const tableHtml = html(<ScenarioTable models={[{ run: holdoutRun, rows: caseRows }]} inputs={caseInputs} params={q} />);
+  expect(tableHtml).toContain("Arm comparison");
+  expect(tableHtml).toContain("ev-arm-card");
+  expect(tableHtml).toContain("Reasoning passed · citation missed");
+  expect(tableHtml).toContain("Pass (2)");
+  expect(tableHtml).toContain("Miss (3)");
 });

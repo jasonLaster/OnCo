@@ -269,9 +269,142 @@ function ToolCells({ rows, evidence }: { rows?: Question["byModel"][number]; evi
     if (!rows) return <span key={arm} title={name}>{["None", "RAG", "Entities", "Graph", "Skill"][i]}</span>;
     const item = rows[i];
     const label = item?.state === "pass" ? "Pass" : item?.state === "miss" ? "Miss" : "No result";
-    return <span key={arm} className={item ? "is-" + item.state : undefined} role="img" title={name + " · " + label}
+    const checks = item?.metrics.find(m => m.name === "Answer fields" || m.name === "Clinical actions");
+    const calls = measured(item, "Tool calls");
+    const extra = [
+      checks?.unit === "fraction" && checks.total ? `${checks.value}/${checks.total}` : "",
+      calls !== undefined ? `${calls} ${calls === 1 ? "call" : "calls"}` : "",
+    ].filter(Boolean).join(" · ");
+    return <span key={arm} className={item ? "is-" + item.state : undefined} role="img" title={name + " · " + label + (extra ? " · " + extra : "")}
       aria-label={name + " · " + label}>{!item || item.state === "gap" ? "—" : item.state === "pass" ? <Check size={15} /> : <X size={15} />}</span>;
   })}</span>;
+}
+
+function ArmOutcomesGrid({
+  q,
+  run,
+  tools,
+  evidence,
+  chart,
+  strict,
+  corpus,
+}: {
+  q: Question;
+  run: Run;
+  tools: typeof evidenceTools | typeof modelTools;
+  evidence: boolean;
+  chart: boolean;
+  strict: boolean;
+  corpus: boolean;
+}) {
+  const rows = q.byModel[0] ?? [];
+  const [filter, setFilter] = useState<"all" | "pass" | "miss">("all");
+  const passCount = rows.filter(r => r?.state === "pass").length;
+  const missCount = rows.filter(r => r?.state === "miss").length;
+  const hasBoth = passCount > 0 && missCount > 0;
+  const metricLabels = judgmentRun(run)
+    ? ["Clinical actions", "Evidence links", "Evidence limit", "Source roles", "IDs in reads"]
+    : ["Numbers", "Decisions and limits", "Source roles", "IDs in reads", "Correctly unknown"];
+
+  return (
+    <div className="ev-arm-grid-wrap" aria-label={"Outcomes for " + q.title}>
+      <div className="ev-arm-grid-head">
+        <span>
+          <strong>Arm comparison</strong> · {passCount} / {rows.filter(r => r && r.state !== "gap").length} passed
+        </span>
+        {hasBoth && (
+          <div className="ev-arm-grid-filters" role="group" aria-label="Filter arms">
+            <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>All ({tools.length})</button>
+            <button type="button" aria-pressed={filter === "pass"} onClick={() => setFilter("pass")}>Pass ({passCount})</button>
+            <button type="button" aria-pressed={filter === "miss"} onClick={() => setFilter("miss")}>Miss ({missCount})</button>
+          </div>
+        )}
+      </div>
+      <div className="ev-arm-cards">
+        {tools.map(([arm, name], ix) => {
+          const row = rows[ix];
+          const pass = row?.state === "pass";
+          const miss = row?.state === "miss";
+          if (hasBoth && ((filter === "pass" && !pass) || (filter === "miss" && !miss))) return null;
+          const calls = measured(row, "Tool calls");
+          const empty = measured(row, "Empty lookups");
+          const errors = measured(row, "Tool errors");
+          const graphCalls = graphCount(row);
+          const reads = measured(row, "Graph reads");
+          const blocked = measured(row, "Blocked calls") ?? 0;
+          const answerPassed = measured(row, "Answer") === 1;
+          const sourcesMissed = measured(row, "Sources") === 0;
+          const metrics = evidence && row
+            ? metricLabels.flatMap(label => {
+                const metric = row.metrics.find(m => m.name === label);
+                if (!metric || metric.total === undefined) return [];
+                const text = chart && label === "Clinical actions" ? "reasoning checks"
+                  : chart && label === "Source roles" ? "reference IDs"
+                  : label.toLowerCase();
+                return [{ label, text, value: metric.value, total: metric.total, full: metric.value === metric.total }];
+              })
+            : [];
+          return (
+            <div key={arm} className={"ev-arm-card" + (pass ? " is-pass" : miss ? " is-miss" : "")}>
+              <div className="ev-arm-card-head">
+                <h4>{name}</h4>
+                {row && row.state !== "gap" ? (
+                  <span className={"ev-arm-status " + (pass ? "is-pass" : "is-miss")}>
+                    <strong className={pass ? "ev-good" : "ev-miss"}>{pass ? "Pass" : "Miss"}</strong>
+                  </span>
+                ) : (
+                  <span className="ev-arm-status">—</span>
+                )}
+              </div>
+              {row && row.state !== "gap" ? (
+                <>
+                  {miss && answerPassed && sourcesMissed && (
+                    <div className="ev-arm-note is-warn">Reasoning passed · citation missed</div>
+                  )}
+                  {metrics.length > 0 && (
+                    <ul className="ev-arm-metrics">
+                      {metrics.map(m => (
+                        <li key={m.label} className={m.full ? "is-full" : "is-part"}>
+                          <span>{m.value}/{m.total} {m.text}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <div className="ev-arm-telemetry">
+                    {calls !== undefined && (
+                      <span>
+                        {calls} tool {calls === 1 ? "call" : "calls"}
+                        {graphCalls !== undefined && " · " + graphCalls + " graph-only"}
+                        {reads !== undefined && " · " + reads + " evidence " + (reads === 1 ? "read" : "reads")}
+                        {empty !== undefined && empty > 0 && " · " + empty + " empty"}
+                      </span>
+                    )}
+                    {blocked > 0 && <span>{blocked} blocked by lookup limit</span>}
+                    {errors !== undefined && errors > blocked && (
+                      <span>{errors - blocked} tool {errors - blocked === 1 ? "error" : "errors"}</span>
+                    )}
+                  </div>
+                  {(measured(row, "Unsupported numbers") ?? 0) > 0 && (
+                    <div className="ev-arm-detail ev-unsupported">
+                      Unsupported numbers · {measured(row, "Unsupported numbers")}
+                    </div>
+                  )}
+                  {row.detail && (
+                    <div className={"ev-arm-detail" + (pass ? " is-outside" : "")}>
+                      {pass && !strict && !evidence ? "Content checks passed. " : pass && evidence ? "Outside this grading rule · " : ""}
+                      {detailLabel(row.detail, corpus)}
+                    </div>
+                  )}
+                </>
+              ) : (
+                <div className="ev-arm-telemetry">No recorded result</div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
 }
 
 // Only the fixed criterion names are public. Relate the names in the outcome
@@ -408,6 +541,17 @@ export function ScenarioTable({ models, inputs, params }: {
               prompt ? <ClinicalTask key={models[0]!.run.key} input={q.input} prompt={prompt} url={url}
                 grade={grade} run={models[0]!.run} misses={missedFields(q, names)} sourceLink={sourceLink} /> :
               <ScenarioPrompt key={models.map(m => m.run.key).join("/")} input={q.input} misses={missedFields(q, names)} />}
+            {solo ? (
+              <ArmOutcomesGrid
+                q={q}
+                run={models[0]!.run}
+                tools={tools}
+                evidence={evidence}
+                chart={chart}
+                strict={strict}
+                corpus={corpus}
+              />
+            ) : (
             <table aria-label={"Outcomes for " + q.title}>
               <thead><tr><th scope="col">Tool set</th>{names.map(n => <th scope="col" key={n}>{n}</th>)}</tr></thead>
               <tbody>{tools.map(([arm, name], ix) =>
@@ -434,6 +578,7 @@ export function ScenarioTable({ models, inputs, params }: {
                   </> : "—"}</td>;
                 })}</tr>)}</tbody>
             </table>
+            )}
             {linked === q.id && !judgmentRun(models[0]?.run) && <button className="subtle ev-scenario-link"
               onClick={() => setParams({ ...context, case: undefined, outcome: undefined })}>Show all {noun} in this view</button>}
           </div>

@@ -746,3 +746,7 @@ export const EVAL_REPORTS: EvalReport[] = [
 export function findReport(slug: string): EvalReport | undefined {
   return EVAL_REPORTS.find(r => r.slug === slug);
 }
+
+export function findReportByRunKey(runKey: string): EvalReport | undefined {
+  return EVAL_REPORTS.find(r => r.runs.some(run => run.runKey === runKey));
+}

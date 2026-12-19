@@ -1,0 +1,138 @@
+{
+  "pmid": "40098083",
+  "reviewedBy": "Codex (GPT-6.3 Astra)",
+  "groups": {
+    "Control group": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Control group",
+      "evidence": "All patients in control group were treated with rhG-CSF in cycle 1 of chemotherapy and PEG-rhG-CSF in cycles 2–4 of chemotherapy.",
+      "note": "The first cycle used daily rhG-CSF. Later cycles used PEG-rhG-CSF in the same control arm."
+    },
+    "Daily rhG-CSF": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Control group",
+      "evidence": "All patients in control group were treated with rhG-CSF in cycle 1 of chemotherapy and PEG-rhG-CSF in cycles 2–4 of chemotherapy.",
+      "note": "The first cycle used daily rhG-CSF. Later cycles used PEG-rhG-CSF in the same control arm."
+    },
+    "PEG-rhG-CSF": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Control group",
+      "evidence": "All patients in control group were treated with rhG-CSF in cycle 1 of chemotherapy and PEG-rhG-CSF in cycles 2–4 of chemotherapy.",
+      "note": "The first cycle used daily rhG-CSF. Later cycles used PEG-rhG-CSF in the same control arm."
+    },
+    "Telpegfilgrastim 2 mg": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "2 mg group",
+      "evidence": "Telpegfilgrastim 2 mg fixed dose or 33 µg/kg was subcutaneously injected 48±12 h after the administration of chemotherapy agents in each chemotherapy cycle."
+    },
+    "Telpegfilgrastim 33 µg/kg": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "33 µg/kg group",
+      "evidence": "Telpegfilgrastim 2 mg fixed dose or 33 µg/kg was subcutaneously injected 48±12 h after the administration of chemotherapy agents in each chemotherapy cycle."
+    }
+  },
+  "endpoints": {
+    "Duration of grade 4 neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The primary endpoint was duration of grade 4 neutropenia (defined as ANC < 0.5 × 109/L) in cycle 1 of chemotherapy. The secondary endpoints included duration of grade 4 neutropenia in cycles 2–4 of chemotherapy and incidence of FN, duration and incidence of ≥ grade 3 neutropenia, dynamic change of ANC from baseline in cycles 1–4 of chemotherapy, and safety.",
+      "note": "The result measures days with this event."
+    },
+    "Duration of grade 3 or higher neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The primary endpoint was duration of grade 4 neutropenia (defined as ANC < 0.5 × 109/L) in cycle 1 of chemotherapy. The secondary endpoints included duration of grade 4 neutropenia in cycles 2–4 of chemotherapy and incidence of FN, duration and incidence of ≥ grade 3 neutropenia, dynamic change of ANC from baseline in cycles 1–4 of chemotherapy, and safety.",
+      "note": "The result measures days with this event."
+    },
+    "Grade 4 neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The primary endpoint was duration of grade 4 neutropenia (defined as ANC < 0.5 × 109/L) in cycle 1 of chemotherapy. The secondary endpoints included duration of grade 4 neutropenia in cycles 2–4 of chemotherapy and incidence of FN, duration and incidence of ≥ grade 3 neutropenia, dynamic change of ANC from baseline in cycles 1–4 of chemotherapy, and safety."
+    },
+    "Grade 3 or higher neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The primary endpoint was duration of grade 4 neutropenia (defined as ANC < 0.5 × 109/L) in cycle 1 of chemotherapy. The secondary endpoints included duration of grade 4 neutropenia in cycles 2–4 of chemotherapy and incidence of FN, duration and incidence of ≥ grade 3 neutropenia, dynamic change of ANC from baseline in cycles 1–4 of chemotherapy, and safety."
+    },
+    "Febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The primary endpoint was duration of grade 4 neutropenia (defined as ANC < 0.5 × 109/L) in cycle 1 of chemotherapy. The secondary endpoints included duration of grade 4 neutropenia in cycles 2–4 of chemotherapy and incidence of FN, duration and incidence of ≥ grade 3 neutropenia, dynamic change of ANC from baseline in cycles 1–4 of chemotherapy, and safety."
+    },
+    "Study withdrawal due to treatment-emergent adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "TEAEs leading to study withdrawal",
+      "note": "The paper counts withdrawal from the study."
+    },
+    "Study withdrawal due to treatment-related adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "TRAEs leading to study withdrawal",
+      "note": "The paper counts withdrawal from the study."
+    },
+    "Treatment-related asthenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Asthenia"
+    },
+    "Treatment-related fever": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fever"
+    },
+    "Treatment-related platelet count decreased": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Platelet count decreased"
+    },
+    "Treatment-related platelet count increased": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Platelet count increased"
+    },
+    "Treatment-related nausea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Nausea"
+    },
+    "Treatment-related decreased appetite": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Decreased appetite"
+    },
+    "Treatment-related bone pain": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Bone pain"
+    },
+    "Treatment-related anemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia"
+    },
+    "Antibiotic use": {
+      "decision": "none"
+    },
+    "Incidence of grade 4 neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The primary endpoint was duration of grade 4 neutropenia (defined as ANC < 0.5 × 109/L) in cycle 1 of chemotherapy. The secondary endpoints included duration of grade 4 neutropenia in cycles 2–4 of chemotherapy and incidence of FN, duration and incidence of ≥ grade 3 neutropenia, dynamic change of ANC from baseline in cycles 1–4 of chemotherapy, and safety."
+    },
+    "Incidence of grade 3 or higher neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The primary endpoint was duration of grade 4 neutropenia (defined as ANC < 0.5 × 109/L) in cycle 1 of chemotherapy. The secondary endpoints included duration of grade 4 neutropenia in cycles 2–4 of chemotherapy and incidence of FN, duration and incidence of ≥ grade 3 neutropenia, dynamic change of ANC from baseline in cycles 1–4 of chemotherapy, and safety."
+    },
+    "Incidence of febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The primary endpoint was duration of grade 4 neutropenia (defined as ANC < 0.5 × 109/L) in cycle 1 of chemotherapy. The secondary endpoints included duration of grade 4 neutropenia in cycles 2–4 of chemotherapy and incidence of FN, duration and incidence of ≥ grade 3 neutropenia, dynamic change of ANC from baseline in cycles 1–4 of chemotherapy, and safety."
+    }
+  }
+}

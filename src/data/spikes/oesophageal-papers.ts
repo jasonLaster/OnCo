@@ -172,7 +172,7 @@ const spike: Spike = {
     supplement<TrialInput>({ kind: "trial", id: "esopec", keyPapers: ["paper-esopec-nejm-2025"] }),
     supplement<TrialInput>({ kind: "trial", id: "checkmate-577", keyPapers: ["paper-checkmate-577-nejm-2021", "paper-checkmate-577-asco-2025"] }),
     supplement<TrialInput>({ kind: "trial", id: "keynote-590", keyPapers: ["paper-keynote-590-lancet-2021", "paper-keynote-590-esmo-open-2025"] }),
-    supplement<TrialInput>({ kind: "trial", id: "checkmate-648", keyPapers: ["paper-checkmate-648-nejm-2022", "paper-checkmate-648-cancer-med-2024", "paper-checkmate-648-ann-oncol-2026"] }),
+    supplement<TrialInput>({ kind: "trial", id: "checkmate-648", keyPapers: ["paper-checkmate-648-nejm-2022", "paper-checkmate-648-japan-kato-2023", "paper-checkmate-648-cancer-med-2024", "paper-checkmate-648-ann-oncol-2026"] }),
     supplement<TrialInput>({ kind: "trial", id: "rationale-306", keyPapers: ["paper-rationale-306-lancet-oncol-2023", "paper-rationale-306-nat-commun-2026", "paper-rationale-306-tap-2026"] }),
     { id: "paper-cross-nejm-2012", studyRole: "primary-report" },
     { id: "paper-checkmate-577-nejm-2021", studyRole: "primary-report" },

@@ -168,9 +168,10 @@ function trial(id: Study, name: string, phase: TrialInput["phase"], enrolled: nu
   const reports = papers.filter(p => p.trials?.includes(id));
   const latest = reports.at(-1)!;
   const original = id === "cml-iris" ? ["paper-iris-imatinib-nejm-2003"] : [];
+  const updates = id === "cml-ascembl" ? ["paper-cml-ascembl-2025"] : [];
   return {
     id, name, kind: "trial", asOf, cancers, nct: studies[id], phase, enrolled, setting, status: "completed",
-    drugs: latest.drugs, targets: ["bcr-abl"], keyPapers: [...original, ...keyPapers(id)],
+    drugs: latest.drugs, targets: ["bcr-abl"], keyPapers: [...original, ...keyPapers(id), ...updates],
     links: [registry(studies[id]), ...reports.map(p => pubmed(p.pmid!))],
     tldr: latest.tldr, summary: setting + ". " + latest.summary, result: latest.findings![0],
   };

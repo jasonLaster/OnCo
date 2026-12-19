@@ -1,0 +1,100 @@
+{
+  "pmid": "40334072",
+  "reviewedBy": "Codex GPT-6",
+  "groups": {
+    "Asciminib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "asciminib",
+      "evidence": "Eligible patients were randomized 2:1 to receive asciminib 40 mg twice daily or bosutinib 500 mg once daily with randomization stratified by major cytogenetic response (MCyR) status at baseline.",
+      "drugIds": [
+        "asciminib"
+      ]
+    },
+    "Bosutinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "bosutinib",
+      "evidence": "Eligible patients were randomized 2:1 to receive asciminib 40 mg twice daily or bosutinib 500 mg once daily with randomization stratified by major cytogenetic response (MCyR) status at baseline.",
+      "drugIds": [
+        "bosutinib"
+      ]
+    }
+  },
+  "endpoints": {
+    "Major molecular response": {
+      "decision": "none",
+      "note": "The molecular response thresholds in chronic myeloid leukaemia have no dedicated canonical endpoint."
+    },
+    "Major molecular response at week 156": {
+      "decision": "none",
+      "note": "The molecular response thresholds in chronic myeloid leukaemia have no dedicated canonical endpoint."
+    },
+    "Cumulative incidence of major molecular response": {
+      "decision": "none",
+      "note": "The molecular response thresholds in chronic myeloid leukaemia have no dedicated canonical endpoint."
+    },
+    "Major molecular response maintained": {
+      "decision": "none",
+      "note": "The molecular response thresholds in chronic myeloid leukaemia have no dedicated canonical endpoint."
+    },
+    "Deep molecular response MR4": {
+      "decision": "none",
+      "note": "The molecular response thresholds in chronic myeloid leukaemia have no dedicated canonical endpoint."
+    },
+    "Deep molecular response MR4.5": {
+      "decision": "none",
+      "note": "The molecular response thresholds in chronic myeloid leukaemia have no dedicated canonical endpoint."
+    },
+    "Treatment failure": {
+      "decision": "canonical",
+      "canonical": "ttf",
+      "evidence": "By 3 years, the probability of experiencing treatment failure was 52.6% with asciminib and 89.5% with bosutinib, and the median time to treatment failure was 2.4 years with asciminib and 0.5 years with bosutinib (supplemental Figure 7)."
+    },
+    "BCR::ABL1 on the International Scale at or below 1%": {
+      "decision": "none",
+      "note": "The molecular response thresholds in chronic myeloid leukaemia have no dedicated canonical endpoint."
+    },
+    "Discontinuation for lack of efficacy": {
+      "decision": "none",
+      "note": "The reason is lack of efficacy. The general discontinuation code excludes stops attributed to a specific cause."
+    },
+    "Arterial occlusive events": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Since the week 96 analysis, no new patients experienced AOEs with asciminib or bosutinib; the frequency of AOEs was 5.1% (n = 8) with asciminib and 1.3% (n = 1) with bosutinib (supplemental Table 15)."
+    },
+    "New deaths during treatment since week 96": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "Since week 96, 3 new on-treatment deaths occurred with asciminib, and none occurred with bosutinib."
+    },
+    "Additional deaths during survival follow-up since week 96": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "Since the week 96 cutoff, 9 additional deaths occurred during the survival follow-up (defined as starting at day 31 after the last administration of any study treatment), with 6 among those on asciminib and 3 among those with bosutinib."
+    },
+    "Treatment discontinuation, discontinued treatment": {
+      "decision": "canonical",
+      "canonical": "treatment-discontinuation",
+      "evidence": "At EOS, 68% of patients discontinued treatment, primarily due to lack of efficacy (56%; supplemental Table 17)."
+    },
+    "Treatment discontinuation, lack of efficacy": {
+      "decision": "none",
+      "note": "The reason is lack of efficacy. The general discontinuation code excludes stops attributed to a specific cause."
+    },
+    "Treatment discontinuation, adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "AEs that led to treatment discontinuation occurred in 2 patients (8.0%) who switched to asciminib, including secondary Philadelphia chromosome–negative acute myeloid leukemia and thrombocytopenia (n = 1; 4.0% each)."
+    },
+    "BCR::ABL1 at or below 1%": {
+      "decision": "none",
+      "note": "The molecular response thresholds in chronic myeloid leukaemia have no dedicated canonical endpoint."
+    },
+    "BCR::ABL1 at or below 10%": {
+      "decision": "none",
+      "note": "The molecular response thresholds in chronic myeloid leukaemia have no dedicated canonical endpoint."
+    }
+  }
+}

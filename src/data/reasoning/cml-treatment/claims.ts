@@ -6,14 +6,13 @@ import * as s from "./situations";
 
 type Line = NonNullable<ClaimInput["evidence"]>[number];
 function claim(key: string, statement: string, inference: Line["inference"] = "randomized-comparison",
-  applicability?: Line["applicability"]): ClaimInput {
-  const result = id(key);
+  applicability?: Line["applicability"], result = id(key)): ClaimInput {
   const binding = bindings.find(b => b.result === result);
   if (!binding) throw new Error("Missing CML result binding " + result);
   const { population, intervention, comparator, endpoint } = binding;
   const kind = endpoint === "adverse-event" || endpoint === "treatment-discontinuation" ? "safety"
     : inference === "single-arm" || inference === "rate-description" ? "rate" : "effect";
-  return { id: result, statement, kind, situation: population, intervention, comparator, outcome: { endpoint },
+  return { id: id(key), statement, kind, situation: population, intervention, comparator, outcome: { endpoint },
     evidence: [{ result, direction: "supports", inference, applicability }] };
 }
 
@@ -36,7 +35,8 @@ export const claims: ClaimInput[] = [
   claim("ascembl-24w", "In ASCEMBL, major molecular response at week 24 was 25.5% with asciminib and 13.2% with bosutinib."),
   claim("ascembl-96w", "In ASCEMBL, major molecular response at week 96 was 37.6% with asciminib and 15.8% with bosutinib."),
   claim("ascembl-os", "ASCEMBL estimated two-year survival at 97.3% with asciminib and 98.6% with bosutinib."),
-  claim("ascembl-stop", "In ASCEMBL, adverse events leading to treatment discontinuation occurred in 7.7% on asciminib versus 26.3% on bosutinib.", "rate-description"),
+  // Keep the decision’s claim ID when the end-of-treatment safety analysis replaces the earlier cut.
+  claim("ascembl-stop", "In ASCEMBL for chronic-phase CML after multiple kinase inhibitors, adverse events led to stopping treatment in 13 of 156 people taking asciminib and 21 of 76 taking bosutinib by the end of study treatment.", "rate-description", undefined, "40334072-ae-stop"),
   claim("pace-mmr", "In PACE, 40% of evaluable participants with chronic-phase CML reached major molecular response on ponatinib.", "single-arm"),
   claim("pace-os", "Estimated five-year survival in the chronic-phase PACE cohort was 73%.", "single-arm"),
   claim("pace-aoe", "The cumulative incidence of arterial blockages in the chronic-phase PACE cohort reached 31%.", "single-arm"),

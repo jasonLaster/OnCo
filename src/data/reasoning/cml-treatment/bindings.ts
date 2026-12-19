@@ -47,7 +47,7 @@ export const bindings = [
   ...bind("secondGeneration", "objective-response", "asc4first-second-generation"),
   ...bind("ascembl", "objective-response", "ascembl-24w", "ascembl-96w"),
   ...bind("ascembl", "overall-survival", "ascembl-os"),
-  ...bind("ascembl", "treatment-discontinuation", "ascembl-stop"),
+  { result: "40334072-ae-stop", ...arms.ascembl, endpoint: "treatment-discontinuation" },
   ...bind("pace", "objective-response", "pace-mmr"),
   ...bind("pace", "overall-survival", "pace-os"),
   ...bind("pace", "adverse-event", "pace-aoe"),

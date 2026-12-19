@@ -103,14 +103,21 @@ describe("Chronic-phase CML treatment", () => {
       expect(graph().get(e.trials![0])).toHaveProperty("keyPapers", expect.arrayContaining([e.id]));
     }
     expect(pmids.size).toBe(14);
+    const updatedResults = new Map([
+      ["cml-ascembl-stop", "40334072-ae-stop"],
+      ["cml-ascembl-severe", "40334072-severe"],
+    ]);
+    for (const [older, newer] of updatedResults) expect(g.supersededBy(older)).toBe(newer);
+    const latestResults = new Set(updatedResults.values());
     const bound = new Set<string>();
     for (const b of cmlTreatment.bindings) {
       const { pmid, result } = g.results.get(b.result)!;
       bound.add(pmid);
       expect("cohort" in result && g.cohorts.get(result.cohort!)?.n, b.result).toBeGreaterThan(0);
-      expect(g.claims.get(b.result)?.evidence[0].result).toBe(b.result);
+      if (latestResults.has(b.result)) continue;
+      expect(g.claims.get(b.result)?.evidence[0].result).toBe(updatedResults.get(b.result) ?? b.result);
     }
-    expect(bound).toEqual(pmids);
+    expect(bound).toEqual(new Set([...pmids, "40334072"]));
   });
 
   it("compiles sourced cards with explicit interventions and no active drug during observation", () => {

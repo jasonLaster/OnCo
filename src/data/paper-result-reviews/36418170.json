@@ -1,0 +1,27 @@
+{
+  "pmid": "36418170",
+  "reviewedBy": "gemini-4-neon (pool 561)",
+  "endpoints": {
+    "Independent masked expert panel composite standard of truth (clinical, imaging, biopsy, and PSA data over ~6 months excluding PET/CT)": {
+      "decision": "none",
+      "note": "Diagnostic imaging correct detection rate and positive predictive value against a composite expert-panel standard of truth; no matching canonical endpoint."
+    },
+    "Independent masked expert panel composite standard of truth": {
+      "decision": "none",
+      "note": "Diagnostic imaging correct detection rate by clinical investigators against a composite expert-panel standard of truth; no matching canonical endpoint."
+    },
+    "Independent masked expert panel composite standard of truth across 78 confirmed lesion regions in 72 patients": {
+      "decision": "none",
+      "note": "Region-level diagnostic imaging sensitivity against a composite expert-panel standard of truth; no matching canonical endpoint."
+    },
+    "Treatment plan changed after both PET/CT scans": {
+      "decision": "none",
+      "note": "Investigator-reported change in intended management plan after diagnostic imaging, not receipt of a named cancer treatment."
+    },
+    "Study discontinuations due to an adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "There were no serious adverse events. No patient discontinued study participation because of an adverse event."
+    }
+  }
+}

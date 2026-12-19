@@ -26,7 +26,7 @@ export const defeaters: Defeater[] = [
     quote("38971175", "HD21 eligibility", "Eligible patients were adults (aged ≤60 years) with newly diagnosed, advanced-stage, classical Hodgkin lymphoma (ie, Ann Arbor stage III/IV, stage II with B symptoms, and either one or both risk factors of large mediastinal mass and extranodal lesions).")),
   limit("echelon-prophylaxis", "echelon-fever", "Growth factor prevention was recommended after the excess of fever with neutropenia emerged. The observed rates reflect that change.",
     quote("35830649", "ECHELON-1 follow-up", "Primary prophylaxis with granulocyte colony-stimulating factor was recommended after an increased incidence of febrile neutropenia was observed with A+AVD.")),
-  limit("rathl-later", "rathl-pfs", "With longer follow-up the confidence interval fell within the prespecified margin, supporting omission after a negative scan.",
+  limit("rathl-later", "rathl-pfs", "The original analysis narrowly missed the same margin. The interval fell within it only with longer follow-up.",
     quote("37883739", "RATHL long-term follow-up", "The 1.3% difference in 3-year PFS (95% CI, -3.0 to 4.7) between ABVD and doxorubicin, vinblastine, and dacarbazine (AVD) now falls within the predefined noninferiority margin.")),
   limit("aethera-prior", "aethera-pfs", "The trial excluded previous brentuximab vedotin, so benefit after prior exposure remains uncertain.",
     { quote: { label: "AETHERA exclusion criteria", checkedOn: "2026-12-11", url: "https://clinicaltrials.gov/study/NCT01100502", text: "Previous treatment with brentuximab vedotin" } }),

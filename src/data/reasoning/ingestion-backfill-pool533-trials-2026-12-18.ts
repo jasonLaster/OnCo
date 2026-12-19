@@ -2,7 +2,7 @@ import type { InterventionItem } from "@/lib/reasoning/intervention";
 import type { Situation } from "@/lib/reasoning/situation";
 import batch from "../paper-results-fulltext-pool533-trials-2026-12-18.json";
 import { arms as hodgkinArms } from "./hodgkin-lymphoma/bindings";
-import { DEFAULT_RULES, definePool, type PoolDesign, type SliceAdditions } from "./ingestion-pool";
+import { DEFAULT_RULES, definePool, descriptiveAnalysis, type PoolDesign, type SliceAdditions } from "./ingestion-pool";
 
 // Pool 533 covers four trial result papers:
 // - PMID 37855029 (Hokusai VTE Cancer post hoc thrombocytopenia analysis): mixed cancer-associated thrombosis supportive
@@ -272,6 +272,8 @@ const limits = {
   kg4Sub: "Exploratory subgroup analyses from Supplementary Table 4 had small arm sizes, no interaction tests, and no adjustment for multiple comparisons, alongside the non-random eotaxin-low control inclusion and differential censoring.",
   kg4Safety: "The trial was open label with a small safety set and compared against gemcitabine plus capecitabine rather than contemporary standard regimens.",
   kg4Bio: "This exploratory correlative biomarker analysis was performed in a small subset without external validation and cannot establish predictive utility.",
+  kg4Response: "Immune response was measured after treatment started, so people had to live long enough to show one. The analysis was exploratory, small and not externally validated, and it cannot show that the response lengthened survival.",
+  kg4Array: "Samples came from patients picked as good or poor responders, and markers were chosen because good responders had more of them. The survival differences are therefore likely to be overstated. The analysis was exploratory, small and not externally validated.",
 };
 
 export const pool533 = definePool({
@@ -353,7 +355,7 @@ export const pool533 = definePool({
 
     // ---- 37903909 (Jo et al., KG4/2015 GV1001 in PDAC) ----
     ["37903909-os-fas", "kg4", "overall-survival", "kg4Main",
-      "In KG4/2015 for previously untreated advanced pancreatic ductal adenocarcinoma (full analysis set, n = 148), median overall survival was 11.3 months (95% CI 8.6 to 14.0) with GV1001 plus gemcitabine and capecitabine versus 7.5 months (95% CI 5.1 to 10.0) with gemcitabine and capecitabine alone (P = 0.021)."],
+      "In KG4/2015 for previously untreated advanced pancreatic ductal adenocarcinoma (full analysis set, n = 148), median overall survival was 11.3 months (95% CI 8.6 to 14.0) with GV1001 plus gemcitabine and capecitabine versus 7.5 months (95% CI 5.1 to 10.0) with gemcitabine and capecitabine alone (P = 0.021). Only 36 of the 73 control patients were randomly assigned."],
     ["37903909-os-pps", "kg4", "overall-survival", "kg4Main",
       "In the KG4/2015 per-protocol population for advanced pancreatic ductal adenocarcinoma, median overall survival was 11.3 months (95% CI 8.3 to 14.3) with GV1001 plus gemcitabine and capecitabine versus 7.5 months (95% CI 4.9 to 10.2) in the control group (P = 0.031)."],
     ["37903909-ttp-fas", "kg4", "clinical-progression", "kg4Main",
@@ -412,29 +414,30 @@ export const pool533 = definePool({
       "In KG4/2015 multivariate Cox analysis of the GV1001 arm (n = 75), baseline serum eotaxin level was not significantly associated with overall survival (hazard ratio 1.012, 95% CI 0.999 to 1.024, P = 0.065)."],
     ["37903909-eotaxin-os-control", "kg4Eotaxin", "overall-survival", "kg4Bio",
       "In KG4/2015 multivariate Cox analysis of the control arm (n = 73), baseline serum eotaxin level was not significantly associated with overall survival (hazard ratio 1.007, 95% CI 0.997 to 1.017, P = 0.160)."],
-    ["37903909-tcell-prolif-os", "kg4TcellProlif", "overall-survival", "kg4Bio",
+    ["37903909-tcell-prolif-os", "kg4TcellProlif", "overall-survival", "kg4Response",
       "In the KG4/2015 GV1001 arm (n = 75), median overall survival did not differ significantly between patients with positive T-cell proliferation (12.3 months, n = 35) and negative T-cell proliferation (10.6 months, n = 40; P = 0.317)."],
-    ["37903909-cd8-upreg-os", "kg4Cd8Upreg", "overall-survival", "kg4Bio",
+    ["37903909-cd8-upreg-os", "kg4Cd8Upreg", "overall-survival", "kg4Response",
       "In 35 KG4/2015 GV1001 patients with T-cell subpopulation data, CD8+ T-cell upregulation was associated with longer median overall survival (15.3 months in 21 patients versus 8.4 months in 14 patients without upregulation, P = 0.012)."],
     ["37903909-cd8-baseline-os", "kg4Cd8Base", "overall-survival", "kg4Bio",
       "In 35 KG4/2015 GV1001 patients with T-cell subpopulation data, median overall survival did not differ by baseline CD8+ level (11.7 months in 17 high versus 11.8 months in 18 low, P = 0.512)."],
-    ["37903909-mmp2-os", "kg4Mmp2", "overall-survival", "kg4Bio",
+    ["37903909-mmp2-os", "kg4Mmp2", "overall-survival", "kg4Array",
       "In the KG4/2015 protein-array subset, high pretreatment MMP-2 expression was associated with longer median overall survival (16.5 versus 9.2 months, P = 0.005)."],
-    ["37903909-mmp2-pfs", "kg4Mmp2", "progression-free-survival", "kg4Bio",
+    ["37903909-mmp2-pfs", "kg4Mmp2", "progression-free-survival", "kg4Array",
       "In the KG4/2015 protein-array subset, high pretreatment MMP-2 expression was associated with longer median progression-free survival (10.4 versus 3.3 months, P = 0.001)."],
-    ["37903909-ctnna1-os", "kg4Ctnna1", "overall-survival", "kg4Bio",
+    ["37903909-ctnna1-os", "kg4Ctnna1", "overall-survival", "kg4Array",
       "In the KG4/2015 protein-array subset, median overall survival was 16.5 months with high versus 9.2 months with low pretreatment Catenin-alpha1 expression (P = 0.035, above the 0.005 Bonferroni threshold)."],
-    ["37903909-ctnna1-pfs", "kg4Ctnna1", "progression-free-survival", "kg4Bio",
+    ["37903909-ctnna1-pfs", "kg4Ctnna1", "progression-free-survival", "kg4Array",
       "In the KG4/2015 protein-array subset, high pretreatment Catenin-alpha1 expression was associated with longer median progression-free survival (10.3 versus 3.5 months, P = 0.001)."],
-    ["37903909-mmp2-os-cox", "kg4Mmp2", "overall-survival", "kg4Bio",
+    ["37903909-mmp2-os-cox", "kg4Mmp2", "overall-survival", "kg4Array",
       "In KG4/2015 multivariate Cox analysis of 49 GV1001 samples, high pretreatment MMP-2 had an overall survival hazard ratio of 0.37 (95% CI 0.18 to 0.76, P = 0.007, above the 0.005 Bonferroni threshold)."],
-    ["37903909-ctnna1-pfs-cox", "kg4Ctnna1", "progression-free-survival", "kg4Bio",
+    ["37903909-ctnna1-pfs-cox", "kg4Ctnna1", "progression-free-survival", "kg4Array",
       "In KG4/2015 multivariate Cox analysis of 49 GV1001 samples, high pretreatment Catenin-alpha1 was associated with longer progression-free survival (hazard ratio 0.37, 95% CI 0.20 to 0.68, P = 0.002)."],
   ],
   rules: {
     applicability(r, c) {
       const notes = DEFAULT_RULES.applicability(r, c);
-      if (r.id.startsWith("37883734-") && r.kind === "relative-effect") {
+      // Confounding is a doubt about an effect. The sensitivity analyses are rates, and their limitation already says it.
+      if (r.id.startsWith("37883734-") && r.kind === "relative-effect" && !descriptiveAnalysis(r)) {
         notes.confounded = c.limit;
       }
       return notes;
@@ -442,12 +445,13 @@ export const pool533 = definePool({
     kind(r, c) {
       if (r.endpointType === "safety") return "safety";
       if (c.design.slice === "neuroblastoma-treatment") {
-        return r.kind === "relative-effect" ? "effect" : "rate";
+        return r.kind === "relative-effect" && !descriptiveAnalysis(r) ? "effect" : "rate";
       }
       if (r.groupBasis === "observed-outcome" || r.groupBasis === "measured-characteristic") return "prognosis";
       if (r.groupBasis === "single-group") return "rate";
-      if (r.subgroup || r.kind === "effect-modification-claim") return "rate";
-      if (r.id === "37883739-pet2neg-pfs-7y" || r.id === "37903909-os-pps" || r.id === "37903909-ttp-pps") return "rate";
+      if (descriptiveAnalysis(r) || r.kind === "effect-modification-claim") return "rate";
+      // Half the KG4/2015 control arm was not randomised, so its arm comparisons describe what was seen.
+      if (r.id === "37883739-pet2neg-pfs-7y" || r.id.startsWith("37903909-")) return "rate";
       return DEFAULT_RULES.kind(r, c);
     },
     inference(r, c) {
@@ -459,12 +463,12 @@ export const pool533 = definePool({
       }
       if (r.groupBasis === "observed-outcome" || r.groupBasis === "measured-characteristic") return "prognostic-association";
       if (r.groupBasis === "single-group") return "single-arm";
-      if (r.subgroup || r.kind === "effect-modification-claim") return "randomized-subgroup";
-      if (r.id === "37883739-pet2neg-pfs-7y") return "rate-description";
       if (r.id.startsWith("37903909-") && r.groupBasis === "assigned-treatment") {
-        // Non-random inclusion of 37 eotaxin-low patients in the control arm compromises pure randomisation.
+        // 37 eotaxin-low patients joined the control arm without randomisation, in the whole set and in every subgroup.
         return "observational-comparison";
       }
+      if (r.subgroup || r.kind === "effect-modification-claim") return "randomized-subgroup";
+      if (r.id === "37883739-pet2neg-pfs-7y") return "rate-description";
       return DEFAULT_RULES.inference(r, c);
     },
     uncontrolled: {

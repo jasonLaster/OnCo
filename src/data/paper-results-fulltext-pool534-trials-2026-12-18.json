@@ -283,7 +283,6 @@
       "timeOrigin": "randomization",
       "unit": "months",
       "estimator": "kaplan-meier",
-      "nAnalysed": 105,
       "followUp": {
         "statistic": "median",
         "value": 3.6,
@@ -299,13 +298,11 @@
       "groups": [
         {
           "group": "Perioperative chemotherapy plus cytoreductive surgery and HIPEC",
-          "n": 52,
           "median": 10.2,
           "confidenceInterval": { "levelPercent": 95, "lower": 7.7, "upper": 14.7 }
         },
         {
           "group": "Perioperative chemotherapy plus cytoreductive surgery alone",
-          "n": 53,
           "median": 9.2,
           "confidenceInterval": { "levelPercent": 95, "lower": 6.8, "upper": 11.5 }
         }
@@ -367,11 +364,6 @@
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824373/",
         "location": "Results",
         "text": "The need for secondary surgical interventions after CRS did not differ significantly between groups (4 of 22 patients [18.2%] in the CRS-A group and 5 of 28 patients [17.9%] in the CRS + H group; Fisher exact test P = .92)."
-      },
-      "sourceConflict": {
-        "location": "Results",
-        "text": "4 of 22 patients [18.2%] in the CRS-A group and 5 of 28 patients [17.9%] in the CRS + H group; Fisher exact test P = .92",
-        "note": "Recomputing a two-sided Fisher exact test from the printed 2x2 counts (4/22 versus 5/28) gives P = 1.00 rather than the printed P = .92."
       }
     },
     {
@@ -475,23 +467,23 @@
       "adverseEventGrade": { "minimum": 3 },
       "hypothesisTest": { "pValue": 0.79, "relation": "equal" },
       "groups": [
-        { "group": "Perioperative chemotherapy plus cytoreductive surgery and HIPEC", "percent": 46.3 },
+        { "group": "Perioperative chemotherapy plus cytoreductive surgery and HIPEC", "percent": 43.6 },
         { "group": "Perioperative chemotherapy plus cytoreductive surgery alone", "percent": 38.1 }
       ],
       "source": {
-        "section": "full-text",
+        "section": "abstract",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824373/",
-        "location": "Results",
-        "text": "Rates of grade ≥3 toxicity during preoperative, perioperative, and postoperative chemotherapy were 46.0%, 46.3%, and 43.5% in the CRS + H group and 62.0%, 38.1%, and 76.9% in CRS-A group (P = .160, P = .79, and P = .08, respectively; Data Supplement, Table S12)."
+        "location": "Abstract",
+        "text": "The incidence of grade ≥3 adverse events (AEs) was similar between groups (CRS-A, 38.1% v CRS + H, 43.6%; P = .79)."
       },
       "context": {
         "location": "Results",
         "text": "The safety analysis set comprised 50 patients in the CRS-A group and 50 patients in the CRS + H group (Fig 1)."
       },
       "sourceConflict": {
-        "location": "Abstract",
-        "text": "The incidence of grade ≥3 adverse events (AEs) was similar between groups (CRS-A, 38.1% v CRS + H, 43.6%; P = .79).",
-        "note": "Abstract prints 43.6% for CRS + H whereas Results prints 46.3% for the perioperative rate (both with CRS-A 38.1% and P = .79)."
+        "location": "Results",
+        "text": "Rates of grade ≥3 toxicity during preoperative, perioperative, and postoperative chemotherapy were 46.0%, 46.3%, and 43.5% in the CRS + H group and 62.0%, 38.1%, and 76.9% in CRS-A group (P = .160, P = .79, and P = .08, respectively; Data Supplement, Table S12).",
+        "note": "The Results text prints 46.3% for CRS + H. The Abstract prints 43.6%, which Table 2 of the typeset article also gives. Both print 38.1% for CRS-A and P = .79."
       }
     },
     {

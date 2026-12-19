@@ -1,5 +1,5 @@
 import batch from "../paper-results-fulltext-pool536-trials-2026-12-18.json";
-import { definePool, type PoolDesign, type SliceAdditions } from "./ingestion-pool";
+import { definePool, descriptiveAnalysis, type PoolDesign, type SliceAdditions } from "./ingestion-pool";
 
 const lucyAll = {
   slice: "metastatic-tnbc",
@@ -174,12 +174,12 @@ const additions: SliceAdditions = {
     claims: [
       {
         id: "38231126-os-sub-age-u65-claim",
-        kind: "effect",
+        kind: "rate",
         situation: astral2Base.population,
         intervention: [...astral2Base.intervention],
         comparator: [...astral2Base.comparator],
         outcome: { endpoint: "overall-survival", timeOrigin: "randomization" },
-        statement: "In ASTRAL-2, among 164 patients aged under 65 years with relapsed or refractory AML, guadecitabine versus physician treatment choice gave an overall survival hazard ratio of 0.68 (95% CI 0.47 to 0.97).",
+        statement: "In ASTRAL-2, which did not improve overall survival in the whole trial population, among 164 patients aged under 65 years with relapsed or refractory AML, guadecitabine versus physician treatment choice gave an overall survival hazard ratio of 0.68 (95% CI 0.47 to 0.97).",
         evidence: [
           { result: "38231126-os-sub-age-u65", direction: "supports", inference: "randomized-subgroup", applicability: {} },
           {
@@ -203,12 +203,12 @@ const additions: SliceAdditions = {
       },
       {
         id: "38231126-os-sub-refractory-hr-claim",
-        kind: "effect",
+        kind: "rate",
         situation: astral2Base.population,
         intervention: [...astral2Base.intervention],
         comparator: [...astral2Base.comparator],
         outcome: { endpoint: "overall-survival", timeOrigin: "randomization" },
-        statement: "In ASTRAL-2, among 117 patients with primary refractory AML, guadecitabine versus physician treatment choice gave an overall survival hazard ratio of 0.58 (95% CI 0.38 to 0.89; log-rank P = 0.01).",
+        statement: "In ASTRAL-2, which did not improve overall survival in the whole trial population, among 117 patients with primary refractory AML, guadecitabine versus physician treatment choice gave an overall survival hazard ratio of 0.58 (95% CI 0.38 to 0.89; log-rank P = 0.01).",
         evidence: [
           { result: "38231126-os-sub-refractory-hr", direction: "supports", inference: "randomized-subgroup", applicability: {} },
           {
@@ -232,12 +232,12 @@ const additions: SliceAdditions = {
       },
       {
         id: "38231126-os-sub-pb30-hr-claim",
-        kind: "effect",
+        kind: "rate",
         situation: astral2Base.population,
         intervention: [...astral2Base.intervention],
         comparator: [...astral2Base.comparator],
         outcome: { endpoint: "overall-survival", timeOrigin: "randomization" },
-        statement: "In ASTRAL-2, among 178 relapsed or refractory AML patients with peripheral blood blasts 30% or lower, guadecitabine versus physician treatment choice gave an overall survival hazard ratio of 0.65 (95% CI 0.46 to 0.92; log-rank P = 0.01).",
+        statement: "In ASTRAL-2, which did not improve overall survival in the whole trial population, among 178 relapsed or refractory AML patients with peripheral blood blasts 30% or lower, guadecitabine versus physician treatment choice gave an overall survival hazard ratio of 0.65 (95% CI 0.46 to 0.92; log-rank P = 0.01).",
         evidence: [
           { result: "38231126-os-sub-pb30-hr", direction: "supports", inference: "randomized-subgroup", applicability: {} },
           {
@@ -273,6 +273,7 @@ const limits = {
   lucySub: "LUCY was an open-label single-arm study without formal statistical comparisons across subgroups or median follow-up duration reported in the main paper.",
   lucySafety: "LUCY was a single-arm open-label study combining germline and somatic BRCA-mutated patients in the safety set without a control group.",
   ermesMpp: "The modified per-protocol set selected patients treated beyond cycle eight, reducing statistical power because roughly two-fifths left earlier; abstract and Results differ slightly on median follow-up.",
+  ermesMppOs: "The modified per-protocol set selected patients treated beyond cycle eight. ERMES was not powered for overall survival, so this does not show that stopping FOLFIRI is safe for survival.",
   ermesMppSafety: "No formal hypothesis test was run for safety because the first co-primary endpoint was not met, and the analysis reflects the selected modified per-protocol population.",
   ermesInt: "This primary tumour location interaction was exploratory, unadjusted for multiple testing, and individual subgroup hazard ratios appear only in figures.",
   ermesMitt: "This modified intention-to-treat analysis excluded randomised patients who received no treatment, was not powered for overall survival, and abstract and Results print slightly different P values.",
@@ -299,7 +300,8 @@ export const pool536 = definePool({
     kind(r, c) {
       if (r.endpointType === "safety") return "safety";
       if (c.design.comparatorKind === "none") return "rate";
-      if (r.subgroup && r.subgroup.formedAt === "after-randomization") return "rate";
+      // ERMES tests its co-primary comparison in the modified per-protocol set, so that row stays an effect.
+      if (descriptiveAnalysis(r) && r.analysis !== "primary" && r.analysis !== "co-primary") return "rate";
       return "effect";
     },
     inference(r, c) {
@@ -356,12 +358,12 @@ export const pool536 = definePool({
     // ERMES (38181312)
     ["38181312-pfs-mpp-hr", "ermes", "progression-free-survival", "ermesMpp", "In ERMES, among 337 patients with RAS and BRAF wild-type metastatic colorectal cancer in the modified per-protocol set, cetuximab maintenance after induction versus continuous FOLFIRI plus cetuximab did not meet non-inferiority for progression-free survival (hazard ratio 1.3, 95% CI 1.03 to 1.64; non-inferiority P = 0.43 against margin 1.33)."],
     ["38181312-pfs-mpp-median", "ermes", "progression-free-survival", "ermesMpp", "In ERMES, in the modified per-protocol population of RAS and BRAF wild-type metastatic colorectal cancer, median progression-free survival was 10.0 months with cetuximab maintenance (n = 183) versus 12.2 months with continuous FOLFIRI plus cetuximab (n = 154)."],
-    ["38181312-pfs-mpp-sidedness-int", "ermes", "progression-free-survival", "ermesInt", "In ERMES, among 337 modified per-protocol patients with RAS and BRAF wild-type metastatic colorectal cancer, an exploratory test of interaction between primary tumour location and maintenance strategy for progression-free survival gave P = 0.04, with greater benefit from continuing FOLFIRI plus cetuximab in right-sided tumours."],
+    ["38181312-pfs-mpp-sidedness-int", "ermes", "progression-free-survival", "ermesInt", "In ERMES, among 337 modified per-protocol patients with RAS and BRAF wild-type metastatic colorectal cancer, an exploratory test of interaction between primary tumour location and maintenance strategy for progression-free survival gave P = 0.04, with greater benefit from continuing FOLFIRI plus cetuximab in right-sided tumours. Continuing did better in every subgroup."],
     ["38181312-ae-g34-maint", "ermes", "adverse-event", "ermesMppSafety", "In ERMES, during the maintenance period in RAS and BRAF wild-type metastatic colorectal cancer, grade 3 to 4 adverse events occurred in 20.2% with cetuximab maintenance (n = 183) versus 35.1% with continuous FOLFIRI plus cetuximab (n = 154)."],
     ["38181312-ae-g34-whole", "ermes", "adverse-event", "ermesMppSafety", "In ERMES, during the entire treatment period in RAS and BRAF wild-type metastatic colorectal cancer, grade 3 to 4 adverse events occurred in 50.3% with cetuximab maintenance (n = 183) versus 52.0% with continuous FOLFIRI plus cetuximab (n = 154)."],
     ["38181312-orr-whole", "ermes", "objective-response", "ermesOrr", "In ERMES, in untreated RAS and BRAF wild-type metastatic colorectal cancer, overall response rate across the whole treatment period was 71.6% with cetuximab maintenance versus 67.5% with continuous FOLFIRI plus cetuximab, with no statistically significant difference."],
-    ["38181312-os-mpp-hr", "ermes", "overall-survival", "ermesMpp", "In ERMES, among 337 modified per-protocol patients with RAS and BRAF wild-type metastatic colorectal cancer, cetuximab maintenance versus continuous FOLFIRI plus cetuximab gave an overall survival hazard ratio of 0.79 (95% CI 0.59 to 1.06; P = 0.119)."],
-    ["38181312-os-mpp-median", "ermes", "overall-survival", "ermesMpp", "In ERMES, in the modified per-protocol population of RAS and BRAF wild-type metastatic colorectal cancer, median overall survival was 35.7 months (95% CI 30.62 to 40.16) with cetuximab maintenance (n = 183) versus 30.7 months (95% CI 25.26 to 34.63) with continuous FOLFIRI plus cetuximab (n = 154)."],
+    ["38181312-os-mpp-hr", "ermes", "overall-survival", "ermesMppOs", "In ERMES, among 337 modified per-protocol patients with RAS and BRAF wild-type metastatic colorectal cancer, cetuximab maintenance versus continuous FOLFIRI plus cetuximab gave an overall survival hazard ratio of 0.79 (95% CI 0.59 to 1.06; P = 0.119)."],
+    ["38181312-os-mpp-median", "ermes", "overall-survival", "ermesMppOs", "In ERMES, in the modified per-protocol population of RAS and BRAF wild-type metastatic colorectal cancer, median overall survival was 35.7 months (95% CI 30.62 to 40.16) with cetuximab maintenance (n = 183) versus 30.7 months (95% CI 25.26 to 34.63) with continuous FOLFIRI plus cetuximab (n = 154)."],
     ["38181312-pfs-mitt-hr", "ermes", "progression-free-survival", "ermesMitt", "In ERMES, among 593 modified intention-to-treat patients with RAS and BRAF wild-type metastatic colorectal cancer, cetuximab maintenance versus continuous FOLFIRI plus cetuximab gave a progression-free survival hazard ratio of 1.1 (95% CI 0.92 to 1.31; Results P = 0.305)."],
     ["38181312-pfs-mitt-median", "ermes", "progression-free-survival", "ermesMitt", "In ERMES, in the modified intention-to-treat population of RAS and BRAF wild-type metastatic colorectal cancer, median progression-free survival was 9 months with cetuximab maintenance (n = 297) versus 10.7 months with continuous FOLFIRI plus cetuximab (n = 296)."],
     ["38181312-os-mitt-hr", "ermes", "overall-survival", "ermesMitt", "In ERMES, among 593 modified intention-to-treat patients with RAS and BRAF wild-type metastatic colorectal cancer, cetuximab maintenance versus continuous FOLFIRI plus cetuximab gave an overall survival hazard ratio of 0.89 (95% CI 0.71 to 1.10; Results P = 0.3)."],
@@ -375,13 +377,13 @@ export const pool536 = definePool({
     ["38185538-ea-anemia-g3", "visionCompare", "adverse-event", "visionEa", "In VISION, in PSMA-positive metastatic castration-resistant prostate cancer, exposure-adjusted grade 3 or higher anaemia incidence per 100 patient-treatment years was 16.7 (68 patients, N = 529) with lutetium PSMA therapy plus standard care versus 14.0 (10 patients, N = 205) with standard care alone."],
     ["38185538-ea-aki-g3", "visionCompare", "adverse-event", "visionEa", "In VISION, in PSMA-positive metastatic castration-resistant prostate cancer, exposure-adjusted grade 3 or higher acute kidney injury incidence per 100 patient-treatment years was 3.8 (16 patients, N = 529) with lutetium PSMA therapy plus standard care versus 6.9 (5 patients, N = 205) with standard care alone."],
     ["38185538-cycles-any-teae", "visionSingle", "adverse-event", "visionCycles", "In VISION, among patients receiving lutetium PSMA therapy plus standard care for mCRPC, any-grade treatment-emergent adverse events occurred in 234 of 240 (98%) receiving 1 to 4 cycles and 285 of 289 (99%) receiving 5 to 6 cycles."],
-    ["38185538-cycles-g3-teae", "visionSingle", "adverse-event", "visionCycles", "In VISION, among patients receiving lutetium PSMA therapy plus standard care for mCRPC, grade 3 or higher treatment-emergent adverse events occurred in 145 of 240 (60%) receiving 1 to 4 cycles and 134 of 289 (46%) receiving 5 to 6 cycles."],
-    ["38185538-cycles-serious-teae", "visionSingle", "adverse-event", "visionCycles", "In VISION, among patients receiving lutetium PSMA therapy plus standard care for mCRPC, serious treatment-emergent adverse events occurred in 100 of 240 (42%) receiving 1 to 4 cycles and 92 of 289 (32%) receiving 5 to 6 cycles."],
+    ["38185538-cycles-g3-teae", "visionSingle", "adverse-event", "visionCycles", "In VISION, among patients receiving lutetium PSMA therapy plus standard care for mCRPC, grade 3 or higher treatment-emergent adverse events occurred in 145 of 240 (60%) receiving 1 to 4 cycles and 134 of 289 (46%) receiving 5 to 6 cycles. People who stopped early are in the first group, so this does not show that more cycles cause fewer events."],
+    ["38185538-cycles-serious-teae", "visionSingle", "adverse-event", "visionCycles", "In VISION, among patients receiving lutetium PSMA therapy plus standard care for mCRPC, serious treatment-emergent adverse events occurred in 100 of 240 (42%) receiving 1 to 4 cycles and 92 of 289 (32%) receiving 5 to 6 cycles. People who stopped early are in the first group, so this does not show that more cycles cause fewer events."],
     ["38185538-cycles-any-trae", "visionSingle", "adverse-event", "visionCycles", "In VISION, among patients receiving lutetium PSMA therapy plus standard care for mCRPC, any-grade treatment-related adverse events occurred in 205 of 240 (85%) receiving 1 to 4 cycles and 246 of 289 (85%) receiving 5 to 6 cycles."],
-    ["38185538-cycles-g3-trae", "visionSingle", "adverse-event", "visionCycles", "In VISION, among patients receiving lutetium PSMA therapy plus standard care for mCRPC, grade 3 or higher treatment-related adverse events occurred in 88 of 240 (37%) receiving 1 to 4 cycles and 62 of 289 (printed as 22%) receiving 5 to 6 cycles."],
-    ["38185538-cycles-serious-trae", "visionSingle", "adverse-event", "visionCycles", "In VISION, among patients receiving lutetium PSMA therapy plus standard care for mCRPC, serious treatment-related adverse events occurred in 33 of 240 (14%) receiving 1 to 4 cycles and 16 of 289 (6%) receiving 5 to 6 cycles."],
-    ["38185538-cycle-onset-any-teae", "visionSingle", "adverse-event", "visionOnset", "In VISION, in the lutetium PSMA plus standard care arm for mCRPC, any-grade treatment-emergent adverse events occurred in 438 of 529 (83%) in cycle 1 and 121 of 257 (47%) in cycle 6."],
-    ["38185538-cycle-onset-g3-teae", "visionSingle", "adverse-event", "visionOnset", "In VISION, in the lutetium PSMA plus standard care arm for mCRPC, grade 3 or higher treatment-emergent adverse events occurred in 90 of 529 (17%) in cycle 1 and 31 of 257 (12%) in cycle 6."],
+    ["38185538-cycles-g3-trae", "visionSingle", "adverse-event", "visionCycles", "In VISION, among patients receiving lutetium PSMA therapy plus standard care for mCRPC, grade 3 or higher treatment-related adverse events occurred in 88 of 240 (37%) receiving 1 to 4 cycles and 62 of 289 (printed as 22%) receiving 5 to 6 cycles. People who stopped early are in the first group, so this does not show that more cycles cause fewer events."],
+    ["38185538-cycles-serious-trae", "visionSingle", "adverse-event", "visionCycles", "In VISION, among patients receiving lutetium PSMA therapy plus standard care for mCRPC, serious treatment-related adverse events occurred in 33 of 240 (14%) receiving 1 to 4 cycles and 16 of 289 (6%) receiving 5 to 6 cycles. People who stopped early are in the first group, so this does not show that more cycles cause fewer events."],
+    ["38185538-cycle-onset-any-teae", "visionSingle", "adverse-event", "visionOnset", "In VISION, in the lutetium PSMA plus standard care arm for mCRPC, any-grade treatment-emergent adverse events occurred in 438 of 529 (83%) in cycle 1 and 121 of 257 (47%) in cycle 6, counting only patients who started each cycle."],
+    ["38185538-cycle-onset-g3-teae", "visionSingle", "adverse-event", "visionOnset", "In VISION, in the lutetium PSMA plus standard care arm for mCRPC, grade 3 or higher treatment-emergent adverse events occurred in 90 of 529 (17%) in cycle 1 and 31 of 257 (12%) in cycle 6, counting only patients who started each cycle."],
     ["38185538-dose-reductions", "visionSingle", "adverse-event", "visionSafety", "In VISION, among 529 patients receiving lutetium PSMA therapy plus standard care for mCRPC, 30 (5.7%) had dose reductions owing to treatment-emergent adverse events."],
     ["38185538-late-renal-c6", "visionSingle", "adverse-event", "visionSafety", "In VISION, among 257 patients who started cycle 6 of lutetium PSMA therapy for mCRPC, late renal toxicity occurred in 7 (2.7%), including 3 (1.2%) considered treatment-related."],
     ["38185538-spm-crude", "visionCompare", "second-primary", "visionSafety", "In VISION, in PSMA-positive mCRPC, second primary malignancies were reported in 11 of 529 patients in the lutetium PSMA arm and 2 of 205 patients in the control arm."],
@@ -395,9 +397,9 @@ export const pool536 = definePool({
     ["38231126-efs-itt-median", "astral2", "event-free-survival", "astral2Efs", "In ASTRAL-2, in relapsed or refractory AML after intensive chemotherapy, median event-free survival was 3.0 months with guadecitabine (n = 148) versus 2.4 months with physician treatment choice (n = 154), with no significant difference."],
     ["38231126-cr-itt", "astral2", "complete-response", "astral2Itt", "In ASTRAL-2, in relapsed or refractory AML after intensive chemotherapy, complete response occurred in 19 of 148 (13%) patients with guadecitabine versus 11 of 154 (7%) with physician treatment choice (P = 0.051)."],
     ["38231126-hct-itt", "astral2", "treatment-received", "astral2Itt", "In ASTRAL-2, in relapsed or refractory AML after intensive chemotherapy, haematopoietic cell transplantation was performed in 18% with guadecitabine (n = 148) versus 16% with physician treatment choice (n = 154)."],
-    ["38231126-os-sub-ecog01", "astral2", "overall-survival", "astral2Sub", "In ASTRAL-2, among 247 patients with ECOG performance status 0 to 1 and relapsed or refractory AML, guadecitabine versus physician treatment choice gave an overall survival hazard ratio of 0.76 (95% CI 0.57 to 1.00)."],
-    ["38231126-os-sub-refractory-median", "astral2", "overall-survival", "astral2Sub", "In ASTRAL-2, among 117 patients with primary refractory AML, median overall survival was 10.5 months with guadecitabine (n = 66) versus 4.6 months with physician treatment choice (n = 51)."],
-    ["38231126-os-sub-pb30-median", "astral2", "overall-survival", "astral2Sub", "In ASTRAL-2, among 178 relapsed or refractory AML patients with peripheral blood blasts 30% or lower, median overall survival was 9.2 months with guadecitabine (n = 87) versus 6.2 months with physician treatment choice (n = 91)."],
+    ["38231126-os-sub-ecog01", "astral2", "overall-survival", "astral2Sub", "In ASTRAL-2, which did not improve overall survival in the whole trial population, among 247 patients with ECOG performance status 0 to 1 and relapsed or refractory AML, guadecitabine versus physician treatment choice gave an overall survival hazard ratio of 0.76 (95% CI 0.57 to 1.00)."],
+    ["38231126-os-sub-refractory-median", "astral2", "overall-survival", "astral2Sub", "In ASTRAL-2, which did not improve overall survival in the whole trial population, among 117 patients with primary refractory AML, median overall survival was 10.5 months with guadecitabine (n = 66) versus 4.6 months with physician treatment choice (n = 51)."],
+    ["38231126-os-sub-pb30-median", "astral2", "overall-survival", "astral2Sub", "In ASTRAL-2, which did not improve overall survival in the whole trial population, among 178 relapsed or refractory AML patients with peripheral blood blasts 30% or lower, median overall survival was 9.2 months with guadecitabine (n = 87) versus 6.2 months with physician treatment choice (n = 91)."],
     ["38231126-os-sub-ge4cycles", "astral2", "overall-survival", "astral2Post", "In ASTRAL-2, among 94 relapsed or refractory AML patients who received at least 4 cycles, guadecitabine versus physician treatment choice gave an overall survival hazard ratio of 0.59 (95% CI 0.36 to 0.95)."],
     ["38231126-os-sub-tp53", "astral2", "overall-survival", "astral2Tp53", "In ASTRAL-2, among 58 patients with TP53-mutated relapsed or refractory AML, guadecitabine versus physician treatment choice showed no significant difference in overall survival (hazard ratio 0.85, 95% CI 0.48 to 1.49)."],
     ["38231126-os-sub-high-int", "astral2", "overall-survival", "astral2Sub", "In ASTRAL-2, among 63 relapsed or refractory AML patients in the high-intensity preselected treatment choice stratum, guadecitabine versus high-intensity therapy gave an overall survival hazard ratio of 1.10 (95% CI 0.63 to 1.95)."],

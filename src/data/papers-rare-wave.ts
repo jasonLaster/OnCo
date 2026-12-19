@@ -520,7 +520,7 @@ export const papersRareWave: PaperInput[] = [
     authors: "Johnson P, Federico M, Kirkwood A, et al.", paperType: "rct", participants: 1214, changedPractice: true,
     findings: ["Three-year progression-free survival 85.7 percent with continued ABVD versus 84.4 percent with AVD after a negative interim PET.", "Fewer pulmonary and other toxic effects without bleomycin; PET-positive patients escalated to BEACOPP had 67.5 percent three-year progression-free survival."],
     whatItMeans: "An interim PET scan after two cycles guides treatment of advanced Hodgkin lymphoma: drop bleomycin if negative, intensify if positive.",
-    caveats: ["The non-inferiority margin for AVD was not formally met in the intention-to-treat analysis, though the difference was small.", "Predates brentuximab vedotin and nivolumab combinations, which now often replace ABVD."],
+    caveats: ["The non-inferiority margin for AVD was not formally met in the intention-to-treat analysis, though the difference was small. It was met in a 2024 report with 7.3 years of follow-up (difference 1.3 points, 95% CI -3.0 to 4.7).", "Predates brentuximab vedotin and nivolumab combinations, which now often replace ABVD."],
     links: [{ label: "N Engl J Med 2016", url: "https://doi.org/10.1056/NEJMoa1510093" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/27332902/" }],
     cancers: ["advanced-stage-classical-hodgkin-lymphoma"], drugs: ["doxorubicin", "vinblastine", "dacarbazine"], trials: ["rathl"], journals: ["nejm"] }),
 

@@ -1,0 +1,38 @@
+{
+  "pmid": "39227450",
+  "reviewedBy": "Codex",
+  "endpoints": {
+    "Very good partial response or better": {
+      "decision": "none",
+      "note": "The separate response category has no exact canonical endpoint."
+    },
+    "Complete response or better": {
+      "decision": "none",
+      "note": "The separate response category has no exact canonical endpoint."
+    },
+    "Time to next treatment or death": {
+      "decision": "none",
+      "note": "This composite includes death as well as subsequent treatment."
+    },
+    "Infections of any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The incidence of infections was higher in the D-VMP group (75.7%) versus the VMP group (50.7%), as was the incidence of grade 3/4 infections (46.5% vs. 31.0%)."
+    },
+    "Grade 3 or 4 infections": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The incidence of infections was higher in the D-VMP group (75.7%) versus the VMP group (50.7%), as was the incidence of grade 3/4 infections (46.5% vs. 31.0%)."
+    },
+    "Discontinuation of daratumumab due to treatment-emergent adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Within the D-VMP group, 13 (9.0%) patients experienced a TEAE that led to the discontinuation of daratumumab, with the TEAE considered related to daratumumab treatment in 7 (4.9%) patients."
+    },
+    "Discontinuation of daratumumab due to related adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Within the D-VMP group, 13 (9.0%) patients experienced a TEAE that led to the discontinuation of daratumumab, with the TEAE considered related to daratumumab treatment in 7 (4.9%) patients."
+    }
+  }
+}

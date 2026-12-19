@@ -241,7 +241,7 @@ const raw: TrialInput[] = [
     tldr: "A TROP2 ADC helped in non-squamous lung cancer but not squamous, and the overall survival result fell short.",
     summary: "TROPION-Lung01, trial NCT04656652 sponsored by AstraZeneca and Daiichi Sankyo and reported in 2023, found that the TROP2 antibody-drug conjugate datopotamab deruxtecan helped in previously treated non-squamous non-small-cell lung cancer but not in squamous disease, and that the overall survival result fell short. It randomised 604 patients to datopotamab deruxtecan or docetaxel, met its primary progression-free survival endpoint with a modest effect driven by the non-squamous subgroup, while overall survival, also a primary endpoint, was not significantly different. It led to a narrowed EGFR-mutant approval based on TROPION-Lung05 rather than an all-comers indication, and whether TROP2 ADCs have a place in lung cancer without a driver mutation is the open question.",
     result: "PFS HR 0.75; OS HR 0.94.",
-    drugs: ["datopotamab-deruxtecan"], cancers: ["nsclc", "pdl1-high-nsclc"], links: [ct("NCT04656652")], people: ["benjamin-besse"] }),
+    drugs: ["datopotamab-deruxtecan"], cancers: ["nsclc", "pdl1-high-nsclc"], keyPapers: ["paper-tropion-lung01"], links: [ct("NCT04656652")], people: ["benjamin-besse"] }),
   t({ id: "codebreak-300", technologies: ["kras-inhibitors"], name: "CodeBreaK 300", nct: "NCT05198934", phase: "3", status: "positive", yearReported: 2023, sponsor: "Amgen",
     setting: "KRAS G12C colorectal cancer, previously treated: sotorasib + panitumumab vs standard of care",
     tldr: "CodeBreaK 300 showed that a KRAS drug needs an EGFR antibody partner to work in colorectal cancer.",

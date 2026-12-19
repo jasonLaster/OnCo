@@ -1,0 +1,43 @@
+{
+  "pmid": "38557775",
+  "reviewedBy": "gemini-4-neon",
+  "groups": {
+    "Axicabtagene ciloleucel": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "axi-cel",
+      "drugIds": ["axicabtagene-ciloleucel"],
+      "evidence": "Patients were randomized 1:1 to axi-cel or investigator-selected standard chemoimmunotherapy, stratified by response to first-line therapy and second-line age-adjusted International Prognostic Index (IPI).5"
+    },
+    "Standard care": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "standard care",
+      "evidence": "Patients randomized to standard care received 2 to 3 cycles of protocol-defined, investigator-selected platinum–based chemoimmunotherapy, and those who had a complete response (CR) or partial response (PR) proceeded to HDT-ASCT."
+    },
+    "High baseline MTV (> median)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Baseline metabolic tumor volume (FDG PET-CT)",
+      "evidence": "Low and high MTV were defined as MTV less than or equal to median and greater than median, respectively."
+    },
+    "Low baseline MTV (<= median)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Baseline metabolic tumor volume (FDG PET-CT)",
+      "evidence": "Low and high MTV were defined as MTV less than or equal to median and greater than median, respectively."
+    },
+    "Baseline MTV > best threshold": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Baseline metabolic tumor volume (FDG PET-CT)",
+      "evidence": "The best MTV threshold was based on log-rank statistics that resulted in the greatest separation (ie, lowest P value) between the high-MTV and low-MTV curves for EFS and PFS within each arm (ie, 4 different thresholds)."
+    },
+    "Baseline MTV <= best threshold": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Baseline metabolic tumor volume (FDG PET-CT)",
+      "evidence": "The best MTV threshold was based on log-rank statistics that resulted in the greatest separation (ie, lowest P value) between the high-MTV and low-MTV curves for EFS and PFS within each arm (ie, 4 different thresholds)."
+    }
+  }
+}

@@ -6,7 +6,8 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs, promisify } from "node:util";
 import { z } from "zod";
-import { defaultModel, models, reportedModels } from "./models";
+import { agyJudgeModel, agyModelId, defaultModel, isAgyModel, models, reportedModels } from "./models";
+import { listTools } from "./mcp-server";
 import { available, conditions, isEvidenceSet, permission, researchLimit, schedule, systemPrompt, toolAudit, type Condition } from "./conditions";
 import { createHash } from "node:crypto";
 import { tasks, type Task } from "./tasks";
@@ -54,6 +55,63 @@ export function selectTasks(set: string, only?: string): (Task | Decision | Char
   return selected;
 }
 
+const agyResponse = z.object({
+  response: z.string().trim().min(1), status: z.literal("SUCCESS"),
+  duration_seconds: z.number(), num_turns: z.number(),
+  usage: z.record(z.string(), z.unknown()).optional(),
+});
+
+const agyDenySettings = JSON.stringify({
+  permissions: {
+    allow: ["mcp(onco_onco/*)", "mcp(onco/*)"],
+    deny: ["read_file(*)", "write_file(*)", "read_url(*)", "execute_url(*)", "download_url(*)", "command(*)"],
+  },
+});
+
+function toolCatalogNote(arm: Condition) {
+  const level = permission(arm);
+  if (level === "bare") return "";
+  const tools = listTools(level);
+  return "\n\n## Available OnCo MCP Tools (ServerName: `onco_onco`)\n\nCall these tools via `call_mcp_tool` with `ServerName: \"onco_onco\"`, `ToolName`, and `Arguments`:\n" +
+    tools.map(t => `- \`${t.name}\`: ${t.description} Schema: ${JSON.stringify(t.inputSchema)}`).join("\n");
+}
+
+function setupAgySandbox(dir: string, system: string, arm: Condition, log: string, lookups?: number, protocols = false, excludeDefaults = false) {
+  mkdirSync(join(dir, ".git"), { recursive: true, mode: 0o700 });
+  mkdirSync(join(dir, ".agents", "agents", "eval-arm"), { recursive: true, mode: 0o700 });
+  writeFileSync(join(dir, ".agents", "agents", "eval-arm", "agent.md"),
+    `---\nname: eval-arm\ndescription: Isolated oncology benchmark agent.\nexcludeDefaultComponents: ${excludeDefaults}\nmainAgent: true\nsubagent: false\ntools: []\n---\n\n${system}${excludeDefaults ? "" : toolCatalogNote(arm)}\n`);
+  const level = permission(arm);
+  if (level !== "bare" && !excludeDefaults) {
+    mkdirSync(join(dir, ".agents", "plugins", "onco"), { recursive: true, mode: 0o700 });
+    writeFileSync(join(dir, ".agents", "plugins", "onco", "plugin.json"), JSON.stringify({ name: "onco" }));
+    writeFileSync(join(dir, ".agents", "plugins", "onco", "mcp_config.json"), JSON.stringify({
+      mcpServers: {
+        onco: {
+          command: process.execPath,
+          args: ["run", server, "--arm", level, "--log", log, ...(protocols ? ["--protocols"] : []), ...(lookups ? ["--lookups", String(lookups)] : [])],
+        },
+      },
+    }));
+  }
+}
+
+async function invokeAgy(dir: string, modelId: string, prompt: string, env: NodeJS.ProcessEnv, timeout: number) {
+  const args = ["--model", modelId, "--agent", "eval-arm", "--disable-slash-commands",
+    "--output-format", "json", "--dangerously-skip-permissions", "--settings", agyDenySettings,
+    `-p=${prompt}`];
+  const { stdout } = await execute("agy", args, { cwd: dir, env, timeout, maxBuffer: 8_000_000, encoding: "utf8" });
+  const raw = JSON.parse(stdout);
+  const parsed = agyResponse.safeParse(raw);
+  if (!parsed.success) throw new Error("Invalid agy response");
+  const d = parsed.data;
+  return {
+    result: d.response, is_error: false as const, total_cost_usd: 0,
+    usage: d.usage ?? {}, num_turns: d.num_turns, duration_ms: Math.round(d.duration_seconds * 1000),
+    modelIds: [modelId],
+  };
+}
+
 async function runOne(task: Task | Decision | Chart, arm: Condition, model: string, root: string, out: string, lookups?: number) {
   const key = arm + "-" + task.id;
   const cwd = join(root, "sandbox", key);
@@ -66,20 +124,29 @@ async function runOne(task: Task | Decision | Chart, arm: Condition, model: stri
   const base = { id: task.id, category: task.category, arm, model, question,
     systemHash: createHash("sha256").update(systemPrompt(arm, lookups)).digest("hex"),
     title: "title" in task ? task.title : undefined, requireSource: chart ? true : "figures" in task ? !!task.requireSource : undefined };
-  // Local Claude login only. No inherited API keys, custom endpoints, preload hooks or provider flags.
+  // Local CLI login only. No inherited API keys, custom endpoints, preload hooks or provider flags.
   const env = Object.fromEntries(["HOME", "USER", "PATH", "LANG", "TMPDIR", "SHELL", "LOGNAME"]
     .map(k => [k, process.env[k]])) as NodeJS.ProcessEnv;
+  const useAgy = isAgyModel(model);
   try {
-    const { stdout } = await execute("claude", cliArgs(arm, model, log, question, lookups, !!chart || clinicalCase(task.category)), {
-      cwd, env, timeout: 240_000, maxBuffer: 8_000_000, encoding: "utf8",
-    });
-    const raw = JSON.parse(stdout);
-    const parsed = response.safeParse(raw);
-    if (!parsed.success) throw new Error("Invalid Claude response");
-    const data = parsed.data;
-    const modelIds = reportedModels(raw.modelUsage);
-    if (modelIds.length && !modelIds.some(id => id.split("-").includes(model))) {
-      throw new Error("Reported model differs from the requested family");
+    let data: z.infer<typeof response>;
+    let modelIds: string[];
+    if (useAgy) {
+      setupAgySandbox(cwd, systemPrompt(arm, lookups), arm, log, lookups, !!chart || clinicalCase(task.category), permission(arm) === "bare");
+      const outAgy = await invokeAgy(cwd, agyModelId(model), question, env, 300_000);
+      ({ modelIds, ...data } = outAgy);
+    } else {
+      const { stdout } = await execute("claude", cliArgs(arm, model, log, question, lookups, !!chart || clinicalCase(task.category)), {
+        cwd, env, timeout: 240_000, maxBuffer: 8_000_000, encoding: "utf8",
+      });
+      const raw = JSON.parse(stdout);
+      const parsed = response.safeParse(raw);
+      if (!parsed.success) throw new Error("Invalid Claude response");
+      data = parsed.data;
+      modelIds = reportedModels(raw.modelUsage);
+      if (modelIds.length && !modelIds.some(id => id.split("-").includes(model))) {
+        throw new Error("Reported model differs from the requested family");
+      }
     }
     const calls = audit();
     const seen = new Set(calls.readIds?.flat());
@@ -90,15 +157,28 @@ async function runOne(task: Task | Decision | Chart, arm: Condition, model: stri
     // Use a fresh tool-free process with no transcript, condition or lookup history.
     const attempts = [];
     for (let attempt = 0; attempt < 2; attempt++) {
-      const args = cliArgs("bare", "opus", "", judgePrompt(chart, data.result));
-      args[args.indexOf("--system-prompt") + 1] = judgeSystem;
       try {
-        const { stdout } = await execute("claude", args, { cwd, env, timeout: 120_000, maxBuffer: 8_000_000, encoding: "utf8" });
-        const raw = JSON.parse(stdout);
-        const judge = response.parse(raw);
-        const models = reportedModels(raw.modelUsage);
-        attempts.push({ ...judge, models });
-        if (!models.some(id => id.startsWith("claude-opus-"))) break;
+        let judge: z.infer<typeof response>;
+        let judgeModels: string[];
+        if (useAgy) {
+          const jdir = join(root, "judge", `${key}-${attempt}`);
+          mkdirSync(jdir, { recursive: true, mode: 0o700 });
+          setupAgySandbox(jdir, judgeSystem, "bare", "", undefined, false, true);
+          const outJudge = await invokeAgy(jdir, agyJudgeModel, judgePrompt(chart, data.result), env, 150_000);
+          ({ modelIds: judgeModels, ...judge } = outJudge);
+        } else {
+          const args = cliArgs("bare", "opus", "", judgePrompt(chart, data.result));
+          args[args.indexOf("--system-prompt") + 1] = judgeSystem;
+          const { stdout } = await execute("claude", args, { cwd, env, timeout: 120_000, maxBuffer: 8_000_000, encoding: "utf8" });
+          const raw = JSON.parse(stdout);
+          judge = response.parse(raw);
+          judgeModels = reportedModels(raw.modelUsage);
+          if (!judgeModels.some(id => id.startsWith("claude-opus-"))) {
+            attempts.push({ ...judge, models: judgeModels });
+            break;
+          }
+        }
+        attempts.push({ ...judge, models: judgeModels });
         const evidence = readJudgment(chart, data.result, judge.result);
         return { ...completed, attempts, evidence, error: undefined, grade: gradeChart(chart, data.result, evidence) };
       } catch {
@@ -112,7 +192,7 @@ async function runOne(task: Task | Decision | Chart, arm: Condition, model: stri
       e && typeof e === "object" && "code" in e && e.code != null ? String(e.code) : "invalid output";
     let calls;
     try { calls = audit(); } catch { /* a terminated server may leave an incomplete log */ }
-    return { ...base, ...calls, error: "Claude invocation failed (" + code + ")", grade: grade("") };
+    return { ...base, ...calls, error: (useAgy ? "Agy" : "Claude") + " invocation failed (" + code + ")", grade: grade("") };
   }
 }
 

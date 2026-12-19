@@ -532,3 +532,33 @@ The live Explorer build `0c43cf0b6` is an ancestor of `main`, and no Explorer fi
 
 The daily check reads complete days only. It still shows the same four regressions from 17 December. No new
 threads were launched.
+
+## Delta, 18 December 5:35 PM PT
+
+The last full hour is 4 PM PT. All nine hourly curves are within margin of the active-hour median for the
+previous 24 hours.
+
+| Curve | 4 PM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | --- |
+| Estimated Modal $ | 1.11 | 0.76 | ok (volume) |
+| Modal $ per job | 0.0096 | 0.0112 | ok |
+| Failed share of Modal $ | 18.5% | 15.2% | ok, but up two hours running (7.0%, 10.1%, 18.5%) |
+| CPU used of requested | 95% | 97% | ok |
+| Jobs over memory request | 24.3% | 30.8% | ok |
+| Mean job wall seconds | 91 | 103 | ok |
+| Tokens per verified result | 92,415 | 97,664 | ok |
+| Full-suite runs | 0 | 0 | at target |
+
+**Failed-job dollars come from the gates, not from a broken file.** In pools 470 to 510, 22 of 40 had at least one
+failed gate run on Modal, which added 34 runs. Fifteen of those runs failed the null-strata ceiling in
+`gates.test.ts` (173 or 181 rows against a bound of 169). Two failed the unsourced-number check. The assertion
+prints only a count, so each worker rebuilds the closure to find the new rows. Each failure costs a Modal round
+trip and agent tokens. Pool 505 had seven failed commands and 2,004 uncached tokens per verified result. The
+median for pools 505 to 507 is 1,453, against 1,182 for pools 490 to 495. The ingestion queue manager has routed a fix
+to Codex on branch `t3/gate-precheck`. The fix names the rows in the assertion, leaves the bound unchanged, and adds a
+pool pre-check that runs before the gates (`fb-724736764f19b8c2430bd5e0`).
+
+The traced Modal day is $14.72 through 4 PM PT, against today's $25 cap. Pools 505 to 507 have assign, run and merge
+events. Pools 508 to 510 are assigned. Hosted Convex is on edition 25, and all five AI search questions were parsed
+by the model. The live Explorer build `0c43cf0b6` is an ancestor of `main`, and no Explorer file has changed since.
+`main`, `fork/main` and the PR 571 branch are all at `38f1641dc`. No new threads were launched.

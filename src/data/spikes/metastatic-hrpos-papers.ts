@@ -85,7 +85,7 @@ const spike: Spike = {
     { id: "paloma-2", keyPapers: ["paper-paloma-2-os-2024"] },
     { id: "emerald", keyPapers: ["paper-emerald-elacestrant-jco-2022"] },
     { id: "postmonarch", keyPapers: ["paper-postmonarch-pfs-2025", "paper-postmonarch-os-2026"] },
-    { id: "tropics-02", keyPapers: ["paper-tropics-02-pfs-2022"] },
+    { id: "tropics-02", keyPapers: ["paper-tropics-02-pfs-2022", "paper-rugo-tropics-02-hrqol-oncologist-2024"] },
   ],
 };
 export default spike;

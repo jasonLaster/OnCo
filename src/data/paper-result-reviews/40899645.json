@@ -1,0 +1,60 @@
+{
+  "pmid": "40899645",
+  "reviewedBy": "Codex",
+  "endpoints": {
+    "Local control": {
+      "decision": "none",
+      "note": "Local control measures freedom from pelvic failure after surgery."
+    }
+  },
+  "groups": {
+    "CapIriRT": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "CapIriRT",
+      "drugIds": [
+        "capecitabine",
+        "irinotecan"
+      ],
+      "evidence": "From November 2015 to December 2017, this randomized, open‐label, multicenter, phase III trial enrolled 360 patients with LARC and assigned them in a 1:1 ratio to CapIriRT (radiation with capecitabine combined with irinotecan followed by irinotecan and capecitabine) or CapRT (radiation with concurrent capecitabine followed by oxaliplatin and capecitabine)."
+    },
+    "CapIriRT, UGT1A1 *1/*1": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "UGT1A1",
+      "evidence": "Among patients with the UGT1A1 *1/*1 genotype, 36.8% (49/133) of those in the CapIriRT group experienced grade 3‐4 adverse events, compared to 6.8% (9/133) in the CapRT group (Supplementary Table S3 ). For patients with the UGT1A1 *1/*28 genotype, grade 3‐4 adverse events were reported in 42.2% (19/45) of the CapIriRT group versus 4.4% (2/45) in the CapRT group.",
+      "note": "Genotype stratum within the CapIriRT arm."
+    },
+    "CapIriRT, UGT1A1 *1/*28": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "UGT1A1",
+      "evidence": "Among patients with the UGT1A1 *1/*1 genotype, 36.8% (49/133) of those in the CapIriRT group experienced grade 3‐4 adverse events, compared to 6.8% (9/133) in the CapRT group (Supplementary Table S3 ). For patients with the UGT1A1 *1/*28 genotype, grade 3‐4 adverse events were reported in 42.2% (19/45) of the CapIriRT group versus 4.4% (2/45) in the CapRT group.",
+      "note": "Genotype stratum within the CapIriRT arm."
+    },
+    "CapRT": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "CapRT",
+      "drugIds": [
+        "capecitabine",
+        "oxaliplatin"
+      ],
+      "evidence": "From November 2015 to December 2017, this randomized, open‐label, multicenter, phase III trial enrolled 360 patients with LARC and assigned them in a 1:1 ratio to CapIriRT (radiation with capecitabine combined with irinotecan followed by irinotecan and capecitabine) or CapRT (radiation with concurrent capecitabine followed by oxaliplatin and capecitabine)."
+    },
+    "CapRT, UGT1A1 *1/*1": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "UGT1A1",
+      "evidence": "Among patients with the UGT1A1 *1/*1 genotype, 36.8% (49/133) of those in the CapIriRT group experienced grade 3‐4 adverse events, compared to 6.8% (9/133) in the CapRT group (Supplementary Table S3 ). For patients with the UGT1A1 *1/*28 genotype, grade 3‐4 adverse events were reported in 42.2% (19/45) of the CapIriRT group versus 4.4% (2/45) in the CapRT group.",
+      "note": "Genotype stratum within the CapRT arm."
+    },
+    "CapRT, UGT1A1 *1/*28": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "UGT1A1",
+      "evidence": "Among patients with the UGT1A1 *1/*1 genotype, 36.8% (49/133) of those in the CapIriRT group experienced grade 3‐4 adverse events, compared to 6.8% (9/133) in the CapRT group (Supplementary Table S3 ). For patients with the UGT1A1 *1/*28 genotype, grade 3‐4 adverse events were reported in 42.2% (19/45) of the CapIriRT group versus 4.4% (2/45) in the CapRT group.",
+      "note": "Genotype stratum within the CapRT arm."
+    }
+  }
+}

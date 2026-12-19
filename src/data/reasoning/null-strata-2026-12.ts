@@ -42,6 +42,22 @@ function stratum(result: string, group: string, applicability: Record<string, st
 // Each entry names the supporting result so a change to the claim cannot silently orphan its subgroup lines.
 const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = [
 
+  // PORTEC-3 at ten years. Molecular groups limit generalisation from the trial and
+  // from the classified subset. Neither is a test of interaction between classes.
+  ["ft25-portec-os-claim", "40921169-all-os-hr", [
+    stratum("40921169-mmrd-os-hr", "Mismatch repair deficiency", { subgroup, analysis: postHoc }),
+    stratum("40921169-nsmp-os-hr", "No specific molecular profile", { subgroup, analysis: postHoc }),
+    stratum("40921169-classified-0", "Molecularly classified tumours", { subgroup, analysis: postHoc }, "The model also adjusts for molecular class and other prognostic factors."),
+  ]],
+  ["40921169-all-rfs-hr-claim", "40921169-all-rfs-hr", [
+    stratum("40921169-mmrd-rfs-hr", "Mismatch repair deficiency", { subgroup, analysis: postHoc }),
+    stratum("40921169-nsmp-rfs-hr", "No specific molecular profile", { subgroup, analysis: postHoc }),
+  ]],
+  ["40921169-classified-1-claim", "40921169-classified-1", [
+    stratum("40921169-mmrd-rfs-hr", "Mismatch repair deficiency", { subgroup, analysis: postHoc }),
+    stratum("40921169-nsmp-rfs-hr", "No specific molecular profile", { subgroup, analysis: postHoc }),
+  ]],
+
   // RATIONALE-302, overlapping post hoc subsets of the same survival comparison.
   ["40179324-itt-os-claim", "40179324-itt-os", [
     stratum("40179324-wt-os", "Wild-type NOTCH1", { subgroup, analysis: postHoc }),

@@ -1,6 +1,6 @@
 import type { Situation } from "@/lib/reasoning/situation";
 import batch from "../paper-results-fulltext-pool534-trials-2026-12-18.json";
-import { definePool, intervalSpansOne, type PoolDesign, type PoolRow, type SliceAdditions } from "./ingestion-pool";
+import { definePool, descriptiveAnalysis, intervalSpansOne, type PoolDesign, type PoolRow, type SliceAdditions } from "./ingestion-pool";
 
 const gastricPm = {
   cancer: "gastric",
@@ -145,8 +145,8 @@ const designs = {
 
 const limits = {
   gastripecMain: "GASTRIPEC-I was open label, closed early because of slow recruitment, and censored over half of randomised patients who stopped study treatment before cytoreductive surgery.",
-  gastripecSec: "GASTRIPEC-I was open label and closed early for slow recruitment; secondary endpoints were not adjusted for multiplicity and long-term survival curves were influenced by two long-term survivors.",
-  gastripecSafety: "GASTRIPEC-I was open label and closed early; perioperative grade three or higher adverse events differed between abstract and Results text, and supplement tables were unavailable.",
+  gastripecSec: "GASTRIPEC-I was open label and closed early for slow recruitment; secondary endpoints were not adjusted for multiplicity and long-term survival curves were influenced by two long-term survivors. People who stopped trial treatment early were censored for progression and metastasis. The Fleming-Harrington test gives more weight to later events.",
+  gastripecSafety: "GASTRIPEC-I was open label and closed early. Surgical and postoperative rates count only people who reached that stage, so the arms are no longer the randomised groups. The Results text prints a higher perioperative rate for HIPEC than the abstract, and supplement tables were unavailable.",
   gastripecCcr0: "This subgroup is defined by complete cytoreduction achieved after randomisation in a small subset of an early-stopped open-label trial, so it is vulnerable to post-randomisation selection bias.",
   foxtrotNac: "Preoperative obstruction was studied within one arm of FOxTROT with a small event count, and one patient withdrew data after randomisation.",
   foxtrotObs: "Comparison of obstructed versus unobstructed patients within the FOxTROT neoadjuvant arm is non-randomised, had few obstructed events, and had missing values for several surgical and pathological items.",
@@ -155,7 +155,7 @@ const limits = {
   skySecondary: "Secondary endpoints in the SKYSCRAPER-02 full analysis set were not formally alpha-controlled after the primary endpoints missed statistical significance.",
   skySubgroup: "Exploratory subgroup analyses in SKYSCRAPER-02 had small sample sizes, no multiplicity adjustment and unstratified estimates in brain metastasis strata.",
   skySafety: "Safety analyses in SKYSCRAPER-02 were descriptive in treated patients; individual adverse-event tables and online supplements were unavailable in the PubMed Central XML.",
-  gemOverall: "This biomarker substudy analysed patients from PETHEMA/GEM trials with stored serum samples, without a concurrent untreated comparator and without modern anti-CD38 or CAR-T therapy.",
+  gemOverall: "This biomarker substudy analysed patients from PETHEMA/GEM trials with stored serum samples, without a concurrent untreated comparator and without modern anti-CD38 or CAR-T therapy. Everyone had done well enough to enter the maintenance trial, so survival here is likely to be better than for all newly diagnosed patients.",
   gemPrognosis: "This observational biomarker analysis within PETHEMA/GEM trials had modest landmark sample sizes, no external validation, and predates anti-CD38, bispecific and CAR-T regimens.",
 } as const;
 
@@ -236,8 +236,9 @@ export const pool534 = definePool({
       if (r.groupBasis === "measured-characteristic") return "prognosis";
       if (r.groupBasis === "observed-outcome") return r.endpointType === "safety" ? "safety" : "rate";
       if (r.groupBasis === "single-group") return r.endpointType === "safety" ? "safety" : "rate";
-      if (r.subgroup) return "rate";
       if (r.endpointType === "safety") return "safety";
+      // Whether surgery could be completed was settled before HIPEC was given, so the row cannot show an effect of it.
+      if (descriptiveAnalysis(r) || r.id === "37906724-crs-completed") return "rate";
       return "effect";
     },
     inference(r) {
@@ -268,7 +269,7 @@ export const pool534 = definePool({
     ["37906724-pfs-median", "gastripec", "progression-free-survival", "gastripecSec",
       "In GASTRIPEC-I for gastric cancer with synchronous peritoneal metastases, median progression-free survival was 7.1 months (95% CI 3.7 to 10.5, n = 52) with cytoreductive surgery plus HIPEC versus 3.5 months (95% CI 3.0 to 7.0, n = 53) with cytoreductive surgery alone (P = 0.0472)."],
     ["37906724-mfs-median", "gastripec", "distant-disease-free-survival", "gastripecSec",
-      "In GASTRIPEC-I for gastric cancer with synchronous peritoneal metastases, median other distant metastasis-free survival was 10.2 months (95% CI 7.7 to 14.7, n = 52) with cytoreductive surgery plus HIPEC versus 9.2 months (95% CI 6.8 to 11.5, n = 53) with cytoreductive surgery alone (Fleming-Harrington P = 0.0286)."],
+      "In GASTRIPEC-I for gastric cancer with synchronous peritoneal metastases, median other distant metastasis-free survival was 10.2 months (95% CI 7.7 to 14.7) with cytoreductive surgery plus HIPEC versus 9.2 months (95% CI 6.8 to 11.5) with cytoreductive surgery alone (Fleming-Harrington P = 0.0286)."],
     ["37906724-crs-completed", "gastripec", "treatment-received", "gastripecMain",
       "In GASTRIPEC-I for gastric cancer with synchronous peritoneal metastases, cytoreductive surgery aiming for complete cytoreduction was possible in 28 of 52 patients (53.8%) assigned to HIPEC and 22 of 53 patients (41.5%) assigned to surgery alone."],
     ["37906724-qol-global", "gastripec", "quality-of-life", "gastripecSec",
@@ -276,9 +277,9 @@ export const pool534 = definePool({
     ["37906724-ae-g3-preop", "gastripec", "adverse-event", "gastripecSafety",
       "In the GASTRIPEC-I safety analysis set (50 patients per arm), grade 3 or higher adverse events during preoperative chemotherapy occurred in 46.0% of the HIPEC arm and 62.0% of the cytoreductive surgery alone arm (P = 0.160)."],
     ["37906724-ae-g3-periop", "gastripec", "adverse-event", "gastripecSafety",
-      "In the GASTRIPEC-I safety analysis set (50 patients per arm), grade 3 or higher adverse events during perioperative treatment occurred in 46.3% of the HIPEC arm in the Results text (the abstract prints a lower figure) and 38.1% of the cytoreductive surgery alone arm (P = 0.79)."],
+      "In GASTRIPEC-I, among people who reached surgery, grade 3 or higher adverse events during perioperative treatment occurred in 43.6% of the HIPEC arm and 38.1% of the cytoreductive surgery alone arm (P = 0.79)."],
     ["37906724-ae-g3-postop", "gastripec", "adverse-event", "gastripecSafety",
-      "In the GASTRIPEC-I safety analysis set (50 patients per arm), grade 3 or higher adverse events during postoperative chemotherapy occurred in 43.5% of the HIPEC arm and 76.9% of the cytoreductive surgery alone arm (P = 0.08)."],
+      "In GASTRIPEC-I, among people who reached postoperative chemotherapy, grade 3 or higher adverse events during that stage occurred in 43.5% of the HIPEC arm and 76.9% of the cytoreductive surgery alone arm (P = 0.08)."],
     ["37906724-mortality-30d", "gastripec", "adverse-event", "gastripecSafety",
       "In GASTRIPEC-I, one patient (2.6%) in the cytoreductive surgery plus HIPEC arm died from treatment-related renal insufficiency within 30 days after surgery, whereas nobody died in the surgery alone arm."],
     ["37906724-os-ccr0-test", "gastripec", "overall-survival", "gastripecCcr0",

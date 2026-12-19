@@ -97,7 +97,7 @@ export const decisions: DecisionModelInput[] = [{
       id: "chl-drop-bleomycin", label: "Continue with AVD after a negative PET following two cycles of ABVD",
       appliesTo: s.rathl, intervention: arms.rathl.comparator,
       argumentsFor: [
-        reason("rathl-os", "Three-year overall survival was similar whether bleomycin was stopped or continued."),
+        reason("rathl-os", "Seven-year overall survival was similar whether bleomycin was stopped or continued."),
         reason("rathl-lung", "Dropping bleomycin reduced severe breathing and lung complications."),
         reason("rathl-pfs", "The original analysis narrowly missed its non-inferiority margin. Longer follow-up met it."),
       ],

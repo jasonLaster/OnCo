@@ -74,7 +74,7 @@ export const papersPool533: PaperInput[] = [
     technologies: ["cancer-associated-thrombosis"],
     terms: ["vte", "thrombocytopenia"],
     participants: 1045,
-    tldr: "In a post hoc analysis of Hokusai VTE Cancer, mild thrombocytopenia roughly doubled major and clinically relevant non-major bleeding at 180 days without reducing recurrent clots.",
+    tldr: "In a post hoc analysis of Hokusai VTE Cancer, mild thrombocytopenia was associated with roughly double the rate of major and clinically relevant non-major bleeding at 180 days, with no significant difference in recurrent clots.",
     summary: "This post hoc analysis grouped 1,045 participants from Hokusai VTE Cancer by whether platelet counts were 100 × 10⁹/L or lower at baseline, one month or three months (101 patients) versus above that threshold (944 patients). Patients with platelet counts below 50 × 10⁹/L at enrolment had been excluded from the trial. Competing-risk models estimated 180-day bleeding and recurrent thrombosis from randomisation.",
     findings: [
       "Major bleeding at 180 days was 9.0% with thrombocytopenia versus 4.0% without (sub-distribution hazard ratio 2.4, P = 0.02), and clinically relevant non-major bleeding was 17.9% versus 9.6% (sub-distribution hazard ratio 2.0, P = 0.01).",
@@ -84,8 +84,8 @@ export const papersPool533: PaperInput[] = [
     whatItMeans: "Even mild drops in platelet counts signal higher bleeding risk during anticoagulation for cancer-associated thrombosis, and bleeding patterns between edoxaban and dalteparin differed by tumour type in small post hoc subgroups.",
     caveats: [
       "This analysis was post hoc and patients were not stratified by platelet count at randomisation; thrombocytopenia was partly defined using post-randomisation counts at one and three months.",
-      "The Results text states that within the 101 thrombocytopenic patients there were 33 with gastrointestinal malignancies and 78 with non-gastrointestinal malignancies (sum 111), and the Discussion prints 8.9 for 180-day major bleeding where the Results and Abstract print 9.0%.",
-      "Tables 1 to 3 appear as image graphics rather than XML tables in PubMed Central, so confidence intervals and arm-level subgroup denominators printed only in tables could not be verified.",
+      "The Results text gives 33 patients with gastrointestinal cancers and 78 with other cancers among 101 with thrombocytopenia, which adds up to 111. Table 3 in the typeset article gives 23 with gastrointestinal cancers (12 on edoxaban and 11 on dalteparin), which fits the total. The Discussion prints 8.9 for 180-day major bleeding where the Results and Abstract print 9.0%.",
+      "Tables 1 to 3 are images in PubMed Central, so their figures are not stored as results. Table 2 in the typeset article prints 95% confidence intervals of 1.19 to 5.06 for major bleeding, 1.21 to 3.32 for clinically relevant non-major bleeding and 0.70 to 2.60 for recurrent clots. It also prints P = 0.007 for clinically relevant non-major bleeding where the text prints 0.01.",
     ],
   },
   {
@@ -137,16 +137,17 @@ export const papersPool533: PaperInput[] = [
       }],
     },
     tldr: "At 7.3 years median follow-up in RATHL, omitting bleomycin after a negative interim PET scan met the predefined non-inferiority margin for three-year progression-free survival, and BEACOPP escalation for PET-positive disease remained durable without excess second cancers.",
-    summary: "This planned long-term follow-up of RATHL evaluated 1,201 eligible adults with newly diagnosed advanced classical Hodgkin lymphoma (stages IIB to IV, or IIA with bulk or at least three sites) treated with two cycles of ABVD followed by central interim PET review. The 933 PET2-negative patients randomised to continue ABVD or switch to AVD and the 172 PET2-positive patients escalated to BEACOPP or BEACOPP-14 were followed for a median of 7.3 years from registration.",
+    summary: "This long-term follow-up of RATHL evaluated 1,201 eligible adults with newly diagnosed advanced classical Hodgkin lymphoma (stages IIB to IV, or IIA with bulk or at least three sites) treated with two cycles of ABVD followed by central interim PET review. The 933 PET2-negative patients randomised to continue ABVD or switch to AVD and the 172 PET2-positive patients escalated to BEACOPP or BEACOPP-14 were followed for a median of 7.3 years from registration.",
     findings: [
       "Among 933 PET2-negative patients, three-year progression-free survival was 85.5% with ABVD and 84.3% with AVD (hazard ratio 1.10, 95% confidence interval 0.82 to 1.47); the 1.3 percentage-point difference (95% confidence interval -3.0 to 4.7) now fell within the predefined 5 percentage-point non-inferiority margin.",
       "Seven-year progression-free survival was 81% with ABVD and 79.2% with AVD, and seven-year overall survival was 93.2% with ABVD and 93.5% with AVD (hazard ratio 0.84, 95% confidence interval 0.51 to 1.37).",
       "Among 172 PET2-positive patients escalated to BEACOPP, seven-year progression-free survival was 65.9% and overall survival was 83.2%; seven-year cumulative incidence of second malignancies was 5.1% for ABVD, 5.8% for AVD and 2.5% for BEACOPP.",
     ],
-    whatItMeans: "Longer follow-up confirms that dropping bleomycin after a negative interim PET scan preserves disease control and survival while reducing treatment-related deaths (1 with AVD versus 8 with ABVD).",
+    whatItMeans: "Longer follow-up confirms that dropping bleomycin after a negative interim PET scan keeps disease control within the trial's margin, with similar survival at seven years. Fewer treatment-related deaths were recorded with AVD (1 versus 8 with ABVD), but the trial did not formally compare them.",
     caveats: [
       "The trial enrolled selected stage II patients (41.5%) alongside stages III and IV, and neither ECHELON-1 nor SWOG S1826 compared directly against response-adapted ABVD.",
       "Tables 1 and A1 are image graphics in PubMed Central, and subgroup analyses appear only in Appendix Figure A4 without printed subgroup hazard ratios or interaction P values in the text.",
+      "The text prints 2.8% (95% confidence interval 2.3 to 6.2) for Hodgkin-related deaths with AVD, an interval that sits unusually high around its estimate. Appendix Table A1 in the typeset article splits the treatment-related deaths into four during first-line ABVD and four after later treatment, against none and one with AVD.",
     ],
   },
   {
@@ -161,7 +162,11 @@ export const papersPool533: PaperInput[] = [
     drugs: ["gemcitabine", "capecitabine", "sargramostim"],
     participants: 148,
     analysisTiming: { dataCutoff: "2020-02-21", medianFollowUpMonths: 7.9 },
-    tldr: "In open-label phase 3 KG4/2015, adding GV1001 to gemcitabine and capecitabine extended median overall survival and time to progression under a dependent-censoring estimator, with similar response rates and toxicity.",
+    links: [
+      article("PMC10781743"), pubmed("37903909"), registry("NCT02854072"),
+      { label: "Published correction, December 2023", url: "https://doi.org/10.1038/s41416-023-02520-7" },
+    ],
+    tldr: "In open-label phase 3 KG4/2015, people given GV1001 with gemcitabine and capecitabine had longer median overall survival and time to progression than controls, with similar response rates and toxicity. Half the controls were not randomly assigned, so the trial cannot show that GV1001 caused the difference.",
     summary: "KG4/2015 enrolled 148 previously untreated patients with locally advanced or metastatic pancreatic ductal adenocarcinoma at 16 Korean hospitals (75 assigned to GV1001 with GM-CSF plus gemcitabine and capecitabine, all with high serum eotaxin above 81.02 pg/mL; 73 assigned to gemcitabine and capecitabine alone, comprising 36 randomised eotaxin-high and 37 non-randomly allocated eotaxin-low patients). Median follow-up was 7.9 months.",
     findings: [
       "In the full analysis set using a copula-graphic estimator for dependent censoring, median overall survival was 11.3 months with GV1001 versus 7.5 months in the control group (P = 0.021), median time to progression was 7.3 versus 4.5 months (P = 0.021), and median progression-free survival was 7.3 versus 4.6 months (P = 0.016).",
@@ -173,6 +178,7 @@ export const papersPool533: PaperInput[] = [
       "Although the Abstract describes a 1:1 randomisation in eotaxin-high patients, the Methods explain that eotaxin-high patients were randomised 2:1 while 37 eotaxin-low patients were non-randomly assigned to the control group so the control arm was half eotaxin-low; baseline sex also differed between arms (45.3% versus 63.0% male, P = 0.031).",
       "Differential censoring from consent withdrawal (43.8% control versus 24.0% GV1001, P = 0.011) led investigators to replace standard Kaplan-Meier and log-rank methods with a copula-graphic estimator, and no treatment-arm hazard ratio was reported.",
       "The control chemotherapy was gemcitabine plus capecitabine rather than FOLFIRINOX or gemcitabine plus nab-paclitaxel. In addition, the Results text prints 91 TTP events (51 versus 40) whereas Supplementary Table 4 prints 52/75 and 41/73, and the protein-array Results text prints inverted upper confidence bounds (0.20 to 0.068 and 0.18 to 0.076) where Supplementary Table S7 prints 0.20 to 0.68 and 0.18 to 0.76.",
+      "A correction published in December 2023 changed the eotaxin unit from ng/mL to pg/mL in the Methods and the Figure 1 caption. This record uses pg/mL. Supplementary Table S3 still prints ng/mL.",
     ],
   },
 ];

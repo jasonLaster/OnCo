@@ -212,7 +212,7 @@ const limits = {
   kn394Safe:
     "Safety was assessed in treated patients from Asia in KEYNOTE-394 with longer treatment duration in the pembrolizumab arm.",
   cm651PrimAll:
-    "CheckMate 651 missed both co-primary overall survival endpoints in this open-label trial; subsequent immunotherapy was much more frequent in the EXTREME arm, and the body text does not state the survival time origin.",
+    "CheckMate 651 missed both co-primary overall survival endpoints in this open-label trial; in people whose tumours had little or no PD-L1, the paper's subgroup figure shows shorter survival with the two immunotherapy drugs than with chemotherapy plus cetuximab; subsequent immunotherapy was much more frequent in the EXTREME arm, and the body text does not state the survival time origin.",
   cm651PrimCps20:
     "CheckMate 651 missed both co-primary overall survival endpoints; in this open-label trial the high PD-L1 cohort was smaller than the planned event target, the trial split its significance threshold between two endpoints, so the printed p value did not reach it, subsequent immunotherapy was common in the EXTREME arm, and the body text does not state the survival time origin.",
   cm651Sec:

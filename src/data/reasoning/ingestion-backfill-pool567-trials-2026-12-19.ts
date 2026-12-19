@@ -97,15 +97,15 @@ const limits = {
   preconnectSingle: "Open-label single-arm early-access study with no comparator arm; assessment intervals followed local standard of care and overall survival was not assessed because patients withdrew once the drug became commercially available.",
   preconnectDot: "Subgroups by completed cycles are defined after treatment begins, so survival and response rise with duration of treatment by construction rather than showing a causal effect of longer dosing.",
   preconnectQol: "Restricted to non-censored patients with definitive global health status deterioration or death in a single-arm study; time origin for quality-of-life deterioration is not stated in the report.",
-  preconnectNeut: "Observational exploratory time-dependent Cox association in a single-arm study; on-treatment neutropenia is a post-baseline event reflecting drug exposure rather than a randomized contrast.",
+  preconnectNeut: "Observational exploratory time-dependent Cox association in a single-arm study; on-treatment neutropenia is a post-baseline event reflecting drug exposure rather than a randomised contrast.",
   paolaPanel: "Exploratory post hoc subgroup analysis from the primary PAOLA-1 data cutoff with small subgroup sizes, individual-gene arm imbalances and wide confidence intervals that cannot rule out benefit or harm; all patients also received bevacizumab.",
   troikaSurv: "Secondary survival endpoint analysed in the per-protocol set with no prespecified equivalence margin; newer post-relapse anti-HER2 therapies were not assessed.",
-  troikaPcr: "Exploratory post-randomization prognostic association pooling both treatment arms in the per-protocol set.",
+  troikaPcr: "Exploratory post-randomisation prognostic association pooling both treatment arms in the per-protocol set.",
   troikaSafety: "Descriptive post-treatment follow-up safety summary limited to patients entering the post-treatment analysis set; excludes treatment-period events.",
-  astrumPfs: "Conducted solely at centres in China; baseline liver and lung metastases were not stratification factors; a small group of placebo-assigned patients received serplulimab in error but were analysed as randomized in the intention-to-treat set.",
+  astrumPfs: "Conducted solely at centres in China; baseline liver and lung metastases were not stratification factors; a small group of placebo-assigned patients received serplulimab in error but were analysed as randomised in the intention-to-treat set.",
   astrumOs: "Prespecified interim overall survival analysis conducted solely in China; Results and Figure 4b report one more death than the event count stated for the Methods alpha-spending adjustment, and subsequent immunotherapy use differed between arms.",
   astrumResp: "Secondary response endpoint in a China-only trial without formal multiplicity control across all secondary response comparisons.",
-  astrumSub: "Prespecified subgroup analysis without formal interaction testing or multiplicity control in a China-only trial; interim overall survival maturity.",
+  astrumSub: "Prespecified subgroup analysis without formal interaction testing or multiplicity control in a China-only trial. Survival results are from an interim analysis.",
   astrumSafety: "As-treated safety set in a China-only trial, moving placebo-assigned patients who received serplulimab in error into the serplulimab safety arm; longer mean treatment exposure in the serplulimab group.",
 } as const;
 
@@ -133,7 +133,7 @@ const additions = {
   },
   "her2-residual": {
     cohorts: [
-      { id: "p567-troika-mfas", trial: "troika", n: 502, description: "TROIKA modified full analysis set of randomized and treated patients with ERBB2-positive early breast cancer" },
+      { id: "p567-troika-mfas", trial: "troika", n: 502, description: "TROIKA modified full analysis set of randomised and treated patients with ERBB2-positive early breast cancer" },
       { id: "p567-troika-pps", trial: "troika", n: 474, containedIn: "p567-troika-mfas", description: "TROIKA per-protocol set without major protocol deviations affecting primary efficacy" },
       { id: "p567-troika-ptas", trial: "troika", n: 476, containedIn: "p567-troika-mfas", description: "TROIKA post-treatment safety analysis set (HD201 n = 234, referent trastuzumab n = 242)" },
     ],
@@ -160,9 +160,11 @@ export const pool567 = definePool({
     kind: (r, c) =>
       r.endpointType === "safety" || c.endpoint === "adverse-event" || c.endpoint === "treatment-discontinuation" || c.endpoint === "cardiac-event"
         ? "safety"
-        : c.design.comparatorKind === "none" || c.design.comparatorKind === "observation" || descriptiveAnalysis(r)
-          ? "rate"
-          : "effect",
+        : c.design.comparatorKind === "observation"
+          ? "prognosis"
+          : c.design.comparatorKind === "none" || descriptiveAnalysis(r)
+            ? "rate"
+            : "effect",
     inference: (r, c) => {
       if (r.endpointType === "safety") return "rate-description";
       if (c.design.comparatorKind === "none") return "single-arm";
@@ -172,7 +174,7 @@ export const pool567 = definePool({
     },
     uncontrolled: {
       when: (_r, c) => c.design.comparatorKind === "none" || c.design.comparatorKind === "observation",
-      note: "No concurrent randomized control group supports a causal treatment effect.",
+      note: "No concurrent randomised control group supports a causal treatment effect.",
     },
   },
   readings: [
@@ -288,27 +290,27 @@ export const pool567 = definePool({
 
     // --- 36732627 ASTRUM-007 ---
     ["36732627-pfs-irrc-hr", "astrumItt", "progression-free-survival", "astrumPfs",
-      "At the final progression-free survival analysis of ASTRUM-007 (551 randomized patients with PD-L1-positive oesophageal squamous cell carcinoma), adding serplulimab to chemotherapy yielded a stratified hazard ratio of 0.60 (95% confidence interval 0.48 to 0.75; P < 0.0001) on blinded independent review, with median progression-free survival of 5.8 versus 5.3 months."],
+      "At the final progression-free survival analysis of ASTRUM-007 (551 randomised patients with PD-L1-positive oesophageal squamous cell carcinoma), adding serplulimab to chemotherapy yielded a stratified hazard ratio of 0.60 (95% confidence interval 0.48 to 0.75; P < 0.0001) on blinded independent review, with median progression-free survival of 5.8 versus 5.3 months."],
     ["36732627-pfs-irrc-median", "astrumItt", "progression-free-survival", "astrumPfs",
       "At the final progression-free survival analysis of ASTRUM-007, median progression-free survival by blinded independent review was 5.8 months (95% confidence interval 5.7 to 6.9) with serplulimab plus chemotherapy (n = 368) versus 5.3 months (95% confidence interval 4.3 to 5.6) with placebo plus chemotherapy (n = 183; stratified hazard ratio 0.60)."],
     ["36732627-pfs-irrc-12m", "astrumItt", "progression-free-survival", "astrumPfs",
       "At the final progression-free survival analysis of ASTRUM-007, the 12-month progression-free survival rate on blinded independent review was 26% with serplulimab plus chemotherapy (n = 368) versus 9% with placebo plus chemotherapy (n = 183)."],
     ["36732627-pfs-inv-hr", "astrumItt", "progression-free-survival", "astrumPfs",
-      "In ASTRUM-007 (551 randomized patients), investigator-assessed progression-free survival gave a stratified hazard ratio of 0.56 (95% confidence interval 0.45 to 0.70) for serplulimab plus chemotherapy versus placebo plus chemotherapy."],
+      "In ASTRUM-007 (551 randomised patients), investigator-assessed progression-free survival gave a stratified hazard ratio of 0.56 (95% confidence interval 0.45 to 0.70) for serplulimab plus chemotherapy versus placebo plus chemotherapy."],
     ["36732627-os-interim-hr", "astrumItt", "overall-survival", "astrumOs",
-      "At the prespecified interim overall survival analysis of ASTRUM-007 (551 randomized patients with PD-L1-positive oesophageal squamous cell carcinoma), adding serplulimab to chemotherapy prolonged survival with a stratified hazard ratio of 0.68 (95% confidence interval 0.53 to 0.87; P = 0.0020) and median overall survival of 15.3 versus 11.8 months."],
+      "At the prespecified interim overall survival analysis of ASTRUM-007 (551 randomised patients with PD-L1-positive oesophageal squamous cell carcinoma), adding serplulimab to chemotherapy prolonged survival with a stratified hazard ratio of 0.68 (95% confidence interval 0.53 to 0.87; P = 0.0020) and median overall survival of 15.3 versus 11.8 months."],
     ["36732627-os-interim-median", "astrumItt", "overall-survival", "astrumOs",
       "At the prespecified interim overall survival analysis of ASTRUM-007, median overall survival was 15.3 months (95% confidence interval 14.0 to 18.6) with serplulimab plus chemotherapy (n = 368) versus 11.8 months (95% confidence interval 9.7 to 14.0) with placebo plus chemotherapy (n = 183)."],
     ["36732627-orr-confirmed-irrc", "astrumItt", "objective-response", "astrumResp",
       "In ASTRUM-007, the confirmed objective response rate by blinded independent review was 57.6% (95% confidence interval 52.4% to 62.7%) with serplulimab plus chemotherapy (n = 368) versus 42.1% (95% confidence interval 34.8% to 49.6%) with placebo plus chemotherapy (n = 183)."],
     ["36732627-orr-confirmed-irrc-or", "astrumItt", "objective-response", "astrumResp",
-      "In ASTRUM-007 (551 randomized patients), the odds ratio for confirmed objective response by blinded independent review was 1.85 (95% confidence interval 1.29 to 2.65; P = 0.0007) favouring serplulimab plus chemotherapy over placebo plus chemotherapy."],
+      "In ASTRUM-007 (551 randomised patients), the odds ratio for confirmed objective response by blinded independent review was 1.85 (95% confidence interval 1.29 to 2.65; P = 0.0007) favouring serplulimab plus chemotherapy over placebo plus chemotherapy."],
     ["36732627-cr-confirmed-irrc", "astrumItt", "complete-response", "astrumResp",
       "In ASTRUM-007, confirmed complete responses on blinded independent review occurred in 50 of 368 patients (14%) with serplulimab plus chemotherapy versus 12 of 183 (7%) with placebo plus chemotherapy."],
     ["36732627-orr-unconfirmed-irrc", "astrumItt", "objective-response", "astrumResp",
       "In ASTRUM-007, the unconfirmed objective response rate by blinded independent review was 65.8% with serplulimab plus chemotherapy (n = 368) versus 50.3% with placebo plus chemotherapy (n = 183)."],
     ["36732627-orr-unconfirmed-irrc-or", "astrumItt", "objective-response", "astrumResp",
-      "In ASTRUM-007 (551 randomized patients), the odds ratio for unconfirmed objective response by blinded independent review was 1.93 (95% confidence interval 1.34 to 2.78; P = 0.0004) for serplulimab plus chemotherapy versus placebo plus chemotherapy."],
+      "In ASTRUM-007 (551 randomised patients), the odds ratio for unconfirmed objective response by blinded independent review was 1.93 (95% confidence interval 1.34 to 2.78; P = 0.0004) for serplulimab plus chemotherapy versus placebo plus chemotherapy."],
     ["36732627-pfs-hr-cps-1-9", "astrumCps19", "progression-free-survival", "astrumSub",
       "In the ASTRUM-007 prespecified subgroup with PD-L1 CPS of 1 to below 10 (n = 206 vs 104), the independent-review progression-free survival hazard ratio for serplulimab plus chemotherapy versus placebo plus chemotherapy was 0.70 (95% confidence interval 0.52 to 0.94)."],
     ["36732627-pfs-median-cps-1-9", "astrumCps19", "progression-free-survival", "astrumSub",
@@ -346,15 +348,15 @@ export const pool567 = definePool({
     ["36732627-teae-grade3plus", "astrumItt", "adverse-event", "astrumSafety",
       "In the ASTRUM-007 safety set, grade 3 or higher treatment-emergent adverse events occurred in 243 of 382 patients (64%) receiving serplulimab plus chemotherapy and 99 of 168 (59%) receiving placebo plus chemotherapy."],
     ["36732627-trae-grade3plus-anemia", "astrumItt", "adverse-event", "astrumSafety",
-      "In the ASTRUM-007 safety set, grade 3 or higher treatment-related anemia occurred in 67 of 382 patients (18%) receiving serplulimab plus chemotherapy and 34 of 168 (20%) receiving placebo plus chemotherapy."],
+      "In the ASTRUM-007 safety set, grade 3 or higher treatment-related anaemia occurred in 67 of 382 patients (18%) receiving serplulimab plus chemotherapy and 34 of 168 (20%) receiving placebo plus chemotherapy."],
     ["36732627-trae-grade3plus-neutrophil-decreased", "astrumItt", "adverse-event", "astrumSafety",
-      "In the ASTRUM-007 safety set, grade 3 or higher treatment-related neutrophil count decreased occurred in 71 of 382 patients (19%) receiving serplulimab plus chemotherapy and 29 of 168 (17%) receiving placebo plus chemotherapy."],
+      "In the ASTRUM-007 safety set, grade 3 or higher treatment-related decreases in neutrophil count occurred in 71 of 382 patients (19%) receiving serplulimab plus chemotherapy and 29 of 168 (17%) receiving placebo plus chemotherapy."],
     ["36732627-trae-grade3plus-wbc-decreased", "astrumItt", "adverse-event", "astrumSafety",
-      "In the ASTRUM-007 safety set, grade 3 or higher treatment-related white blood cell count decreased occurred in 43 of 382 patients (11%) receiving serplulimab plus chemotherapy and 11 of 168 (7%) receiving placebo plus chemotherapy."],
+      "In the ASTRUM-007 safety set, grade 3 or higher treatment-related decreases in white blood cell count occurred in 43 of 382 patients (11%) receiving serplulimab plus chemotherapy and 11 of 168 (7%) receiving placebo plus chemotherapy."],
     ["36732627-trae-grade3plus-platelet-decreased", "astrumItt", "adverse-event", "astrumSafety",
-      "In the ASTRUM-007 safety set, grade 3 or higher treatment-related platelet count decreased occurred in 15 of 382 patients (4%) receiving serplulimab plus chemotherapy and 3 of 168 (2%) receiving placebo plus chemotherapy."],
+      "In the ASTRUM-007 safety set, grade 3 or higher treatment-related decreases in platelet count occurred in 15 of 382 patients (4%) receiving serplulimab plus chemotherapy and 3 of 168 (2%) receiving placebo plus chemotherapy."],
     ["36732627-trae-grade3plus-hyponatremia", "astrumItt", "adverse-event", "astrumSafety",
-      "In the ASTRUM-007 safety set, grade 3 or higher treatment-related hyponatremia occurred in 18 of 382 patients (5%) receiving serplulimab plus chemotherapy and 4 of 168 (2%) receiving placebo plus chemotherapy."],
+      "In the ASTRUM-007 safety set, grade 3 or higher treatment-related hyponatraemia occurred in 18 of 382 patients (5%) receiving serplulimab plus chemotherapy and 4 of 168 (2%) receiving placebo plus chemotherapy."],
     ["36732627-irae-hypothyroidism-any", "astrumItt", "adverse-event", "astrumSafety",
       "In the ASTRUM-007 safety set, any-grade immune-mediated hypothyroidism occurred in 41 of 382 patients (11%) receiving serplulimab plus chemotherapy and 4 of 168 (2%) receiving placebo plus chemotherapy."],
     ["36732627-irae-dermatitis-any", "astrumItt", "adverse-event", "astrumSafety",

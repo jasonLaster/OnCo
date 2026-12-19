@@ -90,7 +90,7 @@ const limits = {
   tivo3PostHoc:
     "Post hoc exploratory subgroup analysis not prespecified in the protocol or stratified by prior axitinib exposure; no confidence interval, p-value, follow-up duration, time origin, or overall survival result is printed.",
   tivo3PostHocRr:
-    "Post hoc exploratory subgroup analysis not prespecified in the protocol or stratified by prior axitinib exposure; response rates are printed as percentages without responder numerator counts or formal hypothesis tests.",
+    "Post hoc exploratory subgroup analysis not prespecified in the protocol or stratified by prior axitinib exposure; response rates are printed as percentages without responder counts or formal hypothesis tests, and some of those percentages do not match any whole number of patients when rounded.",
   tivo3IttRestated:
     "Whole-trial intention-to-treat figures restated from the primary TIVO-3 publication without confidence intervals, follow-up duration, time origin, or overall survival in this report.",
   tivo3PooledSafety:
@@ -98,13 +98,13 @@ const limits = {
   cetegSafetyArm:
     "Secondary safety analysis of the small open-label CeTeG/NOA-09 modified intention-to-treat cohort monitored with mandatory weekly blood tests.",
   cetegPostRandSafety:
-    "Post hoc analysis restricted to a post-randomisation subset defined by treatment courses completed or prior hematologic toxicity.",
+    "Post hoc analysis restricted to a post-randomisation subset defined by treatment courses completed or prior haematological toxicity.",
   cetegCompletionConflict:
     "Secondary analysis of chemotherapy completion; Results prose prints percentages corresponding to shares of all completers rather than arm denominators.",
   cetegLandmarkObs:
-    "Post hoc observational stacked landmark Cox analysis grouping patients by hematotoxicity or course delay occurring after treatment started; exact landmark sample sizes and survival time origin are not stated, and wide confidence intervals in a small cohort do not establish absence of an effect.",
+    "Post hoc observational stacked landmark Cox analysis grouping patients by haematotoxicity or course delay occurring after treatment started; exact landmark sample sizes and survival time origin are not stated, and wide confidence intervals in a small cohort do not establish absence of an effect.",
   cetegPredictorObs:
-    "Post hoc logistic regression of baseline predictors for concomitant-phase hematotoxicity without separate validation; arm-specific models were underpowered and the regression table contains a printed confidence-interval discrepancy for baseline steroids in the temozolomide arm.",
+    "Post hoc logistic regression of baseline predictors for concomitant-phase haematotoxicity without separate validation; arm-specific models were underpowered and the regression table prints figures that do not fit together for baseline platelets (all patients) and baseline steroids (temozolomide arm).",
   cm9erObsSingleArm:
     "Observed single-arm counts from the nivolumab plus cabozantinib arm of CheckMate 9ER at the primary data cut-off without a concurrent randomised comparator.",
   cm9erSimModel:
@@ -208,7 +208,7 @@ const additions = {
         n: 35,
         containedIn: "gbm-ceteg-treated",
         description:
-          "CeTeG/NOA-09 patients who experienced a first grade 3 or higher hematologic adverse event and received at least one further chemotherapy course (21 CCNU/TMZ, 14 TMZ).",
+          "CeTeG/NOA-09 patients who experienced a first grade 3 or higher haematological adverse event and received at least one further chemotherapy course (21 CCNU/TMZ, 14 TMZ).",
       },
       {
         id: "p564-ceteg-concomitant-hae",
@@ -216,7 +216,7 @@ const additions = {
         n: 28,
         containedIn: "gbm-ceteg-treated",
         description:
-          "CeTeG/NOA-09 patients with grade 3 or higher hematologic adverse events during concomitant chemotherapy (15 CCNU/TMZ, 13 TMZ).",
+          "CeTeG/NOA-09 patients with grade 3 or higher haematological adverse events during concomitant chemotherapy (15 CCNU/TMZ, 13 TMZ).",
       },
       {
         id: "p564-ceteg-two-courses",
@@ -434,28 +434,28 @@ export const pool564 = definePool({
       "cetegArm",
       "adverse-event",
       "cetegSafetyArm",
-      "In CeTeG/NOA-09 for newly diagnosed MGMT-methylated glioblastoma, grade 3 or higher hematologic adverse events occurred in 36.4% (24 of 66) with lomustine plus temozolomide versus 28.6% (18 of 63) with temozolomide (p = 0.36).",
+      "In CeTeG/NOA-09 for newly diagnosed MGMT-methylated glioblastoma, grade 3 or higher haematological adverse events occurred in 36.4% (24 of 66) with lomustine plus temozolomide versus 28.6% (18 of 63) with temozolomide (p = 0.36).",
     ],
     [
       "36609807-hae-concomitant",
       "cetegArm",
       "adverse-event",
       "cetegSafetyArm",
-      "In CeTeG/NOA-09 for newly diagnosed MGMT-methylated glioblastoma, grade 3 or higher hematologic adverse events during concomitant chemotherapy occurred in 22.7% (15 of 66) with lomustine plus temozolomide versus 20.6% (13 of 63) with temozolomide (p = 0.83).",
+      "In CeTeG/NOA-09 for newly diagnosed MGMT-methylated glioblastoma, grade 3 or higher haematological adverse events during concomitant chemotherapy occurred in 22.7% (15 of 66) with lomustine plus temozolomide versus 20.6% (13 of 63) with temozolomide (p = 0.83).",
     ],
     [
       "36609807-hae-grade5",
       "cetegArm",
       "adverse-event",
       "cetegSafetyArm",
-      "In CeTeG/NOA-09 for newly diagnosed MGMT-methylated glioblastoma, no grade 5 hematologic adverse event occurred in either the lomustine plus temozolomide or temozolomide arm.",
+      "In CeTeG/NOA-09 for newly diagnosed MGMT-methylated glioblastoma, no grade 5 haematological adverse event occurred in either the lomustine plus temozolomide or temozolomide arm.",
     ],
     [
       "36609807-hae-repeat",
       "cetegArm",
       "adverse-event",
       "cetegPostRandSafety",
-      "In CeTeG/NOA-09 for newly diagnosed MGMT-methylated glioblastoma, among 35 patients receiving at least one further course after a first grade 3 or higher hematologic adverse event, repeat events occurred in 47.6% (10 of 21) with lomustine plus temozolomide versus 35.7% (5 of 14) with temozolomide (p = 0.73).",
+      "In CeTeG/NOA-09 for newly diagnosed MGMT-methylated glioblastoma, among 35 patients receiving at least one further course after a first grade 3 or higher haematological adverse event, repeat events occurred in 47.6% (10 of 21) with lomustine plus temozolomide versus 35.7% (5 of 14) with temozolomide (p = 0.73).",
     ],
     [
       "36609807-chemo-completion",
@@ -469,28 +469,28 @@ export const pool564 = definePool({
       "cetegArm",
       "treatment-discontinuation",
       "cetegSafetyArm",
-      "In CeTeG/NOA-09 for newly diagnosed MGMT-methylated glioblastoma, chemotherapy discontinuation due to hematotoxicity or resulting delay occurred in 19.7% (13 of 66) with lomustine plus temozolomide versus 6.3% (4 of 63) with temozolomide (p = 0.0358).",
+      "In CeTeG/NOA-09 for newly diagnosed MGMT-methylated glioblastoma, chemotherapy discontinuation due to haematotoxicity or resulting delay occurred in 19.7% (13 of 66) with lomustine plus temozolomide versus 6.3% (4 of 63) with temozolomide (p = 0.0358).",
     ],
     [
       "36609807-os-hae-landmark",
       "cetegObs",
       "overall-survival",
       "cetegLandmarkObs",
-      "In CeTeG/NOA-09 for newly diagnosed MGMT-methylated glioblastoma, stacked landmark analysis across both arms gave an overall survival hazard ratio of 1.06 (95% CI 0.73 to 1.54, p = 0.76) for patients with versus without grade 3 or higher hematologic adverse events, which crosses no effect.",
+      "In CeTeG/NOA-09 for newly diagnosed MGMT-methylated glioblastoma, stacked landmark analysis across both arms gave an overall survival hazard ratio of 1.06 (95% CI 0.73 to 1.54, p = 0.76) for patients with versus without grade 3 or higher haematological adverse events, which crosses no effect.",
     ],
     [
       "36609807-os-hae-landmark-ccnu-tmz",
       "cetegObs",
       "overall-survival",
       "cetegLandmarkObs",
-      "In the lomustine plus temozolomide arm of CeTeG/NOA-09 for newly diagnosed MGMT-methylated glioblastoma, stacked landmark analysis gave an overall survival hazard ratio of 1.03 (95% CI 0.61 to 1.75, p = 0.91) for grade 3 or higher hematologic adverse events versus none, which crosses no effect.",
+      "In the lomustine plus temozolomide arm of CeTeG/NOA-09 for newly diagnosed MGMT-methylated glioblastoma, stacked landmark analysis gave an overall survival hazard ratio of 1.03 (95% CI 0.61 to 1.75, p = 0.91) for grade 3 or higher haematological adverse events versus none, which crosses no effect.",
     ],
     [
       "36609807-os-hae-landmark-tmz",
       "cetegObs",
       "overall-survival",
       "cetegLandmarkObs",
-      "In the temozolomide arm of CeTeG/NOA-09 for newly diagnosed MGMT-methylated glioblastoma, stacked landmark analysis gave an overall survival hazard ratio of 1.08 (95% CI 0.63 to 1.85, p = 0.79) for grade 3 or higher hematologic adverse events versus none, which crosses no effect.",
+      "In the temozolomide arm of CeTeG/NOA-09 for newly diagnosed MGMT-methylated glioblastoma, stacked landmark analysis gave an overall survival hazard ratio of 1.08 (95% CI 0.63 to 1.85, p = 0.79) for grade 3 or higher haematological adverse events versus none, which crosses no effect.",
     ],
     [
       "36609807-os-delay-landmark",
@@ -518,63 +518,63 @@ export const pool564 = definePool({
       "cetegObs",
       "adverse-event",
       "cetegPredictorObs",
-      "In CeTeG/NOA-09 multivariable logistic regression for newly diagnosed MGMT-methylated glioblastoma, female versus male sex had an odds ratio of 2.63 (95% CI 1.03 to 7.71, p = 0.043) for concomitant-phase grade 3 or higher hematologic adverse events.",
+      "In CeTeG/NOA-09 multivariable logistic regression for newly diagnosed MGMT-methylated glioblastoma, female versus male sex had an odds ratio of 2.63 (95% CI 1.03 to 7.71, p = 0.043) for concomitant-phase grade 3 or higher haematological adverse events.",
     ],
     [
       "36609807-pred-hae-age-multi",
       "cetegObs",
       "adverse-event",
       "cetegPredictorObs",
-      "In CeTeG/NOA-09 multivariable logistic regression for newly diagnosed MGMT-methylated glioblastoma, older age per year increment had an odds ratio of 1.08 (95% CI 1.02 to 1.15, p = 0.01) for concomitant-phase grade 3 or higher hematologic adverse events.",
+      "In CeTeG/NOA-09 multivariable logistic regression for newly diagnosed MGMT-methylated glioblastoma, older age per year increment had an odds ratio of 1.08 (95% CI 1.02 to 1.15, p = 0.01) for concomitant-phase grade 3 or higher haematological adverse events.",
     ],
     [
       "36609807-pred-hae-sex-uni",
       "cetegObs",
       "adverse-event",
       "cetegPredictorObs",
-      "In CeTeG/NOA-09 univariable logistic regression for newly diagnosed MGMT-methylated glioblastoma, female versus male sex had an odds ratio of 2.47 (95% CI 1.00 to 6.10, p = 0.050) for concomitant-phase grade 3 or higher hematologic adverse events.",
+      "In CeTeG/NOA-09 univariable logistic regression for newly diagnosed MGMT-methylated glioblastoma, female versus male sex had an odds ratio of 2.47 (95% CI 1.00 to 6.10, p = 0.050) for concomitant-phase grade 3 or higher haematological adverse events.",
     ],
     [
       "36609807-pred-hae-age-uni",
       "cetegObs",
       "adverse-event",
       "cetegPredictorObs",
-      "In CeTeG/NOA-09 univariable logistic regression for newly diagnosed MGMT-methylated glioblastoma, older age per year increment had an odds ratio of 1.08 (95% CI 1.02 to 1.15, p = 0.011) for concomitant-phase grade 3 or higher hematologic adverse events.",
+      "In CeTeG/NOA-09 univariable logistic regression for newly diagnosed MGMT-methylated glioblastoma, older age per year increment had an odds ratio of 1.08 (95% CI 1.02 to 1.15, p = 0.011) for concomitant-phase grade 3 or higher haematological adverse events.",
     ],
     [
       "36609807-pred-hae-arm-uni",
       "cetegArm",
       "adverse-event",
       "cetegPredictorObs",
-      "In CeTeG/NOA-09 univariable logistic regression for newly diagnosed MGMT-methylated glioblastoma, assignment to lomustine plus temozolomide versus temozolomide had an odds ratio of 0.94 (95% CI 0.39 to 2.29, p = 0.90) for concomitant-phase grade 3 or higher hematologic adverse events, crossing no effect.",
+      "In CeTeG/NOA-09 univariable logistic regression for newly diagnosed MGMT-methylated glioblastoma, assignment to lomustine plus temozolomide versus temozolomide had an odds ratio of 0.94 (95% CI 0.39 to 2.29, p = 0.90) for concomitant-phase grade 3 or higher haematological adverse events, crossing no effect.",
     ],
     [
       "36609807-pred-hae-creatinine-uni",
       "cetegObs",
       "adverse-event",
       "cetegPredictorObs",
-      "In CeTeG/NOA-09 univariable logistic regression for newly diagnosed MGMT-methylated glioblastoma, baseline creatinine above 1 mg/dl had an odds ratio of 0.21 (95% CI 0.02 to 1.64, p = 0.14) for concomitant-phase grade 3 or higher hematologic adverse events, crossing no effect.",
+      "In CeTeG/NOA-09 univariable logistic regression for newly diagnosed MGMT-methylated glioblastoma, baseline creatinine above 1 mg/dl had an odds ratio of 0.21 (95% CI 0.02 to 1.64, p = 0.14) for concomitant-phase grade 3 or higher haematological adverse events, crossing no effect.",
     ],
     [
       "36609807-pred-hae-platelets-uni",
       "cetegObs",
       "adverse-event",
       "cetegPredictorObs",
-      "In CeTeG/NOA-09 univariable logistic regression for newly diagnosed MGMT-methylated glioblastoma, baseline platelets below 270/µl (as printed in the regression table) had an odds ratio of 0.37 (95% CI 0.27 to 1.62, p = 0.37) for concomitant-phase grade 3 or higher hematologic adverse events, crossing no effect.",
+      "In CeTeG/NOA-09 univariable logistic regression for newly diagnosed MGMT-methylated glioblastoma, baseline platelets below 270/µl (as printed in the regression table) had a printed pooled odds ratio of 0.37 (95% CI 0.27 to 1.62, p = 0.37) for concomitant-phase grade 3 or higher haematological adverse events. These three figures do not fit together, so at least one is misprinted and no conclusion can be drawn from them.",
     ],
     [
       "36609807-pred-hae-ppi-uni",
       "cetegObs",
       "adverse-event",
       "cetegPredictorObs",
-      "In CeTeG/NOA-09 univariable logistic regression for newly diagnosed MGMT-methylated glioblastoma, baseline proton pump inhibitor use had an odds ratio of 0.69 (95% CI 0.24 to 2.02, p = 0.50) for concomitant-phase grade 3 or higher hematologic adverse events, crossing no effect.",
+      "In CeTeG/NOA-09 univariable logistic regression for newly diagnosed MGMT-methylated glioblastoma, baseline proton pump inhibitor use had an odds ratio of 0.69 (95% CI 0.24 to 2.02, p = 0.50) for concomitant-phase grade 3 or higher haematological adverse events, crossing no effect.",
     ],
     [
       "36609807-pred-hae-steroid-uni",
       "cetegObs",
       "adverse-event",
       "cetegPredictorObs",
-      "In CeTeG/NOA-09 univariable logistic regression for newly diagnosed MGMT-methylated glioblastoma, baseline steroid treatment had a pooled odds ratio of 1.01 (95% CI 0.26 to 3.87, p = 0.99) for concomitant-phase grade 3 or higher hematologic adverse events, crossing no effect.",
+      "In CeTeG/NOA-09 univariable logistic regression for newly diagnosed MGMT-methylated glioblastoma, baseline steroid treatment had a pooled odds ratio of 1.01 (95% CI 0.26 to 3.87, p = 0.99) for concomitant-phase grade 3 or higher haematological adverse events, crossing no effect.",
     ],
 
     // PMID 36625894 — CheckMate 9ER cabozantinib exposure-response (NCT03141177)
@@ -592,14 +592,14 @@ export const pool564 = definePool({
       "cm9erObs",
       "adverse-event",
       "cm9erObsSingleArm",
-      "In the CheckMate 9ER nivolumab plus cabozantinib safety exposure-response set for untreated clear-cell renal cell carcinoma, observed grade 1 or higher palmar-plantar erythrodysesthesia occurred in 128 of 320 patients.",
+      "In the CheckMate 9ER nivolumab plus cabozantinib safety exposure-response set for untreated clear-cell renal cell carcinoma, observed grade 1 or higher palmar-plantar erythrodysaesthesia occurred in 128 of 320 patients.",
     ],
     [
       "36625894-obs-diarrhea",
       "cm9erObs",
       "adverse-event",
       "cm9erObsSingleArm",
-      "In the CheckMate 9ER nivolumab plus cabozantinib safety exposure-response set for untreated clear-cell renal cell carcinoma, observed grade 3 or higher diarrhea occurred in 22 of 320 patients.",
+      "In the CheckMate 9ER nivolumab plus cabozantinib safety exposure-response set for untreated clear-cell renal cell carcinoma, observed grade 3 or higher diarrhoea occurred in 22 of 320 patients.",
     ],
     [
       "36625894-obs-hypertension",
@@ -641,14 +641,14 @@ export const pool564 = definePool({
       "cm9erSim",
       "adverse-event",
       "cm9erSimModel",
-      "In the CheckMate 9ER single-arm exposure-response Cox model for untreated clear-cell renal cell carcinoma (n = 320, 128 events), the model-predicted hazard ratio for grade 1 or higher palmar-plantar erythrodysesthesia at simulated constant cabozantinib 20 mg daily (386 ng/mL) versus 40 mg daily (772 ng/mL) was 0.63 (95% CI 0.50 to 0.78).",
+      "In the CheckMate 9ER single-arm exposure-response Cox model for untreated clear-cell renal cell carcinoma (n = 320, 128 events), the model-predicted hazard ratio for grade 1 or higher palmar-plantar erythrodysaesthesia at simulated constant cabozantinib 20 mg daily (386 ng/mL) versus 40 mg daily (772 ng/mL) was 0.63 (95% CI 0.50 to 0.78).",
     ],
     [
       "36625894-sim-diarrhea-20vs40",
       "cm9erSim",
       "adverse-event",
       "cm9erSimModel",
-      "In the CheckMate 9ER single-arm exposure-response Cox model for untreated clear-cell renal cell carcinoma (n = 320, 22 events), the model-predicted hazard ratio for grade 3 or higher diarrhea at simulated constant cabozantinib 20 mg daily (386 ng/mL) versus 40 mg daily (772 ng/mL) was 0.48 (95% CI 0.29 to 0.80).",
+      "In the CheckMate 9ER single-arm exposure-response Cox model for untreated clear-cell renal cell carcinoma (n = 320, 22 events), the model-predicted hazard ratio for grade 3 or higher diarrhoea at simulated constant cabozantinib 20 mg daily (386 ng/mL) versus 40 mg daily (772 ng/mL) was 0.48 (95% CI 0.29 to 0.80).",
     ],
 
     // PMID 36626583 — POLARIX Asia subpopulation (NCT03274492)

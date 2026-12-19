@@ -1,6 +1,6 @@
 import type { Situation } from "@/lib/reasoning/situation";
 import batch from "../paper-results-fulltext-pool565-trials-2026-12-19.json";
-import { definePool, descriptiveAnalysis, intervalSpansOne, type PoolDesign, type PoolReading, type SliceAdditions } from "./ingestion-pool";
+import { definePool, descriptiveAnalysis, intervalSpansOne, type PoolDesign, type PoolReading, type PoolRow, type SliceAdditions } from "./ingestion-pool";
 
 const saulPop = {
   cancer: "urothelial",
@@ -82,11 +82,17 @@ const limits = {
   saulModel:
     "Post hoc prognostic model from single-arm SAUL with internal bootstrap validation only and no external validation; factors reflect baseline associations within an atezolizumab-treated cohort and do not show treatment efficacy or predictive benefit.",
   saulBellmunt:
-    "Post hoc risk-tier estimate from single-arm SAUL with internal validation only; comparison with the Bellmunt score used the same patient cohort, and nothing here shows that atezolizumab works or that the score predicts benefit from it.",
+    "Post hoc risk-tier estimate from single-arm SAUL with internal validation only; comparison with the Bellmunt score used the same patient cohort, and nothing here shows that atezolizumab works or that the score predicts benefit from it. Very few people were still being followed at eighteen months.",
+  saulBellmuntScore:
+    "Post hoc risk-tier estimate from single-arm SAUL, where nothing shows that atezolizumab works or that the score predicts benefit from it. The Bellmunt groups add up to the size of the smaller set that also had PD-L1 results, not the set used for the new model beside them, and the paper does not say why. Very few people were still being followed at eighteen months.",
+  saulModelDropped:
+    "Post hoc prognostic model from single-arm SAUL with internal bootstrap validation only and no external validation. The authors left this factor out of their final model with PD-L1, because resampling kept it in too few samples. The association does not show treatment efficacy or predictive benefit.",
   kristineItt:
     "Open-label phase III trial with locally assessed pathological complete response; KRISTINE favoured TCH plus pertuzumab over T-DM1 plus pertuzumab for pathological complete response and had more pre-surgical progression events in the T-DM1 arm.",
   kristineSubgroup:
     "Exploratory descriptive analysis from open-label KRISTINE, which favoured TCH plus pertuzumab over T-DM1 plus pertuzumab for pathological complete response; pooled biomarker associations across both arms are prognostic rather than proof that a marker selects treatment, and no multiplicity adjustment was applied.",
+  kristinePostSurgery:
+    "Doctors chose who received chemotherapy after surgery. It was counted only in people in the T-DM1 arm who had surgery, so it does not compare the arms as randomised.",
   kristineEfs:
     "Exploratory pooled-arm event-free survival analysis from open-label KRISTINE, which favoured TCH plus pertuzumab over T-DM1 plus pertuzumab for pathological complete response; event counts were small, some patients in the T-DM1 arm received post-surgical chemotherapy, and pooled associations are prognostic rather than proof of treatment selection.",
   s0226Surv:
@@ -94,7 +100,7 @@ const limits = {
   s8814Prognostic:
     "Retrospective RNA-sequencing subset of SWOG S8814 where proportional hazards held only during the initial five-year endocrine-therapy period; treatments predated taxanes, aromatase inhibitors and routine HER2 testing, and findings require confirmation in a contemporary cohort.",
   s8814Late:
-    "Retrospective RNA-sequencing subset of SWOG S8814 examining events beyond the initial five-year proportional-hazards window; treatments predated taxanes, aromatase inhibitors and routine HER2 testing, and the image-only multivariable table holds the confidence interval.",
+    "Retrospective RNA-sequencing subset of SWOG S8814 examining events beyond the initial five-year proportional-hazards window; treatments predated taxanes, aromatase inhibitors and routine HER2 testing, and only the tumour size and lymph node component stayed clearly linked to outcome after five years.",
   s8814Interaction:
     "Retrospective subset analysis of SWOG S8814 restricted to the initial five-year proportional-hazards window; a non-significant interaction test is not proof of equal chemotherapy benefit across biomarker levels, and treatments predated taxanes, aromatase inhibitors and HER2 testing.",
 } as const;
@@ -207,14 +213,16 @@ const additions = {
       {
         id: "p565-s8814-tam",
         trial: "swog-s8814",
+        n: 117,
         containedIn: "p565-s8814-set",
-        description: "SWOG S8814 SET2,3 subset randomly assigned to tamoxifen alone.",
+        description: "SWOG S8814 SET2,3 subset randomly assigned to tamoxifen alone (117 in Table 1).",
       },
       {
         id: "p565-s8814-caft",
         trial: "swog-s8814",
+        n: 166,
         containedIn: "p565-s8814-set",
-        description: "SWOG S8814 SET2,3 subset randomly assigned to CAF chemotherapy followed by tamoxifen.",
+        description: "SWOG S8814 SET2,3 subset randomly assigned to CAF chemotherapy followed by tamoxifen (166 in Table 1).",
       },
     ],
     bindings: [],
@@ -270,11 +278,11 @@ const readings: readonly PoolReading<D, L>[] = [
     "In SAUL post-platinum advanced urothelial carcinoma (multivariable model with PD-L1, n = 828), high baseline alkaline phosphatase (n = 194) versus low or normal levels (n = 634) was associated with shorter overall survival (HR 1.7, 95% CI 1.38 to 2.09, p < 0.001).",
   ],
   [
-    "p565-saul-mv1-bone", "saulArm", "overall-survival", "saulModel",
+    "p565-saul-mv1-bone", "saulArm", "overall-survival", "saulModelDropped",
     "In SAUL post-platinum advanced urothelial carcinoma (multivariable model with PD-L1, n = 828), baseline bone metastases (n = 212) versus no bone metastases (n = 616) was associated with shorter overall survival (HR 1.24, 95% CI 1.01 to 1.52, p = 0.037).",
   ],
   [
-    "p565-saul-mv1-tnm", "saulArm", "overall-survival", "saulModel",
+    "p565-saul-mv1-tnm", "saulArm", "overall-survival", "saulModelDropped",
     "In SAUL post-platinum advanced urothelial carcinoma (multivariable model with PD-L1, n = 828), TNM stage III or IV at diagnosis (n = 534) versus stage 0, I, or II (n = 294) had an overall survival HR of 1.22 (95% CI 1.001 to 1.48, p = 0.049).",
   ],
   [
@@ -322,20 +330,20 @@ const readings: readonly PoolReading<D, L>[] = [
     "In SAUL post-platinum advanced urothelial carcinoma (n = 888), patients with 5 to 7 risk factors in the new prognostic model (n = 98) had a median overall survival of 2.1 months (95% CI 1.5 to 2.6).",
   ],
   [
-    "p565-saul-t3-bell-med-0", "saulArm", "overall-survival", "saulBellmunt",
-    "In SAUL post-platinum advanced urothelial carcinoma (n = 888), patients with 0 Bellmunt risk factors (n = 257) had a median overall survival of 18 months (95% CI 14.2 to not reached).",
+    "p565-saul-t3-bell-med-0", "saulArm", "overall-survival", "saulBellmuntScore",
+    "In SAUL post-platinum advanced urothelial carcinoma, patients with 0 Bellmunt risk factors (n = 257) had a median overall survival of 18 months (95% CI 14.2 to not reached).",
   ],
   [
-    "p565-saul-t3-bell-med-1", "saulArm", "overall-survival", "saulBellmunt",
-    "In SAUL post-platinum advanced urothelial carcinoma (n = 888), patients with 1 Bellmunt risk factor (n = 339) had a median overall survival of 9 months (95% CI 7.8 to 11.2).",
+    "p565-saul-t3-bell-med-1", "saulArm", "overall-survival", "saulBellmuntScore",
+    "In SAUL post-platinum advanced urothelial carcinoma, patients with 1 Bellmunt risk factor (n = 339) had a median overall survival of 9 months (95% CI 7.8 to 11.2).",
   ],
   [
-    "p565-saul-t3-bell-med-2", "saulArm", "overall-survival", "saulBellmunt",
-    "In SAUL post-platinum advanced urothelial carcinoma (n = 888), patients with 2 Bellmunt risk factors (n = 201) had a median overall survival of 3.5 months (95% CI 2.9 to 4.4).",
+    "p565-saul-t3-bell-med-2", "saulArm", "overall-survival", "saulBellmuntScore",
+    "In SAUL post-platinum advanced urothelial carcinoma, patients with 2 Bellmunt risk factors (n = 201) had a median overall survival of 3.5 months (95% CI 2.9 to 4.4).",
   ],
   [
-    "p565-saul-t3-bell-med-3", "saulArm", "overall-survival", "saulBellmunt",
-    "In SAUL post-platinum advanced urothelial carcinoma (n = 888), patients with 3 Bellmunt risk factors (n = 31) had a median overall survival of 2.2 months (95% CI 1.2 to 2.8).",
+    "p565-saul-t3-bell-med-3", "saulArm", "overall-survival", "saulBellmuntScore",
+    "In SAUL post-platinum advanced urothelial carcinoma, patients with 3 Bellmunt risk factors (n = 31) had a median overall survival of 2.2 months (95% CI 1.2 to 2.8).",
   ],
   [
     "p565-saul-t3-18m-r01", "saulArm", "overall-survival", "saulBellmunt",
@@ -354,20 +362,20 @@ const readings: readonly PoolReading<D, L>[] = [
     "In SAUL post-platinum advanced urothelial carcinoma (n = 888), patients with 5 to 7 risk factors in the new prognostic model (n = 98) had an 18-month overall survival rate of 4.5% (95% CI 1.1 to 11.8).",
   ],
   [
-    "p565-saul-t3-bell-18m-0", "saulArm", "overall-survival", "saulBellmunt",
-    "In SAUL post-platinum advanced urothelial carcinoma (n = 888), patients with 0 Bellmunt risk factors (n = 257) had an 18-month overall survival rate of 49.2% (95% CI 36.7 to 60.5).",
+    "p565-saul-t3-bell-18m-0", "saulArm", "overall-survival", "saulBellmuntScore",
+    "In SAUL post-platinum advanced urothelial carcinoma, patients with 0 Bellmunt risk factors (n = 257) had an 18-month overall survival rate of 49.2% (95% CI 36.7 to 60.5).",
   ],
   [
-    "p565-saul-t3-bell-18m-1", "saulArm", "overall-survival", "saulBellmunt",
-    "In SAUL post-platinum advanced urothelial carcinoma (n = 888), patients with 1 Bellmunt risk factor (n = 339) had an 18-month overall survival rate of 37.3% (95% CI 31 to 43.7).",
+    "p565-saul-t3-bell-18m-1", "saulArm", "overall-survival", "saulBellmuntScore",
+    "In SAUL post-platinum advanced urothelial carcinoma, patients with 1 Bellmunt risk factor (n = 339) had an 18-month overall survival rate of 37.3% (95% CI 31 to 43.7).",
   ],
   [
-    "p565-saul-t3-bell-18m-2", "saulArm", "overall-survival", "saulBellmunt",
-    "In SAUL post-platinum advanced urothelial carcinoma (n = 888), patients with 2 Bellmunt risk factors (n = 201) had an 18-month overall survival rate of 13.2% (95% CI 7.9 to 20.1).",
+    "p565-saul-t3-bell-18m-2", "saulArm", "overall-survival", "saulBellmuntScore",
+    "In SAUL post-platinum advanced urothelial carcinoma, patients with 2 Bellmunt risk factors (n = 201) had an 18-month overall survival rate of 13.2% (95% CI 7.9 to 20.1).",
   ],
   [
-    "p565-saul-t3-bell-18m-3", "saulArm", "overall-survival", "saulBellmunt",
-    "In SAUL post-platinum advanced urothelial carcinoma (n = 888), the 18-month overall survival rate for patients with 3 Bellmunt risk factors (n = 31) was printed as not reached (not estimable).",
+    "p565-saul-t3-bell-18m-3", "saulArm", "overall-survival", "saulBellmuntScore",
+    "In SAUL post-platinum advanced urothelial carcinoma, the 18-month overall survival rate for patients with 3 Bellmunt risk factors (n = 31) was printed as not reached (not estimable).",
   ],
 
   // --- PMID 36631725: KRISTINE biomarkers (NCT02131064) ---
@@ -376,7 +384,7 @@ const readings: readonly PoolReading<D, L>[] = [
     "In KRISTINE (stage II to III HER2-positive early breast cancer, N = 444), pathological complete response was lower with neoadjuvant T-DM1 + P (99/223, 44.4%) than with TCH + P (123/221, 55.7%; absolute difference -11.3 percentage points, 95% CI -20.5 to -2.0, P = 0.016).",
   ],
   [
-    "p565-kristine-postsurg-chemo", "kristineRct", "treatment-received", "kristineSubgroup",
+    "p565-kristine-postsurg-chemo", "kristineRct", "treatment-received", "kristinePostSurgery",
     "In KRISTINE, physician-discretion post-surgical chemotherapy was administered to 50/204 patients (24.5%) in the T-DM1 + P arm (41/124 [33.1%] with residual disease and 9/80 [11.3%] with pCR) and to no patients in the TCH + P arm.",
   ],
   [
@@ -586,7 +594,13 @@ const PROGNOSTIC_KIND_IDS = new Set([
   "p565-s0226-fu1-pfs-med", "p565-s0226-fu1-os-med",
   "p565-s8814-set-adj-tx", "p565-s8814-mv-set", "p565-s8814-mv-rs", "p565-s8814-set-rs-low",
   "p565-s8814-set-rs-high", "p565-s8814-mv-bpi-05", "p565-s8814-mv-bpi-gt5", "p565-s8814-mv-seterpr-05",
+  "p565-s8814-dfs5y-tam", "p565-s8814-dfs5y-caft", "p565-s8814-dfs5y-concordant-low", "p565-s8814-dfs5y-concordant-high",
 ]);
+
+/** Pooled KRISTINE biomarker groups are prognostic associations, like the SAUL, S0226 and S8814 markers above. */
+const isPrognostic = (r: PoolRow) =>
+  PROGNOSTIC_KIND_IDS.has(r.id) || r.id.startsWith("p565-kristine-uni-") || r.id.startsWith("p565-kristine-efs")
+  || ["p565-kristine-mv-her2e", "p565-kristine-mv-ratio", "p565-kristine-mv-pdl1"].includes(r.id);
 
 export const pool565 = definePool({
   pool: 565,
@@ -607,7 +621,7 @@ export const pool565 = definePool({
     kind(r, { design }) {
       if (r.endpointType === "safety") return "safety";
       if (r.id === "p565-kristine-itt-pcr") return "effect";
-      if (PROGNOSTIC_KIND_IDS.has(r.id)) return "prognosis";
+      if (isPrognostic(r)) return "prognosis";
       if (design.comparatorKind === "none" || descriptiveAnalysis(r)) return "rate";
       return "rate";
     },

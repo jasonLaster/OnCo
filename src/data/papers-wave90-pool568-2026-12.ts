@@ -146,7 +146,8 @@ export const papersWave90Pool568: PaperInput[] = [
       "Open-label trial conducted at six centres in China without an independent central radiology review committee; sample size was powered with a one-sided alpha of 10% (all reported P values are two-sided).",
       "Post-progression treatment (including third-generation EGFR-TKIs and brain radiotherapy) was not uniform and was left to physician discretion.",
       "The abstract and Results text print P = .03 for overall objective response rate (matching exact two-sided Fisher test P = 0.0347 from 64/80 vs 52/81), whereas Table 2 prints P = .04.",
-      "Subgroup hazard ratios in Figures 2 and 3 and eFigure 2 are image-only plots (note that the Figure 2 and 3 axis favour labels are printed inverted relative to HR < 1).",
+      "Figure 3 gives overall survival hazard ratios by subgroup, including 0.40 (95% CI 0.22 to 0.74) with an exon 19 deletion, 0.83 (0.45 to 1.54) with L858R and 1.05 (0.40 to 2.74) at age 65 or older. These are exploratory. The labels showing which side favours which treatment are printed the wrong way round in Figures 2 and 3.",
+      "The text counts fewer people with \"systemic disease progression\" (50 and 60) than with confirmed brain progression (51 and 65). Overall progression-free survival was defined to include the brain, so the two counts do not fit easily. The paper does not explain this.",
     ],
   },
   {
@@ -172,7 +173,8 @@ export const papersWave90Pool568: PaperInput[] = [
       "Post hoc, unstratified exploratory analysis; subgroups were formed by post-treatment PSA response rather than randomisation, so results represent prognostic associations, not causal treatment effects.",
       "Methods text states follow-up started at the 12-month landmark, whereas Figures 1 and 2 plot MFS and OS from randomisation (with curves flat at 100% until month 12) matching the reported medians.",
       "Conventional CT, MRI, and bone scans defined non-metastatic disease; modern PSMA PET imaging may classify some such patients as already metastatic.",
-      "Journal-hosted supplementary files (Supplementary Figures 1 to 2 and Supplementary Tables 1 to 2) were not linked in the PubMed Central JATS XML.",
+      "Men with the deepest response started with a lower PSA. Supplementary Table 1 gives median baseline values on enzalutamide of 11.5, 11.9, 18.3 and 6.6 ng/mL, from the shallowest to the deepest response group. This may explain part of the association.",
+      "On later independent review, 22 of 905 men on enzalutamide and 14 of 457 on placebo already had metastases at the start (Supplementary Table 1).",
     ],
   },
   {
@@ -200,6 +202,8 @@ export const papersWave90Pool568: PaperInput[] = [
       "Quality of life was measured only at baseline and end of cycle 6 or progression, with follow-up compliance around 54.5% to 54.7%, risking bias from non-random missing data.",
       "The primary endpoint was missed (HR 1.13, P = 0.197), so secondary, post hoc subgroup, and IDMC-recommended PFS2 analyses are descriptive.",
       "Proportional hazards failed for progression-free survival (P = 0.001), making the 24-month restricted mean difference more reliable than the single hazard ratio.",
+      "The P values in Table 2 test for a trend across all grades. They do not compare the grade 3 to 5 totals printed beside them.",
+      "Supplementary Figure S1 gives an interaction P value of 0.071 for number of earlier lines and 0.049 for germline BRCA status. The BRCA difference came from people whose status was unknown (hazard ratio 1.45, 95% CI 1.09 to 1.92).",
     ],
   },
   {
@@ -224,7 +228,8 @@ export const papersWave90Pool568: PaperInput[] = [
       "Only the Week 13 uNTX/uCr surrogate endpoint was tested for equivalence; after Week 13 every participant received open-label QL1206, so Week 25, Week 53, skeletal-related event, and full-study safety results are not a pure head-to-head comparison of the two drugs.",
       "Conducted solely in China (mostly lung and breast cancer) and retrospectively registered at ClinicalTrials.gov on 16 September 2020; skeletal-related event data were immature at study end and will not be updated.",
       "Supplementary Table S2 prints the per-protocol Week 13 LSM difference 90% CI as '0.108 to 0.082' (missing the minus sign on the lower bound -0.108).",
-      "Full analysis set Week 25 and 53 uNTX/uCr and s-BALP values and Week 13 subgroup estimates appear only in image-only figures (Figure 2 and Supplementary Figure S1).",
+      "Figure 2 gives median uNTX/uCr falls of 79.1% v 80.0% at Week 25 and 86.2% v 83.8% at Week 53, after both groups had switched to QL1206. Only 205 and 223 people still had results at Week 53.",
+      "Supplementary Figure S1 gives a Week 13 difference outside the margins for people on no systemic cancer treatment (-1.108, 90% CI -1.804 to -0.413), but this was only 13 people.",
     ],
   },
 ];

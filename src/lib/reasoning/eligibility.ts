@@ -109,6 +109,7 @@ const dimensions = [
   "platinumFitness", "urothelialPathology", "urothelialNac", "urothelialMargins",
   "adjuvantCisplatin", "javelinPdL1", "urothelialFirstLine", "brafV600",
   "melanomaNodalPresentation", "melanomaPrimary", "imdcRisk", "rccHistology",
+  "rccTCellInflamedGep", "rccAngiogenesisSignature",
   "dlbclLine", "dlbclIpi", "dlbclRelapseTiming", "transplantEligibility", "dlbclCellOfOrigin", "priorCarT",
   "myelomaSetting", "myelomaTransplant", "myelomaAge", "myelomaFrailty", "priorMyelomaLines",
   "lenalidomideRefractory", "myelomaExposure", "lastRegimenRefractory", "priorBcma",

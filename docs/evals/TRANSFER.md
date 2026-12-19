@@ -85,3 +85,25 @@ are kept outside model sessions.
   [Japanese phase 2 safety cohort](https://pmc.ncbi.nlm.nih.gov/articles/PMC11511732/).
   Count each person once per option. Enumerate feasible intersections. The harm definitions,
   study designs and disease settings differ.
+
+## Follow-up on source verification
+
+In the [first run](https://onco.jlast.io/evals?suite=agent-ablation&set=transfer&run=7166b05f785eb1e1998e50d5ca84cfcfd0d36f8596461f76f26389d6e08ca05b&outcome=read-gap),
+the guided answers all passed. For the access and local recurrence cases, some expected
+identifiers were absent from successful reads beyond search. The skill now asks the researcher
+to check the source, population, time point and number together. A result page can supply
+several inputs. This change was informed by those traces.
+
+After the original three attempts, run both graph conditions once more without a lookup cap on
+**all eight** new cases and **all ten** decision briefs. Use the clarified registry wording on
+the briefs. Keep the graph, evaluation, thresholds and model fixed within these pairs. Compare the
+number passing, the number passing with all expected study IDs in successful reads beyond search,
+and calls used. Keep the earlier attempts and the new pairs separate. These are diagnostic repeats
+on known cases. No score depends on using a tool.
+
+A requested paper ID or an ID appearing on a returned page counts once per source role.
+This can overcount verification when a page mentions another study and undercount evidence
+seen in search results. The read count measures the recorded trail. It cannot prove that a
+person or model understood the source. [Review the cases](https://onco.jlast.io/evals?suite=agent-ablation&set=transfer&outcome=read-gap)
+where either graph condition passed with a missing ID. Older runs without identifier tracking
+are left out of this diagnostic.

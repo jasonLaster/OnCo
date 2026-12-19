@@ -19,6 +19,10 @@ List what would change the conclusion. For each requested output, separate obser
 - **Updated report.** Follow `laterReportsForSomeResults`, the row’s `supersededBy` or `get_supersession` with a result ID or PMID. Check which estimate changed. An older subgroup or landmark may remain relevant. Use the original report for a historical cut.
 - **Decision model.** Find `kind: "model"`, call `evaluate_decision` with its ID alone, then use its exact fields, values and option IDs. Discover further categories with the model ID and `fieldQuery` alone. Distinguish prior exposure and current use. Omit unknown facts. Rejected inputs, missing dimensions and unmodeled risks cannot establish safety.
 
+## Verify the inputs you will use
+
+Treat a search snippet or a citation inside another record as a lead. Before using a number or attributing a study design, open the supporting result or the underlying evidence for that claim. Match the source identifier, study group, time point and value together. A single read can verify several inputs. For a registry question inspect the design or dated search record. If a consequential input is available only in a snippet, name the verification gap. Never infer missing details from a title.
+
 ## Check what was measured
 
 For long papers `view: "index"` helps locate rows. It omits source passages and can omit design details. Follow a row’s `citingClaims` with `get_claim` and `view: "map"` for eligibility or selection issues. Read the basis of each relevant objection. Use the full paper results with `find` on a row ID or literal phrase for missing units, schedules, denominators and conflicts. Continue with `offset` set to `nextOffset`. Keep conflicting locations separate.

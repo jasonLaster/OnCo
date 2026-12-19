@@ -988,3 +988,13 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
   .ev-task-head { column-gap: 8px; justify-content: space-between; }
   .ev-task-head :is(button,a) { font-size: 12px; }
 }
+
+.ev-chart-heading { margin: 16px 0 7px; font-size: 14px; }
+.ev-chart-notes { margin: 0 0 16px; font-size: 13px; }
+.ev-chart-notes > div { display: grid; grid-template-columns: minmax(120px, 21%) 1fr; gap: 5px 18px; padding: 9px 0; border-top: var(--ev-rule); }
+.ev-chart-notes dt { color: var(--muted); font-weight: 600; }
+.ev-chart-notes dd { margin: 0; max-width: 80ch; }
+@media (max-width: 760px) {
+  .ev-chart-notes > div { grid-template-columns: 1fr; }
+  .ev-clinical-sets a { text-align: center; text-wrap: balance; }
+}

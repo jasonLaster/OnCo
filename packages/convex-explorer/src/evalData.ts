@@ -77,7 +77,7 @@ export function evalName(suite: Suite) {
 export function matchesEval(suite: Suite, search: string) {
   const fields = [suite.id, suite.name, suite.description, suite.family, suite.entry, evalName(suite)];
   if (suite.id === modelSuite) {
-    fields.push("compare models side by side Claude Opus without tools no tools bare simple RAG paper retrieval entities results OnCo full argument graph graph skill guided graph evidence challenge source roles open research studies lookup budget clinical judgment care pathways tumor board local therapy combined decisions treatment plans new studies transfer decision briefs uncertainty unsupported estimates repeatability",
+    fields.push("compare models side by side Claude Opus without tools no tools bare simple RAG paper retrieval entities results OnCo full argument graph graph skill guided graph evidence challenge source roles open research studies lookup budget patient charts open questions clinical judgment care pathways tumor board local therapy combined decisions treatment plans new studies transfer decision briefs uncertainty unsupported estimates repeatability",
       "clinical decisions decision scenarios nipple margin recurrence radiation timing risk adjuvant planning olaparib Trodelvy sacituzumab govitecan capecitabine",
       ...suite.recent.map(r => r.variant ?? ""));
   }
@@ -103,13 +103,17 @@ export const evidenceTools = [...modelTools, ["guided-graph", "Graph + skill", "
 export const evidenceTopics = { nipple: "Margin evidence", adjuvant: "Adjuvant evidence" } as const;
 export const researchTopics = { nipple: "Margin research", adjuvant: "Adjuvant research" } as const;
 export const briefTopics = { nipple: "Margin brief", adjuvant: "Adjuvant brief" } as const;
+export const chartTopics = { nipple: "Local chart", adjuvant: "Adjuvant chart" } as const;
+export function chartRun(r?: Run) {
+  return r?.suite === modelSuite && /^Patient charts( · sample)?$/.test(r.mode ?? "");
+}
 export const judgmentTopics = { nipple: "Local judgment", adjuvant: "Adjuvant judgment" } as const;
 export const pathwayTopics = { nipple: "Local pathways", adjuvant: "Adjuvant pathways" } as const;
 export function pathwayRun(r?: Run) {
   return r?.suite === modelSuite && /^Care pathways( · sample)?$/.test(r.mode ?? "");
 }
 export function judgmentRun(r?: Run) {
-  return pathwayRun(r) || (r?.suite === modelSuite && /^Clinical judgment( · 14 cases)?( · sample)?$/.test(r.mode ?? ""));
+  return chartRun(r) || pathwayRun(r) || (r?.suite === modelSuite && /^Clinical judgment( · 14 cases)?( · sample)?$/.test(r.mode ?? ""));
 }
 export const planTopics = { nipple: "Margin plan", adjuvant: "Adjuvant plan" } as const;
 export function planRun(r?: Run) {
@@ -123,6 +127,7 @@ export function briefRun(r?: Run) {
   return r?.suite === modelSuite && (r.mode === "Decision briefs" || r.mode === "Decision briefs · sample");
 }
 export function repeatSize(r: Run) {
+  if (chartRun(r)) return;
   if (pathwayRun(r)) return 4;
   if (judgmentRun(r)) return r.mode?.includes(" · 14 cases") ? 14 : 10;
   return planRun(r) ? 6 : transferRun(r) ? 8 : briefRun(r) ? 10 : undefined;
@@ -134,7 +139,7 @@ export function unlimited(r: Run) {
   return researchRun(r) && !!r.mode?.includes(" · unlimited");
 }
 export function evidenceSet(r: Run) {
-  return pathwayRun(r) ? "pathways" : judgmentRun(r) ? "judgment" : planRun(r) ? "plans" : transferRun(r) ? "transfer" : briefRun(r) ? "briefs" : researchRun(r) ? "research" : "evidence";
+  return chartRun(r) ? "charts" : pathwayRun(r) ? "pathways" : judgmentRun(r) ? "judgment" : planRun(r) ? "plans" : transferRun(r) ? "transfer" : briefRun(r) ? "briefs" : researchRun(r) ? "research" : "evidence";
 }
 export function evidenceRun(r?: Run) {
   return judgmentRun(r) || planRun(r) || transferRun(r) || briefRun(r) || researchRun(r) || (r?.suite === modelSuite && (r.mode === "Evidence challenge" || r.mode === "Evidence challenge · sample"));
@@ -143,12 +148,13 @@ export function hasSensitivity(run: Run) {
   return planRun(run) && run.metrics.some(m => m.name.startsWith("Sensitivity · "));
 }
 export function evidenceGrade(key: string | null, run: Run) {
+  if (chartRun(run)) return key === "sources" || key === "all" ? key : "answer";
   if (judgmentRun(run)) return key === "all" || key === "answer" || key === "sources" || key === "strict" ? key : "actions";
   if (key === "sensitivity" && hasSensitivity(run)) return key;
   return key === "answer" || key === "choices" || key === "numbers" || key === "sources" || key === "strict" ? key : "";
 }
 export function evidenceTopic(key: string | null, set: string | null) {
-  const topics = set === "pathways" ? pathwayTopics : set === "judgment" ? judgmentTopics : set === "plans" ? planTopics : set === "transfer" ? transferTopics : set === "briefs" ? briefTopics : set === "research" ? researchTopics : evidenceTopics;
+  const topics = set === "charts" ? chartTopics : set === "pathways" ? pathwayTopics : set === "judgment" ? judgmentTopics : set === "plans" ? planTopics : set === "transfer" ? transferTopics : set === "briefs" ? briefTopics : set === "research" ? researchTopics : evidenceTopics;
   return key === "nipple" || key === "adjuvant" ? topics[key] : "";
 }
 export const decisionTopics = { nipple: "Nipple margin", adjuvant: "Adjuvant planning" } as const;
@@ -200,7 +206,7 @@ function completeMatrix(r: Run) {
   if (r.source === "study" && !audit) return false;
   if ((!decisionRun(r) && !core && !evidence) || sample(r) || !r.variant || !r.commit || r.dirty !== false || !r.inputs ||
     r.exclusion || r.status !== "complete" || (r.exit !== 0 && !(audit && r.exit === undefined)) || !r.cases || r.cases % tools.length) return false;
-  if (evidence && (r.cases !== (repeatSize(r) ?? (researchRun(r) ? 12 : 16)) * tools.length || r.source !== "command")) return false;
+  if (evidence && (r.cases !== (repeatSize(r) ?? (chartRun(r) ? 6 : researchRun(r) ? 12 : 16)) * tools.length || r.source !== "command")) return false;
   // A legacy subset could be missing a sample label. The original bank is frozen at 24 questions.
   if (core && (!r.mode || audit) && r.cases !== 24 * modelTools.length) return false;
   const prefixes = evidence ? ["", "Answer · ", "Sources · "] : core ? (hasCorpusGrade(r) ? [taskPrefix, ""] : [taskPrefix]) : [""];
@@ -256,7 +262,7 @@ export function decisionPair(runs: Run[]) {
 export function scenarioGrade(run: Run, params: URLSearchParams) {
   const dual = run.metrics.some(m => m.name.startsWith("Strict · "));
   const evidence = evidenceRun(run);
-  return { dual: dual || evidence, strict: (dual || evidence) && params.get("grade") === "strict",
+  return { dual: dual || evidence, strict: !chartRun(run) && (dual || evidence) && params.get("grade") === "strict",
     topic: evidence ? evidenceTopic(params.get("topic"), evidenceSet(run)) : scenarioTopic(params.get("topic")) };
 }
 

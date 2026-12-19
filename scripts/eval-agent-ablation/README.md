@@ -22,11 +22,13 @@ The CLI needs the restricted mode and strict MCP flags available in Claude Code 
 Open [Model comparison](https://onco.jlast.io/evals?suite=agent-ablation) to review the
 Opus runs. [Evidence, scoring and repeat plan](../../docs/evals/EVIDENCE.md) describes the
 synthetic cases, the clinical literature and limitations.
+[Patient charts](../../docs/evals/JUDGMENT.md#open-patient-questions) is the default Explorer comparison. Six open questions use synthetic chart excerpts and a separate Opus grader.
 [Clinical judgment](../../docs/evals/JUDGMENT.md) tests which findings change the next step without requesting calculations.
 [Combined decisions](../../docs/evals/PLANS.md) asks six questions about acting under uncertainty.
 [New studies](../../docs/evals/TRANSFER.md) uses eight questions with a separate set of 18 publications.
 
 ```sh
+bun run scripts/eval-agent-ablation/run.ts --model opus --set charts --concurrency 2
 bun run scripts/eval-agent-ablation/run.ts --model opus --set pathways --concurrency 2
 bun run scripts/eval-agent-ablation/run.ts --model opus --set pathways --arms full-graph,guided-graph --concurrency 2
 bun run scripts/eval-agent-ablation/run.ts --model opus --set judgment --concurrency 2

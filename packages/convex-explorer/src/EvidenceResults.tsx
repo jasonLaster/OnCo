@@ -67,7 +67,7 @@ export function evidenceBreakdown(run: Run, rows: EvalCase[], params: URLSearchP
     const skillIndex = evidenceTools.findIndex(([key]) => key === "guided-graph");
     const pairs = matrix.flatMap(q => {
       const a = q[graphIndex], b = q[skillIndex];
-      if (!scored(a) || !scored(b) || a.detail === "Invocation failed" || b.detail === "Invocation failed") return [];
+      if (!scored(a) || !scored(b) || [a.detail, b.detail].some(d => d === "Invocation failed" || d === "Chart assessment failed")) return [];
       return [Number(b.state === "pass") - Number(a.state === "pass")];
     });
     if (!pairs.length) return;
@@ -94,7 +94,8 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
   const set = evidenceSet(run);
   const capped = researchRun(run) && !unlimited(run);
   const brief = !!repeatSize(run);
-  const clinical = set === "judgment" || set === "pathways";
+  const charts = set === "charts";
+  const clinical = charts || set === "judgment" || set === "pathways";
   const paired = scores?.paired;
   const graph = scores?.table.find(row => row.arm === "full-graph");
   const skill = scores?.table.find(row => row.arm === "guided-graph");
@@ -120,6 +121,11 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
       <label><span>Grading</span>
         <select aria-label="Grading rule" value={grade}
           onChange={e => setParams({ grade: e.target.value, set })}>
+          {charts ? <>
+            <option value="answer">Reasoning and limits</option>
+            <option value="all">Include reference IDs</option>
+            <option value="sources">Reference IDs only</option>
+          </> : <>
           {clinical ? <>
             <option value="actions">Clinical actions</option>
             <option value="answer">Actions and limit</option>
@@ -132,7 +138,7 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
           <option value="numbers">Numbers only</option>
           </>}
           <option value="sources">Sources only</option>
-          <option value="strict">Strict format</option>
+          <option value="strict">Strict format</option></>}
         </select>
       </label>
       </div>
@@ -141,7 +147,7 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
       "No unambiguous results for this selection."}</p> : <>
       <table aria-label="Evidence challenge results by tool set">
         <thead><tr><th scope="col">Tool set</th><th scope="col">Passed</th>
-          <th scope="col">{clinical ? "Actions" : "Fields"}</th><th scope="col">Sources</th></tr></thead>
+          <th scope="col">{charts ? "Checks" : clinical ? "Actions" : "Fields"}</th><th scope="col">{charts ? "IDs" : "Sources"}</th></tr></thead>
         <tbody>{scores.table.map(({ arm, label, hint, score, fields, actions, roles }) => {
           const rate = 100 * score.correct / score.total;
           return <tr key={arm}>
@@ -149,7 +155,7 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
             <td><div><strong>{display(score)}</strong><span>{number(Math.round(rate * 10) / 10)}%</span></div>
               <div className="ev-score-track" aria-hidden="true"><i style={{ width: rate + "%" }} /></div>
             </td>
-            <td>{display(clinical ? actions : fields)}</td><td>{display(roles)}</td>
+            <td>{display(clinical && !charts ? actions : fields)}</td><td>{display(roles)}</td>
           </tr>;
         })}</tbody>
       </table>
@@ -160,7 +166,11 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
         {(paired.gained + paired.lost) > 0 && <button className="subtle" onClick={() => review("skill")}>Review changes</button>}
       </div>}
       {brief && history && <BriefRepeats run={run} rows={rows} history={history} params={params} />}
-      {clinical ? <p className="ev-caption">{grade === "answer" ? "Passes require all four actions and the evidence limit." : criteria[grade]}{" "}
+      {charts ? <p className="ev-caption">
+        {grade === "sources" ? "Passing requires all listed study IDs." : grade === "all" ? "Passing requires all five checks and every listed study ID." : "Passing requires all four reasoning checks and one evidence limit."}{" "}
+        A separate Opus session grades each written answer without the tool history. IDs measure citation coverage only.
+        These exploratory scores need human review.</p> :
+      clinical ? <p className="ev-caption">{grade === "answer" ? "Passes require all four actions and the evidence limit." : criteria[grade]}{" "}
         {set === "pathways" ? "Each action must include every viable option and exclude every unsupported one. Assess protocol fit regardless of recruitment status." :
           "Actions count individual decisions across independent versions of each synthetic case."} Sources count matched study IDs.{" "}
         {repeatSize(run) === 10 && "This pilot used an ambiguous anterior margin option. The revised set separates margin width from the decision to reoperate. "}
@@ -201,7 +211,7 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
       <details className="ev-criteria">
         <summary>Scoring and graph use</summary>
         <table aria-label="Correct fields and tool calls">
-          <thead><tr><th scope="col">Tool set</th><th scope="col">{clinical ? "Actions" : "Numbers"}</th><th scope="col">{clinical ? "Limits" : "Choices"}</th>
+          <thead><tr><th scope="col">Tool set</th><th scope="col">{charts ? "Reasoning" : clinical ? "Actions" : "Numbers"}</th><th scope="col">{clinical ? "Limits" : "Choices"}</th>
             <th scope="col">Calls</th><th scope="col">{capped ? "Blocked" : "Empty"}</th></tr></thead>
           <tbody>{scores.table.map(row => <tr key={row.arm}><th scope="row">{row.label}</th>
             <td>{display(clinical ? row.actions : row.numbers)}</td><td>{display(clinical ? row.limit : row.decisions)}</td>
@@ -227,7 +237,7 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
           <p className="ev-caption">Each column counts passing answers completed in that many calls or fewer.
             These are observed totals. A different lookup limit could change how the model searches.</p>
         </>}
-        <p className="ev-caption">Choices cover decisions and evidence limits. The grader checks structured fields.
+        <p className="ev-caption">{charts ? "The grader points to lines in the answer for each check it credits." : "Choices cover decisions and evidence limits. The grader checks structured fields."}
           Tool use earns no points. These synthetic exercises cannot estimate an individual’s prognosis.</p>
       </details>
     </>}

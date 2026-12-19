@@ -103,3 +103,54 @@ export function ClinicalTask({ input, prompt, misses, run, grade, url, sourceLin
     <p className="ev-instruction">The verifier checks exact choices and study IDs. It requires a reason of at least 10 characters but does not grade the reasoning. Misses reflect the full rubric.</p>
   </div>;
 }
+
+export function ChartTask({ input, url, run, grade, misses, sourceLink }: {
+  input: EvalInput; url?: string; run?: Run; grade?: string; misses?: Map<string, FieldMiss>;
+  sourceLink: (id: string) => string | undefined;
+}) {
+  const [raw, setRaw] = useState(false);
+  const rows = input.rubric ?? [];
+  const notes = rows.filter(([kind]) => kind === "note");
+  const checks = rows.filter(([kind]) => kind === "check");
+  const sources = rows.filter(([kind]) => kind === "source");
+  const prompt = [input.title, "Synthetic patient chart", ...notes.map(([, name, text]) => name + "\n" + text)].join("\n\n");
+  const repo = run?.dirty === false && run.commit && /^[a-f0-9]{40}$/.test(run.commit)
+    ? "https://github.com/jasonLaster/OnCo/blob/" + run.commit + "/scripts/eval-agent-ablation/" : undefined;
+  function field([, key, label]: string[], id?: string) {
+    const miss = key && misses?.get(key);
+    return <div className="ev-check" key={key}>
+      <div>{label}{id && <> · <a href={sourceLink(id)} target="_blank" rel="noreferrer">{id}</a></>}</div>
+      {miss && <div className="ev-miss">Missed by {miss.labels.join(", ")}</div>}
+    </div>;
+  }
+  return <div className="ev-clinical-task">
+    <div className="ev-task-head">
+      <h3>Patient question</h3>
+      <button type="button" onClick={() => setRaw(!raw)} aria-expanded={raw}>{raw ? "Read chart" : "Full prompt"}</button>
+      <CopyButton label="Copy prompt" value={prompt} />
+      {url && <CopyButton key={url} label="Copy link" value={url} link />}
+    </div>
+    {raw ? <pre>{prompt}</pre> : <>
+      <p>{input.title}</p>
+      <h4 className="ev-chart-heading">Synthetic patient chart</h4>
+      <dl className="ev-chart-notes">
+        {notes.map(([, name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}
+      </dl>
+    </>}
+    <div className="ev-task-head">
+      <h3>Verifier</h3>
+      {repo && <>
+        <a href={repo + "charts.ts#:~:text=" + encodeURIComponent(input.id)} target="_blank" rel="noreferrer">Rubric <ArrowUpRight size={14} aria-hidden /></a>
+        <a href={repo + "chart-grader.ts"} target="_blank" rel="noreferrer">Grader code <ArrowUpRight size={14} aria-hidden /></a>
+      </>}
+    </div>
+    <p>{grade === "sources" ? "Only the listed study IDs count." : grade === "all" ?
+      "All five checks and every listed ID must pass." : "All five checks must pass. Study IDs are scored separately."}{" "}
+      A separate Opus session reviews the prose without seeing the tool set. Only the question and chart go to the answering model as its task.</p>
+    <div className="ev-check-grid">
+      <section><h4>Reasoning and limits</h4>{checks.map(row => field(row))}</section>
+      <section><h4>Reference IDs</h4>{sources.map((row, i) => field(row, input.records?.[i]))}</section>
+    </div>
+    <p className="ev-instruction">ID coverage measures which references appeared. It cannot verify how the answer used them.</p>
+  </div>;
+}

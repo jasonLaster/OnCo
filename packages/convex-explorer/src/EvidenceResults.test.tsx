@@ -486,3 +486,22 @@ it("links directly to an open clinical prompt and its run-specific verifier", ()
   expect(page).toContain(run.commit + "/scripts/eval-agent-ablation/decision-grader.ts");
   expect(render({ ...run, dirty: true })).not.toContain("github.com");
 });
+
+it("uses prose grading for complete patient chart runs and keeps the structured control separate", () => {
+  const run = make(6, "Patient charts");
+  const p = new URLSearchParams("set=charts&case=chart-one");
+  expect(evidenceOpus([make(6, "Patient charts · sample"), run], "charts")).toBe(run);
+  expect(evidenceOpus([run], "judgment")).toBeUndefined();
+  const input = { id: "chart-one", title: "What changed?", group: "Local chart", topic: "A correction",
+    rubric: [["note", "Addendum", "A corrected report."], ["check", "revision", "Read the correction"], ["source", "panel", "Consensus"]],
+    records: ["PMID 12345678"] };
+  const rows = evidenceTools.map(([arm], i): EvalCase => ({
+    id: input.id, group: input.group + " · " + arm, state: "miss", detail: i ? "Source (panel)" : "Decision (revision)",
+    metrics: [fraction("Answer", i ? 1 : 0), fraction("Sources", i ? 0 : 1)],
+  }));
+  const models = [{ run, rows }];
+  expect(groupDecisions(models, [input], p)[0]?.byModel[0]?.map(r => r?.state)).toEqual(["miss", "pass", "pass", "pass", "pass"]);
+  const page = html(<ScenarioTable models={models} inputs={[input]} params={p} />);
+  for (const part of ["What changed?", "A corrected report.", "Read the correction", "Missed by No tools", "Full prompt", "Copy link", "Verifier"]) expect(page).toContain(part);
+  expect(html(<ModelSets run={run} params={p} />)).toContain("set=judgment");
+});

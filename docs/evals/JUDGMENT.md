@@ -1,6 +1,39 @@
 # Clinical judgment
 
-[Compare Opus in Explorer](https://onco.jlast.io/evals?suite=agent-ablation&set=judgment) · [Local therapy](https://onco.jlast.io/evals?suite=agent-ablation&set=judgment&topic=nipple) · [Adjuvant planning](https://onco.jlast.io/evals?suite=agent-ablation&set=judgment&topic=adjuvant)
+## Open patient questions
+
+[Patient charts](https://onco.jlast.io/evals?suite=agent-ablation&set=charts) is the primary comparison.
+[The amended report](https://onco.jlast.io/evals?suite=agent-ablation&set=charts&case=chart-correction)
+and [the radiation trade-off](https://onco.jlast.io/evals?suite=agent-ablation&set=charts&case=chart-nipple)
+illustrate the format. All six charts are fictional. Each model gets a short question and the same
+chart excerpts in the same order. The task supplies no ranked studies, menu of actions or output schema.
+The common system prompt still asks for concise, evidence-aware answers and verified citations.
+The five arms differ in tool access and guidance as in the structured control below.
+
+Run from a clean revision with `bun run scripts/eval-agent-ablation/run.ts --model opus --set charts`.
+This starts 30 separate answers. Each successful answer goes to a fresh tool-free Opus session
+with the question, chart, numbered lines of prose and the five case-specific criteria. It receives
+no arm label, system prompt from the answer session, tool trace or previous assessment. The answer
+can itself reveal information about the tools used. The judge returns supporting line numbers for
+each satisfied criterion and an empty list for each miss. A malformed judgment or failed judge call
+can be retried once without regenerating the answer. The private receipt retains attempts and line
+references. A failed assessment is an execution error and prevents automatic selection as a complete run.
+
+- **Reasoning and limits** requires all four reasoning checks and one uncertainty check. The Checks
+  column counts individual criteria. A miss can reflect an omitted detail or one part of a compound check.
+- **Reference IDs only** checks whether every expected PMID or NCT appears. Extra identifiers are
+  neither validated nor penalized. Coverage cannot establish correct attribution.
+- **Include reference IDs** requires both. This is also the archived overall score in run history.
+
+Inspect the reasoning behind disagreements before drawing conclusions. The judge uses the same model
+family and can misread an answer. Line bounds are checked mechanically, entailment is model judged.
+This small set reuses topics and evidence from earlier exercises. It is an exploratory comparison,
+not a clinical validation or an independent holdout. The source snapshot below covers the rubric.
+Protocol fit, actual access, treatment benefit and care decisions are separate questions.
+
+## Structured control
+
+[Compare structured answers in Explorer](https://onco.jlast.io/evals?suite=agent-ablation&set=judgment) · [Local therapy](https://onco.jlast.io/evals?suite=agent-ablation&set=judgment&topic=nipple) · [Adjuvant planning](https://onco.jlast.io/evals?suite=agent-ablation&set=judgment&topic=adjuvant)
 
 Run `bun run scripts/eval-agent-ablation/run.ts --model opus --set judgment`. For a paired repeat append `--arms full-graph,guided-graph`. Use the same clean revision and input version. See [eval receipts](ARCHIVE.md). The older [combined decisions](PLANS.md) remain separate.
 

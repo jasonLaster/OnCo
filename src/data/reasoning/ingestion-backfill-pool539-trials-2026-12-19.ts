@@ -130,6 +130,7 @@ export const pool539 = definePool({
     inference: (r, c) =>
       c.design.comparatorKind === "none" ? (r.groupBasis === "received-treatment" ? "observational-rate" : "single-arm")
         : r.endpointType === "safety" ? "rate-description"
+        : r.subgroup?.formedAt === "after-randomization" ? "observational-comparison"
         : r.subgroup ? "randomized-subgroup"
         : "randomized-comparison",
     uncontrolled: {

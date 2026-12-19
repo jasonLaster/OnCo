@@ -44,6 +44,7 @@ export const trialsPool537: TrialInput[] = [
     setting: "Previously untreated locally advanced or metastatic urothelial carcinoma",
     tldr: "IMvigor130 tested atezolizumab alone or with gemcitabine plus cisplatin or carboplatin against placebo plus platinum chemotherapy as first-line treatment for advanced urothelial cancer.",
     summary: "IMvigor130 randomised participants with previously untreated locally advanced or metastatic urothelial carcinoma to atezolizumab plus platinum-based chemotherapy, atezolizumab alone, or placebo plus platinum-based chemotherapy. Investigators chose gemcitabine plus cisplatin or gemcitabine plus carboplatin rather than randomising the platinum drug.",
+    result: "Adding atezolizumab to platinum chemotherapy significantly improved investigator-assessed progression-free survival compared with placebo, but overall survival did not reach the prespecified boundary for statistical significance.",
     cancers: ["urothelial"],
     drugs: ["atezolizumab", "gemcitabine", "cisplatin", "carboplatin"],
     keyPapers: ["paper-imvigor130-cisplatin-carboplatin-2024"],
@@ -55,7 +56,7 @@ export const papersPool537: PaperInput[] = [
   {
     kind: "paper",
     id: "paper-attlas-jco-2024",
-    name: "ATTLAS (KCSG-LU19-04): atezolizumab plus bevacizumab, paclitaxel and carboplatin versus pemetrexed and platinum in EGFR- or ALK-mutated NSCLC",
+    name: "ATTLAS (KCSG-LU19-04): atezolizumab plus bevacizumab, paclitaxel and carboplatin versus pemetrexed and platinum in EGFR-mutated or ALK-rearranged NSCLC",
     authors: "Park S, Kim TM, Han JY, et al.",
     journal: "Journal of Clinical Oncology",
     year: 2024,
@@ -86,6 +87,7 @@ export const papersPool537: PaperInput[] = [
     whatItMeans: "Combining PD-L1 blockade and VEGF inhibition with chemotherapy improved tumour shrinkage and progression-free survival after targeted therapy failure, but carried higher toxicity and no overall survival advantage.",
     caveats: [
       "The trial was open-label, conducted in one country, and assessed progression-free survival by investigator rather than blinded central review.",
+      "The P values printed for progression-free survival at 6, 12 and 24 months do not match the size of the differences between arms, and a 2024 erratum does not mention them. The hazard ratio is the result to rely on.",
       "Only 13 participants had ALK translocations and only 21 received a third-generation EGFR TKI as first-line therapy, so applicability to current first-line osimertinib failure is limited.",
       "The paper does not state an explicit time origin for progression-free survival, overall survival or response duration, and subgroup sample sizes in the modified intention-to-treat analysis are not reported separately from baseline intention-to-treat counts.",
     ],
@@ -192,7 +194,7 @@ export const papersPool537: PaperInput[] = [
     ],
     cancers: ["urothelial"],
     drugs: ["atezolizumab", "gemcitabine", "cisplatin", "carboplatin"],
-    tldr: "In exploratory analyses of IMvigor130, adding atezolizumab improved overall survival more clearly with gemcitabine plus cisplatin than with gemcitabine plus carboplatin, especially in PD-L1-high tumours.",
+    tldr: "In exploratory analyses of IMvigor130, adding atezolizumab was associated with longer overall survival with gemcitabine plus cisplatin but not clearly with gemcitabine plus carboplatin. The trial as a whole did not show that atezolizumab lengthened survival, and doctors chose the platinum drug.",
     summary: "Galsky and colleagues examined exploratory clinical survival outcomes from 851 participants in arms A (n = 451) and C (n = 400) of the phase 3 IMvigor130 trial of first-line metastatic urothelial cancer, alongside bulk tumour RNA sequencing, paired peripheral blood single-cell profiling in 113 participants, and preclinical laboratory experiments comparing cisplatin and carboplatin.",
     findings: [
       "Adding atezolizumab versus placebo to gemcitabine plus cisplatin (137 versus 136 participants) gave an overall survival hazard ratio of 0.73 (95% confidence interval 0.54 to 0.98), compared with 0.91 (95% confidence interval 0.75 to 1.10) with gemcitabine plus carboplatin (314 versus 264 participants).",

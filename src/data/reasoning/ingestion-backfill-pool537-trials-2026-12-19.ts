@@ -55,6 +55,7 @@ const cm722Pop = {
   cancer: "nsclc",
   clinicalStage: ["IV"],
   phase: ["metastatic-later-line"],
+  driverAlteration: ["egfr-sensitizing", "egfr-exon20-insertion"],
 } as const satisfies Situation;
 
 const cm722EgfrPop = {
@@ -239,6 +240,8 @@ const limits = {
     "Open-label phase 3 trial in South Korea using investigator-assessed progression in the modified intention-to-treat population; few participants had ALK translocations or first-line third-generation EGFR TKI exposure, and the time origin is not stated.",
   attlasSecondary:
     "Open-label secondary endpoint from ATTLAS in the modified intention-to-treat population without multiplicity adjustment; high subsequent immunotherapy use in the control arm may affect survival, and the time origin is not stated.",
+  attlasLandmark:
+    "Open-label landmark rates from ATTLAS in the modified intention-to-treat population without multiplicity adjustment. The printed P values do not match the size of the differences between arms: the widest gap has the largest P value. The time origin is not stated.",
   attlasSingleArm:
     "Single-arm count from the open-label ATTLAS modified intention-to-treat population; the comparator arm had no reported events for this row.",
   attlasSubgroup:
@@ -254,7 +257,7 @@ const limits = {
   cm722SingleArm:
     "Single-arm count from CheckMate 722; no complete responses were observed in the chemotherapy arm.",
   cm722PostHoc:
-    "Post hoc or exploratory unstratified subgroup analysis from CheckMate 722 without multiplicity adjustment; the time origin is not stated.",
+    "Post hoc or exploratory unstratified subgroup analysis from CheckMate 722, a trial that missed its primary endpoint, without multiplicity adjustment. It cannot show that nivolumab helps this subgroup. The time origin is not stated.",
   cm722Safety:
     "Open-label safety summary in treated CheckMate 722 participants; attribution to study treatment is investigator-assessed.",
   cm214Prognostic:
@@ -262,7 +265,7 @@ const limits = {
   cm214Landmark:
     "Post hoc exploratory landmark analysis pooling both CheckMate 214 arms that combines unobserved and worsened scores into the reference group; survival estimates apply only to patients alive at the landmark.",
   imvigorSubgroup:
-    "Exploratory survival analysis from IMvigor130; platinum choice between cisplatin and carboplatin was selected by investigators rather than randomised, and median follow-up and time origin are not stated.",
+    "Exploratory survival analysis from IMvigor130, where overall survival for the whole trial did not reach its prespecified efficacy boundary. Investigators chose cisplatin or carboplatin, so the two platinum groups cannot be compared as if randomised. Median follow-up and time origin are not stated.",
   imvigorPrognostic:
     "Exploratory prognostic comparison by baseline tumour immune-cell PD-L1 status within a non-randomised platinum backbone in IMvigor130; confidence intervals, subgroup sizes, follow-up duration and time origin are not reported in the main text.",
 } as const;
@@ -429,7 +432,7 @@ const additions = {
         id: "37861993-pfs-hr-claim",
         kind: "effect",
         statement:
-          "In ATTLAS (modified intention-to-treat, n = 225; stage IV EGFR- or ALK-mutated NSCLC after TKI failure), ABCP improved investigator-assessed progression-free survival over pemetrexed plus platinum (HR 0.62, 95% CI 0.45 to 0.86; P = .004).",
+          "In ATTLAS (modified intention-to-treat, n = 225; stage IV EGFR-mutated or ALK-rearranged NSCLC after TKI failure), ABCP improved investigator-assessed progression-free survival over pemetrexed plus platinum (HR 0.62, 95% CI 0.45 to 0.86; P = .004).",
         situation: attlasPop,
         intervention: ["atezolizumab", "bevacizumab", "paclitaxel", "carboplatin"],
         comparator: ["pemetrexed", PLATINUM_CHOICE],
@@ -628,70 +631,70 @@ export const pool537 = definePool({
       "attlas",
       "progression-free-survival",
       "attlasPrimary",
-      "In ATTLAS (n = 225; stage IV EGFR- or ALK-mutated NSCLC after TKI failure), median investigator-assessed progression-free survival was 8.48 months with ABCP (n = 151) versus 5.62 months with pemetrexed plus platinum (n = 74).",
+      "In ATTLAS (n = 225; stage IV EGFR-mutated or ALK-rearranged NSCLC after TKI failure), median investigator-assessed progression-free survival was 8.48 months with ABCP (n = 151) versus 5.62 months with pemetrexed plus platinum (n = 74).",
     ],
     [
       "37861993-pfs-6mo",
       "attlas",
       "progression-free-survival",
-      "attlasSecondary",
-      "In ATTLAS (n = 225; stage IV EGFR- or ALK-mutated NSCLC after TKI failure), the 6-month progression-free survival rate was 0.72 (95% CI 0.64 to 0.79) with ABCP versus 0.48 (95% CI 0.36 to 0.59) with pemetrexed plus platinum (P = .163).",
+      "attlasLandmark",
+      "In ATTLAS (n = 225; stage IV EGFR-mutated or ALK-rearranged NSCLC after TKI failure), the 6-month progression-free survival rate was 0.72 (95% CI 0.64 to 0.79) with ABCP versus 0.48 (95% CI 0.36 to 0.59) with pemetrexed plus platinum (printed P = .163). The printed P values for these landmark rates do not match the size of the differences, so treat them with caution.",
     ],
     [
       "37861993-pfs-12mo",
       "attlas",
       "progression-free-survival",
-      "attlasSecondary",
-      "In ATTLAS (n = 225; stage IV EGFR- or ALK-mutated NSCLC after TKI failure), the 12-month progression-free survival rate was 0.36 (95% CI 0.28 to 0.44) with ABCP versus 0.23 (95% CI 0.14 to 0.33) with pemetrexed plus platinum (P = .012).",
+      "attlasLandmark",
+      "In ATTLAS (n = 225; stage IV EGFR-mutated or ALK-rearranged NSCLC after TKI failure), the 12-month progression-free survival rate was 0.36 (95% CI 0.28 to 0.44) with ABCP versus 0.23 (95% CI 0.14 to 0.33) with pemetrexed plus platinum (printed P = .012). The printed P values for these landmark rates do not match the size of the differences, so treat them with caution.",
     ],
     [
       "37861993-pfs-24mo",
       "attlas",
       "progression-free-survival",
-      "attlasSecondary",
-      "In ATTLAS (n = 225; stage IV EGFR- or ALK-mutated NSCLC after TKI failure), the 2-year progression-free survival rate was 0.13 (95% CI 0.07 to 0.20) with ABCP versus 0.09 (95% CI 0.03 to 0.18) with pemetrexed plus platinum (P = .006).",
+      "attlasLandmark",
+      "In ATTLAS (n = 225; stage IV EGFR-mutated or ALK-rearranged NSCLC after TKI failure), the 2-year progression-free survival rate was 0.13 (95% CI 0.07 to 0.20) with ABCP versus 0.09 (95% CI 0.03 to 0.18) with pemetrexed plus platinum (printed P = .006). The printed P values for these landmark rates do not match the size of the differences, so treat them with caution.",
     ],
     [
       "37861993-os-hr",
       "attlas",
       "overall-survival",
       "attlasSecondary",
-      "In ATTLAS (n = 225; stage IV EGFR- or ALK-mutated NSCLC after TKI failure), overall survival did not differ between ABCP and pemetrexed plus platinum (HR 1.01, 95% CI 0.69 to 1.46, crosses no effect; P = .975).",
+      "In ATTLAS (n = 225; stage IV EGFR-mutated or ALK-rearranged NSCLC after TKI failure), overall survival did not differ between ABCP and pemetrexed plus platinum (HR 1.01, 95% CI 0.69 to 1.46, crosses no effect; P = .975).",
     ],
     [
       "37861993-os-median",
       "attlas",
       "overall-survival",
       "attlasSecondary",
-      "In ATTLAS (n = 225; stage IV EGFR- or ALK-mutated NSCLC after TKI failure), median overall survival was 20.63 months (95% CI 18.14 to 25.69) with ABCP (n = 151) versus 20.27 months (95% CI 14.29 to 26.12) with pemetrexed plus platinum (n = 74).",
+      "In ATTLAS (n = 225; stage IV EGFR-mutated or ALK-rearranged NSCLC after TKI failure), median overall survival was 20.63 months (95% CI 18.14 to 25.69) with ABCP (n = 151) versus 20.27 months (95% CI 14.29 to 26.12) with pemetrexed plus platinum (n = 74).",
     ],
     [
       "37861993-os-12mo",
       "attlas",
       "overall-survival",
       "attlasSecondary",
-      "In ATTLAS (n = 225; stage IV EGFR- or ALK-mutated NSCLC after TKI failure), the 1-year overall survival rate was 0.67 (95% CI 0.59 to 0.74) with ABCP versus 0.71 (95% CI 0.59 to 0.80) with pemetrexed plus platinum (P = .455).",
+      "In ATTLAS (n = 225; stage IV EGFR-mutated or ALK-rearranged NSCLC after TKI failure), the 1-year overall survival rate was 0.67 (95% CI 0.59 to 0.74) with ABCP versus 0.71 (95% CI 0.59 to 0.80) with pemetrexed plus platinum (P = .455).",
     ],
     [
       "37861993-os-24mo",
       "attlas",
       "overall-survival",
       "attlasSecondary",
-      "In ATTLAS (n = 225; stage IV EGFR- or ALK-mutated NSCLC after TKI failure), the 2-year overall survival rate was 0.44 (95% CI 0.35 to 0.52) with ABCP versus 0.43 (95% CI 0.31 to 0.55) with pemetrexed plus platinum (P = .955).",
+      "In ATTLAS (n = 225; stage IV EGFR-mutated or ALK-rearranged NSCLC after TKI failure), the 2-year overall survival rate was 0.44 (95% CI 0.35 to 0.52) with ABCP versus 0.43 (95% CI 0.31 to 0.55) with pemetrexed plus platinum (P = .955).",
     ],
     [
       "37861993-orr",
       "attlas",
       "objective-response",
       "attlasSecondary",
-      "In ATTLAS (n = 225; stage IV EGFR- or ALK-mutated NSCLC after TKI failure), investigator-assessed objective response rate was 69.5% (95% CI 61.5 to 76.8) with ABCP (n = 151) versus 41.9% (95% CI 30.5 to 53.9) with pemetrexed plus platinum (n = 74; P < .001).",
+      "In ATTLAS (n = 225; stage IV EGFR-mutated or ALK-rearranged NSCLC after TKI failure), investigator-assessed objective response rate was 69.5% (95% CI 61.5 to 76.8) with ABCP (n = 151) versus 41.9% (95% CI 30.5 to 53.9) with pemetrexed plus platinum (n = 74; P < .001).",
     ],
     [
       "37861993-cr",
       "attlasAbcpOnly",
       "complete-response",
       "attlasSingleArm",
-      "In ATTLAS (stage IV EGFR- or ALK-mutated NSCLC after TKI failure), 1 of 151 patients (0.7%) in the ABCP arm achieved a complete response, while none did in the pemetrexed plus platinum arm.",
+      "In ATTLAS (stage IV EGFR-mutated or ALK-rearranged NSCLC after TKI failure), 1 of 151 patients (0.7%) in the ABCP arm achieved a complete response, while none did in the pemetrexed plus platinum arm.",
     ],
     [
       "37861993-pfs-brain-met-yes",
@@ -847,7 +850,7 @@ export const pool537 = definePool({
       "cm722",
       "progression-free-survival",
       "cm722Primary",
-      "In CheckMate 722 (n = 294; EGFR-mutated metastatic or recurrent NSCLC after EGFR TKI progression), nivolumab plus chemotherapy did not significantly improve blinded centrally reviewed progression-free survival over chemotherapy alone (HR 0.75, 95% CI 0.56 to 1.00, crosses no effect; P = .0528).",
+      "In CheckMate 722 (n = 294; EGFR-mutated metastatic or recurrent NSCLC after EGFR TKI progression), nivolumab plus chemotherapy did not significantly improve blinded centrally reviewed progression-free survival over chemotherapy alone (HR 0.75, 95% CI 0.56 to 1.00; P = .0528), so the trial missed its primary endpoint.",
     ],
     [
       "38252907-pfs-median",
@@ -924,28 +927,28 @@ export const pool537 = definePool({
       "cm722Egfr",
       "progression-free-survival",
       "cm722PostHoc",
-      "In the CheckMate 722 post hoc subgroup with classic EGFR-sensitizing mutations, progression-free survival was 5.6 versus 5.4 months for nivolumab plus chemotherapy versus chemotherapy alone (HR 0.72, 95% CI 0.54 to 0.97).",
+      "In the CheckMate 722 post hoc subgroup with classic EGFR-sensitizing mutations, progression-free survival was 5.6 versus 5.4 months for nivolumab plus chemotherapy versus chemotherapy alone (HR 0.72, 95% CI 0.54 to 0.97). The trial missed its primary endpoint, so this does not show that nivolumab helps this group.",
     ],
     [
       "38252907-pfs-1l-tki",
       "cm722",
       "progression-free-survival",
       "cm722PostHoc",
-      "In the CheckMate 722 post hoc subgroup with one line of previous EGFR TKI, progression-free survival was 5.6 versus 5.4 months for nivolumab plus chemotherapy versus chemotherapy alone (HR 0.72, 95% CI 0.54 to 0.97).",
+      "In the CheckMate 722 post hoc subgroup with one line of previous EGFR TKI, progression-free survival was 5.6 versus 5.4 months for nivolumab plus chemotherapy versus chemotherapy alone (HR 0.72, 95% CI 0.54 to 0.97). The trial missed its primary endpoint, so this does not show that nivolumab helps this group.",
     ],
     [
       "38252907-pfs-sensitizing-1l-tki",
       "cm722Egfr",
       "progression-free-survival",
       "cm722PostHoc",
-      "In the CheckMate 722 post hoc subgroup with both EGFR-sensitizing mutations and one line of previous EGFR TKI, progression-free survival was 6.3 versus 5.4 months for nivolumab plus chemotherapy versus chemotherapy alone (HR 0.64, 95% CI 0.47 to 0.88).",
+      "In the CheckMate 722 post hoc subgroup with both EGFR-sensitizing mutations and one line of previous EGFR TKI, progression-free survival was 6.3 versus 5.4 months for nivolumab plus chemotherapy versus chemotherapy alone (HR 0.64, 95% CI 0.47 to 0.88). The trial missed its primary endpoint, so this does not show that nivolumab helps this group.",
     ],
     [
       "38252907-pfs-pdl1-ge50",
       "cm722Pdl1Ge50",
       "progression-free-survival",
       "cm722PostHoc",
-      "In the CheckMate 722 exploratory subgroup with tumour PD-L1 50% or higher, progression-free survival for nivolumab plus chemotherapy versus chemotherapy alone had an HR of 0.65 (95% CI 0.36 to 1.15, crosses no effect).",
+      "In the CheckMate 722 exploratory subgroup with tumour PD-L1 50% or higher, progression-free survival for nivolumab plus chemotherapy versus chemotherapy alone had an HR of 0.65 (95% CI 0.36 to 1.15, which includes no difference). The trial missed its primary endpoint.",
     ],
     [
       "38252907-ae-any-trae",
@@ -1033,7 +1036,7 @@ export const pool537 = definePool({
       "imvigorGemCis",
       "overall-survival",
       "imvigorSubgroup",
-      "In IMvigor130 exploratory analyses (first-line metastatic urothelial cancer), adding atezolizumab (n = 137) versus placebo (n = 136) to gemcitabine plus cisplatin gave an overall survival HR of 0.73 (95% CI 0.54 to 0.98).",
+      "In IMvigor130 exploratory analyses (first-line metastatic urothelial cancer), adding atezolizumab (n = 137) versus placebo (n = 136) to gemcitabine plus cisplatin gave an overall survival HR of 0.73 (95% CI 0.54 to 0.98). Overall survival for the whole trial did not reach its prespecified efficacy boundary.",
     ],
     [
       "38280376-os-atezo-gemcarbo-hr",

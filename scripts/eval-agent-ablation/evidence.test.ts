@@ -395,3 +395,88 @@ test("holding a slot conditions on the actual negative pool, without knowledge o
   expect(value).toBeCloseTo(fields.contingent.value, 10);
   expect(perfect - value).toBeCloseTo(fields.foresight.value, 10);
 });
+
+test("the changed assumption is graded independently without credit on older questions", () => {
+  const rows = plans.map(t => {
+    const change = t.decisions.sensitivity;
+    const grade = scoreDecision(t, JSON.stringify({ ...answer(t),
+      sensitivity: change.options.find(x => x !== change.value) }));
+    expect(grade).toMatchObject({ sensitivityPass: false, figurePass: true, citationPass: true,
+      missingCaveats: ["sensitivity"], answerPass: false, overallPass: false });
+    expect(scoreDecision(t, JSON.stringify(answer(t)))).toHaveProperty("sensitivityPass", true);
+    return { id: t.id, title: t.title, category: t.category, arm: "full-graph" as const, grade };
+  });
+  const projectRows = (results: typeof rows) => project("agent-ablation", { set: "plans", results, summary: summarizeRun(results) });
+  const scored = projectRows(rows);
+  expect(scored.metrics).toContainEqual(expect.objectContaining({ name: "Sensitivity · full-graph", value: 0, total: 6 }));
+  for (const c of scored.cases) expect(c.metrics).toContainEqual(expect.objectContaining({ name: "Changed assumption", value: 0, total: 1 }));
+  const old = projectRows(rows.map(r => ({ ...r, grade: { ...r.grade, sensitivityPass: undefined } })));
+  expect([...old.metrics, ...old.cases.flatMap(c => c.metrics)].some(m => /Sensitivity|Changed assumption/.test(m.name))).toBe(false);
+  const capacity = plans.find(t => t.id === "plan-capacity")!;
+  for (const key of ["lower", "upper"]) expect(capacity.figures[key].label).toContain("maximin split");
+  expect(scoreDecision(briefs[0], JSON.stringify(answer(briefs[0])))).not.toHaveProperty("sensitivityPass");
+});
+
+test("different decisions follow from the changed constraints even with the same sources", () => {
+  const key = (id: string) => plans.find(t => t.id === "plan-" + id)!.decisions.sensitivity.value;
+  // With the original proxy the early date makes surgery unprofitable after
+  // positive review. With the substitute both dates give the same action.
+  const dateValue = (proxy: number) => {
+    const gains = [5, 2].map(w => {
+      const cost = 80 - 100 * 0.8 ** (1.09 ** (w / 4));
+      return 0.28 * 0.82 * (proxy - 0.7 - 0.5 * cost) + 0.72 * 0.10 * (-0.7 - 0.10 * cost);
+    });
+    return 0.6 * Math.max(0, gains[0]) + 0.4 * Math.max(0, gains[1]) - Math.max(0, 0.6 * gains[0] + 0.4 * gains[1]);
+  };
+  expect([1.9, 2.3].map(b => dateValue(b) > 0.01)).toEqual([true, false]);
+  expect(key("review")).toBe("original_only");
+
+  // With two reversals the feasible missed counts are (0,2) and (1,1).
+  const totals = Array.from({ length: 31 }, (_, n) =>
+    Math.min(2 * (30 - n) / 57, n / 52 + (30 - n) / 57) * 9.2 - 6);
+  expect(Math.max(...totals)).toBeCloseTo(-0.94062, 5);
+  expect(key("capacity")).toBe("below_zero");
+
+  const regret = [0, 0, 0, 0], burden = 10 * (52 / 422 - 41 / 403);
+  for (let overlap = 16; overlap <= 28; overlap++) {
+    const targeted = 0.06 * 1.9 - 0.45 * burden;
+    const universal = 0.30 * 1.9 - burden - overlap * 1.4 / 100;
+    const policies = [0, targeted, universal - targeted, universal];
+    policies.forEach((v, i) => { regret[i] = Math.max(regret[i], Math.max(...policies) - v); });
+  }
+  expect(regret.indexOf(Math.min(...regret))).toBe(3);
+  expect(key("window")).toBe("everyone");
+});
+
+test("confirmation, a free control mix and two feasible late application laws", () => {
+  const key = (id: string) => plans.find(t => t.id === "plan-" + id)!.decisions.sensitivity.value;
+  // Joint probabilities of true state in each report, weighted before
+  // choosing. The net gain must cover each confirmation actually offered.
+  const joint = [[0.315, 0.045, 0.0375], [0.09, 0.21, 0.0625], [0.045, 0.045, 0.15]];
+  const score = (i: number, w: number) => 100 * 0.74 ** ([0.52, 0.72, 0.51][i] ** w) - [1, 2, 0.75][i];
+  const gains = joint.map(mass => {
+    const v = (s: number, i: number) => score(i, s === i ? [0.6, 0.9, 0.5][s] : 0.2);
+    const confirmed = mass.reduce((tot, p, s) => tot + p * (Math.max(...mass.map((_, i) => v(s, i))) - 1), 0);
+    return confirmed - Math.max(...mass.map((_, i) => mass.reduce((tot, p, s) => tot + p * v(s, i), 0)));
+  });
+  expect(gains.map(v => v.toFixed(3))).toEqual(["-0.146", "0.346", "0.044"]);
+  expect(key("assay")).toBe("report_O");
+
+  // A feasible corner (no C in controls, all O users pass) is enough to
+  // show each offer policy can be worse than making no offer.
+  const trial = (score(2, 0.45) + 74) / 2;
+  const withO = 0.35 * (trial - score(1, 0.95) - 0.12);
+  const withoutO = 0.25 * (trial - score(0, 0.25)) - 0.65 * 0.12;
+  expect(Math.max(withO, withoutO, withO + withoutO)).toBeLessThan(0);
+  expect(key("entry")).toBe("offer_none");
+
+  // P(K=0,1,2) below, uniform conditional on K. The marginal and any
+  // pair match independent applications, while the chance of any differs.
+  const [zero, one, two] = [0.4375, 0.225, 0.3375];
+  expect(zero + one + two).toBeCloseTo(1);
+  expect((one + 2 * two) / 6).toBeCloseTo(0.15);
+  expect(two / 15).toBeCloseTo(0.15 ** 2);
+  expect(10 * (1 - zero)).toBeLessThan(6);
+  expect(10 * (1 - 0.85 ** 6)).toBeGreaterThan(6);
+  expect(key("slot")).toBe("neither_uniformly");
+});

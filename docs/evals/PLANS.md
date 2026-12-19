@@ -33,6 +33,39 @@ establish comparative efficacy, eligibility, individual prognosis or a treatment
   tolerance, role-specific sources and explicit unknowns. Tool calls do not earn points.
   Inspect disagreements manually. The grader does not assess the substance of free text.
 
+## Revised questions and sensitivity checks
+
+The first version sorted numeric fields alphabetically to avoid signaling which values
+were unknown. In the slot allocation question, “that split” then followed an **equal**
+allocation. The key used the **maximin** allocation. Both readings are plausible.
+The [original question](https://onco.jlast.io/evals?suite=agent-ablation&set=plans&run=d88243b226f5b0dac7e707b4b5032791b3397d7faad16c4ae4208d9f8a90ab9d&case=plan-capacity)
+retains its prompt and scores. Do not interpret misses on those two fields as evidence
+of poor reasoning. The revision explicitly names the allocation in both fields.
+
+On the first attempt, each tool condition with retrieval got every categorical decision
+and evidence limit right. That left little room to compare decisions, even though some
+calculated values differed. Each revised question adds one **sensitivity** choice that
+changes a constraint or information available at decision time. It counts like any other
+decision. The other fields still use their stated base case.
+
+- For review and access, value learning the date under each recurrence proxy before
+  seeing the review. The option to observe a variable can have zero value.
+- For scarce slots, rederive the feasible tables if only two frozen positives change.
+- For trial access, minimize worst regret after an audit tightens the overlap bound.
+- For the assay, decide which report, if any, merits costly confirmation. Include how
+  often each report occurs and what action would follow each confirmation.
+- For screening, allow every control mix compatible with optional use. Check the
+  worst-case policy across both that range and the eligibility overlap.
+- For the trial slot, examine whether the action is robust to pairwise independence
+  alone. A claim that two actions can be optimal requires two feasible distributions
+  in the [independent key checks](../../scripts/eval-agent-ablation/evidence.test.ts).
+
+Apply the same five-condition and two-repeat protocol separately to the revision.
+Keep the model, skill, tools, base calculations and numeric tolerances fixed. Report
+the changed choices separately from full passes. Never combine repetitions across
+versions or attribute changes between question versions to the skill. These exercises
+reuse the earlier cases and are a diagnostic for robustness to changed assumptions.
+
 ## What changes the decision?
 
 The [case definitions](../../scripts/eval-agent-ablation/plans.ts) give the complete

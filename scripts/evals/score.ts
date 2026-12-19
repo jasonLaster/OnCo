@@ -306,6 +306,9 @@ export function project(id: string, data: unknown): Score {
         if (evidence) {
           pair(a, "Answer · " + arm.arm, responses.filter(x => !x.error && obj(x.grade).answerPass === true).length, responses.length);
           pair(a, "Sources · " + arm.arm, responses.filter(x => !x.error && obj(x.grade).citationPass === true).length, responses.length);
+          if (r.set === "plans" && responses.length && responses.every(x => typeof obj(x.grade).sensitivityPass === "boolean")) {
+            pair(a, "Sensitivity · " + arm.arm, responses.filter(x => !x.error && obj(x.grade).sensitivityPass).length, responses.length);
+          }
           continue;
         }
         if (responses.some(x => typeof obj(x.grade).strictPass === "boolean")) {
@@ -355,6 +358,8 @@ export function project(id: string, data: unknown): Score {
           if (r.set === "research" && numeric(r.lookupLimit)) value(metrics, "Blocked calls", x.blockedCalls);
           pair(metrics, "Answer", !x.error && grade.answerPass ? 1 : 0, 1);
           pair(metrics, "Sources", !x.error && grade.citationPass ? 1 : 0, 1);
+          if (r.set === "plans" && typeof grade.sensitivityPass === "boolean")
+            pair(metrics, "Changed assumption", !x.error && grade.sensitivityPass ? 1 : 0, 1);
           if (numeric(grade.answerFields)) pair(metrics, "Answer fields", grade.answerFields - wrong, grade.answerFields);
           if (numeric(grade.numberFields)) pair(metrics, "Numbers", grade.numberFields - misses("missingFigures"), grade.numberFields);
           if (numeric(grade.choiceFields)) pair(metrics, "Decisions and limits", grade.choiceFields - misses("missingCaveats") - misses("traps"), grade.choiceFields);

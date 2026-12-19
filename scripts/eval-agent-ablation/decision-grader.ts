@@ -89,6 +89,9 @@ export function gradeDecision(t: Decision, answer: string) {
       answerFields: keys.size - sources.length - 1, sourceFields: sources.length,
       numberFields: Object.keys(t.figures).length,
       choiceFields: Object.keys(t.decisions).length + Object.keys(t.safeguards).length + unknowns.length,
+      // Preserve older rubrics. A question without a changed-assumption
+      // decision must not receive an automatic pass for that field.
+      ...(t.decisions.sensitivity && { sensitivityPass: !missingCaveats.includes("sensitivity") }),
       ...(t.unknowns && { unknownFields: unknowns.length, unknownCorrect: unknowns.length - unidentified.length,
         unsupportedNumbers: unidentified.filter(key => typeof data[key] === "number").length }) }) };
 }

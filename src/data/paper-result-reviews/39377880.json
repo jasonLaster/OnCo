@@ -1,0 +1,27 @@
+{
+  "pmid": "39377880",
+  "reviewedBy": "Gemini",
+  "endpoints": {
+    "Partial response (RECIST v1.1 by BICR)": {
+      "decision": "none",
+      "note": "Partial response alone has no separate canonical id in CANONICAL_ENDPOINTS."
+    },
+    "Stable disease (RECIST v1.1 by BICR)": {
+      "decision": "none",
+      "note": "Stable disease alone has no separate canonical id in CANONICAL_ENDPOINTS."
+    },
+    "Any decrease from baseline in sum of target lesions (BICR)": {
+      "decision": "none",
+      "note": "Any reduction from baseline in target lesion sum is not a RECIST objective response and has no canonical id."
+    },
+    "Greater than 50% decrease from baseline in sum of target lesions (BICR)": {
+      "decision": "none",
+      "note": "Greater than 50% reduction in target lesion sum has no canonical id in CANONICAL_ENDPOINTS."
+    },
+    "Infusion reaction adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "No infusion reactions were observed."
+    }
+  }
+}

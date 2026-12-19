@@ -651,6 +651,38 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ["mprost-arasens-os", "arasens-os", [
     stratum("39527466-jp-os-hr", "Japanese patients", { subgroup, analysis: exploratory }, "This exploratory regional subgroup was underpowered with imbalanced arm sizes and high subsequent life-prolonging therapy in the placebo arm."),
   ]],
+
+  // Pool 553: EMPOWER-Cervical 1 Japanese subgroup (post hoc) and KEYNOTE-048 Japanese five-year subgroup (exploratory)
+  ["39325020-overall-os-hr-claim", "39325020-overall-os-hr", [
+    stratum("39325020-jp-os-hr", "Patients enrolled in Japan (13 sites)", { subgroup, analysis: postHoc }),
+  ]],
+  ["39325020-overall-pfs-hr-claim", "39325020-overall-pfs-hr", [
+    stratum("39325020-jp-pfs-hr", "Patients enrolled in Japan (13 sites)", { subgroup, analysis: postHoc }),
+  ]],
+  ["hn-k048-mono-cps20", "hn-k048-mono-os-cps20-2025", [
+    stratum("39382718-pembro-cps20-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 20", { subgroup, analysis: exploratory }),
+  ]],
+  ["hn-k048-mono-cps1", "hn-k048-mono-os-cps1-2025", [
+    stratum("39382718-pembro-cps20-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 20", { subgroup, analysis: exploratory }),
+    stratum("39382718-pembro-cps1-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 1", { subgroup, analysis: exploratory }),
+  ]],
+  ["hn-k048-mono-total", "hn-k048-mono-os-total-2025", [
+    stratum("39382718-pembro-cps20-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 20", { subgroup, analysis: exploratory }),
+    stratum("39382718-pembro-cps1-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 1", { subgroup, analysis: exploratory }),
+    stratum("39382718-pembro-total-os-hr", "Japanese patients in KEYNOTE-048, total Japanese population", { subgroup, analysis: exploratory }),
+  ]],
+  ["hn-k048-combo-total", "hn-k048-combo-os-total-2025", [
+    stratum("39382718-pembrochemo-cps20-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 20", { subgroup, analysis: exploratory }),
+    stratum("39382718-pembrochemo-cps1-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 1", { subgroup, analysis: exploratory }),
+    stratum("39382718-pembrochemo-total-os-hr", "Japanese patients in KEYNOTE-048, total Japanese population", { subgroup, analysis: exploratory }),
+  ]],
+  ["hn-k048-combo-cps20", "hn-k048-combo-os-cps20-2025", [
+    stratum("39382718-pembrochemo-cps20-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 20", { subgroup, analysis: exploratory }),
+  ]],
+  ["hn-k048-combo-cps1", "hn-k048-combo-os-cps1-2025", [
+    stratum("39382718-pembrochemo-cps20-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 20", { subgroup, analysis: exploratory }),
+    stratum("39382718-pembrochemo-cps1-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 1", { subgroup, analysis: exploratory }),
+  ]],
 ];
 
 /** Run on source slices after the last pool. A restored Convex edition already includes these lines. */

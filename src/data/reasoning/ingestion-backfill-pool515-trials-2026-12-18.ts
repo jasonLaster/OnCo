@@ -1,5 +1,6 @@
+import type { ClaimInput } from "@/lib/reasoning/argument";
 import batch from "../paper-results-fulltext-pool515-trials-2026-12-18.json";
-import { definePool, type PoolDesign, type SliceAdditions } from "./ingestion-pool";
+import { definePool, type IngestionPool, type PoolDesign, type SliceAdditions } from "./ingestion-pool";
 
 const crc = {
   slice: "metastatic-colorectal",
@@ -81,7 +82,7 @@ const limits = {
   score: "Only people still answering questionnaires contributed to these averages. The report gives no paired sample size for this visit.",
 };
 
-export const pool515 = definePool({
+const pool = definePool({
   pool: 515, results: batch, additions, designs, limits,
   // Questionnaire analyses were outside the testing hierarchy. Report each domain descriptively,
   // including the pooled estimates in Table S4. A null result for one symptom says nothing about another.
@@ -118,9 +119,11 @@ export const pool515 = definePool({
     ["40334072-pfs", "cml", "progression-free-survival", "survival", "In ASCEMBL for chronic-phase CML after multiple kinase inhibitors, estimated progression-free survival at 3 years was 85.2% among 157 assigned asciminib and 84% among 76 assigned bosutinib."],
     ["40334072-os", "cml", "overall-survival", "survival", "In ASCEMBL for chronic-phase CML after multiple kinase inhibitors, estimated overall survival at 3 years was 92.3% among 157 assigned asciminib and 96.8% among 76 assigned bosutinib."],
     ["40334072-all", "cml", "adverse-event", "exposure", "In ASCEMBL for chronic-phase CML after multiple kinase inhibitors, adverse events of any grade occurred in 142 of 156 on asciminib and 74 of 76 on bosutinib."],
+    ["40334072-severe", "cml", "adverse-event", "exposure", "In ASCEMBL for chronic-phase CML after multiple kinase inhibitors, grade 3 or worse adverse events occurred in 93 of 156 on asciminib and 52 of 76 on bosutinib by the end of study treatment."],
     ["40334072-stop", "cml", "treatment-discontinuation", "disposition", "In ASCEMBL for chronic-phase CML after multiple kinase inhibitors, 79 of 157 assigned asciminib and 68 of 76 assigned bosutinib stopped treatment before completion."],
     ["40334072-ineffective", "cml", "treatment-discontinuation", "disposition", "In ASCEMBL for chronic-phase CML after multiple kinase inhibitors, 40 of 157 assigned asciminib and 28 of 76 assigned bosutinib stopped treatment for lack of efficacy."],
     ["40334072-stop-ae", "cml", "treatment-discontinuation", "disposition", "In ASCEMBL for chronic-phase CML after multiple kinase inhibitors, 11 of 157 assigned asciminib and 21 of 76 assigned bosutinib stopped treatment with an adverse event recorded as the reason."],
+    ["40334072-ae-stop", "cml", "treatment-discontinuation", "exposure", "In ASCEMBL for chronic-phase CML after multiple kinase inhibitors, adverse events led to stopping treatment in 13 of 156 people taking asciminib and 21 of 76 taking bosutinib by the end of study treatment."],
     ["40334072-severe-stop", "cml", "treatment-discontinuation", "exposure", "In ASCEMBL for chronic-phase CML after multiple kinase inhibitors, grade 3 or worse adverse events led to discontinuation in 12 of 156 taking asciminib and 15 of 76 taking bosutinib."],
     ["40334072-reduction", "cml", "adverse-event", "exposure", "In ASCEMBL for chronic-phase CML after multiple kinase inhibitors, adverse events led to a dose reduction in 37 of 156 on asciminib and 34 of 76 on bosutinib."],
     ["40334072-interruption", "cml", "adverse-event", "exposure", "In ASCEMBL for chronic-phase CML after multiple kinase inhibitors, adverse events led to a dose interruption in 68 of 156 on asciminib and 47 of 76 on bosutinib."],
@@ -214,3 +217,30 @@ export const pool515 = definePool({
     ["40349139-score-116-13", "pos", "quality-of-life", "score", "In DESTINY-Breast04 for previously treated hormone receptor-positive, HER2-low metastatic breast cancer, the mean change from baseline in distress about hair loss at cycle 13 was 7 points with trastuzumab deruxtecan versus 0 points with physician’s choice of chemotherapy among respondents."],
   ],
 });
+
+// Keep the week 96 figures tied to their original results. The later cut updates
+// the same safety outcomes in the same people and has its own claims above.
+function withAscemblFollowUp(claim: ClaimInput): ClaimInput {
+  if (claim.id !== "cml-ascembl-stop" && claim.id !== "cml-ascembl-severe") return claim;
+  const update = batch["40334072"].find(row => "supersedes" in row && row.supersedes === claim.id);
+  if (!update) throw new Error("Missing ASCEMBL follow-up for " + claim.id);
+  const superseded = "These percentages come from the week 96 analysis. The end-of-treatment report updates them after nearly four years of follow-up.";
+  const overlapNote = "Both analyses followed the same treated patients. Exposure was longer with asciminib.";
+  return {
+    ...claim,
+    evidence: [
+      ...(claim.evidence ?? []).map(line => line.result === claim.id
+        ? { ...line, applicability: { ...line.applicability, superseded }, overlapNote }
+        : line),
+      { result: update.id, direction: "supports", inference: "rate-description" },
+    ],
+  };
+}
+
+export const pool515: IngestionPool = {
+  results: pool.results,
+  append(name, slice, results) {
+    pool.append(name, slice, results);
+    if (name === cml.slice) slice.claims = (slice.claims as readonly ClaimInput[]).map(withAscemblFollowUp);
+  },
+};

@@ -40,19 +40,19 @@ type Evidence = NonNullable<ClaimInput["evidence"]>[number];
 function report(slice: SliceAddition, arms: Arms, prefix: string) {
   return (key: string, endpoint: Endpoint, statement: string, limitation?: string,
     inference: Evidence["inference"] = arms.comparatorKind === "none" ? "single-arm" : "rate-description",
-    applicability?: Evidence["applicability"], result = prefix + key) => {
+    applicability?: Evidence["applicability"]) => {
     const id = prefix + key;
     const safety = endpoint === "adverse-event" || endpoint === "treatment-discontinuation";
-    slice.bindings.push({ result, endpoint, ...arms });
+    slice.bindings.push({ result: id, endpoint, ...arms });
     slice.claims.push({
       id, statement, outcome: { endpoint }, situation: arms.population,
       intervention: arms.intervention, comparator: arms.comparator,
       kind: safety ? "safety" : inference === "single-arm" || inference === "rate-description" ? "rate" : "effect",
-      evidence: [{ result, direction: "supports", inference, applicability }],
+      evidence: [{ result: id, direction: "supports", inference, applicability }],
     });
     if (limitation) slice.defeaters.push({
       id: id + "-limit", kind: "undercutting", status: "open",
-      target: { claim: id }, basis: { result }, statement: limitation,
+      target: { claim: id }, basis: { result: id }, statement: limitation,
     });
   };
 }
@@ -95,9 +95,8 @@ ascembl("subgroups", "objective-response",
   "The report gives no interaction test to establish whether the size of the benefit differed between resistance and intolerance.",
   "randomized-subgroup");
 ascembl("severe", "adverse-event",
-  "In ASCEMBL for chronic-phase CML after multiple kinase inhibitors, grade 3 or worse adverse events occurred in 93 of 156 on asciminib and 52 of 76 on bosutinib by the end of study treatment.",
-  "Exposure was longer with asciminib, so the time at risk differed.",
-  "rate-description", undefined, "40334072-severe");
+  "Grade 3 or higher adverse events occurred in 56.4% on asciminib and 68.4% on bosutinib.",
+  "Exposure was longer with asciminib, so the time at risk differed.");
 ascembl("adjustment", "adverse-event",
   "Adverse events led to a dose change or interruption in 42.3% on asciminib and 64.5% on bosutinib.");
 ascembl("deaths", "adverse-event",

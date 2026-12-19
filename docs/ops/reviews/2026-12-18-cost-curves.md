@@ -991,3 +991,35 @@ and the next audit will count them again (`fb-af9a75a8d0c52f6c63c6f13e`).
 Edition 33 is live with those pools. All five AI search questions came back from the model with no fallback. The live
 Explorer build `0296df2cd` is an ancestor of `main`, and no Explorer file has changed since. `main`, `fork/main` and the
 PR 571 branch are all at `06b53d733`.
+
+## Delta, 19 December 9:00 AM PT
+
+The last full hour is 8 AM to 9 AM PT, following two idle hours (6 AM and 7 AM PT). Six of eight measured curves are ok
+against the active-hour median for the previous 24 hours; the three job-mix rises from the 5 AM PT hour all dropped back
+into range. Failed jobs and failed share regressed for one hour (not two in a row).
+
+| Curve | 5 AM PT | 8 AM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.14 | 0.45 | 0.98 | ok |
+| Modal $ per job | 0.0111 | 0.0053 | 0.0088 | ok |
+| Failed jobs $ | 0.01 | 0.14 | 0.08 | regressed, first hour |
+| Failed share of Modal $ | 3.8% | 31.3% | 8.6% | regressed, first hour |
+| CPU used of requested | 98% | 107% | 92% | ok |
+| Jobs over memory request | 23.1% | 12.9% | 17.8% | ok |
+| Mean job wall seconds | 103 | 58 | 82 | ok |
+| Tokens per verified result | none | none | 96,293 | no ledger run in the hour |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**One ad-hoc ingestion branch explains 87% of the failed dollars.** The branch `t3/ingest-pembro-vaccine-20261219`
+(landed as `b2f0a0ed9`) accounted for $0.12 of the $0.14 in failed jobs across four verification rounds, including one
+$0.066 gate failure. Pools 569, 570 and 571 (the first pools on the new Obsidian priority queue and the `06b53d733`
+unreadable-figure advisory pre-check) accounted for $0.015 in expected step-1 pre-checks and are now in step-2 gates.
+
+**Typecheck semi-space measurement is complete.** Across 10 full ok runs since 4:47 AM PT, the runner's larger Node
+young generation cut median wall time from 212.8 to 185.0 seconds (-13.1%) and cost from $0.0274 to $0.0242 (-11.7%).
+It is kept in `onco_modal.py`. Typecheck remains the largest Modal opportunity (~40% of 19 December spend);
+`@typescript/native-preview` (14 to 38 seconds) still awaits the owner (`fb-31e9b10077b2327be28c76ae`).
+
+Estimated Modal spend for 19 December is $6.77 against the $8 hold and $10 cap, with pools 569 to 571 finishing gates.
+The live Explorer build `0296df2cd` is an ancestor of `main` with no Explorer change since; Edition 33 and five-question
+AI search (0/5 fallback) were verified at 8:59 AM PT. `main`, `fork/main` and the PR 571 branch are all at `b2f0a0ed9`.

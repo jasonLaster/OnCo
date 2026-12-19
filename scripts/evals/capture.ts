@@ -27,7 +27,7 @@ export function settings(suite: Suite, args = process.argv.slice(2)) {
     const armNames = new Set(arg("--arms")?.split(","));
     const partial = !!(args.includes("--limit") || arg("--limit") || arg("--case") || process.env.ONCO_EVAL_SAMPLE === "1" ||
       (armNames.size && !available(set).every(arm => armNames.has(arm))));
-    const name = set === "charts" ? "Patient charts" : set === "pathways" ? "Care pathways" : set === "judgment" ? "Clinical judgment · 14 cases" : set === "plans" ? "Combined decisions" : set === "transfer" ? "New studies" : set === "briefs" ? "Decision briefs" :
+    const name = set === "complex" ? "Complex patient charts" : set === "charts" ? "Patient charts" : set === "pathways" ? "Care pathways" : set === "judgment" ? "Clinical judgment · 14 cases" : set === "plans" ? "Combined decisions" : set === "transfer" ? "New studies" : set === "briefs" ? "Decision briefs" :
       set === "research" ? "Open research · " + (args.includes("--unlimited") ? "unlimited" : researchLimit + " lookups") :
       set === "evidence" ? "Evidence challenge" : decisions ? "Decision scenarios" : "Original benchmark";
     return { mode: partial ? name + " · sample" : name, variant: modelLabel(arg("--model") ?? defaultModel) };

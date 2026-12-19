@@ -1,7 +1,7 @@
 // Entirely fictional chart excerpts. Only chartPrompt crosses the answer boundary.
 // Protocol snapshot and scope are documented in docs/evals/JUDGMENT.md.
 export type Chart = {
-  id: string; title: string; category: "Local chart" | "Adjuvant chart";
+  id: string; title: string; category: "Local chart" | "Adjuvant chart" | "Evidence chart" | "Eligibility chart";
   question: string; notes: [string, string][];
   // Public criterion name, private grading instruction. Last check is calibration.
   checks: [string, string, string][];

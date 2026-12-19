@@ -556,7 +556,18 @@ test("chart answers see the history without the scoring guide and are graded as 
   expect(selectTasks("charts")).toBe(charts);
   expect(available("charts")).toEqual(conditions);
   expect(settings(byId.get("agent-ablation")!, ["--set", "charts"]).mode).toBe("Patient charts");
-  for (const t of charts) {
+  const { complex } = await import("./complex");
+  expect(selectTasks("complex")).toBe(complex);
+  expect(available("complex")).toEqual(conditions);
+  expect(settings(byId.get("agent-ablation")!, ["--set", "complex"]).mode).toBe("Complex patient charts");
+  expect(complex).toHaveLength(8);
+  for (const t of complex) {
+    expect(t.checks.map(([key]) => key)).toEqual(["history", "link", "impact", "next", "limit"]);
+    expect(t.notes.length).toBeGreaterThanOrEqual(5);
+    expect(t.references).not.toHaveProperty("link");
+    expect(t.references).not.toHaveProperty("impact");
+  }
+  for (const t of [...charts, ...complex]) {
     const prompt = chartPrompt(t);
     expect(prompt.startsWith(t.question)).toBe(true);
     expect(prompt).not.toMatch(/PMID|NCT\d|JSON|ASPRIA|ASCENT-05|OlympiA|CREATE-X|OPBC/);

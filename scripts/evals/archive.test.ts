@@ -427,6 +427,26 @@ describe("local delivery and CI", () => {
 });
 
 describe("public input projections", () => {
+  it("rebuilds the exact clinical user prompt from the public fields without exposing the key", async () => {
+    const { inputs } = await import("./datasets");
+    const { clinicalPrompt, clinicalSource } = await import("../../packages/convex-explorer/src/clinicalPrompt");
+    const { judgment } = await import("../eval-agent-ablation/judgment");
+    const { pathways } = await import("../eval-agent-ablation/pathways");
+    const { decisionPrompt } = await import("../eval-agent-ablation/decision-grader");
+    const rows = inputs(definition(byId.get("agent-ablation")!));
+    for (const t of [...judgment, ...pathways]) {
+      const row = rows.find(r => r.id === t.id)!;
+      const prompt = clinicalPrompt(row)!;
+      expect(prompt.text).toBe(decisionPrompt(t));
+      expect(prompt.actions.map(a => a.key)).toEqual(Object.keys(t.decisions));
+      expect(prompt.limit.key).toBe(Object.keys(t.safeguards)[0]);
+      expect(prompt.sources.map(s => s.id)).toEqual(row.records);
+      expect(prompt.text).not.toContain(t.explanation);
+      expect(clinicalSource("c832f08e701fa20022d25aeb8c73e9403f33ee45", row)).toMatch(/\.ts#L\d+-L\d+$/);
+      expect(clinicalPrompt({ ...row, rubric: row.rubric!.slice(1) })).toBeUndefined();
+    }
+  });
+
   it("keeps each authored question and rubric while excluding sealed data and answer text", async () => {
     const { inputs } = await import("./datasets");
     const { benchmark } = await import("../../src/data/benchmark");

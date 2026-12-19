@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Check, ChevronDown, Link2, X } from "lucide-react";
 import { buildUrl, setParams } from "./router";
+import { clinicalPrompt } from "./clinicalPrompt";
+import { ClinicalTask, type FieldMiss } from "./ClinicalTask";
 import { SearchBox } from "./ui";
 import {
   briefRun, judgmentRun, planRun, transferRun, repeatSize, caseKey, coreRun, decisionRun, decisionTopics, evidenceGrade, evidenceRun, evidenceSet, evidenceTools, evidenceTopic, unlimited, hasCorpusGrade, modelTitle, modelSuite, modelTools, scenarioGrade, scenarioRows, uniqueCases,
@@ -48,8 +50,6 @@ function sourceLink(id: string) {
   if (/^PMID \d+$/.test(id)) return "https://pubmed.ncbi.nlm.nih.gov/" + id.slice(5) + "/";
   if (/^NCT\d{8}$/.test(id)) return "https://clinicaltrials.gov/study/" + id;
 }
-
-type FieldMiss = { labels: string[]; graphDifference: boolean };
 
 export function ScenarioPrompt({ input, misses }: { input: EvalInput; misses?: Map<string, FieldMiss> }) {
   const [differences, setDifferences] = useState(false);
@@ -300,6 +300,8 @@ export function ScenarioTable({ models, inputs, params }: {
   return <section className="ev-panel ev-scenarios" data-paired={!solo} data-evidence={evidence} id="eval-cases" tabIndex={-1}>
     <div className="ev-case-head">
       <h2 aria-live="polite">{topic || (core ? "Original tasks" : context.set === "pathways" ? "Care pathways" : judgmentRun(models[0].run) ? "Clinical judgment" : planRun(models[0].run) ? "Combined decisions" : transferRun(models[0].run) ? "New studies" : briefRun(models[0].run) ? "Decision briefs" : evidence ? "Evidence cases" : "Scenarios")} <span>{questions.length}</span></h2>
+      {linked && judgmentRun(models[0].run) ?
+        <button className="subtle" onClick={() => setParams({ ...context, case: undefined, outcome: undefined })}>Show all scenarios</button> :
       <div className="ev-toolbar">
         <SearchBox value={params.get("case") ?? ""} onChange={s => setParams({ ...context, case: s })} placeholder={"Search " + noun} />
         <select aria-label={"Filter " + noun} value={models.length < 2 && params.get("outcome") === "changed" ? "" : params.get("outcome") ?? ""}
@@ -332,7 +334,7 @@ export function ScenarioTable({ models, inputs, params }: {
             <option value="unused">No tool calls</option>
           </optgroup>
         </select>
-      </div>
+      </div>}
     </div>
     {questions.some(q => q.id === "brief-surveillance" && q.input?.rubric?.some(([field]) =>
       field === "postoperative — Postoperative combination registry in the 11 December 2026 search (NCT)")) &&
@@ -349,53 +351,63 @@ export function ScenarioTable({ models, inputs, params }: {
       <span>{solo ? names[0] + " by tool set" : "Tool sets passed"}</span>
       {solo ? <ToolCells evidence={evidence} /> : names.map(n => <span key={n}>{n}</span>)}
     </div>
-    {questions.map(q => (
-      <details className="ev-scenario" key={q.id} open={linked === q.id || undefined}>
-        <summary className="ev-scenario-line">
-          <span>{!topic && q.topic && <span className="ev-scenario-topic">{q.topic}</span>}<strong>{q.title}</strong></span>
-          {solo ? <ToolCells evidence={evidence} rows={q.byModel[0]} /> :
-            q.byModel.map((rows, col) => <strong key={names[col]}>{count(rows)}</strong>)}
-          <ChevronDown size={16} />
-        </summary>
-        <div className="ev-inset ev-scenario-content">
-          {core ? <p className="ev-core-topic">Checks cover figures, caveats, contradictions and allowed citations.</p> : q.input ? <ScenarioPrompt key={models.map(m => m.run.key).join("/")} input={q.input} misses={missedFields(q, names)} /> : <p>This run has no published question for its input version.</p>}
-          <table aria-label={"Outcomes for " + q.title}>
-            <thead><tr><th scope="col">Tool set</th>{names.map(n => <th scope="col" key={n}>{n}</th>)}</tr></thead>
-            <tbody>{tools.map(([arm, name], ix) =>
-              <tr key={arm}><th scope="row">{name}</th>{q.byModel.map((rows, col) => {
-                const row = rows[ix], pass = row?.state === "pass";
-                const calls = row?.metrics.find(m => m.name === "Tool calls")?.value;
-                const errors = row?.metrics.find(m => m.name === "Tool errors")?.value;
-                const graphCalls = graphCount(row);
-                const reads = measured(row, "Graph reads");
-                const blocked = measured(row, "Blocked calls") ?? 0;
-                return <td key={names[col]}>{row && row.state !== "gap" ? <>
-                  <strong className={pass ? "ev-good" : "ev-miss"}>{pass ? "Pass" : "Miss"}</strong>
-                  {calls !== undefined && <small>{calls} tool {calls === 1 ? "call" : "calls"}{graphCalls !== undefined && " · " + graphCalls + " graph-only"}{reads !== undefined && " · " + reads + " evidence " + (reads === 1 ? "read" : "reads")}</small>}
-                  {blocked > 0 && <small>{blocked} blocked by lookup limit</small>}
-                  {errors !== undefined && errors > blocked && <small>{errors - blocked} tool {errors - blocked === 1 ? "error" : "errors"}</small>}
-                  {evidence && <small>{(judgmentRun(models[0]?.run) ? ["Clinical actions", "Evidence limit", "Source roles", "IDs in reads"] : ["Numbers", "Decisions and limits", "Source roles", "IDs in reads", "Correctly unknown"]).flatMap(label => {
-                    const metric = row.metrics.find(m => m.name === label);
-                    return metric ? [metric.value + "/" + metric.total + " " + label.toLowerCase()] : [];
-                  }).join(" · ")}</small>}
-                  {(measured(row, "Unsupported numbers") ?? 0) > 0 &&
-                    <small className="ev-unsupported">Unsupported numbers · {measured(row, "Unsupported numbers")}</small>}
-                  {row.detail && <small>{pass && !strict && !evidence ? "Content checks passed. " :
-                    pass && evidence ? "Outside this grading rule · " : ""}{detailLabel(row.detail, corpus)}</small>}
-                </> : "—"}</td>;
-              })}</tr>)}</tbody>
-          </table>
-          {linked === q.id ?
-            <button className="subtle ev-scenario-link" onClick={() => setParams({ ...context, case: undefined, outcome: undefined })}>Show all {noun} in this view</button> :
-            <a className="ev-scenario-link" href={buildUrl("evals", "", {
-              suite: modelSuite, set: core ? "core" : evidence ? evidenceSet(models[0]!.run) : "decisions",
-              budget: unlimited(models[0]!.run) ? "unlimited" : undefined, topic: core ? undefined : params.get("topic") ?? undefined,
-              case: q.id, grade: evidence ? grade || undefined : core && params.get("grade") === "task" ? "task" : strict ? "strict" : undefined,
-              run: models[0]?.run.key, compare: models[1]?.run.key,
-            })}><Link2 size={15} />Link to this {core ? "task" : "scenario"}</a>}
-        </div>
-      </details>
-    ))}
+    {questions.map(q => {
+      const url = buildUrl("evals", "", {
+        suite: modelSuite, set: core ? "core" : evidence ? evidenceSet(models[0]!.run) : "decisions",
+        budget: unlimited(models[0]!.run) ? "unlimited" : undefined, topic: core ? undefined : params.get("topic") ?? undefined,
+        case: q.id, grade: evidence ? grade || undefined : core && params.get("grade") === "task" ? "task" : strict ? "strict" : undefined,
+        run: models[0]?.run.key, compare: models[1]?.run.key,
+      });
+      const prompt = q.input && clinicalPrompt(q.input);
+      return <div className="ev-task-row" key={q.id}>
+        <a className="ev-task-link" href={url} aria-label={"Link to " + q.title} title="Open task link">
+          <Link2 size={17} aria-hidden />
+        </a>
+        <details className="ev-scenario" open={linked === q.id || undefined}>
+          <summary className="ev-scenario-line">
+            <span>{!topic && q.topic && <span className="ev-scenario-topic">{q.topic}</span>}<strong>{q.title}</strong></span>
+            {solo ? <ToolCells evidence={evidence} rows={q.byModel[0]} /> :
+              q.byModel.map((rows, col) => <strong key={names[col]}>{count(rows)}</strong>)}
+            <ChevronDown size={16} />
+          </summary>
+          <div className="ev-inset ev-scenario-content">
+            {core ? <p className="ev-core-topic">Checks cover figures, caveats, contradictions and allowed citations.</p> :
+              !q.input ? <p>This run has no published question for its input version.</p> :
+              prompt ? <ClinicalTask key={models[0]!.run.key} input={q.input} prompt={prompt} url={url}
+                grade={grade} run={models[0]!.run} misses={missedFields(q, names)} sourceLink={sourceLink} /> :
+              <ScenarioPrompt key={models.map(m => m.run.key).join("/")} input={q.input} misses={missedFields(q, names)} />}
+            <table aria-label={"Outcomes for " + q.title}>
+              <thead><tr><th scope="col">Tool set</th>{names.map(n => <th scope="col" key={n}>{n}</th>)}</tr></thead>
+              <tbody>{tools.map(([arm, name], ix) =>
+                <tr key={arm}><th scope="row">{name}</th>{q.byModel.map((rows, col) => {
+                  const row = rows[ix], pass = row?.state === "pass";
+                  const calls = row?.metrics.find(m => m.name === "Tool calls")?.value;
+                  const errors = row?.metrics.find(m => m.name === "Tool errors")?.value;
+                  const graphCalls = graphCount(row);
+                  const reads = measured(row, "Graph reads");
+                  const blocked = measured(row, "Blocked calls") ?? 0;
+                  return <td key={names[col]}>{row && row.state !== "gap" ? <>
+                    <strong className={pass ? "ev-good" : "ev-miss"}>{pass ? "Pass" : "Miss"}</strong>
+                    {calls !== undefined && <small>{calls} tool {calls === 1 ? "call" : "calls"}{graphCalls !== undefined && " · " + graphCalls + " graph-only"}{reads !== undefined && " · " + reads + " evidence " + (reads === 1 ? "read" : "reads")}</small>}
+                    {blocked > 0 && <small>{blocked} blocked by lookup limit</small>}
+                    {errors !== undefined && errors > blocked && <small>{errors - blocked} tool {errors - blocked === 1 ? "error" : "errors"}</small>}
+                    {evidence && <small>{(judgmentRun(models[0]?.run) ? ["Clinical actions", "Evidence limit", "Source roles", "IDs in reads"] : ["Numbers", "Decisions and limits", "Source roles", "IDs in reads", "Correctly unknown"]).flatMap(label => {
+                      const metric = row.metrics.find(m => m.name === label);
+                      return metric ? [metric.value + "/" + metric.total + " " + label.toLowerCase()] : [];
+                    }).join(" · ")}</small>}
+                    {(measured(row, "Unsupported numbers") ?? 0) > 0 &&
+                      <small className="ev-unsupported">Unsupported numbers · {measured(row, "Unsupported numbers")}</small>}
+                    {row.detail && <small>{pass && !strict && !evidence ? "Content checks passed. " :
+                      pass && evidence ? "Outside this grading rule · " : ""}{detailLabel(row.detail, corpus)}</small>}
+                  </> : "—"}</td>;
+                })}</tr>)}</tbody>
+            </table>
+            {linked === q.id && !judgmentRun(models[0]?.run) && <button className="subtle ev-scenario-link"
+              onClick={() => setParams({ ...context, case: undefined, outcome: undefined })}>Show all {noun} in this view</button>}
+          </div>
+        </details>
+      </div>;
+    })}
     {!questions.length && <div className="ev-pages">No matching {noun}
       <button className="subtle" onClick={() => setParams({ ...context, case: undefined, outcome: undefined })}>Clear filters</button></div>}
   </section>;

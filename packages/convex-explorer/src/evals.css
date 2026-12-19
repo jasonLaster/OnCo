@@ -920,3 +920,71 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
   .ev-question-controls .ev-question-topics { width: 100%; }
   .ev-clinical-sets a { flex: 1; justify-content: center; }
 }
+
+/* Keep a real permalink beside the disclosure, independently focusable. */
+.ev-task-row { position: relative; }
+.ev-task-link {
+  position: absolute; inset: 9px 8px auto auto;
+  display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 6px;
+  color: var(--muted);
+}
+.ev-task-link:is(:hover,:focus-visible) { color: var(--accent); background: var(--ev-focus); }
+.ev-scenarios .ev-scenario-line { padding-right: 58px; }
+.ev-clinical-task {
+  border-block: var(--ev-rule);
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.ev-task-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0 15px; padding-block: 3px; }
+.ev-task-head:not(:first-child) { border-top: var(--ev-rule); margin-top: 15px; padding-top: 6px; }
+.ev-task-head h3 { margin: 0 auto 0 0; font-size: 16px; }
+.ev-task-head :is(button,a) {
+  display: inline-flex; align-items: center; gap: 5px; padding: 0;
+  background: none; border: none; color: var(--accent); min-height: 40px;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.ev-task-head :is(button,a):hover { text-decoration: underline; }
+.ev-task-head textarea { width: 100%; min-height: 90px; }
+.ev-clinical-task pre {
+  background: var(--paper); border: var(--ev-rule); border-radius: 6px;
+  padding: 14px; white-space: pre-wrap; font: 13px/1.6 ui-monospace, monospace;
+  user-select: text; margin: 0;
+}
+.ev-clinical-task p { margin: 0 0 7px; max-width: 92ch; }
+.ev-clinical-task .ev-instruction, .ev-options { color: var(--muted); font-size: 13px; }
+.ev-check-grid {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  background: var(--paper); border: var(--ev-rule); border-radius: 8px;
+  margin: 12px 0; font-size: 13px;
+}
+.ev-check-grid section { padding: 14px 16px; min-width: 0; }
+.ev-check-grid section + section { border-left: var(--ev-rule); }
+.ev-check-grid h4 { font-size: 14px; margin: 0 0 6px; }
+.ev-check-grid h4:not(:first-child) { margin-top: 17px; }
+.ev-check a { white-space: nowrap; }
+.ev-check code { font-weight: 600; font-size: 12px; margin-right: 5px; }
+.ev-check + .ev-check { margin-top: 9px; padding-top: 9px; border-top: var(--ev-rule); }
+.ev-check > :is(.ev-miss,.ev-options) { margin-top: 4px; }
+.ev-check .ev-miss { font-weight: 550; }
+.ev-check-grid section > .ev-options { margin-bottom: 10px; }
+@media (max-width: 760px) {
+  .ev-check-grid { grid-template-columns: minmax(0, 1fr); }
+  .ev-check-grid section + section { border-left: none; border-top: var(--ev-rule); }
+  .ev-task-link { top: 2px; right: 1px; }
+  .ev-scenarios .ev-case-head > button { min-height: 44px; }
+  .ev-scenarios[data-evidence="true"] .ev-tool-cells { grid-template-columns: 1fr .9fr 1.35fr 1.12fr .9fr; }
+  .ev-scenarios .ev-scenario-line { padding-right: 46px; }
+  .ev-task-head { gap: 0 12px; }
+  .ev-task-head :is(button,a) { min-height: 44px; }
+  .ev-check-grid section { padding: 12px; }
+}
+@media (max-width: 500px) {
+  .ev-task-head h3 { flex-basis: 100%; padding-top: 7px; }
+  .ev-task-head { column-gap: 8px; justify-content: space-between; }
+  .ev-task-head :is(button,a) { font-size: 12px; }
+}

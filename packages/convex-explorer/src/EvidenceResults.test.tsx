@@ -462,3 +462,27 @@ it("grades clinical actions independently of study IDs, limits and older ten-cas
   }));
   expect(briefRepeats(anchor, [anchor, ...other])).toEqual([]);
 });
+
+it("links directly to an open clinical prompt and its run-specific verifier", () => {
+  const run = make(14, "Clinical judgment · 14 cases", {
+    key: "selected", commit: "a63f453ae85a6d8de4f985c111500b439d960259",
+  });
+  const item: EvalInput = { id: "adjuvant-contingency", group: "Adjuvant judgment",
+    title: "Synthetic case", topic: "Which fallback survives a pathology correction?", records: ["PMID 12345"],
+    rubric: ["present", "subtype", "review", "small", "boundary"].map(k => [k + " — Test [A | B]"]).concat([["trial — Trial (PMID)"]]) };
+  const results: EvalCase[] = evidenceTools.map(([arm], i) => ({
+    id: item.id, group: item.group + " · " + arm, state: i ? "pass" : "miss",
+    detail: i ? undefined : "Decision (review)", metrics: [fraction("Clinical actions", i ? 4 : 3, 4)],
+  }));
+  const render = (selected: Run) => html(<ScenarioTable models={[{ run: selected, rows: results }]} inputs={[item]}
+    params={new URLSearchParams("set=judgment&case=adjuvant-contingency")} />);
+  const page = render(run);
+  expect(page).toContain("case=adjuvant-contingency&amp;grade=actions&amp;run=selected");
+  expect(page).toContain('class="ev-scenario" open=""');
+  for (const text of ["Copy link", "Full prompt", "Copy prompt", "Verifier", "Missed by No tools", "Show all scenarios"]) {
+    expect(page).toContain(text);
+  }
+  expect(page).toContain(run.commit + "/scripts/eval-agent-ablation/judgment.ts#L207-L219");
+  expect(page).toContain(run.commit + "/scripts/eval-agent-ablation/decision-grader.ts");
+  expect(render({ ...run, dirty: true })).not.toContain("github.com");
+});

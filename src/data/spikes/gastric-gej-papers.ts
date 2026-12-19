@@ -159,7 +159,7 @@ const spike: Spike = {
     { id: "paper-toga-trastuzumab-gastric-lancet-2010", pmid: "20728210" },
     { id: "matterhorn", keyPapers: ["paper-matterhorn-final-lancet-2026"] },
     { id: "checkmate-649", keyPapers: ["paper-checkmate-649-three-year-jco-2024", "paper-checkmate-649-five-year-ann-oncol-2026"] },
-    { id: "keynote-859", keyPapers: ["paper-keynote-859-esmo-open-2026"] },
+    { id: "keynote-859", keyPapers: ["paper-keynote-859-esmo-open-2026", "paper-keynote-859-china-qin-2025"] },
     { id: "spotlight-glow", keyPapers: ["paper-spotlight-glow-final-nejm-2024"] },
     { id: "toga", keyPapers: ["paper-toga-screening-gastric-cancer-2015"] },
     { id: "keynote-811", keyPapers: ["paper-keynote-811-final-nejm-2024", "paper-keynote-811-fda-2026"] },

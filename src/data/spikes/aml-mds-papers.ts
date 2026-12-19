@@ -132,6 +132,7 @@ const spike: Spike = {
   entities: [...trials, ...papers],
   patch: { keyPapers: papers.map(p => p.id) },
   supplements: [
+    { id: "nct04778397", keyPapers: ["paper-enhance-2-blood-2025"] },
     // Pivotal reports the corpus holds without a PubMed id.
     { id: "paper-viale-a-venetoclax-azacitidine-nejm-2020", pmid: "32786187" },
     { id: "paper-admiral-gilteritinib-flt3-nejm-2019", pmid: "31665578" },

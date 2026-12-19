@@ -624,3 +624,46 @@ Pools 522 and 523 have assign, run and merge events, and pools 524 and 525 are a
 Explorer file has changed since. `main`, `fork/main` and the PR 571 branch are all at `42140510c`. Estimated
 Modal spend for 18 December up to 8 PM PT is about $18.20, under the owner's $20 hold for today. No new
 threads were launched.
+
+## Delta, 18 December 10:05 PM PT
+
+The last full hour is 9 PM PT. Eight of nine hourly curves are within margin of the active-hour median for the
+previous 24 hours. Tokens per verified result recovered. The failed share halved but is still over its margin. It was
+a quiet hour, with $0.13 of Modal spend, so one failed job moves the share.
+
+| Curve | 8 PM PT | 9 PM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.63 | 0.13 | 0.88 | ok |
+| Modal $ per job | 0.0088 | 0.0066 | 0.0096 | ok |
+| Failed jobs $ | 0.19 | 0.02 | 0.16 | ok |
+| Failed share of Modal $ | 29.8% | 14.6% | 10.8% | regressed, falling |
+| CPU used of requested | 89% | 86% | 89% | ok |
+| Jobs over memory request | 18.3% | 20.0% | 21.6% | ok |
+| Mean job wall seconds | 78 | 67 | 93 | ok |
+| Tokens per verified result | 141,467 | 96,293 | 92,415 | ok |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+The 8 PM PT token figure fell from 311,236 to 141,467 when pool 524's ledger event reached `main`.
+
+**Root typecheck is green again.** `8a99c80d7` removed the import that reached `convex/server`. Typecheck passed on
+Modal after the fix.
+
+**Pool 522's token cost was a one-off.** Pools 524, 525 and 526 used 1,181, 1,442 and 1,059 uncached input tokens
+per verified result, against 4,823 for pool 522.
+
+**First-gate failures came back.** Two of 7 pools (514 to 520) failed the reasoning gates on their first check run.
+For pools 521 to 528, leaving out 527, it was 5 of 7. In 4 of those 5 the pre-check or the review check failed in
+the same run, but the pool brief runs them beside the gates, so the gates had already started. The Ingestion Queue
+Manager has been asked to run the cheap checks first. Pool 528's gates job alone was two thirds of the failed
+dollars in the 9 PM PT hour. Feedback item `fb-724736764f19b8c2430bd5e0` is open again.
+
+**Biggest opportunity: typecheck always starts cold.** It was the largest Modal job type on 18 December, with 160
+jobs, a median of 197 seconds and about $3.90. The compiler is set to incremental, but repository snapshots hold
+committed files only, so saved compiler state is never there. Peak memory was 9.7 GB at the median on an 8 GB
+request. One Codex thread is testing warm state against cold runs (`fb-d8c7fddfc15a3b8d1329c7dc`).
+
+Pools 522 to 526 have assign, run and merge events on `main`. The Wave 90 audit of them is running, and pools 527
+and 528 wait for it. The five AI search questions all came back from the model with no fallback. The live Explorer
+build `7868a3b34` is an ancestor of `main`, and no Explorer file has changed since. `main`, `fork/main` and the
+PR 571 branch are all at `22aeec963`. Estimated Modal spend for 18 December is about $18.30, under the $20 hold.
+The daily cap returns to $10 at midnight PT.

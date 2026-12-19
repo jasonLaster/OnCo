@@ -66,7 +66,7 @@ const limits = {
   multifocal:
     "This retrospective single-centre analysis had few relapses, so the interval is wide and few predictors could be fitted. Multifocality was judged on imaging before surgery and may travel with other features of the cancer, so it cannot show that multifocality itself causes relapse.",
   rcb:
-    "This retrospective single-centre analysis had few relapses and compared only two residual cancer burden classes, so the interval is wide. The paper's own table prints inconsistent rows for this variable (recorded as a source conflict), and the figure here is the multivariable row that matches the text; the number of women in the class II versus III contrast is at most 73 and is not printed.",
+    "This retrospective single-centre analysis had few relapses and compared only two residual cancer burden classes, so the interval is wide. The paper's own table prints inconsistent rows for this variable (recorded as a source conflict), and the figure here is the multivariable row that matches the text; the number of women in the class II versus III contrast is not printed.",
   null:
     "This univariate comparison in a small retrospective series cannot rule out a real association. The interval allows both lower and higher risk, and it was not adjusted for other predictors.",
 } as const;

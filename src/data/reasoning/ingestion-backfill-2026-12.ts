@@ -246,12 +246,12 @@ const tnbcResidual: SliceAddition = {
     {
       id: "pembrolizumab-asia-no-alpha", kind: "undercutting", status: "residual",
       target: { claim: "pembrolizumab-asia-efs" }, basis: { result: "kn522-asia-efs-hr-2026" },
-      statement: "The trial was powered for the global population and no alpha was assigned to the Asia subgroup, so its hazard ratio is descriptive and rests on 40 total event-free survival events across 216 participants.",
+      statement: "The trial was powered for the global population and no alpha was assigned to the Asia subgroup, so its hazard ratio is descriptive. It rests on 18 events among 136 people given pembrolizumab and 22 among 80 given placebo.",
     },
     {
       id: "pembrolizumab-asia-os-small-subgroup", kind: "undercutting", status: "residual",
       target: { claim: "pembrolizumab-asia-os" }, basis: { result: "kn522-asia-os-hr-2026" },
-      statement: "The Asia subgroup of KEYNOTE-522 was not powered for overall survival and had no assigned alpha; the updated estimate rests on 28 total deaths (12 of 136 vs 16 of 80), shifting from the earlier interim HR of 0.24 (20 deaths) to 0.41.",
+      statement: "The Asia subgroup of KEYNOTE-522 was not powered for overall survival and had no assigned alpha; the updated estimate rests on 12 deaths among 136 people given pembrolizumab and 16 among 80 given placebo, shifting from the earlier interim HR of 0.24 (20 deaths) to 0.41.",
     },
     {
       id: "pembrolizumab-asia-pdl1-untested", kind: "undercutting", status: "residual",

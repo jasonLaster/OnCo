@@ -82,7 +82,8 @@ export const pool437 = definePool({
         {
           ...claim, id: "33903692-ttp-claim", kind: "rate", outcome: { endpoint: "clinical-progression", timeOrigin: clock },
           statement: "For the 8 people with scans in the Mansoori trial of metastatic gastrointestinal cancers, the authors reported a median time to progression of 59 days on mebendazole and 162 days on the preceding treatment. They reported no longer time on mebendazole for any participant, but the table disagrees with the earlier treatment summary.",
-          evidence: [{ ...imaging, result: "33903692-ttp" }, { ...imaging, result: "33903692-longer-ttp" }],
+          evidence: [{ ...imaging, result: "33903692-ttp" }, { ...imaging, result: "33903692-longer-ttp",
+            overlapNote: "The same eight people, reported one by one. It repeats the median comparison and does not confirm it independently." }],
         },
         {
           ...claim, id: "33903692-os-claim", kind: "prognosis", outcome: { endpoint: "overall-survival", timeOrigin: clock },

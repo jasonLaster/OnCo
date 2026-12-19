@@ -45,7 +45,10 @@ export const defeaters: Defeater[] = [
   },
   {
     id: "brt-olaparib-timing-subadjuvant-dose", target: { claim: "brt-olaparib-timing", assumption: "subadjuvant-dose-toxicity-carries-to-standard-dose" }, kind: "undercutting", status: "open",
-    statement: "SWOG S1706 tested 25 mg twice daily and RadioPARP tested 50 to 200 mg twice daily, well below standard 300 mg twice-daily adjuvant olaparib monotherapy; RadioPARP also carries a toxicity reporting conflict between its Key Points/Findings summary (no grade 3 or higher toxicity) and its Results body (acute grade 3 radiodermatitis in 2 of 24 patients, distinct from the abstract's statement on late toxicity).",
-    basis: { claim: "olaparib-with-radiotherapy-skin" },
+    statement: "RadioPARP tested 50 to 200 mg twice daily and SWOG S1706 tested a lower dose still, both below the standard dose of adjuvant olaparib on its own; RadioPARP also carries a toxicity reporting conflict between its Key Points/Findings summary (no grade 3 or higher toxicity) and its Results body (acute grade 3 radiodermatitis in 2 of 24 patients, distinct from the abstract's statement on late toxicity).",
+    basis: { quote: {
+      label: "RadioPARP, abstract, Interventions", url: "https://pubmed.ncbi.nlm.nih.gov/36301572/", checkedOn: "2026-12-18",
+      text: "Olaparib was administered orally in the form of tablets and given at increasing doses (50 mg, 100 mg, 150 mg, or 200 mg twice daily).",
+    } },
   },
 ];

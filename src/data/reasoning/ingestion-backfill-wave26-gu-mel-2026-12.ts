@@ -1,4 +1,4 @@
-import type { ClaimInput, Endpoint, ResultBindingInput } from "@/lib/reasoning/argument";
+import type { ClaimInput, Endpoint, ResultBindingInput, SourceQuote } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
 import type { SliceAddition } from "./ingestion-backfill-2026-12";
 import { MHSPC } from "./metastatic-prostate/situations";
@@ -77,7 +77,7 @@ const safety = { kind: "safety", inference: "rate-description" } as const;
 // One endpoint and one contrast per claim. Keep caveats on the exact line they qualify.
 function comparison(slice: SliceAddition, population: Situation, contrast: Contrast) {
   return (endpoint: Endpoint, reading: { kind: ClaimInput["kind"]; inference: NonNullable<ClaimInput["evidence"]>[number]["inference"]; premises?: string[] },
-    lines: Line[], statement: string, limit: string) => {
+    lines: Line[], statement: string, limit: string, source?: SourceQuote) => {
     const evidence: NonNullable<ClaimInput["evidence"]> = lines.map((line, i) => {
       const [result, applicability] = typeof line === "string" ? [line, {}] : line;
       slice.bindings.push({ result, endpoint, population, ...contrast });
@@ -88,7 +88,7 @@ function comparison(slice: SliceAddition, population: Situation, contrast: Contr
     const id = result + "-claim";
     slice.claims.push({ id, kind: reading.kind, situation: population, outcome: { endpoint }, statement, premises: reading.premises,
       intervention: contrast.intervention, comparator: contrast.comparator, evidence });
-    slice.defeaters.push({ id: result + (reading.inference === "single-arm" ? "-no-control" : "-limit"), target: { claim: id }, basis: { result },
+    slice.defeaters.push({ id: result + (reading.inference === "single-arm" ? "-no-control" : "-limit"), target: { claim: id }, basis: source ? { quote: source } : { result },
       kind: "undercutting", status: reading.inference === "single-arm" ? "open" : "residual", statement: limit });
   };
 }
@@ -155,16 +155,20 @@ mono(ae, safety, ["cm914b-mono-g34"],
   "After nephrectomy, grade 3 or 4 events affected 17.2% with nivolumab and 15.0% with placebo.", windowNote);
 combo(ae, safety, ["cm914b-combo-g34"],
   "In part B, grade 3 or 4 events affected 28.9% with nivolumab plus ipilimumab and 15.0% with placebo.", windowNote);
-const allCauseStopNote = "Counts all-cause adverse events through 30 days after the last dose (Table 2), distinct from treatment-related discontinuations of any grade. One additional placebo patient discontinued for a grade 5 all-cause event of disease recurrence.";
+const allCauseStopNote = "Counts all-cause adverse events through 30 days after the last dose, distinct from treatment-related discontinuations of any grade. One additional placebo patient discontinued for a grade 5 all-cause event of disease recurrence.";
 const relatedStopNote = "Counts treatment-related adverse events of any grade through 30 days after the last dose (Results and Data Supplement Table S3), distinct from all-cause grade 3 or 4 discontinuations.";
+const eventWindow = {
+  label: "CheckMate 914 part B, Methods", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11709003/", checkedOn: "2026-12-18",
+  text: "All-cause and treatment-related AEs are reported within 30 days of last dose of study drug; immune-mediated AEs are reported within 100 days of last dose.",
+} satisfies SourceQuote;
 mono(stop, safety, ["cm914b-mono-stop-g34"],
-  "In CheckMate 914 part B (adjuvant high-risk localised renal cell carcinoma after nephrectomy), all-cause grade 3 or 4 adverse events led to discontinuation in 6.1% (25 of 408) with nivolumab versus 1.9% (4 of 207) with placebo; all-cause grade 1 or 2 events led to discontinuation in 5.9% (24 of 408) versus 0.5% (1 of 207).", allCauseStopNote);
+  "In CheckMate 914 part B (adjuvant high-risk localised renal cell carcinoma after nephrectomy), all-cause grade 3 or 4 adverse events led to discontinuation in 6.1% (25 of 408) with nivolumab versus 1.9% (4 of 207) with placebo; all-cause grade 1 or 2 events led to discontinuation in 5.9% (24 of 408) versus 0.5% (1 of 207).", allCauseStopNote, eventWindow);
 mono(stop, safety, ["cm914b-mono-related-stop"],
-  "In CheckMate 914 part B (adjuvant high-risk localised renal cell carcinoma after nephrectomy), treatment-related adverse events of any grade led to discontinuation in 9.6% of 408 patients on nivolumab versus 1.0% of 207 patients on placebo.", relatedStopNote);
+  "In CheckMate 914 part B (adjuvant high-risk localised renal cell carcinoma after nephrectomy), treatment-related adverse events of any grade led to discontinuation in 9.6% of 408 patients on nivolumab versus 1.0% of 207 patients on placebo.", relatedStopNote, eventWindow);
 combo(stop, safety, ["cm914b-combo-stop-g34"],
-  "In CheckMate 914 part B (adjuvant high-risk localised renal cell carcinoma after nephrectomy), all-cause grade 3 or 4 adverse events led to discontinuation in 17.6% (36 of 204) with nivolumab plus ipilimumab versus 1.9% (4 of 207) with placebo; all-cause grade 1 or 2 events led to discontinuation in 13.2% (27 of 204) versus 0.5% (1 of 207).", allCauseStopNote);
+  "In CheckMate 914 part B (adjuvant high-risk localised renal cell carcinoma after nephrectomy), all-cause grade 3 or 4 adverse events led to discontinuation in 17.6% (36 of 204) with nivolumab plus ipilimumab versus 1.9% (4 of 207) with placebo; all-cause grade 1 or 2 events led to discontinuation in 13.2% (27 of 204) versus 0.5% (1 of 207).", allCauseStopNote, eventWindow);
 combo(stop, safety, ["cm914b-combo-related-stop"],
-  "In CheckMate 914 part B (adjuvant high-risk localised renal cell carcinoma after nephrectomy), treatment-related adverse events of any grade led to discontinuation in 28.4% of 204 patients on nivolumab plus ipilimumab versus 1.0% of 207 patients on placebo.", relatedStopNote);
+  "In CheckMate 914 part B (adjuvant high-risk localised renal cell carcinoma after nephrectomy), treatment-related adverse events of any grade led to discontinuation in 28.4% of 204 patients on nivolumab plus ipilimumab versus 1.0% of 207 patients on placebo.", relatedStopNote, eventWindow);
 
 const masterkey = comparison(melanoma, { ...MEL_ADVANCED_FIRST, phase: ["metastatic-first-line", "metastatic-later-line"] }, {
   intervention: ["talimogene-laherparepvec", "pembrolizumab"], comparator: ["pembrolizumab"], comparatorKind: "placebo",

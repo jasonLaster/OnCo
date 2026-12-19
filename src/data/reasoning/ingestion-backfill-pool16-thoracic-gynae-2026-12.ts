@@ -179,7 +179,7 @@ add(boost, ae, ["boost-fatigue", "boost-fatigue-severe", "boost-pneumonia", "boo
   "Both BOOSTER groups had fatigue and pneumonia attributed to immunotherapy, including severe cases.",
   "The small treated groups give limited information about uncommon risks.");
 const ablated: Study = { ...boost, comparator: [], comparatorKind: "none" };
-const procedure = "BOOSTER is a randomised phase II trial (65 randomised; 42 with ablation and 20 with maintenance immunotherapy alone in the safety set). Procedure-specific ablation complications were reported only among the 42 patients who received ablation, as the control arm did not undergo ablation.";
+const procedure = "BOOSTER is a small randomised phase II trial. Procedure-specific ablation complications were reported only among the 42 patients who received ablation, as the control arm did not undergo ablation.";
 add(ablated, ae, ["boost-pneumothorax", "boost-pneumothorax-severe"],
   "In the randomised phase II BOOSTER trial (advanced NSCLC with oligo-residual disease after first-line immunotherapy), ablation-related pneumothorax occurred in 15 of 42 patients (35.7%) in the ablation plus maintenance immunotherapy arm, including 1 grade 3 event (2.3%).",
   procedure, {}, "rate-description");

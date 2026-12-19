@@ -181,7 +181,7 @@ const ovarianMaintenance: SliceAddition = {
   defeaters: [
   { id: "ovarian-athena-mono-response-context-athena-mono-orr-itt", kind: "undercutting", status: "residual",
     target: { claim: "ovarian-athena-mono-response", result: "athena-mono-orr-itt" }, basis: { result: "athena-mono-orr-itt" },
-    statement: "Only the 52 patients with RECIST-measurable disease at baseline, about 10% of the trial; the placebo group had 11." },
+    statement: "Only patients with RECIST-measurable disease at baseline, about 10% of the trial: 41 given rucaparib and 11 given placebo." },
     {
       id: "ovarian-athena-mono-subgroup-small-placebo", kind: "undercutting", status: "residual",
       target: { claim: "ovarian-athena-mono-pfs-hrd-negative" }, basis: { result: "athena-mono-pfs-hr-hrd-negative" },
@@ -293,6 +293,10 @@ const MINI = ["rituximab", "cyclophosphamide", "doxorubicin", "vincristine", "pr
 const MINI_REGIMEN = "reduced-dose-chop-with-full-dose-rituximab";
 const mini = (endpoint: B["endpoint"]) => bind(FIRST_LINE, endpoint, MINI, [], "none", { regimen: MINI_REGIMEN });
 const MINI_POP = "R-miniCHOP enrolled only patients over 80 years old.";
+const MINI_POP_SOURCE = { quote: {
+  label: "R-miniCHOP, abstract, Methods", url: "https://pubmed.ncbi.nlm.nih.gov/21482186/", checkedOn: "2026-12-18",
+  text: "We did a prospective, multicentre, single-arm, phase 2 study of patients aged over 80 years who had diffuse large B-cell lymphoma.",
+} };
 
 const dlbclTreatment: SliceAddition = {
   cohorts: [
@@ -374,8 +378,8 @@ const dlbclTreatment: SliceAddition = {
     },
   ],
   defeaters: [
-    { id: "dlbcl-r-minichop-survival-population", kind: "undercutting", status: "residual", target: { claim: "dlbcl-r-minichop-survival" }, basis: { result: "r-minichop-os-median" }, statement: MINI_POP },
-    { id: "dlbcl-r-minichop-safety-population", kind: "undercutting", status: "residual", target: { claim: "dlbcl-r-minichop-safety" }, basis: { result: "r-minichop-deaths-toxicity" }, statement: MINI_POP },
+    { id: "dlbcl-r-minichop-survival-population", kind: "undercutting", status: "residual", target: { claim: "dlbcl-r-minichop-survival" }, basis: MINI_POP_SOURCE, statement: MINI_POP },
+    { id: "dlbcl-r-minichop-safety-population", kind: "undercutting", status: "residual", target: { claim: "dlbcl-r-minichop-safety" }, basis: MINI_POP_SOURCE, statement: MINI_POP },
     { id: "dlbcl-polargo-os-population", kind: "undercutting", status: "residual", target: { claim: "dlbcl-polargo-os" }, basis: { result: "polargo-os-hr-itt" }, statement: POLARGO_POP },
     { id: "dlbcl-polargo-pfs-population", kind: "undercutting", status: "residual", target: { claim: "dlbcl-polargo-pfs" }, basis: { result: "polargo-pfs-hr-itt" }, statement: POLARGO_POP },
     { id: "dlbcl-polargo-response-population", kind: "undercutting", status: "residual", target: { claim: "dlbcl-polargo-response" }, basis: { result: "polargo-cr-rate-eot" }, statement: POLARGO_POP },

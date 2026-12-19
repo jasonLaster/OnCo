@@ -590,3 +590,37 @@ branches at 5:40 PM and 6:08 PM PT but are not on `main` yet. Their merges sit o
 (`fork/t3/fix-w90-clocks`), which is still in progress. The live Explorer build `ef1d75282` is an ancestor of `main`,
 and no Explorer file has changed since. `main`, `fork/main` and the PR 571 branch are all at `7516af70c`. No new
 threads were launched.
+
+## Delta, 18 December 9:05 PM PT
+
+The last full hour is 8 PM PT. Seven of nine hourly curves are within margin of the active-hour median for the
+previous 24 hours. Two regressed for the first time.
+
+| Curve | 7 PM PT | 8 PM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.87 | 0.63 | 0.92 | ok |
+| Modal $ per job | 0.0087 | 0.0088 | 0.0099 | ok |
+| Failed jobs $ | 0.07 | 0.19 | 0.16 | ok |
+| Failed share of Modal $ | 8.5% | 29.8% | 10.8% | regressed |
+| CPU used of requested | 88% | 89% | 91% | ok |
+| Jobs over memory request | 17.0% | 18.3% | 22.2% | ok |
+| Mean job wall seconds | 76 | 78 | 94 | ok |
+| Tokens per verified result | 74,806 | 311,236 | 92,415 | regressed (one pool) |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Root typecheck is red on `main`.** It has failed since `6f196073f` landed at 8:09 PM PT.
+`scripts/evals/archive.test.ts` now imports `packages/convex-explorer/src/clinicalPrompt.ts`. That file imports
+a type from `evalData.ts`, which imports `convex/server`. The repository root has no `convex` package, so tsc
+fails with TS2307. The runner marked it a same-base known failure in 6 runs after 8:12 PM PT, across pools 525
+and 526 and the Wave 90 clocks fix. Workers then also pay for an installed-package typecheck. That accounts for
+most of the 8 PM PT failed share. The coordinator has been asked to route the fix.
+
+**The token regression is one pool.** Pool 522 was the only run event in the hour. It used 15.2 million input
+tokens (236,303 uncached) for 49 verified results, which is 4,823 uncached per result. Pools 515 to 523 used
+810 to 2,908. One run is not a trend, so the loop is watching the next hour rather than dispatching.
+
+Pools 522 and 523 have assign, run and merge events, and pools 524 and 525 are assigned. Hosted feedback has
+3 open items and 3 in progress, none new. The live Explorer build `6f196073f` is an ancestor of `main`, and no
+Explorer file has changed since. `main`, `fork/main` and the PR 571 branch are all at `42140510c`. Estimated
+Modal spend for 18 December up to 8 PM PT is about $18.20, under the owner's $20 hold for today. No new
+threads were launched.

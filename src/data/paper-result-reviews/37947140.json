@@ -1,0 +1,150 @@
+{
+  "pmid": "37947140",
+  "reviewedBy": "gemini-4-neon",
+  "groups": {
+    "Obstructing disease on endoscopy or unable to pass scope": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "Baseline endoscopic finding."
+    },
+    "No endoscopic obstruction and scope passed": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "Baseline endoscopic finding."
+    },
+    "Stricturing disease on radiology or endoscopy": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "Baseline radiological or endoscopic stricturing."
+    },
+    "No stricturing disease": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "Absence of baseline radiological or endoscopic stricturing."
+    },
+    "Radiological T4 stage": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "note": "Baseline radiological T4 stage."
+    },
+    "Radiological T3 stage": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "note": "Baseline radiological T3 stage."
+    },
+    "Hepatic or splenic flexure tumour": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "Anatomical tumour location."
+    },
+    "Ascending or descending colon tumour": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "Anatomical tumour location."
+    },
+    "Transverse colon tumour": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "Anatomical tumour location."
+    },
+    "Sigmoid or rectosigmoid tumour": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "Anatomical tumour location."
+    }
+  },
+  "endpoints": {
+    "Preoperative bowel obstruction": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The primary outcome measure was colonic obstruction, defined as proven or symptomatic obstruction (see Definition of cases), after randomization and before the planned date of surgery."
+    },
+    "Radiologically proven preoperative bowel obstruction": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Of 698 patients undergoing NAC, 30 (4.3%) developed obstruction of whom 22 (3.2%) had radiologically proven and 8 (1.1%) had progressive symptoms suggestive of obstruction."
+    },
+    "Time to preoperative bowel obstruction": {
+      "decision": "none",
+      "note": "Time from randomisation to preoperative bowel obstruction; no canonical endpoint matches."
+    },
+    "Open surgical approach": {
+      "decision": "none",
+      "note": "Surgical approach (open versus laparoscopic); no canonical endpoint matches."
+    },
+    "Stoma formation": {
+      "decision": "none",
+      "note": "Surgical stoma formation rate; no canonical endpoint matches."
+    },
+    "Macroscopic or microscopic bowel perforation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Included both macroscopic perforation (noted at operation) and microscopic (noted during pathologic examination)."
+    },
+    "Pathologic R1 resection margin": {
+      "decision": "none",
+      "note": "Microscopic resection margin status; no canonical endpoint matches."
+    },
+    "Postoperative death within 30 days": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "clinical outcomes, defined within 30 days of surgery with a day of surgery as day 0 [death; length of stay (days); reoperation; anastomotic leak (in patients for whom an anastomosis was performed)]."
+    },
+    "Postoperative length of hospital stay": {
+      "decision": "none",
+      "note": "Hospital length of stay in days; no canonical endpoint matches."
+    },
+    "Reoperation within 30 postoperative days": {
+      "decision": "none",
+      "note": "30-day surgical reoperation rate; no canonical endpoint matches."
+    },
+    "Anastomotic leak within 30 postoperative days": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "clinical outcomes, defined within 30 days of surgery with a day of surgery as day 0 [death; length of stay (days); reoperation; anastomotic leak (in patients for whom an anastomosis was performed)]."
+    },
+    "Completion of postoperative adjuvant chemotherapy": {
+      "decision": "none",
+      "note": "Adjuvant chemotherapy completion rate; no canonical endpoint matches."
+    },
+    "Overall recurrence at 2 years": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "The 2-year overall recurrence rate was numerically higher in obstructed versus unobstructed patients, but this was not statistically significant [23.3% (7/30) vs 17.8% (119/668); P=0.599]."
+    },
+    "Preoperative bowel obstruction by endoscopic obstruction or inability to pass endoscope": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The primary outcome measure was colonic obstruction, defined as proven or symptomatic obstruction (see Definition of cases), after randomization and before the planned date of surgery."
+    },
+    "Preoperative bowel obstruction by stricturing disease on radiology or endoscopy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The primary outcome measure was colonic obstruction, defined as proven or symptomatic obstruction (see Definition of cases), after randomization and before the planned date of surgery."
+    },
+    "Preoperative bowel obstruction by radiological T4 versus T3 stage": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The primary outcome measure was colonic obstruction, defined as proven or symptomatic obstruction (see Definition of cases), after randomization and before the planned date of surgery."
+    },
+    "Preoperative bowel obstruction by hepatic or splenic flexure location": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The primary outcome measure was colonic obstruction, defined as proven or symptomatic obstruction (see Definition of cases), after randomization and before the planned date of surgery."
+    },
+    "Preoperative bowel obstruction by transverse colon location": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The primary outcome measure was colonic obstruction, defined as proven or symptomatic obstruction (see Definition of cases), after randomization and before the planned date of surgery."
+    },
+    "Preoperative bowel obstruction by sigmoid or rectosigmoid location": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The primary outcome measure was colonic obstruction, defined as proven or symptomatic obstruction (see Definition of cases), after randomization and before the planned date of surgery."
+    },
+    "High-risk obstruction classification (>10% estimated risk)": {
+      "decision": "none",
+      "note": "Model-defined baseline risk tier proportion; no canonical endpoint matches."
+    }
+  }
+}

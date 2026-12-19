@@ -1,8 +1,16 @@
-import type { EvalInput } from "./evalData";
+// Keep this module free of convex-dependent imports: scripts/evals/archive.test.ts
+// imports it under the root tsconfig, which does not install convex.
+export type ClinicalPromptInput = {
+  id: string;
+  title: string;
+  group: string;
+  records?: string[];
+  rubric?: string[][];
+};
 
 // The public archive contains the original question and field strings, not
 // model replies. The framing is checked against decisionPrompt in archive.test.
-export function clinicalPrompt(input: EvalInput) {
+export function clinicalPrompt(input: ClinicalPromptInput) {
   if (!/^(Local|Adjuvant) (judgment|pathways)$/.test(input.group)) return;
   const rows = input.rubric ?? [];
   if (!input.records?.length || rows.length !== 5 + input.records.length) return;
@@ -44,7 +52,7 @@ const pilotLines: Record<string, number> = {
   "local-discordance": 24, "local-envelope": 38, "local-map": 52, "local-edge": 66, "local-fields": 80,
   "adjuvant-receptors": 105, "adjuvant-order": 119, "adjuvant-bed": 133, "adjuvant-lung": 147, "adjuvant-forks": 161,
 };
-export function clinicalSource(commit: string, input: EvalInput) {
+export function clinicalSource(commit: string, input: ClinicalPromptInput) {
   const file = input.group.endsWith(" pathways") ? "pathways.ts" : "judgment.ts";
   const line = commit.startsWith("fda1f5c87") ? pilotLines[input.id] :
     /^(a63f453ae|1a91611e9|1fa0519dd|c832f08e7)/.test(commit) ? publishedLines[input.id] : undefined;

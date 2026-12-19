@@ -77,7 +77,7 @@ export function evalName(suite: Suite) {
 export function matchesEval(suite: Suite, search: string) {
   const fields = [suite.id, suite.name, suite.description, suite.family, suite.entry, evalName(suite)];
   if (suite.id === modelSuite) {
-    fields.push("compare models side by side Claude Opus without tools no tools bare simple RAG paper retrieval entities results OnCo full argument graph graph skill guided graph evidence challenge source roles open research studies lookup budget",
+    fields.push("compare models side by side Claude Opus without tools no tools bare simple RAG paper retrieval entities results OnCo full argument graph graph skill guided graph evidence challenge source roles open research studies lookup budget decision briefs uncertainty unsupported estimates repeatability",
       "clinical decisions decision scenarios nipple margin recurrence radiation timing risk adjuvant planning olaparib Trodelvy sacituzumab govitecan capecitabine",
       ...suite.recent.map(r => r.variant ?? ""));
   }
@@ -102,6 +102,10 @@ export const modelTools = [
 export const evidenceTools = [...modelTools, ["guided-graph", "Graph + skill", "Same graph with research guidance"]] as const;
 export const evidenceTopics = { nipple: "Margin evidence", adjuvant: "Adjuvant evidence" } as const;
 export const researchTopics = { nipple: "Margin research", adjuvant: "Adjuvant research" } as const;
+export const briefTopics = { nipple: "Margin brief", adjuvant: "Adjuvant brief" } as const;
+export function briefRun(r?: Run) {
+  return r?.suite === modelSuite && (r.mode === "Decision briefs" || r.mode === "Decision briefs · sample");
+}
 export function researchRun(r?: Run) {
   return r?.suite === modelSuite && /^Open research · (8 lookups|unlimited)( · sample)?$/.test(r.mode ?? "");
 }
@@ -109,16 +113,17 @@ export function unlimited(r: Run) {
   return researchRun(r) && !!r.mode?.includes(" · unlimited");
 }
 export function evidenceSet(r: Run) {
-  return researchRun(r) ? "research" : "evidence";
+  return briefRun(r) ? "briefs" : researchRun(r) ? "research" : "evidence";
 }
 export function evidenceRun(r?: Run) {
-  return researchRun(r) || (r?.suite === modelSuite && (r.mode === "Evidence challenge" || r.mode === "Evidence challenge · sample"));
+  return briefRun(r) || researchRun(r) || (r?.suite === modelSuite && (r.mode === "Evidence challenge" || r.mode === "Evidence challenge · sample"));
 }
 export function evidenceGrade(key: string | null) {
   return key === "answer" || key === "sources" || key === "strict" ? key : "";
 }
-export function evidenceTopic(key: string | null, research = false) {
-  return key === "nipple" || key === "adjuvant" ? (research ? researchTopics : evidenceTopics)[key] : "";
+export function evidenceTopic(key: string | null, set: string | null) {
+  const topics = set === "briefs" ? briefTopics : set === "research" ? researchTopics : evidenceTopics;
+  return key === "nipple" || key === "adjuvant" ? topics[key] : "";
 }
 export const decisionTopics = { nipple: "Nipple margin", adjuvant: "Adjuvant planning" } as const;
 export const scenarioTopic = (key: string | null) => key === "nipple" || key === "adjuvant" ? decisionTopics[key] : "";
@@ -168,7 +173,7 @@ function completeMatrix(r: Run) {
   if (r.source === "study" && !audit) return false;
   if ((!decisionRun(r) && !core && !evidence) || sample(r) || !r.variant || !r.commit || r.dirty !== false || !r.inputs ||
     r.exclusion || r.status !== "complete" || (r.exit !== 0 && !(audit && r.exit === undefined)) || !r.cases || r.cases % tools.length) return false;
-  if (evidence && (r.cases !== (researchRun(r) ? 12 : 16) * tools.length || r.source !== "command")) return false;
+  if (evidence && (r.cases !== (briefRun(r) ? 10 : researchRun(r) ? 12 : 16) * tools.length || r.source !== "command")) return false;
   // A legacy subset could be missing a sample label. The original bank is frozen at 24 questions.
   if (core && (!r.mode || audit) && r.cases !== 24 * modelTools.length) return false;
   const prefixes = evidence ? ["", "Answer · ", "Sources · "] : core ? (hasCorpusGrade(r) ? [taskPrefix, ""] : [taskPrefix]) : [""];
@@ -187,7 +192,7 @@ export function opusRun(runs: Run[], core: boolean) {
   return runs.find(r => isOpus(r) && !evidenceRun(r) && coreRun(r) === core && completeMatrix(r));
 }
 
-export function evidenceOpus(runs: Run[], set: "research" | "evidence", uncapped = false) {
+export function evidenceOpus(runs: Run[], set: "briefs" | "research" | "evidence", uncapped = false) {
   return runs.find(r => isOpus(r) && evidenceRun(r) && evidenceSet(r) === set && unlimited(r) === uncapped && completeMatrix(r));
 }
 
@@ -225,7 +230,7 @@ export function scenarioGrade(run: Run, params: URLSearchParams) {
   const dual = run.metrics.some(m => m.name.startsWith("Strict · "));
   const evidence = evidenceRun(run);
   return { dual: dual || evidence, strict: (dual || evidence) && params.get("grade") === "strict",
-    topic: evidence ? evidenceTopic(params.get("topic"), researchRun(run)) : scenarioTopic(params.get("topic")) };
+    topic: evidence ? evidenceTopic(params.get("topic"), evidenceSet(run)) : scenarioTopic(params.get("topic")) };
 }
 
 export function scenarioRows(rows: EvalCase[], topic: string, strict: boolean, grade = "") {
@@ -367,7 +372,7 @@ export function chartWindow(runs: Run[], active: Run, width: number) {
 // Each bar is one recorded measurement. Use the full 0–100% scale for rates. Counts
 // start at zero, with their own local maximum. An absent score is a gap, never zero.
 export function sample(run: Run) {
-  return (researchRun(run) && !!run.mode?.endsWith(" · sample")) || run.mode === "Evidence challenge · sample" || run.mode === "Decision scenarios · sample" || run.mode === "Original benchmark · sample" || ["Selected checks", "Selected papers", "Selected batches", "Limited sample", "Index exclusion", "Custom inputs"].includes(run.variant ?? "") ||
+  return (evidenceRun(run) && !!run.mode?.endsWith(" · sample")) || run.mode === "Decision scenarios · sample" || run.mode === "Original benchmark · sample" || ["Selected checks", "Selected papers", "Selected batches", "Limited sample", "Index exclusion", "Custom inputs"].includes(run.variant ?? "") ||
     (run.suite === "ingestion-audit" && !!run.variant) || (run.suite === "phase3-parity-surfaces" && !!run.variant);
 }
 export function trend(runs: Run[], metric: Metric, active = runs[0]) {

@@ -1,5 +1,6 @@
+import { BriefRepeats } from "./BriefRepeats";
 import { groupDecisions, measured } from "./DecisionResults";
-import { evidenceGrade, evidenceSet, evidenceTools, evidenceTopic, researchRun, unlimited, modelTitle, number, type EvalCase, type Run } from "./evalData";
+import { briefRun, evidenceGrade, evidenceSet, evidenceTools, evidenceTopic, researchRun, unlimited, modelTitle, number, type EvalCase, type Run } from "./evalData";
 import { setParams } from "./router";
 
 type Row = EvalCase | null | undefined;
@@ -28,6 +29,7 @@ function sum(rows: EvalCase[], name: string, binary = false) {
   return n;
 }
 
+const budgets = [2, 4, 6, 8];
 const scored = (row: Row): row is EvalCase => row?.state === "pass" || row?.state === "miss";
 const display = (f?: Fraction) => f ? f.correct + " / " + f.total : "—";
 
@@ -36,7 +38,7 @@ const display = (f?: Fraction) => f ? f.correct + " / " + f.total : "—";
 export function evidenceBreakdown(run: Run, rows: EvalCase[], params: URLSearchParams) {
   if (!run.cases || rows.length !== run.cases) return;
   const grade = evidenceGrade(params.get("grade"));
-  const topic = evidenceTopic(params.get("topic"), researchRun(run));
+  const topic = evidenceTopic(params.get("topic"), evidenceSet(run));
   const scope = new URLSearchParams({ topic: params.get("topic") ?? "", grade });
   const matrix = groupDecisions([{ run, rows }], [], scope).map(q => q.byModel[0]!);
   const scoped = topic ? rows.filter(r => r.group?.startsWith(topic + " · ")) : rows;
@@ -45,10 +47,14 @@ export function evidenceBreakdown(run: Run, rows: EvalCase[], params: URLSearchP
     const results = matrix.map(q => q[i]).filter(scored);
     if (!results.length) return [];
     const passed = results.filter(r => r.state === "pass").length;
+    const calls = sum(results, "Tool calls");
+    const within = calls === undefined ? undefined : budgets.map(k =>
+      results.filter(r => r.state === "pass" && measured(r, "Tool calls")! <= k).length);
     return [{ arm, label, hint, score: { correct: passed, total: results.length },
       fields: fields(results, "Answer fields"), roles: fields(results, "Source roles"),
       numbers: fields(results, "Numbers"), decisions: fields(results, "Decisions and limits"),
-      calls: sum(results, "Tool calls"), empty: sum(results, "Empty lookups"), blocked: sum(results, "Blocked calls"),
+      unknowns: fields(results, "Correctly unknown"), unsupported: sum(results, "Unsupported numbers"),
+      seen: fields(results, "IDs in reads"), calls, within, empty: sum(results, "Empty lookups"), blocked: sum(results, "Blocked calls"),
       reads: sum(results, "Graph reads", true),
     }];
   });
@@ -73,11 +79,12 @@ const criteria = {
   strict: "Passes require the answer, every source and a JSON response with no extra text.",
 };
 
-export function EvidenceScores({ run, rows, params }: { run: Run; rows: EvalCase[]; params: URLSearchParams }) {
+export function EvidenceScores({ run, rows, params, history }: { run: Run; rows: EvalCase[]; params: URLSearchParams; history?: Run[] }) {
   const grade = evidenceGrade(params.get("grade"));
   const scores = evidenceBreakdown(run, rows, params);
   const set = evidenceSet(run);
   const capped = researchRun(run) && !unlimited(run);
+  const brief = briefRun(run);
   const paired = scores?.paired;
   const graph = scores?.table.find(row => row.arm === "full-graph");
   const skill = scores?.table.find(row => row.arm === "guided-graph");
@@ -133,7 +140,23 @@ export function EvidenceScores({ run, rows, params }: { run: Run; rows: EvalCase
         </div>
         {(paired.gained + paired.lost) > 0 && <button className="subtle" onClick={() => review("skill")}>Review changes</button>}
       </div>}
-      <p className="ev-caption">{criteria[grade]} Fields count individual numbers and choices. Sources count correctly matched study IDs.</p>
+      <p className="ev-caption">{criteria[grade]} Fields count individual numbers{brief ? ", choices and unknowns" : " and choices"}. Sources count correctly matched study IDs.</p>
+      {brief && history && <BriefRepeats run={run} rows={rows} history={history} params={params} />}
+      {brief && <details className="ev-criteria">
+        <summary>Unsupported numbers and source checks</summary>
+        <table aria-label="Uncertainty and study IDs">
+          <thead><tr><th scope="col">Tool set</th><th scope="col">Left unknown</th>
+            <th scope="col">Gave a number</th><th scope="col">IDs in reads</th><th scope="col">IDs correct</th></tr></thead>
+          <tbody>{scores.table.map(row => <tr key={row.arm}><th scope="row">{row.label}</th>
+            <td>{display(row.unknowns)}</td><td>{row.unsupported ?? "—"}</td>
+            <td>{display(row.seen)}</td><td>{display(row.roles)}</td></tr>)}</tbody>
+        </table>
+        <p className="ev-caption">Some quantities cannot be determined. “Left unknown” counts explicit nulls
+          for those quantities. “Gave a number” counts unsupported estimates. Omitting a field also fails the check.</p>
+        <p className="ev-caption">IDs in reads counts expected papers or trials opened or mentioned in a successful
+          tool response beyond search. This includes links to related reports. IDs correct counts the matches in
+          the answer. Neither proves the model used the right result.</p>
+      </details>}
       <details className="ev-criteria">
         <summary>Scoring and graph use</summary>
         <table aria-label="Correct fields and tool calls">
@@ -146,12 +169,21 @@ export function EvidenceScores({ run, rows, params }: { run: Run; rows: EvalCase
         {capped && <p className="ev-caption">Calls include attempts blocked after eight lookups per answer.
           Every request counts, including empty or invalid lookups.</p>}
         {graph?.reads !== undefined && skill?.reads !== undefined && <p className="ev-caption">
-          Opus read graph evidence in <strong>{graph.reads} of {graph.score.total}</strong> answers without guidance and{" "}
+          {modelTitle(run)} read graph evidence in <strong>{graph.reads} of {graph.score.total}</strong> answers without guidance and{" "}
           <strong>{skill.reads} of {skill.score.total}</strong> with the skill. Both conditions have the same tools.
           A read requires a successful lookup beyond search results or input instructions.
         </p>}
         {scores.rag && <p className="ev-caption">Compared with simple RAG on {scores.rag.total} paired cases,
           graph + skill gained {scores.rag.gained} passes and lost {scores.rag.lost}.</p>}
+        {scores.table.some(row => row.within) && <>
+          <table aria-label="Passing answers by total calls">
+            <thead><tr><th scope="col">Passes within</th>{budgets.map(k => <th scope="col" key={k}>{k} calls</th>)}</tr></thead>
+            <tbody>{scores.table.map(row => <tr key={row.arm}><th scope="row">{row.label}</th>
+              {budgets.map((k, i) => <td key={k}>{row.within?.[i] ?? "—"}</td>)}</tr>)}</tbody>
+          </table>
+          <p className="ev-caption">Each column counts passing answers completed in that many calls or fewer.
+            These are observed totals. A different lookup limit could change how the model searches.</p>
+        </>}
         <p className="ev-caption">Choices cover decisions and evidence limits. The grader checks structured fields.
           Tool use earns no points. These synthetic exercises cannot estimate an individual’s prognosis.</p>
       </details>

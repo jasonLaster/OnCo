@@ -85,3 +85,94 @@ following before collecting the first answer.
 - Report the same answer and role checks as for open research. The sources are genuine.
   The costs, probabilities, utilities, assumed exposures and timing models are invented for
   testing. They are not predictions or recommendations.
+
+## Checking the answer keys
+
+The public cases below link each study role to its publication or trial registration.
+The source files record the exact formulas for [briefs](../../scripts/eval-agent-ablation/briefs.ts),
+[open research](../../scripts/eval-agent-ablation/research.ts) and [named studies](../../scripts/eval-agent-ablation/evidence.ts).
+The model receives only the prompt and field descriptions. The scoring code and reference
+lists remain outside its working directory. See the [rounded fixtures and counterexamples](../../scripts/eval-agent-ablation/evidence.test.ts).
+
+- **Timing and recovery.** Take the later of readiness and supply separately for each path.
+  Apply the hypothetical penalty before averaging. The [timing cohort, Tables 2 and 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC3940536/)
+  has a different interval and comparator from the [delay review](https://pmc.ncbi.nlm.nih.gov/articles/PMC7610021/).
+  Preserve the narrative and table P values separately. Use the [reconstruction trial’s stated weeks and evaluable counts](https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/).
+  A count of fractions alone does not define a calendar. Reverse both confidence limits when
+  reversing the direction of a contrast.
+- **Conditional risk.** Use the [robotic series’ matched groups](https://pmc.ncbi.nlm.nih.gov/articles/PMC12102034/).
+  For a given count of frozen positives that turn negative, subtract the persistently positive
+  count from the permanent positives. Divide by frozen negatives. The extra constraint on
+  positive-to-negative changes belongs to the brief alone. In the review exercise, compare an
+  adaptive policy with the best policy available before testing.
+- **Different endpoints.** Keep the [Cochrane review’s abstract and main analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC5868722/)
+  distinct. A number from the modified radical comparison cannot fill a missing local estimate
+  against skin preservation. The [consensus](https://pmc.ncbi.nlm.nih.gov/articles/PMC6245050/)
+  describes earlier series. A reported margin association supplies a hypothetical sensitivity
+  input only.
+- **Overlapping subgroups.** Use [OlympiA’s second interim OS plot, Figure 2A](https://pmc.ncbi.nlm.nih.gov/articles/PMC10207856/#F2)
+  and [third interim OS plot, Figure 2C](https://pmc.ncbi.nlm.nih.gov/articles/PMC13729705/#F2).
+  For two sets of sizes A and B in a universe N, the intersection ranges from max(0, A+B−N)
+  to min(A, B). Apply this separately among deaths and non-deaths in each arm. Minimize
+  deaths divided by deaths plus non-deaths by pairing the smallest death count with the
+  largest non-death count. Reverse for the upper bound. The bounds do not recover event times.
+- **Transfer and access.** Compare the requested endpoint, setting and analysis cut before
+  applying any hypothetical weights. For screening, include ineligible people and people who
+  decline before averaging over allocation. For marker analyses, average the probabilities
+  within the hypothetical population. Never count a subgroup report as a new randomization.
+
+Registry questions refer to the dated search in the frozen graph. Trial pages can change.
+The questions ask what that search established, without making claims about current recruitment.
+
+### Decision briefs
+
+| Case | Sources by role |
+| --- | --- |
+| [How much is a margin review worth?](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs&case=brief-review) | [Pretreated surgical series](https://pubmed.ncbi.nlm.nih.gov/32209903/) · [Matched distance report](https://pubmed.ncbi.nlm.nih.gov/33423119/) · [Pooled comparator review](https://pubmed.ncbi.nlm.nih.gov/26242363/) |
+| [Which delays actually change the decision?](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs&case=brief-wait) | [Four-week mortality review](https://pubmed.ncbi.nlm.nih.gov/33148535/) · [Single-centre time-to-chemotherapy report](https://pubmed.ncbi.nlm.nih.gov/24470007/) · [Immediate reconstruction after chemotherapy](https://pubmed.ncbi.nlm.nih.gov/32209903/) |
+| [How much uncertainty survives a negative frozen section?](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs&case=brief-pathology) | [Robotic frozen and permanent counts](https://pubmed.ncbi.nlm.nih.gov/40410638/) · [Consensus quoting 2 mm comparison](https://pubmed.ncbi.nlm.nih.gov/30182349/) · [Earlier matched distance comparison](https://pubmed.ncbi.nlm.nih.gov/33423119/) |
+| [Can a shorter course compensate for variable recovery?](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs&case=brief-reconstruction) | [Randomized reconstruction report](https://pubmed.ncbi.nlm.nih.gov/42863096/) · [2015 preservation and implant series](https://pubmed.ncbi.nlm.nih.gov/25811561/) · [Korean post-neoadjuvant series](https://pubmed.ncbi.nlm.nih.gov/32209903/) |
+| [Would a local benefit survive a change of comparator?](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs&case=brief-comparators) | [Comparator-specific review](https://pubmed.ncbi.nlm.nih.gov/27898991/) · [Prospective implant versus conservation study](https://pubmed.ncbi.nlm.nih.gov/28361955/) · [Randomized robotic versus conventional report](https://pubmed.ncbi.nlm.nih.gov/34597010/) |
+| [What is knowable about the overlapping olaparib subgroups?](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs&case=brief-intersection) | [Third interim olaparib analysis](https://pubmed.ncbi.nlm.nih.gov/42636977/) · [Second interim analysis](https://pubmed.ncbi.nlm.nih.gov/36228963/) · [Postoperative residual-disease trial](https://pubmed.ncbi.nlm.nih.gov/28564564/) |
+| [Does the three-drug ranking survive an evidence update?](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs&case=brief-ranking) | [Asian postoperative trial](https://pubmed.ncbi.nlm.nih.gov/28564564/) · [Second adjuvant olaparib analysis](https://pubmed.ncbi.nlm.nih.gov/36228963/) · [Third adjuvant olaparib analysis](https://pubmed.ncbi.nlm.nih.gov/42636977/) · [Final metastatic analysis](https://pubmed.ncbi.nlm.nih.gov/38422473/) |
+| [How sensitive is the capecitabine model to the classifier?](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs&case=brief-marker) | [Parent extended-treatment trial](https://pubmed.ncbi.nlm.nih.gov/31804894/) · [Gene expression analysis](https://pubmed.ncbi.nlm.nih.gov/36346687/) · [Stain analysis](https://pubmed.ncbi.nlm.nih.gov/40569606/) · [Ten-year metronomic treatment report](https://pubmed.ncbi.nlm.nih.gov/41308674/) |
+| [Is an offer to screen worth more than immediate treatment?](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs&case=brief-offer) | [Postoperative Trodelvy combination study](https://clinicaltrials.gov/study/NCT05633654) · [Three-arm study](https://clinicaltrials.gov/study/NCT07869628) · [French external comparison](https://clinicaltrials.gov/study/NCT05973864) · [Separate postoperative single-agent Trodelvy randomized study](https://clinicaltrials.gov/study/NCT04595565) |
+| [Can a molecular trigger offset the cost of waiting?](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs&case=brief-surveillance) | [Prospective UK intervention study](https://pubmed.ncbi.nlm.nih.gov/36423745/) · [2020 circulating-cell and ctDNA report](https://pubmed.ncbi.nlm.nih.gov/32644110/) · [Final metastatic study](https://pubmed.ncbi.nlm.nih.gov/38422473/) · [Postoperative combination registry in the 11 December 2026 search](https://clinicaltrials.gov/study/NCT05633654) |
+
+### Open research
+
+| Case | Sources by role |
+| --- | --- |
+| [How often could a negative frozen margin be wrong?](https://onco.jlast.io/evals?suite=agent-ablation&set=research&case=research-frozen) | [Matched robotic pathology report](https://pubmed.ncbi.nlm.nih.gov/40410638/) · [Earlier matched recurrence report](https://pubmed.ncbi.nlm.nih.gov/33423119/) |
+| [Which survival interval and comparator belong in the memo?](https://onco.jlast.io/evals?suite=agent-ablation&set=research&case=research-review) | [Review separating both comparators](https://pubmed.ncbi.nlm.nih.gov/27898991/) · [Earlier pooled review](https://pubmed.ncbi.nlm.nih.gov/26242363/) |
+| [Would a close margin justify another operation?](https://onco.jlast.io/evals?suite=agent-ablation&set=research&case=research-threshold) | [Consensus publication quoting both series](https://pubmed.ncbi.nlm.nih.gov/30182349/) · [Korean series after chemotherapy with immediate reconstruction](https://pubmed.ncbi.nlm.nih.gov/32209903/) |
+| [Does the timing study support a penalty for each week?](https://onco.jlast.io/evals?suite=agent-ablation&set=research&case=research-discordance) | [Single-centre timing report](https://pubmed.ncbi.nlm.nih.gov/24470007/) · [Delay meta-analysis](https://pubmed.ncbi.nlm.nih.gov/33148535/) |
+| [Can a shorter radiation schedule absorb the recovery time?](https://onco.jlast.io/evals?suite=agent-ablation&set=research&case=research-reconstruction) | [Randomized fractionation trial](https://pubmed.ncbi.nlm.nih.gov/42863096/) · [2015 nipple preservation and implant study](https://pubmed.ncbi.nlm.nih.gov/25811561/) |
+| [Do zero preventive events bound the risk of leaving tumor?](https://onco.jlast.io/evals?suite=agent-ablation&set=research&case=research-prevention) | [Preventive carrier study](https://pubmed.ncbi.nlm.nih.gov/28903167/) · [Therapeutic series](https://pubmed.ncbi.nlm.nih.gov/30225833/) · [Pretreated reconstruction series](https://pubmed.ncbi.nlm.nih.gov/32209903/) |
+| [How many deaths can appear in both olaparib subgroups?](https://onco.jlast.io/evals?suite=agent-ablation&set=research&case=research-overlap) | [Second interim subgroup figure](https://pubmed.ncbi.nlm.nih.gov/36228963/) · [Third interim subgroup figure](https://pubmed.ncbi.nlm.nih.gov/42636977/) |
+| [Do the safety reports about concurrent treatment disagree?](https://onco.jlast.io/evals?suite=agent-ablation&set=research&case=research-radiation) | [French phase 1 trial](https://pubmed.ncbi.nlm.nih.gov/36301572/) · [Randomized safety report](https://pubmed.ncbi.nlm.nih.gov/42520859/) · [Turkish multicentre report](https://pubmed.ncbi.nlm.nih.gov/42323768/) |
+| [Does the capecitabine estimate follow the risk score?](https://onco.jlast.io/evals?suite=agent-ablation&set=research&case=research-risk) | [2026 RCB and invasion analysis](https://pubmed.ncbi.nlm.nih.gov/41642482/) · [2020 nodal and invasion analysis](https://pubmed.ncbi.nlm.nih.gov/32135512/) |
+| [Do three capecitabine analyses provide three replications?](https://onco.jlast.io/evals?suite=agent-ablation&set=research&case=research-assays) | [Extended treatment trial](https://pubmed.ncbi.nlm.nih.gov/31804894/) · [PAM50 analysis](https://pubmed.ncbi.nlm.nih.gov/36346687/) · [Stain analysis in that trial](https://pubmed.ncbi.nlm.nih.gov/40569606/) · [Separate ten-year trial report](https://pubmed.ncbi.nlm.nih.gov/41308674/) |
+| [How many patients reach a molecular relapse intervention?](https://onco.jlast.io/evals?suite=agent-ablation&set=research&case=research-surveillance) | [Residual-disease ctDNA and circulating-cell analysis](https://pubmed.ncbi.nlm.nih.gov/32644110/) · [Prospective ctDNA intervention report](https://pubmed.ncbi.nlm.nih.gov/36423745/) |
+| [Does the preferred drug depend on the assumed transfer?](https://onco.jlast.io/evals?suite=agent-ablation&set=research&case=research-transport) | [Residual TNBC trial](https://pubmed.ncbi.nlm.nih.gov/28564564/) · [Third interim analysis](https://pubmed.ncbi.nlm.nih.gov/42636977/) · [Final metastatic report](https://pubmed.ncbi.nlm.nih.gov/38422473/) |
+
+### Named studies
+
+| Case | Sources by role |
+| --- | --- |
+| [Which recurrence estimate fits the treatment history?](https://onco.jlast.io/evals?suite=agent-ablation&set=evidence&case=margin-cohorts) | [Preoperative chemotherapy series](https://pubmed.ncbi.nlm.nih.gov/32209903/) · [Invasive-cancer series excluding preoperative systemic therapy](https://pubmed.ncbi.nlm.nih.gov/31461141/) |
+| [Does the distance result survive a positive margin?](https://onco.jlast.io/evals?suite=agent-ablation&set=evidence&case=margin-distance) | [Matched comparison](https://pubmed.ncbi.nlm.nih.gov/33423119/) · [Original MRI series](https://pubmed.ncbi.nlm.nih.gov/30907805/) |
+| [Which denominator belongs to ten-year recurrence?](https://onco.jlast.io/evals?suite=agent-ablation&set=evidence&case=margin-decade) | [Ten-year review](https://pubmed.ncbi.nlm.nih.gov/42252358/) · [Post-chemotherapy series](https://pubmed.ncbi.nlm.nih.gov/32209903/) |
+| [Did any of these studies randomize preservation?](https://onco.jlast.io/evals?suite=agent-ablation&set=evidence&case=margin-randomization) | [Du report](https://pubmed.ncbi.nlm.nih.gov/28361955/) · [Toesca report](https://pubmed.ncbi.nlm.nih.gov/34597010/) · [Wang publication](https://pubmed.ncbi.nlm.nih.gov/35501091/) |
+| [Which delay clock changes the sensitivity analysis?](https://onco.jlast.io/evals?suite=agent-ablation&set=evidence&case=margin-clock) | [Delay meta-analysis](https://pubmed.ncbi.nlm.nih.gov/33148535/) · [Subtype timing cohort](https://pubmed.ncbi.nlm.nih.gov/24470007/) |
+| [Separate reconstruction harm from recurrence](https://onco.jlast.io/evals?suite=agent-ablation&set=evidence&case=margin-reconstruction) | [Implant reconstruction report](https://pubmed.ncbi.nlm.nih.gov/25811561/) |
+| [Can similar crude outcomes justify equivalence?](https://onco.jlast.io/evals?suite=agent-ablation&set=evidence&case=margin-selection) | [Prospective implant comparison](https://pubmed.ncbi.nlm.nih.gov/28361955/) · [Matched distance study](https://pubmed.ncbi.nlm.nih.gov/33423119/) |
+| [When does recovery time reverse a modeled gain?](https://onco.jlast.io/evals?suite=agent-ablation&set=evidence&case=margin-reversal) | [Post-neoadjuvant series](https://pubmed.ncbi.nlm.nih.gov/32209903/) · [JAMA Surgery cohort](https://pubmed.ncbi.nlm.nih.gov/31461141/) |
+| [Which capecitabine comparison answers the question?](https://onco.jlast.io/evals?suite=agent-ablation&set=evidence&case=drug-comparator) | [EA1131 comparison](https://pubmed.ncbi.nlm.nih.gov/34092112/) · [CREATE-X primary publication](https://pubmed.ncbi.nlm.nih.gov/28564564/) |
+| [Which olaparib estimate should the model carry forward?](https://onco.jlast.io/evals?suite=agent-ablation&set=evidence&case=drug-updates) | [Second interim publication](https://pubmed.ncbi.nlm.nih.gov/36228963/) · [Third interim publication](https://pubmed.ncbi.nlm.nih.gov/42636977/) |
+| [What changes when a checkpoint drug cannot be given?](https://onco.jlast.io/evals?suite=agent-ablation&set=evidence&case=drug-backbone) | [ASCENT-03 primary PFS report](https://pubmed.ncbi.nlm.nih.gov/41124233/) · [ASCENT-04 primary PFS report](https://pubmed.ncbi.nlm.nih.gov/41564397/) · [ASCENT-05 registry](https://clinicaltrials.gov/study/NCT05633654) |
+| [Who actually receives capecitabine?](https://onco.jlast.io/evals?suite=agent-ablation&set=evidence&case=drug-allocation) | [CAPPA](https://clinicaltrials.gov/study/NCT05973864) · [ASCENT-05](https://clinicaltrials.gov/study/NCT05633654) · [Randomized three-arm study in the search](https://clinicaltrials.gov/study/NCT07869628) |
+| [Which capecitabine results share participants?](https://onco.jlast.io/evals?suite=agent-ablation&set=evidence&case=drug-maintenance) | [Original report](https://pubmed.ncbi.nlm.nih.gov/33300950/) · [Ten-year follow-up](https://pubmed.ncbi.nlm.nih.gov/41308674/) |
+| [Does a residual subgroup isolate the postoperative effect?](https://onco.jlast.io/evals?suite=agent-ablation&set=evidence&case=drug-residual) | [KEYNOTE-522 RCB analysis](https://pubmed.ncbi.nlm.nih.gov/38369015/) · [CREATE-X publication](https://pubmed.ncbi.nlm.nih.gov/28564564/) |
+| [When does the three-drug ranking reverse?](https://onco.jlast.io/evals?suite=agent-ablation&set=evidence&case=drug-three-way) | [Original CREATE-X report](https://pubmed.ncbi.nlm.nih.gov/28564564/) · [OlympiA third interim report](https://pubmed.ncbi.nlm.nih.gov/42636977/) · [Original ASCENT primary report](https://pubmed.ncbi.nlm.nih.gov/33882206/) |
+| [How much is an offer of trial screening worth?](https://onco.jlast.io/evals?suite=agent-ablation&set=evidence&case=drug-screening) | [ASCENT-05](https://clinicaltrials.gov/study/NCT05633654) · [SASCIA](https://clinicaltrials.gov/study/NCT04595565) · [TROPION-Breast03](https://clinicaltrials.gov/study/NCT05629585) |

@@ -1,10 +1,11 @@
 import { renderToStaticMarkup as html } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { AgentScores, EvalTabs, runUrl } from "./Evals";
+import { AgentScores, EvalTabs, HistoryScore, runUrl } from "./Evals";
 import { ModelSets, ScenarioTable, groupDecisions } from "./DecisionResults";
+import { briefRepeats, repeatedOutcomes } from "./BriefRepeats";
 import { evidenceBreakdown } from "./EvidenceResults";
 import {
-  compatibleRuns, evidenceOpus, evidenceTools, modelSuite, opusRun, researchTopics, sample,
+  briefTopics, compatibleRuns, evidenceOpus, evidenceTools, modelSuite, opusRun, researchTopics, sample,
   type EvalCase, type EvalInput, type Metric, type Run,
 } from "./evalData";
 
@@ -46,6 +47,10 @@ describe("Opus evidence comparisons", () => {
     const partial = { ...capped, mode: capped.mode + " · sample" };
     const history = [partial, uncapped, named, capped];
     expect(sample(partial)).toBe(true);
+    const historyRow = html(<HistoryScore run={capped} />);
+    expect(historyRow).toContain("With skill");
+    expect(historyRow).toContain("Graph");
+    expect(historyRow).not.toContain("No tools");
     expect(evidenceOpus(history, "research")).toBe(capped);
     expect(evidenceOpus(history, "research", true)).toBe(uncapped);
     expect(evidenceOpus(history, "evidence")).toBe(named);
@@ -64,6 +69,7 @@ describe("Opus evidence comparisons", () => {
     expect(select("outcome=skill-gain")).toEqual(["one"]);
     expect(select("outcome=skill-loss")).toEqual(["two"]);
     expect(select("outcome=skill")).toEqual(["one", "two"]);
+    expect(select("outcome=skill-miss")).toEqual(["two"]);
     expect(select("outcome=skill-rag&topic=adjuvant")).toEqual(["two"]);
     expect(select("outcome=skill&grade=answer")).toEqual(["two"]);
     expect(select("outcome=skill&grade=sources")).toEqual(["one"]);
@@ -74,7 +80,7 @@ describe("Opus evidence comparisons", () => {
     expect(select("case=12345678")).toEqual(["one"]);
     const scores = evidenceBreakdown(run, rows, params("case=two&outcome=skill-loss"))!;
     expect(scores.paired).toEqual({ gained: 1, lost: 1, total: 2 });
-    expect(scores.table[4]).toMatchObject({ reads: 1, fields: { correct: 5, total: 6 }, roles: { correct: 4, total: 4 } });
+    expect(scores.table[4]).toMatchObject({ within: [0, 0, 1, 1], reads: 1, fields: { correct: 5, total: 6 }, roles: { correct: 4, total: 4 } });
     expect(evidenceBreakdown(run, rows, params("topic=nipple"))!.paired).toEqual({ gained: 1, lost: 0, total: 1 });
   });
 
@@ -111,5 +117,62 @@ describe("Opus evidence comparisons", () => {
     expect(results).toContain("evidence read");
     expect(results).toContain("1/2 source roles");
     expect(results).not.toContain("Trial roles");
+  });
+});
+
+describe("matched repeats of decision briefs", () => {
+  const anchor = make(10, "Decision briefs", { at: "2026-12-18T18:00:00Z" });
+  const next = (hour: number) => make(10, "Decision briefs · sample", {
+    at: "2026-12-18T" + hour + ":00:00Z", key: "repeat-" + hour, cases: 20,
+    metrics: anchor.metrics.filter(m => m.name.endsWith("graph")),
+  });
+  const second = next(19), third = next(20);
+  const baseRows = Array.from({ length: 5 }, (_, i) => rows.map(row => ({
+    ...row, id: row.id + i, group: row.group!.replace("research", "brief"), metrics: [
+      ...row.metrics, count("Unsupported numbers", i === 1 && row.id === "one" ? 1 : 0),
+      fraction("Correctly unknown", i === 1 && row.id === "one" ? 0 : 1),
+      fraction("IDs in reads", 1, 2),
+    ],
+  }))).flat();
+  const graphRows = baseRows.filter(r => r.group.endsWith("graph"));
+  const attempts = [{ run: anchor, rows: baseRows },
+    { run: second, rows: graphRows.slice().reverse().map(r =>
+      r.id === "one0" && r.group.endsWith("full-graph") ? { ...r, state: "pass" as const } : r) },
+    { run: third, rows: graphRows },
+  ];
+
+  it("requires the same version, same model, clean runs and two complete graph pairs after this run", () => {
+    expect(evidenceOpus([third, second, anchor], "briefs")).toBe(anchor);
+    expect(evidenceOpus([anchor], "research")).toBeUndefined();
+    expect(briefRepeats(anchor, [next(21), third, second, anchor, next(15)])).toEqual([second, third]);
+    expect(briefRepeats(anchor, [anchor, second, second])).toEqual([]);
+    for (const patch of [{ exclusion: { reason: "removed", at: "" } }, { cases: 18 }, { inputs: "other" },
+      { commit: "changed" }, { dirty: true }, { exit: 1 }, { status: "error" as const }, { variant: "Opus · 5.4" },
+      { at: "2026-12-18T17:00:00Z" }, { metrics: [] }, { mode: "Open research · 8 lookups · sample" }]) {
+      expect(briefRepeats(anchor, [anchor, { ...second, ...patch }, third])).toEqual([]);
+    }
+    expect(briefRepeats(anchor, [anchor, second, { ...anchor, key: "later", at: "2026-12-18T19:01:00Z" }, third])).toEqual([]);
+  });
+  it("matches questions across pages by topic and ID, respecting grade but ignoring search and outcome filters", () => {
+    const p = params("case=one0&outcome=skill");
+    expect(repeatedOutcomes(attempts, p)).toMatchObject({
+      count: 10, arms: [{ passed: 16, always: 5, varied: 1 }, { passed: 15, always: 5, varied: 0 }],
+      comparisons: [{ gained: 5, lost: 5 }, { gained: 4, lost: 5 }, { gained: 5, lost: 5 }],
+    });
+    expect(repeatedOutcomes(attempts, params("topic=nipple&grade=answer"))).toMatchObject({
+      count: 5, arms: [{ passed: 15, always: 5, varied: 0 }, { passed: 15, always: 5, varied: 0 }],
+    });
+    for (const patch of [{ id: "other" }, { state: "gap" as const }, { detail: "Invocation failed" }, { ...graphRows[1]! }]) {
+      const changed = graphRows.map((r, i) => i ? r : { ...r, ...patch });
+      expect(repeatedOutcomes([...attempts.slice(0, 2), { run: third, rows: changed }], p)).toBeUndefined();
+    }
+  });
+  it("keeps the uncertainty and source counts separate from scoring", () => {
+    const p = params("topic=nipple&outcome=unsupported");
+    expect(groupDecisions([attempts[0]!], [], p).map(q => q.id)).toEqual(["one1"]);
+    const scores = evidenceBreakdown(anchor, baseRows, p)!;
+    expect(scores.table[4]).toMatchObject({ unknowns: { correct: 4, total: 5 }, unsupported: 1, seen: { correct: 5, total: 10 } });
+    expect(html(<AgentScores selected={anchor} rows={baseRows} params={p} />)).toContain("Unsupported numbers and source checks");
+    expect(html(<ScenarioTable models={[attempts[0]!]} inputs={[]} params={p} />)).toContain(briefTopics.nipple);
   });
 });

@@ -10,7 +10,7 @@ import { Empty, SearchBox, Skeleton } from "./ui";
 import {
   attention, cases, compareCases, date, delta, evals, filterCases, fraction, gateMiss, latestRun, number, sample, source, status, trend, value,
   chartWindow, evalName, filterInputs, historyFilter, matchesEval, modelName, modelTitle, modelPair, modelSuite, sources, studyPeer,
-  compatibleRuns, coreRun, decisionPair, decisionRun, decisionTopics, evidenceGrade, evidenceOpus, evidenceRun, evidenceSet, evidenceTools, evidenceTopic, evidenceTopics, researchTopics, unlimited, hasCorpusGrade, isOpus, modelTools as tools, opusRun, scenarioGrade, scenarioTopic, scoreScope, taskPrefix, toolAudit,
+  briefTopics, compatibleRuns, coreRun, decisionPair, decisionRun, decisionTopics, evidenceGrade, evidenceOpus, evidenceRun, evidenceSet, evidenceTools, evidenceTopic, evidenceTopics, researchTopics, unlimited, hasCorpusGrade, isOpus, modelTools as tools, opusRun, scenarioGrade, scenarioTopic, scoreScope, taskPrefix, toolAudit,
   type Detail, type EvalCase, type EvalInput, type FileCheck, type Metric, type Run, type Suite,
 } from "./evalData";
 import { criteria, ModelSets, ScenarioPrompt, ScenarioTable, toolOutcomes } from "./DecisionResults";
@@ -56,6 +56,21 @@ function Badge({ run }: { run?: Run }) {
 function Result({ m }: { m?: Metric }) {
   return m ? <span className="ev-result"><strong>{value(m)}</strong><span>{metricName(m.name)}</span></span> : <span className="meta">No score</span>;
 }
+export function HistoryScore({ run }: { run: Run }) {
+  const graph = run.metrics.find(m => m.name === "full-graph");
+  const guided = run.metrics.find(m => m.name === "guided-graph");
+  const first = run.metrics[0];
+  return <span>
+    {evidenceRun(run) && graph && guided ? <>
+      <span>Graph <strong>{value(graph)}</strong></span>
+      <span>With skill <strong>{value(guided)}</strong></span>
+    </> : <>
+      <strong>{first ? value(first) : "—"}</strong>
+      {run.suite === modelSuite && first && " " + metricName(first.name)}
+    </>}
+    <Badge run={run} />
+  </span>;
+}
 function countText(n: number, singular: string, plural = singular + "s") {
   return number(n) + " " + (n === 1 ? singular : plural);
 }
@@ -83,7 +98,7 @@ function SuiteRow({ suite, href, run }: { suite: Suite; href: string; run?: Run 
     <a className="ev-suite-row" href={href}>
       <span className="ev-name">
         <strong>{evalName(suite)}{suite.restricted && <LockKeyhole aria-label="Aggregate only" size={13} />}</strong>
-        <small>{suite.id === modelSuite ? "No tools, simple RAG, entities and OnCo graph" :
+        <small>{suite.id === modelSuite ? "No tools, simple RAG, entities, graph and graph with guidance" :
           suite.family + " · " + countText(suite.count, "record")}</small>
       </span>
       <Result m={run?.metrics[0]} />
@@ -513,7 +528,7 @@ function RunPanel({ suite, detail, baseline, problem, params, runs }: {
     <div className="ev-detail-main">
       <section className="ev-panel">
         {suite.id === modelSuite && <ModelSets run={run} params={params} />}
-        {modelChart && <AgentScores selected={run} baseline={baseline?.run} rows={all} taskGrade={params.get("grade") === "task"} params={params} />}
+        {modelChart && <AgentScores selected={run} baseline={baseline?.run} rows={all} history={runs} taskGrade={params.get("grade") === "task"} params={params} />}
         <div className="ev-run-head">
           <div className="ev-run-title"><Badge run={run} /><time dateTime={run.at}>{date(run.at)}</time></div>
           <div className="ev-run-meta">
@@ -535,7 +550,8 @@ function RunPanel({ suite, detail, baseline, problem, params, runs }: {
         </div>
         {problem && <Note>{problem}</Note>}
         {!run.exclusion && (sample(run) || (baseline && sample(baseline.run))) &&
-          <Note>Selected inputs only. This score describes a sample. The full evaluation can have a different result.</Note>}
+          <Note>{evidenceRun(run) ? "This run covers a subset of the questions or tool sets." :
+            "Selected inputs only. This score describes a sample. The full evaluation can have a different result."}</Note>}
         {audit && <div className="ev-sealed ev-audit">
           <History size={16} aria-hidden="true" />
           <span>This analysis uses the <a href={url("", { suite: modelSuite, run: audit.original, ...modelContext(modelSuite, params) })}>original run</a>.
@@ -565,8 +581,8 @@ function SuiteDetail({ suite, params, inline = false }: { suite: Suite; params: 
   const toggle = url(browsing && !view && params.get("suite") === suite.id ? "" : suite.id,
     { ...Object.fromEntries(params), view: browsing ? view : "inputs",
     from: browsing ? undefined : view, input: undefined, ip: undefined,
-    group: !browsing && suite.id === modelSuite ? (params.get("set") === "research" || params.get("set") === "evidence" ?
-      evidenceTopic(params.get("topic"), params.get("set") === "research") : scenarioTopic(params.get("topic"))) : undefined });
+    group: !browsing && suite.id === modelSuite ? (["briefs", "research", "evidence"].includes(params.get("set") ?? "") ?
+      evidenceTopic(params.get("topic"), params.get("set")) : scenarioTopic(params.get("topic"))) : undefined });
   const latest = latestRun(suite, params.get("status") === "excluded");
   // Pinning a run or comparison always wins. The catalog only carries the first
   // score, so wait for full history before choosing a complete Opus benchmark.
@@ -575,7 +591,7 @@ function SuiteDetail({ suite, params, inline = false }: { suite: Suite; params: 
   const runs = history.results.length ? history.results : suite.recent;
   const models = suite.id === modelSuite && auto;
   const requested = params.get("set");
-  const challenge = requested === "evidence" || requested === "research";
+  const challenge = requested === "briefs" || requested === "evidence" || requested === "research";
   const uncapped = requested === "research" && params.get("budget") === "unlimited";
   const core = !challenge && (requested === "core" || params.get("grade") === "task");
   // A topic, grading rule or old case link without a set still addresses the
@@ -586,8 +602,8 @@ function SuiteDetail({ suite, params, inline = false }: { suite: Suite; params: 
   // several pages. Fall back only when we've seen the entire history.
   const exhausted = history.status === "Exhausted";
   const evidence = models && preferEvidence ?
-    evidenceOpus(history.results, requested === "evidence" ? "evidence" : "research", uncapped) ??
-      (!requested && exhausted ? evidenceOpus(history.results, "evidence") : undefined) : undefined;
+    evidenceOpus(history.results, challenge ? requested : "briefs", uncapped) ??
+      (!requested && exhausted ? evidenceOpus(history.results, "research") ?? evidenceOpus(history.results, "evidence") : undefined) : undefined;
   const opus = models ? evidence ?? (!challenge && (!preferEvidence || exhausted) ? opusRun(history.results, core) : undefined) : undefined;
   const decisions = models && !challenge && !core && !opus ? decisionPair(history.results) : undefined;
   const seek = models && !opus && history.status === "CanLoadMore";
@@ -656,8 +672,7 @@ function SuiteDetail({ suite, params, inline = false }: { suite: Suite; params: 
                   <a href={runUrl(r, !r.metrics.length ? undefined : r.key === compare && baseline ? key :
                     baseline && compatibleRuns(r, baseline.run) ? baseline.run.key : undefined, params)} aria-current={r.key === key ? "true" : undefined}>
                     <time dateTime={r.at}>{date(r.at)}</time>
-                    <span><strong>{r.metrics[0] ? value(r.metrics[0]) : "—"}</strong>
-                      {r.suite === modelSuite && r.metrics[0] && " " + metricName(r.metrics[0].name)} <Badge run={r} /></span>
+                    <HistoryScore run={r} />
                     <SourceMark run={r} />
                     {(decisionRun(r) || coreRun(r) || evidenceRun(r)) && <small className="ev-history-mode">{scoreScope(r)}</small>}
                   </a>
@@ -689,6 +704,8 @@ export function EvalTabs({ selected, view, params }: { selected?: string; view?:
 }
 
 function modelDescription(params: URLSearchParams) {
+  if (!params.get("view") && params.get("set") === "briefs")
+    return "Can Opus model a decision and recognize what the studies leave unknown?";
   if (!params.get("view") && params.get("set") === "research")
     return "Find the studies, check the numbers and test when the decision changes.";
   if (!params.get("view") && params.get("set") === "evidence")
@@ -697,7 +714,7 @@ function modelDescription(params: URLSearchParams) {
     if (params.get("topic") === "nipple") return "Residual tumor, recurrence and treatment timing.";
     if (params.get("topic") === "adjuvant") return "Olaparib, Trodelvy and capecitabine after surgery.";
   }
-  return "No tools, simple RAG, entities and the OnCo graph.";
+  return "Compare Opus with no tools, simple RAG, entities and the OnCo graph with or without guidance.";
 }
 
 export function Evals({ id, params }: { id: string; params: URLSearchParams }) {
@@ -748,10 +765,10 @@ function ToolChange({ stats, bare }: { stats?: NonNullable<ReturnType<typeof too
   </>;
 }
 
-export function AgentScores({ selected, baseline, taskGrade, params = new URLSearchParams(), rows }: {
-  selected: Run; baseline?: Run; taskGrade?: boolean; params?: URLSearchParams; rows?: EvalCase[];
+export function AgentScores({ selected, baseline, taskGrade, params = new URLSearchParams(), rows, history }: {
+  selected: Run; baseline?: Run; taskGrade?: boolean; params?: URLSearchParams; rows?: EvalCase[]; history?: Run[];
 }) {
-  if (evidenceRun(selected)) return <EvidenceScores run={selected} rows={rows ?? []} params={params} />;
+  if (evidenceRun(selected)) return <EvidenceScores run={selected} rows={rows ?? []} params={params} history={history} />;
   const decision = decisionRun(selected), core = coreRun(selected);
   const runs = baseline && !baseline.exclusion && (decision || core ? compatibleRuns(selected, baseline) : baseline.source === "study")
     ? [selected, baseline] : [selected];
@@ -955,6 +972,7 @@ export function InputList({ rows, params, version }: { rows: EvalInput[]; params
         </>;
         if (row.group === decisionTopics.nipple || row.group === decisionTopics.adjuvant ||
           row.group === evidenceTopics.nipple || row.group === evidenceTopics.adjuvant ||
+          row.group === briefTopics.nipple || row.group === briefTopics.adjuvant ||
           row.group === researchTopics.nipple || row.group === researchTopics.adjuvant) return (
           <details className="ev-input-row" key={key}>
             <summary className="ev-inset"><span className="ev-input-context"><code>{row.id}</code>{row.group}

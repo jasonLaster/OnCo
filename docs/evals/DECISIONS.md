@@ -4,6 +4,7 @@ These 18 synthetic questions test whether an assistant can reason through altern
 They are arithmetic and evidence exercises. Their assumptions have no clinical calibration. No evaluation score
 estimates a person's prognosis or establishes that a treatment is appropriate.
 
+[Multi-study briefs and graph guidance](EVIDENCE.md) ·
 [All decisions](https://onco.jlast.io/evals?suite=agent-ablation&set=decisions) ·
 [Nipple margin](https://onco.jlast.io/evals?suite=agent-ablation&set=decisions&topic=nipple) ·
 [Adjuvant planning](https://onco.jlast.io/evals?suite=agent-ablation&set=decisions&topic=adjuvant) ·

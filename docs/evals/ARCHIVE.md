@@ -6,7 +6,12 @@ directly, independently of a catalogue edition or a static site build. It works 
 | To inspect | Explorer path |
 | --- | --- |
 | Suites by family, latest results and checks needing attention | `/evals` |
-| Compare Opus with no tools, simple paper RAG, entities and the OnCo graph | `/evals?suite=agent-ablation` |
+| Compare Opus with no tools, simple paper RAG, entities, the graph and the graph with guidance | `/evals?suite=agent-ablation` |
+| Decision briefs where adding guidance changed the outcome | `/evals?suite=agent-ablation&set=briefs&outcome=skill` |
+| Cases where an answer gave a number the evidence could not identify | `/evals?suite=agent-ablation&set=briefs&outcome=unsupported` |
+| Open research with eight lookups per answer | `/evals?suite=agent-ablation&set=research` |
+| The same questions with unrestricted lookups | `/evals?suite=agent-ablation&set=research&budget=unlimited` |
+| The named-study pilot | `/evals?suite=agent-ablation&set=evidence` |
 | Synthetic decisions on nipple margins, treatment timing and three postoperative drugs | `/evals?suite=agent-ablation&set=decisions` |
 | Look at original tasks where the graph and simple RAG disagree | `/evals?suite=agent-ablation&set=core&outcome=rag` |
 | Original tasks where Opus used graph-only tools | `/evals?suite=agent-ablation&set=core&outcome=graph` |
@@ -25,7 +30,13 @@ Use **All eval types** to pick a suite. The selection follows you across **Suite
 and **Tests**. Clear the type to return to the full list. A specific `run` or `compare` link keeps its selection.
 
 **Model comparison** opens the latest complete, clean Opus results for the chosen question set.
-The tool comparison matches answers by question. **Used tools** counts answers with at least one call.
+The default is **Decision briefs**. See [the comparison guide](EVIDENCE.md) for the five
+conditions, per-field grading, lookup counts, matched repeats and source limitations.
+The graph and skill columns compare the same model and the same tools in independent sessions.
+**Answer only** and **Sources only** separate field errors from missing or misplaced study IDs.
+Outcome filters narrow the case list while leaving the selected topic’s denominator fixed.
+
+In the four-condition sets, **Used tools** counts answers with at least one call.
 The graph row includes ordinary entity lookups. The separate graph-only count requires a call to a tool
 unavailable to the entities arm. Missing logs leave that count unknown. The plus and minus columns count
 passes gained and lost against the same questions with no tools. Filters narrow the list below the scores.

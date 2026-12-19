@@ -4117,3 +4117,257 @@ main.shell:has(.claims-page) {
   border-radius: 12px;
   margin-bottom: 10px;
 }
+
+/* Slice Claim Graph Context & Decision Trace */
+.claim-graph-panel,
+.claim-trace-callout {
+  margin-bottom: 16px;
+  border-left: 3px solid var(--accent);
+}
+.claim-graph-head {
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.claim-graph-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.2fr);
+  gap: 14px;
+  align-items: start;
+}
+@media (max-width: 1080px) {
+  .claim-graph-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.claim-graph-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.claim-graph-col-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.claim-graph-col-head small {
+  font-weight: 450;
+  color: var(--muted);
+}
+.claim-graph-step {
+  font-size: 11px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  background: var(--wash);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.claim-graph-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.claim-graph-item {
+  background: var(--tint);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.claim-graph-decision {
+  background: color-mix(in srgb, var(--wash) 55%, var(--paper));
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
+}
+.claim-graph-focus-card {
+  background: var(--paper);
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 14%, transparent);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.claim-graph-main-statement {
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 620;
+}
+.claim-graph-facets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.claim-graph-chip {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--tint);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.claim-graph-kind {
+  font-size: 11px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+.claim-graph-item-title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.claim-graph-stmt {
+  font-size: 13px;
+  line-height: 1.42;
+}
+.claim-graph-estimate {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 9px;
+}
+.claim-graph-jump {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.claim-graph-warn {
+  color: var(--amber);
+  font-weight: 600;
+}
+.claim-graph-empty {
+  background: var(--tint);
+  border: 1px dashed var(--border);
+  border-radius: 9px;
+  padding: 12px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.claim-graph-subhead {
+  font-size: 12px;
+  font-weight: 620;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.claim-graph-options {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.claim-graph-option {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.claim-graph-option-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.claim-graph-option-label {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.claim-graph-option-summary {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.claim-role-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 650;
+  padding: 1px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.claim-role-pill.is-for {
+  background: #e6f4ea;
+  color: #137333;
+  border: 1px solid #a8dab5;
+}
+.claim-role-pill.is-against {
+  background: #fce8e6;
+  color: #a50e0e;
+  border: 1px solid #f6aea9;
+}
+.claim-role-pill.is-uncertainty {
+  background: var(--warning);
+  color: var(--amber);
+  border: 1px solid var(--gold);
+}
+.claim-role-pill.is-neutral {
+  background: var(--tint);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+:root[data-theme="dark"] .claim-role-pill.is-for {
+  background: #132e1e;
+  color: #81c995;
+  border-color: #25583a;
+}
+:root[data-theme="dark"] .claim-role-pill.is-against {
+  background: #36181a;
+  color: #f28b82;
+  border-color: #6b2b2f;
+}
+.claim-graph-defeaters {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+}
+.claim-graph-defeaters ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.claim-graph-indirect {
+  border-top: 1px dashed var(--border);
+  padding-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.claim-graph-indirect-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.claim-trace-callout {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.claim-trace-indirect {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

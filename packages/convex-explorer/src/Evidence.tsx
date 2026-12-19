@@ -73,7 +73,17 @@ function PaperResult({ body: b, note }: { body: Fields; note?: string | null }) 
   );
 }
 
-export function EvidenceCard({ row, focused = false }: { row: Row | Evidence; focused?: boolean }) {
+export function EvidenceCard({
+  row,
+  focused = false,
+  focusLabel,
+  extraAction,
+}: {
+  row: Row | Evidence;
+  focused?: boolean;
+  focusLabel?: string;
+  extraAction?: { href: string; label: string };
+}) {
   const b = row.body;
   const index = "title" in row ? row : undefined;
   const paper = row.kind === "paper-result";
@@ -93,13 +103,18 @@ export function EvidenceCard({ row, focused = false }: { row: Row | Evidence; fo
       <div className="spread">
         <div className="line">
           <Tag>{label(row.kind)}</Tag>
-          {focused && <span className="signal-pill decision">Focused decision</span>}
+          {focused && (
+            <span className="signal-pill decision">
+              {focusLabel ?? (row.kind === "claim" ? "Focused claim" : "Focused decision")}
+            </span>
+          )}
           {b?.kind && <span className="meta">{label(text(b.kind))}</span>}
           {paper && paperId ? (
             <a href={buildHash("entity", paperId)}>Paper {row.group && "· PMID " + row.group} →</a>
           ) : (
             index?.group && <a href={buildHash("slices", index.group, { kind: row.kind })}>Open slice →</a>
           )}
+          {extraAction && <a href={extraAction.href}>{extraAction.label}</a>}
         </div>
         <HistoryButton row={row} />
       </div>

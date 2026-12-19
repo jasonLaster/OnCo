@@ -929,8 +929,8 @@ export function ClaimCard({
               <a
                 key={dec.sliceId + "/" + dec.id}
                 className="badge badge-sage"
-                href={buildHash("slices", dec.sliceId, { kind: "decision-model", decision: dec.id })}
-                title={`Used in decision model: ${dec.title}`}
+                href={buildHash("slices", dec.sliceId, { kind: "decision-model", decision: dec.id, claim: row.claimId })}
+                title={`Used in decision model: ${dec.title} — inspect with this claim highlighted`}
               >
                 Decision: {dec.title} →
               </a>
@@ -987,7 +987,11 @@ export function ClaimCard({
               {substantive} open {substantive === 1 ? "defeater" : "defeaters"}
             </span>
           )}
-          <a className="badge badge-mono" href={buildHash("slices", row.sliceId, { kind: "claim" })}>
+          <a
+            className="badge badge-mono"
+            href={buildHash("slices", row.sliceId, { kind: "claim", claim: row.claimId })}
+            title={`View ${row.claimId} in the ${row.sliceId} slice graph and linked decisions`}
+          >
             Slice · {row.sliceId} →
           </a>
         </div>
@@ -1097,6 +1101,7 @@ export function ClaimCard({
                     </a>
                     <div className="premise-meta">
                       <code>{p.id}</code>
+                      <a href={buildHash("slices", p.sliceId, { kind: "claim", claim: p.id })}>View in graph →</a>
                       {p.sliceId !== row.sliceId && <span>cross-slice · {p.sliceId}</span>}
                       {p.evidenceCount > 0 && (
                         <span>
@@ -1196,6 +1201,13 @@ export function ClaimCard({
           )}
         </div>
         <div className="action-group">
+          <a
+            className="card-link"
+            href={buildHash("slices", row.sliceId, { kind: "claim", claim: row.claimId })}
+            title={`Inspect ${row.claimId} relative to its slice graph, premises, and decisions`}
+          >
+            View in slice graph →
+          </a>
           {inspect && (
             <a className="card-link" href={buildHash("entity", inspect)}>
               Inspect {drugName(inspect)} →
@@ -1638,20 +1650,38 @@ export function Claims({ stats, params }: { stats: Stats; params: URLSearchParam
         </a>
       </div>
 
-      {(claimId || claimKey) && (
-        <div className="note-block focus-banner">
-          <span>
-            Focused on claim <code>{claimKey || claimId}</code>
-          </span>
-          <button
-            type="button"
-            className="btn-secondary btn-sm"
-            onClick={() => changeFilters({ claimId: undefined, claimKey: undefined, offset: undefined })}
-          >
-            <CloseIcon small /> Show all claims
-          </button>
-        </div>
-      )}
+      {(claimId || claimKey) && (() => {
+        const matchedClaim = items.length === 1 ? items[0] : items.find(r => r.claimId === claimId || r.key === claimKey);
+        const keySlash = claimKey ? claimKey.indexOf("/") : -1;
+        const focusSliceId =
+          matchedClaim?.sliceId || active.sliceId || (keySlash > 0 ? claimKey.slice(0, keySlash) : "");
+        const focusClaimId =
+          matchedClaim?.claimId || claimId || (keySlash > 0 ? claimKey.slice(keySlash + 1) : claimKey);
+        return (
+          <div className="note-block focus-banner">
+            <span>
+              Focused on claim <code>{claimKey || claimId}</code>
+            </span>
+            <div className="line">
+              {focusSliceId && focusClaimId && (
+                <a
+                  className="btn-secondary btn-sm"
+                  href={buildHash("slices", focusSliceId, { kind: "claim", claim: focusClaimId })}
+                >
+                  View in slice graph →
+                </a>
+              )}
+              <button
+                type="button"
+                className="btn-secondary btn-sm"
+                onClick={() => changeFilters({ claimId: undefined, claimKey: undefined, offset: undefined })}
+              >
+                <CloseIcon small /> Show all claims
+              </button>
+            </div>
+          </div>
+        );
+      })()}
 
       <section className="claims-toolbar" aria-label="Search and filter controls">
         <div className="toolbar-main">

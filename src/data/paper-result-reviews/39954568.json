@@ -1,0 +1,78 @@
+{
+  "pmid": "39954568",
+  "reviewedBy": "Codex",
+  "groups": {
+    "HLX02 with docetaxel": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "HLX02",
+      "drugIds": [
+        "trastuzumab",
+        "docetaxel"
+      ],
+      "evidence": "Enrolled patients were randomized 1:1 to receive either HLX02 or EU-trastuzumab, in combination with docetaxel."
+    },
+    "EU-trastuzumab with docetaxel": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "EU-trastuzumab",
+      "drugIds": [
+        "trastuzumab",
+        "docetaxel"
+      ],
+      "evidence": "Enrolled patients were randomized 1:1 to receive either HLX02 or EU-trastuzumab, in combination with docetaxel."
+    }
+  },
+  "endpoints": {
+    "Best objective response through week 24": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "The primary endpoint was the objective response rate up to week 24 (ORR24), defined as the proportion of patients with a best overall response of complete response (CR) or partial response (PR) from the initial assessment up to week 24."
+    },
+    "Partial response": {
+      "decision": "none"
+    },
+    "Noncomplete/nonprogressive": {
+      "decision": "none"
+    },
+    "Stable disease": {
+      "decision": "none"
+    },
+    "Progressive disease": {
+      "decision": "none"
+    },
+    "Not evaluable": {
+      "decision": "none"
+    },
+    "Progression or death": {
+      "decision": "none",
+      "note": "This counts patients with events at the analysis cut. It does not estimate time without progression."
+    },
+    "Study treatment discontinuation for any reason": {
+      "decision": "canonical",
+      "canonical": "treatment-discontinuation",
+      "evidence": "357 (55.0 %) patients had discontinued the study treatment"
+    },
+    "Change from normal to abnormal left ventricular ejection fraction": {
+      "decision": "none"
+    },
+    "Any treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "98.8 % of patients in the HLX02 and EU-trastuzumab groups experiencing at least one treatment-emergent adverse event (TEAE)"
+    },
+    "Fatal treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Three, and five patients in the HLX02, and EU-trastuzumab groups experienced TEAEs leading to death"
+    },
+    "Left ventricular ejection fraction": {
+      "decision": "none"
+    },
+    "Cardiac disorders of special interest": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cardiac disorders of special interest occurred in a similar proportion of patients (4.9 vs. 5.2 %) for both treatment groups"
+    }
+  }
+}

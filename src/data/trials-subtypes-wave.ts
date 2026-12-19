@@ -920,7 +920,7 @@ export const trialsSubtypesWave: TrialInput[] = [
       { endpoint: "Progression-free survival (investigator-assessed)", primary: true, unit: "months", arms: [{ name: "Mogamulizumab", n: 186, value: 7.7 }, { name: "Vorinostat", n: 186, value: 3.1 }], hr: 0.53, ci: [0.41, 0.69], p: "<0.0001", source: "https://doi.org/10.1016/S1470-2045(18)30379-6" },
       { endpoint: "Grade 3-4 adverse events (any cause)", unit: "%", arms: [{ name: "Mogamulizumab", n: 184, value: 41 }, { name: "Vorinostat", n: 186, value: 41 }], source: "https://doi.org/10.1016/S1470-2045(18)30379-6" },
     ],
-    drugs: ["mogamulizumab", "vorinostat"], cancers: ["cutaneous-t-cell-lymphoma", "peripheral-t-cell-lymphoma"], companies: ["kyowa-kirin"], keyPapers: ["paper-mavoric-mogamulizumab-lancet-oncol-2018"], links: [ct("NCT01728805")], people: ["youn-kim"] }),
+    drugs: ["mogamulizumab", "vorinostat"], cancers: ["cutaneous-t-cell-lymphoma", "peripheral-t-cell-lymphoma"], companies: ["kyowa-kirin"], keyPapers: ["paper-mavoric-mogamulizumab-lancet-oncol-2018", "paper-mavoric-baseline"], links: [ct("NCT01728805")], people: ["youn-kim"] }),
   // Central nervous system
   t({ id: "herby", technologies: ["antiangiogenic", "monoclonal-antibody"], name: "HERBY", nct: "NCT01390948", phase: "2", status: "negative", yearReported: 2018, sponsor: "Roche", enrolled: 124,
     setting: "Newly diagnosed non-brainstem high-grade glioma in children and adolescents aged 3 to 18: radiotherapy with temozolomide, with or without bevacizumab",

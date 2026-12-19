@@ -261,7 +261,7 @@ const designs = {
 
 const limits = {
   dfmoExternal: "Patients came from separate studies without randomisation (single-arm NMTRC003B versus external COG ANBL0032 controls). Differences in era, transplant intensity, supportive care, socioeconomic factors and post-relapse treatment cannot be ruled out.",
-  dfmoPsm: "Propensity score matching balanced 11 recorded baseline variables across 90 treated patients and 270 controls, but 40% of overall controls lacked at least one covariate and unmeasured differences between studies remain possible.",
+  dfmoPsm: "Propensity score matching balanced the recorded baseline variables across 90 treated patients and 270 controls. Many of the original controls were left out because some of those details were missing. Unmeasured differences between the studies remain possible.",
   dfmoSens: "This sensitivity analysis addresses one potential source of selection or missing-data bias, but still compares non-randomised patients from separate studies.",
   rathlRand: "RATHL enrolled selected stage II patients alongside stages III and IV and did not compare directly against newer frontline regimens such as nivolumab plus AVD or brentuximab vedotin plus AVD.",
   rathlSub: "Subgroup analyses were reported only in Appendix Figure A4 without printed subgroup hazard ratios or interaction P values in the main text.",

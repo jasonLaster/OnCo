@@ -37,7 +37,7 @@ const safetyApplicability = {
   cancer: "This count includes 1 patient with metastatic lung cancer and 1 with metastatic breast cancer as well as 25 with mesothelioma.",
 };
 const safetyLimit =
-  "Single-centre phase I dose-escalation series of 27 patients with mixed histology (25 mesothelioma, 1 lung, 1 breast) and no control group; the first dose cohort received no cyclophosphamide, doses varied across eight cohorts, and the safety follow-up was short, so it cannot give a mesothelioma-specific risk at any one dose.";
+  "Single-centre phase I dose-escalation series of 27 patients, all with mesothelioma except one with lung cancer and one with breast cancer, and no control group; the first dose cohort received no cyclophosphamide, doses varied across eight cohorts, and the safety follow-up was short, so it cannot give a mesothelioma-specific risk at any one dose.";
 
 const PDAC_ADV: Situation = {
   cancer: "pancreatic",
@@ -171,7 +171,7 @@ const limits = {
   compassMffxSub:
     "Exploratory non-prespecified subgroup analysis by regimen and RNA subtype without printed subgroup arm counts, hazard ratio, or formal treatment-by-subtype interaction test; chemotherapy choice was made by treating physicians rather than randomised.",
   compassPr:
-    "Observational comparison among response-evaluable patients excluding early clinical progressors without imaging; treatment was not randomised by subtype, and the abstract attributes a different P value to objective response than Results assigns to binary partial response, and a two-sided Fisher's exact test recomputed on the printed counts (13 of 38 versus 1 of 12) gives P = 0.14 rather than the printed 0.0002, so the printed P value could not be reproduced.",
+    "Observational comparison among response-evaluable patients excluding early clinical progressors without imaging; treatment was not randomised by subtype, and the abstract attributes a different P value to objective response than Results assigns to binary partial response, and a two-sided Fisher's exact test on the printed counts (13 of 38 versus 1 of 12) does not reproduce the printed P value of 0.0002 and does not establish a difference.",
   compassSecondLine:
     "Descriptive care-delivery proportion among progressed patients at a single academic centre; availability of matched targeted therapy depended on open biomarker-directed trials, and four of five matched patients did not respond.",
   compassBiopsySafety:

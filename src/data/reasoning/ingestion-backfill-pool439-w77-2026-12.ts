@@ -74,7 +74,7 @@ export const pool439 = definePool({
           id: "p439-nj-tnbc",
           n: 953,
           description:
-            "Park cohort: unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery between 2008 and 2016 at one institution and were tested for germline BRCA1 and BRCA2 variants. Women with distant metastasis at presentation or under 12 months of follow-up were excluded.",
+            "Park cohort: unselected Korean women with triple-negative breast cancer who had primary breast cancer surgery between 2008 and 2016 at one institution and were tested for germline BRCA1 and BRCA2 variants. Women with distant metastasis at presentation or under 12 months of follow-up were excluded. Women who died within 12 months of diagnosis stayed in.",
         },
         {
           id: "p439-nj-carriers",
@@ -111,11 +111,11 @@ export const pool439 = definePool({
   designs: { korea, italyContrast, italyRate },
   limits: {
     cbc:
-      confounded.korea + " Only patients with biobank tissue were tested and those with under 12 months of follow-up were excluded. The paper estimates contralateral cancer with Kaplan-Meier curves and does not describe handling death as a competing event. A higher risk in carriers does not show which operation a patient should choose.",
+      confounded.korea + " Only patients with biobank tissue were tested and those followed for less than a year were excluded unless they died in that time. The paper estimates contralateral cancer with Kaplan-Meier curves and does not describe handling death as a competing event. A higher risk in carriers does not show which operation a patient should choose.",
     noDifference:
-      confounded.korea + " Only patients with biobank tissue were tested and those with under 12 months of follow-up were excluded. A difference was not detected, which does not show that carriers and non-carriers do the same. The study was not designed to compare survival, no intervals are printed and treatment changed during the study years.",
+      confounded.korea + " Only patients with biobank tissue were tested and those followed for less than a year were excluded unless they died in that time. A difference was not detected, which does not show that carriers and non-carriers do the same. The study was not designed to compare survival, no intervals are printed and treatment changed during the study years.",
     cox:
-      confounded.korea + " Only patients with biobank tissue were tested and those with under 12 months of follow-up were excluded. The model adjusted only for age and stage, was built on a small number of contralateral events, and the paper does not state how many patients entered it. The interval is wide and the ratio is an association.",
+      confounded.korea + " Only patients with biobank tissue were tested and those followed for less than a year were excluded unless they died in that time. The model adjusted only for age and stage, was built on a small number of contralateral events, and the paper does not state how many patients entered it. The interval is wide and the ratio is an association.",
     response:
       confounded.italy + " " + wideIntervals + " Every patient had the same regimen, so the study cannot show that BRCA status changes the benefit of adding pembrolizumab. Complete response at surgery is not survival, and the paper reports no survival results.",
     poolable:

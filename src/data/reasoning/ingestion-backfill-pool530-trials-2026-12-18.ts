@@ -1,5 +1,5 @@
 import batch from "../paper-results-fulltext-pool530-trials-2026-12-18.json";
-import { definePool, type PoolDesign, type SliceAdditions } from "./ingestion-pool";
+import { definePool, descriptiveAnalysis, type PoolDesign, type PoolRow, type SliceAdditions } from "./ingestion-pool";
 
 const breast = {
   slice: "her2-residual",
@@ -72,11 +72,14 @@ const limits = {
   sensitivity: "These estimates reuse the same women and stop follow-up at the stated year. Tumour size and nodal status differed between risk groups.",
 };
 
+// HER2DX was measured in 154 of 266 eligible RESPECT participants, so even its comparison of the assigned arms covers a subset.
+const profiled = (r: PoolRow) => r.id.startsWith("41188218-");
+
 export const pool530 = definePool({
   pool: 530, results: batch, designs, additions, limits,
   rules: {
-    kind: r => r.endpointType === "safety" ? "safety" : r.groupBasis === "measured-characteristic" ? "rate" : "effect",
-    inference: r => r.endpointType === "safety" ? "rate-description" : r.groupBasis === "measured-characteristic" ? "prognostic-association" : r.subgroup ? "randomized-subgroup" : "randomized-comparison",
+    kind: r => r.endpointType === "safety" ? "safety" : r.groupBasis === "measured-characteristic" || descriptiveAnalysis(r) || profiled(r) ? "rate" : "effect",
+    inference: r => r.endpointType === "safety" ? "rate-description" : r.groupBasis === "measured-characteristic" ? "prognostic-association" : r.subgroup || profiled(r) ? "randomized-subgroup" : "randomized-comparison",
     applicability(r) {
       const notes: Record<string, string> = {};
       if (r.subgroup && r.subgroup.prespecified !== true) notes.subgroup = "The paper does not establish that this exact subgroup comparison was planned.";

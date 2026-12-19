@@ -1,6 +1,7 @@
+import type { Situation } from "@/lib/reasoning/situation";
 import batch from "../paper-results-fulltext-pool527-trials-2026-12-18.json";
 import type { SliceAddition } from "./ingestion-backfill-2026-12";
-import { DEFAULT_RULES, definePool, type PoolDesign, type SliceAdditions } from "./ingestion-pool";
+import { DEFAULT_RULES, definePool, descriptiveAnalysis, type PoolDesign, type SliceAdditions } from "./ingestion-pool";
 
 const backbone = ["bevacizumab", "paclitaxel", { kind: "strategy", id: "cisplatin-or-carboplatin" }] as const;
 const designs = {
@@ -29,44 +30,35 @@ const limits = {
   qol: "The trial stopped early. The model included people with a baseline questionnaire and made assumptions about missing scores after people left the trial.",
 };
 
-// A claim has a single situation, whereas these bindings span multiple cancers.
-// Use the cancers represented in each escalation group (Table 2) and flag the
-// gap explicitly for the small-cell lung cancer slice.
-const common = ["sclc", "sarcoma"];
-const twice = [...common, "mesothelioma", "pancreatic", "glioblastoma"];
-const populations = {
-  l: [...twice, "endometrial", "colorectal", "ovarian"],
-  "l-rd": [...common, "endometrial", "pancreatic", "glioblastoma", "ovarian"],
-  i: [...twice, "gastric", "neuroendocrine"],
-  "i-rd": [...common, "mesothelioma"],
-  once: [...common, "endometrial"],
-};
+// Table 2 lists many tumour types in each escalation group and gives no figure for any one of them. The claims describe
+// advanced solid tumours as a whole, so nobody with one cancer is shown them as evidence about that cancer.
+const solidTumours = { cancer: "metastatic-cancer", disease: ["solid-tumours"] } satisfies Situation;
 
 const escalation = [
-  ["40963055-dlt-3", "adverse-event", "l", "In Falcón’s study of advanced solid tumours, 1 of 6 evaluable patients had dose-limiting toxicity with lurbinectedin 1.0 mg/m² and irinotecan 75 mg/m² twice per cycle without preventive growth factor."],
-  ["40963055-dlt-4", "adverse-event", "l", "In Falcón’s study of advanced solid tumours, 1 of 3 evaluable patients had dose-limiting toxicity with lurbinectedin 1.5 mg/m² and irinotecan 75 mg/m² twice per cycle without preventive growth factor."],
-  ["40963055-dlt-5", "adverse-event", "l", "In Falcón’s study of advanced solid tumours, 4 of 11 evaluable patients had dose-limiting toxicity at the maximum tolerated dose of lurbinectedin 2.0 mg/m² and irinotecan 75 mg/m² twice per cycle without preventive growth factor."],
-  ["40963055-dlt-8", "adverse-event", "l-rd", "In Falcón’s study of advanced solid tumours, 3 of 10 evaluable patients had dose-limiting toxicity at the recommended dose of lurbinectedin 2.0 mg/m² and irinotecan 75 mg/m² twice per cycle with preventive growth factor."],
-  ["40963055-dlt-11", "adverse-event", "l", "In Falcón’s study of advanced solid tumours, 2 of 2 evaluable patients had dose-limiting toxicity at the maximum tolerated dose of lurbinectedin 2.4 mg/m² and irinotecan 75 mg/m² twice per cycle with preventive growth factor."],
-  ["40963055-dlt-13", "adverse-event", "i", "In Falcón’s study of advanced solid tumours, 2 of 9 evaluable patients had dose-limiting toxicity with lurbinectedin 3.0 mg/m² and irinotecan 15 mg/m² twice per cycle without preventive growth factor."],
-  ["40963055-dlt-15", "adverse-event", "i", "In Falcón’s study of advanced solid tumours, 1 of 6 evaluable patients had dose-limiting toxicity with lurbinectedin 3.0 mg/m² and irinotecan 30 mg/m² twice per cycle with preventive growth factor."],
-  ["40963055-dlt-17", "adverse-event", "i", "In Falcón’s study of advanced solid tumours, 1 of 6 evaluable patients had dose-limiting toxicity at the recommended dose of lurbinectedin 3.0 mg/m² and irinotecan 40 mg/m² twice per cycle with preventive growth factor."],
-  ["40963055-dlt-19", "adverse-event", "i", "In Falcón’s study of advanced solid tumours, 2 of 3 evaluable patients had dose-limiting toxicity at the maximum tolerated dose of lurbinectedin 3.0 mg/m² and irinotecan 50 mg/m² twice per cycle with preventive growth factor."],
-  ["40963055-dlt-21", "adverse-event", "once", "In Falcón’s study of advanced solid tumours, 2 of 3 evaluable patients had dose-limiting toxicity at the maximum tolerated dose of lurbinectedin 2.6 mg/m² and irinotecan 50 mg/m² once per cycle without preventive growth factor."],
-  ["40963055-dlt-23", "adverse-event", "once", "In Falcón’s study of advanced solid tumours, 1 of 5 evaluable patients had dose-limiting toxicity with lurbinectedin 2.6 mg/m² and irinotecan 50 mg/m² once per cycle with preventive growth factor."],
-  ["40963055-dlt-25", "adverse-event", "once", "In Falcón’s study of advanced solid tumours, 2 of 9 evaluable patients had dose-limiting toxicity at the maximum tolerated dose of lurbinectedin 2.6 mg/m² and irinotecan 60 mg/m² once per cycle with preventive growth factor."],
-  ["40963055-l-rd-9", "objective-response", "l-rd", "In Falcón’s study of lurbinectedin and irinotecan for advanced solid tumours, the objective response rate was 30.8% among 13 people at the recommended dose during lurbinectedin escalation (95% confidence interval 9.1 to 61.4%)."],
-  ["40963055-l-rd-stop", "treatment-discontinuation", "l-rd", "In Falcón’s study of lurbinectedin and irinotecan for advanced solid tumours, 1 of 13 people at the recommended dose during lurbinectedin escalation stopped because of treatment-related adverse events."],
-  ["40963055-l-9", "objective-response", "l", "In Falcón’s study of lurbinectedin and irinotecan for advanced solid tumours, the objective response rate was 12.8% among 39 people across doses in the lurbinectedin escalation group (95% confidence interval 4.3 to 27.4%)."],
-  ["40963055-l-stop", "treatment-discontinuation", "l", "In Falcón’s study of lurbinectedin and irinotecan for advanced solid tumours, 2 of 39 people across doses in the lurbinectedin escalation group stopped because of treatment-related adverse events."],
-  ["40963055-i-rd-9", "objective-response", "i-rd", "In Falcón’s study of lurbinectedin and irinotecan for advanced solid tumours, the objective response rate was 16.7% among 6 people at the recommended dose during twice per cycle irinotecan escalation (95% confidence interval 0.4 to 64.1%)."],
-  ["40963055-i-9", "objective-response", "i", "In Falcón’s study of lurbinectedin and irinotecan for advanced solid tumours, the objective response rate was 7.7% among 26 people across doses of irinotecan given twice per cycle (95% confidence interval 0.9 to 25.1%)."],
-  ["40963055-once-9", "objective-response", "once", "In Falcón’s study of lurbinectedin and irinotecan for advanced solid tumours, the objective response rate was 33.3% among 18 people across doses of irinotecan given once per cycle (95% confidence interval 13.3 to 59%)."],
-  ["40963055-once-stop", "treatment-discontinuation", "once", "In Falcón’s study of lurbinectedin and irinotecan for advanced solid tumours, 4 of 18 people across doses of irinotecan given once per cycle stopped because of treatment-related adverse events."],
-  ["40963055-fatal", "adverse-event", "once", "In Falcón’s study of lurbinectedin and irinotecan for advanced solid tumours, 11% of the 18 people receiving irinotecan once per cycle died from treatment-related events according to the Results section."],
-  ["40963055-l-rd-neutropenia", "adverse-event", "l-rd", "In Falcón’s study of lurbinectedin and irinotecan for advanced solid tumours, 5 of 13 people at the recommended dose during lurbinectedin escalation developed grade 3 or higher neutropenia."],
-  ["40963055-i-rd-neutropenia", "adverse-event", "i-rd", "In Falcón’s study of lurbinectedin and irinotecan for advanced solid tumours, 3 of 6 people at the recommended dose during twice per cycle irinotecan escalation developed grade 3 or higher neutropenia."],
-  ["40963055-once-neutropenia", "adverse-event", "once", "In Falcón’s study of lurbinectedin and irinotecan for advanced solid tumours, 11 of 18 people across doses of irinotecan given once per cycle developed grade 3 or higher neutropenia."],
+  ["40963055-dlt-3", "adverse-event", "In Falcón’s study of advanced solid tumours, 1 of 6 evaluable patients had dose-limiting toxicity with lurbinectedin 1.0 mg/m² and irinotecan 75 mg/m² twice per cycle without preventive growth factor."],
+  ["40963055-dlt-4", "adverse-event", "In Falcón’s study of advanced solid tumours, 1 of 3 evaluable patients had dose-limiting toxicity with lurbinectedin 1.5 mg/m² and irinotecan 75 mg/m² twice per cycle without preventive growth factor."],
+  ["40963055-dlt-5", "adverse-event", "In Falcón’s study of advanced solid tumours, 4 of 11 evaluable patients had dose-limiting toxicity at the maximum tolerated dose of lurbinectedin 2.0 mg/m² and irinotecan 75 mg/m² twice per cycle without preventive growth factor."],
+  ["40963055-dlt-8", "adverse-event", "In Falcón’s study of advanced solid tumours, 3 of 10 evaluable patients had dose-limiting toxicity at the recommended dose of lurbinectedin 2.0 mg/m² and irinotecan 75 mg/m² twice per cycle with preventive growth factor."],
+  ["40963055-dlt-11", "adverse-event", "In Falcón’s study of advanced solid tumours, 2 of 2 evaluable patients had dose-limiting toxicity at the maximum tolerated dose of lurbinectedin 2.4 mg/m² and irinotecan 75 mg/m² twice per cycle with preventive growth factor."],
+  ["40963055-dlt-13", "adverse-event", "In Falcón’s study of advanced solid tumours, 2 of 9 evaluable patients had dose-limiting toxicity with lurbinectedin 3.0 mg/m² and irinotecan 15 mg/m² twice per cycle without preventive growth factor."],
+  ["40963055-dlt-15", "adverse-event", "In Falcón’s study of advanced solid tumours, 1 of 6 evaluable patients had dose-limiting toxicity with lurbinectedin 3.0 mg/m² and irinotecan 30 mg/m² twice per cycle with preventive growth factor."],
+  ["40963055-dlt-17", "adverse-event", "In Falcón’s study of advanced solid tumours, 1 of 6 evaluable patients had dose-limiting toxicity at the recommended dose of lurbinectedin 3.0 mg/m² and irinotecan 40 mg/m² twice per cycle with preventive growth factor."],
+  ["40963055-dlt-19", "adverse-event", "In Falcón’s study of advanced solid tumours, 2 of 3 evaluable patients had dose-limiting toxicity at the maximum tolerated dose of lurbinectedin 3.0 mg/m² and irinotecan 50 mg/m² twice per cycle with preventive growth factor."],
+  ["40963055-dlt-21", "adverse-event", "In Falcón’s study of advanced solid tumours, 2 of 3 evaluable patients had dose-limiting toxicity at the maximum tolerated dose of lurbinectedin 2.6 mg/m² and irinotecan 50 mg/m² once per cycle without preventive growth factor."],
+  ["40963055-dlt-23", "adverse-event", "In Falcón’s study of advanced solid tumours, 1 of 5 evaluable patients had dose-limiting toxicity with lurbinectedin 2.6 mg/m² and irinotecan 50 mg/m² once per cycle with preventive growth factor."],
+  ["40963055-dlt-25", "adverse-event", "In Falcón’s study of advanced solid tumours, 2 of 9 evaluable patients had dose-limiting toxicity at the maximum tolerated dose of lurbinectedin 2.6 mg/m² and irinotecan 60 mg/m² once per cycle with preventive growth factor."],
+  ["40963055-l-rd-9", "objective-response", "In Falcón’s study of lurbinectedin and irinotecan for advanced solid tumours, the objective response rate was 30.8% among 13 people at the recommended dose during lurbinectedin escalation (95% confidence interval 9.1 to 61.4%)."],
+  ["40963055-l-rd-stop", "treatment-discontinuation", "In Falcón’s study of lurbinectedin and irinotecan for advanced solid tumours, 1 of 13 people at the recommended dose during lurbinectedin escalation stopped because of treatment-related adverse events."],
+  ["40963055-l-9", "objective-response", "In Falcón’s study of lurbinectedin and irinotecan for advanced solid tumours, the objective response rate was 12.8% among 39 people across doses in the lurbinectedin escalation group (95% confidence interval 4.3 to 27.4%)."],
+  ["40963055-l-stop", "treatment-discontinuation", "In Falcón’s study of lurbinectedin and irinotecan for advanced solid tumours, 2 of 39 people across doses in the lurbinectedin escalation group stopped because of treatment-related adverse events."],
+  ["40963055-i-rd-9", "objective-response", "In Falcón’s study of lurbinectedin and irinotecan for advanced solid tumours, the objective response rate was 16.7% among 6 people at the recommended dose during twice per cycle irinotecan escalation (95% confidence interval 0.4 to 64.1%)."],
+  ["40963055-i-9", "objective-response", "In Falcón’s study of lurbinectedin and irinotecan for advanced solid tumours, the objective response rate was 7.7% among 26 people across doses of irinotecan given twice per cycle (95% confidence interval 0.9 to 25.1%)."],
+  ["40963055-once-9", "objective-response", "In Falcón’s study of lurbinectedin and irinotecan for advanced solid tumours, the objective response rate was 33.3% among 18 people across doses of irinotecan given once per cycle (95% confidence interval 13.3 to 59%)."],
+  ["40963055-once-stop", "treatment-discontinuation", "In Falcón’s study of lurbinectedin and irinotecan for advanced solid tumours, 4 of 18 people across doses of irinotecan given once per cycle stopped because of treatment-related adverse events."],
+  ["40963055-fatal", "adverse-event", "In Falcón’s study of lurbinectedin and irinotecan for advanced solid tumours, 11% of the 18 people receiving irinotecan once per cycle died from treatment-related events according to the Results section."],
+  ["40963055-l-rd-neutropenia", "adverse-event", "In Falcón’s study of lurbinectedin and irinotecan for advanced solid tumours, 5 of 13 people at the recommended dose during lurbinectedin escalation developed grade 3 or higher neutropenia."],
+  ["40963055-i-rd-neutropenia", "adverse-event", "In Falcón’s study of lurbinectedin and irinotecan for advanced solid tumours, 3 of 6 people at the recommended dose during twice per cycle irinotecan escalation developed grade 3 or higher neutropenia."],
+  ["40963055-once-neutropenia", "adverse-event", "In Falcón’s study of lurbinectedin and irinotecan for advanced solid tumours, 11 of 18 people across doses of irinotecan given once per cycle developed grade 3 or higher neutropenia."],
 ] as const;
 const combination = ["lurbinectedin", "irinotecan"];
 const mixed: SliceAddition = {
@@ -89,28 +81,26 @@ const mixed: SliceAddition = {
     { id: "p527-dlt-23", n: 5, containedIn: "p527-once", description: "Lurbinectedin 2.6 mg/m² and irinotecan 50 mg/m² once per cycle with preventive growth factor (dose level)" },
     { id: "p527-dlt-25", n: 9, containedIn: "p527-once", description: "Lurbinectedin 2.6 mg/m² and irinotecan 60 mg/m² once per cycle with preventive growth factor (maximum tolerated dose)" },
   ],
-  bindings: escalation.map(([result, endpoint, key]) => ({
-    result, endpoint, population: populations[key].map(cancer => ({ cancer })),
+  bindings: escalation.map(([result, endpoint]) => ({
+    result, endpoint, population: solidTumours,
     intervention: combination, comparator: [], comparatorKind: "none",
   })),
-  claims: escalation.map(([result, endpoint, , statement]) => ({
+  claims: escalation.map(([result, endpoint, statement]) => ({
     id: result + "-claim", statement, kind: endpoint === "objective-response" ? "rate" : "safety",
-    situation: { cancer: "sclc" }, intervention: combination, comparator: [], outcome: { endpoint },
-    evidence: [{ result, direction: "supports", inference: "rate-description", applicability: {
-      cancer: "The dose escalation included several solid tumours. This figure cannot give a rate specific to small-cell lung cancer.",
-    } }],
+    situation: solidTumours, intervention: combination, comparator: [], outcome: { endpoint },
+    evidence: [{ result, direction: "supports", inference: "rate-description", applicability: {} }],
   })),
   defeaters: escalation.map(([result]) => ({
     id: result + "-no-control", target: { claim: result + "-claim" }, basis: { result },
     kind: "undercutting", status: "open",
     statement: result === "40963055-fatal"
-      ? "There was no control group. The abstract contradicts the deaths reported in Results and the Discussion gives a different denominator."
-      : "This small dose escalation study had no control group. People treated at the recommended doses also count towards the totals across doses.",
+      ? "There was no control group. The study mixed many tumour types. The abstract contradicts the deaths reported in Results and the Discussion gives a different denominator."
+      : "This small dose escalation study had no control group. It mixed many tumour types and cannot give a rate for any one cancer. People treated at the recommended doses also count towards the totals across doses.",
   })),
 };
 
 const additions = {
-  "sclc-treatment": mixed,
+  "cup-treatment": mixed,
   "waldenstrom-treatment": {
     cohorts: [
       { id: "p527-switch", n: 47, trial: "nct04170283", containedIn: "wm-aspen-treated", description: "Ibrutinib recipients who switched to zanubrutinib in the extension" },
@@ -138,7 +128,9 @@ const additions = {
 export const pool527 = definePool({
   pool: 527, results: batch, designs, additions, limits,
   rules: {
-    kind: (r, c) => c.limit === limits.adjusted ? "rate" : DEFAULT_RULES.kind(r, c),
+    // SUNRISE-CRC dropped people who had under two weeks of treatment after random assignment, and it has no other estimate.
+    kind: (r, c) => r.endpointType === "safety" ? "safety"
+      : descriptiveAnalysis(r) || c.limit === limits.adjusted || c.design.slice === "metastatic-colorectal" ? "rate" : DEFAULT_RULES.kind(r, c),
     inference: (r, c) => c.limit === limits.adjusted ? "rate-description" : DEFAULT_RULES.inference(r, c),
     uncontrolled: { when: (_, c) => c.design.comparatorKind === "none", note: "There was no group that continued ibrutinib for comparison." },
   },

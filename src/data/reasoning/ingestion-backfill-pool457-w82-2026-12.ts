@@ -95,7 +95,7 @@ export const pool457 = definePool({
   additions,
   designs,
   limits: {
-    npc: "The patients chose their own treatment, so the groups may differ in ways that affect the result. Only six people had the combination. The two who did not have asparaginase were treated earlier, and Table 1 lists chemotherapy with their pembrolizumab. The article does not say when the scans were done, reports no side effects, and gives the response rate only in a figure. The Methods call the patients randomised, which the flow diagram legend and the registry record contradict.",
+    npc: "The patients chose their own treatment, so the groups may differ in ways that affect the result. Only six people had the combination. The two who did not have asparaginase were treated earlier, and the patient table lists chemotherapy with their pembrolizumab. The article does not say when the scans were done, reports no side effects, and gives the response rate only in a figure. The Methods call the patients randomised, which the flow diagram legend and the registry record contradict.",
     score: "Everyone had the same treatment, so this cannot show whether the score marks people who benefit from this treatment or people who do better whatever the treatment. The score was built and tested in the same patients, from measurements the article describes as informative of progression status, and no separate group has checked it. The hazard ratio has no confidence interval. The figure's risk table shows 8 patients with a score below zero and 10 with a score above zero.",
   },
   rules: {

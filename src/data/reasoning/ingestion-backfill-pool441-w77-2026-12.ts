@@ -266,21 +266,21 @@ const designs = {
 
 const limits = {
   elliottBaseline:
-    "Retrospective single-centre validation cohort (n = 100; 95 with baseline plasma) pooling all three breast cancer receptor subtypes (ER-positive, HER2-positive and triple-negative). Six of 111 screened tumours failed WGS fingerprint design because fewer than 4 structural variants were detected, and baseline detection does not show whether ctDNA-guided care improves outcomes.",
+    "Retrospective single-centre validation cohort (n = 100; 95 with baseline plasma) pooling all three breast cancer receptor subtypes (ER-positive, HER2-positive and triple-negative). The test could not be designed for six of the screened tumours because too few structural variants were detected. Baseline detection does not show whether ctDNA-guided care improves outcomes.",
   elliottOnTreatment:
     "Retrospective single-centre cohort pooling ER-positive, HER2-positive and triple-negative breast cancer with no adjustment for baseline stage or clinical confounders and no multiple-testing correction; initial clinical stage differed significantly between patients who did and did not clear ctDNA. Results were not returned to treating clinicians, so prognostic separation does not establish clinical utility for changing treatment.",
   elliottPreop:
     "Only 38 of 100 participants had preoperative plasma samples collected (largely during COVID-19 restrictions), giving limited statistical power and no adjustment for subtype, stage or residual disease burden.",
   elliottPostopLandmark:
-    "Only 34 of 100 participants had postoperative landmark samples within 60 days after surgery (only 5 tested positive), yielding a wide confidence interval (1.09 to 49.79) without multivariable adjustment; the paper does not state the time origin for the postoperative landmark survival clock, and the study did not test whether intervening on postoperative ctDNA improves survival.",
+    "Only 34 of 100 participants had a postoperative landmark sample (only 5 tested positive), yielding a wide confidence interval (1.09 to 49.79) without multivariable adjustment; the paper does not state the time origin for the postoperative landmark survival clock, and the study did not test whether intervening on postoperative ctDNA improves survival.",
   elliottPostopBinary:
-    "Binary ever-positive versus never-positive surveillance analysis combines postoperative and follow-up blood draws across sparse COVID-19-era visits without time-dependent modelling and without reporting exact denominator counts; 5 of 24 patients with clinical recurrence lacked postsurgical samples, follow-up was short for ER-positive disease (median 2.9 years), and one baseline-negative patient with positive follow-up ctDNA had not relapsed after 342 days.",
+    "Binary ever-positive versus never-positive surveillance analysis combines postoperative and follow-up blood draws across sparse COVID-19-era visits without time-dependent modelling and without reporting exact denominator counts. Some patients with clinical recurrence had no postsurgical samples, and follow-up was short for ER-positive disease. One patient with a negative baseline test had a positive test at the last follow-up and had not relapsed by the data cut-off.",
   elliottLeadTime:
-    "Only 19 of 24 patients with clinical recurrence had postsurgical plasma samples available for lead-time evaluation (5 lacked postsurgical blood draws), and neither of the 2 local recurrences was detected by ctDNA. Detecting relapse earlier on blood testing does not prove that earlier treatment improves survival.",
+    "Only 19 of 24 patients with clinical recurrence had postsurgical plasma samples available for lead-time evaluation, and neither of the 2 local recurrences was detected by ctDNA. Detecting relapse earlier on blood testing does not prove that earlier treatment improves survival.",
   seagerOverall:
     "Small retrospective single-institution matched series (n = 22) selected by availability of pre-treatment FFPE tumour tissue and combining patients treated with and without pembrolizumab.",
   seagerArm:
-    "Very small retrospective non-randomised cohort (n = 22: 8 NAC+I versus 14 NAC) with imperfect stage matching and substantial baseline imbalances: baseline RNA-seq PD-L1 was higher in NAC+I (mean 61.5 versus 31, P = 0.04), only 2 of 14 NAC patients received carboplatin, White race differed (87.5% versus 28.6%), and survival outcomes print no follow-up duration, event counts, hazard ratios or p-values.",
+    "Very small retrospective non-randomised cohort (n = 22: 8 NAC+I versus 14 NAC) with imperfect stage matching and substantial baseline imbalances. The NAC+I group had higher baseline PD-L1 RNA expression and a larger share of White patients, and only two NAC patients received carboplatin. The survival outcomes print no follow-up duration, event counts, hazard ratios or p-values.",
 } as const;
 
 const ctdna: Endpoint = "ctdna-detection";

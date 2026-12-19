@@ -58,6 +58,15 @@ const spansOne = (r: PoolRow) =>
   r.kind === "relative-effect" && !!r.confidenceInterval && r.confidenceInterval.lower < 1 && r.confidenceInterval.upper > 1;
 
 /**
+ * A row that describes part of a trial or a second look at it: a subgroup, an exploratory or post-hoc analysis, or a
+ * per-protocol set. Its claim is a `rate`, which states what was seen, and not an `effect`. A randomised contrast
+ * keeps its randomised inference. The audits of Waves 90h and 90i apply this to the trial pools.
+ */
+export const descriptiveAnalysis = (r: PoolRow): boolean =>
+  ("subgroup" in r && !!r.subgroup) || ("analysis" in r && (r.analysis === "exploratory" || r.analysis === "post-hoc"))
+  || ("analysisSet" in r && r.analysisSet === "per-protocol");
+
+/**
  * The rules most pools use: a note for an unplanned subgroup, an exploratory or post-hoc analysis, an interim or
  * immature result and a hazard ratio whose interval spans 1; a safety claim for safety rows and an effect claim
  * otherwise; a randomised comparison, or subgroup comparison, for every row but safety rows, which are described.

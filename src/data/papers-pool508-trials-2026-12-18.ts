@@ -67,7 +67,7 @@ export const papersPool508 = [
     publicationTypes: ["Journal Article", "Randomized Controlled Trial", "Clinical Trial, Phase III", "Multicenter Study", "Research Support, Non-U.S. Gov't"],
     studyRole: "secondary-analysis", registrations: ["NCT03675737"], trials: ["keynote-859"],
     cancers: ["gastric"], drugs: ["pembrolizumab", "capox", "cisplatin", "fluorouracil"],
-    tldr: "Among people in mainland China with advanced stomach or junction cancer, those who received pembrolizumab with chemotherapy lived longer on average than those who received placebo with chemotherapy.",
+    tldr: "In the mainland China subgroup with advanced stomach or junction cancer, median survival was longer with pembrolizumab plus chemotherapy than with placebo plus chemotherapy.",
     summary: "KEYNOTE-859 enrolled 236 people in mainland China for first treatment of advanced HER2-negative cancer. Median survival was 15.9 months with pembrolizumab and 12.2 months with placebo. Of those who started treatment, 82 of 125 and 54 of 110 respectively had grade 3 to 5 side effects linked to treatment.",
     whatItMeans: "The researchers also looked at people with higher scores on a test for the protein PD-L1. The same people can appear in several groups, so these results cannot show how the benefit changes with each score.",
     caveats: ["The authors described the China subgroup without formal statistical testing.", "The text and supplementary table S3 give different counts for stopping any treatment because of adverse events, both overall and for events linked to treatment. Table S4 also gives an inconsistent count and percentage for severe treatment-related events in women receiving pembrolizumab."],

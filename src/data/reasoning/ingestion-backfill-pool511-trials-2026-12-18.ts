@@ -10,11 +10,6 @@ const older = {
 } as const satisfies PoolDesign;
 const older70 = { ...older, population: { ...older.population, ageBand: ["70-or-older"] } } as const;
 
-// The comparison at age 70 includes the patients aged 75 or older. Keep the
-// narrower estimate on this claim as well as on its own age-specific reading.
-const polaContrast = { intervention: [...older70.intervention], comparator: [...older70.comparator] };
-const ageLimit = "The authors chose overlapping age groups after the fact and did not test for a difference in treatment effect by age.";
-
 const additions = {
   "dlbcl-treatment": {
     cohorts: [
@@ -39,26 +34,7 @@ const additions = {
       { id: "p511-pola-70-ipi-2", description: "POLARIX, age 70 or older with IPI score 2", trial: "polarix", n: 86, containedIn: ["p511-pola-70", "p511-pola-65-ipi-2"] },
       { id: "p511-pola-75-ipi-2", description: "POLARIX, age 75 or older with IPI score 2", trial: "polarix", n: 37, containedIn: ["p511-pola-75", "p511-pola-70-ipi-2"] },
     ],
-    bindings: [{
-      result: "40085955-pfs-hr-70", population: older70.population, ...polaContrast,
-      endpoint: "progression-free-survival", comparatorKind: "active",
-    }],
-    claims: [{
-      id: "40085955-pfs-hr-70-claim", kind: "effect", situation: older70.population, ...polaContrast,
-      outcome: { endpoint: "progression-free-survival", timeOrigin: "randomization" },
-      statement: "In POLARIX patients aged 70 or older with untreated diffuse large B-cell lymphoma, the hazard ratio for progression, relapse or death with Pola-R-CHP versus R-CHOP was 0.63 (95% confidence interval 0.41 to 0.96). In those aged 75 or older it was 0.50 (0.25 to 1.02), an interval that includes no difference.",
-      evidence: [
-        { result: "40085955-pfs-hr-70", direction: "supports", inference: "randomized-subgroup",
-          applicability: { subgroup: ageLimit, analysis: ageLimit } },
-        { result: "40085955-pfs-hr-75", direction: "disputes", inference: "randomized-subgroup",
-          applicability: { subgroup: ageLimit, analysis: ageLimit },
-          overlapNote: "The oldest group is part of the larger group. Its interval leaves the benefit in those patients uncertain." },
-      ],
-    }],
-    defeaters: [{
-      id: "40085955-pfs-hr-70-claim-limit", target: { claim: "40085955-pfs-hr-70-claim" },
-      basis: { result: "40085955-pfs-hr-75" }, kind: "undercutting", status: "residual", statement: ageLimit,
-    }],
+    bindings: [], claims: [], defeaters: [],
   },
   "metastatic-nsclc": {
     cohorts: [
@@ -121,6 +97,7 @@ const limits = {
   safety: "These counts describe the safety population in overlapping age groups chosen after the fact. They cannot establish a difference in risk by age.",
   ipi: "These age and risk groups overlap across analyses. The trial lacked power to test treatment differences within them. The oldest group's supplement heading also differs from the main efficacy table.",
   primary: "The analysis included several stages of lung cancer and excluded one person who never received study drug. The margin concerns the first cycle only. The confidence interval crosses no difference.",
+  laterDuration: "Fewer people contributed in later cycles. The control group switched to a long-acting growth factor after the first cycle. The table gives no separate sample sizes for these means.",
   duration: "The open-label study included several stages. The means describe the first cycle. The non-inferiority decision used the adjusted difference in severe neutropenia duration.",
   secondary: "The study included several stages. Few events occurred and fewer people contributed in later cycles. The reported tests do not always reproduce from the counts.",
   telSafety: "The trial included several stages. People knew their treatment and the control growth factor changed after the first cycle.",
@@ -136,7 +113,7 @@ export const pool511 = definePool({
   rules: {
     ...DEFAULT_RULES,
     kind: (r, c) => r.id.startsWith("40106688-") ? "prognosis"
-      : r.id.startsWith("40085955-") && r.endpointType !== "safety" && r.kind !== "relative-effect" ? "rate"
+      : r.id.startsWith("40085955-") && r.endpointType !== "safety" ? "rate"
       : DEFAULT_RULES.kind(r, c),
     inference: (r, c) => r.id.startsWith("40106688-") ? "prognostic-association"
       : r.id.startsWith("40098083-") && r.analysis === "primary" ? "randomized-comparison"
@@ -213,6 +190,7 @@ export const pool511 = definePool({
     ["40085955-safety-65-5-21", "older", "adverse-event", "safety", "In POLARIX patients aged 65 or older with untreated diffuse large B-cell lymphoma, grade 3 or 4 pyrexia affected 0 of 227 versus 0 of 235 for Pola-R-CHP and R-CHOP, respectively."],
     ["40085955-safety-65-5-22", "older", "adverse-event", "safety", "In POLARIX patients aged 65 or older with untreated diffuse large B-cell lymphoma, grade 3 or 4 sepsis affected 1 of 227 versus 7 of 235 for Pola-R-CHP and R-CHOP, respectively."],
     ["40085955-safety-65-5-23", "older", "adverse-event", "safety", "In POLARIX patients aged 65 or older with untreated diffuse large B-cell lymphoma, grade 3 or 4 septic shock affected 0 of 227 versus 1 of 235 for Pola-R-CHP and R-CHOP, respectively."],
+    ["40085955-pfs-hr-70", "older70", "progression-free-survival", "older", "In POLARIX patients aged 70 or older with untreated diffuse large B-cell lymphoma, the hazard ratio for progression, relapse or death with Pola-R-CHP versus R-CHOP was 0.63 (95% confidence interval 0.41 to 0.96)."],
     ["40085955-pfs-70", "older70", "progression-free-survival", "older", "In POLARIX patients aged 70 or older with untreated diffuse large B-cell lymphoma, two-year progression-free survival was 77.3% (n = 141) versus 67% (n = 143) for Pola-R-CHP and R-CHOP, respectively."],
     ["40085955-os-70", "older70", "overall-survival", "older", "In POLARIX patients aged 70 or older with untreated diffuse large B-cell lymphoma, two-year overall survival was 86.3% (n = 141) versus 82.8% (n = 143) for Pola-R-CHP and R-CHOP, respectively."],
     ["40085955-efs-70", "older70", "event-free-survival", "older", "In POLARIX patients aged 70 or older with untreated diffuse large B-cell lymphoma, two-year event-free survival was 77.3% (n = 141) versus 66.3% (n = 143) for Pola-R-CHP and R-CHOP, respectively."],
@@ -301,7 +279,13 @@ export const pool511 = definePool({
     ["40085955-os-75-ipi-2", "older70-low", "overall-survival", "ipi", "In POLARIX patients aged 75 or older with untreated diffuse large B-cell lymphoma and an IPI score of 2, two-year overall survival was 100% with Pola-R-CHP (n = 17) and 95% with R-CHOP (n = 20)."],
     ["40098083-fixed-noninferiority", "fixed", "adverse-event", "primary", "In Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, telpegfilgrastim 2 mg met the one-day non-inferiority margin for grade 4 neutropenia in cycle 1 compared with daily rhG-CSF (adjusted difference -0.14 days, 95% confidence interval -0.35 to 0.06)."],
     ["40098083-fixed-4-cycle-1", "fixed", "adverse-event", "duration", "In Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, in cycle 1, grade 4 neutropenia lasted a mean of 0.02 days with telpegfilgrastim 2 mg (n = 43) and 0.16 days with daily rhG-CSF (n = 44)."],
+    ["40098083-fixed-4-cycle-2", "fixedLater", "adverse-event", "laterDuration", "In cycle 2 of Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, grade 4 neutropenia lasted a mean of 0 days with telpegfilgrastim 2 mg and 0.03 days with PEG-rhG-CSF."],
+    ["40098083-fixed-4-cycle-3", "fixedLater", "adverse-event", "laterDuration", "In cycle 3 of Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, grade 4 neutropenia lasted a mean of 0 days with telpegfilgrastim 2 mg and 0.07 days with PEG-rhG-CSF."],
+    ["40098083-fixed-4-cycle-4", "fixedLater", "adverse-event", "laterDuration", "In cycle 4 of Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, grade 4 neutropenia lasted a mean of 0 days with telpegfilgrastim 2 mg and 0 days with PEG-rhG-CSF."],
     ["40098083-fixed-9-cycle-1", "fixed", "adverse-event", "duration", "In Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, in cycle 1, grade 3 or higher neutropenia lasted a mean of 0.02 days with telpegfilgrastim 2 mg (n = 43) and 0.18 days with daily rhG-CSF (n = 44)."],
+    ["40098083-fixed-9-cycle-2", "fixedLater", "adverse-event", "laterDuration", "In cycle 2 of Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, grade 3 or higher neutropenia lasted a mean of 0.08 days with telpegfilgrastim 2 mg and 0.08 days with PEG-rhG-CSF."],
+    ["40098083-fixed-9-cycle-3", "fixedLater", "adverse-event", "laterDuration", "In cycle 3 of Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, grade 3 or higher neutropenia lasted a mean of 0 days with telpegfilgrastim 2 mg and 0.1 days with PEG-rhG-CSF."],
+    ["40098083-fixed-9-cycle-4", "fixedLater", "adverse-event", "laterDuration", "In cycle 4 of Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, grade 3 or higher neutropenia lasted a mean of 0.11 days with telpegfilgrastim 2 mg and 0.12 days with PEG-rhG-CSF."],
     ["40098083-fixed-14-cycle-1", "fixed", "adverse-event", "secondary", "In Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, in cycle 1, grade 4 neutropenia affected 1 of 43 with telpegfilgrastim 2 mg and 3 of 44 with daily rhG-CSF."],
     ["40098083-fixed-14-cycle-2", "fixedLater", "adverse-event", "secondary", "In Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, in cycle 2, grade 4 neutropenia affected 0 of 40 with telpegfilgrastim 2 mg and 1 of 37 with PEG-rhG-CSF."],
     ["40098083-fixed-14-cycle-3", "fixedLater", "adverse-event", "secondary", "In Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, in cycle 3, grade 4 neutropenia affected 0 of 33 with telpegfilgrastim 2 mg and 1 of 29 with PEG-rhG-CSF."],
@@ -363,7 +347,13 @@ export const pool511 = definePool({
     ["40098083-fixed-sub-5-incidence-fn", "fixed", "adverse-event", "telSub", "In Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, in cycle 1 among people without prior chemotherapy, febrile neutropenia affected 0 of 32 with telpegfilgrastim 2 mg and 0 of 32 with daily rhG-CSF."],
     ["40098083-weight-noninferiority", "weight", "adverse-event", "primary", "In Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, telpegfilgrastim 33 µg/kg met the one-day non-inferiority margin for grade 4 neutropenia in cycle 1 compared with daily rhG-CSF (adjusted difference -0.06 days, 95% confidence interval -0.26 to 0.15)."],
     ["40098083-weight-4-cycle-1", "weight", "adverse-event", "duration", "In Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, in cycle 1, grade 4 neutropenia lasted a mean of 0.09 days with telpegfilgrastim 33 µg/kg (n = 45) and 0.16 days with daily rhG-CSF (n = 44)."],
+    ["40098083-weight-4-cycle-2", "weightLater", "adverse-event", "laterDuration", "In cycle 2 of Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, grade 4 neutropenia lasted a mean of 0 days with telpegfilgrastim 33 µg/kg and 0.03 days with PEG-rhG-CSF."],
+    ["40098083-weight-4-cycle-3", "weightLater", "adverse-event", "laterDuration", "In cycle 3 of Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, grade 4 neutropenia lasted a mean of 0.07 days with telpegfilgrastim 33 µg/kg and 0.07 days with PEG-rhG-CSF."],
+    ["40098083-weight-4-cycle-4", "weightLater", "adverse-event", "laterDuration", "In cycle 4 of Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, grade 4 neutropenia lasted a mean of 0.07 days with telpegfilgrastim 33 µg/kg and 0 days with PEG-rhG-CSF."],
     ["40098083-weight-9-cycle-1", "weight", "adverse-event", "duration", "In Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, in cycle 1, grade 3 or higher neutropenia lasted a mean of 0.18 days with telpegfilgrastim 33 µg/kg (n = 45) and 0.18 days with daily rhG-CSF (n = 44)."],
+    ["40098083-weight-9-cycle-2", "weightLater", "adverse-event", "laterDuration", "In cycle 2 of Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, grade 3 or higher neutropenia lasted a mean of 0.08 days with telpegfilgrastim 33 µg/kg and 0.08 days with PEG-rhG-CSF."],
+    ["40098083-weight-9-cycle-3", "weightLater", "adverse-event", "laterDuration", "In cycle 3 of Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, grade 3 or higher neutropenia lasted a mean of 0.16 days with telpegfilgrastim 33 µg/kg and 0.1 days with PEG-rhG-CSF."],
+    ["40098083-weight-9-cycle-4", "weightLater", "adverse-event", "laterDuration", "In cycle 4 of Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, grade 3 or higher neutropenia lasted a mean of 0.14 days with telpegfilgrastim 33 µg/kg and 0.12 days with PEG-rhG-CSF."],
     ["40098083-weight-14-cycle-1", "weight", "adverse-event", "secondary", "In Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, in cycle 1, grade 4 neutropenia affected 2 of 45 with telpegfilgrastim 33 µg/kg and 3 of 44 with daily rhG-CSF."],
     ["40098083-weight-14-cycle-2", "weightLater", "adverse-event", "secondary", "In Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, in cycle 2, grade 4 neutropenia affected 0 of 39 with telpegfilgrastim 33 µg/kg and 1 of 37 with PEG-rhG-CSF."],
     ["40098083-weight-14-cycle-3", "weightLater", "adverse-event", "secondary", "In Shi’s trial of docetaxel and carboplatin for non-small-cell lung cancer, in cycle 3, grade 4 neutropenia affected 2 of 31 with telpegfilgrastim 33 µg/kg and 1 of 29 with PEG-rhG-CSF."],

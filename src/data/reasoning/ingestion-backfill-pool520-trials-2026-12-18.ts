@@ -114,7 +114,7 @@ const additions = {
 export const pool520 = definePool({
   pool: 520, results: batch, additions, designs, limits,
   rules: {
-    kind: r => r.endpointType === "safety" ? "safety" : r.kind === "observed-proportion" || r.kind === "reported-percentage" ? "rate" : "effect",
+    kind: r => r.endpointType === "safety" ? "safety" : r.subgroup || r.kind === "observed-proportion" || r.kind === "reported-percentage" ? "rate" : "effect",
   },
   readings: [
     ["40491042-dfs", "song", "disease-free-survival", "song",

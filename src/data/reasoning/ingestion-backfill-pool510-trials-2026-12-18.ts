@@ -54,9 +54,9 @@ const limits = {
 };
 
 // Drug assignment was random. Conditioning on later receipt of a transplant or on
-// early progression selects groups whose survival differences are descriptive.
+// response or early progression selects groups whose survival differences are descriptive.
 function selectedAfterTreatment(r: PoolRow) {
-  return r.endpointType !== "safety" && (r.groupBasis === "received-treatment" || r.subgroup?.basis === "received-treatment" || r.id.startsWith("40079683-"));
+  return r.endpointType !== "safety" && (r.groupBasis === "received-treatment" || r.subgroup?.formedAt === "after-randomization" || r.subgroup?.basis === "received-treatment" || r.id.startsWith("40079683-"));
 }
 
 export const pool510 = definePool({
@@ -72,13 +72,6 @@ export const pool510 = definePool({
       if (r.groupBasis === "single-group") return "single-arm";
       if (selectedAfterTreatment(r)) return "observational-comparison";
       return DEFAULT_RULES.inference(r, c);
-    },
-    applicability(r, c) {
-      const notes = DEFAULT_RULES.applicability(r, c);
-      if (r.subgroup && r.endpointType !== "safety" && r.groupBasis === "assigned-treatment" && !selectedAfterTreatment(r)) {
-        notes["post-randomization"] = c.limit;
-      }
-      return notes;
     },
     uncontrolled: { when: r => r.groupBasis === "single-group", note: "There was no control group." },
   },

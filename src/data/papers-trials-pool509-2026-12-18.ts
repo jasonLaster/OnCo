@@ -55,7 +55,7 @@ export const papersPool509: PaperInput[] = [
     summary: "Researchers examined tumour samples taken before treatment in the Children's Oncology Group trial. They found changes affecting ALK in 60 of 242 tumours. They also examined how often a mutation appeared among the copies of a gene they read. For the RAS pathway, they found a survival difference at a threshold of 5% but no clear difference when they included all mutations.",
     findings: ["Estimated five-year overall survival was 37.7% with an ALK alteration and 66.3% with unchanged ALK.", "Among patients without an event, median follow-up was 9.6 years. The investigators found no clear link between ATRX changes and survival."],
     whatItMeans: "These associations help describe risk at diagnosis. The analysis did not test whether targeting a mutation improves survival.",
-    caveats: ["Only a subset had tissue available. Several mutation groups were small and MYCN amplification was more common in tumours with ALK changes.", "The supplementary methods and tables were unavailable for verification. The main text does not specify when survival measurement began and the manuscript misprints the test label for overall survival by ATRX status."],
+    caveats: ["Only a subset had tissue available. Several mutation groups were small and MYCN amplification was more common in tumours with ALK changes.", "The supplementary methods and tables were unavailable for verification. The survival plots count from enrolment. The manuscript misprints the test label for overall survival by ATRX status."],
   },
   {
     ...evidence("40043230", "PMC12058370", "10.1200/JCO-24-01283", "NCT03834506", "keynote-921"),
@@ -68,7 +68,7 @@ export const papersPool509: PaperInput[] = [
     summary: "KEYNOTE-921 randomly assigned 1,030 men with metastatic castration-resistant prostate cancer after an androgen receptor pathway inhibitor to pembrolizumab or placebo. Both groups took docetaxel and prednisone. The investigators tested progression on scans or death at the first interim analysis and overall survival at the final analysis. Neither result met its planned threshold.",
     findings: ["Median time without progression on scans was 8.6 months with pembrolizumab and 8.3 months with placebo. Median overall survival was 19.6 and 19.0 months, respectively. At the final analysis, 275 of 515 men assigned pembrolizumab and 288 of 515 assigned placebo had died.", "Of 514 people treated in each group, 222 and 188 respectively had severe or worse treatment-related side effects. Two people in the pembrolizumab group and seven in the placebo group died from treatment-related side effects."],
     whatItMeans: "The trial found no clear benefit from routinely adding pembrolizumab to this combination in the population studied.",
-    caveats: ["The trial lacked power to test differences by biomarker status. Some classifications changed between analyses.", "The separate data supplement with detailed endpoint definitions and additional safety tables was unavailable in the full text reviewed."],
+    caveats: ["The trial lacked power to test differences by biomarker status. Some classifications changed between analyses.", "The report counts follow-up from random assignment. The separate supplement defining the individual endpoints was unavailable for verification."],
   },
   {
     ...evidence("40063243", "PMC12031924", "10.1007/s00277-025-06235-y", "NCT03182244", "nct03182244"),

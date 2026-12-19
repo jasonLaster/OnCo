@@ -1224,8 +1224,10 @@ describe("statement completeness, sample-size and design ratchets", () => {
     // Re-measured on the integrated stack (including pools 519–521 already on main) under the owner's 18 Dec 2026 decision.
     expect(secondary.roles, coverage).toEqual(new Set(["secondary-analysis", "biomarker-substudy"]));
     expect(primary.total, coverage).toBeGreaterThanOrEqual(11933);
-    expect(primary.withClock / primary.total, coverage).toBeGreaterThanOrEqual(9157 / 11933);
-    expect(secondary.withClock, coverage).toBeGreaterThanOrEqual(1083);
+    // Owner decision 18 Dec 2026: audit W90g removed 20 unsupported clocks (40043230); the floor had been pinned on them.
+    expect(primary.withClock / primary.total, coverage).toBeGreaterThanOrEqual(9224 / 12046);
+    // Owner decision 18 Dec 2026: audit W90g removed 8 unsupported clocks (40590325); the floor had been pinned on them.
+    expect(secondary.withClock, coverage).toBeGreaterThanOrEqual(1075);
 
     // Abstract-only completeness is bounded by what each abstract prints. Ratchet counts
     // only (7f9681276, 207 TTE rows), raising them as pools land. abstract-source.ts

@@ -1,0 +1,37 @@
+{
+  "pmid": "37861993",
+  "reviewedBy": "pool-537-worker",
+  "groups": {
+    "ABCP (atezolizumab plus bevacizumab, paclitaxel, and carboplatin)": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "ABCP arm",
+      "drugIds": ["atezolizumab", "bevacizumab", "paclitaxel", "carboplatin"],
+      "evidence": "Patients were randomly assigned to either ABCP arm or pemetrexed plus carboplatin or cisplatin (PC arm) in a 2:1 ratio."
+    },
+    "PC (pemetrexed plus carboplatin or cisplatin)": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "PC arm",
+      "drugIds": ["pemetrexed", "carboplatin", "cisplatin"],
+      "evidence": "Patients were randomly assigned to either ABCP arm or pemetrexed plus carboplatin or cisplatin (PC arm) in a 2:1 ratio."
+    }
+  },
+  "endpoints": {
+    "Any treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any treatment-emergent adverse events"
+    },
+    "Any treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any TRAEs were observed in 96.7% of the ABCP arm and 75.7% of the PC arm (Table 2)."
+    },
+    "Any serious adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any serious adverse event"
+    }
+  }
+}

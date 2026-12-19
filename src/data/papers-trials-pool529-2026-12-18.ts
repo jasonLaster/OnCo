@@ -29,13 +29,14 @@ export const trialsPool529: TrialInput[] = [
     keyPapers: ["paper-luo-cart-btki"], links: [registry("NCT05020392"), article("PMC12541673")],
   },
   {
-    kind: "trial", id: "attlas", name: "ATTLAS", nct: "NCT03991403", phase: "3", asOf,
+    kind: "trial", id: "attlas", name: "ATTLAS", nct: "NCT03991403", phase: "3", status: "positive", yearReported: 2024, enrolled: 228, asOf,
     allocation: { method: "randomized", masking: "open-label", designType: "parallel" },
     setting: "Advanced non-squamous non-small cell lung cancer with an EGFR mutation or ALK rearrangement",
     tldr: "The study compared two drug combinations after targeted lung cancer treatment stopped working.",
     summary: "ATTLAS compared atezolizumab, bevacizumab, paclitaxel and carboplatin with pemetrexed and a platinum drug. The main outcome was time without progression. Researchers later studied a subset with tumour tissue available after resistance to an epidermal growth factor receptor (EGFR) inhibitor.",
+    result: "Median investigator-assessed progression-free survival was 8.48 months with atezolizumab plus bevacizumab, paclitaxel and carboplatin versus 5.62 months with pemetrexed and platinum (hazard ratio 0.62, 95% confidence interval 0.45 to 0.86; p = 0.004); overall survival was similar (20.63 versus 20.27 months, hazard ratio 1.01).",
     cancers: ["nsclc"], drugs: ["atezolizumab", "bevacizumab", "paclitaxel", "carboplatin", "pemetrexed", "cisplatin"],
-    keyPapers: ["paper-attlas-spatial"], links: [registry("NCT03991403"), article("PMC12581073")],
+    keyPapers: ["paper-attlas-jco-2024", "paper-attlas-spatial"], links: [registry("NCT03991403"), article("PMC11095857"), article("PMC12581073")],
   },
 ];
 

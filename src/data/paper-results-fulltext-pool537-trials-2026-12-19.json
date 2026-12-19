@@ -1,0 +1,3404 @@
+{
+  "37861993": [
+    {
+      "id": "37861993-pfs-hr",
+      "cohort": "p537-attlas-mitt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointDefinition": "Investigator-assessed progression-free survival according to RECIST v1.1",
+      "endpointType": "surrogate",
+      "population": "ATTLAS modified intention-to-treat population: stage IV EGFR-mutated or ALK-translocated NSCLC after progression or intolerance to EGFR or ALK TKI (ABCP n = 151 vs PC n = 74)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "nAnalysed": 225,
+      "group": "ABCP (atezolizumab plus bevacizumab, paclitaxel, and carboplatin)",
+      "referenceGroup": "PC (pemetrexed plus carboplatin or cisplatin)",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "mutation type (EGFR mutation vs ALK translocation)",
+          "brain metastases (yes vs no)"
+        ]
+      },
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.45,
+        "upper": 0.86
+      },
+      "hypothesisTest": {
+        "pValue": 0.004,
+        "relation": "equal",
+        "prespecifiedAlpha": 0.05,
+        "sidedness": "two-sided",
+        "test": "stratified log-rank test",
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "Median PFS was significantly longer in the ABCP arm (8.48 months v 5.62 months), with an HR of 0.62 (95% CI, 0.45 to 0.86; P = .004; Fig 2B)."
+      },
+      "context": {
+        "location": "Results, Baseline Demographics and Clinical Efficacy",
+        "text": "a total of 225 patients who received treatment (ABCP arm: n = 151; PC arm: n = 74) were analyzed for clinical efficacy and safety profile (Fig 1). … The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-pfs-median",
+      "cohort": "p537-attlas-mitt",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointDefinition": "Investigator-assessed progression-free survival according to RECIST v1.1",
+      "endpointType": "surrogate",
+      "population": "ATTLAS modified intention-to-treat population: stage IV EGFR-mutated or ALK-translocated NSCLC after progression or intolerance to EGFR or ALK TKI",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "nAnalysed": 225,
+      "groups": [
+        {
+          "group": "ABCP (atezolizumab plus bevacizumab, paclitaxel, and carboplatin)",
+          "n": 151,
+          "median": 8.48
+        },
+        {
+          "group": "PC (pemetrexed plus carboplatin or cisplatin)",
+          "n": 74,
+          "median": 5.62
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "Median PFS was significantly longer in the ABCP arm (8.48 months v 5.62 months), with an HR of 0.62 (95% CI, 0.45 to 0.86; P = .004; Fig 2B)."
+      },
+      "context": {
+        "location": "Results, Baseline Demographics and Clinical Efficacy",
+        "text": "a total of 225 patients who received treatment (ABCP arm: n = 151; PC arm: n = 74) were analyzed for clinical efficacy and safety profile (Fig 1). … The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-pfs-6mo",
+      "cohort": "p537-attlas-mitt",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival at 6 months",
+      "endpointType": "surrogate",
+      "population": "ATTLAS modified intention-to-treat population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "nAnalysed": 225,
+      "landmark": {
+        "value": 6,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "ABCP",
+          "n": 151,
+          "proportion": 0.72,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.64,
+            "upper": 0.79
+          }
+        },
+        {
+          "group": "PC",
+          "n": 74,
+          "proportion": 0.48,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.36,
+            "upper": 0.59
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.163,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "The PFS rate at 6 months was 0.72 (95% CI, 0.64 to 0.79) versus 0.48 (95% CI, 0.36 to 0.59; P = .163) and 0.36 at 12 months (95% CI, 0.28 to 0.44) versus 0.23 (95% CI, 0.14 to 0.33; P = .012), in the ABCP and PC arms, respectively (Appendix Table A3)."
+      },
+      "context": {
+        "location": "Results, Baseline Demographics and Clinical Efficacy",
+        "text": "a total of 225 patients who received treatment (ABCP arm: n = 151; PC arm: n = 74) were analyzed for clinical efficacy and safety profile (Fig 1). … The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-pfs-12mo",
+      "cohort": "p537-attlas-mitt",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival at 12 months",
+      "endpointType": "surrogate",
+      "population": "ATTLAS modified intention-to-treat population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "nAnalysed": 225,
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "ABCP",
+          "n": 151,
+          "proportion": 0.36,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.28,
+            "upper": 0.44
+          }
+        },
+        {
+          "group": "PC",
+          "n": 74,
+          "proportion": 0.23,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.14,
+            "upper": 0.33
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.012,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "The PFS rate at 6 months was 0.72 (95% CI, 0.64 to 0.79) versus 0.48 (95% CI, 0.36 to 0.59; P = .163) and 0.36 at 12 months (95% CI, 0.28 to 0.44) versus 0.23 (95% CI, 0.14 to 0.33; P = .012), in the ABCP and PC arms, respectively (Appendix Table A3)."
+      },
+      "context": {
+        "location": "Results, Baseline Demographics and Clinical Efficacy",
+        "text": "a total of 225 patients who received treatment (ABCP arm: n = 151; PC arm: n = 74) were analyzed for clinical efficacy and safety profile (Fig 1). … The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-pfs-24mo",
+      "cohort": "p537-attlas-mitt",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival at 2 years",
+      "endpointType": "surrogate",
+      "population": "ATTLAS modified intention-to-treat population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "nAnalysed": 225,
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "ABCP",
+          "n": 151,
+          "proportion": 0.13,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.07,
+            "upper": 0.2
+          }
+        },
+        {
+          "group": "PC",
+          "n": 74,
+          "proportion": 0.09,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.03,
+            "upper": 0.18
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.006,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Table A3",
+        "text": "2-year PFS rate (95% CI) | 0.13 (0.07 to 0.20) | 0.09 (0.03 to 0.18) | .006"
+      },
+      "context": {
+        "location": "Results, Baseline Demographics and Clinical Efficacy",
+        "text": "a total of 225 patients who received treatment (ABCP arm: n = 151; PC arm: n = 74) were analyzed for clinical efficacy and safety profile (Fig 1). … The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-os-hr",
+      "cohort": "p537-attlas-mitt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "ATTLAS modified intention-to-treat population: stage IV EGFR-mutated or ALK-translocated NSCLC after progression or intolerance to EGFR or ALK TKI (ABCP n = 151 vs PC n = 74)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "nAnalysed": 225,
+      "group": "ABCP (atezolizumab plus bevacizumab, paclitaxel, and carboplatin)",
+      "referenceGroup": "PC (pemetrexed plus carboplatin or cisplatin)",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "mutation type (EGFR mutation vs ALK translocation)",
+          "brain metastases (yes vs no)"
+        ]
+      },
+      "estimate": 1.01,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.69,
+        "upper": 1.46
+      },
+      "hypothesisTest": {
+        "pValue": 0.975,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "stratified log-rank test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "OS events were observed in 83 patients (55.0%) in the ABCP arm and 42 patients (56.8%) in the PC arm. The median OS was 20.63 (95% CI, 18.14 to 25.69) months in the ABCP arm and 20.27 (95% CI, 14.29 to 26.12) in the PC arm (HR, 1.01 [95% CI, 0.69 to 1.46; P = .975; Fig 2C)."
+      },
+      "context": {
+        "location": "Results, Baseline Demographics and Clinical Efficacy",
+        "text": "a total of 225 patients who received treatment (ABCP arm: n = 151; PC arm: n = 74) were analyzed for clinical efficacy and safety profile (Fig 1). … The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-os-median",
+      "cohort": "p537-attlas-mitt",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "ATTLAS modified intention-to-treat population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "nAnalysed": 225,
+      "groups": [
+        {
+          "group": "ABCP",
+          "n": 151,
+          "median": 20.63,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 18.14,
+            "upper": 25.69
+          }
+        },
+        {
+          "group": "PC",
+          "n": 74,
+          "median": 20.27,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 14.29,
+            "upper": 26.12
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "The median OS was 20.63 (95% CI, 18.14 to 25.69) months in the ABCP arm and 20.27 (95% CI, 14.29 to 26.12) in the PC arm (HR, 1.01 [95% CI, 0.69 to 1.46; P = .975; Fig 2C)."
+      },
+      "context": {
+        "location": "Results, Baseline Demographics and Clinical Efficacy",
+        "text": "a total of 225 patients who received treatment (ABCP arm: n = 151; PC arm: n = 74) were analyzed for clinical efficacy and safety profile (Fig 1). … The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-os-12mo",
+      "cohort": "p537-attlas-mitt",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival at 1 year",
+      "endpointType": "clinical",
+      "population": "ATTLAS modified intention-to-treat population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "nAnalysed": 225,
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "ABCP",
+          "n": 151,
+          "proportion": 0.67,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.59,
+            "upper": 0.74
+          }
+        },
+        {
+          "group": "PC",
+          "n": 74,
+          "proportion": 0.71,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.59,
+            "upper": 0.8
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.455,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Table A3",
+        "text": "1-year OS rate (95% CI) | 0.67 (0.59 to 0.74) | 0.71 (0.59 to 0.80) | .455"
+      },
+      "context": {
+        "location": "Results, Baseline Demographics and Clinical Efficacy",
+        "text": "a total of 225 patients who received treatment (ABCP arm: n = 151; PC arm: n = 74) were analyzed for clinical efficacy and safety profile (Fig 1). … The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-os-24mo",
+      "cohort": "p537-attlas-mitt",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival at 2 years",
+      "endpointType": "clinical",
+      "population": "ATTLAS modified intention-to-treat population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "nAnalysed": 225,
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "ABCP",
+          "n": 151,
+          "proportion": 0.44,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.35,
+            "upper": 0.52
+          }
+        },
+        {
+          "group": "PC",
+          "n": 74,
+          "proportion": 0.43,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.31,
+            "upper": 0.55
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.955,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Table A3",
+        "text": "2-year OS rate (95% CI) | 0.44 (0.35 to 0.52) | 0.43 (0.31 to 0.55) | .955"
+      },
+      "context": {
+        "location": "Results, Baseline Demographics and Clinical Efficacy",
+        "text": "a total of 225 patients who received treatment (ABCP arm: n = 151; PC arm: n = 74) were analyzed for clinical efficacy and safety profile (Fig 1). … The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-orr",
+      "cohort": "p537-attlas-mitt",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate",
+      "endpointType": "surrogate",
+      "population": "ATTLAS modified intention-to-treat population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "assessment": "Investigator-assessed complete or partial response per RECIST v1.1",
+      "nAnalysed": 225,
+      "groups": [
+        {
+          "group": "ABCP",
+          "denominator": 151,
+          "percent": 69.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 61.5,
+            "upper": 76.8
+          }
+        },
+        {
+          "group": "PC",
+          "denominator": 74,
+          "percent": 41.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 30.5,
+            "upper": 53.9
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Table A2",
+        "text": "Objective response rate, % (95% CI) | 69.5 (61.5 to 76.8) | 41.9 (30.5 to 53.9)"
+      },
+      "context": {
+        "location": "Results, Baseline Demographics and Clinical Efficacy",
+        "text": "a total of 225 patients who received treatment (ABCP arm: n = 151; PC arm: n = 74) were analyzed for clinical efficacy and safety profile (Fig 1). … The ORR in the ABCP arm was significantly higher than in the PC arm (69.5% v 41.9%, P < .001; Fig 2A)."
+      }
+    },
+    {
+      "id": "37861993-cr",
+      "cohort": "p537-attlas-mitt",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response rate in the ABCP arm",
+      "endpointType": "surrogate",
+      "population": "ATTLAS modified intention-to-treat ABCP arm (n = 151; no complete responses reported in the PC arm)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "assessment": "Investigator-assessed complete response per RECIST v1.1",
+      "nAnalysed": 151,
+      "groups": [
+        {
+          "group": "ABCP",
+          "numerator": 1,
+          "denominator": 151
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "One patient (0.7%) with complete response and 104 patients (68.9%) with partial response (PR) were identified in the ABCP arm, whereas 31 patients (41.9%) with PR were identified in the PC arm (Appendix Table A2)."
+      },
+      "context": {
+        "location": "Results, Baseline Demographics; Table A2",
+        "text": "a total of 225 patients who received treatment (ABCP arm: n = 151; PC arm: n = 74) were analyzed for clinical efficacy and safety profile (Fig 1). … Complete response | 1 (0.7) | —"
+      }
+    },
+    {
+      "id": "37861993-dor-median",
+      "cohort": "p537-attlas-responders",
+      "kind": "median-time-to-event",
+      "endpoint": "Duration of response",
+      "endpointType": "surrogate",
+      "population": "ATTLAS responding patients in the modified intention-to-treat population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "groups": [
+        {
+          "group": "ABCP",
+          "median": 7.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.62,
+            "upper": 9.0
+          }
+        },
+        {
+          "group": "PC",
+          "median": 7.06,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.11,
+            "upper": 8.41
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "The duration of response was 7.10 (95% CI, 5.62 to 9.00) and 7.06 (95% CI, 4.11 to 8.41) months in ABCP and PC arms, respectively (HR, 0.80 [95% CI, 0.49 to 1.30]; P = .345; Appendix Fig A1)."
+      },
+      "context": {
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-dor-hr",
+      "cohort": "p537-attlas-responders",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Duration of response",
+      "endpointType": "surrogate",
+      "population": "ATTLAS responding patients in the modified intention-to-treat population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "group": "ABCP",
+      "referenceGroup": "PC",
+      "estimate": 0.8,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.49,
+        "upper": 1.3
+      },
+      "hypothesisTest": {
+        "pValue": 0.345,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "The duration of response was 7.10 (95% CI, 5.62 to 9.00) and 7.06 (95% CI, 4.11 to 8.41) months in ABCP and PC arms, respectively (HR, 0.80 [95% CI, 0.49 to 1.30]; P = .345; Appendix Fig A1)."
+      },
+      "context": {
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-pfs-brain-met-yes",
+      "cohort": "p537-attlas-brain-met",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "ATTLAS modified intention-to-treat subgroup with brain metastases at enrollment",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "subgroup": {
+        "definition": "Brain metastases present at study enrollment",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "ATTLAS modified intention-to-treat population",
+        "prespecified": true
+      },
+      "group": "ABCP",
+      "referenceGroup": "PC",
+      "estimate": 0.32,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.19,
+        "upper": 0.53
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Results, Subgroup Analysis",
+        "text": "In the subgroup of patients with brain metastases at the time of study enrollment, PFS was significantly longer in the ABCP arm than the PC arm (8.41 months v 4.40 months, HR, 0.32; [95% CI, 0.19 to 0.53; P < .001]; Appendix Fig A2)."
+      },
+      "context": {
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-pfs-brain-met-no",
+      "cohort": "p537-attlas-no-brain-met",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "ATTLAS modified intention-to-treat subgroup without brain metastases at enrollment",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "subgroup": {
+        "definition": "No brain metastases at study enrollment",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "ATTLAS modified intention-to-treat population",
+        "prespecified": true
+      },
+      "group": "ABCP",
+      "referenceGroup": "PC",
+      "estimate": 0.92,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 1.39
+      },
+      "hypothesisTest": {
+        "pValue": 0.686,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Results, Subgroup Analysis",
+        "text": "In contrast, no difference in PFS was observed between ABCP and PC arms in the subgroup without brain metastases (8.48 months v 7.33 months, HR, 0.92 [95% CI, 0.60 to 1.39]; P = .686)."
+      },
+      "context": {
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-pfs-egfr-del19",
+      "cohort": "p537-attlas-del19",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "ATTLAS modified intention-to-treat subgroup with EGFR exon 19 deletion",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "subgroup": {
+        "definition": "EGFR deletion 19",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "ATTLAS modified intention-to-treat population",
+        "prespecified": true
+      },
+      "group": "ABCP",
+      "referenceGroup": "PC",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.44,
+        "upper": 1.08
+      },
+      "hypothesisTest": {
+        "pValue": 0.101,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Results, Subgroup Analysis",
+        "text": "In EGFR deletion 19 subgroup, there was no significant difference in PFS (HR, 0.69 [95% CI, 0.44 to 1.08]; P = .101)."
+      },
+      "context": {
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-pfs-egfr-l858r",
+      "cohort": "p537-attlas-l858r",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "ATTLAS modified intention-to-treat subgroup with EGFR L858R mutation",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "subgroup": {
+        "definition": "EGFR Leu858Arg (L858R) mutation",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "ATTLAS modified intention-to-treat population",
+        "prespecified": true
+      },
+      "group": "ABCP",
+      "referenceGroup": "PC",
+      "estimate": 0.52,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.31,
+        "upper": 0.88
+      },
+      "hypothesisTest": {
+        "pValue": 0.012,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Results, Subgroup Analysis",
+        "text": "However, favorable PFS was observed in the EGFR Leu858Arg subgroup (HR, 0.52 [95% CI, 0.31 to 0.88]; P = .012; Appendix Fig A3)."
+      },
+      "context": {
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-pfs-t790m-yes",
+      "cohort": "p537-attlas-t790m-pos",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "ATTLAS modified intention-to-treat subgroup with acquired EGFR T790M mutation",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "subgroup": {
+        "definition": "Acquired EGFR Thr790Met (T790M) mutation present",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "ATTLAS modified intention-to-treat population",
+        "prespecified": true
+      },
+      "group": "ABCP",
+      "referenceGroup": "PC",
+      "estimate": 1.07,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.59,
+        "upper": 1.94
+      },
+      "hypothesisTest": {
+        "pValue": 0.824,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Results, Subgroup Analysis",
+        "text": "For those with acquired EGFR Thr790Met, there was no difference in PFS between groups (HR, 1.07 [95% CI, 0.59 to 1.94]; P = .824), whereas favorable PFS was observed in the subgroup without EGFR Thr790Met mutation (HR, 0.44 [95% CI, 0.26 to 0.66]; P < .001; Appendix Fig A4)."
+      },
+      "context": {
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-pfs-t790m-no",
+      "cohort": "p537-attlas-t790m-neg",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "ATTLAS modified intention-to-treat subgroup without acquired EGFR T790M mutation",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "subgroup": {
+        "definition": "No acquired EGFR Thr790Met (T790M) mutation",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "ATTLAS modified intention-to-treat population",
+        "prespecified": true
+      },
+      "group": "ABCP",
+      "referenceGroup": "PC",
+      "estimate": 0.44,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.26,
+        "upper": 0.66
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Results, Subgroup Analysis",
+        "text": "For those with acquired EGFR Thr790Met, there was no difference in PFS between groups (HR, 1.07 [95% CI, 0.59 to 1.94]; P = .824), whereas favorable PFS was observed in the subgroup without EGFR Thr790Met mutation (HR, 0.44 [95% CI, 0.26 to 0.66]; P < .001; Appendix Fig A4)."
+      },
+      "context": {
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-pfs-pdl1-sp263-lt1",
+      "cohort": "p537-attlas-sp263-lt1",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "ATTLAS exploratory biomarker subgroup with PD-L1 SP263 <1%",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "subgroup": {
+        "definition": "PD-L1 SP263 <1%",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "ATTLAS PD-L1 SP263 evaluable subgroup (n = 141)",
+        "prespecified": false
+      },
+      "biomarker": "PD-L1 (Ventana SP263)",
+      "group": "ABCP",
+      "referenceGroup": "PC",
+      "estimate": 0.64,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.38,
+        "upper": 1.1
+      },
+      "hypothesisTest": {
+        "pValue": 0.104,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Results, Exploratory Biomarker Analysis",
+        "text": "For PD-L1 SP263 <1% subgroup, there was no difference in PFS between ABCP and PC arms (8.28 months v 4.17 months, HR, 0.64 [95% CI, 0.38 to 1.10]; P = .104; Fig 4A), whereas significant prolongation of PFS was observed in PD-L1 ≥1% (8.34 months v 6.70 months, HR, 0.47 [95% CI, 0.25 to 0.87]; P = .014; Fig 4B)."
+      },
+      "context": {
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-pfs-pdl1-sp263-ge1",
+      "cohort": "p537-attlas-sp263-ge1",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "ATTLAS exploratory biomarker subgroup with PD-L1 SP263 ≥1%",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "subgroup": {
+        "definition": "PD-L1 SP263 ≥1%",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "ATTLAS PD-L1 SP263 evaluable subgroup (n = 141)",
+        "prespecified": false
+      },
+      "biomarker": "PD-L1 (Ventana SP263)",
+      "group": "ABCP",
+      "referenceGroup": "PC",
+      "estimate": 0.47,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.25,
+        "upper": 0.87
+      },
+      "hypothesisTest": {
+        "pValue": 0.014,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Results, Exploratory Biomarker Analysis",
+        "text": "For PD-L1 SP263 <1% subgroup, there was no difference in PFS between ABCP and PC arms (8.28 months v 4.17 months, HR, 0.64 [95% CI, 0.38 to 1.10]; P = .104; Fig 4A), whereas significant prolongation of PFS was observed in PD-L1 ≥1% (8.34 months v 6.70 months, HR, 0.47 [95% CI, 0.25 to 0.87]; P = .014; Fig 4B)."
+      },
+      "context": {
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-pfs-pdl1-sp263-ge10",
+      "cohort": "p537-attlas-sp263-ge10",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "ATTLAS exploratory biomarker subgroup with PD-L1 SP263 ≥10%",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "subgroup": {
+        "definition": "PD-L1 SP263 ≥10%",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "ATTLAS PD-L1 SP263 evaluable subgroup (n = 141)",
+        "prespecified": false
+      },
+      "biomarker": "PD-L1 (Ventana SP263)",
+      "group": "ABCP",
+      "referenceGroup": "PC",
+      "estimate": 0.41,
+      "hypothesisTest": {
+        "pValue": 0.045,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Results, Exploratory Biomarker Analysis",
+        "text": "PFS benefit was greater in the ABCP arm with a higher cutoff of PD-L1 SP 263 ≥10% (HR, 0.41, P = .045) and PD-L1 SP263 ≥50% (HR, 0.24, P = .018; Figs 4C and 4D)."
+      },
+      "context": {
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-pfs-pdl1-sp263-ge50",
+      "cohort": "p537-attlas-sp263-ge50",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "ATTLAS exploratory biomarker subgroup with PD-L1 SP263 ≥50%",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "subgroup": {
+        "definition": "PD-L1 SP263 ≥50%",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "ATTLAS PD-L1 SP263 evaluable subgroup (n = 141)",
+        "prespecified": false
+      },
+      "biomarker": "PD-L1 (Ventana SP263)",
+      "group": "ABCP",
+      "referenceGroup": "PC",
+      "estimate": 0.24,
+      "hypothesisTest": {
+        "pValue": 0.018,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Results, Exploratory Biomarker Analysis",
+        "text": "PFS benefit was greater in the ABCP arm with a higher cutoff of PD-L1 SP 263 ≥10% (HR, 0.41, P = .045) and PD-L1 SP263 ≥50% (HR, 0.24, P = .018; Figs 4C and 4D)."
+      },
+      "context": {
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-pfs-pdl1-sp142-pos",
+      "cohort": "p537-attlas-sp142-pos",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "ATTLAS exploratory biomarker subgroup with PD-L1 SP142 TC1/2/3 or IC1/2/3 (ABCP n = 13 vs PC n = 3)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "subgroup": {
+        "definition": "PD-L1 SP142 TC1/2/3 or IC1/2/3",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "ATTLAS PD-L1 SP142 evaluable subgroup (n = 129)",
+        "prespecified": false
+      },
+      "biomarker": "PD-L1 (Ventana SP142)",
+      "groups": [
+        {
+          "group": "ABCP",
+          "n": 13,
+          "median": 15.21
+        },
+        {
+          "group": "PC",
+          "n": 3,
+          "median": 5.62
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.018,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Results, Exploratory Biomarker Analysis",
+        "text": "Only 13 (15.3%) in the ABCP arm and three (6.8%) in the PC arm had PD-L1 SP142 TC1/2/3 or IC 1/2/3 demonstrating a prolonged PFS (15.21 months v 5.62 months, HR, not available, P = .018)."
+      },
+      "context": {
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-pfs-inflamed-lt20",
+      "cohort": "p537-attlas-inflamed-lt20",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "ATTLAS exploratory biomarker subgroup with Lunit SCOPE IO inflamed score <20%",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "subgroup": {
+        "definition": "Lunit SCOPE IO inflamed score <20%",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "ATTLAS Lunit SCOPE IO evaluable subgroup",
+        "prespecified": false
+      },
+      "biomarker": "TIL spatial inflamed score (Lunit SCOPE IO)",
+      "group": "ABCP",
+      "referenceGroup": "PC",
+      "estimate": 0.82,
+      "hypothesisTest": {
+        "pValue": 0.394,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Results, Exploratory Biomarker Analysis",
+        "text": "The PFS benefit was not observed in the ABCP arm compared with the PC arm (HR, 0.82, P = .394) in patients with inflamed score below 20% (Fig 4E)."
+      },
+      "context": {
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-pfs-inflamed-ge20",
+      "cohort": "p537-attlas-inflamed-ge20",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "ATTLAS exploratory biomarker subgroup with Lunit SCOPE IO inflamed score ≥20%",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "subgroup": {
+        "definition": "Lunit SCOPE IO inflamed score ≥20%",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "ATTLAS Lunit SCOPE IO evaluable subgroup",
+        "prespecified": false
+      },
+      "biomarker": "TIL spatial inflamed score (Lunit SCOPE IO)",
+      "group": "ABCP",
+      "referenceGroup": "PC",
+      "estimate": 0.21,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.08,
+        "upper": 0.57
+      },
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Results, Exploratory Biomarker Analysis",
+        "text": "In contrast, for patients with ≥20% of the inflamed score, the ABCP arm significantly prolonged PFS compared with the PC arm (12.91 months v 4.86 months, HR, 0.21 [95% CI, 0.08 to 0.57]; P = .002, interaction P = .037; Fig 4F)."
+      },
+      "context": {
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-pfs-inflamed-interaction",
+      "cohort": "p537-attlas-mitt",
+      "kind": "interaction-test",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "ATTLAS exploratory Lunit SCOPE IO inflamed score interaction analysis (<20% vs ≥20%)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 26.1,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 24.7,
+          "upper": 28.2
+        }
+      },
+      "contrast": "ABCP vs PC",
+      "modifier": "Lunit SCOPE IO inflamed score (<20% vs ≥20%)",
+      "hypothesisTest": {
+        "pValue": 0.037,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Results, Exploratory Biomarker Analysis",
+        "text": "In contrast, for patients with ≥20% of the inflamed score, the ABCP arm significantly prolonged PFS compared with the PC arm (12.91 months v 4.86 months, HR, 0.21 [95% CI, 0.08 to 0.57]; P = .002, interaction P = .037; Fig 4F)."
+      },
+      "context": {
+        "location": "Results, Clinical Efficacy and Survival Analysis",
+        "text": "The median duration of follow-up for study population was 26.1 months (24.7-28.2)."
+      }
+    },
+    {
+      "id": "37861993-ae-any-teae",
+      "cohort": "p537-attlas-mitt",
+      "kind": "observed-proportion",
+      "endpoint": "Any treatment-emergent adverse event",
+      "endpointType": "safety",
+      "population": "ATTLAS modified intention-to-treat safety population (ABCP n = 151 vs PC n = 74)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "Any-grade treatment-emergent adverse events during study treatment and follow-up",
+      "groups": [
+        {
+          "group": "ABCP",
+          "numerator": 149,
+          "denominator": 151
+        },
+        {
+          "group": "PC",
+          "numerator": 62,
+          "denominator": 74
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Table 2",
+        "text": "Any treatment-emergent adverse events | 149 (98.7) | 61 (40.4) | 62 (83.8) | 16 (21.6) |  | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Category | ABCP Arm (n = 151), No. (%) | PC Arm (n = 74), No. (%) |  | "
+      }
+    },
+    {
+      "id": "37861993-ae-g3-teae",
+      "cohort": "p537-attlas-mitt",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher treatment-emergent adverse event",
+      "endpointType": "safety",
+      "population": "ATTLAS modified intention-to-treat safety population (ABCP n = 151 vs PC n = 74)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or higher treatment-emergent adverse events during study treatment and follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "ABCP",
+          "numerator": 61,
+          "denominator": 151
+        },
+        {
+          "group": "PC",
+          "numerator": 16,
+          "denominator": 74
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Table 2",
+        "text": "Any treatment-emergent adverse events | 149 (98.7) | 61 (40.4) | 62 (83.8) | 16 (21.6) |  | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Category | ABCP Arm (n = 151), No. (%) | PC Arm (n = 74), No. (%) |  | "
+      }
+    },
+    {
+      "id": "37861993-ae-any-trae",
+      "cohort": "p537-attlas-mitt",
+      "kind": "observed-proportion",
+      "endpoint": "Any treatment-related adverse event",
+      "endpointType": "safety",
+      "population": "ATTLAS modified intention-to-treat safety population (ABCP n = 151 vs PC n = 74)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "Any-grade treatment-related adverse events during study treatment and follow-up",
+      "groups": [
+        {
+          "group": "ABCP",
+          "numerator": 146,
+          "denominator": 151
+        },
+        {
+          "group": "PC",
+          "numerator": 56,
+          "denominator": 74
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Table 2",
+        "text": "Any TRAEs | 146 (96.7) | 53 (35.1) | 56 (75.7) | 11 (14.9) |  | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Category | ABCP Arm (n = 151), No. (%) | PC Arm (n = 74), No. (%) |  | "
+      }
+    },
+    {
+      "id": "37861993-ae-g3-trae",
+      "cohort": "p537-attlas-mitt",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher treatment-related adverse event",
+      "endpointType": "safety",
+      "population": "ATTLAS modified intention-to-treat safety population (ABCP n = 151 vs PC n = 74)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or higher treatment-related adverse events during study treatment and follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "ABCP",
+          "numerator": 53,
+          "denominator": 151
+        },
+        {
+          "group": "PC",
+          "numerator": 11,
+          "denominator": 74
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Table 2",
+        "text": "Any TRAEs | 146 (96.7) | 53 (35.1) | 56 (75.7) | 11 (14.9) |  | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Category | ABCP Arm (n = 151), No. (%) | PC Arm (n = 74), No. (%) |  | "
+      }
+    },
+    {
+      "id": "37861993-ae-serious",
+      "cohort": "p537-attlas-mitt",
+      "kind": "observed-proportion",
+      "endpoint": "Any serious adverse event",
+      "endpointType": "safety",
+      "population": "ATTLAS modified intention-to-treat safety population (ABCP n = 151 vs PC n = 74)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "Any-grade serious adverse events during study treatment and follow-up",
+      "groups": [
+        {
+          "group": "ABCP",
+          "numerator": 33,
+          "denominator": 151
+        },
+        {
+          "group": "PC",
+          "numerator": 1,
+          "denominator": 74
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Table 2",
+        "text": "Any serious adverse event | 33 (21.9) | 24 (15.9) | 1 (1.4) | — |  | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Category | ABCP Arm (n = 151), No. (%) | PC Arm (n = 74), No. (%) |  | "
+      }
+    },
+    {
+      "id": "37861993-ae-dose-mod",
+      "cohort": "p537-attlas-mitt",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-related adverse events leading to dose interruption or modification",
+      "endpointType": "safety",
+      "population": "ATTLAS modified intention-to-treat safety population (ABCP n = 151 vs PC n = 74)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "Any-grade treatment-related adverse events leading to dose interruption or modification",
+      "groups": [
+        {
+          "group": "ABCP",
+          "numerator": 82,
+          "denominator": 151
+        },
+        {
+          "group": "PC",
+          "numerator": 10,
+          "denominator": 74
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Table 2",
+        "text": "TRAEs leading to dose interruption or modification | 82 (54.3) | 22 (14.6) | 10 (13.5) | 4 (5.4) |  | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Category | ABCP Arm (n = 151), No. (%) | PC Arm (n = 74), No. (%) |  | "
+      }
+    },
+    {
+      "id": "37861993-ae-discont",
+      "cohort": "p537-attlas-mitt",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-related adverse events leading to permanent discontinuation in the ABCP arm",
+      "endpointType": "safety",
+      "population": "ATTLAS modified intention-to-treat ABCP safety arm (n = 151; no patient discontinued due to TRAEs in the PC arm)",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "Any-grade treatment-related adverse events leading to permanent treatment discontinuation",
+      "groups": [
+        {
+          "group": "ABCP",
+          "numerator": 2,
+          "denominator": 151
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Table 2",
+        "text": "TRAEs leading to permanent discontinuation a | 2 (1.3) | 1 (0.7) | — | — |  | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Category | ABCP Arm (n = 151), No. (%) | PC Arm (n = 74), No. (%) |  | "
+      },
+      "context": {
+        "location": "Results, Safety Analysis",
+        "text": "two patients (1.3%) discontinued treatment permanently, which was due to grade 2 thrombocytopenia and grade 4 cerebral infarction. … In the PC arm, 10 patients (13.5%) required treatment interruption or dose modification; however, no patient discontinued treatment because of the TRAEs."
+      }
+    },
+    {
+      "id": "37861993-ae-death",
+      "cohort": "p537-attlas-mitt",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-related adverse events leading to death in the ABCP arm",
+      "endpointType": "safety",
+      "population": "ATTLAS modified intention-to-treat ABCP safety arm (n = 151; no treatment-related deaths reported in the PC arm)",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "Treatment-related deaths during study treatment and follow-up",
+      "groups": [
+        {
+          "group": "ABCP",
+          "numerator": 3,
+          "denominator": 151
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Table 2",
+        "text": "TRAEs leading to death b | 3 (2.0) | 3 (2.0) | — | — |  | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Category | ABCP Arm (n = 151), No. (%) | PC Arm (n = 74), No. (%) |  | "
+      },
+      "context": {
+        "location": "Results, Safety Analysis",
+        "text": "In the ABCP arm, there were three treatment-relate deaths owing to pneumonia (n = 2) and cerebral embolic infarction (n = 1)."
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "ATTLAS modified intention-to-treat safety population (ABCP n = 151 vs PC n = 74): treatment-related adverse events with incidence ≥10% (Table 2)",
+      "analysisSet": "safety",
+      "groupBasis": "received-treatment",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "ABCP",
+          "denominator": 151
+        },
+        {
+          "group": "PC",
+          "denominator": 74
+        }
+      ],
+      "events": [
+        {
+          "term": "Anemia",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "ABCP",
+              "n": 5,
+              "percent": 3.3
+            },
+            {
+              "group": "PC",
+              "n": 2,
+              "percent": 2.7
+            }
+          ]
+        },
+        {
+          "term": "Neutropenia",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "ABCP",
+              "n": 8,
+              "percent": 5.3
+            },
+            {
+              "group": "PC",
+              "n": 1,
+              "percent": 1.4
+            }
+          ]
+        },
+        {
+          "term": "Neutropenia",
+          "adverseEventGrade": {
+            "minimum": 4,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "ABCP",
+              "n": 2,
+              "percent": 1.3
+            },
+            {
+              "group": "PC",
+              "n": 1,
+              "percent": 1.4
+            }
+          ]
+        },
+        {
+          "term": "AST/ALT increased",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "ABCP",
+              "n": 1,
+              "percent": 0.7
+            },
+            {
+              "group": "PC",
+              "n": 1,
+              "percent": 1.4
+            }
+          ]
+        },
+        {
+          "term": "Nausea",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 3
+          },
+          "counts": [
+            {
+              "group": "ABCP",
+              "n": 1,
+              "percent": 0.7
+            },
+            {
+              "group": "PC",
+              "n": 1,
+              "percent": 1.4
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095857/",
+        "location": "Table 2",
+        "text": "Anemia 14 (9.3) 5 (3.3) — 11 (14.9) 2 (2.7) — Hypothyroidism 19 (12.6) — — — — — Proteinuria 17 (11.3) 2 (1.3) — — — — Stomatitis 17 (11.3) 1 (0.7) — 1 (1.4) — — Neutropenia 7 (4.6) 8 (5.3) 2 (1.3) 4 (5.4) 1 (1.4) 1 (1.4) AST/ALT increased 12 (7.9) 1 (0.7) — 8 (10.8) 1 (1.4) — Nausea 11 (7.3) 1 (0.7) — 16 (21.6) 1 (1.4) —"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Category | ABCP Arm (n = 151), No. (%) | PC Arm (n = 74), No. (%) |  | "
+      }
+    }
+  ],
+  "38252907": [
+    {
+      "id": "38252907-pfs-hr",
+      "cohort": "p537-cm722-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointDefinition": "Progression-free survival determined by blinded independent central review (RECIST v1.1) or death due to any cause, whichever occurred first",
+      "endpointType": "surrogate",
+      "population": "CheckMate 722 randomly assigned patients (nivolumab plus chemotherapy n = 144 vs chemotherapy n = 150) with EGFR-mutated metastatic or recurrent NSCLC after progression on EGFR TKIs",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 38.1,
+        "unit": "months"
+      },
+      "nAnalysed": 294,
+      "nEvents": 212,
+      "maturity": {
+        "eventsObserved": 212,
+        "eventsPlanned": 233,
+        "final": true,
+        "note": "Final analysis occurred at 212 actual PFS events rather than 233 planned, reducing power from 83% to 76%"
+      },
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "tumor PD-L1 expression (≥1% vs <1%/not evaluable/indeterminate)",
+          "brain metastases (presence vs absence)",
+          "smoking history (current/former vs never)",
+          "previous osimertinib use (yes vs no)"
+        ]
+      },
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 1.0
+      },
+      "hypothesisTest": {
+        "pValue": 0.0528,
+        "relation": "equal",
+        "prespecifiedAlpha": 0.05,
+        "sidedness": "two-sided",
+        "test": "stratified log-rank test",
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095864/",
+        "location": "Results, Efficacy",
+        "text": "The median PFS was 5.6 months (95% CI, 4.5 to 6.8) with nivolumab plus chemotherapy versus 5.4 months (95% CI, 4.4 to 5.6) with chemotherapy. The primary end point of PFS with nivolumab plus chemotherapy versus chemotherapy was not met (HR, 0.75 [95% CI, 0.56 to 1.00]; P = .0528; Fig 2A)."
+      },
+      "context": {
+        "location": "Methods, Statistical Analyses and Results, Patients and Treatment",
+        "text": "294 were randomly assigned to the nivolumab plus chemotherapy arm (n = 144) and chemotherapy arm (n = 150) … At database lock (April 25, 2022), the minimum and median follow-ups were 18.2 and 38.1 months, respectively, and 212 actual PFS events were reported in the 294 randomly assigned patients. … Final analysis of PFS was to be conducted when 233 PFS events were reported"
+      }
+    },
+    {
+      "id": "38252907-pfs-median",
+      "cohort": "p537-cm722-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointDefinition": "Progression-free survival by blinded independent central review (RECIST v1.1)",
+      "endpointType": "surrogate",
+      "population": "CheckMate 722 randomly assigned patients (nivolumab plus chemotherapy n = 144 vs chemotherapy n = 150)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "followUp": {
+        "statistic": "median",
+        "value": 38.1,
+        "unit": "months"
+      },
+      "nAnalysed": 294,
+      "nEvents": 212,
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "n": 144,
+          "median": 5.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.5,
+            "upper": 6.8
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 150,
+          "median": 5.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.4,
+            "upper": 5.6
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095864/",
+        "location": "Results, Efficacy",
+        "text": "The median PFS was 5.6 months (95% CI, 4.5 to 6.8) with nivolumab plus chemotherapy versus 5.4 months (95% CI, 4.4 to 5.6) with chemotherapy."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "294 were randomly assigned to the nivolumab plus chemotherapy arm (n = 144) and chemotherapy arm (n = 150) … At database lock (April 25, 2022), the minimum and median follow-ups were 18.2 and 38.1 months, respectively, and 212 actual PFS events were reported in the 294 randomly assigned patients."
+      }
+    },
+    {
+      "id": "38252907-pfs-9mo",
+      "cohort": "p537-cm722-itt",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival at 9 months",
+      "endpointType": "surrogate",
+      "population": "CheckMate 722 randomly assigned patients (nivolumab plus chemotherapy n = 144 vs chemotherapy n = 150)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 38.1,
+        "unit": "months"
+      },
+      "nAnalysed": 294,
+      "landmark": {
+        "value": 9,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "n": 144,
+          "percent": 25.9
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 150,
+          "percent": 19.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095864/",
+        "location": "Results, Efficacy",
+        "text": "The 9-, 12-, and 18-month PFS rates with nivolumab plus chemotherapy versus chemotherapy were 25.9% versus 19.8%, 21.2% versus 15.9%, and 14.8% versus 5.9%, respectively."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "294 were randomly assigned to the nivolumab plus chemotherapy arm (n = 144) and chemotherapy arm (n = 150) … At database lock (April 25, 2022), the minimum and median follow-ups were 18.2 and 38.1 months, respectively"
+      }
+    },
+    {
+      "id": "38252907-pfs-12mo",
+      "cohort": "p537-cm722-itt",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival at 12 months",
+      "endpointType": "surrogate",
+      "population": "CheckMate 722 randomly assigned patients (nivolumab plus chemotherapy n = 144 vs chemotherapy n = 150)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 38.1,
+        "unit": "months"
+      },
+      "nAnalysed": 294,
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "n": 144,
+          "percent": 21.2
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 150,
+          "percent": 15.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095864/",
+        "location": "Results, Efficacy",
+        "text": "The 9-, 12-, and 18-month PFS rates with nivolumab plus chemotherapy versus chemotherapy were 25.9% versus 19.8%, 21.2% versus 15.9%, and 14.8% versus 5.9%, respectively."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "294 were randomly assigned to the nivolumab plus chemotherapy arm (n = 144) and chemotherapy arm (n = 150) … At database lock (April 25, 2022), the minimum and median follow-ups were 18.2 and 38.1 months, respectively"
+      }
+    },
+    {
+      "id": "38252907-pfs-18mo",
+      "cohort": "p537-cm722-itt",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival at 18 months",
+      "endpointType": "surrogate",
+      "population": "CheckMate 722 randomly assigned patients (nivolumab plus chemotherapy n = 144 vs chemotherapy n = 150)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 38.1,
+        "unit": "months"
+      },
+      "nAnalysed": 294,
+      "landmark": {
+        "value": 18,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "n": 144,
+          "percent": 14.8
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 150,
+          "percent": 5.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095864/",
+        "location": "Results, Efficacy",
+        "text": "The 9-, 12-, and 18-month PFS rates with nivolumab plus chemotherapy versus chemotherapy were 25.9% versus 19.8%, 21.2% versus 15.9%, and 14.8% versus 5.9%, respectively."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "294 were randomly assigned to the nivolumab plus chemotherapy arm (n = 144) and chemotherapy arm (n = 150) … At database lock (April 25, 2022), the minimum and median follow-ups were 18.2 and 38.1 months, respectively"
+      }
+    },
+    {
+      "id": "38252907-os-hr",
+      "cohort": "p537-cm722-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 722 randomly assigned patients (nivolumab plus chemotherapy n = 144 vs chemotherapy n = 150)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 38.1,
+        "unit": "months"
+      },
+      "nAnalysed": 294,
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "tumor PD-L1 expression (≥1% vs <1%/not evaluable/indeterminate)",
+          "brain metastases (presence vs absence)",
+          "smoking history (current/former vs never)",
+          "previous osimertinib use (yes vs no)"
+        ]
+      },
+      "estimate": 0.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.61,
+        "upper": 1.1
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095864/",
+        "location": "Results, Efficacy",
+        "text": "Median OS was 19.4 months (95% CI, 16.1 to 21.0) with nivolumab plus chemotherapy versus 15.9 months (95% CI, 14.0 to 18.8) with chemotherapy (HR, 0.82 [95% CI, 0.61 to 1.10]), with 18-month OS rates of 54% and 46%, respectively (Fig 4)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "294 were randomly assigned to the nivolumab plus chemotherapy arm (n = 144) and chemotherapy arm (n = 150) … At database lock (April 25, 2022), the minimum and median follow-ups were 18.2 and 38.1 months, respectively"
+      }
+    },
+    {
+      "id": "38252907-os-median",
+      "cohort": "p537-cm722-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 722 randomly assigned patients (nivolumab plus chemotherapy n = 144 vs chemotherapy n = 150)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "followUp": {
+        "statistic": "median",
+        "value": 38.1,
+        "unit": "months"
+      },
+      "nAnalysed": 294,
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "n": 144,
+          "median": 19.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 16.1,
+            "upper": 21.0
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 150,
+          "median": 15.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 14.0,
+            "upper": 18.8
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095864/",
+        "location": "Results, Efficacy",
+        "text": "Median OS was 19.4 months (95% CI, 16.1 to 21.0) with nivolumab plus chemotherapy versus 15.9 months (95% CI, 14.0 to 18.8) with chemotherapy (HR, 0.82 [95% CI, 0.61 to 1.10]), with 18-month OS rates of 54% and 46%, respectively (Fig 4)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "294 were randomly assigned to the nivolumab plus chemotherapy arm (n = 144) and chemotherapy arm (n = 150) … At database lock (April 25, 2022), the minimum and median follow-ups were 18.2 and 38.1 months, respectively"
+      }
+    },
+    {
+      "id": "38252907-os-18mo",
+      "cohort": "p537-cm722-itt",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival at 18 months",
+      "endpointType": "clinical",
+      "population": "CheckMate 722 randomly assigned patients (nivolumab plus chemotherapy n = 144 vs chemotherapy n = 150)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 38.1,
+        "unit": "months"
+      },
+      "nAnalysed": 294,
+      "landmark": {
+        "value": 18,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "n": 144,
+          "percent": 54
+        },
+        {
+          "group": "Chemotherapy",
+          "n": 150,
+          "percent": 46
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095864/",
+        "location": "Results, Efficacy",
+        "text": "Median OS was 19.4 months (95% CI, 16.1 to 21.0) with nivolumab plus chemotherapy versus 15.9 months (95% CI, 14.0 to 18.8) with chemotherapy (HR, 0.82 [95% CI, 0.61 to 1.10]), with 18-month OS rates of 54% and 46%, respectively (Fig 4)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "294 were randomly assigned to the nivolumab plus chemotherapy arm (n = 144) and chemotherapy arm (n = 150) … At database lock (April 25, 2022), the minimum and median follow-ups were 18.2 and 38.1 months, respectively"
+      }
+    },
+    {
+      "id": "38252907-orr",
+      "cohort": "p537-cm722-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate",
+      "endpointType": "surrogate",
+      "population": "CheckMate 722 randomly assigned patients (nivolumab plus chemotherapy n = 144 vs chemotherapy n = 150)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Complete or partial response per RECIST v1.1 by blinded independent central review",
+      "nAnalysed": 294,
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "denominator": 144,
+          "percent": 31.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 23.8,
+            "upper": 39.5
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "denominator": 150,
+          "percent": 26.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 19.8,
+            "upper": 34.5
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095864/",
+        "location": "Results, Efficacy",
+        "text": "The ORR was 31.3% (95% CI, 23.8 to 39.5) with nivolumab plus chemotherapy including three patients with CR, versus 26.7% (95% CI, 19.8 to 34.5) with chemotherapy and no CR; the odds ratio was 1.32 (95% CI, 0.78 to 2.23) between arms (Fig 5)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "294 were randomly assigned to the nivolumab plus chemotherapy arm (n = 144) and chemotherapy arm (n = 150)"
+      }
+    },
+    {
+      "id": "38252907-orr-or",
+      "cohort": "p537-cm722-itt",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Objective response rate",
+      "endpointType": "surrogate",
+      "population": "CheckMate 722 randomly assigned patients (nivolumab plus chemotherapy n = 144 vs chemotherapy n = 150)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 294,
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 1.32,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.78,
+        "upper": 2.23
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095864/",
+        "location": "Results, Efficacy",
+        "text": "The ORR was 31.3% (95% CI, 23.8 to 39.5) with nivolumab plus chemotherapy including three patients with CR, versus 26.7% (95% CI, 19.8 to 34.5) with chemotherapy and no CR; the odds ratio was 1.32 (95% CI, 0.78 to 2.23) between arms (Fig 5)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "294 were randomly assigned to the nivolumab plus chemotherapy arm (n = 144) and chemotherapy arm (n = 150)"
+      }
+    },
+    {
+      "id": "38252907-cr",
+      "cohort": "p537-cm722-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response rate in the nivolumab plus chemotherapy arm",
+      "endpointType": "surrogate",
+      "population": "CheckMate 722 nivolumab plus chemotherapy arm (n = 144; no complete responses reported in the chemotherapy arm)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Complete response per RECIST v1.1 by blinded independent central review",
+      "nAnalysed": 144,
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 3,
+          "denominator": 144
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095864/",
+        "location": "Results, Efficacy",
+        "text": "The ORR was 31.3% (95% CI, 23.8 to 39.5) with nivolumab plus chemotherapy including three patients with CR, versus 26.7% (95% CI, 19.8 to 34.5) with chemotherapy and no CR; the odds ratio was 1.32 (95% CI, 0.78 to 2.23) between arms (Fig 5)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "294 were randomly assigned to the nivolumab plus chemotherapy arm (n = 144) and chemotherapy arm (n = 150)"
+      }
+    },
+    {
+      "id": "38252907-dor-median",
+      "cohort": "p537-cm722-responders",
+      "kind": "median-time-to-event",
+      "endpoint": "Duration of response",
+      "endpointType": "surrogate",
+      "population": "CheckMate 722 patients with complete or partial response by blinded independent central review",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "followUp": {
+        "statistic": "median",
+        "value": 38.1,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "median": 6.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.2,
+            "upper": 12.4
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "median": 5.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.1,
+            "upper": 9.9
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095864/",
+        "location": "Results, Efficacy",
+        "text": "The median DOR was 6.7 months (95% CI, 4.2 to 12.4) and 5.6 months (95% CI, 4.1 to 9.9), respectively."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "At database lock (April 25, 2022), the minimum and median follow-ups were 18.2 and 38.1 months, respectively"
+      }
+    },
+    {
+      "id": "38252907-pfs2-hr",
+      "cohort": "p537-cm722-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival after next line of therapy (PFS2)",
+      "endpointType": "surrogate",
+      "population": "CheckMate 722 randomly assigned patients (nivolumab plus chemotherapy n = 144 vs chemotherapy n = 150)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 38.1,
+        "unit": "months"
+      },
+      "nAnalysed": 294,
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.57,
+        "upper": 0.99
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095864/",
+        "location": "Results, Efficacy",
+        "text": "Median PFS2 was 12.0 months for the nivolumab plus chemotherapy arm and 11.2 months for the chemotherapy arm (HR, 0.75 [95% CI, 0.57 to 0.99])."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "294 were randomly assigned to the nivolumab plus chemotherapy arm (n = 144) and chemotherapy arm (n = 150) … At database lock (April 25, 2022), the minimum and median follow-ups were 18.2 and 38.1 months, respectively"
+      }
+    },
+    {
+      "id": "38252907-pfs-egfr-sensitizing",
+      "cohort": "p537-cm722-sensitizing",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "CheckMate 722 post hoc subgroup with classic EGFR-sensitizing mutations (exon 19 deletion or L858R)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 38.1,
+        "unit": "months"
+      },
+      "subgroup": {
+        "definition": "Classic EGFR-sensitizing mutations (exon 19 deletion or L858R)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "CheckMate 722 randomly assigned patients",
+        "prespecified": false
+      },
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 0.97
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095864/",
+        "location": "Results, Efficacy",
+        "text": "For patients with tumors harboring EGFR-sensitizing mutations, median PFS was 5.6 versus 5.4 months, respectively (HR, 0.72 [95% CI, 0.54 to 0.97]; Fig 2C), and for patients who had received one line of previous EGFR TKI, median PFS was 5.6 versus 5.4 months, respectively (HR, 0.72 [95% CI, 0.54 to 0.97]; Fig 2D)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "At database lock (April 25, 2022), the minimum and median follow-ups were 18.2 and 38.1 months, respectively"
+      }
+    },
+    {
+      "id": "38252907-pfs-1l-tki",
+      "cohort": "p537-cm722-1l-tki",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "CheckMate 722 post hoc subgroup with one line of previous EGFR TKI (n = 121 nivolumab plus chemotherapy vs n = 127 chemotherapy)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 38.1,
+        "unit": "months"
+      },
+      "subgroup": {
+        "definition": "One line of previous EGFR TKI",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "CheckMate 722 randomly assigned patients",
+        "prespecified": false
+      },
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 0.97
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095864/",
+        "location": "Results, Efficacy",
+        "text": "For patients with tumors harboring EGFR-sensitizing mutations, median PFS was 5.6 versus 5.4 months, respectively (HR, 0.72 [95% CI, 0.54 to 0.97]; Fig 2C), and for patients who had received one line of previous EGFR TKI, median PFS was 5.6 versus 5.4 months, respectively (HR, 0.72 [95% CI, 0.54 to 0.97]; Fig 2D)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "At database lock (April 25, 2022), the minimum and median follow-ups were 18.2 and 38.1 months, respectively"
+      }
+    },
+    {
+      "id": "38252907-pfs-sensitizing-1l-tki",
+      "cohort": "p537-cm722-sensitizing-1l-tki",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "CheckMate 722 post hoc subgroup with both EGFR-sensitizing mutations and one line of previous EGFR TKI",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 38.1,
+        "unit": "months"
+      },
+      "subgroup": {
+        "definition": "Classic EGFR-sensitizing mutations and one line of previous EGFR TKI",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "CheckMate 722 randomly assigned patients",
+        "prespecified": false
+      },
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "estimate": 0.64,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.47,
+        "upper": 0.88
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095864/",
+        "location": "Results, Efficacy",
+        "text": "As for patients with both tumor EGFR-sensitizing mutations and one line of previous EGFR TKI, median PFS was 6.3 versus 5.4 months, respectively (HR, 0.64 [95% CI, 0.47 to 0.88]; Fig 2E)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "At database lock (April 25, 2022), the minimum and median follow-ups were 18.2 and 38.1 months, respectively"
+      }
+    },
+    {
+      "id": "38252907-pfs-pdl1-ge50",
+      "cohort": "p537-cm722-pdl1-ge50",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "CheckMate 722 exploratory subgroup with tumor PD-L1 ≥50% (PD-L1 IHC 28-8; n = 30 nivolumab plus chemotherapy vs n = 39 chemotherapy)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 38.1,
+        "unit": "months"
+      },
+      "subgroup": {
+        "definition": "Tumor PD-L1 ≥50% (PD-L1 IHC 28-8)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "CheckMate 722 randomly assigned patients",
+        "prespecified": false
+      },
+      "biomarker": "PD-L1 (IHC 28-8 pharmDx)",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.36,
+        "upper": 1.15
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095864/",
+        "location": "Results, Efficacy",
+        "text": "while patients in the nivolumab plus chemotherapy arm with tumor PD-L1 ≥50% had a numerically improved PFS (HR, 0.65 [95% CI, 0.36 to 1.15]; Fig 3D)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "At database lock (April 25, 2022), the minimum and median follow-ups were 18.2 and 38.1 months, respectively"
+      }
+    },
+    {
+      "id": "38252907-ae-any-trae",
+      "cohort": "p537-cm722-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any treatment-related adverse event",
+      "endpointType": "safety",
+      "population": "CheckMate 722 all treated patients (nivolumab plus chemotherapy n = 141 vs chemotherapy n = 143)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "Any-grade treatment-related adverse events reported between first dose and 30 days after last dose (CTCAE v4.0)",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 120,
+          "denominator": 141
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 124,
+          "denominator": 143
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095864/",
+        "location": "Table 2",
+        "text": "Any TRAEs a | 120 (85.1) | 63 (44.7) | 124 (86.7) | 42 (29.4)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "TRAE | Nivolumab Plus Chemotherapy (n = 141), No. (%) | Chemotherapy (n = 143), No. (%)"
+      }
+    },
+    {
+      "id": "38252907-ae-g34-trae",
+      "cohort": "p537-cm722-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 to 4 treatment-related adverse event",
+      "endpointType": "safety",
+      "population": "CheckMate 722 all treated patients (nivolumab plus chemotherapy n = 141 vs chemotherapy n = 143)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or 4 treatment-related adverse events reported between first dose and 30 days after last dose (CTCAE v4.0)",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 63,
+          "denominator": 141
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 42,
+          "denominator": 143
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095864/",
+        "location": "Table 2",
+        "text": "Any TRAEs a | 120 (85.1) | 63 (44.7) | 124 (86.7) | 42 (29.4)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "TRAE | Nivolumab Plus Chemotherapy (n = 141), No. (%) | Chemotherapy (n = 143), No. (%)"
+      }
+    },
+    {
+      "id": "38252907-ae-discont",
+      "cohort": "p537-cm722-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-related adverse events leading to discontinuation",
+      "endpointType": "safety",
+      "population": "CheckMate 722 all treated patients (nivolumab plus chemotherapy n = 141 vs chemotherapy n = 143)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "Any-grade treatment-related adverse events leading to discontinuation reported between first dose and 30 days after last dose",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 21,
+          "denominator": 141
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 11,
+          "denominator": 143
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095864/",
+        "location": "Table 2",
+        "text": "TRAEs leading to discontinuation a | 21 (14.9) | 9 (6.4) | 11 (7.7) | 4 (2.8)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "TRAE | Nivolumab Plus Chemotherapy (n = 141), No. (%) | Chemotherapy (n = 143), No. (%)"
+      }
+    },
+    {
+      "id": "38252907-ae-g34-discont",
+      "cohort": "p537-cm722-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 to 4 treatment-related adverse events leading to discontinuation",
+      "endpointType": "safety",
+      "population": "CheckMate 722 all treated patients (nivolumab plus chemotherapy n = 141 vs chemotherapy n = 143)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or 4 treatment-related adverse events leading to discontinuation reported between first dose and 30 days after last dose",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 9,
+          "denominator": 141
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 4,
+          "denominator": 143
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095864/",
+        "location": "Table 2",
+        "text": "TRAEs leading to discontinuation a | 21 (14.9) | 9 (6.4) | 11 (7.7) | 4 (2.8)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "TRAE | Nivolumab Plus Chemotherapy (n = 141), No. (%) | Chemotherapy (n = 143), No. (%)"
+      }
+    },
+    {
+      "id": "38252907-ae-serious-trae",
+      "cohort": "p537-cm722-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any serious treatment-related adverse event",
+      "endpointType": "safety",
+      "population": "CheckMate 722 all treated patients (nivolumab plus chemotherapy n = 141 vs chemotherapy n = 143)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "Any-grade serious treatment-related adverse events reported between first dose and 30 days after last dose",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 27,
+          "denominator": 141
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 13,
+          "denominator": 143
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095864/",
+        "location": "Table 2",
+        "text": "Serious TRAEs a | 27 (19.1) | 23 (16.3) | 13 (9.1) | 9 (6.3)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "TRAE | Nivolumab Plus Chemotherapy (n = 141), No. (%) | Chemotherapy (n = 143), No. (%)"
+      }
+    },
+    {
+      "id": "38252907-ae-death",
+      "cohort": "p537-cm722-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-related adverse events leading to death",
+      "endpointType": "safety",
+      "population": "CheckMate 722 all treated patients (nivolumab plus chemotherapy n = 141 vs chemotherapy n = 143)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "Treatment-related deaths reported between first day and 100 days after last dose of study therapy",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 2,
+          "denominator": 141
+        },
+        {
+          "group": "Chemotherapy",
+          "numerator": 2,
+          "denominator": 143
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095864/",
+        "location": "Table 2",
+        "text": "Treatment-related deaths b | 2 (1.4) c | 2 (1.4) d"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "TRAE | Nivolumab Plus Chemotherapy (n = 141), No. (%) | Chemotherapy (n = 143), No. (%)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "CheckMate 722 all treated patients (nivolumab plus chemotherapy n = 141 vs chemotherapy n = 143): treatment-related adverse events occurring in ≥10% of patients in either arm (Table 2)",
+      "analysisSet": "safety",
+      "groupBasis": "received-treatment",
+      "gradingSystem": "CTCAE v4.0",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "denominator": 141
+        },
+        {
+          "group": "Chemotherapy",
+          "denominator": 143
+        }
+      ],
+      "events": [
+        {
+          "term": "Anemia",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Nivolumab plus chemotherapy",
+              "n": 22,
+              "percent": 15.6
+            },
+            {
+              "group": "Chemotherapy",
+              "n": 13,
+              "percent": 9.1
+            }
+          ]
+        },
+        {
+          "term": "Nausea",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Nivolumab plus chemotherapy",
+              "n": 3,
+              "percent": 2.1
+            },
+            {
+              "group": "Chemotherapy",
+              "n": 4,
+              "percent": 2.8
+            }
+          ]
+        },
+        {
+          "term": "Decreased neutrophil count",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Nivolumab plus chemotherapy",
+              "n": 16,
+              "percent": 11.3
+            },
+            {
+              "group": "Chemotherapy",
+              "n": 16,
+              "percent": 11.2
+            }
+          ]
+        },
+        {
+          "term": "Decreased WBC count",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Nivolumab plus chemotherapy",
+              "n": 12,
+              "percent": 8.5
+            },
+            {
+              "group": "Chemotherapy",
+              "n": 7,
+              "percent": 4.9
+            }
+          ]
+        },
+        {
+          "term": "Increased ALT",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Nivolumab plus chemotherapy",
+              "n": 6,
+              "percent": 4.3
+            },
+            {
+              "group": "Chemotherapy",
+              "n": 3,
+              "percent": 2.1
+            }
+          ]
+        },
+        {
+          "term": "Increased AST",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Nivolumab plus chemotherapy",
+              "n": 0
+            },
+            {
+              "group": "Chemotherapy",
+              "n": 0
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11095864/",
+        "location": "Table 2",
+        "text": "Anemia 56 (39.7) 22 (15.6) 50 (35.0) 13 (9.1) Nausea 44 (31.2) 3 (2.1) 50 (35.0) 4 (2.8) Decreased neutrophil count 40 (28.4) 16 (11.3) 42 (29.4) 16 (11.2) Decreased WBC count 36 (25.5) 12 (8.5) 34 (23.8) 7 (4.9) Increased ALT 29 (20.6) 6 (4.3) 22 (15.4) 3 (2.1) Increased AST 28 (19.9) 0 23 (16.1) 0"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "TRAE | Nivolumab Plus Chemotherapy (n = 141), No. (%) | Chemotherapy (n = 143), No. (%)"
+      }
+    }
+  ],
+  "38280218": [
+    {
+      "id": "38280218-os-baseline-fksi-total",
+      "cohort": "p537-cm214-fksi-baseline",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointDefinition": "Time from randomization to death due to any cause",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 intermediate- or poor-risk advanced clear-cell RCC patients with baseline FKSI-19 total score (n = 813, pooled across nivolumab plus ipilimumab and sunitinib arms)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 5,
+        "unit": "years"
+      },
+      "nAnalysed": 813,
+      "perUnit": "5-point higher baseline FKSI-19 total score",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "treatment arm (nivolumab plus ipilimumab vs sunitinib)",
+          "IMDC prognostic score (1-2 vs 3-6)",
+          "geographic region"
+        ]
+      },
+      "estimate": 0.834,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.796,
+        "upper": 0.873
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11144972/",
+        "location": "Results, Association Between Baseline HRQoL Scores and OS",
+        "text": "At baseline, FKSI-19 total scores were available for 813 patients. The baseline model demonstrated that baseline HRQoL scores are predictive of OS. During the 5-year follow-up, patients with higher FKSI-19 total scores at baseline had a 16.6% reduction in risk of death (HR = 0.834; 95% CI, 0.796-0.873) than did patients with lower FSKI-19 total scores at baseline (Fig. 1A)."
+      },
+      "context": {
+        "location": "Methods, Statistical Analysis; Results, Association Between Baseline HRQoL Scores and OS; Discussion",
+        "text": "OS was defined as the time from randomization to death due to any cause. … FKSI-19 total score was 5 points … (Fig. 1A; HR < 1 and P < .0001 for each). … minimum follow-up of 5 years"
+      }
+    },
+    {
+      "id": "38280218-os-longitudinal-fksi-total",
+      "cohort": "p537-cm214-fksi-baseline",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointDefinition": "Time from randomization to death due to any cause",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 intermediate- or poor-risk advanced clear-cell RCC patients in the longitudinal time-dependent HRQoL Cox model (pooled arms)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 5,
+        "unit": "years"
+      },
+      "perUnit": "5-point improvement in FKSI-19 total score",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "treatment arm (nivolumab plus ipilimumab vs sunitinib)",
+          "IMDC prognostic score (1-2 vs 3-6)",
+          "geographic region"
+        ]
+      },
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.64,
+        "upper": 0.744
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11144972/",
+        "location": "Results, Association Between Longitudinal HRQoL Scores and OS",
+        "text": "Based on the analyses of the FKSI-19 total scores, every 5-point improvement in total score was associated with a 31% reduction in risk of death (HR = 0.690; 95% CI, 0.640-0.744)."
+      },
+      "context": {
+        "location": "Abstract; Methods, Statistical Analysis; Discussion",
+        "text": "Longitudinal models indicated stronger associations between HRQoL and OS (HR ≤ 0.69; P < .001 for each). … OS was defined as the time from randomization to death due to any cause. … minimum follow-up of 5 years"
+      }
+    },
+    {
+      "id": "38280218-os-longitudinal-fksi-fwb",
+      "cohort": "p537-cm214-fksi-baseline",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointDefinition": "Time from randomization to death due to any cause",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 intermediate- or poor-risk advanced clear-cell RCC patients in the longitudinal time-dependent HRQoL Cox model (pooled arms)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 5,
+        "unit": "years"
+      },
+      "perUnit": "3-point improvement in FKSI-19 function/well-being subscale score",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "treatment arm (nivolumab plus ipilimumab vs sunitinib)",
+          "IMDC prognostic score (1-2 vs 3-6)",
+          "geographic region"
+        ]
+      },
+      "estimate": 0.484,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.406,
+        "upper": 0.578
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11144972/",
+        "location": "Results, Association Between Longitudinal HRQoL Scores and OS",
+        "text": "The largest reduction in risk of death was associated with improvement in the FWB subscale, for which every 3-point improvement in FWB score was associated with a 52% reduction in risk of death (HR = 0.484; 95% CI, 0.406-0.578)."
+      },
+      "context": {
+        "location": "Abstract; Methods, Statistical Analysis; Discussion",
+        "text": "Longitudinal models indicated stronger associations between HRQoL and OS (HR ≤ 0.69; P < .001 for each). … OS was defined as the time from randomization to death due to any cause. … minimum follow-up of 5 years"
+      }
+    },
+    {
+      "id": "38280218-os-landmark-3mo-hr",
+      "cohort": "cm214-intermediate-poor",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointDefinition": "Overall survival after the 3-month landmark from randomization",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 intermediate- or poor-risk advanced clear-cell RCC pooled arms surviving to the 3-month landmark (stable or improved HRQoL vs worsened or unobserved HRQoL)",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 5,
+        "unit": "years"
+      },
+      "group": "Stable or improved HRQoL at 3 months",
+      "referenceGroup": "Worsened or unobserved HRQoL at 3 months",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "baseline HRQoL score",
+          "HRQoL response status at landmark",
+          "treatment arm",
+          "IMDC prognostic score (1-2 vs 3-6)",
+          "geographic region"
+        ]
+      },
+      "estimate": 0.56,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.46,
+        "upper": 0.67
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "chi-squared test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11144972/",
+        "location": "Results, Landmark Analyses",
+        "text": "At the landmark of 3 months, the median OS was 55.9 months for patients with stable or improved HRQoL and 26.0 months for those with worsened or unobserved HRQoL (HR = 0.56; 95% CI, 0.46-0.67; P < .0001; Fig. 2)."
+      },
+      "context": {
+        "location": "Methods, Statistical Analysis and Discussion",
+        "text": "OS was defined as the time from randomization to death due to any cause. … landmarks at 3, 6, 9, and 12 months after randomization were used. … minimum follow-up of 5 years"
+      }
+    },
+    {
+      "id": "38280218-os-landmark-3mo-median",
+      "cohort": "cm214-intermediate-poor",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointDefinition": "Median overall survival from randomization by 3-month landmark FKSI-19 HRQoL status",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 intermediate- or poor-risk advanced clear-cell RCC pooled arms at the 3-month landmark",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Stable or improved HRQoL at 3 months",
+          "median": 55.9
+        },
+        {
+          "group": "Worsened or unobserved HRQoL at 3 months",
+          "median": 26.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11144972/",
+        "location": "Results, Landmark Analyses",
+        "text": "At the landmark of 3 months, the median OS was 55.9 months for patients with stable or improved HRQoL and 26.0 months for those with worsened or unobserved HRQoL (HR = 0.56; 95% CI, 0.46-0.67; P < .0001; Fig. 2)."
+      },
+      "context": {
+        "location": "Methods, Statistical Analysis and Discussion",
+        "text": "OS was defined as the time from randomization to death due to any cause. … landmarks at 3, 6, 9, and 12 months after randomization were used. … minimum follow-up of 5 years"
+      }
+    }
+  ],
+  "38280376": [
+    {
+      "id": "38280376-os-atezo-gemcis-hr",
+      "cohort": "p537-imvigor130-gemcis",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "IMvigor130 metastatic urothelial cancer participants receiving gemcitabine plus cisplatin (atezolizumab plus GemCis n = 137 vs placebo plus GemCis n = 136; data cutoff June 14, 2020)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "definition": "Investigator-selected gemcitabine plus cisplatin backbone",
+        "basis": "received-treatment",
+        "formedAt": "before-randomization",
+        "containedIn": "IMvigor130 arm A (n = 451) and arm C (n = 400)",
+        "prespecified": false
+      },
+      "group": "Atezolizumab plus gemcitabine and cisplatin",
+      "referenceGroup": "Placebo plus gemcitabine and cisplatin",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 0.98
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10897541/",
+        "location": "Results, Cisplatin ± atezolizumab was associated with improved survival outcomes",
+        "text": "Among 451 participants in the atezolizumab plus platinum-based chemotherapy arm, 137 received GemCis and 314 received GemCarbo. Among 400 participants in the placebo plus platinum-based chemotherapy arm, 136 received GemCis and 264 received GemCarbo. Exploratory analyses (data cutoff: June 14, 2020) of the addition of atezolizumab versus placebo to chemotherapy indicated a larger effect on OS when atezolizumab was combined with GemCis (HR = 0.73; 95% CI, 0.54, 0.98) versus GemCarbo (HR = 0.91; 95% CI, 0.75, 1.10) (Figure 1B)."
+      }
+    },
+    {
+      "id": "38280376-os-atezo-gemcarbo-hr",
+      "cohort": "p537-imvigor130-gemcarbo",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "IMvigor130 metastatic urothelial cancer participants receiving gemcitabine plus carboplatin (atezolizumab plus GemCarbo n = 314 vs placebo plus GemCarbo n = 264; data cutoff June 14, 2020)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "definition": "Investigator-selected gemcitabine plus carboplatin backbone",
+        "basis": "received-treatment",
+        "formedAt": "before-randomization",
+        "containedIn": "IMvigor130 arm A (n = 451) and arm C (n = 400)",
+        "prespecified": false
+      },
+      "group": "Atezolizumab plus gemcitabine and carboplatin",
+      "referenceGroup": "Placebo plus gemcitabine and carboplatin",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "estimate": 0.91,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.75,
+        "upper": 1.1
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10897541/",
+        "location": "Results, Cisplatin ± atezolizumab was associated with improved survival outcomes",
+        "text": "Among 451 participants in the atezolizumab plus platinum-based chemotherapy arm, 137 received GemCis and 314 received GemCarbo. Among 400 participants in the placebo plus platinum-based chemotherapy arm, 136 received GemCis and 264 received GemCarbo. Exploratory analyses (data cutoff: June 14, 2020) of the addition of atezolizumab versus placebo to chemotherapy indicated a larger effect on OS when atezolizumab was combined with GemCis (HR = 0.73; 95% CI, 0.54, 0.98) versus GemCarbo (HR = 0.91; 95% CI, 0.75, 1.10) (Figure 1B)."
+      }
+    },
+    {
+      "id": "38280376-os-gemcis-pdl1-median",
+      "cohort": "p537-imvigor130-armc-gemcis",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "IMvigor130 arm C (placebo plus gemcitabine and cisplatin, n = 136) stratified by baseline tumour PD-L1 immune-cell expression (SP142 IC2/3 vs IC0/1)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "biomarker": "PD-L1 on tumor-infiltrating immune cells (Ventana SP142: IC2/3 ≥5% vs IC0/1 <5%)",
+      "groups": [
+        {
+          "group": "PD-L1 IC2/3 (GemCis plus placebo)",
+          "median": 27.89
+        },
+        {
+          "group": "PD-L1 IC0/1 (GemCis plus placebo)",
+          "median": 12.81
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10897541/",
+        "location": "Results, Cisplatin ± atezolizumab was associated with improved survival outcomes",
+        "text": "Participants whose baseline tumors harbored higher versus lower levels of PD-L1 expression on tumor-infiltrating immune cells (ICs) experienced longer OS when treated with GemCis (median OS = 27.89 versus 12.81 months) but not with GemCarbo (median OS = 14.00 versus 13.01 months; Figure 1C)."
+      },
+      "context": {
+        "location": "Results and STAR Methods",
+        "text": "Among 400 participants in the placebo plus platinum-based chemotherapy arm, 136 received GemCis and 264 received GemCarbo. … PD-L1 IC2/3 and IC0/1 indicated PD-L1–expressing tumor-infiltrating ICs covering ≥5% and <5%, of the tumor area, respectively."
+      }
+    },
+    {
+      "id": "38280376-os-gemcarbo-pdl1-median",
+      "cohort": "p537-imvigor130-armc-gemcarbo",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "IMvigor130 arm C (placebo plus gemcitabine and carboplatin, n = 264) stratified by baseline tumour PD-L1 immune-cell expression (SP142 IC2/3 vs IC0/1)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "biomarker": "PD-L1 on tumor-infiltrating immune cells (Ventana SP142: IC2/3 ≥5% vs IC0/1 <5%)",
+      "groups": [
+        {
+          "group": "PD-L1 IC2/3 (GemCarbo plus placebo)",
+          "median": 14.0
+        },
+        {
+          "group": "PD-L1 IC0/1 (GemCarbo plus placebo)",
+          "median": 13.01
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10897541/",
+        "location": "Results, Cisplatin ± atezolizumab was associated with improved survival outcomes",
+        "text": "Participants whose baseline tumors harbored higher versus lower levels of PD-L1 expression on tumor-infiltrating immune cells (ICs) experienced longer OS when treated with GemCis (median OS = 27.89 versus 12.81 months) but not with GemCarbo (median OS = 14.00 versus 13.01 months; Figure 1C)."
+      },
+      "context": {
+        "location": "Results and STAR Methods",
+        "text": "Among 400 participants in the placebo plus platinum-based chemotherapy arm, 136 received GemCis and 264 received GemCarbo. … PD-L1 IC2/3 and IC0/1 indicated PD-L1–expressing tumor-infiltrating ICs covering ≥5% and <5%, of the tumor area, respectively."
+      }
+    },
+    {
+      "id": "38280376-os-gemcis-ic23-atezo-median",
+      "cohort": "p537-imvigor130-gemcis-ic23",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "IMvigor130 participants with PD-L1 IC2/3 tumours receiving gemcitabine plus cisplatin with atezolizumab versus placebo",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "subgroup": {
+        "definition": "PD-L1 SP142 IC2/3 tumours treated with gemcitabine plus cisplatin",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "IMvigor130 participants receiving gemcitabine plus cisplatin",
+        "prespecified": false
+      },
+      "biomarker": "PD-L1 on tumor-infiltrating immune cells (Ventana SP142 IC2/3 ≥5%)",
+      "groups": [
+        {
+          "group": "Atezolizumab plus gemcitabine and cisplatin (PD-L1 IC2/3)",
+          "median": "not-reached"
+        },
+        {
+          "group": "Placebo plus gemcitabine and cisplatin (PD-L1 IC2/3)",
+          "median": 27.89
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10897541/",
+        "location": "Results, Cisplatin ± atezolizumab was associated with improved survival outcomes",
+        "text": "The addition of atezolizumab appeared to further improve OS in participants with PD-L1 IC2/3 tumors treated with GemCis (median OS = not reached versus 27.89 months), whereas a less prominent effect was observed with GemCarbo (median OS = 17.91 versus 14.00 months) (Figures 1C and 1D)."
+      }
+    },
+    {
+      "id": "38280376-os-gemcarbo-ic23-atezo-median",
+      "cohort": "p537-imvigor130-gemcarbo-ic23",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "IMvigor130 participants with PD-L1 IC2/3 tumours receiving gemcitabine plus carboplatin with atezolizumab versus placebo",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "subgroup": {
+        "definition": "PD-L1 SP142 IC2/3 tumours treated with gemcitabine plus carboplatin",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "IMvigor130 participants receiving gemcitabine plus carboplatin",
+        "prespecified": false
+      },
+      "biomarker": "PD-L1 on tumor-infiltrating immune cells (Ventana SP142 IC2/3 ≥5%)",
+      "groups": [
+        {
+          "group": "Atezolizumab plus gemcitabine and carboplatin (PD-L1 IC2/3)",
+          "median": 17.91
+        },
+        {
+          "group": "Placebo plus gemcitabine and carboplatin (PD-L1 IC2/3)",
+          "median": 14.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10897541/",
+        "location": "Results, Cisplatin ± atezolizumab was associated with improved survival outcomes",
+        "text": "The addition of atezolizumab appeared to further improve OS in participants with PD-L1 IC2/3 tumors treated with GemCis (median OS = not reached versus 27.89 months), whereas a less prominent effect was observed with GemCarbo (median OS = 17.91 versus 14.00 months) (Figures 1C and 1D)."
+      }
+    }
+  ]
+}

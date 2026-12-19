@@ -1,0 +1,78 @@
+{
+  "pmid": "38280376",
+  "reviewedBy": "pool-537-worker",
+  "groups": {
+    "Atezolizumab plus gemcitabine and cisplatin": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "atezolizumab plus GemCis",
+      "drugIds": ["atezolizumab", "gemcitabine", "cisplatin"],
+      "evidence": "Among 451 participants in the atezolizumab plus platinum-based chemotherapy arm, 137 received GemCis and 314 received GemCarbo."
+    },
+    "Atezolizumab plus gemcitabine and carboplatin": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "atezolizumab plus GemCarbo",
+      "drugIds": ["atezolizumab", "gemcitabine", "carboplatin"],
+      "evidence": "Among 451 participants in the atezolizumab plus platinum-based chemotherapy arm, 137 received GemCis and 314 received GemCarbo."
+    },
+    "Placebo plus gemcitabine and cisplatin": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo plus GemCis",
+      "drugIds": ["gemcitabine", "cisplatin"],
+      "evidence": "Among 400 participants in the placebo plus platinum-based chemotherapy arm, 136 received GemCis and 264 received GemCarbo."
+    },
+    "Placebo plus gemcitabine and carboplatin": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo plus GemCarbo",
+      "drugIds": ["gemcitabine", "carboplatin"],
+      "evidence": "Among 400 participants in the placebo plus platinum-based chemotherapy arm, 136 received GemCis and 264 received GemCarbo."
+    },
+    "Atezolizumab plus gemcitabine and cisplatin (PD-L1 IC2/3)": {
+      "decision": "not-an-arm",
+      "note": "Biomarker-restricted subset (PD-L1 IC2/3) of the atezolizumab plus GemCis subgroup in IMvigor130 arm A.",
+      "evidence": "The addition of atezolizumab appeared to further improve OS in participants with PD-L1 IC2/3 tumors treated with GemCis (median OS = not reached versus 27.89 months)"
+    },
+    "Placebo plus gemcitabine and cisplatin (PD-L1 IC2/3)": {
+      "decision": "not-an-arm",
+      "note": "Biomarker-restricted subset (PD-L1 IC2/3) of the placebo plus GemCis subgroup in IMvigor130 arm C.",
+      "evidence": "The addition of atezolizumab appeared to further improve OS in participants with PD-L1 IC2/3 tumors treated with GemCis (median OS = not reached versus 27.89 months)"
+    },
+    "Atezolizumab plus gemcitabine and carboplatin (PD-L1 IC2/3)": {
+      "decision": "not-an-arm",
+      "note": "Biomarker-restricted subset (PD-L1 IC2/3) of the atezolizumab plus GemCarbo subgroup in IMvigor130 arm A.",
+      "evidence": "whereas a less prominent effect was observed with GemCarbo (median OS = 17.91 versus 14.00 months) (Figures 1C and 1D)."
+    },
+    "Placebo plus gemcitabine and carboplatin (PD-L1 IC2/3)": {
+      "decision": "not-an-arm",
+      "note": "Biomarker-restricted subset (PD-L1 IC2/3) of the placebo plus GemCarbo subgroup in IMvigor130 arm C.",
+      "evidence": "whereas a less prominent effect was observed with GemCarbo (median OS = 17.91 versus 14.00 months) (Figures 1C and 1D)."
+    },
+    "PD-L1 IC2/3 (GemCis plus placebo)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PD-L1",
+      "evidence": "PD-L1 IC2/3 and IC0/1 indicated PD-L1–expressing tumor-infiltrating ICs covering ≥5% and <5%, of the tumor area, respectively."
+    },
+    "PD-L1 IC0/1 (GemCis plus placebo)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PD-L1",
+      "evidence": "PD-L1 IC2/3 and IC0/1 indicated PD-L1–expressing tumor-infiltrating ICs covering ≥5% and <5%, of the tumor area, respectively."
+    },
+    "PD-L1 IC2/3 (GemCarbo plus placebo)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PD-L1",
+      "evidence": "PD-L1 IC2/3 and IC0/1 indicated PD-L1–expressing tumor-infiltrating ICs covering ≥5% and <5%, of the tumor area, respectively."
+    },
+    "PD-L1 IC0/1 (GemCarbo plus placebo)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PD-L1",
+      "evidence": "PD-L1 IC2/3 and IC0/1 indicated PD-L1–expressing tumor-infiltrating ICs covering ≥5% and <5%, of the tumor area, respectively."
+    }
+  }
+}

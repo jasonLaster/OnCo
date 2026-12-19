@@ -690,6 +690,15 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ["mcrc-kn-os", "mcrc-kn-os", [
     stratum("36369901-os-hr", "Patients enrolled in Asia (Japan, Korea, Singapore, and Taiwan)", { subgroup, analysis: postHoc }, "This unplanned post hoc regional subgroup was small and underpowered with high effective crossover from chemotherapy; its hazard ratio interval crosses no effect while pointing in the same direction as the global overall survival result."),
   ]],
+
+  ["mnsclc-checkmate-227-positive", "checkmate-227-os-hr-positive", [
+    stratum(
+      "36223558-os-hr-pdl1-1to49",
+      "Tumor PD-L1 1% to 49%",
+      { analysis: exploratory },
+      "Exploratory five-year CheckMate 227 unstratified subgroup analysis; the study was not powered for subgroups, and the head claim reports all PD-L1 at least 1% at final follow-up.",
+    ),
+  ]],
 ];
 
 /** Run on source slices after the last pool. A restored Convex edition already includes these lines. */

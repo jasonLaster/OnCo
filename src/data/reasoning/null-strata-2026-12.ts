@@ -268,6 +268,16 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ]],
 
   // rcc-treatment
+  // The regional estimate qualifies the whole-trial comparisons. It does not
+  // isolate patients within either gene-expression subgroup.
+  ["rcc-1l-pembrolizumab-axitinib-os-trend", "kn426-os-hr-itt-2025", [
+    stratum("39815637-os", "KEYNOTE-426 participants enrolled in Japan, South Korea or Taiwan", { subgroup, analysis: postHoc },
+      "The regional analysis had an earlier cutoff and few deaths."),
+  ]],
+  ["followup-kn426-os-hr-itt-2025", "kn426-os-hr-itt-2025", [
+    stratum("39815637-os", "KEYNOTE-426 participants enrolled in Japan, South Korea or Taiwan", { subgroup, analysis: postHoc },
+      "The regional estimate covers only part of the trial and cannot establish a change in effect over time."),
+  ]],
   ["p168-9er-pfs-hr-claim", "p168-9er-pfs-hr", [
     stratum("cm9er-pfs-hr-fav-2024", "IMDC favourable risk, an additional subgroup analysis", { timeOrigin, subgroup },
       "The subgroup report follows the same trial for longer."),

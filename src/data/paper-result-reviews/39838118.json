@@ -1,0 +1,37 @@
+{
+  "pmid": "39838118",
+  "reviewedBy": "Codex",
+  "endpoints": {
+    "Surgery performed": {
+      "decision": "none",
+      "note": "The available endpoints do not distinguish this surgical outcome."
+    },
+    "Surgery delayed": {
+      "decision": "none",
+      "note": "The available endpoints do not distinguish this surgical outcome."
+    },
+    "Breast-conserving surgery": {
+      "decision": "none",
+      "note": "The available endpoints do not distinguish this surgical outcome."
+    },
+    "Mastectomy": {
+      "decision": "none",
+      "note": "The available endpoints do not distinguish this surgical outcome."
+    },
+    "Surgery delayed by an adverse event": {
+      "decision": "none",
+      "note": "A delay in surgery is distinct from stopping treatment or interrupting a drug dose."
+    },
+    "Fatal adverse event unrelated to treatment": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "In the neoadjuvant treatment phase, there were three (1.1%) grade 5 treatment-unrelated events in the nivolumab arm (one due to COVID-19; two due to pulmonary embolism, of which one occurred within a week postrecovery from COVID-19) and none in the placebo arm."
+    },
+    "Death attributed to study drug toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "In addition, two further deaths in the nivolumab arm were deemed related to study drug toxicity, although not reported as grade 5 (because of the extended time interval between AE onset and death): pneumonitis (61 days after final dose of neoadjuvant treatment) and hepatitis (51 days after final dose of neoadjuvant treatment); no deaths due to study drug toxicity were reported with placebo.",
+      "note": "The investigators attributed these delayed deaths to toxicity and did not count them as grade 5 events."
+    }
+  }
+}

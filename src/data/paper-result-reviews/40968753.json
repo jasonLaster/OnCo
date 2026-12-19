@@ -1,0 +1,41 @@
+{
+  "pmid": "40968753",
+  "reviewedBy": "Codex",
+  "endpoints": {
+    "Progression or death": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "Definition for PFS was the period from randomization to first documented disease progression (by RECIST 1.1) or death or last contact, while OS was the length of life from randomization day to death, or last contact."
+    },
+    "Partial response": {
+      "decision": "none",
+      "note": "The list has no separate outcome for partial response alone."
+    },
+    "Time to first subsequent therapy or death": {
+      "decision": "canonical",
+      "canonical": "tfst",
+      "evidence": "time to first subsequent therapy (TFST) or death, "
+    },
+    "Death due to an adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "No patient died due to an AE in either arm."
+    }
+  },
+  "groups": {
+    "Atezolizumab plus bevacizumab and chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "experimental arm",
+      "evidence": "Patients in the standard arm received standard therapy of intravenous (i.v.) platinum (cisplatin 50 mg/m2 or carboplatin area under the curve of 5), paclitaxel 175 mg/m2, and bevacizumab 15 mg/kg, administered on day 1 of every 3-week cycle. Patients in the experimental arm received the standard therapy plus i.v. atezolizumab 1,200 mg administered on day 1 every 3 weeks.",
+      "note": "The platinum was either cisplatin or carboplatin."
+    },
+    "Bevacizumab and chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "standard arm",
+      "evidence": "Patients in the standard arm received standard therapy of intravenous (i.v.) platinum (cisplatin 50 mg/m2 or carboplatin area under the curve of 5), paclitaxel 175 mg/m2, and bevacizumab 15 mg/kg, administered on day 1 of every 3-week cycle. Patients in the experimental arm received the standard therapy plus i.v. atezolizumab 1,200 mg administered on day 1 every 3 weeks.",
+      "note": "The platinum was either cisplatin or carboplatin."
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "pmid": "38185538",
+  "reviewedBy": "gemini-4-neon",
+  "endpoints": {
+    "Exposure-adjusted any-grade treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "To account for differences in treatment exposure duration between the treatment arms, TEAE incidence rates was adjusted for the number of patient-treatment years (PTY)."
+    },
+    "Exposure-adjusted grade 3 or higher treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "The time at risk spanned from the start of randomised treatment to the first occurrence of a given TEAE (any grade or grade ≥3) or until 30 d after last treatment administration (including SoC) or 1 d before subsequent treatment for patients without a given TEAE."
+    },
+    "Exposure-adjusted any-grade dry mouth": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "First, the exposure-adjusted incidence per 100 PTY for any-grade acute myelosuppression events, dry eyes, and dry mouth remained higher in the 177Lu-PSMA-617 arm than in the control arm (Fig. 2A, B)."
+    },
+    "Exposure-adjusted grade 3 or higher thrombocytopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The exposure-adjusted incidence of TEAEs per 100 PTY generally appeared to be similar in the 177Lu-PSMA-617 arm and control arm (Table 4)."
+    },
+    "Exposure-adjusted grade 3 or higher anaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The exposure-adjusted incidence of TEAEs per 100 PTY generally appeared to be similar in the 177Lu-PSMA-617 arm and control arm (Table 4)."
+    },
+    "Exposure-adjusted grade 3 or higher acute kidney injury": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Third, the exposure-adjusted incidence per 100 PTY for any-grade musculoskeletal, renal, and liver events and dyspnoea was lower in the 177Lu-PSMA-617 arm than in the control arm (Fig. 2E, F)."
+    },
+    "Late renal toxicity in cycle 6": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Among patients who started cycle 6, late renal toxicity (onset >6 wk after the start of the cycle) occurred in 7/257 (2.7%; Supplementary Table 4); five patients had acute kidney injury (grade 3 in 4 patients), one patient had both elevated blood creatinine (grade 2) and proteinuria (grade 1), and one patient had a decrease in urine output (grade 3)."
+    },
+    "Second primary malignancy": {
+      "decision": "none",
+      "note": "Second primary malignancy during treatment-emergent follow-up has no matching canonical endpoint id."
+    },
+    "Second primary malignancy cumulative probability at 24 weeks": {
+      "decision": "none",
+      "note": "Cumulative probability of a second primary malignancy at 24 weeks has no matching canonical endpoint id."
+    }
+  }
+}

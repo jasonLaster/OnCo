@@ -1,0 +1,55 @@
+{
+  "pmid": "38231126",
+  "reviewedBy": "gemini-4-neon",
+  "groups": {
+    "High-intensity chemotherapy TC": {
+      "decision": "arm",
+      "record": "astral-2",
+      "arm": "Preselected physician treatment choice",
+      "evidence": "Before randomization, the investigator assigned each patient to one of the following TC options given every 28 days based on the prior treatment received, country approval, and local institutional standard practice:"
+    }
+  },
+  "endpoints": {
+    "Complete response or complete response with partial haematologic recovery (CR + CRh)": {
+      "decision": "none",
+      "note": "Composite of complete response and complete response with partial haematologic recovery; distinct from strict cr."
+    },
+    "Complete response or complete response with incomplete count recovery (CR + CRi)": {
+      "decision": "none",
+      "note": "Composite of complete response and complete response with incomplete count recovery; distinct from strict cr."
+    },
+    "Duration of CR + CRh": {
+      "decision": "canonical",
+      "canonical": "dor",
+      "evidence": "The median duration of CR+CRh was twice as long for guadecitabine compared with TC (4.1 vs 2.1 months)."
+    },
+    "Transfusion independence rate": {
+      "decision": "none",
+      "note": "Red blood cell and platelet transfusion independence for at least 8 consecutive weeks has no canonical endpoint id."
+    },
+    "Haematopoietic cell transplantation rate": {
+      "decision": "none",
+      "note": "Proportion undergoing haematopoietic cell transplantation has no canonical endpoint id."
+    },
+    "Any treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Similar treatment-emergent AE rates were observed with guadecitabine and TC (both 97%)."
+    },
+    "Any grade 3 or higher adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "The incidence rates of grade ≥3 AEs were similar for the 2 groups (89% for guadecitabine and 84% for TC)."
+    },
+    "Grade 3 or higher neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Of grade ≥3 AEs that occurred at an incidence rate >5%, neutropenia incidence was significantly higher with guadecitabine vs TC (32% vs 17%; P < .01)."
+    },
+    "Grade 3 or higher febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Adverse events (AEs) were recorded at each visit in all patients who received treatment and were reported using Common Terminology Criteria for Adverse Events v4.03."
+    }
+  }
+}

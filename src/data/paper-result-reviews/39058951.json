@@ -1,0 +1,36 @@
+{
+  "pmid": "39058951",
+  "reviewedBy": "gemini-4-neon (pool 550)",
+  "endpoints": {
+    "Deaths during study treatment (any cause)": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "Deaths during study treatment were reported in 8.4% of patients in the copanlisib arm and 3.5% of patients in the placebo arm."
+    },
+    "Deaths due to adverse events not associated with progressive disease": {
+      "decision": "canonical",
+      "canonical": "other-cause-mortality",
+      "evidence": "The primary cause of death was AEs not associated with PD in both treatment arms and included 6.1% of patients in the copanlisib arm and 1.9% of patients in the placebo arm."
+    },
+    "Copanlisib- or placebo-related treatment-emergent adverse event leading to treatment discontinuation": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "TEAEs related to copanlisib/placebo treatment led to treatment discontinuation in 15.6% of patients in the copanlisib arm and 3.9% in the placebo arm (supplemental Table 3)."
+    },
+    "Any infection treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Infection TEAEs were reported in 74.5% of patients in the copanlisib treatment arm; of these, 28.5% were grade 3, 3.4% were grade 4, and 0.8% were grade 5. In comparison, 55.3% of patients in the placebo treatment arm experienced infection TEAEs, 8.6% of which were grade 3 and none of which were grade 4 or 5."
+    },
+    "Serious pneumonia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pneumonia | 34 (12.9) | 21 (8.0) | 2 (0.8) | 3 (1.2) | 2 (0.8) | 0"
+    },
+    "Serious cytomegalovirus infection": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cytomegalovirus infection | 12 (4.6) | 8 (3.0) | 1 (0.4) | 2 (0.8) | 2 (0.8) | 0"
+    }
+  }
+}

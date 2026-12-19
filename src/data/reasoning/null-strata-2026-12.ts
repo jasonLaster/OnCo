@@ -645,6 +645,9 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
     stratum("38815152-cps10-ghs-ttd-hr", "PD-L1 CPS >=10", {}, "Measures EORTC QLQ-C30 global health status/QoL time to confirmed deterioration rather than the EORTC QLQ-OES18 pain scale."),
     stratum("38815152-escc-cps10-ghs-ttd-hr", "Esophageal squamous cell carcinoma with PD-L1 CPS >=10", {}, "Measures EORTC QLQ-C30 global health status/QoL time to confirmed deterioration rather than the EORTC QLQ-OES18 pain scale."),
   ]],
+  ["39134529-pfs-hr-claim", "39134529-pfs-hr", [
+    stratum("39134529-bm-no-pfs-hr", "No baseline brain metastasis", {}, "No formal interaction test between patients with and without brain metastases was printed."),
+  ]],
 ];
 
 /** Run on source slices after the last pool. A restored Convex edition already includes these lines. */

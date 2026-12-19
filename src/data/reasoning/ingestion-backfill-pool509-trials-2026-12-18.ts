@@ -34,6 +34,10 @@ const limits = {
   "tox": "Only treated participants contributed to safety. They generally took gilteritinib for longer than chemotherapy. The percentages do not account for exposure time or establish differences between regions."
 };
 
+// The COMMODORE rows here come from its exploratory regional analysis. Keep the randomised
+// comparison within each region without claiming an effect across the trial.
+const subgroupKind = (design: PoolDesign): "rate" | "effect" => design === designs.gilt ? "rate" : "effect";
+
 // Each report gives the same overall-survival comparison in three disjoint groups.
 // Show the full set together without treating the groups as independent trials or
 // interpreting a difference between point estimates as a test of interaction.
@@ -42,18 +46,19 @@ function survivalByGroup(
   groups: { result: string; limit: string; unplannedOrUnclear?: boolean; crossesNull?: boolean }[],
 ): Omit<SliceAdditions[string], "cohorts"> {
   const { population, comparatorKind } = design;
+  const kind = subgroupKind(design);
   const arms = { intervention: [...design.intervention], comparator: [...design.comparator] };
   return {
     bindings: groups.map(({ result }) => ({ result, population, ...arms, comparatorKind, endpoint: "overall-survival" })),
     claims: [{
-      id, statement, kind: "effect", situation: population, ...arms,
+      id, statement, kind, situation: population, ...arms,
       outcome: { endpoint: "overall-survival", timeOrigin: "randomization" },
       evidence: groups.map(({ result, limit, unplannedOrUnclear, crossesNull }) => ({
         result, direction: "supports", inference: "randomized-subgroup",
         applicability: {
           analysis: limit,
           ...(unplannedOrUnclear ? { subgroup: limit } : {}),
-          ...(crossesNull ? { imprecise: "The confidence interval includes both benefit and harm." } : {}),
+          ...(kind === "effect" && crossesNull ? { imprecise: "The confidence interval includes both benefit and harm." } : {}),
         },
       })),
     }],
@@ -111,7 +116,7 @@ const additions = {
       "In COMMODORE for relapsed or refractory FLT3-mutated acute myeloid leukaemia, the hazard ratios for death with gilteritinib versus salvage chemotherapy were 0.614 (95% confidence interval 0.385 to 0.981) in China, 0.887 (0.427 to 1.843) in South-East Asia and 0.271 (0.111 to 0.662) in Russia.",
       [
         { result: "40063243-china-os", limit: limits.china },
-        { result: "40063243-sea-os", limit: limits.other, unplannedOrUnclear: true, crossesNull: true },
+        { result: "40063243-sea-os", limit: limits.other + " The confidence interval includes both benefit and harm.", unplannedOrUnclear: true },
         { result: "40063243-russia-os", limit: limits.other, unplannedOrUnclear: true },
       ],
     ),
@@ -122,7 +127,10 @@ const additions = {
 export const pool509 = definePool({
   pool: 509, results: batch, additions, designs, limits,
   rules: {
-    kind: r => r.endpointType === "safety" ? "safety" : r.groupBasis === "measured-characteristic" ? "prognosis" : r.groupBasis === "single-group" ? "rate" : "effect",
+    kind: (r, { design }) => r.endpointType === "safety" ? "safety"
+      : r.groupBasis === "measured-characteristic" ? "prognosis"
+      : r.groupBasis === "single-group" ? "rate"
+      : r.subgroup ? subgroupKind(design) : "effect",
     inference: r => r.endpointType === "safety" ? "rate-description" : r.groupBasis === "measured-characteristic" ? "prognostic-association" : r.groupBasis === "single-group" ? "observational-rate" : r.subgroup ? "randomized-subgroup" : "randomized-comparison",
     uncontrolled: { when: r => r.groupBasis === "single-group", note: "There was no comparison group for this estimate." },
   },

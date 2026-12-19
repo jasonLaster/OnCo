@@ -1,0 +1,21 @@
+# Clinical judgment
+
+Run `bun run scripts/eval-agent-ablation/run.ts --model opus --set judgment`. For a paired repeat append `--arms full-graph,guided-graph`. Use the same clean revision and input version. See [eval receipts](ARCHIVE.md). The older [combined decisions](PLANS.md) remain separate.
+
+These ten synthetic tumor boards test a narrow question. Given a stated evidence standard, which paths remain open for discussion, which are outside that evidence and what missing information would resolve the choice? No probabilities, dates or utilities need to be calculated. The cases do not prescribe care, establish trial availability or cover every eligibility criterion. A failure to match a study does not prohibit a treatment.
+
+## Scoring before running
+
+The primary comparison counts complete **clinical actions** per case. All four independent decisions must match in one well-formed response. Each row starts from the original vignette. An unchanged decision can be correct. Count individual actions as a secondary diagnostic, clustered within the case. The separate **answer** check adds an evidence limitation. The **full rubric** also requires each source identifier in the correct role. A model can pass the clinical choices with no citations. Explanations are required but their quality needs human review. Errors count as failures. Inspect discordant actions before interpreting differences. The cases are authored, open, small and reused across conditions. Repeats measure variability on these same cases.
+
+## Evidence snapshot
+
+For this set only, reading a matching paper includes the same short methods summary across retrieval conditions. Entity and graph readers can also retrieve registry records. Paper retrieval cannot read registries. Search ranking is unchanged. The two graph conditions have identical permissions. No question, answer key or generated rationale is in the retrieval layer. Protocol summaries supplement excerpts that omit trial methods. They are versioned with the input bundle and are never written to public clinical records.
+
+- **Nipple and skin**. [OPBC consensus](https://pmc.ncbi.nlm.nih.gov/articles/PMC6245050/) sections on skin and nipple contraindications and retroareolar pathology. [Wu matched distance cohort](https://pubmed.ncbi.nlm.nih.gov/33423119/) methods and conclusion. Preserve the distinction between a majority vote, consensus, and an unresolved choice. A return to theatre and a potential delay motivate the question. Neither study gives a patient-specific trade-off.
+- **Multiple lesions**. [Alliance Z11102](https://pmc.ncbi.nlm.nih.gov/articles/PMC10256355/) eligibility, protocol amendments, radiation and exploratory MRI analysis. Apply the amended criteria.
+- **Margin review**. [DCIS consensus guideline](https://pmc.ncbi.nlm.nih.gov/articles/PMC5477830/) sections on negative margins and DCIS with invasive cancer. A close negative margin prompts judgment about residual tissue. It does not determine the operation.
+- **Radiation fields**. [NSABP B-51](https://pmc.ncbi.nlm.nih.gov/articles/PMC12269788/) eligibility, randomized interventions and discussion of isolated cells. Identify the trial arm, without inferring equivalence.
+- **Germline status and timing**. [OlympiA](https://pmc.ncbi.nlm.nih.gov/articles/PMC9126186/) patient eligibility, local therapy and chemotherapy sequence. [CREATE-X](https://pubmed.ncbi.nlm.nih.gov/28564564/) methods and comparator. The sequence question concerns the trial window, not a prescribing deadline.
+- **Platinum substitution**. [EA1131](https://pmc.ncbi.nlm.nih.gov/articles/PMC8577688/) eligibility, PAM50 analysis populations and noninferiority conclusion.
+- **Sacituzumab govitecan**. [ASPRIA](https://clinicaltrials.gov/study/NCT04434040) and [ASCENT-05](https://clinicaltrials.gov/study/NCT05633654) eligibility and arms as reviewed December 2026. Keep specimen timing, pulmonary history, receptor cutoffs and prior treatment distinct. Referral here means a paper prescreen using the stated gates only.

@@ -58,7 +58,7 @@ export function listTools(arm: Arm) {
   }));
 }
 
-export async function invoke(arm: Arm, name: string, args: unknown) {
+export async function invoke(arm: Arm, name: string, args: unknown, protocols = false) {
   const t = spec.get(name);
   if (!t?.allowed.includes(arm)) throw new Error("Tool unavailable");
   const parsed = t.schema.safeParse(args);
@@ -66,7 +66,7 @@ export async function invoke(arm: Arm, name: string, args: unknown) {
     .some(k => parsed.data[k] !== undefined))) throw new Error("Invalid arguments");
   // Initialize stdio before loading the corpus. No benchmark tasks or grader imported.
   const { lookup } = await import("./corpus");
-  return lookup(arm, name, parsed.data);
+  return lookup(arm, name, parsed.data, protocols);
 }
 
 // Oversized MCP replies can be moved to a file by the CLI. The isolated model
@@ -117,7 +117,7 @@ export function lookupBudget(limit: number, log?: string) {
   const spent = log && existsSync(log) ? readFileSync(log, "utf8").split("\n").filter(Boolean).length : 0;
   return { remaining: Math.max(0, limit - spent) };
 }
-export async function handle(arm: Arm, line: string, log?: string, budget?: ReturnType<typeof lookupBudget>) {
+export async function handle(arm: Arm, line: string, log?: string, budget?: ReturnType<typeof lookupBudget>, protocols = false) {
   const failure = (code: number, message: string, id: unknown = null) =>
     ({ jsonrpc: "2.0", id, error: { code, message } });
   let raw: unknown;
@@ -146,7 +146,7 @@ export async function handle(arm: Arm, line: string, log?: string, budget?: Retu
         isError = true;
       } else try {
         if (budget) budget.remaining--;
-        const value = await invoke(arm, tool, args);
+        const value = await invoke(arm, tool, args, protocols);
         found = value != null && value !== "" && !(Array.isArray(value) && !value.length) &&
           !(typeof value === "object" && "invalidSituation" in value);
         text = typeof value === "string" ? value : JSON.stringify(value ?? null);
@@ -173,13 +173,13 @@ export async function handle(arm: Arm, line: string, log?: string, budget?: Retu
 }
 
 async function main() {
-  const { values } = parseArgs({ options: { arm: { type: "string" }, log: { type: "string" }, lookups: { type: "string" } } });
+  const { values } = parseArgs({ options: { protocols: { type: "boolean" }, arm: { type: "string" }, log: { type: "string" }, lookups: { type: "string" } } });
   const arm = z.enum(["paper-rag", "entities", "full-graph"]).parse(values.arm);
   const budget = values.lookups === undefined ? undefined :
     lookupBudget(z.coerce.number().int().positive().parse(values.lookups), values.log);
   for await (const line of createInterface({ input: process.stdin, crlfDelay: Infinity })) {
     if (!line.trim()) continue;
-    const response = await handle(arm, line, values.log, budget);
+    const response = await handle(arm, line, values.log, budget, values.protocols);
     if (response) process.stdout.write(JSON.stringify(response) + "\n");
   }
 }

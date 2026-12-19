@@ -15,6 +15,7 @@ import { evidence } from "./evidence";
 import { research } from "./research";
 import { briefs } from "./briefs";
 import { transfer } from "./transfer";
+import { judgment } from "./judgment";
 import { plans } from "./plans";
 import { decisionPrompt, scoreDecision } from "./decision-grader";
 import { gradeAnswer, report, summarizeRun, type Result } from "./grader";
@@ -22,10 +23,10 @@ import { gradeAnswer, report, summarizeRun, type Result } from "./grader";
 const server = fileURLToPath(new URL("./mcp-server.ts", import.meta.url));
 const execute = promisify(execFile);
 
-export function cliArgs(condition: Condition, model: string, log: string, question: string, lookups?: number) {
+export function cliArgs(condition: Condition, model: string, log: string, question: string, lookups?: number, protocols = false) {
   const arm = permission(condition);
   const mcpServers = arm === "bare" ? {} : {
-    onco: { command: process.execPath, args: ["run", server, "--arm", arm, "--log", log, ...(lookups ? ["--lookups", String(lookups)] : [])] },
+    onco: { command: process.execPath, args: ["run", server, "--arm", arm, "--log", log, ...(protocols ? ["--protocols"] : []), ...(lookups ? ["--lookups", String(lookups)] : [])] },
   };
   return ["-p", "--model", model, "--tools", "", "--strict-mcp-config", "--mcp-config",
     JSON.stringify({ mcpServers }), "--allowedTools", "mcp__onco__*", "--no-session-persistence",
@@ -39,8 +40,8 @@ const response = z.object({
 });
 
 export function selectTasks(set: string, only?: string): (Task | Decision)[] {
-  const banks = { core: tasks, decisions, evidence, research, briefs, transfer, plans };
-  if (!Object.hasOwn(banks, set)) throw Error("Choose --set core, decisions, evidence, research, briefs, transfer or plans");
+  const banks = { core: tasks, decisions, evidence, research, briefs, transfer, plans, judgment };
+  if (!Object.hasOwn(banks, set)) throw Error("Choose --set core, decisions, evidence, research, briefs, transfer, plans or judgment");
   const bank = banks[set as keyof typeof banks];
   if (only === undefined) return bank;
   const selected = bank.filter(t => t.id === only);
@@ -63,7 +64,7 @@ async function runOne(task: Task | Decision, arm: Condition, model: string, root
   const env = Object.fromEntries(["HOME", "USER", "PATH", "LANG", "TMPDIR", "SHELL", "LOGNAME"]
     .map(k => [k, process.env[k]])) as NodeJS.ProcessEnv;
   try {
-    const { stdout } = await execute("claude", cliArgs(arm, model, log, question, lookups), {
+    const { stdout } = await execute("claude", cliArgs(arm, model, log, question, lookups, task.category.endsWith(" judgment")), {
       cwd, env, timeout: 240_000, maxBuffer: 8_000_000, encoding: "utf8",
     });
     const raw = JSON.parse(stdout);
@@ -110,7 +111,7 @@ async function main() {
   const allowed = available(v.set!);
   const selected = v.arms === undefined ? [...allowed] : [...new Set(v.arms.split(",").map(a => z.enum(conditions).parse(a)))];
   const studies = isEvidenceSet(v.set);
-  if (!studies && selected.includes("guided-graph")) throw Error("Use guided-graph with --set evidence, research, briefs, transfer or plans");
+  if (!studies && selected.includes("guided-graph")) throw Error("Use guided-graph with --set evidence, research, briefs, transfer, plans or judgment");
   const bank = selectTasks(v.set!, v.case);
   const limit = z.coerce.number().int().positive().parse(v.limit ?? bank.length);
   const concurrency = z.coerce.number().int().positive().parse(v.concurrency);

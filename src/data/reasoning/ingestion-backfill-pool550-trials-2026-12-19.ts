@@ -108,7 +108,7 @@ type DesignKey = keyof typeof designs;
 
 const limits = {
   chronosPrimary:
-    "CHRONOS-4 did not meet its primary progression-free survival endpoint (one-sided alpha 0.025); exact event counts by arm are not printed, treatment was capped at one year, and higher toxicity shortened copanlisib exposure.",
+    "CHRONOS-4 did not meet its primary progression-free survival endpoint (one-sided alpha 0.025); event counts by arm are printed only in the subgroup figure, treatment was capped at one year, and higher toxicity shortened copanlisib exposure.",
   chronosOs:
     "Overall survival in CHRONOS-4 was not yet mature at 54.6 months median follow-up (median not estimable in either arm), and exact death counts by arm are not printed.",
   chronosSecondary:
@@ -119,10 +119,12 @@ const limits = {
     "Safety analysis set is as-treated (two patients randomised to placebo received copanlisib by mistake and were analysed in the copanlisib arm); Discussion prints higher cytomegalovirus percentages than Results Safety and the adverse-event table.",
   chronosSubgroup:
     "Descriptive histologic or baseline subgroup analysis with no formal interaction test printed; the efficacy table misprints the placebo follicular lymphoma denominator relative to baseline and supplemental tables.",
+  chronosHeavilyTreated:
+    "Exploratory subgroup with few patients, no multiplicity control and no formal interaction test printed. The one-sided P-value does not fit its confidence interval, which lies well above no effect. The supplement prints the same P-value for patients with two prior lines, so it may have been copied from that group.",
   chronosExploratory:
     "Exploratory subgroup analysis with small sample size, no multiplicity control, and no formal interaction test printed.",
   flalterPrimary:
-    "FL-ALTER compared against first-generation gefitinib (not a third-generation EGFR TKI such as osimertinib) in an exclusively Chinese population; the full analysis set excluded randomised patients who received no dose (155 per arm of 315 randomised).",
+    "FL-ALTER compared against first-generation gefitinib (not a third-generation EGFR TKI such as osimertinib) in an exclusively Chinese population; the full analysis set excluded randomised patients who received no dose (155 per arm of 315 randomised). The overall row of the subgroup figure prints fewer events and a slightly wider interval than the text, without explaining why.",
   flalterOs:
     "Overall survival in FL-ALTER was immature at the data cutoff (thirty-eight vs 33 deaths across 155 vs 155 patients; median not reached in the placebo arm), and subsequent third-generation EGFR TKI therapy was common.",
   flalterSecondary:
@@ -134,7 +136,7 @@ const limits = {
   flalterSafety:
     "Descriptive safety analysis in 155 treated patients per arm; the adverse-event table rounds 77/155 grade >=3 TEAEs to 50.0% whereas Abstract and text report 49.7%, and cause-of-death terms differ slightly between text and the table footnote.",
   att4PostHoc:
-    "All ATTRACTION-4 three-year follow-up analyses were performed post hoc in Japan, South Korea and Taiwan without exact event counts or median follow-up printed; subsequent nivolumab use in the placebo arm was common.",
+    "All ATTRACTION-4 three-year follow-up analyses were performed post hoc in Japan, South Korea and Taiwan. Death counts are printed only in the subgroup figure and median follow-up is not printed; subsequent nivolumab use in the placebo arm was common.",
   att4Landmark:
     "Post hoc landmark OS analysis selects only patients still alive at each time point and prints unstratified HRs without confidence intervals; conditioning on post-randomisation survival is not a randomised treatment effect and does not show benefit growing over time.",
   att4Responder:
@@ -382,7 +384,7 @@ export const pool550 = definePool<DesignKey, LimitKey>({
     ["39058951-pfs-median", "chronosAll", "progression-free-survival", "chronosPrimary",
       "In CHRONOS-4 for relapsed indolent B-cell NHL (median follow-up 47.1 months), centrally reviewed median progression-free survival was 32.9 months (95% CI 24.4 to 38.6; n = 262) with copanlisib plus rituximab and bendamustine versus 33.3 months (95% CI 27.8 to 42.8; n = 262) with placebo plus rituximab and bendamustine."],
     ["39058951-os-hr", "chronosAll", "overall-survival", "chronosOs",
-      "In CHRONOS-4 for relapsed indolent B-cell NHL (n = 524; median follow-up 54.6 months), overall survival data were immature with no difference between copanlisib plus rituximab and bendamustine and placebo plus rituximab and bendamustine (HR 1.13, 95% CI 0.80 to 1.60, crossing no effect; one-sided P = 0.76)."],
+      "In CHRONOS-4 for relapsed indolent B-cell NHL (n = 524; median follow-up 54.6 months), overall survival data were immature with no clear difference between copanlisib plus rituximab and bendamustine and placebo plus rituximab and bendamustine (HR 1.13, 95% CI 0.80 to 1.60, crossing no effect; one-sided P = 0.76)."],
     ["39058951-orr", "chronosAll", "objective-response", "chronosSecondary",
       "In CHRONOS-4 for relapsed indolent B-cell NHL, centrally reviewed objective response rate was 224 of 262 patients (85.5%, 95% CI 80.6 to 89.5) with copanlisib plus rituximab and bendamustine versus 227 of 262 (86.6%, 95% CI 81.9 to 90.5) with placebo plus rituximab and bendamustine."],
     ["39058951-crr", "chronosAll", "complete-response", "chronosSecondary",
@@ -431,8 +433,8 @@ export const pool550 = definePool<DesignKey, LimitKey>({
       "In the CHRONOS-4 marginal zone lymphoma subgroup (n = 43 vs 49; median follow-up 54.6 months), overall survival was immature with hazard ratio 0.92 (95% CI 0.42 to 2.04, crossing no effect; one-sided P = 0.42) for copanlisib plus rituximab and bendamustine versus placebo plus rituximab and bendamustine."],
     ["39058951-mzl-orr", "chronosMzl", "objective-response", "chronosSubgroup",
       "In the CHRONOS-4 marginal zone lymphoma subgroup, centrally reviewed objective response rate was 39 of 43 patients (90.7%, 95% CI 77.9 to 97.4) with copanlisib plus rituximab and bendamustine versus 43 of 49 (87.8%, 95% CI 75.2 to 95.4) with placebo plus rituximab and bendamustine."],
-    ["39058951-lines3plus-pfs-hr", "chronosAll", "progression-free-survival", "chronosExploratory",
-      "In the CHRONOS-4 exploratory subgroup with 3 or more prior lines of therapy (n = 19 vs 25; median follow-up 47.1 months), median progression-free survival was 19.3 months with copanlisib plus rituximab and bendamustine versus 60.5 months with placebo plus rituximab and bendamustine (HR 6.06, 95% CI 2.14 to 17.20; one-sided P = 0.20)."],
+    ["39058951-lines3plus-pfs-hr", "chronosAll", "progression-free-survival", "chronosHeavilyTreated",
+      "In the CHRONOS-4 exploratory subgroup with 3 or more prior lines of therapy (n = 19 vs 25; median follow-up 47.1 months), median progression-free survival was 19.3 months with copanlisib plus rituximab and bendamustine versus 60.5 months with placebo plus rituximab and bendamustine (HR 6.06, 95% CI 2.14 to 17.20; printed one-sided P = 0.20, which does not fit this interval and looks like a printing error)."],
     ["39058951-age65plus-pfs-hr", "chronosAll", "progression-free-survival", "chronosExploratory",
       "In the CHRONOS-4 exploratory subgroup aged 65 years or older (median follow-up 47.1 months), median progression-free survival was 27.5 months with copanlisib plus rituximab and bendamustine versus 35.0 months with placebo plus rituximab and bendamustine (HR 1.38, 95% CI 0.94 to 2.03, crossing no effect; one-sided P = 0.95)."],
     ["39058951-sll-pfs-hr", "chronosAll", "progression-free-survival", "chronosSubgroup",
@@ -452,7 +454,7 @@ export const pool550 = definePool<DesignKey, LimitKey>({
     ["39134529-pfs-24m", "flalterAll", "progression-free-survival", "flalterPrimary",
       "In FL-ALTER for untreated EGFR-mutated advanced NSCLC, 24-month progression-free survival was 24.0% (95% CI 15.5 to 33.6; n = 155) with gefitinib plus anlotinib versus 12.2% (95% CI 6.4 to 20.0; n = 155) with gefitinib plus placebo."],
     ["39134529-os-hr", "flalterAll", "overall-survival", "flalterOs",
-      "In FL-ALTER for untreated EGFR-mutated advanced NSCLC (n = 155 per arm; median follow-up 18.5 vs 18.2 months), overall survival was immature (38 vs 33 deaths) and did not differ between gefitinib plus anlotinib and gefitinib plus placebo (HR 1.12, 95% CI 0.70 to 1.78, crossing no effect; stratified log-rank P = 0.644)."],
+      "In FL-ALTER for untreated EGFR-mutated advanced NSCLC (n = 155 per arm; median follow-up 18.5 vs 18.2 months), overall survival was immature (38 vs 33 deaths) with no clear difference between gefitinib plus anlotinib and gefitinib plus placebo (HR 1.12, 95% CI 0.70 to 1.78, crossing no effect; stratified log-rank P = 0.644)."],
     ["39134529-os-median", "flalterAll", "overall-survival", "flalterOs",
       "In FL-ALTER for untreated EGFR-mutated advanced NSCLC (immature overall survival with 38 vs 33 deaths), median overall survival was 31.2 months (95% CI 25.7 to not estimable; n = 155) with gefitinib plus anlotinib versus not reached (95% CI 27.1 to not estimable; n = 155) with gefitinib plus placebo."],
     ["39134529-os-24m", "flalterAll", "overall-survival", "flalterOs",
@@ -502,7 +504,7 @@ export const pool550 = definePool<DesignKey, LimitKey>({
     ["39162872-pfs-inv-hr", "att4All", "progression-free-survival", "att4PostHoc",
       "In the post hoc 3-year follow-up of ATTRACTION-4 for untreated HER2-negative advanced gastric or GEJ cancer (n = 724), investigator-assessed progression-free survival was longer with nivolumab plus chemotherapy than placebo plus chemotherapy (median 8.34 vs 6.97 months; HR 0.72, 95% CI 0.61 to 0.86)."],
     ["39162872-os-hr", "att4All", "overall-survival", "att4PostHoc",
-      "In the post hoc three-year follow-up of ATTRACTION-4 for untreated HER2-negative advanced gastric or GEJ cancer (n = 724), overall survival did not differ between nivolumab plus chemotherapy and placebo plus chemotherapy (median 17.45 vs 17.15 months; HR 0.89, 95% CI 0.75 to 1.05, crossing no effect)."],
+      "In the post hoc three-year follow-up of ATTRACTION-4 for untreated HER2-negative advanced gastric or GEJ cancer (n = 724), overall survival showed no clear difference between nivolumab plus chemotherapy and placebo plus chemotherapy (median 17.45 vs 17.15 months; HR 0.89, 95% CI 0.75 to 1.05, crossing no effect)."],
     ["39162872-os-3y", "att4All", "overall-survival", "att4PostHoc",
       "In the post hoc 3-year follow-up of ATTRACTION-4 for untreated HER2-negative advanced gastric or GEJ cancer, 3-year overall survival was 23.9% (n = 362) with nivolumab plus chemotherapy versus 19.4% (n = 362) with placebo plus chemotherapy."],
     ["39162872-os-landmark", "att4All", "overall-survival", "att4Landmark",
@@ -538,9 +540,9 @@ export const pool550 = definePool<DesignKey, LimitKey>({
     ["39173098-crossover-pfs-median", "kn789Crossover", "progression-free-survival", "kn789Crossover",
       "In KEYNOTE-789 among 50 placebo-arm patients who crossed over on study to pembrolizumab monotherapy after progression, median progression-free survival from starting pembrolizumab monotherapy was 7.3 months (95% CI 4.8 to 8.5)."],
     ["39173098-qol-ghs-lsm-diff", "kn789All", "quality-of-life", "kn789Pro",
-      "In KEYNOTE-789 for TKI-resistant EGFR-mutant metastatic nonsquamous NSCLC (PRO population n = 473: 237 vs 236), week-18 EORTC QLQ-C30 global health status/quality of life change did not differ meaningfully between pembrolizumab plus pemetrexed-platinum and placebo plus pemetrexed-platinum (LSM difference 1.59 points, 95% CI -1.93 to 5.10, crossing no effect)."],
+      "In KEYNOTE-789 for TKI-resistant EGFR-mutant metastatic nonsquamous NSCLC (PRO population n = 473: 237 vs 236), week-18 EORTC QLQ-C30 global health status/quality of life change showed no clear difference between pembrolizumab plus pemetrexed-platinum and placebo plus pemetrexed-platinum (LSM difference 1.59 points, 95% CI -1.93 to 5.10, crossing no effect)."],
     ["39173098-pro-ttd-hr", "kn789All", "quality-of-life", "kn789Pro",
-      "In KEYNOTE-789 for TKI-resistant EGFR-mutant metastatic nonsquamous NSCLC (PRO population n = 473: 237 vs 236), time to true deterioration in the composite symptom endpoint of cough, chest pain and dyspnoea did not differ between pembrolizumab plus pemetrexed-platinum and placebo plus pemetrexed-platinum (HR 0.93, 95% CI 0.68 to 1.27, crossing no effect; median not reached vs 17.97 months)."],
+      "In KEYNOTE-789 for TKI-resistant EGFR-mutant metastatic nonsquamous NSCLC (PRO population n = 473: 237 vs 236), time to true deterioration in the composite symptom endpoint of cough, chest pain and dyspnoea showed no clear difference between pembrolizumab plus pemetrexed-platinum and placebo plus pemetrexed-platinum (HR 0.93, 95% CI 0.68 to 1.27, crossing no effect; median not reached vs 17.97 months)."],
     ["39173098-ae-g3to5", "kn789All", "adverse-event", "kn789Safety",
       "In the KEYNOTE-789 as-treated safety population for TKI-resistant EGFR-mutant metastatic nonsquamous NSCLC, grade 3 to 5 any-cause adverse events occurred in 137 of 245 patients (55.9%) with pembrolizumab plus pemetrexed-platinum versus 143 of 246 (58.1%) with placebo plus pemetrexed-platinum."],
     ["39173098-ae-death", "kn789All", "adverse-event", "kn789Safety",

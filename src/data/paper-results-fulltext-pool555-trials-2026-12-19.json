@@ -3932,9 +3932,9 @@
         "text": "Between 2 April 2019 and 5 August 2020, 465 patients were randomized in a 2:1 ratio to either the toripalimab group (n = 309) or the placebo group (n = 156). … By the cutoff date of August 31, 2022, with a median survival follow-up of 21.2 months, the final analysis of overall survival (OS) was triggered by 283 death events."
       },
       "sourceConflict": {
-        "location": "Abstract",
-        "text": "Additionally, the analysis revealed a higher median overall survival (OS, 23.8 months) in the toripalimab group than that in the control group (17.0 months). (HR = 0.69, 95%CI: 0.57–0.93, nominal P = 0.01).",
-        "note": "Both the Abstract and Results print HR 0.69 with 95% CI 0.57–0.93, which do not fit each other on the log scale (the interval's geometric centre is sqrt(0.57 * 0.93) = 0.728, not 0.69). Printed figures are retained verbatim."
+        "location": "Figure 2a (image, transcribed visually)",
+        "text": "Stratified hazard ratio for death, 0.69 (95% CI 0.53- 0.92); P=0.0099",
+        "note": "The Abstract and Results print HR 0.69 with a 95% CI of 0.57 to 0.93. Figure 2a prints the stratified HR 0.69 with 0.53 to 0.92, whose geometric centre is 0.70. The Overall row of the Figure 2b subgroup plot prints 0.73 with 0.573 to 0.933. The text therefore seems to pair the stratified ratio from Figure 2a with the interval from Figure 2b. The values in the text are kept as printed."
       }
     },
     {
@@ -3960,7 +3960,7 @@
         "method": "not-stated"
       },
       "timeOrigin": "randomization",
-      "missingData": "95% confidence intervals for median OS are not printed in the main text.",
+      "missingData": "95% confidence intervals for median OS are printed only in Figure 2, an image.",
       "groups": [
         {
           "group": "Toripalimab plus chemotherapy",
@@ -6988,7 +6988,7 @@
           "age"
         ]
       },
-      "missingData": "Exact fitted sample size for the multivariable Cox model (excluding unknown stage or supportive care if applicable) is not printed in the main text.",
+      "missingData": "The fitted sample size is printed only in the Figure 5 caption: 199 patients and 135 deaths.",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12082160/",
@@ -7032,7 +7032,7 @@
           "age"
         ]
       },
-      "missingData": "Exact fitted sample size for the multivariable Cox model is not printed in the main text.",
+      "missingData": "The fitted sample size is printed only in the Figure 5 caption: 199 patients and 135 deaths.",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12082160/",
@@ -7076,7 +7076,7 @@
           "age"
         ]
       },
-      "missingData": "Exact fitted sample size for the multivariable Cox model is not printed in the main text.",
+      "missingData": "The fitted sample size is printed only in the Figure 5 caption: 199 patients and 135 deaths.",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12082160/",
@@ -7120,7 +7120,7 @@
           "age"
         ]
       },
-      "missingData": "Exact fitted sample size for the multivariable Cox model is not printed in the main text. Non-randomized salvage therapy assignment.",
+      "missingData": "The fitted sample size is printed only in the Figure 5 caption: 199 patients and 135 deaths. Non-randomized salvage therapy assignment.",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12082160/",
@@ -7164,7 +7164,7 @@
           "age"
         ]
       },
-      "missingData": "Exact fitted sample size for the multivariable Cox model is not printed in the main text. Non-randomized salvage therapy assignment; allo-SCT recipients were significantly younger and had controlled disease.",
+      "missingData": "The fitted sample size is printed only in the Figure 5 caption: 199 patients and 135 deaths. Non-randomized salvage therapy assignment; allo-SCT recipients were significantly younger and had controlled disease.",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12082160/",

@@ -35,6 +35,7 @@ const hormones = "Hormone use during follow-up was not randomly assigned. Compar
 const alpineChina = "Only 30 people were in this subgroup. Its estimate points the same way as the main result, so the wide interval reflects the small number and does not contradict it.";
 const alpineReader = "This line uses a different reader of scans from the claim.";
 const alpineCovid = "The Chinese report did not repeat the analysis that set aside deaths from COVID-19.";
+const cm76kStage = "This group includes both stage IIB and stage IIC disease. No separate estimate for each stage is recorded here.";
 const gistExon11 = "Only 31 people were in this subgroup. Its estimate also favours three years, so the interval reflects the small number and does not contradict the main result.";
 
 function stratum(result: string, group: string, applicability: Record<string, string>, detail?: string): EvidenceLine {
@@ -310,6 +311,11 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ["cm76k-rfs-claim", "cm76k-rfs", [
     stratum("cm76k-rfs-mutant", "BRAF V600 mutation", { immature }),
     stratum("cm76k-rfs-unknown", "BRAF V600 status not evaluable or not reported", { immature }),
+  ]],
+  // The stage claim covers stage IIB and IIC together, which is every randomised patient, so these groups lie within it.
+  ["cm76k-rfs-stage-claim", "cm76k-rfs-iib", [
+    stratum("cm76k-rfs-mutant", "BRAF V600 mutation", { immature }, cm76kStage),
+    stratum("cm76k-rfs-unknown", "BRAF V600 status not evaluable or not reported", { immature }, cm76kStage),
   ]],
   ["p04-gu-pivotal-efs-claim", "p04-gu-pivotal-efs", [
     stratum("p04-gu-pivotal-efs-systemic", "Recurrent disease after surgery and systemic therapy", { subgroup, analysis: postHoc }),
@@ -639,11 +645,6 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ]],
   ["gyn-k775-p-pfs", "gyn-k775-p-pfs", [
     stratum("38302725-pfs-pmmr-hr", "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan) with pMMR tumors", { subgroup, analysis: exploratory }),
-  ]],
-  ["38815152-oes18-pain-ttd-hr-claim", "38815152-oes18-pain-ttd-hr", [
-    stratum("38815152-escc-ghs-ttd-hr", "Esophageal squamous cell carcinoma (ESCC)", {}, "Measures EORTC QLQ-C30 global health status/QoL time to confirmed deterioration rather than the EORTC QLQ-OES18 pain scale."),
-    stratum("38815152-cps10-ghs-ttd-hr", "PD-L1 CPS >=10", {}, "Measures EORTC QLQ-C30 global health status/QoL time to confirmed deterioration rather than the EORTC QLQ-OES18 pain scale."),
-    stratum("38815152-escc-cps10-ghs-ttd-hr", "Esophageal squamous cell carcinoma with PD-L1 CPS >=10", {}, "Measures EORTC QLQ-C30 global health status/QoL time to confirmed deterioration rather than the EORTC QLQ-OES18 pain scale."),
   ]],
   ["39134529-pfs-hr-claim", "39134529-pfs-hr", [
     stratum("39134529-bm-no-pfs-hr", "No baseline brain metastasis", {}, "No formal interaction test between patients with and without brain metastases was printed."),

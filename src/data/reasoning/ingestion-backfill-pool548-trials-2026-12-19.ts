@@ -292,14 +292,14 @@ export const pool548 = definePool({
       "eterBenm",
       "progression-free-survival",
       "eterPfs",
-      "In ETER701, for previously untreated extensive-stage small-cell lung cancer, adding benmelstobart and anlotinib to etoposide and carboplatin improved final independent-review progression-free survival versus chemotherapy alone (hazard ratio 0.32, 95% CI 0.26 to 0.41; P < 0.0001; fixed-sequence one-sided alpha 0.205).",
+      "In ETER701, for previously untreated extensive-stage small-cell lung cancer, adding benmelstobart and anlotinib to etoposide and carboplatin improved final independent-review progression-free survival versus chemotherapy alone (hazard ratio 0.32, 95% CI 0.26 to 0.41; P < 0.0001).",
     ],
     [
       "p548-eter701-pfs-hr-anlo",
       "eterAnlo",
       "progression-free-survival",
       "eterPfs",
-      "In ETER701, for previously untreated extensive-stage small-cell lung cancer, adding anlotinib to etoposide and carboplatin improved final independent-review progression-free survival versus chemotherapy alone (hazard ratio 0.44, 95% CI 0.36 to 0.55; P < 0.0001; fixed-sequence one-sided alpha 0.205).",
+      "In ETER701, for previously untreated extensive-stage small-cell lung cancer, adding anlotinib to etoposide and carboplatin improved final independent-review progression-free survival versus chemotherapy alone (hazard ratio 0.44, 95% CI 0.36 to 0.55; P < 0.0001).",
     ],
     [
       "p548-eter701-pfs-med-benm",

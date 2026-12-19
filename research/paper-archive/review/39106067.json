@@ -1,0 +1,157 @@
+{
+  "pmid": "39106067",
+  "version": "PMC11304111.1",
+  "xmlSha256": "6d5a8a8afe42d1595345a727c070714bec9da821fb065593dd7a9925912a3c2a",
+  "supplementSha256": "eb5a964e01f7d21a3a10f1c96e59469739ea83dd5822f41ec2668d2897698570",
+  "checkedOn": "2026-12-19",
+  "status": "The supplement prints eTable 1, eTable 2 and the flow chart as images in supplement 2. Read from the rendered pages. Outside the XML span verifier and published graph.",
+  "population": "EVEREST (SWOG S0931): resected renal cell carcinoma, adjuvant everolimus or placebo, by histology",
+  "notes": "The reasons in eTable 1 add up to the printed group size in all six columns. The durations in eTable 2 add up to the number who stopped early.",
+  "eTable1": {
+    "page": 2,
+    "title": "Reasons for going off-study in each cohort analyzed",
+    "rows": [
+      {
+        "histology": "clear cell",
+        "arm": "everolimus",
+        "n": 626,
+        "completed": 282,
+        "adverseEventOrSideEffect": 233,
+        "refusalUnrelatedToAdverseEvent": 47,
+        "recurrence": 48,
+        "death": 0,
+        "otherNotProtocolSpecified": 16
+      },
+      {
+        "histology": "clear cell",
+        "arm": "placebo",
+        "n": 622,
+        "completed": 430,
+        "adverseEventOrSideEffect": 34,
+        "refusalUnrelatedToAdverseEvent": 42,
+        "recurrence": 88,
+        "death": 0,
+        "otherNotProtocolSpecified": 28
+      },
+      {
+        "histology": "papillary",
+        "arm": "everolimus",
+        "n": 57,
+        "completed": 26,
+        "adverseEventOrSideEffect": 18,
+        "refusalUnrelatedToAdverseEvent": 5,
+        "recurrence": 4,
+        "death": 0,
+        "otherNotProtocolSpecified": 4
+      },
+      {
+        "histology": "papillary",
+        "arm": "placebo",
+        "n": 52,
+        "completed": 37,
+        "adverseEventOrSideEffect": 1,
+        "refusalUnrelatedToAdverseEvent": 6,
+        "recurrence": 8,
+        "death": 0,
+        "otherNotProtocolSpecified": 0
+      },
+      {
+        "histology": "chromophobe",
+        "arm": "everolimus",
+        "n": 53,
+        "completed": 26,
+        "adverseEventOrSideEffect": 21,
+        "refusalUnrelatedToAdverseEvent": 4,
+        "recurrence": 1,
+        "death": 0,
+        "otherNotProtocolSpecified": 1
+      },
+      {
+        "histology": "chromophobe",
+        "arm": "placebo",
+        "n": 46,
+        "completed": 34,
+        "adverseEventOrSideEffect": 1,
+        "refusalUnrelatedToAdverseEvent": 4,
+        "recurrence": 5,
+        "death": 1,
+        "otherNotProtocolSpecified": 1
+      }
+    ]
+  },
+  "eTable2": {
+    "page": 4,
+    "title": "Duration of treatment in each cohort for those who stopped treatment early",
+    "rows": [
+      {
+        "histology": "clear cell",
+        "arm": "everolimus",
+        "stoppedEarly": 344,
+        "months0to3": 166,
+        "months3to6": 101,
+        "from6monthsToBefore54weeks": 77
+      },
+      {
+        "histology": "clear cell",
+        "arm": "placebo",
+        "stoppedEarly": 192,
+        "months0to3": 53,
+        "months3to6": 64,
+        "from6monthsToBefore54weeks": 75
+      },
+      {
+        "histology": "papillary",
+        "arm": "everolimus",
+        "stoppedEarly": 31,
+        "months0to3": 13,
+        "months3to6": 9,
+        "from6monthsToBefore54weeks": 9
+      },
+      {
+        "histology": "papillary",
+        "arm": "placebo",
+        "stoppedEarly": 15,
+        "months0to3": 5,
+        "months3to6": 6,
+        "from6monthsToBefore54weeks": 4
+      },
+      {
+        "histology": "chromophobe",
+        "arm": "everolimus",
+        "stoppedEarly": 27,
+        "months0to3": 12,
+        "months3to6": 8,
+        "from6monthsToBefore54weeks": 7
+      },
+      {
+        "histology": "chromophobe",
+        "arm": "placebo",
+        "stoppedEarly": 12,
+        "months0to3": 4,
+        "months3to6": 5,
+        "from6monthsToBefore54weeks": 3
+      }
+    ]
+  },
+  "supplementalFigure1": {
+    "page": 3,
+    "title": "Flow chart, papillary and chromophobe cohorts together",
+    "notes": "Three of 98 patients assigned placebo never started it. These safety sets match Table 2 in the article (110 and 95), not the denominators in the results text.",
+    "items": [
+      {
+        "arm": "everolimus",
+        "efficacy": 110,
+        "safety": 110,
+        "recurrences": 26,
+        "deaths": 23
+      },
+      {
+        "arm": "placebo",
+        "efficacy": 98,
+        "safety": 95,
+        "recurrences": 21,
+        "deaths": 17
+      }
+    ]
+  }
+}

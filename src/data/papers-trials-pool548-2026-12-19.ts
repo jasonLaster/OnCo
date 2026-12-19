@@ -217,7 +217,7 @@ export const papersPool548: PaperInput[] = [
     caveats: [
       "Only 1,866 of 3,966 randomised patients (3,903 eligible) were tested; the translational cohort had better distant-recurrence prognosis (P = 0.036) and a larger extended letrozole effect on distant recurrence (hazard ratio 0.50 versus 0.92 in the 2,037 excluded patients; treatment-by-inclusion-status interaction P = 0.03).",
       "No multiplicity adjustment was applied across secondary and exploratory endpoints, and the 5.2-year change point for breast cancer-free interval was selected after proportional hazards failed in the High Risk subgroup.",
-      "The PMC supplement archive returned HTTP 404 and Europe PMC ZIP returned HTTP 500 for the online appendix (Appendix Tables A1 to A3 and Appendix Figure A1); only main-text and Tables 1 and 2 results were extracted.",
+      "The results here come from the main text and Tables 1 and 2. Appendix Tables A1 to A3 are printed at the end of the published journal PDF. They agree with the main text, and their extra rows by node status are not recorded as results.",
     ],
   },
 ];

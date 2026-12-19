@@ -511,7 +511,7 @@ const readings: readonly PoolReading<DesignKey, LimitKey>[] = [
     "e1105",
     "progression-free-survival",
     "e1105PfsMv",
-    "In ECOG-ACRIN E1105 in first-line HER2-positive metastatic breast cancer (n = 96, 83 events), the printed multivariable progression-free survival hazard ratio for bevacizumab versus placebo was 1.09 (95% CI 0.61 to 1.97, P = 0.75, crossing no effect).",
+    "In ECOG-ACRIN E1105 in first-line HER2-positive metastatic breast cancer (n = 96, 83 events), the printed multivariable progression-free survival hazard ratio for bevacizumab versus placebo was 1.09 (95% CI 0.61 to 1.97, P = 0.75, crossing no effect). The same table prints identical figures in its overall survival rows, so this value may be a printing error.",
   ],
   [
     "38967884-os-hr",

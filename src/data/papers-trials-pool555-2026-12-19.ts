@@ -65,9 +65,9 @@ export const trialsPool555: TrialInput[] = [
       ],
     },
     setting: "Adults in China with previously untreated locally advanced (stage IIIB or IIIC) or metastatic (stage IVA or IVB) non-small-cell lung cancer without EGFR or ALK mutations",
-    tldr: "Adding toripalimab to first-line chemotherapy prolonged survival in advanced non-small-cell lung cancer without EGFR or ALK mutations, driven by non-squamous disease.",
-    summary: "CHOICE-01 randomly assigned 465 patients in a 2:1 ratio to toripalimab or placebo alongside histology-specific platinum chemotherapy (pemetrexed plus cisplatin or carboplatin for non-squamous disease; nab-paclitaxel plus carboplatin for squamous disease) for four to six cycles, followed by maintenance toripalimab or placebo for up to two years. Active crossover from placebo to toripalimab after progression was allowed. In the prespecified final overall survival analysis after 283 deaths, survival was longer with toripalimab in the overall population and in non-squamous disease, whereas squamous disease showed no survival difference.",
-    result: "Median overall survival was 23.8 months with toripalimab plus chemotherapy versus 17.0 months with placebo plus chemotherapy (printed HR 0.69, 95% CI 0.57 to 0.93; nominal P = 0.01; note the printed interval's geometric centre is approximately 0.73 rather than 0.69). Median overall survival was 27.8 versus 15.9 months in non-squamous disease (HR 0.49, 95% CI 0.35 to 0.69) and 19.6 versus 18.1 months in squamous disease (HR 1.09, 95% CI 0.77 to 1.56).",
+    tldr: "Adding toripalimab to first-line chemotherapy prolonged survival in advanced non-small-cell lung cancer without EGFR or ALK mutations. The benefit was seen in non-squamous disease and was not shown in squamous disease.",
+    summary: "CHOICE-01 randomly assigned 465 patients in a 2:1 ratio to toripalimab or placebo alongside histology-specific platinum chemotherapy (pemetrexed plus cisplatin or carboplatin for non-squamous disease; nab-paclitaxel plus carboplatin for squamous disease) for four to six cycles, followed by maintenance toripalimab or placebo for up to two years. Active crossover from placebo to toripalimab after progression was allowed. In the prespecified final overall survival analysis after 283 deaths, survival was longer with toripalimab in the overall population and in non-squamous disease, whereas no survival benefit was shown in squamous disease.",
+    result: "Median overall survival was 23.8 months with toripalimab plus chemotherapy versus 17.0 months with placebo plus chemotherapy (printed HR 0.69, 95% CI 0.57 to 0.93; nominal P = 0.01; Figure 2a prints the same ratio with an interval of 0.53 to 0.92, which fits it better). Median overall survival was 27.8 versus 15.9 months in non-squamous disease (HR 0.49, 95% CI 0.35 to 0.69) and 19.6 versus 18.1 months in squamous disease (HR 1.09, 95% CI 0.77 to 1.56).",
     arms: [
       {
         name: "Toripalimab 240 mg intravenously every 3 weeks plus platinum-doublet chemotherapy for 4 to 6 cycles, then maintenance toripalimab (with pemetrexed in non-squamous disease) up to 2 years",
@@ -212,7 +212,7 @@ export const papersPool555: PaperInput[] = [
     tldr: "At the prespecified final survival analysis of CHOICE-01, toripalimab plus chemotherapy maintained longer overall survival than placebo plus chemotherapy in non-squamous NSCLC, with no survival gain in squamous NSCLC.",
     summary: "This report gives the prespecified final overall survival analysis (283 deaths at 21.2 months median survival follow-up, data cutoff 31 August 2022), updated safety and exploratory tissue whole-exome and plasma circulating tumour DNA (ctDNA) analyses from the double-blind phase 3 CHOICE-01 trial in China. Because an earlier interim analysis had already crossed the overall survival efficacy boundary, this final analysis is descriptive with nominal P-values.",
     findings: [
-      "Overall survival in the intention-to-treat population was median 23.8 months with toripalimab plus chemotherapy versus 17.0 months with placebo plus chemotherapy (printed HR 0.69, 95% CI 0.57 to 0.93; nominal P = 0.01); three-year overall survival was 32.5% versus 18.4%.",
+      "Overall survival in the intention-to-treat population was median 23.8 months with toripalimab plus chemotherapy versus 17.0 months with placebo plus chemotherapy (HR 0.69, 95% CI 0.57 to 0.93 in the text and 0.53 to 0.92 in Figure 2a; nominal P = 0.01); three-year overall survival was 32.5% versus 18.4%.",
       "In prespecified histology subgroups, median overall survival was 27.8 versus 15.9 months in non-squamous NSCLC (HR 0.49, 95% CI 0.35 to 0.69; nominal P below 0.001) and 19.6 versus 18.1 months in squamous NSCLC (HR 1.09, 95% CI 0.77 to 1.56; nominal P = 0.65). All PD-L1 tumour-cell expression subgroups had confidence intervals crossing 1.",
       "In the placebo arm, 81 of 156 patients (51.9%) crossed over on protocol to toripalimab and 102 of 156 (65.4%) received any subsequent anti-PD-1 or PD-L1 therapy, compared with 53 of 309 (17.2%) in the toripalimab arm.",
       "Grade 3 or higher treatment-emergent adverse events occurred in 78.9% versus 82.1% of patients, while serious adverse events (46.4% vs 35.3%), permanent discontinuation of toripalimab or placebo due to adverse events (15.3% vs 3.2%), grade 3 or higher immune-related adverse events (16.9% vs 3.2%) and fatal treatment-emergent adverse events (5.5% vs 2.6%) were more frequent with toripalimab.",
@@ -220,13 +220,17 @@ export const papersPool555: PaperInput[] = [
     ],
     whatItMeans: "Final survival follow-up supports a survival benefit of toripalimab plus chemotherapy in Chinese patients with non-squamous advanced NSCLC, whereas squamous disease showed no survival advantage despite earlier progression-free survival gains. Exploratory ctDNA and pathway signals require prospective validation.",
     caveats: [
-      "Both the Abstract and Results print overall survival HR 0.69 with 95% CI 0.57 to 0.93, which are mathematically inconsistent on the log scale (the interval's geometric centre is about 0.73 rather than 0.69); the printed values are preserved verbatim.",
+      "Both the Abstract and Results print overall survival HR 0.69 with 95% CI 0.57 to 0.93, which do not fit each other. Figure 2a prints the stratified hazard ratio 0.69 with 0.53 to 0.92, which does fit, and the subgroup plot prints an overall 0.73 with 0.573 to 0.933. The text seems to have paired the first ratio with the second interval. The values in the text are kept as printed.",
       "Because the interim analysis had already crossed the efficacy boundary, this final survival analysis is descriptive and all P-values are nominal. High crossover in the placebo arm (51.9% on protocol; 65.4% any subsequent PD-1 or PD-L1 therapy) affects unadjusted survival contrasts.",
       "The trial enrolled only patients in China, and PD-L1 stratification used a 1% rather than 50% threshold. Biomarker and ctDNA analyses are exploratory, cycle 3 day 1 ctDNA negativity is a post-randomisation subgroup subject to selection bias, and subgroup forest-plot and biomarker hazard ratios appear only in figures.",
     ],
   },
   {
     ...article("40453056", "PMC12082160", "10.1016/j.bneo.2024.100018", "Blood Neoplasia", "NCT00554164", "primary-study"),
+    links: [
+      ...article("40453056", "PMC12082160", "10.1016/j.bneo.2024.100018", "Blood Neoplasia", "NCT00554164", "primary-study").links,
+      { label: "Erratum (Table 1 row label, 2026)", url: "https://doi.org/10.1016/j.bneo.2026.100192" },
+    ],
     id: "paper-duhrsen-petal-10yr-blood-neoplasia-2024",
     name: "Ten-year follow-up of response-guided first-line therapy and relapse treatment in aggressive lymphoma (PETAL)",
     authors: "Dührsen U, Bockisch A, Hertenstein B, et al.",
@@ -246,7 +250,7 @@ export const papersPool555: PaperInput[] = [
       allocation: { method: "randomized", ratio: "1:1", masking: "open-label" },
       arms: [
         { name: "Interim PET-positive: continued (R-)CHOP14 (6 more cycles) vs Burkitt protocol (6 blocks)", role: "experimental", n: 108 },
-        { name: "Interim PET-negative CD20-positive: 4 more cycles R-CHOP vs 4 more cycles R-CHOP plus 2 extra rituximab doses (randomised subset Feb 2010 to Oct 2011)", role: "active-comparator", n: 754 },
+        { name: "Interim PET-negative CD20-positive: 4 more cycles R-CHOP vs 4 more cycles R-CHOP plus 2 extra rituximab doses (randomised subset Feb 2010 to Oct 2011)", role: "active-comparator" },
       ],
     },
     tldr: "At 10.3 years median follow-up in PETAL, 66.0% of all aggressive lymphoma patients were alive and 57.0% were progression-free, while neither interim PET-guided treatment escalation improved outcomes and non-randomised salvage survival reflected strong patient selection.",
@@ -262,7 +266,7 @@ export const papersPool555: PaperInput[] = [
     caveats: [
       "The two separate first-line randomisations (interim PET-positive and interim PET-negative CD20-positive) report their numeric survival curves and hazard ratios only in Figure 3 images, which could not be extracted from text or tables.",
       "Salvage therapy comparisons by transplant type were post hoc and non-randomised with major selection bias: allogeneic transplant recipients were much younger (median age 46 vs 58 for autologous transplant and 68 for non-transplant salvage) and had prior remission with no progression during the preceding line. Relapse care also predated CAR T-cell and bispecific antibody therapies.",
-      "The main text prints odds ratio 0.968 per month (95% CI 0.931 to 0.994; P = 0.019) for interval to relapse and not reaching autologous transplant, whereas Supplemental Table S4 prints 0.962 (matching the interval's geometric centre). Table 1 also mislabels the second transplant row (28 patients) as Auto-SCT instead of Allo-SCT, and prints normal-approximation confidence bounds outside 0% to 100% for three small subgroups.",
+      "The main text prints odds ratio 0.968 per month (95% CI 0.931 to 0.994; P = 0.019) for interval to relapse and not reaching autologous transplant, whereas Supplemental Table S4 prints 0.962 (matching the interval's geometric centre). Table 1 labels the second transplant row (28 patients) as Auto-SCT; an erratum published on 10 February 2026 corrects it to Allo-SCT. Table 1 also prints normal-approximation confidence bounds outside 0% to 100% for three small subgroups.",
     ],
   },
 ];

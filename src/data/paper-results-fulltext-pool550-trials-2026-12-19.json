@@ -21,7 +21,7 @@
       "estimate": 1.13,
       "confidenceInterval": { "levelPercent": 95, "lower": 0.88, "upper": 1.44 },
       "hypothesisTest": { "pValue": 0.83, "relation": "equal", "sidedness": "one-sided", "prespecifiedAlpha": 0.025, "test": "stratified log-rank test" },
-      "missingData": "Exact PFS event counts by arm are not printed in the text or tables.",
+      "missingData": "PFS event counts by arm (132 of 262 and 133 of 262) are printed only in Figure 2, an image.",
       "context": {
         "location": "Results › Patients; Supplemental Methods, BLOODA_ADV-2024-013236-mmc1.pdf PDF page 2",
         "text": "Of 524 randomized patients, an equal distribution of 262 patients were assigned to receive copanlisib or placebo in combination with R-B (supplemental Figure 1). … It was calculated that approximately 280 PFS events would be required to detect a 50% increase in PFS assuming a 1-sided alpha of 0.025, power of 92%, and a randomization ratio of 1:1 between the treatment arms."
@@ -849,6 +849,11 @@
         "location": "Results › PFS; Table 1.",
         "text": "After a median follow-up of 47.1 months, median PFS in the overall iNHL population was 32.9 months (95% confidence interval [CI], 24.4-38.6) in the copanlisib arm vs 33.3 months (95% CI, 27.8-42.8) in the placebo arm (hazard ratio [HR], 1.13; 95% CI, 0.88-1.44; P = .83; Table 3; Figure 1A). … ≥3 | 19 (7.3) | 25 (9.5)"
       },
+      "sourceConflict": {
+        "location": "Supplemental Figure 3 (image, transcribed visually)",
+        "text": "≥3 prior lines: HR 6.06 (2.14–17.20), one-sided P 0.20; 2 prior lines: HR 0.82 (0.51–1.31), one-sided P 0.20",
+        "note": "The hazard ratio and interval agree in the Results text, Figure 2 and Supplemental Figure 3C. The P value does not fit them: an interval that far above 1 would give a one-sided P value close to 1 for superiority of copanlisib. Supplemental Figure 3 prints the same 0.20 in the panel for two prior lines, where it does fit, so it was probably copied across. Figure 2 prints 16 events in 19 patients and 8 events in 25."
+      },
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11416582/",
@@ -876,7 +881,7 @@
       "confidenceInterval": { "levelPercent": 95, "lower": 0.94, "upper": 2.03 },
       "hypothesisTest": { "pValue": 0.95, "relation": "equal", "sidedness": "one-sided" },
       "subgroup": { "definition": "Age >=65 years", "basis": "measured-characteristic", "prespecified": false, "formedAt": "before-randomization", "containedIn": "CHRONOS-4 overall iNHL full analysis set (n = 524)" },
-      "missingData": "Exact age >=65 subgroup sample size is not printed in Table 1 or the Results text.",
+      "missingData": "Events and group sizes for patients aged 65 or over (53 of 102 and 50 of 100) are printed only in Figure 2, an image.",
       "context": {
         "location": "Results › PFS",
         "text": "After a median follow-up of 47.1 months, median PFS in the overall iNHL population was 32.9 months (95% confidence interval [CI], 24.4-38.6) in the copanlisib arm vs 33.3 months (95% CI, 27.8-42.8) in the placebo arm (hazard ratio [HR], 1.13; 95% CI, 0.88-1.44; P = .83; Table 3; Figure 1A)."
@@ -1005,6 +1010,11 @@
       "context": {
         "location": "Results › Patient characteristics; Materials and methods › Statistical analysis; Table 1",
         "text": "Between April 2019 and August 2021, 382 patients were screened for eligibility and 315 patients were eligible for the study and underwent randomization to receive gefitinib plus anlotinib (n = 157) or gefitinib plus placebo (n = 158) (Fig. 1). … To detect this improvement in PFS with 80% power at a two-sided 5% significance level, 192 events (88 with gefitinib plus anlotinib and 104 with gefitinib plus placebo) were required. … All tests were two-tailed with a level of significance set at P ≤ 0.05. … Characteristics | Gefitinib plus anlotinib (n = 155) | Gefitinib plus placebo (n = 155)"
+      },
+      "sourceConflict": {
+        "location": "Figure 2b, Overall row (image, transcribed visually)",
+        "text": "93/155 110/155 0.63 (0.47, 0.83)",
+        "note": "The Results text and Figure 2a print HR 0.64 with 0.48 to 0.80 and 99 and 114 events. The Overall row of the Figure 2b subgroup plot prints HR 0.63 with 0.47 to 0.83 and 93 and 110 events. The article does not explain the difference. The values in the text are kept."
       },
       "source": {
         "section": "full-text",
@@ -1855,7 +1865,7 @@
       "confidenceInterval": { "levelPercent": 95, "lower": 0.75, "upper": 1.05 },
       "statedSignificance": "not-significant",
       "model": { "type": "cox", "stratifiedBy": ["PD-L1 expression", "ECOG PS", "disease status", "geographical region"] },
-      "missingData": "Exact death counts and median follow-up duration are not printed; 30.7% of placebo-arm patients received subsequent nivolumab.",
+      "missingData": "Death counts (272 of 362 and 295 of 362) are printed only in Figure 2b, an image, and median follow-up is not printed; 30.7% of placebo-arm patients received subsequent nivolumab.",
       "context": {
         "location": "Results › Patients",
         "text": "As previously reported, 724 patients were randomized between March 23, 2017, and May 10, 2018, with 362 allocated to nivolumab plus chemotherapy and 362 to placebo plus chemotherapy [11]."

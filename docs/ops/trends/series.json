@@ -6622,6 +6622,97 @@
      "seconds": 105.8
     }
    ]
+  },
+  {
+   "atMs": 1797685269218,
+   "commit": "747099eec",
+   "since": "2026-12-11",
+   "through": "2026-12-18",
+   "windowDays": [
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18"
+   ],
+   "billing": true,
+   "opportunities": [
+    {
+     "title": "Stop paying for failed jobs",
+     "basis": "dollars",
+     "perWeek": 26.36,
+     "sharePct": 26.7
+    },
+    {
+     "title": "Route pools to the setting with the fewest uncached tokens per verified result",
+     "basis": "tokens",
+     "perWeek": 10625659,
+     "sharePct": 18.9
+    },
+    {
+     "title": "Close sandboxes when a run is interrupted",
+     "basis": "dollars",
+     "perWeek": 4.57,
+     "sharePct": 4.6
+    },
+    {
+     "title": "Speed up the five slowest test files",
+     "basis": "hours",
+     "perWeek": 3.98,
+     "sharePct": 2
+    },
+    {
+     "title": "Lower the audit memory request",
+     "basis": "dollars",
+     "perWeek": 1.19,
+     "sharePct": 1.2
+    }
+   ],
+   "regressions": [
+    "Failed-job share of dollars",
+    "Jobs above 90% of their memory",
+    "Output tokens per verified result"
+   ],
+   "slowestTestsNow": [
+    {
+     "file": "src/app/nested-anchors.test.ts",
+     "seconds": 959.6
+    },
+    {
+     "file": "src/lib/reasoning/eval-v4-bias.test.ts",
+     "seconds": 410.6
+    },
+    {
+     "file": "src/app/a11y.test.ts",
+     "seconds": 244.8
+    },
+    {
+     "file": "src/lib/record-sections.test.ts",
+     "seconds": 241.3
+    },
+    {
+     "file": "src/lib/ask.test.ts",
+     "seconds": 189.3
+    },
+    {
+     "file": "src/lib/reasoning/decision-compiler.test.ts",
+     "seconds": 144.2
+    },
+    {
+     "file": "src/lib/reasoning/api-export.test.ts",
+     "seconds": 137
+    },
+    {
+     "file": "src/lib/reasoning/projection.test.ts",
+     "seconds": 132
+    },
+    {
+     "file": "src/lib/reasoning/ingestion-yield.test.ts",
+     "seconds": 107.3
+    },
+    {
+     "file": "scripts/search-health.test.ts",
+     "seconds": 105.8
+    }
+   ]
   }
  ]
 }

@@ -911,3 +911,48 @@ Edition 31 is live with audited pools 547 to 555. Pools 556 to 562 have assign, 
 their audit is running. All five AI search questions came back from the model with no fallback. The live Explorer build
 `0296df2cd` is an ancestor of `main`, and no Explorer file has changed since. `main`, `fork/main` and the PR 571 branch
 are all at `bcf9775e7`. At the last hour's pace, Modal spend reaches the $8 hold at about 6:15 AM PT.
+
+## Delta, 19 December 5:10 AM PT
+
+The last full hour is 4 AM to 5 AM PT. Eight of nine hourly curves are ok against the active-hour median for the
+previous 24 hours. Tokens per verified result fell from the 3 AM hour but is still regressed, for the sixth hour.
+
+| Curve | 3 AM PT | 4 AM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 1.53 | 1.43 | 0.94 | ok, $ per job within margin |
+| Modal $ per job | 0.0067 | 0.0099 | 0.0087 | ok, raised by the typecheck timing runs |
+| Failed jobs $ | 0.13 | 0.03 | 0.09 | ok |
+| Failed share of Modal $ | 8.8% | 2.1% | 8.8% | ok |
+| CPU used of requested | 93% | 96% | 91% | ok |
+| Jobs over memory request | 8.8% | 11.1% | 17.3% | ok |
+| Mean job wall seconds | 68 | 88 | 80 | ok |
+| Tokens per verified result | 280,285 | 232,770 | 95,104 | regressed, six hours |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**The compact results builder is not adopted.** It missed both token limits, though the output limit was set too low.
+
+| Median | Builder, pools 565 to 568 | Before it, pools 562 to 564 | Limit |
+| --- | ---: | ---: | ---: |
+| Input per paper | 6.48M | 4.91M | 5.03M |
+| Output per result | 1,310 | 1,745 | 800 |
+| Input per result | 209K | 209K | none set |
+| Results per paper | 29 | 24 | none set |
+
+**No single thing fills a Neon pool's context.** In pools 563 to 568 the model's own output accounts for a median 32% of
+input, because it is sent again with every later request. File reads, paper digests and searches account for about 10%
+each. A typical pool makes 90 requests at about 270K tokens each. The split into two turns and the results builder have
+both missed their limits, so no third prompt change is proposed. Codex pools used 46K to 103K per result in Wave 80, and
+the Codex quota resets on Monday 21 December at 9 PM PT.
+
+**The faster typecheck is not yet proven at the gate.** Declared JSON types took 100 to 132 seconds against about 206,
+missed the 80 second target and were not landed. A larger Node young generation took 108 and 107 seconds against 197 and
+173 in one sandbox. The runner now sets it for typecheck jobs only. Its first three gate runs took 132, 173 and 186
+seconds, against a median of 215 for the 87 before them. Ten more runs will settle the saving. The native TypeScript
+preview took 14 to 38 seconds and caught the same seven seeded errors, but it is a development build and a new dependency,
+so it waits for the owner (`fb-31e9b10077b2327be28c76ae`).
+
+Edition 32 is live with audited pools 556 to 562. Pools 563 to 568 have assign, run and merge events on `main`, all six
+passed their first gate batch, and their audit is running. No pools are running, and pool 569 waits until after midnight
+PT. Estimated Modal spend for 19 December is $6.24 by 5 AM PT, against an $8 hold. The live Explorer build `0296df2cd` is
+an ancestor of `main`, and no Explorer file has changed since. `main`, `fork/main` and the PR 571 branch are all at
+`747099eec`.

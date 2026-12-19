@@ -28,12 +28,12 @@ export function ModelSets({ run, params }: { run: Run; params: URLSearchParams }
     </div>
     {(evidence || decisions) && <div className="ev-question-controls">
     {judgmentRun(run) && <div role="navigation" className="ev-question-topics ev-clinical-sets" aria-label="Clinical judgment format">
-      {([["complex", "Complex charts"], ["charts", "Original charts"], ["judgment", "Next action"], ["pathways", "Care pathways"]] as const).map(([set, label]) =>
-        <a key={set} aria-current={current === set ? "page" : undefined} href={buildUrl("evals", "", { suite: modelSuite, set, grade: chartRun(run) || set === "charts" || set === "complex" ? undefined : grade,
-            topic: (set === "complex") === (current === "complex") ? params.get("topic") ?? undefined : undefined })}>{label}</a>)}
+      {([["complex", "Complex charts"], ["holdout", "Holdout charts"], ["charts", "Original charts"], ["judgment", "Next action"], ["pathways", "Care pathways"]] as const).map(([set, label]) =>
+        <a key={set} aria-current={current === set ? "page" : undefined} href={buildUrl("evals", "", { suite: modelSuite, set, grade: chartRun(run) || set === "charts" || set === "complex" || set === "holdout" ? undefined : grade,
+            topic: (set === "complex" || set === "holdout") === (current === "complex" || current === "holdout") ? params.get("topic") ?? undefined : undefined })}>{label}</a>)}
     </div>}
     <div role="navigation" className="ev-question-topics" aria-label="Clinical topic">
-      {current === "complex" ? ([["", "All cases"], ["evidence", "Study overlap"], ["eligibility", "Trial fit"]] as const).map(([key, label]) =>
+      {current === "complex" || current === "holdout" ? ([["", "All cases"], ["evidence", "Study overlap"], ["eligibility", "Trial fit"]] as const).map(([key, label]) =>
         <a key={key} aria-current={topic === evidenceTopic(key, current) ? "page" : undefined}
           href={buildUrl("evals", "", { suite: modelSuite, set: current, topic: key, grade, run: params.get("run") ?? undefined })}>{label}</a>
       ) : (["", "nipple", "adjuvant"] as const).map(key => {
@@ -328,7 +328,7 @@ export function ScenarioTable({ models, inputs, params }: {
   const context = evidence ? { set: evidenceSet(models[0].run), budget: unlimited(models[0].run) ? "unlimited" : undefined } : {};
   return <section className="ev-panel ev-scenarios" data-paired={!solo} data-evidence={evidence} id="eval-cases" tabIndex={-1}>
     <div className="ev-case-head">
-      <h2 aria-live="polite">{topic || (core ? "Original tasks" : context.set === "complex" ? "Complex charts" : chart ? "Patient charts" : context.set === "pathways" ? "Care pathways" : judgmentRun(models[0].run) ? "Clinical judgment" : planRun(models[0].run) ? "Combined decisions" : transferRun(models[0].run) ? "New studies" : briefRun(models[0].run) ? "Decision briefs" : evidence ? "Evidence cases" : "Scenarios")} <span>{questions.length}</span></h2>
+      <h2 aria-live="polite">{topic || (core ? "Original tasks" : context.set === "holdout" ? "Holdout charts" : context.set === "complex" ? "Complex charts" : chart ? "Patient charts" : context.set === "pathways" ? "Care pathways" : judgmentRun(models[0].run) ? "Clinical judgment" : planRun(models[0].run) ? "Combined decisions" : transferRun(models[0].run) ? "New studies" : briefRun(models[0].run) ? "Decision briefs" : evidence ? "Evidence cases" : "Scenarios")} <span>{questions.length}</span></h2>
       {linked && judgmentRun(models[0].run) ?
         <button className="subtle" onClick={() => setParams({ ...context, case: undefined, outcome: undefined })}>Show all scenarios</button> :
       <div className="ev-toolbar">
@@ -356,7 +356,7 @@ export function ScenarioTable({ models, inputs, params }: {
             <option value="lost">Graph missed, no tools passed</option>
             <option value="rag">Graph differs from simple RAG</option>
             <option value="entities">Graph differs from entities</option>
-            {context.set === "complex" && <option value="link-difference">Graph and entities differ on a link</option>}
+            {(context.set === "complex" || context.set === "holdout") && <option value="link-difference">Graph and entities differ on a link</option>}
           </optgroup>}
           <optgroup label="Tool use">
             <option value="used">Any tool calls</option>

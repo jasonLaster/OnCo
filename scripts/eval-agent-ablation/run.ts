@@ -17,6 +17,7 @@ import { briefs } from "./briefs";
 import { transfer } from "./transfer";
 import { pathways } from "./pathways";
 import { complex } from "./complex";
+import { holdout } from "./holdout";
 import { charts, chartPrompt, type Chart } from "./charts";
 import { gradeChart, judgePrompt, judgeSystem, readJudgment } from "./chart-grader";
 import { judgment } from "./judgment";
@@ -44,8 +45,8 @@ const response = z.object({
 });
 
 export function selectTasks(set: string, only?: string): (Task | Decision | Chart)[] {
-  const banks = { core: tasks, decisions, evidence, research, briefs, transfer, plans, judgment, pathways, charts, complex };
-  if (!Object.hasOwn(banks, set)) throw Error("Choose --set core, decisions, evidence, research, briefs, transfer, plans, judgment, pathways, charts or complex");
+  const banks = { core: tasks, decisions, evidence, research, briefs, transfer, plans, judgment, pathways, charts, complex, holdout };
+  if (!Object.hasOwn(banks, set)) throw Error("Choose --set core, decisions, evidence, research, briefs, transfer, plans, judgment, pathways, charts, complex or holdout");
   const bank = banks[set as keyof typeof banks];
   if (only === undefined) return bank;
   const selected = bank.filter(t => t.id === only);
@@ -135,7 +136,7 @@ async function main() {
   const allowed = available(v.set!);
   const selected = v.arms === undefined ? [...allowed] : [...new Set(v.arms.split(",").map(a => z.enum(conditions).parse(a)))];
   const studies = isEvidenceSet(v.set);
-  if (!studies && selected.includes("guided-graph")) throw Error("Use guided-graph with --set evidence, research, briefs, transfer, plans, judgment, pathways, charts or complex");
+  if (!studies && selected.includes("guided-graph")) throw Error("Use guided-graph with --set evidence, research, briefs, transfer, plans, judgment, pathways, charts, complex or holdout");
   const bank = selectTasks(v.set!, v.case);
   const limit = z.coerce.number().int().positive().parse(v.limit ?? bank.length);
   const concurrency = z.coerce.number().int().positive().parse(v.concurrency);
@@ -150,7 +151,7 @@ async function main() {
   const results: Awaited<ReturnType<typeof runOne>>[] = [];
   let next = 0;
   const meta = { revision: revision.trim(), model, set: v.set, planned: jobs.length,
-    lookupLimit: lookups, citationPolicy: v.set === "complex" || v.set === "charts" ? "reference-coverage" : studies ? "source-roles" : v.set === "decisions" ? "scenario-sources" : "task-allowlist" };
+    lookupLimit: lookups, citationPolicy: v.set === "complex" || v.set === "holdout" || v.set === "charts" ? "reference-coverage" : studies ? "source-roles" : v.set === "decisions" ? "scenario-sources" : "task-allowlist" };
   console.log("Output", out);
   if (v.set === "research") console.log("Evidence calls per answer", lookups ?? "unlimited");
   if (runKey) console.error("Eval receipt", runKey);

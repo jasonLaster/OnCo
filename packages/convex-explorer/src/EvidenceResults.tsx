@@ -99,7 +99,7 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
   const set = evidenceSet(run);
   const capped = researchRun(run) && !unlimited(run);
   const brief = !!repeatSize(run);
-  const complex = set === "complex";
+  const complex = set === "complex" || set === "holdout";
   const charts = complex || set === "charts";
   const clinical = charts || set === "judgment" || set === "pathways";
   const paired = scores?.paired;

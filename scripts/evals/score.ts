@@ -299,7 +299,7 @@ export function project(id: string, data: unknown): Score {
       value(a, arm.arm + " calls", arm.calls);
       if (decisions) {
         value(a, arm.arm + " tool errors", arm.toolErrors);
-        if (r.set !== "complex" && r.set !== "charts" && r.set !== "judgment" && r.set !== "pathways") pair(a, "Arithmetic · " + arm.arm, arm.figurePass, arm.total);
+        if (r.set !== "complex" && r.set !== "holdout" && r.set !== "charts" && r.set !== "judgment" && r.set !== "pathways") pair(a, "Arithmetic · " + arm.arm, arm.figurePass, arm.total);
         pair(a, "Decisions · " + arm.arm, arm.caveatPass, arm.total);
         pair(a, "Evidence limits · " + arm.arm, arm.trapAvoided, arm.total);
         const responses = list(r.results).filter(x => x.arm === arm.arm);
@@ -324,7 +324,7 @@ export function project(id: string, data: unknown): Score {
       }
     }
     if (decisions) for (const group of list(s.categories)) {
-      const topics = r.set === "complex" ? ["Evidence chart", "Eligibility chart"] :
+      const topics = r.set === "complex" || r.set === "holdout" ? ["Evidence chart", "Eligibility chart"] :
         r.set === "charts" ? ["Local chart", "Adjuvant chart"] :
         r.set === "pathways" ? ["Local pathways", "Adjuvant pathways"] :
         r.set === "judgment" ? ["Local judgment", "Adjuvant judgment"] :
@@ -365,8 +365,8 @@ export function project(id: string, data: unknown): Score {
           if (r.set === "plans" && typeof grade.sensitivityPass === "boolean")
             pair(metrics, "Changed assumption", !x.error && grade.sensitivityPass ? 1 : 0, 1);
           if (numeric(grade.answerFields)) pair(metrics, "Answer fields", grade.answerFields - wrong, grade.answerFields);
-          if ((r.set === "complex" || r.set === "charts" || r.set === "judgment" || r.set === "pathways") && numeric(grade.actionFields)) {
-            if (r.set === "complex") {
+          if ((r.set === "complex" || r.set === "holdout" || r.set === "charts" || r.set === "judgment" || r.set === "pathways") && numeric(grade.actionFields)) {
+            if (r.set === "complex" || r.set === "holdout") {
               // A correct evidence link and its consequence are separate, prespecified criteria.
               const correct = ["link", "impact"].filter(k => Array.isArray(grade.missingCaveats) && !grade.missingCaveats.includes(k));
               pair(metrics, "Evidence links", !x.error && grade.formatPass ? correct.length : 0, 2);

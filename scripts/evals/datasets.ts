@@ -11,6 +11,7 @@ import { briefs } from "../eval-agent-ablation/briefs";
 import { transfer } from "../eval-agent-ablation/transfer";
 import { pathways } from "../eval-agent-ablation/pathways";
 import { complex } from "../eval-agent-ablation/complex";
+import { holdout } from "../eval-agent-ablation/holdout";
 import { charts } from "../eval-agent-ablation/charts";
 import { judgment } from "../eval-agent-ablation/judgment";
 import { plans } from "../eval-agent-ablation/plans";
@@ -91,7 +92,7 @@ export function inputs({ item: { id, restricted }, blob }: Definition): Input[] 
         ...[...decisions, ...evidence, ...research, ...briefs, ...transfer, ...plans, ...judgment, ...pathways].map(t => ({ id: t.id, group: t.category, title: t.question, topic: t.title,
           records: t.sources.map(id => id.startsWith("NCT") ? id : "PMID " + id),
           rubric: fieldPrompts(t).map(field => [field]) })),
-        ...[...charts, ...complex].map(t => ({ id: t.id, group: t.category, title: t.question, topic: t.title,
+        ...[...charts, ...complex, ...holdout].map(t => ({ id: t.id, group: t.category, title: t.question, topic: t.title,
           records: Object.values(t.references).map(({ id }) => id.startsWith("NCT") ? id : "PMID " + id),
           rubric: [...t.notes.map(([name, text]) => ["note", name, text]),
             ...t.checks.map(([key, label]) => ["check", key, label]),

@@ -516,8 +516,14 @@ it("finds opposing link misses even if both cases fail and rejects inconsistent 
 
 it("keeps the two evidence links and the graph versus entities comparison paired by case", () => {
   const bank = make(8, "Complex patient charts");
+  const expanded = make(14, "Complex patient charts · 14 cases");
+  const held = make(6, "Complex holdout charts");
   const params = new URLSearchParams("set=complex&grade=links");
   expect(evidenceOpus([make(6, bank.mode!), bank], "complex")).toBe(bank);
+  expect(evidenceOpus([expanded, bank], "complex")).toBe(expanded);
+  expect(evidenceOpus([make(8, expanded.mode!), bank], "complex")).toBe(bank);
+  expect(evidenceOpus([held, bank], "holdout")).toBe(held);
+  expect(evidenceOpus([held], "complex")).toBeUndefined();
   expect(evidenceOpus([bank], "charts")).toBeUndefined();
   const run = { ...bank, cases: 15 };
   const rows = [0, 1, 2].flatMap(i => evidenceTools.map(([arm]): EvalCase => ({
@@ -533,5 +539,6 @@ it("keeps the two evidence links and the graph versus entities comparison paired
   expect(filtered()).toEqual(["0"]);
   params.set("grade", "answer");
   expect(filtered()).toEqual([]);
+  expect(html(<ModelSets run={bank} params={params} />)).toContain("Holdout charts");
   expect(html(<ModelSets run={bank} params={params} />)).toContain("Original charts");
 });

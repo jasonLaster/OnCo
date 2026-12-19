@@ -581,7 +581,7 @@ function SuiteDetail({ suite, params, inline = false }: { suite: Suite; params: 
   const toggle = url(browsing && !view && params.get("suite") === suite.id ? "" : suite.id,
     { ...Object.fromEntries(params), view: browsing ? view : "inputs",
     from: browsing ? undefined : view, input: undefined, ip: undefined,
-    group: !browsing && suite.id === modelSuite ? (["complex", "charts", "pathways", "judgment", "plans", "transfer", "briefs", "research", "evidence"].includes(params.get("set") ?? "") ?
+    group: !browsing && suite.id === modelSuite ? (["complex", "holdout", "charts", "pathways", "judgment", "plans", "transfer", "briefs", "research", "evidence"].includes(params.get("set") ?? "") ?
       evidenceTopic(params.get("topic"), params.get("set")) : scenarioTopic(params.get("topic"))) : undefined });
   const latest = latestRun(suite, params.get("status") === "excluded");
   // Pinning a run or comparison always wins. The catalog only carries the first
@@ -591,7 +591,7 @@ function SuiteDetail({ suite, params, inline = false }: { suite: Suite; params: 
   const runs = history.results.length ? history.results : suite.recent;
   const models = suite.id === modelSuite && auto;
   const requested = params.get("set");
-  const challenge = requested === "complex" || requested === "charts" || requested === "pathways" || requested === "judgment" || requested === "plans" || requested === "transfer" || requested === "briefs" || requested === "evidence" || requested === "research";
+  const challenge = requested === "complex" || requested === "holdout" || requested === "charts" || requested === "pathways" || requested === "judgment" || requested === "plans" || requested === "transfer" || requested === "briefs" || requested === "evidence" || requested === "research";
   const uncapped = requested === "research" && params.get("budget") === "unlimited";
   const core = !challenge && (requested === "core" || params.get("grade") === "task");
   // A topic, grading rule or old case link without a set still addresses the
@@ -704,6 +704,8 @@ export function EvalTabs({ selected, view, params }: { selected?: string; view?:
 }
 
 function modelDescription(params: URLSearchParams) {
+  if (!params.get("view") && params.get("set") === "holdout")
+    return "Locked 30% unseen holdout charts across six cancers to validate graph guidance out of sample.";
   if (!params.get("view") && params.get("set") === "complex")
     return "Can Opus connect conflicting notes, overlapping studies and changes in trial eligibility?";
   if (!params.get("view") && params.get("set") === "charts")

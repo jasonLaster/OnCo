@@ -105,11 +105,14 @@ export const researchTopics = { nipple: "Margin research", adjuvant: "Adjuvant r
 export const briefTopics = { nipple: "Margin brief", adjuvant: "Adjuvant brief" } as const;
 export const complexTopics = { evidence: "Evidence chart", eligibility: "Eligibility chart" } as const;
 export function complexRun(r?: Run) {
-  return r?.suite === modelSuite && /^Complex patient charts( · sample)?$/.test(r.mode ?? "");
+  return r?.suite === modelSuite && /^Complex patient charts( · 14 cases)?( · sample)?$/.test(r.mode ?? "");
+}
+export function holdoutRun(r?: Run) {
+  return r?.suite === modelSuite && /^Complex holdout charts( · sample)?$/.test(r.mode ?? "");
 }
 export const chartTopics = { nipple: "Local chart", adjuvant: "Adjuvant chart" } as const;
 export function chartRun(r?: Run) {
-  return complexRun(r) || (r?.suite === modelSuite && /^Patient charts( · sample)?$/.test(r.mode ?? ""));
+  return complexRun(r) || holdoutRun(r) || (r?.suite === modelSuite && /^Patient charts( · sample)?$/.test(r.mode ?? ""));
 }
 export const judgmentTopics = { nipple: "Local judgment", adjuvant: "Adjuvant judgment" } as const;
 export const pathwayTopics = { nipple: "Local pathways", adjuvant: "Adjuvant pathways" } as const;
@@ -143,7 +146,7 @@ export function unlimited(r: Run) {
   return researchRun(r) && !!r.mode?.includes(" · unlimited");
 }
 export function evidenceSet(r: Run) {
-  return complexRun(r) ? "complex" : chartRun(r) ? "charts" : pathwayRun(r) ? "pathways" : judgmentRun(r) ? "judgment" : planRun(r) ? "plans" : transferRun(r) ? "transfer" : briefRun(r) ? "briefs" : researchRun(r) ? "research" : "evidence";
+  return holdoutRun(r) ? "holdout" : complexRun(r) ? "complex" : chartRun(r) ? "charts" : pathwayRun(r) ? "pathways" : judgmentRun(r) ? "judgment" : planRun(r) ? "plans" : transferRun(r) ? "transfer" : briefRun(r) ? "briefs" : researchRun(r) ? "research" : "evidence";
 }
 export function evidenceRun(r?: Run) {
   return judgmentRun(r) || planRun(r) || transferRun(r) || briefRun(r) || researchRun(r) || (r?.suite === modelSuite && (r.mode === "Evidence challenge" || r.mode === "Evidence challenge · sample"));
@@ -152,14 +155,14 @@ export function hasSensitivity(run: Run) {
   return planRun(run) && run.metrics.some(m => m.name.startsWith("Sensitivity · "));
 }
 export function evidenceGrade(key: string | null, run: Run) {
-  if (complexRun(run) && key === "links") return key;
+  if ((complexRun(run) || holdoutRun(run)) && key === "links") return key;
   if (chartRun(run)) return key === "sources" || key === "all" ? key : "answer";
   if (judgmentRun(run)) return key === "all" || key === "answer" || key === "sources" || key === "strict" ? key : "actions";
   if (key === "sensitivity" && hasSensitivity(run)) return key;
   return key === "answer" || key === "choices" || key === "numbers" || key === "sources" || key === "strict" ? key : "";
 }
 export function evidenceTopic(key: string | null, set: string | null) {
-  if (set === "complex") return key === "evidence" || key === "eligibility" ? complexTopics[key] : "";
+  if (set === "complex" || set === "holdout") return key === "evidence" || key === "eligibility" ? complexTopics[key] : "";
   const topics = set === "charts" ? chartTopics : set === "pathways" ? pathwayTopics : set === "judgment" ? judgmentTopics : set === "plans" ? planTopics : set === "transfer" ? transferTopics : set === "briefs" ? briefTopics : set === "research" ? researchTopics : evidenceTopics;
   return key === "nipple" || key === "adjuvant" ? topics[key] : "";
 }
@@ -212,7 +215,7 @@ function completeMatrix(r: Run) {
   if (r.source === "study" && !audit) return false;
   if ((!decisionRun(r) && !core && !evidence) || sample(r) || !r.variant || !r.commit || r.dirty !== false || !r.inputs ||
     r.exclusion || r.status !== "complete" || (r.exit !== 0 && !(audit && r.exit === undefined)) || !r.cases || r.cases % tools.length) return false;
-  if (evidence && (r.cases !== (repeatSize(r) ?? (complexRun(r) ? 8 : chartRun(r) ? 6 : researchRun(r) ? 12 : 16)) * tools.length || r.source !== "command")) return false;
+  if (evidence && (r.cases !== (repeatSize(r) ?? (complexRun(r) ? (r.mode?.includes(" · 14 cases") ? 14 : 8) : holdoutRun(r) ? 6 : chartRun(r) ? 6 : researchRun(r) ? 12 : 16)) * tools.length || r.source !== "command")) return false;
   // A legacy subset could be missing a sample label. The original bank is frozen at 24 questions.
   if (core && (!r.mode || audit) && r.cases !== 24 * modelTools.length) return false;
   const prefixes = evidence ? ["", "Answer · ", "Sources · "] : core ? (hasCorpusGrade(r) ? [taskPrefix, ""] : [taskPrefix]) : [""];

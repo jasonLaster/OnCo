@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Check, Copy, Link2 } from "lucide-react";
 import { type clinicalPrompt, clinicalSource } from "./clinicalPrompt";
-import type { EvalInput, Run } from "./evalData";
+import { holdoutRun, type EvalInput, type Run } from "./evalData";
 
 type Prompt = NonNullable<ReturnType<typeof clinicalPrompt>>;
 type Field = Prompt["actions"][number];
@@ -141,7 +141,7 @@ export function ChartTask({ input, url, run, grade, misses, sourceLink }: {
     <div className="ev-task-head">
       <h3>Verifier</h3>
       {repo && <>
-        <a href={repo + (complex ? "complex" : "charts") + ".ts#:~:text=" + encodeURIComponent(input.id)} target="_blank" rel="noreferrer">Rubric <ArrowUpRight size={14} aria-hidden /></a>
+        <a href={repo + (holdoutRun(run) ? "holdout" : complex ? "complex" : "charts") + ".ts#:~:text=" + encodeURIComponent(input.id)} target="_blank" rel="noreferrer">Rubric <ArrowUpRight size={14} aria-hidden /></a>
         <a href={repo + "chart-grader.ts"} target="_blank" rel="noreferrer">Grader code <ArrowUpRight size={14} aria-hidden /></a>
       </>}
     </div>

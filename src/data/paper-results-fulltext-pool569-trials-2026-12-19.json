@@ -1,0 +1,2396 @@
+{
+  "36823150": [
+    {
+      "id": "p569-ctong1103-os-hr",
+      "cohort": "p569-ctong1103-itt",
+      "population": "EMERGING-CTONG 1103 intention-to-treat population with stage IIIA-N2 EGFR-mutant non-small-cell lung cancer (n = 72)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Erlotinib",
+      "referenceGroup": "Gemcitabine plus cisplatin",
+      "estimate": 0.83,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.47,
+        "upper": 1.47
+      },
+      "hypothesisTest": {
+        "pValue": 0.513,
+        "sidedness": "two-sided"
+      },
+      "nAnalysed": 72,
+      "nEvents": 47,
+      "followUp": {
+        "statistic": "median",
+        "value": 62.5,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true,
+        "note": "Final overall survival analysis after 47 deaths (65.3%) at median follow-up of 62.5 months"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9950485/",
+        "location": "Results › Final and updated survival analyses",
+        "text": "During the follow-up period (median 62.5 months, interquartile range 54.8–68.7), 47 (65.3%) deaths were reported in the ITT population, including 23 patients in the erlotinib group and 24 patients in the GC group. The median OS was 42.2 months (95% CI, 29.8–54.6) in the erlotinib group and 36.9 months (95% CI, 25.6–48.1) in the GC group (hazard ratio [HR], 0.83; 95% CI, 0.47–1.47; p = 0.513) (Fig. 2a)."
+      },
+      "context": {
+        "location": "Results › Final and updated survival analyses",
+        "text": "Of these, 72 patients (intention-to-treat, ITT population) were assigned to receive the erlotinib (n = 37) or the GC chemotherapy (n = 35)."
+      }
+    },
+    {
+      "id": "p569-ctong1103-os-median",
+      "cohort": "p569-ctong1103-itt",
+      "population": "EMERGING-CTONG 1103 intention-to-treat population with stage IIIA-N2 EGFR-mutant non-small-cell lung cancer (n = 72)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Erlotinib",
+          "median": 42.2,
+          "n": 37,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 29.8,
+            "upper": 54.6
+          }
+        },
+        {
+          "group": "Gemcitabine plus cisplatin",
+          "median": 36.9,
+          "n": 35,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 25.6,
+            "upper": 48.1
+          }
+        }
+      ],
+      "nEvents": 47,
+      "followUp": {
+        "statistic": "median",
+        "value": 62.5,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9950485/",
+        "location": "Results › Final and updated survival analyses",
+        "text": "During the follow-up period (median 62.5 months, interquartile range 54.8–68.7), 47 (65.3%) deaths were reported in the ITT population, including 23 patients in the erlotinib group and 24 patients in the GC group. The median OS was 42.2 months (95% CI, 29.8–54.6) in the erlotinib group and 36.9 months (95% CI, 25.6–48.1) in the GC group (hazard ratio [HR], 0.83; 95% CI, 0.47–1.47; p = 0.513) (Fig. 2a)."
+      },
+      "context": {
+        "location": "Results › Final and updated survival analyses",
+        "text": "Of these, 72 patients (intention-to-treat, ITT population) were assigned to receive the erlotinib (n = 37) or the GC chemotherapy (n = 35)."
+      }
+    },
+    {
+      "id": "p569-ctong1103-os-3y",
+      "cohort": "p569-ctong1103-itt",
+      "population": "EMERGING-CTONG 1103 intention-to-treat population with stage IIIA-N2 EGFR-mutant non-small-cell lung cancer (n = 72)",
+      "endpoint": "3-year overall survival",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "Erlotinib",
+          "percent": 58.6,
+          "n": 37,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 42.5,
+            "upper": 74.7
+          }
+        },
+        {
+          "group": "Gemcitabine plus cisplatin",
+          "percent": 55.9,
+          "n": 35,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 39.2,
+            "upper": 72.6
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.819,
+        "sidedness": "two-sided"
+      },
+      "timeOrigin": "randomization",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Erlotinib group (n = 37) | GC group (n = 35) | p"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9950485/",
+        "location": "Table 2",
+        "text": "3-year OS rate | 58.6 (42.5–74.7) | 55.9 (39.2–72.6) | 0.819"
+      }
+    },
+    {
+      "id": "p569-ctong1103-os-5y",
+      "cohort": "p569-ctong1103-itt",
+      "population": "EMERGING-CTONG 1103 intention-to-treat population with stage IIIA-N2 EGFR-mutant non-small-cell lung cancer (n = 72)",
+      "endpoint": "5-year overall survival",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "Erlotinib",
+          "percent": 40.8,
+          "n": 37,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 24.3,
+            "upper": 57.3
+          }
+        },
+        {
+          "group": "Gemcitabine plus cisplatin",
+          "percent": 27.6,
+          "n": 35,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12.1,
+            "upper": 43.1
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.252,
+        "sidedness": "two-sided"
+      },
+      "timeOrigin": "randomization",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Erlotinib group (n = 37) | GC group (n = 35) | p"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9950485/",
+        "location": "Table 2",
+        "text": "5-year OS rate | 40.8 (24.3–57.3) | 27.6 (12.1–43.1) | 0.252"
+      }
+    },
+    {
+      "id": "p569-ctong1103-os-subgroups",
+      "cohort": "p569-ctong1103-itt",
+      "population": "EMERGING-CTONG 1103 intention-to-treat population with stage IIIA-N2 EGFR-mutant non-small-cell lung cancer (n = 72)",
+      "endpoint": "Overall survival by predefined clinical and EGFR mutation subgroups",
+      "endpointType": "clinical",
+      "kind": "effect-modification-claim",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "contrast": "Erlotinib versus gemcitabine plus cisplatin",
+      "modifier": "Age, gender, N2 status, and EGFR mutation type",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Age <=60 vs >60 years",
+        "Male vs female",
+        "Single-station vs multi-station N2",
+        "EGFR exon 19 deletion vs exon 21 L858R mutation"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Fig. 2b prints subgroup HRs and interaction p-values in image form only (interaction p = 0.417 for age, 0.913 for gender, 0.094 for N2 status, 0.352 for EGFR mutation)",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9950485/",
+        "location": "Results › Final and updated survival analyses",
+        "text": "None of the predefined subgroup analyses for OS showed a meaningful interaction and differences according to age (≤60, >60 years), gender (male, female), N2 status (single-station, multi-station), or EGFR mutation type (exon 19 deletion, exon 21 L858R mutation) (Fig. 2b)."
+      }
+    },
+    {
+      "id": "p569-ctong1103-pfs-hr",
+      "cohort": "p569-ctong1103-itt",
+      "population": "EMERGING-CTONG 1103 intention-to-treat population with stage IIIA-N2 EGFR-mutant non-small-cell lung cancer (n = 72)",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Erlotinib",
+      "referenceGroup": "Gemcitabine plus cisplatin",
+      "estimate": 0.36,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.21,
+        "upper": 0.61
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "nAnalysed": 72,
+      "nEvents": 65,
+      "timeOrigin": "surgery",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9950485/",
+        "location": "Results › Final and updated survival analyses",
+        "text": "The median PFS was significantly prolonged with the erlotinib group (21.5 months; 95% CI, 16.6–26.4) compared to the GC group (11.4 months; 95% CI, 7.1–15.7; HR, 0.36; 95% CI, 0.21–0.61; p < 0.001) (Fig. 2c)."
+      },
+      "context": {
+        "location": "Results › Final and updated survival analyses",
+        "text": "Of these, 72 patients (intention-to-treat, ITT population) were assigned to receive the erlotinib (n = 37) or the GC chemotherapy (n = 35). … There were 65 (90.3%) patients in the ITT population who had disease relapse or death at the data cut-off."
+      }
+    },
+    {
+      "id": "p569-ctong1103-pfs-median",
+      "cohort": "p569-ctong1103-itt",
+      "population": "EMERGING-CTONG 1103 intention-to-treat population with stage IIIA-N2 EGFR-mutant non-small-cell lung cancer (n = 72)",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Erlotinib",
+          "median": 21.5,
+          "n": 37,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 16.6,
+            "upper": 26.4
+          }
+        },
+        {
+          "group": "Gemcitabine plus cisplatin",
+          "median": 11.4,
+          "n": 35,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.1,
+            "upper": 15.7
+          }
+        }
+      ],
+      "timeOrigin": "surgery",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9950485/",
+        "location": "Results › Final and updated survival analyses",
+        "text": "The median PFS was significantly prolonged with the erlotinib group (21.5 months; 95% CI, 16.6–26.4) compared to the GC group (11.4 months; 95% CI, 7.1–15.7; HR, 0.36; 95% CI, 0.21–0.61; p < 0.001) (Fig. 2c)."
+      },
+      "context": {
+        "location": "Results › Final and updated survival analyses",
+        "text": "Of these, 72 patients (intention-to-treat, ITT population) were assigned to receive the erlotinib (n = 37) or the GC chemotherapy (n = 35)."
+      }
+    },
+    {
+      "id": "p569-ctong1103-pps-hr",
+      "cohort": "p569-ctong1103-relapsed",
+      "population": "EMERGING-CTONG 1103 participants with disease progression or relapse after surgery (post hoc analysis)",
+      "endpoint": "Post-progression survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "measure": "hazard-ratio",
+      "group": "Erlotinib",
+      "referenceGroup": "Gemcitabine plus cisplatin",
+      "estimate": 1.07,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 1.91
+      },
+      "hypothesisTest": {
+        "pValue": 0.806,
+        "sidedness": "two-sided"
+      },
+      "timeOrigin": "first-progression",
+      "missingData": "Post hoc analysis restricted to patients who progressed; per-arm event counts for PPS are not stated in text.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9950485/",
+        "location": "Results › Final and updated survival analyses",
+        "text": "The median post-progression survival (PPS) was 19.6 months (95% CI, 8.1–31.2) in the erlotinib group and 27.6 months (95% CI, 7.0–48.3) in the GC group. The PPS was nonsignificant between the two groups (HR, 1.07; 95% CI, 0.60–1.91; p = 0.806) (Supplementary Fig. 1)."
+      }
+    },
+    {
+      "id": "p569-ctong1103-subsequent-any",
+      "cohort": "p569-ctong1103-relapsed",
+      "population": "EMERGING-CTONG 1103 participants who experienced disease relapse (n = 65)",
+      "endpoint": "Receipt of any subsequent treatment after disease relapse",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "assessment": "Proportion of relapsed patients receiving subsequent therapy recorded in medical records",
+      "groups": [
+        {
+          "group": "Erlotinib",
+          "numerator": 23,
+          "denominator": 32
+        },
+        {
+          "group": "Gemcitabine plus cisplatin",
+          "numerator": 27,
+          "denominator": 33
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.165,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9950485/",
+        "location": "Results › Final and updated survival analyses",
+        "text": "In patients experiencing a relapse, subsequent treatment was administered to 71.9% (23/32) in the erlotinib group and 81.8% (27/33) in the GC group (Table 3)."
+      },
+      "context": {
+        "location": "Results › Final and updated survival analyses",
+        "text": "The proportion of subsequent treatments between the two groups was nonsignificant (p = 0.165)."
+      }
+    },
+    {
+      "id": "p569-ctong1103-subsequent-tki",
+      "cohort": "p569-ctong1103-relapsed",
+      "population": "EMERGING-CTONG 1103 participants who experienced disease relapse (n = 65)",
+      "endpoint": "Receipt of subsequent targeted therapy after disease relapse",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "assessment": "Proportion of relapsed patients receiving targeted therapy alone or combined with chemotherapy or local treatment",
+      "groups": [
+        {
+          "group": "Erlotinib",
+          "numerator": 15,
+          "denominator": 32
+        },
+        {
+          "group": "Gemcitabine plus cisplatin",
+          "numerator": 23,
+          "denominator": 33
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Group | Erlotinib group (n = 32) | GC group (n = 33) | Total (n = 65)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9950485/",
+        "location": "Table 3",
+        "text": "Targeted therapy | 15 (46.9) | 23 (69.7) | 38 (58.5)"
+      }
+    },
+    {
+      "id": "p569-ctong1103-ae-any",
+      "cohort": "p569-ctong1103-safety",
+      "population": "EMERGING-CTONG 1103 safety population receiving at least one dose of study treatment (n = 71)",
+      "endpoint": "Any-grade adverse events during postoperative therapy",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE version 4.0 during postoperative therapy",
+      "groups": [
+        {
+          "group": "Erlotinib",
+          "numerator": 26,
+          "denominator": 37
+        },
+        {
+          "group": "Gemcitabine plus cisplatin",
+          "numerator": 20,
+          "denominator": 34
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9950485/",
+        "location": "Results › Safety",
+        "text": "The adverse events (AEs) of any grade occurred in 70.3% (26/37) of patients with erlotinib and 58.8% (20/34) with GC during postoperative therapy."
+      }
+    },
+    {
+      "id": "p569-ctong1103-ae-g34",
+      "cohort": "p569-ctong1103-safety",
+      "population": "EMERGING-CTONG 1103 safety population receiving at least one dose of study treatment (n = 71)",
+      "endpoint": "Grade 3 or 4 adverse events during postoperative therapy",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE version 4.0 during postoperative therapy",
+      "groups": [
+        {
+          "group": "Erlotinib",
+          "numerator": 5,
+          "denominator": 37
+        },
+        {
+          "group": "Gemcitabine plus cisplatin",
+          "numerator": 10,
+          "denominator": 34
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9950485/",
+        "location": "Results › Safety",
+        "text": "The grade 3 or 4 AEs occurred in 5 (13.5%) patients of the erlotinib group and in 10 (29.4%) patients of the GC group."
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "The population for safety comprised 37 patients who received erlotinib and 34 who received GC except for one patient who refused to receive chemotherapy after randomisation."
+      }
+    }
+  ],
+  "36826820": [
+    {
+      "id": "p569-yuan-dfs-hr",
+      "cohort": "p569-yuan-itt",
+      "population": "Yuan and colleagues (NCT01134523) intention-to-treat population with operable hormone receptor-positive, ERBB2-negative, lymph node-positive breast cancer (n = 813)",
+      "endpoint": "Disease-free survival",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Epirubicin plus paclitaxel (EP)",
+      "referenceGroup": "Epirubicin and cyclophosphamide followed by paclitaxel (EC-P)",
+      "estimate": 0.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.62,
+        "upper": 1.1
+      },
+      "hypothesisTest": {
+        "testType": "non-inferiority",
+        "margin": 1.3,
+        "marginScale": "hazard-ratio",
+        "pValue": 0.001,
+        "sidedness": "one-sided",
+        "prespecifiedAlpha": 0.05
+      },
+      "nAnalysed": 813,
+      "nEvents": 189,
+      "followUp": {
+        "statistic": "median",
+        "value": 93.6,
+        "unit": "months"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9958529/",
+        "location": "Results › Efficacy Analysis",
+        "text": "The median follow-up period was 93.6 (IQR, 60.9-114.1) months. There were 189 DFS events during the follow-up period, of which 89 were in the EP group and 100 in the EC-P group, respectively. The 5-year DFS for ITT population treated with EP or EC-P was 86.0% vs 80.6%, respectively (HR, 0.82 [95% CI, 0.62-1.10]; noninferior P = .001) (Figure 2)."
+      },
+      "context": {
+        "location": "Methods › Statistical Analysis",
+        "text": "The test was designed with 80% power at the 1-sided α of .05. The trial assumed a 5-year DFS of 83% for the EC-P regimen.12,13 Noninferiority was defined as the 5-year DFS of the EP regimen being no worse than an absolute value of 5% below the EC-P regimen, with a limiting hazard ratio (HR) of 1.30. … 813 eligible patients were randomized (1:1) to the EP group (n = 407) or the EC-P group (n = 406)"
+      }
+    },
+    {
+      "id": "p569-yuan-dfs-5y",
+      "cohort": "p569-yuan-itt",
+      "population": "Yuan and colleagues (NCT01134523) intention-to-treat population with operable hormone receptor-positive, ERBB2-negative, lymph node-positive breast cancer (n = 813)",
+      "endpoint": "5-year disease-free survival",
+      "endpointType": "surrogate",
+      "kind": "landmark-rate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "Epirubicin plus paclitaxel (EP)",
+          "percent": 86,
+          "n": 407
+        },
+        {
+          "group": "Epirubicin and cyclophosphamide followed by paclitaxel (EC-P)",
+          "percent": 80.6,
+          "n": 406
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 93.6,
+        "unit": "months"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9958529/",
+        "location": "Results › Efficacy Analysis",
+        "text": "The median follow-up period was 93.6 (IQR, 60.9-114.1) months. There were 189 DFS events during the follow-up period, of which 89 were in the EP group and 100 in the EC-P group, respectively. The 5-year DFS for ITT population treated with EP or EC-P was 86.0% vs 80.6%, respectively (HR, 0.82 [95% CI, 0.62-1.10]; noninferior P = .001) (Figure 2)."
+      },
+      "context": {
+        "location": "Results › Patient Characteristics",
+        "text": "813 eligible patients were randomized (1:1) to the EP group (n = 407) or the EC-P group (n = 406) after the surgical procedure as the ITT population (Figure 1)."
+      }
+    },
+    {
+      "id": "p569-yuan-os-hr",
+      "cohort": "p569-yuan-itt",
+      "population": "Yuan and colleagues (NCT01134523) intention-to-treat population with operable hormone receptor-positive, ERBB2-negative, lymph node-positive breast cancer (n = 813)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Epirubicin plus paclitaxel (EP)",
+      "referenceGroup": "Epirubicin and cyclophosphamide followed by paclitaxel (EC-P)",
+      "estimate": 0.95,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.61,
+        "upper": 1.49
+      },
+      "nAnalysed": 813,
+      "nEvents": 77,
+      "followUp": {
+        "statistic": "median",
+        "value": 93.6,
+        "unit": "months"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9958529/",
+        "location": "Results › Efficacy Analysis",
+        "text": "There were 77 OS events during the follow-up period, of which 39 were in the EP group and 38 were in the EC-P group. The 5-year OS for the ITT population treated with EP or EC-P was 94.7% vs 95.0%, respectively (HR, 0.95 [95% CI, 0.61-1.49]) (Figure 3)."
+      },
+      "context": {
+        "location": "Results › Patient Characteristics",
+        "text": "813 eligible patients were randomized (1:1) to the EP group (n = 407) or the EC-P group (n = 406) after the surgical procedure as the ITT population (Figure 1). … The median follow-up period was 93.6 (IQR, 60.9-114.1) months."
+      }
+    },
+    {
+      "id": "p569-yuan-os-5y",
+      "cohort": "p569-yuan-itt",
+      "population": "Yuan and colleagues (NCT01134523) intention-to-treat population with operable hormone receptor-positive, ERBB2-negative, lymph node-positive breast cancer (n = 813)",
+      "endpoint": "5-year overall survival",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "Epirubicin plus paclitaxel (EP)",
+          "percent": 94.7,
+          "n": 407
+        },
+        {
+          "group": "Epirubicin and cyclophosphamide followed by paclitaxel (EC-P)",
+          "percent": 95,
+          "n": 406
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 93.6,
+        "unit": "months"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9958529/",
+        "location": "Results › Efficacy Analysis",
+        "text": "The 5-year OS for the ITT population treated with EP or EC-P was 94.7% vs 95.0%, respectively (HR, 0.95 [95% CI, 0.61-1.49]) (Figure 3)."
+      },
+      "context": {
+        "location": "Results › Patient Characteristics",
+        "text": "813 eligible patients were randomized (1:1) to the EP group (n = 407) or the EC-P group (n = 406) after the surgical procedure as the ITT population (Figure 1). … The median follow-up period was 93.6 (IQR, 60.9-114.1) months."
+      }
+    },
+    {
+      "id": "p569-yuan-ddfs-hr",
+      "cohort": "p569-yuan-itt",
+      "population": "Yuan and colleagues (NCT01134523) intention-to-treat population with operable hormone receptor-positive, ERBB2-negative, lymph node-positive breast cancer (n = 813)",
+      "endpoint": "Distant disease-free survival",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Epirubicin plus paclitaxel (EP)",
+      "referenceGroup": "Epirubicin and cyclophosphamide followed by paclitaxel (EC-P)",
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.57,
+        "upper": 1.05
+      },
+      "nAnalysed": 813,
+      "nEvents": 161,
+      "followUp": {
+        "statistic": "median",
+        "value": 93.6,
+        "unit": "months"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9958529/",
+        "location": "Results › Efficacy Analysis",
+        "text": "There were 161 DDFS events during the follow-up period, of which 73 were in the EP group and 88 were in the EC-P group. The 5-year DDFS for the ITT population treated with EP or EC-P was 88.4% vs 84.5%, respectively (HR, 0.77 [95% CI, 0.57-1.05]) (eFigure 1 in Supplement 2)."
+      },
+      "context": {
+        "location": "Results › Patient Characteristics",
+        "text": "813 eligible patients were randomized (1:1) to the EP group (n = 407) or the EC-P group (n = 406) after the surgical procedure as the ITT population (Figure 1). … The median follow-up period was 93.6 (IQR, 60.9-114.1) months."
+      }
+    },
+    {
+      "id": "p569-yuan-ddfs-5y",
+      "cohort": "p569-yuan-itt",
+      "population": "Yuan and colleagues (NCT01134523) intention-to-treat population with operable hormone receptor-positive, ERBB2-negative, lymph node-positive breast cancer (n = 813)",
+      "endpoint": "5-year distant disease-free survival",
+      "endpointType": "surrogate",
+      "kind": "landmark-rate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "Epirubicin plus paclitaxel (EP)",
+          "percent": 88.4,
+          "n": 407
+        },
+        {
+          "group": "Epirubicin and cyclophosphamide followed by paclitaxel (EC-P)",
+          "percent": 84.5,
+          "n": 406
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 93.6,
+        "unit": "months"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9958529/",
+        "location": "Results › Efficacy Analysis",
+        "text": "The 5-year DDFS for the ITT population treated with EP or EC-P was 88.4% vs 84.5%, respectively (HR, 0.77 [95% CI, 0.57-1.05]) (eFigure 1 in Supplement 2)."
+      },
+      "context": {
+        "location": "Results › Patient Characteristics",
+        "text": "813 eligible patients were randomized (1:1) to the EP group (n = 407) or the EC-P group (n = 406) after the surgical procedure as the ITT population (Figure 1). … The median follow-up period was 93.6 (IQR, 60.9-114.1) months."
+      }
+    },
+    {
+      "id": "p569-yuan-dfss-hr",
+      "cohort": "p569-yuan-itt",
+      "population": "Yuan and colleagues (NCT01134523) intention-to-treat population with operable hormone receptor-positive, ERBB2-negative, lymph node-positive breast cancer (n = 813)",
+      "endpoint": "Disease-free survival including second nonbreast invasive cancer (DFS-s)",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Epirubicin plus paclitaxel (EP)",
+      "referenceGroup": "Epirubicin and cyclophosphamide followed by paclitaxel (EC-P)",
+      "estimate": 0.87,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.66,
+        "upper": 1.14
+      },
+      "nAnalysed": 813,
+      "nEvents": 217,
+      "followUp": {
+        "statistic": "median",
+        "value": 93.6,
+        "unit": "months"
+      },
+      "timeOrigin": "randomization",
+      "sourceConflict": {
+        "location": "Results › Efficacy Analysis",
+        "text": "The 5-year DFS-s for ITT population treated with EC-P or EP was 83.9% vs 79.1%, respectively (HR, 0.87 [95% CI, 0.66-1.14]) (eFigure 2 in Supplement 2).",
+        "note": "The sentence reverses the arm labels ('EC-P or EP') before 83.9% vs 79.1%, whereas eFigure 2A in Supplement 2 and the event counts (105 EP vs 112 EC-P; HR 0.87) show EP has the higher 5-year curve (~84%) and EC-P the lower (~79%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9958529/",
+        "location": "Results › Efficacy Analysis",
+        "text": "In addition, there were 217 DFS-s events during the follow-up period, of which 105 were in the EP group and 112 were in the EC-P group. The 5-year DFS-s for ITT population treated with EC-P or EP was 83.9% vs 79.1%, respectively (HR, 0.87 [95% CI, 0.66-1.14]) (eFigure 2 in Supplement 2)."
+      },
+      "context": {
+        "location": "Results › Patient Characteristics",
+        "text": "813 eligible patients were randomized (1:1) to the EP group (n = 407) or the EC-P group (n = 406) after the surgical procedure as the ITT population (Figure 1). … The median follow-up period was 93.6 (IQR, 60.9-114.1) months."
+      }
+    },
+    {
+      "id": "p569-yuan-dfs-luminal-a",
+      "cohort": "p569-yuan-luminal-a",
+      "population": "Yuan and colleagues (NCT01134523) subgroup with luminal A breast cancer (n = 267)",
+      "endpoint": "Disease-free survival",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Epirubicin plus paclitaxel (EP)",
+      "referenceGroup": "Epirubicin and cyclophosphamide followed by paclitaxel (EC-P)",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.45,
+        "upper": 1.57
+      },
+      "nAnalysed": 267,
+      "subgroup": {
+        "definition": "Luminal A breast cancer",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9958529/",
+        "location": "Results › Efficacy Analysis",
+        "text": "In the population with luminal A tumors, the DFS events for the EP and EC-P groups were 17.1% vs 19.4%, respectively (HR, 0.84 [95% CI, 0.45-1.57])."
+      },
+      "context": {
+        "location": "Results › Patient Characteristics",
+        "text": "Luminal A tumors accounted for 267 patients (32.8%)"
+      }
+    },
+    {
+      "id": "p569-yuan-dfs-luminal-b",
+      "cohort": "p569-yuan-luminal-b",
+      "population": "Yuan and colleagues (NCT01134523) subgroup with luminal B breast cancer (n = 546)",
+      "endpoint": "Disease-free survival",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Epirubicin plus paclitaxel (EP)",
+      "referenceGroup": "Epirubicin and cyclophosphamide followed by paclitaxel (EC-P)",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.49,
+        "upper": 1
+      },
+      "subgroup": {
+        "definition": "Luminal B breast cancer",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9958529/",
+        "location": "Results › Efficacy Analysis",
+        "text": "In the population with luminal B tumors, the DFS events for the EP and EC-P groups were 20.8% vs 27.0%, respectively (HR, 0.70 [95% CI, 0.49-1.00])."
+      }
+    },
+    {
+      "id": "p569-yuan-os-luminal-a",
+      "cohort": "p569-yuan-luminal-a",
+      "population": "Yuan and colleagues (NCT01134523) subgroup with luminal A breast cancer (n = 267)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Epirubicin plus paclitaxel (EP)",
+      "referenceGroup": "Epirubicin and cyclophosphamide followed by paclitaxel (EC-P)",
+      "estimate": 0.76,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.28,
+        "upper": 2.03
+      },
+      "nAnalysed": 267,
+      "subgroup": {
+        "definition": "Luminal A breast cancer",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9958529/",
+        "location": "Results › Efficacy Analysis",
+        "text": "In the population with luminal A tumors, the OS events for the EP and EC-P groups were 9.6% vs 9.4%, respectively (HR, 0.76 [95% CI, 0.28-2.03])."
+      },
+      "context": {
+        "location": "Results › Patient Characteristics",
+        "text": "Luminal A tumors accounted for 267 patients (32.8%)"
+      }
+    },
+    {
+      "id": "p569-yuan-os-luminal-b",
+      "cohort": "p569-yuan-luminal-b",
+      "population": "Yuan and colleagues (NCT01134523) subgroup with luminal B breast cancer (n = 546)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Epirubicin plus paclitaxel (EP)",
+      "referenceGroup": "Epirubicin and cyclophosphamide followed by paclitaxel (EC-P)",
+      "estimate": 0.85,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.49,
+        "upper": 1.49
+      },
+      "subgroup": {
+        "definition": "Luminal B breast cancer",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9958529/",
+        "location": "Results › Efficacy Analysis",
+        "text": "In the population with luminal B tumors, the OS events for the EP and EC-P groups were 6.5% vs 8.1%, respectively (HR, 0.85 [95% CI, 0.49-1.49])."
+      }
+    },
+    {
+      "id": "p569-yuan-dfs-premeno",
+      "cohort": "p569-yuan-itt",
+      "population": "Yuan and colleagues (NCT01134523) premenopausal subgroup (n = 484)",
+      "endpoint": "Disease-free survival",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Epirubicin plus paclitaxel (EP)",
+      "referenceGroup": "Epirubicin and cyclophosphamide followed by paclitaxel (EC-P)",
+      "estimate": 1.05,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.72,
+        "upper": 1.54
+      },
+      "hypothesisTest": {
+        "pValue": 0.775,
+        "sidedness": "two-sided"
+      },
+      "subgroup": {
+        "definition": "Premenopausal at diagnosis",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9958529/",
+        "location": "Supplement 2, eTable 2, jamanetwopen-e230122-s002.pdf PDF page 5",
+        "text": "Premenopausal  243  56  241  50  1.05 (0.72-1.54)  0.775  243  24  241  17  1.32 (0.71-2.44)  0.373"
+      }
+    },
+    {
+      "id": "p569-yuan-dfs-postmeno",
+      "cohort": "p569-yuan-itt",
+      "population": "Yuan and colleagues (NCT01134523) postmenopausal subgroup (n = 329)",
+      "endpoint": "Disease-free survival",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Epirubicin plus paclitaxel (EP)",
+      "referenceGroup": "Epirubicin and cyclophosphamide followed by paclitaxel (EC-P)",
+      "estimate": 0.59,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.38,
+        "upper": 0.91
+      },
+      "hypothesisTest": {
+        "pValue": 0.017,
+        "sidedness": "two-sided"
+      },
+      "subgroup": {
+        "definition": "Postmenopausal at diagnosis",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9958529/",
+        "location": "Supplement 2, eTable 2, jamanetwopen-e230122-s002.pdf PDF page 5",
+        "text": "Postmenopausal  164  33  165  50  0.59 (0.38-0.91)  0.017  164  15  165  21  0.66 (0.34-1.27)  0.214"
+      }
+    },
+    {
+      "id": "p569-yuan-dfs-stage2",
+      "cohort": "p569-yuan-itt",
+      "population": "Yuan and colleagues (NCT01134523) TNM stage II subgroup (n = 430)",
+      "endpoint": "Disease-free survival",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Epirubicin plus paclitaxel (EP)",
+      "referenceGroup": "Epirubicin and cyclophosphamide followed by paclitaxel (EC-P)",
+      "estimate": 0.93,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 1.54
+      },
+      "hypothesisTest": {
+        "pValue": 0.774,
+        "sidedness": "two-sided"
+      },
+      "subgroup": {
+        "definition": "TNM stage II",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9958529/",
+        "location": "Supplement 2, eTable 2, jamanetwopen-e230122-s002.pdf PDF page 5",
+        "text": "Stage2  217  31  213  30  0.93 (0.56-1.54)  0.774  217  10  213  7  1.27 (0.49-3.33)  0.622"
+      }
+    },
+    {
+      "id": "p569-yuan-dfs-stage3",
+      "cohort": "p569-yuan-itt",
+      "population": "Yuan and colleagues (NCT01134523) TNM stage III subgroup (n = 383)",
+      "endpoint": "Disease-free survival",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Epirubicin plus paclitaxel (EP)",
+      "referenceGroup": "Epirubicin and cyclophosphamide followed by paclitaxel (EC-P)",
+      "estimate": 0.78,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.55,
+        "upper": 1.1
+      },
+      "hypothesisTest": {
+        "pValue": 0.155,
+        "sidedness": "two-sided"
+      },
+      "subgroup": {
+        "definition": "TNM stage III",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9958529/",
+        "location": "Supplement 2, eTable 2, jamanetwopen-e230122-s002.pdf PDF page 5",
+        "text": "Stage3  190  58  193  70  0.78 (0.55-1.10)  0.155  190  29  193  31  0.91 (0.55-1.52)  0.719"
+      }
+    },
+    {
+      "id": "p569-yuan-dfs-rt-yes",
+      "cohort": "p569-yuan-itt",
+      "population": "Yuan and colleagues (NCT01134523) participants who received adjuvant radiotherapy (n = 515)",
+      "endpoint": "Disease-free survival",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "groupBasis": "received-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Epirubicin plus paclitaxel (EP)",
+      "referenceGroup": "Epirubicin and cyclophosphamide followed by paclitaxel (EC-P)",
+      "estimate": 0.98,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.69,
+        "upper": 1.37
+      },
+      "hypothesisTest": {
+        "pValue": 0.894,
+        "sidedness": "two-sided"
+      },
+      "subgroup": {
+        "definition": "Received adjuvant radiotherapy (post-randomisation treatment group)",
+        "basis": "received-treatment",
+        "formedAt": "after-randomization"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9958529/",
+        "location": "Supplement 2, eTable 2, jamanetwopen-e230122-s002.pdf PDF page 5",
+        "text": "Yes  257  68  258  65  0.98 (0.69-1.37)  0.894  257  30  258  26  1.06 (0.63-1.82)  0.808"
+      }
+    },
+    {
+      "id": "p569-yuan-dfs-rt-no",
+      "cohort": "p569-yuan-itt",
+      "population": "Yuan and colleagues (NCT01134523) participants who did not receive adjuvant radiotherapy (n = 298)",
+      "endpoint": "Disease-free survival",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "groupBasis": "received-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Epirubicin plus paclitaxel (EP)",
+      "referenceGroup": "Epirubicin and cyclophosphamide followed by paclitaxel (EC-P)",
+      "estimate": 0.55,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.32,
+        "upper": 0.93
+      },
+      "hypothesisTest": {
+        "pValue": 0.024,
+        "sidedness": "two-sided"
+      },
+      "subgroup": {
+        "definition": "Did not receive adjuvant radiotherapy (post-randomisation treatment group)",
+        "basis": "received-treatment",
+        "formedAt": "after-randomization"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9958529/",
+        "location": "Supplement 2, eTable 2, jamanetwopen-e230122-s002.pdf PDF page 5",
+        "text": "No  150  21  148  35  0.55 (0.32-0.93)  0.024  150  9  148  12  0.72 (0.31-1.69)  0.462"
+      }
+    },
+    {
+      "id": "p569-yuan-ae-neutropenia-g4",
+      "cohort": "p569-yuan-itt",
+      "population": "Yuan and colleagues (NCT01134523) safety population receiving at least one dose of allocated chemotherapy (n = 813)",
+      "endpoint": "Grade 4 neutropenia",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE version 4.0 during study treatment",
+      "groups": [
+        {
+          "group": "Epirubicin plus paclitaxel (EP)",
+          "numerator": 196,
+          "denominator": 407
+        },
+        {
+          "group": "Epirubicin and cyclophosphamide followed by paclitaxel (EC-P)",
+          "numerator": 131,
+          "denominator": 406
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2.",
+        "text": "EP (n = 407) | EC-P (n = 406)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9958529/",
+        "location": "Table 2.",
+        "text": "Neutropenia | 295 (72.5) | 59 (14.5) | 196 (48.2) | 268 (66.0) | 92 (22.7) | 131 (32.3)"
+      }
+    },
+    {
+      "id": "p569-yuan-ae-leukopenia-g4",
+      "cohort": "p569-yuan-itt",
+      "population": "Yuan and colleagues (NCT01134523) safety population receiving at least one dose of allocated chemotherapy (n = 813)",
+      "endpoint": "Grade 4 leukopenia",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE version 4.0 during study treatment",
+      "groups": [
+        {
+          "group": "Epirubicin plus paclitaxel (EP)",
+          "numerator": 62,
+          "denominator": 407
+        },
+        {
+          "group": "Epirubicin and cyclophosphamide followed by paclitaxel (EC-P)",
+          "numerator": 38,
+          "denominator": 406
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2.",
+        "text": "EP (n = 407) | EC-P (n = 406)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9958529/",
+        "location": "Table 2.",
+        "text": "Leukopenia | 301 (74.0) | 153 (37.6) | 62 (15.2) | 281 (69.2) | 134 (33.0) | 38 (9.4)"
+      }
+    },
+    {
+      "id": "p569-yuan-ae-neuro-g3",
+      "cohort": "p569-yuan-itt",
+      "population": "Yuan and colleagues (NCT01134523) safety population receiving at least one dose of allocated chemotherapy (n = 813)",
+      "endpoint": "Grade 3 neurotoxic effects",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE version 4.0 during study treatment",
+      "groups": [
+        {
+          "group": "Epirubicin plus paclitaxel (EP)",
+          "numerator": 6,
+          "denominator": 407
+        },
+        {
+          "group": "Epirubicin and cyclophosphamide followed by paclitaxel (EC-P)",
+          "numerator": 14,
+          "denominator": 406
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2.",
+        "text": "EP (n = 407) | EC-P (n = 406)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9958529/",
+        "location": "Table 2.",
+        "text": "Neurotoxic effects | 159 (39.1) | 6 (1.5) | 0 | 146 (36.0) | 14 (3.4) | 0"
+      }
+    },
+    {
+      "id": "p569-yuan-ae-cia",
+      "cohort": "p569-yuan-premenopausal-cia",
+      "population": "Yuan and colleagues (NCT01134523) premenopausal patients without irregular menstruation or ovarian function suppression (n = 249)",
+      "endpoint": "Chemotherapy-induced amenorrhea",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "exploratory",
+      "assessment": "Amenorrhea for more than 12 months during chemotherapy or within 1 year after chemotherapy",
+      "groups": [
+        {
+          "group": "Epirubicin plus paclitaxel (EP)",
+          "numerator": 61,
+          "denominator": 135
+        },
+        {
+          "group": "Epirubicin and cyclophosphamide followed by paclitaxel (EC-P)",
+          "numerator": 59,
+          "denominator": 114
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9958529/",
+        "location": "Supplement 2, eTable 3, jamanetwopen-e230122-s002.pdf PDF page 6",
+        "text": "CIA  61 (45.2)  59 (51.8)"
+      },
+      "context": {
+        "location": "Supplement 2, eTable 3, jamanetwopen-e230122-s002.pdf PDF page 6",
+        "text": "EP (n=135) a  EC-P (n=114) a"
+      }
+    }
+  ],
+  "36898292": [
+    {
+      "id": "p569-gog-chemo-os",
+      "cohort": "p132-gog",
+      "supersedes": "p132-gog-chemo-os",
+      "population": "NRG/GOG-240 intention-to-treat population with persistent, recurrent, or metastatic cervical cancer (n = 452)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Topotecan plus paclitaxel",
+      "referenceGroup": "Cisplatin plus paclitaxel",
+      "estimate": 1.12,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.91,
+        "upper": 1.38
+      },
+      "hypothesisTest": {
+        "pValue": 0.28,
+        "sidedness": "one-sided"
+      },
+      "nAnalysed": 452,
+      "nEvents": 348,
+      "maturity": {
+        "final": true,
+        "note": "Protocol-specified final overall survival analysis triggered after 348 deaths exceeded the required 346 deaths on March 7, 2014"
+      },
+      "timeOrigin": "registration",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10286827/",
+        "location": "Results",
+        "text": "In the final analysis of OS, there was no significant survival benefit conferred by the non-platinum chemotherapy doublet backbone with median OS of 16.3 months (cisplatin-paclitaxel backbone with and without bevacizumab) and 13.8 months (topotecan-paclitaxel backbone with and without bevacizumab) (HR 1.12; 95% CI, 0.91–1.38; p = 0.28) (Fig. 1A)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "a total of 452 eligible patients from 164 institutions in the United States and Spain were enrolled and randomized to one of two regimens containing the cisplatin-paclitaxel chemotherapy backbone (n = 229, 50.7%) and to one of two regimens containing the non-platinum chemotherapy doublet backbone of topotecan-paclitaxel (n = 223, 49.3%) (see CONSORT Diagram). On March 7, 2014, with 348 deaths, the protocol-specified 346 deaths had been exceeded to trigger the final analysis of OS."
+      }
+    },
+    {
+      "id": "p569-gog-chemo-os-median",
+      "cohort": "p132-gog",
+      "population": "NRG/GOG-240 intention-to-treat population with persistent, recurrent, or metastatic cervical cancer (n = 452)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Topotecan plus paclitaxel",
+          "median": 13.8,
+          "n": 223
+        },
+        {
+          "group": "Cisplatin plus paclitaxel",
+          "median": 16.3,
+          "n": 229
+        }
+      ],
+      "maturity": {
+        "final": true
+      },
+      "timeOrigin": "registration",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10286827/",
+        "location": "Results",
+        "text": "In the final analysis of OS, there was no significant survival benefit conferred by the non-platinum chemotherapy doublet backbone with median OS of 16.3 months (cisplatin-paclitaxel backbone with and without bevacizumab) and 13.8 months (topotecan-paclitaxel backbone with and without bevacizumab) (HR 1.12; 95% CI, 0.91–1.38; p = 0.28) (Fig. 1A)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "a total of 452 eligible patients from 164 institutions in the United States and Spain were enrolled and randomized to one of two regimens containing the cisplatin-paclitaxel chemotherapy backbone (n = 229, 50.7%) and to one of two regimens containing the non-platinum chemotherapy doublet backbone of topotecan-paclitaxel (n = 223, 49.3%)"
+      }
+    },
+    {
+      "id": "p569-gog-chemo-pfs",
+      "cohort": "p132-gog",
+      "supersedes": "p132-gog-chemo-pfs",
+      "population": "NRG/GOG-240 intention-to-treat population with persistent, recurrent, or metastatic cervical cancer (n = 452)",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Topotecan plus paclitaxel",
+      "referenceGroup": "Cisplatin plus paclitaxel",
+      "estimate": 1.24,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.02,
+        "upper": 1.5
+      },
+      "hypothesisTest": {
+        "pValue": 0.03
+      },
+      "nAnalysed": 452,
+      "timeOrigin": "registration",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10286827/",
+        "location": "Results",
+        "text": "Updated PFS indicated a higher risk in the topotecan regimen (7.8 vs 6.0 months, respectively) (HR 1.24; 95% CI 1.02–1.50; p = 0.03) (Fig. 1B)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "a total of 452 eligible patients from 164 institutions in the United States and Spain were enrolled and randomized to one of two regimens containing the cisplatin-paclitaxel chemotherapy backbone (n = 229, 50.7%) and to one of two regimens containing the non-platinum chemotherapy doublet backbone of topotecan-paclitaxel (n = 223, 49.3%)"
+      }
+    },
+    {
+      "id": "p569-gog-chemo-pfs-median",
+      "cohort": "p132-gog",
+      "population": "NRG/GOG-240 intention-to-treat population with persistent, recurrent, or metastatic cervical cancer (n = 452)",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Topotecan plus paclitaxel",
+          "median": 6,
+          "n": 223
+        },
+        {
+          "group": "Cisplatin plus paclitaxel",
+          "median": 7.8,
+          "n": 229
+        }
+      ],
+      "timeOrigin": "registration",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10286827/",
+        "location": "Results",
+        "text": "Updated PFS indicated a higher risk in the topotecan regimen (7.8 vs 6.0 months, respectively) (HR 1.24; 95% CI 1.02–1.50; p = 0.03) (Fig. 1B)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "a total of 452 eligible patients from 164 institutions in the United States and Spain were enrolled and randomized to one of two regimens containing the cisplatin-paclitaxel chemotherapy backbone (n = 229, 50.7%) and to one of two regimens containing the non-platinum chemotherapy doublet backbone of topotecan-paclitaxel (n = 223, 49.3%)"
+      }
+    },
+    {
+      "id": "p569-gog-chemo-os-nobev",
+      "cohort": "p132-gog",
+      "population": "NRG/GOG-240 participants assigned to chemotherapy without bevacizumab",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Topotecan plus paclitaxel",
+      "referenceGroup": "Cisplatin plus paclitaxel",
+      "estimate": 1.1,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.82,
+        "upper": 1.48
+      },
+      "hypothesisTest": {
+        "pValue": 0.52
+      },
+      "subgroup": {
+        "definition": "Chemotherapy without bevacizumab",
+        "basis": "assigned-treatment",
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "registration",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10286827/",
+        "location": "Results",
+        "text": "The final OS of cisplatin-paclitaxel vs topotecan-paclitaxel was 15 vs 12 months, respectively (HR 1.10; 95% CI, 0.82–1.48;; p = 0.52) and the final OS of cisplatin-paclitaxel-bevacizumab vs topotecan-paclitaxel-bevacizumab was 17.5 vs 16.2 months, respectively (HR 1.16; 95% CI, 0.86–1.56; p = 0.34) (Figs. 1C–D)."
+      }
+    },
+    {
+      "id": "p569-gog-chemo-os-bev",
+      "cohort": "p132-gog",
+      "population": "NRG/GOG-240 participants assigned to chemotherapy plus bevacizumab",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Topotecan plus paclitaxel plus bevacizumab",
+      "referenceGroup": "Cisplatin plus paclitaxel plus bevacizumab",
+      "estimate": 1.16,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.86,
+        "upper": 1.56
+      },
+      "hypothesisTest": {
+        "pValue": 0.34
+      },
+      "subgroup": {
+        "definition": "Chemotherapy plus bevacizumab",
+        "basis": "assigned-treatment",
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "registration",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10286827/",
+        "location": "Results",
+        "text": "The final OS of cisplatin-paclitaxel vs topotecan-paclitaxel was 15 vs 12 months, respectively (HR 1.10; 95% CI, 0.82–1.48;; p = 0.52) and the final OS of cisplatin-paclitaxel-bevacizumab vs topotecan-paclitaxel-bevacizumab was 17.5 vs 16.2 months, respectively (HR 1.16; 95% CI, 0.86–1.56; p = 0.34) (Figs. 1C–D)."
+      }
+    },
+    {
+      "id": "p569-gog-chemo-os-prior-plat",
+      "cohort": "p132-gog",
+      "population": "NRG/GOG-240 participants with prior platinum-based radiosensitising chemotherapy (n = 337)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Topotecan plus paclitaxel",
+      "referenceGroup": "Cisplatin plus paclitaxel",
+      "estimate": 1.09,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.86,
+        "upper": 1.38
+      },
+      "hypothesisTest": {
+        "pValue": 0.48
+      },
+      "nAnalysed": 337,
+      "subgroup": {
+        "definition": "Prior platinum-based radiosensitising chemotherapy",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "registration",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10286827/",
+        "location": "Results",
+        "text": "The final median OS for patients with prior platinum exposure treated with the cisplatin-paclitaxel backbone was 14.6 months and 12.9 months for the topotecan-paclitaxel backbone (HR 1.09; 95% CI, 0.86–1.38; p = 0.48) (Fig. 1E)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Importantly, 337 (75%) of 452 patients had previously received platinum-based radiosensitizing chemotherapy, and this proportion was also evenly distributed between those receiving the two chemotherapy regimens."
+      }
+    },
+    {
+      "id": "p569-gog-chemo-os-no-rt",
+      "cohort": "p132-gog",
+      "population": "NRG/GOG-240 participants without prior radiotherapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Topotecan plus paclitaxel",
+      "referenceGroup": "Cisplatin plus paclitaxel",
+      "estimate": 1.25,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.74,
+        "upper": 2.09
+      },
+      "hypothesisTest": {
+        "pValue": 0.4
+      },
+      "subgroup": {
+        "definition": "No prior radiotherapy",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "registration",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10286827/",
+        "location": "Results",
+        "text": "Among those patients who had not received prior radiotherapy, the final OS was 20.2 vs 17.1 months for cisplatin-paclitaxel with and without bevacizumab vs topotecan-paclitaxel with and without bevacizumab, respectively (HR 1.25; 95% CI, 0.74–2.09; p = 0.40) (Fig. 1F)."
+      }
+    },
+    {
+      "id": "p569-gog-chemo-pps",
+      "cohort": "p132-gog",
+      "population": "NRG/GOG-240 participants after disease progression",
+      "endpoint": "Post-progression survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "analysis": "exploratory",
+      "measure": "hazard-ratio",
+      "group": "Topotecan plus paclitaxel",
+      "referenceGroup": "Cisplatin plus paclitaxel",
+      "estimate": 0.95,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.75,
+        "upper": 1.19
+      },
+      "hypothesisTest": {
+        "pValue": 0.63
+      },
+      "timeOrigin": "first-progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10286827/",
+        "location": "Results",
+        "text": "Post-progression survival was 7.9 vs 8.1 months, respectively (HR 0.95; 95% CI, 0.75–1.19; p = 0.63) (Fig. 1G)."
+      }
+    },
+    {
+      "id": "p569-gog-chemo-qol",
+      "cohort": "p132-gog",
+      "population": "NRG/GOG-240 participants completing FACT-Cx TOI quality-of-life assessments",
+      "endpoint": "Health-related quality of life (FACT-Cx TOI)",
+      "endpointType": "patient-reported",
+      "kind": "score-difference",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "instrument": "FACT-Cx Trial Outcome Index",
+      "group": "Topotecan plus paclitaxel",
+      "referenceGroup": "Cisplatin plus paclitaxel",
+      "difference": 0.5,
+      "hypothesisTest": {
+        "pValue": 0.66
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10286827/",
+        "location": "Results",
+        "text": "When analyzing the patient-reported outcomes using the Functional Assessment of Cancer Therapy-Cervix Trial Outcome Index (FACT-Cx TOI), there was no significant difference in HRQoL between treatment with either chemo-therapy backbone (Fig. 2B, difference 0.5; p = 0.66)."
+      }
+    },
+    {
+      "id": "p569-gog-chemo-neurosensory",
+      "cohort": "p132-gog",
+      "population": "NRG/GOG-240 safety population",
+      "endpoint": "Grade 3 or worse neurosensory toxicity",
+      "endpointType": "safety",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "measure": "odds-ratio",
+      "group": "Topotecan plus paclitaxel",
+      "referenceGroup": "Cisplatin plus paclitaxel",
+      "estimate": 0.25,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.09,
+        "upper": 0.69
+      },
+      "hypothesisTest": {
+        "pValue": 0.004
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10286827/",
+        "location": "Results",
+        "text": "Compared with the cisplatin-paclitaxel backbone, the topotecan-paclitaxel backbone was associated with less grade 3 or worse neurosensory toxicity (OR 0.25; 95% CI, 0.09–0.69; p = 0.004)"
+      }
+    },
+    {
+      "id": "p569-gog-chemo-os-adeno",
+      "cohort": "p132-gog",
+      "population": "NRG/GOG-240 exploratory subgroup with adenocarcinoma histology",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "measure": "hazard-ratio",
+      "group": "Topotecan plus paclitaxel",
+      "referenceGroup": "Cisplatin plus paclitaxel",
+      "estimate": 1.58,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.97,
+        "upper": 2.57
+      },
+      "subgroup": {
+        "definition": "Adenocarcinoma histology alone",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "registration",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10286827/",
+        "location": "Results",
+        "text": "The median OS among patients with adenocarcinoma alone was 23.2 (platinum-based backbone) vs 13.7 months (non-platinum backbone) (HR 1.58; 95% CI, 0.97–2.57)"
+      }
+    },
+    {
+      "id": "p569-gog-chemo-os-squamous",
+      "cohort": "p132-gog",
+      "population": "NRG/GOG-240 exploratory subgroup with squamous cell carcinoma histology",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "measure": "hazard-ratio",
+      "group": "Topotecan plus paclitaxel",
+      "referenceGroup": "Cisplatin plus paclitaxel",
+      "estimate": 1.12,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.87,
+        "upper": 1.44
+      },
+      "subgroup": {
+        "definition": "Squamous cell carcinoma histology alone",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "registration",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10286827/",
+        "location": "Results",
+        "text": "The median OS among patients with squamous cell carcinoma alone was 16.1 (platinum-based backbone) vs 12.9 months (non-platinum backbone) (HR 1.12; 95% CI, 0.87–1.44)"
+      }
+    },
+    {
+      "id": "p569-gog-chemo-os-moore-high",
+      "cohort": "p132-gog",
+      "population": "NRG/GOG-240 exploratory subgroup with Moore high-risk prognostic score",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "measure": "hazard-ratio",
+      "group": "Topotecan plus paclitaxel",
+      "referenceGroup": "Cisplatin plus paclitaxel",
+      "estimate": 0.81,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.48,
+        "upper": 1.39
+      },
+      "subgroup": {
+        "definition": "Moore high-risk prognostic score (4 or 5 factors)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "registration",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10286827/",
+        "location": "Results",
+        "text": "Exploratory analyses of the Moore clinical scoring system were not informative when comparing the platinum-based and non-platinum chemotherapy backbones for high risk patients (median OS 8.0 vs 8.2 months, respectively; HR 0.81; 95% CI, 0.48–1.39), mid risk patients (16.5 vs 13.8 months; HR 1.16; 95% CI, 0.89–1.52), and low risk (26.0 vs 20.5 months; HR 1.10; 95% CI, 0.62–1.95) (Figs. 3A–C)."
+      }
+    },
+    {
+      "id": "p569-gog-chemo-os-moore-mid",
+      "cohort": "p132-gog",
+      "population": "NRG/GOG-240 exploratory subgroup with Moore mid-risk prognostic score",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "measure": "hazard-ratio",
+      "group": "Topotecan plus paclitaxel",
+      "referenceGroup": "Cisplatin plus paclitaxel",
+      "estimate": 1.16,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.89,
+        "upper": 1.52
+      },
+      "subgroup": {
+        "definition": "Moore mid-risk prognostic score (2 or 3 factors)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "registration",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10286827/",
+        "location": "Results",
+        "text": "Exploratory analyses of the Moore clinical scoring system were not informative when comparing the platinum-based and non-platinum chemotherapy backbones for high risk patients (median OS 8.0 vs 8.2 months, respectively; HR 0.81; 95% CI, 0.48–1.39), mid risk patients (16.5 vs 13.8 months; HR 1.16; 95% CI, 0.89–1.52), and low risk (26.0 vs 20.5 months; HR 1.10; 95% CI, 0.62–1.95) (Figs. 3A–C)."
+      }
+    },
+    {
+      "id": "p569-gog-chemo-os-moore-low",
+      "cohort": "p132-gog",
+      "population": "NRG/GOG-240 exploratory subgroup with Moore low-risk prognostic score",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "measure": "hazard-ratio",
+      "group": "Topotecan plus paclitaxel",
+      "referenceGroup": "Cisplatin plus paclitaxel",
+      "estimate": 1.1,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.62,
+        "upper": 1.95
+      },
+      "subgroup": {
+        "definition": "Moore low-risk prognostic score (0 or 1 factor)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "registration",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10286827/",
+        "location": "Results",
+        "text": "Exploratory analyses of the Moore clinical scoring system were not informative when comparing the platinum-based and non-platinum chemotherapy backbones for high risk patients (median OS 8.0 vs 8.2 months, respectively; HR 0.81; 95% CI, 0.48–1.39), mid risk patients (16.5 vs 13.8 months; HR 1.16; 95% CI, 0.89–1.52), and low risk (26.0 vs 20.5 months; HR 1.10; 95% CI, 0.62–1.95) (Figs. 3A–C)."
+      }
+    }
+  ],
+  "36972491": [
+    {
+      "id": "p569-remodlb-pfs-overall",
+      "cohort": "p569-remodlb-gep",
+      "population": "REMoDL-B participants with untreated diffuse large B-cell lymphoma retrospectively classified by gene expression profile as ABC, GCB, or MHG (n = 801)",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "measure": "hazard-ratio",
+      "group": "RB-CHOP",
+      "referenceGroup": "R-CHOP",
+      "estimate": 0.81,
+      "hypothesisTest": {
+        "pValue": 0.085,
+        "sidedness": "two-sided"
+      },
+      "nAnalysed": 801,
+      "followUp": {
+        "statistic": "median",
+        "value": 64,
+        "unit": "months"
+      },
+      "timeOrigin": "not-stated",
+      "missingData": "95% confidence interval for overall PFS hazard ratio is not printed in the main text or abstract (referred to the online-only Data Supplement, which is not hosted in PMC). Time origin for PFS is not defined in the text or Figure 1.",
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10414744/",
+        "location": "Abstract",
+        "text": "Of 1,077 patients registered, 801 were identified with Activated B-Cell (ABC), Germinal Center B-cell, or MHG lymphoma. At a median follow-up of 64 months, there was no overall benefit of bortezomib on PFS or OS (5-year PFS hazard ratio [HR], 0.81; P = .085; OS HR, 0.86; P = .32)."
+      }
+    },
+    {
+      "id": "p569-remodlb-os-overall",
+      "cohort": "p569-remodlb-gep",
+      "population": "REMoDL-B participants with untreated diffuse large B-cell lymphoma retrospectively classified by gene expression profile as ABC, GCB, or MHG (n = 801)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "measure": "hazard-ratio",
+      "group": "RB-CHOP",
+      "referenceGroup": "R-CHOP",
+      "estimate": 0.86,
+      "hypothesisTest": {
+        "pValue": 0.32,
+        "sidedness": "two-sided"
+      },
+      "nAnalysed": 801,
+      "followUp": {
+        "statistic": "median",
+        "value": 64,
+        "unit": "months"
+      },
+      "timeOrigin": "not-stated",
+      "missingData": "95% confidence interval for overall OS hazard ratio is not printed in the main text or abstract (referred to the online-only Data Supplement, which is not hosted in PMC). Time origin for OS is not defined in the text or Figure 1.",
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10414744/",
+        "location": "Abstract",
+        "text": "Of 1,077 patients registered, 801 were identified with Activated B-Cell (ABC), Germinal Center B-cell, or MHG lymphoma. At a median follow-up of 64 months, there was no overall benefit of bortezomib on PFS or OS (5-year PFS hazard ratio [HR], 0.81; P = .085; OS HR, 0.86; P = .32)."
+      }
+    },
+    {
+      "id": "p569-remodlb-pfs-abc-hr",
+      "cohort": "p569-remodlb-abc",
+      "population": "REMoDL-B participants with activated B-cell (ABC) diffuse large B-cell lymphoma (n = 249)",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "measure": "hazard-ratio",
+      "group": "RB-CHOP",
+      "referenceGroup": "R-CHOP",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.43,
+        "upper": 0.98
+      },
+      "nAnalysed": 249,
+      "nEvents": 95,
+      "followUp": {
+        "statistic": "median",
+        "value": 64,
+        "unit": "months"
+      },
+      "subgroup": {
+        "definition": "Activated B-cell (ABC) molecular subtype (retrospective gene expression profile classifier)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10414744/",
+        "location": "RESULTS › Survival Outcomes According to Molecular Subtype",
+        "text": "With additional follow-up, 95 patients with ABC lymphoma have progressed or died, an increase of 22 (13 after R-CHOP and nine after RB-CHOP) from the previous report, resulting in a 60-month PFS of 54.4% (95% CI, 45.1 to 62.8) after R-CHOP versus 69.4% (95% CI, 60.2 to 76.9) after RB-CHOP (HR, 0.65; 95% CI, 0.43 to 0.98; Fig 1A)."
+      },
+      "context": {
+        "location": "RESULTS › Survival Outcomes According to Molecular Subtype",
+        "text": "At a median follow-up of 64 months for survivors … Sixty-four of 249 patients with ABC lymphomas have died"
+      }
+    },
+    {
+      "id": "p569-remodlb-pfs-abc-5y",
+      "cohort": "p569-remodlb-abc",
+      "population": "REMoDL-B participants with activated B-cell (ABC) diffuse large B-cell lymphoma (n = 249)",
+      "endpoint": "60-month progression-free survival",
+      "endpointType": "surrogate",
+      "kind": "landmark-rate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "landmark": {
+        "value": 60,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "RB-CHOP",
+          "percent": 69.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 60.2,
+            "upper": 76.9
+          }
+        },
+        {
+          "group": "R-CHOP",
+          "percent": 54.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 45.1,
+            "upper": 62.8
+          }
+        }
+      ],
+      "nAnalysed": 249,
+      "subgroup": {
+        "definition": "Activated B-cell (ABC) molecular subtype",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10414744/",
+        "location": "RESULTS › Survival Outcomes According to Molecular Subtype",
+        "text": "With additional follow-up, 95 patients with ABC lymphoma have progressed or died, an increase of 22 (13 after R-CHOP and nine after RB-CHOP) from the previous report, resulting in a 60-month PFS of 54.4% (95% CI, 45.1 to 62.8) after R-CHOP versus 69.4% (95% CI, 60.2 to 76.9) after RB-CHOP (HR, 0.65; 95% CI, 0.43 to 0.98; Fig 1A)."
+      },
+      "context": {
+        "location": "RESULTS › Survival Outcomes According to Molecular Subtype",
+        "text": "Sixty-four of 249 patients with ABC lymphomas have died"
+      }
+    },
+    {
+      "id": "p569-remodlb-os-abc-hr",
+      "cohort": "p569-remodlb-abc",
+      "population": "REMoDL-B participants with activated B-cell (ABC) diffuse large B-cell lymphoma (n = 249)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "measure": "hazard-ratio",
+      "group": "RB-CHOP",
+      "referenceGroup": "R-CHOP",
+      "estimate": 0.58,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.35,
+        "upper": 0.95
+      },
+      "hypothesisTest": {
+        "pValue": 0.032,
+        "sidedness": "two-sided"
+      },
+      "nAnalysed": 249,
+      "nEvents": 64,
+      "followUp": {
+        "statistic": "median",
+        "value": 64,
+        "unit": "months"
+      },
+      "subgroup": {
+        "definition": "Activated B-cell (ABC) molecular subtype",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10414744/",
+        "location": "RESULTS › Survival Outcomes According to Molecular Subtype",
+        "text": "Sixty-four of 249 patients with ABC lymphomas have died (21 more than the previous analysis: 15 after R-CHOP and six after RB-CHOP, Data Supplement), leading to a 60-month OS of 67.4% (95% CI, 58.2 to 75.0) after R-CHOP versus 80.4% (95% CI, 72.0 to 86.5) after RB-CHOP (HR, 0.58; 95% CI, 0.35 to 0.95; Fig 1D)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "At a median follow-up of 64 months … 5-year OS 67% with R-CHOP versus 80% with RB-CHOP (HR, 0.58; 95% CI, 0.35 to 0.95; P = .032)."
+      }
+    },
+    {
+      "id": "p569-remodlb-os-abc-5y",
+      "cohort": "p569-remodlb-abc",
+      "population": "REMoDL-B participants with activated B-cell (ABC) diffuse large B-cell lymphoma (n = 249)",
+      "endpoint": "60-month overall survival",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "landmark": {
+        "value": 60,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "RB-CHOP",
+          "percent": 80.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 72,
+            "upper": 86.5
+          }
+        },
+        {
+          "group": "R-CHOP",
+          "percent": 67.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 58.2,
+            "upper": 75
+          }
+        }
+      ],
+      "nAnalysed": 249,
+      "subgroup": {
+        "definition": "Activated B-cell (ABC) molecular subtype",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10414744/",
+        "location": "RESULTS › Survival Outcomes According to Molecular Subtype",
+        "text": "Sixty-four of 249 patients with ABC lymphomas have died (21 more than the previous analysis: 15 after R-CHOP and six after RB-CHOP, Data Supplement), leading to a 60-month OS of 67.4% (95% CI, 58.2 to 75.0) after R-CHOP versus 80.4% (95% CI, 72.0 to 86.5) after RB-CHOP (HR, 0.58; 95% CI, 0.35 to 0.95; Fig 1D)."
+      }
+    },
+    {
+      "id": "p569-remodlb-pfs-mhg-hr",
+      "cohort": "p569-remodlb-mhg",
+      "population": "REMoDL-B participants with molecular high-grade (MHG) diffuse large B-cell lymphoma (n = 83)",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "measure": "hazard-ratio",
+      "group": "RB-CHOP",
+      "referenceGroup": "R-CHOP",
+      "estimate": 0.46,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.26,
+        "upper": 0.84
+      },
+      "nAnalysed": 83,
+      "followUp": {
+        "statistic": "median",
+        "value": 64,
+        "unit": "months"
+      },
+      "subgroup": {
+        "definition": "Molecular high-grade (MHG) subtype (retrospective gene expression profile classifier)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10414744/",
+        "location": "RESULTS › Survival Outcomes According to Molecular Subtype",
+        "text": "Six patients with MHG lymphomas have progressed since the previous analysis (five after R-CHOP and one after RB-CHOP), leading to a 60-month PFS of 29.3% (95% CI, 16.4 to 43.5) after R-CHOP versus 54.9% (95% CI, 38.3 to 68.7) after RB-CHOP (HR, 0.46; 95% CI, 0.26 to 0.84; Fig 1C)."
+      },
+      "context": {
+        "location": "RESULTS › Survival Outcomes According to Molecular Subtype",
+        "text": "At a median follow-up of 64 months for survivors … Thirty-seven of 83 patients with MHG lymphomas have died"
+      }
+    },
+    {
+      "id": "p569-remodlb-pfs-mhg-5y",
+      "cohort": "p569-remodlb-mhg",
+      "population": "REMoDL-B participants with molecular high-grade (MHG) diffuse large B-cell lymphoma (n = 83)",
+      "endpoint": "60-month progression-free survival",
+      "endpointType": "surrogate",
+      "kind": "landmark-rate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "landmark": {
+        "value": 60,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "RB-CHOP",
+          "percent": 54.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 38.3,
+            "upper": 68.7
+          }
+        },
+        {
+          "group": "R-CHOP",
+          "percent": 29.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 16.4,
+            "upper": 43.5
+          }
+        }
+      ],
+      "nAnalysed": 83,
+      "subgroup": {
+        "definition": "Molecular high-grade (MHG) subtype",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10414744/",
+        "location": "RESULTS › Survival Outcomes According to Molecular Subtype",
+        "text": "Six patients with MHG lymphomas have progressed since the previous analysis (five after R-CHOP and one after RB-CHOP), leading to a 60-month PFS of 29.3% (95% CI, 16.4 to 43.5) after R-CHOP versus 54.9% (95% CI, 38.3 to 68.7) after RB-CHOP (HR, 0.46; 95% CI, 0.26 to 0.84; Fig 1C)."
+      },
+      "context": {
+        "location": "RESULTS › Survival Outcomes According to Molecular Subtype",
+        "text": "Thirty-seven of 83 patients with MHG lymphomas have died"
+      }
+    },
+    {
+      "id": "p569-remodlb-os-mhg-hr",
+      "cohort": "p569-remodlb-mhg",
+      "population": "REMoDL-B participants with molecular high-grade (MHG) diffuse large B-cell lymphoma (n = 83)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "measure": "hazard-ratio",
+      "group": "RB-CHOP",
+      "referenceGroup": "R-CHOP",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.32,
+        "upper": 1.2
+      },
+      "nAnalysed": 83,
+      "nEvents": 37,
+      "followUp": {
+        "statistic": "median",
+        "value": 64,
+        "unit": "months"
+      },
+      "subgroup": {
+        "definition": "Molecular high-grade (MHG) subtype",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10414744/",
+        "location": "RESULTS › Survival Outcomes According to Molecular Subtype",
+        "text": "Thirty-seven of 83 patients with MHG lymphomas have died (four more, two on each arm), leading to a 60-month OS of 47.5% (95% CI, 31.5 to 61.9) after R-CHOP versus 60.0% (95% CI, 43.2 to 73.3) after RB-CHOP (HR, 0.62; 95% CI, 0.32 to 1.20; Fig 1F)."
+      },
+      "context": {
+        "location": "RESULTS › Survival Outcomes According to Molecular Subtype",
+        "text": "At a median follow-up of 64 months for survivors"
+      }
+    },
+    {
+      "id": "p569-remodlb-os-mhg-5y",
+      "cohort": "p569-remodlb-mhg",
+      "population": "REMoDL-B participants with molecular high-grade (MHG) diffuse large B-cell lymphoma (n = 83)",
+      "endpoint": "60-month overall survival",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "landmark": {
+        "value": 60,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "RB-CHOP",
+          "percent": 60,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 43.2,
+            "upper": 73.3
+          }
+        },
+        {
+          "group": "R-CHOP",
+          "percent": 47.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 31.5,
+            "upper": 61.9
+          }
+        }
+      ],
+      "nAnalysed": 83,
+      "subgroup": {
+        "definition": "Molecular high-grade (MHG) subtype",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10414744/",
+        "location": "RESULTS › Survival Outcomes According to Molecular Subtype",
+        "text": "Thirty-seven of 83 patients with MHG lymphomas have died (four more, two on each arm), leading to a 60-month OS of 47.5% (95% CI, 31.5 to 61.9) after R-CHOP versus 60.0% (95% CI, 43.2 to 73.3) after RB-CHOP (HR, 0.62; 95% CI, 0.32 to 1.20; Fig 1F)."
+      }
+    },
+    {
+      "id": "p569-remodlb-pfs-del-hr",
+      "cohort": "p569-remodlb-gep",
+      "population": "REMoDL-B participants with high MYC and BCL2 mRNA expression (dual-expressor lymphoma)",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "measure": "hazard-ratio",
+      "group": "RB-CHOP",
+      "referenceGroup": "R-CHOP",
+      "estimate": 0.61,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.39,
+        "upper": 0.96
+      },
+      "subgroup": {
+        "definition": "High MYC and BCL2 mRNA expression",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10414744/",
+        "location": "RESULTS › Survival Outcomes According to Molecular Subtype",
+        "text": "Those with high MYC and BCL2 mRNA show an increase in PFS with RB-CHOP (HR, 0.61; 95% CI, 0.39 to 0.96)."
+      }
+    },
+    {
+      "id": "p569-remodlb-ae-neuropathy-g3",
+      "cohort": "p569-remodlb-safety",
+      "population": "REMoDL-B safety population (n = 1,041)",
+      "endpoint": "Grade 3 or worse neuropathy",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or worse neuropathy reported in safety analyses",
+      "groups": [
+        {
+          "group": "RB-CHOP",
+          "percent": 3.8
+        },
+        {
+          "group": "R-CHOP",
+          "percent": 2.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10414744/",
+        "location": "RESULTS › Adverse Events and Second Cancers",
+        "text": "Neuropathy of any grade was more common after RB-CHOP, but grade 3 or worse neuropathy was reported in 17 (3.8%) patients who were given RB-CHOP versus 10 (2.2%) who were given R-CHOP."
+      }
+    },
+    {
+      "id": "p569-remodlb-ae-sae",
+      "cohort": "p569-remodlb-safety",
+      "population": "REMoDL-B safety population (n = 1,041)",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Serious adverse events reported in safety analyses (including five treatment-related deaths with R-CHOP and four with RB-CHOP)",
+      "groups": [
+        {
+          "group": "RB-CHOP",
+          "percent": 50.7
+        },
+        {
+          "group": "R-CHOP",
+          "percent": 42.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10414744/",
+        "location": "RESULTS › Adverse Events and Second Cancers",
+        "text": "Serious adverse events occurred in 190 (42.5%) patients who were given R-CHOP, including five treatment-related deaths, and 225 (50.7%) who were given RB-CHOP, including four treatment-related deaths."
+      }
+    },
+    {
+      "id": "p569-remodlb-ae-second-cancers",
+      "cohort": "p569-remodlb-safety",
+      "population": "REMoDL-B safety population (n = 1,041)",
+      "endpoint": "Second cancers",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Second cancers reported among 1,041 patients in safety analyses",
+      "groups": [
+        {
+          "group": "RB-CHOP",
+          "percent": 1.4
+        },
+        {
+          "group": "R-CHOP",
+          "percent": 2.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10414744/",
+        "location": "RESULTS › Adverse Events and Second Cancers",
+        "text": "Of 1,041 patients included in safety analyses, there were 20 second cancers reported, 14 after R-CHOP (2.3%) and six after RB-CHOP (1.4%; see the Data Supplement)."
+      }
+    },
+    {
+      "id": "p569-remodlb-completion-rbchop",
+      "cohort": "p569-remodlb-safety",
+      "population": "REMoDL-B participants assigned to RB-CHOP (n = 459)",
+      "endpoint": "Completion of six cycles of RB-CHOP",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "assessment": "Completion of six planned treatment cycles",
+      "groups": [
+        {
+          "group": "RB-CHOP",
+          "numerator": 398,
+          "denominator": 459
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10414744/",
+        "location": "RESULTS › Adverse Events and Second Cancers",
+        "text": "RB-CHOP was not associated with increased hematologic toxicity, and 398 (87.1%) of 459 participants assigned to RB-CHOP completed six cycles of treatment."
+      }
+    }
+  ]
+}

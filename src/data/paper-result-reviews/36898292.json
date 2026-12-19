@@ -1,0 +1,41 @@
+{
+  "pmid": "36898292",
+  "reviewedBy": "Antigravity (pool 569)",
+  "groups": {
+    "Topotecan plus paclitaxel": {
+      "decision": "arm",
+      "record": "gog-240",
+      "arm": "Topotecan plus paclitaxel (with or without bevacizumab)",
+      "evidence": "randomized to one of two regimens containing the cisplatin-paclitaxel chemotherapy backbone (n = 229, 50.7%) and to one of two regimens containing the non-platinum chemotherapy doublet backbone of topotecan-paclitaxel (n = 223, 49.3%)"
+    },
+    "Cisplatin plus paclitaxel": {
+      "decision": "arm",
+      "record": "gog-240",
+      "arm": "Cisplatin plus paclitaxel (with or without bevacizumab)",
+      "evidence": "randomized to one of two regimens containing the cisplatin-paclitaxel chemotherapy backbone (n = 229, 50.7%) and to one of two regimens containing the non-platinum chemotherapy doublet backbone of topotecan-paclitaxel (n = 223, 49.3%)"
+    },
+    "Topotecan plus paclitaxel plus bevacizumab": {
+      "decision": "arm",
+      "record": "gog-240",
+      "arm": "Topotecan plus paclitaxel (with or without bevacizumab)",
+      "evidence": "Each chemotherapy backbone was studied with and without bevacizumab (15 mg/kg day 1)."
+    },
+    "Cisplatin plus paclitaxel plus bevacizumab": {
+      "decision": "arm",
+      "record": "gog-240",
+      "arm": "Cisplatin plus paclitaxel (with or without bevacizumab)",
+      "evidence": "Each chemotherapy backbone was studied with and without bevacizumab (15 mg/kg day 1)."
+    }
+  },
+  "endpoints": {
+    "Post-progression survival": {
+      "decision": "none",
+      "note": "Post-progression survival is measured from disease progression to death and is distinct from overall survival."
+    },
+    "Grade 3 or worse neurosensory toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Compared with the cisplatin-paclitaxel backbone, the topotecan-paclitaxel backbone was associated with less grade 3 or worse neurosensory toxicity (OR 0.25; 95% CI, 0.09–0.69; p = 0.004)"
+    }
+  }
+}

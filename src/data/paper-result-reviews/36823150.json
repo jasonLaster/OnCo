@@ -1,0 +1,20 @@
+{
+  "pmid": "36823150",
+  "reviewedBy": "Antigravity (pool 569)",
+  "groups": {},
+  "endpoints": {
+    "Post-progression survival": {
+      "decision": "none",
+      "note": "Post-progression survival is measured from disease progression to death and is distinct from overall survival."
+    },
+    "Receipt of any subsequent treatment after disease relapse": {
+      "decision": "canonical",
+      "canonical": "subsequent-anticancer-therapy",
+      "evidence": "In patients experiencing a relapse, subsequent treatment was administered to 71.9% (23/32) in the erlotinib group and 81.8% (27/33) in the GC group (Table 3)."
+    },
+    "Receipt of subsequent targeted therapy after disease relapse": {
+      "decision": "none",
+      "note": "Subset of subsequent anticancer therapy restricted to targeted therapy alone or combined with chemotherapy or local treatment."
+    }
+  }
+}

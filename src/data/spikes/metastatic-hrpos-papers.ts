@@ -82,7 +82,7 @@ const spike: Spike = {
   ],
   supplements: [
     { id: "monarch-3", keyPapers: ["paper-monarch-3-pfs-2019", "paper-monarch-3-os-2024"] },
-    { id: "paloma-2", keyPapers: ["paper-paloma-2-os-2024"] },
+    { id: "paloma-2", keyPapers: ["paper-paloma-2-os-2024", "paper-li-paloma2-paloma3-her2low-ebiomedicine-2024"] },
     { id: "emerald", keyPapers: ["paper-emerald-elacestrant-jco-2022"] },
     { id: "postmonarch", keyPapers: ["paper-postmonarch-pfs-2025", "paper-postmonarch-os-2026"] },
     { id: "tropics-02", keyPapers: ["paper-tropics-02-pfs-2022"] },

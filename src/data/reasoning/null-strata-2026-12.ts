@@ -611,6 +611,11 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ["gyn-k775-p-pfs", "gyn-k775-p-pfs", [
     stratum("38302725-pfs-pmmr-hr", "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan) with pMMR tumors", { subgroup, analysis: exploratory }),
   ]],
+  ["38815152-oes18-pain-ttd-hr-claim", "38815152-oes18-pain-ttd-hr", [
+    stratum("38815152-escc-ghs-ttd-hr", "Esophageal squamous cell carcinoma (ESCC)", {}, "Measures EORTC QLQ-C30 global health status/QoL time to confirmed deterioration rather than the EORTC QLQ-OES18 pain scale."),
+    stratum("38815152-cps10-ghs-ttd-hr", "PD-L1 CPS >=10", {}, "Measures EORTC QLQ-C30 global health status/QoL time to confirmed deterioration rather than the EORTC QLQ-OES18 pain scale."),
+    stratum("38815152-escc-cps10-ghs-ttd-hr", "Esophageal squamous cell carcinoma with PD-L1 CPS >=10", {}, "Measures EORTC QLQ-C30 global health status/QoL time to confirmed deterioration rather than the EORTC QLQ-OES18 pain scale."),
+  ]],
 ];
 
 /** Run on source slices after the last pool. A restored Convex edition already includes these lines. */

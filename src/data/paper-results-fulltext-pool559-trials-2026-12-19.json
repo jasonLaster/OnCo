@@ -1,0 +1,3708 @@
+{
+  "36168187": [
+    {
+      "id": "36168187-mmr-w24",
+      "cohort": "p559-ascembl-jp",
+      "population": "ASCEMBL Japanese subgroup: adults with chronic-phase CML previously treated with at least two TKIs (n = 16; asciminib n = 13, bosutinib n = 3)",
+      "endpoint": "Major molecular response (BCR::ABL1 IS <= 0.1%) at week 24",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Central RT-qPCR BCR::ABL1 IS <= 0.1% at week 24 without prior treatment failure; descriptive subgroup analysis without between-arm hypothesis testing",
+      "subgroup": {
+        "definition": "Patients enrolled at 10 sites in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "cml-ascembl"
+      },
+      "groups": [
+        {
+          "group": "Asciminib 40 mg twice daily",
+          "numerator": 4,
+          "denominator": 13,
+          "percent": 30.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.09,
+            "upper": 61.43
+          }
+        },
+        {
+          "group": "Bosutinib 500 mg once daily",
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9939084/",
+        "location": "Supplement, Table S1, PDF page 1",
+        "text": "MMR (BCR::ABL1IS ≤0.1%)  4 (30.8)  0 (0)"
+      },
+      "context": {
+        "location": "Results, Participants' disposition and Efficacy",
+        "text": "Overall, 16 patients in 10 sites in Japan were randomized in the ASCEMBL study to receive asciminib (n = 13) or bosutinib (n = 3) (Table 1). … At week 24, the MMR rate (primary endpoint in the primary analysis of the ASCEMBL study) with asciminib was 30.8% (4/13; 95% CI, 9.09–61.43)."
+      }
+    },
+    {
+      "id": "36168187-bcr-abl-1pct-w24",
+      "cohort": "p559-ascembl-jp",
+      "population": "ASCEMBL Japanese subgroup: adults with chronic-phase CML previously treated with at least two TKIs (n = 16; asciminib n = 13, bosutinib n = 3)",
+      "endpoint": "BCR::ABL1 IS <= 1% at week 24",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Central RT-qPCR BCR::ABL1 IS <= 1% at week 24 regardless of baseline BCR::ABL1 IS level",
+      "subgroup": {
+        "definition": "Patients enrolled at 10 sites in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "cml-ascembl"
+      },
+      "groups": [
+        {
+          "group": "Asciminib 40 mg twice daily",
+          "numerator": 8,
+          "denominator": 13,
+          "percent": 61.5
+        },
+        {
+          "group": "Bosutinib 500 mg once daily",
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9939084/",
+        "location": "Supplement, Table S1, PDF page 1",
+        "text": "BCR::ABL1IS ≤ 1%  8 (61.5)  0 (0)"
+      },
+      "context": {
+        "location": "Supplement, Table S1, PDF page 1",
+        "text": "Asciminib  Bosutinib\n  (n=13)  (n=3)\n Molecular response at week 24"
+      }
+    },
+    {
+      "id": "36168187-mr4-w24",
+      "cohort": "p559-ascembl-jp",
+      "population": "ASCEMBL Japanese subgroup: adults with chronic-phase CML previously treated with at least two TKIs (n = 16; asciminib n = 13, bosutinib n = 3)",
+      "endpoint": "Molecular response 4 (MR4; BCR::ABL1 IS <= 0.01%) at week 24",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Central RT-qPCR MR4 (BCR::ABL1 IS <= 0.01%) at week 24",
+      "subgroup": {
+        "definition": "Patients enrolled at 10 sites in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "cml-ascembl"
+      },
+      "groups": [
+        {
+          "group": "Asciminib 40 mg twice daily",
+          "numerator": 1,
+          "denominator": 13,
+          "percent": 7.7
+        },
+        {
+          "group": "Bosutinib 500 mg once daily",
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9939084/",
+        "location": "Supplement, Table S1, PDF page 1",
+        "text": "MR4 (BCR::ABL1IS ≤ 0.01%)  1 (7.7)  0 (0)"
+      },
+      "context": {
+        "location": "Supplement, Table S1, PDF page 1",
+        "text": "Asciminib  Bosutinib\n  (n=13)  (n=3)\n Molecular response at week 24"
+      }
+    },
+    {
+      "id": "36168187-mr45-w24",
+      "cohort": "p559-ascembl-jp",
+      "population": "ASCEMBL Japanese subgroup: adults with chronic-phase CML previously treated with at least two TKIs (n = 16; asciminib n = 13, bosutinib n = 3)",
+      "endpoint": "Molecular response 4.5 (MR4.5; BCR::ABL1 IS <= 0.0032%) at week 24",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Central RT-qPCR MR4.5 (BCR::ABL1 IS <= 0.0032%) at week 24",
+      "subgroup": {
+        "definition": "Patients enrolled at 10 sites in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "cml-ascembl"
+      },
+      "groups": [
+        {
+          "group": "Asciminib 40 mg twice daily",
+          "numerator": 1,
+          "denominator": 13,
+          "percent": 7.7
+        },
+        {
+          "group": "Bosutinib 500 mg once daily",
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9939084/",
+        "location": "Supplement, Table S1, PDF page 1",
+        "text": "MR4.5 (BCR::ABL1IS ≤ 0.0032%)  1 (7.7)  0 (0)"
+      },
+      "context": {
+        "location": "Supplement, Table S1, PDF page 1",
+        "text": "Asciminib  Bosutinib\n  (n=13)  (n=3)\n Molecular response at week 24"
+      }
+    },
+    {
+      "id": "36168187-ccyr-w24",
+      "cohort": "p559-ascembl-jp-no-ccyr",
+      "population": "ASCEMBL Japanese subgroup without complete cytogenetic response at baseline (n = 10; asciminib n = 8, bosutinib n = 2)",
+      "endpoint": "Complete cytogenetic response (CCyR) at week 24",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "Local bone marrow cytogenetic assessment (0% Ph+ metaphases) at week 24 among patients without CCyR at baseline",
+      "subgroup": {
+        "definition": "Japanese patients without CCyR at baseline",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p559-ascembl-jp"
+      },
+      "groups": [
+        {
+          "group": "Asciminib 40 mg twice daily",
+          "numerator": 4,
+          "denominator": 8,
+          "percent": 50.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 15.7,
+            "upper": 84.3
+          }
+        },
+        {
+          "group": "Bosutinib 500 mg once daily",
+          "numerator": 0,
+          "denominator": 2,
+          "percent": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9939084/",
+        "location": "Supplement, Table S1, PDF page 1",
+        "text": "CCyRa  4 (50.0)  0 (0)"
+      },
+      "context": {
+        "location": "Results, Efficacy - asciminib and bosutinib groups",
+        "text": "Among patients without CCyR at baseline, the CCyR rate at week 24 was 50.0% (4/8; 95% CI, 15.70–84.30). … None of the two patients without CCyR at baseline had CCyR at week 24."
+      }
+    },
+    {
+      "id": "36168187-time-to-mmr",
+      "cohort": "p559-ascembl-jp-mmr",
+      "population": "ASCEMBL Japanese patients assigned asciminib who achieved major molecular response (n = 4)",
+      "endpoint": "Time to first major molecular response",
+      "endpointType": "surrogate",
+      "kind": "continuous-summary",
+      "groupBasis": "observed-outcome",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "measure": "Time to first major molecular response",
+      "measureUnit": "weeks",
+      "subgroup": {
+        "definition": "Japanese patients assigned asciminib who achieved MMR",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "p559-ascembl-jp"
+      },
+      "groups": [
+        {
+          "group": "Asciminib 40 mg twice daily (MMR responders)",
+          "n": 4,
+          "summary": {
+            "statistic": "median",
+            "value": 12.1,
+            "spread": {
+              "type": "range",
+              "lower": 4,
+              "upper": 36
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9939084/",
+        "location": "Results, Efficacy - asciminib group",
+        "text": "Among patients who achieved MMR, the median time to first MMR was 12.1 (range 4–36) weeks."
+      },
+      "context": {
+        "location": "Results, Efficacy - asciminib group",
+        "text": "At week 24, the MMR rate (primary endpoint in the primary analysis of the ASCEMBL study) with asciminib was 30.8% (4/13; 95% CI, 9.09–61.43)."
+      }
+    },
+    {
+      "id": "36168187-ae-any",
+      "cohort": "p559-ascembl-jp",
+      "population": "ASCEMBL Japanese subgroup safety set: all randomised patients who received at least one dose (asciminib n = 13, bosutinib n = 3)",
+      "endpoint": "Any-grade adverse event",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Patients with at least one adverse event of any grade, CTCAE v4.03 / MedDRA v23.0, data cut-off 25 May 2020",
+      "subgroup": {
+        "definition": "Patients enrolled at 10 sites in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "cml-ascembl"
+      },
+      "groups": [
+        {
+          "group": "Asciminib 40 mg twice daily",
+          "numerator": 10,
+          "denominator": 13,
+          "percent": 76.9
+        },
+        {
+          "group": "Bosutinib 500 mg once daily",
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9939084/",
+        "location": "Table 3, Number of patients with >=1 adverse event",
+        "text": "Number of patients with ≥1 adverse event | 10 (76.9) | 4 (30.8) | 3 (100) | 2 (66.7)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "(n = 13) | (n = 3)"
+      }
+    },
+    {
+      "id": "36168187-ae-g3",
+      "cohort": "p559-ascembl-jp",
+      "population": "ASCEMBL Japanese subgroup safety set: all randomised patients who received at least one dose (asciminib n = 13, bosutinib n = 3)",
+      "endpoint": "Grade 3 or higher adverse event",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Patients with at least one grade 3 or higher adverse event, CTCAE v4.03 / MedDRA v23.0, data cut-off 25 May 2020",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "subgroup": {
+        "definition": "Patients enrolled at 10 sites in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "cml-ascembl"
+      },
+      "groups": [
+        {
+          "group": "Asciminib 40 mg twice daily",
+          "numerator": 4,
+          "denominator": 13,
+          "percent": 30.8
+        },
+        {
+          "group": "Bosutinib 500 mg once daily",
+          "numerator": 2,
+          "denominator": 3,
+          "percent": 66.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9939084/",
+        "location": "Table 3, Number of patients with >=1 adverse event",
+        "text": "Number of patients with ≥1 adverse event | 10 (76.9) | 4 (30.8) | 3 (100) | 2 (66.7)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "(n = 13) | (n = 3)"
+      }
+    },
+    {
+      "id": "36168187-trae-any",
+      "cohort": "p559-ascembl-jp",
+      "population": "ASCEMBL Japanese subgroup safety set: all randomised patients who received at least one dose (asciminib n = 13, bosutinib n = 3)",
+      "endpoint": "Any treatment-related adverse event",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-related adverse events of any grade, CTCAE v4.03, data cut-off 25 May 2020",
+      "subgroup": {
+        "definition": "Patients enrolled at 10 sites in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "cml-ascembl"
+      },
+      "groups": [
+        {
+          "group": "Asciminib 40 mg twice daily",
+          "numerator": 6,
+          "denominator": 13,
+          "percent": 46.2
+        },
+        {
+          "group": "Bosutinib 500 mg once daily",
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9939084/",
+        "location": "Results, Safety",
+        "text": "Treatment‐related AEs were reported by six (46.2%) and three (100.0%) patients in the asciminib and bosutinib groups, respectively."
+      },
+      "context": {
+        "location": "Results, Participants' disposition",
+        "text": "Overall, 16 patients in 10 sites in Japan were randomized in the ASCEMBL study to receive asciminib (n = 13) or bosutinib (n = 3) (Table 1)."
+      }
+    },
+    {
+      "id": "36168187-sae",
+      "cohort": "p559-ascembl-jp",
+      "population": "ASCEMBL Japanese subgroup safety set: all randomised patients who received at least one dose (asciminib n = 13, bosutinib n = 3)",
+      "endpoint": "Serious adverse event (any grade)",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Any-grade serious adverse events, CTCAE v4.03, data cut-off 25 May 2020",
+      "subgroup": {
+        "definition": "Patients enrolled at 10 sites in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "cml-ascembl"
+      },
+      "groups": [
+        {
+          "group": "Asciminib 40 mg twice daily",
+          "numerator": 0,
+          "denominator": 13,
+          "percent": 0
+        },
+        {
+          "group": "Bosutinib 500 mg once daily",
+          "numerator": 2,
+          "denominator": 3,
+          "percent": 66.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9939084/",
+        "location": "Supplement, Table S2, PDF page 2",
+        "text": "SAEs  0  0  2 (66.7)  1 (33.3)"
+      },
+      "context": {
+        "location": "Results, Participants' disposition and Safety",
+        "text": "Overall, 16 patients in 10 sites in Japan were randomized in the ASCEMBL study to receive asciminib (n = 13) or bosutinib (n = 3) (Table 1). … No SAEs were reported in the asciminib group, whereas two (66.7%) out of the three patients in the bosutinib group reported SAEs."
+      }
+    },
+    {
+      "id": "36168187-ae-discont",
+      "cohort": "p559-ascembl-jp",
+      "population": "ASCEMBL Japanese subgroup safety set: all randomised patients who received at least one dose (asciminib n = 13, bosutinib n = 3)",
+      "endpoint": "Adverse event leading to treatment discontinuation",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Patients discontinuing assigned study treatment because of an adverse event, data cut-off 25 May 2020",
+      "subgroup": {
+        "definition": "Patients enrolled at 10 sites in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "cml-ascembl"
+      },
+      "groups": [
+        {
+          "group": "Asciminib 40 mg twice daily",
+          "numerator": 1,
+          "denominator": 13,
+          "percent": 7.7
+        },
+        {
+          "group": "Bosutinib 500 mg once daily",
+          "numerator": 2,
+          "denominator": 3,
+          "percent": 66.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9939084/",
+        "location": "Table 1, Reason for discontinuation, Adverse event",
+        "text": "Adverse event | 1 (7.7) | 2 (66.7)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "(n = 13) | (n = 3)"
+      }
+    },
+    {
+      "id": "36168187-ae-dose-mod",
+      "cohort": "p559-ascembl-jp",
+      "population": "ASCEMBL Japanese subgroup safety set: all randomised patients who received at least one dose (asciminib n = 13, bosutinib n = 3)",
+      "endpoint": "Adverse event leading to dose adjustment or interruption",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Patients with at least one dose adjustment or interruption due to adverse events, data cut-off 25 May 2020",
+      "subgroup": {
+        "definition": "Patients enrolled at 10 sites in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "cml-ascembl"
+      },
+      "groups": [
+        {
+          "group": "Asciminib 40 mg twice daily",
+          "numerator": 5,
+          "denominator": 13,
+          "percent": 38.5
+        },
+        {
+          "group": "Bosutinib 500 mg once daily",
+          "numerator": 2,
+          "denominator": 3,
+          "percent": 66.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9939084/",
+        "location": "Results, Safety",
+        "text": "Five (38.5%) patients in the asciminib arm and two (66.7%) patients in the bosutinib arm had ≥1 dose adjustment and/or interruption due to AEs."
+      },
+      "context": {
+        "location": "Results, Participants' disposition",
+        "text": "Overall, 16 patients in 10 sites in Japan were randomized in the ASCEMBL study to receive asciminib (n = 13) or bosutinib (n = 3) (Table 1)."
+      }
+    },
+    {
+      "id": "36168187-ae-deaths",
+      "cohort": "p559-ascembl-jp",
+      "population": "ASCEMBL Japanese subgroup safety set: all randomised patients who received at least one dose (asciminib n = 13, bosutinib n = 3)",
+      "endpoint": "Fatal serious adverse event",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Fatal serious adverse events during study up to data cut-off 25 May 2020",
+      "subgroup": {
+        "definition": "Patients enrolled at 10 sites in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "cml-ascembl"
+      },
+      "groups": [
+        {
+          "group": "Asciminib 40 mg twice daily",
+          "numerator": 0,
+          "denominator": 13,
+          "percent": 0
+        },
+        {
+          "group": "Bosutinib 500 mg once daily",
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9939084/",
+        "location": "Supplement, Table S2, PDF page 2",
+        "text": "Fatal SAEs  0  0  0  0"
+      },
+      "context": {
+        "location": "Supplement, Table S2, PDF page 2",
+        "text": "Asciminib  Bosutinib\n  (n=13)  (n=3)"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "ASCEMBL Japanese subgroup safety set (asciminib n = 13, bosutinib n = 3): adverse events occurring in at least 2 patients",
+      "analysisSet": "safety",
+      "groupBasis": "received-treatment",
+      "gradingSystem": "CTCAE v4.03 / MedDRA v23.0",
+      "attribution": "any-cause",
+      "groups": [
+        {
+          "group": "Asciminib 40 mg twice daily",
+          "denominator": 13
+        },
+        {
+          "group": "Bosutinib 500 mg once daily",
+          "denominator": 3
+        }
+      ],
+      "events": [
+        {
+          "term": "Nasopharyngitis",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Asciminib 40 mg twice daily",
+              "n": 4,
+              "percent": 30.8
+            },
+            {
+              "group": "Bosutinib 500 mg once daily",
+              "n": 0,
+              "percent": 0
+            }
+          ]
+        },
+        {
+          "term": "Neutrophil count decreased",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Asciminib 40 mg twice daily",
+              "n": 3,
+              "percent": 23.1
+            },
+            {
+              "group": "Bosutinib 500 mg once daily",
+              "n": 1,
+              "percent": 33.3
+            }
+          ]
+        },
+        {
+          "term": "Neutrophil count decreased",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Asciminib 40 mg twice daily",
+              "n": 3,
+              "percent": 23.1
+            },
+            {
+              "group": "Bosutinib 500 mg once daily",
+              "n": 0,
+              "percent": 0
+            }
+          ]
+        },
+        {
+          "term": "Diarrhea",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Asciminib 40 mg twice daily",
+              "n": 1,
+              "percent": 7.7
+            },
+            {
+              "group": "Bosutinib 500 mg once daily",
+              "n": 3,
+              "percent": 100
+            }
+          ]
+        },
+        {
+          "term": "Platelet count decreased",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Asciminib 40 mg twice daily",
+              "n": 3,
+              "percent": 23.1
+            },
+            {
+              "group": "Bosutinib 500 mg once daily",
+              "n": 0,
+              "percent": 0
+            }
+          ]
+        },
+        {
+          "term": "Platelet count decreased",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Asciminib 40 mg twice daily",
+              "n": 2,
+              "percent": 15.4
+            },
+            {
+              "group": "Bosutinib 500 mg once daily",
+              "n": 0,
+              "percent": 0
+            }
+          ]
+        },
+        {
+          "term": "Neutropenia",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Asciminib 40 mg twice daily",
+              "n": 2,
+              "percent": 15.4
+            },
+            {
+              "group": "Bosutinib 500 mg once daily",
+              "n": 1,
+              "percent": 33.3
+            }
+          ]
+        },
+        {
+          "term": "Neutropenia",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Asciminib 40 mg twice daily",
+              "n": 1,
+              "percent": 7.7
+            },
+            {
+              "group": "Bosutinib 500 mg once daily",
+              "n": 1,
+              "percent": 33.3
+            }
+          ]
+        },
+        {
+          "term": "Constipation",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Asciminib 40 mg twice daily",
+              "n": 0,
+              "percent": 0
+            },
+            {
+              "group": "Bosutinib 500 mg once daily",
+              "n": 2,
+              "percent": 66.7
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9939084/",
+        "location": "Table 3, Adverse events occurring in >=2 patients",
+        "text": "Nasopharyngitis 4 (30.8) 0 0 0 Neutrophil count decreased 3 (23.1) 3 (23.1) 1 (33.3) 0 Diarrhea 1 (7.7) 0 3 (100) 0 Platelet count decreased 3 (23.1) 2 (15.4) 0 0 Neutropenia 2 (15.4) 1 (7.7) 1 (33.3) 1 (33.3) Constipation 0 0 2 (66.7) 0"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "(n = 13) | (n = 3)"
+      }
+    }
+  ],
+  "36308296": [
+    {
+      "id": "36308296-ghs-ls-diff",
+      "cohort": "p559-empower-pdl1-50",
+      "population": "EMPOWER-Lung 1 prespecified PD-L1 >= 50% population (n = 563; cemiplimab n = 283, platinum-doublet chemotherapy n = 280)",
+      "endpoint": "EORTC QLQ-C30 global health status / quality of life overall LS mean difference across 15 cycles",
+      "endpointType": "patient-reported",
+      "kind": "score-difference",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points",
+      "timepoint": "Overall across 15 cycles (approximately 1 year)",
+      "itemScale": {
+        "min": 0,
+        "max": 100,
+        "higherIsBetter": true
+      },
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Global health status / quality of life",
+        "higherIsBetter": true,
+        "meaningfulChange": {
+          "points": 10,
+          "direction": "either"
+        }
+      },
+      "minimalImportantDifference": 10,
+      "group": "Cemiplimab 350 mg every 3 weeks",
+      "referenceGroup": "Platinum-doublet chemotherapy",
+      "difference": 5.03,
+      "direction": "higher",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.11,
+        "upper": 7.96
+      },
+      "hypothesisTest": {
+        "pValue": 0.0008,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "MMRM least-squares mean contrast (nominal, unadjusted for multiplicity)"
+      },
+      "multiplicity": {
+        "adjusted": false,
+        "method": "Two-sided nominal p values without adjustment for multiple comparisons"
+      },
+      "model": {
+        "type": "longitudinal",
+        "name": "Mixed-model repeated measures across 15 cycles with unstructured covariance",
+        "covariates": [
+          "Histology",
+          "Geographic region",
+          "Treatment",
+          "Time",
+          "Baseline PRO score",
+          "Time by treatment interaction",
+          "Baseline score by time interaction"
+        ]
+      },
+      "missingData": "Baseline completion >98% in both arms; on-study completion >=87.5% cemiplimab and >=90.0% chemotherapy; chemotherapy n < 10 after cycle 15; MMRM assumes missing at random",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092585/",
+        "location": "Results",
+        "text": "The greatest effects were on social functioning (SMD, 0.32; 95% CI, 0.15‐0.50) and GHS/QOL (SMD, 0.30; 95% CI, 0.12‐0.48) with differences in LS means (95% CIs) of 5.27 (2.41‐8.13; two‐sided nominal p = .0003) and 5.03 (2.11‐7.96; two‐sided nominal p = .0008), respectively."
+      },
+      "context": {
+        "location": "Methods, Outcomes and Results",
+        "text": "Item scores are subsequently transformed to a 0 to 100 scale; high scores on functioning domains and GHS/QOL and low scores on symptoms reflect better outcomes. A change in score of ≥10 points in the transformed score is considered to be clinically meaningful. … The PD‐L1 ≥50% population consisted of 563 patients, of which 283 were randomized to cemiplimab and 280 to chemotherapy, with PD‐L1 results based on the assay manufacturer's instructions for use."
+      }
+    },
+    {
+      "id": "36308296-social-ls-diff",
+      "cohort": "p559-empower-pdl1-50",
+      "population": "EMPOWER-Lung 1 prespecified PD-L1 >= 50% population (n = 563; cemiplimab n = 283, platinum-doublet chemotherapy n = 280)",
+      "endpoint": "EORTC QLQ-C30 social functioning overall LS mean difference across 15 cycles",
+      "endpointType": "patient-reported",
+      "kind": "score-difference",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points",
+      "timepoint": "Overall across 15 cycles (approximately 1 year)",
+      "itemScale": {
+        "min": 0,
+        "max": 100,
+        "higherIsBetter": true
+      },
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Social functioning",
+        "higherIsBetter": true,
+        "meaningfulChange": {
+          "points": 10,
+          "direction": "either"
+        }
+      },
+      "minimalImportantDifference": 10,
+      "group": "Cemiplimab 350 mg every 3 weeks",
+      "referenceGroup": "Platinum-doublet chemotherapy",
+      "difference": 5.27,
+      "direction": "higher",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.41,
+        "upper": 8.13
+      },
+      "hypothesisTest": {
+        "pValue": 0.0003,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "MMRM least-squares mean contrast (nominal, unadjusted for multiplicity)"
+      },
+      "multiplicity": {
+        "adjusted": false,
+        "method": "Two-sided nominal p values without adjustment for multiple comparisons"
+      },
+      "model": {
+        "type": "longitudinal",
+        "name": "Mixed-model repeated measures across 15 cycles with unstructured covariance",
+        "covariates": [
+          "Histology",
+          "Geographic region",
+          "Treatment",
+          "Time",
+          "Baseline PRO score",
+          "Time by treatment interaction",
+          "Baseline score by time interaction"
+        ]
+      },
+      "missingData": "Baseline completion >98% in both arms; on-study completion >=87.5% cemiplimab and >=90.0% chemotherapy; chemotherapy n < 10 after cycle 15; MMRM assumes missing at random",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092585/",
+        "location": "Results",
+        "text": "The greatest effects were on social functioning (SMD, 0.32; 95% CI, 0.15‐0.50) and GHS/QOL (SMD, 0.30; 95% CI, 0.12‐0.48) with differences in LS means (95% CIs) of 5.27 (2.41‐8.13; two‐sided nominal p = .0003) and 5.03 (2.11‐7.96; two‐sided nominal p = .0008), respectively."
+      },
+      "context": {
+        "location": "Methods, Outcomes and Results",
+        "text": "Item scores are subsequently transformed to a 0 to 100 scale; high scores on functioning domains and GHS/QOL and low scores on symptoms reflect better outcomes. A change in score of ≥10 points in the transformed score is considered to be clinically meaningful. … The PD‐L1 ≥50% population consisted of 563 patients, of which 283 were randomized to cemiplimab and 280 to chemotherapy, with PD‐L1 results based on the assay manufacturer's instructions for use."
+      }
+    },
+    {
+      "id": "36308296-ghs-ttdd",
+      "cohort": "p559-empower-pdl1-50",
+      "population": "EMPOWER-Lung 1 prespecified PD-L1 >= 50% population (n = 563; cemiplimab n = 283, platinum-doublet chemotherapy n = 280)",
+      "endpoint": "Time to definitive deterioration in EORTC QLQ-C30 global health status / quality of life",
+      "endpointDefinition": "Time from randomisation to clinically meaningful worsening (>=10-point decrease) from baseline sustained at all subsequent time points or followed by withdrawal",
+      "endpointType": "patient-reported",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 563,
+      "group": "Cemiplimab 350 mg every 3 weeks",
+      "referenceGroup": "Platinum-doublet chemotherapy",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.48,
+        "upper": 1.04
+      },
+      "hypothesisTest": {
+        "pValue": 0.0725,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Stratified log-rank test (nominal, unadjusted for multiplicity)"
+      },
+      "multiplicity": {
+        "adjusted": false,
+        "method": "Two-sided nominal p values without adjustment for multiple comparisons"
+      },
+      "model": {
+        "type": "cox",
+        "name": "Stratified Cox proportional hazards model",
+        "covariates": [
+          "Histology",
+          "Geographic region"
+        ]
+      },
+      "adjustment": "adjusted",
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Global health status / quality of life",
+        "higherIsBetter": true,
+        "meaningfulChange": {
+          "points": 10,
+          "direction": "deterioration"
+        }
+      },
+      "missingData": "Baseline completion >98% in both arms; on-study completion >=87.5% cemiplimab and >=90.0% chemotherapy; patients without baseline or postbaseline assessment censored at randomisation",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092585/",
+        "location": "Results",
+        "text": "For GHS/QOL, the HR of 0.70 (95% CI, 0.48‐1.04; two‐sided nominal p = .0725) also indicated a lower risk of definitive deterioration with cemiplimab relative to chemotherapy that trended toward significance."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis and Results",
+        "text": "Time to definitive deterioration was defined as the time from randomization to clinically meaningful worsening (i.e., ≥10‐point change) from baseline that was sustained at all subsequent time points or followed by patient withdrawal after worsening, resulting in missing data. … The PD‐L1 ≥50% population consisted of 563 patients, of which 283 were randomized to cemiplimab and 280 to chemotherapy, with PD‐L1 results based on the assay manufacturer's instructions for use. In the PD‐L1 ≥50% population, overall median (interquartile range) duration of follow‐up was 10.8 (7.6‐15.8) months and 10.9 (7.8‐15.6) months for cemiplimab and chemotherapy, respectively."
+      }
+    },
+    {
+      "id": "36308296-social-ttdd",
+      "cohort": "p559-empower-pdl1-50",
+      "population": "EMPOWER-Lung 1 prespecified PD-L1 >= 50% population (n = 563; cemiplimab n = 283, platinum-doublet chemotherapy n = 280)",
+      "endpoint": "Time to definitive deterioration in EORTC QLQ-C30 social functioning",
+      "endpointDefinition": "Time from randomisation to >=10-point worsening from baseline sustained at all subsequent time points or followed by withdrawal",
+      "endpointType": "patient-reported",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 563,
+      "group": "Cemiplimab 350 mg every 3 weeks",
+      "referenceGroup": "Platinum-doublet chemotherapy",
+      "estimate": 0.48,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.32,
+        "upper": 0.71
+      },
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Stratified log-rank test (nominal, unadjusted for multiplicity)"
+      },
+      "multiplicity": {
+        "adjusted": false,
+        "method": "Two-sided nominal p values without adjustment for multiple comparisons"
+      },
+      "model": {
+        "type": "cox",
+        "name": "Stratified Cox proportional hazards model",
+        "covariates": [
+          "Histology",
+          "Geographic region"
+        ]
+      },
+      "adjustment": "adjusted",
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Social functioning",
+        "higherIsBetter": true,
+        "meaningfulChange": {
+          "points": 10,
+          "direction": "deterioration"
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092585/",
+        "location": "Results",
+        "text": "Furthermore, HRs <1 showed that cemiplimab‐treated patients had a significantly lower risk of definitive deterioration versus chemotherapy on all QLQ‐C30 functioning scales, with HRs that ranged from 0.62 (95% CI, 0.42‐0.93) for role functioning to 0.48 (95% CI, 0.32‐0.71) for social functioning (all two‐sided nominal p < .05)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis and Results",
+        "text": "Time to definitive deterioration was defined as the time from randomization to clinically meaningful worsening (i.e., ≥10‐point change) from baseline that was sustained at all subsequent time points or followed by patient withdrawal after worsening, resulting in missing data. … The PD‐L1 ≥50% population consisted of 563 patients, of which 283 were randomized to cemiplimab and 280 to chemotherapy, with PD‐L1 results based on the assay manufacturer's instructions for use."
+      }
+    },
+    {
+      "id": "36308296-role-ttdd",
+      "cohort": "p559-empower-pdl1-50",
+      "population": "EMPOWER-Lung 1 prespecified PD-L1 >= 50% population (n = 563; cemiplimab n = 283, platinum-doublet chemotherapy n = 280)",
+      "endpoint": "Time to definitive deterioration in EORTC QLQ-C30 role functioning",
+      "endpointDefinition": "Time from randomisation to >=10-point worsening from baseline sustained at all subsequent time points or followed by withdrawal",
+      "endpointType": "patient-reported",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 563,
+      "group": "Cemiplimab 350 mg every 3 weeks",
+      "referenceGroup": "Platinum-doublet chemotherapy",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.42,
+        "upper": 0.93
+      },
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Stratified log-rank test (nominal, unadjusted for multiplicity)"
+      },
+      "multiplicity": {
+        "adjusted": false,
+        "method": "Two-sided nominal p values without adjustment for multiple comparisons"
+      },
+      "model": {
+        "type": "cox",
+        "name": "Stratified Cox proportional hazards model",
+        "covariates": [
+          "Histology",
+          "Geographic region"
+        ]
+      },
+      "adjustment": "adjusted",
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Role functioning",
+        "higherIsBetter": true,
+        "meaningfulChange": {
+          "points": 10,
+          "direction": "deterioration"
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092585/",
+        "location": "Results",
+        "text": "Furthermore, HRs <1 showed that cemiplimab‐treated patients had a significantly lower risk of definitive deterioration versus chemotherapy on all QLQ‐C30 functioning scales, with HRs that ranged from 0.62 (95% CI, 0.42‐0.93) for role functioning to 0.48 (95% CI, 0.32‐0.71) for social functioning (all two‐sided nominal p < .05)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis and Results",
+        "text": "Time to definitive deterioration was defined as the time from randomization to clinically meaningful worsening (i.e., ≥10‐point change) from baseline that was sustained at all subsequent time points or followed by patient withdrawal after worsening, resulting in missing data. … The PD‐L1 ≥50% population consisted of 563 patients, of which 283 were randomized to cemiplimab and 280 to chemotherapy, with PD‐L1 results based on the assay manufacturer's instructions for use."
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "Risk of definitive deterioration across functioning scales was reduced versus chemotherapy; hazard ratios were 0.48 (95% CI, 0.32‐0.71) to 0.63 (95% CI, 0.41‐0.96).",
+        "note": "Results text cites role functioning (0.62) as the upper end of the functioning HR range, whereas the Abstract and Figure 5 show cognitive functioning at 0.63 (95% CI, 0.41 to 0.96)."
+      }
+    },
+    {
+      "id": "36308296-alopecia-ttdd",
+      "cohort": "p559-empower-pdl1-50",
+      "population": "EMPOWER-Lung 1 prespecified PD-L1 >= 50% population (n = 563; cemiplimab n = 283, platinum-doublet chemotherapy n = 280)",
+      "endpoint": "Time to definitive deterioration in EORTC QLQ-LC13 alopecia symptom score",
+      "endpointType": "patient-reported",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 563,
+      "group": "Cemiplimab 350 mg every 3 weeks",
+      "referenceGroup": "Platinum-doublet chemotherapy",
+      "estimate": 0.13,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.08,
+        "upper": 0.23
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Stratified log-rank test (nominal, unadjusted for multiplicity)"
+      },
+      "multiplicity": {
+        "adjusted": false,
+        "method": "Two-sided nominal p values without adjustment for multiple comparisons"
+      },
+      "model": {
+        "type": "cox",
+        "name": "Stratified Cox proportional hazards model",
+        "covariates": [
+          "Histology",
+          "Geographic region"
+        ]
+      },
+      "adjustment": "adjusted",
+      "patientReported": {
+        "instrument": "EORTC QLQ-LC13",
+        "domain": "Alopecia",
+        "higherIsBetter": false,
+        "meaningfulChange": {
+          "points": 10,
+          "direction": "deterioration"
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092585/",
+        "location": "Results",
+        "text": "Alopecia showed the greatest reduction in risk (HR, 0.13; 95% CI, 0.08‐0.23), followed by nausea/vomiting (HR, 0.26; 95% CI, 0.15‐0.43) and peripheral neuropathy (HR, 0.34; 95% CI, 0.22‐0.52) (all two‐sided nominal p < .0001)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis and Results",
+        "text": "Time to definitive deterioration was defined as the time from randomization to clinically meaningful worsening (i.e., ≥10‐point change) from baseline that was sustained at all subsequent time points or followed by patient withdrawal after worsening, resulting in missing data. … The PD‐L1 ≥50% population consisted of 563 patients, of which 283 were randomized to cemiplimab and 280 to chemotherapy, with PD‐L1 results based on the assay manufacturer's instructions for use."
+      }
+    },
+    {
+      "id": "36308296-nausea-ttdd",
+      "cohort": "p559-empower-pdl1-50",
+      "population": "EMPOWER-Lung 1 prespecified PD-L1 >= 50% population (n = 563; cemiplimab n = 283, platinum-doublet chemotherapy n = 280)",
+      "endpoint": "Time to definitive deterioration in EORTC QLQ-C30 nausea/vomiting symptom score",
+      "endpointType": "patient-reported",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 563,
+      "group": "Cemiplimab 350 mg every 3 weeks",
+      "referenceGroup": "Platinum-doublet chemotherapy",
+      "estimate": 0.26,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.15,
+        "upper": 0.43
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Stratified log-rank test (nominal, unadjusted for multiplicity)"
+      },
+      "multiplicity": {
+        "adjusted": false,
+        "method": "Two-sided nominal p values without adjustment for multiple comparisons"
+      },
+      "model": {
+        "type": "cox",
+        "name": "Stratified Cox proportional hazards model",
+        "covariates": [
+          "Histology",
+          "Geographic region"
+        ]
+      },
+      "adjustment": "adjusted",
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Nausea/vomiting",
+        "higherIsBetter": false,
+        "meaningfulChange": {
+          "points": 10,
+          "direction": "deterioration"
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092585/",
+        "location": "Results",
+        "text": "Alopecia showed the greatest reduction in risk (HR, 0.13; 95% CI, 0.08‐0.23), followed by nausea/vomiting (HR, 0.26; 95% CI, 0.15‐0.43) and peripheral neuropathy (HR, 0.34; 95% CI, 0.22‐0.52) (all two‐sided nominal p < .0001)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis and Results",
+        "text": "Time to definitive deterioration was defined as the time from randomization to clinically meaningful worsening (i.e., ≥10‐point change) from baseline that was sustained at all subsequent time points or followed by patient withdrawal after worsening, resulting in missing data. … The PD‐L1 ≥50% population consisted of 563 patients, of which 283 were randomized to cemiplimab and 280 to chemotherapy, with PD‐L1 results based on the assay manufacturer's instructions for use."
+      }
+    },
+    {
+      "id": "36308296-neuropathy-ttdd",
+      "cohort": "p559-empower-pdl1-50",
+      "population": "EMPOWER-Lung 1 prespecified PD-L1 >= 50% population (n = 563; cemiplimab n = 283, platinum-doublet chemotherapy n = 280)",
+      "endpoint": "Time to definitive deterioration in EORTC QLQ-LC13 peripheral neuropathy symptom score",
+      "endpointType": "patient-reported",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 563,
+      "group": "Cemiplimab 350 mg every 3 weeks",
+      "referenceGroup": "Platinum-doublet chemotherapy",
+      "estimate": 0.34,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.22,
+        "upper": 0.52
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Stratified log-rank test (nominal, unadjusted for multiplicity)"
+      },
+      "multiplicity": {
+        "adjusted": false,
+        "method": "Two-sided nominal p values without adjustment for multiple comparisons"
+      },
+      "model": {
+        "type": "cox",
+        "name": "Stratified Cox proportional hazards model",
+        "covariates": [
+          "Histology",
+          "Geographic region"
+        ]
+      },
+      "adjustment": "adjusted",
+      "patientReported": {
+        "instrument": "EORTC QLQ-LC13",
+        "domain": "Peripheral neuropathy",
+        "higherIsBetter": false,
+        "meaningfulChange": {
+          "points": 10,
+          "direction": "deterioration"
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092585/",
+        "location": "Results",
+        "text": "Alopecia showed the greatest reduction in risk (HR, 0.13; 95% CI, 0.08‐0.23), followed by nausea/vomiting (HR, 0.26; 95% CI, 0.15‐0.43) and peripheral neuropathy (HR, 0.34; 95% CI, 0.22‐0.52) (all two‐sided nominal p < .0001)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis and Results",
+        "text": "Time to definitive deterioration was defined as the time from randomization to clinically meaningful worsening (i.e., ≥10‐point change) from baseline that was sustained at all subsequent time points or followed by patient withdrawal after worsening, resulting in missing data. … The PD‐L1 ≥50% population consisted of 563 patients, of which 283 were randomized to cemiplimab and 280 to chemotherapy, with PD‐L1 results based on the assay manufacturer's instructions for use."
+      }
+    },
+    {
+      "id": "36308296-pmm-pdl1-ghs",
+      "cohort": "p559-empower-pdl1-50",
+      "population": "EMPOWER-Lung 1 prespecified PD-L1 >= 50% population (n = 563; cemiplimab n = 283, platinum-doublet chemotherapy n = 280)",
+      "endpoint": "EORTC QLQ-C30 global health status / quality of life pattern-mixture sensitivity LS mean difference across all cycles",
+      "endpointType": "patient-reported",
+      "kind": "score-difference",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points",
+      "timepoint": "Across all cycles",
+      "itemScale": {
+        "min": 0,
+        "max": 100,
+        "higherIsBetter": true
+      },
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Global health status / quality of life",
+        "higherIsBetter": true,
+        "meaningfulChange": {
+          "points": 10,
+          "direction": "either"
+        }
+      },
+      "minimalImportantDifference": 10,
+      "group": "Cemiplimab 350 mg every 3 weeks",
+      "referenceGroup": "Platinum-doublet chemotherapy",
+      "difference": 8.74,
+      "direction": "higher",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 4.89,
+        "upper": 12.58
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Pattern mixture model sensitivity analysis (nominal)"
+      },
+      "multiplicity": {
+        "adjusted": false
+      },
+      "model": {
+        "type": "longitudinal",
+        "name": "Sequential PMM with multiple imputation by discontinuation reason and delta adjustment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092585/",
+        "location": "Supplement, Supporting Table 1, CNCR-129-118-s001.docx page 1",
+        "text": "GHS/QoL | 8.74 (4.89, 12.58) | < .0001 | 8.40 (5.04,11.76) | < .0001"
+      },
+      "context": {
+        "location": "Methods, Outcomes and Results",
+        "text": "Item scores are subsequently transformed to a 0 to 100 scale; high scores on functioning domains and GHS/QOL and low scores on symptoms reflect better outcomes. A change in score of ≥10 points in the transformed score is considered to be clinically meaningful. … The PD‐L1 ≥50% population consisted of 563 patients, of which 283 were randomized to cemiplimab and 280 to chemotherapy, with PD‐L1 results based on the assay manufacturer's instructions for use."
+      }
+    },
+    {
+      "id": "36308296-pmm-pdl1-phys",
+      "cohort": "p559-empower-pdl1-50",
+      "population": "EMPOWER-Lung 1 prespecified PD-L1 >= 50% population (n = 563; cemiplimab n = 283, platinum-doublet chemotherapy n = 280)",
+      "endpoint": "EORTC QLQ-C30 physical functioning pattern-mixture sensitivity LS mean difference across all cycles",
+      "endpointType": "patient-reported",
+      "kind": "score-difference",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points",
+      "timepoint": "Across all cycles",
+      "itemScale": {
+        "min": 0,
+        "max": 100,
+        "higherIsBetter": true
+      },
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Physical functioning",
+        "higherIsBetter": true,
+        "meaningfulChange": {
+          "points": 10,
+          "direction": "either"
+        }
+      },
+      "minimalImportantDifference": 10,
+      "group": "Cemiplimab 350 mg every 3 weeks",
+      "referenceGroup": "Platinum-doublet chemotherapy",
+      "difference": 9.26,
+      "direction": "higher",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 5.16,
+        "upper": 13.36
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Pattern mixture model sensitivity analysis (nominal)"
+      },
+      "multiplicity": {
+        "adjusted": false
+      },
+      "model": {
+        "type": "longitudinal",
+        "name": "Sequential PMM with multiple imputation by discontinuation reason and delta adjustment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092585/",
+        "location": "Supplement, Supporting Table 1, CNCR-129-118-s001.docx page 1",
+        "text": "Physical functioning | 9.26 (5.16, 13.36) | < .0001 | 8.25 (4.67, 11.84) | < .0001"
+      },
+      "context": {
+        "location": "Methods, Outcomes and Results",
+        "text": "Item scores are subsequently transformed to a 0 to 100 scale; high scores on functioning domains and GHS/QOL and low scores on symptoms reflect better outcomes. A change in score of ≥10 points in the transformed score is considered to be clinically meaningful. … The PD‐L1 ≥50% population consisted of 563 patients, of which 283 were randomized to cemiplimab and 280 to chemotherapy, with PD‐L1 results based on the assay manufacturer's instructions for use."
+      }
+    },
+    {
+      "id": "36308296-pmm-pdl1-soc",
+      "cohort": "p559-empower-pdl1-50",
+      "population": "EMPOWER-Lung 1 prespecified PD-L1 >= 50% population (n = 563; cemiplimab n = 283, platinum-doublet chemotherapy n = 280)",
+      "endpoint": "EORTC QLQ-C30 social functioning pattern-mixture sensitivity LS mean difference across all cycles",
+      "endpointType": "patient-reported",
+      "kind": "score-difference",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points",
+      "timepoint": "Across all cycles",
+      "itemScale": {
+        "min": 0,
+        "max": 100,
+        "higherIsBetter": true
+      },
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Social functioning",
+        "higherIsBetter": true,
+        "meaningfulChange": {
+          "points": 10,
+          "direction": "either"
+        }
+      },
+      "minimalImportantDifference": 10,
+      "group": "Cemiplimab 350 mg every 3 weeks",
+      "referenceGroup": "Platinum-doublet chemotherapy",
+      "difference": 10.95,
+      "direction": "higher",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 6.46,
+        "upper": 15.44
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Pattern mixture model sensitivity analysis (nominal)"
+      },
+      "multiplicity": {
+        "adjusted": false
+      },
+      "model": {
+        "type": "longitudinal",
+        "name": "Sequential PMM with multiple imputation by discontinuation reason and delta adjustment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092585/",
+        "location": "Supplement, Supporting Table 1, CNCR-129-118-s001.docx page 1",
+        "text": "Social functioning | 10.95 (6.46, 15.44) | < .0001 | 9.56 (5.56, 13.55) | < .0001"
+      },
+      "context": {
+        "location": "Methods, Outcomes and Results",
+        "text": "Item scores are subsequently transformed to a 0 to 100 scale; high scores on functioning domains and GHS/QOL and low scores on symptoms reflect better outcomes. A change in score of ≥10 points in the transformed score is considered to be clinically meaningful. … The PD‐L1 ≥50% population consisted of 563 patients, of which 283 were randomized to cemiplimab and 280 to chemotherapy, with PD‐L1 results based on the assay manufacturer's instructions for use."
+      }
+    },
+    {
+      "id": "36308296-pmm-pdl1-fatigue",
+      "cohort": "p559-empower-pdl1-50",
+      "population": "EMPOWER-Lung 1 prespecified PD-L1 >= 50% population (n = 563; cemiplimab n = 283, platinum-doublet chemotherapy n = 280)",
+      "endpoint": "EORTC QLQ-C30 fatigue pattern-mixture sensitivity LS mean difference across all cycles",
+      "endpointType": "patient-reported",
+      "kind": "score-difference",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points",
+      "timepoint": "Across all cycles",
+      "itemScale": {
+        "min": 0,
+        "max": 100,
+        "higherIsBetter": false
+      },
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Fatigue",
+        "higherIsBetter": false,
+        "meaningfulChange": {
+          "points": 10,
+          "direction": "either"
+        }
+      },
+      "minimalImportantDifference": 10,
+      "group": "Cemiplimab 350 mg every 3 weeks",
+      "referenceGroup": "Platinum-doublet chemotherapy",
+      "difference": -11.59,
+      "direction": "lower",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -15.68,
+        "upper": -7.5
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Pattern mixture model sensitivity analysis (nominal)"
+      },
+      "multiplicity": {
+        "adjusted": false
+      },
+      "model": {
+        "type": "longitudinal",
+        "name": "Sequential PMM with multiple imputation by discontinuation reason and delta adjustment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092585/",
+        "location": "Supplement, Supporting Table 1, CNCR-129-118-s001.docx page 1",
+        "text": "Fatigue | –11.59 (–15.68, –7.50) | < .0001 | –10.12 (–13.73, –6.51) | < .0001"
+      },
+      "context": {
+        "location": "Methods, Outcomes and Results",
+        "text": "Item scores are subsequently transformed to a 0 to 100 scale; high scores on functioning domains and GHS/QOL and low scores on symptoms reflect better outcomes. A change in score of ≥10 points in the transformed score is considered to be clinically meaningful. … The PD‐L1 ≥50% population consisted of 563 patients, of which 283 were randomized to cemiplimab and 280 to chemotherapy, with PD‐L1 results based on the assay manufacturer's instructions for use."
+      }
+    },
+    {
+      "id": "36308296-pmm-pdl1-dyspnea-lc13",
+      "cohort": "p559-empower-pdl1-50",
+      "population": "EMPOWER-Lung 1 prespecified PD-L1 >= 50% population (n = 563; cemiplimab n = 283, platinum-doublet chemotherapy n = 280)",
+      "endpoint": "EORTC QLQ-LC13 dyspnea pattern-mixture sensitivity LS mean difference across all cycles",
+      "endpointType": "patient-reported",
+      "kind": "score-difference",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "instrument": "EORTC QLQ-LC13",
+      "measureUnit": "points",
+      "timepoint": "Across all cycles",
+      "itemScale": {
+        "min": 0,
+        "max": 100,
+        "higherIsBetter": false
+      },
+      "patientReported": {
+        "instrument": "EORTC QLQ-LC13",
+        "domain": "Dyspnea",
+        "higherIsBetter": false,
+        "meaningfulChange": {
+          "points": 10,
+          "direction": "either"
+        }
+      },
+      "minimalImportantDifference": 10,
+      "group": "Cemiplimab 350 mg every 3 weeks",
+      "referenceGroup": "Platinum-doublet chemotherapy",
+      "difference": -8.41,
+      "direction": "lower",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -12.49,
+        "upper": -4.33
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Pattern mixture model sensitivity analysis (nominal)"
+      },
+      "multiplicity": {
+        "adjusted": false
+      },
+      "model": {
+        "type": "longitudinal",
+        "name": "Sequential PMM with multiple imputation by discontinuation reason and delta adjustment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092585/",
+        "location": "Supplement, Supporting Table 1, CNCR-129-118-s001.docx page 1",
+        "text": "Dyspnea | –8.41 (–12.49, –4.33) | < .0001 | –6.92 (–10.55, –3.29) | .0002"
+      },
+      "context": {
+        "location": "Methods, Outcomes and Results",
+        "text": "Item scores are subsequently transformed to a 0 to 100 scale; high scores on functioning domains and GHS/QOL and low scores on symptoms reflect better outcomes. A change in score of ≥10 points in the transformed score is considered to be clinically meaningful. … The PD‐L1 ≥50% population consisted of 563 patients, of which 283 were randomized to cemiplimab and 280 to chemotherapy, with PD‐L1 results based on the assay manufacturer's instructions for use."
+      }
+    },
+    {
+      "id": "36308296-pmm-pdl1-neuropathy",
+      "cohort": "p559-empower-pdl1-50",
+      "population": "EMPOWER-Lung 1 prespecified PD-L1 >= 50% population (n = 563; cemiplimab n = 283, platinum-doublet chemotherapy n = 280)",
+      "endpoint": "EORTC QLQ-LC13 peripheral neuropathy pattern-mixture sensitivity LS mean difference across all cycles",
+      "endpointType": "patient-reported",
+      "kind": "score-difference",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "instrument": "EORTC QLQ-LC13",
+      "measureUnit": "points",
+      "timepoint": "Across all cycles",
+      "itemScale": {
+        "min": 0,
+        "max": 100,
+        "higherIsBetter": false
+      },
+      "patientReported": {
+        "instrument": "EORTC QLQ-LC13",
+        "domain": "Peripheral neuropathy",
+        "higherIsBetter": false,
+        "meaningfulChange": {
+          "points": 10,
+          "direction": "either"
+        }
+      },
+      "minimalImportantDifference": 10,
+      "group": "Cemiplimab 350 mg every 3 weeks",
+      "referenceGroup": "Platinum-doublet chemotherapy",
+      "difference": -14.64,
+      "direction": "lower",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -19.23,
+        "upper": -10.04
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Pattern mixture model sensitivity analysis (nominal)"
+      },
+      "multiplicity": {
+        "adjusted": false
+      },
+      "model": {
+        "type": "longitudinal",
+        "name": "Sequential PMM with multiple imputation by discontinuation reason and delta adjustment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092585/",
+        "location": "Supplement, Supporting Table 1, CNCR-129-118-s001.docx page 1",
+        "text": "Peripheral neuropathy | –14.64 (–19.23, –10.04) | < .0001 | –13.33 (–17.53, –9.14) | < .0001"
+      },
+      "context": {
+        "location": "Methods, Outcomes and Results",
+        "text": "Item scores are subsequently transformed to a 0 to 100 scale; high scores on functioning domains and GHS/QOL and low scores on symptoms reflect better outcomes. A change in score of ≥10 points in the transformed score is considered to be clinically meaningful. … The PD‐L1 ≥50% population consisted of 563 patients, of which 283 were randomized to cemiplimab and 280 to chemotherapy, with PD‐L1 results based on the assay manufacturer's instructions for use."
+      }
+    },
+    {
+      "id": "36308296-pmm-pdl1-alopecia",
+      "cohort": "p559-empower-pdl1-50",
+      "population": "EMPOWER-Lung 1 prespecified PD-L1 >= 50% population (n = 563; cemiplimab n = 283, platinum-doublet chemotherapy n = 280)",
+      "endpoint": "EORTC QLQ-LC13 alopecia pattern-mixture sensitivity LS mean difference across all cycles",
+      "endpointType": "patient-reported",
+      "kind": "score-difference",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "instrument": "EORTC QLQ-LC13",
+      "measureUnit": "points",
+      "timepoint": "Across all cycles",
+      "itemScale": {
+        "min": 0,
+        "max": 100,
+        "higherIsBetter": false
+      },
+      "patientReported": {
+        "instrument": "EORTC QLQ-LC13",
+        "domain": "Alopecia",
+        "higherIsBetter": false,
+        "meaningfulChange": {
+          "points": 10,
+          "direction": "either"
+        }
+      },
+      "minimalImportantDifference": 10,
+      "group": "Cemiplimab 350 mg every 3 weeks",
+      "referenceGroup": "Platinum-doublet chemotherapy",
+      "difference": -22.06,
+      "direction": "lower",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -26.84,
+        "upper": -17.29
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Pattern mixture model sensitivity analysis (nominal)"
+      },
+      "multiplicity": {
+        "adjusted": false
+      },
+      "model": {
+        "type": "longitudinal",
+        "name": "Sequential PMM with multiple imputation by discontinuation reason and delta adjustment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092585/",
+        "location": "Supplement, Supporting Table 1, CNCR-129-118-s001.docx page 1",
+        "text": "Alopecia | –22.06 (–26.84, –17.29) | < .0001 | –21.70 (–26.04, –17.36) | < .0001"
+      },
+      "context": {
+        "location": "Methods, Outcomes and Results",
+        "text": "Item scores are subsequently transformed to a 0 to 100 scale; high scores on functioning domains and GHS/QOL and low scores on symptoms reflect better outcomes. A change in score of ≥10 points in the transformed score is considered to be clinically meaningful. … The PD‐L1 ≥50% population consisted of 563 patients, of which 283 were randomized to cemiplimab and 280 to chemotherapy, with PD‐L1 results based on the assay manufacturer's instructions for use."
+      }
+    },
+    {
+      "id": "36308296-pmm-itt-ghs",
+      "cohort": "p559-empower-itt",
+      "population": "EMPOWER-Lung 1 intention-to-treat population: all randomised patients (n = 710; cemiplimab n = 356, platinum-doublet chemotherapy n = 354)",
+      "endpoint": "EORTC QLQ-C30 global health status / quality of life pattern-mixture sensitivity LS mean difference across all cycles (ITT population)",
+      "endpointType": "patient-reported",
+      "kind": "score-difference",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points",
+      "timepoint": "Across all cycles",
+      "itemScale": {
+        "min": 0,
+        "max": 100,
+        "higherIsBetter": true
+      },
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Global health status / quality of life",
+        "higherIsBetter": true,
+        "meaningfulChange": {
+          "points": 10,
+          "direction": "either"
+        }
+      },
+      "minimalImportantDifference": 10,
+      "group": "Cemiplimab 350 mg every 3 weeks",
+      "referenceGroup": "Platinum-doublet chemotherapy",
+      "difference": 8.4,
+      "direction": "higher",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 5.04,
+        "upper": 11.76
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Pattern mixture model sensitivity analysis (nominal)"
+      },
+      "multiplicity": {
+        "adjusted": false
+      },
+      "model": {
+        "type": "longitudinal",
+        "name": "Sequential PMM with multiple imputation by discontinuation reason and delta adjustment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092585/",
+        "location": "Supplement, Supporting Table 1, CNCR-129-118-s001.docx page 1",
+        "text": "GHS/QoL | 8.74 (4.89, 12.58) | < .0001 | 8.40 (5.04,11.76) | < .0001"
+      },
+      "context": {
+        "location": "Methods, Outcomes and Results",
+        "text": "Item scores are subsequently transformed to a 0 to 100 scale; high scores on functioning domains and GHS/QOL and low scores on symptoms reflect better outcomes. A change in score of ≥10 points in the transformed score is considered to be clinically meaningful. … Between June 27, 2017, and February 27, 2020, 710 patients were randomized to cemiplimab (n = 356) or chemotherapy (n = 354) and represent the ITT population."
+      }
+    },
+    {
+      "id": "36308296-pmm-itt-phys",
+      "cohort": "p559-empower-itt",
+      "population": "EMPOWER-Lung 1 intention-to-treat population: all randomised patients (n = 710; cemiplimab n = 356, platinum-doublet chemotherapy n = 354)",
+      "endpoint": "EORTC QLQ-C30 physical functioning pattern-mixture sensitivity LS mean difference across all cycles (ITT population)",
+      "endpointType": "patient-reported",
+      "kind": "score-difference",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points",
+      "timepoint": "Across all cycles",
+      "itemScale": {
+        "min": 0,
+        "max": 100,
+        "higherIsBetter": true
+      },
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Physical functioning",
+        "higherIsBetter": true,
+        "meaningfulChange": {
+          "points": 10,
+          "direction": "either"
+        }
+      },
+      "minimalImportantDifference": 10,
+      "group": "Cemiplimab 350 mg every 3 weeks",
+      "referenceGroup": "Platinum-doublet chemotherapy",
+      "difference": 8.25,
+      "direction": "higher",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 4.67,
+        "upper": 11.84
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Pattern mixture model sensitivity analysis (nominal)"
+      },
+      "multiplicity": {
+        "adjusted": false
+      },
+      "model": {
+        "type": "longitudinal",
+        "name": "Sequential PMM with multiple imputation by discontinuation reason and delta adjustment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092585/",
+        "location": "Supplement, Supporting Table 1, CNCR-129-118-s001.docx page 1",
+        "text": "Physical functioning | 9.26 (5.16, 13.36) | < .0001 | 8.25 (4.67, 11.84) | < .0001"
+      },
+      "context": {
+        "location": "Methods, Outcomes and Results",
+        "text": "Item scores are subsequently transformed to a 0 to 100 scale; high scores on functioning domains and GHS/QOL and low scores on symptoms reflect better outcomes. A change in score of ≥10 points in the transformed score is considered to be clinically meaningful. … Between June 27, 2017, and February 27, 2020, 710 patients were randomized to cemiplimab (n = 356) or chemotherapy (n = 354) and represent the ITT population."
+      }
+    },
+    {
+      "id": "36308296-pmm-itt-soc",
+      "cohort": "p559-empower-itt",
+      "population": "EMPOWER-Lung 1 intention-to-treat population: all randomised patients (n = 710; cemiplimab n = 356, platinum-doublet chemotherapy n = 354)",
+      "endpoint": "EORTC QLQ-C30 social functioning pattern-mixture sensitivity LS mean difference across all cycles (ITT population)",
+      "endpointType": "patient-reported",
+      "kind": "score-difference",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points",
+      "timepoint": "Across all cycles",
+      "itemScale": {
+        "min": 0,
+        "max": 100,
+        "higherIsBetter": true
+      },
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Social functioning",
+        "higherIsBetter": true,
+        "meaningfulChange": {
+          "points": 10,
+          "direction": "either"
+        }
+      },
+      "minimalImportantDifference": 10,
+      "group": "Cemiplimab 350 mg every 3 weeks",
+      "referenceGroup": "Platinum-doublet chemotherapy",
+      "difference": 9.56,
+      "direction": "higher",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 5.56,
+        "upper": 13.55
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Pattern mixture model sensitivity analysis (nominal)"
+      },
+      "multiplicity": {
+        "adjusted": false
+      },
+      "model": {
+        "type": "longitudinal",
+        "name": "Sequential PMM with multiple imputation by discontinuation reason and delta adjustment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092585/",
+        "location": "Supplement, Supporting Table 1, CNCR-129-118-s001.docx page 1",
+        "text": "Social functioning | 10.95 (6.46, 15.44) | < .0001 | 9.56 (5.56, 13.55) | < .0001"
+      },
+      "context": {
+        "location": "Methods, Outcomes and Results",
+        "text": "Item scores are subsequently transformed to a 0 to 100 scale; high scores on functioning domains and GHS/QOL and low scores on symptoms reflect better outcomes. A change in score of ≥10 points in the transformed score is considered to be clinically meaningful. … Between June 27, 2017, and February 27, 2020, 710 patients were randomized to cemiplimab (n = 356) or chemotherapy (n = 354) and represent the ITT population."
+      }
+    },
+    {
+      "id": "36308296-pmm-itt-fatigue",
+      "cohort": "p559-empower-itt",
+      "population": "EMPOWER-Lung 1 intention-to-treat population: all randomised patients (n = 710; cemiplimab n = 356, platinum-doublet chemotherapy n = 354)",
+      "endpoint": "EORTC QLQ-C30 fatigue pattern-mixture sensitivity LS mean difference across all cycles (ITT population)",
+      "endpointType": "patient-reported",
+      "kind": "score-difference",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points",
+      "timepoint": "Across all cycles",
+      "itemScale": {
+        "min": 0,
+        "max": 100,
+        "higherIsBetter": false
+      },
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Fatigue",
+        "higherIsBetter": false,
+        "meaningfulChange": {
+          "points": 10,
+          "direction": "either"
+        }
+      },
+      "minimalImportantDifference": 10,
+      "group": "Cemiplimab 350 mg every 3 weeks",
+      "referenceGroup": "Platinum-doublet chemotherapy",
+      "difference": -10.12,
+      "direction": "lower",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -13.73,
+        "upper": -6.51
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Pattern mixture model sensitivity analysis (nominal)"
+      },
+      "multiplicity": {
+        "adjusted": false
+      },
+      "model": {
+        "type": "longitudinal",
+        "name": "Sequential PMM with multiple imputation by discontinuation reason and delta adjustment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092585/",
+        "location": "Supplement, Supporting Table 1, CNCR-129-118-s001.docx page 1",
+        "text": "Fatigue | –11.59 (–15.68, –7.50) | < .0001 | –10.12 (–13.73, –6.51) | < .0001"
+      },
+      "context": {
+        "location": "Methods, Outcomes and Results",
+        "text": "Item scores are subsequently transformed to a 0 to 100 scale; high scores on functioning domains and GHS/QOL and low scores on symptoms reflect better outcomes. A change in score of ≥10 points in the transformed score is considered to be clinically meaningful. … Between June 27, 2017, and February 27, 2020, 710 patients were randomized to cemiplimab (n = 356) or chemotherapy (n = 354) and represent the ITT population."
+      }
+    },
+    {
+      "id": "36308296-pmm-itt-alopecia",
+      "cohort": "p559-empower-itt",
+      "population": "EMPOWER-Lung 1 intention-to-treat population: all randomised patients (n = 710; cemiplimab n = 356, platinum-doublet chemotherapy n = 354)",
+      "endpoint": "EORTC QLQ-LC13 alopecia pattern-mixture sensitivity LS mean difference across all cycles (ITT population)",
+      "endpointType": "patient-reported",
+      "kind": "score-difference",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "instrument": "EORTC QLQ-LC13",
+      "measureUnit": "points",
+      "timepoint": "Across all cycles",
+      "itemScale": {
+        "min": 0,
+        "max": 100,
+        "higherIsBetter": false
+      },
+      "patientReported": {
+        "instrument": "EORTC QLQ-LC13",
+        "domain": "Alopecia",
+        "higherIsBetter": false,
+        "meaningfulChange": {
+          "points": 10,
+          "direction": "either"
+        }
+      },
+      "minimalImportantDifference": 10,
+      "group": "Cemiplimab 350 mg every 3 weeks",
+      "referenceGroup": "Platinum-doublet chemotherapy",
+      "difference": -21.7,
+      "direction": "lower",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -26.04,
+        "upper": -17.36
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Pattern mixture model sensitivity analysis (nominal)"
+      },
+      "multiplicity": {
+        "adjusted": false
+      },
+      "model": {
+        "type": "longitudinal",
+        "name": "Sequential PMM with multiple imputation by discontinuation reason and delta adjustment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10092585/",
+        "location": "Supplement, Supporting Table 1, CNCR-129-118-s001.docx page 1",
+        "text": "Alopecia | –22.06 (–26.84, –17.29) | < .0001 | –21.70 (–26.04, –17.36) | < .0001"
+      },
+      "context": {
+        "location": "Methods, Outcomes and Results",
+        "text": "Item scores are subsequently transformed to a 0 to 100 scale; high scores on functioning domains and GHS/QOL and low scores on symptoms reflect better outcomes. A change in score of ≥10 points in the transformed score is considered to be clinically meaningful. … Between June 27, 2017, and February 27, 2020, 710 patients were randomized to cemiplimab (n = 356) or chemotherapy (n = 354) and represent the ITT population."
+      }
+    }
+  ],
+  "36332179": [
+    {
+      "id": "36332179-os-hr",
+      "cohort": "p559-sophia-itt",
+      "population": "SOPHIA intention-to-treat population: previously treated HER2-positive advanced breast cancer (n = 536; margetuximab + chemotherapy n = 266, trastuzumab + chemotherapy n = 270)",
+      "endpoint": "Overall survival (final analysis)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 536,
+      "nEvents": 385,
+      "followUp": {
+        "statistic": "median",
+        "value": 20.2,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.1,
+          "upper": 64.5
+        },
+        "method": "all-patients"
+      },
+      "maturity": {
+        "eventsObserved": 385,
+        "eventsPlanned": 385,
+        "final": true,
+        "note": "194 deaths (73%) in margetuximab + chemotherapy arm and 191 deaths (71%) in trastuzumab + chemotherapy arm"
+      },
+      "group": "Margetuximab plus chemotherapy",
+      "referenceGroup": "Trastuzumab plus chemotherapy",
+      "estimate": 0.95,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.77,
+        "upper": 1.17
+      },
+      "hypothesisTest": {
+        "pValue": 0.62,
+        "relation": "equal",
+        "prespecifiedAlpha": 0.05,
+        "sidedness": "two-sided",
+        "test": "Stratified log-rank test (sequential co-primary endpoint after PFS)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839304/",
+        "location": "Results and Discussion, Efficacy",
+        "text": "At data cutoff, with a median follow-up of 20.2 months among all intention-to-treat (ITT) patients (0.1-64.5), 385 deaths had occurred (194 [73%] in the margetuximab group and 191 [71%] in the trastuzumab group). The median OS in the ITT population was not statistically different between the two treatment groups: 21.6 months with margetuximab versus 21.9 months with trastuzumab (hazard ratio [HR], 0.95; 95% CI, 0.77 to 1.17; P = .620; Fig 1A)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Overall, 536 patients in the intention-to-treat population were randomly assigned to margetuximab (15 mg/kg intravenously once every 3 weeks; n = 266) plus chemotherapy or trastuzumab (6 mg/kg intravenously once every 3 weeks after a loading dose of 8 mg/kg; n = 270) plus chemotherapy."
+      }
+    },
+    {
+      "id": "36332179-os-median",
+      "cohort": "p559-sophia-itt",
+      "population": "SOPHIA intention-to-treat population: previously treated HER2-positive advanced breast cancer (n = 536; margetuximab + chemotherapy n = 266, trastuzumab + chemotherapy n = 270)",
+      "endpoint": "Overall survival (final analysis)",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 536,
+      "nEvents": 385,
+      "followUp": {
+        "statistic": "median",
+        "value": 20.2,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.1,
+          "upper": 64.5
+        },
+        "method": "all-patients"
+      },
+      "maturity": {
+        "eventsObserved": 385,
+        "eventsPlanned": 385,
+        "final": true
+      },
+      "groups": [
+        {
+          "group": "Margetuximab plus chemotherapy",
+          "n": 266,
+          "median": 21.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 18.89,
+            "upper": 25.07
+          }
+        },
+        {
+          "group": "Trastuzumab plus chemotherapy",
+          "n": 270,
+          "median": 21.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 18.69,
+            "upper": 24.18
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839304/",
+        "location": "Abstract",
+        "text": "Overall, 536 patients in the intention-to-treat population were randomly assigned to margetuximab (15 mg/kg intravenously once every 3 weeks; n = 266) plus chemotherapy or trastuzumab (6 mg/kg intravenously once every 3 weeks after a loading dose of 8 mg/kg; n = 270) plus chemotherapy. Primary end points were progression-free survival, previously reported, and OS. Final OS analysis was triggered by 385 prespecified events. The median OS was 21.6 months (95% CI, 18.89 to 25.07) with margetuximab versus 21.9 months (95% CI, 18.69 to 24.18) with trastuzumab (hazard ratio [HR], 0.95; 95% CI, 0.77 to 1.17; P = .620)."
+      },
+      "context": {
+        "location": "Results and Discussion, Efficacy",
+        "text": "At data cutoff, with a median follow-up of 20.2 months among all intention-to-treat (ITT) patients (0.1-64.5), 385 deaths had occurred (194 [73%] in the margetuximab group and 191 [71%] in the trastuzumab group)."
+      }
+    },
+    {
+      "id": "36332179-os-f-carriers-hr",
+      "cohort": "p559-sophia-f-carriers",
+      "population": "SOPHIA genotyped CD16A-158F allele carriers (FF or FV; n = 437, 86% of 506 genotyped patients)",
+      "endpoint": "Overall survival in CD16A-158F carriers",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "nAnalysed": 437,
+      "followUp": {
+        "statistic": "median",
+        "value": 20.2,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.1,
+          "upper": 64.5
+        },
+        "method": "all-patients"
+      },
+      "subgroup": {
+        "definition": "CD16A-158F allele carriers (158FF or 158FV)",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p559-sophia-itt"
+      },
+      "multiplicity": {
+        "adjusted": false,
+        "method": "Prespecified non-alpha-allocated exploratory subgroup analysis"
+      },
+      "group": "Margetuximab plus chemotherapy",
+      "referenceGroup": "Trastuzumab plus chemotherapy",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.69,
+        "upper": 1.08
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839304/",
+        "location": "Results and Discussion, Efficacy",
+        "text": "In 437 patients (86%) who carried the CD16A-158F low-affinity allele (F carriers), margetuximab prolonged the OS by 2.5 months compared with trastuzumab (Fig 1B). Median OS was 23.3 months with margetuximab versus 20.8 months with trastuzumab (HR, 0.86; 95% CI, 0.69 to 1.08; Fig 1B)."
+      },
+      "context": {
+        "location": "Results and Discussion, Efficacy",
+        "text": "At data cutoff, with a median follow-up of 20.2 months among all intention-to-treat (ITT) patients (0.1-64.5), 385 deaths had occurred (194 [73%] in the margetuximab group and 191 [71%] in the trastuzumab group)."
+      }
+    },
+    {
+      "id": "36332179-os-f-carriers-median",
+      "cohort": "p559-sophia-f-carriers",
+      "population": "SOPHIA genotyped CD16A-158F allele carriers (FF or FV; n = 437, 86% of 506 genotyped patients)",
+      "endpoint": "Overall survival in CD16A-158F carriers",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 437,
+      "followUp": {
+        "statistic": "median",
+        "value": 20.2,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.1,
+          "upper": 64.5
+        },
+        "method": "all-patients"
+      },
+      "subgroup": {
+        "definition": "CD16A-158F allele carriers (158FF or 158FV)",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p559-sophia-itt"
+      },
+      "groups": [
+        {
+          "group": "Margetuximab plus chemotherapy",
+          "median": 23.3
+        },
+        {
+          "group": "Trastuzumab plus chemotherapy",
+          "median": 20.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839304/",
+        "location": "Results and Discussion, Efficacy",
+        "text": "In 437 patients (86%) who carried the CD16A-158F low-affinity allele (F carriers), margetuximab prolonged the OS by 2.5 months compared with trastuzumab (Fig 1B). Median OS was 23.3 months with margetuximab versus 20.8 months with trastuzumab (HR, 0.86; 95% CI, 0.69 to 1.08; Fig 1B)."
+      },
+      "context": {
+        "location": "Results and Discussion, Efficacy",
+        "text": "At data cutoff, with a median follow-up of 20.2 months among all intention-to-treat (ITT) patients (0.1-64.5), 385 deaths had occurred (194 [73%] in the margetuximab group and 191 [71%] in the trastuzumab group)."
+      }
+    },
+    {
+      "id": "36332179-os-158ff-hr",
+      "cohort": "p559-sophia-158ff",
+      "population": "SOPHIA genotyped CD16A-158FF homozygotes (n = 192, 38% of 506 genotyped patients)",
+      "endpoint": "Overall survival in CD16A-158FF homozygotes",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "nAnalysed": 192,
+      "followUp": {
+        "statistic": "median",
+        "value": 20.2,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.1,
+          "upper": 64.5
+        },
+        "method": "all-patients"
+      },
+      "subgroup": {
+        "definition": "CD16A-158FF homozygotes",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p559-sophia-f-carriers"
+      },
+      "multiplicity": {
+        "adjusted": false,
+        "method": "Prespecified non-alpha-allocated exploratory subgroup analysis"
+      },
+      "group": "Margetuximab plus chemotherapy",
+      "referenceGroup": "Trastuzumab plus chemotherapy",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 1.0
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839304/",
+        "location": "Results and Discussion, Efficacy",
+        "text": "Among 192 CD16A-158FF patients (38%), margetuximab prolonged the OS by 4.4 months compared with trastuzumab. Median OS was 23.6 months with margetuximab versus 19.2 months with trastuzumab (HR, 0.72; 95% CI, 0.52 to 1.00; Fig 1C)."
+      },
+      "context": {
+        "location": "Results and Discussion, Efficacy",
+        "text": "At data cutoff, with a median follow-up of 20.2 months among all intention-to-treat (ITT) patients (0.1-64.5), 385 deaths had occurred (194 [73%] in the margetuximab group and 191 [71%] in the trastuzumab group)."
+      }
+    },
+    {
+      "id": "36332179-os-158ff-median",
+      "cohort": "p559-sophia-158ff",
+      "population": "SOPHIA genotyped CD16A-158FF homozygotes (n = 192, 38% of 506 genotyped patients)",
+      "endpoint": "Overall survival in CD16A-158FF homozygotes",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 192,
+      "followUp": {
+        "statistic": "median",
+        "value": 20.2,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.1,
+          "upper": 64.5
+        },
+        "method": "all-patients"
+      },
+      "subgroup": {
+        "definition": "CD16A-158FF homozygotes",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p559-sophia-f-carriers"
+      },
+      "groups": [
+        {
+          "group": "Margetuximab plus chemotherapy",
+          "median": 23.6
+        },
+        {
+          "group": "Trastuzumab plus chemotherapy",
+          "median": 19.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839304/",
+        "location": "Results and Discussion, Efficacy",
+        "text": "Among 192 CD16A-158FF patients (38%), margetuximab prolonged the OS by 4.4 months compared with trastuzumab. Median OS was 23.6 months with margetuximab versus 19.2 months with trastuzumab (HR, 0.72; 95% CI, 0.52 to 1.00; Fig 1C)."
+      },
+      "context": {
+        "location": "Results and Discussion, Efficacy",
+        "text": "At data cutoff, with a median follow-up of 20.2 months among all intention-to-treat (ITT) patients (0.1-64.5), 385 deaths had occurred (194 [73%] in the margetuximab group and 191 [71%] in the trastuzumab group)."
+      }
+    },
+    {
+      "id": "36332179-os-158fv-hr",
+      "cohort": "p559-sophia-158fv",
+      "population": "SOPHIA genotyped CD16A-158FV heterozygotes (n = 245, 48% of 506 genotyped patients)",
+      "endpoint": "Overall survival in CD16A-158FV heterozygotes",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "nAnalysed": 245,
+      "followUp": {
+        "statistic": "median",
+        "value": 20.2,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.1,
+          "upper": 64.5
+        },
+        "method": "all-patients"
+      },
+      "subgroup": {
+        "definition": "CD16A-158FV heterozygotes",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p559-sophia-f-carriers"
+      },
+      "multiplicity": {
+        "adjusted": false,
+        "method": "Prespecified non-alpha-allocated exploratory subgroup analysis"
+      },
+      "group": "Margetuximab plus chemotherapy",
+      "referenceGroup": "Trastuzumab plus chemotherapy",
+      "estimate": 0.96,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.71,
+        "upper": 1.3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839304/",
+        "location": "Results and Discussion, Efficacy",
+        "text": "In 245 CD16A-158FV patients (48%), the median OS was 21.3 months with margetuximab versus 22.0 months with trastuzumab (HR, 0.96; 95% CI, 0.71 to 1.30; Fig 1D)."
+      },
+      "context": {
+        "location": "Results and Discussion, Efficacy",
+        "text": "At data cutoff, with a median follow-up of 20.2 months among all intention-to-treat (ITT) patients (0.1-64.5), 385 deaths had occurred (194 [73%] in the margetuximab group and 191 [71%] in the trastuzumab group)."
+      }
+    },
+    {
+      "id": "36332179-os-158fv-median",
+      "cohort": "p559-sophia-158fv",
+      "population": "SOPHIA genotyped CD16A-158FV heterozygotes (n = 245, 48% of 506 genotyped patients)",
+      "endpoint": "Overall survival in CD16A-158FV heterozygotes",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 245,
+      "followUp": {
+        "statistic": "median",
+        "value": 20.2,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.1,
+          "upper": 64.5
+        },
+        "method": "all-patients"
+      },
+      "subgroup": {
+        "definition": "CD16A-158FV heterozygotes",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p559-sophia-f-carriers"
+      },
+      "groups": [
+        {
+          "group": "Margetuximab plus chemotherapy",
+          "median": 21.3
+        },
+        {
+          "group": "Trastuzumab plus chemotherapy",
+          "median": 22.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839304/",
+        "location": "Results and Discussion, Efficacy",
+        "text": "In 245 CD16A-158FV patients (48%), the median OS was 21.3 months with margetuximab versus 22.0 months with trastuzumab (HR, 0.96; 95% CI, 0.71 to 1.30; Fig 1D)."
+      },
+      "context": {
+        "location": "Results and Discussion, Efficacy",
+        "text": "At data cutoff, with a median follow-up of 20.2 months among all intention-to-treat (ITT) patients (0.1-64.5), 385 deaths had occurred (194 [73%] in the margetuximab group and 191 [71%] in the trastuzumab group)."
+      }
+    },
+    {
+      "id": "36332179-os-158vv-hr",
+      "cohort": "p559-sophia-158vv",
+      "population": "SOPHIA genotyped CD16A-158VV homozygotes (n = 69, 14% of 506 genotyped patients)",
+      "endpoint": "Overall survival in CD16A-158VV homozygotes",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "nAnalysed": 69,
+      "followUp": {
+        "statistic": "median",
+        "value": 20.2,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.1,
+          "upper": 64.5
+        },
+        "method": "all-patients"
+      },
+      "subgroup": {
+        "definition": "CD16A-158VV homozygotes",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p559-sophia-itt"
+      },
+      "multiplicity": {
+        "adjusted": false,
+        "method": "Prespecified non-alpha-allocated exploratory subgroup analysis"
+      },
+      "group": "Margetuximab plus chemotherapy",
+      "referenceGroup": "Trastuzumab plus chemotherapy",
+      "estimate": 1.77,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.01,
+        "upper": 3.12
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839304/",
+        "location": "Results and Discussion, Efficacy",
+        "text": "By contrast, in the 69 CD16A-158VV patients (14%), the median OS was 22.0 months with margetuximab versus 31.1 months with trastuzumab (HR, 1.77; 95% CI, 1.01 to 3.12; Fig 1E)."
+      },
+      "context": {
+        "location": "Results and Discussion, Efficacy",
+        "text": "At data cutoff, with a median follow-up of 20.2 months among all intention-to-treat (ITT) patients (0.1-64.5), 385 deaths had occurred (194 [73%] in the margetuximab group and 191 [71%] in the trastuzumab group)."
+      }
+    },
+    {
+      "id": "36332179-os-158vv-median",
+      "cohort": "p559-sophia-158vv",
+      "population": "SOPHIA genotyped CD16A-158VV homozygotes (n = 69, 14% of 506 genotyped patients)",
+      "endpoint": "Overall survival in CD16A-158VV homozygotes",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 69,
+      "followUp": {
+        "statistic": "median",
+        "value": 20.2,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.1,
+          "upper": 64.5
+        },
+        "method": "all-patients"
+      },
+      "subgroup": {
+        "definition": "CD16A-158VV homozygotes",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "p559-sophia-itt"
+      },
+      "groups": [
+        {
+          "group": "Margetuximab plus chemotherapy",
+          "median": 22.0
+        },
+        {
+          "group": "Trastuzumab plus chemotherapy",
+          "median": 31.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839304/",
+        "location": "Results and Discussion, Efficacy",
+        "text": "By contrast, in the 69 CD16A-158VV patients (14%), the median OS was 22.0 months with margetuximab versus 31.1 months with trastuzumab (HR, 1.77; 95% CI, 1.01 to 3.12; Fig 1E)."
+      },
+      "context": {
+        "location": "Results and Discussion, Efficacy",
+        "text": "At data cutoff, with a median follow-up of 20.2 months among all intention-to-treat (ITT) patients (0.1-64.5), 385 deaths had occurred (194 [73%] in the margetuximab group and 191 [71%] in the trastuzumab group)."
+      }
+    },
+    {
+      "id": "36332179-ae-discont",
+      "cohort": "p559-sophia-safety",
+      "population": "SOPHIA safety population (n = 530; margetuximab + chemotherapy n = 264, trastuzumab + chemotherapy n = 266)",
+      "endpoint": "Adverse event leading to discontinuation from study",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Discontinuations from study because of adverse events as of 14 June 2021 data cut-off (main text calls this 'study treatment', image-only Appendix Table A2 labels 10 vs 10 [3.8% vs 3.8%] as discontinuation from study and reports 11 [4.2%] vs 8 [3.0%] for combined antibody plus chemotherapy discontinuation)",
+      "groups": [
+        {
+          "group": "Margetuximab plus chemotherapy",
+          "numerator": 10,
+          "denominator": 264,
+          "percent": 4
+        },
+        {
+          "group": "Trastuzumab plus chemotherapy",
+          "numerator": 10,
+          "denominator": 266,
+          "percent": 4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839304/",
+        "location": "Results and Discussion, Safety",
+        "text": "Discontinuations from study treatment because of AEs were 4% (10 patients) in each treatment group (Appendix Table A2)."
+      },
+      "context": {
+        "location": "Results and Discussion, Safety",
+        "text": "As of June 14, 2021, the safety population included 264 patients in the margetuximab group and 266 patients in the trastuzumab group (Appendix Table A2, online only)."
+      }
+    },
+    {
+      "id": "36332179-ae-deaths",
+      "cohort": "p559-sophia-safety",
+      "population": "SOPHIA safety population (n = 530; margetuximab + chemotherapy n = 264, trastuzumab + chemotherapy n = 266)",
+      "endpoint": "Fatal adverse event (none considered treatment-related)",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Deaths because of adverse events regardless of causality (none treatment-related), as of 14 June 2021 data cut-off; text rounds 1.5% and 0.8% from image-only Table A2 to 2% and 1%",
+      "groups": [
+        {
+          "group": "Margetuximab plus chemotherapy",
+          "numerator": 4,
+          "denominator": 264,
+          "percent": 2
+        },
+        {
+          "group": "Trastuzumab plus chemotherapy",
+          "numerator": 2,
+          "denominator": 266,
+          "percent": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839304/",
+        "location": "Results and Discussion, Safety",
+        "text": "There were six deaths because of AEs, none of which were considered treatment-related: four patients (2%) in the margetuximab group and two patients (1%) in the trastuzumab group (Appendix Table A2)."
+      },
+      "context": {
+        "location": "Results and Discussion, Safety",
+        "text": "As of June 14, 2021, the safety population included 264 patients in the margetuximab group and 266 patients in the trastuzumab group (Appendix Table A2, online only)."
+      }
+    }
+  ],
+  "36369901": [
+    {
+      "id": "36369901-pfs-hr",
+      "cohort": "p559-kn177-asia-itt",
+      "population": "KEYNOTE-177 Asian subgroup intention-to-treat population: untreated MSI-H/dMMR metastatic colorectal cancer enrolled in Japan, Korea, Singapore, or Taiwan (n = 48; pembrolizumab n = 22, chemotherapy n = 26)",
+      "endpoint": "Progression-free survival (BICR, RECIST v1.1)",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "nAnalysed": 48,
+      "subgroup": {
+        "definition": "Patients enrolled in Asia (Japan, Korea, Singapore, and Taiwan)",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "mcrc-kn"
+      },
+      "model": {
+        "type": "cox",
+        "name": "Unstratified Cox proportional hazards model with Efron tie handling"
+      },
+      "adjustment": "unadjusted",
+      "group": "Pembrolizumab 200 mg every 3 weeks",
+      "referenceGroup": "Chemotherapy with or without bevacizumab or cetuximab",
+      "estimate": 0.56,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.26,
+        "upper": 1.2
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986093/",
+        "location": "Results, Progression-free survival",
+        "text": "At data cutoff, the median PFS was NR (95% CI 1.9 months–NR) in the pembrolizumab arm and 10.4 (6.3–22.0) months in the chemotherapy arm (HR 0.56, 95% CI 0.26–1.20) (Figure 2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between February 11, 2016, and February 19, 2018, of the 307 patients randomly assigned to treatment in KEYNOTE‐177, 48 were from Asia (Japan [n = 22], Korea [n = 14], Singapore [n = 5], or Taiwan [n = 7]), of whom 22 received pembrolizumab and 26 received chemotherapy (Figure 1). … The median time from randomization to data cutoff was 45.3 (range 38.1–57.8) months in the pembrolizumab arm and 43.9 (range 36.6–55.1) months in the chemotherapy arm."
+      }
+    },
+    {
+      "id": "36369901-pfs-median",
+      "cohort": "p559-kn177-asia-itt",
+      "population": "KEYNOTE-177 Asian subgroup intention-to-treat population: untreated MSI-H/dMMR metastatic colorectal cancer enrolled in Asia (n = 48; pembrolizumab n = 22, chemotherapy n = 26)",
+      "endpoint": "Progression-free survival (BICR, RECIST v1.1)",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 48,
+      "subgroup": {
+        "definition": "Patients enrolled in Asia (Japan, Korea, Singapore, and Taiwan)",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "mcrc-kn"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab 200 mg every 3 weeks",
+          "n": 22,
+          "median": "not-reached",
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.9,
+            "upper": "not-reached"
+          }
+        },
+        {
+          "group": "Chemotherapy with or without bevacizumab or cetuximab",
+          "n": 26,
+          "median": 10.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.3,
+            "upper": 22.0
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986093/",
+        "location": "Results, Progression-free survival",
+        "text": "At data cutoff, the median PFS was NR (95% CI 1.9 months–NR) in the pembrolizumab arm and 10.4 (6.3–22.0) months in the chemotherapy arm (HR 0.56, 95% CI 0.26–1.20) (Figure 2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between February 11, 2016, and February 19, 2018, of the 307 patients randomly assigned to treatment in KEYNOTE‐177, 48 were from Asia (Japan [n = 22], Korea [n = 14], Singapore [n = 5], or Taiwan [n = 7]), of whom 22 received pembrolizumab and 26 received chemotherapy (Figure 1)."
+      }
+    },
+    {
+      "id": "36369901-pfs-12m",
+      "cohort": "p559-kn177-asia-itt",
+      "population": "KEYNOTE-177 Asian subgroup intention-to-treat population (n = 48; pembrolizumab n = 22, chemotherapy n = 26)",
+      "endpoint": "12-month progression-free survival rate (BICR, RECIST v1.1)",
+      "endpointType": "surrogate",
+      "kind": "landmark-rate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "nAnalysed": 48,
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "subgroup": {
+        "definition": "Patients enrolled in Asia (Japan, Korea, Singapore, and Taiwan)",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "mcrc-kn"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab 200 mg every 3 weeks",
+          "n": 22,
+          "percent": 62,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 38,
+            "upper": 79
+          }
+        },
+        {
+          "group": "Chemotherapy with or without bevacizumab or cetuximab",
+          "n": 26,
+          "percent": 46,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 25,
+            "upper": 64
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986093/",
+        "location": "Results, Progression-free survival",
+        "text": "The 12‐month PFS rate was 62% (95% CI 38–79) in the pembrolizumab arm compared with 46% (95% CI 25–64) in the chemotherapy arm."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between February 11, 2016, and February 19, 2018, of the 307 patients randomly assigned to treatment in KEYNOTE‐177, 48 were from Asia (Japan [n = 22], Korea [n = 14], Singapore [n = 5], or Taiwan [n = 7]), of whom 22 received pembrolizumab and 26 received chemotherapy (Figure 1)."
+      }
+    },
+    {
+      "id": "36369901-pfs-24m",
+      "cohort": "p559-kn177-asia-itt",
+      "population": "KEYNOTE-177 Asian subgroup intention-to-treat population (n = 48; pembrolizumab n = 22, chemotherapy n = 26)",
+      "endpoint": "24-month progression-free survival rate (BICR, RECIST v1.1)",
+      "endpointType": "surrogate",
+      "kind": "landmark-rate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "nAnalysed": 48,
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "subgroup": {
+        "definition": "Patients enrolled in Asia (Japan, Korea, Singapore, and Taiwan)",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "mcrc-kn"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab 200 mg every 3 weeks",
+          "n": 22,
+          "percent": 52,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 29,
+            "upper": 71
+          }
+        },
+        {
+          "group": "Chemotherapy with or without bevacizumab or cetuximab",
+          "n": 26,
+          "percent": 28,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11,
+            "upper": 46
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986093/",
+        "location": "Results, Progression-free survival",
+        "text": "The 24‐month PFS rates were 52% (95% CI 29–71) and 28% (95% CI 11–46), respectively."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between February 11, 2016, and February 19, 2018, of the 307 patients randomly assigned to treatment in KEYNOTE‐177, 48 were from Asia (Japan [n = 22], Korea [n = 14], Singapore [n = 5], or Taiwan [n = 7]), of whom 22 received pembrolizumab and 26 received chemotherapy (Figure 1)."
+      }
+    },
+    {
+      "id": "36369901-os-hr",
+      "cohort": "p559-kn177-asia-itt",
+      "population": "KEYNOTE-177 Asian subgroup intention-to-treat population (n = 48; pembrolizumab n = 22, chemotherapy n = 26)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 48,
+      "subgroup": {
+        "definition": "Patients enrolled in Asia (Japan, Korea, Singapore, and Taiwan)",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "mcrc-kn"
+      },
+      "model": {
+        "type": "cox",
+        "name": "Unstratified Cox proportional hazards model with Efron tie handling"
+      },
+      "adjustment": "unadjusted",
+      "group": "Pembrolizumab 200 mg every 3 weeks",
+      "referenceGroup": "Chemotherapy with or without bevacizumab or cetuximab",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.27,
+        "upper": 1.55
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986093/",
+        "location": "Results, Overall survival",
+        "text": "The median OS was NR (95% CI 13.8 months‐NR) in the pembrolizumab arm and 30.0 (14.7–NR) months in the chemotherapy arm (HR 0.65, 95% CI 0.27–1.55) (Figure 3)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between February 11, 2016, and February 19, 2018, of the 307 patients randomly assigned to treatment in KEYNOTE‐177, 48 were from Asia (Japan [n = 22], Korea [n = 14], Singapore [n = 5], or Taiwan [n = 7]), of whom 22 received pembrolizumab and 26 received chemotherapy (Figure 1). … The median time from randomization to data cutoff was 45.3 (range 38.1–57.8) months in the pembrolizumab arm and 43.9 (range 36.6–55.1) months in the chemotherapy arm."
+      }
+    },
+    {
+      "id": "36369901-os-median",
+      "cohort": "p559-kn177-asia-itt",
+      "population": "KEYNOTE-177 Asian subgroup intention-to-treat population (n = 48; pembrolizumab n = 22, chemotherapy n = 26)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 48,
+      "subgroup": {
+        "definition": "Patients enrolled in Asia (Japan, Korea, Singapore, and Taiwan)",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "mcrc-kn"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab 200 mg every 3 weeks",
+          "n": 22,
+          "median": "not-reached",
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 13.8,
+            "upper": "not-reached"
+          }
+        },
+        {
+          "group": "Chemotherapy with or without bevacizumab or cetuximab",
+          "n": 26,
+          "median": 30.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 14.7,
+            "upper": "not-reached"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986093/",
+        "location": "Results, Overall survival",
+        "text": "The median OS was NR (95% CI 13.8 months‐NR) in the pembrolizumab arm and 30.0 (14.7–NR) months in the chemotherapy arm (HR 0.65, 95% CI 0.27–1.55) (Figure 3)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between February 11, 2016, and February 19, 2018, of the 307 patients randomly assigned to treatment in KEYNOTE‐177, 48 were from Asia (Japan [n = 22], Korea [n = 14], Singapore [n = 5], or Taiwan [n = 7]), of whom 22 received pembrolizumab and 26 received chemotherapy (Figure 1)."
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "Median OS was NR (range 13.8 months–NR) versus 30.0 (14.7–NR) months (HR 0.65, 95% CI 0.27–1.55)",
+        "note": "Abstract prints 'range 13.8 months–NR' for the pembrolizumab median OS interval, whereas Results prints '95% CI 13.8 months-NR'."
+      }
+    },
+    {
+      "id": "36369901-os-12m",
+      "cohort": "p559-kn177-asia-itt",
+      "population": "KEYNOTE-177 Asian subgroup intention-to-treat population (n = 48; pembrolizumab n = 22, chemotherapy n = 26)",
+      "endpoint": "12-month overall survival rate",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 48,
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "subgroup": {
+        "definition": "Patients enrolled in Asia (Japan, Korea, Singapore, and Taiwan)",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "mcrc-kn"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab 200 mg every 3 weeks",
+          "n": 22,
+          "percent": 77,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 54,
+            "upper": 90
+          }
+        },
+        {
+          "group": "Chemotherapy with or without bevacizumab or cetuximab",
+          "n": 26,
+          "percent": 73,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 52,
+            "upper": 86
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986093/",
+        "location": "Results, Overall survival",
+        "text": "The 12‐month OS rate was 77% (95% CI 54–90) in the pembrolizumab arm compared with 73% (95% CI 52–86) in the chemotherapy arm."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between February 11, 2016, and February 19, 2018, of the 307 patients randomly assigned to treatment in KEYNOTE‐177, 48 were from Asia (Japan [n = 22], Korea [n = 14], Singapore [n = 5], or Taiwan [n = 7]), of whom 22 received pembrolizumab and 26 received chemotherapy (Figure 1)."
+      }
+    },
+    {
+      "id": "36369901-os-24m",
+      "cohort": "p559-kn177-asia-itt",
+      "population": "KEYNOTE-177 Asian subgroup intention-to-treat population (n = 48; pembrolizumab n = 22, chemotherapy n = 26)",
+      "endpoint": "24-month overall survival rate",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 48,
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "subgroup": {
+        "definition": "Patients enrolled in Asia (Japan, Korea, Singapore, and Taiwan)",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "mcrc-kn"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab 200 mg every 3 weeks",
+          "n": 22,
+          "percent": 68,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 45,
+            "upper": 83
+          }
+        },
+        {
+          "group": "Chemotherapy with or without bevacizumab or cetuximab",
+          "n": 26,
+          "percent": 50,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 30,
+            "upper": 67
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986093/",
+        "location": "Results, Overall survival",
+        "text": "The 24‐month OS rates were 68% (95% CI 45–83) and 50% (95% CI 30–67), respectively."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between February 11, 2016, and February 19, 2018, of the 307 patients randomly assigned to treatment in KEYNOTE‐177, 48 were from Asia (Japan [n = 22], Korea [n = 14], Singapore [n = 5], or Taiwan [n = 7]), of whom 22 received pembrolizumab and 26 received chemotherapy (Figure 1)."
+      }
+    },
+    {
+      "id": "36369901-orr",
+      "cohort": "p559-kn177-asia-itt",
+      "population": "KEYNOTE-177 Asian subgroup intention-to-treat population (n = 48; pembrolizumab n = 22, chemotherapy n = 26)",
+      "endpoint": "Confirmed objective response rate (BICR, RECIST v1.1)",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "assessment": "Confirmed complete or partial response per RECIST v1.1 by blinded independent central review",
+      "subgroup": {
+        "definition": "Patients enrolled in Asia (Japan, Korea, Singapore, and Taiwan)",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "mcrc-kn"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab 200 mg every 3 weeks",
+          "numerator": 11,
+          "denominator": 22,
+          "percent": 50.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 28.2,
+            "upper": 71.8
+          }
+        },
+        {
+          "group": "Chemotherapy with or without bevacizumab or cetuximab",
+          "numerator": 12,
+          "denominator": 26,
+          "percent": 46.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 26.6,
+            "upper": 66.6
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986093/",
+        "location": "Table 3, Overall response",
+        "text": "% (95% CI) | 50.0 (28.2–71.8) | 46.2 (26.6–66.6)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Pembrolizumab, n = 22 | Chemotherapy, n = 26"
+      },
+      "context": {
+        "location": "Table 3, Overall response",
+        "text": "No. of patients | 11 | 12"
+      }
+    },
+    {
+      "id": "36369901-cr",
+      "cohort": "p559-kn177-asia-itt",
+      "population": "KEYNOTE-177 Asian subgroup intention-to-treat population (n = 48; pembrolizumab n = 22, chemotherapy n = 26)",
+      "endpoint": "Confirmed complete response (BICR, RECIST v1.1)",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "assessment": "Confirmed complete response per RECIST v1.1 by blinded independent central review",
+      "subgroup": {
+        "definition": "Patients enrolled in Asia (Japan, Korea, Singapore, and Taiwan)",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "mcrc-kn"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab 200 mg every 3 weeks",
+          "numerator": 4,
+          "denominator": 22,
+          "percent": 18
+        },
+        {
+          "group": "Chemotherapy with or without bevacizumab or cetuximab",
+          "numerator": 3,
+          "denominator": 26,
+          "percent": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986093/",
+        "location": "Table 3, Best overall response, Complete response",
+        "text": "Complete response | 4 (18) | 3 (12)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Pembrolizumab, n = 22 | Chemotherapy, n = 26"
+      }
+    },
+    {
+      "id": "36369901-dor-median",
+      "cohort": "p559-kn177-asia-resp",
+      "population": "KEYNOTE-177 Asian subgroup with confirmed objective response (n = 23; pembrolizumab n = 11, chemotherapy n = 12)",
+      "endpoint": "Duration of response (BICR, RECIST v1.1)",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "groupBasis": "observed-outcome",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "first-response",
+      "reader": "central",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "subgroup": {
+        "definition": "Asian patients with a confirmed complete or partial response",
+        "basis": "observed-outcome",
+        "prespecified": false,
+        "formedAt": "after-randomization",
+        "containedIn": "p559-kn177-asia-itt"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab 200 mg every 3 weeks",
+          "n": 11,
+          "median": "not-reached"
+        },
+        {
+          "group": "Chemotherapy with or without bevacizumab or cetuximab",
+          "n": 12,
+          "median": 18.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986093/",
+        "location": "Table 3, Duration of response",
+        "text": "Duration of response c median (range), months | NR (4.4+ to 45.7+) | 18.6 (3.4+ to 47.9+)"
+      },
+      "context": {
+        "location": "Table 3, Overall response",
+        "text": "No. of patients | 11 | 12"
+      }
+    },
+    {
+      "id": "36369901-dor-24m",
+      "cohort": "p559-kn177-asia-resp",
+      "population": "KEYNOTE-177 Asian subgroup with confirmed objective response (n = 23; pembrolizumab n = 11, chemotherapy n = 12)",
+      "endpoint": "24-month duration of response rate (Kaplan-Meier estimate, BICR)",
+      "endpointType": "surrogate",
+      "kind": "landmark-rate",
+      "groupBasis": "observed-outcome",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "first-response",
+      "reader": "central",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "subgroup": {
+        "definition": "Asian patients with a confirmed complete or partial response",
+        "basis": "observed-outcome",
+        "prespecified": false,
+        "formedAt": "after-randomization",
+        "containedIn": "p559-kn177-asia-itt"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab 200 mg every 3 weeks",
+          "n": 11,
+          "percent": 88
+        },
+        {
+          "group": "Chemotherapy with or without bevacizumab or cetuximab",
+          "n": 12,
+          "percent": 44
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986093/",
+        "location": "Results, Duration of response",
+        "text": "Seven patients (88%) in the pembrolizumab arm and four (44%) in the chemotherapy arm had an estimated DOR of at least 24 months."
+      },
+      "context": {
+        "location": "Table 3, Overall response",
+        "text": "No. of patients | 11 | 12"
+      }
+    },
+    {
+      "id": "36369901-ae-any",
+      "cohort": "p559-kn177-asia-safety",
+      "population": "KEYNOTE-177 Asian subgroup as-treated safety population (n = 47; pembrolizumab n = 22, chemotherapy n = 25)",
+      "endpoint": "Any-grade adverse event (all-cause)",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "as-treated",
+      "assessment": "All-cause adverse events of any grade per CTCAE v4.0",
+      "subgroup": {
+        "definition": "Asian patients who received at least one dose of study treatment",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "p559-kn177-asia-itt"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab 200 mg every 3 weeks",
+          "numerator": 22,
+          "denominator": 22,
+          "percent": 100
+        },
+        {
+          "group": "Chemotherapy with or without bevacizumab or cetuximab",
+          "numerator": 25,
+          "denominator": 25,
+          "percent": 100
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986093/",
+        "location": "Results, Safety",
+        "text": "AEs occurred in 22 patients (100%) in the pembrolizumab arm and 25 patients (100%) in the chemotherapy arm."
+      }
+    },
+    {
+      "id": "36369901-ae-g35",
+      "cohort": "p559-kn177-asia-safety",
+      "population": "KEYNOTE-177 Asian subgroup as-treated safety population (n = 47; pembrolizumab n = 22, chemotherapy n = 25)",
+      "endpoint": "Grade 3 to 5 adverse event (all-cause)",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "as-treated",
+      "assessment": "All-cause grade 3 to 5 adverse events per CTCAE v4.0",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      },
+      "subgroup": {
+        "definition": "Asian patients who received at least one dose of study treatment",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "p559-kn177-asia-itt"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab 200 mg every 3 weeks",
+          "numerator": 10,
+          "denominator": 22,
+          "percent": 46
+        },
+        {
+          "group": "Chemotherapy with or without bevacizumab or cetuximab",
+          "numerator": 22,
+          "denominator": 25,
+          "percent": 88
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986093/",
+        "location": "Results, Safety",
+        "text": "Grade 3–5 AEs were reported in 10 patients (46%) receiving pembrolizumab and 22 (88%) receiving chemotherapy."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "AEs occurred in 22 patients (100%) in the pembrolizumab arm and 25 patients (100%) in the chemotherapy arm."
+      }
+    },
+    {
+      "id": "36369901-trae-any",
+      "cohort": "p559-kn177-asia-safety",
+      "population": "KEYNOTE-177 Asian subgroup as-treated safety population (n = 47; pembrolizumab n = 22, chemotherapy n = 25)",
+      "endpoint": "Any treatment-related adverse event",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "as-treated",
+      "assessment": "Treatment-related adverse events of any grade per CTCAE v4.0",
+      "subgroup": {
+        "definition": "Asian patients who received at least one dose of study treatment",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "p559-kn177-asia-itt"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab 200 mg every 3 weeks",
+          "numerator": 14,
+          "denominator": 22,
+          "percent": 64
+        },
+        {
+          "group": "Chemotherapy with or without bevacizumab or cetuximab",
+          "numerator": 25,
+          "denominator": 25,
+          "percent": 100
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986093/",
+        "location": "Table 4, Any treatment-related adverse event",
+        "text": "Any | 14 (64) | 2 (9) | 25 (100) | 20 (80)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Treatment‐related adverse event | Pembrolizumab, n = 22 | Chemotherapy, n = 25"
+      }
+    },
+    {
+      "id": "36369901-trae-g34",
+      "cohort": "p559-kn177-asia-safety",
+      "population": "KEYNOTE-177 Asian subgroup as-treated safety population (n = 47; pembrolizumab n = 22, chemotherapy n = 25)",
+      "endpoint": "Grade 3 or 4 treatment-related adverse event (no grade 5)",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "as-treated",
+      "assessment": "Grade 3 or 4 treatment-related adverse events per CTCAE v4.0; no grade 5 treatment-related adverse events occurred",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "subgroup": {
+        "definition": "Asian patients who received at least one dose of study treatment",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "p559-kn177-asia-itt"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab 200 mg every 3 weeks",
+          "numerator": 2,
+          "denominator": 22,
+          "percent": 9
+        },
+        {
+          "group": "Chemotherapy with or without bevacizumab or cetuximab",
+          "numerator": 20,
+          "denominator": 25,
+          "percent": 80
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986093/",
+        "location": "Results, Safety",
+        "text": "Grade 3/4 TRAEs were reported for two patients (9%) and 20 patients (80%) in the pembrolizumab and chemotherapy arms, respectively; there were no grade 5 TRAEs (Tables 4 and S1)."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "AEs occurred in 22 patients (100%) in the pembrolizumab arm and 25 patients (100%) in the chemotherapy arm."
+      }
+    },
+    {
+      "id": "36369901-trae-discont",
+      "cohort": "p559-kn177-asia-safety",
+      "population": "KEYNOTE-177 Asian subgroup as-treated safety population (n = 47; pembrolizumab n = 22, chemotherapy n = 25)",
+      "endpoint": "Treatment-related adverse event leading to treatment discontinuation",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "as-treated",
+      "assessment": "Patients discontinuing assigned study treatment due to treatment-related adverse events",
+      "subgroup": {
+        "definition": "Asian patients who received at least one dose of study treatment",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "p559-kn177-asia-itt"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab 200 mg every 3 weeks",
+          "numerator": 2,
+          "denominator": 22,
+          "percent": 9
+        },
+        {
+          "group": "Chemotherapy with or without bevacizumab or cetuximab",
+          "numerator": 1,
+          "denominator": 25,
+          "percent": 4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986093/",
+        "location": "Results, Safety",
+        "text": "Two patients (9%) in the pembrolizumab arm and one patient (4%) in the chemotherapy arm discontinued treatment due to TRAEs (increased alanine aminotransferase levels and psoriasis in the pembrolizumab arm, and pneumonitis in the chemotherapy arm)."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "AEs occurred in 22 patients (100%) in the pembrolizumab arm and 25 patients (100%) in the chemotherapy arm."
+      }
+    },
+    {
+      "id": "36369901-imae-any",
+      "cohort": "p559-kn177-asia-safety",
+      "population": "KEYNOTE-177 Asian subgroup as-treated safety population (n = 47; pembrolizumab n = 22, chemotherapy n = 25)",
+      "endpoint": "Immune-mediated adverse event or infusion reaction (any grade)",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "as-treated",
+      "assessment": "Sponsor-defined immune-mediated adverse events and infusion reactions of any grade regardless of attribution",
+      "subgroup": {
+        "definition": "Asian patients who received at least one dose of study treatment",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "p559-kn177-asia-itt"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab 200 mg every 3 weeks",
+          "numerator": 6,
+          "denominator": 22,
+          "percent": 27
+        },
+        {
+          "group": "Chemotherapy with or without bevacizumab or cetuximab",
+          "numerator": 10,
+          "denominator": 25,
+          "percent": 40
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986093/",
+        "location": "Table 5, Any immune-mediated adverse event",
+        "text": "Any | 6 (27) | 10 (40)"
+      },
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Immune‐mediated adverse event | Pembrolizumab, n = 22 n (%) | Chemotherapy, n = 25 n (%)"
+      }
+    },
+    {
+      "id": "36369901-crossover",
+      "cohort": "p559-kn177-asia-itt",
+      "population": "KEYNOTE-177 Asian subgroup intention-to-treat population (n = 48; pembrolizumab n = 22, chemotherapy n = 26)",
+      "endpoint": "Subsequent anti-PD-1 or anti-PD-L1 therapy (effective crossover)",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Subsequent on-protocol or off-protocol anti-PD-1/PD-L1 therapy received by data cut-off 19 February 2021",
+      "subgroup": {
+        "definition": "Patients enrolled in Asia (Japan, Korea, Singapore, and Taiwan)",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization",
+        "containedIn": "mcrc-kn"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab 200 mg every 3 weeks",
+          "numerator": 2,
+          "denominator": 22,
+          "percent": 9
+        },
+        {
+          "group": "Chemotherapy with or without bevacizumab or cetuximab",
+          "numerator": 14,
+          "denominator": 26,
+          "percent": 54
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986093/",
+        "location": "Table 2, Any anti-PD-1/PD-L1 therapy",
+        "text": "Any anti‐PD‐1/PD‐L1 therapy, n (%) | 2 (9) | 14 (54)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Pembrolizumab, n = 22 | Chemotherapy, n = 26"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "KEYNOTE-177 Asian subgroup as-treated safety population (pembrolizumab n = 22, chemotherapy n = 25): immune-mediated adverse events and infusion reactions of any grade",
+      "analysisSet": "as-treated",
+      "groupBasis": "received-treatment",
+      "gradingSystem": "CTCAE v4.0",
+      "attribution": "any-cause",
+      "groups": [
+        {
+          "group": "Pembrolizumab 200 mg every 3 weeks",
+          "denominator": 22
+        },
+        {
+          "group": "Chemotherapy with or without bevacizumab or cetuximab",
+          "denominator": 25
+        }
+      ],
+      "events": [
+        {
+          "term": "Adrenal insufficiency",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Pembrolizumab 200 mg every 3 weeks",
+              "n": 1,
+              "percent": 5
+            },
+            {
+              "group": "Chemotherapy with or without bevacizumab or cetuximab",
+              "n": 0,
+              "percent": 0
+            }
+          ]
+        },
+        {
+          "term": "Colitis",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Pembrolizumab 200 mg every 3 weeks",
+              "n": 0,
+              "percent": 0
+            },
+            {
+              "group": "Chemotherapy with or without bevacizumab or cetuximab",
+              "n": 1,
+              "percent": 4
+            }
+          ]
+        },
+        {
+          "term": "Hyperthyroidism",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Pembrolizumab 200 mg every 3 weeks",
+              "n": 2,
+              "percent": 9
+            },
+            {
+              "group": "Chemotherapy with or without bevacizumab or cetuximab",
+              "n": 0,
+              "percent": 0
+            }
+          ]
+        },
+        {
+          "term": "Hypothyroidism",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Pembrolizumab 200 mg every 3 weeks",
+              "n": 3,
+              "percent": 14
+            },
+            {
+              "group": "Chemotherapy with or without bevacizumab or cetuximab",
+              "n": 2,
+              "percent": 8
+            }
+          ]
+        },
+        {
+          "term": "Infusion reactions",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Pembrolizumab 200 mg every 3 weeks",
+              "n": 1,
+              "percent": 5
+            },
+            {
+              "group": "Chemotherapy with or without bevacizumab or cetuximab",
+              "n": 5,
+              "percent": 20
+            }
+          ]
+        },
+        {
+          "term": "Pneumonitis",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Pembrolizumab 200 mg every 3 weeks",
+              "n": 1,
+              "percent": 5
+            },
+            {
+              "group": "Chemotherapy with or without bevacizumab or cetuximab",
+              "n": 2,
+              "percent": 8
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986093/",
+        "location": "Table 5, Immune-mediated adverse events and infusion reactions",
+        "text": "Adrenal insufficiency 1 (5) 0 Colitis 0 1 (4) Hyperthyroidism 2 (9) 0 Hypothyroidism 3 (14) 2 (8) Infusion reactions 1 (5) 5 (20) Pneumonitis 1 (5) 2 (8)"
+      },
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Immune‐mediated adverse event | Pembrolizumab, n = 22 n (%) | Chemotherapy, n = 25 n (%)"
+      }
+    }
+  ]
+}

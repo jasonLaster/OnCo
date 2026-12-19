@@ -52,7 +52,7 @@ const spike: Spike = {
   patch: { keyPapers: [update.id, tribe.id, raise.id] },
   supplements: [
     { id: "raise", keyPapers: [raise.id] },
-    { id: "keynote-177", keyPapers: [update.id] },
+    { id: "keynote-177", keyPapers: [update.id, "paper-yoshino-keynote-177-asia-cancer-sci-2023"] },
     { id: "tribe2", keyPapers: [tribe.id] },
   ],
 };

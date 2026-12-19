@@ -651,7 +651,6 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ["mprost-arasens-os", "arasens-os", [
     stratum("39527466-jp-os-hr", "Japanese patients", { subgroup, analysis: exploratory }, "This exploratory regional subgroup was underpowered with imbalanced arm sizes and high subsequent life-prolonging therapy in the placebo arm."),
   ]],
-
   // Pool 553: EMPOWER-Cervical 1 Japanese subgroup (post hoc) and KEYNOTE-048 Japanese five-year subgroup (exploratory)
   ["39325020-overall-os-hr-claim", "39325020-overall-os-hr", [
     stratum("39325020-jp-os-hr", "Patients enrolled in Japan (13 sites)", { subgroup, analysis: postHoc }),
@@ -682,6 +681,14 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ["hn-k048-combo-cps1", "hn-k048-combo-os-cps1-2025", [
     stratum("39382718-pembrochemo-cps20-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 20", { subgroup, analysis: exploratory }),
     stratum("39382718-pembrochemo-cps1-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 1", { subgroup, analysis: exploratory }),
+  ]],
+
+  // Pool 559: KEYNOTE-177 post hoc Asian subgroup
+  ["mcrc-kn-pfs", "mcrc-kn-pfs", [
+    stratum("36369901-pfs-hr", "Patients enrolled in Asia (Japan, Korea, Singapore, and Taiwan)", { subgroup, analysis: postHoc }, "This unplanned post hoc regional subgroup was small and underpowered; its hazard ratio interval crosses no effect while pointing in the same direction as the global progression-free survival result."),
+  ]],
+  ["mcrc-kn-os", "mcrc-kn-os", [
+    stratum("36369901-os-hr", "Patients enrolled in Asia (Japan, Korea, Singapore, and Taiwan)", { subgroup, analysis: postHoc }, "This unplanned post hoc regional subgroup was small and underpowered with high effective crossover from chemotherapy; its hazard ratio interval crosses no effect while pointing in the same direction as the global overall survival result."),
   ]],
 ];
 

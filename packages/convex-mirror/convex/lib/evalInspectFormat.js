@@ -1,4 +1,9 @@
 const ARM_ORDER = ["bare", "paper-rag", "entities", "full-graph", "guided-graph"];
+const SAFE_TARGET_KEYS = ["claimId", "modelId", "cohortId", "entityId", "resultId", "pmid", "sliceId", "kind", "view", "query", "id"];
+
+function isSafeString(s) {
+  return typeof s === "string" && s.trim().length > 0 && !/(?:\/Users\/|\/home\/|\/private\/tmp\/|\/tmp\/|Bearer |sk-[a-z0-9]{16})/i.test(s);
+}
 
 function cleanString(value, maxLen = 120000) {
   if (typeof value !== "string") return "";
@@ -8,10 +13,34 @@ function cleanString(value, maxLen = 120000) {
 function cleanStringArray(value, limit = 120) {
   if (!Array.isArray(value)) return [];
   return value
-    .filter(item => typeof item === "string" && item.trim().length > 0)
+    .filter(isSafeString)
     .map(item => item.trim())
-    .filter(item => !/(?:\/Users\/|\/home\/|\/private\/tmp\/|\/tmp\/|Bearer |sk-[a-z0-9]{16})/i.test(item))
     .slice(0, limit);
+}
+
+function flattenIds(value, limit = 80) {
+  if (!Array.isArray(value)) return [];
+  const flat = [];
+  for (const entry of value) {
+    if (Array.isArray(entry)) {
+      for (const sub of entry) {
+        if (typeof sub === "string") flat.push(...sub.split(","));
+      }
+    } else if (typeof entry === "string") {
+      flat.push(...entry.split(","));
+    }
+  }
+  return [...new Set(cleanStringArray(flat, limit))];
+}
+
+function cleanTarget(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
+  const out = {};
+  for (const key of SAFE_TARGET_KEYS) {
+    const val = raw[key];
+    if (isSafeString(val)) out[key] = val.trim().slice(0, 180);
+  }
+  return Object.keys(out).length ? out : undefined;
 }
 
 function cleanEvidence(evidence) {
@@ -56,12 +85,51 @@ function cleanGrade(grade) {
   };
 }
 
+function cleanToolSteps(row) {
+  const names = cleanStringArray(row.toolNames, 120);
+  const rawTrace = Array.isArray(row.toolTrace) ? row.toolTrace : [];
+  const rawReads = Array.isArray(row.readIds) ? row.readIds : [];
+  const rawSizes = Array.isArray(row.responseSizes) ? row.responseSizes : [];
+  const count = Math.max(names.length, rawTrace.length);
+  const steps = [];
+  for (let i = 0; i < Math.min(count, 120); i++) {
+    const tr = rawTrace[i] && typeof rawTrace[i] === "object" ? rawTrace[i] : undefined;
+    const tool = isSafeString(tr?.tool) ? tr.tool.trim() : names[i];
+    if (!tool) continue;
+    const sz = rawSizes[i] && typeof rawSizes[i] === "object" ? rawSizes[i] : undefined;
+    const resultBytes =
+      typeof tr?.resultBytes === "number" && Number.isFinite(tr.resultBytes)
+        ? tr.resultBytes
+        : typeof sz?.resultBytes === "number" && Number.isFinite(sz.resultBytes)
+          ? sz.resultBytes
+          : undefined;
+    const originalBytes =
+      typeof sz?.originalBytes === "number" && Number.isFinite(sz.originalBytes) ? sz.originalBytes : undefined;
+    const stepReads = flattenIds(Array.isArray(tr?.readIds) ? tr.readIds : Array.isArray(rawReads[i]) ? rawReads[i] : typeof rawReads[i] === "string" ? [rawReads[i]] : [], 24);
+    const target = cleanTarget(tr?.target);
+    steps.push({
+      index: i + 1,
+      tool,
+      readIds: stepReads,
+      ...(resultBytes !== undefined ? { resultBytes } : {}),
+      ...(originalBytes !== undefined ? { originalBytes } : {}),
+      ...(typeof tr?.found === "boolean" ? { found: tr.found } : {}),
+      ...(typeof tr?.isError === "boolean" ? { isError: tr.isError } : {}),
+      ...(tr?.blocked === true ? { blocked: true } : {}),
+      ...(target ? { target } : {}),
+    });
+  }
+  return steps;
+}
+
 function cleanTelemetry(row) {
   const num = k => (typeof row[k] === "number" && Number.isFinite(row[k]) ? row[k] : undefined);
-  const readIds = cleanStringArray(
-    Array.isArray(row.readIds)
-      ? row.readIds.flatMap(entry => (typeof entry === "string" ? entry.split(",") : []))
-      : [],
+  const toolSteps = cleanToolSteps(row);
+  const readIds = flattenIds(
+    [
+      ...(Array.isArray(row.readIds) ? row.readIds : []),
+      ...toolSteps.map(s => s.readIds),
+    ],
     80,
   );
   return {
@@ -73,8 +141,9 @@ function cleanTelemetry(row) {
     graphReads: num("graphReads"),
     durationMs: num("duration_ms"),
     numTurns: num("num_turns"),
-    toolNames: cleanStringArray(row.toolNames, 120),
-    readIds: [...new Set(readIds)],
+    toolNames: toolSteps.map(s => s.tool),
+    toolSteps,
+    readIds,
   };
 }
 

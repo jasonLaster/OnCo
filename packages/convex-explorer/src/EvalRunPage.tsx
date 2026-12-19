@@ -13,8 +13,9 @@ import {
 } from "./evalData";
 import { ArmOutcomesGrid, groupDecisions } from "./DecisionResults";
 import { EvidenceScores } from "./EvidenceResults";
-import { graphLinksForCase } from "./evalGraphLinks";
+import { graphLinksForCase, type ResolvedCaseGraphLinks } from "./evalGraphLinks";
 import { findReportByRunKey } from "./evalReportsData";
+import { MarkdownResponse } from "./MarkdownResponse";
 
 export type InspectedGrade = {
   overallPass?: boolean;
@@ -42,6 +43,32 @@ export type InspectedGrade = {
   invalidCitations: string[];
 };
 
+export type InspectedToolTarget = {
+  claimId?: string;
+  modelId?: string;
+  cohortId?: string;
+  entityId?: string;
+  resultId?: string;
+  pmid?: string;
+  sliceId?: string;
+  kind?: string;
+  view?: string;
+  query?: string;
+  id?: string;
+};
+
+export type InspectedToolStep = {
+  index: number;
+  tool: string;
+  readIds: string[];
+  resultBytes?: number;
+  originalBytes?: number;
+  found?: boolean;
+  isError?: boolean;
+  blocked?: boolean;
+  target?: InspectedToolTarget;
+};
+
 export type InspectedArm = {
   arm: string;
   model?: string;
@@ -60,6 +87,7 @@ export type InspectedArm = {
     durationMs?: number;
     numTurns?: number;
     toolNames: string[];
+    toolSteps?: InspectedToolStep[];
     readIds: string[];
   };
 };
@@ -116,8 +144,28 @@ const CHECK_LABELS: Record<string, string> = {
   limit: "Evidence limit",
 };
 
+const GRAPH_TOOLS = new Set(["get_claim", "search_claims", "get_supersession", "get_cohort", "evaluate_decision"]);
+
 function armLabel(arm: string) {
   return ARM_LABELS[arm] ?? arm;
+}
+
+function toolTone(tool: string): "decision" | "graph" | "entity" | "search" {
+  if (tool === "evaluate_decision") return "decision";
+  if (tool === "get_claim" || tool === "get_supersession" || tool === "get_cohort") return "graph";
+  if (tool === "get_paper_results" || tool === "get_entity") return "entity";
+  return "search";
+}
+
+function formatBytes(bytes?: number): string {
+  if (bytes === undefined) return "";
+  if (bytes === 0) return "0 B";
+  if (bytes < 1024) return bytes + " B";
+  return (bytes / 1024).toFixed(1) + " KB";
+}
+
+function formatRefLabel(id: string): string {
+  return /^\d{7,9}$/.test(id) ? "PMID " + id : id;
 }
 
 function CopyTextButton({ label, text }: { label: string; text: string }) {
@@ -143,8 +191,270 @@ function CopyTextButton({ label, text }: { label: string; text: string }) {
   );
 }
 
-export function RunArmResponseCard({ armData }: { armData: InspectedArm }) {
+export function ToolTracePanel({
+  telemetry,
+  graphLinks,
+}: {
+  telemetry: InspectedArm["telemetry"];
+  graphLinks?: ResolvedCaseGraphLinks;
+}) {
+  const [stepFilter, setStepFilter] = useState<"all" | "graph" | "records">("all");
+  const steps: InspectedToolStep[] = useMemo(() => {
+    if (telemetry.toolSteps?.length) return telemetry.toolSteps;
+    return telemetry.toolNames.map((tool, i) => ({ index: i + 1, tool, readIds: [] }));
+  }, [telemetry.toolSteps, telemetry.toolNames]);
+
+  const counts = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const s of steps) map.set(s.tool, (map.get(s.tool) ?? 0) + 1);
+    return [...map.entries()].sort((a, b) => b[1] - a[1]);
+  }, [steps]);
+
+  const usedDecision = steps.some(s => s.tool === "evaluate_decision");
+  const usedClaims = steps.some(s => s.tool === "get_claim" || s.tool === "search_claims" || s.tool === "get_supersession");
+  const explicitModels = useMemo(() => {
+    const out = new Set<string>();
+    for (const s of steps) if (s.target?.modelId) out.add(s.target.modelId);
+    return [...out];
+  }, [steps]);
+  const explicitClaims = useMemo(() => {
+    const out = new Set<string>();
+    for (const s of steps) if (s.target?.claimId) out.add(s.target.claimId);
+    return [...out];
+  }, [steps]);
+
+  const graphStepCount = steps.filter(s => GRAPH_TOOLS.has(s.tool)).length;
+  const recordStepCount = steps.filter(s => s.readIds.length > 0 || !!s.target).length;
+  const visibleSteps = steps.filter(s => {
+    if (stepFilter === "graph") return GRAPH_TOOLS.has(s.tool);
+    if (stepFilter === "records") return s.readIds.length > 0 || !!s.target;
+    return true;
+  });
+
+  if (!steps.length) return null;
+
+  return (
+    <details className="ev-trace-panel">
+      <summary>
+        <span className="ev-trace-summary-left">
+          <Wrench size={14} aria-hidden="true" />
+          <strong>Tool trace</strong>
+          <span>
+            {steps.length} {steps.length === 1 ? "call" : "calls"}
+            {telemetry.graphCalls !== undefined ? ` · ${telemetry.graphCalls} graph-only` : ""}
+            {telemetry.graphReads !== undefined ? ` · ${telemetry.graphReads} evidence reads` : ""}
+            {telemetry.readIds.length > 0 ? ` · ${telemetry.readIds.length} records` : ""}
+            {telemetry.emptyLookups ? ` · ${telemetry.emptyLookups} empty` : ""}
+          </span>
+        </span>
+      </summary>
+
+      <div className="ev-trace-body">
+        {/* Explorer links to decisions, claims, and studies touched by this trace */}
+        {(usedDecision || usedClaims || telemetry.readIds.length > 0) && (
+          <div className="ev-trace-explorer" aria-label="Explorer decisions and claims used in this tool trace">
+            <div className="ev-trace-explorer-title">Explorer decisions, claims &amp; studies touched by this answer</div>
+            <div className="ev-trace-explorer-links">
+              {explicitModels.map(modelId => (
+                <a
+                  key={"m-" + modelId}
+                  className="ev-graph-decision"
+                  href={
+                    graphLinks
+                      ? buildUrl("slices", graphLinks.sliceId, { kind: "decision-model", decision: modelId })
+                      : buildUrl("catalog", "", { q: modelId })
+                  }
+                >
+                  <GitFork size={13} aria-hidden="true" />
+                  Decision: {modelId}
+                  <ArrowUpRight size={12} aria-hidden="true" />
+                </a>
+              ))}
+              {!explicitModels.length && usedDecision && graphLinks && (
+                <a className="ev-graph-decision" href={graphLinks.decisionHref}>
+                  <GitFork size={13} aria-hidden="true" />
+                  Decision: {graphLinks.decisionLabel}
+                  <ArrowUpRight size={12} aria-hidden="true" />
+                </a>
+              )}
+              {explicitClaims.map(claimId => (
+                <a
+                  key={"c-" + claimId}
+                  className="ev-graph-claim-chip"
+                  href={buildUrl("claims", "", { claimId })}
+                >
+                  <Quote size={11} aria-hidden="true" />
+                  <code>{claimId}</code>
+                  <ArrowUpRight size={11} aria-hidden="true" />
+                </a>
+              ))}
+              {usedClaims && graphLinks && (
+                <>
+                  <a className="ev-graph-slice-claims" href={graphLinks.claimsHref}>
+                    <Quote size={12} aria-hidden="true" />
+                    {graphLinks.sliceLabel} claims
+                  </a>
+                  {!explicitClaims.length &&
+                    graphLinks.claims.map(claim => (
+                      <a key={claim.id} href={claim.href} className="ev-graph-claim-chip">
+                        <code>{claim.id}</code>
+                        <ArrowUpRight size={11} aria-hidden="true" />
+                      </a>
+                    ))}
+                </>
+              )}
+              {telemetry.readIds.map(id => (
+                <a
+                  key={"r-" + id}
+                  className="ev-trace-record-chip"
+                  href={usedClaims ? buildUrl("claims", "", { q: id }) : buildUrl("catalog", "", { q: id })}
+                  title={usedClaims ? "View claims citing " + formatRefLabel(id) : "View " + formatRefLabel(id) + " in Catalog"}
+                >
+                  <span>{formatRefLabel(id)}</span>
+                  <ArrowUpRight size={11} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Tool call counts summary + step filter */}
+        <div className="ev-trace-toolbar">
+          <div className="ev-trace-counts">
+            {counts.map(([tool, count]) => (
+              <span key={tool} className={"ev-tool-tag is-" + toolTone(tool)}>
+                <b>{count}×</b> {tool}
+              </span>
+            ))}
+          </div>
+          <div className="ev-arm-grid-filters" role="group" aria-label="Filter tool trace steps">
+            <button type="button" aria-pressed={stepFilter === "all"} onClick={() => setStepFilter("all")}>
+              All ({steps.length})
+            </button>
+            {graphStepCount > 0 && (
+              <button type="button" aria-pressed={stepFilter === "graph"} onClick={() => setStepFilter("graph")}>
+                Graph &amp; decisions ({graphStepCount})
+              </button>
+            )}
+            {recordStepCount > 0 && (
+              <button type="button" aria-pressed={stepFilter === "records"} onClick={() => setStepFilter("records")}>
+                With records ({recordStepCount})
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Step-by-step timeline */}
+        <ol className="ev-trace-steps">
+          {visibleSteps.map(step => {
+            const tone = toolTone(step.tool);
+            const isEmpty = step.found === false || (step.resultBytes !== undefined && step.resultBytes <= 2);
+            const target = step.target;
+            return (
+              <li key={step.index} className={"ev-trace-step" + (step.isError ? " is-error" : isEmpty ? " is-empty" : "")}>
+                <span className="ev-trace-idx">#{step.index}</span>
+                <span className={"ev-tool-tag is-" + tone}>{step.tool}</span>
+                <div className="ev-trace-step-links">
+                  {target?.modelId && (
+                    <a
+                      className="ev-trace-link is-decision"
+                      href={
+                        graphLinks
+                          ? buildUrl("slices", graphLinks.sliceId, { kind: "decision-model", decision: target.modelId })
+                          : buildUrl("catalog", "", { q: target.modelId })
+                      }
+                    >
+                      <GitFork size={11} aria-hidden="true" />
+                      {target.modelId}
+                      <ArrowUpRight size={11} aria-hidden="true" />
+                    </a>
+                  )}
+                  {!target?.modelId && step.tool === "evaluate_decision" && graphLinks && (
+                    <a className="ev-trace-link is-decision" href={graphLinks.decisionHref}>
+                      <GitFork size={11} aria-hidden="true" />
+                      {graphLinks.decisionLabel}
+                      <ArrowUpRight size={11} aria-hidden="true" />
+                    </a>
+                  )}
+                  {target?.claimId && (
+                    <a className="ev-trace-link is-claim" href={buildUrl("claims", "", { claimId: target.claimId })}>
+                      <Quote size={11} aria-hidden="true" />
+                      {target.claimId}
+                      <ArrowUpRight size={11} aria-hidden="true" />
+                    </a>
+                  )}
+                  {target?.query && (
+                    <a
+                      className="ev-trace-link"
+                      href={
+                        step.tool === "search_claims"
+                          ? buildUrl("claims", "", { q: target.query })
+                          : buildUrl("catalog", "", { q: target.query })
+                      }
+                    >
+                      “{target.query}”
+                      <ArrowUpRight size={11} aria-hidden="true" />
+                    </a>
+                  )}
+                  {step.readIds.map(id => (
+                    <span key={id} className="ev-trace-id-pair">
+                      <a
+                        className="ev-trace-link"
+                        href={buildUrl("catalog", "", { q: id })}
+                        title={"Open " + formatRefLabel(id) + " in Explorer Catalog"}
+                      >
+                        {formatRefLabel(id)}
+                      </a>
+                      {(tone === "graph" || tone === "decision") && (
+                        <a
+                          className="ev-trace-sublink"
+                          href={buildUrl("claims", "", { q: id })}
+                          title={"View Explorer claims for " + formatRefLabel(id)}
+                        >
+                          claims ↗
+                        </a>
+                      )}
+                    </span>
+                  ))}
+                  {!step.readIds.length && !target && step.tool !== "evaluate_decision" && (
+                    <span className="ev-trace-muted">
+                      {step.tool === "search_claims" && graphLinks ? (
+                        <a className="ev-trace-sublink" href={graphLinks.claimsHref}>
+                          Browse {graphLinks.sliceLabel} claims ↗
+                        </a>
+                      ) : (
+                        step.tool.startsWith("search_") ? "search query" : "lookup"
+                      )}
+                    </span>
+                  )}
+                </div>
+                <span className="ev-trace-size">
+                  {step.blocked
+                    ? "blocked"
+                    : step.isError
+                      ? "error"
+                      : isEmpty
+                        ? "empty"
+                        : formatBytes(step.resultBytes)}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </details>
+  );
+}
+
+export function RunArmResponseCard({
+  armData,
+  graphLinks,
+}: {
+  armData: InspectedArm;
+  graphLinks?: ResolvedCaseGraphLinks;
+}) {
   const [selectedCheck, setSelectedCheck] = useState<string | null>(null);
+  const [renderMode, setRenderMode] = useState<"formatted" | "raw">("formatted");
   const g = armData.grade;
   const lines = useMemo(() => (armData.result ? armData.result.split("\n") : []), [armData.result]);
   const evidenceEntries = useMemo(() => Object.entries(armData.evidence ?? {}), [armData.evidence]);
@@ -227,7 +537,7 @@ export function RunArmResponseCard({ armData }: { armData: InspectedArm }) {
             <div className="ev-run-checks">
               <span className="ev-run-checks-hint">
                 {evidenceEntries.length > 0
-                  ? "Rubric checks (click a check to highlight cited lines below):"
+                  ? "Rubric checks (click a check to highlight cited sections below):"
                   : "Rubric checks:"}
               </span>
               <div className="ev-run-check-pills">
@@ -298,44 +608,41 @@ export function RunArmResponseCard({ armData }: { armData: InspectedArm }) {
               )}
             </div>
           )}
-
-          {armData.telemetry.toolNames.length > 0 && (
-            <details className="ev-run-tools">
-              <summary>
-                <Wrench size={13} aria-hidden="true" />
-                Tool trace ({armData.telemetry.toolNames.length} calls
-                {armData.telemetry.readIds.length > 0 ? ` · ${armData.telemetry.readIds.length} records read` : ""})
-              </summary>
-              <div className="ev-run-tools-body">
-                <div className="ev-run-tool-seq">
-                  {armData.telemetry.toolNames.map((t, i) => (
-                    <code key={i}>{t}</code>
-                  ))}
-                </div>
-                {armData.telemetry.readIds.length > 0 && (
-                  <div className="ev-run-read-ids">
-                    <strong>Records opened:</strong> {armData.telemetry.readIds.join(", ")}
-                  </div>
-                )}
-              </div>
-            </details>
-          )}
         </div>
       )}
 
-      {/* Actual model response with 1-indexed line numbers matching grader evidence */}
+      {/* Structured Tool Trace with direct Explorer links */}
+      <ToolTracePanel telemetry={armData.telemetry} graphLinks={graphLinks} />
+
+      {/* Actual model response (Formatted Markdown default + Raw lines toggle) */}
       <div className="ev-run-output">
         <div className="ev-run-output-head">
-          <strong>Actual model response</strong>
-          <span>
-            {lines.length} lines
-            {selectedCheck && highlightedLines.size > 0
-              ? ` · highlighting ${highlightedLines.size} lines cited for "${CHECK_LABELS[selectedCheck] ?? selectedCheck}"`
-              : ""}
-          </span>
+          <div>
+            <strong>Actual model response</strong>
+            <span>
+              {" "}· {lines.length} lines
+              {selectedCheck && highlightedLines.size > 0
+                ? ` · highlighting ${highlightedLines.size} lines cited for "${CHECK_LABELS[selectedCheck] ?? selectedCheck}"`
+                : ""}
+            </span>
+          </div>
+          <div className="ev-arm-grid-filters" role="group" aria-label="Response display format">
+            <button type="button" aria-pressed={renderMode === "formatted"} onClick={() => setRenderMode("formatted")}>
+              Formatted
+            </button>
+            <button type="button" aria-pressed={renderMode === "raw"} onClick={() => setRenderMode("raw")}>
+              Raw lines
+            </button>
+          </div>
         </div>
         {armData.isError && !armData.result ? (
           <p className="ev-caption">Invocation failed before producing an answer.</p>
+        ) : renderMode === "formatted" ? (
+          <MarkdownResponse
+            content={armData.result}
+            highlightedLines={highlightedLines}
+            ariaLabel={"Formatted response for " + armLabel(armData.arm)}
+          />
         ) : (
           <div className="ev-run-lines" role="region" aria-label={"Response text for " + armLabel(armData.arm)}>
             {lines.map((line, i) => {
@@ -360,11 +667,13 @@ export function RunCaseInspector({
   loading,
   error,
   initialArm,
+  graphLinks,
 }: {
   caseDetail: InspectedCaseDetail | null;
   loading: boolean;
   error?: string;
   initialArm?: string;
+  graphLinks?: ResolvedCaseGraphLinks;
 }) {
   const arms = caseDetail?.arms ?? [];
   const defaultPrimary =
@@ -481,12 +790,12 @@ export function RunCaseInspector({
                 </label>
               </div>
               <div className="ev-run-side-by-side">
-                <RunArmResponseCard key={secondaryData.arm} armData={secondaryData} />
-                <RunArmResponseCard key={primaryData.arm} armData={primaryData} />
+                <RunArmResponseCard key={secondaryData.arm} armData={secondaryData} graphLinks={graphLinks} />
+                <RunArmResponseCard key={primaryData.arm} armData={primaryData} graphLinks={graphLinks} />
               </div>
             </>
           ) : (
-            primaryData && <RunArmResponseCard key={primaryData.arm} armData={primaryData} />
+            primaryData && <RunArmResponseCard key={primaryData.arm} armData={primaryData} graphLinks={graphLinks} />
           )}
         </section>
       )}
@@ -632,7 +941,7 @@ export function EvalRunPage({ runKey, params, tabs }: { runKey: string; params: 
           <div>
             <h1>{run.suite === modelSuite ? modelTitle(run) : run.suite} · {run.mode || "Evaluation run"}</h1>
             <p className="ev-report-lead">
-              Dedicated single-run view with full arm comparison, exact prompts, archived model responses, and line-level grading.
+              Dedicated single-run view with full arm comparison, exact prompts, formatted model responses, tool traces, and line-level grading.
             </p>
           </div>
           <div className="ev-run-hero-actions">
@@ -738,6 +1047,7 @@ export function EvalRunPage({ runKey, params, tabs }: { runKey: string; params: 
                 loading={loadingCase && !(cacheKey in caseCache)}
                 error={inspectError}
                 initialArm={params.get("arm") ?? undefined}
+                graphLinks={activeGraph}
               />
             </div>
           )}

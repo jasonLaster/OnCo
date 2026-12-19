@@ -301,8 +301,14 @@ test("public run inspector exposes sanitized prompts, outputs, and grading only 
         emptyLookups: 2,
         graphCalls: 23,
         graphReads: 13,
-        toolNames: ["search_claims", "get_claim"],
-        readIds: ["38705160,42134356", "/Users/leak"],
+        toolNames: ["search_claims", "get_claim", "evaluate_decision"],
+        readIds: [[], ["38705160", "42134356"], ["/Users/leak"]],
+        responseSizes: [{ resultBytes: 120 }, { resultBytes: 2400 }, { resultBytes: 900 }],
+        toolTrace: [
+          { tool: "search_claims", found: true, isError: false, target: { query: "TRIANGLE" }, resultBytes: 120 },
+          { tool: "get_claim", found: true, isError: false, target: { claimId: "iml-triangle-i-a-os" }, readIds: ["38705160", "42134356"], resultBytes: 2400 },
+          { tool: "evaluate_decision", found: true, isError: false, target: { modelId: "mantle-cell-lymphoma-decision", query: "/Users/leak" }, resultBytes: 900 },
+        ],
         grade: { overallPass: true, answerPass: true, citationPass: true, missingCaveats: [], traps: [], missingReferences: [] },
         evidence: { link: [1, 2], impact: [3] },
       },
@@ -321,6 +327,9 @@ test("public run inspector exposes sanitized prompts, outputs, and grading only 
   assert.equal(arm.total_cost_usd, undefined);
   assert.deepEqual(arm.evidence, { link: [1, 2], impact: [3] });
   assert.deepEqual(arm.telemetry.readIds, ["38705160", "42134356"]);
+  assert.equal(arm.telemetry.toolSteps.length, 3);
+  assert.deepEqual(arm.telemetry.toolSteps[1].target, { claimId: "iml-triangle-i-a-os" });
+  assert.deepEqual(arm.telemetry.toolSteps[2].target, { modelId: "mantle-cell-lymphoma-decision" });
 
   const { call } = await setup();
   const report = await put(call, JSON.stringify(raw));

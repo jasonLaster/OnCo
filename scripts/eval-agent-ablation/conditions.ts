@@ -40,9 +40,21 @@ export function systemPrompt(condition: Condition, limit?: number) {
 }
 
 type Call = {
-  tool: string; isError: boolean; found: boolean; args?: { patientSituation?: unknown }; blocked?: boolean;
+  tool: string; isError: boolean; found: boolean; args?: Record<string, unknown>; blocked?: boolean;
   resultBytes: number; originalBytes?: number; readIds?: string[];
 };
+const TARGET_KEYS = ["claimId", "modelId", "cohortId", "entityId", "resultId", "pmid", "sliceId", "kind", "view", "query", "q", "id"] as const;
+function pickTarget(args?: Record<string, unknown>) {
+  if (!args || typeof args !== "object") return undefined;
+  const out: Record<string, string> = {};
+  for (const key of TARGET_KEYS) {
+    const val = args[key];
+    if (typeof val === "string" && val.trim()) {
+      out[key === "q" ? "query" : key] = val.trim().slice(0, 180);
+    }
+  }
+  return Object.keys(out).length ? out : undefined;
+}
 export function toolAudit(condition: Condition, calls: Call[]) {
   const graph = permission(condition) === "full-graph";
   // Search hits, empty pages, schema inspection and rejected situations are
@@ -54,6 +66,15 @@ export function toolAudit(condition: Condition, calls: Call[]) {
     toolNames: calls.map(c => c.tool),
     ...(calls.every(c => Array.isArray(c.readIds)) && { readIds: calls.map(c => c.readIds!) }),
     responseSizes: calls.map(({ resultBytes, originalBytes }) => ({ resultBytes, originalBytes })),
+    toolTrace: calls.map(c => ({
+      tool: c.tool,
+      found: c.found,
+      isError: c.isError,
+      ...(c.blocked ? { blocked: true } : {}),
+      ...(pickTarget(c.args) ? { target: pickTarget(c.args) } : {}),
+      ...(c.readIds?.length ? { readIds: c.readIds } : {}),
+      resultBytes: c.resultBytes,
+    })),
     toolCalls: calls.length, toolErrors: calls.filter(c => c.isError).length,
     emptyLookups: calls.filter(c => !c.isError && !c.found).length,
     graphCalls: graph ? calls.filter(c => graphOnly(c.tool)).length : undefined,

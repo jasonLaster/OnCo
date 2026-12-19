@@ -1,0 +1,119 @@
+{
+  "pmid": "39298144",
+  "reviewedBy": "Gemini",
+  "groups": {
+    "SBRT": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "SBRT",
+      "evidence": "Patients were randomized 2:1 to either SBRT of 48 Gy in 4 alternate-day fractions (peripheral disease) or 60 Gy in 8 daily fractions (central disease) vs CRT of 60 Gy in 15 daily fractions."
+    },
+    "Hypofractionated CRT": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "CRT",
+      "evidence": "Patients were randomized 2:1 to either SBRT of 48 Gy in 4 alternate-day fractions (peripheral disease) or 60 Gy in 8 daily fractions (central disease) vs CRT of 60 Gy in 15 daily fractions."
+    },
+    "SBRT (48 Gy/4 fractions peripheral; 60 Gy/8 fractions central)": {
+      "decision": "same-as",
+      "sameAs": "SBRT",
+      "evidence": "Patients were randomized 2:1 to either SBRT of 48 Gy in 4 alternate-day fractions (peripheral disease) or 60 Gy in 8 daily fractions (central disease) vs CRT of 60 Gy in 15 daily fractions."
+    },
+    "SBRT (48 Gy in 4 fractions)": {
+      "decision": "same-as",
+      "sameAs": "SBRT",
+      "evidence": "Patients were randomized 2:1 to either SBRT of 48 Gy in 4 alternate-day fractions (peripheral disease) or 60 Gy in 8 daily fractions (central disease) vs CRT of 60 Gy in 15 daily fractions."
+    },
+    "SBRT (60 Gy in 8 fractions)": {
+      "decision": "same-as",
+      "sameAs": "SBRT",
+      "evidence": "Patients were randomized 2:1 to either SBRT of 48 Gy in 4 alternate-day fractions (peripheral disease) or 60 Gy in 8 daily fractions (central disease) vs CRT of 60 Gy in 15 daily fractions."
+    },
+    "Hypofractionated CRT (60 Gy/15 fractions)": {
+      "decision": "same-as",
+      "sameAs": "Hypofractionated CRT",
+      "evidence": "Patients were randomized 2:1 to either SBRT of 48 Gy in 4 alternate-day fractions (peripheral disease) or 60 Gy in 8 daily fractions (central disease) vs CRT of 60 Gy in 15 daily fractions."
+    },
+    "Hypofractionated CRT (60 Gy in 15 fractions)": {
+      "decision": "same-as",
+      "sameAs": "Hypofractionated CRT",
+      "evidence": "Patients were randomized 2:1 to either SBRT of 48 Gy in 4 alternate-day fractions (peripheral disease) or 60 Gy in 8 daily fractions (central disease) vs CRT of 60 Gy in 15 daily fractions."
+    }
+  },
+  "endpoints": {
+    "Local control (local failure hazard ratio)": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "Three-year LC with SBRT was 87.6% (95% CI, 81.9%-93.4%) compared with 81.2% (95% CI, 71.9%-90.5%) for CRT (HR, 0.61; 95% CI, 0.31-1.20; P = .15) (Figure 2A)."
+    },
+    "Local control": {
+      "decision": "none",
+      "note": "Three-year freedom from local failure is the complement of local recurrence."
+    },
+    "Cumulative incidence of local failure (competing risk of death)": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "3-year cumulative incidence of local failure for SBRT = 10.7% (95% CI: 6.4, 16.3) and 3-year cumulative incidence of local failure for CRT = 16.7% (95% CI: 9.4, 25.8)"
+    },
+    "All-cause death": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "TOTAL 38 (48.1%) 73 (47.4%)"
+    },
+    "Radiation-related fatal adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Radiation Related 0 (0.0%) 1 (0.6%)"
+    },
+    "Acute grade 3 adverse events (<=3 months)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Grade 3 | 1 (<1) | 1 (1)"
+    },
+    "Late grade 3 adverse events (>3 to 36 months, all tumor locations)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Grade 3 | 7 (5) | 1 (1)"
+    },
+    "Late grade 4 adverse events (>3 to 36 months, all tumor locations)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Grade 4 | 0 | 1 (1)"
+    },
+    "Late grade 5 adverse events (>3 to 36 months, all tumor locations)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Grade 5 | 1 (<1) | 0"
+    },
+    "Late grade 3 to 5 adverse events (>3 to 36 months, all tumor locations)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "A total of 8 (5.2%) in the SBRT group and 2 (3%) in the CRT group developed grade 3 or 4 toxic effects (Table; eAppendix 6 in Supplement 2)."
+    },
+    "Late grade 3 or 4 adverse events (>3 to 36 months, peripheral NSCLC)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Among those randomized to SBRT, late grade 3 or 4 toxic effects occurred in 5 of 45 (11%) with central NSCLC and 2 of 109 (1.8%) with peripheral NSCLC; among those randomized to CRT, in 1 of 19 (5%) with central NSCLC and 1 of 60 (2%) with peripheral NSCLC."
+    },
+    "Late grade 3 or 4 adverse events (>3 to 36 months, central NSCLC)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Among those randomized to SBRT, late grade 3 or 4 toxic effects occurred in 5 of 45 (11%) with central NSCLC and 2 of 109 (1.8%) with peripheral NSCLC; among those randomized to CRT, in 1 of 19 (5%) with central NSCLC and 1 of 60 (2%) with peripheral NSCLC."
+    },
+    "Late grade 3 or higher adverse events (>3 to 36 months, central NSCLC)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "For central tumors, grade 3 or higher late toxic effects occurred in 6 of 45 patients (13%) in the SBRT group and 1 of 19 patients (5%) in the CRT group."
+    },
+    "Late grade 5 adverse event (hemoptysis, central NSCLC)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 5 | 1 (2) | 0"
+    },
+    "Late grade 3 or higher adverse events (>3 to 36 months, ultracentral NSCLC treated with SBRT)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Altogether, 30 patients with ultracentral NSCLC were identified (23 in the SBRT group and 7 in the CRT group), of which 4 in the SBRT group developed grade 3 or higher late toxic effects."
+    }
+  }
+}

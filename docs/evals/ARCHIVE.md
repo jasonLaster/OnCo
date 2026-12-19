@@ -47,7 +47,12 @@ This is unavailable for runs that predate ID tracking. It never changes the grad
 
 The graph and skill columns compare the same model and the same tools in independent sessions.
 **Answer only** and **Sources only** separate field errors from missing or misplaced study IDs.
-Outcome filters narrow the case list while leaving the selected topic’s denominator fixed.
+Use [Decisions and limits](https://onco.jlast.io/evals?suite=agent-ablation&set=plans&grade=choices)
+to check decisions and statements of uncertainty, or
+[Numbers only](https://onco.jlast.io/evals?suite=agent-ablation&set=plans&grade=numbers)
+to check calculations. The selector applies to the same answers, including the matched repeats.
+It leaves the archived grade unchanged. Outcome filters narrow the case list while leaving the
+selected topic’s denominator fixed.
 
 In the four-condition sets, **Used tools** counts answers with at least one call.
 The graph row includes ordinary entity lookups. The separate graph-only count requires a call to a tool

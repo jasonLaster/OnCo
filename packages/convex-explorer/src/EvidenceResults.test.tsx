@@ -84,6 +84,30 @@ describe("Opus evidence comparisons", () => {
     expect(evidenceBreakdown(run, rows, params("topic=nipple"))!.paired).toEqual({ gained: 1, lost: 0, total: 1 });
   });
 
+  it("separates decision errors from numeric misses without changing archived passes", () => {
+    const detail = rows.map(row => row.group?.endsWith("full-graph") && row.id === "one" ? {
+      ...row, detail: "Choices (decision) · Source (paper)",
+      metrics: row.metrics.map(m => m.name === "Decisions and limits" ? fraction(m.name, 1, 2) :
+        m.name === "Answer fields" ? fraction(m.name, 2, 3) : m.name === "Answer" ? fraction(m.name, 0) : m),
+    } : row);
+    const by = (grade: string) => evidenceBreakdown(run, detail, params("grade=" + grade))!;
+    expect(by("choices").paired).toEqual({ gained: 1, lost: 0, total: 2 });
+    expect(by("numbers").paired).toEqual({ gained: 0, lost: 1, total: 2 });
+    expect(by("").paired).toEqual({ gained: 1, lost: 1, total: 2 });
+    const changed = (grade: string) => groupDecisions([{ run, rows: detail }], inputs,
+      params("outcome=skill&grade=" + grade)).map(q => q.id);
+    expect(changed("choices")).toEqual(["one"]);
+    expect(changed("numbers")).toEqual(["two"]);
+    for (const [grade, name] of [["choices", "Decisions and limits"], ["numbers", "Numbers"]] as const) {
+      expect(runUrl(run, undefined, params("grade=" + grade))).toContain("grade=" + grade);
+      for (const invalid of [[], [fraction(name, 1, 2), fraction(name, 1, 2)], [fraction(name, 2, 1)],
+        [fraction(name, 0, 0)], [fraction(name, 1.5, 2)], [count(name, 0)]]) {
+        const bad = detail.map((r, i) => i ? r : { ...r, metrics: [...r.metrics.filter(m => m.name !== name), ...invalid] });
+        expect(evidenceBreakdown(run, bad, params("grade=" + grade))).toBeUndefined();
+      }
+    }
+  });
+
   it("locates passing graph answers with missing study IDs independently of the selected grade", () => {
     const tracked = rows.map(row => ({ ...row, metrics: [...row.metrics,
       fraction("IDs in reads", row.group?.endsWith("guided-graph") ? 1 : 2, 2)] }));

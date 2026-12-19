@@ -45,6 +45,10 @@ one case to the next. The server never imports questions, answers, grading code 
   check. **Strict format** also requires a single JSON response with no surrounding explanation.
   A single enclosing Markdown code fence is accepted. Additional text may surround a unique
   valid answer in the other views. Duplicate keys and competing objects fail.
+- **Decisions and limits** checks every categorical choice and each quantity the evidence
+  cannot identify. **Numbers only** checks every requested numeric value. These views use
+  the original field checks on each response. A small rounding miss and a wrong policy have
+  different implications even though either can fail the complete response.
 - Integers must match exactly. For other numbers the tolerance is half a unit in the last requested
   decimal place. Use unrounded intermediate values. A short explanation is required, but its prose
   quality and reasoning need human review. No score depends on how many tools were used.

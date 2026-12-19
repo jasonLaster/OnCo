@@ -130,7 +130,7 @@ export function evidenceRun(r?: Run) {
   return planRun(r) || transferRun(r) || briefRun(r) || researchRun(r) || (r?.suite === modelSuite && (r.mode === "Evidence challenge" || r.mode === "Evidence challenge · sample"));
 }
 export function evidenceGrade(key: string | null) {
-  return key === "answer" || key === "sources" || key === "strict" ? key : "";
+  return key === "answer" || key === "choices" || key === "numbers" || key === "sources" || key === "strict" ? key : "";
 }
 export function evidenceTopic(key: string | null, set: string | null) {
   const topics = set === "plans" ? planTopics : set === "transfer" ? transferTopics : set === "briefs" ? briefTopics : set === "research" ? researchTopics : evidenceTopics;
@@ -246,10 +246,18 @@ export function scenarioGrade(run: Run, params: URLSearchParams) {
 
 export function scenarioRows(rows: EvalCase[], topic: string, strict: boolean, grade = "") {
   return rows.filter(r => !topic || r.group?.startsWith(topic + " · ")).map(item => {
-    if (grade === "answer" || grade === "sources") {
-      const score = item.metrics.find(m => m.name === (grade === "answer" ? "Answer" : "Sources"));
-      if (!score || score.total !== 1 || ![0, 1].includes(score.value)) return { ...item, state: "gap" as const };
-      return { ...item, state: score.value === 1 ? "pass" as const : "miss" as const };
+    if (grade === "answer" || grade === "sources" || grade === "choices" || grade === "numbers") {
+      // Inspect existing checks in isolation. In particular, a rounding
+      // error need not have changed the selected policy or evidence limit.
+      const label = { answer: "Answer", sources: "Sources", choices: "Decisions and limits", numbers: "Numbers" }[grade];
+      const scores = item.metrics.filter(m => m.name === label);
+      const score = scores[0];
+      if (item.state === "gap" || scores.length !== 1 || score?.unit !== "fraction" || !score.total ||
+        !Number.isInteger(score.total) || score.total < 1 || !Number.isInteger(score.value) ||
+        score.value < 0 || score.value > score.total ||
+        ((grade === "answer" || grade === "sources") && score.total !== 1)) return { ...item, state: "gap" as const };
+      const pass = item.detail !== "Invocation failed" && score.value === score.total;
+      return { ...item, state: pass ? "pass" as const : "miss" as const };
     }
     if (!strict || item.state !== "pass" || item.metrics.find(m => m.name === "Strict response")?.value !== 0) return item;
     return { ...item, state: "miss" as const };

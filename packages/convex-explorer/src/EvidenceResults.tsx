@@ -77,6 +77,8 @@ export function evidenceBreakdown(run: Run, rows: EvalCase[], params: URLSearchP
 const criteria = {
   "": "Passes require the answer and every source in its correct role.",
   answer: "Passes require every number, decision and evidence limit, regardless of source IDs.",
+  choices: "Only decisions, evidence limits and explicitly unknown quantities count. Numerical estimates and citations are scored separately.",
+  numbers: "Only requested calculations and numeric values count. Decisions and unidentified quantities are scored separately.",
   sources: "Passes require every source ID in its correct role, regardless of the calculations.",
   strict: "Passes require the answer, every source and a JSON response with no extra text.",
 };
@@ -114,6 +116,8 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
           onChange={e => setParams({ grade: e.target.value, set })}>
           <option value="">All checks</option>
           <option value="answer">Answer only</option>
+          <option value="choices">Decisions and limits</option>
+          <option value="numbers">Numbers only</option>
           <option value="sources">Sources only</option>
           <option value="strict">Strict format</option>
         </select>

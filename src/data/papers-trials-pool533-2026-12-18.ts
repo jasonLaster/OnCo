@@ -1,0 +1,178 @@
+import type { PaperInput, TrialInput } from "@/lib/schema";
+
+const asOf = "2026-12-18";
+const registry = (id: string) => ({ label: "ClinicalTrials.gov " + id, url: "https://clinicaltrials.gov/study/" + id });
+const article = (pmcid: string) => ({ label: "Full text at PubMed Central", url: "https://pmc.ncbi.nlm.nih.gov/articles/" + pmcid + "/" });
+const pubmed = (pmid: string) => ({ label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/" + pmid + "/" });
+
+export const trialsPool533: TrialInput[] = [
+  {
+    id: "hokusai-vte-cancer",
+    kind: "trial",
+    name: "Hokusai VTE Cancer",
+    nct: "NCT02073682",
+    phase: "3",
+    status: "completed",
+    asOf,
+    sponsor: "Daiichi Sankyo",
+    enrolled: 1046,
+    drugs: ["edoxaban", "dalteparin"],
+    technologies: ["cancer-associated-thrombosis"],
+    terms: ["vte", "thrombocytopenia"],
+    keyPapers: ["paper-patell-hokusai-vte-thrombocytopenia-haematologica-2024"],
+    setting: "Adults with active cancer and acute symptomatic or incidental venous thromboembolism",
+    tldr: "An open-label phase 3 trial comparing oral edoxaban after brief low-molecular-weight heparin with subcutaneous dalteparin for cancer-associated thrombosis.",
+    summary: "Hokusai VTE Cancer randomised 1,046 adults with active cancer and acute deep vein thrombosis or pulmonary embolism to receive either low-molecular-weight heparin for at least five days followed by oral edoxaban, or subcutaneous dalteparin, for six to twelve months. Patients with a platelet count below 50 × 10⁹/L at enrolment were excluded.",
+    result: "In a post hoc analysis of 1,045 trial participants, mild thrombocytopenia at baseline, one month or three months was associated with roughly double the 180-day risk of major bleeding and clinically relevant non-major bleeding without lowering recurrent thrombosis.",
+    links: [registry("NCT02073682"), article("PMC11141682")],
+  },
+  {
+    id: "kg4-2015",
+    kind: "trial",
+    name: "KG4/2015 (GV1001 in eotaxin-high PDAC)",
+    nct: "NCT02854072",
+    phase: "3",
+    status: "completed",
+    asOf,
+    sponsor: "Samsung Pharmaceutical Co., Ltd.",
+    enrolled: 148,
+    cancers: ["pancreatic"],
+    drugs: ["gemcitabine", "capecitabine", "sargramostim"],
+    keyPapers: ["paper-jo-kg4-2015-gv1001-pancreatic-bjc-2024"],
+    setting: "Previously untreated locally advanced or metastatic pancreatic ductal adenocarcinoma",
+    tldr: "An open-label Korean phase 3 trial testing the telomerase peptide vaccine GV1001 plus GM-CSF alongside gemcitabine and capecitabine in patients with high baseline serum eotaxin.",
+    summary: "Conducted across 16 Korean hospitals between November 2015 and April 2020 (ClinicalTrials.gov status remains listed as unknown, last updated November 2016), KG4/2015 screened 511 patients for serum eotaxin. Patients with high eotaxin (above 81.02 pg/mL) were randomised 2:1 to GV1001 with sargramostim plus gemcitabine and capecitabine (75 patients) or gemcitabine and capecitabine alone (36 patients), while 37 eotaxin-low patients were assigned non-randomly to the control arm (73 total controls).",
+    result: "Under a copula-graphic survival estimator chosen for dependent censoring, median overall survival was 11.3 months with GV1001 versus 7.5 months in the control group (P = 0.021) and median time to progression was 7.3 versus 4.5 months (P = 0.021). Objective response rates did not differ (26.7% versus 27.4%, P = 0.920).",
+    links: [registry("NCT02854072"), article("PMC10781743")],
+  },
+];
+
+function report(pmid: string, pmcid: string, doi: string, trials: string[], ncts: string[]) {
+  return {
+    kind: "paper",
+    year: 2024,
+    asOf,
+    pmid,
+    doi,
+    trials,
+    reading: { version: "published", source: "PubMed Central", pmcid, url: article(pmcid).url, accessed: asOf },
+    registrations: ncts.map(id => ({ id, registry: "ClinicalTrials.gov", url: registry(id).url })),
+    links: [article(pmcid), pubmed(pmid), ...ncts.map(registry)],
+  } satisfies Partial<PaperInput>;
+}
+
+export const papersPool533: PaperInput[] = [
+  {
+    ...report("37855029", "PMC11141682", "10.3324/haematol.2023.284192", ["hokusai-vte-cancer"], ["NCT02073682"]),
+    id: "paper-patell-hokusai-vte-thrombocytopenia-haematologica-2024",
+    name: "Impact of mild thrombocytopenia on bleeding and recurrent thrombosis in cancer (Hokusai VTE Cancer post hoc analysis)",
+    authors: "Patell R, Hsu C, Shi M, et al.",
+    journal: "Haematologica",
+    paperType: "rct",
+    studyRole: "secondary-analysis",
+    drugs: ["edoxaban", "dalteparin"],
+    technologies: ["cancer-associated-thrombosis"],
+    terms: ["vte", "thrombocytopenia"],
+    participants: 1045,
+    tldr: "In a post hoc analysis of Hokusai VTE Cancer, mild thrombocytopenia roughly doubled major and clinically relevant non-major bleeding at 180 days without reducing recurrent clots.",
+    summary: "This post hoc analysis grouped 1,045 participants from Hokusai VTE Cancer by whether platelet counts were 100 × 10⁹/L or lower at baseline, one month or three months (101 patients) versus above that threshold (944 patients). Patients with platelet counts below 50 × 10⁹/L at enrolment had been excluded from the trial. Competing-risk models estimated 180-day bleeding and recurrent thrombosis from randomisation.",
+    findings: [
+      "Major bleeding at 180 days was 9.0% with thrombocytopenia versus 4.0% without (sub-distribution hazard ratio 2.4, P = 0.02), and clinically relevant non-major bleeding was 17.9% versus 9.6% (sub-distribution hazard ratio 2.0, P = 0.01).",
+      "Recurrent venous thromboembolism (9.8% versus 7.4%, sub-distribution hazard ratio 1.3, P = 0.37) and death from any cause (21.8% versus 26.0%, hazard ratio 0.9, P = 0.48) did not differ significantly.",
+      "Among thrombocytopenic patients with gastrointestinal cancers, major bleeding was higher with edoxaban than dalteparin (16.8% versus 0%, P < 0.01), whereas among those with haematologic malignancies it was higher with dalteparin than edoxaban (19.0% versus 0%, P < 0.01).",
+    ],
+    whatItMeans: "Even mild drops in platelet counts signal higher bleeding risk during anticoagulation for cancer-associated thrombosis, and bleeding patterns between edoxaban and dalteparin differed by tumour type in small post hoc subgroups.",
+    caveats: [
+      "This analysis was post hoc and patients were not stratified by platelet count at randomisation; thrombocytopenia was partly defined using post-randomisation counts at one and three months.",
+      "The Results text states that within the 101 thrombocytopenic patients there were 33 with gastrointestinal malignancies and 78 with non-gastrointestinal malignancies (sum 111), and the Discussion prints 8.9 for 180-day major bleeding where the Results and Abstract print 9.0%.",
+      "Tables 1 to 3 appear as image graphics rather than XML tables in PubMed Central, so confidence intervals and arm-level subgroup denominators printed only in tables could not be verified.",
+    ],
+  },
+  {
+    ...report("37883734", "PMC10730038", "10.1200/JCO.22.02875", ["nmtrc003", "anbl0032"], ["NCT02395666", "NCT00026312"]),
+    id: "paper-oesterheld-eflornithine-neuroblastoma-jco-2024",
+    name: "Eflornithine as postimmunotherapy maintenance in high-risk neuroblastoma (NMTRC003B versus COG ANBL0032)",
+    authors: "Oesterheld J, Ferguson W, Kraveka JM, et al.",
+    journal: "Journal of Clinical Oncology",
+    paperType: "nonrandomized-trial",
+    studyRole: "primary-report",
+    cancers: ["neuroblastoma", "neuroblastoma-high-risk"],
+    drugs: ["eflornithine", "dinutuximab"],
+    participants: 944,
+    tldr: "In an externally controlled analysis comparing single-arm NMTRC003B with historical COG ANBL0032 controls, post-immunotherapy oral eflornithine was associated with better event-free and overall survival.",
+    summary: "Investigators compared 92 children with high-risk neuroblastoma in remission after anti-GD2 immunotherapy who received up to two years of oral eflornithine (DFMO) in single-arm phase 2 NMTRC003B against 852 eligible external controls from COG ANBL0032 who did not receive DFMO. Time was measured from the end of immunotherapy, with median follow-up of 6.1 years for DFMO and 5.0 years for controls. Propensity score matching (3:1, exact on MYCN) balanced 90 DFMO patients with 270 controls on 11 baseline variables.",
+    findings: [
+      "In the overall populations, DFMO was associated with improved event-free survival (hazard ratio 0.50, 95% confidence interval 0.29 to 0.84, P = 0.008; four-year rate 84% versus 72%) and overall survival (hazard ratio 0.38, 95% confidence interval 0.19 to 0.76, P = 0.007; four-year rate 96% versus 84%).",
+      "In the 3:1 propensity score-matched cohorts (90 versus 270), event-free survival hazard ratio was 0.48 (95% confidence interval 0.27 to 0.85, P = 0.01; four-year rate 84% versus 73%) and overall survival hazard ratio was 0.32 (95% confidence interval 0.15 to 0.70, P = 0.005; four-year rate 96% versus 84%).",
+      "Sensitivity analyses excluding non-CR controls (hazard ratio 0.50), removing control events within 123 days (hazard ratio 0.57), and applying multiple imputation for missing covariates (pooled hazard ratio 0.49) gave consistent event-free survival estimates.",
+    ],
+    whatItMeans: "Across both unmatched and propensity-matched external comparisons, maintenance eflornithine was associated with fewer relapses after anti-GD2 immunotherapy, though non-randomised cross-study comparisons cannot exclude unmeasured confounding.",
+    caveats: [
+      "Treatment was not randomly assigned: DFMO came from single-arm phase 2 NMTRC003B (2012 to 2016) and controls came from COG ANBL0032 (2001 to 2015), with 40% of overall controls missing at least one baseline covariate and no socioeconomic or post-relapse treatment data available.",
+      "Most patients received single rather than tandem autologous transplant, so incremental benefit after tandem transplant is not established.",
+      "This article reports no original adverse-event counts (citing prior NMTRC003B safety reporting in the Discussion), Table 1 is an image graphic in PubMed Central, and some sensitivity analyses appear only in figures or an online data supplement unavailable in PubMed Central.",
+    ],
+  },
+  {
+    ...report("37883739", "PMC10730066", "10.1200/JCO.23.01177", ["rathl"], ["NCT00678327"]),
+    id: "paper-luminari-rathl-long-term-followup-jco-2024",
+    name: "Long-term follow-up of the RATHL trial in advanced Hodgkin lymphoma",
+    authors: "Luminari S, Fossa A, Trotman J, et al.",
+    journal: "Journal of Clinical Oncology",
+    paperType: "rct",
+    studyRole: "updated-analysis",
+    cancers: ["hodgkin-lymphoma", "advanced-stage-classical-hodgkin-lymphoma"],
+    drugs: ["doxorubicin", "bleomycin", "vinblastine", "dacarbazine"],
+    participants: 1201,
+    analysisTiming: {
+      additionalFollowUp: [{
+        statistic: "median",
+        value: 7.3,
+        unit: "years",
+        population: "All 1,201 eligible registered patients",
+        source: {
+          location: "Results",
+          text: "After a median follow-up of 7.3 years (IQR, 5.3-8.7), the overall PFS at 7 years is 78.2% (95% CI, 75.6 to 80.5) and the OS is 91.6% (95% CI, 89.7 to 93.2; Appendix Fig A1, online only).",
+        },
+      }],
+    },
+    tldr: "At 7.3 years median follow-up in RATHL, omitting bleomycin after a negative interim PET scan met the predefined non-inferiority margin for three-year progression-free survival, and BEACOPP escalation for PET-positive disease remained durable without excess second cancers.",
+    summary: "This planned long-term follow-up of RATHL evaluated 1,201 eligible adults with newly diagnosed advanced classical Hodgkin lymphoma (stages IIB to IV, or IIA with bulk or at least three sites) treated with two cycles of ABVD followed by central interim PET review. The 933 PET2-negative patients randomised to continue ABVD or switch to AVD and the 172 PET2-positive patients escalated to BEACOPP or BEACOPP-14 were followed for a median of 7.3 years from registration.",
+    findings: [
+      "Among 933 PET2-negative patients, three-year progression-free survival was 85.5% with ABVD and 84.3% with AVD (hazard ratio 1.10, 95% confidence interval 0.82 to 1.47); the 1.3 percentage-point difference (95% confidence interval -3.0 to 4.7) now fell within the predefined 5 percentage-point non-inferiority margin.",
+      "Seven-year progression-free survival was 81% with ABVD and 79.2% with AVD, and seven-year overall survival was 93.2% with ABVD and 93.5% with AVD (hazard ratio 0.84, 95% confidence interval 0.51 to 1.37).",
+      "Among 172 PET2-positive patients escalated to BEACOPP, seven-year progression-free survival was 65.9% and overall survival was 83.2%; seven-year cumulative incidence of second malignancies was 5.1% for ABVD, 5.8% for AVD and 2.5% for BEACOPP.",
+    ],
+    whatItMeans: "Longer follow-up confirms that dropping bleomycin after a negative interim PET scan preserves disease control and survival while reducing treatment-related deaths (1 with AVD versus 8 with ABVD).",
+    caveats: [
+      "The trial enrolled selected stage II patients (41.5%) alongside stages III and IV, and neither ECHELON-1 nor SWOG S1826 compared directly against response-adapted ABVD.",
+      "Tables 1 and A1 are image graphics in PubMed Central, and subgroup analyses appear only in Appendix Figure A4 without printed subgroup hazard ratios or interaction P values in the text.",
+    ],
+  },
+  {
+    ...report("37903909", "PMC10781743", "10.1038/s41416-023-02474-w", ["kg4-2015"], ["NCT02854072"]),
+    id: "paper-jo-kg4-2015-gv1001-pancreatic-bjc-2024",
+    name: "GV1001 with gemcitabine and capecitabine in eotaxin-high advanced pancreatic ductal adenocarcinoma (KG4/2015)",
+    authors: "Jo JH, Kim YT, Choi HS, et al.",
+    journal: "British Journal of Cancer",
+    paperType: "rct",
+    studyRole: "primary-report",
+    cancers: ["pancreatic"],
+    drugs: ["gemcitabine", "capecitabine", "sargramostim"],
+    participants: 148,
+    analysisTiming: { dataCutoff: "2020-02-21", medianFollowUpMonths: 7.9 },
+    tldr: "In open-label phase 3 KG4/2015, adding GV1001 to gemcitabine and capecitabine extended median overall survival and time to progression under a dependent-censoring estimator, with similar response rates and toxicity.",
+    summary: "KG4/2015 enrolled 148 previously untreated patients with locally advanced or metastatic pancreatic ductal adenocarcinoma at 16 Korean hospitals (75 assigned to GV1001 with GM-CSF plus gemcitabine and capecitabine, all with high serum eotaxin above 81.02 pg/mL; 73 assigned to gemcitabine and capecitabine alone, comprising 36 randomised eotaxin-high and 37 non-randomly allocated eotaxin-low patients). Median follow-up was 7.9 months.",
+    findings: [
+      "In the full analysis set using a copula-graphic estimator for dependent censoring, median overall survival was 11.3 months with GV1001 versus 7.5 months in the control group (P = 0.021), median time to progression was 7.3 versus 4.5 months (P = 0.021), and median progression-free survival was 7.3 versus 4.6 months (P = 0.016).",
+      "Objective response rate did not differ between groups (20 of 75, 26.7%, versus 20 of 73, 27.4%, P = 0.920), nor did grade 3 or higher treatment-related adverse events (58 of 75, 77.3%, versus 49 of 67, 73.1%, P = 0.562).",
+      "Withdrawal of consent caused significantly more censoring in the control group than in the GV1001 group (43.8% versus 24.0%, P = 0.011).",
+    ],
+    whatItMeans: "The trial reported longer survival with GV1001 on a gemcitabine and capecitabine backbone, but non-random inclusion of eotaxin-low patients in the control arm, heavy differential consent withdrawal, reliance on a non-standard dependent-censoring estimator, and use of a non-standard chemotherapy backbone limit clinical certainty.",
+    caveats: [
+      "Although the Abstract describes a 1:1 randomisation in eotaxin-high patients, the Methods explain that eotaxin-high patients were randomised 2:1 while 37 eotaxin-low patients were non-randomly assigned to the control group so the control arm was half eotaxin-low; baseline sex also differed between arms (45.3% versus 63.0% male, P = 0.031).",
+      "Differential censoring from consent withdrawal (43.8% control versus 24.0% GV1001, P = 0.011) led investigators to replace standard Kaplan-Meier and log-rank methods with a copula-graphic estimator, and no treatment-arm hazard ratio was reported.",
+      "The control chemotherapy was gemcitabine plus capecitabine rather than FOLFIRINOX or gemcitabine plus nab-paclitaxel. In addition, the Results text prints 91 TTP events (51 versus 40) whereas Supplementary Table 4 prints 52/75 and 41/73, and the protein-array Results text prints inverted upper confidence bounds (0.20 to 0.068 and 0.18 to 0.076) where Supplementary Table S7 prints 0.20 to 0.68 and 0.18 to 0.76.",
+    ],
+  },
+];

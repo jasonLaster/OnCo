@@ -59,6 +59,7 @@ export const decisions: DecisionModelInput[] = [{
         reason("indication", "Ask whether your child's response after all phases of treatment meets the US criteria for oral eflornithine to reduce the risk of relapse."),
         reason("dfmo", "Children taking eflornithine had better event-free survival than a matched group from another study. Differences between the groups could explain some of the result."),
         { claim: "38917371-os-primary-claim", summary: "Overall survival was also better in the eflornithine group. The same comparison used children from another study as controls, so it cannot tell us how much of the difference was due to eflornithine." },
+        { claim: "37883734-os-overall-hr-claim", summary: "In the unmatched external comparison from the primary report, overall survival also favoured eflornithine, though confounding between studies remains." },
       ],
       argumentsAgainst: [reason("monitor", "Eflornithine can worsen hearing and lower blood counts. Ask about hearing tests, blood counts and liver checks before and during treatment.")],
     },

@@ -113,6 +113,13 @@ function publication(
   } satisfies Partial<PaperInput>;
 }
 
+const s8814Publication = publication("36649570", "PMC10082279", "10.1200/JCO.22.01499", "swog-s8814", "NCT00929591", 2023, "biomarker-substudy", "rct");
+const s8814CommentLinks = [
+  { label: "Comment: LeVasseur and Gelmon (Journal of Clinical Oncology 2023)", url: "https://pubmed.ncbi.nlm.nih.gov/36701650/" },
+  { label: "Comment: Sui and colleagues (Journal of Clinical Oncology 2023)", url: "https://pubmed.ncbi.nlm.nih.gov/37262397/" },
+  { label: "Comment: Wang and Cai (Journal of Clinical Oncology 2023)", url: "https://pubmed.ncbi.nlm.nih.gov/37262406/" },
+];
+
 export const papersPool565: PaperInput[] = [
   {
     ...publication("36627145", "PMC9835946", "10.1136/jitc-2022-005977", "saul", "NCT02928406", 2023, "secondary-analysis", "nonrandomized-trial"),
@@ -150,9 +157,11 @@ export const papersPool565: PaperInput[] = [
     caveats: [
       "SAUL was a single-arm phase 3b study without a control arm; this retrospective prognostic analysis cannot show that atezolizumab is effective or that the score predicts benefit from immunotherapy rather than general prognosis.",
       "Validation was internal only (1,000 bootstrap samples); no external validation cohort is included, and the comparison with the Bellmunt score used the same patients on whom the new model was derived.",
-      "Table 1 prints the haemoglobin threshold as '<10 g/L' and '≥10 g/L', whereas the Introduction states the Bellmunt threshold as '<10 g/dL'; both printed strings are recorded.",
+      "The haemoglobin threshold is printed as 10 g/L in Tables 1, S1, S3 and S4, but as 10 g/dL in the Introduction and in Supplementary Table S2. Grams per decilitre is the usual unit for a threshold of 10. Table S2 also swaps the two groups (767 people below 10 and 147 at or above it), where Table S3 has 147 below and 767 at or above.",
+      "In Table 3 the Bellmunt groups add up to 828 people (257, 339, 201 and 31), not the 888 in the new model beside them. This matches the set that also had PD-L1 results, but the paper does not say which set was used. Figure 1B shows only 7, 5, 4 and 1 people still followed at 18 months in the four new risk groups.",
+      "The paper defines overall survival from the first day of atezolizumab. It gives no starting point for progression-free survival.",
       "Follow-up was relatively short (median 12.6 months), no patient received newer agents such as enfortumab vedotin, sacituzumab govitecan or erdafitinib, and the US post-platinum urothelial indication for atezolizumab has been withdrawn.",
-      "The SAUL trial was sponsored by F. Hoffmann-La Roche and this substudy was funded by the Hellenic Genito-Urinary Cancer Group; the supplementary PDF could not be retrieved from Europe PMC (HTTP 502/503).",
+      "The SAUL trial was sponsored by F. Hoffmann-La Roche and this substudy was funded by the Hellenic Genito-Urinary Cancer Group.",
     ],
   },
   {
@@ -169,7 +178,7 @@ export const papersPool565: PaperInput[] = [
     analysisTiming: {
       dataCutoff: "2018-05-29",
     },
-    tldr: "In exploratory biomarker analyses of all 444 KRISTINE patients, no subgroup benefited from neoadjuvant T-DM1 plus pertuzumab over chemotherapy plus trastuzumab and pertuzumab, while higher HER2 levels, PAM50 HER2-enriched subtype, and PD-L1 immune-cell positivity were associated with higher pathological complete response rates across pooled arms.",
+    tldr: "In exploratory biomarker analyses of all 444 KRISTINE patients, no subgroup clearly benefited from neoadjuvant T-DM1 plus pertuzumab over chemotherapy plus trastuzumab and pertuzumab, while higher HER2 levels, PAM50 HER2-enriched subtype, and PD-L1 immune-cell positivity were associated with higher pathological complete response rates across pooled arms.",
     summary: "This exploratory biomarker study analysed tumour tissue from all 444 patients enrolled in the open-label phase 3 KRISTINE trial (NCT02131064), which randomised patients with stage II to III HER2-positive operable breast cancer to six neoadjuvant cycles of T-DM1 plus pertuzumab (n = 223) or docetaxel, carboplatin, trastuzumab and pertuzumab (TCH + P, n = 221). The parent trial favoured TCH + P for the primary endpoint of locally assessed pathological complete response (55.7% vs 44.4%, absolute difference -11.3 percentage points, 95% CI -20.5 to -2.0, P = 0.016). All biomarker subgroup analyses were descriptive (pCR cutoff 3 December 2015; final EFS cutoff 29 May 2018). Pooled univariate and complete-case multivariable logistic models (n = 314) evaluated biomarker associations with pCR, and pooled unstratified Cox models across both arms evaluated preplanned and post hoc biomarker associations with event-free survival.",
     findings: [
       "In the complete-case multivariable logistic model for pCR (n = 314), PAM50 HER2-enriched subtype (OR 4.02, 95% CI 2.41 to 6.70), HER2/CEP17 gene ratio of at least 4 (OR 4.08, 95% CI 2.12 to 7.84), and PD-L1 immune-cell positivity IC 1/2/3 (OR 2.48, 95% CI 1.48 to 4.14) were independently associated with higher pCR, while the adjusted treatment-arm odds ratio for T-DM1 + P versus TCH + P was 0.68 (95% CI 0.41 to 1.12).",
@@ -177,12 +186,13 @@ export const papersPool565: PaperInput[] = [
       "In pooled event-free survival analyses across both arms (Additional file 1, Table S3), HER2 IHC 3+ versus 2+ (HR 0.23, 95% CI 0.12 to 0.44; 3-year EFS 92.0% vs 71.6%) and post hoc PAM50 HER2-enriched versus non-HER2-enriched subtype (HR 0.39, 95% CI 0.20 to 0.76; 3-year EFS 92.7% vs 83.5%) were associated with fewer events; PD-L1 IC 1/2/3 versus IC 0 (HR 0.55, 95% CI 0.27 to 1.11) and PIK3CA mutated versus non-mutated status (HR 1.34, 95% CI 0.71 to 2.53) had confidence intervals crossing no effect.",
       "Post-surgical adjuvant chemotherapy was given at physician discretion to 50 of 204 surgical patients (24.5%) in the T-DM1 + P arm (41 of 124 with residual disease, 9 of 80 with pCR) and none in the TCH + P arm.",
     ],
-    whatItMeans: "KRISTINE favoured TCH + P over T-DM1 + P for pathological complete response, and these exploratory analyses found no biomarker subgroup that reversed that overall result. Pooled associations with pCR and event-free survival reflect baseline tumour biology and immune infiltration across both arms rather than proof that any marker selects between regimens.",
+    whatItMeans: "KRISTINE favoured TCH + P over T-DM1 + P for pathological complete response, and these exploratory analyses found no biomarker subgroup that clearly did better with T-DM1 + P. In luminal A tumours the rate was numerically higher with T-DM1 + P (28.6% v 16.0%), but the groups were small and the interval includes no difference. Pooled associations with pCR and event-free survival reflect baseline tumour biology and immune infiltration across both arms rather than proof that any marker selects between regimens.",
     caveats: [
       "The parent KRISTINE trial favoured TCH + P over T-DM1 + P for the primary endpoint of pCR (55.7% vs 44.4%, P = 0.016) and had 15 neoadjuvant progression events in the T-DM1 + P arm; all biomarker analyses were exploratory and descriptive without formal multiplicity control.",
       "Pooled biomarker associations across both arms are prognostic, not proof that any marker selects between T-DM1 + P and TCH + P.",
       "Sample sizes were small in several subgroups (such as luminal A, basal-like, and HR-by-PD-L1 subsets), EFS events were few, 24.5% of surgical patients in the T-DM1 + P arm received post-surgical chemotherapy, and PAM50 HER2-enriched prevalence was numerically higher in TCH + P (60.8% vs 49.2%).",
-      "Serial on-treatment biopsy findings were enriched for patients without pCR (71.5% non-pCR vs 28.5% pCR at cycle 2). By-arm subgroup pCR forest plots appear in Figures 1 to 3 (images without XML text layer), and PIK3CA non-mutated sample count is printed as 311 in Table S2 versus 312 in Table S3.",
+      "Serial on-treatment biopsy findings were enriched for patients without pCR (71.5% non-pCR vs 28.5% pCR at cycle 2). PIK3CA non-mutated sample count is printed as 311 in Table S2 versus 312 in Table S3.",
+      "Response by arm and biomarker is printed in Figure 2 as T-DM1 + P minus TCH + P: luminal A +12.6 points (95% CI -8.2 to 33.3; 10 of 35 v 4 of 25), basal-like -51.3 points (-85.5 to -17.0) and PIK3CA-mutated -23.6 points (-41.3 to -5.8). No interaction test or correction for multiple comparisons supports reading these as different effects.",
       "Funded by F. Hoffmann-La Roche Ltd., with third-party writing assistance funded by the sponsor.",
     ],
   },
@@ -209,11 +219,12 @@ export const papersPool565: PaperInput[] = [
       "High negative predictive values (96.7% at 30 days, 93.5% at 60 days) depend on low interval progression prevalence (5.4% and 10.1% across samples), while positive predictive values were 13.4% and 23.2% and RECIST imaging was performed every 3 months.",
       "Comparing low against high serum TKa across pooled trial arms measures a prognostic association, never a treatment effect; no patient received a CDK4/6, mTOR, or PI3K inhibitor, monthly fulvestrant dosing was lower than the contemporary 500 mg dose, 7.5% of patients were HER2-positive (15.6% unknown), and no samples were collected beyond 196 days.",
       "Company involvement and funding: Biovica International funded the TK1 testing for this validation study and employed the first three authors (MB, AN, AW), who hold Biovica stock or stock options; SWOG S0226 and specimen infrastructure were supported by NIH/NCI grants U10CA180888, U10CA180819, and U24CA196175, and in part by AstraZeneca.",
-      "Table 5 prints total 60-day sensitivity plus specificity as 130.7 versus 130.6% in Table 6 and Results text, and Table 6's header prints '21–154 days' although n = 1,164 includes the > 154 day interval. Hazard ratios, confidence intervals, event counts, and group sizes for 21 to 70 day survival curves are printed in Figures 4 and 5 (images only, not XML text).",
+      "Table 5 prints total 60-day sensitivity plus specificity as 130.7 versus 130.6% in Table 6 and Results text, and Table 6's header prints '21–154 days' although n = 1,164 includes the > 154 day interval. For samples taken at 21 to 70 days, Figures 4 and 5 print hazard ratios for TKa of at least 250 against below 250 DuA: 2.05 (95% CI 1.62 to 2.61) for progression-free survival (98 v 268 people) and 2.44 (1.89 to 3.16) for overall survival (101 v 271).",
     ],
   },
   {
-    ...publication("36649570", "PMC10082279", "10.1200/JCO.22.01499", "swog-s8814", "NCT00929591", 2023, "biomarker-substudy", "rct"),
+    ...s8814Publication,
+    links: [...(s8814Publication.links ?? []), ...s8814CommentLinks],
     id: "paper-swog-s8814-set23-rs-jco-2023",
     name: "Evaluation of the Sensitivity to Endocrine Therapy Index and 21-Gene Breast Recurrence Score in the SWOG S8814 Trial",
     authors: "Speers CW, Symmans WF, Barlow WE, Trevarton A, The S, Du L, et al.",
@@ -248,8 +259,8 @@ export const papersPool565: PaperInput[] = [
       "Proportional hazards held only during the first 5 years (57 of 106 events); neither RS nor SETER/PR remained prognostic beyond 5 years.",
       "The treatment-by-SET2,3 interaction test (P = 0.77) shows no statistical evidence of differential chemotherapy benefit, which is not proof of equal benefit across SET2,3 levels.",
       "S8814 treatments are no longer contemporary: chemotherapy lacked taxanes, endocrine therapy was tamoxifen alone without aromatase inhibitors, 38% had four or more positive nodes, and the trial predated HER2 testing (estimated 12% HER2-positive by ERBB2 expression).",
-      "Median follow-up is printed as 9.1 years in Results, 8.99 years in the Abstract, and 8.9 years (censored only) in image-only Table 1; concordant high-risk 5-year DFS is printed as 53% in the Abstract versus approximately 50% in Results. Tables 1 to 3 and Figures 2, 3, and A3 are images in PMC XML without verifiable text layers.",
-      "Three published journal comments exist on this paper in Journal of Clinical Oncology (PubMed IDs 36701650, 37262397, and 37262406); their contents are not quoted here.",
+      "Median follow-up is printed as 9.1 years in Results, 8.99 years in the Abstract, and 8.9 years (censored only) in Table 1; concordant high-risk 5-year DFS is printed as 53% in the Abstract versus approximately 50% in Results. Typeset Table 3 gives hazard ratios beyond 5 years of 0.50 (95% CI 0.33 to 0.75) for BPI and 0.77 (0.51 to 1.16, P = .210) for the whole SET2,3 index. Figure 2 gives 2.17 (1.46 to 3.22) for low against high SET2,3 over all follow-up.",
+      "The Journal of Clinical Oncology published three comments on this paper, linked below. This record does not quote them.",
       "Supported by NIH/NCI grants U10CA180888 and U10CA180819, SWOG/Hope Foundation, CPRIT, BCRF, and in part by Genomic Health Inc. (now Exact Sciences Corporation) via RNA sequencing of residual tumour RNA; co-first author W.F. Symmans is co-inventor of a patent for the hormone-receptor transcriptional assay.",
     ],
   },

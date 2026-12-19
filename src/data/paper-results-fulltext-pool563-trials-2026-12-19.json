@@ -1621,7 +1621,7 @@
       "endpoint": "Pathologic complete response (ypT0N0)",
       "endpointType": "surrogate",
       "population": "CONVERT mITT patients with locally advanced rectal cancer (uninvolved MRF) who underwent total mesorectal excision surgery (n = 533 of 663 enrolled)",
-      "groupBasis": "assigned-treatment",
+      "groupBasis": "observed-outcome",
       "subgroup": {
         "definition": "mITT patients who underwent total mesorectal excision surgery",
         "basis": "observed-outcome",
@@ -1670,7 +1670,7 @@
       "endpoint": "Pathologic downstaging (ypT0-2N0M0, ypStage 0 to 1)",
       "endpointType": "surrogate",
       "population": "CONVERT mITT patients with locally advanced rectal cancer (uninvolved MRF) who underwent total mesorectal excision surgery (n = 533 of 663 enrolled)",
-      "groupBasis": "assigned-treatment",
+      "groupBasis": "observed-outcome",
       "subgroup": {
         "definition": "mITT patients who underwent total mesorectal excision surgery",
         "basis": "observed-outcome",
@@ -1719,7 +1719,7 @@
       "endpoint": "Tumor regression grade 0 to 1 (AJCC/CAP)",
       "endpointType": "surrogate",
       "population": "CONVERT mITT patients with locally advanced rectal cancer (uninvolved MRF) who underwent total mesorectal excision surgery (n = 533 of 663 enrolled)",
-      "groupBasis": "assigned-treatment",
+      "groupBasis": "observed-outcome",
       "subgroup": {
         "definition": "mITT patients who underwent total mesorectal excision surgery",
         "basis": "observed-outcome",
@@ -1823,7 +1823,7 @@
       "endpoint": "R0 resection rate",
       "endpointType": "surrogate",
       "population": "CONVERT mITT patients with locally advanced rectal cancer (uninvolved MRF) who underwent total mesorectal excision surgery (n = 533 of 663 enrolled)",
-      "groupBasis": "assigned-treatment",
+      "groupBasis": "observed-outcome",
       "subgroup": {
         "definition": "mITT patients who underwent total mesorectal excision surgery",
         "basis": "observed-outcome",
@@ -1867,7 +1867,7 @@
       "endpoint": "Sphincter preservation",
       "endpointType": "clinical",
       "population": "CONVERT mITT patients with locally advanced rectal cancer (uninvolved MRF) who underwent total mesorectal excision surgery (n = 533 of 663 enrolled)",
-      "groupBasis": "assigned-treatment",
+      "groupBasis": "observed-outcome",
       "subgroup": {
         "definition": "mITT patients who underwent total mesorectal excision surgery",
         "basis": "observed-outcome",
@@ -1910,7 +1910,7 @@
       "endpoint": "Preventive diverting ileostomy",
       "endpointType": "clinical",
       "population": "CONVERT mITT patients with locally advanced rectal cancer (uninvolved MRF) who underwent total mesorectal excision surgery (n = 533 of 663 enrolled)",
-      "groupBasis": "assigned-treatment",
+      "groupBasis": "observed-outcome",
       "subgroup": {
         "definition": "mITT patients who underwent total mesorectal excision surgery",
         "basis": "observed-outcome",
@@ -1953,7 +1953,7 @@
       "endpoint": "Postoperative morbidity adverse event (within 30 days)",
       "endpointType": "safety",
       "population": "CONVERT mITT patients with locally advanced rectal cancer (uninvolved MRF) who underwent total mesorectal excision surgery (n = 533 of 663 enrolled)",
-      "groupBasis": "assigned-treatment",
+      "groupBasis": "observed-outcome",
       "subgroup": {
         "definition": "mITT patients who underwent total mesorectal excision surgery",
         "basis": "observed-outcome",
@@ -1992,7 +1992,7 @@
       "endpoint": "Anastomotic leak (within 30 days)",
       "endpointType": "safety",
       "population": "CONVERT mITT patients with locally advanced rectal cancer (uninvolved MRF) who underwent total mesorectal excision surgery (n = 533 of 663 enrolled)",
-      "groupBasis": "assigned-treatment",
+      "groupBasis": "observed-outcome",
       "subgroup": {
         "definition": "mITT patients who underwent total mesorectal excision surgery",
         "basis": "observed-outcome",
@@ -2031,7 +2031,7 @@
       "endpoint": "Postoperative mortality (within 60 days)",
       "endpointType": "safety",
       "population": "CONVERT mITT patients with locally advanced rectal cancer (uninvolved MRF) who underwent total mesorectal excision surgery (n = 533 of 663 enrolled)",
-      "groupBasis": "assigned-treatment",
+      "groupBasis": "observed-outcome",
       "subgroup": {
         "definition": "mITT patients who underwent total mesorectal excision surgery",
         "basis": "observed-outcome",
@@ -2155,7 +2155,7 @@
       "sourceConflict": {
         "location": "RESULTS",
         "text": "The rates of grade 3 to 4 leukopenia (nCT vs. nCRT, 3·0% vs. 4·8%), thrombocytopenia (nCT vs. nCRT, 5·3% vs. 1·0%), and anemia (nCT vs. nCRT, 2·3% vs. 1·0%) did not differ significantly between two the groups.",
-        "note": "The Results text states grade 3 to 4 thrombocytopenia did not differ significantly without printing a P value, whereas a two-sided chi-square test (P = 0.0033) and Fisher exact test (P = 0.0039) on 16/300 vs 3/289 give P < 0.01."
+        "note": "The Results text states grade 3 to 4 thrombocytopenia did not differ significantly, whereas eTable 4 in the supplement prints P = 0.007 for the same counts (16 of 300 v 3 of 289)."
       }
     },
     {
@@ -2274,7 +2274,7 @@
       "endpoint": "Adjuvant chemotherapy received after surgery",
       "endpointType": "clinical",
       "population": "CONVERT mITT patients with locally advanced rectal cancer (uninvolved MRF) who underwent total mesorectal excision surgery (n = 533 of 663 enrolled)",
-      "groupBasis": "assigned-treatment",
+      "groupBasis": "observed-outcome",
       "subgroup": {
         "definition": "mITT patients who underwent total mesorectal excision surgery",
         "basis": "observed-outcome",
@@ -2425,11 +2425,11 @@
         "test": "Fisher exact test",
         "testType": "superiority"
       },
-      "kind": "landmark-rate",
-      "landmark": { "value": 2, "unit": "years" },
+      "assessment": "Share of randomised people still event free and under follow-up 2 years after randomisation",
+      "kind": "reported-percentage",
       "groups": [
-        { "group": "Ibrutinib plus RICE/RVICI", "n": 35, "percent": 14 },
-        { "group": "RICE/RVICI", "n": 16, "percent": 13 }
+        { "group": "Ibrutinib plus RICE/RVICI", "denominator": 35, "percent": 14 },
+        { "group": "RICE/RVICI", "denominator": 16, "percent": 13 }
       ],
       "source": {
         "section": "full-text",

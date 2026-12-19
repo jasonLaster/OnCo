@@ -635,7 +635,7 @@
       "endpoint": "Duration of grade 3 or higher hematologic adverse event episodes (all courses combined)",
       "endpointType": "safety",
       "population": "CeTeG/NOA-09 modified intention-to-treat patients experiencing grade 3 or higher hematologic adverse events",
-      "groupBasis": "assigned-treatment",
+      "groupBasis": "observed-outcome",
       "analysis": "post-hoc",
       "kind": "continuous-summary",
       "measure": "Duration of grade 3 or higher hematologic adverse event episodes",
@@ -1229,6 +1229,11 @@
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9886607/",
         "location": "Table 2",
         "text": "Platelets\u2009<\u2009270/µl | 0.37 | 0.27–1.62 | 0.37 | 0.77 | 0.22–2.69 | 0.68 | 0.56 | 0.15–2.11 | 0.39"
+      },
+      "sourceConflict": {
+        "location": "Table 2",
+        "text": "Platelets\u2009<\u2009270/µl | 0.37 | 0.27–1.62 | 0.37 | 0.77 | 0.22–2.69 | 0.68 | 0.56 | 0.15–2.11 | 0.39",
+        "note": "The pooled odds ratio (0.37), its 95% confidence interval (0.27 to 1.62) and its P value (0.37) do not fit together. An odds ratio should sit near the middle of its interval on a log scale (about 0.66 here), so at least one printed figure is wrong."
       }
     },
     {

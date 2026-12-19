@@ -22,8 +22,11 @@ The CLI needs the restricted mode and strict MCP flags available in Claude Code 
 Open [Model comparison](https://onco.jlast.io/evals?suite=agent-ablation) to review the
 Opus runs. [Evidence, scoring and repeat plan](../../docs/evals/EVIDENCE.md) describes the
 synthetic cases, the clinical literature and limitations.
+[New studies](../../docs/evals/TRANSFER.md) uses eight questions with a separate set of 18 publications.
 
 ```sh
+bun run scripts/eval-agent-ablation/run.ts --model opus --set transfer --concurrency 2
+bun run scripts/eval-agent-ablation/run.ts --model opus --set transfer --arms full-graph,guided-graph --concurrency 2
 bun run scripts/eval-agent-ablation/run.ts --model opus --set briefs --concurrency 2
 bun run scripts/eval-agent-ablation/run.ts --model opus --set briefs --arms full-graph,guided-graph --concurrency 2
 bun run scripts/eval-agent-ablation/run.ts --model opus --set research --concurrency 2
@@ -31,9 +34,12 @@ bun run scripts/eval-agent-ablation/run.ts --model opus --set research --unlimit
 bun run scripts/eval-agent-ablation/run.ts --model opus --set evidence --concurrency 2
 ```
 
+- **New studies** uses the first command for the 40-answer comparison. Run the second twice for
+  two independent repeats with the same graph tools and the same skill. Do this on one clean
+  revision. Each repeat adds 16 answers.
 - **Decision briefs** combine several reports with conditional decisions. Each of the ten briefs
   mixes quantities the evidence identifies with ones that require an explicit null. The first
-  command collects 50 answers. The second collects 20 in a separate graph pair. Run the pair
+  briefs command collects 50 answers. The next collects 20 in a separate graph pair. Run the pair
   twice on the same clean revision to measure consistency across three attempts. Keep the same
   model, dataset and grading rule. Each invocation receives a fresh output directory.
 - **Open research** asks 12 questions without study names. The server counts every query
@@ -84,7 +90,7 @@ Regrades make no model calls. Tool counts and response latencies belong to the o
 | B · paper-rag | Paper titles, TLDRs and verbatim excerpts from source and context fields |
 | C · entities | Entity records and structured paper rows without argument annotations |
 | D · full-graph | C plus conflicts, evidence, claims, defeaters, cohorts, later cuts and the live decision engine |
-| E · guided-graph | D with the research skill for briefs, open research and named studies |
+| E · guided-graph | D with the research skill for new studies, briefs, open research and named studies |
 
 Each invocation starts in its own empty directory under the run's sandbox.
 The CLI receives a shared base prompt, no built-in tools and only the selected

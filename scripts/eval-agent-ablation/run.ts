@@ -14,6 +14,7 @@ import { decisions, type Decision } from "./decisions";
 import { evidence } from "./evidence";
 import { research } from "./research";
 import { briefs } from "./briefs";
+import { transfer } from "./transfer";
 import { decisionPrompt, scoreDecision } from "./decision-grader";
 import { gradeAnswer, report, summarizeRun, type Result } from "./grader";
 
@@ -37,8 +38,9 @@ const response = z.object({
 });
 
 export function selectTasks(set: string, only?: string): (Task | Decision)[] {
-  const bank = set === "briefs" ? briefs : set === "research" ? research : set === "evidence" ? evidence : set === "decisions" ? decisions : set === "core" ? tasks : undefined;
-  if (!bank) throw Error("Choose --set core, decisions, evidence, research or briefs");
+  const banks = { core: tasks, decisions, evidence, research, briefs, transfer };
+  if (!Object.hasOwn(banks, set)) throw Error("Choose --set core, decisions, evidence, research, briefs or transfer");
+  const bank = banks[set as keyof typeof banks];
   if (only === undefined) return bank;
   const selected = bank.filter(t => t.id === only);
   if (!selected.length) throw Error("Unknown case in this question set");
@@ -107,7 +109,7 @@ async function main() {
   const allowed = available(v.set!);
   const selected = v.arms === undefined ? [...allowed] : [...new Set(v.arms.split(",").map(a => z.enum(conditions).parse(a)))];
   const studies = isEvidenceSet(v.set);
-  if (!studies && selected.includes("guided-graph")) throw Error("Use guided-graph with --set evidence, research or briefs");
+  if (!studies && selected.includes("guided-graph")) throw Error("Use guided-graph with --set evidence, research, briefs or transfer");
   const bank = selectTasks(v.set!, v.case);
   const limit = z.coerce.number().int().positive().parse(v.limit ?? bank.length);
   const concurrency = z.coerce.number().int().positive().parse(v.concurrency);

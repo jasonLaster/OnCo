@@ -89,7 +89,10 @@ export function report(results: Result[], model: string, lookups?: number) {
     "## Checks passed",
     md([["Arm", "Tasks", ...metrics, "CLI errors", "Tool calls", "Tool errors"], ...summary.table.map(t =>
       [t.arm, t.total, ...metrics.map(m => (t as Record<string, number | string>)[m]), t.errors, t.calls, t.toolErrors])]),
-    results.some(r => r.category === "Margin research" || r.category === "Adjuvant research")
+    results.some(r => r.category === "Margin transfer" || r.category === "Adjuvant transfer" ||
+      r.category === "Margin brief" || r.category === "Adjuvant brief")
+      ? "Synthetic evidence checks with unrestricted access. D and E have the same tools. E receives guidance. Explicit unknowns and source roles count. Tool use alone earns no credit."
+      : results.some(r => r.category === "Margin research" || r.category === "Adjuvant research")
       ? "Open research. " + (lookups ? "Each answer can use up to " + lookups + " evidence calls." : "No lookup limit.") +
         " D and E have the same tools. E receives research guidance. Every study must match its role."
       : results.some(r => r.category === "Margin evidence" || r.category === "Adjuvant evidence")

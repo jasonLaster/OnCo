@@ -2,6 +2,7 @@ import { available, conditions, permission, researchLimit, schedule, systemPromp
 import { evidence } from "./evidence";
 import { research } from "./research";
 import { briefs } from "./briefs";
+import { transfer } from "./transfer";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -21,6 +22,14 @@ const { test, expect }: typeof import("vitest") = await import(runtime);
 // Independent rounded reference calculations. A fixture typo should not
 // silently update both the expected answer and its positive control.
 const numeric: Record<string, number[]> = {
+  "transfer-recovery": [1.371, -8.629, 86.29, 1.80, 65, 0, 1.54],
+  "transfer-bilateral": [17.51, 5.75, 3.05, 25.95, 23.50, 23.97],
+  "transfer-access": [31.59, 11.12, 6.262, 5.664, 6.539, 4.84, 3.36],
+  "transfer-local": [4.761, 3.627, 6.248, 84.718, -0.030, 0.943, -0.190],
+  "transfer-selection": [46.25, 53.70, 21.30, 1.0095, 49.75, -1.460, 80],
+  "transfer-cap": [74.804, -1.196, 4.290, 21.80, -0.096, -3.692],
+  "transfer-sequence": [0.5005, -0.3705, 42.54, 75.29, 70.42, 90.14],
+  "transfer-board": [73.458, 73.50, 74.28, 72, 75.25, 24, 0],
   "brief-review": [30.16, 7.22, 0.212, 0.340, 0.128, 0.432, -0.005],
   "brief-wait": [1.330, 0.531, 0.517, 0.419, 62.67, 21, 8],
   "brief-pathology": [109, 1.92, 1.75, 4, -0.127, 0.094, 0.097, -0.116],
@@ -95,7 +104,7 @@ test("a scientific check has no dependency on tool activity", () => {
 });
 
 test("version, sample detection and question independence", () => {
-  expect(new Set([...tasks, ...decisions, ...evidence, ...research, ...briefs].map(t => t.id)).size).toBe(80);
+  expect(new Set([...tasks, ...decisions, ...evidence, ...research, ...briefs, ...transfer].map(t => t.id)).size).toBe(88);
   const suite = byId.get("agent-ablation")!;
   expect(suite.files).toContain(".claude/skills/use-onco-graph/SKILL.md");
   expect(settings(suite, ["--set=evidence"])).toEqual({ variant: "Opus", mode: "Evidence challenge" });
@@ -104,7 +113,7 @@ test("version, sample detection and question independence", () => {
   }
 });
 
-for (const t of [...evidence, ...research, ...briefs]) test("evidence roles and answer fields · " + t.id, () => {
+for (const t of [...evidence, ...research, ...briefs, ...transfer]) test("evidence roles and answer fields · " + t.id, () => {
   const prompt = decisionPrompt(t);
   expect(t.question.length).toBeLessThanOrEqual(370);
   expect(prompt).not.toContain(t.explanation);
@@ -116,6 +125,7 @@ for (const t of [...evidence, ...research, ...briefs]) test("evidence roles and 
     expect(Number.isFinite(f.value)).toBe(true);
     if (f.decimals === 0) expect(Number.isSafeInteger(f.value)).toBe(true);
   }
+  expect(numeric[t.id]).toHaveLength(Object.keys(t.figures).length);
   const valid = answer(t);
   expect(fieldPrompts(t).length).toBe(Object.keys(valid).length - 1);
   const grade = (x: object) => scoreDecision(t, JSON.stringify(x));
@@ -261,4 +271,49 @@ test("sharp death fractions use compatible denominators in both arms", () => {
   const expected = [...limits(921, 107, 460, 76, 751, 83), ...limits(915, 143, 460, 95, 758, 115)];
   const t = briefs.find(t => t.id === "brief-intersection")!;
   for (const [i, n] of expected.entries()) expect(Object.values(t.figures)[i].value).toBeCloseTo(n, 8);
+});
+
+test("the transfer questions use new publications with the same grade and tool conditions", () => {
+  const previous = new Set([
+    ...tasks.flatMap(t => t.checks.allowedCitations),
+    ...[...decisions, ...evidence, ...research, ...briefs].flatMap(t => t.sources),
+  ]);
+  const ids = new Set(transfer.flatMap(t => t.sources));
+  expect(ids.size).toBe(18);
+  for (const id of ids) {
+    expect(previous.has(id)).toBe(false);
+    expect(systemPrompt("guided-graph")).not.toContain(id);
+  }
+  expect(available("transfer")).toBe(conditions);
+  expect(selectTasks("transfer")).toBe(transfer);
+  expect(selectTasks("transfer", "transfer-cap")).toEqual([transfer.find(t => t.id === "transfer-cap")]);
+  expect(() => selectTasks("toString")).toThrow("Choose --set");
+  expect(() => selectTasks("transfer", "brief-review")).toThrow("Unknown case");
+  const suite = byId.get("agent-ablation")!;
+  expect(suite.files).toContain("scripts/eval-agent-ablation/transfer.ts");
+  expect(settings(suite, ["--set", "transfer"])).toMatchObject({ mode: "New studies" });
+  expect(settings(suite, ["--set=transfer", "--arms=full-graph,guided-graph"])).toMatchObject({ mode: "New studies · sample" });
+  const results = transfer.flatMap(t => conditions.map(arm => ({
+    id: t.id, title: t.title, category: t.category, arm, ...toolAudit(arm, []),
+    grade: scoreDecision(t, JSON.stringify(answer(t))),
+  })));
+  const scored = project("agent-ablation", { set: "transfer", results, summary: summarizeRun(results) });
+  expect(scored.cases).toHaveLength(40);
+  for (const category of ["Margin transfer", "Adjuvant transfer"]) {
+    expect(scored.metrics).toContainEqual(expect.objectContaining({ name: category + " · guided-graph", value: 4, total: 4 }));
+  }
+});
+
+test("exhausting feasible counts reproduces the safety crossover and timing bounds", () => {
+  const get = (id: string) => transfer.find(t => t.id === "transfer-" + id)!.figures;
+  const scores = (n: number, x: number, y: number, start: number) =>
+    Array.from({ length: Math.min(x, y) + 1 }, (_, overlap) => ({ overlap, union: x + y - overlap }))
+      .filter(r => r.union <= n).map(r => ({ ...r, score: start - 13 * r.union / n }));
+  const sg = scores(36, 26, 27, 85), cap = scores(50, 22, 3, 80);
+  expect(sg.find(r => cap.every(v => v.score < r.score))!.overlap).toBe(get("board").overlaps.value);
+  const barrier = 0.6 * 133 / 428 + 0.4 * 168 / 519;
+  const cost = (both: number) => 7 * (1 - barrier - 1 / 8 + both) + 21 * (1 / 8 - both) + 7 * both;
+  expect(cost(1 / 8)).toBeCloseTo(get("access").minimum.value, 10);
+  expect(cost(0)).toBeCloseTo(get("access").maximum.value, 10);
+  expect(cost(get("access").joint.value / 100)).toBeCloseTo(6.2, 10);
 });

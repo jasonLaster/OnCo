@@ -4,7 +4,7 @@
  * and utilities are invented inputs for arithmetic tests, never clinical estimates.
  * Only decisionPrompt() crosses the model boundary. Do not import this in MCP.
  */
-export type DecisionGroup = "Nipple margin" | "Adjuvant planning" | "Margin evidence" | "Adjuvant evidence";
+export type DecisionGroup = "Nipple margin" | "Adjuvant planning" | "Margin evidence" | "Adjuvant evidence" | "Margin research" | "Adjuvant research";
 type NumberField = { label: string; value: number; decimals: number };
 type Choice = { label: string; value: string; options: string[] };
 export type Decision = {

@@ -7,26 +7,27 @@ import { fileURLToPath } from "node:url";
 import { parseArgs, promisify } from "node:util";
 import { z } from "zod";
 import { defaultModel, models, reportedModels } from "./models";
-import { available, conditions, permission, schedule, systemPrompt, toolAudit, type Condition } from "./conditions";
+import { available, conditions, permission, researchLimit, schedule, systemPrompt, toolAudit, type Condition } from "./conditions";
 import { createHash } from "node:crypto";
 import { tasks, type Task } from "./tasks";
 import { decisions, type Decision } from "./decisions";
 import { evidence } from "./evidence";
+import { research } from "./research";
 import { decisionPrompt, scoreDecision } from "./decision-grader";
 import { gradeAnswer, report, summarizeRun, type Result } from "./grader";
 
 const server = fileURLToPath(new URL("./mcp-server.ts", import.meta.url));
 const execute = promisify(execFile);
 
-export function cliArgs(condition: Condition, model: string, log: string, question: string) {
+export function cliArgs(condition: Condition, model: string, log: string, question: string, lookups?: number) {
   const arm = permission(condition);
   const mcpServers = arm === "bare" ? {} : {
-    onco: { command: process.execPath, args: ["run", server, "--arm", arm, "--log", log] },
+    onco: { command: process.execPath, args: ["run", server, "--arm", arm, "--log", log, ...(lookups ? ["--lookups", String(lookups)] : [])] },
   };
   return ["-p", "--model", model, "--tools", "", "--strict-mcp-config", "--mcp-config",
     JSON.stringify({ mcpServers }), "--allowedTools", "mcp__onco__*", "--no-session-persistence",
     "--restricted", "--no-chrome", "--setting-sources", "", "--disable-slash-commands", "--output-format", "json",
-    "--system-prompt", systemPrompt(condition), "--", question];
+    "--system-prompt", systemPrompt(condition, lookups), "--", question];
 }
 
 const response = z.object({
@@ -35,15 +36,15 @@ const response = z.object({
 });
 
 export function selectTasks(set: string, only?: string): (Task | Decision)[] {
-  const bank = set === "evidence" ? evidence : set === "decisions" ? decisions : set === "core" ? tasks : undefined;
-  if (!bank) throw Error("Choose --set core, decisions or evidence");
+  const bank = set === "research" ? research : set === "evidence" ? evidence : set === "decisions" ? decisions : set === "core" ? tasks : undefined;
+  if (!bank) throw Error("Choose --set core, decisions, evidence or research");
   if (only === undefined) return bank;
   const selected = bank.filter(t => t.id === only);
   if (!selected.length) throw Error("Unknown case in this question set");
   return selected;
 }
 
-async function runOne(task: Task | Decision, arm: Condition, model: string, root: string, out: string) {
+async function runOne(task: Task | Decision, arm: Condition, model: string, root: string, out: string, lookups?: number) {
   const key = arm + "-" + task.id;
   const cwd = join(root, "sandbox", key);
   mkdirSync(cwd, { recursive: true, mode: 0o700 });
@@ -52,13 +53,13 @@ async function runOne(task: Task | Decision, arm: Condition, model: string, root
   const grade = (answer: string) => "figures" in task ? scoreDecision(task, answer) : gradeAnswer(task, answer);
   const audit = () => toolAudit(arm, existsSync(log) ? readFileSync(log, "utf8").split("\n").filter(Boolean).map(row => JSON.parse(row)) : []);
   const base = { id: task.id, category: task.category, arm, model, question,
-    systemHash: createHash("sha256").update(systemPrompt(arm)).digest("hex"),
+    systemHash: createHash("sha256").update(systemPrompt(arm, lookups)).digest("hex"),
     title: "figures" in task ? task.title : undefined, requireSource: "figures" in task ? !!task.requireSource : undefined };
   // Local Claude login only. No inherited API keys, custom endpoints, preload hooks or provider flags.
   const env = Object.fromEntries(["HOME", "USER", "PATH", "LANG", "TMPDIR", "SHELL", "LOGNAME"]
     .map(k => [k, process.env[k]])) as NodeJS.ProcessEnv;
   try {
-    const { stdout } = await execute("claude", cliArgs(arm, model, log, question), {
+    const { stdout } = await execute("claude", cliArgs(arm, model, log, question, lookups), {
       cwd, env, timeout: 240_000, maxBuffer: 8_000_000, encoding: "utf8",
     });
     const raw = JSON.parse(stdout);
@@ -86,8 +87,10 @@ async function main() {
   const { values: v } = parseArgs({ options: {
     set: { type: "string", default: "core" }, case: { type: "string" }, "from-run": { type: "string" },
     model: { type: "string", default: defaultModel }, arms: { type: "string" },
-    limit: { type: "string" }, concurrency: { type: "string", default: "3" }, out: { type: "string" },
+    unlimited: { type: "boolean" }, limit: { type: "string" }, concurrency: { type: "string", default: "3" }, out: { type: "string" },
   } });
+  if (v.unlimited && v.set !== "research") throw Error("Use --unlimited only with --set research");
+  const lookups = v.set === "research" && !v.unlimited ? researchLimit : undefined;
   if (v["from-run"]) {
     if (v.set !== "decisions" || v.case || v.limit || v.out || process.argv.slice(2).some(arg =>
       /^--(?:model|arms|concurrency)(=|$)/.test(arg))) throw Error("Use --set decisions --from-run KEY by itself");
@@ -99,14 +102,15 @@ async function main() {
   const model = z.enum(models).parse(v.model);
   const allowed = available(v.set!);
   const selected = v.arms === undefined ? [...allowed] : [...new Set(v.arms.split(",").map(a => z.enum(conditions).parse(a)))];
-  if (v.set !== "evidence" && selected.some(a => a === "guided-graph")) throw Error("Use guided-graph with --set evidence");
+  const studies = v.set === "research" || v.set === "evidence";
+  if (!studies && selected.includes("guided-graph")) throw Error("Use guided-graph with --set evidence or research");
   const bank = selectTasks(v.set!, v.case);
   const limit = z.coerce.number().int().positive().parse(v.limit ?? bank.length);
   const concurrency = z.coerce.number().int().positive().parse(v.concurrency);
   const root = mkdtempSync("/tmp/onco-ablation-run-" + Date.now() + "-");
   const out = v.out ? resolve(v.out) : join(root, "output");
   mkdirSync(out, { recursive: true, mode: 0o700 });
-  const jobs = schedule(bank.slice(0, limit), selected, v.set === "evidence");
+  const jobs = schedule(bank.slice(0, limit), selected, studies);
   for (const file of ["results.json", "REPORT.md", ...jobs.map(j => j.arm + "-" + j.task.id + ".jsonl")]) {
     if (existsSync(join(out, file))) throw new Error("Output already exists. Choose a fresh --out directory.");
   }
@@ -114,19 +118,20 @@ async function main() {
   const results: Awaited<ReturnType<typeof runOne>>[] = [];
   let next = 0;
   const meta = { revision: revision.trim(), model, set: v.set, planned: jobs.length,
-    citationPolicy: v.set === "evidence" ? "source-roles" : v.set === "decisions" ? "scenario-sources" : "task-allowlist" };
+    lookupLimit: lookups, citationPolicy: studies ? "source-roles" : v.set === "decisions" ? "scenario-sources" : "task-allowlist" };
   console.log("Output", out);
+  if (v.set === "research") console.log("Evidence calls per answer", lookups ?? "unlimited");
   if (runKey) console.error("Eval receipt", runKey);
   async function worker() {
     while (next < jobs.length) {
       const index = next++;
       const { task, arm } = jobs[index];
-      const r = results[index] = await runOne(task, arm, model, root, out);
+      const r = results[index] = await runOne(task, arm, model, root, out, lookups);
       console.log(arm, task.id, r.error ?? (r.grade.overallPass ? "PASS" : "FAIL"), r.toolCalls ?? 0, "calls");
       const done: Result[] = results.filter(Boolean);
       const summary = summarizeRun(done);
       writeFileSync(join(out, "results.json"), JSON.stringify({ ...meta, results: done, summary }, null, 2) + "\n");
-      writeFileSync(join(out, "REPORT.md"), report(done, model));
+      writeFileSync(join(out, "REPORT.md"), report(done, model, lookups));
     }
   }
   await Promise.all(Array.from({ length: Math.min(concurrency, jobs.length) }, worker));

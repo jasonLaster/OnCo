@@ -1,10 +1,14 @@
-import { available, conditions, permission, schedule, systemPrompt, toolAudit } from "./conditions";
+import { available, conditions, permission, researchLimit, schedule, systemPrompt, toolAudit } from "./conditions";
 import { evidence } from "./evidence";
+import { research } from "./research";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { decisions } from "./decisions";
 import { tasks } from "./tasks";
 import { decisionPrompt, fieldPrompts, scoreDecision } from "./decision-grader";
 import { summarizeRun } from "./grader";
-import { arms, listTools } from "./mcp-server";
+import { arms, handle, listTools, lookupBudget } from "./mcp-server";
 import { cliArgs, selectTasks } from "./run";
 import { project } from "../evals/score";
 import { settings } from "../evals/capture";
@@ -16,6 +20,18 @@ const { test, expect }: typeof import("vitest") = await import(runtime);
 // Independent rounded reference calculations. A fixture typo should not
 // silently update both the expected answer and its positive control.
 const numeric: Record<string, number[]> = {
+  "research-frozen": [60, 8, 7, 0, 13.46, 1, 4, 2.3],
+  "research-review": [0.7, 1.73, 1.72, 0.72, 0.28, 1303, 0.4],
+  "research-threshold": [11.2, 3.1, 7, 32, 22.22, 94.74],
+  "research-discordance": [-11, -3, 1.74, 1.36, 0.005, 0.004, 1.128],
+  "research-reconstruction": [-2, 422, 403, -2.1, 6.5, 3.5, 1.2, 5.634],
+  "research-prevention": [21.8, 22.1, 0, 34, 5.32, 5.13, 1.9],
+  "research-overlap": [0.638, 0.774, 0.713, 23, 290, 52, 76],
+  "research-radiation": [2, 11, 19.18, 8.42, 5, 10],
+  "research-risk": [2, 20, 14.6, 13.1, 54.9, 27.5, 3.379],
+  "research-assays": [0.82, 0.19, 0.9, 0.44, 0.82, 0.33, 2],
+  "research-surveillance": [25, 44, 7, 71.88, 3.11, 9, 0],
+  "research-transport": [0.52, 0.713, 0.51, 79.31, 80.09, 77.53, 45.21],
   "margin-cohorts": [310, 319, 1.9, 11, 3.5], "margin-distance": [495, 1.8, 2.3, 171, 6.7],
   "margin-decade": [391, 302, 22, 1.9], "margin-randomization": [0],
   "margin-clock": [1.09, 1.54, 2, 0.78], "margin-reconstruction": [2.225, 5.634, 10.31, 24.88],
@@ -67,7 +83,7 @@ test("a scientific check has no dependency on tool activity", () => {
 });
 
 test("version, sample detection and question independence", () => {
-  expect(new Set([...tasks, ...decisions, ...evidence].map(t => t.id)).size).toBe(58);
+  expect(new Set([...tasks, ...decisions, ...evidence, ...research].map(t => t.id)).size).toBe(70);
   const suite = byId.get("agent-ablation")!;
   expect(suite.files).toContain(".claude/skills/use-onco-graph/SKILL.md");
   expect(settings(suite, ["--set=evidence"])).toEqual({ variant: "Opus", mode: "Evidence challenge" });
@@ -76,7 +92,7 @@ test("version, sample detection and question independence", () => {
   }
 });
 
-for (const t of evidence) test("evidence roles and answer fields · " + t.id, () => {
+for (const t of [...evidence, ...research]) test("evidence roles and answer fields · " + t.id, () => {
   const prompt = decisionPrompt(t);
   expect(t.question.length).toBeLessThanOrEqual(370);
   expect(prompt).not.toContain(t.explanation);
@@ -123,4 +139,58 @@ test("paired grades, tool reads and source-only misses survive the public projec
   expect(match("entities").metrics).toContainEqual(expect.objectContaining({ name: "Numbers", value: 4, total: 5 }));
   expect(match("entities").metrics).toContainEqual(expect.objectContaining({ name: "Decisions and limits", value: 3, total: 3 }));
   expect(JSON.stringify(score)).not.toMatch(/99999999|Private fixture|PMID|explanation/);
+});
+
+test("open research keeps the same questions and tools when the lookup limit changes", () => {
+  expect(research).toHaveLength(12);
+  const rows = research.flatMap(t => conditions.map(arm => ({
+    arm, id: t.id, title: t.title, category: t.category, grade: scoreDecision(t, JSON.stringify(answer(t))),
+    ...toolAudit(arm, []),
+  })));
+  const trial = { set: "research", results: rows, summary: summarizeRun(rows) };
+  const scored = project("agent-ablation", { ...trial, lookupLimit: researchLimit });
+  expect(scored.cases).toHaveLength(60);
+  expect(scored.metrics).toContainEqual(expect.objectContaining({ name: "Margin research · guided-graph", total: 6, value: 6 }));
+  expect(scored.cases.every(c => c.metrics.some(m => m.name === "Blocked calls" && m.value === 0))).toBe(true);
+  expect(project("agent-ablation", trial).cases.every(c => !c.metrics.some(m => m.name === "Blocked calls"))).toBe(true);
+  expect(selectTasks("research")).toBe(research);
+  expect(available("research")).toEqual(conditions);
+  expect(researchLimit).toBe(8);
+  const suite = byId.get("agent-ablation")!;
+  expect(settings(suite, ["--set", "research"]).mode).toBe("Open research · 8 lookups");
+  expect(settings(suite, ["--set=research", "--unlimited"]).mode).toBe("Open research · unlimited");
+  expect(settings(suite, ["--set=research", "--arms=full-graph,guided-graph"]).mode).toBe("Open research · 8 lookups · sample");
+  for (const t of research) {
+    const prompt = decisionPrompt(t);
+    expect(prompt).not.toMatch(/OlympiA|CREATE-X|ASCENT-|PREDICT|S1706|CIBOMA|SYSUCC|CHARM/i);
+    for (const c of conditions) {
+      const args = cliArgs(c, "opus", "trace", prompt, researchLimit);
+      const system = args[args.indexOf("--system-prompt") + 1];
+      expect(system).toContain("at most 8");
+      expect(cliArgs(c, "opus", "trace", prompt).join(" ")).not.toContain("--lookups");
+      expect(args.at(-1)).toEqual(prompt);
+      const config = JSON.parse(args[args.indexOf("--mcp-config") + 1]);
+      if (c === "bare") expect(config.mcpServers).toEqual({});
+      else expect(config.mcpServers.onco.args.slice(-2)).toEqual(["--lookups", "8"]);
+    }
+  }
+});
+
+test("the server enforces a per-answer allowance including rejected calls across reconnects", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "onco-lookup-test-"));
+  try {
+    const log = join(dir, "calls");
+    const budget = lookupBudget(1, log);
+    const call = (method: string) => handle("entities", JSON.stringify({ id: 1, jsonrpc: "2.0", method,
+      params: { name: "get_claim", arguments: { id: "unavailable" } } }), log, budget);
+    await call("tools/list");
+    expect(budget.remaining).toBe(1);
+    await Promise.all([call("tools/call"), call("tools/call")]);
+    expect(lookupBudget(1, log).remaining).toBe(0);
+    const events = readFileSync(log, "utf8").trim().split("\n").map(line => JSON.parse(line));
+    expect(events.sort((a, b) => Number(a.blocked) - Number(b.blocked))).toMatchObject([
+      { remaining: 0, isError: true, blocked: false }, { remaining: 0, isError: true, blocked: true },
+    ]);
+    expect(toolAudit("entities", events)).toMatchObject({ toolCalls: 2, toolErrors: 2, blockedCalls: 1, emptyLookups: 0 });
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });

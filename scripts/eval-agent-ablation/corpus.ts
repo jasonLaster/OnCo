@@ -6,7 +6,7 @@ type Hit = { id?: string; kind?: string; name?: string; pmid?: string; nct?: str
 export type Args = {
   query?: string; cancer?: string; drug?: string; kind?: string; limit?: number;
   id?: string; pmid?: string; modelId?: string; resultIdOrPmid?: string;
-  view?: "map" | "full"; fieldQuery?: string;
+  view?: "map" | "full" | "index"; fieldQuery?: string;
   patientSituation?: unknown; atoms?: Record<string, string | number>;
   priorDrugs?: string[]; selectedOptionIds?: string[];
 };
@@ -39,6 +39,16 @@ function rows(pmid: string) {
   return Object.hasOwn(paperResults, pmid) ? paperResults[pmid] : [];
 }
 
+// Navigation fields only. Keep the endpoint, analysis set and units with
+// the value. Open the full row to verify a source passage or discrepancy.
+export function resultIndex(result: object) {
+  const fields = new Set(["id", "kind", "endpoint", "estimate", "measure", "unit", "groups", "timepoint",
+    "timeOrigin", "landmark", "group", "referenceGroup", "population", "analysis", "analysisSet",
+    "hypothesisTest", "confidenceInterval", "cohort", "supersedes", "sourceConflict"]);
+  return Object.fromEntries(Object.entries(result).filter(([key]) => fields.has(key))
+    .map(([key, value]) => [key, key === "sourceConflict" ? !!value : value]));
+}
+
 export async function lookup(arm: Arm, name: string, args: Args) {
   const g = graph();
   const pmid = args.pmid ?? "";
@@ -63,7 +73,10 @@ export async function lookup(arm: Arm, name: string, args: Args) {
         e => [e.name, e.id, e.aka.join(" "), e.tldr, "pmid" in e ? e.pmid : "", "nct" in e ? e.nct : ""].join(" "))
         .map(summary);
     case "get_entity": return redact(g.byId.get(args.id!) ?? null);
-    case "get_paper_results": return arm === "full-graph" ? rows(pmid) : redact(rows(pmid));
+    case "get_paper_results": {
+      const visible = arm === "full-graph" ? rows(pmid) : redact(rows(pmid));
+      return args.view === "index" ? visible.map(resultIndex) : visible;
+    }
     default:
       if (arm !== "full-graph") throw new Error("Tool unavailable");
       return (await import("./argument-tools")).reason(name, args);

@@ -73,7 +73,7 @@ export function summarizeRun(results: Result[]) {
     ({ category, ...tally(results.filter(r => r.category === category)) })) };
 }
 
-export function report(results: Result[], model: string) {
+export function report(results: Result[], model: string, lookups?: number) {
   const summary = summarizeRun(results);
   const header = ["Category", ...summary.table.map(t => "ABCDE"[conditions.indexOf(t.arm)] + " " + t.arm),
     ...summary.deltas.map(d => d.label)];
@@ -89,7 +89,10 @@ export function report(results: Result[], model: string) {
     "## Checks passed",
     md([["Arm", "Tasks", ...metrics, "CLI errors", "Tool calls", "Tool errors"], ...summary.table.map(t =>
       [t.arm, t.total, ...metrics.map(m => (t as Record<string, number | string>)[m]), t.errors, t.calls, t.toolErrors])]),
-    results.some(r => r.category === "Margin evidence" || r.category === "Adjuvant evidence")
+    results.some(r => r.category === "Margin research" || r.category === "Adjuvant research")
+      ? "Open research. " + (lookups ? "Each answer can use up to " + lookups + " evidence calls." : "No lookup limit.") +
+        " D and E have the same tools. E receives research guidance. Every study must match its role."
+      : results.some(r => r.category === "Margin evidence" || r.category === "Adjuvant evidence")
       ? "Evidence challenge. E and D have identical tools. E also receives the graph skill. Each source must match its requested role. Tool calls earn no credit."
       : results.some(r => r.category === "Nipple margin" || r.category === "Adjuvant planning")
       ? "Synthetic decision scenarios. Checks cover calculations, choices, evidence limits and required identifiers. Explanations need human review. Scores do not validate a treatment plan."

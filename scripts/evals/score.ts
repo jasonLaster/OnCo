@@ -282,7 +282,7 @@ export function project(id: string, data: unknown): Score {
     if (Array.isArray(r.papers)) a.push(metric("Papers", r.papers.length));
     score.gate = bool(r.accepted);
   } else if (id === "agent-ablation") {
-    const evidence = r.set === "evidence";
+    const evidence = r.set === "evidence" || r.set === "research";
     const decisions = r.set === "decisions" || evidence;
     const dual = !decisions && r.citationPolicy === "corpus-and-task";
     for (const arm of list(s.table)) {
@@ -320,7 +320,8 @@ export function project(id: string, data: unknown): Score {
       }
     }
     if (decisions) for (const group of list(s.categories)) {
-      const topics = evidence ? ["Margin evidence", "Adjuvant evidence"] : ["Nipple margin", "Adjuvant planning"];
+      const topics = r.set === "research" ? ["Margin research", "Adjuvant research"] :
+        evidence ? ["Margin evidence", "Adjuvant evidence"] : ["Nipple margin", "Adjuvant planning"];
       if (!topics.includes(String(group.category))) continue;
       for (const arm of list(group.table)) pair(a, group.category + " · " + arm.arm, arm.passed, arm.total);
     }
@@ -347,6 +348,7 @@ export function project(id: string, data: unknown): Score {
           const misses = (field: string) => Array.isArray(grade[field]) ? grade[field].length : 0;
           const wrong = misses("missingFigures") + misses("missingCaveats") + misses("traps");
           value(metrics, "Empty lookups", x.emptyLookups);
+          if (r.set === "research" && numeric(r.lookupLimit)) value(metrics, "Blocked calls", x.blockedCalls);
           pair(metrics, "Answer", !x.error && grade.answerPass ? 1 : 0, 1);
           pair(metrics, "Sources", !x.error && grade.citationPass ? 1 : 0, 1);
           if (numeric(grade.answerFields)) pair(metrics, "Answer fields", grade.answerFields - wrong, grade.answerFields);

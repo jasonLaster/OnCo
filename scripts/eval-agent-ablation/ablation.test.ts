@@ -4,6 +4,7 @@ import { argumentGraph, decisionModels } from "../../src/data/reasoning";
 import { paperResults } from "../../src/data/paper-results";
 import { optionSituations } from "../../src/lib/reasoning/decision";
 import { evidence } from "./evidence";
+import { research } from "./research";
 import { tasks, categories } from "./tasks";
 import { gradeAnswer, summarizeRun } from "./grader";
 import { arms, handle, invoke, listTools } from "./mcp-server";
@@ -284,7 +285,7 @@ test("audit records measure UTF-8 output and include blocked calls", async () =>
 test("each required role is available in the graph or the cited study results", () => {
   // Some registry and protocol IDs occur only in the body of a dated search.
   const searchText = [...g.claims.values()].flatMap(c => c.searches.map(s => s.reading)).join(" ");
-  for (const ref of new Set(evidence.flatMap(t => t.sources))) {
+  for (const ref of new Set([...evidence, ...research].flatMap(t => t.sources))) {
     expect(Object.hasOwn(paperResults, ref) || searchText.includes(ref), ref).toBe(true);
   }
 });
@@ -306,4 +307,19 @@ test("graph navigation finds a premise, later cut, registry gap and valid decisi
   expect(fields).toContainEqual(expect.objectContaining({ field: "cyp3a4Comedication", values: expect.arrayContaining(["strong-inhibitor"]) }));
   await expect(call("evaluate_decision", { modelId: "cml-treatment-decision", fieldQuery: "stage", patientSituation: {} })).rejects.toThrow("Invalid arguments");
   await expect(invoke("entities", "get_entity", { id: "paper", view: "map" })).rejects.toThrow("Invalid arguments");
+});
+
+test("a compact index separates arms, preserves values and exposes graph conflicts only to the graph", async () => {
+  const args = { pmid: "27898991", view: "index" };
+  const links = await invoke("full-graph", "search_claims", { query: args.pmid });
+  expect(links).toContainEqual(expect.objectContaining({ id: "mst-cochrane-os", pmids: [args.pmid] }));
+  const index = await invoke("full-graph", "get_paper_results", args);
+  expect(index).toContainEqual(expect.objectContaining({ id: "mst-cochrane-os", sourceConflict: true, estimate: 0.7 }));
+  const other = await invoke("entities", "get_paper_results", args);
+  expect(JSON.stringify(other)).not.toMatch(hidden);
+  expect(other).toContainEqual(expect.objectContaining({ id: "mst-cochrane-os", estimate: 0.7 }));
+  const numbers = await invoke("full-graph", "get_paper_results", { pmid: "40410638", view: "index" });
+  expect(numbers).toContainEqual(expect.objectContaining({ id: "p454-tnd-frozen-matched",
+    groups: expect.arrayContaining([expect.objectContaining({ numerator: 8, denominator: 60 })]) }));
+  await expect(invoke("paper-rag", "get_paper_results", args)).rejects.toThrow("Tool unavailable");
 });

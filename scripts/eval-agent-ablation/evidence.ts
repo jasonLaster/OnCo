@@ -5,11 +5,11 @@
  */
 import { num, pick, type Decision } from "./decisions";
 
-const ref = (label: string, id: string) => ({ label, id });
+export const ref = (label: string, id: string) => ({ label, id });
 type Exercise = Omit<Decision, "category" | "sources" | "requireSource" | "references"> & {
   references: NonNullable<Decision["references"]>;
 };
-function bank(category: "Margin evidence" | "Adjuvant evidence", items: Exercise[]) {
+export function bank(category: "Margin evidence" | "Adjuvant evidence" | "Margin research" | "Adjuvant research", items: Exercise[]) {
   return items.map(t => ({ ...t, category, requireSource: true, sources: Object.values(t.references).map(r => r.id) }));
 }
 const survival = (base: number, hr: number) => 100 * (base / 100) ** hr;

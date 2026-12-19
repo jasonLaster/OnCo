@@ -5,7 +5,7 @@ import { resolveCohortEnvelope } from "../../src/lib/reasoning/enrolment-envelop
 import { validatePlan } from "../../src/lib/reasoning/reasoner";
 import { DIMENSIONS, DIMENSION_NAMES, SituationSchema, dimensionInScope, situationDimensions } from "../../src/lib/reasoning/situation";
 import { optionSituations } from "../../src/lib/reasoning/decision";
-import { rank, type Args } from "./corpus";
+import { rank, resultIndex, type Args } from "./corpus";
 
 function search(a: Args) {
   const g = argumentGraph();
@@ -32,7 +32,12 @@ function search(a: Args) {
     }
   }
   return rank(hits, a, h => [h.id, h.statement, h.keywords].join(" "))
-    .map(({ id, kind, statement }) => ({ id, kind, statement }));
+    .map(({ id, kind, statement }) => {
+      const claim = g.claims.get(id);
+      if (!claim) return { id, kind, statement };
+      const pmids = claim.evidence.map(e => e.result && g.results.get(e.result)?.pmid).filter(Boolean);
+      return { id, kind, statement, pmids: [...new Set(pmids)], premises: claim.premises };
+    });
 }
 
 function trace(key: string) {
@@ -77,8 +82,7 @@ export function reason(name: string, a: Args) {
           const row = e.result ? g.results.get(e.result) : undefined;
           const r = row?.result;
           return { ...e, pmid: row?.pmid, gaps: g.lineGaps(c, e),
-            cohort: r && "cohort" in r ? r.cohort : undefined,
-            endpoint: r && "endpoint" in r ? r.endpoint : undefined,
+            ...(r && resultIndex(r)),
             laterResult: e.result ? g.supersededBy(e.result) : undefined };
         }),
         searches: c.searches,

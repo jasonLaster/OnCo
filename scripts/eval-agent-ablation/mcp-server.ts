@@ -1,5 +1,5 @@
 /** One arm per process. No file, URL, code execution or arbitrary graph query tool. */
-import { appendFileSync } from "node:fs";
+import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 import { parseArgs } from "node:util";
 import { z } from "zod";
@@ -27,9 +27,9 @@ const spec = new Map([
   ["search_papers", tool(paper, "Find papers by title, author, text or PMID.", { query: key, limit })],
   ["read_paper", tool(paper, "Read one paper's available excerpts.", { pmid }, true)],
   ["search_entities", tool(entity, "Find records by name, text, PMID or NCT. Optional kind e.g. paper, trial, drug.", { query: key, kind: key.optional(), limit })],
-  ["get_entity", tool(entity, "Read an entity by ID.", { id: key }, true)],
-  ["get_paper_results", tool(entity, "Read extracted numeric results and source passages by PMID.", { pmid }, true)],
-  ["search_claims", tool(full, "Find claims, cohort IDs and decision models by keywords. Filter by cancer or drug ID or kind (including absence, cohort, model).", { query: key.optional(), cancer: key.optional(), drug: key.optional(), kind: key.optional(), limit })],
+  ["get_entity", tool(entity, "Read an entity by the exact id returned by search_entities. A PMID is not an entity id.", { id: key }, true)],
+  ["get_paper_results", tool(entity, "Read extracted numeric results by PMID digits. Use view=index to locate estimates across a long paper. Default gives source passages and context.", { pmid, view: z.enum(["index", "full"]).optional() }, true)],
+  ["search_claims", tool(full, "Find claims with cited PMIDs, cohort IDs and decision models by keywords. Filter by cancer or drug ID or kind (including absence, cohort, model).", { query: key.optional(), cancer: key.optional(), drug: key.optional(), kind: key.optional(), limit })],
   ["get_claim", tool(full, "Open a claim with its evidence and limitations. Use view=map for linked premises, PMIDs, cohorts, objections and later results.", {
     id: key, view: z.enum(["map", "full"]).optional(),
   }, true)],
@@ -95,7 +95,13 @@ const request = z.object({
   method: z.string(), params: z.record(z.string(), z.unknown()).optional(),
 });
 
-export async function handle(arm: Arm, line: string, log?: string) {
+// A transport reconnect cannot restore spent lookups. Each invocation has
+// its own log and one stdio server. There is no cross-question state.
+export function lookupBudget(limit: number, log?: string) {
+  const spent = log && existsSync(log) ? readFileSync(log, "utf8").split("\n").filter(Boolean).length : 0;
+  return { remaining: Math.max(0, limit - spent) };
+}
+export async function handle(arm: Arm, line: string, log?: string, budget?: ReturnType<typeof lookupBudget>) {
   const failure = (code: number, message: string, id: unknown = null) =>
     ({ jsonrpc: "2.0", id, error: { code, message } });
   let raw: unknown;
@@ -118,7 +124,12 @@ export async function handle(arm: Arm, line: string, log?: string) {
       const tool = typeof params.name === "string" ? params.name : "";
       const args = params.arguments ?? {};
       let text: string, originalBytes: number | undefined, isError = false, found = false;
-      try {
+      const blocked = budget?.remaining === 0;
+      if (blocked) {
+        text = "Lookup allowance exhausted. Answer now using available evidence. Leave unknown fields null.";
+        isError = true;
+      } else try {
+        if (budget) budget.remaining--;
         const value = await invoke(arm, tool, args);
         found = value != null && value !== "" && !(Array.isArray(value) && !value.length) &&
           !(typeof value === "object" && "invalidSituation" in value);
@@ -134,8 +145,9 @@ export async function handle(arm: Arm, line: string, log?: string) {
         text = error instanceof Error && ["Tool unavailable", "Invalid arguments"].includes(error.message)
           ? error.message : "Lookup failed. Check IDs and input schema.";
       }
+      if (budget && !blocked) text += "\n[Evidence lookups remaining: " + budget.remaining + "]";
       if (log) appendFileSync(log, JSON.stringify({
-        ts: new Date().toISOString(), arm, tool, args, resultBytes: Buffer.byteLength(text), originalBytes, isError, found,
+        ts: new Date().toISOString(), arm, tool, args, resultBytes: Buffer.byteLength(text), originalBytes, isError, found, ...(budget && { blocked, remaining: budget.remaining }),
       }) + "\n");
       return ok({ content: [{ type: "text", text }], isError });
     }
@@ -144,11 +156,13 @@ export async function handle(arm: Arm, line: string, log?: string) {
 }
 
 async function main() {
-  const { values } = parseArgs({ options: { arm: { type: "string" }, log: { type: "string" } } });
+  const { values } = parseArgs({ options: { arm: { type: "string" }, log: { type: "string" }, lookups: { type: "string" } } });
   const arm = z.enum(["paper-rag", "entities", "full-graph"]).parse(values.arm);
+  const budget = values.lookups === undefined ? undefined :
+    lookupBudget(z.coerce.number().int().positive().parse(values.lookups), values.log);
   for await (const line of createInterface({ input: process.stdin, crlfDelay: Infinity })) {
     if (!line.trim()) continue;
-    const response = await handle(arm, line, values.log);
+    const response = await handle(arm, line, values.log, budget);
     if (response) process.stdout.write(JSON.stringify(response) + "\n");
   }
 }

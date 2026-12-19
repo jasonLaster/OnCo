@@ -5,7 +5,7 @@ import { join, relative, resolve } from "node:path";
 import { byEntry, byId, fixtureCommands, lineageBuild, lineageVariant, type Suite } from "./catalog";
 import { bundle, definition, empty, inSandbox, newKey, revision, root, workflowReference, type Bundle, type Run } from "./model";
 import { project, obj, safe } from "./score";
-import { available } from "../eval-agent-ablation/conditions";
+import { available, researchLimit } from "../eval-agent-ablation/conditions";
 import { defaultModel, modelLabel } from "../eval-agent-ablation/models";
 import { connection, queue, rpc, save } from "./store";
 
@@ -27,7 +27,8 @@ export function settings(suite: Suite, args = process.argv.slice(2)) {
     const armNames = new Set(arg("--arms")?.split(","));
     const partial = !!(args.includes("--limit") || arg("--limit") || arg("--case") || process.env.ONCO_EVAL_SAMPLE === "1" ||
       (armNames.size && !available(set).every(arm => armNames.has(arm))));
-    const name = set === "evidence" ? "Evidence challenge" : decisions ? "Decision scenarios" : "Original benchmark";
+    const name = set === "research" ? "Open research · " + (args.includes("--unlimited") ? "unlimited" : researchLimit + " lookups") :
+      set === "evidence" ? "Evidence challenge" : decisions ? "Decision scenarios" : "Original benchmark";
     return { mode: partial ? name + " · sample" : name, variant: modelLabel(arg("--model") ?? defaultModel) };
   }
   const mode = ["strict", "check", "strict-all-fields", "bounds", "preflight", "verify-gold", "no-supplement"]
@@ -79,7 +80,7 @@ function begin(suite: Suite, options: { mode?: string; variant?: string }) {
     if (suite.id === "ask-retrieval-diag" && obj(data).excluded) base.variant = "Index exclusion";
     if (suite.id === "reasoning") base.variant = safe(obj(data).version);
     if (suite.id === "efficiency" && !custom) base.variant = safe(obj(obj(data).check).wave);
-    if (suite.id === "agent-ablation" && obj(data).set === "evidence") {
+    if (suite.id === "agent-ablation" && (obj(data).set === "evidence" || obj(data).set === "research")) {
       const results = obj(data).results;
       const versions = Array.isArray(results) ? results.map(x => {
         const ids = obj(x).modelIds;

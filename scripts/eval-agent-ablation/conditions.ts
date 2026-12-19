@@ -7,7 +7,7 @@ export type Condition = typeof conditions[number];
 export const permission = (condition: Condition): Arm => condition === "guided-graph" ? "full-graph" : condition;
 
 export function available(set: string) {
-  return set === "evidence" ? conditions : arms;
+  return set === "evidence" || set === "research" ? conditions : arms;
 }
 
 // Rotate the first condition so the guided run is not always scheduled last.
@@ -19,19 +19,24 @@ export function schedule<T>(tasks: T[], selected: Condition[], rotate: boolean) 
 
 const instruction = "Answer the research question concisely in English. Use the provided evidence tools if available to verify your answer. Distinguish evidence from inference and state uncertainty. Cite only identifiers you can verify. Use PMID or NCT prefixes. Never guess.";
 let guide: string | undefined;
-export function systemPrompt(condition: Condition) {
-  if (condition !== "guided-graph") return instruction;
+// Fixed before the open research run. The named-study pilot completed
+// 23 of 32 graph sessions within eight calls. Keep an unrestricted control.
+export const researchLimit = 8;
+export function systemPrompt(condition: Condition, limit?: number) {
+  const base = limit === undefined ? instruction : instruction +
+    " You have at most " + limit + " evidence tool calls in total if tools are available. Every request counts, including parallel, empty or rejected requests. Stop earlier if the evidence is sufficient.";
+  if (condition !== "guided-graph") return base;
   if (!guide) {
     const file = new URL("../../.claude/skills/use-onco-graph/SKILL.md", import.meta.url);
     const body = readFileSync(file, "utf8").replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "").trim();
     if (!body.startsWith("# ")) throw Error("Invalid graph skill");
     guide = body;
   }
-  return instruction + "\n\n" + guide;
+  return base + "\n\n" + guide;
 }
 
 type Call = {
-  tool: string; isError: boolean; found: boolean; args?: { patientSituation?: unknown };
+  tool: string; isError: boolean; found: boolean; args?: { patientSituation?: unknown }; blocked?: boolean;
   resultBytes: number; originalBytes?: number;
 };
 export function toolAudit(condition: Condition, calls: Call[]) {
@@ -41,6 +46,7 @@ export function toolAudit(condition: Condition, calls: Call[]) {
   const reads = calls.filter(c => c.found && !c.isError && graphOnly(c.tool) && c.tool !== "search_claims" &&
     (c.tool !== "evaluate_decision" || !!c.args?.patientSituation));
   return {
+    blockedCalls: calls.filter(c => c.blocked).length,
     toolNames: calls.map(c => c.tool),
     responseSizes: calls.map(({ resultBytes, originalBytes }) => ({ resultBytes, originalBytes })),
     toolCalls: calls.length, toolErrors: calls.filter(c => c.isError).length,

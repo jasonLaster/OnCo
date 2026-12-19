@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Check, ChevronDown, Link2, X } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, GitFork, Link2, Quote, X } from "lucide-react";
 import { buildUrl, setParams } from "./router";
 import { clinicalPrompt } from "./clinicalPrompt";
 import { ChartTask, ClinicalTask, type FieldMiss } from "./ClinicalTask";
+import { graphLinksForCase } from "./evalGraphLinks";
 import { SearchBox } from "./ui";
 import {
   briefRun, chartRun, judgmentRun, planRun, transferRun, repeatSize, caseKey, coreRun, decisionRun, decisionTopics, evidenceGrade, evidenceRun, evidenceSet, evidenceTools, evidenceTopic, unlimited, hasCorpusGrade, modelTitle, modelSuite, modelTools, scenarioGrade, scenarioRows, uniqueCases,
@@ -522,6 +523,7 @@ export function ScenarioTable({ models, inputs, params }: {
         run: models[0]?.run.key, compare: models[1]?.run.key,
       });
       const prompt = q.input && clinicalPrompt(q.input);
+      const graphLinks = graphLinksForCase(q.id, q.topic || q.input?.group);
       return <div className="ev-task-row" key={q.id}>
         <a className="ev-task-link" href={url} aria-label={"Link to " + q.title} title="Open task link">
           <Link2 size={17} aria-hidden />
@@ -541,6 +543,26 @@ export function ScenarioTable({ models, inputs, params }: {
               prompt ? <ClinicalTask key={models[0]!.run.key} input={q.input} prompt={prompt} url={url}
                 grade={grade} run={models[0]!.run} misses={missedFields(q, names)} sourceLink={sourceLink} /> :
               <ScenarioPrompt key={models.map(m => m.run.key).join("/")} input={q.input} misses={missedFields(q, names)} />}
+            {graphLinks && (
+              <div className="ev-case-graph-bar" aria-label="Explorer decisions and claims for this case">
+                <span className="ev-case-graph-label">Explorer graph:</span>
+                <a className="ev-graph-decision" href={graphLinks.decisionHref}>
+                  <GitFork size={13} aria-hidden="true" />
+                  {graphLinks.decisionLabel}
+                  <ArrowUpRight size={12} aria-hidden="true" />
+                </a>
+                <a className="ev-graph-slice-claims" href={graphLinks.claimsHref}>
+                  <Quote size={12} aria-hidden="true" />
+                  {graphLinks.sliceLabel} claims
+                </a>
+                {graphLinks.claims.map(claim => (
+                  <a key={claim.id} href={claim.href} className="ev-graph-claim-chip">
+                    <code>{claim.id}</code>
+                    <ArrowUpRight size={11} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            )}
             {solo ? (
               <ArmOutcomesGrid
                 q={q}

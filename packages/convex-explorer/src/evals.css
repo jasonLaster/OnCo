@@ -1836,3 +1836,133 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
   .ev-arm-cards { grid-template-columns: 1fr; }
   .ev-arm-compare { padding: 12px; }
 }
+
+
+/* Explorer decision & claim links on runs, cases, and reports */
+.ev-graph-links {
+  margin: 12px 0;
+  border: var(--ev-rule);
+  border-radius: 10px;
+  background: var(--ev-soft);
+  padding: 11px 14px;
+}
+.ev-graph-links summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.ev-graph-links summary > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.ev-graph-links-count {
+  font-size: 12px;
+  color: var(--muted);
+}
+.ev-graph-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 9px;
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: var(--ev-rule);
+}
+.ev-graph-item {
+  background: var(--paper);
+  border: var(--ev-rule);
+  border-radius: 8px;
+  padding: 9px 11px;
+  display: grid;
+  gap: 7px;
+}
+.ev-graph-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ev-graph-decision {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.ev-graph-slice-claims {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.ev-graph-slice-claims:hover { color: var(--accent); }
+.ev-graph-claim-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.ev-graph-claim-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: var(--ev-rule);
+  background: var(--ev-soft);
+  color: var(--ink);
+  font-size: 11px;
+  text-decoration: none;
+  max-width: 100%;
+}
+.ev-graph-claim-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+.ev-graph-claim-chip code {
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 24ch;
+}
+.ev-case-graph-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 10px;
+  margin: 12px 0 4px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: var(--ev-rule);
+  background: var(--ev-soft);
+}
+.ev-case-graph-label {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--muted);
+}
+.ev-report-row-graph {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.ev-report-row-graph a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.ev-report-row-graph a:hover { color: var(--accent); }

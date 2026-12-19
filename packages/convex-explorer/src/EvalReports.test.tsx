@@ -51,6 +51,9 @@ describe("EvalReports", () => {
     for (const caseId of allCaseIds) {
       expect(out).toContain("case=" + caseId);
     }
+    // Explorer decision & claim deep links inside Report #1
+    expect(out).toContain("/slices/indolent-mantle-lymphoma?kind=decision-model&amp;decision=mantle-cell-lymphoma-decision");
+    expect(out).toContain("/claims?sliceId=pancreatic-first");
   });
 
   it("renders an empty state for an unknown report slug", () => {

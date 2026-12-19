@@ -1,7 +1,8 @@
 import { useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowUpRight, CheckCircle2, FileText, MinusCircle, XCircle } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CheckCircle2, FileText, GitFork, MinusCircle, Quote, XCircle } from "lucide-react";
 import { buildUrl } from "./router";
 import { Empty } from "./ui";
+import { graphLinksForCase } from "./evalGraphLinks";
 import {
   EVAL_REPORTS,
   findReport,
@@ -146,6 +147,7 @@ function OutcomeCell({ outcome }: { outcome: CaseOutcome }) {
 function ReportDetail({ report, tabs }: { report: EvalReport; tabs: ReactNode }) {
   const [activeCaseId, setActiveCaseId] = useState(report.caseExamples[0]?.id ?? "");
   const activeCase = report.caseExamples.find(c => c.id === activeCaseId) ?? report.caseExamples[0];
+  const activeGraph = activeCase ? graphLinksForCase(activeCase.id) : undefined;
 
   return (
     <article className="ev-report">
@@ -362,6 +364,18 @@ function ReportDetail({ report, tabs }: { report: EvalReport; tabs: ReactNode })
                 Open full run
                 <ArrowUpRight size={14} />
               </a>
+              {activeGraph && (
+                <>
+                  <a className="ev-report-btn is-subtle" href={activeGraph.decisionHref}>
+                    <GitFork size={13} aria-hidden="true" />
+                    Decision model
+                  </a>
+                  <a className="ev-report-btn is-subtle" href={activeGraph.claimsHref}>
+                    <Quote size={13} aria-hidden="true" />
+                    Slice claims
+                  </a>
+                </>
+              )}
             </div>
           </div>
 
@@ -426,13 +440,22 @@ function ReportDetail({ report, tabs }: { report: EvalReport; tabs: ReactNode })
                     </tr>
                   </thead>
                   <tbody>
-                    {group.rows.map(row => (
+                    {group.rows.map(row => {
+                      const g = graphLinksForCase(row.id);
+                      return (
                       <tr key={row.id}>
                         <th scope="row">
                           <a href={row.href} className="ev-report-case-link">
                             <span>{row.title}</span>
                             <code>{row.id}</code>
                           </a>
+                          {g && (
+                            <div className="ev-report-row-graph">
+                              <a href={g.decisionHref}><GitFork size={11} aria-hidden="true" />{g.decisionLabel}</a>
+                              <span>·</span>
+                              <a href={g.claimsHref}><Quote size={11} aria-hidden="true" />Claims</a>
+                            </div>
+                          )}
                           {row.note && <div className="ev-report-row-note">{row.note}</div>}
                         </th>
                         <td>
@@ -444,7 +467,7 @@ function ReportDetail({ report, tabs }: { report: EvalReport; tabs: ReactNode })
                           </td>
                         ))}
                       </tr>
-                    ))}
+                    );})}
                   </tbody>
                 </table>
               </div>

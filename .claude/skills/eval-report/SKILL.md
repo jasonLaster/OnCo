@@ -71,14 +71,15 @@ Then integrate and deploy:
 1. Add or update assertions in `packages/convex-explorer/src/EvalReports.test.tsx` confirming the new report slug renders its key figures, verbatim excerpts, and direct run + case links.
 2. Fetch `fork/main`, rebase if needed, rerun tests + `npm run build`, commit cleanly, and push to `fork/main` and your branch.
    - Note: `.claude/` is gitignored, so if you also edit a skill under `.claude/skills/`, stage it with `git add -f`.
-3. Stage `packages/convex-explorer` into a clean temp directory (excluding `node_modules`, `dist`, `.vercel`), write `public/build-id.txt` with `git rev-parse HEAD`, and deploy without touching `.vercel/` or running `vercel link`:
+3. Stage `packages/convex-explorer` into a clean temp directory (excluding `node_modules`, `dist`, `.vercel`), write `public/build-id.txt` with `git rev-parse HEAD`, and deploy with `--build-env VITE_CONVEX_URL=https://expert-gazelle-103.convex.cloud` (so production Explorer connects to the hosted Convex deployment instead of falling back to `http://127.0.0.1:3210`), without touching `.vercel/` or running `vercel link`:
 
 ```bash
 STAGE=$(mktemp -d)
 cp -R packages/convex-explorer/. "$STAGE/"
 rm -rf "$STAGE/node_modules" "$STAGE/dist" "$STAGE/.vercel"
+mkdir -p "$STAGE/public"
 git rev-parse HEAD > "$STAGE/public/build-id.txt"
-vercel deploy "$STAGE" --prod --yes --archive=tgz --project onco-explorer --scope jlasters-projects
+vercel deploy "$STAGE" --prod --yes --archive=tgz --project onco-explorer --scope jlasters-projects --build-env VITE_CONVEX_URL=https://expert-gazelle-103.convex.cloud
 rm -rf "$STAGE"
 ```
 

@@ -601,6 +601,10 @@ it("renders the live arm comparison chart, arm-pair comparator, report banner, a
   expect(scoresHtml).toContain('aria-label="Grouped bar chart comparing tool arms on this run"');
   expect(scoresHtml).toContain("Calls (Empty)");
   expect(scoresHtml).toContain("Compare two arms");
+  expect(scoresHtml).toContain("Decisions &amp; claims used in this run");
+  expect(scoresHtml).toContain('/slices/indolent-mantle-lymphoma?kind=decision-model&amp;decision=mantle-cell-lymphoma-decision');
+  expect(scoresHtml).toContain('/claims?sliceId=indolent-mantle-lymphoma&amp;claimId=iml-triangle-i-a-os');
+  expect(scoresHtml).toContain('/slices/pancreatic-first?kind=decision-model&amp;decision=pancreatic-first-decision');
 
   const tableHtml = html(<ScenarioTable models={[{ run: holdoutRun, rows: caseRows }]} inputs={caseInputs} params={q} />);
   expect(tableHtml).toContain("Arm comparison");
@@ -608,4 +612,6 @@ it("renders the live arm comparison chart, arm-pair comparator, report banner, a
   expect(tableHtml).toContain("Reasoning passed · citation missed");
   expect(tableHtml).toContain("Pass (2)");
   expect(tableHtml).toContain("Miss (3)");
+  expect(tableHtml).toContain("Explorer graph:");
+  expect(tableHtml).toContain('/claims?sliceId=pancreatic-first&amp;claimId=panc-adjuvant-harm');
 });

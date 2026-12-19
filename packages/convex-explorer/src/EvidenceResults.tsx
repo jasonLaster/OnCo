@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { ArrowLeftRight, ArrowUpRight, FileText } from "lucide-react";
+import { ArrowLeftRight, ArrowUpRight, FileText, GitFork, Quote } from "lucide-react";
 import { SkillReview, skillSources } from "./SkillReview";
 import { BriefRepeats } from "./BriefRepeats";
 import { linkDifference, comparableAnswer, allIdsInReads, groupDecisions, measured } from "./DecisionResults";
 import { repeatSize, evidenceGrade, hasSensitivity, evidenceSet, evidenceTools, evidenceTopic, researchRun, unlimited, modelSuite, modelTitle, number, type EvalCase, type Run } from "./evalData";
+import { graphLinksForRun } from "./evalGraphLinks";
 import { findReportByRunKey } from "./evalReportsData";
 import { buildUrl, setParams } from "./router";
 
@@ -451,6 +452,14 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
   const showLinks = !!(complex && grade !== "sources" && scores?.table.some(r => r.links));
   const showRoles = !!scores?.table.some(r => r.roles);
   const showCalls = !!scores?.table.some(r => r.calls !== undefined);
+  const runGraph = scores
+    ? graphLinksForRun(
+        scores.cases.map(c => ({
+          id: c.id,
+          group: c.byArm.find(Boolean)?.group,
+        })),
+      )
+    : undefined;
   const rates = scores?.table.map(r => r.score.correct / r.score.total) ?? [];
   const bestRate = rates.length ? Math.max(...rates) : 0;
   const highlightBest = rates.length > 1 && bestRate > Math.min(...rates);
@@ -542,6 +551,44 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
         </table>
       </div>
       <ArmPairCompare run={run} table={scores.table} cases={scores.cases} params={params} charts={charts} clinical={clinical} complex={complex} />
+      {runGraph && runGraph.decisions.length > 0 && (
+        <details className="ev-graph-links" open={runGraph.decisions.length <= 7}>
+          <summary>
+            <span>
+              <GitFork size={15} aria-hidden="true" />
+              <strong>Decisions &amp; claims used in this run</strong>
+            </span>
+            <span className="ev-graph-links-count">
+              {runGraph.decisions.length} {runGraph.decisions.length === 1 ? "decision model" : "decision models"} · {runGraph.totalClaims} key claims
+            </span>
+          </summary>
+          <div className="ev-graph-grid">
+            {runGraph.decisions.map(item => (
+              <div key={item.sliceId + "/" + item.decisionId} className="ev-graph-item">
+                <div className="ev-graph-item-head">
+                  <a className="ev-graph-decision" href={item.decisionHref}>
+                    <GitFork size={13} aria-hidden="true" />
+                    {item.decisionLabel}
+                    <ArrowUpRight size={12} aria-hidden="true" />
+                  </a>
+                  <a className="ev-graph-slice-claims" href={item.claimsHref}>
+                    <Quote size={12} aria-hidden="true" />
+                    All {item.sliceLabel} claims
+                  </a>
+                </div>
+                <div className="ev-graph-claim-chips">
+                  {item.claims.map(claim => (
+                    <a key={claim.id} href={claim.href} className="ev-graph-claim-chip">
+                      <code>{claim.id}</code>
+                      <ArrowUpRight size={11} aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
       {complex && scores.entities && <div className="ev-paired" aria-live="polite">
         <div><strong>Graph vs. entities</strong>
           <span>{scores.entities.gained} graph only · {scores.entities.lost} entities only · {scores.entities.total - scores.entities.gained - scores.entities.lost} tied</span>

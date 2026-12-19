@@ -10,10 +10,11 @@ import { Empty, SearchBox, Skeleton } from "./ui";
 import {
   attention, cases, compareCases, date, delta, evals, filterCases, fraction, gateMiss, latestRun, number, sample, source, status, trend, value,
   chartWindow, evalName, filterInputs, historyFilter, matchesEval, modelName, modelTitle, modelPair, modelSuite, sources, studyPeer,
-  compatibleRuns, coreRun, decisionPair, decisionRun, decisionTopics, hasCorpusGrade, isOpus, modelTools as tools, opusRun, scenarioGrade, scenarioTopic, scoreScope, taskPrefix, toolAudit,
+  compatibleRuns, coreRun, decisionPair, decisionRun, decisionTopics, evidenceGrade, evidenceOpus, evidenceRun, evidenceSet, evidenceTools, evidenceTopic, evidenceTopics, researchTopics, unlimited, hasCorpusGrade, isOpus, modelTools as tools, opusRun, scenarioGrade, scenarioTopic, scoreScope, taskPrefix, toolAudit,
   type Detail, type EvalCase, type EvalInput, type FileCheck, type Metric, type Run, type Suite,
 } from "./evalData";
 import { criteria, ModelSets, ScenarioPrompt, ScenarioTable, toolOutcomes } from "./DecisionResults";
+import { EvidenceScores } from "./EvidenceResults";
 import "./evals.css";
 
 type Params = Record<string, string | undefined>;
@@ -21,22 +22,24 @@ const url = (id = "", params: Params = {}) => buildUrl("evals", id, params);
 const shortLabel = (run: Run) => {
   const label = run.at.includes("T") ? run.at.slice(5, 10) + " · " + run.at.slice(11, 19) + " UTC"
     : run.source === "study" && run.variant ? run.variant.split(" · ")[0] : run.at;
-  return (decisionRun(run) || coreRun(run) ? modelName(run) + " · " : "") + label + " · " + run.key.slice(0, 5);
+  return (decisionRun(run) || coreRun(run) || evidenceRun(run) ? modelName(run) + " · " : "") + label + " · " + run.key.slice(0, 5);
 };
 const listingParams = (params: URLSearchParams) => Object.fromEntries(
   ["q", "order", "family", "status", "view", "suite", "source", "through"].map(k => [k, params.get(k) ?? undefined]),
 );
 const modelContext = (suite?: string, params?: URLSearchParams) => suite === modelSuite && params ?
-  { set: params.get("set") ?? undefined, topic: params.get("topic") ?? undefined, grade: params.get("grade") ?? undefined } : {};
+  { set: params.get("set") ?? undefined, budget: params.get("budget") ?? undefined, topic: params.get("topic") ?? undefined, grade: params.get("grade") ?? undefined } : {};
 
 export function runUrl(run: Run, compare?: string, params?: URLSearchParams) {
   const context: Params = params ? listingParams(params) : {};
   const decision = decisionRun(run);
-  const grade = decision ? params?.get("grade") === "strict" ? "strict" : undefined :
+  const evidence = evidenceRun(run);
+  const grade = evidence ? evidenceGrade(params?.get("grade") ?? null) || undefined : decision ? params?.get("grade") === "strict" ? "strict" : undefined :
     run.suite === modelSuite && params?.get("grade") === "task" ? "task" : undefined;
   return url(context.suite === run.suite && !context.view ? "" : run.suite, {
-    ...context, run: run.key, compare, grade, set: decision ? "decisions" : undefined,
-    topic: decision ? params?.get("topic") ?? undefined : undefined,
+    ...context, run: run.key, compare, grade, set: evidence ? evidenceSet(run) : decision ? "decisions" : undefined,
+    budget: unlimited(run) ? "unlimited" : undefined,
+    topic: (decision || evidence) && (!params?.has("set") || params.get("set") === (decision ? "decisions" : evidenceSet(run))) ? params?.get("topic") ?? undefined : undefined,
   });
 }
 const icons: Record<string, LucideIcon> = {
@@ -57,7 +60,7 @@ function countText(n: number, singular: string, plural = singular + "s") {
   return number(n) + " " + (n === 1 ? singular : plural);
 }
 function SourceMark({ run }: { run: Run }) {
-  return <span className="ev-origin">{source(run)}{run.variant && " · " + (coreRun(run) || decisionRun(run) ? modelTitle(run) : run.variant)}</span>;
+  return <span className="ev-origin">{source(run)}{run.variant && " · " + (coreRun(run) || decisionRun(run) || evidenceRun(run) ? modelTitle(run) : run.variant)}</span>;
 }
 export function MiniTrend({ suite, run = latestRun(suite) }: { suite: Suite; run?: Run }) {
   const primary = run?.metrics[0];
@@ -181,7 +184,7 @@ export function EvalTypeFilter({ catalog, selected, tests = false }: {
     menu.current?.focus({ preventScroll: true });
     setParams({
       suite, run: undefined, compare: undefined, case: undefined, p: undefined, outcome: undefined,
-      status: undefined, q: undefined, family: undefined, grade: undefined, set: undefined, topic: undefined,
+      status: undefined, q: undefined, family: undefined, grade: undefined, set: undefined, topic: undefined, budget: undefined,
     });
   }
   return (
@@ -378,7 +381,7 @@ function CaseList({ detail, params, baseline, more, all }: {
   detail: Detail; params: URLSearchParams; baseline?: Detail; more: ReturnType<typeof useCasePages>; all: EvalCase[];
 }) {
   const { run, pages } = detail;
-  const grouped = decisionRun(run) || coreRun(run);
+  const grouped = decisionRun(run) || coreRun(run) || evidenceRun(run);
   const scenarioInputs = useQuery(evals.inputs, grouped && run.inputs ? { suite: run.suite, version: run.inputs } : "skip");
   const q = params.get("case") ?? "", filter = params.get("outcome") ?? "";
   const { loadMore, status } = more;
@@ -498,7 +501,7 @@ function RunPanel({ suite, detail, baseline, problem, params, runs }: {
 }) {
   const run = detail.run;
   const decision = decisionRun(run);
-  const invocationRows = decision || coreRun(run);
+  const invocationRows = decision || coreRun(run) || evidenceRun(run);
   const audit = toolAudit(run);
   const modelChart = suite.id === modelSuite && (run.source === "study" || invocationRows) && !run.exclusion && run.metrics.length > 0;
   const more = useCasePages(detail);
@@ -562,7 +565,8 @@ function SuiteDetail({ suite, params, inline = false }: { suite: Suite; params: 
   const toggle = url(browsing && !view && params.get("suite") === suite.id ? "" : suite.id,
     { ...Object.fromEntries(params), view: browsing ? view : "inputs",
     from: browsing ? undefined : view, input: undefined, ip: undefined,
-    group: !browsing && suite.id === modelSuite ? scenarioTopic(params.get("topic")) : undefined });
+    group: !browsing && suite.id === modelSuite ? (params.get("set") === "research" || params.get("set") === "evidence" ?
+      evidenceTopic(params.get("topic"), params.get("set") === "research") : scenarioTopic(params.get("topic"))) : undefined });
   const latest = latestRun(suite, params.get("status") === "excluded");
   // Pinning a run or comparison always wins. The catalog only carries the first
   // score, so wait for full history before choosing a complete Opus benchmark.
@@ -571,20 +575,33 @@ function SuiteDetail({ suite, params, inline = false }: { suite: Suite; params: 
   const runs = history.results.length ? history.results : suite.recent;
   const models = suite.id === modelSuite && auto;
   const requested = params.get("set");
-  const core = requested === "core" || params.get("grade") === "task";
-  const opus = models ? opusRun(history.results, core) : undefined;
-  const decisions = models && !core && !opus ? decisionPair(history.results) : undefined;
+  const challenge = requested === "evidence" || requested === "research";
+  const uncapped = requested === "research" && params.get("budget") === "unlimited";
+  const core = !challenge && (requested === "core" || params.get("grade") === "task");
+  // A topic, grading rule or old case link without a set still addresses the
+  // previous decision bank. Only a complete challenge can replace the default.
+  const preferEvidence = challenge || (!requested && !params.has("topic") && !params.has("grade") &&
+    !params.has("case") && !params.has("outcome"));
+  // A newer sample or a different bank can precede the preferred run by
+  // several pages. Fall back only when we've seen the entire history.
+  const exhausted = history.status === "Exhausted";
+  const evidence = models && preferEvidence ?
+    evidenceOpus(history.results, requested === "evidence" ? "evidence" : "research", uncapped) ??
+      (!requested && exhausted ? evidenceOpus(history.results, "evidence") : undefined) : undefined;
+  const opus = models ? evidence ?? (!challenge && (!preferEvidence || exhausted) ? opusRun(history.results, core) : undefined) : undefined;
+  const decisions = models && !challenge && !core && !opus ? decisionPair(history.results) : undefined;
   const seek = models && !opus && history.status === "CanLoadMore";
   const fetchHistory = history.loadMore;
   useEffect(() => { if (seek) fetchHistory(60); }, [seek, fetchHistory, history.results.length]);
-  const preferStudy = models && !opus && !decisions && requested !== "decisions";
+  const preferStudy = models && !challenge && !opus && !decisions && requested !== "decisions";
   const recentPair = preferStudy ? modelPair(suite.recent) : undefined;
   const findStudy = preferStudy && !recentPair;
   const studies = usePaginatedQuery(evals.history, findStudy ? { suite: modelSuite, source: "study" } : "skip",
     { initialNumItems: 60 });
   const pair = decisions ?? recentPair ?? (findStudy ? modelPair(studies.results) : undefined);
-  const fallback = models && requested === "decisions" ? runs.find(r => decisionRun(r) && !r.exclusion) :
-    models && requested === "core" ? runs.find(r => !decisionRun(r) && !r.exclusion) : latest;
+  const fallback = models && challenge ? runs.find(r => evidenceRun(r) && evidenceSet(r) === requested && unlimited(r) === uncapped && !r.exclusion) :
+    models && requested === "decisions" ? runs.find(r => decisionRun(r) && !r.exclusion) :
+    models && requested === "core" ? runs.find(r => !decisionRun(r) && !evidenceRun(r) && !r.exclusion) : latest;
   const key = params.get("run") || opus?.key || pair?.run.key || fallback?.key;
   const compare = params.get("compare") || (!opus && auto ? pair?.other.key || studyPeer(fallback, suite.recent)?.key : undefined);
   const detail = useQuery(evals.detail, !browsing && key ? { key, page: 0 } : "skip");
@@ -642,7 +659,7 @@ function SuiteDetail({ suite, params, inline = false }: { suite: Suite; params: 
                     <span><strong>{r.metrics[0] ? value(r.metrics[0]) : "—"}</strong>
                       {r.suite === modelSuite && r.metrics[0] && " " + metricName(r.metrics[0].name)} <Badge run={r} /></span>
                     <SourceMark run={r} />
-                    {(decisionRun(r) || coreRun(r)) && <small className="ev-history-mode">{scoreScope(r)}</small>}
+                    {(decisionRun(r) || coreRun(r) || evidenceRun(r)) && <small className="ev-history-mode">{scoreScope(r)}</small>}
                   </a>
                   {r.key !== key && !!r.metrics.length && !!detail?.run.metrics.length && compatibleRuns(detail.run, r) && <button title={r.key === compare ? "Clear comparison" : "Use as baseline"}
                     aria-label={(r.key === compare ? "Remove baseline " : "Compare with ") + date(r.at) + " " + (r.variant ?? r.key.slice(0, 6))}
@@ -672,6 +689,10 @@ export function EvalTabs({ selected, view, params }: { selected?: string; view?:
 }
 
 function modelDescription(params: URLSearchParams) {
+  if (!params.get("view") && params.get("set") === "research")
+    return "Find the studies, check the numbers and test when the decision changes.";
+  if (!params.get("view") && params.get("set") === "evidence")
+    return "How does graph guidance change Opus’s answers and sources?";
   if (!params.get("view") && params.get("set") === "decisions") {
     if (params.get("topic") === "nipple") return "Residual tumor, recurrence and treatment timing.";
     if (params.get("topic") === "adjuvant") return "Olaparib, Trodelvy and capecitabine after surgery.";
@@ -710,7 +731,7 @@ export function Evals({ id, params }: { id: string; params: URLSearchParams }) {
 }
 
 function metricName(name: string) {
-  for (const [id, label] of tools) {
+  for (const [id, label] of evidenceTools) {
     if (name === id || name.endsWith(" · " + id)) return name.slice(0, -id.length) + label;
     if (name.startsWith(id + " ")) return label + name.slice(id.length);
   }
@@ -730,6 +751,7 @@ function ToolChange({ stats, bare }: { stats?: NonNullable<ReturnType<typeof too
 export function AgentScores({ selected, baseline, taskGrade, params = new URLSearchParams(), rows }: {
   selected: Run; baseline?: Run; taskGrade?: boolean; params?: URLSearchParams; rows?: EvalCase[];
 }) {
+  if (evidenceRun(selected)) return <EvidenceScores run={selected} rows={rows ?? []} params={params} />;
   const decision = decisionRun(selected), core = coreRun(selected);
   const runs = baseline && !baseline.exclusion && (decision || core ? compatibleRuns(selected, baseline) : baseline.source === "study")
     ? [selected, baseline] : [selected];
@@ -931,7 +953,9 @@ export function InputList({ rows, params, version }: { rows: EvalInput[]; params
           <span className="ev-input-context"><code>{row.id}</code><span>{row.group}</span>{row.topic && <span>{row.topic}</span>}</span>
           {row.id !== row.title && <span className="ev-input-title">{row.title}</span>}
         </>;
-        if (row.group === decisionTopics.nipple || row.group === decisionTopics.adjuvant) return (
+        if (row.group === decisionTopics.nipple || row.group === decisionTopics.adjuvant ||
+          row.group === evidenceTopics.nipple || row.group === evidenceTopics.adjuvant ||
+          row.group === researchTopics.nipple || row.group === researchTopics.adjuvant) return (
           <details className="ev-input-row" key={key}>
             <summary className="ev-inset"><span className="ev-input-context"><code>{row.id}</code>{row.group}
               <strong>{row.topic}</strong></span><ChevronDown size={16} /></summary>

@@ -1,0 +1,115 @@
+import { renderToStaticMarkup as html } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { AgentScores, EvalTabs, runUrl } from "./Evals";
+import { ModelSets, ScenarioTable, groupDecisions } from "./DecisionResults";
+import { evidenceBreakdown } from "./EvidenceResults";
+import {
+  compatibleRuns, evidenceOpus, evidenceTools, modelSuite, opusRun, researchTopics, sample,
+  type EvalCase, type EvalInput, type Metric, type Run,
+} from "./evalData";
+
+const params = (q = "") => new URLSearchParams("suite=agent-ablation&set=research&" + q);
+const fraction = (name: string, value: number, total = 1): Metric => ({ name, value, total, unit: "fraction" });
+const count = (name: string, value: number): Metric => ({ name, value, unit: "number" });
+const make = (n: number, mode: string, patch: Partial<Run> = {}): Run => ({
+  key: mode, suite: modelSuite, source: "command", status: "complete", at: "2026-12-19", variant: "Opus · 5.5",
+  dirty: false, commit: "version", inputs: "inputs", exit: 0, cases: n * 5, misses: n, mode,
+  metrics: evidenceTools.flatMap(([arm]) => ["", "Answer · ", "Sources · "].map(prefix => fraction(prefix + arm, n - 1, n))),
+  ...patch,
+});
+const capped = make(12, "Open research · 8 lookups");
+const uncapped = make(12, "Open research · unlimited");
+const named = make(16, "Evidence challenge");
+const inputs: EvalInput[] = [
+  { group: researchTopics.nipple, id: "one", title: "Find the recovery time.", topic: "Timing", records: ["PMID 12345678"], rubric: [["gap — Time gap"]] },
+  { group: researchTopics.adjuvant, id: "two", title: "Check the sources.", topic: "Trial roles" },
+];
+const rows: EvalCase[] = inputs.flatMap(({ id, group }) => evidenceTools.map(([arm], i): EvalCase => {
+  const answer = !(id === "two" && i === 4);
+  const sources = !(id === "one" && i !== 4);
+  return { id, group: group + " · " + arm, state: answer && sources ? "pass" : "miss",
+    detail: answer ? sources ? undefined : "Source (paper)" : "Numbers (gap)",
+    metrics: [
+      count("Tool calls", i ? 5 : 0), count("Empty lookups", 0), count("Blocked calls", 0),
+      ...(i > 2 ? [count("Graph-only calls", 2), count("Graph reads", id === "two" ? 0 : 1)] : []),
+      fraction("Answer", Number(answer)), fraction("Sources", Number(sources)),
+      fraction("Numbers", Number(answer)), fraction("Decisions and limits", 2, 2),
+      fraction("Answer fields", 2 + Number(answer), 3), fraction("Source roles", 1 + Number(sources), 2),
+      fraction("Strict response", Number(answer && sources && i !== 4)),
+    ] };
+})).reverse();
+const run = { ...capped, key: "pinned", cases: rows.length };
+const select = (q: string) => groupDecisions([{ run, rows }], inputs, params(q)).map(x => x.id);
+
+describe("Opus evidence comparisons", () => {
+  it("keeps study selection, research budgets and previous benchmarks distinct", () => {
+    const partial = { ...capped, mode: capped.mode + " · sample" };
+    const history = [partial, uncapped, named, capped];
+    expect(sample(partial)).toBe(true);
+    expect(evidenceOpus(history, "research")).toBe(capped);
+    expect(evidenceOpus(history, "research", true)).toBe(uncapped);
+    expect(evidenceOpus(history, "evidence")).toBe(named);
+    expect(opusRun(history, false)).toBeUndefined();
+    for (const patch of [{ source: "study" as const }, { dirty: true }, { exit: 1 }, { inputs: undefined },
+      { exclusion: { reason: "excluded", at: "" } }, { variant: "Sonnet" }, { cases: 80 }, { metrics: capped.metrics.slice(1) },
+      { metrics: [...capped.metrics, count("guided-graph errors", 1)] }]) {
+      expect(evidenceOpus([{ ...capped, ...patch }, capped], "research")).toBe(capped);
+    }
+    expect(compatibleRuns(uncapped, capped)).toBe(false);
+    expect(compatibleRuns(named, capped)).toBe(false);
+    expect(compatibleRuns({ ...capped, mode: "Decision scenarios" }, capped)).toBe(false);
+  });
+
+  it("changes the pass rule without hiding field-level misses or altering the score denominator", () => {
+    expect(select("outcome=skill-gain")).toEqual(["one"]);
+    expect(select("outcome=skill-loss")).toEqual(["two"]);
+    expect(select("outcome=skill")).toEqual(["one", "two"]);
+    expect(select("outcome=skill-rag&topic=adjuvant")).toEqual(["two"]);
+    expect(select("outcome=skill&grade=answer")).toEqual(["two"]);
+    expect(select("outcome=skill&grade=sources")).toEqual(["one"]);
+    expect(select("outcome=skill&grade=strict")).toEqual(["two"]);
+    expect(select("outcome=source-only")).toEqual(["one"]);
+    expect(select("outcome=graph-read")).toEqual(["one"]);
+    expect(select("outcome=no-read")).toEqual(["two"]);
+    expect(select("case=12345678")).toEqual(["one"]);
+    const scores = evidenceBreakdown(run, rows, params("case=two&outcome=skill-loss"))!;
+    expect(scores.paired).toEqual({ gained: 1, lost: 1, total: 2 });
+    expect(scores.table[4]).toMatchObject({ reads: 1, fields: { correct: 5, total: 6 }, roles: { correct: 4, total: 4 } });
+    expect(evidenceBreakdown(run, rows, params("topic=nipple"))!.paired).toEqual({ gained: 1, lost: 0, total: 1 });
+  });
+
+  it("never counts absent or ambiguous results as a change", () => {
+    expect(evidenceBreakdown(run, rows.slice(1), params())).toBeUndefined();
+    expect(evidenceBreakdown(run, [rows[1]!, ...rows.slice(1)], params())).toBeUndefined();
+    const missed = rows.map((r, i) => i ? r : { ...r, detail: "Invocation failed" });
+    expect(evidenceBreakdown(run, missed, params())!.paired).toEqual({ gained: 1, lost: 0, total: 1 });
+    expect(groupDecisions([{ run, rows: missed }], inputs, params("outcome=skill-loss"))).toHaveLength(0);
+    const subset = rows.filter(r => r.group?.endsWith("graph"));
+    expect(evidenceBreakdown({ ...run, cases: 4 }, subset, params())!.paired?.total).toBe(2);
+    expect(evidenceBreakdown({ ...run, cases: 4 }, subset, params())!.rag).toBeUndefined();
+    const missing = rows.map((row, i) => i ? row : { ...row, metrics: [] });
+    expect(evidenceBreakdown(run, missing, params())!.table[4]?.reads).toBeUndefined();
+    expect(evidenceBreakdown(run, missing, params("grade=sources"))).toBeUndefined();
+  });
+
+  it("keeps the fifth condition, exact publication link and lookup choice in the rendered view", () => {
+    const q = params("budget=unlimited&run=pinned&case=one&grade=sources");
+    const r = { ...run, mode: uncapped.mode };
+    const nav = html(<ModelSets run={r} params={q} />);
+    expect(nav).toContain('aria-label="Open research" aria-current="page"');
+    expect(nav).toContain('aria-label="Named studies"');
+    expect(nav).toContain("topic=adjuvant&amp;grade=sources&amp;budget=unlimited&amp;run=pinned");
+    expect(html(<EvalTabs selected={modelSuite} params={q} />).match(/budget=unlimited/g)).toHaveLength(3);
+    expect(runUrl(r, undefined, q)).toContain("grade=sources&set=research&budget=unlimited");
+    expect(runUrl(named, undefined, q)).not.toContain("budget=");
+    const scores = html(<AgentScores selected={r} rows={rows} params={q} />);
+    for (const text of ["Graph + skill", "Adding the skill", "1 gained", "0 lost", "Lookup allowance",
+      "Review changes", "Sources only", "1 of 2"]) expect(scores).toContain(text);
+    const results = html(<ScenarioTable models={[{ run: r, rows }]} inputs={inputs} params={q} />);
+    expect(results).toContain('aria-label="Graph + skill · Pass"');
+    expect(results).toContain("https://pubmed.ncbi.nlm.nih.gov/12345678/");
+    expect(results).toContain("evidence read");
+    expect(results).toContain("1/2 source roles");
+    expect(results).not.toContain("Trial roles");
+  });
+});

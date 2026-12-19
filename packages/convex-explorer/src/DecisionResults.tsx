@@ -3,32 +3,39 @@ import { Check, ChevronDown, Link2, X } from "lucide-react";
 import { buildUrl, setParams } from "./router";
 import { SearchBox } from "./ui";
 import {
-  caseKey, coreRun, decisionRun, decisionTopics, hasCorpusGrade, modelTitle, modelSuite, modelTools, scenarioGrade, scenarioRows, uniqueCases,
+  caseKey, coreRun, decisionRun, decisionTopics, evidenceGrade, evidenceRun, evidenceSet, evidenceTools, evidenceTopics, researchRun, researchTopics, unlimited, hasCorpusGrade, modelTitle, modelSuite, modelTools, scenarioGrade, scenarioRows, uniqueCases,
   type EvalCase, type EvalInput, type Run,
 } from "./evalData";
 
 export function ModelSets({ run, params }: { run: Run; params: URLSearchParams }) {
-  const current = decisionRun(run);
+  const evidence = evidenceRun(run), decisions = decisionRun(run);
+  const current = evidence ? evidenceSet(run) : decisions ? "decisions" : "core";
   const { topic, strict } = scenarioGrade(run, params);
+  const grade = evidence ? evidenceGrade(params.get("grade")) || undefined : strict ? "strict" : undefined;
   const pages = [
-    ["", "All decisions", "All"], ["nipple", decisionTopics.nipple, "Nipple margin"],
-    ["adjuvant", decisionTopics.adjuvant, "Adjuvant"], ["core", "Original benchmark", "Original"],
+    ["research", "Research", "Open research"], ["evidence", "Studies", "Named studies"],
+    ["decisions", "Decisions", "Decisions"], ["core", "Original", "Original benchmark"],
   ] as const;
-  return (
+  return <>
     <div role="navigation" className="ev-model-sets" aria-label="Model comparison questions">
-      {pages.map(([key, name, short]) => {
-        const core = key === "core";
-        const active = core ? !current : current && (key ? topic === name : !topic);
-        const selected = !core && current;
-        return <a key={name} aria-label={name} aria-current={active ? "page" : undefined} href={buildUrl("evals", "", {
-          suite: modelSuite, set: core ? "core" : "decisions", topic: core ? undefined : key,
-          grade: selected && strict ? "strict" : undefined,
-          run: selected ? params.get("run") ?? undefined : undefined,
-          compare: selected ? params.get("compare") ?? undefined : undefined,
-        })}><span>{short}<span className="ev-set-long">{name.slice(short.length)}</span></span></a>;
-      })}
+      {pages.map(([set, label, name]) =>
+        <a key={set} aria-label={name} aria-current={current === set ? "page" : undefined}
+          href={buildUrl("evals", "", { suite: modelSuite, set })}>
+          <span className="ev-set-long">{name}</span><span className="ev-set-short">{label}</span>
+        </a>)}
     </div>
-  );
+    {(evidence || decisions) && <div role="navigation" className="ev-question-topics" aria-label="Clinical topic">
+      {(["", "nipple", "adjuvant"] as const).map(key => {
+        const active = key ? topic === (researchRun(run) ? researchTopics : evidence ? evidenceTopics : decisionTopics)[key] : !topic;
+        const label = key ? decisionTopics[key] : evidence ? "All cases" : "All decisions";
+        return <a key={key} aria-label={label} aria-current={active ? "page" : undefined}
+          href={buildUrl("evals", "", { suite: modelSuite, set: current, topic: key, grade, budget: unlimited(run) ? "unlimited" : undefined,
+            run: params.get("run") ?? undefined, compare: decisions ? params.get("compare") ?? undefined : undefined })}>
+          {key === "adjuvant" ? <>Adjuvant<span className="ev-set-long">&nbsp;planning</span></> : label}
+        </a>;
+      })}
+    </div>}
+  </>;
 }
 
 function sourceLink(id: string) {
@@ -84,15 +91,24 @@ function taskRows(rows: EvalCase[], task: boolean) {
   });
 }
 
-const graphCount = (row?: EvalCase | null) => row?.metrics.find(m => m.name === "Graph-only calls")?.value;
+export const measured = (row: EvalCase | null | undefined, key: string) => row?.metrics.find(m => m.name === key)?.value;
+const graphCount = (row?: EvalCase | null) => measured(row, "Graph-only calls");
+export const skillFilters = [
+  ["skill", "Skill changed the result"], ["skill-gain", "Skill gained a pass"], ["skill-loss", "Skill lost a pass"],
+  ["skill-rag", "Skill differs from simple RAG"], ["source-only", "Answer right, sources missed"],
+  ["graph-read", "Read graph evidence"], ["no-read", "Skill skipped graph evidence"],
+] as const;
 
 export function groupDecisions(models: ModelCases[], inputs: EvalInput[], params: URLSearchParams) {
   if (!models[0]) return [];
   const core = coreRun(models[0].run);
   const { topic, strict } = scenarioGrade(models[0].run, core ? new URLSearchParams() : params);
+  const evidence = evidenceRun(models[0].run);
+  const tools = evidence ? evidenceTools : modelTools;
+  const grade = evidence ? evidenceGrade(params.get("grade")) : "";
   const task = params.get("grade") === "task";
   const corpus = core && !task && hasCorpusGrade(models[0].run);
-  const grouped = models.map(({ rows }) => core ? taskRows(rows, task) : scenarioRows(rows, topic, strict));
+  const grouped = models.map(({ rows }) => core ? taskRows(rows, task) : scenarioRows(rows, topic, strict, grade));
   const indexed = grouped.map(rows => uniqueCases(rows));
   const questions = new Map<string, Question>();
   const inputOrder = new Map(inputs.map((item, i) => [item.id, i]));
@@ -100,7 +116,7 @@ export function groupDecisions(models: ModelCases[], inputs: EvalInput[], params
     if (questions.has(row.id)) continue;
     const group = row.group?.split(" · ")[0] ?? "";
     const input = inputs.find(q => q.id === row.id && (core || q.group === group));
-    const byModel = indexed.map(map => modelTools.map(([arm]) =>
+    const byModel = indexed.map(map => tools.map(([arm]) =>
       map.get(caseKey({ ...row, group: core ? arm : group + " · " + arm }))));
     questions.set(row.id, { id: row.id, title: input?.topic ?? input?.title ?? row.title ?? row.id,
       topic: core && input ? categories[input.group] ?? input.group : core ? "" : group, input, byModel });
@@ -115,7 +131,7 @@ export function groupDecisions(models: ModelCases[], inputs: EvalInput[], params
       .some(s => s?.toLowerCase().includes(search))) return false;
     if (core && outcome && criteria.some(([code]) => code === outcome))
       return q.byModel.flat().some(row => row?.detail?.split(" · ").includes(outcome));
-    if (outcome === "graph") return q.byModel.some(rows => (graphCount(rows[3]) ?? 0) > 0);
+    if (outcome === "graph") return q.byModel.some(rows => rows.slice(3).some(row => (graphCount(row) ?? 0) > 0));
     if (outcome === "issues") return q.byModel.flat().some(r => r?.state === "miss");
     if (outcome === "used" || outcome === "unused") {
       const calls = q.byModel.flat().filter(Boolean).map(row => row?.metrics.find(m => m.name === "Tool calls")?.value);
@@ -124,7 +140,20 @@ export function groupDecisions(models: ModelCases[], inputs: EvalInput[], params
     }
     const [selected, other] = q.byModel;
     if (selected && !other) {
-      const [bare, rag, entities, graph] = selected;
+      const [bare, rag, entities, graph, skill] = selected;
+      if (evidence) {
+        if (outcome === "source-only") return selected.some(r => measured(r, "Answer") === 1 && measured(r, "Sources") === 0);
+        if (outcome === "no-read") return measured(skill, "Graph reads") === 0;
+        if (outcome === "graph-read") return selected.slice(3).some(r => (measured(r, "Graph reads") ?? 0) > 0);
+        if ((outcome === "skill" || outcome === "skill-loss" || outcome === "skill-gain" || outcome === "skill-rag") &&
+            (skill?.detail === "Invocation failed" || (outcome === "skill-rag" ? rag : graph)?.detail === "Invocation failed")) return false;
+        if (outcome === "skill-gain") return skill?.state === "pass" && graph?.state === "miss";
+        if (outcome === "skill-loss") return skill?.state === "miss" && graph?.state === "pass";
+        if (outcome === "skill" || outcome === "skill-rag") {
+          const peer = outcome === "skill" ? graph : rag;
+          return !!skill && !!peer && ((skill.state === "pass" && peer.state === "miss") || (skill.state === "miss" && peer.state === "pass"));
+        }
+      }
       if (outcome === "tools") return selected.some(r => r?.state === "pass") && selected.some(r => r?.state === "miss");
       if (outcome === "gained") return graph?.state === "pass" && bare?.state === "miss";
       if (outcome === "lost") return graph?.state === "miss" && bare?.state === "pass";
@@ -168,13 +197,14 @@ export function toolOutcomes(run: Run, rows: EvalCase[], params: URLSearchParams
   });
 }
 
-function ToolCells({ rows }: { rows?: Question["byModel"][number] }) {
-  return <span className="ev-tool-cells" role={rows ? "group" : undefined} aria-label={rows ? count(rows) + " tool sets passed" : undefined}>{modelTools.map(([arm, name], i) => {
-    if (!rows) return <span key={arm} title={name}>{["None", "RAG", "Entities", "Graph"][i]}</span>;
+function ToolCells({ rows, evidence }: { rows?: Question["byModel"][number]; evidence: boolean }) {
+  const tools = evidence ? evidenceTools : modelTools;
+  return <span className="ev-tool-cells" role={rows ? "group" : undefined} aria-label={rows ? count(rows) + " tool sets passed" : undefined}>{tools.map(([arm, name], i) => {
+    if (!rows) return <span key={arm} title={name}>{["None", "RAG", "Entities", "Graph", "Skill"][i]}</span>;
     const item = rows[i];
-    const label = item ? item.state === "pass" ? "Pass" : "Miss" : "No result";
+    const label = item?.state === "pass" ? "Pass" : item?.state === "miss" ? "Miss" : "No result";
     return <span key={arm} className={item ? "is-" + item.state : undefined} role="img" title={name + " · " + label}
-      aria-label={name + " · " + label}>{!item ? "—" : item.state === "pass" ? <Check size={15} /> : <X size={15} />}</span>;
+      aria-label={name + " · " + label}>{!item || item.state === "gap" ? "—" : item.state === "pass" ? <Check size={15} /> : <X size={15} />}</span>;
   })}</span>;
 }
 
@@ -204,22 +234,29 @@ export function ScenarioTable({ models, inputs, params }: {
   const core = coreRun(models[0].run);
   const { topic, strict } = scenarioGrade(models[0].run, core ? new URLSearchParams() : params);
   const corpus = core && params.get("grade") !== "task" && hasCorpusGrade(models[0].run);
+  const evidence = evidenceRun(models[0].run);
+  const tools = evidence ? evidenceTools : modelTools;
+  const grade = evidence ? evidenceGrade(params.get("grade")) : "";
   const names = models.map(m => modelTitle(m.run));
   const audited = models.some(m => m.rows.some(r => graphCount(r) !== undefined));
   const solo = models.length === 1;
   const noun = core ? "tasks" : "scenarios";
-  return <section className="ev-panel ev-scenarios" data-paired={!solo} id="eval-cases" tabIndex={-1}>
+  const context = evidence ? { set: evidenceSet(models[0].run), budget: unlimited(models[0].run) ? "unlimited" : undefined } : {};
+  return <section className="ev-panel ev-scenarios" data-paired={!solo} data-evidence={evidence} id="eval-cases" tabIndex={-1}>
     <div className="ev-case-head">
-      <h2 aria-live="polite">{topic || (core ? "Original tasks" : "Scenarios")} <span>{questions.length}</span></h2>
+      <h2 aria-live="polite">{topic || (core ? "Original tasks" : evidence ? "Evidence cases" : "Scenarios")} <span>{questions.length}</span></h2>
       <div className="ev-toolbar">
-        <SearchBox value={params.get("case") ?? ""} onChange={s => setParams({ case: s })} placeholder={"Search " + noun} />
+        <SearchBox value={params.get("case") ?? ""} onChange={s => setParams({ ...context, case: s })} placeholder={"Search " + noun} />
         <select aria-label={"Filter " + noun} value={models.length < 2 && params.get("outcome") === "changed" ? "" : params.get("outcome") ?? ""}
-          onChange={e => setParams({ outcome: e.target.value })}>
+          onChange={e => setParams({ ...context, outcome: e.target.value })}>
           <option value="">All {noun}</option>
           <optgroup label="Outcomes">
             <option value="issues">Any miss</option>
             {models.length === 2 && <option value="changed">Models differ</option>}
           </optgroup>
+          {evidence && <optgroup label="Evidence challenge">
+            {skillFilters.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+          </optgroup>}
           {core && <optgroup label="Missed checks">
             {criteria.map(([key, label]) => <option key={key} value={key}>{key === "trapAvoided" ? "Contradiction flagged" : "Missed · " + label.toLowerCase()}</option>)}
           </optgroup>}
@@ -240,13 +277,13 @@ export function ScenarioTable({ models, inputs, params }: {
     </div>
     <div className="ev-scenario-line ev-columns">
       <span>{solo ? names[0] + " by tool set" : "Tool sets passed"}</span>
-      {solo ? <ToolCells /> : names.map(n => <span key={n}>{n}</span>)}
+      {solo ? <ToolCells evidence={evidence} /> : names.map(n => <span key={n}>{n}</span>)}
     </div>
     {questions.map(q => (
       <details className="ev-scenario" key={q.id} open={linked === q.id || undefined}>
         <summary className="ev-scenario-line">
           <span>{!topic && q.topic && <span className="ev-scenario-topic">{q.topic}</span>}<strong>{q.title}</strong></span>
-          {solo ? <ToolCells rows={q.byModel[0]} /> :
+          {solo ? <ToolCells evidence={evidence} rows={q.byModel[0]} /> :
             q.byModel.map((rows, col) => <strong key={names[col]}>{count(rows)}</strong>)}
           <ChevronDown size={16} />
         </summary>
@@ -254,31 +291,40 @@ export function ScenarioTable({ models, inputs, params }: {
           {core ? <p className="ev-core-topic">Checks cover figures, caveats, contradictions and allowed citations.</p> : q.input ? <ScenarioPrompt input={q.input} misses={missedFields(q)} /> : <p>This run has no published question for its input version.</p>}
           <table aria-label={"Outcomes for " + q.title}>
             <thead><tr><th scope="col">Tool set</th>{names.map(n => <th scope="col" key={n}>{n}</th>)}</tr></thead>
-            <tbody>{modelTools.map(([arm, name], ix) =>
+            <tbody>{tools.map(([arm, name], ix) =>
               <tr key={arm}><th scope="row">{name}</th>{q.byModel.map((rows, col) => {
                 const row = rows[ix], pass = row?.state === "pass";
                 const calls = row?.metrics.find(m => m.name === "Tool calls")?.value;
                 const errors = row?.metrics.find(m => m.name === "Tool errors")?.value;
                 const graphCalls = graphCount(row);
-                return <td key={names[col]}>{row ? <>
+                const reads = measured(row, "Graph reads");
+                const blocked = measured(row, "Blocked calls") ?? 0;
+                return <td key={names[col]}>{row && row.state !== "gap" ? <>
                   <strong className={pass ? "ev-good" : "ev-miss"}>{pass ? "Pass" : "Miss"}</strong>
-                  {calls !== undefined && <small>{calls} tool {calls === 1 ? "call" : "calls"}{graphCalls !== undefined && " · " + graphCalls + " graph-only"}</small>}
-                  {!!errors && <small>{errors} tool {errors === 1 ? "error" : "errors"}</small>}
-                  {row.detail && <small>{pass && !strict ? "Content checks passed. " : ""}{detailLabel(row.detail, corpus)}</small>}
+                  {calls !== undefined && <small>{calls} tool {calls === 1 ? "call" : "calls"}{graphCalls !== undefined && " · " + graphCalls + " graph-only"}{reads !== undefined && " · " + reads + " evidence " + (reads === 1 ? "read" : "reads")}</small>}
+                  {blocked > 0 && <small>{blocked} blocked by lookup limit</small>}
+                  {errors !== undefined && errors > blocked && <small>{errors - blocked} tool {errors - blocked === 1 ? "error" : "errors"}</small>}
+                  {evidence && <small>{["Numbers", "Decisions and limits", "Source roles"].flatMap(label => {
+                    const metric = row.metrics.find(m => m.name === label);
+                    return metric ? [metric.value + "/" + metric.total + " " + label.toLowerCase()] : [];
+                  }).join(" · ")}</small>}
+                  {row.detail && <small>{pass && !strict && !evidence ? "Content checks passed. " :
+                    pass && evidence ? "Outside this grading rule · " : ""}{detailLabel(row.detail, corpus)}</small>}
                 </> : "—"}</td>;
               })}</tr>)}</tbody>
           </table>
           {linked === q.id ?
-            <button className="subtle ev-scenario-link" onClick={() => setParams({ case: undefined, outcome: undefined })}>Show all {noun} in this view</button> :
+            <button className="subtle ev-scenario-link" onClick={() => setParams({ ...context, case: undefined, outcome: undefined })}>Show all {noun} in this view</button> :
             <a className="ev-scenario-link" href={buildUrl("evals", "", {
-              suite: modelSuite, set: core ? "core" : "decisions", topic: core ? undefined : params.get("topic") ?? undefined,
-              case: q.id, grade: core && params.get("grade") === "task" ? "task" : strict ? "strict" : undefined,
+              suite: modelSuite, set: core ? "core" : evidence ? evidenceSet(models[0]!.run) : "decisions",
+              budget: unlimited(models[0]!.run) ? "unlimited" : undefined, topic: core ? undefined : params.get("topic") ?? undefined,
+              case: q.id, grade: evidence ? grade || undefined : core && params.get("grade") === "task" ? "task" : strict ? "strict" : undefined,
               run: models[0]?.run.key, compare: models[1]?.run.key,
             })}><Link2 size={15} />Link to this {core ? "task" : "scenario"}</a>}
         </div>
       </details>
     ))}
     {!questions.length && <div className="ev-pages">No matching {noun}
-      <button className="subtle" onClick={() => setParams({ case: undefined, outcome: undefined })}>Clear filters</button></div>}
+      <button className="subtle" onClick={() => setParams({ ...context, case: undefined, outcome: undefined })}>Clear filters</button></div>}
   </section>;
 }

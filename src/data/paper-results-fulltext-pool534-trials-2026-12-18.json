@@ -1,0 +1,2628 @@
+{
+  "37906724": [
+    {
+      "id": "37906724-os-median",
+      "cohort": "p534-gastripec-fas",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "GASTRIPEC-I full analysis set, gastric or gastro-oesophageal junction adenocarcinoma with synchronous peritoneal metastases",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 105,
+      "followUp": {
+        "statistic": "median",
+        "value": 3.6,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0.2, "upper": 65.4 }
+      },
+      "hypothesisTest": {
+        "pValue": 0.1647,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fleming-Harrington test (p = 0, q = 1)"
+      },
+      "groups": [
+        {
+          "group": "Perioperative chemotherapy plus cytoreductive surgery and HIPEC",
+          "n": 52,
+          "median": 14.9,
+          "confidenceInterval": { "levelPercent": 97.2, "lower": 8.7, "upper": 17.7 }
+        },
+        {
+          "group": "Perioperative chemotherapy plus cytoreductive surgery alone",
+          "n": 53,
+          "median": 14.9,
+          "confidenceInterval": { "levelPercent": 97.2, "lower": 7.0, "upper": 19.4 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824373/",
+        "location": "Results",
+        "text": "The median OS for both groups was 14.9 months (CRS-A, 14.9 months [97.2% CI, 7.0 to 19.4], 22 events, v CRS + H, 14.9 months [97.2% CI, 8.7 to 17.7], 27 events), and the upper quartiles were 23.7 months for CRS-A (97.2% CI, 14.9 to 26.4) and 25.4 months for CRS-H (97.2% CI, 15.4 to 62.5; Fleming-Harrington P = .1647; Fig 2; Data Supplement, Fig S2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 105 patients were randomly assigned to treatment, 52 to CRS + H and 53 patients to CRS-A (Fig 1).…The median observation time for the primary end point was 3.6 (range, 0.2-65.4) months; most patients were censored for premature termination of study treatment before CRS (CRS-A: 31 patients, CRS + H: 24 patients)."
+      }
+    },
+    {
+      "id": "37906724-os-hr",
+      "cohort": "p534-gastripec-fas",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "GASTRIPEC-I full analysis set, gastric or gastro-oesophageal junction adenocarcinoma with synchronous peritoneal metastases",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "group": "Perioperative chemotherapy plus cytoreductive surgery and HIPEC",
+      "referenceGroup": "Perioperative chemotherapy plus cytoreductive surgery alone",
+      "estimate": 0.72,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.39, "upper": 1.32 },
+      "adjustment": "adjusted",
+      "model": { "type": "cox", "covariates": ["center", "HER2 status", "Peritoneal Cancer Index"] },
+      "nAnalysed": 105,
+      "followUp": {
+        "statistic": "median",
+        "value": 3.6,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0.2, "upper": 65.4 }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824373/",
+        "location": "Results",
+        "text": "Cox regression analysis adjusting for stratification factors revealed a hazard ratio of 0.72 (95% CI, 0.39 to 1.32) for use of HIPEC."
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 105 patients were randomly assigned to treatment, 52 to CRS + H and 53 patients to CRS-A (Fig 1).…The median observation time for the primary end point was 3.6 (range, 0.2-65.4) months…The median OS for both groups was 14.9 months (CRS-A, 14.9 months [97.2% CI, 7.0 to 19.4], 22 events, v CRS + H, 14.9 months [97.2% CI, 8.7 to 17.7], 27 events)"
+      }
+    },
+    {
+      "id": "37906724-os-1y",
+      "cohort": "p534-gastripec-fas",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "GASTRIPEC-I full analysis set, gastric or gastro-oesophageal junction adenocarcinoma with synchronous peritoneal metastases",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": { "value": 1, "unit": "years" },
+      "nAnalysed": 105,
+      "followUp": {
+        "statistic": "median",
+        "value": 3.6,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0.2, "upper": 65.4 }
+      },
+      "groups": [
+        {
+          "group": "Perioperative chemotherapy plus cytoreductive surgery and HIPEC",
+          "n": 52,
+          "percent": 58.2,
+          "confidenceInterval": { "levelPercent": 95, "lower": 38.0, "upper": 73.8 }
+        },
+        {
+          "group": "Perioperative chemotherapy plus cytoreductive surgery alone",
+          "n": 53,
+          "percent": 60.5,
+          "confidenceInterval": { "levelPercent": 95, "lower": 37.8, "upper": 77.1 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824373/",
+        "location": "Results",
+        "text": "One-, 2-, and 3-year OS rates were 60.5% (95% CI, 37.8 to 77.1), 15.4% (95% CI, 3.9 to 33.9), and 0.0% in the CRS-A group and 58.2% (95% CI, 38.0 to 73.8), 25.5% (95% CI, 11.3 to 42.4), and 13.6% (95% CI, 3.9 to 29.5) in the CRS- + H group, respectively."
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 105 patients were randomly assigned to treatment, 52 to CRS + H and 53 patients to CRS-A (Fig 1).…The median observation time for the primary end point was 3.6 (range, 0.2-65.4) months"
+      }
+    },
+    {
+      "id": "37906724-os-2y",
+      "cohort": "p534-gastripec-fas",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "GASTRIPEC-I full analysis set, gastric or gastro-oesophageal junction adenocarcinoma with synchronous peritoneal metastases",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": { "value": 2, "unit": "years" },
+      "nAnalysed": 105,
+      "followUp": {
+        "statistic": "median",
+        "value": 3.6,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0.2, "upper": 65.4 }
+      },
+      "groups": [
+        {
+          "group": "Perioperative chemotherapy plus cytoreductive surgery and HIPEC",
+          "n": 52,
+          "percent": 25.5,
+          "confidenceInterval": { "levelPercent": 95, "lower": 11.3, "upper": 42.4 }
+        },
+        {
+          "group": "Perioperative chemotherapy plus cytoreductive surgery alone",
+          "n": 53,
+          "percent": 15.4,
+          "confidenceInterval": { "levelPercent": 95, "lower": 3.9, "upper": 33.9 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824373/",
+        "location": "Results",
+        "text": "One-, 2-, and 3-year OS rates were 60.5% (95% CI, 37.8 to 77.1), 15.4% (95% CI, 3.9 to 33.9), and 0.0% in the CRS-A group and 58.2% (95% CI, 38.0 to 73.8), 25.5% (95% CI, 11.3 to 42.4), and 13.6% (95% CI, 3.9 to 29.5) in the CRS- + H group, respectively."
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 105 patients were randomly assigned to treatment, 52 to CRS + H and 53 patients to CRS-A (Fig 1).…The median observation time for the primary end point was 3.6 (range, 0.2-65.4) months"
+      }
+    },
+    {
+      "id": "37906724-os-3y",
+      "cohort": "p534-gastripec-fas",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "GASTRIPEC-I full analysis set, gastric or gastro-oesophageal junction adenocarcinoma with synchronous peritoneal metastases",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": { "value": 3, "unit": "years" },
+      "nAnalysed": 105,
+      "followUp": {
+        "statistic": "median",
+        "value": 3.6,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0.2, "upper": 65.4 }
+      },
+      "groups": [
+        {
+          "group": "Perioperative chemotherapy plus cytoreductive surgery and HIPEC",
+          "n": 52,
+          "percent": 13.6,
+          "confidenceInterval": { "levelPercent": 95, "lower": 3.9, "upper": 29.5 }
+        },
+        {
+          "group": "Perioperative chemotherapy plus cytoreductive surgery alone",
+          "n": 53,
+          "percent": 0.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824373/",
+        "location": "Results",
+        "text": "One-, 2-, and 3-year OS rates were 60.5% (95% CI, 37.8 to 77.1), 15.4% (95% CI, 3.9 to 33.9), and 0.0% in the CRS-A group and 58.2% (95% CI, 38.0 to 73.8), 25.5% (95% CI, 11.3 to 42.4), and 13.6% (95% CI, 3.9 to 29.5) in the CRS- + H group, respectively."
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 105 patients were randomly assigned to treatment, 52 to CRS + H and 53 patients to CRS-A (Fig 1).…The median observation time for the primary end point was 3.6 (range, 0.2-65.4) months"
+      }
+    },
+    {
+      "id": "37906724-pfs-median",
+      "cohort": "p534-gastripec-fas",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "GASTRIPEC-I full analysis set, gastric or gastro-oesophageal junction adenocarcinoma with synchronous peritoneal metastases",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 105,
+      "followUp": {
+        "statistic": "median",
+        "value": 3.6,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0.2, "upper": 65.4 }
+      },
+      "hypothesisTest": {
+        "pValue": 0.0472,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fleming-Harrington test (p = 0, q = 1)"
+      },
+      "groups": [
+        {
+          "group": "Perioperative chemotherapy plus cytoreductive surgery and HIPEC",
+          "n": 52,
+          "median": 7.1,
+          "confidenceInterval": { "levelPercent": 95, "lower": 3.7, "upper": 10.5 }
+        },
+        {
+          "group": "Perioperative chemotherapy plus cytoreductive surgery alone",
+          "n": 53,
+          "median": 3.5,
+          "confidenceInterval": { "levelPercent": 95, "lower": 3.0, "upper": 7.0 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824373/",
+        "location": "Results",
+        "text": "The median PFS was statistically significantly improved by the addition of HIPEC, from 3.5 months (95% CI, 3.0 to 7.0) in the CRS-A group to 7.1 months (95% CI, 3.7 to 10.5; P = .0472) in the CRS + H group (Fig 3)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 105 patients were randomly assigned to treatment, 52 to CRS + H and 53 patients to CRS-A (Fig 1).…The median observation time for the primary end point was 3.6 (range, 0.2-65.4) months"
+      }
+    },
+    {
+      "id": "37906724-mfs-median",
+      "cohort": "p534-gastripec-fas",
+      "kind": "median-time-to-event",
+      "endpoint": "Other distant metastasis-free survival",
+      "endpointDefinition": "Time from random assignment to occurrence of new distant metastases (excluding peritoneal metastases and preexisting Krukenberg tumour) or death from any cause.",
+      "endpointType": "surrogate",
+      "population": "GASTRIPEC-I full analysis set, gastric or gastro-oesophageal junction adenocarcinoma with synchronous peritoneal metastases",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 105,
+      "followUp": {
+        "statistic": "median",
+        "value": 3.6,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 0.2, "upper": 65.4 }
+      },
+      "hypothesisTest": {
+        "pValue": 0.0286,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fleming-Harrington test (p = 0, q = 1)"
+      },
+      "groups": [
+        {
+          "group": "Perioperative chemotherapy plus cytoreductive surgery and HIPEC",
+          "n": 52,
+          "median": 10.2,
+          "confidenceInterval": { "levelPercent": 95, "lower": 7.7, "upper": 14.7 }
+        },
+        {
+          "group": "Perioperative chemotherapy plus cytoreductive surgery alone",
+          "n": 53,
+          "median": 9.2,
+          "confidenceInterval": { "levelPercent": 95, "lower": 6.8, "upper": 11.5 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824373/",
+        "location": "Results",
+        "text": "The median time to occurrence of other distant metastases was statistically significantly longer in the CRS + H group at 10.2 (95% CI, 7.7 to 14.7) months versus 9.2 (95% CI, 6.8 to 11.5) months in the CRS-A group (upper quartile: CRS-A 13.3 months [95% CI, 9.3 to 16.3], CRS + H 15.1 months [95% CI, 12.8 to 43.2]; Fig 4, Fleming-Harrington P = .0286)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 105 patients were randomly assigned to treatment, 52 to CRS + H and 53 patients to CRS-A (Fig 1).…The median observation time for the primary end point was 3.6 (range, 0.2-65.4) months"
+      }
+    },
+    {
+      "id": "37906724-crs-completed",
+      "cohort": "p534-gastripec-fas",
+      "kind": "observed-proportion",
+      "endpoint": "Cytoreductive surgery with aim of complete cytoreduction",
+      "endpointType": "clinical",
+      "population": "GASTRIPEC-I full analysis set, gastric or gastro-oesophageal junction adenocarcinoma with synchronous peritoneal metastases",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "After preoperative chemotherapy",
+      "groups": [
+        { "group": "Perioperative chemotherapy plus cytoreductive surgery and HIPEC", "numerator": 28, "denominator": 52, "percent": 53.8 },
+        { "group": "Perioperative chemotherapy plus cytoreductive surgery alone", "numerator": 22, "denominator": 53, "percent": 41.5 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824373/",
+        "location": "Results",
+        "text": "CRS with the aim of complete cytoreduction was possible in 22 of 53 patients (41.5%) in the CRS-A group and in 28 of 52 patients (53.8%) in the CRS + H group (Data Supplement, Table S9)."
+      }
+    },
+    {
+      "id": "37906724-secondary-surgery",
+      "cohort": "p534-gastripec-crs",
+      "kind": "observed-proportion",
+      "endpoint": "Secondary surgical interventions after cytoreductive surgery",
+      "endpointType": "clinical",
+      "population": "GASTRIPEC-I patients who underwent complete cytoreductive surgery",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "assessment": "Within 2.5 years after cytoreductive surgery",
+      "hypothesisTest": {
+        "pValue": 0.92,
+        "relation": "equal",
+        "test": "Fisher exact test"
+      },
+      "groups": [
+        { "group": "Perioperative chemotherapy plus cytoreductive surgery and HIPEC", "numerator": 5, "denominator": 28, "percent": 17.9 },
+        { "group": "Perioperative chemotherapy plus cytoreductive surgery alone", "numerator": 4, "denominator": 22, "percent": 18.2 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824373/",
+        "location": "Results",
+        "text": "The need for secondary surgical interventions after CRS did not differ significantly between groups (4 of 22 patients [18.2%] in the CRS-A group and 5 of 28 patients [17.9%] in the CRS + H group; Fisher exact test P = .92)."
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "4 of 22 patients [18.2%] in the CRS-A group and 5 of 28 patients [17.9%] in the CRS + H group; Fisher exact test P = .92",
+        "note": "Recomputing a two-sided Fisher exact test from the printed 2x2 counts (4/22 versus 5/28) gives P = 1.00 rather than the printed P = .92."
+      }
+    },
+    {
+      "id": "37906724-hospital-stay",
+      "cohort": "p534-gastripec-fas",
+      "kind": "continuous-summary",
+      "endpoint": "Duration of hospitalisation",
+      "endpointType": "clinical",
+      "population": "GASTRIPEC-I full analysis set",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "measure": "Days in hospital per 100 days in study",
+      "measureUnit": "days per 100 study days",
+      "hypothesisTest": {
+        "pValue": 0.992,
+        "relation": "equal",
+        "test": "Mann-Whitney U test"
+      },
+      "groups": [
+        {
+          "group": "Perioperative chemotherapy plus cytoreductive surgery and HIPEC",
+          "summary": { "statistic": "median", "value": 13.5, "spread": { "type": "iqr", "lower": 7.0, "upper": 29.1 } }
+        },
+        {
+          "group": "Perioperative chemotherapy plus cytoreductive surgery alone",
+          "summary": { "statistic": "median", "value": 15.1, "spread": { "type": "iqr", "lower": 8.4, "upper": 26.4 } }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824373/",
+        "location": "Results",
+        "text": "The median duration of hospitalization was similar between groups (CRS-A, 15.1 [IQR, 8.4-26.4] days per 100 days in the study; CRS + H, 13.5 [IQR, 7.0-29.1] days per 100 days in the study; Mann-Whitney U test P = .992)."
+      }
+    },
+    {
+      "id": "37906724-qol-global",
+      "cohort": "p534-gastripec-fas",
+      "kind": "comparison-test",
+      "endpoint": "Quality of life (EORTC QLQ-C30 global health status)",
+      "endpointType": "patient-reported",
+      "population": "GASTRIPEC-I full analysis set",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "groups": [
+        "Perioperative chemotherapy plus cytoreductive surgery and HIPEC",
+        "Perioperative chemotherapy plus cytoreductive surgery alone"
+      ],
+      "referenceGroup": "Perioperative chemotherapy plus cytoreductive surgery alone",
+      "hypothesisTest": {
+        "pValue": 0.102,
+        "relation": "equal",
+        "test": "Random-effects model group effect"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824373/",
+        "location": "Results",
+        "text": "Quality-of-life analyses using the QLQ-C30 and QLQ-STO-22 instruments did not reveal any treatment effect (group effect in random-effects model for QLQ-C30 global health status P = .102)."
+      }
+    },
+    {
+      "id": "37906724-ae-g3-preop",
+      "cohort": "p534-gastripec-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Any grade 3 or higher adverse event during preoperative chemotherapy",
+      "endpointType": "safety",
+      "population": "GASTRIPEC-I safety analysis set",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "During preoperative chemotherapy (CTCAE v4.0)",
+      "adverseEventGrade": { "minimum": 3 },
+      "hypothesisTest": { "pValue": 0.16, "relation": "equal" },
+      "groups": [
+        { "group": "Perioperative chemotherapy plus cytoreductive surgery and HIPEC", "percent": 46.0 },
+        { "group": "Perioperative chemotherapy plus cytoreductive surgery alone", "percent": 62.0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824373/",
+        "location": "Results",
+        "text": "Rates of grade ≥3 toxicity during preoperative, perioperative, and postoperative chemotherapy were 46.0%, 46.3%, and 43.5% in the CRS + H group and 62.0%, 38.1%, and 76.9% in CRS-A group (P = .160, P = .79, and P = .08, respectively; Data Supplement, Table S12)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The safety analysis set comprised 50 patients in the CRS-A group and 50 patients in the CRS + H group (Fig 1)."
+      }
+    },
+    {
+      "id": "37906724-ae-g3-periop",
+      "cohort": "p534-gastripec-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Any grade 3 or higher adverse event during perioperative treatment",
+      "endpointType": "safety",
+      "population": "GASTRIPEC-I safety analysis set",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "During perioperative treatment (CTCAE v4.0)",
+      "adverseEventGrade": { "minimum": 3 },
+      "hypothesisTest": { "pValue": 0.79, "relation": "equal" },
+      "groups": [
+        { "group": "Perioperative chemotherapy plus cytoreductive surgery and HIPEC", "percent": 46.3 },
+        { "group": "Perioperative chemotherapy plus cytoreductive surgery alone", "percent": 38.1 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824373/",
+        "location": "Results",
+        "text": "Rates of grade ≥3 toxicity during preoperative, perioperative, and postoperative chemotherapy were 46.0%, 46.3%, and 43.5% in the CRS + H group and 62.0%, 38.1%, and 76.9% in CRS-A group (P = .160, P = .79, and P = .08, respectively; Data Supplement, Table S12)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The safety analysis set comprised 50 patients in the CRS-A group and 50 patients in the CRS + H group (Fig 1)."
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "The incidence of grade ≥3 adverse events (AEs) was similar between groups (CRS-A, 38.1% v CRS + H, 43.6%; P = .79).",
+        "note": "Abstract prints 43.6% for CRS + H whereas Results prints 46.3% for the perioperative rate (both with CRS-A 38.1% and P = .79)."
+      }
+    },
+    {
+      "id": "37906724-ae-g3-postop",
+      "cohort": "p534-gastripec-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Any grade 3 or higher adverse event during postoperative chemotherapy",
+      "endpointType": "safety",
+      "population": "GASTRIPEC-I safety analysis set",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "During postoperative chemotherapy (CTCAE v4.0)",
+      "adverseEventGrade": { "minimum": 3 },
+      "hypothesisTest": { "pValue": 0.08, "relation": "equal" },
+      "groups": [
+        { "group": "Perioperative chemotherapy plus cytoreductive surgery and HIPEC", "percent": 43.5 },
+        { "group": "Perioperative chemotherapy plus cytoreductive surgery alone", "percent": 76.9 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824373/",
+        "location": "Results",
+        "text": "Rates of grade ≥3 toxicity during preoperative, perioperative, and postoperative chemotherapy were 46.0%, 46.3%, and 43.5% in the CRS + H group and 62.0%, 38.1%, and 76.9% in CRS-A group (P = .160, P = .79, and P = .08, respectively; Data Supplement, Table S12)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The safety analysis set comprised 50 patients in the CRS-A group and 50 patients in the CRS + H group (Fig 1)."
+      }
+    },
+    {
+      "id": "37906724-mortality-30d",
+      "cohort": "p534-gastripec-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related death within 30 days after cytoreductive surgery",
+      "endpointDefinition": "Thirty-day postoperative mortality judged related to trial treatment; nobody died in the CRS-alone group.",
+      "endpointType": "safety",
+      "population": "GASTRIPEC-I safety analysis set undergoing cytoreductive surgery",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Within 30 days after cytoreductive surgery",
+      "groups": [
+        { "group": "Perioperative chemotherapy plus cytoreductive surgery and HIPEC", "numerator": 1, "percent": 2.6 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824373/",
+        "location": "Discussion",
+        "text": "Between 30 days after CRS, one patient (2.6%) in the CRS + H group and nobody in the CRS-A group died. Cause of death was renal insufficiency, and the death was judged to be related to the trial treatment."
+      }
+    },
+    {
+      "id": "37906724-os-ccr0-test",
+      "cohort": "p534-gastripec-ccr0",
+      "kind": "comparison-test",
+      "endpoint": "Overall survival in complete cytoreduction (CCR0) subgroup",
+      "endpointType": "clinical",
+      "population": "GASTRIPEC-I prespecified subgroup achieving complete cytoreduction (CCR0) after completed CRS",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Patients achieving complete cytoreduction (CCR0) after completed CRS",
+        "basis": "observed-outcome",
+        "prespecified": true,
+        "formedAt": "after-randomization",
+        "containedIn": "p534-gastripec-crs"
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "nAnalysed": 35,
+      "groups": [
+        "Perioperative chemotherapy plus cytoreductive surgery and HIPEC",
+        "Perioperative chemotherapy plus cytoreductive surgery alone"
+      ],
+      "referenceGroup": "Perioperative chemotherapy plus cytoreductive surgery alone",
+      "direction": "Favours CRS + HIPEC over CRS alone",
+      "hypothesisTest": {
+        "pValue": 0.0428,
+        "relation": "equal",
+        "test": "Fleming-Harrington test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824373/",
+        "location": "Discussion",
+        "text": "In a prespecified subgroup analysis of those patients undergoing complete CRS and achieving CCR0, OS was significantly improved by HIPEC (Data Supplement, Table S15; Fleming P = .0428)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "In the planned subgroup analysis of 35 patients with CCR0 after completed CRS (CRS-A, 16 patients; CRS + H, 19 patients), a statistically significant improvement of OS and other distant MFS was observed after treatment with HIPEC."
+      }
+    }
+  ],
+  "37947140": [
+    {
+      "id": "37947140-obstruction-rate",
+      "cohort": "p534-foxtrot-nac",
+      "kind": "observed-proportion",
+      "endpoint": "Preoperative bowel obstruction",
+      "endpointType": "safety",
+      "population": "FOxTROT patients randomised to neoadjuvant chemotherapy for high-risk operable colon cancer (excluding one data withdrawal)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "assessment": "After randomisation and before planned date of surgery",
+      "groups": [
+        { "group": "Neoadjuvant chemotherapy arm", "numerator": 30, "denominator": 698, "percent": 4.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224564/",
+        "location": "Results",
+        "text": "Of 698 patients undergoing NAC, 30 (4.3%) developed obstruction of whom 22 (3.2%) had radiologically proven and 8 (1.1%) had progressive symptoms suggestive of obstruction."
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "Of 1053 patients randomized in FOxTROT, 699 received NAC, of whom 30 (4.3%) developed obstruction.",
+        "note": "Abstract uses denominator 699 randomised to NAC; Results excludes one patient who withdrew data, analysing 30 of 698 (both 4.3%)."
+      }
+    },
+    {
+      "id": "37947140-obstruction-proven-rate",
+      "cohort": "p534-foxtrot-nac",
+      "kind": "observed-proportion",
+      "endpoint": "Radiologically proven preoperative bowel obstruction",
+      "endpointType": "safety",
+      "population": "FOxTROT patients randomised to neoadjuvant chemotherapy for high-risk operable colon cancer",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "assessment": "After randomisation and before planned date of surgery",
+      "groups": [
+        { "group": "Neoadjuvant chemotherapy arm", "numerator": 22, "denominator": 698, "percent": 3.2 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224564/",
+        "location": "Results",
+        "text": "Of 698 patients undergoing NAC, 30 (4.3%) developed obstruction of whom 22 (3.2%) had radiologically proven and 8 (1.1%) had progressive symptoms suggestive of obstruction."
+      }
+    },
+    {
+      "id": "37947140-obstruction-time",
+      "cohort": "p534-foxtrot-obstructed",
+      "kind": "median-time-to-event",
+      "endpoint": "Time to preoperative bowel obstruction",
+      "endpointType": "safety",
+      "population": "FOxTROT neoadjuvant chemotherapy patients who developed preoperative bowel obstruction",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "observed",
+      "nAnalysed": 30,
+      "groups": [
+        {
+          "group": "Obstructed neoadjuvant chemotherapy cases",
+          "n": 30,
+          "median": 1.6,
+          "interquartileRange": { "lower": 1.1, "upper": 2.0 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224564/",
+        "location": "Results › Natural History of Obstruction",
+        "text": "The median time from randomization to bowel obstruction was 1.6 months (interquartile range mismatch repair deficient: 1.1–2.0 months)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of 698 patients undergoing NAC, 30 (4.3%) developed obstruction"
+      }
+    },
+    {
+      "id": "37947140-open-surgery",
+      "cohort": "p534-foxtrot-nac",
+      "kind": "reported-percentage",
+      "endpoint": "Open surgical approach",
+      "endpointType": "clinical",
+      "population": "FOxTROT neoadjuvant chemotherapy patients with recorded operative approach, obstructed cases versus unobstructed patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "secondary",
+      "assessment": "Primary colon cancer resection",
+      "hypothesisTest": { "pValue": 0.01, "relation": "equal", "test": "Chi-square test (excluding missing data)" },
+      "groups": [
+        { "group": "Obstructed cases", "numerator": 17, "percent": 65.4 },
+        { "group": "Unobstructed NAC patients", "numerator": 216, "percent": 38.0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224564/",
+        "location": "Table 2",
+        "text": "Operative approach | Open | 17 (65.4) | 216 (38.0) | 0.01"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Outcome | Levels | Cases (N=30) * | Other patients randomized to NAC (N=668) | P"
+      }
+    },
+    {
+      "id": "37947140-stoma-formation",
+      "cohort": "p534-foxtrot-nac",
+      "kind": "reported-percentage",
+      "endpoint": "Stoma formation",
+      "endpointType": "clinical",
+      "population": "FOxTROT neoadjuvant chemotherapy patients with recorded stoma status, obstructed cases versus unobstructed patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "secondary",
+      "assessment": "Primary colon cancer resection",
+      "hypothesisTest": { "pValue": 1, "relation": "equal", "test": "Chi-square test (excluding missing data)" },
+      "groups": [
+        { "group": "Obstructed cases", "numerator": 3, "percent": 11.1 },
+        { "group": "Unobstructed NAC patients", "numerator": 75, "percent": 11.6 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224564/",
+        "location": "Table 2",
+        "text": " | Yes | 3 (11.1) | 75 (11.6) | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Outcome | Levels | Cases (N=30) * | Other patients randomized to NAC (N=668) | P"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Stoma formation | No | 24 (88.9) | 569 (88.4) | 1"
+      }
+    },
+    {
+      "id": "37947140-bowel-perforation",
+      "cohort": "p534-foxtrot-nac",
+      "kind": "reported-percentage",
+      "endpoint": "Macroscopic or microscopic bowel perforation",
+      "endpointType": "safety",
+      "population": "FOxTROT neoadjuvant chemotherapy patients with recorded perforation status, obstructed cases versus unobstructed patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "secondary",
+      "assessment": "At operation or pathological examination",
+      "hypothesisTest": { "pValue": 0.454, "relation": "equal", "test": "Chi-square test (excluding missing data)" },
+      "groups": [
+        { "group": "Obstructed cases", "numerator": 4, "percent": 13.3 },
+        { "group": "Unobstructed NAC patients", "numerator": 52, "percent": 7.8 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224564/",
+        "location": "Table 2",
+        "text": " | Yes | 4 (13.3) | 52 (7.8) | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Outcome | Levels | Cases (N=30) * | Other patients randomized to NAC (N=668) | P"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Bowel perforation † | No | 26 (86.7) | 615 (92.2) | 0.454"
+      }
+    },
+    {
+      "id": "37947140-margin-pr1",
+      "cohort": "p534-foxtrot-nac",
+      "kind": "reported-percentage",
+      "endpoint": "Pathologic R1 resection margin",
+      "endpointType": "clinical",
+      "population": "FOxTROT neoadjuvant chemotherapy patients with recorded resection margin, obstructed cases versus unobstructed patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "secondary",
+      "assessment": "Postoperative histopathological examination",
+      "hypothesisTest": { "pValue": 0.004, "relation": "equal", "test": "Chi-square test across pR0/pR1/pR2 (excluding missing data)" },
+      "groups": [
+        { "group": "Obstructed cases", "numerator": 3, "percent": 12.0 },
+        { "group": "Unobstructed NAC patients", "numerator": 23, "percent": 3.8 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224564/",
+        "location": "Table 2",
+        "text": " | pR1 | 3 (12.0) | 23 (3.8) | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Outcome | Levels | Cases (N=30) * | Other patients randomized to NAC (N=668) | P"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Margin status | pR0 | 21 (84.0) | 577 (95.8) | 0.004"
+      }
+    },
+    {
+      "id": "37947140-death-30d",
+      "cohort": "p534-foxtrot-nac",
+      "kind": "reported-percentage",
+      "endpoint": "Postoperative death within 30 days",
+      "endpointType": "safety",
+      "population": "FOxTROT neoadjuvant chemotherapy patients with 30-day postoperative follow-up, obstructed cases versus unobstructed patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "secondary",
+      "assessment": "Within 30 days of surgery (day of surgery as day 0)",
+      "hypothesisTest": { "pValue": 0.396, "relation": "equal", "test": "Chi-square test (excluding missing data)" },
+      "groups": [
+        { "group": "Obstructed cases", "numerator": 1, "percent": 3.6 },
+        { "group": "Unobstructed NAC patients", "numerator": 3, "percent": 0.5 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224564/",
+        "location": "Table 2",
+        "text": " | Yes | 1 (3.6) | 3 (0.5) | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Outcome | Levels | Cases (N=30) * | Other patients randomized to NAC (N=668) | P"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Death | No | 27 (96.4) | 651 (99.5) | 0.396"
+      }
+    },
+    {
+      "id": "37947140-los",
+      "cohort": "p534-foxtrot-nac",
+      "kind": "continuous-summary",
+      "endpoint": "Postoperative length of hospital stay",
+      "endpointType": "clinical",
+      "population": "FOxTROT neoadjuvant chemotherapy patients undergoing surgery, obstructed cases versus unobstructed patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "secondary",
+      "measure": "Length of hospital stay",
+      "measureUnit": "days",
+      "hypothesisTest": { "pValue": 0.023, "relation": "equal" },
+      "groups": [
+        { "group": "Obstructed cases", "summary": { "statistic": "mean", "value": 10.8, "spread": { "type": "sd", "value": 15.1 } } },
+        { "group": "Unobstructed NAC patients", "summary": { "statistic": "mean", "value": 7.3, "spread": { "type": "sd", "value": 7.5 } } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224564/",
+        "location": "Table 2",
+        "text": "Length of stay | Mean (SD) | 10.8 (15.1) | 7.3 (7.5) | 0.023"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Outcome | Levels | Cases (N=30) * | Other patients randomized to NAC (N=668) | P"
+      }
+    },
+    {
+      "id": "37947140-reoperation-30d",
+      "cohort": "p534-foxtrot-nac",
+      "kind": "reported-percentage",
+      "endpoint": "Reoperation within 30 postoperative days",
+      "endpointType": "safety",
+      "population": "FOxTROT neoadjuvant chemotherapy patients with 30-day postoperative follow-up, obstructed cases versus unobstructed patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "secondary",
+      "assessment": "Within 30 days of surgery",
+      "hypothesisTest": { "pValue": 1, "relation": "equal", "test": "Chi-square test (excluding missing data)" },
+      "groups": [
+        { "group": "Obstructed cases", "numerator": 1, "percent": 3.6 },
+        { "group": "Unobstructed NAC patients", "numerator": 28, "percent": 4.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224564/",
+        "location": "Table 2",
+        "text": " | Yes | 1 (3.6) | 28 (4.3) | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Outcome | Levels | Cases (N=30) * | Other patients randomized to NAC (N=668) | P"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Reoperation | No | 27 (96.4) | 626 (95.7) | 1"
+      }
+    },
+    {
+      "id": "37947140-anastomotic-leak-30d",
+      "cohort": "p534-foxtrot-nac",
+      "kind": "reported-percentage",
+      "endpoint": "Anastomotic leak within 30 postoperative days",
+      "endpointType": "safety",
+      "population": "FOxTROT neoadjuvant chemotherapy patients with anastomosis, obstructed cases versus unobstructed patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "secondary",
+      "assessment": "Within 30 days of surgery among patients with an anastomosis",
+      "hypothesisTest": { "pValue": 1, "relation": "equal", "test": "Chi-square test (excluding missing data)" },
+      "groups": [
+        { "group": "Obstructed cases", "numerator": 1, "percent": 3.6 },
+        { "group": "Unobstructed NAC patients", "numerator": 21, "percent": 3.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224564/",
+        "location": "Table 2",
+        "text": " | Yes | 1 (3.6) | 21 (3.3) | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Outcome | Levels | Cases (N=30) * | Other patients randomized to NAC (N=668) | P"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Anastomotic leak | No | 27 (96.4) | 617 (96.7) | 1"
+      }
+    },
+    {
+      "id": "37947140-adjuvant-completed",
+      "cohort": "p534-foxtrot-nac",
+      "kind": "reported-percentage",
+      "endpoint": "Completion of postoperative adjuvant chemotherapy",
+      "endpointType": "clinical",
+      "population": "FOxTROT neoadjuvant chemotherapy patients, obstructed cases versus unobstructed patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "secondary",
+      "assessment": "Completion of 18 weeks of postoperative adjuvant chemotherapy",
+      "hypothesisTest": { "pValue": 0.001, "relation": "less-than", "test": "Chi-square test across adjuvant status categories" },
+      "groups": [
+        { "group": "Obstructed cases", "numerator": 10, "percent": 33.3 },
+        { "group": "Unobstructed NAC patients", "numerator": 436, "percent": 65.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224564/",
+        "location": "Table 2",
+        "text": "Treatment status | Completed | 10 (33.3) | 436 (65.3) | <0.001"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Outcome | Levels | Cases (N=30) * | Other patients randomized to NAC (N=668) | P"
+      },
+      "sourceConflict": {
+        "location": "Results › Outcomes of Obstruction",
+        "text": "Obstructed patients were less likely to start AC than nonobstructed patients (70.0% vs 88.0%, P<0.001), and fewer who successfully completed 18 weeks of AC (30.0% vs 65.3%, P=0.015).",
+        "note": "Results text prints 30.0% completion (P=0.015) and 70.0% initiation, whereas Table 2 prints 10 (33.3%) completed, 10 (33.3%) started did not finish, and 10 (33.3%) did not start (overall P<0.001)."
+      }
+    },
+    {
+      "id": "37947140-recurrence-2y",
+      "cohort": "p534-foxtrot-nac",
+      "kind": "reported-percentage",
+      "endpoint": "Overall recurrence at 2 years",
+      "endpointType": "clinical",
+      "population": "FOxTROT neoadjuvant chemotherapy patients, obstructed cases versus unobstructed patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "assessment": "At 2 years after randomisation",
+      "hypothesisTest": { "pValue": 0.599, "relation": "equal", "test": "Chi-square test" },
+      "groups": [
+        { "group": "Obstructed cases", "numerator": 7, "percent": 24.1 },
+        { "group": "Unobstructed NAC patients", "numerator": 119, "percent": 17.8 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224564/",
+        "location": "Table 2",
+        "text": " | Yes | 7 (24.1) | 119 (17.8) | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Outcome | Levels | Cases (N=30) * | Other patients randomized to NAC (N=668) | P"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Overall recurrence | No | 22 (75.9) | 549 (82.2) | 0.599"
+      },
+      "sourceConflict": {
+        "location": "Results › Outcomes of Obstruction",
+        "text": "The 2-year overall recurrence rate was numerically higher in obstructed versus unobstructed patients, but this was not statistically significant [23.3% (7/30) vs 17.8% (119/668); P=0.599].",
+        "note": "Results text prints 23.3% (7/30), matching Yates chi-square P = 0.599, whereas Table 2 excludes the preoperative death and prints 7 (24.1%) of 29 cases."
+      }
+    },
+    {
+      "id": "37947140-or-endoscopic-obstruction",
+      "cohort": "p534-foxtrot-cc",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Preoperative bowel obstruction by endoscopic obstruction or inability to pass endoscope",
+      "endpointType": "safety",
+      "population": "FOxTROT nested 1:3 age- and sex-matched case-control cohort within the neoadjuvant chemotherapy arm",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "group": "Obstructing disease on endoscopy or unable to pass scope",
+      "referenceGroup": "No endoscopic obstruction and scope passed",
+      "estimate": 9.09,
+      "credibleInterval": { "levelPercent": 95, "lower": 2.34, "upper": 39.66 },
+      "adjustment": "adjusted",
+      "model": { "type": "logistic", "name": "Bayesian unconditional mixed-effects logistic regression", "covariates": ["age", "sex", "tumor location", "radiological T-stage", "stricturing disease", "obstructing on endoscopy or unable to pass scope"] },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224564/",
+        "location": "Table 4",
+        "text": "Yes | 9.09 | 2.34 | 39.66"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": " | Odds ratio | Lower | Upper"
+      },
+      "context": {
+        "location": "Results › Outcomes of Obstruction › Analysis 2: Comparison of Obstructed Cases and Unobstructed Controls",
+        "text": "In the Bayesian mixed-effects model…the 2 features that remained strongly associated with obstruction after risk adjustment were: obstructing disease on endoscopy and/or being unable to pass through the lumen with the endoscopy (OR: 9.09, 95% CI: 2.34–39.66); stricturing disease on radiology or endoscopy (OR: 7.18, 95% CI: 1.84–32.34)."
+      }
+    },
+    {
+      "id": "37947140-or-stricturing",
+      "cohort": "p534-foxtrot-cc",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Preoperative bowel obstruction by stricturing disease on radiology or endoscopy",
+      "endpointType": "safety",
+      "population": "FOxTROT nested 1:3 age- and sex-matched case-control cohort within the neoadjuvant chemotherapy arm",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "group": "Stricturing disease on radiology or endoscopy",
+      "referenceGroup": "No stricturing disease",
+      "estimate": 7.18,
+      "credibleInterval": { "levelPercent": 95, "lower": 1.84, "upper": 32.34 },
+      "adjustment": "adjusted",
+      "model": { "type": "logistic", "name": "Bayesian unconditional mixed-effects logistic regression", "covariates": ["age", "sex", "tumor location", "radiological T-stage", "stricturing disease", "obstructing on endoscopy or unable to pass scope"] },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224564/",
+        "location": "Table 4",
+        "text": "Yes | 7.18 | 1.84 | 32.34"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": " | Odds ratio | Lower | Upper"
+      },
+      "context": {
+        "location": "Results › Outcomes of Obstruction › Analysis 2: Comparison of Obstructed Cases and Unobstructed Controls",
+        "text": "stricturing disease on radiology or endoscopy (OR: 7.18, 95% CI: 1.84–32.34)."
+      }
+    },
+    {
+      "id": "37947140-or-t4",
+      "cohort": "p534-foxtrot-cc",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Preoperative bowel obstruction by radiological T4 versus T3 stage",
+      "endpointType": "safety",
+      "population": "FOxTROT nested 1:3 age- and sex-matched case-control cohort within the neoadjuvant chemotherapy arm",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "group": "Radiological T4 stage",
+      "referenceGroup": "Radiological T3 stage",
+      "estimate": 1.61,
+      "credibleInterval": { "levelPercent": 95, "lower": 0.39, "upper": 6.60 },
+      "adjustment": "adjusted",
+      "model": { "type": "logistic", "name": "Bayesian unconditional mixed-effects logistic regression", "covariates": ["age", "sex", "tumor location", "radiological T-stage", "stricturing disease", "obstructing on endoscopy or unable to pass scope"] },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224564/",
+        "location": "Table 4",
+        "text": "T4 | 1.61 | 0.39 | 6.60"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": " |  | 95% credible interval"
+      },
+      "context": {
+        "location": "Table 4",
+        "text": "Radiological T-stage"
+      }
+    },
+    {
+      "id": "37947140-or-flexures",
+      "cohort": "p534-foxtrot-cc",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Preoperative bowel obstruction by hepatic or splenic flexure location",
+      "endpointType": "safety",
+      "population": "FOxTROT nested 1:3 age- and sex-matched case-control cohort within the neoadjuvant chemotherapy arm",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "group": "Hepatic or splenic flexure tumour",
+      "referenceGroup": "Ascending or descending colon tumour",
+      "estimate": 1.39,
+      "credibleInterval": { "levelPercent": 95, "lower": 0.18, "upper": 9.83 },
+      "adjustment": "adjusted",
+      "model": { "type": "logistic", "name": "Bayesian unconditional mixed-effects logistic regression", "covariates": ["age", "sex", "tumor location", "radiological T-stage", "stricturing disease", "obstructing on endoscopy or unable to pass scope"] },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224564/",
+        "location": "Table 4",
+        "text": "Hepatic or splenic flexure | 1.39 | 0.18 | 9.83"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": " |  | 95% credible interval"
+      }
+    },
+    {
+      "id": "37947140-or-transverse",
+      "cohort": "p534-foxtrot-cc",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Preoperative bowel obstruction by transverse colon location",
+      "endpointType": "safety",
+      "population": "FOxTROT nested 1:3 age- and sex-matched case-control cohort within the neoadjuvant chemotherapy arm",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "group": "Transverse colon tumour",
+      "referenceGroup": "Ascending or descending colon tumour",
+      "estimate": 0.55,
+      "credibleInterval": { "levelPercent": 95, "lower": 0.05, "upper": 4.99 },
+      "adjustment": "adjusted",
+      "model": { "type": "logistic", "name": "Bayesian unconditional mixed-effects logistic regression", "covariates": ["age", "sex", "tumor location", "radiological T-stage", "stricturing disease", "obstructing on endoscopy or unable to pass scope"] },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224564/",
+        "location": "Table 4",
+        "text": "Transverse colon | 0.55 | 0.05 | 4.99"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": " |  | 95% credible interval"
+      }
+    },
+    {
+      "id": "37947140-or-sigmoid",
+      "cohort": "p534-foxtrot-cc",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Preoperative bowel obstruction by sigmoid or rectosigmoid location",
+      "endpointType": "safety",
+      "population": "FOxTROT nested 1:3 age- and sex-matched case-control cohort within the neoadjuvant chemotherapy arm",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "group": "Sigmoid or rectosigmoid tumour",
+      "referenceGroup": "Ascending or descending colon tumour",
+      "estimate": 0.36,
+      "credibleInterval": { "levelPercent": 95, "lower": 0.06, "upper": 2.25 },
+      "adjustment": "adjusted",
+      "model": { "type": "logistic", "name": "Bayesian unconditional mixed-effects logistic regression", "covariates": ["age", "sex", "tumor location", "radiological T-stage", "stricturing disease", "obstructing on endoscopy or unable to pass scope"] },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224564/",
+        "location": "Table 4",
+        "text": "Sigmoid or rectosigmoid | 0.36 | 0.06 | 2.25"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": " |  | 95% credible interval"
+      }
+    },
+    {
+      "id": "37947140-high-risk-group",
+      "cohort": "p534-foxtrot-nac",
+      "kind": "observed-proportion",
+      "endpoint": "High-risk obstruction classification (>10% estimated risk)",
+      "endpointType": "safety",
+      "population": "FOxTROT patients randomised to neoadjuvant chemotherapy for high-risk operable colon cancer",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "assessment": "Baseline risk classification using endoscopic obstruction and stricturing disease criteria",
+      "groups": [
+        { "group": "Neoadjuvant chemotherapy arm", "numerator": 41, "denominator": 698, "percent": 5.9 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224564/",
+        "location": "Results › Risk Stratification and Implementation",
+        "text": "Three risk classifications were defined for all patients undergoing NAC according to the presence or absence of these criteria: 63.4% (443/698) of patients were at very low risk (<1%), 30.7% (214/698) at low risk (1%–10%), and 5.9% (41/698) at high risk (>10%)."
+      }
+    }
+  ],
+  "37976444": [
+    {
+      "id": "37976444-pas-pfs-hr",
+      "cohort": "p534-sky02-pas",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "surrogate",
+      "population": "SKYSCRAPER-02 primary analysis set, untreated extensive-stage small-cell lung cancer without baseline history or presence of brain metastases",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide",
+      "referenceGroup": "Placebo plus atezolizumab, carboplatin and etoposide",
+      "estimate": 1.11,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.89, "upper": 1.38 },
+      "adjustment": "adjusted",
+      "model": { "type": "cox", "stratifiedBy": ["ECOG PS", "LDH"] },
+      "hypothesisTest": {
+        "pValue": 0.3504,
+        "relation": "equal",
+        "prespecifiedAlpha": 0.001,
+        "sidedness": "two-sided",
+        "test": "Stratified log-rank test"
+      },
+      "nAnalysed": 397,
+      "followUp": { "statistic": "median", "value": 14.3, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Progression-Free Survival",
+        "text": "At the final analysis of PFS, the primary end point of PFS in the PAS did not reach statistical significance (stratified HR, 1.11; 95% CI, 0.89 to 1.38; P = .3504; median PFS 5.4 months tiragolumab v 5.6 months control; Fig 2A)."
+      },
+      "context": {
+        "location": "Methods › Statistical Analysis; Results › Patients; Progression-Free Survival",
+        "text": "A two-sided α of .001 and .049 was allocated to PFS and OS in the PAS, respectively.…The PAS included 397 patients without history/presence of brain metastases at baseline (196 tiragolumab, 201 control).…PFS events were experienced by 170 (86.7%) and 170 (84.6%) patients in the PAS in the tiragolumab and control arms, respectively (Fig 2A).…Median duration of follow-up was 13.9 months for the FAS and 14.3 months for the PAS."
+      }
+    },
+    {
+      "id": "37976444-pas-pfs-median",
+      "cohort": "p534-sky02-pas",
+      "kind": "median-time-to-event",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "surrogate",
+      "population": "SKYSCRAPER-02 primary analysis set, untreated extensive-stage small-cell lung cancer without baseline history or presence of brain metastases",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 397,
+      "followUp": { "statistic": "median", "value": 14.3, "unit": "months" },
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "n": 196, "median": 5.4 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "n": 201, "median": 5.6 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Progression-Free Survival",
+        "text": "At the final analysis of PFS, the primary end point of PFS in the PAS did not reach statistical significance (stratified HR, 1.11; 95% CI, 0.89 to 1.38; P = .3504; median PFS 5.4 months tiragolumab v 5.6 months control; Fig 2A)."
+      },
+      "context": {
+        "location": "Results › Patients; Progression-Free Survival",
+        "text": "The PAS included 397 patients without history/presence of brain metastases at baseline (196 tiragolumab, 201 control).…PFS events were experienced by 170 (86.7%) and 170 (84.6%) patients in the PAS in the tiragolumab and control arms, respectively (Fig 2A).…Median duration of follow-up was 13.9 months for the FAS and 14.3 months for the PAS."
+      }
+    },
+    {
+      "id": "37976444-pas-pfs-6m",
+      "cohort": "p534-sky02-pas",
+      "kind": "landmark-rate",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "surrogate",
+      "population": "SKYSCRAPER-02 primary analysis set, untreated extensive-stage small-cell lung cancer without baseline history or presence of brain metastases",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": { "value": 6, "unit": "months" },
+      "nAnalysed": 397,
+      "followUp": { "statistic": "median", "value": 14.3, "unit": "months" },
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "n": 196, "percent": 35.2 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "n": 201, "percent": 42.4 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Progression-Free Survival",
+        "text": "In the PAS, PFS rates at 6 and 12 months were 35.2% and 14.2% with tiragolumab and 42.4% and 17.3% with control, respectively."
+      },
+      "context": {
+        "location": "Results › Patients; Progression-Free Survival",
+        "text": "The PAS included 397 patients without history/presence of brain metastases at baseline (196 tiragolumab, 201 control).…Median duration of follow-up was 13.9 months for the FAS and 14.3 months for the PAS."
+      }
+    },
+    {
+      "id": "37976444-pas-pfs-12m",
+      "cohort": "p534-sky02-pas",
+      "kind": "landmark-rate",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "surrogate",
+      "population": "SKYSCRAPER-02 primary analysis set, untreated extensive-stage small-cell lung cancer without baseline history or presence of brain metastases",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": { "value": 12, "unit": "months" },
+      "nAnalysed": 397,
+      "followUp": { "statistic": "median", "value": 14.3, "unit": "months" },
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "n": 196, "percent": 14.2 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "n": 201, "percent": 17.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Progression-Free Survival",
+        "text": "In the PAS, PFS rates at 6 and 12 months were 35.2% and 14.2% with tiragolumab and 42.4% and 17.3% with control, respectively."
+      },
+      "context": {
+        "location": "Results › Patients; Progression-Free Survival",
+        "text": "The PAS included 397 patients without history/presence of brain metastases at baseline (196 tiragolumab, 201 control).…Median duration of follow-up was 13.9 months for the FAS and 14.3 months for the PAS."
+      }
+    },
+    {
+      "id": "37976444-fas-pfs-hr",
+      "cohort": "p534-sky02-fas",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "surrogate",
+      "population": "SKYSCRAPER-02 full analysis set, all randomised untreated extensive-stage small-cell lung cancer patients regardless of baseline brain metastases",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide",
+      "referenceGroup": "Placebo plus atezolizumab, carboplatin and etoposide",
+      "estimate": 1.08,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.89, "upper": 1.31 },
+      "adjustment": "adjusted",
+      "model": { "type": "cox", "stratifiedBy": ["ECOG PS", "brain metastases", "LDH"] },
+      "nAnalysed": 490,
+      "followUp": { "statistic": "median", "value": 13.9, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Progression-Free Survival",
+        "text": "Median PFS in the FAS was similar to the PAS: 5.1 months tiragolumab and 5.4 months control (stratified HR, 1.08; 95% CI, 0.89 to 1.31; Fig 2B)."
+      },
+      "context": {
+        "location": "Results › Patients; Progression-Free Survival",
+        "text": "Overall, 490 patients (FAS) were enrolled…A total of 243 patients were randomly assigned to receive tiragolumab plus atezolizumab and CE (tiragolumab arm), and 247 were randomly assigned to receive placebo plus atezolizumab and CE (control arm; Fig 1).…In the FAS, 213 (87.7%) tiragolumab patients and 215 (87.0%) control patients experienced a PFS event (Fig 2B). Median duration of follow-up was 13.9 months for the FAS and 14.3 months for the PAS."
+      }
+    },
+    {
+      "id": "37976444-fas-pfs-median",
+      "cohort": "p534-sky02-fas",
+      "kind": "median-time-to-event",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "surrogate",
+      "population": "SKYSCRAPER-02 full analysis set, all randomised untreated extensive-stage small-cell lung cancer patients regardless of baseline brain metastases",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 490,
+      "followUp": { "statistic": "median", "value": 13.9, "unit": "months" },
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "n": 243, "median": 5.1 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "n": 247, "median": 5.4 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Progression-Free Survival",
+        "text": "Median PFS in the FAS was similar to the PAS: 5.1 months tiragolumab and 5.4 months control (stratified HR, 1.08; 95% CI, 0.89 to 1.31; Fig 2B)."
+      },
+      "context": {
+        "location": "Results › Patients; Progression-Free Survival",
+        "text": "Overall, 490 patients (FAS) were enrolled…A total of 243 patients were randomly assigned to receive tiragolumab plus atezolizumab and CE (tiragolumab arm), and 247 were randomly assigned to receive placebo plus atezolizumab and CE (control arm; Fig 1).…In the FAS, 213 (87.7%) tiragolumab patients and 215 (87.0%) control patients experienced a PFS event (Fig 2B). Median duration of follow-up was 13.9 months for the FAS and 14.3 months for the PAS."
+      }
+    },
+    {
+      "id": "37976444-fas-pfs-6m",
+      "cohort": "p534-sky02-fas",
+      "kind": "landmark-rate",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "surrogate",
+      "population": "SKYSCRAPER-02 full analysis set, all randomised untreated extensive-stage small-cell lung cancer patients regardless of baseline brain metastases",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": { "value": 6, "unit": "months" },
+      "nAnalysed": 490,
+      "followUp": { "statistic": "median", "value": 13.9, "unit": "months" },
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "n": 243, "percent": 31.3 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "n": 247, "percent": 38.0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Progression-Free Survival",
+        "text": "Corresponding PFS rates in the FAS were 31.3% and 12.3% with tiragolumab and 38.0% and 14.1% with control."
+      },
+      "context": {
+        "location": "Results › Patients; Progression-Free Survival",
+        "text": "Overall, 490 patients (FAS) were enrolled…A total of 243 patients were randomly assigned to receive tiragolumab plus atezolizumab and CE (tiragolumab arm), and 247 were randomly assigned to receive placebo plus atezolizumab and CE (control arm; Fig 1).…Median duration of follow-up was 13.9 months for the FAS and 14.3 months for the PAS.…In the PAS, PFS rates at 6 and 12 months were 35.2% and 14.2% with tiragolumab and 42.4% and 17.3% with control, respectively."
+      }
+    },
+    {
+      "id": "37976444-fas-pfs-12m",
+      "cohort": "p534-sky02-fas",
+      "kind": "landmark-rate",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "surrogate",
+      "population": "SKYSCRAPER-02 full analysis set, all randomised untreated extensive-stage small-cell lung cancer patients regardless of baseline brain metastases",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": { "value": 12, "unit": "months" },
+      "nAnalysed": 490,
+      "followUp": { "statistic": "median", "value": 13.9, "unit": "months" },
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "n": 243, "percent": 12.3 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "n": 247, "percent": 14.1 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Progression-Free Survival",
+        "text": "Corresponding PFS rates in the FAS were 31.3% and 12.3% with tiragolumab and 38.0% and 14.1% with control."
+      },
+      "context": {
+        "location": "Results › Patients; Progression-Free Survival",
+        "text": "Overall, 490 patients (FAS) were enrolled…A total of 243 patients were randomly assigned to receive tiragolumab plus atezolizumab and CE (tiragolumab arm), and 247 were randomly assigned to receive placebo plus atezolizumab and CE (control arm; Fig 1).…Median duration of follow-up was 13.9 months for the FAS and 14.3 months for the PAS.…In the PAS, PFS rates at 6 and 12 months were 35.2% and 14.2% with tiragolumab and 42.4% and 17.3% with control, respectively."
+      }
+    },
+    {
+      "id": "37976444-pas-os-interim-hr",
+      "cohort": "p534-sky02-pas",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (interim analysis)",
+      "endpointType": "clinical",
+      "population": "SKYSCRAPER-02 primary analysis set, untreated extensive-stage small-cell lung cancer without baseline history or presence of brain metastases",
+      "groupBasis": "assigned-treatment",
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide",
+      "referenceGroup": "Placebo plus atezolizumab, carboplatin and etoposide",
+      "estimate": 1.04,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.79, "upper": 1.36 },
+      "adjustment": "adjusted",
+      "model": { "type": "cox", "stratifiedBy": ["ECOG PS", "LDH"] },
+      "hypothesisTest": { "pValue": 0.7963, "relation": "equal", "sidedness": "two-sided", "test": "Stratified log-rank test" },
+      "nAnalysed": 397,
+      "nEvents": 212,
+      "maturity": { "eventsObserved": 212, "eventsPlanned": 288, "final": false },
+      "followUp": { "statistic": "median", "value": 14.3, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Overall Survival",
+        "text": "At the time of the interim OS analysis, 212 and 264 deaths had occurred in the PAS and FAS, respectively. OS data in the PAS were immature (HR, 1.04; 95% CI, 0.79 to 1.36; P = .7963; median OS, 13.6 months both treatment arms)."
+      },
+      "context": {
+        "location": "Methods › Statistical Analysis; Results › Patients; Progression-Free Survival",
+        "text": "The final analysis of the primary end point, OS in the PAS, was planned for when approximately 288 deaths had been observed in the PAS.…The PAS included 397 patients without history/presence of brain metastases at baseline (196 tiragolumab, 201 control).…Median duration of follow-up was 13.9 months for the FAS and 14.3 months for the PAS."
+      }
+    },
+    {
+      "id": "37976444-pas-os-hr",
+      "cohort": "p534-sky02-pas",
+      "supersedes": "37976444-pas-os-interim-hr",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "SKYSCRAPER-02 primary analysis set, untreated extensive-stage small-cell lung cancer without baseline history or presence of brain metastases",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide",
+      "referenceGroup": "Placebo plus atezolizumab, carboplatin and etoposide",
+      "estimate": 1.14,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.90, "upper": 1.44 },
+      "adjustment": "adjusted",
+      "model": { "type": "cox", "stratifiedBy": ["ECOG PS", "LDH"] },
+      "hypothesisTest": {
+        "pValue": 0.2859,
+        "relation": "equal",
+        "prespecifiedAlpha": 0.049,
+        "sidedness": "two-sided",
+        "test": "Stratified log-rank test"
+      },
+      "nAnalysed": 397,
+      "nEvents": 284,
+      "maturity": { "eventsObserved": 284, "eventsPlanned": 288, "final": true },
+      "followUp": { "statistic": "median", "value": 21.2, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Overall Survival",
+        "text": "The final OS analysis was completed when 284 and 350 OS events had been observed in the PAS and FAS, respectively (CCOD: September 6, 2022). At this time point, 19 (7.8%) patients in the tiragolumab arm and 24 (9.7%) patients in the control arm remained on treatment in the FAS; median duration of follow-up was 21.2 months. Median OS at final OS analysis between the treatment arms was the same in the PAS (13.1 months both arms; stratified HR, 1.14; 95% CI, 0.90 to 1.44; P = .2859; Fig 3A)"
+      },
+      "context": {
+        "location": "Methods › Statistical Analysis; Results › Patients",
+        "text": "A two-sided α of .001 and .049 was allocated to PFS and OS in the PAS, respectively.…The final analysis of the primary end point, OS in the PAS, was planned for when approximately 288 deaths had been observed in the PAS.…The PAS included 397 patients without history/presence of brain metastases at baseline (196 tiragolumab, 201 control)."
+      }
+    },
+    {
+      "id": "37976444-pas-os-median",
+      "cohort": "p534-sky02-pas",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "SKYSCRAPER-02 primary analysis set, untreated extensive-stage small-cell lung cancer without baseline history or presence of brain metastases",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 397,
+      "nEvents": 284,
+      "followUp": { "statistic": "median", "value": 21.2, "unit": "months" },
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "n": 196, "median": 13.1 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "n": 201, "median": 13.1 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Overall Survival",
+        "text": "The final OS analysis was completed when 284 and 350 OS events had been observed in the PAS and FAS, respectively (CCOD: September 6, 2022). At this time point, 19 (7.8%) patients in the tiragolumab arm and 24 (9.7%) patients in the control arm remained on treatment in the FAS; median duration of follow-up was 21.2 months. Median OS at final OS analysis between the treatment arms was the same in the PAS (13.1 months both arms; stratified HR, 1.14; 95% CI, 0.90 to 1.44; P = .2859; Fig 3A)"
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "The PAS included 397 patients without history/presence of brain metastases at baseline (196 tiragolumab, 201 control)."
+      }
+    },
+    {
+      "id": "37976444-pas-os-24m",
+      "cohort": "p534-sky02-pas",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "SKYSCRAPER-02 primary analysis set, untreated extensive-stage small-cell lung cancer without baseline history or presence of brain metastases",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": { "value": 24, "unit": "months" },
+      "nAnalysed": 397,
+      "followUp": { "statistic": "median", "value": 21.2, "unit": "months" },
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "n": 196, "percent": 20 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "n": 201, "percent": 28 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Overall Survival",
+        "text": "OS rates at 24 months were similar in the tiragolumab and control arms in both the PAS (20% v 28%, respectively) and the FAS (21% v 26%, respectively)."
+      },
+      "context": {
+        "location": "Results › Patients; Overall Survival",
+        "text": "The PAS included 397 patients without history/presence of brain metastases at baseline (196 tiragolumab, 201 control).…median duration of follow-up was 21.2 months."
+      }
+    },
+    {
+      "id": "37976444-fas-os-hr",
+      "cohort": "p534-sky02-fas",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "SKYSCRAPER-02 full analysis set, all randomised untreated extensive-stage small-cell lung cancer patients regardless of baseline brain metastases",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide",
+      "referenceGroup": "Placebo plus atezolizumab, carboplatin and etoposide",
+      "estimate": 1.09,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.88, "upper": 1.35 },
+      "adjustment": "adjusted",
+      "model": { "type": "cox", "stratifiedBy": ["ECOG PS", "brain metastases", "LDH"] },
+      "hypothesisTest": { "pValue": 0.4205, "relation": "equal", "sidedness": "two-sided", "test": "Stratified log-rank test" },
+      "nAnalysed": 490,
+      "nEvents": 350,
+      "followUp": { "statistic": "median", "value": 21.2, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Overall Survival",
+        "text": "The final OS analysis was completed when 284 and 350 OS events had been observed in the PAS and FAS, respectively (CCOD: September 6, 2022). At this time point, 19 (7.8%) patients in the tiragolumab arm and 24 (9.7%) patients in the control arm remained on treatment in the FAS; median duration of follow-up was 21.2 months. Median OS at final OS analysis between the treatment arms was the same in the PAS (13.1 months both arms; stratified HR, 1.14; 95% CI, 0.90 to 1.44; P = .2859; Fig 3A), and similar in the FAS (12.8 months tiragolumab v 12.9 months control; stratified HR, 1.09; 95% CI, 0.88 to 1.35; P = .4205; Fig 3B)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "Overall, 490 patients (FAS) were enrolled…A total of 243 patients were randomly assigned to receive tiragolumab plus atezolizumab and CE (tiragolumab arm), and 247 were randomly assigned to receive placebo plus atezolizumab and CE (control arm; Fig 1)."
+      }
+    },
+    {
+      "id": "37976444-fas-os-median",
+      "cohort": "p534-sky02-fas",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "SKYSCRAPER-02 full analysis set, all randomised untreated extensive-stage small-cell lung cancer patients regardless of baseline brain metastases",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 490,
+      "nEvents": 350,
+      "followUp": { "statistic": "median", "value": 21.2, "unit": "months" },
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "n": 243, "median": 12.8 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "n": 247, "median": 12.9 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Overall Survival",
+        "text": "The final OS analysis was completed when 284 and 350 OS events had been observed in the PAS and FAS, respectively (CCOD: September 6, 2022). At this time point, 19 (7.8%) patients in the tiragolumab arm and 24 (9.7%) patients in the control arm remained on treatment in the FAS; median duration of follow-up was 21.2 months. Median OS at final OS analysis between the treatment arms was the same in the PAS (13.1 months both arms; stratified HR, 1.14; 95% CI, 0.90 to 1.44; P = .2859; Fig 3A), and similar in the FAS (12.8 months tiragolumab v 12.9 months control; stratified HR, 1.09; 95% CI, 0.88 to 1.35; P = .4205; Fig 3B)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "Overall, 490 patients (FAS) were enrolled…A total of 243 patients were randomly assigned to receive tiragolumab plus atezolizumab and CE (tiragolumab arm), and 247 were randomly assigned to receive placebo plus atezolizumab and CE (control arm; Fig 1)."
+      }
+    },
+    {
+      "id": "37976444-fas-os-24m",
+      "cohort": "p534-sky02-fas",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "SKYSCRAPER-02 full analysis set, all randomised untreated extensive-stage small-cell lung cancer patients regardless of baseline brain metastases",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": { "value": 24, "unit": "months" },
+      "nAnalysed": 490,
+      "followUp": { "statistic": "median", "value": 21.2, "unit": "months" },
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "n": 243, "percent": 21 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "n": 247, "percent": 26 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Overall Survival",
+        "text": "OS rates at 24 months were similar in the tiragolumab and control arms in both the PAS (20% v 28%, respectively) and the FAS (21% v 26%, respectively)."
+      },
+      "context": {
+        "location": "Results › Patients; Overall Survival",
+        "text": "Overall, 490 patients (FAS) were enrolled…A total of 243 patients were randomly assigned to receive tiragolumab plus atezolizumab and CE (tiragolumab arm), and 247 were randomly assigned to receive placebo plus atezolizumab and CE (control arm; Fig 1).…median duration of follow-up was 21.2 months."
+      }
+    },
+    {
+      "id": "37976444-fas-os-ldh-low",
+      "cohort": "p534-sky02-ldh-low",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival in baseline LDH at or below upper limit of normal subgroup",
+      "endpointType": "clinical",
+      "population": "SKYSCRAPER-02 full analysis set subgroup with baseline LDH at or below upper limit of normal",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Baseline lactate dehydrogenase at or below upper limit of normal",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p534-sky02-fas"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide",
+      "referenceGroup": "Placebo plus atezolizumab, carboplatin and etoposide",
+      "estimate": 1.46,
+      "confidenceInterval": { "levelPercent": 95, "lower": 1.02, "upper": 2.10 },
+      "followUp": { "statistic": "median", "value": 21.2, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Overall Survival",
+        "text": "However, in patients with LDH ≤ ULN, longer OS was observed in the control arm versus the tiragolumab arm in the FAS (HR, 1.46; 95% CI, 1.02 to 2.10; median OS, 19.4 v 14.9 months, respectively)."
+      },
+      "context": {
+        "location": "Results › Overall Survival",
+        "text": "median duration of follow-up was 21.2 months."
+      }
+    },
+    {
+      "id": "37976444-fas-os-brain-hr",
+      "cohort": "p534-sky02-brain",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival in baseline brain metastases subgroup",
+      "endpointType": "clinical",
+      "population": "SKYSCRAPER-02 full analysis set subgroup with history or presence of brain metastases at baseline",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "History or presence of brain metastases at baseline",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p534-sky02-fas"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide",
+      "referenceGroup": "Placebo plus atezolizumab, carboplatin and etoposide",
+      "estimate": 0.93,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.57, "upper": 1.50 },
+      "adjustment": "unadjusted",
+      "hypothesisTest": { "pValue": 0.7523, "relation": "equal" },
+      "followUp": { "statistic": "median", "value": 21.2, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Overall Survival",
+        "text": "In patients with history/presence of brain metastases at baseline in the FAS, median OS was 11.7 months with tiragolumab (n = 47) and 10.8 months with control (n = 46; unstratified HR, 0.93; 95% CI, 0.57 to 1.50; P = .7523; Fig 4B; Data Supplement, Fig A1)."
+      },
+      "context": {
+        "location": "Results › Overall Survival",
+        "text": "median duration of follow-up was 21.2 months."
+      }
+    },
+    {
+      "id": "37976444-fas-os-brain-median",
+      "cohort": "p534-sky02-brain",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival in baseline brain metastases subgroup",
+      "endpointType": "clinical",
+      "population": "SKYSCRAPER-02 full analysis set subgroup with history or presence of brain metastases at baseline",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "History or presence of brain metastases at baseline",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p534-sky02-fas"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "followUp": { "statistic": "median", "value": 21.2, "unit": "months" },
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "n": 47, "median": 11.7 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "n": 46, "median": 10.8 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Overall Survival",
+        "text": "In patients with history/presence of brain metastases at baseline in the FAS, median OS was 11.7 months with tiragolumab (n = 47) and 10.8 months with control (n = 46; unstratified HR, 0.93; 95% CI, 0.57 to 1.50; P = .7523; Fig 4B; Data Supplement, Fig A1)."
+      },
+      "context": {
+        "location": "Results › Overall Survival",
+        "text": "median duration of follow-up was 21.2 months."
+      }
+    },
+    {
+      "id": "37976444-fas-os-brain-treated-hr",
+      "cohort": "p534-sky02-brain-treated",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival in treated baseline brain metastases subgroup",
+      "endpointType": "clinical",
+      "population": "SKYSCRAPER-02 full analysis set subgroup with treated brain metastases at baseline",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Treated brain metastases at baseline",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p534-sky02-brain"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide",
+      "referenceGroup": "Placebo plus atezolizumab, carboplatin and etoposide",
+      "estimate": 0.95,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.39, "upper": 2.29 },
+      "adjustment": "unadjusted",
+      "followUp": { "statistic": "median", "value": 21.2, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Overall Survival",
+        "text": "Within this subgroup, in patients with treated brain metastases, median OS was 12.4 months with tiragolumab (n = 14) and 15.7 with control (n = 19; unstratified HR, 0.95; 95% CI, 0.39 to 2.29)."
+      },
+      "context": {
+        "location": "Results › Overall Survival",
+        "text": "median duration of follow-up was 21.2 months."
+      }
+    },
+    {
+      "id": "37976444-fas-os-brain-treated-median",
+      "cohort": "p534-sky02-brain-treated",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival in treated baseline brain metastases subgroup",
+      "endpointType": "clinical",
+      "population": "SKYSCRAPER-02 full analysis set subgroup with treated brain metastases at baseline",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Treated brain metastases at baseline",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p534-sky02-brain"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "followUp": { "statistic": "median", "value": 21.2, "unit": "months" },
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "n": 14, "median": 12.4 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "n": 19, "median": 15.7 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Overall Survival",
+        "text": "Within this subgroup, in patients with treated brain metastases, median OS was 12.4 months with tiragolumab (n = 14) and 15.7 with control (n = 19; unstratified HR, 0.95; 95% CI, 0.39 to 2.29)."
+      },
+      "context": {
+        "location": "Results › Overall Survival",
+        "text": "median duration of follow-up was 21.2 months."
+      }
+    },
+    {
+      "id": "37976444-fas-os-brain-untreated-hr",
+      "cohort": "p534-sky02-brain-untreated",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival in untreated baseline brain metastases subgroup",
+      "endpointType": "clinical",
+      "population": "SKYSCRAPER-02 full analysis set subgroup with untreated asymptomatic brain metastases at baseline",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Untreated asymptomatic brain metastases at baseline",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p534-sky02-brain"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide",
+      "referenceGroup": "Placebo plus atezolizumab, carboplatin and etoposide",
+      "estimate": 0.92,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.51, "upper": 1.67 },
+      "adjustment": "unadjusted",
+      "followUp": { "statistic": "median", "value": 21.2, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Overall Survival",
+        "text": "In patients with untreated brain metastases, median OS was 11.7 months (n = 33) and 10.2 months (n = 27) in the tiragolumab and control arms, respectively (unstratified HR, 0.92; 95% CI, 0.51 to 1.67; Fig 4C)."
+      },
+      "context": {
+        "location": "Results › Overall Survival",
+        "text": "median duration of follow-up was 21.2 months."
+      }
+    },
+    {
+      "id": "37976444-fas-os-brain-untreated-median",
+      "cohort": "p534-sky02-brain-untreated",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival in untreated baseline brain metastases subgroup",
+      "endpointType": "clinical",
+      "population": "SKYSCRAPER-02 full analysis set subgroup with untreated asymptomatic brain metastases at baseline",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Untreated asymptomatic brain metastases at baseline",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p534-sky02-brain"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "followUp": { "statistic": "median", "value": 21.2, "unit": "months" },
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "n": 33, "median": 11.7 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "n": 27, "median": 10.2 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Overall Survival",
+        "text": "In patients with untreated brain metastases, median OS was 11.7 months (n = 33) and 10.2 months (n = 27) in the tiragolumab and control arms, respectively (unstratified HR, 0.92; 95% CI, 0.51 to 1.67; Fig 4C)."
+      },
+      "context": {
+        "location": "Results › Overall Survival",
+        "text": "median duration of follow-up was 21.2 months."
+      }
+    },
+    {
+      "id": "37976444-fas-os-pdl1-pos-hr",
+      "cohort": "p534-sky02-pdl1-pos",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival in PD-L1-positive (SP263 >=1%) subgroup",
+      "endpointType": "clinical",
+      "population": "SKYSCRAPER-02 full analysis set subgroup with PD-L1 expression >=1% on tumour or immune cells (SP263)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "PD-L1 expression >=1% on tumour cells or immune cells (VENTANA SP263)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p534-sky02-fas"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide",
+      "referenceGroup": "Placebo plus atezolizumab, carboplatin and etoposide",
+      "estimate": 1.01,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.75, "upper": 1.37 },
+      "followUp": { "statistic": "median", "value": 21.2, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Overall Survival",
+        "text": "In patients whose tumors expressed PD-L1 (PD-L1 ≥1% tumor cell or immune cell [SP263 VENTANA assay]), median OS was 14.5 months with tiragolumab and 13.1 months with control in the FAS (HR, 1.01; 95% CI, 0.75 to 1.37; Fig 4D)."
+      },
+      "context": {
+        "location": "Results › Overall Survival",
+        "text": "median duration of follow-up was 21.2 months."
+      }
+    },
+    {
+      "id": "37976444-pas-orr",
+      "cohort": "p534-sky02-pas",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed investigator-assessed objective response rate",
+      "endpointType": "surrogate",
+      "population": "SKYSCRAPER-02 primary analysis set",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "RECIST v1.1 confirmed on two consecutive occasions >=4 weeks apart (CCOD September 6, 2022)",
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "percent": 73.5 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "percent": 66.7 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Tumor Response",
+        "text": "In the PAS (CCOD: September 6, 2022), confirmed investigator-assessed ORR was 73.5% with tiragolumab and 66.7% with control (Data Supplement, Table A3)."
+      }
+    },
+    {
+      "id": "37976444-pas-cr",
+      "cohort": "p534-sky02-pas",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed complete response rate",
+      "endpointType": "surrogate",
+      "population": "SKYSCRAPER-02 primary analysis set",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "RECIST v1.1 confirmed complete response (CCOD September 6, 2022)",
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "percent": 1.5 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "percent": 1.5 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Tumor Response",
+        "text": "CRs were observed in 1.5% of patients in each of the tiragolumab and control arms, with PRs in 71.9% and 65.2%, respectively."
+      }
+    },
+    {
+      "id": "37976444-fas-orr",
+      "cohort": "p534-sky02-fas",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed investigator-assessed objective response rate",
+      "endpointType": "surrogate",
+      "population": "SKYSCRAPER-02 full analysis set",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "RECIST v1.1 confirmed objective response (CCOD September 6, 2022)",
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "percent": 70.8 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "percent": 65.6 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Tumor Response",
+        "text": "ORR in the FAS was similar to the PAS (70.8% and 65.6% with tiragolumab and control, respectively), and median DOR was 4.2 and 5.1 months, respectively."
+      }
+    },
+    {
+      "id": "37976444-pas-dor",
+      "cohort": "p534-sky02-pas",
+      "kind": "median-time-to-event",
+      "endpoint": "Duration of confirmed objective response",
+      "endpointType": "surrogate",
+      "population": "SKYSCRAPER-02 primary analysis set patients with confirmed objective response",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "median": 4.2 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "median": 5.6 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Tumor Response",
+        "text": "Median DOR among patients with confirmed objective response in the PAS was 4.2 months with tiragolumab and 5.6 months with control."
+      }
+    },
+    {
+      "id": "37976444-ae-any",
+      "cohort": "p534-sky02-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any adverse event",
+      "endpointType": "safety",
+      "population": "SKYSCRAPER-02 safety population",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "All-cause adverse events through September 6, 2022 (CTCAE v5.0)",
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "numerator": 238, "denominator": 239, "percent": 99.6 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "numerator": 245, "denominator": 246, "percent": 99.6 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Safety",
+        "text": "In total, 238 (99.6%) patients in the tiragolumab arm and 245 (99.6%) patients in the control arm experienced ≥1 AE (Table 2), with grade 3/4 AEs in 153 (64.0%) and 157 (63.8%) patients, respectively."
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "The safety population included 239 patients in the tiragolumab arm and 246 patients in the control arm."
+      }
+    },
+    {
+      "id": "37976444-ae-g34",
+      "cohort": "p534-sky02-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any grade 3 or 4 adverse event",
+      "endpointType": "safety",
+      "population": "SKYSCRAPER-02 safety population",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "All-cause adverse events through September 6, 2022 (CTCAE v5.0)",
+      "adverseEventGrade": { "minimum": 3, "maximum": 4 },
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "numerator": 153, "denominator": 239, "percent": 64.0 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "numerator": 157, "denominator": 246, "percent": 63.8 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Safety",
+        "text": "In total, 238 (99.6%) patients in the tiragolumab arm and 245 (99.6%) patients in the control arm experienced ≥1 AE (Table 2), with grade 3/4 AEs in 153 (64.0%) and 157 (63.8%) patients, respectively."
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "The safety population included 239 patients in the tiragolumab arm and 246 patients in the control arm."
+      }
+    },
+    {
+      "id": "37976444-trae-any",
+      "cohort": "p534-sky02-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any treatment-related adverse event",
+      "endpointType": "safety",
+      "population": "SKYSCRAPER-02 safety population",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-related adverse events through September 6, 2022 (CTCAE v5.0)",
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "numerator": 223, "denominator": 239, "percent": 93.3 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "numerator": 227, "denominator": 246, "percent": 92.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Safety",
+        "text": "Treatment-related AEs (TRAEs) were reported in 223 (93.3%) and 227 (92.3%) patients in the tiragolumab and control arms, respectively (Table 2)."
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "The safety population included 239 patients in the tiragolumab arm and 246 patients in the control arm."
+      }
+    },
+    {
+      "id": "37976444-trae-g34",
+      "cohort": "p534-sky02-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any grade 3 or 4 treatment-related adverse event",
+      "endpointType": "safety",
+      "population": "SKYSCRAPER-02 safety population",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-related adverse events through September 6, 2022 (CTCAE v5.0)",
+      "adverseEventGrade": { "minimum": 3, "maximum": 4 },
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "numerator": 126, "denominator": 239, "percent": 52.7 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "numerator": 137, "denominator": 246, "percent": 55.7 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Safety",
+        "text": "Grade 3/4 TRAEs occurred in 126 patients (52.7%) in the tiragolumab arm and 137 (55.7%) in the control arm and were most commonly anemia and neutropenia (Table 3)."
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "The safety population included 239 patients in the tiragolumab arm and 246 patients in the control arm."
+      }
+    },
+    {
+      "id": "37976444-sae-any",
+      "cohort": "p534-sky02-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Any serious adverse event",
+      "endpointType": "safety",
+      "population": "SKYSCRAPER-02 safety population",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Serious adverse events through September 6, 2022 (CTCAE v5.0)",
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "percent": 45.2 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "percent": 42.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Safety",
+        "text": "The incidence of serious AEs was similar across the treatment arms (45.2% tiragolumab, 42.3% control), with febrile neutropenia and pneumonia most frequent (Data Supplement, Table A5)."
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "The safety population included 239 patients in the tiragolumab arm and 246 patients in the control arm."
+      }
+    },
+    {
+      "id": "37976444-ae-g5",
+      "cohort": "p534-sky02-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any grade 5 adverse event",
+      "endpointType": "safety",
+      "population": "SKYSCRAPER-02 safety population",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "All-cause grade 5 adverse events through September 6, 2022 (CTCAE v5.0)",
+      "adverseEventGrade": { "minimum": 5, "maximum": 5 },
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "numerator": 15, "denominator": 239, "percent": 6.3 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "numerator": 16, "denominator": 246, "percent": 6.5 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Safety",
+        "text": "Grade 5 AEs were reported in 15 (6.3%) patients in the tiragolumab arm and 16 (6.5%) in the control arm."
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "The safety population included 239 patients in the tiragolumab arm and 246 patients in the control arm."
+      }
+    },
+    {
+      "id": "37976444-trae-g5",
+      "cohort": "p534-sky02-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any grade 5 treatment-related adverse event",
+      "endpointType": "safety",
+      "population": "SKYSCRAPER-02 safety population",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-related grade 5 adverse events through September 6, 2022 (CTCAE v5.0)",
+      "adverseEventGrade": { "minimum": 5, "maximum": 5 },
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "numerator": 1, "denominator": 239, "percent": 0.4 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "numerator": 5, "denominator": 246, "percent": 2.0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Safety",
+        "text": "Grade 5 TRAEs occurred in one (0.4%) patient in the tiragolumab arm and five (2.0%) patients in the control arm (Table 2)."
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "The safety population included 239 patients in the tiragolumab arm and 246 patients in the control arm."
+      }
+    },
+    {
+      "id": "37976444-ae-discontinuation",
+      "cohort": "p534-sky02-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Adverse events leading to withdrawal of any study treatment",
+      "endpointType": "safety",
+      "population": "SKYSCRAPER-02 safety population",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "All-cause adverse events leading to withdrawal of any study treatment through September 6, 2022",
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "numerator": 20, "denominator": 239, "percent": 8.4 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "numerator": 23, "denominator": 246, "percent": 9.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Safety",
+        "text": "AEs leading to withdrawal of any study treatment occurred in 20 patients (8.4%) in the tiragolumab arm and 23 (9.3%) in the control arm."
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "The safety population included 239 patients in the tiragolumab arm and 246 patients in the control arm."
+      }
+    },
+    {
+      "id": "37976444-aesi-any",
+      "cohort": "p534-sky02-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any immune-mediated adverse event",
+      "endpointType": "safety",
+      "population": "SKYSCRAPER-02 safety population",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Immune-mediated adverse events of special interest through September 6, 2022",
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "numerator": 130, "denominator": 239, "percent": 54.4 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "numerator": 121, "denominator": 246, "percent": 49.2 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Safety",
+        "text": "Immune-mediated AEs (AEs of special interest [AESIs]) occurred in 130 (54.4%) patients in the tiragolumab arm and 121 (49.2%) patients in the control arm, with rash and hypothyroidism reported most frequently (Data Supplement, Table A6)."
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "The safety population included 239 patients in the tiragolumab arm and 246 patients in the control arm."
+      }
+    },
+    {
+      "id": "37976444-aesi-g34",
+      "cohort": "p534-sky02-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any grade 3 or 4 immune-mediated adverse event",
+      "endpointType": "safety",
+      "population": "SKYSCRAPER-02 safety population",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or 4 immune-mediated adverse events of special interest through September 6, 2022",
+      "adverseEventGrade": { "minimum": 3, "maximum": 4 },
+      "groups": [
+        { "group": "Tiragolumab plus atezolizumab, carboplatin and etoposide", "numerator": 19, "denominator": 239, "percent": 7.9 },
+        { "group": "Placebo plus atezolizumab, carboplatin and etoposide", "numerator": 19, "denominator": 246, "percent": 7.7 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824371/",
+        "location": "Results › Safety",
+        "text": "Grade 3/4 AESIs were noted in 19 patients in each of the tiragolumab (7.9%) and control (7.7%) arms."
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "The safety population included 239 patients in the tiragolumab arm and 246 patients in the control arm."
+      }
+    }
+  ],
+  "38031761": [
+    {
+      "id": "38031761-overall-pfs-median",
+      "cohort": "p534-gem-all",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "Newly diagnosed transplant-eligible multiple myeloma patients in PETHEMA/GEM2012MENOS65 and GEM2014MAIN with immunoglobulin samples available",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 245,
+      "nEvents": 84,
+      "followUp": { "statistic": "median", "value": 84, "unit": "months" },
+      "groups": [
+        { "group": "Analysed PETHEMA/GEM cohort", "n": 245, "median": "not-reached" }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11141681/",
+        "location": "Results",
+        "text": "Median PFS in these 245 patients was not reached after a median follow-up of 84 months and overall survival at 3 years was 94.6%. Number of PFS events (relapse, progression or death) was 84, two before maintenance treatment, 34 after consolidation and before first year of maintenance and 48 after the first year of maintenance."
+      }
+    },
+    {
+      "id": "38031761-overall-os-3y",
+      "cohort": "p534-gem-all",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Newly diagnosed transplant-eligible multiple myeloma patients in PETHEMA/GEM2012MENOS65 and GEM2014MAIN with immunoglobulin samples available",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "landmark": { "value": 3, "unit": "years" },
+      "nAnalysed": 245,
+      "followUp": { "statistic": "median", "value": 84, "unit": "months" },
+      "groups": [
+        { "group": "Analysed PETHEMA/GEM cohort", "n": 245, "percent": 94.6 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11141681/",
+        "location": "Results",
+        "text": "Median PFS in these 245 patients was not reached after a median follow-up of 84 months and overall survival at 3 years was 94.6%."
+      }
+    },
+    {
+      "id": "38031761-diag-classic-pfs-hr",
+      "cohort": "p534-gem-diag-classic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival by classic total immunoglobulin immunoparesis at diagnosis",
+      "endpointType": "surrogate",
+      "population": "PETHEMA/GEM newly diagnosed transplant-eligible multiple myeloma patients evaluated for classic total immunoglobulin at diagnosis",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "timeOrigin": "diagnosis",
+      "group": "Classic total immunoglobulin immunoparesis at diagnosis",
+      "referenceGroup": "No classic total immunoglobulin immunoparesis at diagnosis",
+      "estimate": 0.56,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.26, "upper": 1.22 },
+      "hypothesisTest": { "pValue": 0.14, "relation": "equal", "sidedness": "two-sided", "test": "Log-rank test" },
+      "nAnalysed": 234,
+      "followUp": { "statistic": "median", "value": 84, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11141681/",
+        "location": "Results › Immunoparesis at diagnosis",
+        "text": "At diagnosis we found classic IP measured by total Ig in 86.7% of patients (203/234) and uHLC IP in 94.5% of patients (191/202). No significant differences in PFS were found between patients with or without IP at diagnosis for both methods, but it should be pointed out that the number of patients without IP was very small. For this analysis PFS was measured from diagnosis and we found hazard ratio (HR) =0.56 (95% CI: 0.26-1.22; P=0.14) for classic Ig and HR=0.49 (95% CI: 0.12-2.01; P=0.32) for uHLC."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Median PFS in these 245 patients was not reached after a median follow-up of 84 months"
+      }
+    },
+    {
+      "id": "38031761-diag-uhlc-pfs-hr",
+      "cohort": "p534-gem-diag-uhlc",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival by uninvolved heavy/light chain immunoparesis at diagnosis",
+      "endpointType": "surrogate",
+      "population": "PETHEMA/GEM newly diagnosed transplant-eligible multiple myeloma patients evaluated for uHLC at diagnosis",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "timeOrigin": "diagnosis",
+      "group": "uHLC immunoparesis at diagnosis",
+      "referenceGroup": "No uHLC immunoparesis at diagnosis",
+      "estimate": 0.49,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.12, "upper": 2.01 },
+      "hypothesisTest": { "pValue": 0.32, "relation": "equal", "sidedness": "two-sided", "test": "Log-rank test" },
+      "nAnalysed": 202,
+      "followUp": { "statistic": "median", "value": 84, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11141681/",
+        "location": "Results › Immunoparesis at diagnosis",
+        "text": "At diagnosis we found classic IP measured by total Ig in 86.7% of patients (203/234) and uHLC IP in 94.5% of patients (191/202). No significant differences in PFS were found between patients with or without IP at diagnosis for both methods, but it should be pointed out that the number of patients without IP was very small. For this analysis PFS was measured from diagnosis and we found hazard ratio (HR) =0.56 (95% CI: 0.26-1.22; P=0.14) for classic Ig and HR=0.49 (95% CI: 0.12-2.01; P=0.32) for uHLC."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Median PFS in these 245 patients was not reached after a median follow-up of 84 months"
+      }
+    },
+    {
+      "id": "38031761-cons-classic-pfs-hr",
+      "cohort": "p534-gem-cons-classic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival from end of consolidation by classic immunoparesis recovery",
+      "endpointType": "surrogate",
+      "population": "PETHEMA/GEM patients with classic immunoparesis at diagnosis evaluated after consolidation",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "timeOrigin": "post-treatment",
+      "group": "Recovery from classic total immunoglobulin immunoparesis after consolidation",
+      "referenceGroup": "No recovery from classic total immunoglobulin immunoparesis after consolidation",
+      "estimate": 0.93,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.61, "upper": 1.61 },
+      "hypothesisTest": { "pValue": 0.99, "relation": "equal", "sidedness": "two-sided", "test": "Log-rank test" },
+      "nAnalysed": 195,
+      "followUp": { "statistic": "median", "value": 84, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11141681/",
+        "location": "Results › Immunoparesis recovery",
+        "text": "We found no significant differences in PFS between patients who recovered and patients who didn’t recover from IP, for both methods, at this time point (PFS for this analysis was measured from the end of consolidation). For classic Ig we found a HR=0.93 (95% CI: 0.61-1.61; P=0.99) and for uHLC we found a HR=0.82 (95% CI: 0.50-1.36; P=0.45)."
+      },
+      "context": {
+        "location": "Results; Results › Immunoparesis recovery",
+        "text": "Median PFS in these 245 patients was not reached after a median follow-up of 84 months…We found recovery of classic IP in 44.6% of patients (87/195) and recovery of uHLC in 49.2% of patients (89/181) who had IP at diagnosis."
+      }
+    },
+    {
+      "id": "38031761-cons-uhlc-pfs-hr",
+      "cohort": "p534-gem-cons-uhlc",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival from end of consolidation by uHLC immunoparesis recovery",
+      "endpointType": "surrogate",
+      "population": "PETHEMA/GEM patients with uHLC immunoparesis at diagnosis evaluated after consolidation",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "timeOrigin": "post-treatment",
+      "group": "Recovery from uHLC immunoparesis after consolidation",
+      "referenceGroup": "No recovery from uHLC immunoparesis after consolidation",
+      "estimate": 0.82,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.50, "upper": 1.36 },
+      "hypothesisTest": { "pValue": 0.45, "relation": "equal", "sidedness": "two-sided", "test": "Log-rank test" },
+      "nAnalysed": 181,
+      "followUp": { "statistic": "median", "value": 84, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11141681/",
+        "location": "Results › Immunoparesis recovery",
+        "text": "We found no significant differences in PFS between patients who recovered and patients who didn’t recover from IP, for both methods, at this time point (PFS for this analysis was measured from the end of consolidation). For classic Ig we found a HR=0.93 (95% CI: 0.61-1.61; P=0.99) and for uHLC we found a HR=0.82 (95% CI: 0.50-1.36; P=0.45)."
+      },
+      "context": {
+        "location": "Results; Results › Immunoparesis recovery",
+        "text": "Median PFS in these 245 patients was not reached after a median follow-up of 84 months…We found recovery of classic IP in 44.6% of patients (87/195) and recovery of uHLC in 49.2% of patients (89/181) who had IP at diagnosis."
+      }
+    },
+    {
+      "id": "38031761-m1-classic-pfs-hr",
+      "cohort": "p534-gem-m1-classic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival from 1 year of maintenance by classic immunoparesis recovery",
+      "endpointType": "surrogate",
+      "population": "PETHEMA/GEM patients with classic immunoparesis at diagnosis and event-free at 1 year of maintenance",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "timeOrigin": "post-treatment",
+      "group": "Recovery from classic total immunoglobulin immunoparesis after 1 year of maintenance",
+      "referenceGroup": "No recovery from classic total immunoglobulin immunoparesis after 1 year of maintenance",
+      "estimate": 1.22,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.65, "upper": 2.30 },
+      "hypothesisTest": { "pValue": 0.538, "relation": "equal", "sidedness": "two-sided", "test": "Log-rank test" },
+      "nAnalysed": 133,
+      "followUp": { "statistic": "median", "value": 84, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11141681/",
+        "location": "Results › Immunoparesis recovery",
+        "text": "We found no differences in PFS between patients who recovered and patients who didn’t recover from classic IP with a HR=1.22 (95% CI: 0.65-2.30; P=0.538; Figure 2A)."
+      },
+      "context": {
+        "location": "Results; Results › Immunoparesis recovery",
+        "text": "Median PFS in these 245 patients was not reached after a median follow-up of 84 months…so a total of 133 patients were investigated for classic IP recovery.…For both analyses PFS was measured from the end of the first year of maintenance."
+      }
+    },
+    {
+      "id": "38031761-m1-uhlc-pfs-hr",
+      "cohort": "p534-gem-m1-uhlc",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival from 1 year of maintenance by uHLC immunoparesis recovery",
+      "endpointType": "surrogate",
+      "population": "PETHEMA/GEM patients with uHLC immunoparesis at diagnosis and event-free at 1 year of maintenance",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "timeOrigin": "post-treatment",
+      "group": "Recovery from uHLC immunoparesis after 1 year of maintenance",
+      "referenceGroup": "No recovery from uHLC immunoparesis after 1 year of maintenance",
+      "estimate": 0.42,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.21, "upper": 0.81 },
+      "hypothesisTest": { "pValue": 0.008, "relation": "equal", "sidedness": "two-sided", "test": "Log-rank test" },
+      "nAnalysed": 124,
+      "followUp": { "statistic": "median", "value": 84, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11141681/",
+        "location": "Results › Immunoparesis recovery",
+        "text": "However, patients with recovery from uHLC IP after 1 year of maintenance had longer PFS than patients who didn’t recover from uHLC IP (P=0.008) with a HR=0.42 (95% CI: 0.21-0.81; Figure 2B)."
+      },
+      "context": {
+        "location": "Results; Results › Immunoparesis recovery",
+        "text": "Median PFS in these 245 patients was not reached after a median follow-up of 84 months…A total of 124 of 154 patients were evaluated for uHCL IP recovery…For both analyses PFS was measured from the end of the first year of maintenance."
+      }
+    },
+    {
+      "id": "38031761-m1-uhlc-cutoff-pfs-hr",
+      "cohort": "p534-gem-m1-uhlc-all",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival from 1 year of maintenance by uHLC above cutoff without baseline restriction",
+      "endpointType": "surrogate",
+      "population": "PETHEMA/GEM patients with uHLC measured after 1 year of maintenance regardless of baseline status",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "timeOrigin": "post-treatment",
+      "group": "uHLC above LLN plus 10% after 1 year of maintenance",
+      "referenceGroup": "uHLC below LLN plus 10% after 1 year of maintenance",
+      "estimate": 0.45,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.25, "upper": 0.84 },
+      "hypothesisTest": { "pValue": 0.009, "relation": "equal", "sidedness": "two-sided", "test": "Log-rank test" },
+      "nAnalysed": 163,
+      "followUp": { "statistic": "median", "value": 84, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11141681/",
+        "location": "Results › Immunoparesis recovery",
+        "text": "As almost all the patients had uHLC IP at diagnosis, if we analyze uHLC values at the first year of maintenance without taking into account uHLC levels at diagnosis (N=163), similar results are obtained. Patients with uHLC at the end of the first year of maintenance above the cutoff value (LLN plus 10%) had longer PFS than patients with uHLC below cutoff value with HR=0.45 (95% CI: 0.25-0.84; P=0.009)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Median PFS in these 245 patients was not reached after a median follow-up of 84 months"
+      }
+    },
+    {
+      "id": "38031761-m1-mrd-uhlc-both-pfs-hr",
+      "cohort": "p534-gem-m1-mrd",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival from 1 year of maintenance by combined MRD negativity and uHLC recovery",
+      "endpointType": "surrogate",
+      "population": "PETHEMA/GEM patients with both post-consolidation MRD and 1-year maintenance uHLC IP recovery data",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "timeOrigin": "post-treatment",
+      "group": "MRD-negative after consolidation and uHLC IP recovered after 1 year of maintenance",
+      "referenceGroup": "MRD-positive after consolidation and no uHLC IP recovery after 1 year of maintenance",
+      "estimate": 0.23,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.09, "upper": 0.61 },
+      "hypothesisTest": { "pValue": 0.001, "relation": "equal", "sidedness": "two-sided", "test": "Log-rank test" },
+      "nAnalysed": 122,
+      "followUp": { "statistic": "median", "value": 84, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11141681/",
+        "location": "Results › Association of minimal residual disease status with immunoparesis recovery",
+        "text": "Patients with both favorable factors (MRD-negative and recovery from uHLC IP) had better PFS than patients with both unfavorable factors (MRD-positive without recovery from uHLC IP) with HR=0.23 (95% CI: 0.09-0.61; P=0.001; Figure 3A, B)."
+      },
+      "context": {
+        "location": "Results; Results › Association of minimal residual disease status with immunoparesis recovery",
+        "text": "Median PFS in these 245 patients was not reached after a median follow-up of 84 months…We evaluated the association in the 122 patients where both data was available: 45 patients were MRD-negative and recovered from uHLC IP, 24 patients were MRD-negative but didn’t recover from uHLC IP, 31 patients were MRD-positive but recovered from uHLC IP and 22 patients were MRD-positive and didn’t recover from uHLC IP. PFS for this analysis was measured from the end of the first year of maintenance."
+      }
+    },
+    {
+      "id": "38031761-m1-mrd-uhlc-fav-vs-one-pfs-hr",
+      "cohort": "p534-gem-m1-mrd",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival from 1 year of maintenance comparing two versus one favourable factor (MRD and uHLC recovery)",
+      "endpointType": "surrogate",
+      "population": "PETHEMA/GEM patients with both post-consolidation MRD and 1-year maintenance uHLC IP recovery data",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "timeOrigin": "post-treatment",
+      "group": "Both favourable factors (MRD-negative and uHLC IP recovered)",
+      "referenceGroup": "One favourable factor (either MRD-negative or uHLC IP recovered)",
+      "direction": "HR < 1 reflects longer PFS in the both-favourable group versus the combined single-favourable group; paper prose phrases this as the joined single-favourable group compared with the both-favourable group",
+      "estimate": 0.47,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.19, "upper": 1.15 },
+      "hypothesisTest": { "pValue": 0.091, "relation": "equal", "sidedness": "two-sided", "test": "Log-rank test" },
+      "nAnalysed": 122,
+      "followUp": { "statistic": "median", "value": 84, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11141681/",
+        "location": "Results › Association of minimal residual disease status with immunoparesis recovery",
+        "text": "If these two groups of patients with just one favorable factor are joined into a single group and this is compared to the other groups, it has a HR=0.47 (95% CI: 0.19-1.15; P=0.091) compared with the “both favorable factors” group and a HR=0.48 (95% CI: 0.22-1.03; P=0.054) compared with the “both unfavorable factors” group (Figure 3B)."
+      },
+      "context": {
+        "location": "Results; Results › Association of minimal residual disease status with immunoparesis recovery",
+        "text": "Median PFS in these 245 patients was not reached after a median follow-up of 84 months…We evaluated the association in the 122 patients where both data was available…PFS for this analysis was measured from the end of the first year of maintenance."
+      }
+    },
+    {
+      "id": "38031761-m1-mrd-uhlc-one-vs-unfav-pfs-hr",
+      "cohort": "p534-gem-m1-mrd",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival from 1 year of maintenance comparing one versus zero favourable factors (MRD and uHLC recovery)",
+      "endpointType": "surrogate",
+      "population": "PETHEMA/GEM patients with both post-consolidation MRD and 1-year maintenance uHLC IP recovery data",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "timeOrigin": "post-treatment",
+      "group": "One favourable factor (either MRD-negative or uHLC IP recovered)",
+      "referenceGroup": "Both unfavourable factors (MRD-positive without uHLC IP recovery)",
+      "estimate": 0.48,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.22, "upper": 1.03 },
+      "hypothesisTest": { "pValue": 0.054, "relation": "equal", "sidedness": "two-sided", "test": "Log-rank test" },
+      "nAnalysed": 122,
+      "followUp": { "statistic": "median", "value": 84, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11141681/",
+        "location": "Results › Association of minimal residual disease status with immunoparesis recovery",
+        "text": "If these two groups of patients with just one favorable factor are joined into a single group and this is compared to the other groups, it has a HR=0.47 (95% CI: 0.19-1.15; P=0.091) compared with the “both favorable factors” group and a HR=0.48 (95% CI: 0.22-1.03; P=0.054) compared with the “both unfavorable factors” group (Figure 3B)."
+      },
+      "context": {
+        "location": "Results; Results › Association of minimal residual disease status with immunoparesis recovery",
+        "text": "Median PFS in these 245 patients was not reached after a median follow-up of 84 months…We evaluated the association in the 122 patients where both data was available…PFS for this analysis was measured from the end of the first year of maintenance."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Multivariate Cox PFS model adding 1-year maintenance uHLC immunoparesis recovery to MRD status and high-risk cytogenetics",
+      "predictionTask": "Progression-free survival from the end of the first year of maintenance",
+      "evaluationPopulation": "PETHEMA/GEM patients with uHLC immunoparesis at diagnosis evaluated after 1 year of maintenance",
+      "evaluationUnit": "patients",
+      "metric": "c-index",
+      "auroc": 0.67,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.58, "upper": 0.76 },
+      "validation": "apparent",
+      "hypothesisTest": { "pValue": 0.001, "relation": "less-than", "test": "Related-samples t test versus model without uHLC IP recovery (C-index 0.62, difference 0.05)" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11141681/",
+        "location": "Results › Immunoparesis recovery",
+        "text": "Harrell’s C concordance index for this model was 0.62 (95% CI: 0.55-0.71) without uHLC IP recovery and 0.67 (95% CI: 0.58-0.76) after adding uHLC IP recovery to the model. This difference, 0.05 (95% CI: -0.04 to 0.14), was statistically significant (P<0.001)."
+      }
+    }
+  ]
+}

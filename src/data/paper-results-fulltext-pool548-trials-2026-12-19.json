@@ -45,8 +45,8 @@
       },
       "multiplicity": {
         "adjusted": true,
-        "method": "Fixed-sequence test controlling overall one-sided alpha at 0.025 (two-sided 0.05) across 5 primary hypotheses; two-stage sample-size re-estimation MSP alpha2 = 0.205 (one-sided) for final PFS",
-        "threshold": "one-sided alpha 0.205"
+        "method": "Fixed-sequence test controlling overall one-sided alpha at 0.025 (two-sided 0.05) across 5 primary hypotheses; the 0.205 printed for final PFS is the protocol limit for the sum of the two stage P values in a two-stage design, not a threshold for one P value",
+        "threshold": "sum of the two stage P values below 0.205 (one-sided)"
       },
       "missingData": "The paper reports arm sizes (246 vs 247; overall ITT 738) and 515 total PFS events across all three arms, without a pairwise contrast N or per-arm PFS event count.",
       "context": {
@@ -105,8 +105,8 @@
       },
       "multiplicity": {
         "adjusted": true,
-        "method": "Fixed-sequence test controlling overall one-sided alpha at 0.025 (two-sided 0.05) across 5 primary hypotheses; two-stage sample-size re-estimation MSP alpha2 = 0.205 (one-sided) for final PFS",
-        "threshold": "one-sided alpha 0.205"
+        "method": "Fixed-sequence test controlling overall one-sided alpha at 0.025 (two-sided 0.05) across 5 primary hypotheses; the 0.205 printed for final PFS is the protocol limit for the sum of the two stage P values in a two-stage design, not a threshold for one P value",
+        "threshold": "sum of the two stage P values below 0.205 (one-sided)"
       },
       "missingData": "The paper reports arm sizes (245 vs 247; overall ITT 738) and 515 total PFS events across all three arms, without a pairwise contrast N or per-arm PFS event count.",
       "context": {

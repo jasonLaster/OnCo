@@ -193,7 +193,7 @@ export const papersPool547: PaperInput[] = [
       "Post hoc single-arm analysis restricted to patients randomised to niraparib with no placebo comparator; groups were formed after randomisation at a 2-year cutoff, so findings are hypothesis-generating and do not distinguish prognostic factors from niraparib treatment benefit.",
       "The conservative primary definition grouped 45 patients censored before 2 years together with patients who progressed before 2 years; backward elimination used a 15% retention threshold without external validation.",
       "PRIMA excluded stage III patients with no visible residual disease after primary debulking surgery, limiting generalisability to broader first-line ovarian cancer populations.",
-      "The online supplementary tables could not be fetched from Europe PMC (HTTP 500 error); all extracted figures come from the main text and Tables 1 and 2.",
+      "All extracted figures come from the main text and Tables 1 and 2. The online supplement lists ethics committees and further baseline characteristics and gives no extra outcome results.",
     ],
   },
 ];

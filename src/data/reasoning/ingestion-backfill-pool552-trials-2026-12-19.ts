@@ -202,12 +202,14 @@ const limits = {
     "This exploratory treatment-completion proportion came from the quality-of-life report of MORPHO, which did not report median follow-up or adjust for multiple comparisons.",
   soldPostHoc:
     "This post hoc exploratory long-term analysis of an open-label non-inferiority trial used unadjusted exploratory p values and two-sided ninety-percent confidence intervals on univariable hazard ratios; most enrolled patients had node-negative disease, and follow-up may still be too short for all late recurrences.",
+  soldDfs:
+    "This post hoc exploratory long-term analysis of an open-label non-inferiority trial used unadjusted exploratory p values and a two-sided ninety-percent confidence interval. The upper limit passes the trial's non-inferiority margin, so nine weeks was not shown to be non-inferior; most enrolled patients had node-negative disease, and follow-up may still be too short for all late recurrences.",
   soldInconclusive:
     "This post hoc exploratory long-term analysis of an open-label non-inferiority trial used unadjusted exploratory p values and ninety-percent confidence intervals; the interval crosses no effect and exceeds the trial's non-inferiority margin, so it does not establish equivalence or non-inferiority.",
   soldMv:
     "This post hoc multivariable Cox regression model came from an open-label trial with unadjusted exploratory p values, and most enrolled patients had node-negative disease.",
   soldSubgroup:
-    "This post hoc subgroup interaction check came from an open-label trial without multiplicity adjustment, and individual subgroup hazard ratios appeared only in image-only forest plots.",
+    "This post hoc subgroup interaction check came from an open-label trial without multiplicity adjustment, and the subgroup hazard ratios are printed only in supplement forest plots that are images.",
   soldCardiac:
     "Cardiac deaths were reported post hoc across both duration arms combined in an open-label trial, with most of those deaths occurring in the shorter-duration arm.",
   lustreUnderpowered:
@@ -259,14 +261,14 @@ const readings: readonly PoolReading<DesignKey, LimitKey>[] = [
     "morpho",
     "quality-of-life",
     "morphoHrqol",
-    "In MORPHO for FLT3-ITD acute myeloid leukaemia after transplant, patient-reported bother by side effects of treatment over the 24-month period was similar between gilteritinib and placebo arms.",
+    "In MORPHO for FLT3-ITD acute myeloid leukaemia after transplant, the authors described patient-reported bother by side effects over the 24-month period as similar in the gilteritinib and placebo arms. They printed no test and gave the figures only in a chart.",
   ],
   [
     "39167766-mrd-subgroups-hrqol-no-diff",
     "morpho",
     "quality-of-life",
     "morphoMrd",
-    "In MORPHO for FLT3-ITD acute myeloid leukaemia after transplant, exploratory subgroup analyses in MRD-positive and MRD-negative cohorts showed similar health-related quality-of-life patterns between gilteritinib and placebo without statistically significant differences.",
+    "In MORPHO for FLT3-ITD acute myeloid leukaemia after transplant, exploratory subgroup analyses in MRD-positive and MRD-negative cohorts showed patterns like those in the whole trial. In the MRD-positive group, changes from baseline were higher with gilteritinib than with placebo, but the differences were not statistically significant.",
   ],
   [
     "39167766-fact-bmt-toi-ttfi-median",
@@ -414,8 +416,8 @@ const readings: readonly PoolReading<DesignKey, LimitKey>[] = [
     "39186271-dfs-hr",
     "soldCompare",
     "disease-free-survival",
-    "soldPostHoc",
-    "In the post hoc long-term analysis of SOLD among 2,174 patients with localised HER2-positive early breast cancer at 8.1 years median follow-up, 9-week adjuvant trastuzumab had shorter disease-free survival than 1-year trastuzumab (357 events: 202 versus 155; HR 1.36, 90% CI 1.14 to 1.62; exploratory two-sided p = 0.004).",
+    "soldDfs",
+    "In the post hoc long-term analysis of SOLD among 2,174 patients with localised HER2-positive early breast cancer at 8.1 years median follow-up, 9-week adjuvant trastuzumab had shorter disease-free survival than 1-year trastuzumab (357 events: 202 versus 155; HR 1.36, 90% CI 1.14 to 1.62; exploratory two-sided p = 0.004). The interval passes the trial's non-inferiority margin of 1.3, so 9 weeks was not shown to be non-inferior.",
   ],
   [
     "39186271-dfs-5y",
@@ -443,7 +445,7 @@ const readings: readonly PoolReading<DesignKey, LimitKey>[] = [
     "soldCompare",
     "disease-free-survival",
     "soldSubgroup",
-    "In the post hoc long-term subgroup analysis of SOLD among 2,174 patients with localised HER2-positive early breast cancer, an interaction was detected between docetaxel starting dose (80 mg/m2 or 100 mg/m2) and trastuzumab duration for disease-free survival (p = 0.007 for interaction).",
+    "In the post hoc long-term subgroup analysis of SOLD among 2,174 patients with localised HER2-positive early breast cancer, an interaction was detected between docetaxel starting dose (80 mg/m2 or 100 mg/m2) and trastuzumab duration for disease-free survival (p = 0.007 for interaction). The supplement figure shows more events with 9 weeks after the lower docetaxel dose, and no such excess after the higher dose.",
   ],
   [
     "39186271-ddfs-hr",
@@ -650,7 +652,7 @@ const readings: readonly PoolReading<DesignKey, LimitKey>[] = [
     "panHeroic",
     "overall-survival",
     "panInterimOs",
-    "In PAN-HEROIC-1 among 298 Chinese patients with advanced pancreatic ductal adenocarcinoma after gemcitabine-based therapy at 12.8 months median follow-up, adding liposomal irinotecan HR070803 to fluorouracil and leucovorin improved overall survival versus placebo plus fluorouracil and leucovorin (HR 0.63, 95% CI 0.48 to 0.84; two-sided p = 0.0019).",
+    "In PAN-HEROIC-1 among 298 Chinese patients with advanced pancreatic ductal adenocarcinoma after gemcitabine-based therapy at a prespecified interim analysis with 12.8 months median follow-up, adding liposomal irinotecan HR070803 to fluorouracil and leucovorin improved overall survival versus placebo plus fluorouracil and leucovorin (HR 0.63, 95% CI 0.48 to 0.84; two-sided p = 0.0019).",
   ],
   [
     "39300077-os-median",
@@ -664,7 +666,7 @@ const readings: readonly PoolReading<DesignKey, LimitKey>[] = [
     "panHeroic",
     "progression-free-survival",
     "panInterim",
-    "In PAN-HEROIC-1 among 298 Chinese patients with advanced pancreatic ductal adenocarcinoma after gemcitabine-based therapy, adding HR070803 to fluorouracil and leucovorin improved progression-free survival versus placebo plus fluorouracil and leucovorin (HR 0.36, 95% CI 0.27 to 0.48; two-sided p < 0.001).",
+    "In PAN-HEROIC-1 among 298 Chinese patients with advanced pancreatic ductal adenocarcinoma after gemcitabine-based therapy, at a prespecified interim analysis, adding HR070803 to fluorouracil and leucovorin improved progression-free survival versus placebo plus fluorouracil and leucovorin (HR 0.36, 95% CI 0.27 to 0.48; two-sided p < 0.001).",
   ],
   [
     "39300077-pfs-median",

@@ -346,9 +346,9 @@ const limits = {
     "These exploratory subgroup comparisons by ethnicity were unstratified without multiplicity adjustment in an open-label trial; the non-Asian group was very small and combined subgroup totals were not printed.",
 
   choice01OsMain:
-    "Because the interim overall survival analysis had already crossed the efficacy boundary, this prespecified final analysis is descriptive with a nominal P-value. Both the Abstract and Results print a hazard ratio that does not match the log-scale midpoint of its printed confidence interval; the printed values are retained verbatim. Over half of placebo patients crossed over or received subsequent immunotherapy, the trial enrolled only in China, and survival benefit was absent in squamous disease.",
+    "Because the interim overall survival analysis had already crossed the efficacy boundary, this prespecified final analysis is descriptive with a nominal P-value. The Abstract and Results print a hazard ratio that does not sit at the log-scale midpoint of its confidence interval. The survival curve figure prints the same hazard ratio with an interval that does fit, and the interval in the text matches the unstratified subgroup figure instead. The values in the text are kept as printed. Over half of placebo patients crossed over or received subsequent immunotherapy, the trial enrolled only in China, and no survival benefit was shown in squamous disease.",
   choice01OsMetric:
-    "Because the interim analysis had already crossed the efficacy boundary, this prespecified final analysis is descriptive. Over half of placebo patients crossed over or received subsequent immunotherapy, the trial enrolled only in China, and confidence intervals for medians and landmarks were not printed.",
+    "Because the interim analysis had already crossed the efficacy boundary, this prespecified final analysis is descriptive. Over half of placebo patients crossed over or received subsequent immunotherapy, the trial enrolled only in China, confidence intervals for the medians are printed only in a figure, and none is printed for the yearly rates.",
   choice01Subgroup:
     "This exploratory subgroup analysis in a China-only trial had no multiplicity control, and PD-L1 stratification used a lower threshold than the highest expression band; high crossover in the placebo arm also affects survival comparisons.",
   choice01Crossover:
@@ -373,11 +373,11 @@ const limits = {
   petalRelapseDlbclInelig:
     "This post hoc comparison contrasts relapsing patients by transplant eligibility, which reflects age and fitness rather than randomised allocation, in an era before CAR T-cell and bispecific therapies.",
   petalSalvageNonRand:
-    "Salvage modalities in PETAL were not randomly assigned and suffered major selection bias: allogeneic transplant recipients were much younger and had disease controlled before transplant, with no progression during the preceding line. Relapse care also predated CAR T-cell and bispecific therapies, and fitted model sample sizes were not printed.",
+    "Salvage modalities in PETAL were not randomly assigned and suffered major selection bias: allogeneic transplant recipients were much younger and had disease controlled before transplant, with no progression during the preceding line. Relapse care also predated CAR T-cell and bispecific therapies, and the size of the fitted model is printed only in a figure caption.",
   petalAlloTrm:
     "This post hoc safety rate describes treatment-related deaths in a small, highly selected, non-randomised group of relapsing patients who underwent allogeneic stem cell transplantation.",
   petalMvPrognostic:
-    "This post hoc multivariable Cox model examines prognostic factors after first relapse in aggressive lymphoma; exact fitted sample size was not printed, and relapse care predated CAR T-cell and bispecific therapies.",
+    "This post hoc multivariable Cox model examines prognostic factors after first relapse in aggressive lymphoma; the fitted sample size is printed only in a figure caption, and relapse care predated CAR T-cell and bispecific therapies.",
 };
 
 const additions = {
@@ -503,7 +503,7 @@ const additions = {
       {
         id: "39715755-os-hr-claim",
         statement:
-          "In CHOICE-01 for untreated advanced NSCLC without EGFR or ALK mutations (465 patients, 283 deaths), the printed hazard ratio for overall survival with toripalimab plus chemotherapy versus placebo plus chemotherapy was 0.69 (95% CI 0.57 to 0.93; nominal P = 0.01).",
+          "In CHOICE-01 for untreated advanced NSCLC without EGFR or ALK mutations (465 patients, 283 deaths), the printed hazard ratio for overall survival with toripalimab plus chemotherapy versus placebo plus chemotherapy was 0.69 (95% CI 0.57 to 0.93; nominal P = 0.01). A figure in the paper prints the same hazard ratio with a slightly different interval that fits it better. Squamous disease showed no survival benefit, with a hazard ratio above one.",
         kind: "effect",
         situation: choice01Pop,
         intervention: [...choice01Exp],
@@ -821,7 +821,7 @@ export const pool555 = definePool({
     // PMID 39608979 — CameL 5-year outcomes (34 bound, 6 unbound)
     // ========================
     ["39608979-os-hr", "camelComp", "overall-survival", "camelMain",
-      "In CameL for untreated advanced non-squamous NSCLC without EGFR or ALK alterations (412 patients, 296 deaths), the intention-to-treat hazard ratio for overall survival with camrelizumab plus chemotherapy versus chemotherapy alone was 0.74 (95% CI 0.58 to 0.93; nominal one-sided P = 0.0043)."],
+      "In CameL for untreated advanced non-squamous NSCLC without EGFR or ALK alterations (412 patients, 296 deaths), the hazard ratio for overall survival as randomised, without adjustment for crossover, with camrelizumab plus chemotherapy versus chemotherapy alone was 0.74 (95% CI 0.58 to 0.93; nominal one-sided P = 0.0043)."],
     ["39608979-os-median", "camelComp", "overall-survival", "camelMain",
       "In CameL for untreated advanced non-squamous NSCLC without EGFR or ALK alterations, median overall survival was 27.1 months (95% CI 21.9 to 31.5) with camrelizumab plus chemotherapy (205 patients) versus 19.8 months (95% CI 15.9 to 23.7) with chemotherapy alone (207 patients)."],
     ["39608979-os-5yr", "camelComp", "overall-survival", "camelMain",
@@ -875,19 +875,19 @@ export const pool555 = definePool({
     ["39608979-platelet-g3", "camelComp", "adverse-event", "camelSafety",
       "In CameL for advanced non-squamous NSCLC, grade 3 or higher treatment-related decreased platelet count occurred in 34 of 205 patients (16.6%) receiving camrelizumab plus chemotherapy and 24 of 207 patients (11.6%) receiving chemotherapy alone."],
     ["39608979-2yr-os-median", "camelExpSingle", "overall-survival", "camelTwoYr",
-      "In CameL for advanced non-squamous NSCLC, among the 33 patients who completed two years of camrelizumab (8 deaths), median overall survival was not reached (95% CI 63.5 months to not reached)."],
+      "In CameL for advanced non-squamous NSCLC, among the 33 patients who completed two years of camrelizumab, a group formed after randomisation (8 deaths), median overall survival was not reached (95% CI 63.5 months to not reached)."],
     ["39608979-2yr-os-5yr", "camelExpSingle", "overall-survival", "camelTwoYr",
-      "In CameL for advanced non-squamous NSCLC, among the 33 patients who completed two years of camrelizumab, 5-year overall survival was 84.3% (95% CI 66.4 to 93.2)."],
+      "In CameL for advanced non-squamous NSCLC, among the 33 patients who completed two years of camrelizumab, a group formed after randomisation, 5-year overall survival was 84.3% (95% CI 66.4 to 93.2)."],
     ["39608979-2yr-pfs-median", "camelExpSingle", "progression-free-survival", "camelTwoYr",
-      "In CameL for advanced non-squamous NSCLC, among the 33 patients who completed two years of camrelizumab (14 events), investigator-assessed median progression-free survival was 60.9 months (95% CI 34.8 to not reached)."],
+      "In CameL for advanced non-squamous NSCLC, among the 33 patients who completed two years of camrelizumab, a group formed after randomisation (14 events), investigator-assessed median progression-free survival was 60.9 months (95% CI 34.8 to not reached)."],
     ["39608979-2yr-pfs-5yr", "camelExpSingle", "progression-free-survival", "camelTwoYr",
-      "In CameL for advanced non-squamous NSCLC, among the 33 patients who completed two years of camrelizumab, investigator-assessed 5-year progression-free survival was 57.3% (95% CI 37.8 to 72.7)."],
+      "In CameL for advanced non-squamous NSCLC, among the 33 patients who completed two years of camrelizumab, a group formed after randomisation, investigator-assessed 5-year progression-free survival was 57.3% (95% CI 37.8 to 72.7)."],
     ["39608979-2yr-orr", "camelExpSingle", "objective-response", "camelTwoYr",
-      "In CameL for advanced non-squamous NSCLC, among the 33 patients who completed two years of camrelizumab, 32 (97.0%, 95% CI 84.2 to 99.9) achieved an investigator-assessed objective response."],
+      "In CameL for advanced non-squamous NSCLC, among the 33 patients who completed two years of camrelizumab, a group formed after randomisation, 32 (97.0%, 95% CI 84.2 to 99.9) achieved an investigator-assessed objective response."],
     ["39608979-2yr-trae-g3", "camelExpSingle", "adverse-event", "camelTwoYr",
-      "In CameL for advanced non-squamous NSCLC, among the 33 patients who completed two years of camrelizumab, grade 3 or higher treatment-related adverse events occurred in 21 patients (63.6%)."],
+      "In CameL for advanced non-squamous NSCLC, among the 33 patients who completed two years of camrelizumab, a group formed after randomisation, grade 3 or higher treatment-related adverse events occurred in 21 patients (63.6%)."],
     ["39608979-2yr-imae-g3", "camelExpSingle", "adverse-event", "camelTwoYr",
-      "In CameL for advanced non-squamous NSCLC, among the 33 patients who completed two years of camrelizumab, grade 3 or higher immune-mediated adverse events occurred in 3 patients (9.1%)."],
+      "In CameL for advanced non-squamous NSCLC, among the 33 patients who completed two years of camrelizumab, a group formed after randomisation, grade 3 or higher immune-mediated adverse events occurred in 3 patients (9.1%)."],
 
     // ========================
     // PMID 39690158 — CHART patient-reported outcomes (34 bound, 0 unbound)
@@ -973,7 +973,7 @@ export const pool555 = definePool({
     ["39715755-os-3yr", "choice01Comp", "overall-survival", "choice01OsMetric",
       "In CHOICE-01 for untreated advanced NSCLC without EGFR or ALK mutations, 3-year overall survival was 32.5% with toripalimab plus chemotherapy (309 patients) versus 18.4% with placebo plus chemotherapy (156 patients)."],
     ["39715755-os-nonscc-hr", "choice01NonScc", "overall-survival", "choice01Subgroup",
-      "In CHOICE-01, among patients with advanced non-squamous NSCLC, the exploratory hazard ratio for overall survival with toripalimab plus chemotherapy versus placebo plus chemotherapy was 0.49 (95% CI 0.35 to 0.69; nominal P < 0.001)."],
+      "In CHOICE-01, among patients with advanced non-squamous NSCLC, the exploratory hazard ratio for overall survival with toripalimab plus chemotherapy versus placebo plus chemotherapy was 0.49 (95% CI 0.35 to 0.69; nominal P < 0.001). No survival benefit was shown in the squamous patients of the same trial."],
     ["39715755-os-nonscc-median", "choice01NonScc", "overall-survival", "choice01Subgroup",
       "In CHOICE-01, among patients with advanced non-squamous NSCLC, median overall survival was 27.8 months with toripalimab plus chemotherapy (162 patients) versus 15.9 months with placebo plus chemotherapy (83 patients)."],
     ["39715755-os-scc-hr", "choice01Scc", "overall-survival", "choice01Subgroup",

@@ -1,0 +1,242 @@
+{
+  "pmid": "39186271",
+  "version": "PMC12507463.1",
+  "xmlSha256": "b958467c65f74ebdb58ba00c69d0a5a1851bd0026f16d08d074ec67fd59e964b",
+  "supplementSha256": "f7b3abde1adc1e13432f9c462a56ded68cef4e50cb42618b5ab60b1fabfd0717",
+  "checkedOn": "2026-12-19",
+  "status": "eFigures 2 and 3 are images in supplement 2. Read from the rendered pages. Outside the XML span verifier and published graph.",
+  "population": "SOLD: early ERBB2-positive breast cancer, adjuvant trastuzumab for nine weeks or one year",
+  "notes": "Hazard ratios compare nine weeks with one year, so a value above one favours one year. Intervals are 90%, as in the main analysis. Each row is an exploratory subgroup. The trial was designed against a non-inferiority margin of 1.3 for the whole population, not for subgroups.",
+  "eFigure2": {
+    "page": 5,
+    "endpoint": "Disease-free survival",
+    "estimates": [
+      {
+        "axis": "oestrogen receptor",
+        "group": "positive",
+        "hazardRatio": 1.267,
+        "ci90": [
+          1.016,
+          1.581
+        ],
+        "interactionP": 0.358
+      },
+      {
+        "axis": "oestrogen receptor",
+        "group": "negative",
+        "hazardRatio": 1.555,
+        "ci90": [
+          1.161,
+          2.082
+        ],
+        "interactionP": 0.358
+      },
+      {
+        "axis": "docetaxel dose",
+        "group": "80 mg/m2",
+        "hazardRatio": 1.576,
+        "ci90": [
+          1.29,
+          1.924
+        ],
+        "interactionP": 0.007
+      },
+      {
+        "axis": "docetaxel dose",
+        "group": "100 mg/m2",
+        "hazardRatio": 0.759,
+        "ci90": [
+          0.51,
+          1.129
+        ],
+        "interactionP": 0.007
+      },
+      {
+        "axis": "axillary nodes with cancer",
+        "group": "0",
+        "hazardRatio": 1.278,
+        "ci90": [
+          0.994,
+          1.642
+        ],
+        "interactionP": 0.572
+      },
+      {
+        "axis": "axillary nodes with cancer",
+        "group": "1 to 3",
+        "hazardRatio": 1.638,
+        "ci90": [
+          1.176,
+          2.282
+        ],
+        "interactionP": 0.572
+      },
+      {
+        "axis": "axillary nodes with cancer",
+        "group": "more than 3",
+        "hazardRatio": 1.267,
+        "ci90": [
+          0.874,
+          1.836
+        ],
+        "interactionP": 0.572
+      },
+      {
+        "axis": "age in years",
+        "group": "under 50",
+        "hazardRatio": 1.179,
+        "ci90": [
+          0.849,
+          1.639
+        ],
+        "interactionP": 0.408
+      },
+      {
+        "axis": "age in years",
+        "group": "50 or over",
+        "hazardRatio": 1.435,
+        "ci90": [
+          1.165,
+          1.767
+        ],
+        "interactionP": 0.408
+      },
+      {
+        "axis": "stage",
+        "group": "I",
+        "hazardRatio": 1.503,
+        "ci90": [
+          1.078,
+          2.094
+        ],
+        "interactionP": 0.524
+      },
+      {
+        "axis": "stage",
+        "group": "II or III",
+        "hazardRatio": 1.291,
+        "ci90": [
+          1.05,
+          1.588
+        ],
+        "interactionP": 0.524
+      }
+    ]
+  },
+  "eFigure3": {
+    "page": 6,
+    "endpoint": "Overall survival",
+    "estimates": [
+      {
+        "axis": "oestrogen receptor",
+        "group": "positive",
+        "hazardRatio": 1.129,
+        "ci90": [
+          0.823,
+          1.547
+        ],
+        "interactionP": 0.522
+      },
+      {
+        "axis": "oestrogen receptor",
+        "group": "negative",
+        "hazardRatio": 1.38,
+        "ci90": [
+          0.916,
+          2.079
+        ],
+        "interactionP": 0.522
+      },
+      {
+        "axis": "docetaxel dose",
+        "group": "80 mg/m2",
+        "hazardRatio": 1.323,
+        "ci90": [
+          1.0,
+          1.752
+        ],
+        "interactionP": 0.271
+      },
+      {
+        "axis": "docetaxel dose",
+        "group": "100 mg/m2",
+        "hazardRatio": 0.863,
+        "ci90": [
+          0.485,
+          1.533
+        ],
+        "interactionP": 0.271
+      },
+      {
+        "axis": "axillary nodes with cancer",
+        "group": "0",
+        "hazardRatio": 1.328,
+        "ci90": [
+          0.907,
+          1.943
+        ],
+        "interactionP": 0.231
+      },
+      {
+        "axis": "axillary nodes with cancer",
+        "group": "1 to 3",
+        "hazardRatio": 1.508,
+        "ci90": [
+          0.944,
+          2.408
+        ],
+        "interactionP": 0.231
+      },
+      {
+        "axis": "axillary nodes with cancer",
+        "group": "more than 3",
+        "hazardRatio": 0.788,
+        "ci90": [
+          0.488,
+          1.271
+        ],
+        "interactionP": 0.231
+      },
+      {
+        "axis": "age in years",
+        "group": "under 50",
+        "hazardRatio": 0.901,
+        "ci90": [
+          0.55,
+          1.476
+        ],
+        "interactionP": 0.269
+      },
+      {
+        "axis": "age in years",
+        "group": "50 or over",
+        "hazardRatio": 1.324,
+        "ci90": [
+          0.99,
+          1.77
+        ],
+        "interactionP": 0.269
+      },
+      {
+        "axis": "stage",
+        "group": "I",
+        "hazardRatio": 1.655,
+        "ci90": [
+          0.963,
+          2.844
+        ],
+        "interactionP": 0.258
+      },
+      {
+        "axis": "stage",
+        "group": "II or III",
+        "hazardRatio": 1.087,
+        "ci90": [
+          0.821,
+          1.441
+        ],
+        "interactionP": 0.258
+      }
+    ]
+  }
+}

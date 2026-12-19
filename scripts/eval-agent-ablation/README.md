@@ -105,6 +105,11 @@ available. The tool server applies the existing projection before it cuts the pa
 The restricted report keeps the returned byte count and, for windowed responses, the original byte
 count. A run with paging has a new input version. Compare it separately from older tool conditions.
 
+In the graph conditions, a paper result can include `citingClaims`. Pass a claim ID to
+`get_claim` with `view: "map"` and read the basis of any relevant objection. The link is
+specific to the cited result. A claim can cite several results and an objection can concern
+another part of that claim. A link alone establishes neither support nor applicability.
+
 A zero call count can mean the model skipped retrieval.
 Check the audit before attributing a difference to an evidence source. The restricted report
 retains the names of the tools called. The public case row counts calls exclusive to the graph arm

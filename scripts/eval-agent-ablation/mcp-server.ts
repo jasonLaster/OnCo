@@ -51,7 +51,10 @@ export function graphOnly(name: string) {
 
 export function listTools(arm: Arm) {
   return [...spec].filter(([, t]) => t.allowed.includes(arm)).map(([name, t]) => ({
-    name, description: t.description, inputSchema: z.toJSONSchema(t.schema, { target: "draft-7" }),
+    name, description: arm === "full-graph" && name === "get_paper_results"
+      ? t.description + " Follow citingClaims with get_claim to check objections and eligibility, and supersededBy for updates."
+      : t.description,
+    inputSchema: z.toJSONSchema(t.schema, { target: "draft-7" }),
   }));
 }
 

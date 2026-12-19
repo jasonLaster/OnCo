@@ -340,3 +340,37 @@ test("earlier papers point to later reports at the matching row only, in the gra
     }
   }
 });
+
+test("graph rows link to the claims citing that result and their sourced objections", async () => {
+  const pmid = "28361955";
+  expect(listTools("full-graph").find(t => t.name === "get_paper_results")?.description).toContain("citingClaims");
+  expect(JSON.stringify(listTools("entities"))).not.toContain("citingClaims");
+  for (const view of ["index", "full"]) {
+    const graph = await invoke("full-graph", "get_paper_results", { pmid, view });
+    const direct = graph.find((row: { id: string }) => row.id === "mst-direct");
+    const links = direct.citingClaims;
+    expect(links).toContainEqual(expect.objectContaining({ id: "mst-direct",
+      objections: expect.arrayContaining(["mst-direct-selection"]) }));
+    expect(new Set(links.map((c: { id: string }) => c.id)).size).toBe(links.length);
+    for (const row of graph) {
+      if (row.id !== "mst-direct") expect(JSON.stringify(row.citingClaims ?? [])).not.toContain('"mst-direct"');
+    }
+    const claim = await invoke("full-graph", "get_claim", { id: "mst-direct", view: "map" });
+    const objection = claim.objections.find((o: { id: string }) => o.id === "mst-direct-selection");
+    expect(JSON.stringify(objection.basis)).toContain("PMC5374499");
+    const entitiesOnly = await invoke("entities", "get_paper_results", { pmid, view });
+    expect(JSON.stringify(entitiesOnly)).not.toMatch(/citingClaims|mst-direct-selection/);
+  }
+  const raw = await invoke("paper-rag", "read_paper", { pmid });
+  expect(raw).not.toMatch(/citingClaims|mst-direct-selection/);
+});
+
+test("the numeric index keeps the time unit and order of a reported difference", async () => {
+  for (const arm of ["entities", "full-graph"] as const) {
+    const rows = await invoke(arm, "get_paper_results", { pmid: "42863096", view: "index" });
+    expect(rows).toContainEqual(expect.objectContaining({ assessment: "24 months" }));
+    expect(rows).toContainEqual(expect.objectContaining({ measureUnit: "percentage points",
+      difference: expect.objectContaining({ comparison: "Conventional minus hypofractionated" }) }));
+    expect(JSON.stringify(rows)).not.toMatch(/"context":|"source":/);
+  }
+});

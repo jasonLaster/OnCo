@@ -21,7 +21,7 @@ List what would change the conclusion. For each requested output, separate obser
 
 ## Check what was measured
 
-For long papers `view: "index"` helps locate rows. It omits source passages and can omit design details. Use the full view with `find` on a row ID or literal phrase for missing units, schedules, denominators and conflicts. Continue with `offset` set to `nextOffset`. Keep conflicting locations separate.
+For long papers `view: "index"` helps locate rows. It omits source passages and can omit design details. Follow a row’s `citingClaims` with `get_claim` and `view: "map"` for eligibility or selection issues. Read the basis of each relevant objection. Use the full paper results with `find` on a row ID or literal phrase for missing units, schedules, denominators and conflicts. Continue with `offset` set to `nextOffset`. Keep conflicting locations separate.
 
 Check units against the reported methods. A count of visits or doses alone does not specify elapsed calendar time. Align time origins before comparing delays. Keep reported contrasts separate from differences of rounded values. Check group order and reverse interval endpoints when reversing a difference.
 

@@ -40,6 +40,32 @@ function search(a: Args) {
     });
 }
 
+type ClaimLink = { id: string; objections?: string[] };
+let citations: Map<string, ClaimLink[]> | undefined;
+
+// Reverse only explicit result links. A second estimate from the same
+// paper can have a different population or no claim at all. The graph is
+// immutable for the lifetime of this stdio process.
+export function citingClaims(row: object) {
+  if (!("id" in row) || typeof row.id !== "string" || !row.id) return;
+  if (!citations) {
+    const graph = argumentGraph();
+    citations = new Map();
+    for (const claim of graph.claims.values()) {
+      const results = new Set(claim.evidence.flatMap(e => e.result ? [e.result] : []));
+      if (!results.size) continue;
+      const objections = graph.defeatersOn(claim).map(d => d.id);
+      const link = { id: claim.id, ...(objections.length > 0 && { objections }) };
+      for (const result of results) {
+        const links = citations.get(result) ?? [];
+        links.push(link);
+        citations.set(result, links);
+      }
+    }
+  }
+  return citations.get(row.id);
+}
+
 // Links belong to individual estimates. A later paper can update one
 // endpoint without updating another outcome or the same time horizon.
 export function resultUpdate(row: object) {

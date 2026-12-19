@@ -42,7 +42,8 @@ function rows(pmid: string) {
 // Navigation fields only. Keep the endpoint, analysis set and units with
 // the value. Open the full row to verify a source passage or discrepancy.
 export function resultIndex(result: object) {
-  const fields = new Set(["id", "kind", "endpoint", "estimate", "measure", "unit", "groups", "timepoint",
+  const fields = new Set(["id", "kind", "endpoint", "estimate", "measure", "unit", "measureUnit", "groups", "timepoint",
+    "assessment", "difference",
     "timeOrigin", "landmark", "group", "referenceGroup", "population", "analysis", "analysisSet",
     "hypothesisTest", "confidenceInterval", "cohort", "supersedes", "sourceConflict"]);
   return Object.fromEntries(Object.entries(result).filter(([key]) => fields.has(key))
@@ -85,10 +86,11 @@ export async function lookup(arm: Arm, name: string, args: Args) {
       const source = rows(pmid);
       const project = (r: object) => args.view === "index" ? resultIndex(r) : r;
       if (arm !== "full-graph") return redact(source).map(project);
-      const { resultUpdate } = await import("./argument-tools");
+      const { citingClaims, resultUpdate } = await import("./argument-tools");
       return source.map(r => {
         const update = resultUpdate(r);
-        return update ? { ...project(r), supersededBy: update } : project(r);
+        const claims = citingClaims(r);
+        return { ...project(r), ...(update && { supersededBy: update }), ...(claims && { citingClaims: claims }) };
       });
     }
     default:

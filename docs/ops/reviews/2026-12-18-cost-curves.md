@@ -562,3 +562,31 @@ The traced Modal day is $14.72 through 4 PM PT, against today's $25 cap. Pools 5
 events. Pools 508 to 510 are assigned. Hosted Convex is on edition 25, and all five AI search questions were parsed
 by the model. The live Explorer build `0c43cf0b6` is an ancestor of `main`, and no Explorer file has changed since.
 `main`, `fork/main` and the PR 571 branch are all at `38f1641dc`. No new threads were launched.
+
+## Delta, 18 December 7:10 PM PT
+
+The last full hour is 6 PM PT. All nine hourly curves are within margin of the active-hour median for the
+previous 24 hours. The failed share of Modal dollars, which had risen for four hours, fell back.
+
+| Curve | 5 PM PT | 6 PM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 1.09 | 0.83 | 1.05 | ok |
+| Modal $ per job | 0.0090 | 0.0070 | 0.0108 | ok |
+| Failed jobs $ | 0.21 | 0.05 | 0.22 | ok |
+| Failed share of Modal $ | 19.2% | 6.1% | 15.2% | ok, down from four rising hours |
+| CPU used of requested | 88% | 87% | 94% | ok |
+| Jobs over memory request | 18.2% | 17.8% | 25.6% | ok |
+| Mean job wall seconds | 80 | 68 | 102 | ok |
+| Tokens per verified result | 87,278 | 89,315 | 92,802 | ok |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**The pool pre-check worked.** It landed on `main` in `bf4fceee0` at 5:34 PM PT. Before it, 8 of 9 pools (505 to
+513) failed at least one gate run on Modal, with 11 failures in 26 gate runs. After it, 2 of 7 pools (514 to 520)
+failed one, with 2 failures in 13 runs. Gate runs per pool fell from 2.9 to 1.9. The feedback item
+(`fb-724736764f19b8c2430bd5e0`) is closed with that effect.
+
+Pools 515 to 519 have assign, run and merge events. Pools 511 and 514 were recorded and merged on their own
+branches at 5:40 PM and 6:08 PM PT but are not on `main` yet. Their merges sit on the Wave 90 clocks-fix branch
+(`fork/t3/fix-w90-clocks`), which is still in progress. The live Explorer build `ef1d75282` is an ancestor of `main`,
+and no Explorer file has changed since. `main`, `fork/main` and the PR 571 branch are all at `7516af70c`. No new
+threads were launched.

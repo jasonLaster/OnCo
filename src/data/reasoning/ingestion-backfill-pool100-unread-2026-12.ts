@@ -30,6 +30,7 @@ const limits = {
   rtCardiac: "Only cardiac events reported as adverse events were collected. This comparison cannot exclude unreported cardiac harm.",
   radB: "The biochemical composite includes hormone treatment and death. It was added as a secondary endpoint and cannot establish a difference in survival.",
   radHormone: "Starting hormone therapy depends on clinical decisions. The manuscript abstract differs from the body. The published abstract agrees with the body hazard ratio.",
+  radHormonePolicy: "Starting hormone therapy depends on clinical decisions, and the trial was open label. It does not measure control of prostate cancer directly.",
   radImmature: "This first report gives only the salvage policy result. Too few events had accrued to compare long-term outcomes between policies.",
   radSafety: "The table reports the highest grade per period. Participants can contribute to both periods. Its probability values compare grade distributions rather than single grades.",
   radConflict: "The pooled early cystitis count does not equal the sum of the printed arm counts. These arm counts need clarification.",
@@ -396,12 +397,12 @@ cite("p100-rad-bpfs-hr", "biochemical-or-clinical-failure", "rad", "radB",
 cite("p100-rad-bpfs-events", "biochemical-or-clinical-failure", "rad", "radB",
   "In RADICALS-RT long-term follow-up, biochemical progression events occurred in 125 of 697 men under the adjuvant policy and 135 of 699 under early salvage.",
   "38583574-bpfs-events");
-cite("p100-rad-hormone-hr", "time-to-treatment", "rad", "radHormone",
+cite("p100-rad-hormone-hr", "time-to-treatment", "rad", "radHormonePolicy",
   "In RADICALS-RT long-term follow-up, the hazard ratio for starting non-protocol hormone therapy under the adjuvant versus salvage policy was 0.832 (95% confidence interval 0.589 to 1.176, p = 0.297).",
   "38583574-hormone-hr");
 cite("p100-rad-hormone-5y", "treatment-received", "rad", "radHormone",
   "By 5 years, 7% under the adjuvant policy and 8% under the salvage policy had started non-protocol hormone therapy.");
-cite("p100-rad-hormone-events", "treatment-received", "rad", "radHormone",
+cite("p100-rad-hormone-events", "treatment-received", "rad", "radHormonePolicy",
   "In RADICALS-RT long-term follow-up, 59 of 697 men started non-protocol hormone therapy under the adjuvant policy and 75 of 699 under salvage.",
   "38583574-hormone-events");
 cite("p100-rad-ffdm", "distant-metastasis", "oneSalvage", "radImmature",

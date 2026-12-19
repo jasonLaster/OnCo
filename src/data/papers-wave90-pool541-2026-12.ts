@@ -122,17 +122,17 @@ export const papersWave90Pool541: PaperInput[] = [
     cancers: ["dlbcl"],
     drugs: rChoepDrugs,
     analysisTiming: { medianFollowUpMonths: 111.6, population: "All 261 intention-to-treat patients with radiotherapy data (median follow-up 9.3 years)" },
-    tldr: "In long-term follow-up of R-MegaCHOEP, patients with bulky lymphoma who received consolidative radiotherapy lived longer, though radiotherapy was not randomised and showed no benefit in those already in complete remission.",
+    tldr: "In long-term follow-up of R-MegaCHOEP, patients with bulky lymphoma who received consolidative radiotherapy had longer survival than those who did not. Radiotherapy was not randomised, and no clear difference was seen in those already in complete remission.",
     summary: "Oertel and colleagues reviewed radiotherapy records from 261 younger high-risk patients in the phase 3 R-MegaCHOEP trial over a median follow-up of 9.3 years. Consolidative radiotherapy (median 36 Gy) was planned for initial bulky or extranodal disease rather than assigned by randomisation, and 120 patients were irradiated. Outcomes were compared by radiotherapy receipt across the overall cohort, bulky and extranodal subgroups, and post-chemotherapy remission categories.",
     findings: [
       "Across all 261 patients, ten-year event-free survival was 54%, progression-free survival 60%, and overall survival 69%; irradiated patients had higher ten-year event-free survival (64% versus 46%) and progression-free survival (67% versus 54%) but not overall survival (73% versus 66%).",
       "Among 157 patients with bulky disease, those receiving radiotherapy had higher ten-year event-free survival (64% versus 35%), progression-free survival (68% versus 47%), and overall survival (72% versus 59%), whereas no event-free survival difference was seen among patients already in complete remission after systemic therapy (p = 0.798 overall; p = 0.693 in bulky disease).",
       "Acute radiotherapy adverse events included 24 grade 3 and 8 grade 4 events (mostly haematological), and secondary malignancy rates did not differ significantly between irradiated and non-irradiated patients (10.1% versus 7.1%, p = 0.504).",
     ],
-    whatItMeans: "Consolidative radiotherapy appeared most relevant for bulky lymphoma with incomplete response after chemotherapy, while its added value after complete remission remains unproven.",
+    whatItMeans: "The higher survival in irradiated patients with bulky lymphoma may reflect who was fit and responding well enough to have radiotherapy. The analysis cannot show whether radiotherapy helped, and its added value after complete remission remains unproven.",
     caveats: [
       "Patients were randomised between R-CHOEP and R-MegaCHOEP, not to radiotherapy versus no radiotherapy, so radiotherapy comparisons are confounded by indication and baseline imbalances.",
-      "Forty patients who qualified for radiotherapy did not receive it as protocol violations, and the trial preceded routine end-of-treatment PET response assessment.",
+      "Forty patients who qualified for radiotherapy did not receive it, 19 because chemotherapy had not worked well enough and 11 because of toxicity, which favours the irradiated group, and the trial preceded routine end-of-treatment PET response assessment.",
     ],
   },
   {
@@ -146,14 +146,14 @@ export const papersWave90Pool541: PaperInput[] = [
     cancers: ["dlbcl"],
     drugs: ["axicabtagene-ciloleucel"],
     analysisTiming: { medianFollowUpMonths: 24.9, dataCutoff: "2021-03-18", population: "All 359 randomised patients (340 evaluable for baseline MTV)" },
-    tldr: "Axicabtagene ciloleucel beat standard care on event-free and progression-free survival in both high and low baseline metabolic tumour volume subgroups in ZUMA-7, while higher tumour volume predicted worse outcomes and more severe CAR-T toxicities.",
+    tldr: "In an exploratory ZUMA-7 analysis, event-free and progression-free survival favoured axicabtagene ciloleucel over standard care in people with high and with low baseline metabolic tumour volume. Higher tumour volume was associated with worse outcomes and more severe CAR-T toxicities.",
     summary: "Locke and colleagues conducted an exploratory analysis of baseline whole-body FDG PET metabolic tumour volume (MTV) in 340 of 359 randomised patients from the phase 3 ZUMA-7 trial in second-line large B-cell lymphoma. Patients were grouped above or at-or-below the overall median MTV of 231.07 mL, and associations with survival, response, and severe cytokine release syndrome or neurologic events were evaluated.",
     findings: [
-      "Axicabtagene ciloleucel prolonged event-free survival over standard care in both high MTV (hazard ratio 0.417, 95% CI 0.293 to 0.592) and low MTV (hazard ratio 0.421, 95% CI 0.286 to 0.619), with consistent progression-free survival gains in high MTV (hazard ratio 0.523) and low MTV (hazard ratio 0.501).",
+      "Event-free survival favoured axicabtagene ciloleucel over standard care in both high MTV (hazard ratio 0.417, 95% CI 0.293 to 0.592) and low MTV (hazard ratio 0.421, 95% CI 0.286 to 0.619), and progression-free survival did so in high MTV (hazard ratio 0.523) and low MTV (hazard ratio 0.501).",
       "Within arms, high versus low baseline MTV was associated with shorter progression-free survival on axicabtagene ciloleucel (hazard ratio 1.660) and standard care (hazard ratio 1.635), though adjusted median-cut multivariate hazard ratios crossed 1 in both arms.",
       "Among axicabtagene ciloleucel patients, median baseline MTV was higher in those who developed grade 3 or higher neurologic events (320.93 versus 195.46 mL) or grade 3 or higher cytokine release syndrome (582.93 versus 205.73 mL).",
     ],
-    whatItMeans: "High baseline tumour burden did not erase the second-line advantage of axicabtagene ciloleucel over salvage chemotherapy and transplant, but it identified patients at higher risk of progression and severe CAR-T toxicity.",
+    whatItMeans: "The estimates favoured axicabtagene ciloleucel over salvage chemotherapy and transplant at both levels of tumour burden, but this exploratory analysis did not formally test the comparison. High tumour burden marked patients at higher risk of progression and severe CAR-T toxicity.",
     caveats: [
       "All analyses were exploratory with descriptive P values and no formal adjustment for multiplicity.",
       "Baseline MTV was measured before optional bridging corticosteroids, and best-threshold multivariate cutoffs were derived from the same dataset without external validation.",
@@ -175,6 +175,7 @@ export const papersWave90Pool541: PaperInput[] = [
       "Median overall survival from diagnosis was 18.1 months (95% CI 7.9 to 28.4) with early palliative care versus 10.5 months (95% CI 4.7 to 16.2) with standard care alone (log-rank P = 0.029; multivariate control-arm hazard ratio 1.5, 95% CI 1.03 to 2.3).",
       "After six cycles, changes from baseline in EORTC QLQ-C30 global health status (mean difference -8.1, 95% CI -21.0 to 4.7, P = 0.213), functional subscales, pain, and depression prevalence did not differ significantly between arms.",
       "In post hoc subgroup analyses, survival favoured early palliative care in patients with ECOG 0 to 1 (21.1 versus 13.8 months) and baseline global quality of life above 70 (38.7 versus 21.4 months), but not in those with baseline quality of life of 70 or lower (11.5 versus 8.0 months, P = 0.325).",
+      "After six cycles, caregiver burden scores were higher with early palliative care (median 23 versus 14, P = 0.016), although no caregiver reached the range the scale calls mild burden. More people in the standard care arm received no chemotherapy (9 versus 3).",
     ],
     whatItMeans: "Structured early palliative care can be delivered alongside standard cancer treatment in a resource-limited setting and was associated with longer survival, though quality-of-life gains were not demonstrated among six-cycle completers.",
     caveats: [

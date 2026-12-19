@@ -128,10 +128,10 @@ const designs = {
 
 const limits = {
   rmegaOverall: "Combined long-term survival across both R-MegaCHOEP treatment arms; most but not all enrolled patients had diffuse large B-cell lymphoma.",
-  rmegaRtObs: "Radiotherapy in R-MegaCHOEP was assigned by protocol indication rather than randomisation, so comparisons are confounded by baseline disease bulk, remission status, and protocol violations.",
-  rmegaRtSubgroup: "Unplanned subgroup comparison of non-randomised consolidative radiotherapy in R-MegaCHOEP; confounding by indication and early progression cannot be excluded.",
+  rmegaRtObs: "Radiotherapy in R-MegaCHOEP was assigned by protocol indication rather than randomisation, so comparisons are confounded by baseline disease bulk, remission status, and protocol violations. Some patients missed planned radiotherapy because chemotherapy had not worked well enough or was too toxic, which favours the irradiated group.",
+  rmegaRtSubgroup: "Unplanned subgroup comparison of non-randomised consolidative radiotherapy in R-MegaCHOEP; confounding by indication and early progression cannot be excluded. Some patients missed planned radiotherapy because chemotherapy had not worked well enough or was too toxic, which favours the irradiated group.",
   rmegaRtPostRand: "Comparison restricted to a post-chemotherapy subgroup in R-MegaCHOEP where radiotherapy was not randomised and subgroup event counts were not reported.",
-  rmegaArmsSubgroup: "Post-randomisation subgroup restricted to patients who received consolidative radiotherapy in R-MegaCHOEP, without reported hazard ratios.",
+  rmegaArmsSubgroup: "Post-randomisation subgroup restricted to patients who received consolidative radiotherapy in R-MegaCHOEP, so randomisation no longer protects the comparison. The paper reports no hazard ratios.",
   rmegaArmsRate: "Secondary comparison of protocol-driven radiotherapy delivery between R-MegaCHOEP arms, without patient-level counts per arm printed in text.",
   rmegaSafety: "Acute radiotherapy adverse events in R-MegaCHOEP are reported as event counts rather than unique patient incidence.",
   rmegaSecondPrimary: "Secondary malignancies in R-MegaCHOEP were observed over shorter median observation than survival follow-up and radiotherapy was not randomised.",
@@ -480,28 +480,28 @@ const readings: readonly PoolReading<D, L>[] = [
     "zuma7Comparison",
     "event-free-survival",
     "zumaSubgroup",
-    "In ZUMA-7 second-line large B-cell lymphoma patients with high baseline metabolic tumour volume (> 231.07 mL), axicabtagene ciloleucel prolonged central event-free survival versus standard care (hazard ratio 0.417, 95% CI 0.293 to 0.592).",
+    "In ZUMA-7 second-line large B-cell lymphoma patients with high baseline metabolic tumour volume (> 231.07 mL), the central event-free survival hazard ratio for axicabtagene ciloleucel versus standard care was 0.417 (95% CI 0.293 to 0.592) in an exploratory analysis.",
   ],
   [
     "38557775-efs-axicel-vs-soc-low-mtv",
     "zuma7Comparison",
     "event-free-survival",
     "zumaSubgroup",
-    "In ZUMA-7 second-line large B-cell lymphoma patients with low baseline metabolic tumour volume (231.07 mL or less), axicabtagene ciloleucel prolonged central event-free survival versus standard care (hazard ratio 0.421, 95% CI 0.286 to 0.619).",
+    "In ZUMA-7 second-line large B-cell lymphoma patients with low baseline metabolic tumour volume (231.07 mL or less), the central event-free survival hazard ratio for axicabtagene ciloleucel versus standard care was 0.421 (95% CI 0.286 to 0.619) in an exploratory analysis.",
   ],
   [
     "38557775-pfs-axicel-vs-soc-high-mtv",
     "zuma7Comparison",
     "progression-free-survival",
     "zumaSubgroup",
-    "In ZUMA-7 second-line large B-cell lymphoma patients with high baseline metabolic tumour volume, axicabtagene ciloleucel prolonged investigator-assessed progression-free survival versus standard care (hazard ratio 0.523, 95% CI 0.357 to 0.765).",
+    "In ZUMA-7 second-line large B-cell lymphoma patients with high baseline metabolic tumour volume, the investigator-assessed progression-free survival hazard ratio for axicabtagene ciloleucel versus standard care was 0.523 (95% CI 0.357 to 0.765) in an exploratory analysis.",
   ],
   [
     "38557775-pfs-axicel-vs-soc-low-mtv",
     "zuma7Comparison",
     "progression-free-survival",
     "zumaSubgroup",
-    "In ZUMA-7 second-line large B-cell lymphoma patients with low baseline metabolic tumour volume, axicabtagene ciloleucel prolonged investigator-assessed progression-free survival versus standard care (hazard ratio 0.501, 95% CI 0.324 to 0.773).",
+    "In ZUMA-7 second-line large B-cell lymphoma patients with low baseline metabolic tumour volume, the investigator-assessed progression-free survival hazard ratio for axicabtagene ciloleucel versus standard care was 0.501 (95% CI 0.324 to 0.773) in an exploratory analysis.",
   ],
   [
     "38557775-efs-high-vs-low-mtv-axicel",
@@ -629,7 +629,7 @@ const readings: readonly PoolReading<D, L>[] = [
     "pacoItt",
     "overall-survival",
     "pacoPrimary",
-    "In PACO (n = 146; 100 deaths), allocation to standard oncological care alone versus early palliative care increased overall mortality in univariate Cox analysis (hazard ratio 1.6, 95% CI 1.04 to 2.3; P = 0.030; prose prints hazard ratio 1.5).",
+    "In PACO (n = 146; 100 deaths), the hazard of death was higher with standard oncological care alone than with added early palliative care in univariate Cox analysis (hazard ratio 1.6, 95% CI 1.04 to 2.3; P = 0.030; prose prints hazard ratio 1.5).",
   ],
   [
     "38558247-os-hr-multivariate",
@@ -793,7 +793,8 @@ export const pool541 = definePool({
       if ("groupBasis" in r && r.groupBasis === "single-group") return "rate-description";
       if ("groupBasis" in r && r.groupBasis === "measured-characteristic") return "prognostic-association";
       if ("groupBasis" in r && r.groupBasis === "received-treatment") return "observational-comparison";
-      if ("subgroup" in r && r.subgroup) return "randomized-subgroup";
+      // Patients picked out by what happened after randomisation, here receipt of radiotherapy, are not a randomised group.
+      if ("subgroup" in r && r.subgroup) return r.subgroup.formedAt === "after-randomization" ? "observational-comparison" : "randomized-subgroup";
       return "randomized-comparison";
     },
     uncontrolled: {

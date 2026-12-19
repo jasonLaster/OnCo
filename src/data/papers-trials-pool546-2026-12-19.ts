@@ -24,7 +24,7 @@ export const trialsPool546: TrialInput[] = [
     kind: "trial", asOf, id: "yo40268", name: "YO40268 (first-line bevacizumab plus chemotherapy in Chinese patients with advanced ovarian cancer)",
     nct: "NCT03635489", phase: "3", status: "completed", enrolled: 100, yearReported: 2024, sponsor: "Hoffmann-La Roche",
     setting: "Newly diagnosed stage III with gross residual disease or stage IV epithelial ovarian, fallopian tube, or primary peritoneal cancer in China",
-    tldr: "Adding bevacizumab to carboplatin and paclitaxel and continuing it as maintenance delayed cancer progression compared with placebo in this bridging trial in China.",
+    tldr: "In this small bridging trial in China, people given bevacizumab with carboplatin and paclitaxel, then as maintenance, went longer without progression than those given placebo. The trial was not designed to test this formally.",
     summary: "YO40268 was a double-blind, placebo-controlled phase 3 bridging study in 100 Chinese women with newly diagnosed stage III or IV epithelial ovarian, fallopian tube, or primary peritoneal cancer after primary surgery. Participants received six cycles of carboplatin and paclitaxel with either bevacizumab or placebo starting at cycle two, followed by single-agent maintenance for up to 16 cycles. Because it was designed to bridge to the global GOG-0218 trial, it was not powered for formal hypothesis testing.",
     result: "Median investigator-assessed progression-free survival was 22.6 months with bevacizumab plus chemotherapy versus 12.3 months with placebo plus chemotherapy (stratified hazard ratio 0.30, 95% CI 0.17 to 0.53).",
     cancers: ["ovarian"], drugs: ["bevacizumab", "carboplatin", "paclitaxel"],
@@ -50,9 +50,9 @@ export const papersPool546: PaperInput[] = [
     summary: "This retrospective post hoc analysis of the SSG XVIII/AIO randomised trial examined 358 patients with confirmed localised high-risk gastrointestinal stromal tumour allocated to one or three years of adjuvant imatinib. After medical-record review using modified Oslo criteria, four bowel-lumen perforations were reclassified as unruptured, leaving 69 patients with tumour rupture and 289 without rupture over a median follow-up of 10.0 years.",
     findings: [
       "Compared with unruptured tumours, tumour rupture was associated with worse recurrence-free survival (hazard ratio 2.34, 95% CI 1.69 to 3.26) and overall survival (hazard ratio 2.36, 95% CI 1.48 to 3.76); ten-year rates in ruptured tumours were 20.8% and 58.8%.",
-      "Within ruptured tumours harbouring a KIT exon 11 deletion or indel mutation (31 patients), three years of adjuvant imatinib gave longer overall survival than one year (hazard ratio 0.09, 95% CI 0.01 to 0.74; ten-year overall survival 94.1% with three years).",
+      "Within ruptured tumours harbouring a KIT exon 11 deletion or indel mutation (31 patients), overall survival was longer with three years of adjuvant imatinib than one (hazard ratio 0.09, 95% CI 0.01 to 0.74; ten-year overall survival 94.1% with three years). Only one person in the three-year group died, so the estimate is fragile. Across all 69 ruptured tumours, the two durations did not differ significantly.",
     ],
-    whatItMeans: "Tumour rupture remains a strong adverse prognostic factor even with adjuvant imatinib, though long-term survival is achievable, particularly in imatinib-sensitive KIT exon 11 deletion or indel disease.",
+    whatItMeans: "Tumour rupture remains a strong adverse prognostic factor even with adjuvant imatinib, though some people live long without recurrence. The best duration of imatinib after rupture remains unknown, and the KIT exon 11 result needs confirming.",
     caveats: [
       "Rupture classification was retrospective, case records could not be obtained for 12 of 73 reported ruptures, and records of unruptured tumours were not re-reviewed.",
       "Subgroup numbers were small (69 ruptured; 31 with KIT exon 11 deletion/indel; 9 with minor rupture) and p values were unadjusted for multiple testing. Exact hazard ratios for three-year versus one-year imatinib in all 69 ruptured patients appear only inside Figure 3 and Supplementary Figure S2, not in text or tables.",
@@ -76,7 +76,7 @@ export const papersPool546: PaperInput[] = [
       { stage: "Safety evaluable (as treated)", n: 99 },
       { stage: "Measurable residual disease at baseline", n: 52 },
     ],
-    tldr: "In this Chinese phase 3 bridging trial, adding bevacizumab to first-line carboplatin and paclitaxel and continuing it as maintenance lengthened progression-free survival compared with placebo.",
+    tldr: "In this Chinese phase 3 bridging trial, median progression-free survival was longer when bevacizumab was added to first-line carboplatin and paclitaxel and continued as maintenance than with placebo. The trial was not designed to test this formally.",
     summary: "YO40268 randomised 100 Chinese women with newly diagnosed stage III (with gross residual disease) or stage IV epithelial ovarian, fallopian tube, or primary peritoneal cancer after primary surgery to carboplatin and paclitaxel plus either bevacizumab (51) or placebo (49), followed by maintenance bevacizumab or placebo. At the May 2021 clinical cutoff, median follow-up was about 21 months in both arms.",
     findings: [
       "Median investigator-assessed progression-free survival was 22.6 months with bevacizumab plus chemotherapy versus 12.3 months with placebo plus chemotherapy (stratified hazard ratio 0.30, 95% CI 0.17 to 0.53); 12-month rates were 89.6% versus 50.1%.",
@@ -85,7 +85,7 @@ export const papersPool546: PaperInput[] = [
     whatItMeans: "These bridging results are consistent with global trials of first-line bevacizumab in advanced ovarian cancer, while longer follow-up is needed to assess overall survival.",
     caveats: [
       "Because YO40268 used a bridging design with 100 patients, it was not powered for formal hypothesis testing on primary or secondary efficacy endpoints, and overall survival was immature.",
-      "Objective responses were unconfirmed and measurable disease at baseline was imbalanced between arms (24 of 51 versus 28 of 49). Subgroup hazard ratios appear only inside Figure 1B, and supplementary files (Data S1, Tables S1 to S3) could not be retrieved from Europe PMC (HTTP 500).",
+      "Objective responses were unconfirmed and measurable disease at baseline was imbalanced between arms (24 of 51 versus 28 of 49). Subgroup hazard ratios appear only inside Figure 1B.",
     ],
   },
   {
@@ -101,13 +101,13 @@ export const papersPool546: PaperInput[] = [
       { stage: "Asian hormone receptor-positive subgroup", n: 188 },
       { stage: "Asian safety analysis set", n: 210 },
     ],
-    tldr: "Among 213 Asian patients in DESTINY-Breast04, trastuzumab deruxtecan gave longer progression-free survival and higher response rates than physician's choice chemotherapy, with interstitial lung disease occurring in 14.3% of treated patients.",
+    tldr: "Among 213 Asian patients in DESTINY-Breast04, progression-free survival was longer and response more common with trastuzumab deruxtecan than with physician's choice chemotherapy, in a descriptive analysis, with interstitial lung disease occurring in 14.3% of treated patients.",
     summary: "This pre-planned descriptive subgroup analysis examined 213 patients from Japan, China, the Republic of Korea, and Taiwan enrolled in the phase 3 DESTINY-Breast04 trial of trastuzumab deruxtecan (147) versus physician's choice chemotherapy (66) for previously treated HER2-low metastatic breast cancer. Efficacy and safety were summarised descriptively at the January 2022 data cut-off.",
     findings: [
       "Median progression-free survival by blinded independent central review was 10.9 versus 5.3 months in hormone receptor-positive Asian patients (hazard ratio 0.41, 95% CI 0.28 to 0.58) and 10.9 versus 4.6 months across all Asian patients (hazard ratio 0.38, 95% CI 0.27 to 0.53).",
       "Adjudicated drug-related interstitial lung disease or pneumonitis occurred in 21 of 147 (14.3%) Asian patients treated with trastuzumab deruxtecan (one grade 3 event, no grade 4 or 5) and in 15 of 56 (26.8%) patients from Japan.",
     ],
-    whatItMeans: "Efficacy in Asian patients was consistent with the global DESTINY-Breast04 trial, while interstitial lung disease remained an important monitored risk, especially in Japan.",
+    whatItMeans: "Efficacy in Asian patients was consistent with the global DESTINY-Breast04 trial, while interstitial lung disease remained an important risk. Rates by country come from small groups and may reflect local monitoring, so they do not compare countries.",
     caveats: [
       "This regional subgroup analysis was descriptive without formal hypothesis testing or adjustment for multiplicity, and the overall survival hazard ratio in hormone receptor-positive Asian patients crossed no effect (0.69, 95% CI 0.42 to 1.11).",
       "Median treatment duration was longer with trastuzumab deruxtecan than with chemotherapy (8.4 versus 3.5 months), and hormone receptor-negative Asian numbers were small (19 versus 6) without separate efficacy rows.",
@@ -126,7 +126,7 @@ export const papersPool546: PaperInput[] = [
       { stage: "Chinese safety analysis set", n: 88 },
       { stage: "Chinese del(17p) or TP53-mutated subgroup", n: 30 },
     ],
-    tldr: "In the 90 Chinese patients enrolled in ALPINE, zanubrutinib gave longer investigator-assessed progression-free survival and fewer treatment-stopping adverse events than ibrutinib in descriptive analyses.",
+    tldr: "In the 90 Chinese patients enrolled in ALPINE, investigator-assessed progression-free survival was longer and adverse events led to stopping less often with zanubrutinib than with ibrutinib. These analyses were descriptive.",
     summary: "This descriptive subgroup analysis evaluated 90 adults enrolled in China in the phase 3 ALPINE trial comparing zanubrutinib (47) with ibrutinib (43) in relapsed or refractory chronic lymphocytic leukaemia or small lymphocytic lymphoma. At the August 2022 cutoff, overall median study follow-up was 25.3 months and median progression-free survival follow-up was 22.6 months.",
     findings: [
       "Investigator-assessed progression-free survival favoured zanubrutinib over ibrutinib (hazard ratio 0.34, 95% CI 0.15 to 0.77; 24-month rate 84.1% versus 55.8%), and investigator-assessed overall response was 80.9% versus 72.1%.",

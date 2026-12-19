@@ -31,9 +31,7 @@
       "hypothesisTest": {
         "pValue": 0.3094,
         "relation": "equal",
-        "test": "Stratified log-rank test",
-        "prespecifiedAlpha": 0.024,
-        "sidedness": "one-sided"
+        "test": "Stratified log-rank test"
       },
       "model": {
         "type": "cox",
@@ -1195,7 +1193,7 @@
       "sourceConflict": {
         "location": "Abstract",
         "text": "Median TTF was 12 vs. 2.6 months (p = 0.045, MIPI-adjusted HR 0.69; 95%CI 0.47–1.02).",
-        "note": "The abstract pairs p = 0.045 from the pre-cutoff underrunning analysis (HR 0.68, 107 events) with MIPI-adjusted HR 0.69 (95% CI 0.47–1.02) from the post-update final dataset, for which Results reports underrunning log-rank p = 0.089."
+        "note": "The abstract pairs p = 0.045 from the pre-cutoff underrunning analysis (HR 0.68, 107 events) with MIPI-adjusted HR 0.69 (95% CI 0.47 to 1.02) from the post-update final dataset, for which Results reports underrunning log-rank p = 0.089."
       }
     },
     {
@@ -4454,7 +4452,7 @@
       "sourceConflict": {
         "location": "Table 2, DFS",
         "text": "Coinfusion of UCB, yes vs. no | 0.60 | 0.39–0.91 | 0.016 | 0.49 | 0.32–0.75 | 0.001",
-        "note": "Results reports univariable PFS HR 0.59 (95% CI 0.39–0.89, log-rank p = 0.012), whereas Table 2 labels the section DFS and prints univariable HR 0.60 (95% CI 0.39–0.91, p = 0.016)."
+        "note": "Results reports univariable PFS HR 0.59 (95% CI 0.39 to 0.89, log-rank p = 0.012), whereas Table 2 labels the section DFS and prints univariable HR 0.60 (95% CI 0.39 to 0.91, p = 0.016)."
       }
     },
     {
@@ -4583,6 +4581,11 @@
       "context": {
         "location": "Abstract; Results, Overall survival; Materials and methods, Endpoints",
         "text": "A total of 268 eligible patients aged 18–60 years, diagnosed with measurable residual disease in AML (excluding acute promyelocytic leukemia), with available haploidentical donors and suitable for allotransplantation, were randomly allocated (1:1) to receive haplo-cord HCT (n = 134) or haplo-HCT (n = 134).…This trial followed participants for a median duration of 36.5 months (IQR 24.75–46.50) from randomization.…The primary endpoint was 3-year OS, defined as the duration from randomization until death from any cause or until the last follow-up."
+      },
+      "sourceConflict": {
+        "location": "Results, Secondary efficacy outcomes",
+        "text": "12.1%, 95% CI 12.0–12.2 vs. 30.3%, 95% CI 30.1–30.4",
+        "note": "The printed intervals are 0.2 and 0.3 percentage points wide, which is not possible for a cumulative incidence in 134 patients per arm."
       }
     },
     {
@@ -4639,7 +4642,7 @@
       "sourceConflict": {
         "location": "Table 2, CIR",
         "text": "Coinfusion of UCB, yes vs. no | 0.57 | 0.34–0.94 | 0.029 | 0.51 | 0.31–0.86 | 0.010",
-        "note": "Results reports univariable CIR HR 0.56 (95% CI 0.34–0.93, Gray's p = 0.024), whereas Table 2 prints univariable HR 0.57 (95% CI 0.34–0.94, p = 0.029)."
+        "note": "Results reports univariable CIR HR 0.56 (95% CI 0.34 to 0.93, Gray's p = 0.024), whereas Table 2 prints univariable HR 0.57 (95% CI 0.34 to 0.94, p = 0.029)."
       }
     },
     {
@@ -4706,6 +4709,11 @@
       "context": {
         "location": "Abstract; Results, Overall survival; Materials and methods, Endpoints",
         "text": "A total of 268 eligible patients aged 18–60 years, diagnosed with measurable residual disease in AML (excluding acute promyelocytic leukemia), with available haploidentical donors and suitable for allotransplantation, were randomly allocated (1:1) to receive haplo-cord HCT (n = 134) or haplo-HCT (n = 134).…This trial followed participants for a median duration of 36.5 months (IQR 24.75–46.50) from randomization.…The primary endpoint was 3-year OS, defined as the duration from randomization until death from any cause or until the last follow-up."
+      },
+      "sourceConflict": {
+        "location": "Results, Secondary efficacy outcomes",
+        "text": "14.0%, 95% CI 13.9–14.1 vs. 17.3%, 95% CI 17.2–17.4",
+        "note": "The printed intervals are 0.2 percentage points wide, which is not possible for a cumulative incidence in 134 patients per arm."
       }
     },
     {
@@ -4933,6 +4941,12 @@
       "population": "NCT03719534 patients with advanced disease or without MRD-response at randomization",
       "analysisUnit": "patients",
       "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Advanced disease or no MRD response at randomization",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
       "analysis": "post-hoc",
       "analysisSet": "evaluable",
       "assessment": "First month post-transplantation",
@@ -4976,6 +4990,12 @@
       "population": "NCT03719534 patients with MRD-response at month 1 post-transplantation",
       "analysisUnit": "patients",
       "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "MRD response one month after transplantation",
+        "basis": "observed-outcome",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "analysis": "post-hoc",
       "analysisSet": "evaluable",
       "assessment": "At 3 months post-transplantation among month-1 MRD responders",
@@ -5014,6 +5034,12 @@
       "population": "NCT03719534 patients with MRD-response at month 1 post-transplantation",
       "analysisUnit": "patients",
       "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "MRD response one month after transplantation",
+        "basis": "observed-outcome",
+        "prespecified": false,
+        "formedAt": "after-randomization"
+      },
       "analysis": "post-hoc",
       "analysisSet": "evaluable",
       "assessment": "At 6 months post-transplantation among month-1 MRD responders",
@@ -5378,6 +5404,11 @@
       "context": {
         "location": "Results, Safety; Table 3",
         "text": "Table 3 summarizes adverse events (AEs) that occurred from enrollment until two years posttransplantation.…Sixty-seven (50.4%) of 133 haplo-cord HCT patients and 63 (47.0%) of 134 haplo-cord HCT patients experienced at least one of grade 3 or 4 AE."
+      },
+      "sourceConflict": {
+        "location": "Results, Safety",
+        "text": "25.8%, 95% CI 25.7–26.0 vs. 9.7%, 95% CI 9.7–9.8",
+        "note": "The printed intervals are 0.3 and 0.1 percentage points wide, which is not possible for a cumulative incidence in 133 and 134 patients."
       }
     },
     {

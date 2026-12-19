@@ -64,6 +64,20 @@ const pal3Her2LowPop: Situation = {
   her2LowStatus: ["her2-low"],
 };
 
+const pal2Pop: Situation = {
+  cancer: "breast-cancer",
+  receptorStatus: ["hr-positive-her2-negative"],
+  clinicalStage: ["IV"],
+  phase: ["metastatic-first-line"],
+  menopausalStatus: ["postmenopausal"],
+};
+const pal3Pop: Situation = {
+  cancer: "breast-cancer",
+  receptorStatus: ["hr-positive-her2-negative"],
+  clinicalStage: ["IV"],
+  phase: ["metastatic-later-line"],
+};
+
 const leapInt: InterventionItem[] = ["lenvatinib", "pembrolizumab"];
 const leapComp: InterventionItem[] = [{ kind: "strategy", id: "investigator-choice-regorafenib-or-trifluridine-tipiracil" }];
 
@@ -168,6 +182,22 @@ const designs = {
     comparatorKind: "placebo",
     regimen: "pembrolizumab plus cisplatin and fluorouracil versus placebo plus cisplatin and fluorouracil",
   },
+  pal2All: {
+    slice: "metastatic-hrpos",
+    population: pal2Pop,
+    intervention: [...pal2Int],
+    comparator: [...pal2Comp],
+    comparatorKind: "placebo",
+    regimen: "palbociclib plus letrozole versus placebo plus letrozole",
+  },
+  pal3All: {
+    slice: "metastatic-hrpos",
+    population: pal3Pop,
+    intervention: [...pal3Int],
+    comparator: [...pal3Comp],
+    comparatorKind: "placebo",
+    regimen: "palbociclib plus fulvestrant versus placebo plus fulvestrant",
+  },
   pal2Her2Zero: {
     slice: "metastatic-hrpos",
     population: pal2Her2ZeroPop,
@@ -206,7 +236,7 @@ type DesignKey = keyof typeof designs;
 
 const limits = {
   leapOs:
-    "Open-label phase three trial; the primary overall survival difference did not cross the prespecified superiority boundary, and subsequent anticancer therapy was more frequent in the standard-of-care arm.",
+    "Open-label phase three trial; the primary overall survival difference did not cross the prespecified superiority boundary, and subsequent anticancer therapy was more frequent in the standard-of-care arm. The trial had no lenvatinib-alone or pembrolizumab-alone arm.",
   leapSubgroup:
     "Exploratory prespecified subgroup analysis from an open-label trial whose primary overall survival test was negative; not powered or adjusted for multiplicity.",
   leapSecondary:
@@ -214,9 +244,9 @@ const limits = {
   leapSafety:
     "Descriptive safety summary in the open-label as-treated population; median treatment exposure was longer with lenvatinib plus pembrolizumab than with standard of care.",
   primaPostHoc:
-    "Post hoc age subgroup analysis of the primary PRIMA data cut; not prespecified or powered for age comparisons, older patients were underrepresented relative to real-world incidence, and overall survival is not evaluated here.",
+    "Post hoc age subgroup analysis of the primary PRIMA data cut; not prespecified or powered for age comparisons, older patients were underrepresented relative to real-world incidence, and overall survival is not evaluated here. The analysis did not account for risk factors such as BRCA mutation, which is linked with a younger age at diagnosis.",
   primaSafetyAge:
-    "Post hoc safety breakdown by age from PRIMA; older patients had more comorbidities and worse baseline performance status, and descriptive comparisons are not formally tested.",
+    "Post hoc safety breakdown by age from PRIMA; older patients had worse baseline performance status, differences in health between the age groups could have contributed, and the comparisons are not formally tested.",
   primaStartingDose:
     "Post hoc within-arm comparison by starting dose (fixed versus individualised after a protocol amendment) without randomisation between dosing schedules, and exact raw counts are shown only in figures.",
   primaProg:
@@ -231,6 +261,10 @@ const limits = {
     "Post hoc exploratory secondary analysis of PALOMA-2 using local non-centralised HER2 immunohistochemistry without multiplicity adjustment; the HER2-0 subgroup was small with high censoring and the additive interaction test was not statistically significant.",
   pal3Subgroup:
     "Post hoc exploratory secondary analysis of PALOMA-3 using local non-centralised HER2 immunohistochemistry without multiplicity adjustment; PFS censoring was high, multivariable adjustment attenuated the HER2-0 PFS result, and additive interaction tests were not statistically significant.",
+  pal2Interaction:
+    "Post hoc test in PALOMA-2 with few people in the HER2-0 group and HER2 scored locally. It had little power, so it can neither show nor rule out a different effect by HER2 level.",
+  pal3Interaction:
+    "Post hoc test in PALOMA-3 with few people in the HER2-0 group and HER2 scored locally. It had little power, so it can neither show nor rule out a different effect by HER2 level.",
   pal3Bicr:
     "Post hoc exploratory secondary analysis restricted to the audited blinded independent central review subset of PALOMA-3 without multiplicity adjustment and with small subgroup event counts.",
   pal3Os:
@@ -496,7 +530,7 @@ export const pool545 = definePool<DesignKey, LimitKey>({
     inference: (r) => {
       if (r.endpointType === "safety") return "rate-description";
       if (isPrognostic(r)) return "prognostic-association";
-      if (r.subgroup) return "randomized-subgroup";
+      if (r.subgroup || r.kind === "interaction-test") return "randomized-subgroup";
       return "randomized-comparison";
     },
     uncontrolled: {
@@ -643,7 +677,7 @@ export const pool545 = definePool<DesignKey, LimitKey>({
     ["38815152-oes18-reflux-ttd-hr", "kn590All", "quality-of-life", "kn590Ttd",
       "In KEYNOTE-590 for untreated advanced oesophageal cancer (n = 730 HRQoL population), time to confirmed deterioration in EORTC QLQ-OES18 reflux did not differ between pembrolizumab plus chemotherapy and placebo plus chemotherapy (HR 0.92, 95% CI 0.69 to 1.24, crossing no effect; nominal P = 0.6130)."],
     ["38815152-oes18-pain-ttd-hr", "kn590All", "quality-of-life", "kn590Ttd",
-      "In KEYNOTE-590 for untreated advanced oesophageal cancer (n = 730 HRQoL population), pembrolizumab plus chemotherapy prolonged time to confirmed deterioration on the EORTC QLQ-OES18 pain scale compared with placebo plus chemotherapy (HR 0.69, 95% CI 0.51 to 0.95; nominal P = 0.0212)."],
+      "In KEYNOTE-590 for untreated advanced oesophageal cancer (n = 730 HRQoL population), the hazard ratio for time to confirmed deterioration on the EORTC QLQ-OES18 pain scale was 0.69 (95% CI 0.51 to 0.95; nominal P = 0.0212, not formally tested) with pembrolizumab plus chemotherapy versus placebo plus chemotherapy."],
     ["38815152-escc-ghs-lsm-diff", "kn590Escc", "quality-of-life", "kn590Subgroup",
       "In the KEYNOTE-590 oesophageal squamous cell carcinoma HRQoL subgroup (n = 535), week-18 EORTC QLQ-C30 global health status/QoL change did not differ between pembrolizumab plus chemotherapy and placebo plus chemotherapy (LSM difference -0.06 points, 95% CI -3.93 to 3.81, crossing no effect; nominal P = 0.9742)."],
     ["38815152-cps10-ghs-lsm-diff", "kn590Cps10", "quality-of-life", "kn590Subgroup",
@@ -657,8 +691,8 @@ export const pool545 = definePool<DesignKey, LimitKey>({
     ["38815152-escc-cps10-ghs-ttd-hr", "kn590EsccCps10", "quality-of-life", "kn590Ttd",
       "In the KEYNOTE-590 oesophageal squamous cell carcinoma PD-L1 CPS >=10 HRQoL subgroup (n = 281), time to confirmed deterioration in EORTC QLQ-C30 global health status/QoL did not differ between pembrolizumab plus chemotherapy and placebo plus chemotherapy (HR 1.06, 95% CI 0.69 to 1.62, crossing no effect; nominal P = 0.7984)."],
 
-    // PALOMA-2 and PALOMA-3 HER2-0 / HER2-low secondary analysis (PMID 38861871) — 25 readings in metastatic-hrpos
-    // (CBR rows and RERI interaction-test rows left unbound at paper level)
+    // PALOMA-2 and PALOMA-3 HER2-0 / HER2-low secondary analysis (PMID 38861871) — 28 readings in metastatic-hrpos
+    // (CBR rows left unbound at paper level)
     ["38861871-pal2-her2-0-pfs-hr", "pal2Her2Zero", "progression-free-survival", "pal2Subgroup",
       "In a post hoc PALOMA-2 subgroup analysis of first-line HR-positive, HER2-0 metastatic breast cancer (n = 153: 104 vs 49; median follow-up 23.0 months), investigator-assessed progression-free survival did not differ significantly between palbociclib plus letrozole and placebo plus letrozole (HR 0.79, 95% CI 0.48 to 1.30, crossing no effect; P = 0.34)."],
     ["38861871-pal2-her2-0-pfs-median", "pal2Her2Zero", "progression-free-survival", "pal2Subgroup",
@@ -709,5 +743,11 @@ export const pool545 = definePool<DesignKey, LimitKey>({
       "In a PALOMA-3 multivariable Cox sensitivity analysis (model 2) for HR-positive, HER2-0 metastatic breast cancer (n = 153), the progression-free survival hazard ratio for palbociclib plus fulvestrant versus placebo plus fulvestrant was 0.59 (95% CI 0.33 to 1.04, crossing no effect; P = 0.070)."],
     ["38861871-pal3-her2-low-pfs-mv1-hr", "pal3Her2Low", "progression-free-survival", "pal3Subgroup",
       "In a PALOMA-3 multivariable Cox sensitivity analysis (model 1) for HR-positive, HER2-low-positive metastatic breast cancer (n = 367), investigator-assessed progression-free survival favoured palbociclib plus fulvestrant over placebo plus fulvestrant (HR 0.40, 95% CI 0.29 to 0.55; P < 0.0001)."],
+    ["38861871-pal2-pfs-reri", "pal2All", "progression-free-survival", "pal2Interaction",
+      "In a post hoc PALOMA-2 analysis, a test of whether the effect of adding palbociclib to letrozole on progression-free survival differed between HER2-low-positive and HER2-0 metastatic breast cancer was not statistically significant (interaction P = 0.078)."],
+    ["38861871-pal3-pfs-reri", "pal3All", "progression-free-survival", "pal3Interaction",
+      "In a post hoc PALOMA-3 analysis, a test of whether the effect of adding palbociclib to fulvestrant on progression-free survival differed between HER2-low-positive and HER2-0 metastatic breast cancer was not statistically significant (interaction P = 0.12)."],
+    ["38861871-pal3-os-reri", "pal3All", "overall-survival", "pal3Interaction",
+      "In a post hoc PALOMA-3 analysis, a test of whether the effect of adding palbociclib to fulvestrant on overall survival differed between HER2-low-positive and HER2-0 metastatic breast cancer was not statistically significant (interaction P = 0.90)."],
   ],
 });

@@ -1,0 +1,1414 @@
+{
+  "40480221": [
+    {
+      "kind": "observed-proportion",
+      "id": "40480221-non-pcr",
+      "cohort": "p519-unamplified",
+      "population": "CALGB 40601, stage II or III HER2-positive breast cancer treated before surgery with paclitaxel and trastuzumab, lapatinib or both, pretreatment proteogenomics subset, patients without evidence of ERBB2 amplification",
+      "endpoint": "Absence of pathological complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "No ERBB2 amplification detected",
+          "numerator": 4,
+          "denominator": 4
+        }
+      ],
+      "assessment": "Pathology after neoadjuvant treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "Six samples from four patients lacked evidence for amplification of the ERBB2 locus in the gene copy-number data. Copy-number ratios were significantly correlated with protein levels (Spearman rho = 0.57, p = 1.3 × 10−6; Figure 1C), and all six samples lacking amplification had low HER2 RNA, protein and/or phosphorylation levels and were associated with absence of pCR (Figures 1B and 1C)."
+      }
+    },
+    {
+      "kind": "comparison-test",
+      "id": "40480221-pooled",
+      "cohort": "p519-combined",
+      "population": "Combined CALGB 40601 and DP1 proteogenomic cohorts with clinically HER2-positive breast cancer receiving treatment before surgery",
+      "endpoint": "Pathological complete response by proteogenomic HER2 status",
+      "endpointType": "surrogate",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Potential false positive HER2 result",
+        "Other cases"
+      ],
+      "direction": "All five potential false positives lacked a pathological complete response",
+      "nAnalysed": 68,
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal",
+        "test": "Fisher’s exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "Since the proteogenomic methods for the DP1 and CALGB 40601 studies were the same, the two datasets were combined. Of 68 cases, there were 5 (all without pCR) that were potentially misdiagnosed HER2+, with a significant interaction between lack of proteogenomic evidence for HER2+ status and absence of pCR (Fisher’s exact test p = 0.04)."
+      }
+    },
+    {
+      "kind": "comparison-test",
+      "id": "40480221-os-gprc5a",
+      "cohort": "p519-rna",
+      "population": "CALGB 40601, stage II or III HER2-positive breast cancer treated before surgery with paclitaxel and trastuzumab, lapatinib or both, larger RNA sequencing cohort",
+      "endpoint": "Overall survival by GPRC5A RNA quartile",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Supplementary Figure S4C, mmc1.pdf (PDF page 8)",
+        "text": "Kaplan-Meier plots comparing overall survival for patients with tumors in the upper quartile of GPRC5A, TPBG, NEU1, or SP140L to the rest of the patients from the full cohort."
+      },
+      "groups": [
+        "GPRC5A RNA in the highest quartile",
+        "GPRC5A RNA below the highest quartile"
+      ],
+      "direction": "Worse survival in the highest quartile",
+      "hypothesisTest": {
+        "pValue": 0.0056,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "Higher levels of GPRC5A and TPBG RNA were also associated with worse OS for the highest expression quartile (p = 0.0056 and p = 0.028, respectively); in contrast, neither NEU1 nor SP140L mRNA levels were significantly associated with OS (Figure S4C)."
+      }
+    },
+    {
+      "kind": "comparison-test",
+      "id": "40480221-os-tpbg",
+      "cohort": "p519-rna",
+      "population": "CALGB 40601, stage II or III HER2-positive breast cancer treated before surgery with paclitaxel and trastuzumab, lapatinib or both, larger RNA sequencing cohort",
+      "endpoint": "Overall survival by TPBG RNA quartile",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Supplementary Figure S4C, mmc1.pdf (PDF page 8)",
+        "text": "Kaplan-Meier plots comparing overall survival for patients with tumors in the upper quartile of GPRC5A, TPBG, NEU1, or SP140L to the rest of the patients from the full cohort."
+      },
+      "groups": [
+        "TPBG RNA in the highest quartile",
+        "TPBG RNA below the highest quartile"
+      ],
+      "direction": "Worse survival in the highest quartile",
+      "hypothesisTest": {
+        "pValue": 0.028,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "Higher levels of GPRC5A and TPBG RNA were also associated with worse OS for the highest expression quartile (p = 0.0056 and p = 0.028, respectively); in contrast, neither NEU1 nor SP140L mRNA levels were significantly associated with OS (Figure S4C)."
+      }
+    },
+    {
+      "kind": "stated-comparison",
+      "id": "40480221-os-neu1",
+      "cohort": "p519-rna",
+      "population": "CALGB 40601, stage II or III HER2-positive breast cancer treated before surgery with paclitaxel and trastuzumab, lapatinib or both, larger RNA sequencing cohort",
+      "endpoint": "Overall survival by NEU1 RNA quartile",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Supplementary Figure S4C, mmc1.pdf (PDF page 8)",
+        "text": "Kaplan-Meier plots comparing overall survival for patients with tumors in the upper quartile of GPRC5A, TPBG, NEU1, or SP140L to the rest of the patients from the full cohort."
+      },
+      "groups": [
+        {
+          "group": "NEU1 RNA in the highest quartile"
+        },
+        {
+          "group": "NEU1 RNA below the highest quartile"
+        }
+      ],
+      "direction": "No significant association with survival",
+      "statedSignificance": "not-significant",
+      "numbersIn": "Figure S4C",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "Higher levels of GPRC5A and TPBG RNA were also associated with worse OS for the highest expression quartile (p = 0.0056 and p = 0.028, respectively); in contrast, neither NEU1 nor SP140L mRNA levels were significantly associated with OS (Figure S4C)."
+      }
+    },
+    {
+      "kind": "stated-comparison",
+      "id": "40480221-os-sp140l",
+      "cohort": "p519-rna",
+      "population": "CALGB 40601, stage II or III HER2-positive breast cancer treated before surgery with paclitaxel and trastuzumab, lapatinib or both, larger RNA sequencing cohort",
+      "endpoint": "Overall survival by SP140L RNA quartile",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Supplementary Figure S4C, mmc1.pdf (PDF page 8)",
+        "text": "Kaplan-Meier plots comparing overall survival for patients with tumors in the upper quartile of GPRC5A, TPBG, NEU1, or SP140L to the rest of the patients from the full cohort."
+      },
+      "groups": [
+        {
+          "group": "SP140L RNA in the highest quartile"
+        },
+        {
+          "group": "SP140L RNA below the highest quartile"
+        }
+      ],
+      "direction": "No significant association with survival",
+      "statedSignificance": "not-significant",
+      "numbersIn": "Figure S4C",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "Higher levels of GPRC5A and TPBG RNA were also associated with worse OS for the highest expression quartile (p = 0.0056 and p = 0.028, respectively); in contrast, neither NEU1 nor SP140L mRNA levels were significantly associated with OS (Figure S4C)."
+      }
+    },
+    {
+      "kind": "stated-comparison",
+      "id": "40480221-rna-gprc5a",
+      "cohort": "p519-rna",
+      "population": "CALGB 40601, stage II or III HER2-positive breast cancer treated before surgery with paclitaxel and trastuzumab, lapatinib or both, larger RNA sequencing cohort",
+      "endpoint": "GPRC5A RNA by pathological response",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Residual disease"
+        },
+        {
+          "group": "Pathological complete response"
+        }
+      ],
+      "direction": "Higher with residual disease",
+      "numbersIn": "Figure S4B",
+      "statedSignificance": "significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "Since RNA-seq was previously performed on most of the original samples in CALGB 40601, GPRC5A, TPBG, NEU1, and SP140L were evaluated in this larger dataset5 (dbGaP id: phs001570.v2.p1). GPRC5A, TPBG, and NEU mRNA levels were all confirmed to be significantly higher in non-pCR tumors (RD: residual disease) than in pCR tumors, but SP140L mRNA levels were not significantly different (Figure S4B)."
+      }
+    },
+    {
+      "kind": "stated-comparison",
+      "id": "40480221-rna-tpbg",
+      "cohort": "p519-rna",
+      "population": "CALGB 40601, stage II or III HER2-positive breast cancer treated before surgery with paclitaxel and trastuzumab, lapatinib or both, larger RNA sequencing cohort",
+      "endpoint": "TPBG RNA by pathological response",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Residual disease"
+        },
+        {
+          "group": "Pathological complete response"
+        }
+      ],
+      "direction": "Higher with residual disease",
+      "numbersIn": "Figure S4B",
+      "statedSignificance": "significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "Since RNA-seq was previously performed on most of the original samples in CALGB 40601, GPRC5A, TPBG, NEU1, and SP140L were evaluated in this larger dataset5 (dbGaP id: phs001570.v2.p1). GPRC5A, TPBG, and NEU mRNA levels were all confirmed to be significantly higher in non-pCR tumors (RD: residual disease) than in pCR tumors, but SP140L mRNA levels were not significantly different (Figure S4B)."
+      }
+    },
+    {
+      "kind": "stated-comparison",
+      "id": "40480221-rna-neu1",
+      "cohort": "p519-rna",
+      "population": "CALGB 40601, stage II or III HER2-positive breast cancer treated before surgery with paclitaxel and trastuzumab, lapatinib or both, larger RNA sequencing cohort",
+      "endpoint": "NEU1 RNA by pathological response",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Residual disease"
+        },
+        {
+          "group": "Pathological complete response"
+        }
+      ],
+      "direction": "Higher with residual disease",
+      "numbersIn": "Figure S4B",
+      "statedSignificance": "significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "Since RNA-seq was previously performed on most of the original samples in CALGB 40601, GPRC5A, TPBG, NEU1, and SP140L were evaluated in this larger dataset5 (dbGaP id: phs001570.v2.p1). GPRC5A, TPBG, and NEU mRNA levels were all confirmed to be significantly higher in non-pCR tumors (RD: residual disease) than in pCR tumors, but SP140L mRNA levels were not significantly different (Figure S4B)."
+      },
+      "context": {
+        "location": "Supplementary Figure S4B, mmc1.pdf (PDF page 8)",
+        "text": "Boxplots showing RNA levels for GPRC5A, TPBG, NEU1, and SP140L for non-pCR and pCR cases in the full cohort [8]. P-values are from Wilcoxon rank sum tests comparing the two groups."
+      }
+    },
+    {
+      "kind": "stated-comparison",
+      "id": "40480221-rna-sp140l",
+      "cohort": "p519-rna",
+      "population": "CALGB 40601, stage II or III HER2-positive breast cancer treated before surgery with paclitaxel and trastuzumab, lapatinib or both, larger RNA sequencing cohort",
+      "endpoint": "SP140L RNA by pathological response",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Residual disease"
+        },
+        {
+          "group": "Pathological complete response"
+        }
+      ],
+      "direction": "No significant difference",
+      "numbersIn": "Figure S4B",
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "Since RNA-seq was previously performed on most of the original samples in CALGB 40601, GPRC5A, TPBG, NEU1, and SP140L were evaluated in this larger dataset5 (dbGaP id: phs001570.v2.p1). GPRC5A, TPBG, and NEU mRNA levels were all confirmed to be significantly higher in non-pCR tumors (RD: residual disease) than in pCR tumors, but SP140L mRNA levels were not significantly different (Figure S4B)."
+      }
+    },
+    {
+      "kind": "differential-expression",
+      "assay": "proteomics",
+      "comparison": "Residual disease versus pathological complete response",
+      "population": "CALGB 40601, HER2-positive breast cancer, pretreatment tumours in the paclitaxel and trastuzumab arms with or without lapatinib after excluding cases without ERBB2 amplification",
+      "groupBasis": "measured-characteristic",
+      "upregulated": 362,
+      "downregulated": 485,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "After accounting for tumor and nodal stage and ER status as potential confounders to the linear models described above, differential analysis revealed a total of 362 proteins with higher levels in non-pCR and 485 proteins with higher levels in pCR for the combination of the two trastuzumab-containing arms from CALGB 40601 (Figure 4A; Table S3). When a similar differential expression analysis approach was applied to the DP1 study, 179 proteins were higher in non-pCR cases, and 27 were higher in pCR cases."
+      }
+    },
+    {
+      "kind": "differential-expression",
+      "assay": "proteomics",
+      "comparison": "Residual disease versus pathological complete response",
+      "population": "DP1, HER2-positive breast cancer treated with trastuzumab and usually pertuzumab before surgery",
+      "groupBasis": "measured-characteristic",
+      "upregulated": 179,
+      "downregulated": 27,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "After accounting for tumor and nodal stage and ER status as potential confounders to the linear models described above, differential analysis revealed a total of 362 proteins with higher levels in non-pCR and 485 proteins with higher levels in pCR for the combination of the two trastuzumab-containing arms from CALGB 40601 (Figure 4A; Table S3). When a similar differential expression analysis approach was applied to the DP1 study, 179 proteins were higher in non-pCR cases, and 27 were higher in pCR cases."
+      }
+    },
+    {
+      "kind": "differential-expression",
+      "assay": "proteomics",
+      "comparison": "Residual disease versus pathological complete response",
+      "population": "Overlap between the two trastuzumab arms of CALGB 40601 and DP1",
+      "groupBasis": "measured-characteristic",
+      "upregulated": 15,
+      "downregulated": 9,
+      "context": {
+        "location": "Results",
+        "text": "Notably, all 24 candidates remained significant when linear models were further adjusted to consider tumor purity as a covariate despite the inclusion of samples with tumor content as low as 25%."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "Fifteen proteins with higher levels in non-pCR cases overlapped between CALGB 40601 and DP1, while nine proteins with higher levels in pCR overlapped (Figure 4A). These overlaps were significantly greater than expected by chance if similar numbers of genes were drawn at random (hypergeometric test, p = 0.0004 and 0.00001, respectively)."
+      }
+    },
+    {
+      "kind": "differential-expression",
+      "assay": "proteomics",
+      "comparison": "Residual disease versus pathological complete response",
+      "population": "Proteins associated with residual disease across CALGB 40601, DP1 and the Debets study",
+      "groupBasis": "measured-characteristic",
+      "featuresTested": 24,
+      "totalSignificant": 4,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "These 24 candidates were then assessed in the Debets study.28 While the directions of changes in protein expression were consistent for multiple proteins, only four potential resistance markers were confirmed to be significantly associated with response in all three datasets, GPRC5A (G protein-coupled receptor class C group 5 member A), TPBG (trophoblast glycoprotein also referred to as 5T4), NEU1 (neuraminidase 1), and SP140L (SP140 nuclear body protein-like) (Figure 4C)"
+      }
+    },
+    {
+      "kind": "comparison-test",
+      "id": "40480221-tgfb",
+      "cohort": "p519-thl",
+      "population": "CALGB 40601, HER2-positive breast cancer treated with paclitaxel, trastuzumab and lapatinib before surgery",
+      "endpoint": "TGFB2 protein by pathological response",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "Residual disease",
+        "Pathological complete response"
+      ],
+      "direction": "Higher with residual disease",
+      "hypothesisTest": {
+        "pValue": 0.026,
+        "relation": "equal",
+        "test": "moderated t test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "For example, transforming growth factor-β2 (TGFB2) was consistently higher in non-pCR cases versus the pCR cases (moderated t test p = 0.026; Table S3)."
+      }
+    },
+    {
+      "kind": "pathway-enrichment",
+      "assay": "Protein",
+      "database": "KEGG",
+      "comparison": "Residual disease versus pathological complete response",
+      "population": "CALGB 40601, HER2-positive breast cancer treated with paclitaxel, trastuzumab and lapatinib before surgery",
+      "groupBasis": "measured-characteristic",
+      "pathways": [
+        {
+          "name": "O-glycan biosynthesis",
+          "direction": "enriched"
+        },
+        {
+          "name": "Extracellular matrix receptor interaction",
+          "direction": "enriched"
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "However, while “O-glycan biosynthesis” was elevated in non-pCR at both the RNA and protein levels, “extracellular matrix (ECM)-receptor interaction”, one of the other pathways most elevated in non-pCR tumors at the protein level, was not differentially enriched at the RNA level."
+      }
+    },
+    {
+      "kind": "pathway-enrichment",
+      "assay": "Phosphosite",
+      "database": "PTM-SEA",
+      "comparison": "Residual disease versus pathological complete response",
+      "population": "CALGB 40601, HER2-positive breast cancer treated with paclitaxel, trastuzumab and lapatinib before surgery",
+      "groupBasis": "measured-characteristic",
+      "pathways": [
+        {
+          "name": "PAK1 targets",
+          "direction": "enriched"
+        },
+        {
+          "name": "CDK4 targets",
+          "direction": "depleted"
+        },
+        {
+          "name": "Nocodazole perturbation",
+          "direction": "depleted"
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "These analyses indicated higher levels of CDK4 target sites, as well as sites altered by nocodazole treatment, in the pCR cases, suggesting higher levels of cell cycle activity/sensitivity to mitotic spindle inhibitors (Figure 2C; Table S4). Targets for PAK1 constituted one of the most enriched phosphosite sets in non-pCR cases."
+      }
+    },
+    {
+      "kind": "pathway-enrichment",
+      "assay": "Protein",
+      "database": "MSigDB Hallmark",
+      "comparison": "Residual disease versus pathological complete response",
+      "population": "CALGB 40601, HER2-positive breast cancer, pretreatment tumours in the paclitaxel and trastuzumab arms with or without lapatinib after excluding cases without ERBB2 amplification",
+      "groupBasis": "measured-characteristic",
+      "pathways": [
+        {
+          "name": "Epithelial-mesenchymal transition",
+          "direction": "enriched"
+        },
+        {
+          "name": "Angiogenesis",
+          "direction": "enriched"
+        },
+        {
+          "name": "Myogenesis",
+          "direction": "enriched"
+        },
+        {
+          "name": "Apical junction",
+          "direction": "enriched"
+        },
+        {
+          "name": "Wnt-β-catenin signalling",
+          "direction": "enriched"
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "Genes from the EMT (epithelial-mesenchymal transition) pathway were higher in non-pCR versus pCR cases at the protein but not the RNA level in this larger sample set. Other pathways involving the remodeling of the tumor microenvironment and changes in cellular identity, such as angiogenesis, myogenesis, apical junction, and Wnt-β-catenin signaling, were also higher in non-pCR tumors primarily at the protein level (green labels corresponding to red points in Figure 3A)."
+      }
+    },
+    {
+      "kind": "pathway-enrichment",
+      "assay": "Phosphosite",
+      "database": "PTM-SEA",
+      "comparison": "Residual disease versus pathological complete response",
+      "population": "CALGB 40601, HER2-positive breast cancer, pretreatment tumours in the paclitaxel and trastuzumab arms with or without lapatinib after excluding cases without ERBB2 amplification",
+      "groupBasis": "measured-characteristic",
+      "pathways": [
+        {
+          "name": "GSK3A/B",
+          "direction": "enriched"
+        },
+        {
+          "name": "PKACA",
+          "direction": "enriched"
+        },
+        {
+          "name": "PKCE",
+          "direction": "enriched"
+        },
+        {
+          "name": "PRKD",
+          "direction": "enriched"
+        },
+        {
+          "name": "JNK1",
+          "direction": "enriched"
+        },
+        {
+          "name": "AMPKA1",
+          "direction": "enriched"
+        },
+        {
+          "name": "CDK5",
+          "direction": "enriched"
+        },
+        {
+          "name": "Nocodazole perturbation",
+          "direction": "depleted"
+        },
+        {
+          "name": "AURKB",
+          "direction": "depleted"
+        },
+        {
+          "name": "CDK2",
+          "direction": "depleted"
+        },
+        {
+          "name": "DYRK2",
+          "direction": "depleted"
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "Sites induced by nocodazole perturbation as well as targets of three cell cycle-associated kinases, AURKB, CDK2, and DYRK2, were also elevated in pCR cases, identifying cell cycle phosphosite signatures that are potentially response associated. Sites with higher levels in non-pCR than in pCR were enriched for targets of GSK3A/B, PKACA, PKCE, PRKD, JNK1, AMPKA1, and CDK5, suggesting additional response associated signaling events"
+      }
+    },
+    {
+      "kind": "stated-comparison",
+      "id": "40480221-ecm",
+      "cohort": "p519-th",
+      "population": "CALGB 40601, HER2-positive breast cancer treated with paclitaxel and trastuzumab alone before surgery",
+      "endpoint": "Extracellular matrix pathways and PAK1 signature by pathological response",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Residual disease"
+        },
+        {
+          "group": "Pathological complete response"
+        }
+      ],
+      "direction": "No significant elevation with residual disease",
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "Of note, these ECM-related pathways and the PAK1 signature were not significantly elevated in non-pCR in the TH arm."
+      }
+    },
+    {
+      "kind": "stated-comparison",
+      "id": "40480221-immune",
+      "cohort": "p519-trast",
+      "population": "CALGB 40601, HER2-positive breast cancer, pretreatment tumours in the paclitaxel and trastuzumab arms with or without lapatinib after excluding cases without ERBB2 amplification",
+      "endpoint": "Single-sample immune protein scores by pathological response",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Residual disease"
+        },
+        {
+          "group": "Pathological complete response"
+        }
+      ],
+      "direction": "Numerically higher with complete response",
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "While immune scores were numerically higher in pCR tumors, the differences were not statistically significant when directly comparing non-pCR to pCR cases for protein-based single-sample scores (Figures 3C and S3B)."
+      }
+    },
+    {
+      "kind": "stated-comparison",
+      "id": "40480221-igg",
+      "cohort": "p519-trast",
+      "population": "CALGB 40601, HER2-positive breast cancer, pretreatment tumours in the paclitaxel and trastuzumab arms with or without lapatinib after excluding cases without ERBB2 amplification",
+      "endpoint": "IgG signature at the RNA and protein levels by pathological response",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Residual disease"
+        },
+        {
+          "group": "Pathological complete response"
+        }
+      ],
+      "direction": "Higher with complete response",
+      "statedSignificance": "significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "However, the IgG signature previously found to be elevated in pCR cases at the RNA level in CALGB 406016 was statistically significant at both the RNA and protein level despite the smaller size of the proteogenomic dataset."
+      }
+    },
+    {
+      "kind": "stated-comparison",
+      "id": "40480221-checkpoint",
+      "cohort": "p519-trast",
+      "population": "CALGB 40601, HER2-positive breast cancer, pretreatment tumours in the paclitaxel and trastuzumab arms with or without lapatinib after excluding cases without ERBB2 amplification",
+      "endpoint": "PD-L1, PD1, CTLA4, LAG3 and TIGIT RNA by pathological response",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Residual disease"
+        },
+        {
+          "group": "Pathological complete response"
+        }
+      ],
+      "direction": "Lower with residual disease",
+      "statedSignificance": "significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "PD-L1, PD1, CTLA4, LAG3, and TIGIT showed significantly lower expression in non-pCR tumors at the RNA level."
+      }
+    },
+    {
+      "kind": "stated-comparison",
+      "id": "40480221-checkpoint-null",
+      "cohort": "p519-trast",
+      "population": "CALGB 40601, HER2-positive breast cancer, pretreatment tumours in the paclitaxel and trastuzumab arms with or without lapatinib after excluding cases without ERBB2 amplification",
+      "endpoint": "PD-L1 protein and phosphoprotein, PD1 phosphorylation and TIM3 RNA and protein by pathological response",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Residual disease"
+        },
+        {
+          "group": "Pathological complete response"
+        }
+      ],
+      "direction": "Numerically lower with residual disease",
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "However, PD-L1 protein and phosphoprotein, PD1 phosphorylation, and TIM3 RNA and protein levels, while also being lower in non-pCR samples, were not significantly so (Figure 3C)."
+      }
+    },
+    {
+      "kind": "stated-comparison",
+      "id": "40480221-cd8",
+      "cohort": "p519-trast",
+      "population": "CALGB 40601, HER2-positive breast cancer, pretreatment tumours in the paclitaxel and trastuzumab arms with or without lapatinib after excluding cases without ERBB2 amplification",
+      "endpoint": "CD8 T cell signature by pathological response",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Residual disease"
+        },
+        {
+          "group": "Pathological complete response"
+        }
+      ],
+      "direction": "Lower with residual disease",
+      "statedSignificance": "significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "The CD8 T cell signature was significantly lower in non-pCR than in pCR (Figure 3C)."
+      }
+    },
+    {
+      "kind": "stated-comparison",
+      "id": "40480221-interferon",
+      "cohort": "p519-trast",
+      "population": "CALGB 40601, HER2-positive breast cancer, pretreatment tumours in the paclitaxel and trastuzumab arms with or without lapatinib after excluding cases without ERBB2 amplification",
+      "endpoint": "Protein scores for interferon alpha and gamma responses and allograft rejection by pathological response",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Residual disease"
+        },
+        {
+          "group": "Pathological complete response"
+        }
+      ],
+      "direction": "No significant difference",
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "However, protein-derived ssGSEA scores for interferon alpha and gamma responses and allograft rejection were not significantly different between pCR and non-pCR (Figure 3C) despite the fact these pathways were enriched with differential proteins (Figure 3A) and that these and several other immune pathways were significantly positively correlated with the BDB CD8 T cell signature (Figure S3B)."
+      }
+    },
+    {
+      "kind": "stated-comparison",
+      "id": "40480221-cd3",
+      "cohort": "p519-pg",
+      "population": "CALGB 40601, stage II or III HER2-positive breast cancer treated before surgery with paclitaxel and trastuzumab, lapatinib or both, pretreatment proteogenomics subset with histology available",
+      "endpoint": "CD3-positive cell counts by pathological response",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Residual disease"
+        },
+        {
+          "group": "Pathological complete response"
+        }
+      ],
+      "direction": "No significant difference",
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "However, no significant difference in CD3+ cell counts between pCR and non-pCR cases was observed."
+      }
+    },
+    {
+      "kind": "stated-comparison",
+      "id": "40480221-tpbg-pam",
+      "cohort": "p519-trast",
+      "population": "CALGB 40601, HER2-positive breast cancer, pretreatment tumours in the paclitaxel and trastuzumab arms with or without lapatinib after excluding cases without ERBB2 amplification",
+      "endpoint": "TPBG protein after adjustment for intrinsic subtype by pathological response",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Residual disease"
+        },
+        {
+          "group": "Pathological complete response"
+        }
+      ],
+      "direction": "No longer significant after replacing oestrogen receptor status with intrinsic subtype",
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "Furthermore, both proteins were significant despite including clinical ER IHC status as a confounding variable in the linear models. However, when PAM50 subtype was used instead of ER status, TPBG (unlike GPRC5A) was no longer significant, likely due to higher levels of TPBG in the luminal subtype samples (Figure S5D)."
+      }
+    },
+    {
+      "kind": "stated-comparison",
+      "id": "40480221-gprc-pam",
+      "cohort": "p519-trast",
+      "population": "CALGB 40601, HER2-positive breast cancer, pretreatment tumours in the paclitaxel and trastuzumab arms with or without lapatinib after excluding cases without ERBB2 amplification",
+      "endpoint": "GPRC5A protein after adjustment for intrinsic subtype by pathological response",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Residual disease"
+        },
+        {
+          "group": "Pathological complete response"
+        }
+      ],
+      "direction": "Association persisted after adjustment for intrinsic subtype",
+      "statedSignificance": "significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "Furthermore, both proteins were significant despite including clinical ER IHC status as a confounding variable in the linear models. However, when PAM50 subtype was used instead of ER status, TPBG (unlike GPRC5A) was no longer significant, likely due to higher levels of TPBG in the luminal subtype samples (Figure S5D)."
+      }
+    },
+    {
+      "kind": "stated-comparison",
+      "id": "40480221-neu-external",
+      "cohort": "p519-external",
+      "population": "External HER2-positive breast cancer cohorts receiving HER2-directed treatment before surgery",
+      "endpoint": "NEU1 RNA by pathological response",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Residual disease"
+        },
+        {
+          "group": "Pathological complete response"
+        }
+      ],
+      "direction": "No significant difference in any dataset",
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "Ultimately, mRNA datasets from four breast cancer clinical trials that evaluated ten different neoadjuvant anti-HER2 regimens were analyzed. ESR1, GPRC5A and TPBG mRNA levels were significantly elevated in non-pCR samples in three, three, and five of the ten cohorts, respectively (Figure 5A; Table S5). In contrast, HER2 had significantly elevated levels in pCR-associated cases in two of the datasets. NEU1, however, was not significantly different in any dataset."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "GPRC5A RNA",
+      "predictionTask": "Distinguish residual disease from pathological complete response after neoadjuvant treatment",
+      "evaluationPopulation": "CHER-LOB trastuzumab arms, HER2-positive breast cancer",
+      "evaluationUnit": "Tumours",
+      "metric": "auroc",
+      "auroc": 0.74,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "For the trastuzumab-treated tumors from CHER-LOB, GPRC5A mRNA expression was the best single indicator of non-pCR with an area under the ROC (AUROC) of 0.74, whereas TPBG mRNA was the best performing marker for non-pCR in the trastuzumab-treated samples in I-SPY2 (AUROC = 0.739). In contrast, HER2 mRNA was the best marker for predicting pCR to neratinib-treatment (AUROC = 0.74)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "GPRC5A, TPBG and HER2 RNA",
+      "predictionTask": "Distinguish residual disease from pathological complete response after neoadjuvant treatment",
+      "evaluationPopulation": "CHER-LOB trastuzumab arms, HER2-positive breast cancer",
+      "evaluationUnit": "Tumours",
+      "metric": "auroc",
+      "auroc": 0.741,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "However, the best performance for all three groups was achieved when GPRC5A, TPBG, and HER2 levels were combined into a single signature. The AUROC for the triple gene signature was 0.741 for CHER-LOB, 0.776 for I-SPY2 trastuzumab treatment, and 0.79 for the I-SPY2 neratinib trial. The addition of ESR1 mRNA levels did not further improve the ROC value in any of the three cohorts."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "TPBG RNA",
+      "predictionTask": "Distinguish residual disease from pathological complete response after neoadjuvant treatment",
+      "evaluationPopulation": "I-SPY2 trastuzumab arms, HER2-positive breast cancer",
+      "evaluationUnit": "Tumours",
+      "metric": "auroc",
+      "auroc": 0.739,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "For the trastuzumab-treated tumors from CHER-LOB, GPRC5A mRNA expression was the best single indicator of non-pCR with an area under the ROC (AUROC) of 0.74, whereas TPBG mRNA was the best performing marker for non-pCR in the trastuzumab-treated samples in I-SPY2 (AUROC = 0.739). In contrast, HER2 mRNA was the best marker for predicting pCR to neratinib-treatment (AUROC = 0.74)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "GPRC5A, TPBG and HER2 RNA",
+      "predictionTask": "Distinguish residual disease from pathological complete response after neoadjuvant treatment",
+      "evaluationPopulation": "I-SPY2 trastuzumab arms, HER2-positive breast cancer",
+      "evaluationUnit": "Tumours",
+      "metric": "auroc",
+      "auroc": 0.776,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "However, the best performance for all three groups was achieved when GPRC5A, TPBG, and HER2 levels were combined into a single signature. The AUROC for the triple gene signature was 0.741 for CHER-LOB, 0.776 for I-SPY2 trastuzumab treatment, and 0.79 for the I-SPY2 neratinib trial. The addition of ESR1 mRNA levels did not further improve the ROC value in any of the three cohorts."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "HER2 RNA",
+      "predictionTask": "Distinguish residual disease from pathological complete response after neoadjuvant treatment",
+      "evaluationPopulation": "I-SPY2 neratinib arm, HER2-positive breast cancer",
+      "evaluationUnit": "Tumours",
+      "metric": "auroc",
+      "auroc": 0.74,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "For the trastuzumab-treated tumors from CHER-LOB, GPRC5A mRNA expression was the best single indicator of non-pCR with an area under the ROC (AUROC) of 0.74, whereas TPBG mRNA was the best performing marker for non-pCR in the trastuzumab-treated samples in I-SPY2 (AUROC = 0.739). In contrast, HER2 mRNA was the best marker for predicting pCR to neratinib-treatment (AUROC = 0.74)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "GPRC5A, TPBG and HER2 RNA",
+      "predictionTask": "Distinguish residual disease from pathological complete response after neoadjuvant treatment",
+      "evaluationPopulation": "I-SPY2 neratinib arm, HER2-positive breast cancer",
+      "evaluationUnit": "Tumours",
+      "metric": "auroc",
+      "auroc": 0.79,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Results",
+        "text": "However, the best performance for all three groups was achieved when GPRC5A, TPBG, and HER2 levels were combined into a single signature. The AUROC for the triple gene signature was 0.741 for CHER-LOB, 0.776 for I-SPY2 trastuzumab treatment, and 0.79 for the I-SPY2 neratinib trial. The addition of ESR1 mRNA levels did not further improve the ROC value in any of the three cohorts."
+      }
+    },
+    {
+      "kind": "differential-expression",
+      "assay": "other",
+      "comparison": "RNA in residual disease versus pathological complete response, median differences within treatment group",
+      "population": "External HER2-positive breast cancer cohorts receiving HER2-directed treatment before surgery, CHER-LOB T",
+      "groupBasis": "measured-characteristic",
+      "highlightedFeatures": [
+        {
+          "feature": "ERBB2",
+          "direction": "down",
+          "log2FoldChange": -1.639,
+          "pValue": 0.135
+        },
+        {
+          "feature": "ESR1",
+          "direction": "up",
+          "log2FoldChange": 2.243,
+          "pValue": 0.319
+        },
+        {
+          "feature": "GPRC5A",
+          "direction": "up",
+          "log2FoldChange": 1.094,
+          "pValue": 0.135
+        },
+        {
+          "feature": "TPBG",
+          "direction": "up",
+          "log2FoldChange": 0.326,
+          "pValue": 0.286
+        },
+        {
+          "feature": "OXLD1",
+          "direction": "up",
+          "log2FoldChange": 0.444,
+          "pValue": 0.155
+        }
+      ],
+      "context": {
+        "location": "Supplementary Table S5, mmc1.pdf (PDF page 12)",
+        "text": "P-values (p) are from Wilcoxon rank sum tests comparing non-pCR to pCR, and “lr” represents the log2 fold difference of the medians for the non-pCR group minus the pCR group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Supplementary Table S5, mmc1.pdf (PDF page 12)",
+        "text": "CHER-LOB T 0.135 -1.639 0.319 2.243 0.135 1.094 0.286 0.326 0.155 0.444"
+      }
+    },
+    {
+      "kind": "differential-expression",
+      "assay": "other",
+      "comparison": "RNA in residual disease versus pathological complete response, median differences within treatment group",
+      "population": "External HER2-positive breast cancer cohorts receiving HER2-directed treatment before surgery, CHER-LOB L",
+      "groupBasis": "measured-characteristic",
+      "highlightedFeatures": [
+        {
+          "feature": "ERBB2",
+          "direction": "down",
+          "log2FoldChange": -0.683,
+          "pValue": 0.172
+        },
+        {
+          "feature": "ESR1",
+          "direction": "up",
+          "log2FoldChange": 0.898,
+          "pValue": 0.642
+        },
+        {
+          "feature": "GPRC5A",
+          "direction": "down",
+          "log2FoldChange": -0.715,
+          "pValue": 0.611
+        },
+        {
+          "feature": "TPBG",
+          "direction": "up",
+          "log2FoldChange": 0.458,
+          "pValue": 0.74
+        }
+      ],
+      "context": {
+        "location": "Supplementary Table S5, mmc1.pdf (PDF page 12)",
+        "text": "P-values (p) are from Wilcoxon rank sum tests comparing non-pCR to pCR, and “lr” represents the log2 fold difference of the medians for the non-pCR group minus the pCR group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Supplementary Table S5, mmc1.pdf (PDF page 12)",
+        "text": "CHER-LOB L 0.172 -0.683 0.642 0.898 0.611 -0.715 0.74 0.458 0.642 0"
+      }
+    },
+    {
+      "kind": "differential-expression",
+      "assay": "other",
+      "comparison": "RNA in residual disease versus pathological complete response, median differences within treatment group",
+      "population": "External HER2-positive breast cancer cohorts receiving HER2-directed treatment before surgery, CHER-LOB T+L",
+      "groupBasis": "measured-characteristic",
+      "highlightedFeatures": [
+        {
+          "feature": "ERBB2",
+          "direction": "down",
+          "log2FoldChange": -0.317,
+          "pValue": 0.972
+        },
+        {
+          "feature": "ESR1",
+          "direction": "up",
+          "log2FoldChange": 1.613,
+          "pValue": 0.701
+        },
+        {
+          "feature": "GPRC5A",
+          "direction": "up",
+          "log2FoldChange": 0.999,
+          "pValue": 0.009
+        },
+        {
+          "feature": "TPBG",
+          "direction": "up",
+          "log2FoldChange": 0.045,
+          "pValue": 0.972
+        },
+        {
+          "feature": "OXLD1",
+          "direction": "up",
+          "log2FoldChange": 0.268,
+          "pValue": 0.148
+        }
+      ],
+      "context": {
+        "location": "Supplementary Table S5, mmc1.pdf (PDF page 12)",
+        "text": "P-values (p) are from Wilcoxon rank sum tests comparing non-pCR to pCR, and “lr” represents the log2 fold difference of the medians for the non-pCR group minus the pCR group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Supplementary Table S5, mmc1.pdf (PDF page 12)",
+        "text": "CHER-LOB 0.972 -0.317 0.701 1.613 0.009 0.999 0.972 0.045 0.148 0.268 T+L"
+      }
+    },
+    {
+      "kind": "differential-expression",
+      "assay": "other",
+      "comparison": "RNA in residual disease versus pathological complete response, median differences within treatment group",
+      "population": "External HER2-positive breast cancer cohorts receiving HER2-directed treatment before surgery, I-SPY2 T",
+      "groupBasis": "measured-characteristic",
+      "highlightedFeatures": [
+        {
+          "feature": "ERBB2",
+          "direction": "down",
+          "log2FoldChange": -0.575,
+          "pValue": 0.652
+        },
+        {
+          "feature": "ESR1",
+          "direction": "up",
+          "log2FoldChange": 1.125,
+          "pValue": 0.043
+        },
+        {
+          "feature": "GPRC5A",
+          "direction": "down",
+          "log2FoldChange": -0.135,
+          "pValue": 0.604
+        },
+        {
+          "feature": "TPBG",
+          "direction": "up",
+          "log2FoldChange": 0.725,
+          "pValue": 0.02
+        },
+        {
+          "feature": "OXLD1",
+          "direction": "up",
+          "log2FoldChange": 0.025,
+          "pValue": 0.343
+        }
+      ],
+      "context": {
+        "location": "Supplementary Table S5, mmc1.pdf (PDF page 12)",
+        "text": "P-values (p) are from Wilcoxon rank sum tests comparing non-pCR to pCR, and “lr” represents the log2 fold difference of the medians for the non-pCR group minus the pCR group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Supplementary Table S5, mmc1.pdf (PDF page 12)",
+        "text": "I-SPY2 T 0.652 -0.575 0.043 1.125 0.604 -0.135 0.02 0.725 0.343 0.025"
+      }
+    },
+    {
+      "kind": "differential-expression",
+      "assay": "other",
+      "comparison": "RNA in residual disease versus pathological complete response, median differences within treatment group",
+      "population": "External HER2-positive breast cancer cohorts receiving HER2-directed treatment before surgery, I-SPY2 T+P",
+      "groupBasis": "measured-characteristic",
+      "highlightedFeatures": [
+        {
+          "feature": "ERBB2",
+          "direction": "down",
+          "log2FoldChange": -1.088,
+          "pValue": 0.009
+        },
+        {
+          "feature": "ESR1",
+          "direction": "up",
+          "log2FoldChange": 1.713,
+          "pValue": 0.002
+        },
+        {
+          "feature": "GPRC5A",
+          "direction": "up",
+          "log2FoldChange": 0.902,
+          "pValue": 0.022
+        },
+        {
+          "feature": "TPBG",
+          "direction": "up",
+          "log2FoldChange": 0.531
+        },
+        {
+          "feature": "OXLD1",
+          "direction": "up",
+          "log2FoldChange": 0.275,
+          "pValue": 0.562
+        }
+      ],
+      "context": {
+        "location": "Supplementary Table S5, mmc1.pdf (PDF page 12)",
+        "text": "P-values (p) are from Wilcoxon rank sum tests comparing non-pCR to pCR, and “lr” represents the log2 fold difference of the medians for the non-pCR group minus the pCR group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Supplementary Table S5, mmc1.pdf (PDF page 12)",
+        "text": "I-SPY2 T+P 0.009 -1.088 0.002 1.713 0.022 0.902 0 0.531 0.562 0.275"
+      }
+    },
+    {
+      "kind": "differential-expression",
+      "assay": "other",
+      "comparison": "RNA in residual disease versus pathological complete response, median differences within treatment group",
+      "population": "External HER2-positive breast cancer cohorts receiving HER2-directed treatment before surgery, I-SPY2 T+Mk",
+      "groupBasis": "measured-characteristic",
+      "highlightedFeatures": [
+        {
+          "feature": "ERBB2",
+          "direction": "down",
+          "log2FoldChange": -0.06,
+          "pValue": 0.535
+        },
+        {
+          "feature": "ESR1",
+          "direction": "up",
+          "log2FoldChange": 0.99,
+          "pValue": 0.221
+        },
+        {
+          "feature": "GPRC5A",
+          "direction": "up",
+          "log2FoldChange": 0.86,
+          "pValue": 0.065
+        },
+        {
+          "feature": "TPBG",
+          "direction": "up",
+          "log2FoldChange": 0.36,
+          "pValue": 0.04
+        },
+        {
+          "feature": "OXLD1",
+          "direction": "down",
+          "log2FoldChange": -0.28,
+          "pValue": 0.449
+        }
+      ],
+      "context": {
+        "location": "Supplementary Table S5, mmc1.pdf (PDF page 12)",
+        "text": "P-values (p) are from Wilcoxon rank sum tests comparing non-pCR to pCR, and “lr” represents the log2 fold difference of the medians for the non-pCR group minus the pCR group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Supplementary Table S5, mmc1.pdf (PDF page 12)",
+        "text": "I-SPY2 T+Mk 0.535 -0.06 0.221 0.99 0.065 0.86 0.04 0.36 0.449 -0.28"
+      }
+    },
+    {
+      "kind": "differential-expression",
+      "assay": "other",
+      "comparison": "RNA in residual disease versus pathological complete response, median differences within treatment group",
+      "population": "External HER2-positive breast cancer cohorts receiving HER2-directed treatment before surgery, I-SPY2 T+Treb",
+      "groupBasis": "measured-characteristic",
+      "highlightedFeatures": [
+        {
+          "feature": "ERBB2",
+          "direction": "down",
+          "log2FoldChange": -0.46,
+          "pValue": 0.105
+        },
+        {
+          "feature": "ESR1",
+          "direction": "up",
+          "log2FoldChange": 0.33,
+          "pValue": 0.701
+        },
+        {
+          "feature": "GPRC5A",
+          "direction": "down",
+          "log2FoldChange": -0.16,
+          "pValue": 0.521
+        },
+        {
+          "feature": "TPBG",
+          "direction": "up",
+          "log2FoldChange": 0.2,
+          "pValue": 0.282
+        },
+        {
+          "feature": "OXLD1",
+          "direction": "up",
+          "log2FoldChange": 0.04,
+          "pValue": 0.826
+        }
+      ],
+      "context": {
+        "location": "Supplementary Table S5, mmc1.pdf (PDF page 12)",
+        "text": "P-values (p) are from Wilcoxon rank sum tests comparing non-pCR to pCR, and “lr” represents the log2 fold difference of the medians for the non-pCR group minus the pCR group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Supplementary Table S5, mmc1.pdf (PDF page 12)",
+        "text": "I-SPY2 T+Treb 0.105 -0.46 0.701 0.33 0.521 -0.16 0.282 0.2 0.826 0.04"
+      }
+    },
+    {
+      "kind": "differential-expression",
+      "assay": "other",
+      "comparison": "RNA in residual disease versus pathological complete response, median differences within treatment group",
+      "population": "External HER2-positive breast cancer cohorts receiving HER2-directed treatment before surgery, I-SPY2 N",
+      "groupBasis": "measured-characteristic",
+      "highlightedFeatures": [
+        {
+          "feature": "ERBB2",
+          "direction": "down",
+          "log2FoldChange": -0.885,
+          "pValue": 0.001
+        },
+        {
+          "feature": "ESR1",
+          "direction": "up",
+          "log2FoldChange": 0.985,
+          "pValue": 0.017
+        },
+        {
+          "feature": "GPRC5A",
+          "direction": "up",
+          "log2FoldChange": 0.29,
+          "pValue": 0.051
+        },
+        {
+          "feature": "TPBG",
+          "direction": "up",
+          "log2FoldChange": 0.355,
+          "pValue": 0.01
+        },
+        {
+          "feature": "OXLD1",
+          "direction": "up",
+          "log2FoldChange": 0.21,
+          "pValue": 0.11
+        }
+      ],
+      "context": {
+        "location": "Supplementary Table S5, mmc1.pdf (PDF page 12)",
+        "text": "P-values (p) are from Wilcoxon rank sum tests comparing non-pCR to pCR, and “lr” represents the log2 fold difference of the medians for the non-pCR group minus the pCR group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Supplementary Table S5, mmc1.pdf (PDF page 12)",
+        "text": "I-SPY2 N 0.001 -0.885 0.017 0.985 0.051 0.29 0.01 0.355 0.11 0.21"
+      }
+    },
+    {
+      "kind": "differential-expression",
+      "assay": "other",
+      "comparison": "RNA in residual disease versus pathological complete response, median differences within treatment group",
+      "population": "External HER2-positive breast cancer cohorts receiving HER2-directed treatment before surgery, Park_et_al",
+      "groupBasis": "measured-characteristic",
+      "highlightedFeatures": [
+        {
+          "feature": "ERBB2",
+          "direction": "up",
+          "log2FoldChange": 0.168,
+          "pValue": 0.79
+        },
+        {
+          "feature": "ESR1",
+          "direction": "up",
+          "log2FoldChange": 0.279,
+          "pValue": 0.631
+        },
+        {
+          "feature": "GPRC5A",
+          "direction": "up",
+          "log2FoldChange": 1.437,
+          "pValue": 0.028
+        },
+        {
+          "feature": "TPBG",
+          "direction": "up",
+          "log2FoldChange": 0.383,
+          "pValue": 0.11
+        },
+        {
+          "feature": "OXLD1",
+          "direction": "up",
+          "log2FoldChange": 0.557
+        }
+      ],
+      "context": {
+        "location": "Supplementary Table S5, mmc1.pdf (PDF page 12)",
+        "text": "P-values (p) are from Wilcoxon rank sum tests comparing non-pCR to pCR, and “lr” represents the log2 fold difference of the medians for the non-pCR group minus the pCR group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Supplementary Table S5, mmc1.pdf (PDF page 12)",
+        "text": "Park_et_al 0.79 0.168 0.631 0.279 0.028 1.437 0.11 0.383 0 0.557"
+      }
+    },
+    {
+      "kind": "differential-expression",
+      "assay": "other",
+      "comparison": "RNA in residual disease versus pathological complete response, median differences within treatment group",
+      "population": "External HER2-positive breast cancer cohorts receiving HER2-directed treatment before surgery, Shen_et_al",
+      "groupBasis": "measured-characteristic",
+      "highlightedFeatures": [
+        {
+          "feature": "ERBB2",
+          "direction": "down",
+          "log2FoldChange": -1.248,
+          "pValue": 0.068
+        },
+        {
+          "feature": "ESR1",
+          "direction": "up",
+          "log2FoldChange": 1.611,
+          "pValue": 0.068
+        },
+        {
+          "feature": "GPRC5A",
+          "direction": "up",
+          "log2FoldChange": 0.715,
+          "pValue": 0.198
+        },
+        {
+          "feature": "TPBG",
+          "direction": "up",
+          "log2FoldChange": 0.833,
+          "pValue": 0.039
+        },
+        {
+          "feature": "OXLD1",
+          "direction": "up",
+          "log2FoldChange": 0.041,
+          "pValue": 0.977
+        }
+      ],
+      "context": {
+        "location": "Supplementary Table S5, mmc1.pdf (PDF page 12)",
+        "text": "P-values (p) are from Wilcoxon rank sum tests comparing non-pCR to pCR, and “lr” represents the log2 fold difference of the medians for the non-pCR group minus the pCR group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Supplementary Table S5, mmc1.pdf (PDF page 12)",
+        "text": "Shen_et_al 0.068 -1.248 0.068 1.611 0.198 0.715 0.039 0.833 0.977 0.041"
+      }
+    },
+    {
+      "kind": "differential-expression",
+      "assay": "other",
+      "comparison": "RNA in residual disease versus pathological complete response, weighted mean of median differences across cohorts",
+      "population": "External HER2-positive breast cancer cohorts receiving HER2-directed treatment before surgery, combined",
+      "groupBasis": "measured-characteristic",
+      "highlightedFeatures": [
+        {
+          "feature": "ERBB2",
+          "direction": "down",
+          "log2FoldChange": -0.675,
+          "pValue": 0.0072
+        },
+        {
+          "feature": "ESR1",
+          "direction": "up",
+          "log2FoldChange": 1.173,
+          "pValue": 0.0028
+        },
+        {
+          "feature": "GPRC5A",
+          "direction": "up",
+          "log2FoldChange": 0.539,
+          "pValue": 0.00016
+        },
+        {
+          "feature": "TPBG",
+          "direction": "up",
+          "log2FoldChange": 0.417,
+          "pValue": 8.1e-05
+        },
+        {
+          "feature": "OXLD1",
+          "direction": "up",
+          "log2FoldChange": 0.167,
+          "pValue": 0.06
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Several of the datasets were too small to be individually informative; however, a meta-analysis demonstrated that HER2 expression was lower in non-pCR than in pCR (p = 0.0072), whereas ESR1 (p = 0.0028), GPRC5A (p = 0.00016), and TPBG (p = 0.000081) expression levels were higher in non-pCR cases"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208316/",
+        "location": "Supplementary Table S5, mmc1.pdf (PDF page 12)",
+        "text": "combined 0.007 -0.675 0.003 1.173 0 0.539 0 0.417 0.06 0.167"
+      }
+    }
+  ]
+}

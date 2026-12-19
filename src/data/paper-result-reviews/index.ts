@@ -1801,6 +1801,7 @@ export { default as r40467898 } from "./40467898.json";
 export { default as r40468352 } from "./40468352.json";
 export { default as r40468355 } from "./40468355.json";
 export { default as r40473448 } from "./40473448.json";
+export { default as r40480221 } from "./40480221.json";
 export { default as r40480428 } from "./40480428.json";
 export { default as r40481574 } from "./40481574.json";
 export { default as r40483436 } from "./40483436.json";

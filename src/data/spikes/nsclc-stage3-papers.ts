@@ -107,6 +107,7 @@ const spike: Spike = {
   patch: {},
   entities: [update, low, egfr, lung, early, gem],
   supplements: [
+    { id: "romana-1-2", keyPapers: ["paper-romana-mgps-laird-2025"] },
     { id: "pacific", keyPapers: [update.id, low.id, egfr.id, lung.id] },
     { id: "pacific-2", keyPapers: [early.id] },
     { id: "gemstone-301", keyPapers: [gem.id] },

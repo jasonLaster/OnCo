@@ -31,7 +31,7 @@ export const papersPool526: PaperInput[] = [
     authors: "Xu XQ, Li WM, et al.", journal: "The Oncologist", paperType: "observational", studyRole: "secondary-analysis",
     cancers: ["hcc"], drugs: ["atezolizumab", "bevacizumab"], participants: 251,
     tldr: "People who paused either drug for liver cancer went longer before the cancer grew or they died. The study cannot tell whether taking a break helped.",
-    summary: "This post hoc analysis included 251 people with unresectable liver cancer who received atezolizumab and bevacizumab. The researchers tracked missed or delayed doses over time and adjusted for treatment duration and permanent discontinuation. Neither drug's interruptions showed a clear association with overall survival.",
+    summary: "This post hoc analysis included 251 people with unresectable liver cancer who received atezolizumab and bevacizumab. A person had to survive long enough to miss a dose. To reduce this source of bias, the researchers tracked interruptions as they happened and adjusted for treatment duration and permanent discontinuation. Neither drug's interruptions showed a clear association with overall survival.",
     findings: [
       "Atezolizumab was interrupted in 79 of 251 patients and bevacizumab in 86 of 251.",
       "The adjusted hazard ratios for progression or death with versus without interruption were 0.56 for atezolizumab and 0.61 for bevacizumab. For death they were 1.57 and 0.50 respectively.",

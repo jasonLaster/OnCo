@@ -26,10 +26,12 @@ const pcr = "pathologic-complete-response";
 const ae = "adverse-event";
 function claim(trial: keyof typeof arms, situation: Situation, endpoint: Endpoint, id: string, statement: string, ...evidence: Line[]): ClaimInput {
   const single = trial === "neo" || trial === "inf";
+  const fourYearSubgroup = id === "cm-one-os";
   return {
     id: "gge-" + id, situation, statement, ...arms[trial],
-    kind: single ? "rate" : endpoint === ae ? "safety" : "effect",
-    outcome: endpoint === pcr || endpoint === ae ? { endpoint } : { endpoint, timeOrigin: "randomization" },
+    kind: single || fourYearSubgroup ? "rate" : endpoint === ae ? "safety" : "effect",
+    outcome: endpoint === pcr || endpoint === ae ? { endpoint }
+      : { endpoint, timeOrigin: fourYearSubgroup ? "not-stated" : "randomization" },
     evidence: evidence.length ? evidence : [line(id, single ? "single-arm" : endpoint === ae ? "rate-description" : "randomized-comparison")],
   };
 }
@@ -74,7 +76,6 @@ export const claims: ClaimInput[] = [
       result: "40632415-one-os", direction: "supports", inference: "randomized-subgroup",
       applicability: {
         subgroup: "The post hoc Q-TWiST report includes overlapping score groups. The estimate does not isolate people with scores below five.",
-        timeOrigin: "The four-year report does not state when the survival clock started.",
       },
     }),
   claim("cm", negative, os, "cm-all-os",

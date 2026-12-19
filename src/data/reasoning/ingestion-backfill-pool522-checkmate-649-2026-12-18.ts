@@ -1,7 +1,7 @@
 import batch from "../paper-results-fulltext-pool522-checkmate-649-2026-12-18.json";
 import { arms } from "./gastric-gej-treatment/bindings";
 import { cpsFive, cpsOne, negative } from "./gastric-gej-treatment/situations";
-import { definePool, type PoolDesign } from "./ingestion-pool";
+import { DEFAULT_RULES, definePool, type PoolDesign } from "./ingestion-pool";
 
 const cm = { ...arms.cm, slice: "gastric-gej-treatment", comparatorKind: "active" } as const;
 const designs = {
@@ -29,6 +29,10 @@ const limits = {
 // conflicting mean survival contrast for CPS ≥1. The arm means remain searchable.
 export const pool522 = definePool({
   pool: 522, results: batch, prefix: "40632415-", designs, limits,
+  rules: {
+    kind: (r, c) => r.endpointType === "safety" ? "safety"
+      : r.subgroup || r.analysis === "post-hoc" || r.analysis === "exploratory" ? "rate" : DEFAULT_RULES.kind(r, c),
+  },
   additions: {
     "gastric-gej-treatment": {
       cohorts: [

@@ -129,7 +129,7 @@ export const pool523 = definePool({
   pool: 523, results: batch, additions, designs, limits,
   rules: {
     kind: (r, { design }) => r.endpointType === "safety" ? "safety" :
-      design.comparatorKind === "none" || r.groupBasis === "received-treatment" || r.subgroup ? "rate" : "effect",
+      design.comparatorKind === "none" || r.groupBasis === "received-treatment" || r.subgroup || r.analysisSet === "per-protocol" ? "rate" : "effect",
     inference: (r, { design }) => r.endpointType === "safety" || design.comparatorKind === "none" || r.groupBasis === "received-treatment" ? "rate-description" :
       r.subgroup ? "randomized-subgroup" : "randomized-comparison",
     uncontrolled: { when: (_, { design }) => design.comparatorKind === "none", note: "This result has no concurrent comparison." },

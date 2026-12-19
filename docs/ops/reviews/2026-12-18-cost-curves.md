@@ -956,3 +956,38 @@ passed their first gate batch, and their audit is running. No pools are running,
 PT. Estimated Modal spend for 19 December is $6.24 by 5 AM PT, against an $8 hold. The live Explorer build `0296df2cd` is
 an ancestor of `main`, and no Explorer file has changed since. `main`, `fork/main` and the PR 571 branch are all at
 `747099eec`.
+
+## Delta, 19 December 6:05 AM PT
+
+The last full hour is 5 AM to 6 AM PT. It was quiet, with 13 jobs for $0.14 and no pools running. Three curves have now
+risen two hours in a row. The job mix explains them, not slower jobs.
+
+| Curve | 4 AM PT | 5 AM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 1.43 | 0.14 | 0.98 | ok |
+| Modal $ per job | 0.0099 | 0.0111 | 0.0088 | regressed, second rise |
+| Failed jobs $ | 0.03 | 0.01 | 0.08 | ok |
+| Failed share of Modal $ | 2.1% | 3.8% | 8.6% | ok |
+| CPU used of requested | 96% | 98% | 92% | ok |
+| Jobs over memory request | 11.1% | 23.1% | 17.2% | regressed, second rise, 3 of 13 jobs |
+| Mean job wall seconds | 88 | 103 | 82 | regressed, second rise |
+| Tokens per verified result | 232,770 | none | 96,293 | no ledger run in the hour |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+Three of the 13 jobs were typechecks, which made up 54% of the hour's cost against 30% over the previous 24 hours. Their
+median was 198 seconds against 203. The reasoning gate took 146 seconds against a median of 145. The other long job was
+one audit proof run of 215 seconds. Judge these three curves again when pools restart after midnight PT.
+
+**The typecheck is still the biggest opportunity.** It is $2.64 of the $6.38 estimated for 19 December, or 41%. The
+runner's larger Node young generation has now had six full runs, with a median of 189 seconds against 213 for the 107
+before it, and $0.0248 against $0.0274 each. That is about 10%, well short of the 42% seen in one sandbox. Four more runs
+will settle it. The native TypeScript preview took 14 to 38 seconds and waits for the owner (`fb-31e9b10077b2327be28c76ae`).
+
+**The audit of pools 563 to 568 is on `main`.** It checked 682 results in 24 papers and found no P1 error, no arm swap and
+no wrong estimate, interval, count or P value. In 11 papers a note said that a figure, table or supplement could not be
+read when it could. The pool pre-check now lists such notes as advice (`06b53d733`). Pool 569 will be the first to use it,
+and the next audit will count them again (`fb-af9a75a8d0c52f6c63c6f13e`).
+
+Edition 33 is live with those pools. All five AI search questions came back from the model with no fallback. The live
+Explorer build `0296df2cd` is an ancestor of `main`, and no Explorer file has changed since. `main`, `fork/main` and the
+PR 571 branch are all at `06b53d733`.

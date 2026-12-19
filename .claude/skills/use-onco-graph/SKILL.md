@@ -29,6 +29,7 @@ Carry high-signal graph findings all the way into your final answer instead of c
 - **Surface objections and cohort boundaries.** Include every decisive residual objection (crossover, nonrandomized regimen choice, exploratory subgroup, immature survival, single-arm design) and every governing cohort boundary (prior lines, prior exposures, biomarker or surgical gates) directly in your explanation.
 - **Calibrate uncertainty without erasing established facts.** State a trial's eligibility boundary or design clearly. If exact protocol wording was missing from the retrieved excerpt (or came from a decision model or secondary summary), note that verification gap separately instead of attributing a trial criterion only to "OnCo's model" or hedging away the clinical mismatch.
 - **Separate trial fit from clinical action.** Distinguish nonrepresentation in a trial from a categorical contraindication or current site enrollment, and distinguish surrogate or imaging outcomes from clinical outcomes that matter to the patient.
+- **Close with concrete next steps tied to the patient's chart and goal.** Name the specific records or missing tests to confirm, document or correct; request baseline and serial monitoring or a tailored outcome range for the specific endpoint and time horizon the patient cares about; and outline the key trade-offs (timing, toxicity, sequence-specific evidence/exceptions, logistics or coverage) to weigh with the care team before acting.
 
 ## Check a proposed treatment sequence
 

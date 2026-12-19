@@ -1,0 +1,4361 @@
+{
+  "40374989": [
+    {
+      "id": "40374989-margin",
+      "cohort": "p516-colopec",
+      "population": "COLOPEC central pathology review after resection of locally advanced or perforated colon cancer",
+      "endpoint": "Positive surgical margin",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12546376/",
+        "location": "Results › Pathological reassessment",
+        "text": "In total, 28 (14.1%) R + resections were found during central pathological review, compared to five (2.5%) patients with R + resection according to the original pathology reports."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "From the 202 patients with c/pT4N0-2 colon cancer who were originally included in the COLOPEC trial, 199 could be included for the present study (suppl. Figure 1)."
+      },
+      "analysis": "secondary",
+      "assessment": "At resection",
+      "groups": [
+        {
+          "group": "Central review",
+          "numerator": 28,
+          "denominator": 199,
+          "percent": 14.1
+        }
+      ]
+    },
+    {
+      "id": "40374989-sync",
+      "cohort": "p516-colopec",
+      "population": "COLOPEC central pathology review after resection of locally advanced or perforated colon cancer",
+      "endpoint": "Synchronous locoregional peritoneal metastases",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12546376/",
+        "location": "abstract",
+        "text": "Histopathological slides of 199 patients were reassessed. R + was present in 28 patients (14.1%), of which 8 occurred at the site of adhesiolysis (originally classified as pT4a in 6). SL-PM was present in 11 cases (5.5%), of which 9 were not recognized or misclassified."
+      },
+      "analysis": "secondary",
+      "assessment": "At resection",
+      "groups": [
+        {
+          "group": "Central review",
+          "numerator": 11,
+          "denominator": 199,
+          "percent": 5.5
+        }
+      ]
+    },
+    {
+      "id": "40374989-missed",
+      "cohort": "p516-colopec",
+      "population": "COLOPEC central pathology review after resection of locally advanced or perforated colon cancer",
+      "endpoint": "Unrecognised or misclassified synchronous peritoneal metastases",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12546376/",
+        "location": "abstract",
+        "text": "Histopathological slides of 199 patients were reassessed. R + was present in 28 patients (14.1%), of which 8 occurred at the site of adhesiolysis (originally classified as pT4a in 6). SL-PM was present in 11 cases (5.5%), of which 9 were not recognized or misclassified."
+      },
+      "analysis": "secondary",
+      "assessment": "Original pathology report compared with central review",
+      "groups": [
+        {
+          "group": "Cases with synchronous deposits",
+          "numerator": 9,
+          "denominator": 11
+        }
+      ]
+    },
+    {
+      "id": "40374989-early",
+      "cohort": "p516-colopec",
+      "population": "COLOPEC central pathology review after resection of locally advanced or perforated colon cancer",
+      "endpoint": "Positive margin or synchronous peritoneal spread among early recurrences",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12546376/",
+        "location": "abstract",
+        "text": "Of 9 patients with peritoneal recurrences detected during re-exploration at 5–8 weeks after primary tumor resection for intended HIPEC, 5 demonstrated either R + and/or SL-PM."
+      },
+      "analysis": "secondary",
+      "assessment": "At re-exploration for planned heated chemotherapy",
+      "groups": [
+        {
+          "group": "Early peritoneal recurrence at re-exploration",
+          "numerator": 5,
+          "denominator": 9
+        }
+      ]
+    },
+    {
+      "id": "40374989-pm",
+      "cohort": "p516-colopec",
+      "population": "COLOPEC central pathology review after resection of locally advanced or perforated colon cancer",
+      "endpoint": "Metachronous peritoneal metastases",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12546376/",
+        "location": "Results › Metachronous peritoneal metastases",
+        "text": "Suppl. Figure 2A shows the Kaplan–Meier curves for metachronous PM in patients with R0 versus R + resections based on central review; 5-year PM rate was 23.3% and 33.6% (p = 0.179), respectively."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "From the 202 patients with c/pT4N0-2 colon cancer who were originally included in the COLOPEC trial, 199 could be included for the present study (suppl. Figure 1)."
+      },
+      "analysis": "secondary",
+      "nAnalysed": 199,
+      "timeOrigin": "not-stated",
+      "estimand": "cumulative-incidence",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Clear margins",
+          "percent": 23.3
+        },
+        {
+          "group": "Positive margins",
+          "percent": 33.6
+        }
+      ]
+    },
+    {
+      "id": "40374989-pm-test",
+      "cohort": "p516-colopec",
+      "population": "COLOPEC central pathology review after resection of locally advanced or perforated colon cancer",
+      "endpoint": "Metachronous peritoneal metastases",
+      "endpointType": "clinical",
+      "kind": "comparison-test",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12546376/",
+        "location": "Results › Metachronous peritoneal metastases",
+        "text": "Suppl. Figure 2A shows the Kaplan–Meier curves for metachronous PM in patients with R0 versus R + resections based on central review; 5-year PM rate was 23.3% and 33.6% (p = 0.179), respectively."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "From the 202 patients with c/pT4N0-2 colon cancer who were originally included in the COLOPEC trial, 199 could be included for the present study (suppl. Figure 1)."
+      },
+      "analysis": "secondary",
+      "nAnalysed": 199,
+      "timeOrigin": "not-stated",
+      "groups": [
+        "Clear margins",
+        "Positive margins"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.179,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "sourceConflict": {
+        "location": "Results › Metachronous peritoneal metastases",
+        "text": "Both the presence of R + (HR 2.38, 95% CI 1.12–5.04) and SL-PM (HR 5.98, 95% CI 2.69–13.29) were independently associated with 5-year metachronous PM in multivariable analysis (suppl. table 4).",
+        "note": "The unadjusted log-rank test did not detect a difference. The adjusted Cox interval for margin involvement excludes the null."
+      }
+    },
+    {
+      "id": "40374989-pm-types",
+      "cohort": "p516-colopec",
+      "population": "COLOPEC central pathology review after resection of locally advanced or perforated colon cancer",
+      "endpoint": "Metachronous peritoneal metastases by positive margin type",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12546376/",
+        "location": "Results › Metachronous peritoneal metastases",
+        "text": "The metachronous PM curves of patients with different R + types are shown in suppl. Figure 2B; 5-year PM rates were 50.0% for R + type 1, 33.5% for R + type 2, 16.7% for R + type 3, and 25.0% for R + type 4."
+      },
+      "context": {
+        "location": "Results › Pathological reassessment",
+        "text": "In total, 28 (14.1%) R + resections were found during central pathological review, compared to five (2.5%) patients with R + resection according to the original pathology reports."
+      },
+      "analysis": "secondary",
+      "nAnalysed": 28,
+      "timeOrigin": "not-stated",
+      "estimand": "cumulative-incidence",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Adhesiolysis",
+          "percent": 50
+        },
+        {
+          "group": "Mesocolic plane",
+          "percent": 33.5
+        },
+        {
+          "group": "En bloc organ margin",
+          "percent": 16.7
+        },
+        {
+          "group": "Laceration or tear",
+          "percent": 25
+        }
+      ],
+      "subgroup": {
+        "definition": "Positive margin on central review",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-colopec"
+      }
+    },
+    {
+      "id": "40374989-margin-hr",
+      "cohort": "p516-colopec",
+      "population": "COLOPEC central pathology review after resection of locally advanced or perforated colon cancer",
+      "endpoint": "Metachronous peritoneal metastases within five years",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12546376/",
+        "location": "Results › Metachronous peritoneal metastases",
+        "text": "Both the presence of R + (HR 2.38, 95% CI 1.12–5.04) and SL-PM (HR 5.98, 95% CI 2.69–13.29) were independently associated with 5-year metachronous PM in multivariable analysis (suppl. table 4)."
+      },
+      "context": {
+        "location": "Methods › Statistical analysis",
+        "text": "Five-year metachronous PM rate was determined using Kaplan–Meier analysis, and differences between patient groups were assessed using log rank test. Multivariable analysis was performed using backward stepwise Cox regression."
+      },
+      "analysis": "secondary",
+      "group": "Positive margin",
+      "referenceGroup": "Clear margin",
+      "timeOrigin": "not-stated",
+      "measure": "hazard-ratio",
+      "estimate": 2.38,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.12,
+        "upper": 5.04
+      },
+      "model": {
+        "type": "cox",
+        "selection": "stepwise"
+      },
+      "adjustment": "adjusted",
+      "sourceConflict": {
+        "location": "Results › Metachronous peritoneal metastases",
+        "text": "Suppl. Figure 2A shows the Kaplan–Meier curves for metachronous PM in patients with R0 versus R + resections based on central review; 5-year PM rate was 23.3% and 33.6% (p = 0.179), respectively.",
+        "note": "The unadjusted log-rank test and adjusted Cox model differ in statistical significance."
+      }
+    },
+    {
+      "id": "40374989-sync-hr",
+      "cohort": "p516-colopec",
+      "population": "COLOPEC central pathology review after resection of locally advanced or perforated colon cancer",
+      "endpoint": "Metachronous peritoneal metastases within five years",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12546376/",
+        "location": "Results › Metachronous peritoneal metastases",
+        "text": "Both the presence of R + (HR 2.38, 95% CI 1.12–5.04) and SL-PM (HR 5.98, 95% CI 2.69–13.29) were independently associated with 5-year metachronous PM in multivariable analysis (suppl. table 4)."
+      },
+      "context": {
+        "location": "Methods › Statistical analysis",
+        "text": "Five-year metachronous PM rate was determined using Kaplan–Meier analysis, and differences between patient groups were assessed using log rank test. Multivariable analysis was performed using backward stepwise Cox regression."
+      },
+      "analysis": "secondary",
+      "group": "Synchronous deposits",
+      "referenceGroup": "No synchronous deposits",
+      "timeOrigin": "not-stated",
+      "measure": "hazard-ratio",
+      "estimate": 5.98,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.69,
+        "upper": 13.29
+      },
+      "model": {
+        "type": "cox",
+        "selection": "stepwise"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40374989-pt-hr",
+      "cohort": "p516-colopec",
+      "population": "COLOPEC central pathology review after resection of locally advanced or perforated colon cancer",
+      "endpoint": "Metachronous peritoneal metastases within five years",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12546376/",
+        "location": "Supplementary table 4, page 6, 428_2025_4065_MOESM3_ESM.pdf",
+        "text": "pT4a present 2.64 1.20 – 5.80"
+      },
+      "context": {
+        "location": "Methods › Statistical analysis",
+        "text": "Five-year metachronous PM rate was determined using Kaplan–Meier analysis, and differences between patient groups were assessed using log rank test. Multivariable analysis was performed using backward stepwise Cox regression."
+      },
+      "analysis": "secondary",
+      "group": "pT4a present",
+      "referenceGroup": "pT4a absent",
+      "timeOrigin": "not-stated",
+      "measure": "hazard-ratio",
+      "estimate": 2.64,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.2,
+        "upper": 5.8
+      },
+      "model": {
+        "type": "cox",
+        "selection": "stepwise"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40374989-pn-hr",
+      "cohort": "p516-colopec",
+      "population": "COLOPEC central pathology review after resection of locally advanced or perforated colon cancer",
+      "endpoint": "Metachronous peritoneal metastases within five years",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12546376/",
+        "location": "Supplementary table 4, page 6, 428_2025_4065_MOESM3_ESM.pdf",
+        "text": "pN1-2 2.93 1.31 – 6.53"
+      },
+      "context": {
+        "location": "Methods › Statistical analysis",
+        "text": "Five-year metachronous PM rate was determined using Kaplan–Meier analysis, and differences between patient groups were assessed using log rank test. Multivariable analysis was performed using backward stepwise Cox regression."
+      },
+      "analysis": "secondary",
+      "group": "pN1-2",
+      "referenceGroup": "pN0",
+      "timeOrigin": "not-stated",
+      "measure": "hazard-ratio",
+      "estimate": 2.93,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.31,
+        "upper": 6.53
+      },
+      "model": {
+        "type": "cox",
+        "selection": "stepwise"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40374989-chemo-hr",
+      "cohort": "p516-colopec",
+      "population": "COLOPEC central pathology review after resection of locally advanced or perforated colon cancer",
+      "endpoint": "Metachronous peritoneal metastases within five years",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12546376/",
+        "location": "Supplementary table 4, page 6, 428_2025_4065_MOESM3_ESM.pdf",
+        "text": "Received no ajduvant chemotherapy 6.84 3.04 – 15.41"
+      },
+      "context": {
+        "location": "Methods › Statistical analysis",
+        "text": "Five-year metachronous PM rate was determined using Kaplan–Meier analysis, and differences between patient groups were assessed using log rank test. Multivariable analysis was performed using backward stepwise Cox regression."
+      },
+      "analysis": "secondary",
+      "group": "No adjuvant chemotherapy",
+      "referenceGroup": "Adjuvant chemotherapy",
+      "timeOrigin": "not-stated",
+      "measure": "hazard-ratio",
+      "estimate": 6.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 3.04,
+        "upper": 15.41
+      },
+      "model": {
+        "type": "cox",
+        "selection": "stepwise"
+      },
+      "adjustment": "adjusted"
+    }
+  ],
+  "40375301": [
+    {
+      "id": "40375301-pcr",
+      "cohort": "p516-jiao",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Table 2",
+        "text": "pCR | 9 | 4 | 0.832"
+      },
+      "analysis": "primary",
+      "assessment": "At resection",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 9,
+          "denominator": 60
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 4,
+          "denominator": 30
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "outcomes | (n = 60) | (n = 30) | p"
+      },
+      "hypothesisTest": {
+        "pValue": 0.832,
+        "relation": "equal"
+      },
+      "analysisSet": "intention-to-treat",
+      "sourceConflict": {
+        "location": "Methods › Statistical analyses",
+        "text": "Categorical variables were analyzed with Fisher’s exact test.",
+        "note": "The methods specify Fisher’s exact test. Its two-sided value from the printed counts is 1, which differs from the table."
+      }
+    },
+    {
+      "id": "40375301-primary-site",
+      "cohort": "p516-jiao",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Complete regression at the primary site",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Table 2",
+        "text": "ypT0 | 11 | 6 | 0.849"
+      },
+      "analysis": "secondary",
+      "assessment": "At resection",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 11,
+          "denominator": 60
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 6,
+          "denominator": 30
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "outcomes | (n = 60) | (n = 30) | p"
+      },
+      "hypothesisTest": {
+        "pValue": 0.849,
+        "relation": "equal"
+      },
+      "analysisSet": "intention-to-treat",
+      "sourceConflict": {
+        "location": "Methods › Statistical analyses",
+        "text": "Categorical variables were analyzed with Fisher’s exact test.",
+        "note": "The methods specify Fisher’s exact test. Its two-sided value from the printed counts is 1, which differs from the table."
+      }
+    },
+    {
+      "id": "40375301-mpr",
+      "cohort": "p516-jiao",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Major pathological response",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Table 2",
+        "text": "MPR | 20 | 10 | 1"
+      },
+      "analysis": "secondary",
+      "assessment": "At resection",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 20,
+          "denominator": 60
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 10,
+          "denominator": 30
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "outcomes | (n = 60) | (n = 30) | p"
+      },
+      "hypothesisTest": {
+        "pValue": 1,
+        "relation": "equal"
+      },
+      "analysisSet": "intention-to-treat"
+    },
+    {
+      "id": "40375301-r0",
+      "cohort": "p516-jiao-surgery",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Margin-negative resection",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Table 3",
+        "text": "R0 resection (%) a | 53 (96.4) | 29 (96.6) | 1"
+      },
+      "analysis": "secondary",
+      "assessment": "At resection",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 53,
+          "denominator": 55
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 29,
+          "denominator": 30
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "outcomes | (n = 55) | (n = 30) | p"
+      },
+      "hypothesisTest": {
+        "pValue": 1,
+        "relation": "equal"
+      },
+      "analysisSet": "evaluable"
+    },
+    {
+      "id": "40375301-ypn0",
+      "cohort": "p516-jiao-surgery",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "No involved lymph nodes after treatment",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Table 3",
+        "text": "ypN0 | 38 (69.1) | 13 (43.3) | 0.021*"
+      },
+      "analysis": "secondary",
+      "assessment": "At resection",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 38,
+          "denominator": 55
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 13,
+          "denominator": 30
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "outcomes | (n = 55) | (n = 30) | p"
+      },
+      "hypothesisTest": {
+        "pValue": 0.021,
+        "relation": "equal"
+      },
+      "analysisSet": "evaluable",
+      "sourceConflict": {
+        "location": "Methods › Statistical analyses",
+        "text": "Categorical variables were analyzed with Fisher’s exact test.",
+        "note": "The methods specify Fisher’s exact test. Its two-sided value from the printed counts is 0.0361, which differs from the table."
+      }
+    },
+    {
+      "id": "40375301-pcr-rr",
+      "cohort": "p516-jiao",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Table 2",
+        "text": "RR (95% CI) | 1.13 (0.38–3.36) | "
+      },
+      "context": {
+        "location": "Results › Patient characteristics",
+        "text": "This left 90 patients who were randomized to receive neoadjuvant therapy: 60 in the Nivo + Chemo group and 30 in the control group."
+      },
+      "analysis": "primary",
+      "measure": "risk-ratio",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 1.13,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.38,
+        "upper": 3.36
+      },
+      "nAnalysed": 90,
+      "analysisSet": "intention-to-treat"
+    },
+    {
+      "id": "40375301-pcr-younger",
+      "cohort": "p516-jiao-younger",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus, Age under 65",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Supplementary Table S1, Age under 65, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "< 65 | 5 | 1/16 | 6.3 (0.2 to 30.2) | 4/33 | 12.1 (34.0 to 28.2) | 5.8 (-17.4 to 21.9)"
+      },
+      "context": {
+        "location": "Supplementary Table S1, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Subgroups | No. | Chemo | pCR (%) (95% CI) | Nivo+chemo | pCR (%) (95% CI) | Unadjusted Differences (%) (95% CI)"
+      },
+      "assessment": "At resection",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 4,
+          "denominator": 33
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 1,
+          "denominator": 16
+        }
+      ],
+      "subgroup": {
+        "definition": "Age under 65",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-jiao"
+      }
+    },
+    {
+      "id": "40375301-pcr-older",
+      "cohort": "p516-jiao-older",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus, Age 65 or older",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Supplementary Table S1, Age 65 or older, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "≥ 65 | 8 | 3/14 | 21.4 (4.7 to 50.8) | 5/27 | 18.5 (6.3 to 38.1) | -2.9 (-19.9 to 31.0)"
+      },
+      "context": {
+        "location": "Supplementary Table S1, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Subgroups | No. | Chemo | pCR (%) (95% CI) | Nivo+chemo | pCR (%) (95% CI) | Unadjusted Differences (%) (95% CI)"
+      },
+      "assessment": "At resection",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 5,
+          "denominator": 27
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 3,
+          "denominator": 14
+        }
+      ],
+      "subgroup": {
+        "definition": "Age 65 or older",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-jiao"
+      }
+    },
+    {
+      "id": "40375301-pcr-male",
+      "cohort": "p516-jiao-male",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus, Male",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Supplementary Table S1, Male, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Male | 10 | 4/26 | 15.4 (4.4 to 34.9) | 6/50 | 12 (45.3 to 24.3) | -3.4 (-11.6 to 22.6)"
+      },
+      "context": {
+        "location": "Supplementary Table S1, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Subgroups | No. | Chemo | pCR (%) (95% CI) | Nivo+chemo | pCR (%) (95% CI) | Unadjusted Differences (%) (95% CI)"
+      },
+      "assessment": "At resection",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 6,
+          "denominator": 50
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 4,
+          "denominator": 26
+        }
+      ],
+      "subgroup": {
+        "definition": "Male",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-jiao"
+      }
+    },
+    {
+      "id": "40375301-pcr-female",
+      "cohort": "p516-jiao-female",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus, Female",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Supplementary Table S1, Female, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Female | 3 | 0/4 | 0 (0 to 52.7) | 3/10 | 30 (6.7 to 65.3) | 30 (-22.6 to 60.3)"
+      },
+      "context": {
+        "location": "Supplementary Table S1, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Subgroups | No. | Chemo | pCR (%) (95% CI) | Nivo+chemo | pCR (%) (95% CI) | Unadjusted Differences (%) (95% CI)"
+      },
+      "assessment": "At resection",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 3,
+          "denominator": 10
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 0,
+          "denominator": 4
+        }
+      ],
+      "subgroup": {
+        "definition": "Female",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-jiao"
+      }
+    },
+    {
+      "id": "40375301-pcr-upper",
+      "cohort": "p516-jiao-upper",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus, Upper tumour",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Supplementary Table S1, Upper tumour, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Upper | 3 | 2/4 | 50.0 (6.7 to 93.2) | 1/9 | 11.1 (0.3 to 48.3) | -38.9 (-8.8 to 75.1)"
+      },
+      "context": {
+        "location": "Supplementary Table S1, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Subgroups | No. | Chemo | pCR (%) (95% CI) | Nivo+chemo | pCR (%) (95% CI) | Unadjusted Differences (%) (95% CI)"
+      },
+      "assessment": "At resection",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 1,
+          "denominator": 9
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 2,
+          "denominator": 4
+        }
+      ],
+      "subgroup": {
+        "definition": "Upper tumour",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-jiao"
+      }
+    },
+    {
+      "id": "40375301-pcr-middle",
+      "cohort": "p516-jiao-middle",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus, Middle tumour",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Supplementary Table S1, Middle tumour, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Middle | 7 | 2/16 | 12.5 (1.6 to 38.4) | 5/34 | 14.7 (4.9 to 31.1) | 2.2 (-22.7 to 20.1)"
+      },
+      "context": {
+        "location": "Supplementary Table S1, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Subgroups | No. | Chemo | pCR (%) (95% CI) | Nivo+chemo | pCR (%) (95% CI) | Unadjusted Differences (%) (95% CI)"
+      },
+      "assessment": "At resection",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 5,
+          "denominator": 34
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 2,
+          "denominator": 16
+        }
+      ],
+      "subgroup": {
+        "definition": "Middle tumour",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-jiao"
+      }
+    },
+    {
+      "id": "40375301-pcr-lower",
+      "cohort": "p516-jiao-lower",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus, Lower tumour",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Supplementary Table S1, Lower tumour, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Lower | 3 | 0/10 | 0 (0 to 25.9) | 3/17 | 17.6 (3.8 to 43.4) | 17.6 (-12.4 to 41.0)"
+      },
+      "context": {
+        "location": "Supplementary Table S1, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Subgroups | No. | Chemo | pCR (%) (95% CI) | Nivo+chemo | pCR (%) (95% CI) | Unadjusted Differences (%) (95% CI)"
+      },
+      "assessment": "At resection",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 3,
+          "denominator": 17
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 0,
+          "denominator": 10
+        }
+      ],
+      "subgroup": {
+        "definition": "Lower tumour",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-jiao"
+      }
+    },
+    {
+      "id": "40375301-pcr-ii",
+      "cohort": "p516-jiao-ii",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus, Clinical stage II",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Supplementary Table S1, Clinical stage II, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "cII | 2 | 0/5 | 0 (0 to 45.1) | 2/10 | 20 (2.5 to 55.6) | 20 (-25.8 to 51.0)"
+      },
+      "context": {
+        "location": "Supplementary Table S1, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Subgroups | No. | Chemo | pCR (%) (95% CI) | Nivo+chemo | pCR (%) (95% CI) | Unadjusted Differences (%) (95% CI)"
+      },
+      "assessment": "At resection",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 2,
+          "denominator": 10
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 0,
+          "denominator": 5
+        }
+      ],
+      "subgroup": {
+        "definition": "Clinical stage II",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-jiao"
+      }
+    },
+    {
+      "id": "40375301-pcr-iii",
+      "cohort": "p516-jiao-iii",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus, Clinical stage III",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Supplementary Table S1, Clinical stage III, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "cIII | 11 | 4/25 | 16 (5.7 to 32.9) | 7/50 | 14 (5.8 to 26.7) | -2 (-13.5 to 21.9)"
+      },
+      "context": {
+        "location": "Supplementary Table S1, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Subgroups | No. | Chemo | pCR (%) (95% CI) | Nivo+chemo | pCR (%) (95% CI) | Unadjusted Differences (%) (95% CI)"
+      },
+      "assessment": "At resection",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 7,
+          "denominator": 50
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 4,
+          "denominator": 25
+        }
+      ],
+      "subgroup": {
+        "definition": "Clinical stage III",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-jiao"
+      }
+    },
+    {
+      "id": "40375301-pcr-positive",
+      "cohort": "p516-jiao-positive",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus, PD-L1 positive by TPS+CPS",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Supplementary Table S1, PD-L1 positive by TPS+CPS, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "+ | 7 | 0/2 | 0 (0 to 77.6) | 7/15 | 46.7 (21.3 to 73.4) | 46.7 (-22.6 to 69.9)"
+      },
+      "context": {
+        "location": "Supplementary Table S1, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Subgroups | No. | Chemo | pCR (%) (95% CI) | Nivo+chemo | pCR (%) (95% CI) | Unadjusted Differences (%) (95% CI)"
+      },
+      "assessment": "At resection",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 7,
+          "denominator": 15
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 0,
+          "denominator": 2
+        }
+      ],
+      "subgroup": {
+        "definition": "PD-L1 positive by TPS+CPS",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-jiao"
+      }
+    },
+    {
+      "id": "40375301-pcr-negative",
+      "cohort": "p516-jiao-negative",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus, PD-L1 negative by TPS+CPS",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Supplementary Table S1, PD-L1 negative by TPS+CPS, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "- | 1 | 0/1 | 0 (0 to 95.0) | 1/30 | 3.3 (0.1 to 17.2) | 3.3 (-76.1 to 16.7)"
+      },
+      "context": {
+        "location": "Supplementary Table S1, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Subgroups | No. | Chemo | pCR (%) (95% CI) | Nivo+chemo | pCR (%) (95% CI) | Unadjusted Differences (%) (95% CI)"
+      },
+      "assessment": "At resection",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 1,
+          "denominator": 30
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 0,
+          "denominator": 1
+        }
+      ],
+      "subgroup": {
+        "definition": "PD-L1 negative by TPS+CPS",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-jiao"
+      }
+    },
+    {
+      "id": "40375301-pcr-missing",
+      "cohort": "p516-jiao-missing",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus, PD-L1 unavailable by TPS+CPS",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Supplementary Table S1, PD-L1 unavailable by TPS+CPS, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "NA | 5 | 4/27 | 14.8 (4.2 to 33.7) | 1/15 | 6.7 (0.2 to 31.9) | -8.1 (-16.7 to 26.6)"
+      },
+      "context": {
+        "location": "Supplementary Table S1, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Subgroups | No. | Chemo | pCR (%) (95% CI) | Nivo+chemo | pCR (%) (95% CI) | Unadjusted Differences (%) (95% CI)"
+      },
+      "assessment": "At resection",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 1,
+          "denominator": 15
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 4,
+          "denominator": 27
+        }
+      ],
+      "subgroup": {
+        "definition": "PD-L1 unavailable by TPS+CPS",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-jiao"
+      }
+    },
+    {
+      "id": "40375301-pcr-cps-low",
+      "cohort": "p516-jiao-cps-low",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus, PD-L1 CPS below 1",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Supplementary Table S1, PD-L1 CPS below 1, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "< 1 | 1 | 0/0 | Na | 1/12 | 8.3 (0.2 to 38.5) | Na"
+      },
+      "context": {
+        "location": "Supplementary Table S1, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Subgroups | No. | Chemo | pCR (%) (95% CI) | Nivo+chemo | pCR (%) (95% CI) | Unadjusted Differences (%) (95% CI)"
+      },
+      "assessment": "At resection",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 1,
+          "denominator": 12
+        }
+      ],
+      "subgroup": {
+        "definition": "PD-L1 CPS below 1",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-jiao"
+      },
+      "missingData": "No control participant in this stratum."
+    },
+    {
+      "id": "40375301-pcr-cps-mid",
+      "cohort": "p516-jiao-cps-mid",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus, PD-L1 CPS 1 to below 10",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Supplementary Table S1, PD-L1 CPS 1 to below 10, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "≥ 1, < 10 | 5 | 0/2 | 0 (0 to 77.6) | 5/27 | 18.5 (6.3 to 38.1) | 18.5 (-48.1 to 36.7)"
+      },
+      "context": {
+        "location": "Supplementary Table S1, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Subgroups | No. | Chemo | pCR (%) (95% CI) | Nivo+chemo | pCR (%) (95% CI) | Unadjusted Differences (%) (95% CI)"
+      },
+      "assessment": "At resection",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 5,
+          "denominator": 27
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 0,
+          "denominator": 2
+        }
+      ],
+      "subgroup": {
+        "definition": "PD-L1 CPS 1 to below 10",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-jiao"
+      }
+    },
+    {
+      "id": "40375301-pcr-cps-high",
+      "cohort": "p516-jiao-cps-high",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus, PD-L1 CPS at least 10",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Supplementary Table S1, PD-L1 CPS at least 10, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "≥ 10 | 2 | 0/1 | 0 (0 to 95.0) | 2/6 | 33.3 (4.3 to 77.7) | 33.3 (-49.5 to 70.0)"
+      },
+      "context": {
+        "location": "Supplementary Table S1, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Subgroups | No. | Chemo | pCR (%) (95% CI) | Nivo+chemo | pCR (%) (95% CI) | Unadjusted Differences (%) (95% CI)"
+      },
+      "assessment": "At resection",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 2,
+          "denominator": 6
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 0,
+          "denominator": 1
+        }
+      ],
+      "subgroup": {
+        "definition": "PD-L1 CPS at least 10",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-jiao"
+      }
+    },
+    {
+      "id": "40375301-pcr-cps-na",
+      "cohort": "p516-jiao-cps-na",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus, PD-L1 CPS unavailable",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Supplementary Table S1, PD-L1 CPS unavailable, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Na | 5 | 4/27 | 14.8 (4.2 to 33.7) | 1/15 | 6.7 (0.2 to 31.9) | -8.1 (-16.7 to 26.6)"
+      },
+      "context": {
+        "location": "Supplementary Table S1, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Subgroups | No. | Chemo | pCR (%) (95% CI) | Nivo+chemo | pCR (%) (95% CI) | Unadjusted Differences (%) (95% CI)"
+      },
+      "assessment": "At resection",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 1,
+          "denominator": 15
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 4,
+          "denominator": 27
+        }
+      ],
+      "subgroup": {
+        "definition": "PD-L1 CPS unavailable",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-jiao"
+      }
+    },
+    {
+      "id": "40375301-efs-rate",
+      "cohort": "p516-jiao",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Results › Efficacy and surgical outcomes",
+        "text": "The median follow-up duration was 24.9 months (interquartile range: 22.8 to 26.7 months). As of the data cutoff, a total of 36 events were recorded, consisting of 23 events in the Nivo + Chemo group and 13 in the control group. There were 22 instances of disease recurrence (14 in the Nivo + Chemo group versus 8 in the control group) and 14 deaths (8 in the Nivo + Chemo group versus 6 in the control group). Median EFS was reached in the control group (27.43 months), but there was no significant advantage observed in the Nivo + Chemo group compared to the control group in terms of EFS, DFS, or OS (Fig. 2). The overall two-year rates for EFS, DFS, and OS were 63.11%, 65.54%, and 83.32% in the Nivo + Chemo group, compared to 60.47%, 58.56%, and 79.4% in the control group, respectively."
+      },
+      "context": {
+        "location": "Results › Patient characteristics",
+        "text": "This left 90 patients who were randomized to receive neoadjuvant therapy: 60 in the Nivo + Chemo group and 30 in the control group."
+      },
+      "analysis": "secondary",
+      "nAnalysed": 90,
+      "nEvents": 36,
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "percent": 63.11
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "percent": 60.47
+        }
+      ],
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "followUp": {
+        "statistic": "median",
+        "value": 24.9,
+        "unit": "months",
+        "method": "reverse-kaplan-meier",
+        "spread": {
+          "type": "iqr",
+          "lower": 22.8,
+          "upper": 26.7
+        }
+      }
+    },
+    {
+      "id": "40375301-efs",
+      "cohort": "p516-jiao",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "abstract › Results",
+        "text": "The median follow-up duration was 24.9 months (interquartile range: 22.8 to 26.7 months). Two-year event-free survival rates were 63.11% in the Nivolumab group versus 60.47% in the chemo group (hazard ratio, 0.97; 95% CI, 0.49 to 1.92). Two-year overall survival rates were 83.32% and 79.4%, respectively (hazard ratio, 0.82; 95% CI, 0.29 to 2.31)."
+      },
+      "context": {
+        "location": "Results › Patient characteristics",
+        "text": "This left 90 patients who were randomized to receive neoadjuvant therapy: 60 in the Nivo + Chemo group and 30 in the control group."
+      },
+      "analysis": "secondary",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.97,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.49,
+        "upper": 1.92
+      },
+      "nAnalysed": 90,
+      "followUp": {
+        "statistic": "median",
+        "value": 24.9,
+        "unit": "months",
+        "method": "reverse-kaplan-meier",
+        "spread": {
+          "type": "iqr",
+          "lower": 22.8,
+          "upper": 26.7
+        }
+      },
+      "analysisSet": "intention-to-treat",
+      "model": {
+        "type": "cox",
+        "name": "Univariable Cox regression"
+      }
+    },
+    {
+      "id": "40375301-os-rate",
+      "cohort": "p516-jiao",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Results › Efficacy and surgical outcomes",
+        "text": "The median follow-up duration was 24.9 months (interquartile range: 22.8 to 26.7 months). As of the data cutoff, a total of 36 events were recorded, consisting of 23 events in the Nivo + Chemo group and 13 in the control group. There were 22 instances of disease recurrence (14 in the Nivo + Chemo group versus 8 in the control group) and 14 deaths (8 in the Nivo + Chemo group versus 6 in the control group). Median EFS was reached in the control group (27.43 months), but there was no significant advantage observed in the Nivo + Chemo group compared to the control group in terms of EFS, DFS, or OS (Fig. 2). The overall two-year rates for EFS, DFS, and OS were 63.11%, 65.54%, and 83.32% in the Nivo + Chemo group, compared to 60.47%, 58.56%, and 79.4% in the control group, respectively."
+      },
+      "context": {
+        "location": "Results › Patient characteristics",
+        "text": "This left 90 patients who were randomized to receive neoadjuvant therapy: 60 in the Nivo + Chemo group and 30 in the control group."
+      },
+      "analysis": "secondary",
+      "nAnalysed": 90,
+      "nEvents": 14,
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "percent": 83.32
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "percent": 79.4
+        }
+      ],
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "followUp": {
+        "statistic": "median",
+        "value": 24.9,
+        "unit": "months",
+        "method": "reverse-kaplan-meier",
+        "spread": {
+          "type": "iqr",
+          "lower": 22.8,
+          "upper": 26.7
+        }
+      }
+    },
+    {
+      "id": "40375301-os",
+      "cohort": "p516-jiao",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "abstract › Results",
+        "text": "The median follow-up duration was 24.9 months (interquartile range: 22.8 to 26.7 months). Two-year event-free survival rates were 63.11% in the Nivolumab group versus 60.47% in the chemo group (hazard ratio, 0.97; 95% CI, 0.49 to 1.92). Two-year overall survival rates were 83.32% and 79.4%, respectively (hazard ratio, 0.82; 95% CI, 0.29 to 2.31)."
+      },
+      "context": {
+        "location": "Results › Patient characteristics",
+        "text": "This left 90 patients who were randomized to receive neoadjuvant therapy: 60 in the Nivo + Chemo group and 30 in the control group."
+      },
+      "analysis": "secondary",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.29,
+        "upper": 2.31
+      },
+      "nAnalysed": 90,
+      "followUp": {
+        "statistic": "median",
+        "value": 24.9,
+        "unit": "months",
+        "method": "reverse-kaplan-meier",
+        "spread": {
+          "type": "iqr",
+          "lower": 22.8,
+          "upper": 26.7
+        }
+      },
+      "analysisSet": "intention-to-treat",
+      "model": {
+        "type": "cox",
+        "name": "Univariable Cox regression"
+      }
+    },
+    {
+      "id": "40375301-dfs-rate",
+      "cohort": "p516-jiao-dfs",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Results › Efficacy and surgical outcomes",
+        "text": "The median follow-up duration was 24.9 months (interquartile range: 22.8 to 26.7 months). As of the data cutoff, a total of 36 events were recorded, consisting of 23 events in the Nivo + Chemo group and 13 in the control group. There were 22 instances of disease recurrence (14 in the Nivo + Chemo group versus 8 in the control group) and 14 deaths (8 in the Nivo + Chemo group versus 6 in the control group). Median EFS was reached in the control group (27.43 months), but there was no significant advantage observed in the Nivo + Chemo group compared to the control group in terms of EFS, DFS, or OS (Fig. 2). The overall two-year rates for EFS, DFS, and OS were 63.11%, 65.54%, and 83.32% in the Nivo + Chemo group, compared to 60.47%, 58.56%, and 79.4% in the control group, respectively."
+      },
+      "context": {
+        "location": "Methods › Endpoints",
+        "text": "Secondary endpoints included the R0 resection rate, which indicates no vital tumor at the proximal, distal, or circumferential resection margins; EFS, the time from randomization to the occurrence of any event such as death, disease progression and addition of new treatments; disease-free survival (DFS), the time from surgery to the disease recurrence; and OS, the time from randomization until death from any cause."
+      },
+      "analysis": "secondary",
+      "timeOrigin": "surgery",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "percent": 65.54
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "percent": 58.56
+        }
+      ],
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "followUp": {
+        "statistic": "median",
+        "value": 24.9,
+        "unit": "months",
+        "method": "reverse-kaplan-meier",
+        "spread": {
+          "type": "iqr",
+          "lower": 22.8,
+          "upper": 26.7
+        }
+      }
+    },
+    {
+      "id": "40375301-complications",
+      "cohort": "p516-jiao-surgery",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Postoperative complications",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Results › Efficacy and surgical outcomes",
+        "text": "Postoperative complications occurred in 20 patients (36.4%) in the Nivo + Chemo group and 8 patients (26.7%) in the control group (Table S5)."
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "outcomes | (n = 55) | (n = 30) | p"
+      },
+      "analysis": "secondary",
+      "assessment": "After oesophagectomy",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 20,
+          "denominator": 55,
+          "percent": 36.4
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 8,
+          "denominator": 30,
+          "percent": 26.7
+        }
+      ]
+    },
+    {
+      "id": "40375301-completed",
+      "cohort": "p516-jiao-residual",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Completion of adjuvant nivolumab",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Results › Efficacy and surgical outcomes",
+        "text": "For patients who did not achieve a pCR, adjuvant monotherapy with nivolumab was implemented according to the study protocol. In the Nivo + Chemo group, 54.3% (25 out of 46) completed the adjuvant therapy, receiving an average of 11.7 cycles. In the control group, 57.7% (15 out of 26) completed their treatment, averaging 12.9 cycles."
+      },
+      "analysis": "secondary",
+      "assessment": "After surgery in patients without complete pathological response",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 25,
+          "denominator": 46,
+          "percent": 54.3
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 15,
+          "denominator": 26,
+          "percent": 57.7
+        }
+      ],
+      "subgroup": {
+        "definition": "Residual disease at surgery",
+        "basis": "observed-outcome",
+        "containedIn": "p516-jiao-surgery"
+      }
+    },
+    {
+      "id": "40375301-neo-ae",
+      "cohort": "p516-jiao",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Treatment-related adverse events before surgery",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Supplementary Table S8, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Any trAE | 46 (76.7) | 6 (10) | 25 (83.3) | 3 (10)"
+      },
+      "context": {
+        "location": "Supplementary Table S8, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Nivo+Chemo (n = 60) | Chemo (n = 30) Events | All grades | ≥3rd grade | All grades | ≥3rd grade"
+      },
+      "analysis": "secondary",
+      "assessment": "Neoadjuvant treatment",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 46,
+          "denominator": 60
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 25,
+          "denominator": 30
+        }
+      ],
+      "analysisSet": "safety"
+    },
+    {
+      "id": "40375301-neo-severe",
+      "cohort": "p516-jiao",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Grade 3 or higher treatment-related adverse events before surgery",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Supplementary Table S8, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Any trAE | 46 (76.7) | 6 (10) | 25 (83.3) | 3 (10)"
+      },
+      "context": {
+        "location": "Supplementary Table S8, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Nivo+Chemo (n = 60) | Chemo (n = 30) Events | All grades | ≥3rd grade | All grades | ≥3rd grade"
+      },
+      "analysis": "secondary",
+      "assessment": "Neoadjuvant treatment",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 6,
+          "denominator": 60
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 3,
+          "denominator": 30
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "sourceConflict": {
+        "location": "Supplementary Results, Safety assessment, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Severe tr-AEs (Grade 3 or higher) were experienced by 6 patients (10%) in Nivo+Chemo and control groups.",
+        "note": "The prose gives a single count for both arms. Table S8 separates the groups and shows the same percentage with different counts."
+      }
+    },
+    {
+      "id": "40375301-adj-severe",
+      "cohort": "p516-jiao-residual",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Grade 3 or higher treatment-related adverse events after surgery",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Supplementary Table S10, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Any trAE | 10 (21.7) | 1 | 8 (29.7) | 0"
+      },
+      "context": {
+        "location": "Supplementary Table S10, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Nivo+Chemo (n = 46) | Chemo (n = 26) Events | All grades | ≥3rd grade | All grades | ≥3rd grade"
+      },
+      "analysis": "secondary",
+      "assessment": "Adjuvant nivolumab in patients with residual disease",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 1,
+          "denominator": 46
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 0,
+          "denominator": 26
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "subgroup": {
+        "definition": "Residual disease at surgery",
+        "basis": "observed-outcome",
+        "containedIn": "p516-jiao-surgery"
+      }
+    },
+    {
+      "id": "40375301-adj-immune",
+      "cohort": "p516-jiao-residual",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Immune-related adverse events after surgery",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Supplementary Table S11, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Any irAE | 10 (21.7) | 4 (15.4)"
+      },
+      "context": {
+        "location": "Supplementary Table S11, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Nivo+Chemo (n = 46) | Chemo (n = 26) Events | All grades | All grades"
+      },
+      "analysis": "secondary",
+      "assessment": "Adjuvant nivolumab in patients with residual disease",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 10,
+          "denominator": 46
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 4,
+          "denominator": 26
+        }
+      ],
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "Residual disease at surgery",
+        "basis": "observed-outcome",
+        "containedIn": "p516-jiao-surgery"
+      }
+    },
+    {
+      "id": "40375301-adj-ae",
+      "cohort": "p516-jiao-residual",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Treatment-related adverse events after surgery",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Supplementary Table S10, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Any trAE | 10 (21.7) | 1 | 8 (29.7) | 0"
+      },
+      "context": {
+        "location": "Supplementary Table S10, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Nivo+Chemo (n = 46) | Chemo (n = 26)"
+      },
+      "analysis": "secondary",
+      "assessment": "Adjuvant nivolumab in patients with residual disease",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "numerator": 10,
+          "denominator": 46
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "numerator": 8,
+          "denominator": 26
+        }
+      ],
+      "subgroup": {
+        "definition": "Residual disease at surgery",
+        "basis": "observed-outcome",
+        "containedIn": "p516-jiao-surgery"
+      },
+      "sourceConflict": {
+        "location": "Supplementary Results, Safety assessment, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "During adjuvant therapy phase, 10 patients (21.7%) in the Nivo+Chemo group and 3 patients (11.5%) in the control group reported tr-AEs of any grade (Table S10).",
+        "note": "The prose reports three controls and the table reports eight. The control percentage in the table also disagrees with its count. No comparison is reliable."
+      }
+    },
+    {
+      "id": "40375301-clearance",
+      "cohort": "p516-jiao-pre",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Undetectable preoperative circulating tumour DNA",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Results › Evaluation of personalized ctdna panels based on tumor tissue-based WES",
+        "text": "The negative rate of MRD was significantly higher in the Nivo + Chemo group compared to the control group (89% vs. 62.5%, P = 0.02, Fig. 4J)."
+      },
+      "context": {
+        "location": "Results › Evaluation of personalized ctdna panels based on tumor tissue-based WES",
+        "text": "The numbers for the blood samples collected at each time point including baseline (before neoadjuvant treatment), post-neoadjuvant therapy, post-surgical landmark point (within 2 months after surgery), and during follow-up were 64, 63, 43, and 154, respectively (Fig. 3A)."
+      },
+      "analysis": "exploratory",
+      "assessment": "After neoadjuvant treatment",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "percent": 89
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "percent": 62.5
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal"
+      },
+      "sourceConflict": {
+        "location": "abstract › Results",
+        "text": "All participants were ctDNA positive at baseline, but post-treatment, 89% of the Nivolumab group and 62.5% of the placebo group turned ctDNA negative (P = 0.01).",
+        "note": "The abstract reports a different p-value for the same percentages."
+      }
+    },
+    {
+      "id": "40375301-landmark",
+      "cohort": "p516-jiao-post",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Detectable circulating tumour DNA after resection",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Results › Landmark ctdna status and longitudinal monitoring correlated with prognosis and adjuvant treatment efficacy",
+        "text": "A total of 43 plasma samples were collected within two months post-R0 resection, serving as the landmark timepoint for analysis; 11 of these (25.6%) tested positive for ctDNA."
+      },
+      "analysis": "exploratory",
+      "assessment": "Within two months after margin-negative resection",
+      "groups": [
+        {
+          "group": "Postoperative samples",
+          "numerator": 11,
+          "denominator": 43,
+          "percent": 25.6
+        }
+      ]
+    },
+    {
+      "id": "40375301-pre-dfs",
+      "cohort": "p516-jiao-pre",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Results › Evaluation of personalized ctdna panels based on tumor tissue-based WES",
+        "text": "However, patients with detectable preoperative ctDNA had significantly poorer DFS (P < 0.001; HR, 4.29, 95% CI, 1.68 to 10.93, Fig. 4D) and displayed a tendency towards worse OS (P = 0.097; HR, 3.31, 95% CI, 0.74 to 14.84, Figure S4D)."
+      },
+      "context": {
+        "location": "Results › Evaluation of personalized ctdna panels based on tumor tissue-based WES",
+        "text": "The numbers for the blood samples collected at each time point including baseline (before neoadjuvant treatment), post-neoadjuvant therapy, post-surgical landmark point (within 2 months after surgery), and during follow-up were 64, 63, 43, and 154, respectively (Fig. 3A)."
+      },
+      "analysis": "exploratory",
+      "group": "Detectable tumour DNA before surgery",
+      "referenceGroup": "Undetectable tumour DNA before surgery",
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "estimate": 4.29,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.68,
+        "upper": 10.93
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Log-rank"
+      },
+      "model": {
+        "type": "cox"
+      }
+    },
+    {
+      "id": "40375301-pre-os",
+      "cohort": "p516-jiao-pre",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Results › Evaluation of personalized ctdna panels based on tumor tissue-based WES",
+        "text": "However, patients with detectable preoperative ctDNA had significantly poorer DFS (P < 0.001; HR, 4.29, 95% CI, 1.68 to 10.93, Fig. 4D) and displayed a tendency towards worse OS (P = 0.097; HR, 3.31, 95% CI, 0.74 to 14.84, Figure S4D)."
+      },
+      "context": {
+        "location": "Results › Evaluation of personalized ctdna panels based on tumor tissue-based WES",
+        "text": "The numbers for the blood samples collected at each time point including baseline (before neoadjuvant treatment), post-neoadjuvant therapy, post-surgical landmark point (within 2 months after surgery), and during follow-up were 64, 63, 43, and 154, respectively (Fig. 3A)."
+      },
+      "analysis": "exploratory",
+      "group": "Detectable tumour DNA before surgery",
+      "referenceGroup": "Undetectable tumour DNA before surgery",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 3.31,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.74,
+        "upper": 14.84
+      },
+      "hypothesisTest": {
+        "pValue": 0.097,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "model": {
+        "type": "cox"
+      }
+    },
+    {
+      "id": "40375301-post-dfs",
+      "cohort": "p516-jiao-post",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Results › Landmark ctdna status and longitudinal monitoring correlated with prognosis and adjuvant treatment efficacy",
+        "text": "Landmark ctDNA patients exhibited significantly poorer DFS (P < 0.001; HR, 10.89, 95% CI, 3.22 to 36.83, Fig. 5B) and OS (P < 0.001, Figure S5C)."
+      },
+      "context": {
+        "location": "Results › Landmark ctdna status and longitudinal monitoring correlated with prognosis and adjuvant treatment efficacy",
+        "text": "A total of 43 plasma samples were collected within two months post-R0 resection, serving as the landmark timepoint for analysis; 11 of these (25.6%) tested positive for ctDNA."
+      },
+      "analysis": "exploratory",
+      "group": "Detectable tumour DNA within two months of resection",
+      "referenceGroup": "Undetectable tumour DNA within two months of resection",
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "estimate": 10.89,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 3.22,
+        "upper": 36.83
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Log-rank"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 43
+    },
+    {
+      "id": "40375301-serial-dfs",
+      "cohort": "p516-jiao-post",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Results › Landmark ctdna status and longitudinal monitoring correlated with prognosis and adjuvant treatment efficacy",
+        "text": "Patients with positive longitudinal ctDNA status had worse DFS (P < 0.0001; HR, 19.65, 95% CI, 4.26 to 90.58) and OS (P = 0.0032) compared to those with a negative longitudinal ctDNA status (Fig. 6B)."
+      },
+      "context": {
+        "location": "Results › Landmark ctdna status and longitudinal monitoring correlated with prognosis and adjuvant treatment efficacy",
+        "text": "Patients with both landmark and follow-up samples were analyzed, yielding 149 longitudinal samples from 43 individuals."
+      },
+      "analysis": "exploratory",
+      "group": "Detectable tumour DNA at any point after surgery",
+      "referenceGroup": "Undetectable tumour DNA at any point after surgery",
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "estimate": 19.65,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 4.26,
+        "upper": 90.58
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Log-rank"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 43
+    },
+    {
+      "id": "40375301-relapse",
+      "cohort": "p516-jiao-post",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Relapse by longitudinal circulating tumour DNA status",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Results › Landmark ctdna status and longitudinal monitoring correlated with prognosis and adjuvant treatment efficacy",
+        "text": "Thirteen patients had longitudinally MRD positive, among them 10 relapsed. Conversely, of the 30 patients who consistently tested negative for longitudinal ctDNA, only 1 relapsed (Fig. 6A)."
+      },
+      "analysis": "exploratory",
+      "assessment": "Serial postoperative monitoring",
+      "groups": [
+        {
+          "group": "Ever detectable",
+          "numerator": 10,
+          "denominator": 13
+        },
+        {
+          "group": "Consistently undetectable",
+          "numerator": 1,
+          "denominator": 30
+        }
+      ]
+    },
+    {
+      "id": "40375301-immune-stop",
+      "cohort": "p516-jiao-residual",
+      "population": "Jiao and colleagues, resectable stage II or III squamous cell carcinoma of the oesophagus",
+      "endpoint": "Adjuvant nivolumab discontinuation due to immune-related adverse events",
+      "endpointType": "safety",
+      "kind": "event-count",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12079821/",
+        "location": "Supplementary Results, Safety assessment, 12943_2025_2332_MOESM1_ESM.docx",
+        "text": "Moreover, ir-AEs were reported by 10 patients (21.7%) in the Nivo+Chemo group and 4 patients (15.4%) in the control group, leading to discontinuation of adjuvant therapy in 7 patients (Table S11)."
+      },
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Both groups combined",
+          "events": 7
+        }
+      ]
+    }
+  ],
+  "40379995": [
+    {
+      "id": "40379995-pfs",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Results › Primary and secondary efficacy outcomes",
+        "text": "At clinical cutoff (2 February 2023), the minimum and median follow-up durations were 10.5 and 14.0 months, respectively. A total of 239 PFS events occurred (Fig. 2a). Median investigator-assessed PFS (INV-PFS; primary outcome) was 9.5 months with ABCPem/Pac and 7.1 months with BCPem/Pac (stratified hazard ratio (HR): 0.84; 95% confidence interval (CI): 0.65, 1.09; P = 0.184) (Fig. 2a)."
+      },
+      "context": {
+        "location": "Results › Patient disposition and baseline characteristics",
+        "text": "From 9 April 2020 to 18 March 2022, a total of 305 patients (ITT population) out of 626 patients screened were enrolled in IMpower151 at 24 sites distributed across China and randomized to the ABCPem/Pac (n = 152) and BCPem/Pac (n = 153) arms (Fig. 1 and Supplementary Table 1)."
+      },
+      "analysis": "primary",
+      "group": "ABCPem/Pac",
+      "referenceGroup": "BCPem/Pac",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.65,
+        "upper": 1.09
+      },
+      "model": {
+        "type": "cox",
+        "name": "Stratified Cox regression"
+      },
+      "nAnalysed": 305,
+      "analysisSet": "intention-to-treat",
+      "nEvents": 239,
+      "followUp": {
+        "statistic": "median",
+        "value": 14,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true,
+        "eventsObserved": 239
+      },
+      "hypothesisTest": {
+        "pValue": 0.184,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "40379995-median-pfs",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Results › Primary and secondary efficacy outcomes",
+        "text": "At clinical cutoff (2 February 2023), the minimum and median follow-up durations were 10.5 and 14.0 months, respectively. A total of 239 PFS events occurred (Fig. 2a). Median investigator-assessed PFS (INV-PFS; primary outcome) was 9.5 months with ABCPem/Pac and 7.1 months with BCPem/Pac (stratified hazard ratio (HR): 0.84; 95% confidence interval (CI): 0.65, 1.09; P = 0.184) (Fig. 2a)."
+      },
+      "context": {
+        "location": "Results › Patient disposition and baseline characteristics",
+        "text": "From 9 April 2020 to 18 March 2022, a total of 305 patients (ITT population) out of 626 patients screened were enrolled in IMpower151 at 24 sites distributed across China and randomized to the ABCPem/Pac (n = 152) and BCPem/Pac (n = 153) arms (Fig. 1 and Supplementary Table 1)."
+      },
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "median": 9.5,
+          "n": 152
+        },
+        {
+          "group": "BCPem/Pac",
+          "median": 7.1,
+          "n": 153
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "nEvents": 239,
+      "followUp": {
+        "statistic": "median",
+        "value": 14,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "40379995-irf",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Independent review of progression-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Results › Primary and secondary efficacy outcomes",
+        "text": "Median independent review facility-assessed PFS (IRF-PFS) was 9.5 months and 8.2 months in the ABCPem/Pac and BCPem/Pac arms, respectively (stratified HR: 0.88; 95% CI: 0.68, 1.15), consistent with INV-PFS (Extended Data Fig. 2)"
+      },
+      "context": {
+        "location": "Results › Patient disposition and baseline characteristics",
+        "text": "From 9 April 2020 to 18 March 2022, a total of 305 patients (ITT population) out of 626 patients screened were enrolled in IMpower151 at 24 sites distributed across China and randomized to the ABCPem/Pac (n = 152) and BCPem/Pac (n = 153) arms (Fig. 1 and Supplementary Table 1)."
+      },
+      "analysis": "secondary",
+      "group": "ABCPem/Pac",
+      "referenceGroup": "BCPem/Pac",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.88,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.68,
+        "upper": 1.15
+      },
+      "nAnalysed": 305,
+      "analysisSet": "intention-to-treat",
+      "model": {
+        "type": "cox",
+        "name": "Stratified Cox regression"
+      }
+    },
+    {
+      "id": "40379995-median-irf",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Independent review of progression-free survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Results › Primary and secondary efficacy outcomes",
+        "text": "Median independent review facility-assessed PFS (IRF-PFS) was 9.5 months and 8.2 months in the ABCPem/Pac and BCPem/Pac arms, respectively (stratified HR: 0.88; 95% CI: 0.68, 1.15), consistent with INV-PFS (Extended Data Fig. 2)"
+      },
+      "context": {
+        "location": "Results › Patient disposition and baseline characteristics",
+        "text": "From 9 April 2020 to 18 March 2022, a total of 305 patients (ITT population) out of 626 patients screened were enrolled in IMpower151 at 24 sites distributed across China and randomized to the ABCPem/Pac (n = 152) and BCPem/Pac (n = 153) arms (Fig. 1 and Supplementary Table 1)."
+      },
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "median": 9.5,
+          "n": 152
+        },
+        {
+          "group": "BCPem/Pac",
+          "median": 8.2,
+          "n": 153
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization"
+    },
+    {
+      "id": "40379995-sensitivity",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Investigator-assessed progression-free survival in sensitivity analysis",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Supplementary Table S2, page 4, 41591_2025_3658_MOESM1_ESM.pdf",
+        "text": "ABCPem/Pac BCPem/Pac (n=152) (n=153) Patients with an event, n (%) 114 (75.0) 125 (81.7) Median, months (95% CI) 8.54 (5.82, 8.54) 6.87 (5.55, 8.54) Stratified HR (95% CI) 0.86 (0.67, 1.11)"
+      },
+      "context": {
+        "location": "Results › Patient disposition and baseline characteristics",
+        "text": "From 9 April 2020 to 18 March 2022, a total of 305 patients (ITT population) out of 626 patients screened were enrolled in IMpower151 at 24 sites distributed across China and randomized to the ABCPem/Pac (n = 152) and BCPem/Pac (n = 153) arms (Fig. 1 and Supplementary Table 1)."
+      },
+      "analysis": "secondary",
+      "group": "ABCPem/Pac",
+      "referenceGroup": "BCPem/Pac",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.67,
+        "upper": 1.11
+      },
+      "nAnalysed": 305,
+      "analysisSet": "intention-to-treat",
+      "model": {
+        "type": "cox",
+        "name": "Stratified Cox regression"
+      }
+    },
+    {
+      "id": "40379995-median-sensitivity",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Investigator-assessed progression-free survival in sensitivity analysis",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Supplementary Table S2, page 4, 41591_2025_3658_MOESM1_ESM.pdf",
+        "text": "ABCPem/Pac BCPem/Pac (n=152) (n=153) Patients with an event, n (%) 114 (75.0) 125 (81.7) Median, months (95% CI) 8.54 (5.82, 8.54) 6.87 (5.55, 8.54) Stratified HR (95% CI) 0.86 (0.67, 1.11)"
+      },
+      "context": {
+        "location": "Results › Patient disposition and baseline characteristics",
+        "text": "From 9 April 2020 to 18 March 2022, a total of 305 patients (ITT population) out of 626 patients screened were enrolled in IMpower151 at 24 sites distributed across China and randomized to the ABCPem/Pac (n = 152) and BCPem/Pac (n = 153) arms (Fig. 1 and Supplementary Table 1)."
+      },
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "median": 8.54,
+          "n": 152,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.82,
+            "upper": 8.54
+          }
+        },
+        {
+          "group": "BCPem/Pac",
+          "median": 6.87,
+          "n": 153,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.55,
+            "upper": 8.54
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization"
+    },
+    {
+      "id": "40379995-os",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Results › Primary and secondary efficacy outcomes",
+        "text": "OS was relatively immature with 49% events at clinical cutoff due to the short follow-up duration. Median OS was 20.7 months in the ABCPem/Pac arm and 18.7 months in the BCPem/Pac arm (stratified HR: 0.93; 95% CI: 0.67, 1.28) (Fig. 3a)."
+      },
+      "context": {
+        "location": "Results › Patient disposition and baseline characteristics",
+        "text": "From 9 April 2020 to 18 March 2022, a total of 305 patients (ITT population) out of 626 patients screened were enrolled in IMpower151 at 24 sites distributed across China and randomized to the ABCPem/Pac (n = 152) and BCPem/Pac (n = 153) arms (Fig. 1 and Supplementary Table 1)."
+      },
+      "analysis": "secondary",
+      "group": "ABCPem/Pac",
+      "referenceGroup": "BCPem/Pac",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.93,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.67,
+        "upper": 1.28
+      },
+      "nAnalysed": 305,
+      "analysisSet": "intention-to-treat",
+      "maturity": {
+        "final": false,
+        "note": "Immature at the primary analysis with 49% of events."
+      },
+      "model": {
+        "type": "cox",
+        "name": "Stratified Cox regression"
+      }
+    },
+    {
+      "id": "40379995-median-os",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Results › Primary and secondary efficacy outcomes",
+        "text": "OS was relatively immature with 49% events at clinical cutoff due to the short follow-up duration. Median OS was 20.7 months in the ABCPem/Pac arm and 18.7 months in the BCPem/Pac arm (stratified HR: 0.93; 95% CI: 0.67, 1.28) (Fig. 3a)."
+      },
+      "context": {
+        "location": "Results › Patient disposition and baseline characteristics",
+        "text": "From 9 April 2020 to 18 March 2022, a total of 305 patients (ITT population) out of 626 patients screened were enrolled in IMpower151 at 24 sites distributed across China and randomized to the ABCPem/Pac (n = 152) and BCPem/Pac (n = 153) arms (Fig. 1 and Supplementary Table 1)."
+      },
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "median": 20.7,
+          "n": 152
+        },
+        {
+          "group": "BCPem/Pac",
+          "median": 18.7,
+          "n": 153
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "maturity": {
+        "final": false,
+        "note": "Immature at the primary analysis with 49% of events."
+      }
+    },
+    {
+      "id": "40379995-os-final",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Supplementary Data S1, page 5, 41591_2025_3658_MOESM1_ESM.pdf",
+        "text": "The median OS in the ITT population was 22.5 months with ABCPem/Pac and 18.3 months with BCPem/Pac (HR, 0.79 [95 CI%: 0.59, 1.05]; Supplementary Data Figure S1)."
+      },
+      "context": {
+        "location": "Results › Patient disposition and baseline characteristics",
+        "text": "From 9 April 2020 to 18 March 2022, a total of 305 patients (ITT population) out of 626 patients screened were enrolled in IMpower151 at 24 sites distributed across China and randomized to the ABCPem/Pac (n = 152) and BCPem/Pac (n = 153) arms (Fig. 1 and Supplementary Table 1)."
+      },
+      "analysis": "exploratory",
+      "group": "ABCPem/Pac",
+      "referenceGroup": "BCPem/Pac",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.59,
+        "upper": 1.05
+      },
+      "nAnalysed": 305,
+      "analysisSet": "intention-to-treat",
+      "maturity": {
+        "final": true,
+        "note": "Exploratory August 2024 update after study closure."
+      },
+      "supersedes": "40379995-os"
+    },
+    {
+      "id": "40379995-median-os-final",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Supplementary Data S1, page 5, 41591_2025_3658_MOESM1_ESM.pdf",
+        "text": "The median OS in the ITT population was 22.5 months with ABCPem/Pac and 18.3 months with BCPem/Pac (HR, 0.79 [95 CI%: 0.59, 1.05]; Supplementary Data Figure S1)."
+      },
+      "context": {
+        "location": "Results › Patient disposition and baseline characteristics",
+        "text": "From 9 April 2020 to 18 March 2022, a total of 305 patients (ITT population) out of 626 patients screened were enrolled in IMpower151 at 24 sites distributed across China and randomized to the ABCPem/Pac (n = 152) and BCPem/Pac (n = 153) arms (Fig. 1 and Supplementary Table 1)."
+      },
+      "analysis": "exploratory",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "median": 22.5,
+          "n": 152
+        },
+        {
+          "group": "BCPem/Pac",
+          "median": 18.3,
+          "n": 153
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "maturity": {
+        "final": true,
+        "note": "Exploratory August 2024 update after study closure."
+      },
+      "supersedes": "40379995-median-os"
+    },
+    {
+      "id": "40379995-pfs-pdl-neg",
+      "cohort": "p516-im-pdl-neg",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease, PD-L1 on less than 1% of tumour cells",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Results › Primary and secondary efficacy outcomes",
+        "text": "No difference in PFS was observed by PD-L1 status in the TC < 1% (unstratified HR: 0.80; 95% CI: 0.56, 1.15), TC ≥ 1% (unstratified HR: 0.86; 95% CI: 0.60, 1.23), TC < 50% (unstratified HR: 0.83; 95% CI: 0.62, 1.12) and TC ≥ 50% (unstratified HR: 0.90, 95% CI: 0.56, 1.46) subgroups."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "TC < 1% | 78 (51.3) | 68 (44.4)"
+      },
+      "analysis": "secondary",
+      "group": "ABCPem/Pac",
+      "referenceGroup": "BCPem/Pac",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.8,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 1.15
+      },
+      "model": {
+        "type": "cox",
+        "name": "Unstratified Cox regression"
+      },
+      "subgroup": {
+        "definition": "PD-L1 on less than 1% of tumour cells",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-im"
+      }
+    },
+    {
+      "id": "40379995-pfs-pdl-pos",
+      "cohort": "p516-im-pdl-pos",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease, PD-L1 on at least 1% of tumour cells",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Results › Primary and secondary efficacy outcomes",
+        "text": "No difference in PFS was observed by PD-L1 status in the TC < 1% (unstratified HR: 0.80; 95% CI: 0.56, 1.15), TC ≥ 1% (unstratified HR: 0.86; 95% CI: 0.60, 1.23), TC < 50% (unstratified HR: 0.83; 95% CI: 0.62, 1.12) and TC ≥ 50% (unstratified HR: 0.90, 95% CI: 0.56, 1.46) subgroups."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "TC ≥ 1% | 74 (48.7) | 85 (55.6)"
+      },
+      "analysis": "secondary",
+      "group": "ABCPem/Pac",
+      "referenceGroup": "BCPem/Pac",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 1.23
+      },
+      "model": {
+        "type": "cox",
+        "name": "Unstratified Cox regression"
+      },
+      "subgroup": {
+        "definition": "PD-L1 on at least 1% of tumour cells",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-im"
+      }
+    },
+    {
+      "id": "40379995-pfs-pdl-under",
+      "cohort": "p516-im-pdl-under",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease, PD-L1 on less than 50% of tumour cells",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Results › Primary and secondary efficacy outcomes",
+        "text": "No difference in PFS was observed by PD-L1 status in the TC < 1% (unstratified HR: 0.80; 95% CI: 0.56, 1.15), TC ≥ 1% (unstratified HR: 0.86; 95% CI: 0.60, 1.23), TC < 50% (unstratified HR: 0.83; 95% CI: 0.62, 1.12) and TC ≥ 50% (unstratified HR: 0.90, 95% CI: 0.56, 1.46) subgroups."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "TC < 50% | 106 (69.7) | 107 (69.9)"
+      },
+      "analysis": "secondary",
+      "group": "ABCPem/Pac",
+      "referenceGroup": "BCPem/Pac",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.83,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.62,
+        "upper": 1.12
+      },
+      "model": {
+        "type": "cox",
+        "name": "Unstratified Cox regression"
+      },
+      "subgroup": {
+        "definition": "PD-L1 on less than 50% of tumour cells",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-im"
+      }
+    },
+    {
+      "id": "40379995-pfs-pdl-high",
+      "cohort": "p516-im-pdl-high",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease, PD-L1 on at least 50% of tumour cells",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Results › Primary and secondary efficacy outcomes",
+        "text": "No difference in PFS was observed by PD-L1 status in the TC < 1% (unstratified HR: 0.80; 95% CI: 0.56, 1.15), TC ≥ 1% (unstratified HR: 0.86; 95% CI: 0.60, 1.23), TC < 50% (unstratified HR: 0.83; 95% CI: 0.62, 1.12) and TC ≥ 50% (unstratified HR: 0.90, 95% CI: 0.56, 1.46) subgroups."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "TC ≥ 50% | 46 (30.3) | 46 (30.1)"
+      },
+      "analysis": "secondary",
+      "group": "ABCPem/Pac",
+      "referenceGroup": "BCPem/Pac",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.9,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 1.46
+      },
+      "model": {
+        "type": "cox",
+        "name": "Unstratified Cox regression"
+      },
+      "subgroup": {
+        "definition": "PD-L1 on at least 50% of tumour cells",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-im"
+      }
+    },
+    {
+      "id": "40379995-pfs-male",
+      "cohort": "p516-im-male",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease, Men",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Results › Primary and secondary efficacy outcomes",
+        "text": "Unstratified HR for PFS comparing ABCPem/Pac with BCPem/Pac was 0.72 (95% CI: 0.52, 1.00) in male patients and 1.07 (95% CI: 0.71, 1.61) in female patients."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Male | 90 (59.2) | 91 (59.5)"
+      },
+      "analysis": "exploratory",
+      "group": "ABCPem/Pac",
+      "referenceGroup": "BCPem/Pac",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 1
+      },
+      "model": {
+        "type": "cox",
+        "name": "Unstratified Cox regression"
+      },
+      "subgroup": {
+        "definition": "Men",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-im"
+      }
+    },
+    {
+      "id": "40379995-pfs-female",
+      "cohort": "p516-im-female",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease, Women",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Results › Primary and secondary efficacy outcomes",
+        "text": "Unstratified HR for PFS comparing ABCPem/Pac with BCPem/Pac was 0.72 (95% CI: 0.52, 1.00) in male patients and 1.07 (95% CI: 0.71, 1.61) in female patients."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Female | 62 (40.8) | 62 (40.5)"
+      },
+      "analysis": "exploratory",
+      "group": "ABCPem/Pac",
+      "referenceGroup": "BCPem/Pac",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 1.07,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.71,
+        "upper": 1.61
+      },
+      "model": {
+        "type": "cox",
+        "name": "Unstratified Cox regression"
+      },
+      "subgroup": {
+        "definition": "Women",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-im"
+      }
+    },
+    {
+      "id": "40379995-pfs-mut",
+      "cohort": "p516-im-mut",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease, EGFR mutation group including ALK rearrangements",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Results › Primary and secondary efficacy outcomes",
+        "text": "Median INV-PFS was similar between the ABCPem/Pac and BCPem/Pac arms in the EGFR mutation subgroup (8.5 versus 8.3 months; unstratified HR: 0.86, 95% CI: 0.61, 1.21) and showed numerical differences in the wild-type (WT) subgroup (10.4 versus 7.0 months; unstratified HR: 0.81; 95% CI: 0.55, 1.19) (Extended Data Fig. 1a,b)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "EGFR mutations, n (%) c,d | 81 (53.3) | 82 (53.6)"
+      },
+      "analysis": "secondary",
+      "group": "ABCPem/Pac",
+      "referenceGroup": "BCPem/Pac",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.61,
+        "upper": 1.21
+      },
+      "model": {
+        "type": "cox",
+        "name": "Unstratified Cox regression"
+      },
+      "subgroup": {
+        "definition": "EGFR mutation group including ALK rearrangements",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-im"
+      }
+    },
+    {
+      "id": "40379995-median-pfs-mut",
+      "cohort": "p516-im-mut",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease, EGFR mutation group including ALK rearrangements",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Results › Primary and secondary efficacy outcomes",
+        "text": "Median INV-PFS was similar between the ABCPem/Pac and BCPem/Pac arms in the EGFR mutation subgroup (8.5 versus 8.3 months; unstratified HR: 0.86, 95% CI: 0.61, 1.21) and showed numerical differences in the wild-type (WT) subgroup (10.4 versus 7.0 months; unstratified HR: 0.81; 95% CI: 0.55, 1.19) (Extended Data Fig. 1a,b)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "EGFR mutations, n (%) c,d | 81 (53.3) | 82 (53.6)"
+      },
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "median": 8.5,
+          "n": 81
+        },
+        {
+          "group": "BCPem/Pac",
+          "median": 8.3,
+          "n": 82
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "EGFR mutation group including ALK rearrangements",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-im"
+      }
+    },
+    {
+      "id": "40379995-os-mut",
+      "cohort": "p516-im-mut",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease, EGFR mutation group including ALK rearrangements",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Results › Primary and secondary efficacy outcomes",
+        "text": "The unstratified HR of OS was 0.78 (95% CI: 0.49, 1.22) in the EGFR mutation subgroup and 1.11 (95% CI: 0.70, 1.75) in the WT subgroup (Extended Data Fig. 3a, b)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "EGFR mutations, n (%) c,d | 81 (53.3) | 82 (53.6)"
+      },
+      "analysis": "exploratory",
+      "group": "ABCPem/Pac",
+      "referenceGroup": "BCPem/Pac",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.78,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.49,
+        "upper": 1.22
+      },
+      "maturity": {
+        "final": false
+      },
+      "subgroup": {
+        "definition": "EGFR mutation group including ALK rearrangements",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-im"
+      }
+    },
+    {
+      "id": "40379995-os-mut-final",
+      "cohort": "p516-im-mut",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease, EGFR mutation group including ALK rearrangements",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Supplementary Data S1, page 5, 41591_2025_3658_MOESM1_ESM.pdf",
+        "text": "In the EGFR mutation subgroup, we observed OS benefit with ABCPem/Pac vs BCPem/Pac (median OS, 21.8 vs 16.9 months; HR, 0.65 [95% CI: 0.44, 0.97])."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "EGFR mutations, n (%) c,d | 81 (53.3) | 82 (53.6)"
+      },
+      "analysis": "exploratory",
+      "group": "ABCPem/Pac",
+      "referenceGroup": "BCPem/Pac",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.44,
+        "upper": 0.97
+      },
+      "maturity": {
+        "final": true
+      },
+      "supersedes": "40379995-os-mut",
+      "subgroup": {
+        "definition": "EGFR mutation group including ALK rearrangements",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-im"
+      }
+    },
+    {
+      "id": "40379995-median-os-mut-final",
+      "cohort": "p516-im-mut",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease, EGFR mutation group including ALK rearrangements",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Supplementary Data S1, page 5, 41591_2025_3658_MOESM1_ESM.pdf",
+        "text": "In the EGFR mutation subgroup, we observed OS benefit with ABCPem/Pac vs BCPem/Pac (median OS, 21.8 vs 16.9 months; HR, 0.65 [95% CI: 0.44, 0.97])."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "EGFR mutations, n (%) c,d | 81 (53.3) | 82 (53.6)"
+      },
+      "analysis": "exploratory",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "median": 21.8,
+          "n": 81
+        },
+        {
+          "group": "BCPem/Pac",
+          "median": 16.9,
+          "n": 82
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "maturity": {
+        "final": true
+      },
+      "subgroup": {
+        "definition": "EGFR mutation group including ALK rearrangements",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-im"
+      }
+    },
+    {
+      "id": "40379995-pfs-wt",
+      "cohort": "p516-im-wt",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease, Wild-type group",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Results › Primary and secondary efficacy outcomes",
+        "text": "Median INV-PFS was similar between the ABCPem/Pac and BCPem/Pac arms in the EGFR mutation subgroup (8.5 versus 8.3 months; unstratified HR: 0.86, 95% CI: 0.61, 1.21) and showed numerical differences in the wild-type (WT) subgroup (10.4 versus 7.0 months; unstratified HR: 0.81; 95% CI: 0.55, 1.19) (Extended Data Fig. 1a,b)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "EGFR WT, n (%) a,b | 71 (46.7) | 71 (46.4)"
+      },
+      "analysis": "secondary",
+      "group": "ABCPem/Pac",
+      "referenceGroup": "BCPem/Pac",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.81,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.55,
+        "upper": 1.19
+      },
+      "model": {
+        "type": "cox",
+        "name": "Unstratified Cox regression"
+      },
+      "subgroup": {
+        "definition": "Wild-type group",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-im"
+      }
+    },
+    {
+      "id": "40379995-median-pfs-wt",
+      "cohort": "p516-im-wt",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease, Wild-type group",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Results › Primary and secondary efficacy outcomes",
+        "text": "Median INV-PFS was similar between the ABCPem/Pac and BCPem/Pac arms in the EGFR mutation subgroup (8.5 versus 8.3 months; unstratified HR: 0.86, 95% CI: 0.61, 1.21) and showed numerical differences in the wild-type (WT) subgroup (10.4 versus 7.0 months; unstratified HR: 0.81; 95% CI: 0.55, 1.19) (Extended Data Fig. 1a,b)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "EGFR WT, n (%) a,b | 71 (46.7) | 71 (46.4)"
+      },
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "median": 10.4,
+          "n": 71
+        },
+        {
+          "group": "BCPem/Pac",
+          "median": 7,
+          "n": 71
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Wild-type group",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-im"
+      }
+    },
+    {
+      "id": "40379995-os-wt",
+      "cohort": "p516-im-wt",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease, Wild-type group",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Results › Primary and secondary efficacy outcomes",
+        "text": "The unstratified HR of OS was 0.78 (95% CI: 0.49, 1.22) in the EGFR mutation subgroup and 1.11 (95% CI: 0.70, 1.75) in the WT subgroup (Extended Data Fig. 3a, b)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "EGFR WT, n (%) a,b | 71 (46.7) | 71 (46.4)"
+      },
+      "analysis": "exploratory",
+      "group": "ABCPem/Pac",
+      "referenceGroup": "BCPem/Pac",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 1.11,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.7,
+        "upper": 1.75
+      },
+      "maturity": {
+        "final": false
+      },
+      "subgroup": {
+        "definition": "Wild-type group",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-im"
+      }
+    },
+    {
+      "id": "40379995-os-wt-final",
+      "cohort": "p516-im-wt",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease, Wild-type group",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Supplementary Data S1, page 5, 41591_2025_3658_MOESM1_ESM.pdf",
+        "text": "However, in the wild-type subgroup, OS benefit with ABCPem/Pac vs BCPem/Pac was not observed (median OS, 22.5 vs 21.3 months; HR, 0.96 [95% CI: 0.63, 1.47])."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "EGFR WT, n (%) a,b | 71 (46.7) | 71 (46.4)"
+      },
+      "analysis": "exploratory",
+      "group": "ABCPem/Pac",
+      "referenceGroup": "BCPem/Pac",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.96,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.63,
+        "upper": 1.47
+      },
+      "maturity": {
+        "final": true
+      },
+      "supersedes": "40379995-os-wt",
+      "subgroup": {
+        "definition": "Wild-type group",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-im"
+      }
+    },
+    {
+      "id": "40379995-median-os-wt-final",
+      "cohort": "p516-im-wt",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease, Wild-type group",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Supplementary Data S1, page 5, 41591_2025_3658_MOESM1_ESM.pdf",
+        "text": "However, in the wild-type subgroup, OS benefit with ABCPem/Pac vs BCPem/Pac was not observed (median OS, 22.5 vs 21.3 months; HR, 0.96 [95% CI: 0.63, 1.47])."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "EGFR WT, n (%) a,b | 71 (46.7) | 71 (46.4)"
+      },
+      "analysis": "exploratory",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "median": 22.5,
+          "n": 71
+        },
+        {
+          "group": "BCPem/Pac",
+          "median": 21.3,
+          "n": 71
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "maturity": {
+        "final": true
+      },
+      "subgroup": {
+        "definition": "Wild-type group",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-im"
+      }
+    },
+    {
+      "id": "40379995-orr",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Confirmed objective response",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Results › Primary and secondary efficacy outcomes",
+        "text": "Confirmed objective response rate (ORR) was 48% in the ABCPem/Pac arm (73 of 152 patients) and 50% in the BCPem/Pac arm (76 of 153 patients) (Extended Data Table 1). Confirmed complete response occurred in 0 and 1 (1%) of patients in the ABCPem/Pac and BCPem/Pac arms, respectively."
+      },
+      "analysis": "secondary",
+      "assessment": "Investigator review under RECIST with repeat confirmation",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "numerator": 73,
+          "denominator": 152,
+          "percent": 48
+        },
+        {
+          "group": "BCPem/Pac",
+          "numerator": 76,
+          "denominator": 153,
+          "percent": 50
+        }
+      ]
+    },
+    {
+      "id": "40379995-cr",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Confirmed complete response",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Results › Primary and secondary efficacy outcomes",
+        "text": "Confirmed objective response rate (ORR) was 48% in the ABCPem/Pac arm (73 of 152 patients) and 50% in the BCPem/Pac arm (76 of 153 patients) (Extended Data Table 1). Confirmed complete response occurred in 0 and 1 (1%) of patients in the ABCPem/Pac and BCPem/Pac arms, respectively."
+      },
+      "analysis": "secondary",
+      "assessment": "Investigator review under RECIST with repeat confirmation",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "numerator": 0,
+          "denominator": 152
+        },
+        {
+          "group": "BCPem/Pac",
+          "numerator": 1,
+          "denominator": 153
+        }
+      ]
+    },
+    {
+      "id": "40379995-dor",
+      "cohort": "p516-im-responders",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Duration of confirmed response",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Results › Primary and secondary efficacy outcomes",
+        "text": "In patients who had a confirmed response, median duration of response (DOR) was 11.3 months with ABCPem/Pac and 8.3 months with BCPem/Pac."
+      },
+      "context": {
+        "location": "Results › Primary and secondary efficacy outcomes",
+        "text": "Confirmed objective response rate (ORR) was 48% in the ABCPem/Pac arm (73 of 152 patients) and 50% in the BCPem/Pac arm (76 of 153 patients) (Extended Data Table 1). Confirmed complete response occurred in 0 and 1 (1%) of patients in the ABCPem/Pac and BCPem/Pac arms, respectively."
+      },
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "median": 11.3,
+          "n": 73
+        },
+        {
+          "group": "BCPem/Pac",
+          "median": 8.3,
+          "n": 76
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "first-response",
+      "subgroup": {
+        "definition": "Confirmed responders",
+        "basis": "observed-outcome",
+        "containedIn": "p516-im"
+      }
+    },
+    {
+      "id": "40379995-ae",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Any adverse event",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Table 2",
+        "text": "All-grade AE, any cause | 151 (99.3) | 153 (100)"
+      },
+      "assessment": "Safety population through the primary data cut, CTCAE",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "numerator": 151,
+          "denominator": 152,
+          "percent": 99.3
+        },
+        {
+          "group": "BCPem/Pac",
+          "numerator": 153,
+          "denominator": 153,
+          "percent": 100.0
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "n (%) | ABCPem/Pac (n = 152) | BCPem/Pac (n = 153)"
+      },
+      "analysisSet": "safety"
+    },
+    {
+      "id": "40379995-g34",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Highest adverse event grade 3 or 4",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Table 2",
+        "text": "Grades 3 and 4 a | 101 (66.4) | 94 (61.4)"
+      },
+      "assessment": "Safety population through the primary data cut, CTCAE",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "numerator": 101,
+          "denominator": 152,
+          "percent": 66.4
+        },
+        {
+          "group": "BCPem/Pac",
+          "numerator": 94,
+          "denominator": 153,
+          "percent": 61.4
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "n (%) | ABCPem/Pac (n = 152) | BCPem/Pac (n = 153)"
+      },
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "40379995-fatal",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Fatal adverse event",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Table 2",
+        "text": "Grade 5 | 12 (7.9) | 12 (7.8)"
+      },
+      "assessment": "Safety population through the primary data cut, CTCAE",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "numerator": 12,
+          "denominator": 152,
+          "percent": 7.9
+        },
+        {
+          "group": "BCPem/Pac",
+          "numerator": 12,
+          "denominator": 153,
+          "percent": 7.8
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "n (%) | ABCPem/Pac (n = 152) | BCPem/Pac (n = 153)"
+      },
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      }
+    },
+    {
+      "id": "40379995-trae",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Any treatment-related adverse event",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Table 2",
+        "text": "All-grade AE, treatment-related b | 150 (98.7) | 153 (100)"
+      },
+      "assessment": "Safety population through the primary data cut, CTCAE",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "numerator": 150,
+          "denominator": 152,
+          "percent": 98.7
+        },
+        {
+          "group": "BCPem/Pac",
+          "numerator": 153,
+          "denominator": 153,
+          "percent": 100.0
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "n (%) | ABCPem/Pac (n = 152) | BCPem/Pac (n = 153)"
+      },
+      "analysisSet": "safety"
+    },
+    {
+      "id": "40379995-tr34",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Highest treatment-related adverse event grade 3 or 4",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Table 2",
+        "text": "Grades 3 and 4 a,c | 102 (67.1) | 95 (62.1)"
+      },
+      "assessment": "Safety population through the primary data cut, CTCAE",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "numerator": 102,
+          "denominator": 152,
+          "percent": 67.1
+        },
+        {
+          "group": "BCPem/Pac",
+          "numerator": 95,
+          "denominator": 153,
+          "percent": 62.1
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "n (%) | ABCPem/Pac (n = 152) | BCPem/Pac (n = 153)"
+      },
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "40379995-tr5",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Fatal treatment-related adverse event",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Table 2",
+        "text": "Grade 5 | 9 (5.9) | 10 (6.5)"
+      },
+      "assessment": "Safety population through the primary data cut, CTCAE",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "numerator": 9,
+          "denominator": 152,
+          "percent": 5.9
+        },
+        {
+          "group": "BCPem/Pac",
+          "numerator": 10,
+          "denominator": 153,
+          "percent": 6.5
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "n (%) | ABCPem/Pac (n = 152) | BCPem/Pac (n = 153)"
+      },
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      }
+    },
+    {
+      "id": "40379995-serious",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Serious adverse event",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Table 2",
+        "text": "Serious AE | 64 (42.1) | 52 (34.0)"
+      },
+      "assessment": "Safety population through the primary data cut, CTCAE",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "numerator": 64,
+          "denominator": 152,
+          "percent": 42.1
+        },
+        {
+          "group": "BCPem/Pac",
+          "numerator": 52,
+          "denominator": 153,
+          "percent": 34.0
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "n (%) | ABCPem/Pac (n = 152) | BCPem/Pac (n = 153)"
+      },
+      "analysisSet": "safety"
+    },
+    {
+      "id": "40379995-trsae",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Serious treatment-related adverse event",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Table 2",
+        "text": "Treatment-related b | 56 (36.8) | 49 (32.0)"
+      },
+      "assessment": "Safety population through the primary data cut, CTCAE",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "numerator": 56,
+          "denominator": 152,
+          "percent": 36.8
+        },
+        {
+          "group": "BCPem/Pac",
+          "numerator": 49,
+          "denominator": 153,
+          "percent": 32.0
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "n (%) | ABCPem/Pac (n = 152) | BCPem/Pac (n = 153)"
+      },
+      "analysisSet": "safety"
+    },
+    {
+      "id": "40379995-stop",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Adverse event leading to withdrawal from any treatment",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Table 2",
+        "text": "AE leading to withdrawal from any treatment | 35 (23.0) | 23 (15.0)"
+      },
+      "assessment": "Safety population through the primary data cut, CTCAE",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "numerator": 35,
+          "denominator": 152,
+          "percent": 23.0
+        },
+        {
+          "group": "BCPem/Pac",
+          "numerator": 23,
+          "denominator": 153,
+          "percent": 15.0
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "n (%) | ABCPem/Pac (n = 152) | BCPem/Pac (n = 153)"
+      },
+      "analysisSet": "safety"
+    },
+    {
+      "id": "40379995-stop-atezo",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Adverse event leading to withdrawal of atezolizumab or placebo",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Table 2",
+        "text": "Atezolizumab | 11 (7.2) | 8 (5.2)"
+      },
+      "assessment": "Safety population through the primary data cut, CTCAE",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "numerator": 11,
+          "denominator": 152,
+          "percent": 7.2
+        },
+        {
+          "group": "BCPem/Pac",
+          "numerator": 8,
+          "denominator": 153,
+          "percent": 5.2
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "n (%) | ABCPem/Pac (n = 152) | BCPem/Pac (n = 153)"
+      },
+      "analysisSet": "safety"
+    },
+    {
+      "id": "40379995-stop-bev",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Adverse event leading to withdrawal of bevacizumab",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Table 2",
+        "text": "Bevacizumab | 22 (14.5) | 16 (10.5)"
+      },
+      "assessment": "Safety population through the primary data cut, CTCAE",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "numerator": 22,
+          "denominator": 152,
+          "percent": 14.5
+        },
+        {
+          "group": "BCPem/Pac",
+          "numerator": 16,
+          "denominator": 153,
+          "percent": 10.5
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "n (%) | ABCPem/Pac (n = 152) | BCPem/Pac (n = 153)"
+      },
+      "analysisSet": "safety"
+    },
+    {
+      "id": "40379995-aesi",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Adverse event of special interest for atezolizumab",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Table 2",
+        "text": "Atezolizumab AESI | 103 (67.8) | 109 (71.2)"
+      },
+      "assessment": "Safety population through the primary data cut, CTCAE",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "numerator": 103,
+          "denominator": 152,
+          "percent": 67.8
+        },
+        {
+          "group": "BCPem/Pac",
+          "numerator": 109,
+          "denominator": 153,
+          "percent": 71.2
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "n (%) | ABCPem/Pac (n = 152) | BCPem/Pac (n = 153)"
+      },
+      "analysisSet": "safety"
+    },
+    {
+      "id": "40379995-special34",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Grade 3 or 4 adverse event of special interest",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Table 2",
+        "text": "Grades 3 and 4 a | 17 (11.2) | 11 (7.2)"
+      },
+      "assessment": "Safety population through the primary data cut, CTCAE",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "numerator": 17,
+          "denominator": 152,
+          "percent": 11.2
+        },
+        {
+          "group": "BCPem/Pac",
+          "numerator": 11,
+          "denominator": 153,
+          "percent": 7.2
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "n (%) | ABCPem/Pac (n = 152) | BCPem/Pac (n = 153)"
+      },
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "40379995-special5",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Fatal adverse event of special interest",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Table 2",
+        "text": "Grade 5 | 2 (1.3) | 1 (0.7)"
+      },
+      "assessment": "Safety population through the primary data cut, CTCAE",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "numerator": 2,
+          "denominator": 152,
+          "percent": 1.3
+        },
+        {
+          "group": "BCPem/Pac",
+          "numerator": 1,
+          "denominator": 153,
+          "percent": 0.7
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "n (%) | ABCPem/Pac (n = 152) | BCPem/Pac (n = 153)"
+      },
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      }
+    },
+    {
+      "id": "40379995-steroid",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Adverse event of special interest requiring systemic corticosteroids",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Table 2",
+        "text": "Requiring use of systemic corticosteroid | 28 (18.4) | 15 (9.8)"
+      },
+      "assessment": "Safety population through the primary data cut, CTCAE",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "numerator": 28,
+          "denominator": 152,
+          "percent": 18.4
+        },
+        {
+          "group": "BCPem/Pac",
+          "numerator": 15,
+          "denominator": 153,
+          "percent": 9.8
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "n (%) | ABCPem/Pac (n = 152) | BCPem/Pac (n = 153)"
+      },
+      "analysisSet": "safety"
+    },
+    {
+      "id": "40379995-covid",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Confirmed or suspected COVID-19",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Table 2",
+        "text": "Confirmed/suspected COVID-19 | 20 (13.2) | 15 (9.8)"
+      },
+      "assessment": "Safety population through the primary data cut, CTCAE",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "numerator": 20,
+          "denominator": 152,
+          "percent": 13.2
+        },
+        {
+          "group": "BCPem/Pac",
+          "numerator": 15,
+          "denominator": 153,
+          "percent": 9.8
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "n (%) | ABCPem/Pac (n = 152) | BCPem/Pac (n = 153)"
+      },
+      "analysisSet": "safety"
+    },
+    {
+      "id": "40379995-deaths",
+      "cohort": "p516-im",
+      "population": "IMpower151, metastatic nonsquamous non-small-cell lung cancer in China before first chemotherapy for metastatic disease",
+      "endpoint": "Deaths at final study disposition",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283377/",
+        "location": "Supplementary Data Table S1, page 8, 41591_2025_3658_MOESM1_ESM.pdf",
+        "text": "Death 87 (57.2) 103 (67.3)"
+      },
+      "context": {
+        "location": "Results › Patient disposition and baseline characteristics",
+        "text": "From 9 April 2020 to 18 March 2022, a total of 305 patients (ITT population) out of 626 patients screened were enrolled in IMpower151 at 24 sites distributed across China and randomized to the ABCPem/Pac (n = 152) and BCPem/Pac (n = 153) arms (Fig. 1 and Supplementary Table 1)."
+      },
+      "analysis": "exploratory",
+      "assessment": "Final data cut after study closure",
+      "groups": [
+        {
+          "group": "ABCPem/Pac",
+          "numerator": 87,
+          "denominator": 152,
+          "percent": 57.2
+        },
+        {
+          "group": "BCPem/Pac",
+          "numerator": 103,
+          "denominator": 153,
+          "percent": 67.3
+        }
+      ]
+    }
+  ],
+  "40382284": [
+    {
+      "id": "40382284-stop-ae",
+      "cohort": "p516-mamoc",
+      "population": "MAMOC maintenance after bevacizumab for advanced ovarian, fallopian tube or primary peritoneal cancer",
+      "endpoint": "Treatment discontinuation due to adverse events",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173083/",
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "Despite the known benefits of PARPi as maintenance therapy for high-grade tumours, the treatment had to be terminated among some patients due to disease progression (NP = 9), adverse events (AE) or severe adverse events (SAE) (NP = 4) (Fig. 2e)."
+      },
+      "context": {
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "A total of 42 patients were recruited for the MAMOC trial and randomised into two groups: rucaparib (NP (#patients) = 28) and placebo (NP = 14) (Fig. 2a). All patients completed questionnaires at different treatment stages and wore an activity tracker. A subgroup of 15 patients (Circadian Cohort: 5 Placebo, 10 Rucaparib) provided saliva for the molecular profiling of their circadian clock (Fig. 2a)."
+      },
+      "analysis": "exploratory",
+      "assessment": "During maintenance therapy",
+      "groups": [
+        {
+          "group": "Both groups combined",
+          "numerator": 4,
+          "denominator": 42
+        }
+      ]
+    },
+    {
+      "id": "40382284-stop-pd",
+      "cohort": "p516-mamoc",
+      "population": "MAMOC maintenance after bevacizumab for advanced ovarian, fallopian tube or primary peritoneal cancer",
+      "endpoint": "Treatment discontinuation due to progression",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173083/",
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "Despite the known benefits of PARPi as maintenance therapy for high-grade tumours, the treatment had to be terminated among some patients due to disease progression (NP = 9), adverse events (AE) or severe adverse events (SAE) (NP = 4) (Fig. 2e)."
+      },
+      "context": {
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "A total of 42 patients were recruited for the MAMOC trial and randomised into two groups: rucaparib (NP (#patients) = 28) and placebo (NP = 14) (Fig. 2a). All patients completed questionnaires at different treatment stages and wore an activity tracker. A subgroup of 15 patients (Circadian Cohort: 5 Placebo, 10 Rucaparib) provided saliva for the molecular profiling of their circadian clock (Fig. 2a)."
+      },
+      "analysis": "exploratory",
+      "assessment": "During maintenance therapy",
+      "groups": [
+        {
+          "group": "Both groups combined",
+          "numerator": 9,
+          "denominator": 42
+        }
+      ]
+    },
+    {
+      "id": "40382284-qol-c30",
+      "cohort": "p516-mamoc",
+      "population": "MAMOC maintenance after bevacizumab for advanced ovarian, fallopian tube or primary peritoneal cancer",
+      "endpoint": "Symptom scale C30",
+      "endpointType": "patient-reported",
+      "kind": "comparison-test",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173083/",
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "In particular, quality of life assessments, based on the EORTC questionnaire, revealed a decline in the rucaparib group compared to the placebo group in the MAMOC Cohort (Symptom scale (QLQ-C30): p = 0.03; Symptom scale (OV28): p = 0.05; Fig. 3a and b) and in the Circadian Cohort (Symptom scale (QLQ-C30): p = 0.006, q = 0.015; Functional scale (OV28): p = 0.023, q = 0.04; Symptom scale (OV28): p = 0.003, q = 0.01; Fig. 3a and b)."
+      },
+      "context": {
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "A total of 42 patients were recruited for the MAMOC trial and randomised into two groups: rucaparib (NP (#patients) = 28) and placebo (NP = 14) (Fig. 2a). All patients completed questionnaires at different treatment stages and wore an activity tracker. A subgroup of 15 patients (Circadian Cohort: 5 Placebo, 10 Rucaparib) provided saliva for the molecular profiling of their circadian clock (Fig. 2a)."
+      },
+      "analysis": "exploratory",
+      "groups": [
+        "Rucaparib",
+        "Placebo"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "test": "Wilcoxon rank-sum"
+      }
+    },
+    {
+      "id": "40382284-qol-c30-subset",
+      "cohort": "p516-mamoc-clock",
+      "population": "MAMOC maintenance after bevacizumab for advanced ovarian, fallopian tube or primary peritoneal cancer",
+      "endpoint": "Symptom scale C30",
+      "endpointType": "patient-reported",
+      "kind": "comparison-test",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173083/",
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "In particular, quality of life assessments, based on the EORTC questionnaire, revealed a decline in the rucaparib group compared to the placebo group in the MAMOC Cohort (Symptom scale (QLQ-C30): p = 0.03; Symptom scale (OV28): p = 0.05; Fig. 3a and b) and in the Circadian Cohort (Symptom scale (QLQ-C30): p = 0.006, q = 0.015; Functional scale (OV28): p = 0.023, q = 0.04; Symptom scale (OV28): p = 0.003, q = 0.01; Fig. 3a and b)."
+      },
+      "context": {
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "A total of 42 patients were recruited for the MAMOC trial and randomised into two groups: rucaparib (NP (#patients) = 28) and placebo (NP = 14) (Fig. 2a). All patients completed questionnaires at different treatment stages and wore an activity tracker. A subgroup of 15 patients (Circadian Cohort: 5 Placebo, 10 Rucaparib) provided saliva for the molecular profiling of their circadian clock (Fig. 2a)."
+      },
+      "analysis": "exploratory",
+      "groups": [
+        "Rucaparib",
+        "Placebo"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.006,
+        "relation": "equal",
+        "test": "Wilcoxon rank-sum",
+        "falseDiscoveryRate": 0.015
+      },
+      "subgroup": {
+        "definition": "Participants providing saliva samples",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-mamoc"
+      }
+    },
+    {
+      "id": "40382284-qol-ov28",
+      "cohort": "p516-mamoc",
+      "population": "MAMOC maintenance after bevacizumab for advanced ovarian, fallopian tube or primary peritoneal cancer",
+      "endpoint": "Symptom scale OV28",
+      "endpointType": "patient-reported",
+      "kind": "comparison-test",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173083/",
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "In particular, quality of life assessments, based on the EORTC questionnaire, revealed a decline in the rucaparib group compared to the placebo group in the MAMOC Cohort (Symptom scale (QLQ-C30): p = 0.03; Symptom scale (OV28): p = 0.05; Fig. 3a and b) and in the Circadian Cohort (Symptom scale (QLQ-C30): p = 0.006, q = 0.015; Functional scale (OV28): p = 0.023, q = 0.04; Symptom scale (OV28): p = 0.003, q = 0.01; Fig. 3a and b)."
+      },
+      "context": {
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "A total of 42 patients were recruited for the MAMOC trial and randomised into two groups: rucaparib (NP (#patients) = 28) and placebo (NP = 14) (Fig. 2a). All patients completed questionnaires at different treatment stages and wore an activity tracker. A subgroup of 15 patients (Circadian Cohort: 5 Placebo, 10 Rucaparib) provided saliva for the molecular profiling of their circadian clock (Fig. 2a)."
+      },
+      "analysis": "exploratory",
+      "groups": [
+        "Rucaparib",
+        "Placebo"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "equal",
+        "test": "Wilcoxon rank-sum"
+      }
+    },
+    {
+      "id": "40382284-qol-ov28-subset",
+      "cohort": "p516-mamoc-clock",
+      "population": "MAMOC maintenance after bevacizumab for advanced ovarian, fallopian tube or primary peritoneal cancer",
+      "endpoint": "Symptom scale OV28",
+      "endpointType": "patient-reported",
+      "kind": "comparison-test",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173083/",
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "In particular, quality of life assessments, based on the EORTC questionnaire, revealed a decline in the rucaparib group compared to the placebo group in the MAMOC Cohort (Symptom scale (QLQ-C30): p = 0.03; Symptom scale (OV28): p = 0.05; Fig. 3a and b) and in the Circadian Cohort (Symptom scale (QLQ-C30): p = 0.006, q = 0.015; Functional scale (OV28): p = 0.023, q = 0.04; Symptom scale (OV28): p = 0.003, q = 0.01; Fig. 3a and b)."
+      },
+      "context": {
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "A total of 42 patients were recruited for the MAMOC trial and randomised into two groups: rucaparib (NP (#patients) = 28) and placebo (NP = 14) (Fig. 2a). All patients completed questionnaires at different treatment stages and wore an activity tracker. A subgroup of 15 patients (Circadian Cohort: 5 Placebo, 10 Rucaparib) provided saliva for the molecular profiling of their circadian clock (Fig. 2a)."
+      },
+      "analysis": "exploratory",
+      "groups": [
+        "Rucaparib",
+        "Placebo"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal",
+        "test": "Wilcoxon rank-sum",
+        "falseDiscoveryRate": 0.01
+      },
+      "subgroup": {
+        "definition": "Participants providing saliva samples",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-mamoc"
+      }
+    },
+    {
+      "id": "40382284-qol-ov28-function-subset",
+      "cohort": "p516-mamoc-clock",
+      "population": "MAMOC maintenance after bevacizumab for advanced ovarian, fallopian tube or primary peritoneal cancer",
+      "endpoint": "OV28 functional scale",
+      "endpointType": "patient-reported",
+      "kind": "comparison-test",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173083/",
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "In particular, quality of life assessments, based on the EORTC questionnaire, revealed a decline in the rucaparib group compared to the placebo group in the MAMOC Cohort (Symptom scale (QLQ-C30): p = 0.03; Symptom scale (OV28): p = 0.05; Fig. 3a and b) and in the Circadian Cohort (Symptom scale (QLQ-C30): p = 0.006, q = 0.015; Functional scale (OV28): p = 0.023, q = 0.04; Symptom scale (OV28): p = 0.003, q = 0.01; Fig. 3a and b)."
+      },
+      "context": {
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "A total of 42 patients were recruited for the MAMOC trial and randomised into two groups: rucaparib (NP (#patients) = 28) and placebo (NP = 14) (Fig. 2a). All patients completed questionnaires at different treatment stages and wore an activity tracker. A subgroup of 15 patients (Circadian Cohort: 5 Placebo, 10 Rucaparib) provided saliva for the molecular profiling of their circadian clock (Fig. 2a)."
+      },
+      "analysis": "exploratory",
+      "groups": [
+        "Rucaparib",
+        "Placebo"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.023,
+        "relation": "equal",
+        "test": "Wilcoxon rank-sum",
+        "falseDiscoveryRate": 0.04
+      },
+      "subgroup": {
+        "definition": "Participants providing saliva samples",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-mamoc"
+      }
+    },
+    {
+      "id": "40382284-fatigue-frequency",
+      "cohort": "p516-mamoc",
+      "population": "MAMOC maintenance after bevacizumab for advanced ovarian, fallopian tube or primary peritoneal cancer",
+      "endpoint": "Fatigue frequency",
+      "endpointType": "patient-reported",
+      "kind": "comparison-test",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173083/",
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "Furthermore, the rucaparib group depicted increased AE such as fatigue in the MAMOC Cohort (Fatigue frequency: p = 0.003, q = 0.05; fatigue severity: p = 0.018; fatigue perceived interference: p = 0.005, q = 0.05; Fig. 3c) and in the Circadian Cohort (Fatigue frequency: p = 0.0001, q = 0.001; fatigue severity: p = 0.002, q = 0.010; fatigue perceived interference: p = 0.0006, q = 0.015; Fig. 3c)."
+      },
+      "context": {
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "A total of 42 patients were recruited for the MAMOC trial and randomised into two groups: rucaparib (NP (#patients) = 28) and placebo (NP = 14) (Fig. 2a). All patients completed questionnaires at different treatment stages and wore an activity tracker. A subgroup of 15 patients (Circadian Cohort: 5 Placebo, 10 Rucaparib) provided saliva for the molecular profiling of their circadian clock (Fig. 2a)."
+      },
+      "analysis": "exploratory",
+      "groups": [
+        "Rucaparib",
+        "Placebo"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal",
+        "test": "Wilcoxon rank-sum",
+        "falseDiscoveryRate": 0.05
+      }
+    },
+    {
+      "id": "40382284-fatigue-frequency-subset",
+      "cohort": "p516-mamoc-clock",
+      "population": "MAMOC maintenance after bevacizumab for advanced ovarian, fallopian tube or primary peritoneal cancer",
+      "endpoint": "Fatigue frequency",
+      "endpointType": "patient-reported",
+      "kind": "comparison-test",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173083/",
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "Furthermore, the rucaparib group depicted increased AE such as fatigue in the MAMOC Cohort (Fatigue frequency: p = 0.003, q = 0.05; fatigue severity: p = 0.018; fatigue perceived interference: p = 0.005, q = 0.05; Fig. 3c) and in the Circadian Cohort (Fatigue frequency: p = 0.0001, q = 0.001; fatigue severity: p = 0.002, q = 0.010; fatigue perceived interference: p = 0.0006, q = 0.015; Fig. 3c)."
+      },
+      "context": {
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "A total of 42 patients were recruited for the MAMOC trial and randomised into two groups: rucaparib (NP (#patients) = 28) and placebo (NP = 14) (Fig. 2a). All patients completed questionnaires at different treatment stages and wore an activity tracker. A subgroup of 15 patients (Circadian Cohort: 5 Placebo, 10 Rucaparib) provided saliva for the molecular profiling of their circadian clock (Fig. 2a)."
+      },
+      "analysis": "exploratory",
+      "groups": [
+        "Rucaparib",
+        "Placebo"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "equal",
+        "test": "Wilcoxon rank-sum",
+        "falseDiscoveryRate": 0.001
+      },
+      "subgroup": {
+        "definition": "Participants providing saliva samples",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-mamoc"
+      }
+    },
+    {
+      "id": "40382284-fatigue-severity",
+      "cohort": "p516-mamoc",
+      "population": "MAMOC maintenance after bevacizumab for advanced ovarian, fallopian tube or primary peritoneal cancer",
+      "endpoint": "Fatigue severity",
+      "endpointType": "patient-reported",
+      "kind": "comparison-test",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173083/",
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "Furthermore, the rucaparib group depicted increased AE such as fatigue in the MAMOC Cohort (Fatigue frequency: p = 0.003, q = 0.05; fatigue severity: p = 0.018; fatigue perceived interference: p = 0.005, q = 0.05; Fig. 3c) and in the Circadian Cohort (Fatigue frequency: p = 0.0001, q = 0.001; fatigue severity: p = 0.002, q = 0.010; fatigue perceived interference: p = 0.0006, q = 0.015; Fig. 3c)."
+      },
+      "context": {
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "A total of 42 patients were recruited for the MAMOC trial and randomised into two groups: rucaparib (NP (#patients) = 28) and placebo (NP = 14) (Fig. 2a). All patients completed questionnaires at different treatment stages and wore an activity tracker. A subgroup of 15 patients (Circadian Cohort: 5 Placebo, 10 Rucaparib) provided saliva for the molecular profiling of their circadian clock (Fig. 2a)."
+      },
+      "analysis": "exploratory",
+      "groups": [
+        "Rucaparib",
+        "Placebo"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.018,
+        "relation": "equal",
+        "test": "Wilcoxon rank-sum"
+      }
+    },
+    {
+      "id": "40382284-fatigue-severity-subset",
+      "cohort": "p516-mamoc-clock",
+      "population": "MAMOC maintenance after bevacizumab for advanced ovarian, fallopian tube or primary peritoneal cancer",
+      "endpoint": "Fatigue severity",
+      "endpointType": "patient-reported",
+      "kind": "comparison-test",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173083/",
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "Furthermore, the rucaparib group depicted increased AE such as fatigue in the MAMOC Cohort (Fatigue frequency: p = 0.003, q = 0.05; fatigue severity: p = 0.018; fatigue perceived interference: p = 0.005, q = 0.05; Fig. 3c) and in the Circadian Cohort (Fatigue frequency: p = 0.0001, q = 0.001; fatigue severity: p = 0.002, q = 0.010; fatigue perceived interference: p = 0.0006, q = 0.015; Fig. 3c)."
+      },
+      "context": {
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "A total of 42 patients were recruited for the MAMOC trial and randomised into two groups: rucaparib (NP (#patients) = 28) and placebo (NP = 14) (Fig. 2a). All patients completed questionnaires at different treatment stages and wore an activity tracker. A subgroup of 15 patients (Circadian Cohort: 5 Placebo, 10 Rucaparib) provided saliva for the molecular profiling of their circadian clock (Fig. 2a)."
+      },
+      "analysis": "exploratory",
+      "groups": [
+        "Rucaparib",
+        "Placebo"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal",
+        "test": "Wilcoxon rank-sum",
+        "falseDiscoveryRate": 0.01
+      },
+      "subgroup": {
+        "definition": "Participants providing saliva samples",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-mamoc"
+      }
+    },
+    {
+      "id": "40382284-fatigue-perceived",
+      "cohort": "p516-mamoc",
+      "population": "MAMOC maintenance after bevacizumab for advanced ovarian, fallopian tube or primary peritoneal cancer",
+      "endpoint": "Fatigue perceived interference",
+      "endpointType": "patient-reported",
+      "kind": "comparison-test",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173083/",
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "Furthermore, the rucaparib group depicted increased AE such as fatigue in the MAMOC Cohort (Fatigue frequency: p = 0.003, q = 0.05; fatigue severity: p = 0.018; fatigue perceived interference: p = 0.005, q = 0.05; Fig. 3c) and in the Circadian Cohort (Fatigue frequency: p = 0.0001, q = 0.001; fatigue severity: p = 0.002, q = 0.010; fatigue perceived interference: p = 0.0006, q = 0.015; Fig. 3c)."
+      },
+      "context": {
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "A total of 42 patients were recruited for the MAMOC trial and randomised into two groups: rucaparib (NP (#patients) = 28) and placebo (NP = 14) (Fig. 2a). All patients completed questionnaires at different treatment stages and wore an activity tracker. A subgroup of 15 patients (Circadian Cohort: 5 Placebo, 10 Rucaparib) provided saliva for the molecular profiling of their circadian clock (Fig. 2a)."
+      },
+      "analysis": "exploratory",
+      "groups": [
+        "Rucaparib",
+        "Placebo"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.005,
+        "relation": "equal",
+        "test": "Wilcoxon rank-sum",
+        "falseDiscoveryRate": 0.05
+      }
+    },
+    {
+      "id": "40382284-fatigue-perceived-subset",
+      "cohort": "p516-mamoc-clock",
+      "population": "MAMOC maintenance after bevacizumab for advanced ovarian, fallopian tube or primary peritoneal cancer",
+      "endpoint": "Fatigue perceived interference",
+      "endpointType": "patient-reported",
+      "kind": "comparison-test",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173083/",
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "Furthermore, the rucaparib group depicted increased AE such as fatigue in the MAMOC Cohort (Fatigue frequency: p = 0.003, q = 0.05; fatigue severity: p = 0.018; fatigue perceived interference: p = 0.005, q = 0.05; Fig. 3c) and in the Circadian Cohort (Fatigue frequency: p = 0.0001, q = 0.001; fatigue severity: p = 0.002, q = 0.010; fatigue perceived interference: p = 0.0006, q = 0.015; Fig. 3c)."
+      },
+      "context": {
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "A total of 42 patients were recruited for the MAMOC trial and randomised into two groups: rucaparib (NP (#patients) = 28) and placebo (NP = 14) (Fig. 2a). All patients completed questionnaires at different treatment stages and wore an activity tracker. A subgroup of 15 patients (Circadian Cohort: 5 Placebo, 10 Rucaparib) provided saliva for the molecular profiling of their circadian clock (Fig. 2a)."
+      },
+      "analysis": "exploratory",
+      "groups": [
+        "Rucaparib",
+        "Placebo"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0006,
+        "relation": "equal",
+        "test": "Wilcoxon rank-sum",
+        "falseDiscoveryRate": 0.015
+      },
+      "subgroup": {
+        "definition": "Participants providing saliva samples",
+        "basis": "measured-characteristic",
+        "containedIn": "p516-mamoc"
+      }
+    },
+    {
+      "id": "40382284-per2",
+      "cohort": "p516-mamoc-clock",
+      "population": "MAMOC maintenance after bevacizumab for advanced ovarian, fallopian tube or primary peritoneal cancer",
+      "endpoint": "PER2 gene expression after rucaparib",
+      "endpointType": "biomarker",
+      "kind": "comparison-test",
+      "groupBasis": "repeated-measurement",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173083/",
+        "location": "Results › Characterisation of circadian clock-related changes in patients treated with rucaparib vs. placebo",
+        "text": "Interestingly, PER2 expression was significantly increased after the end of rucaparib therapy vs. baseline (p = 0.0014, q = 0.01)."
+      },
+      "context": {
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "Some patients in the rucaparib group also provided saliva samples after completing therapy but before starting any new anti-cancer treatment, forming the “rucaparib after the end of therapy (Rucaparib_A_EOT)” group."
+      },
+      "analysis": "primary",
+      "groups": [
+        "After rucaparib",
+        "Before rucaparib"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0014,
+        "relation": "equal",
+        "falseDiscoveryRate": 0.01
+      },
+      "direction": "Higher after treatment"
+    },
+    {
+      "id": "40382284-bmal1",
+      "cohort": "p516-mamoc-clock",
+      "population": "MAMOC maintenance after bevacizumab for advanced ovarian, fallopian tube or primary peritoneal cancer",
+      "endpoint": "BMAL1 gene expression",
+      "endpointType": "biomarker",
+      "kind": "stated-comparison",
+      "groupBasis": "repeated-measurement",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173083/",
+        "location": "Results › Characterisation of circadian clock-related changes in patients treated with rucaparib vs. placebo",
+        "text": "BMAL1 expression decreased in the rucaparib group as compared to the baseline."
+      },
+      "context": {
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "A subgroup of 15 patients (Circadian Cohort: 5 Placebo, 10 Rucaparib) provided saliva for the molecular profiling of their circadian clock (Fig. 2a)."
+      },
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "During rucaparib"
+        },
+        {
+          "group": "Before rucaparib"
+        }
+      ],
+      "direction": "Lower during treatment"
+    },
+    {
+      "id": "40382284-parp1",
+      "cohort": "p516-mamoc-clock",
+      "population": "MAMOC maintenance after bevacizumab for advanced ovarian, fallopian tube or primary peritoneal cancer",
+      "endpoint": "PARP1 gene expression",
+      "endpointType": "biomarker",
+      "kind": "stated-comparison",
+      "groupBasis": "repeated-measurement",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173083/",
+        "location": "Results › Characterisation of circadian clock-related changes in patients treated with rucaparib vs. placebo",
+        "text": "Conversely, PARP1 expression was higher in the rucaparib group vs. baseline."
+      },
+      "context": {
+        "location": "Results › Study design overview and descriptive analysis of clinical outcomes",
+        "text": "A subgroup of 15 patients (Circadian Cohort: 5 Placebo, 10 Rucaparib) provided saliva for the molecular profiling of their circadian clock (Fig. 2a)."
+      },
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "During rucaparib"
+        },
+        {
+          "group": "Before rucaparib"
+        }
+      ],
+      "direction": "Higher during treatment"
+    },
+    {
+      "kind": "correlation",
+      "population": "MAMOC maintenance after bevacizumab for advanced ovarian, fallopian tube or primary peritoneal cancer, Rucaparib group in the circadian substudy",
+      "variables": [
+        "PER2 amplitude",
+        "Memory problems"
+      ],
+      "coefficient": "spearman",
+      "value": 0.883,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.2,
+        "upper": 1
+      },
+      "hypothesisTest": {
+        "pValue": 0.008,
+        "relation": "equal"
+      },
+      "source": {
+        "location": "Results › Characterisation of circadian clock-related changes in patients treated with rucaparib vs. placebo",
+        "text": "In particular, PER2 amplitude showed a strong significant positive correlation with memory problems (ρ = 0.883, 95% CI [0.2, 1]; p = 0.008) and fatigue frequency (ρ = 0.942, 95% CI [0.33, 1]; p = 0.005) in the rucaparib group (Table S9).",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173083/"
+      }
+    },
+    {
+      "kind": "correlation",
+      "population": "MAMOC maintenance after bevacizumab for advanced ovarian, fallopian tube or primary peritoneal cancer, Rucaparib group in the circadian substudy",
+      "variables": [
+        "PER2 amplitude",
+        "Fatigue frequency"
+      ],
+      "coefficient": "spearman",
+      "value": 0.942,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.33,
+        "upper": 1
+      },
+      "hypothesisTest": {
+        "pValue": 0.005,
+        "relation": "equal"
+      },
+      "source": {
+        "location": "Results › Characterisation of circadian clock-related changes in patients treated with rucaparib vs. placebo",
+        "text": "In particular, PER2 amplitude showed a strong significant positive correlation with memory problems (ρ = 0.883, 95% CI [0.2, 1]; p = 0.008) and fatigue frequency (ρ = 0.942, 95% CI [0.33, 1]; p = 0.005) in the rucaparib group (Table S9).",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173083/"
+      }
+    },
+    {
+      "kind": "correlation",
+      "population": "MAMOC maintenance after bevacizumab for advanced ovarian, fallopian tube or primary peritoneal cancer, Placebo group in the circadian substudy",
+      "variables": [
+        "PER2 amplitude",
+        "Memory problems"
+      ],
+      "coefficient": "spearman",
+      "value": -0.3,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -1,
+        "upper": 1
+      },
+      "hypothesisTest": {
+        "pValue": 0.62,
+        "relation": "equal"
+      },
+      "source": {
+        "location": "Results › Characterisation of circadian clock-related changes in patients treated with rucaparib vs. placebo",
+        "text": "While in the placebo group, PER2 amplitude showed a negative correlation with memory problems (ρ = −0.3, 95% CI [−1, 1]; p = 0.62) and a weaker positive correlation with fatigue frequency (ρ = 0.102, 95% CI [−1, 1]; p = 0.86) (Fig. 5a–d).",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173083/"
+      }
+    },
+    {
+      "kind": "correlation",
+      "population": "MAMOC maintenance after bevacizumab for advanced ovarian, fallopian tube or primary peritoneal cancer, Placebo group in the circadian substudy",
+      "variables": [
+        "PER2 amplitude",
+        "Fatigue frequency"
+      ],
+      "coefficient": "spearman",
+      "value": 0.102,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -1,
+        "upper": 1
+      },
+      "hypothesisTest": {
+        "pValue": 0.86,
+        "relation": "equal"
+      },
+      "source": {
+        "location": "Results › Characterisation of circadian clock-related changes in patients treated with rucaparib vs. placebo",
+        "text": "While in the placebo group, PER2 amplitude showed a negative correlation with memory problems (ρ = −0.3, 95% CI [−1, 1]; p = 0.62) and a weaker positive correlation with fatigue frequency (ρ = 0.102, 95% CI [−1, 1]; p = 0.86) (Fig. 5a–d).",
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173083/"
+      }
+    }
+  ]
+}

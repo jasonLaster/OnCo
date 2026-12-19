@@ -94,9 +94,6 @@ ascembl("subgroups", "objective-response",
   "The authors described higher major molecular response rates with asciminib across groups defined by why patients stopped their previous inhibitor.",
   "The report gives no interaction test to establish whether the size of the benefit differed between resistance and intolerance.",
   "randomized-subgroup");
-ascembl("severe", "adverse-event",
-  "Grade 3 or higher adverse events occurred in 56.4% on asciminib and 68.4% on bosutinib.",
-  "Exposure was longer with asciminib, so the time at risk differed.");
 ascembl("adjustment", "adverse-event",
   "Adverse events led to a dose change or interruption in 42.3% on asciminib and 64.5% on bosutinib.");
 ascembl("deaths", "adverse-event",

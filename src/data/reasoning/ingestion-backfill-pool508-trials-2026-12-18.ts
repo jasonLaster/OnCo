@@ -59,6 +59,8 @@ const additions = {
 // superseded ENHANCE-2 cut and the conflicting KEYNOTE-859 discontinuation estimates.
 export const pool508 = definePool({
   pool: 508, results: batch, additions, designs, limits,
+  // ENHANCE-2 reports separate fitness strata. KEYNOTE-859 reports regional and nested CPS groups.
+  rules: { kind: r => r.endpointType === "safety" ? "safety" : "rate" },
   readings: [
     ["40009500-nonintensive-hr", "nonintensive", "overall-survival", "nonintensive", "Among ENHANCE-2 participants with untreated TP53-mutated acute myeloid leukaemia who could not receive intensive therapy, the final hazard ratio for death with magrolimab plus azacitidine versus venetoclax plus azacitidine was 1.132 (95% CI 0.783 to 1.637)."],
     ["40009500-nonintensive-median", "nonintensive", "overall-survival", "nonintensive", "Among ENHANCE-2 participants with untreated TP53-mutated acute myeloid leukaemia who could not receive intensive therapy, median survival was 4.4 versus 6.6 months with magrolimab plus azacitidine versus venetoclax plus azacitidine (101 versus 104 people)."],

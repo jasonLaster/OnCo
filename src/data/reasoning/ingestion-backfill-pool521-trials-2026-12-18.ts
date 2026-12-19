@@ -177,11 +177,10 @@ export const pool521 = definePool({
     ["40614118-cm800-os-42", "cm800", "overall-survival", "surv", "In CheckMate 800 for advanced renal cell carcinoma, with nivolumab and ipilimumab given together versus sequentially, overall survival at 42 months was 53.5% versus 45.5% among 104 people."],
   ],
   rules: {
-    // MORPHO randomised maintenance, while conditioning intensity was chosen before transplant.
-    // The AtTEnd placebo-arm comparison describes prognosis within a single assigned arm.
+    // AtTEnd and MORPHO report exploratory strata. CheckMate 742 and 800 describe
+    // outcomes by infusion method without formal efficacy comparisons.
     kind: (r, { design }) => r.endpointType === "safety" ? "safety"
-      : design === designs.placebo || design === designs.mac || design === designs.gilt || design === designs.en
-        || r.kind === "interaction-test" ? "rate" : "effect",
+      : design === designs.placebo ? "prognosis" : "rate",
     inference: (r, { design }) => design === designs.en ? "single-arm"
       : design === designs.mac ? "observational-comparison" : design === designs.placebo ? "prognostic-association"
       : r.endpointType === "safety" ? "rate-description"

@@ -34,31 +34,25 @@ const limits = {
   "tox": "Only treated participants contributed to safety. They generally took gilteritinib for longer than chemotherapy. The percentages do not account for exposure time or establish differences between regions."
 };
 
-// The COMMODORE rows here come from its exploratory regional analysis. Keep the randomised
-// comparison within each region without claiming an effect across the trial.
-const subgroupKind = (design: PoolDesign): "rate" | "effect" => design === designs.gilt ? "rate" : "effect";
-
 // Each report gives the same overall-survival comparison in three disjoint groups.
 // Show the full set together without treating the groups as independent trials or
 // interpreting a difference between point estimates as a test of interaction.
 function survivalByGroup(
   id: string, design: typeof designs.keynote | typeof designs.gilt, statement: string,
-  groups: { result: string; limit: string; unplannedOrUnclear?: boolean; crossesNull?: boolean }[],
+  groups: { result: string; limit: string; unplannedOrUnclear?: boolean }[],
 ): Omit<SliceAdditions[string], "cohorts"> {
   const { population, comparatorKind } = design;
-  const kind = subgroupKind(design);
   const arms = { intervention: [...design.intervention], comparator: [...design.comparator] };
   return {
     bindings: groups.map(({ result }) => ({ result, population, ...arms, comparatorKind, endpoint: "overall-survival" })),
     claims: [{
-      id, statement, kind, situation: population, ...arms,
+      id, statement, kind: "rate", situation: population, ...arms,
       outcome: { endpoint: "overall-survival", timeOrigin: "randomization" },
-      evidence: groups.map(({ result, limit, unplannedOrUnclear, crossesNull }) => ({
+      evidence: groups.map(({ result, limit, unplannedOrUnclear }) => ({
         result, direction: "supports", inference: "randomized-subgroup",
         applicability: {
           analysis: limit,
           ...(unplannedOrUnclear ? { subgroup: limit } : {}),
-          ...(kind === "effect" && crossesNull ? { imprecise: "The confidence interval includes both benefit and harm." } : {}),
         },
       })),
     }],
@@ -98,8 +92,8 @@ const additions = {
       "In KEYNOTE-921 for previously treated metastatic castration-resistant prostate cancer, the hazard ratios for death with pembrolizumab versus placebo alongside docetaxel and prednisone were 0.71 (95% confidence interval 0.51 to 0.98) for PD-L1-positive disease, 0.99 (0.81 to 1.21) for PD-L1-negative disease and 0.72 (0.38 to 1.34) for unevaluable or unknown status.",
       [
         { result: "40043230-os-pos", limit: limits.pd, unplannedOrUnclear: true },
-        { result: "40043230-os-neg", limit: limits.pd, unplannedOrUnclear: true, crossesNull: true },
-        { result: "40043230-os-unk", limit: limits.pd, unplannedOrUnclear: true, crossesNull: true },
+        { result: "40043230-os-neg", limit: limits.pd, unplannedOrUnclear: true },
+        { result: "40043230-os-unk", limit: limits.pd, unplannedOrUnclear: true },
       ],
     ),
   },
@@ -127,10 +121,9 @@ const additions = {
 export const pool509 = definePool({
   pool: 509, results: batch, additions, designs, limits,
   rules: {
-    kind: (r, { design }) => r.endpointType === "safety" ? "safety"
+    kind: r => r.endpointType === "safety" ? "safety"
       : r.groupBasis === "measured-characteristic" ? "prognosis"
-      : r.groupBasis === "single-group" ? "rate"
-      : r.subgroup ? subgroupKind(design) : "effect",
+      : r.groupBasis === "single-group" || r.subgroup ? "rate" : "effect",
     inference: r => r.endpointType === "safety" ? "rate-description" : r.groupBasis === "measured-characteristic" ? "prognostic-association" : r.groupBasis === "single-group" ? "observational-rate" : r.subgroup ? "randomized-subgroup" : "randomized-comparison",
     uncontrolled: { when: r => r.groupBasis === "single-group", note: "There was no comparison group for this estimate." },
   },

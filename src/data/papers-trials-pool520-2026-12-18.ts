@@ -77,7 +77,7 @@ export const papersPool520: PaperInput[] = [
       "Side effects led 51% and 33%, respectively, to stop at least one study treatment.",
     ],
     whatItMeans: "These estimates describe the East Asian participants in the global trial. They cannot establish whether the benefit varies by region.",
-    caveats: ["The trial reserved no statistical error allowance for these exploratory comparisons. The PD-L1 subgroup overlaps the regional group. Survival landmark figures and the supplementary exposure spreadsheet could not be verified as text."],
+    caveats: ["The trial reserved no statistical error allowance for these exploratory comparisons. The PD-L1 subgroup overlaps the regional group. The paper counts follow-up from randomisation but does not explicitly define the starting points for progression-free or overall survival. The supplementary exposure spreadsheet could not be verified."],
   },
 ];
 

@@ -116,7 +116,7 @@ export const issuesWaveATrials: TrialInput[] = [
     ],
     replication: "No other trial compared dacomitinib with gefitinib first line; FLAURA compared osimertinib with gefitinib or erlotinib and became the usual first-line standard.",
     drugs: ["dacomitinib", "gefitinib"], cancers: ["nsclc", "egfr-mutant-nsclc"], targets: ["egfr"], technologies: ["kinase-inhibitors"], terms: ["egfr-exon19-l858r", "tki-term", "brain-metastases"],
-    companies: ["pfizer"], people: ["wu-yi-long", "tony-mok"], related: ["flaura"], keyPapers: ["paper-archer-1050-lancet-oncol-2017", "paper-archer-1050-os-jco-2018"],
+    companies: ["pfizer"], people: ["wu-yi-long", "tony-mok"], related: ["flaura"], keyPapers: ["paper-archer-1050-lancet-oncol-2017", "paper-archer-1050-os-jco-2018", "paper-archer-1050-skin-ae-pu-2024"],
     links: [ct("NCT01774721"), { label: "The Lancet Oncology 2017", url: DOI.archer }, { label: "Journal of Clinical Oncology 2018 (overall survival)", url: DOI.archerOs }, { label: "Vizimpro label (DailyMed)", url: LABEL.vizimpro }] }),
 
   // Issue 69: ROCKstar, the registration study behind belumosudil's 2021 approval. Its registry condition (chronic GVHD) is not a

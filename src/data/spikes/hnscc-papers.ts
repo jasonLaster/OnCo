@@ -79,7 +79,7 @@ const spike: Spike = {
   entities: papers,
   patch: { keyPapers: papers.map(p => p.id) },
   supplements: [
-    { id: "keynote-048", keyPapers: ["paper-keynote-048-jco-2022-cps", "paper-keynote-048-jco-2023", "paper-keynote-048-ejc-2025", "paper-keynote-048-ijc-2026-reconstructed"] },
+    { id: "keynote-048", keyPapers: ["paper-keynote-048-jco-2022-cps", "paper-keynote-048-jco-2023", "paper-keynote-048-ejc-2025", "paper-keynote-048-ijc-2026-reconstructed", "paper-keynote-048-japan-5yr-oridate-2024"] },
     { id: "checkmate-141", keyPapers: ["paper-checkmate-141-oral-oncol-2018"] },
   ],
 };

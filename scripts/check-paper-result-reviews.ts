@@ -41,7 +41,9 @@ export async function checkReviews(pmids?: string[]): Promise<string[]> {
     if (!all[pmid]) { problems.push(`${pmid}: no results for this paper`); continue; }
     const context = contexts[pmid] ?? {};
     for (const [label, e] of Object.entries(review.endpoints ?? {})) {
-      if (e.canonical === "adverse-events" && !ANY_ADVERSE_EVENT.test(label)) problems.push(`${pmid} ${label}: names one event, so it is adverse-event-term, not adverse-events`);
+      if (e.canonical === "adverse-events" && !ANY_ADVERSE_EVENT.test(label)) {
+        problems.push(`${pmid} ${label}: if the label names one event, use adverse-event-term. If the endpoint covers any adverse event, keep adverse-events and include "adverse event" in the result and review labels.`);
+      }
     }
     for (const [label, g] of Object.entries(review.groups ?? {})) {
       for (const d of g.drugIds ?? []) if (graph().get(d)?.kind !== "drug") problems.push(`${pmid} ${label}: ${d} is not a drug in the corpus`);

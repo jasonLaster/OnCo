@@ -11,7 +11,7 @@ async function main() {
   const { poolFindings } = await import("./gate-diagnostics");
   const { argumentGraph, decisionModels } = await import("@/data/reasoning");
   const g = argumentGraph();
-  const { results, matched, strata, numbers, surrogates, stale } = poolFindings(g, decisionModels, pmids);
+  const { results, matched, strata, numbers, surrogates, stale, superseded, doubts } = poolFindings(g, decisionModels, pmids);
   console.log(`PMIDs ${[...pmids].join(", ")} (${results.size} results)`);
   for (const id of pmids) if (!matched.has(id)) console.log(`No results for PMID ${id}`);
 
@@ -37,7 +37,11 @@ async function main() {
   for (const row of surrogates) console.log(" ", JSON.stringify(row));
   console.log(`staleNotes (${stale.length})`);
   for (const row of stale) console.log(" ", JSON.stringify(row));
-  return strata.length || numbers.length || surrogates.length || stale.length ? 1 : 0;
+  console.log(`Superseded support (${superseded.length})`);
+  for (const row of superseded) console.log(" ", JSON.stringify(row));
+  console.log(`Open randomized doubts (${doubts.length})`);
+  for (const key of doubts) console.log(`  ${key}`);
+  return [strata, numbers, surrogates, stale, superseded, doubts].some(rows => rows.length) ? 1 : 0;
 }
 
 main().then(code => { process.exitCode = code; });

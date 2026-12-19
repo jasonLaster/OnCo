@@ -1,6 +1,6 @@
 import { expect, it, vi } from "vitest";
 import { PaperResultSchema } from "@/lib/paper-result";
-import { ArgumentGraph, ClaimSchema } from "@/lib/reasoning/argument";
+import { ArgumentGraph, ClaimSchema, type ClaimInput } from "@/lib/reasoning/argument";
 import { poolFindings } from "./gate-diagnostics";
 
 it("finds an uncited pool result on older claims and decisions, and checks only matching numbers and notes", () => {
@@ -26,4 +26,48 @@ it("finds an uncited pool result on older claims and decisions, and checks only 
     strata: [gap], numbers: ["survival: 19"], surrogates: [decision], stale: [note],
   });
   expect(poolFindings(g, [], new Set(["456"]))).toMatchObject({ strata: [], numbers: [], surrogates: [], stale: [] });
+});
+
+const cut = (supersedes?: string) => PaperResultSchema.parse({
+  kind: "observed-proportion", groupBasis: "measured-characteristic", population: "Study", endpoint: "Survival",
+  assessment: "At follow-up", groups: [{ group: "A", numerator: 3, denominator: 12 }, { group: "B", numerator: 4, denominator: 12 }],
+  source: { section: "abstract", text: "3 of 12 and 4 of 12 survived." }, supersedes,
+});
+
+const support = (result: string) => ({ result, direction: "supports", inference: "randomized-comparison" } as const);
+const effect = (id: string, evidence: ClaimInput["evidence"]) => ClaimSchema.parse({
+  id, kind: "effect", statement: "Survival differed.", situation: { cancer: "test" }, evidence,
+});
+
+it("finds older claims by the replacing PMID only when all supporting results are superseded", () => {
+  const claims = [
+    effect("old-claim", [support("early"), { ...support("other"), direction: "disputes" }]),
+    effect("updated", [support("early"), support("later")]),
+    effect("no-support", [{ ...support("early"), direction: "disputes" }]),
+  ];
+  const g = new ArgumentGraph({ claims, cohorts: [], bindings: [], consumers: [], defeaters: [] },
+    new Map([
+      ["early", { pmid: "100", result: cut() }],
+      ["other", { pmid: "100", result: cut() }],
+      ["later", { pmid: "200", result: cut("early") }],
+    ]));
+
+  expect(poolFindings(g, [], new Set(["200"])).superseded).toEqual([
+    { claim: "old-claim", result: "early", supersededBy: "later" },
+  ]);
+  expect(poolFindings(g, [], new Set(["100"])).superseded).toEqual([]);
+});
+
+it("lists unanswered randomized doubts only on the requested lines", () => {
+  const claims = [
+    effect("open", [support("pool"), { ...support("other"), inference: "randomized-subgroup" }]),
+    effect("answered", [{ ...support("pool"), applicability: { confounded: "Measured groups can differ." } }]),
+    effect("observational", [{ ...support("pool"), inference: "observational-comparison" }]),
+  ];
+  const g = new ArgumentGraph({ claims, cohorts: [], bindings: [], consumers: [], defeaters: [] },
+    new Map([["pool", { pmid: "100", result: cut() }], ["other", { pmid: "200", result: cut() }]]));
+
+  expect(poolFindings(g, [], new Set(["100"])).doubts).toEqual(["open/pool/confounded"]);
+  expect(poolFindings(g, [], new Set(["200"])).doubts).toEqual(["open/other/confounded"]);
+  expect(poolFindings(g, [], new Set(["300"])).doubts).toEqual([]);
 });

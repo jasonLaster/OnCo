@@ -3,7 +3,7 @@ import { graph } from "@/lib/graph";
 import type { Paper } from "@/lib/schema";
 import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { argumentData, argumentGraph, decisionModels } from "@/data/reasoning";
-import { unsourcedClaimNumbers } from "../../../scripts/reasoning/gate-diagnostics";
+import { openRandomizedDoubts, supersededSupport, unsourcedClaimNumbers } from "../../../scripts/reasoning/gate-diagnostics";
 import { readLedger } from "../../../scripts/reasoning/ingestion-ledger";
 import {
   ArgumentGraph, cancerParentsFrom, ClaimSchema, cohortParents, cutMisalignment, InterventionSchema, interventionDrugs, resultEstimateNumbers,
@@ -160,10 +160,7 @@ describe("argument graph: structure", () => {
   });
 
   it("does not let a claim rest only on superseded data cuts", () => {
-    const stale = claims.filter(c => {
-      const results = c.evidence.filter(l => l.result && l.direction === "supports").map(l => l.result!);
-      return results.length > 0 && results.every(r => g.supersededBy(r));
-    }).map(c => c.id);
+    const stale = claims.filter(c => supersededSupport(g, c).length > 0).map(c => c.id);
     expect(stale).toEqual([]);
   });
 });
@@ -195,9 +192,7 @@ describe("argument graph: numbers and applicability", () => {
   });
 
   it("answers the doubts a randomized line carries, or says it is accepting them", () => {
-    const open = claims.flatMap((c: Claim) => g.doubts(c)
-      .filter(d => d.status === "open" && !d.advisory && c.evidence.find(l => l.result === d.on.result)?.inference.startsWith("randomized"))
-      .map(d => d.key));
+    const open = claims.flatMap(c => openRandomizedDoubts(g, c).map(d => d.key));
     expect(open).toEqual([]);
   });
 });

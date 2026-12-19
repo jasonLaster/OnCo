@@ -72,7 +72,12 @@ each retained verified result once. See the [wave workflow](../INGESTION-WORKFLO
 
 ## Tooling
 
-Before the reasoning gates, run `--cmd "pre=npx tsx scripts/reasoning/pool-precheck.ts --pmids 40063243,39815637"` on Modal in the same batch as `validate`, replacing the PMIDs with your pool’s. It exits non-zero for matching uncited null strata, unsourced claim numbers, missing survival evidence or stale notes. Matches can include previously reviewed rows. Check the comparison and population before using an `additions` hint.
+Run the pool checks on Modal in two steps.
+
+1. Run `validate`, `pre` and `reviews` together. For `pre`, use `--cmd "pre=npx tsx scripts/reasoning/pool-precheck.ts --pmids 40063243,39815637"` with your pool’s PMIDs. Run both review checks for papers with results.
+2. Only after step 1 passes, run `typecheck`, `gates`, `spans` and the per-paper audits together.
+
+The pre-check exits non-zero for matching uncited null strata, unsourced claim numbers, missing survival evidence, stale notes, claims supported only by superseded cuts or unanswered doubts on randomized lines. A new cut can expose a problem on an older claim. Matches can include previously reviewed rows. Check the comparison and population before using an `additions` hint.
 
 Ingestion scripts live under `scripts/reasoning/`. Corpus-loading commands run on Modal; `pool-kit.ts`, `fulltext-digest.ts`, `table-grid.ts`, `wave-review.ts`, `ingestion-ledger.ts`, `abstract-source.ts`, single-file `check-results.ts` and local strict supplement verification with `pdftotext` run locally.
 

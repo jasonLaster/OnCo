@@ -7,6 +7,7 @@
  * Only XML captions verify figure quotes. An appendix or supplement location is a lead too, unless its
  * text is found in the text layer of the paper's open-access supplement (pdftotext for PDFs, the document XML for
  * DOCX; never OCR): then it is `matched-supplement`, counted as matched, with the file and PDF page that hold it.
+ * tableAudit reports caption agreement separately. A wrong table never changes quotation status or --strict.
  * Supplement checks need poppler's pdftotext; without it the run stops and names the missing tool. --no-supplement
  * skips the supplement step (the Modal image has no pdftotext), leaving every appendix span a lead.
  */
@@ -163,7 +164,11 @@ export function matchesFullTextSpan(text: string, normalizedArticle: string): bo
 
 /** Compare already-normalised strings without substituting any characters. */
 export function matchesLiteralSpan(span: string, normalizedArticle: string): boolean {
-  if (!span) return false;
+  return !literalOffsets(span, normalizedArticle).next().done;
+}
+
+function* literalOffsets(span: string, normalizedArticle: string) {
+  if (!span) return;
   for (let i = normalizedArticle.indexOf(span); i >= 0; i = normalizedArticle.indexOf(span, i + 1)) {
     const before = normalizedArticle.slice(0, i);
     const after = normalizedArticle.slice(i + span.length);
@@ -172,9 +177,8 @@ export function matchesLiteralSpan(span: string, normalizedArticle: string): boo
     if (/^\d/.test(span) && /(?:[+.·⋅‐‑‒–—−-]|\d,)$/.test(before)) continue;
     if (/^[.·⋅]\d/.test(span) && /[+\d‐‑‒–—−-]$/.test(before)) continue;
     if (/\d$/.test(span) && /^[.,·⋅]\d/.test(after)) continue;
-    return true;
+    yield i;
   }
-  return false;
 }
 
 function containsCells(rows: string[][], cells: string[]) {
@@ -264,18 +268,136 @@ export function classify(source: Span["source"], article: ReturnType<typeof pars
   return figure.test(location) ? "in-figure" : "mismatch";
 }
 
+const supplementSpan = (text: string) => normalize(text.includes("|") ? text.split("|").map(normalize).join(" ") : text);
+
+type Placement = { table: string; reason?: never } | { table?: never; reason: string };
+type TableHit = { file: string; page: number } & Placement;
+type TableAudit = { status: "right-table" | "wrong-table" | "unresolved"; cited: string; found: TableHit[]; reason?: string };
+
+// Preserve prefixes and panel letters. Table 1, Table S1 and eTable 1 can coexist.
+// A filename like Table1.docx is not a second citation.
+const tableLabel = /\b(e?table)(?:\s*([se]?\d+[a-z]?)|\s+([a-z]))\b(?!\.(?:\d|docx?\b|pdf\b))/i;
+function tableName(match: RegExpMatchArray) {
+  return (match[1].toLowerCase() === "etable" ? "eTable " : "Table ") + (match[2] ?? match[3]).toUpperCase();
+}
+
+function citedTable(location: string) {
+  const labels = Array.from(location.matchAll(new RegExp(tableLabel, "gi")));
+  if (labels.length !== 1 || /\btable\s*[se]?\d+[a-z]?\s*(?:[-–&]|and\b)\s*[se]?\d/i.test(location)) return;
+  return tableName(labels[0]);
+}
+
+/** Assign only aligned rows after a heading on this page. Don't carry a caption across
+ * prose, another heading, or a page break. Default-mode PDF text loses column layout. */
+function captionRows(page: string) {
+  // Joining nonempty, normalized lines with one space yields exactly normalize(page).
+  const rows: { start: number; end: number; placement: Placement }[] = [];
+  let placement: Placement = { reason: "no preceding table caption on page" };
+  let gap = 0, offset = 0;
+  let contents = false, unlabelledRows = false, previousHeading = false;
+  let blanks = 0;
+  for (const raw of page.split("\n")) {
+    const line = normalize(raw);
+    if (!line) { blanks++; continue; }
+    // In particular, a caption below a DOCX table can precede many empty
+    // paragraphs and the next table. Never attach it to that next block.
+    if (blanks > 2 && placement.table) placement = { reason: "gap after caption" };
+    blanks = 0;
+    const start = offset;
+    offset += line.length + 1;
+    const label = tableLabel.exec(line);
+    if (/^(?:(?:table of )?contents|list of (?:supplementary )?tables)\b/i.test(line)) contents = true;
+    if (label || /^(?:(?:supplementary|supplemental) )?e?fig(?:ure)?\.?\s*[se]?\d/i.test(line)) {
+      gap = 0;
+      // A label immediately after uncaptioned data can be a bottom caption.
+      // Consecutive labels can be a list of tables rather than a data heading.
+      const ambiguous = unlabelledRows || previousHeading;
+      previousHeading = !!label && /^(?:(?:supplementary|supplemental|appendix|online) )?$/i.test(line.slice(0, label.index));
+      unlabelledRows = false;
+      if (!label || !previousHeading) placement = { reason: "figure or in-text reference" };
+      else if (contents || /\.{2,}|…|(?:\t| {3,})\d+\s*$/.test(raw)) placement = { reason: "possible contents entry" };
+      else if (ambiguous) placement = { reason: "possible bottom caption or list" };
+      else {
+        // Read only heading syntax. Caption wording can contradict the endpoint.
+        const title = line.slice(label.index + label[0].length);
+        if (/\bcont(?:inued|['’]?d)?\b/i.test(title)) placement = { reason: "continued table" };
+        else if (!/^(?:$|[.:|-]| [:-]| [A-Z])/.test(title) ||
+            /^ (?:shows?|summari[sz]es?|presents?|lists?|describes?|reports?|provides?|illustrates?|compares?)\b/i.test(title))
+          placement = { reason: "unclear heading or in-text reference" };
+        else placement = { table: tableName(label) };
+      }
+      continue;
+    }
+    previousHeading = false;
+    if (/^(?:continued|cont['’]?d)\b/i.test(line)) {
+      placement = { reason: "continued table" };
+    } else if (/\S(?:\t|[ \t]{2,})\S/.test(raw)) {
+      rows.push({ start, end: offset - 1, placement });
+      unlabelledRows = !placement.table;
+      gap = 0;
+    } else {
+      unlabelledRows = false;
+      if (/[.!?]$/.test(line)) contents = false;
+      gap++;
+      if (placement.table && (gap > 2 || (/[.!?]$/.test(line) && gap > 1))) placement = { reason: "gap after caption" };
+    }
+  }
+  return rows;
+}
+
+/** Audit every occurrence independently of the first-match quotation receipt.
+ * Unreadable files or unplaced matches prevent a wrong-table warning. */
+export function supplementTableAudit(location: string, text: string, supp?: Supplements, pdfText?: PdfText): TableAudit | undefined {
+  const cited = citedTable(location);
+  if (!cited) return;
+  const span = supplementSpan(text);
+  const found: TableHit[] = [];
+  let incomplete = false;
+  for (const file of supp?.files ?? []) {
+    try {
+      const layout = pagesOf(file, "layout", pdfText);
+      const plain = file.type === "pdf" ? pagesOf(file, "default", pdfText) : [];
+      for (let i = 0; i < Math.max(layout.length, plain.length); i++) {
+        const page = layout[i] ?? "";
+        const hits = [...literalOffsets(span, normalize(page))];
+        const other = plain[i] ? [...literalOffsets(span, normalize(plain[i]))].length : 0;
+        if (!hits.length && !other) continue;
+        const imageOnly = textChars(page) < IMAGE_ONLY_CHARS;
+        const rows = imageOnly ? [] : captionRows(page);
+        const placements = new Map<string, Placement>();
+        for (const start of hits) {
+          const row = rows.find(r => start >= r.start && start + span.length <= r.end);
+          const placement: Placement = row?.placement ?? { reason: imageOnly ? "sparse or image-only page" : "no single aligned row" };
+          placements.set(placement.table ?? placement.reason, placement);
+        }
+        // Both modes describe the same physical page. An extra occurrence in
+        // reading order cannot be placed using layout coordinates.
+        if (other > hits.length) placements.set("default", { reason: "default PDF text only" });
+        for (const placement of placements.values()) found.push({ file: file.name, page: i + 1, ...placement });
+      }
+    } catch {
+      // Looking past the verified match must not turn a successful strict run into a failure.
+      incomplete = true;
+    }
+  }
+  if (found.some(hit => hit.table === cited)) return { status: "right-table", cited, found };
+  const reason = incomplete ? "incomplete file scan" : !found.length ? "no text match" : found.find(hit => hit.reason)?.reason;
+  if (reason) return { status: "unresolved", cited, found, reason: "unchecked — " + reason };
+  return { status: "wrong-table", cited, found };
+}
+
 export type SupplementMatch = { file: string; page: number; mode: TextMode };
 
 /** Where a span sits in a supplement's text layer, under the verifier's own normalisation and boundary rules.
  * Cells written "a | b" match as consecutive cells on one line or wrapped row. Image-only pages verify nothing. */
 export function findInSupplement(text: string, supp: Supplements, pdfText?: PdfText): SupplementMatch | undefined {
-  const span = text.includes("|") ? text.split("|").map(normalize).join(" ") : text;
+  const span = supplementSpan(text);
   for (const mode of ["layout", "default"] as const) {
     for (const file of supp.files) {
       const pages = pagesOf(file, mode, pdfText);
       for (let i = 0; i < pages.length; i++) {
         if (textChars(pages[i]) < IMAGE_ONLY_CHARS) continue;
-        if (matchesFullTextSpan(span, normalize(pages[i]))) return { file: file.name, page: i + 1, mode };
+        if (matchesLiteralSpan(span, normalize(pages[i]))) return { file: file.name, page: i + 1, mode };
       }
     }
   }
@@ -364,18 +486,20 @@ export async function verifyPaper(pmid: string, spans: Span[], request: RequestX
     const doc = pmcid ? documents.get(pmcid) : undefined;
     let status: Status = doc?.article ? classify(source, doc.article, header) : "xml-unavailable";
     let supplement: SupplementMatch | undefined;
+    let tableAudit: TableAudit | undefined;
     let reason = pmcid ? doc?.error : "no PMCID in source URL";
     if (status === "in-supplementary-appendix" && pmcid && supplements) {
       if (!lookups.has(pmcid)) lookups.set(pmcid, await lookupSupplement(pmcid, { request, ...supplements, archive: doc?.article?.archive }));
       const lookup = lookups.get(pmcid)!;
       supplement = lookup.supp && findInSupplement(source.text, lookup.supp, supplements.pdfText);
+      if (!header && source.location) tableAudit = supplementTableAudit(source.location, source.text, lookup.supp, supplements.pdfText);
       if (supplement) status = "matched-supplement";
       else reason = lookup.error ?? "supplement: not in any text layer of " + lookup.supp!.files.length + " file(s)";
     }
     checks.push({ pmid, pmcid, result: id, quoteHash: createHash("sha256").update(source.text).digest("hex"),
       location: source.location, status, provider: doc?.provider, sha256: doc?.sha256, sourceUrl: doc?.url,
       supplements: status === "in-supplementary-appendix" ? doc?.article?.supplements : undefined,
-      supplement, reason });
+      supplement, tableAudit, reason });
   }
   return checks;
 }
@@ -430,6 +554,11 @@ async function main() {
     for (const results of batch) {
       checks.push(...results);
       if (!json) for (const c of results) {
+        if ("tableAudit" in c && c.tableAudit) {
+          const { status, cited, found, reason } = c.tableAudit;
+          const hits = found.map(h => `${h.file} p${h.page} ${h.table ?? "unresolved"}`);
+          console.log([status, c.pmid, c.result, cited, hits.join(", ") || c.location, reason].filter(Boolean).join("\t"));
+        }
         if (!("supplement" in c)) {
           if (c.status === "mismatch") console.log([c.status, c.pmid, c.result, c.location].join("\t"));
         } else if (!c.status.startsWith("matched-")) console.log([c.status, c.pmid, c.pmcid, c.result, c.location, c.reason, c.supplements?.map(s => s.href).join(", ")].join("\t"));

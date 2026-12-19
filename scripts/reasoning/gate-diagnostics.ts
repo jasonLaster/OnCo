@@ -50,3 +50,32 @@ export function poolFindings(g: ArgumentGraph, models: readonly DecisionModel[],
   const stale = direct.flatMap(c => g.staleNotes(c.id).filter(r => results.has(r.line)));
   return { results, matched, strata, numbers, surrogates, stale, superseded, doubts };
 }
+
+/** A prompt to check transcription, never a test of whether adjustment was appropriate.
+ * Compare assigned arms only, leaving out interaction coefficients on either side. */
+export function ratioReview(results: ArgumentGraph["results"], pmids: Set<string>) {
+  type Estimate = { id: string; estimate: number };
+  const main = new Map<string, Estimate[]>();
+  const adjusted = [];
+  for (const [id, { pmid, result: r }] of results) {
+    if (!pmids.has(pmid) || r.kind !== "relative-effect" || r.groupBasis !== "assigned-treatment" || !r.group) continue;
+    const label = `${id} ${r.endpointDefinition ?? ""}`;
+    if (r.model?.interactionTerms || /interaction/i.test(`${label} ${r.group} ${r.referenceGroup}`)) continue;
+
+    // The graph holds schema-parsed results, including the subgroup fields in schema order.
+    const key = JSON.stringify([pmid, r.cohort, r.population, r.endpoint, r.measure, r.group, r.referenceGroup, r.subgroup]);
+    const estimate = { id, estimate: r.estimate };
+    if (r.adjustment === "adjusted" || r.model?.covariates || /(?<!un)adjusted|sensitiv|multivaria/i.test(label)) {
+      if (r.confidenceInterval) adjusted.push({ ...estimate, key, pmid, interval: r.confidenceInterval });
+    } else {
+      main.set(key, [...main.get(key) ?? [], estimate]);
+    }
+  }
+  const comparable = adjusted.flatMap(({ key, ...row }) => {
+    const candidates = main.get(key);
+    return candidates ? [{ ...row, main: candidates }] : [];
+  });
+  const flagged = comparable.filter(({ interval, main }) =>
+    main.every(({ estimate }) => estimate < interval.lower || estimate > interval.upper));
+  return { comparable, flagged };
+}

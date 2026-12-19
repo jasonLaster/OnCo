@@ -204,6 +204,64 @@ describe("supplement spans", () => {
     expect(readdirSync(join(cacheDir, "PMC456", "files")).sort()).toEqual(["appendix.pdf", "fig1.jpg"]);
   });
 
+  it("audits every matching supplement row without changing first-match or strict status", async () => {
+    const cacheDir = mkdtempSync(join(tmpdir(), "onco-captions-"));
+    const pages = [
+      [filler, "Table 3: Sensitivity", "Factor    HR", "Perforation    0.76", "Age    0.80",
+        "Table 5: Sensitivity", "Factor    HR", "Perforation    0.19", "Age    0.80"].join("\n"),
+      [filler, "Supplementary Table S5. Survival", "Perforation    0.76"].join("\n"),
+    ];
+    const checks = await verifyPaper("123", spans([
+      ["Appendix, Table 5", "Perforation | 0.76"],
+      ["Appendix, Table 5", "Perforation | 0.19"],
+      ["Appendix, Table 5", "Age | 0.80"],
+      ["Appendix, Table S5", "Perforation | 0.76"],
+      ["Appendix, Table 5", "Perforation | 0.7"],
+    ]), served(zip({ "a.pdf": "%PDF" })), { cacheDir, pdfText: () => pages });
+    expect(checks.map(c => c.status)).toEqual([...Array(4).fill("matched-supplement"), "in-supplementary-appendix"]);
+    expect(checks.map(c => c.tableAudit?.status)).toEqual(["wrong-table", "right-table", "right-table", "right-table", "unresolved"]);
+    expect(checks[0].tableAudit).toEqual({ status: "wrong-table", cited: "Table 5", found: [
+      { file: "a.pdf", page: 1, table: "Table 3" }, { file: "a.pdf", page: 2, table: "Table S5" },
+    ] });
+    expect(checks[3].supplement).toEqual({ file: "a.pdf", page: 1, mode: "layout" });
+  });
+
+  it("compares only table identifiers, even when a source conflict explains the caption", async () => {
+    const cacheDir = mkdtempSync(join(tmpdir(), "onco-caption-conflict-"));
+    const caption = "Table 3: Local control. The model provides adjusted estimates.";
+    const page = [filler, caption, "Age    0.76", "Table 5: Local control", "Age    0.19"].join("\n");
+    const rows = spans([["Appendix, Table 3", "Age | 0.76"], ["Appendix, Table 5", "Age | 0.76"]])
+      .map(row => ({ ...row, endpoint: "Disease-free survival", sourceConflict: { location: "Table 3", text: caption } }));
+    const checks = await verifyPaper("123", rows, served(zip({ "models.pdf": "%PDF" })), { cacheDir, pdfText: () => [page] });
+    expect(checks.map(c => c.tableAudit?.status)).toEqual(["right-table", "wrong-table"]);
+  });
+
+  it("leaves ambiguous, continued, image-only and bottom-captioned rows unresolved", async () => {
+    const cacheDir = mkdtempSync(join(tmpdir(), "onco-caption-gaps-"));
+    const pages = [
+      "eTable 1. Models\nAge    0.77",
+      "Stage    0.78", // continuation without a repeated caption
+      "eTable 1 (continued)\nWeight    0.79",
+      "Table of contents\neTable 1. Models .... 4\nHeight    0.80",
+      "See Table 5 for the results.\nSmoking    0.81",
+      "Table 5 shows the results.\nGrade    0.82",
+      "Sex    0.83\nTable 1: First model\nBMI    0.84\nTable 2: Second model",
+      "Table 1. Model\nAge    0.77", // a resolved copy cannot rule out the continuation
+      "Age    0.77",
+    ].map(page => filler.repeat(2) + "\n" + page);
+    pages.push("Table 1. Scan\nScan    0.85");
+    const quotes = ["Stage | 0.78", "Weight | 0.79", "Height | 0.80", "Smoking | 0.81", "Grade | 0.82",
+      "Sex | 0.83", "BMI | 0.84", "Age | 0.77", "Scan | 0.85"];
+    const checks = await verifyPaper("123", spans(quotes.map(text => ["eTable 2", text])),
+      served(zip({ "a.pdf": "%PDF" })), { cacheDir, pdfText: () => pages });
+    expect(checks.map(c => c.tableAudit?.status)).toEqual(quotes.map(() => "unresolved"));
+    expect(checks.map(c => c.tableAudit?.reason)).toEqual(quotes.map(() => expect.stringMatching(/^unchecked/)));
+    expect(checks[0].tableAudit?.reason).toContain("no preceding table caption");
+    expect(checks[1].tableAudit?.reason).toContain("continued table");
+    expect(checks.at(-1)?.status).toBe("in-supplementary-appendix");
+    expect(checks.at(-2)?.tableAudit?.found[0].table).toBe("eTable 1");
+  });
+
   it("reads a DOCX supplement from its own XML, a merged cell once", async () => {
     const document = `<w:document><w:body><w:p><w:r><w:t>Table S2. Overall survival</w:t></w:r></w:p>
       <w:tbl><w:tr><w:tc><w:p><w:r><w:t>Hazard ratio</w:t></w:r></w:p></w:tc>
@@ -218,6 +276,7 @@ describe("supplement spans", () => {
       ["Appendix, Table S2", "Hazard ratio 0.91 (0.56 - 1.48) p=0.69 0.91"]]),
     served(zip({ "suppl/appendix.docx": docx })), { cacheDir, pdfText });
     expect(checks.map(c => c.status)).toEqual(["matched-supplement", "in-supplementary-appendix"]);
+    expect(checks[0].tableAudit?.status).toBe("right-table");
     expect(checks[0].supplement).toEqual({ file: "suppl/appendix.docx", page: 1, mode: "layout" });
   });
 
@@ -462,19 +521,39 @@ it("checks pipe and space joined table spans against the same JATS breaks in sin
   }
 });
 
-function strictRun(dir: string, xml: string, rows: unknown[], flags: string[] = []) {
+function strictRun(dir: string, xml: string, rows: unknown[], flags: string[] = ["--no-supplement"]) {
   // Run the actual strict CLI on an isolated batch. Supply JATS over the fetch boundary, without network access.
   mkdirSync(join(dir, "src/data"), { recursive: true });
   const preload = join(dir, "fixture.mjs");
   writeFileSync(preload, `process.chdir(${JSON.stringify(dir)}); globalThis.fetch = async () => new Response(${JSON.stringify(xml)});`);
   writeFileSync(join(dir, "src/data/paper-results-test.json"), JSON.stringify({ "123": rows }));
   const result = spawnSync(process.execPath, ["--import", "tsx", "--import", preload,
-    join(process.cwd(), "scripts/reasoning/verify-fulltext-spans.ts"), "--pmid", "123", "--strict", "--json", "--no-supplement", ...flags],
-  { encoding: "utf8", env: { ...process.env, ONCO_EVAL_HOME: dir, ONCO_EVAL_CONFIG: join(dir, "missing"),
+    join(process.cwd(), "scripts/reasoning/verify-fulltext-spans.ts"), "--pmid", "123", "--strict", "--json", ...flags],
+  { encoding: "utf8", env: { ...process.env, HOME: dir, ONCO_EVAL_HOME: dir, ONCO_EVAL_CONFIG: join(dir, "missing"),
     ONCO_EVAL_MODAL: "0", ONCO_EVAL_SITE: "", ONCO_EVAL_TOKEN: "" } });
   expect(existsSync(join(dir, "eval-queue"))).toBe(false);
   return result;
 }
+
+it("keeps strict success and the original supplement receipt for a wrong-table warning", () => {
+  const dir = mkdtempSync(join(tmpdir(), "onco-strict-table-"));
+  try {
+    const cache = join(dir, ".cache/onco-jats/supp/PMC456");
+    mkdirSync(join(cache, "files"), { recursive: true });
+    writeFileSync(join(cache, "files.complete"), "");
+    const document = `<w:document><w:body><w:p><w:t>${filler}</w:t></w:p>
+      <w:p><w:t>Table 3: Disease-free survival</w:t></w:p><w:tbl><w:tr>
+      <w:tc><w:p><w:t>Age</w:t></w:p></w:tc><w:tc><w:p><w:t>0.76</w:t></w:p></w:tc>
+      </w:tr></w:tbl></w:body></w:document>`;
+    writeFileSync(join(cache, "files", "models.docx"), zip({ "word/document.xml": document }));
+    const result = strictRun(dir, article, spans([["Appendix, Table 5", "Age | 0.76"]]), []);
+    expect(result.status, result.stderr).toBe(0);
+    expect(JSON.parse(result.stdout)).toMatchObject({ strict: true, totals: { matched: 1 }, checks: [{
+      status: "matched-supplement", supplement: { file: "models.docx", page: 1 },
+      tableAudit: { status: "wrong-table", cited: "Table 5", found: [{ table: "Table 3" }] },
+    }] });
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
 
 it("verifies only the named XML caption in the cached batch and independent strict CLI", async () => {
   const { checkBatch } = await import("./fulltext-digest");

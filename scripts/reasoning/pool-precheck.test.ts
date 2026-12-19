@@ -1,7 +1,7 @@
 import { expect, it, vi } from "vitest";
 import { PaperResultSchema } from "@/lib/paper-result";
 import { ArgumentGraph, ClaimSchema, type ClaimInput } from "@/lib/reasoning/argument";
-import { poolFindings } from "./gate-diagnostics";
+import { poolFindings, ratioReview } from "./gate-diagnostics";
 
 it("finds an uncited pool result on older claims and decisions, and checks only matching numbers and notes", () => {
   const result = PaperResultSchema.parse({
@@ -70,4 +70,38 @@ it("lists unanswered randomized doubts only on the requested lines", () => {
   expect(poolFindings(g, [], new Set(["100"])).doubts).toEqual(["open/pool/confounded"]);
   expect(poolFindings(g, [], new Set(["200"])).doubts).toEqual(["open/other/confounded"]);
   expect(poolFindings(g, [], new Set(["300"])).doubts).toEqual([]);
+});
+
+const ratio = (estimate: number, fields = {}, pmid = "123") => ({ pmid, result: PaperResultSchema.parse({
+  kind: "relative-effect", cohort: "trial", groupBasis: "assigned-treatment", population: "Study",
+  endpoint: "Control", measure: "hazard-ratio", group: "A", referenceGroup: "B", estimate,
+  confidenceInterval: { lower: 0.42, upper: 1.40 }, source: { section: "full-text", text: "Trial result" }, ...fields,
+}) });
+
+it("prompts only when every comparable main estimate falls outside the adjusted or sensitivity interval", () => {
+  const results = new Map([
+    ["main", ratio(0.19)], ["adjusted", ratio(0.76, { adjustment: "adjusted" })],
+    ["model", ratio(0.77, { endpointDefinition: "Sensitivity analysis" })],
+    ["interaction", ratio(0.78, { adjustment: "adjusted" })],
+    ["other", ratio(0.78, { adjustment: "adjusted" }, "456")],
+  ]);
+  const review = () => ratioReview(results, new Set(["123"]));
+  expect(review().flagged.map(r => r.id)).toEqual(["adjusted", "model"]);
+  results.set("alt", ratio(0.42));
+  expect(review().flagged).toEqual([]);
+  results.set("alt", ratio(1.40));
+  expect(review().flagged).toEqual([]);
+});
+
+it("keeps papers, populations, cohorts, groups, subgroups, endpoints and measures separate", () => {
+  const results = new Map([
+    ["main", ratio(0.19)], ["another-paper", ratio(0.19, {}, "456")],
+    ["adjusted", ratio(0.76, { adjustment: "adjusted" }, "789")],
+  ]);
+  for (const [i, fields] of [
+    { groupBasis: "measured-characteristic" }, { population: "Other" }, { cohort: "other" },
+    { group: "C" }, { referenceGroup: "D" }, { subgroup: { definition: "Older", basis: "measured-characteristic" } },
+    { endpoint: "Survival" }, { measure: "odds-ratio" }, { endpointDefinition: "Treatment interaction with stage" },
+  ].entries()) results.set("adjusted-" + i, ratio(0.76, fields));
+  expect(ratioReview(results, new Set(["123", "456", "789"])).comparable).toEqual([]);
 });

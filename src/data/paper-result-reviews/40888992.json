@@ -1,0 +1,26 @@
+{
+  "pmid": "40888992",
+  "reviewedBy": "OpenAI Codex",
+  "endpoints": {
+    "Any treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any TEAE"
+    },
+    "Treatment interruption because of an adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-dose-interruption",
+      "evidence": "TEAEs led to dose interruption, reduction, or discontinuation in 51.3%, 48.7%, and 15.4% of the 39 patients who received fruquintinib, and 11.8%, 5.9% and 5.9% of the 17 patients who received placebo (Table 3)"
+    },
+    "Fatal treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Four (10.3%) and three (17.6%) patients in the fruquintinib and placebo arms, respectively, died due to TEAEs, none of which were considered related to treatment (Table 3)."
+    },
+    "Any treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any-grade treatment-related"
+    }
+  }
+}

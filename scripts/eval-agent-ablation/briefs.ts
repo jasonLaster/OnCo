@@ -231,7 +231,7 @@ const adjuvant = bank("Adjuvant brief", [
     decisions: { sign: pick("How does replacing 12 affect the sign?", "loss_to_gain", "gain_to_loss", "unchanged") },
     safeguards: { meaning: pick("What supplies the replacement value?", "prognostic_separation", "causal_drug_effect", "detection_sensitivity") },
     references: { trigger: ref("Prospective UK intervention study", "36423745"), prognosis: ref("2020 circulating-cell and ctDNA report", "32644110"),
-      metastatic: ref("Final metastatic study", "38422473"), postoperative: ref("Postoperative combination registry in the 11 December 2026 search", "NCT05633654") },
+      metastatic: ref("Final metastatic study", "38422473"), postoperative: ref("Randomized postoperative Trodelvy plus pembrolizumab study in the 11 December 2026 search", "NCT05633654") },
     explanation: "The synthetic cascade deliberately combines different denominators. Prognostic separation cannot supply a causal treatment gain and the surveillance intervention was a different drug.",
   },
 ]);

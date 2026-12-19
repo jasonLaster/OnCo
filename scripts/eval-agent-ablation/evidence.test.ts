@@ -317,3 +317,11 @@ test("exhausting feasible counts reproduces the safety crossover and timing boun
   expect(cost(0)).toBeCloseTo(get("access").maximum.value, 10);
   expect(cost(get("access").joint.value / 100)).toBeCloseTo(6.2, 10);
 });
+
+test("the molecular-trigger prompt distinguishes the randomized study from a single-arm ctDNA study", () => {
+  const t = briefs.find(q => q.id === "brief-surveillance")!;
+  expect(decisionPrompt(t)).toContain("postoperative — Randomized postoperative Trodelvy plus pembrolizumab study");
+  expect(scoreDecision(t, JSON.stringify({ ...answer(t), postoperative: "NCT04434040" }))).toMatchObject({
+    answerPass: true, citationPass: false, missingReferences: ["postoperative"],
+  });
+});

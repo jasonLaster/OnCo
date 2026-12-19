@@ -191,3 +191,48 @@ briefs with that revised skill. Keep the model, graph tools, corpus, questions, 
 unrestricted access unchanged. Report this diagnostic separately from the first three attempts.
 The two known errors informed the revision. Neither a recovery on them nor one favorable pair
 establishes an improvement on unseen problems.
+
+## Observations from Opus 5.5
+
+Each row links to the archived run. The figures count answers that passed every check. Dashes
+mark conditions omitted from a diagnostic. The skill changed between stages. Compare columns
+within a row. Comparisons across stages mix different questions, budgets or guidance.
+
+| Run | No tools | Paper RAG | Entities | Graph | With skill | Gained / lost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Named studies](https://onco.jlast.io/evals?suite=agent-ablation&set=evidence&run=b5b450877d23be1d0e787e6998e113c96c6a39f326247b49ea3dee4766884282) | 1/16 | 10/16 | 12/16 | 16/16 | 16/16 | 0 / 0 |
+| [Open research, eight lookups](https://onco.jlast.io/evals?suite=agent-ablation&set=research&run=87728334b184728100eaac53cd1503cc9bbb30124d34e7a722a19cd6076af7f5) | 0/12 | 7/12 | 8/12 | 12/12 | 11/12 | 0 / 1 |
+| [Open research, unlimited](https://onco.jlast.io/evals?suite=agent-ablation&set=research&budget=unlimited&run=8ee51e5ae61769ea9944742b720d890b73e635f7c7ca90b65176fbfd02db8769) | 0/12 | 9/12 | 10/12 | 12/12 | 12/12 | 0 / 0 |
+| [Eight lookups after adding update links](https://onco.jlast.io/evals?suite=agent-ablation&set=research&run=5418644bb3399739e06137c5361caf9567feddee67bdcbc0f9ee053ca9e14a9b) | — | — | — | 11/12 | 12/12 | 1 / 0 |
+| [Decision briefs](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs&run=fd3ebb55f43e31a495ad8eb2eeef9e5882600fa67fd71485e2cf695dfd7ffdc8) | 0/10 | 7/10 | 5/10 | 9/10 | 8/10 | 1 / 2 |
+| [Repeat 2](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs&run=9e2ae57bba65dc90b88bb8bce90daa261354482e374b7fdef37dd7c9878bc720) | — | — | — | 7/10 | 7/10 | 2 / 2 |
+| [Repeat 3](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs&run=a404583cea7cf2fa3b27b744a1eafc0d6f8ff5dec2a5c666ce87c3827c7d0430) | — | — | — | 9/10 | 5/10 | 0 / 4 |
+| [Revised instructions on the same briefs](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs&run=4209ddd7276ba92235a85e44a6f0c86f3e3a074e0b03a9dfe7578b458ab03d41) | — | — | — | 10/10 | 9/10 | 0 / 1 |
+
+On the three matched attempts, the graph passed 25 of 30 answers and guidance passed 20.
+Six of ten questions passed every time with the graph and five with guidance. The guided runs
+had more successful graph reads beyond search (20 versus 15 answers) and more correct source
+roles (101 versus 99 of 102), yet fewer correct numeric fields (191 versus 205 of 210).
+Both conditions correctly left all 48 unidentified quantities unknown. This part of the test
+alone did little to distinguish the conditions.
+
+The guided answer missed the [recovery clock](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs&case=brief-reconstruction)
+on all three attempts. It inferred elapsed time from treatment counts. The [trial methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/)
+give nominal weeks. On the separate revision check the guided run opened the full record and
+both conditions passed that question. Both passed all ten **answer-only** checks. One trial
+identifier accounts for the remaining difference.
+
+### Correction to the molecular trigger question
+
+The original `postoperative` field asked for a combination study in a dated search. The
+[ASCENT-05 registry](https://clinicaltrials.gov/study/NCT05633654) describes a randomized
+comparison. The [ASPRIA registry](https://clinicaltrials.gov/study/NCT04434040) describes a
+single-arm ctDNA study. Both were in the dated material and fit the broad wording. The key
+accepted only the former. The archived scores above stand. Treat that particular distinction
+as a question defect. Without this entire question, the original comparison is 23/27 versus
+18/27 across attempts, and the revised comparison is 9/9 in both conditions.
+
+The current input now specifies the randomized postoperative combination with pembrolizumab.
+Only that field description changed. No historical response, expected identifier, calculation
+or tolerance changed. Check the clarified question separately in both graph conditions. Keep
+that check outside the three attempts and the [new studies](TRANSFER.md) comparison.

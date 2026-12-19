@@ -278,6 +278,12 @@ export function ScenarioTable({ models, inputs, params }: {
         </select>
       </div>
     </div>
+    {questions.some(q => q.id === "brief-surveillance" && q.input?.rubric?.some(([field]) =>
+      field === "postoperative — Postoperative combination registry in the 11 December 2026 search (NCT)")) &&
+      <p className="ev-correction" role="note"><strong>Ambiguous trial request in the molecular trigger case.</strong>{" "}
+        The original question fits both <a href={sourceLink("NCT05633654")} target="_blank" rel="noreferrer">ASCENT-05</a> and{" "}
+        <a href={sourceLink("NCT04434040")} target="_blank" rel="noreferrer">ASPRIA</a>. The archived score accepts only ASCENT-05.
+        New runs specify the randomized trial.</p>}
     <div className="ev-scenario-line ev-columns">
       <span>{solo ? names[0] + " by tool set" : "Tool sets passed"}</span>
       {solo ? <ToolCells evidence={evidence} /> : names.map(n => <span key={n}>{n}</span>)}

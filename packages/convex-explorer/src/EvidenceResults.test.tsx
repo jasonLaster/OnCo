@@ -209,3 +209,15 @@ describe("testing the graph on different source papers", () => {
     expect(repeatedOutcomes([...attempts.slice(0, 2), { run: third, rows: graph.slice(1) }], new URLSearchParams())).toBeUndefined();
   });
 });
+
+it("identifies the original registry ambiguity from the archived field without flagging the clarified question", () => {
+  const id = "brief-surveillance", group = "Adjuvant brief";
+  const cases = rows.filter(r => r.id === "two").map(r => ({ ...r, id, group: r.group!.replace("research", "brief") }));
+  const model = { run: make(10, "Decision briefs"), rows: cases };
+  const render = (label: string) => html(<ScenarioTable models={[model]} params={new URLSearchParams("set=briefs")}
+    inputs={[{ id, group, title: "A synthetic trial question", rubric: [["postoperative — " + label + " in the 11 December 2026 search (NCT)"]] }]} />);
+  const original = render("Postoperative combination registry");
+  expect(original).toContain("Ambiguous trial request");
+  expect(original).toContain("https://clinicaltrials.gov/study/NCT04434040");
+  expect(render("Randomized postoperative Trodelvy plus pembrolizumab study")).not.toContain("Ambiguous trial request");
+});

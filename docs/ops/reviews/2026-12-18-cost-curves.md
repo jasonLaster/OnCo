@@ -873,3 +873,41 @@ The Wave 90l audit of pools 541 to 546 found no P1 faults in 675 results and is 
 assign, run and merge events on `main`. The Wave 90m audit of pools 547 to 555 is running. The live Explorer build
 `0296df2cd` is an ancestor of `main`, and no Explorer file has changed since. `main`, `fork/main` and the PR 571 branch
 are all at `3eb1d2a90`. Estimated Modal spend for 19 December is $3.35 by 3:10 AM PT, against an $8 hold.
+
+## Delta, 19 December 4:10 AM PT
+
+The last full hour is 3 AM to 4 AM PT. Eight of nine hourly curves are ok against the active-hour median for the
+previous 24 hours. Tokens per verified result is regressed for the fifth hour and is at its highest since 8 AM PT on
+18 December.
+
+| Curve | 2 AM PT | 3 AM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 1.02 | 1.47 | 0.93 | ok, more jobs at a lower rate |
+| Modal $ per job | 0.0062 | 0.0067 | 0.0088 | ok |
+| Failed jobs $ | 0.05 | 0.13 | 0.08 | ok, share at the median |
+| Failed share of Modal $ | 4.6% | 9.1% | 9.3% | ok |
+| CPU used of requested | 90% | 92% | 91% | ok |
+| Jobs over memory request | 6.1% | 8.7% | 17.8% | ok |
+| Mean job wall seconds | 65 | 68 | 82 | ok |
+| Tokens per verified result | 201,515 | 280,285 | 93,914 | regressed, five hours |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Biggest opportunity: the typecheck is 44% of Modal spend.** On 19 December 73 typechecks cost $2.08 of $4.75 by
+4 AM PT. On 18 December it was 223 for $5.34 of $20.33, or 26%. The median full check takes 214 seconds, up from 199.
+An earlier profile put most of that time in checking 3.85 million lines of result JSON. On a two-file example,
+TypeScript 5.9.3 read a sibling declaration file in place of the JSON. A Sonnet 5.5 thread is testing that on the real
+corpus. The target is under 80 seconds with the same errors caught (`fb-31e9b10077b2327be28c76ae`).
+
+**Tokens rose because Neon pools added fewer results per paper.** Pools 557 to 561 used 250K to 332K tokens per result
+and 4.4M to 5.5M input per paper. Pool 562 is the first told to write its results file once. It used 205K per result and
+4.4M per paper. One pool is not enough to credit the rule. Pools 565 to 567 are testing the compact results builder, and
+568 will follow.
+
+**The pre-check has a gap.** Pools 558 and 560 passed it, then failed the reasoning gate on identical files. They added
+an interim report whose later report was already on `main`. The pre-check looks only for the opposite order. The
+Ingestion Queue Manager has been asked to fix it (`fb-3a903c4294e1d219a90738ea`).
+
+Edition 31 is live with audited pools 547 to 555. Pools 556 to 562 have assign, run and merge events on `main`, and
+their audit is running. All five AI search questions came back from the model with no fallback. The live Explorer build
+`0296df2cd` is an ancestor of `main`, and no Explorer file has changed since. `main`, `fork/main` and the PR 571 branch
+are all at `bcf9775e7`. At the last hour's pace, Modal spend reaches the $8 hold at about 6:15 AM PT.

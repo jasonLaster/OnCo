@@ -1,6 +1,6 @@
 # Wave 90j audit of full-text pools 533, 534 and 536
 
-18 December 2026 PT. Reviewed 267 results in 12 papers at `57a140f7f`. Compared 754 source, header, context and conflict passages with article XML, and the supplement passages with their tables. All matched. One published correction was missing from our records and is now linked. Every trial registration, DOI and PubMed ID resolves to the right record, and no trial or paper is duplicated.
+19 December 2026 PT. Reviewed 267 results in 12 papers at `57a140f7f`. Compared 754 source, header, context and conflict passages with article XML, and the supplement passages with their tables. All matched. One published correction was missing from our records and is now linked. Every trial registration, DOI and PubMed ID resolves to the right record, and no trial or paper is duplicated.
 
 ## Wrong-table check
 

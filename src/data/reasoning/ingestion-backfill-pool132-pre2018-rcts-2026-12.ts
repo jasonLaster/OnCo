@@ -165,8 +165,7 @@ const readings: [string, keyof typeof designs, Endpoint, keyof typeof limits, st
   ["p132-gog-neutropenia", "gog", ae, "gogSafe"],
   ["p132-gog-febrile", "gog", ae, "gogSafe"],
   ["p132-gog-thromboembolism", "gog", ae, "gogSafe"],
-  ["p132-gog-chemo-os", "chemo", os, "chemo", "In the interim backbone comparison, the hazard ratio for death with topotecan versus cisplatin alongside paclitaxel was 1.20."],
-  ["p132-gog-chemo-pfs", "chemo", pfs, "chemo", "In the interim backbone comparison, progression-free survival favoured cisplatin over topotecan alongside paclitaxel (hazard ratio for topotecan 1.39)."],
+  // p132-gog-chemo-os and p132-gog-chemo-pfs are superseded by pool 569 (PMID 36898292 final survival analysis).
 ];
 
 const results = new Map(Object.keys(batch).flatMap(pmid => paperResults[pmid])

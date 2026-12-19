@@ -1,0 +1,20 @@
+{
+  "pmid": "40973474",
+  "reviewedBy": "Codex",
+  "endpoints": {
+    "Progression confirmed by computed tomography": {
+      "decision": "none",
+      "note": "This counts scan confirmation of progression rather than time to progression."
+    },
+    "Any treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any treatment-related | 29 (100%) |  |  | 30 (88%) |  | "
+    },
+    "Trial discontinuation due to toxicity": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Toxicity was reported as the main reason for trial discontinuation in 14% and 6% in the sunitinib and trifluridine/tipiracil arm, respectively."
+    }
+  }
+}

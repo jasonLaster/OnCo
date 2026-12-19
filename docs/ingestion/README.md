@@ -72,6 +72,8 @@ each retained verified result once. See the [wave workflow](../INGESTION-WORKFLO
 
 ## Tooling
 
+Before the reasoning gates, run `--cmd "pre=npx tsx scripts/reasoning/pool-precheck.ts --pmids 40063243,39815637"` on Modal in the same batch as `validate`, replacing the PMIDs with your pool’s. It exits non-zero for matching uncited null strata, unsourced claim numbers, missing survival evidence or stale notes. Matches can include previously reviewed rows. Check the comparison and population before using an `additions` hint.
+
 Ingestion scripts live under `scripts/reasoning/`. Corpus-loading commands run on Modal; `pool-kit.ts`, `fulltext-digest.ts`, `table-grid.ts`, `wave-review.ts`, `ingestion-ledger.ts`, `abstract-source.ts`, single-file `check-results.ts` and local strict supplement verification with `pdftotext` run locally.
 
 | Script | Role | Key flags verified in source |

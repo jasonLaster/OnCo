@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import { graph } from "@/lib/graph";
 import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { argumentData, argumentGraph, decisionModels } from "@/data/reasoning";
+import { unsourcedClaimNumbers } from "../../../scripts/reasoning/gate-diagnostics";
 import { readLedger } from "../../../scripts/reasoning/ingestion-ledger";
 import {
-  allowedNumbers, ArgumentGraph, cancerParentsFrom, ClaimSchema, cohortParents, cutMisalignment, InterventionSchema, interventionDrugs, resultEstimateNumbers,
+  ArgumentGraph, cancerParentsFrom, ClaimSchema, cohortParents, cutMisalignment, InterventionSchema, interventionDrugs, resultEstimateNumbers,
   statementNumbers, type ArgumentData, type CitedResult, type Claim, type InterventionItem, type ResultBinding,
 } from "./argument";
 import { DecisionOptionSchema, eligibilityOf, evaluateDecision, optionSituations, type DecisionModel } from "./decision";
@@ -168,10 +169,7 @@ describe("argument graph: structure", () => {
 
 describe("argument graph: numbers and applicability", () => {
   it("takes every number in a claim from a result it cites, a quote, a search or a premise", () => {
-    const unsourced = claims.flatMap(c => {
-      const ok = allowedNumbers(g, c);
-      return statementNumbers(c.statement).filter(n => ![String(n), n.toFixed(1), n.toFixed(2)].some(f => ok.has(f))).map(n => `${c.id}: ${n}`);
-    });
+    const unsourced = claims.flatMap(c => unsourcedClaimNumbers(g, c).map(n => `${c.id}: ${n}`));
     expect(unsourced).toEqual([]);
   });
 
@@ -775,7 +773,9 @@ describe("wave 2 engine", () => {
     const rows = g.citeClosure();
     // Reviewed in docs/REASONING-CLOSURE.md. The join also finds sibling populations,
     // other endpoints and duplicate estimates. Never cite them just to lower this bound.
-    expect(rows.length).toBeLessThanOrEqual(169);
+    const ids = rows.map(r => `${r.claim}/${r.cited}/${r.stratum}`).sort();
+    const message = "All uncited null strata (claim/supporting result/stratum). Compare with main or run pool-precheck.ts --pmids <a,b,c>.";
+    expect(rows.length, [message, ...ids].join("\n")).toBeLessThanOrEqual(169);
     const decisionClaims = new Set(decisionModels.flatMap(m => m.options.flatMap(o =>
       [...o.argumentsFor, ...o.argumentsAgainst].map(a => a.claim),
     )));

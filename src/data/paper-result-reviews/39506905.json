@@ -1,0 +1,61 @@
+{
+  "pmid": "39506905",
+  "reviewedBy": "Codex",
+  "groups": {
+    "All-trans retinoic acid plus arsenic trioxide": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "ATRA plus ATO",
+      "evidence": "They were then randomized to receive either ATRA plus ATO or ATRA plus RIF (60 mg/ kg/d of the compound) as consolidation therapy.",
+      "drugIds": [
+        "tretinoin-atra",
+        "arsenic-trioxide"
+      ]
+    },
+    "All-trans retinoic acid plus Realgar-Indigo naturalis formula": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "ATRA plus RIF",
+      "evidence": "They were then randomized to receive either ATRA plus ATO or ATRA plus RIF (60 mg/ kg/d of the compound) as consolidation therapy.",
+      "drugIds": [
+        "tretinoin-atra",
+        "realgar-indigo-naturalis"
+      ]
+    }
+  },
+  "endpoints": {
+    "Median time to molecular complete remission": {
+      "decision": "none",
+      "note": "Molecular remission has a different definition from haematological complete response."
+    },
+    "Molecular complete remission": {
+      "decision": "none",
+      "note": "Molecular remission has a different definition from haematological complete response."
+    },
+    "Diarrhoea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Diarrhea occurred in 18% of the ATRA-RIF group, which appeared to be more than the ATRA-ATO group, but the difference was not statistically significant (18% vs. 6%; P=0.06)."
+    },
+    "Leukocytosis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In the induction phase, leukocytosis was developed in 61% (66/108) of patients with a median white blood cell (WBC) count peak of 16.9×109/L (range, 11.8-71.0), and the median time to peak was 6 (range, 3-17) days."
+    },
+    "Grade 3 or 4 neutropenia lasting over 14 days": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 3-4 neutropenia and thrombocytopenia that lasted for more than 14 days occurred in 12% (13/108) and 17% (18/108) patients, respectively."
+    },
+    "Grade 3 or 4 thrombocytopenia lasting over 14 days": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 3-4 neutropenia and thrombocytopenia that lasted for more than 14 days occurred in 12% (13/108) and 17% (18/108) patients, respectively."
+    },
+    "Grade 3 or 4 infection": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 3-4 infection was reported in 19% (21/108) of patients."
+    }
+  }
+}

@@ -8,7 +8,7 @@ async function main() {
     return 2;
   }
   const pmids = new Set(list.split(","));
-  const { poolFindings, ratioReview } = await import("./gate-diagnostics");
+  const { poolFindings, ratioReview, unreadableNotes } = await import("./gate-diagnostics");
   const { argumentGraph, decisionModels } = await import("@/data/reasoning");
   const g = argumentGraph();
   const { results, matched, strata, numbers, surrogates, stale, superseded, doubts } = poolFindings(g, decisionModels, pmids);
@@ -47,6 +47,14 @@ async function main() {
     const references = main.map(r => `${r.id} ${r.estimate}`).join(", ");
     console.log(`  PMID ${pmid} ${id} ${estimate} CI [${interval.lower}, ${interval.upper}] excludes main ${references}`);
   }
+  const { ALL_INPUTS } = await import("@/data");
+  const papers = ALL_INPUTS.filter(e => e.kind === "paper" && e.pmid && pmids.has(e.pmid));
+  const paperIds = new Set(papers.map(p => p.id));
+  const trials = ALL_INPUTS.filter(e => e.kind === "trial" && e.keyPapers?.some(id => paperIds.has(id)));
+  const claims = [...g.claims.values()].filter(c => c.evidence.some(l => l.result && results.has(l.result)));
+  const unread = unreadableNotes([...papers, ...trials, ...claims, ...claims.flatMap(c => g.defeatersOn(c))]);
+  console.log(`Open these before handover. If you opened it, say what it shows. If you couldn't, say what you tried. (${unread.length}, advisory only)`);
+  for (const { ids, sentence } of unread) console.log(`  ${ids[0]}${ids.length > 1 ? ` and ${ids.length - 1} more` : ""}: ${sentence}`);
   return [strata, numbers, surrogates, stale, superseded, doubts].some(rows => rows.length) ? 1 : 0;
 }
 

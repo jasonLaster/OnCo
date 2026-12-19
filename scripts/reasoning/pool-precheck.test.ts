@@ -1,7 +1,7 @@
 import { expect, it, vi } from "vitest";
 import { PaperResultSchema } from "@/lib/paper-result";
 import { ArgumentGraph, ClaimSchema, type ClaimInput } from "@/lib/reasoning/argument";
-import { poolFindings, ratioReview } from "./gate-diagnostics";
+import { poolFindings, ratioReview, unreadableNotes } from "./gate-diagnostics";
 
 it("finds an uncited pool result on older claims and decisions, and checks only matching numbers and notes", () => {
   const result = PaperResultSchema.parse({
@@ -106,4 +106,20 @@ it("keeps papers, populations, cohorts, groups, subgroups, endpoints and measure
     { endpoint: "Survival" }, { measure: "odds-ratio" }, { endpointDefinition: "Treatment interaction with stage" },
   ].entries()) results.set("adjusted-" + i, ratio(0.76, fields));
   expect(ratioReview(results, new Set(["123", "456", "789"])).comparable).toEqual([]);
+});
+
+it("lists sentences saying a source could not be read, not other uses of the words or quotations", () => {
+  const listed = [
+    "Table 1 and Figures 3 and 4 are image-only in the PubMed Central XML.",
+    "The supplementary PDF could not be retrieved from Europe PMC (HTTP 502/503).",
+    "Supplementary Tables 1 to 2 were not linked in the XML.",
+    "Modified analysis rates appear in Figure 2E and 2F only.",
+  ];
+  const ordinary = [
+    "Figure 2 shows survival by arm.",
+    "eTable 3 adjusts for treatment duration, so those hazard ratios cannot be read as pure randomised effects.",
+  ];
+  const record = { id: "paper", limitations: [[...listed, ...ordinary].join(" ")], source: { text: listed[0] } };
+  expect(unreadableNotes([record, record, { ...record, id: "claim" }]))
+    .toEqual(listed.map(sentence => ({ sentence, ids: ["paper", "claim"] })));
 });

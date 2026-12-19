@@ -81,3 +81,28 @@ export function ratioReview(results: ArgumentGraph["results"], pmids: Set<string
     main.every(({ estimate }) => estimate < interval.lower || estimate > interval.upper));
   return { comparable, flagged };
 }
+
+const SOURCE_PART = String.raw`(?:figures?|figs?\.|tables?|etables?|efigures?|supplement\w*|appendi\w+|images?|plots?|curves?)`;
+const UNREAD = new RegExp([
+  String.raw`image[- ]only|\bimages? (?:only|without)|text layer|unreadable|hosted externally`,
+  String.raw`\b${SOURCE_PART}\b.*\b(?:(?:could|can|did|was|were|is|are|has|have)(?: not|n't)|cannot)(?: been| be)? (?:read|retrieved|opened|accessed|extracted|transcribed|archived|linked|available|accessible)\b(?! as\b)`,
+  String.raw`\b${SOURCE_PART}\b.*\b(?:unavailable|not (?:archived|linked|retrieved|accessible)|(?:is|are|only|stored|printed|supplied) (?:as |in )?(?:an? )?images?)\b`,
+  String.raw`\b(?:appears?|printed|given|shown) (?:only )?(?:as an image|in (?:extended data |supplementary )?(?:figures?|tables?)\b.{0,30} only)\b`,
+].join("|"), "i");
+
+/** Sentences saying part of a paper could not be read. Advice only: some are right, and the wording cannot tell which.
+ * Source quotations are left out, because the paper's own words are not a claim about our access to it. */
+export function unreadableNotes(records: Iterable<{ id: string }>) {
+  const found = new Map<string, Set<string>>();
+  const visit = (id: string, value: unknown) => {
+    if (typeof value === "string") {
+      for (const sentence of value.split(/(?<=[.!?])\s+(?=[A-Z])/)) {
+        if (UNREAD.test(sentence)) found.set(sentence, (found.get(sentence) ?? new Set()).add(id));
+      }
+    } else if (value && typeof value === "object") {
+      for (const [key, child] of Object.entries(value)) if (key !== "source" && key !== "quote") visit(id, child);
+    }
+  };
+  for (const record of records) visit(record.id, record);
+  return [...found].map(([sentence, ids]) => ({ sentence, ids: [...ids] }));
+}

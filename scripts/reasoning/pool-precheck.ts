@@ -8,7 +8,7 @@ async function main() {
     return 2;
   }
   const pmids = new Set(list.split(","));
-  const { poolFindings } = await import("./gate-diagnostics");
+  const { poolFindings, ratioReview } = await import("./gate-diagnostics");
   const { argumentGraph, decisionModels } = await import("@/data/reasoning");
   const g = argumentGraph();
   const { results, matched, strata, numbers, surrogates, stale, superseded, doubts } = poolFindings(g, decisionModels, pmids);
@@ -41,6 +41,12 @@ async function main() {
   for (const row of superseded) console.log(" ", JSON.stringify(row));
   console.log(`Open randomized doubts (${doubts.length})`);
   for (const key of doubts) console.log(`  ${key}`);
+  const { comparable, flagged } = ratioReview(g.results, pmids);
+  console.log(`Adjusted or sensitivity ratios — re-read these (${flagged.length} of ${comparable.length} comparable, advisory only)`);
+  for (const { pmid, id, estimate, interval, main } of flagged) {
+    const references = main.map(r => `${r.id} ${r.estimate}`).join(", ");
+    console.log(`  PMID ${pmid} ${id} ${estimate} CI [${interval.lower}, ${interval.upper}] excludes main ${references}`);
+  }
   return [strata, numbers, surrogates, stale, superseded, doubts].some(rows => rows.length) ? 1 : 0;
 }
 

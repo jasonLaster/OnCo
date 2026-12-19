@@ -79,6 +79,14 @@ Run the pool checks on Modal in two steps.
 
 The pre-check exits non-zero for matching uncited null strata, unsourced claim numbers, missing survival evidence, stale notes, claims supported only by superseded cuts or unanswered doubts on randomized lines. A new cut can expose a problem on an older claim. Matches can include previously reviewed rows. Check the comparison and population before using an `additions` hint.
 
+The “re-read these” prompt is advisory. For assigned-treatment comparisons, it lists adjusted or sensitivity ratios whose confidence interval excludes every unadjusted or main estimate with the same PMID, cohort, population, endpoint, measure, groups and subgroup. It skips interactions. Check the source table before changing a record. Adjustment can legitimately move an estimate. The prompt never changes the exit code.
+
+For numbered supplement tables, `verify-fulltext-spans.ts` reports a separate `tableAudit`. It compares identifiers only. A caption can misname the endpoint. Review the file, page and table labels in `found`. These results leave quotation status and `--strict` unchanged.
+
+- `right-table` means at least one matching row sits under the cited table number.
+- `wrong-table` warns that every match resolves to another table.
+- `unresolved` means the table citation is **unchecked**. Read the reported reason and inspect the source, even when the quotation itself matched.
+
 Ingestion scripts live under `scripts/reasoning/`. Corpus-loading commands run on Modal; `pool-kit.ts`, `fulltext-digest.ts`, `table-grid.ts`, `wave-review.ts`, `ingestion-ledger.ts`, `abstract-source.ts`, single-file `check-results.ts` and local strict supplement verification with `pdftotext` run locally.
 
 | Script | Role | Key flags verified in source |

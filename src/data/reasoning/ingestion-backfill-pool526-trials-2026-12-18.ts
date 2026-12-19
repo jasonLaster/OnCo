@@ -287,8 +287,9 @@ export const pool526 = definePool({
   rules: {
     kind(r, c) {
       if (r.endpointType === "safety") return "safety";
+      if (r.groupBasis === "observed-outcome") return "prognosis";
       if (r.subgroup || r.analysis === "post-hoc" || r.analysis === "exploratory") return "rate";
-      if (c.design.slice === "hcc-treatment" || r.groupBasis === "observed-outcome" ||
+      if (c.design.slice === "hcc-treatment" ||
           r.kind === "effect-modification-claim" ||
           r.kind === "landmark-rate" || r.kind === "median-time-to-event" || r.kind === "reported-percentage" ||
           r.kind === "observed-proportion") return "rate";

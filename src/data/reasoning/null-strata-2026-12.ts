@@ -46,7 +46,7 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
     stratum("p524-b7-pfs", "Child-Pugh score of seven", { subgroup }, "The estimate is imprecise and the paper gives no interaction test."),
   ]],
   ["p524-liver-os-claim", "p524-liver-os", [
-    stratum("p524-b7-os", "Child-Pugh score of seven", { subgroup }, "The overall survival analysis was interim. The paper gives no interaction test."),
+    stratum("p524-b7-os", "Child-Pugh score of seven", { subgroup, immature }, "The overall survival analysis was interim. The paper gives no interaction test."),
   ]],
 
   // PORTEC-3 at ten years. Molecular groups limit generalisation from the trial and

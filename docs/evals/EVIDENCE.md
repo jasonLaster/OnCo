@@ -176,3 +176,17 @@ The questions ask what that search established, without making claims about curr
 | [Does a residual subgroup isolate the postoperative effect?](https://onco.jlast.io/evals?suite=agent-ablation&set=evidence&case=drug-residual) | [KEYNOTE-522 RCB analysis](https://pubmed.ncbi.nlm.nih.gov/38369015/) · [CREATE-X publication](https://pubmed.ncbi.nlm.nih.gov/28564564/) |
 | [When does the three-drug ranking reverse?](https://onco.jlast.io/evals?suite=agent-ablation&set=evidence&case=drug-three-way) | [Original CREATE-X report](https://pubmed.ncbi.nlm.nih.gov/28564564/) · [OlympiA third interim report](https://pubmed.ncbi.nlm.nih.gov/42636977/) · [Original ASCENT primary report](https://pubmed.ncbi.nlm.nih.gov/33882206/) |
 | [How much is an offer of trial screening worth?](https://onco.jlast.io/evals?suite=agent-ablation&set=evidence&case=drug-screening) | [ASCENT-05](https://clinicaltrials.gov/study/NCT05633654) · [SASCIA](https://clinicaltrials.gov/study/NCT04595565) · [TROPION-Breast03](https://clinicaltrials.gov/study/NCT05629585) |
+
+## Separate check of the revised instructions
+
+In the [first five-way run](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs&run=fd3ebb55f43e31a495ad8eb2eeef9e5882600fa67fd71485e2cf695dfd7ffdc8),
+the guided condition supplied every study identifier in the right role. It used a duration
+inferred from the number of treatment visits in one brief and omitted two computable utilities
+in another. Guidance now asks for a check against the methods and a final comparison between
+the calculated results and each requested field.
+
+After the three attempts on revision `528aabb23`, run one further graph pair on **all ten**
+briefs with that revised skill. Keep the model, graph tools, corpus, questions, scoring and
+unrestricted access unchanged. Report this diagnostic separately from the first three attempts.
+The two known errors informed the revision. Neither a recovery on them nor one favorable pair
+establishes an improvement on unseen problems.

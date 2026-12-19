@@ -67,7 +67,7 @@ const spike: Spike = {
     { id: "ruby", keyPapers: ["paper-ruby-nejm-2023", ruby.id] },
     { id: "nrg-gy018-keynote-868", keyPapers: ["paper-nrg-gy018-nejm-2023"] },
     { id: "duo-e", keyPapers: ["paper-duo-e-jco-2023"] },
-    { id: "keynote-775", keyPapers: ["paper-keynote-775-nejm-2022", k775.id, "paper-keynote-775-east-asia-jgo-2024"] },
+    { id: "keynote-775", keyPapers: ["paper-keynote-775-nejm-2022", k775.id, "paper-keynote-775-hrqol-ejc-2023", "paper-keynote-775-east-asia-jgo-2024"] },
     { id: "keynote-826", keyPapers: ["paper-keynote-826-nejm-2021", k826.id, subgroups.id] },
     { id: "keynote-a18", keyPapers: ["paper-keynote-a18-pfs-lancet-2024", "paper-keynote-a18-os-lancet-2024"] },
     { id: "interlace", keyPapers: ["paper-interlace-lancet-2024"] },

@@ -25,7 +25,7 @@ export const trialsPool532: TrialInput[] = [
   {
     kind: "trial", id: "ikema", name: "IKEMA", asOf, phase: "3", nct: "NCT03275285",
     cancers: ["multiple-myeloma"], drugs: ["isatuximab", "carfilzomib", "dexamethasone"],
-    keyPapers: ["paper-ikema-relapse-timing"], enrolled: 302,
+    keyPapers: ["paper-ikema-updated-bcj-2023", "paper-ikema-relapse-timing"], enrolled: 302,
     setting: "Relapsed or refractory multiple myeloma after one to three prior lines of treatment",
     tldr: "The trial tested whether adding isatuximab to two other medicines could keep myeloma under control for longer.",
     summary: "People received carfilzomib and dexamethasone with or without isatuximab. An independent committee assessed progression without knowing the assigned treatment.",

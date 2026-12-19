@@ -66,6 +66,7 @@ export const papersPool530: PaperInput[] = [
       "Only a subset had usable tissue. Risk groups differed in tumour size and lymph node involvement. The exploratory treatment comparisons involved few deaths and multiple tests.",
       "The study design calls overall survival secondary, while the endpoint definitions call it co-primary. The sensitivity tables censor follow-up at specific years and give different estimates from the main text.",
       "In the high complete response score group the log-rank test gave P = 0.04, but the hazard ratio interval included no effect.",
+      "In Table 2, the five-year and six-year survival intervals for the node-negative high-risk group sit unusually high around their estimates. The table may contain a misprint.",
     ],
   },
   {

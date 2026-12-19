@@ -57,7 +57,8 @@ export const pool528 = definePool({
     response: "The printed response counts imply the opposite ordering from the reported percentages. The direction is uncertain.",
   },
   rules: {
-    kind: (r) => r.endpointType === "safety" ? "safety" : r.cohort === "p528-dual" ? "effect" : "rate",
+    // The only randomised readings are for people positive on both PD-L1 tests, a subgroup of EMPOWER-Lung 1.
+    kind: (r) => r.endpointType === "safety" ? "safety" : "rate",
     inference: (r) => r.cohort === "p528-dual" ? "randomized-subgroup" : "rate-description",
     uncontrolled: { when: (_, c) => c.design.comparatorKind === "none", note: "There is no separate comparison group for this count." },
   },

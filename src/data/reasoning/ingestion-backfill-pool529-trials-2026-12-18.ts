@@ -99,7 +99,8 @@ const additions = {
 export const pool529 = definePool({
   pool: 529, results: batch, additions, designs, limits,
   rules: {
-    kind: r => r.endpointType === "safety" ? "safety" : r.cohort === "p529-attlas" ? "effect" : "rate",
+    // The only randomised readings are post hoc ATTLAS subsets whose marker cut-offs were chosen on survival.
+    kind: r => r.endpointType === "safety" ? "safety" : "rate",
     inference: r => r.cohort === "p529-attlas" ? "randomized-subgroup" : r.cohort === "p529-luo" ? "observational-comparison" : r.cohort === "p529-ici" ? "prognostic-association" : "rate-description",
     uncontrolled: { when: (_, c) => c.design.comparatorKind === "none", note: "There is no concurrent treatment control in this analysis." },
   },

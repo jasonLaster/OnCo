@@ -1,20 +1,20 @@
 import type { ClaimInput, Endpoint, ResultBindingInput } from "@/lib/reasoning/argument-schema";
+import type { Situation } from "@/lib/reasoning/situation";
 import batch from "../paper-results-fulltext-pool531-trials-2026-12-18.json";
-import { DEFAULT_RULES, definePool, type PoolDesign, type SliceAdditions } from "./ingestion-pool";
+import { DEFAULT_RULES, definePool, descriptiveAnalysis, type PoolDesign, type SliceAdditions } from "./ingestion-pool";
 
-// MEQAPAG pooled several cancers. The union names the reported sites, and "other"
-// has no site-level mapping. Breast cancer was the most common site in Table 1.
-const mixed = ["breast-cancer", "colorectal", "prostate", "lung-cancer"].map(cancer => ({ cancer }));
-const populationNote = "MEQAPAG included several solid tumours and an unspecified group of other sites. It gives no breast cancer estimate on its own.";
-const adherence = "The trial stopped early for futility. Restricting the analysis to people who kept taking tablets may have changed the balance between groups.";
-const safety = "The safety analysis included everyone who took a dose. A person could have more than one event.";
+// MEQAPAG pooled several cancers and gives no estimate for any one of them. Breast cancer was only the most common site
+// in Table 1, so the claims describe advanced solid tumours and stay out of the breast cancer evidence.
+const mixed = { cancer: "metastatic-cancer", disease: ["solid-tumours"] } satisfies Situation;
+const adherence = "The trial stopped early for futility. It mixed several cancers and gives no estimate for any one of them. Restricting the analysis to people who kept taking tablets may have changed the balance between groups.";
+const safety = "The trial mixed several cancers. The safety analysis included everyone who took a dose. A person could have more than one event.";
 const melatonin = [{ kind: "strategy" as const, id: "melatonin-supplementation" }];
 
-// A PoolDesign has one situation. Keep the mixed trial's union on its bindings.
+// The efficacy rows cover only people who kept taking the tablets, a per-protocol set, so they describe what was seen.
 type MixedReading = [string, Endpoint, ClaimInput["kind"], string, string, "randomization"?];
 const mixedReadings: MixedReading[] = [
-  ["qol", "quality-of-life", "effect", "Among 55 older adults with advanced solid tumours who completed both questionnaires in MEQAPAG, the change in global quality of life over three months did not clearly differ between melatonin and placebo (probabilistic index 0.52, 95% CI 0.38 to 0.67, p = 0.8).", adherence],
-  ["qol-0", "quality-of-life", "rate", "At entry to MEQAPAG for older adults with advanced solid tumours, median global quality of life was 66.60 points in 30 people assigned melatonin and 58.30 in 28 assigned placebo.", "These scores describe the starting point before supplementation."],
+  ["qol", "quality-of-life", "rate", "Among 55 older adults with advanced solid tumours who completed both questionnaires in MEQAPAG, the change in global quality of life over three months did not clearly differ between melatonin and placebo (probabilistic index 0.52, 95% CI 0.38 to 0.67, p = 0.8).", adherence],
+  ["qol-0", "quality-of-life", "rate", "At entry to MEQAPAG for older adults with advanced solid tumours, median global quality of life was 66.60 points in 30 people assigned melatonin and 58.30 in 28 assigned placebo.", "These scores describe the starting point before supplementation, across several cancers."],
   ["qol-1", "quality-of-life", "rate", "At three months in MEQAPAG for older adults with advanced solid tumours, median global quality of life was 66.60 points in 29 people on melatonin and 58.30 in 26 on placebo.", adherence],
   ["qol-2", "quality-of-life", "rate", "At six months in MEQAPAG for older adults with advanced solid tumours, median global quality of life was 50 points in 26 people assigned melatonin and 66.60 in 23 assigned placebo.", adherence],
   ["qol-3", "quality-of-life", "rate", "At twelve months in MEQAPAG for older adults with advanced solid tumours, median global quality of life was 66.60 points in 23 people assigned melatonin and 54.15 in 18 assigned placebo.", adherence],
@@ -33,13 +33,12 @@ const bindings = mixedReadings.map(([key, endpoint]): ResultBindingInput => ({
   result: meq(key), population: mixed, intervention: melatonin, comparatorKind: "placebo", endpoint,
 }));
 const claims = mixedReadings.map(([key, endpoint, kind, statement, , timeOrigin]): ClaimInput => ({
-  id: meq(key) + "-claim", statement, kind, situation: mixed[0], intervention: melatonin, outcome: { endpoint, timeOrigin },
-  evidence: [{ result: meq(key), direction: "supports", applicability: { cancer: populationNote },
-    inference: kind === "effect" ? "randomized-comparison" : "rate-description" }],
+  id: meq(key) + "-claim", statement, kind, situation: mixed, intervention: melatonin, outcome: { endpoint, timeOrigin },
+  evidence: [{ result: meq(key), direction: "supports", applicability: {}, inference: "rate-description" }],
 }));
 
 const additions = {
-  "metastatic-hrpos": {
+  "cup-treatment": {
     bindings, claims,
     defeaters: mixedReadings.map(([key, , , , statement]) => ({
       id: meq(key) + "-claim-limit", target: { claim: meq(key) + "-claim" }, basis: { result: meq(key) },
@@ -49,6 +48,11 @@ const additions = {
       { id: "p531-meq", trial: "meqapag", n: 97, description: "Randomised MEQAPAG participants who took at least one dose" },
       { id: "p531-meq-pp", containedIn: "p531-meq", n: 59, description: "Participants who took at least two months of tablets" },
       { id: "p531-meq-pairs", containedIn: "p531-meq-pp", n: 55, description: "Participants with baseline and three-month global scores" },
+    ],
+  },
+  "metastatic-hrpos": {
+    bindings: [], claims: [], defeaters: [],
+    cohorts: [
       { id: "p531-yin", trial: "tqb3616-iii-01", n: 293, description: "All women randomised to culmerciclib or placebo with fulvestrant" },
       { id: "p531-yin-ai", containedIn: "p531-yin", n: 172, description: "Prior aromatase inhibitors" },
       { id: "p531-yin-pr", containedIn: "p531-yin", description: "Progesterone receptor-negative disease" },
@@ -83,7 +87,7 @@ const limits = {
 export const pool531 = definePool({
   pool: 531, results: batch, additions, designs: { yin }, prefix: "41413016-", limits,
   rules: {
-    kind: (r, context) => r.kind === "landmark-rate" || r.kind === "event-count" && r.endpointType !== "safety" || r.kind === "effect-modification-claim" || r.id.endsWith("-discontinued") ? "rate" : DEFAULT_RULES.kind(r, context),
+    kind: (r, context) => r.kind === "landmark-rate" || r.kind === "event-count" && r.endpointType !== "safety" || r.kind === "effect-modification-claim" || r.id.endsWith("-discontinued") || context.limit === limits.sensitivity || r.endpointType !== "safety" && descriptiveAnalysis(r) ? "rate" : DEFAULT_RULES.kind(r, context),
     inference: r => r.endpointType === "safety" || r.kind === "landmark-rate" || r.kind === "event-count" || r.id.endsWith("-discontinued") ? "rate-description" : r.subgroup || r.kind === "effect-modification-claim" ? "randomized-subgroup" : "randomized-comparison",
   },
   readings: [

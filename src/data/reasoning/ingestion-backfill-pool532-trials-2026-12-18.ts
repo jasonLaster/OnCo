@@ -1,5 +1,5 @@
 import batch from "../paper-results-fulltext-pool532-trials-2026-12-18.json";
-import { definePool, type PoolDesign, type SliceAdditions } from "./ingestion-pool";
+import { definePool, descriptiveAnalysis, type PoolDesign, type SliceAdditions } from "./ingestion-pool";
 
 const additions = {
   "colon-adjuvant": {
@@ -85,7 +85,7 @@ const limits = {
 export const pool532 = definePool({
   pool: 532, results: batch, additions, designs, limits,
   rules: {
-    kind: r => r.endpointType === "safety" ? "safety" : ("groupBasis" in r && r.groupBasis === "measured-characteristic") || r.kind === "reported-percentage" ? "rate" : "effect",
+    kind: (r, c) => r.endpointType === "safety" ? "safety" : ("groupBasis" in r && r.groupBasis === "measured-characteristic") || r.kind === "reported-percentage" || descriptiveAnalysis(r) || c.limit === limits.sensitivity ? "rate" : "effect",
     inference: r => ("groupBasis" in r && r.groupBasis === "measured-characteristic") ? "observational-comparison"
       : r.kind === "reported-percentage" ? "rate-description"
       : ("subgroup" in r && r.subgroup) || r.kind === "interaction-test" ? "randomized-subgroup" : "randomized-comparison",

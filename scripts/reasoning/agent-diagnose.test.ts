@@ -1,10 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { categorize, diagnose, filesRead, formatDiagnosis, parseTranscript, split } from "./agent-diagnose";
+import { checkPublic } from "../../packages/convex-mirror/convex/ledgerFormat.js";
+import { categorize, COMPACTED, diagnose, filesRead, FIRST_PROMPT, formatDiagnosis, MESSAGES, MODEL_OUTPUT, parseTranscript, split, UNATTRIBUTED } from "./agent-diagnose";
 import { report, sinkShares, storedTextSinks, type LedgerEvent, type Run } from "./ingestion-ledger";
 
 const line = (o: object) => JSON.stringify(o);
 
 describe("agent diagnosis", () => {
+  it("names no category after a field the public ledger rejects, or the pool's run could not be recorded", () => {
+    for (const label of [FIRST_PROMPT, MODEL_OUTPUT, MESSAGES, COMPACTED, UNATTRIBUTED]) {
+      expect(() => checkPublic({ sinks: { [label]: 2.3 } }), label).not.toThrow();
+    }
+  });
+
   it("charges a Codex tool output for every model request that follows it, and blames a failed exec on the call before it", () => {
     const lines = [
       line({ type: "response_item", payload: { type: "custom_tool_call", call_id: "a", input: "cat src/lib/paper-result.ts" } }),

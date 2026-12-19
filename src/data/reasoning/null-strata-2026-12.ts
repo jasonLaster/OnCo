@@ -722,6 +722,16 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ["p75-ni-all-os-hr-claim", "p75-ni-all-os-hr", [
     stratum("36401133-nivo-ipi-pdl1neg-os-hr", "Japanese subpopulation with tumour-cell PD-L1 < 1%", { timeOrigin, subgroup, analysis: exploratory }),
   ]],
+
+  // Pool 566: CSNO2012001 prespecified MGMT promoter-methylated subgroup
+  ["p566-hgg-os-hr-claim", "p566-hgg-os-hr", [
+    stratum(
+      "p566-hgg-mgmt-meth-os-hr",
+      "MGMT promoter methylated",
+      {},
+      "Prespecified biomarker subgroup in CSNO2012001 with no formal interaction test reported; its hazard ratio points in the same direction as the overall survival result while its confidence interval crosses no difference.",
+    ),
+  ]],
 ];
 
 /** Run on source slices after the last pool. A restored Convex edition already includes these lines. */

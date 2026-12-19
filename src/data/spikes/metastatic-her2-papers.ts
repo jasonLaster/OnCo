@@ -90,7 +90,7 @@ const spike: Spike = {
   supplements: [
     { id: "paper-destiny-breast03-nejm-2022", pmid: "35320644" },
     { id: "cleopatra", keyPapers: ["paper-cleopatra-end-of-study-2020"] },
-    { id: "destiny-breast03", keyPapers: ["paper-destiny-breast03-long-term-2024"] },
+    { id: "destiny-breast03", keyPapers: ["paper-destiny-breast03-long-term-2024", "paper-iwata-destiny-breast03-asian-cancer-sci-2024"] },
     { id: "her2climb", keyPapers: ["paper-her2climb-final-os-2022", "paper-her2climb-brain-update-2023"], drugs: ["capecitabine"] },
     { id: "tucatinib", keyPapers: ["paper-frenel-tucatinib-after-tdxd-2024"] },
   ],

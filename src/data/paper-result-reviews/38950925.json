@@ -1,0 +1,154 @@
+{
+  "pmid": "38950925",
+  "reviewedBy": "gemini-4-neon",
+  "groups": {
+    "BRCA1-mutated/homologous recombination-deficient": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "BRCA/homologous recombination-deficiency status",
+      "evidence": "BRCA/homologous recombination-deficiency status (BRCA1/homologous recombination-deficient, BRCA2/homologous recombination-deficient, BRCA wild-type/not determined/homologous recombination-deficient, or BRCA wild-type/not determined/homologous recombination-proficient/not determined)"
+    },
+    "BRCA wild-type/homologous recombination-proficient/homologous recombination not determined": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "BRCA/homologous recombination-deficiency status",
+      "evidence": "BRCA/homologous recombination-deficiency status (BRCA1/homologous recombination-deficient, BRCA2/homologous recombination-deficient, BRCA wild-type/not determined/homologous recombination-deficient, or BRCA wild-type/not determined/homologous recombination-proficient/not determined)"
+    },
+    "BRCA2-mutated/homologous recombination-deficient": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "BRCA/homologous recombination-deficiency status",
+      "evidence": "BRCA/homologous recombination-deficiency status (BRCA1/homologous recombination-deficient, BRCA2/homologous recombination-deficient, BRCA wild-type/not determined/homologous recombination-deficient, or BRCA wild-type/not determined/homologous recombination-proficient/not determined)"
+    },
+    "BRCA wild-type/not determined/homologous recombination-deficient": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "BRCA/homologous recombination-deficiency status",
+      "evidence": "BRCA/homologous recombination-deficiency status (BRCA1/homologous recombination-deficient, BRCA2/homologous recombination-deficient, BRCA wild-type/not determined/homologous recombination-deficient, or BRCA wild-type/not determined/homologous recombination-proficient/not determined)"
+    },
+    "FIGO stage III at diagnosis": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "FIGO stage at diagnosis (III vs IV)"
+    },
+    "FIGO stage IV at diagnosis": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "FIGO stage at diagnosis (III vs IV)"
+    },
+    "0 baseline non-target lesions": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "number of baseline non-target lesions (0, 1, or ≥2)"
+    },
+    "At least 2 baseline non-target lesions": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "number of baseline non-target lesions (0, 1, or ≥2)"
+    },
+    "1 baseline non-target lesion": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "number of baseline non-target lesions (0, 1, or ≥2)"
+    },
+    "Fallopian tube primary tumor": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "primary tumor location (ovarian, primary peritoneal, or fallopian tube)"
+    },
+    "Ovarian primary tumor": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "primary tumor location (ovarian, primary peritoneal, or fallopian tube)"
+    },
+    "Primary peritoneal tumor": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "primary tumor location (ovarian, primary peritoneal, or fallopian tube)"
+    },
+    "ECOG performance status 0": {
+      "decision": "characteristic",
+      "characteristic": "performance-status",
+      "evidence": "Eastern Cooperative Oncology Group (ECOG) performance status scores (0 vs 1)"
+    },
+    "ECOG performance status 1": {
+      "decision": "characteristic",
+      "characteristic": "performance-status",
+      "evidence": "Eastern Cooperative Oncology Group (ECOG) performance status scores (0 vs 1)"
+    }
+  },
+  "endpoints": {
+    "Long-term investigator-assessed progression-free survival (at least 2 years)": {
+      "decision": "none",
+      "note": "Post hoc binary categorical status combining progression or censoring at >=2 years versus <2 years after randomisation, rather than a standard time-to-event progression-free survival curve."
+    },
+    "Long-term progression-free survival (at least 2 years), BRCA1-mutated/HRD vs BRCA wild-type/HRP/not determined": {
+      "decision": "none",
+      "note": "Post hoc binary categorical status (>=2 years vs <2 years after randomisation) modelled by multivariable logistic regression."
+    },
+    "Long-term progression-free survival (at least 2 years), BRCA2-mutated/HRD vs BRCA wild-type/HRP/not determined": {
+      "decision": "none",
+      "note": "Post hoc binary categorical status (>=2 years vs <2 years after randomisation) modelled by multivariable logistic regression."
+    },
+    "Long-term progression-free survival (at least 2 years), BRCA wild-type/not determined/HRD vs BRCA wild-type/HRP/not determined": {
+      "decision": "none",
+      "note": "Post hoc binary categorical status (>=2 years vs <2 years after randomisation) modelled by multivariable logistic regression."
+    },
+    "Long-term progression-free survival (at least 2 years), FIGO stage III vs stage IV": {
+      "decision": "none",
+      "note": "Post hoc binary categorical status (>=2 years vs <2 years after randomisation) modelled by multivariable logistic regression."
+    },
+    "Long-term progression-free survival (at least 2 years), 0 vs at least 2 baseline non-target lesions": {
+      "decision": "none",
+      "note": "Post hoc binary categorical status (>=2 years vs <2 years after randomisation) modelled by multivariable logistic regression."
+    },
+    "Long-term progression-free survival (at least 2 years), 1 vs at least 2 baseline non-target lesions": {
+      "decision": "none",
+      "note": "Post hoc binary categorical status (>=2 years vs <2 years after randomisation) modelled by multivariable logistic regression."
+    },
+    "Long-term progression-free survival (at least 2 years), fallopian tube vs ovarian primary tumor location": {
+      "decision": "none",
+      "note": "Post hoc binary categorical status (>=2 years vs <2 years after randomisation) modelled by multivariable logistic regression."
+    },
+    "Long-term progression-free survival (at least 2 years), primary peritoneal vs ovarian primary tumor location": {
+      "decision": "none",
+      "note": "Post hoc binary categorical status (>=2 years vs <2 years after randomisation) modelled by multivariable logistic regression."
+    },
+    "Long-term progression-free survival (at least 2 years), ECOG performance status 0 vs 1 (sensitivity analysis)": {
+      "decision": "none",
+      "note": "Post hoc binary categorical status sensitivity analysis (excluding early-censored patients) modelled by multivariable logistic regression."
+    },
+    "Long-term progression-free survival (at least 2 years), FIGO stage III vs stage IV (sensitivity analysis)": {
+      "decision": "none",
+      "note": "Post hoc binary categorical status sensitivity analysis (excluding early-censored patients) modelled by multivariable logistic regression."
+    },
+    "Long-term progression-free survival (at least 2 years), BRCA1-mutated/HRD vs BRCA wild-type/HRP/not determined (sensitivity analysis)": {
+      "decision": "none",
+      "note": "Post hoc binary categorical status sensitivity analysis (excluding early-censored patients) modelled by multivariable logistic regression."
+    },
+    "Long-term progression-free survival (at least 2 years), BRCA2-mutated/HRD vs BRCA wild-type/HRP/not determined (sensitivity analysis)": {
+      "decision": "none",
+      "note": "Post hoc binary categorical status sensitivity analysis (excluding early-censored patients) modelled by multivariable logistic regression."
+    },
+    "Long-term progression-free survival (at least 2 years), BRCA wild-type/not determined/HRD vs BRCA wild-type/HRP/not determined (sensitivity analysis)": {
+      "decision": "none",
+      "note": "Post hoc binary categorical status sensitivity analysis (excluding early-censored patients) modelled by multivariable logistic regression."
+    },
+    "Long-term progression-free survival (at least 2 years), 0 vs at least 2 baseline non-target lesions (sensitivity analysis)": {
+      "decision": "none",
+      "note": "Post hoc binary categorical status sensitivity analysis (excluding early-censored patients) modelled by multivariable logistic regression."
+    },
+    "Long-term progression-free survival (at least 2 years), 1 vs at least 2 baseline non-target lesions (sensitivity analysis)": {
+      "decision": "none",
+      "note": "Post hoc binary categorical status sensitivity analysis (excluding early-censored patients) modelled by multivariable logistic regression."
+    },
+    "Long-term progression-free survival (at least 2 years), primary peritoneal vs ovarian primary tumor location (sensitivity analysis)": {
+      "decision": "none",
+      "note": "Post hoc binary categorical status sensitivity analysis (excluding early-censored patients) modelled by multivariable logistic regression."
+    },
+    "Long-term progression-free survival (at least 2 years), fallopian tube vs ovarian primary tumor location (sensitivity analysis)": {
+      "decision": "none",
+      "note": "Post hoc binary categorical status sensitivity analysis (excluding early-censored patients) modelled by multivariable logistic regression."
+    }
+  }
+}

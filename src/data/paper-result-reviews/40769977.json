@@ -1,0 +1,46 @@
+{
+  "pmid": "40769977",
+  "reviewedBy": "Codex",
+  "endpoints": {
+    "Any treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "TEAEs occurred in 223 patients (97.0%) in the dual-agent group and in 108 patients (93.1%) in the sorafenib group."
+    },
+    "Any treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Treatment-emergent adverse events (TEAEs) related to either drug occurred in 48 of the 52 patients, of which 23 were classified as grade 3 or higher."
+    },
+    "Treatment-related death": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "two patients experienced drug-related deaths due to intestinal obstruction and hepatic failure, respectively."
+    },
+    "Stopping a study drug because of a treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "TRAE leading to discontinue to either drug"
+    },
+    "Fatal treatment-emergent adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "TEAEs related death were reported in seven patients (3.0%) in the dual-agent group"
+    },
+    "Interruption of a study drug because of an adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-dose-interruption",
+      "evidence": "At least one TEAE resulted in the interruption of either drug in 123 patients (53.5%) in the dual-agent and in 49 patients (42.2%) in the sorafenib treatment."
+    },
+    "Stopping a study drug because of an adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "at least one TEAE leading to the discontinuation of either drug was shown in 30 patients (13.0%) in the dual-agent group and in 5 patients (4.3%) in the sorafenib group"
+    },
+    "Stopping finotonlimab because of an immune-related adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "11 patients (4.8%) experienced events that resulted in the discontinuation of finotonlimab"
+    }
+  }
+}

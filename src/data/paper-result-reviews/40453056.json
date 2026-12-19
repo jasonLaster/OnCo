@@ -1,0 +1,114 @@
+{
+  "pmid": "40453056",
+  "reviewedBy": "gemini-4-neon (pool 555)",
+  "groups": {
+    "Female": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Male": {
+      "decision": "characteristic",
+      "characteristic": "sex"
+    },
+    "Age > 60 years": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Age <= 60 years": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "T cell lymphoma": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "B cell lymphoma": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Stage II-IV at relapse (including unknown stage)": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Stage I at relapse": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Ineligible for autologous stem cell transplantation": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "Clinical transplant eligibility status at first relapse."
+    },
+    "Eligible for autologous stem cell transplantation": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "Clinical transplant eligibility status at first relapse."
+    },
+    "ALK-negative peripheral T-cell lymphoma": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Other lymphoma subtypes": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Relapse > 1 year after iPET": {
+      "decision": "characteristic",
+      "characteristic": "outcome",
+      "note": "Time interval between interim PET scan and first relapse."
+    },
+    "Relapse <= 1 year after iPET": {
+      "decision": "characteristic",
+      "characteristic": "outcome",
+      "note": "Time interval between interim PET scan and first relapse."
+    },
+    "Stage II-IV at first relapse": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    },
+    "Stage I at first relapse": {
+      "decision": "characteristic",
+      "characteristic": "stage"
+    }
+  },
+  "endpoints": {
+    "Relapse or progression during 10-year follow-up": {
+      "decision": "none",
+      "note": "Composite diagnostic target combining primary progression and relapse over 10-year follow-up; no exact canonical endpoint ID."
+    },
+    "Progression or relapse after first-line therapy": {
+      "decision": "none",
+      "note": "Composite of primary progression and relapse after first-line therapy; no exact canonical endpoint ID."
+    },
+    "Second primary malignancy": {
+      "decision": "none",
+      "note": "Subsequent second primary malignancy during long-term follow-up; distinct from population cancer incidence."
+    },
+    "All-cause death": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "Death | 286 (33.2) | 206 (33.1) | 3 (7.1) | 12 (22.2) | 15 (34.9) | 3 (14.3) | 39 (70.9) | 8 (33.3)"
+    },
+    "Adherence to protocol-recommended (R-)DHAP first-relapse salvage therapy among auto-SCT-eligible patients": {
+      "decision": "none",
+      "note": "Protocol adherence to a specific recommended salvage regimen among transplant-eligible relapsing patients; no exact canonical endpoint ID."
+    },
+    "Proceeding to BEAM(-R) and autologous stem cell transplantation after starting (R-)DHAP": {
+      "decision": "none",
+      "note": "Proportion proceeding from salvage induction to high-dose chemotherapy and autologous stem cell transplantation; no exact canonical endpoint ID."
+    },
+    "Adherence to protocol-recommended (R-)ESHAP first-relapse salvage therapy among auto-SCT-ineligible patients": {
+      "decision": "none",
+      "note": "Protocol adherence to a specific recommended salvage regimen among transplant-ineligible relapsing patients; no exact canonical endpoint ID."
+    },
+    "Risk of not proceeding to high-dose chemotherapy and autologous stem cell transplantation": {
+      "decision": "none",
+      "note": "Multivariable odds ratio for failure to reach high-dose chemotherapy and autologous stem cell transplantation; no exact canonical endpoint ID."
+    },
+    "Deaths from allogeneic stem cell transplantation-related complications": {
+      "decision": "canonical",
+      "canonical": "other-cause-mortality",
+      "evidence": "Six patients (21.4%) died of allo-SCT–related complications (fungal pneumonia [2 cases], hepato-intestinal graft-versus-host disease, pleuro-parenchymal fibroelastosis, pancreatitis, and myocardial infarction)."
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "pmid": "39715755",
+  "reviewedBy": "gemini-4-neon (pool 555)",
+  "groups": {
+    "Toripalimab plus chemotherapy": {
+      "decision": "arm",
+      "record": "choice-01",
+      "arm": "Toripalimab 240 mg intravenously every 3 weeks plus platinum-doublet chemotherapy for 4 to 6 cycles, then maintenance toripalimab (with pemetrexed in non-squamous disease) up to 2 years",
+      "evidence": "Patients (random ratio of 2:1)were subjected to toripalimab or placebo combined with chemotherapy."
+    },
+    "Placebo plus chemotherapy": {
+      "decision": "arm",
+      "record": "choice-01",
+      "arm": "Placebo intravenously every 3 weeks plus platinum-doublet chemotherapy for 4 to 6 cycles, then maintenance placebo (with pemetrexed in non-squamous disease) up to 2 years",
+      "evidence": "Patients (random ratio of 2:1)were subjected to toripalimab or placebo combined with chemotherapy."
+    },
+    "Toripalimab plus chemotherapy (ctDNA-negative at C3D1)": {
+      "decision": "not-an-arm",
+      "note": "Post-randomisation subset of the toripalimab plus chemotherapy arm restricted to patients who were plasma ctDNA-negative at cycle 3 day 1."
+    },
+    "Placebo plus chemotherapy (ctDNA-negative at C3D1)": {
+      "decision": "not-an-arm",
+      "note": "Post-randomisation subset of the placebo plus chemotherapy arm restricted to patients who were plasma ctDNA-negative at cycle 3 day 1."
+    },
+    "Squamous NSCLC (placebo plus chemotherapy)": {
+      "decision": "characteristic",
+      "characteristic": "histology",
+      "note": "Squamous NSCLC histology stratum within the placebo plus chemotherapy arm."
+    },
+    "Non-squamous NSCLC (placebo plus chemotherapy)": {
+      "decision": "characteristic",
+      "characteristic": "histology",
+      "note": "Non-squamous NSCLC histology stratum within the placebo plus chemotherapy arm."
+    }
+  },
+  "endpoints": {
+    "Active protocol crossover to toripalimab monotherapy after progression": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "Furthermore, 81 patients (51.9%) in the placebo group were switched to active crossover treatment following disease progression as assessed by the investigator, with 74% of these patients initiating treatment within three weeks."
+    },
+    "Subsequent anti-PD-1 or PD-L1 therapy (including active crossover and post-study)": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "In total, 17.2% (53/309) of toripalimab patients and 65.4% (102/156) of placebo patients received subsequent anti-PD-1/PD-L1 therapy, including both active crossover and post-study treatments (Supplementary Table 1)."
+    },
+    "Any treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any TEAE | 305 (99.0) | 156 (100)"
+    },
+    "Any grade 3 or higher treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any TEAE Grade ≥3 | 243 (78.9) | 128 (82.1)"
+    },
+    "Any serious adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any SAE | 143 (46.4) | 55 (35.3)"
+    },
+    "Any treatment-emergent adverse event resulting in death": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any TEAEs resulting in death | 17 (5.5) | 4 (2.6)"
+    },
+    "Any treatment-emergent adverse event resulting in permanent discontinuation of toripalimab or placebo": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Any TEAE results in permanent discontinuation of toripalimab/placebo | 47 (15.3) | 5 (3.2)"
+    },
+    "Any investigator-determined immune-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any Investigator-determined irAE | 156 (50.6) | 33 (21.2)"
+    },
+    "Any grade 3 or higher investigator-determined immune-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any Investigator-determined irAE with Grade ≥3 | 52 (16.9) | 5 (3.2)"
+    },
+    "Neutropenia (treatment-emergent, grade 3 or higher)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia | 259(84.1) | 171(55.5) | 137(87.8) | 85(54.5)"
+    },
+    "Leukopenia (treatment-emergent, grade 3 or higher)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Leukopenia | 258(83.8) | 110(35.7) | 131(84.0) | 65(41.7)"
+    },
+    "Anemia (treatment-emergent, grade 3 or higher)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia | 275(89.3) | 93(30.2) | 148(94.9) | 56(35.9)"
+    },
+    "Thrombocytopenia (treatment-emergent, grade 3 or higher)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Thrombocytopenia | 215(69.8) | 53(17.2) | 114(73.1) | 28(17.9)"
+    },
+    "Pneumonitis (immune-related, grade 3 or higher)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pneumonitis | 11.7 | 3.6 | 3.2 | 0"
+    },
+    "Clinical response among patients ctDNA-negative at cycle 3 day 1": {
+      "decision": "none",
+      "note": "Reported as clinical response among patients who were ctDNA-negative at cycle 3 day 1 without stating formal RECIST objective response criteria in this passage."
+    }
+  }
+}

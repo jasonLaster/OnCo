@@ -60,8 +60,8 @@ export const trialsPool495: TrialInput[] = [
       { name: "Rezvilutamide plus androgen deprivation", role: "experimental", regimen: [{ agent: "Rezvilutamide", drugId: "rezvilutamide" }, { agent: "Androgen deprivation" }] },
       { name: "Bicalutamide plus androgen deprivation", role: "active-comparator", regimen: [{ agent: "Bicalutamide", drugId: "bicalutamide" }, { agent: "Androgen deprivation" }] },
     ],
-    drugs: ["rezvilutamide", "bicalutamide"], cancers: ["prostate"], keyPapers: [chart],
-    links: [registry("NCT03520478"), { label: "Side effect analysis", url: "https://doi.org/10.1186/s12916-026-04985-8" }],
+    drugs: ["rezvilutamide", "bicalutamide"], cancers: ["prostate"], keyPapers: [chart, "paper-wang-chart-pros-sttt-2024"],
+    links: [registry("NCT03520478"), { label: "Side effect analysis", url: "https://doi.org/10.1186/s12916-026-04985-8" }, { label: "Patient-reported outcomes", url: "https://doi.org/10.1038/s41392-024-02064-z" }],
   },
 ];
 

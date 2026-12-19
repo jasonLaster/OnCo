@@ -31,7 +31,7 @@ export const trials517: TrialInput[] = [
     tldr: "An interim scan guided which treatments researchers compared for aggressive lymphoma.",
     summary: "After two cycles of chemotherapy, patients had a PET scan. For people with a negative scan and a lymphoma carrying CD20, the study tested two extra doses of rituximab. For those with a positive scan it tested a switch to more intensive chemotherapy.",
     result: "Patients reported no consistent quality of life differences between treatments within either scan group. Few people with a positive scan completed the later questionnaires.",
-    cancers: ["non-hodgkin-lymphoma", "dlbcl"], drugs: petalDrugs, keyPapers: ["paper-petal-quality-of-life"], links: petal.links,
+    cancers: ["non-hodgkin-lymphoma", "dlbcl"], drugs: petalDrugs, keyPapers: ["paper-petal-quality-of-life", "paper-duhrsen-petal-10yr-blood-neoplasia-2024"], links: [...petal.links, { label: "10-year follow-up", url: "https://doi.org/10.1016/j.bneo.2024.100018" }],
   },
   {
     id: "fowarc", kind: "trial", name: "FOWARC", asOf, nct: "NCT01211210", phase: "2/3",

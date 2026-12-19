@@ -36,7 +36,7 @@ export const trialKeyPapersWave1: Record<string, string[]> = {
   "breakwater": ["paper-breakwater-nat-med-2025"],
   "brightness": ["paper-brightness-lancet-oncol-2018"],
   "calgb-140503": ["paper-calgb-140503-n-engl-j-med-2023"],
-  "camel": ["paper-camel-lancet-respir-med-2021","paper-camel-j-thorac-oncol-2023-update"],
+  "camel": ["paper-camel-lancet-respir-med-2021","paper-camel-j-thorac-oncol-2023-update","paper-zhou-camel-5yr-jitc-2024"],
   "capitello-281": ["paper-capitello-281-ann-oncol-2026"],
   "capitello-291": ["paper-capitello-291-nejm-2023"],
   "capstone-1": ["paper-capstone-1-lancet-oncol-2022"],

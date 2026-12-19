@@ -7,6 +7,8 @@ directly, independently of a catalogue edition or a static site build. It works 
 | --- | --- |
 | Suites by family, latest results and checks needing attention | `/evals` |
 | Compare Opus with no tools, simple paper RAG, entities, the graph and the graph with guidance | `/evals?suite=agent-ablation` |
+| Model timing, recurrence risk and access together | `/evals?suite=agent-ablation&set=plans` |
+| Graph passes with a study ID missing from reads beyond search | `/evals?suite=agent-ablation&set=transfer&outcome=read-gap` |
 | Audit decisions against a different set of publications | `/evals?suite=agent-ablation&set=transfer` |
 | New adjuvant cases with a missed skill check | `/evals?suite=agent-ablation&set=transfer&topic=adjuvant&outcome=skill-miss` |
 | Decision briefs where adding guidance changed the outcome | `/evals?suite=agent-ablation&set=briefs&outcome=skill` |
@@ -32,11 +34,17 @@ Use **All eval types** to pick a suite. The selection follows you across **Suite
 and **Tests**. Clear the type to return to the full list. A specific `run` or `compare` link keeps its selection.
 
 **Model comparison** opens the latest complete, clean Opus results for the chosen question set.
-The default is [New studies](TRANSFER.md). See [the comparison guide](EVIDENCE.md) for the five
-conditions, per-field grading, lookup counts, matched repeats and source limitations. On **New studies**
-and **Decision briefs**, expand **Passed all three attempts** to inspect repeatability when two
-complete matching repeats are available. A linked count opens the first miss for that question and
-tool set. Topic and grade selections carry over. The primary scores remain those of the full run.
+The default is [Combined decisions](PLANS.md). See [the comparison guide](EVIDENCE.md) for the five
+conditions, per-field grading, lookup counts, matched repeats and source limitations. On **Combined
+decisions**, [New studies](TRANSFER.md) and **Decision briefs**, expand **Passed all three attempts**
+to inspect repeatability when two complete matching repeats are available. A linked count opens the
+first miss for that question and tool set. Topic and grade selections carry over. The primary
+scores remain those of the full run.
+An interrupted pair stays in history. Execution failures are linked separately from complete attempts.
+**Passed with all source IDs in reads** counts passes where every expected ID occurred in a successful
+lookup beyond search. A cross-reference can count, so inspect the source before drawing conclusions.
+This is unavailable for runs that predate ID tracking. It never changes the grade.
+
 The graph and skill columns compare the same model and the same tools in independent sessions.
 **Answer only** and **Sources only** separate field errors from missing or misplaced study IDs.
 Outcome filters narrow the case list while leaving the selected topic’s denominator fixed.

@@ -143,3 +143,25 @@ They used 143 and 142 calls respectively. A successful graph-specific read beyon
 occurred in 8/24 and 7/24 answers. These numbers leave open whether access to any particular
 graph feature caused the score difference. The [combined cases](PLANS.md) introduce decisions
 that require a policy under imperfect information.
+
+### Did the extra source check help?
+
+These are the two separate follow-ups on `fe9d9ee7a`. Counts in the final three columns
+are shown as **graph / graph with skill**. Both used the same evidence tools on each case.
+
+| Follow-up | Questions | Passes | Passes with every ID in reads | Tool calls |
+| --- | ---: | ---: | ---: | ---: |
+| [New studies](https://onco.jlast.io/evals?suite=agent-ablation&set=transfer&run=aa75333f45e4b3166ef9b1657bf5282605a485272f043f339677bb7a65f83e4a&outcome=skill) | 8 | 8 / 6 | 7 / 5 | 43 / 52 |
+| [Decision briefs](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs&run=47785d2f93ee4b493a96dcc5e582308f317082b0d0e638d9535bdf541cf32524&outcome=skill) | 10 | 8 / 9 | 8 / 9 | 82 / 87 |
+
+On the new studies, both conditions returned all 19 study identifiers correctly and had 18
+of those IDs in reads. The guided condition reused a rounded response percentage where the
+exercise specified integer responder counts. This changed three calculated fields. It also
+missed the sequencing interpretation. On the briefs, guidance recovered one source ID and a
+drug-ranking threshold. Its other answer described the hypothetical screening score in prose
+but left two required numeric fields null. The grade follows the structured response.
+
+The extra instruction used more calls in both comparisons. These single, mixed results do
+not demonstrate that adding more instructions improves accuracy. The cases to review next
+are those where the right records are present but the model applies the wrong operation or
+reports something different from its own explanation.

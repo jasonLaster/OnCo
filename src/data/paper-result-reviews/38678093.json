@@ -1,0 +1,64 @@
+{
+  "pmid": "38678093",
+  "reviewedBy": "gemini-4-neon",
+  "groups": {
+    "R-HAD + B": {
+      "decision": "arm",
+      "record": "mcl-r-had-bortezomib",
+      "arm": "R-HAD plus bortezomib (4 cycles)",
+      "evidence": "Patients were randomized 1:1 to R-HAD + B or R-HAD."
+    },
+    "R-HAD": {
+      "decision": "arm",
+      "record": "mcl-r-had-bortezomib",
+      "arm": "R-HAD alone (4 cycles)",
+      "evidence": "Patients were randomized 1:1 to R-HAD + B or R-HAD."
+    }
+  },
+  "endpoints": {
+    "Cumulative incidence of next lymphoma treatment": {
+      "decision": "none",
+      "note": "Competing-risk cumulative incidence of time to next lymphoma treatment outside the protocol, treating death without next treatment as a competing event."
+    },
+    "Completion of all 4 planned immunochemotherapy cycles": {
+      "decision": "canonical",
+      "canonical": "treatment-completion",
+      "evidence": "Taken together, 68% vs. 55% of all patients received a full 4 cycles of immunochemotherapy in the R-HAD + B vs. R-HAD groups, respectively (Supplementary Table S1)."
+    },
+    "Grade 3 or 4 thrombocytopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Thrombocytopenia | 39 | 62% | 48 | 76% | 0.12"
+    },
+    "Grade 3 or 4 neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia | 31 | 49% | 41 | 65% | 0.10"
+    },
+    "Grade 3 or 4 leucocytopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Leucocytopenia | 24 | 38% | 36 | 57% | 0.049"
+    },
+    "Grade 3 or 4 lymphocytopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Lymphocytopenia | 23 | 37% | 35 | 56% | 0.049"
+    },
+    "Grade 3 or 4 anemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia | 17 | 27% | 13 | 21% | 0.53"
+    },
+    "Grade 3 or 4 infection": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Infection | 14 | 22% | 10 | 16% | 0.50"
+    },
+    "Grade 3 or 4 peripheral neuropathy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Peripheral_neuropathy | 0 | 0% | 1 | 2% | >0.99"
+    }
+  }
+}

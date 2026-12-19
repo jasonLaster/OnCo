@@ -425,3 +425,40 @@ describe("field-level attribution", () => {
       .toContain("Only fields that changed with the skill (3)");
   });
 });
+
+it("grades clinical actions independently of study IDs, limits and older ten-case briefs", () => {
+  const anchor = make(10, "Clinical judgment");
+  const p = new URLSearchParams("set=judgment");
+  const cases = Array.from({ length: 10 }, (_, index) => evidenceTools.map(([arm]): EvalCase => ({
+    id: String(index), group: (index < 5 ? "Local" : "Adjuvant") + " judgment · " + arm,
+    state: "miss", metrics: [fraction("Clinical actions", index === 1 && arm === "full-graph" ? 3 : 4, 4),
+      fraction("Evidence limit", 0), fraction("Answer", 0), fraction("Sources", 0), fraction("Source roles", 0)],
+  }))).flat();
+  const paths = make(4, "Care pathways");
+  expect(evidenceOpus([paths, anchor], "pathways")).toBe(paths);
+  expect(evidenceOpus([paths, anchor], "judgment")).toBe(anchor);
+  expect(html(<ModelSets run={paths} params={p} />)).toContain("Care pathways");
+  const revised = make(14, "Clinical judgment · 14 cases");
+  expect(evidenceOpus([revised, anchor], "judgment")).toBe(revised);
+  expect(evidenceOpus([make(10, "Clinical judgment · 14 cases"), anchor], "judgment")).toBe(anchor);
+  expect(evidenceOpus([anchor], "judgment")).toBe(anchor);
+  expect(evidenceOpus([make(9, "Clinical judgment")], "judgment")).toBeUndefined();
+  expect(evidenceBreakdown(anchor, cases, p)?.paired).toEqual({ gained: 1, lost: 0, total: 10 });
+  expect(evidenceBreakdown(anchor, cases, new URLSearchParams("topic=nipple"))?.table[3]?.actions).toEqual({ correct: 19, total: 20 });
+  for (const grade of ["answer", "all", "sources"]) {
+    expect(evidenceBreakdown(anchor, cases, new URLSearchParams({ grade }))?.table[4]?.score.correct).toBe(0);
+  }
+  const missed = groupDecisions([{ run: anchor, rows: cases }], [], new URLSearchParams("outcome=clinical-miss"));
+  expect(missed.map(q => q.id)).toEqual(["1"]);
+  const markup = html(<AgentScores selected={anchor} rows={cases} params={p} />);
+  expect(markup).toContain("39 / 40");
+  expect(markup).toContain("Clinical actions");
+  expect(markup).not.toMatch(/Numbers only|Unsupported numbers|Left unknown/);
+  expect(html(<ModelSets run={anchor} params={p} />)).toContain("Local therapy");
+  const wrongSize = cases.map((r, i) => i ? r : { ...r, metrics: [fraction("Clinical actions", 3, 3)] });
+  expect(evidenceBreakdown(anchor, wrongSize, p)).toBeUndefined();
+  const other = [1, 2].map(i => make(10, "Decision briefs · sample", {
+    at: "2026-12-20T0" + i + ":00:00Z", cases: 20, key: "other" + i,
+  }));
+  expect(briefRepeats(anchor, [anchor, ...other])).toEqual([]);
+});

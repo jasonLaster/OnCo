@@ -77,6 +77,14 @@ describe("URL routing", () => {
     expect(route.params.get("q")).toBe("Olaparib or capecitabine?");
     expect(buildUrl("ask", "", { q: "Olaparib or capecitabine?" })).toBe("/ask?q=Olaparib+or+capecitabine%3F");
   });
+  it("supports multi-segment /evals/reports URLs cleanly", () => {
+    expect(buildUrl("evals", "reports")).toBe("/evals/reports");
+    expect(parseUrl("/evals/reports")).toMatchObject({ page: "evals", id: "reports" });
+    const slugUrl = buildUrl("evals", "reports/complex-charts-graph-skill");
+    expect(slugUrl).toBe("/evals/reports/complex-charts-graph-skill");
+    expect(parseUrl(slugUrl)).toMatchObject({ page: "evals", id: "reports/complex-charts-graph-skill" });
+    expect(isAppPath(slugUrl)).toBe(true);
+  });
   it("decodes only once", () => expect(parseUrl("/entity/%252F").id).toBe("%2F"));
   it("survives a damaged escape", () => expect(parseUrl("/entity/bad%2").id).toBe("bad%2"));
   it.each(["", "/", "/unknown", "#/unknown", "#/"])("falls back to overview for %s", input =>

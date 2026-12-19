@@ -9,7 +9,12 @@ const NAV_EVENT = "onco:navigate";
 export function buildUrl(page: Page, id = "", params: Params = {}) {
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) if (value) query.set(key, value);
-  const path = "/" + (page ? page + (id ? "/" + encodeURIComponent(id) : "") : "");
+  const encodedId = id
+    ? page === "evals" && (id === "reports" || id.startsWith("reports/"))
+      ? id.split("/").map(encodeURIComponent).join("/")
+      : encodeURIComponent(id)
+    : "";
+  const path = "/" + (page ? page + (encodedId ? "/" + encodedId : "") : "");
   return path + (query.size ? "?" + query : "");
 }
 

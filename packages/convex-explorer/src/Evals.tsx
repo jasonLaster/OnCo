@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { usePaginatedQuery, useQuery } from "convex/react";
 import {
   ArrowDown, ArrowLeft, ArrowLeftRight, ArrowUpRight, Bot, CheckCircle2, ChevronDown, ChevronRight, Columns2,
-  CircleAlert, CircleDashed, Clock3, Database, FileCode2, History, Layers3, ListFilter,
+  CircleAlert, CircleDashed, Clock3, Database, FileCode2, FileText, History, Layers3, ListFilter,
   ListChecks, LockKeyhole, MessageCircleQuestion, Network, Search, ShieldCheck, TriangleAlert, X, type LucideIcon,
 } from "lucide-react";
 import { buildUrl, navigate, setParams } from "./router";
@@ -15,6 +15,7 @@ import {
 } from "./evalData";
 import { criteria, ModelSets, ScenarioPrompt, ScenarioTable, toolOutcomes } from "./DecisionResults";
 import { EvidenceScores } from "./EvidenceResults";
+import { EvalReports } from "./EvalReports";
 import "./evals.css";
 
 type Params = Record<string, string | undefined>;
@@ -699,6 +700,7 @@ export function EvalTabs({ selected, view, params }: { selected?: string; view?:
       <a aria-current={!view ? "page" : undefined} href={url("", context)}><Layers3 size={16} />Suites</a>
       <a aria-current={view === "history" ? "page" : undefined} href={url("", { view: "history", ...context })}><History size={16} />Run history</a>
       <a aria-current={view === "tests" ? "page" : undefined} href={url("", { view: "tests", ...context })}><ListChecks size={16} />Tests</a>
+      <a aria-current={view === "reports" ? "page" : undefined} href={url("reports")}><FileText size={16} />Reports</a>
     </div>
   );
 }
@@ -732,6 +734,14 @@ function modelDescription(params: URLSearchParams) {
 }
 
 export function Evals({ id, params }: { id: string; params: URLSearchParams }) {
+  if (id === "reports" || id.startsWith("reports/")) {
+    const slug = id.slice("reports".length).replace(/^\/+/, "");
+    return <div className="ev"><EvalReports slug={slug} tabs={<EvalTabs view="reports" />} /></div>;
+  }
+  return <EvalsCatalog id={id} params={params} />;
+}
+
+function EvalsCatalog({ id, params }: { id: string; params: URLSearchParams }) {
   const catalog = useQuery(evals.catalog, {});
   if (!catalog) return <Skeleton />;
   if (!catalog.length) return <Empty><h2>No evaluations yet</h2><p>Register the suites with <code>npm run evals:sync</code> to begin.</p></Empty>;

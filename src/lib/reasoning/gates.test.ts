@@ -1221,10 +1221,11 @@ describe("statement completeness, sample-size and design ratchets", () => {
     // ratio pinned on primary reports (8015/10730). Ratchet their clock count only.
     const coverage = `full-text timeOrigin by studyRole: primary/default ${primary.withClock}/${primary.total}, secondary ${secondary.withClock}/${secondary.total}`;
     // Guard both the roles admitted to the count floor and the size of the ratio denominator.
+    // Re-measured on the integrated stack (including pools 519–521 already on main) under the owner's 18 Dec 2026 decision.
     expect(secondary.roles, coverage).toEqual(new Set(["secondary-analysis", "biomarker-substudy"]));
-    expect(primary.total, coverage).toBeGreaterThanOrEqual(11901);
-    expect(primary.withClock / primary.total, coverage).toBeGreaterThanOrEqual(9148 / 11901);
-    expect(secondary.withClock, coverage).toBeGreaterThanOrEqual(1065);
+    expect(primary.total, coverage).toBeGreaterThanOrEqual(11933);
+    expect(primary.withClock / primary.total, coverage).toBeGreaterThanOrEqual(9157 / 11933);
+    expect(secondary.withClock, coverage).toBeGreaterThanOrEqual(1083);
 
     // Abstract-only completeness is bounded by what each abstract prints. Ratchet counts
     // only (7f9681276, 207 TTE rows), raising them as pools land. abstract-source.ts

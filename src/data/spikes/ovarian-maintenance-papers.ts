@@ -78,7 +78,7 @@ const spike: Spike = {
   supplements: [
     { id: "paper-paola-1-nejm-2019", pmid: "31851799" },
     { id: "solo-1", keyPapers: ["paper-solo-1-nejm-2018", "paper-solo1-five-year-lancet-oncol-2021", "paper-disilvestro-solo1-seven-year-survival-jco-2023"] },
-    { id: "paola-1", keyPapers: ["paper-paola-1-nejm-2019", "paper-paola1-final-os-ann-oncol-2023", "paper-paola-1-quality-of-life", "paper-paola-1-older-patients"] },
+    { id: "paola-1", keyPapers: ["paper-paola-1-nejm-2019", "paper-paola1-final-os-ann-oncol-2023", "paper-paola-1-quality-of-life", "paper-paola-1-older-patients", "paper-paola-1-hrr-gene-panels-2023"] },
     { id: "prima", keyPapers: ["paper-prima-niraparib-nejm-2019", "paper-prima-final-os-ann-oncol-2024", "paper-valabrega-prima-age-gynecol-oncol-2024", "paper-graybill-prima-long-term-pfs-ijgc-2024"] },
     { id: "gog-0218-icon7", keyPapers: ["paper-gog0218-bevacizumab-nejm-2011", "paper-gog0218-final-os-jco-2019", "paper-oza-icon7-final-overall-survival-lancet-oncol-2015", "paper-you-gog0218-kelim-bevacizumab-validation-jco-2022"] },
   ],

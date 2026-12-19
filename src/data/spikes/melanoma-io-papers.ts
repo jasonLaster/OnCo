@@ -136,7 +136,7 @@ const spike: Spike = {
     { id: "dreamseq", keyPapers: ["paper-dreamseq-jco-2023"], related: ["paper-secombit-jco-2023"] },
     { id: "binimetinib", related: ["paper-secombit-jco-2023"] },
     { id: "nct02362594", keyPapers: ["paper-keynote-054-seven-year-eur-j-cancer-2024"] },
-    { id: "checkmate-238", keyPapers: ["paper-checkmate-238-five-year-clin-cancer-res-2023", "paper-checkmate-238-nine-year-nejm-2026"] },
+    { id: "checkmate-238", keyPapers: ["paper-checkmate-238-five-year-clin-cancer-res-2023", "paper-checkmate-238-nine-year-nejm-2026", "paper-checkmate-238-postrecurrence"] },
     { id: "combi-ad", keyPapers: ["paper-combi-ad-final-nejm-2024"] },
     { id: "checkmate-067", keyPapers: ["paper-nivolumab-melanoma-n-engl-j-med-2015", "paper-checkmate-067-five-year-nejm-2019", "paper-checkmate-067-six-and-a-half-year-jco-2022"] },
     { id: "relativity-047", keyPapers: ["paper-relativity-047-three-year-jco-2025", "paper-relativity-047-five-year-nat-med-2026"] },

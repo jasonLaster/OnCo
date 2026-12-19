@@ -1,0 +1,2861 @@
+{
+  "39106067": [
+    {
+      "id": "39106067-papillary-rfs-hr",
+      "cohort": "p551-everest-papillary",
+      "kind": "relative-effect",
+      "endpoint": "Recurrence-free survival",
+      "endpointType": "clinical",
+      "population": "EVEREST prespecified subgroup, fully resected papillary renal cell carcinoma at intermediate-high or very-high risk of recurrence",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 1.19,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.61, "upper": 2.33 },
+      "group": "Everolimus",
+      "referenceGroup": "Placebo",
+      "nAnalysed": 109,
+      "followUp": { "statistic": "median", "value": 76, "unit": "months", "spread": { "type": "iqr", "lower": 61, "upper": 96 } },
+      "hypothesisTest": { "pValue": 0.61, "relation": "equal", "sidedness": "two-sided", "test": "unadjusted Cox regression" },
+      "subgroup": {
+        "definition": "Papillary renal cell carcinoma",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "EVEREST randomized population"
+      },
+      "context": {
+        "location": "Results",
+        "text": "From April 1, 2011, to September 15, 2016, a total of 1545 patients were randomized, of whom 109 patients had papillary RCC (57 received everolimus and 52 received placebo; median [range] age, 60 [19-81] years; 82 [75%] male; 50 patients [46%] with very high–risk disease) and 99 patients had chromophobe RCC (53 received everolimus and 46 placebo; median [range] age 51 [18-71] years; 53 [54%] male; 34 patients [34%] with very high–risk disease)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11304111/",
+        "location": "Results",
+        "text": "After a median (IQR) follow-up of 76 (61-96) months, RFS was not found to be improved with everolimus compared with placebo in papillary RCC (5-year RFS: 62% vs 70%; HR, 1.19; 95% CI, 0.61-2.33, P = .61) or in chromophobe RCC (5-year RFS: 79% vs 77%; HR, 0.89; 95% CI, 0.37-2.13; P = .79) (Figure, A)."
+      }
+    },
+    {
+      "id": "39106067-papillary-rfs-5y",
+      "cohort": "p551-everest-papillary",
+      "kind": "landmark-rate",
+      "endpoint": "Recurrence-free survival",
+      "endpointType": "clinical",
+      "population": "EVEREST prespecified subgroup, fully resected papillary renal cell carcinoma at intermediate-high or very-high risk of recurrence",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": { "value": 5, "unit": "years" },
+      "groups": [
+        { "group": "Everolimus", "percent": 62, "n": 57 },
+        { "group": "Placebo", "percent": 70, "n": 52 }
+      ],
+      "nAnalysed": 109,
+      "followUp": { "statistic": "median", "value": 76, "unit": "months", "spread": { "type": "iqr", "lower": 61, "upper": 96 } },
+      "subgroup": {
+        "definition": "Papillary renal cell carcinoma",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "EVEREST randomized population"
+      },
+      "context": {
+        "location": "Results",
+        "text": "From April 1, 2011, to September 15, 2016, a total of 1545 patients were randomized, of whom 109 patients had papillary RCC (57 received everolimus and 52 received placebo; median [range] age, 60 [19-81] years; 82 [75%] male; 50 patients [46%] with very high–risk disease) and 99 patients had chromophobe RCC (53 received everolimus and 46 placebo; median [range] age 51 [18-71] years; 53 [54%] male; 34 patients [34%] with very high–risk disease)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11304111/",
+        "location": "Results",
+        "text": "After a median (IQR) follow-up of 76 (61-96) months, RFS was not found to be improved with everolimus compared with placebo in papillary RCC (5-year RFS: 62% vs 70%; HR, 1.19; 95% CI, 0.61-2.33, P = .61) or in chromophobe RCC (5-year RFS: 79% vs 77%; HR, 0.89; 95% CI, 0.37-2.13; P = .79) (Figure, A)."
+      }
+    },
+    {
+      "id": "39106067-chromophobe-rfs-hr",
+      "cohort": "p551-everest-chromophobe",
+      "kind": "relative-effect",
+      "endpoint": "Recurrence-free survival",
+      "endpointType": "clinical",
+      "population": "EVEREST prespecified subgroup, fully resected chromophobe renal cell carcinoma at intermediate-high or very-high risk of recurrence",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.89,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.37, "upper": 2.13 },
+      "group": "Everolimus",
+      "referenceGroup": "Placebo",
+      "nAnalysed": 99,
+      "followUp": { "statistic": "median", "value": 76, "unit": "months", "spread": { "type": "iqr", "lower": 61, "upper": 96 } },
+      "hypothesisTest": { "pValue": 0.79, "relation": "equal", "sidedness": "two-sided", "test": "unadjusted Cox regression" },
+      "subgroup": {
+        "definition": "Chromophobe renal cell carcinoma",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "EVEREST randomized population"
+      },
+      "context": {
+        "location": "Results",
+        "text": "From April 1, 2011, to September 15, 2016, a total of 1545 patients were randomized, of whom 109 patients had papillary RCC (57 received everolimus and 52 received placebo; median [range] age, 60 [19-81] years; 82 [75%] male; 50 patients [46%] with very high–risk disease) and 99 patients had chromophobe RCC (53 received everolimus and 46 placebo; median [range] age 51 [18-71] years; 53 [54%] male; 34 patients [34%] with very high–risk disease)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11304111/",
+        "location": "Results",
+        "text": "After a median (IQR) follow-up of 76 (61-96) months, RFS was not found to be improved with everolimus compared with placebo in papillary RCC (5-year RFS: 62% vs 70%; HR, 1.19; 95% CI, 0.61-2.33, P = .61) or in chromophobe RCC (5-year RFS: 79% vs 77%; HR, 0.89; 95% CI, 0.37-2.13; P = .79) (Figure, A)."
+      },
+      "sourceConflict": {
+        "location": "Discussion",
+        "text": "Although the administration of adjuvant everolimus in this study did not improve RFS in either papillary RCC or chromophobe RCC subgroups, the lower bound of the 95% CI was 0.61 for papillary RCC, and 0.89 for chromophobe RCC, so a potential treatment benefit in these subgroups cannot be ruled out.",
+        "note": "Abstract Conclusions and Discussion print 0.89 (the HR point estimate) as the lower bound of the chromophobe 95% CI, whereas Abstract Results and Results report HR 0.89 (95% CI 0.37 to 2.13)."
+      }
+    },
+    {
+      "id": "39106067-chromophobe-rfs-5y",
+      "cohort": "p551-everest-chromophobe",
+      "kind": "landmark-rate",
+      "endpoint": "Recurrence-free survival",
+      "endpointType": "clinical",
+      "population": "EVEREST prespecified subgroup, fully resected chromophobe renal cell carcinoma at intermediate-high or very-high risk of recurrence",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": { "value": 5, "unit": "years" },
+      "groups": [
+        { "group": "Everolimus", "percent": 79, "n": 53 },
+        { "group": "Placebo", "percent": 77, "n": 46 }
+      ],
+      "nAnalysed": 99,
+      "followUp": { "statistic": "median", "value": 76, "unit": "months", "spread": { "type": "iqr", "lower": 61, "upper": 96 } },
+      "subgroup": {
+        "definition": "Chromophobe renal cell carcinoma",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "EVEREST randomized population"
+      },
+      "context": {
+        "location": "Results",
+        "text": "From April 1, 2011, to September 15, 2016, a total of 1545 patients were randomized, of whom 109 patients had papillary RCC (57 received everolimus and 52 received placebo; median [range] age, 60 [19-81] years; 82 [75%] male; 50 patients [46%] with very high–risk disease) and 99 patients had chromophobe RCC (53 received everolimus and 46 placebo; median [range] age 51 [18-71] years; 53 [54%] male; 34 patients [34%] with very high–risk disease)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11304111/",
+        "location": "Results",
+        "text": "After a median (IQR) follow-up of 76 (61-96) months, RFS was not found to be improved with everolimus compared with placebo in papillary RCC (5-year RFS: 62% vs 70%; HR, 1.19; 95% CI, 0.61-2.33, P = .61) or in chromophobe RCC (5-year RFS: 79% vs 77%; HR, 0.89; 95% CI, 0.37-2.13; P = .79) (Figure, A)."
+      }
+    },
+    {
+      "id": "39106067-papillary-os-hr",
+      "cohort": "p551-everest-papillary",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "EVEREST prespecified subgroup, fully resected papillary renal cell carcinoma at intermediate-high or very-high risk of recurrence",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 1.47,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.67, "upper": 3.24 },
+      "group": "Everolimus",
+      "referenceGroup": "Placebo",
+      "nAnalysed": 109,
+      "nEvents": 26,
+      "followUp": { "statistic": "median", "value": 76, "unit": "months", "spread": { "type": "iqr", "lower": 61, "upper": 96 } },
+      "hypothesisTest": { "pValue": 0.34, "relation": "equal", "sidedness": "two-sided", "test": "unadjusted Cox regression" },
+      "subgroup": {
+        "definition": "Papillary renal cell carcinoma",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "EVEREST randomized population"
+      },
+      "context": {
+        "location": "Results",
+        "text": "From April 1, 2011, to September 15, 2016, a total of 1545 patients were randomized, of whom 109 patients had papillary RCC (57 received everolimus and 52 received placebo; median [range] age, 60 [19-81] years; 82 [75%] male; 50 patients [46%] with very high–risk disease) and 99 patients had chromophobe RCC (53 received everolimus and 46 placebo; median [range] age 51 [18-71] years; 53 [54%] male; 34 patients [34%] with very high–risk disease)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11304111/",
+        "location": "Results",
+        "text": "After a median (IQR) follow-up of 76 (61-96) months, RFS was not found to be improved with everolimus compared with placebo in papillary RCC (5-year RFS: 62% vs 70%; HR, 1.19; 95% CI, 0.61-2.33, P = .61) or in chromophobe RCC (5-year RFS: 79% vs 77%; HR, 0.89; 95% CI, 0.37-2.13; P = .79) (Figure, A). At the time of analysis, 290 of 1499 total patients (19%) had died, including 26 patients (24%) in the papillary subgroup and 14 patients (14%) in the chromophobe subgroup. Median OS was not reached (papillary RCC HR for death, 1.47; 95% CI, 0.67-3.24; P = .34; chromophobe RCC HR for death, 0.93; 95% CI, 0.33-2.65; P = .89) (Figure, B)."
+      }
+    },
+    {
+      "id": "39106067-papillary-os-5y",
+      "cohort": "p551-everest-papillary",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "EVEREST prespecified subgroup, fully resected papillary renal cell carcinoma at intermediate-high or very-high risk of recurrence",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": { "value": 5, "unit": "years" },
+      "groups": [
+        { "group": "Everolimus", "percent": 76, "n": 57 },
+        { "group": "Placebo", "percent": 82, "n": 52 }
+      ],
+      "nAnalysed": 109,
+      "nEvents": 26,
+      "followUp": { "statistic": "median", "value": 76, "unit": "months", "spread": { "type": "iqr", "lower": 61, "upper": 96 } },
+      "subgroup": {
+        "definition": "Papillary renal cell carcinoma",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "EVEREST randomized population"
+      },
+      "context": {
+        "location": "Results",
+        "text": "From April 1, 2011, to September 15, 2016, a total of 1545 patients were randomized, of whom 109 patients had papillary RCC (57 received everolimus and 52 received placebo; median [range] age, 60 [19-81] years; 82 [75%] male; 50 patients [46%] with very high–risk disease) and 99 patients had chromophobe RCC (53 received everolimus and 46 placebo; median [range] age 51 [18-71] years; 53 [54%] male; 34 patients [34%] with very high–risk disease)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11304111/",
+        "location": "Results",
+        "text": "After a median (IQR) follow-up of 76 (61-96) months, RFS was not found to be improved with everolimus compared with placebo in papillary RCC (5-year RFS: 62% vs 70%; HR, 1.19; 95% CI, 0.61-2.33, P = .61) or in chromophobe RCC (5-year RFS: 79% vs 77%; HR, 0.89; 95% CI, 0.37-2.13; P = .79) (Figure, A). At the time of analysis, 290 of 1499 total patients (19%) had died, including 26 patients (24%) in the papillary subgroup and 14 patients (14%) in the chromophobe subgroup. Median OS was not reached (papillary RCC HR for death, 1.47; 95% CI, 0.67-3.24; P = .34; chromophobe RCC HR for death, 0.93; 95% CI, 0.33-2.65; P = .89) (Figure, B). The estimated survival rate at 5 years was 76% in the everolimus group vs 82% in the placebo group in the papillary RCC subgroup and 89% in both groups of the chromophobe RCC subgroup."
+      }
+    },
+    {
+      "id": "39106067-chromophobe-os-hr",
+      "cohort": "p551-everest-chromophobe",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "EVEREST prespecified subgroup, fully resected chromophobe renal cell carcinoma at intermediate-high or very-high risk of recurrence",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.93,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.33, "upper": 2.65 },
+      "group": "Everolimus",
+      "referenceGroup": "Placebo",
+      "nAnalysed": 99,
+      "nEvents": 14,
+      "followUp": { "statistic": "median", "value": 76, "unit": "months", "spread": { "type": "iqr", "lower": 61, "upper": 96 } },
+      "hypothesisTest": { "pValue": 0.89, "relation": "equal", "sidedness": "two-sided", "test": "unadjusted Cox regression" },
+      "subgroup": {
+        "definition": "Chromophobe renal cell carcinoma",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "EVEREST randomized population"
+      },
+      "context": {
+        "location": "Results",
+        "text": "From April 1, 2011, to September 15, 2016, a total of 1545 patients were randomized, of whom 109 patients had papillary RCC (57 received everolimus and 52 received placebo; median [range] age, 60 [19-81] years; 82 [75%] male; 50 patients [46%] with very high–risk disease) and 99 patients had chromophobe RCC (53 received everolimus and 46 placebo; median [range] age 51 [18-71] years; 53 [54%] male; 34 patients [34%] with very high–risk disease)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11304111/",
+        "location": "Results",
+        "text": "After a median (IQR) follow-up of 76 (61-96) months, RFS was not found to be improved with everolimus compared with placebo in papillary RCC (5-year RFS: 62% vs 70%; HR, 1.19; 95% CI, 0.61-2.33, P = .61) or in chromophobe RCC (5-year RFS: 79% vs 77%; HR, 0.89; 95% CI, 0.37-2.13; P = .79) (Figure, A). At the time of analysis, 290 of 1499 total patients (19%) had died, including 26 patients (24%) in the papillary subgroup and 14 patients (14%) in the chromophobe subgroup. Median OS was not reached (papillary RCC HR for death, 1.47; 95% CI, 0.67-3.24; P = .34; chromophobe RCC HR for death, 0.93; 95% CI, 0.33-2.65; P = .89) (Figure, B)."
+      }
+    },
+    {
+      "id": "39106067-chromophobe-os-5y",
+      "cohort": "p551-everest-chromophobe",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "EVEREST prespecified subgroup, fully resected chromophobe renal cell carcinoma at intermediate-high or very-high risk of recurrence",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": { "value": 5, "unit": "years" },
+      "groups": [
+        { "group": "Everolimus", "percent": 89, "n": 53 },
+        { "group": "Placebo", "percent": 89, "n": 46 }
+      ],
+      "nAnalysed": 99,
+      "nEvents": 14,
+      "followUp": { "statistic": "median", "value": 76, "unit": "months", "spread": { "type": "iqr", "lower": 61, "upper": 96 } },
+      "subgroup": {
+        "definition": "Chromophobe renal cell carcinoma",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "EVEREST randomized population"
+      },
+      "context": {
+        "location": "Results",
+        "text": "From April 1, 2011, to September 15, 2016, a total of 1545 patients were randomized, of whom 109 patients had papillary RCC (57 received everolimus and 52 received placebo; median [range] age, 60 [19-81] years; 82 [75%] male; 50 patients [46%] with very high–risk disease) and 99 patients had chromophobe RCC (53 received everolimus and 46 placebo; median [range] age 51 [18-71] years; 53 [54%] male; 34 patients [34%] with very high–risk disease)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11304111/",
+        "location": "Results",
+        "text": "After a median (IQR) follow-up of 76 (61-96) months, RFS was not found to be improved with everolimus compared with placebo in papillary RCC (5-year RFS: 62% vs 70%; HR, 1.19; 95% CI, 0.61-2.33, P = .61) or in chromophobe RCC (5-year RFS: 79% vs 77%; HR, 0.89; 95% CI, 0.37-2.13; P = .79) (Figure, A). At the time of analysis, 290 of 1499 total patients (19%) had died, including 26 patients (24%) in the papillary subgroup and 14 patients (14%) in the chromophobe subgroup. Median OS was not reached (papillary RCC HR for death, 1.47; 95% CI, 0.67-3.24; P = .34; chromophobe RCC HR for death, 0.93; 95% CI, 0.33-2.65; P = .89) (Figure, B). The estimated survival rate at 5 years was 76% in the everolimus group vs 82% in the placebo group in the papillary RCC subgroup and 89% in both groups of the chromophobe RCC subgroup."
+      }
+    },
+    {
+      "id": "39106067-ncc-trae-any",
+      "cohort": "p551-everest-ncc-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any-grade treatment-related adverse event",
+      "endpointType": "safety",
+      "population": "EVEREST combined papillary and chromophobe renal cell carcinoma safety cohort",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "During adjuvant treatment, CTCAE v4.0, possible, probable, or definite attribution",
+      "adverseEventGrade": { "minimum": 1 },
+      "groups": [
+        { "group": "Everolimus", "numerator": 97, "denominator": 101 },
+        { "group": "Placebo", "numerator": 66, "denominator": 81 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11304111/",
+        "location": "Results",
+        "text": "Adverse events were assessed in the combined papillary and chromophobe cohort. Adverse events of any grade attributable to treatment occurred in 97of 101 patients (96%) treated with everolimus and in 66 of 81 patients (81%) treated with placebo."
+      },
+      "sourceConflict": {
+        "location": "Table 2",
+        "text": "Maximum grade: any AEs | 49 (49) | 43 (43) | 5 (5) | 63 (66) | 11 (12) | 1 (1)",
+        "note": "Table 2 column headers state n = 110 for everolimus and n = 95 for placebo (205 combined: 108 papillary and 97 chromophobe), and the maximum-grade any-AE row sums to 97 everolimus (with percentages over 101) and 75 placebo (with percentages over 95), disagreeing with the text's 66 of 81 (81%) for placebo."
+      }
+    },
+    {
+      "id": "39106067-ncc-ae-grade3plus",
+      "cohort": "p551-everest-ncc-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Any grade 3 or higher adverse event",
+      "endpointType": "safety",
+      "population": "EVEREST combined papillary and chromophobe renal cell carcinoma safety cohort",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "During adjuvant treatment, CTCAE v4.0",
+      "adverseEventGrade": { "minimum": 3 },
+      "groups": [
+        { "group": "Everolimus", "percent": 48 },
+        { "group": "Placebo", "percent": 9 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11304111/",
+        "location": "Results",
+        "text": "In the combined non–clear RCC cohort, grade 3 or higher adverse events occurred in 48% of patients who received everolimus and 9% of patients who received placebo."
+      },
+      "sourceConflict": {
+        "location": "Table 2",
+        "text": "Maximum grade: any AEs | 49 (49) | 43 (43) | 5 (5) | 63 (66) | 11 (12) | 1 (1)",
+        "note": "In Table 2 (headers n = 110 everolimus, n = 95 placebo), grade 3 plus grade 4 maximum-grade any AEs total 48 (43 + 5, 48% of 101 or 44% of 110) with everolimus and 12 (11 + 1, 13% of 95) with placebo, whereas the abstract and Results text report 48% and 9%."
+      }
+    },
+    {
+      "id": "39106067-papillary-discontinuation",
+      "cohort": "p551-everest-papillary",
+      "kind": "observed-proportion",
+      "endpoint": "Early treatment discontinuation before 54 weeks for any reason",
+      "endpointType": "clinical",
+      "population": "EVEREST prespecified subgroup, fully resected papillary renal cell carcinoma at intermediate-high or very-high risk of recurrence",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Before completing planned 54 weeks of adjuvant therapy, due to adverse events, refusal, recurrence, or other unrelated reasons",
+      "groups": [
+        { "group": "Everolimus", "numerator": 31, "denominator": 57 },
+        { "group": "Placebo", "numerator": 15, "denominator": 52 }
+      ],
+      "subgroup": {
+        "definition": "Papillary renal cell carcinoma",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "EVEREST randomized population"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11304111/",
+        "location": "Results",
+        "text": "Of eligible patients who were randomized to everolimus, 31 of 57 patients (54%) in the papillary RCC subgroup and 27 of 53 patients (51%) in the chromophobe RCC group discontinued treatment before the full 54 weeks due to adverse events, refusal, recurrence, or other unrelated reasons, compared with 15 of 52 patients (29%) with papillary RCC and 12 of 46 patients with chromophobe RCC (26%) in the placebo group (eTable 1 and eTable 2 in Supplement 2)."
+      }
+    },
+    {
+      "id": "39106067-chromophobe-discontinuation",
+      "cohort": "p551-everest-chromophobe",
+      "kind": "observed-proportion",
+      "endpoint": "Early treatment discontinuation before 54 weeks for any reason",
+      "endpointType": "clinical",
+      "population": "EVEREST prespecified subgroup, fully resected chromophobe renal cell carcinoma at intermediate-high or very-high risk of recurrence",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Before completing planned 54 weeks of adjuvant therapy, due to adverse events, refusal, recurrence, or other unrelated reasons",
+      "groups": [
+        { "group": "Everolimus", "numerator": 27, "denominator": 53 },
+        { "group": "Placebo", "numerator": 12, "denominator": 46 }
+      ],
+      "subgroup": {
+        "definition": "Chromophobe renal cell carcinoma",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization",
+        "containedIn": "EVEREST randomized population"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11304111/",
+        "location": "Results",
+        "text": "Of eligible patients who were randomized to everolimus, 31 of 57 patients (54%) in the papillary RCC subgroup and 27 of 53 patients (51%) in the chromophobe RCC group discontinued treatment before the full 54 weeks due to adverse events, refusal, recurrence, or other unrelated reasons, compared with 15 of 52 patients (29%) with papillary RCC and 12 of 46 patients with chromophobe RCC (26%) in the placebo group (eTable 1 and eTable 2 in Supplement 2)."
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "EVEREST combined papillary and chromophobe renal cell carcinoma safety cohort, everolimus arm",
+      "analysisSet": "safety",
+      "groupBasis": "received-treatment",
+      "gradingSystem": "CTCAE v4.0",
+      "attribution": "treatment-related",
+      "groups": [
+        { "group": "Everolimus", "denominator": 110 }
+      ],
+      "events": [
+        { "term": "Mucositis", "adverseEventGrade": { "minimum": 3, "maximum": 5 }, "counts": [{ "group": "Everolimus", "n": 14, "percent": 13 }] },
+        { "term": "Hypertriglyceridemia", "adverseEventGrade": { "minimum": 3, "maximum": 5 }, "counts": [{ "group": "Everolimus", "n": 15, "percent": 14 }] },
+        { "term": "Fatigue", "adverseEventGrade": { "minimum": 3, "maximum": 5 }, "counts": [{ "group": "Everolimus", "n": 6, "percent": 6 }] },
+        { "term": "Hyperglycemia", "adverseEventGrade": { "minimum": 3, "maximum": 5 }, "counts": [{ "group": "Everolimus", "n": 5, "percent": 5 }] }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Everolimus group (n = 110) | Placebo group (n = 95)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11304111/",
+        "location": "Results",
+        "text": "The most common grade 3 and above adverse events in the everolimus group were mucositis (14 patients [13%]), hypertriglyceridemia (15 patients [14%]), fatigue (6 patients [6%]), and hyperglycemia (5 patients [5%]) (Table 2)."
+      }
+    }
+  ],
+  "39060019": [
+    {
+      "id": "39060019-itt-tfs",
+      "cohort": "cm214-itt",
+      "kind": "restricted-mean-time",
+      "endpoint": "Treatment-free survival",
+      "endpointDefinition": "Area between Kaplan-Meier curves for time from randomization to protocol therapy cessation and time from randomization to subsequent systemic anticancer therapy initiation or death over 60 months",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 intent-to-treat population, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "validation": "bootstrap",
+      "restriction": { "value": 60, "unit": "months" },
+      "meanUnit": "months",
+      "nAnalysed": 1096,
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "mean": 11.1, "n": 550 },
+        { "group": "Sunitinib", "mean": 4.4, "n": 546 }
+      ],
+      "difference": {
+        "value": 6.7,
+        "confidenceInterval": { "levelPercent": 95, "lower": 5.1, "upper": 8.4 }
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "NIVO+IPI (n=125) | SUN (n=124) | Difference (95% CI) | NIVO+IPI (n=425) | SUN (n=422) | Difference (95% CI) | NIVO+IPI (n=550) | SUN (n=546) | Difference (95% CI)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The CheckMate 214 study population included 1096 patients with aRCC who were randomized 1:1 to receive NIVO+IPI (n=550) or SUN (n=546) as first-line treatment.6…The choice of restricted mean time was 60 months, which was the minimum follow-up time at the time of the analysis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Table 1",
+        "text": "TFS * | 14.4 | 5.5 | 8.9 (4.9 to 12.8) | 10.1 | 4.1 | 6.1 (4.2 to 7.9) | 11.1 | 4.4 | 6.7 (5.1 to 8.4)"
+      }
+    },
+    {
+      "id": "39060019-itt-tfs-g2",
+      "cohort": "cm214-itt",
+      "kind": "restricted-mean-time",
+      "endpoint": "Treatment-free survival with grade 2 or higher treatment-related adverse events",
+      "endpointType": "safety",
+      "population": "CheckMate 214 intent-to-treat population, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "validation": "bootstrap",
+      "restriction": { "value": 60, "unit": "months" },
+      "meanUnit": "months",
+      "nAnalysed": 1096,
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "mean": 4.2, "n": 550 },
+        { "group": "Sunitinib", "mean": 2.0, "n": 546 }
+      ],
+      "difference": {
+        "value": 2.2,
+        "confidenceInterval": { "levelPercent": 95, "lower": 1.1, "upper": 3.3 }
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "NIVO+IPI (n=125) | SUN (n=124) | Difference (95% CI) | NIVO+IPI (n=425) | SUN (n=422) | Difference (95% CI) | NIVO+IPI (n=550) | SUN (n=546) | Difference (95% CI)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The CheckMate 214 study population included 1096 patients with aRCC who were randomized 1:1 to receive NIVO+IPI (n=550) or SUN (n=546) as first-line treatment.6…The choice of restricted mean time was 60 months, which was the minimum follow-up time at the time of the analysis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Table 1",
+        "text": "TFS with grade 2+TRAEs | 5.0 | 2.1 | 2.9 (0.5 to 5.4) | 4.0 | 2.0 | 2.0 (0.9 to 3.2) | 4.2 | 2.0 | 2.2 (1.1 to 3.3)"
+      }
+    },
+    {
+      "id": "39060019-itt-tfs-g3",
+      "cohort": "cm214-itt",
+      "kind": "restricted-mean-time",
+      "endpoint": "Treatment-free survival with grade 3 or higher treatment-related adverse events",
+      "endpointType": "safety",
+      "population": "CheckMate 214 intent-to-treat population, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "validation": "bootstrap",
+      "restriction": { "value": 60, "unit": "months" },
+      "meanUnit": "months",
+      "nAnalysed": 1096,
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "mean": 0.8, "n": 550 },
+        { "group": "Sunitinib", "mean": 0.3, "n": 546 }
+      ],
+      "difference": {
+        "value": 0.5,
+        "confidenceInterval": { "levelPercent": 95, "lower": 0.1, "upper": 0.8 }
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "NIVO+IPI (n=125) | SUN (n=124) | Difference (95% CI) | NIVO+IPI (n=425) | SUN (n=422) | Difference (95% CI) | NIVO+IPI (n=550) | SUN (n=546) | Difference (95% CI)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The CheckMate 214 study population included 1096 patients with aRCC who were randomized 1:1 to receive NIVO+IPI (n=550) or SUN (n=546) as first-line treatment.6…The choice of restricted mean time was 60 months, which was the minimum follow-up time at the time of the analysis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Table 1",
+        "text": "TFS with grade 3+TRAEs | 1.2 | 0.3 | 1.0 (–0.2 to 2.1) | 0.6 | 0.3 | 0.3 (0.0 to 0.7) | 0.8 | 0.3 | 0.5 (0.1 to 0.8)"
+      }
+    },
+    {
+      "id": "39060019-itt-time-on-tx",
+      "cohort": "cm214-itt",
+      "kind": "restricted-mean-time",
+      "endpoint": "Time on protocol therapy",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 intent-to-treat population, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "validation": "bootstrap",
+      "restriction": { "value": 60, "unit": "months" },
+      "meanUnit": "months",
+      "nAnalysed": 1096,
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "mean": 16.0, "n": 550 },
+        { "group": "Sunitinib", "mean": 13.6, "n": 546 }
+      ],
+      "difference": {
+        "value": 2.4,
+        "confidenceInterval": { "levelPercent": 95, "lower": 0.5, "upper": 4.3 }
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "NIVO+IPI (n=125) | SUN (n=124) | Difference (95% CI) | NIVO+IPI (n=425) | SUN (n=422) | Difference (95% CI) | NIVO+IPI (n=550) | SUN (n=546) | Difference (95% CI)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The CheckMate 214 study population included 1096 patients with aRCC who were randomized 1:1 to receive NIVO+IPI (n=550) or SUN (n=546) as first-line treatment.6…The choice of restricted mean time was 60 months, which was the minimum follow-up time at the time of the analysis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Table 1",
+        "text": "Time on protocol Tx | 15.1 | 21.6 | –6.5 (–10.5 to –2.4) | 16.2 | 11.2 | 5.0 (2.8 to 7.1) | 16.0 | 13.6 | 2.4 (0.5 to 4.3)"
+      }
+    },
+    {
+      "id": "39060019-itt-time-on-tx-g2",
+      "cohort": "cm214-itt",
+      "kind": "restricted-mean-time",
+      "endpoint": "Time on protocol therapy with grade 2 or higher treatment-related adverse events",
+      "endpointType": "safety",
+      "population": "CheckMate 214 intent-to-treat population, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "validation": "bootstrap",
+      "restriction": { "value": 60, "unit": "months" },
+      "meanUnit": "months",
+      "nAnalysed": 1096,
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "mean": 4.6, "n": 550 },
+        { "group": "Sunitinib", "mean": 8.1, "n": 546 }
+      ],
+      "difference": {
+        "value": -3.4,
+        "confidenceInterval": { "levelPercent": 95, "lower": -4.7, "upper": -2.2 }
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "NIVO+IPI (n=125) | SUN (n=124) | Difference (95% CI) | NIVO+IPI (n=425) | SUN (n=422) | Difference (95% CI) | NIVO+IPI (n=550) | SUN (n=546) | Difference (95% CI)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The CheckMate 214 study population included 1096 patients with aRCC who were randomized 1:1 to receive NIVO+IPI (n=550) or SUN (n=546) as first-line treatment.6…The choice of restricted mean time was 60 months, which was the minimum follow-up time at the time of the analysis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Table 1",
+        "text": "Time on protocol Tx with grade 2+TRAEs | 4.9 | 13.6 | –8.8 (–11.9 to –5.6) | 4.6 | 6.4 | –1.8 (–3.1 to – 0.6) | 4.6 | 8.1 | –3.4 (–4.7 to –2.2)"
+      }
+    },
+    {
+      "id": "39060019-itt-post-subsequent",
+      "cohort": "cm214-itt",
+      "kind": "restricted-mean-time",
+      "endpoint": "Survival after subsequent therapy initiation",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 intent-to-treat population, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "validation": "bootstrap",
+      "restriction": { "value": 60, "unit": "months" },
+      "meanUnit": "months",
+      "nAnalysed": 1096,
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "mean": 13.7, "n": 550 },
+        { "group": "Sunitinib", "mean": 18.1, "n": 546 }
+      ],
+      "difference": {
+        "value": -4.4,
+        "confidenceInterval": { "levelPercent": 95, "lower": -6.6, "upper": -2.2 }
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "NIVO+IPI (n=125) | SUN (n=124) | Difference (95% CI) | NIVO+IPI (n=425) | SUN (n=422) | Difference (95% CI) | NIVO+IPI (n=550) | SUN (n=546) | Difference (95% CI)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The CheckMate 214 study population included 1096 patients with aRCC who were randomized 1:1 to receive NIVO+IPI (n=550) or SUN (n=546) as first-line treatment.6…The choice of restricted mean time was 60 months, which was the minimum follow-up time at the time of the analysis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Table 1",
+        "text": "Survival after subsequent Tx initiation | 18.4 | 22.1 | –3.7 (–8.6 to 1.1) | 12.3 | 16.9 | –4.6 (–7.1 to –2.1) | 13.7 | 18.1 | –4.4 (–6.6 to –2.2)"
+      }
+    },
+    {
+      "id": "39060019-itt-os-mean",
+      "cohort": "cm214-itt",
+      "kind": "restricted-mean-time",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 intent-to-treat population, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "restriction": { "value": 60, "unit": "months" },
+      "meanUnit": "months",
+      "nAnalysed": 1096,
+      "nEvents": 636,
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "mean": 40.7, "confidenceInterval": { "levelPercent": 95, "lower": 38.9, "upper": 42.6 }, "n": 550 },
+        { "group": "Sunitinib", "mean": 36.1, "confidenceInterval": { "levelPercent": 95, "lower": 34.1, "upper": 38.0 }, "n": 546 }
+      ],
+      "context": {
+        "location": "Supplementary Table 1, jitc-12-7-s001.docx page 1",
+        "text": "Endpoint | Measure | Estimate (95% CI) | Total  (N=1096)…NIVO+IPI (n=125) | SUN (n=124) | NIVO+IPI (n=425) | SUN (n=422) | NIVO+IPI (n=550) | SUN (n=546)…Overall survival | N of events | 55 | 57 | 242 | 282 | 297 | 339 | 636"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Supplementary Table 1, jitc-12-7-s001.docx page 1",
+        "text": "60-month mean time, months | 47.9 (44.7 to 51.1) | 49.2 (46.4 to 52.1) | 38.6 (36.4 to 40.8) | 32.2 (30.1 to 34.4) | 40.7 (38.9 to 42.6) | 36.1 (34.1 to 38.0) | 38.4 (37.1 to 39.8)"
+      }
+    },
+    {
+      "id": "39060019-itt-os-60m",
+      "cohort": "cm214-itt",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 intent-to-treat population, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": { "value": 60, "unit": "months" },
+      "nAnalysed": 1096,
+      "nEvents": 636,
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "percent": 47.6, "confidenceInterval": { "levelPercent": 95, "lower": 43.3, "upper": 51.8 }, "n": 550 },
+        { "group": "Sunitinib", "percent": 36.7, "confidenceInterval": { "levelPercent": 95, "lower": 32.5, "upper": 40.9 }, "n": 546 }
+      ],
+      "context": {
+        "location": "Supplementary Table 1, jitc-12-7-s001.docx page 1",
+        "text": "Endpoint | Measure | Estimate (95% CI) | Total  (N=1096)…NIVO+IPI (n=125) | SUN (n=124) | NIVO+IPI (n=425) | SUN (n=422) | NIVO+IPI (n=550) | SUN (n=546)…Overall survival | N of events | 55 | 57 | 242 | 282 | 297 | 339 | 636"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Supplementary Table 1, jitc-12-7-s001.docx page 1",
+        "text": "60-month KM estimate, % | 63.4 (54.1 to 71.3) | 55.0 (45.4 to 63.7) | 43.0 (38.1 to 47.7) | 31.3 (26.8 to 35.9) | 47.6 (43.3 to 51.8) | 36.7 (32.5 to 40.9) | 42.3 (39.2 to 45.3)"
+      }
+    },
+    {
+      "id": "39060019-itt-tfs-60m-rate",
+      "cohort": "cm214-itt",
+      "kind": "landmark-rate",
+      "endpoint": "Treatment-free survival at 60 months",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 intent-to-treat population, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": { "value": 60, "unit": "months" },
+      "nAnalysed": 1096,
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "percent": 18, "n": 550 },
+        { "group": "Sunitinib", "percent": 5, "n": 546 }
+      ],
+      "context": {
+        "location": "Methods",
+        "text": "The CheckMate 214 study population included 1096 patients with aRCC who were randomized 1:1 to receive NIVO+IPI (n=550) or SUN (n=546) as first-line treatment.6…The choice of restricted mean time was 60 months, which was the minimum follow-up time at the time of the analysis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Results",
+        "text": "As 8% of patients treated with NIVO+IPI remained on NIVO therapy at 60 months, 18% were surviving treatment-free. For patients treated with SUN, 2% remained on therapy at 60 months and thus 5% were surviving treatment-free (online supplemental table 1; onlinesupplemental figures 23)."
+      }
+    },
+    {
+      "id": "39060019-fav-tfs",
+      "cohort": "cm214-favorable",
+      "kind": "restricted-mean-time",
+      "endpoint": "Treatment-free survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 IMDC favorable-risk subgroup, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "validation": "bootstrap",
+      "restriction": { "value": 60, "unit": "months" },
+      "meanUnit": "months",
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "mean": 14.4, "n": 125 },
+        { "group": "Sunitinib", "mean": 5.5, "n": 124 }
+      ],
+      "difference": {
+        "value": 8.9,
+        "confidenceInterval": { "levelPercent": 95, "lower": 4.9, "upper": 12.8 }
+      },
+      "subgroup": {
+        "definition": "IMDC favorable risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "CheckMate 214 intent-to-treat population"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "NIVO+IPI (n=125) | SUN (n=124) | Difference (95% CI) | NIVO+IPI (n=425) | SUN (n=422) | Difference (95% CI) | NIVO+IPI (n=550) | SUN (n=546) | Difference (95% CI)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The choice of restricted mean time was 60 months, which was the minimum follow-up time at the time of the analysis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Table 1",
+        "text": "TFS * | 14.4 | 5.5 | 8.9 (4.9 to 12.8) | 10.1 | 4.1 | 6.1 (4.2 to 7.9) | 11.1 | 4.4 | 6.7 (5.1 to 8.4)"
+      }
+    },
+    {
+      "id": "39060019-fav-tfs-g2",
+      "cohort": "cm214-favorable",
+      "kind": "restricted-mean-time",
+      "endpoint": "Treatment-free survival with grade 2 or higher treatment-related adverse events",
+      "endpointType": "safety",
+      "population": "CheckMate 214 IMDC favorable-risk subgroup, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "validation": "bootstrap",
+      "restriction": { "value": 60, "unit": "months" },
+      "meanUnit": "months",
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "mean": 5.0, "n": 125 },
+        { "group": "Sunitinib", "mean": 2.1, "n": 124 }
+      ],
+      "difference": {
+        "value": 2.9,
+        "confidenceInterval": { "levelPercent": 95, "lower": 0.5, "upper": 5.4 }
+      },
+      "subgroup": {
+        "definition": "IMDC favorable risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "CheckMate 214 intent-to-treat population"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "NIVO+IPI (n=125) | SUN (n=124) | Difference (95% CI) | NIVO+IPI (n=425) | SUN (n=422) | Difference (95% CI) | NIVO+IPI (n=550) | SUN (n=546) | Difference (95% CI)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The choice of restricted mean time was 60 months, which was the minimum follow-up time at the time of the analysis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Table 1",
+        "text": "TFS with grade 2+TRAEs | 5.0 | 2.1 | 2.9 (0.5 to 5.4) | 4.0 | 2.0 | 2.0 (0.9 to 3.2) | 4.2 | 2.0 | 2.2 (1.1 to 3.3)"
+      }
+    },
+    {
+      "id": "39060019-fav-tfs-g3",
+      "cohort": "cm214-favorable",
+      "kind": "restricted-mean-time",
+      "endpoint": "Treatment-free survival with grade 3 or higher treatment-related adverse events",
+      "endpointType": "safety",
+      "population": "CheckMate 214 IMDC favorable-risk subgroup, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "validation": "bootstrap",
+      "restriction": { "value": 60, "unit": "months" },
+      "meanUnit": "months",
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "mean": 1.2, "n": 125 },
+        { "group": "Sunitinib", "mean": 0.3, "n": 124 }
+      ],
+      "difference": {
+        "value": 1.0,
+        "confidenceInterval": { "levelPercent": 95, "lower": -0.2, "upper": 2.1 }
+      },
+      "subgroup": {
+        "definition": "IMDC favorable risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "CheckMate 214 intent-to-treat population"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "NIVO+IPI (n=125) | SUN (n=124) | Difference (95% CI) | NIVO+IPI (n=425) | SUN (n=422) | Difference (95% CI) | NIVO+IPI (n=550) | SUN (n=546) | Difference (95% CI)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The choice of restricted mean time was 60 months, which was the minimum follow-up time at the time of the analysis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Table 1",
+        "text": "TFS with grade 3+TRAEs | 1.2 | 0.3 | 1.0 (–0.2 to 2.1) | 0.6 | 0.3 | 0.3 (0.0 to 0.7) | 0.8 | 0.3 | 0.5 (0.1 to 0.8)"
+      }
+    },
+    {
+      "id": "39060019-fav-time-on-tx",
+      "cohort": "cm214-favorable",
+      "kind": "restricted-mean-time",
+      "endpoint": "Time on protocol therapy",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 IMDC favorable-risk subgroup, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "validation": "bootstrap",
+      "restriction": { "value": 60, "unit": "months" },
+      "meanUnit": "months",
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "mean": 15.1, "n": 125 },
+        { "group": "Sunitinib", "mean": 21.6, "n": 124 }
+      ],
+      "difference": {
+        "value": -6.5,
+        "confidenceInterval": { "levelPercent": 95, "lower": -10.5, "upper": -2.4 }
+      },
+      "subgroup": {
+        "definition": "IMDC favorable risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "CheckMate 214 intent-to-treat population"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "NIVO+IPI (n=125) | SUN (n=124) | Difference (95% CI) | NIVO+IPI (n=425) | SUN (n=422) | Difference (95% CI) | NIVO+IPI (n=550) | SUN (n=546) | Difference (95% CI)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The choice of restricted mean time was 60 months, which was the minimum follow-up time at the time of the analysis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Table 1",
+        "text": "Time on protocol Tx | 15.1 | 21.6 | –6.5 (–10.5 to –2.4) | 16.2 | 11.2 | 5.0 (2.8 to 7.1) | 16.0 | 13.6 | 2.4 (0.5 to 4.3)"
+      }
+    },
+    {
+      "id": "39060019-fav-os-mean",
+      "cohort": "cm214-favorable",
+      "kind": "restricted-mean-time",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 IMDC favorable-risk subgroup, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "restriction": { "value": 60, "unit": "months" },
+      "meanUnit": "months",
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "mean": 47.9, "confidenceInterval": { "levelPercent": 95, "lower": 44.7, "upper": 51.1 }, "n": 125 },
+        { "group": "Sunitinib", "mean": 49.2, "confidenceInterval": { "levelPercent": 95, "lower": 46.4, "upper": 52.1 }, "n": 124 }
+      ],
+      "subgroup": {
+        "definition": "IMDC favorable risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "CheckMate 214 intent-to-treat population"
+      },
+      "context": {
+        "location": "Supplementary Table 1, jitc-12-7-s001.docx page 1",
+        "text": "Endpoint | Measure | Estimate (95% CI) | Total  (N=1096)…NIVO+IPI (n=125) | SUN (n=124) | NIVO+IPI (n=425) | SUN (n=422) | NIVO+IPI (n=550) | SUN (n=546)…Overall survival | N of events | 55 | 57 | 242 | 282 | 297 | 339 | 636"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Supplementary Table 1, jitc-12-7-s001.docx page 1",
+        "text": "60-month mean time, months | 47.9 (44.7 to 51.1) | 49.2 (46.4 to 52.1) | 38.6 (36.4 to 40.8) | 32.2 (30.1 to 34.4) | 40.7 (38.9 to 42.6) | 36.1 (34.1 to 38.0) | 38.4 (37.1 to 39.8)"
+      }
+    },
+    {
+      "id": "39060019-fav-os-60m",
+      "cohort": "cm214-favorable",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 IMDC favorable-risk subgroup, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": { "value": 60, "unit": "months" },
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "percent": 63.4, "confidenceInterval": { "levelPercent": 95, "lower": 54.1, "upper": 71.3 }, "n": 125 },
+        { "group": "Sunitinib", "percent": 55.0, "confidenceInterval": { "levelPercent": 95, "lower": 45.4, "upper": 63.7 }, "n": 124 }
+      ],
+      "subgroup": {
+        "definition": "IMDC favorable risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "CheckMate 214 intent-to-treat population"
+      },
+      "context": {
+        "location": "Supplementary Table 1, jitc-12-7-s001.docx page 1",
+        "text": "Endpoint | Measure | Estimate (95% CI) | Total  (N=1096)…NIVO+IPI (n=125) | SUN (n=124) | NIVO+IPI (n=425) | SUN (n=422) | NIVO+IPI (n=550) | SUN (n=546)…Overall survival | N of events | 55 | 57 | 242 | 282 | 297 | 339 | 636"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Supplementary Table 1, jitc-12-7-s001.docx page 1",
+        "text": "60-month KM estimate, % | 63.4 (54.1 to 71.3) | 55.0 (45.4 to 63.7) | 43.0 (38.1 to 47.7) | 31.3 (26.8 to 35.9) | 47.6 (43.3 to 51.8) | 36.7 (32.5 to 40.9) | 42.3 (39.2 to 45.3)"
+      }
+    },
+    {
+      "id": "39060019-ip-tfs",
+      "cohort": "cm214-intermediate-poor",
+      "kind": "restricted-mean-time",
+      "endpoint": "Treatment-free survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 IMDC intermediate or poor-risk population, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "validation": "bootstrap",
+      "restriction": { "value": 60, "unit": "months" },
+      "meanUnit": "months",
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "mean": 10.1, "n": 425 },
+        { "group": "Sunitinib", "mean": 4.1, "n": 422 }
+      ],
+      "difference": {
+        "value": 6.1,
+        "confidenceInterval": { "levelPercent": 95, "lower": 4.2, "upper": 7.9 }
+      },
+      "subgroup": {
+        "definition": "IMDC intermediate or poor risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "CheckMate 214 intent-to-treat population"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "NIVO+IPI (n=125) | SUN (n=124) | Difference (95% CI) | NIVO+IPI (n=425) | SUN (n=422) | Difference (95% CI) | NIVO+IPI (n=550) | SUN (n=546) | Difference (95% CI)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The choice of restricted mean time was 60 months, which was the minimum follow-up time at the time of the analysis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Table 1",
+        "text": "TFS * | 14.4 | 5.5 | 8.9 (4.9 to 12.8) | 10.1 | 4.1 | 6.1 (4.2 to 7.9) | 11.1 | 4.4 | 6.7 (5.1 to 8.4)"
+      }
+    },
+    {
+      "id": "39060019-ip-tfs-g2",
+      "cohort": "cm214-intermediate-poor",
+      "kind": "restricted-mean-time",
+      "endpoint": "Treatment-free survival with grade 2 or higher treatment-related adverse events",
+      "endpointType": "safety",
+      "population": "CheckMate 214 IMDC intermediate or poor-risk population, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "validation": "bootstrap",
+      "restriction": { "value": 60, "unit": "months" },
+      "meanUnit": "months",
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "mean": 4.0, "n": 425 },
+        { "group": "Sunitinib", "mean": 2.0, "n": 422 }
+      ],
+      "difference": {
+        "value": 2.0,
+        "confidenceInterval": { "levelPercent": 95, "lower": 0.9, "upper": 3.2 }
+      },
+      "subgroup": {
+        "definition": "IMDC intermediate or poor risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "CheckMate 214 intent-to-treat population"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "NIVO+IPI (n=125) | SUN (n=124) | Difference (95% CI) | NIVO+IPI (n=425) | SUN (n=422) | Difference (95% CI) | NIVO+IPI (n=550) | SUN (n=546) | Difference (95% CI)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The choice of restricted mean time was 60 months, which was the minimum follow-up time at the time of the analysis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Table 1",
+        "text": "TFS with grade 2+TRAEs | 5.0 | 2.1 | 2.9 (0.5 to 5.4) | 4.0 | 2.0 | 2.0 (0.9 to 3.2) | 4.2 | 2.0 | 2.2 (1.1 to 3.3)"
+      }
+    },
+    {
+      "id": "39060019-ip-tfs-g3",
+      "cohort": "cm214-intermediate-poor",
+      "kind": "restricted-mean-time",
+      "endpoint": "Treatment-free survival with grade 3 or higher treatment-related adverse events",
+      "endpointType": "safety",
+      "population": "CheckMate 214 IMDC intermediate or poor-risk population, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "validation": "bootstrap",
+      "restriction": { "value": 60, "unit": "months" },
+      "meanUnit": "months",
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "mean": 0.6, "n": 425 },
+        { "group": "Sunitinib", "mean": 0.3, "n": 422 }
+      ],
+      "difference": {
+        "value": 0.3,
+        "confidenceInterval": { "levelPercent": 95, "lower": 0.0, "upper": 0.7 }
+      },
+      "subgroup": {
+        "definition": "IMDC intermediate or poor risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "CheckMate 214 intent-to-treat population"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "NIVO+IPI (n=125) | SUN (n=124) | Difference (95% CI) | NIVO+IPI (n=425) | SUN (n=422) | Difference (95% CI) | NIVO+IPI (n=550) | SUN (n=546) | Difference (95% CI)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The choice of restricted mean time was 60 months, which was the minimum follow-up time at the time of the analysis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Table 1",
+        "text": "TFS with grade 3+TRAEs | 1.2 | 0.3 | 1.0 (–0.2 to 2.1) | 0.6 | 0.3 | 0.3 (0.0 to 0.7) | 0.8 | 0.3 | 0.5 (0.1 to 0.8)"
+      }
+    },
+    {
+      "id": "39060019-ip-time-on-tx",
+      "cohort": "cm214-intermediate-poor",
+      "kind": "restricted-mean-time",
+      "endpoint": "Time on protocol therapy",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 IMDC intermediate or poor-risk population, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "validation": "bootstrap",
+      "restriction": { "value": 60, "unit": "months" },
+      "meanUnit": "months",
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "mean": 16.2, "n": 425 },
+        { "group": "Sunitinib", "mean": 11.2, "n": 422 }
+      ],
+      "difference": {
+        "value": 5.0,
+        "confidenceInterval": { "levelPercent": 95, "lower": 2.8, "upper": 7.1 }
+      },
+      "subgroup": {
+        "definition": "IMDC intermediate or poor risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "CheckMate 214 intent-to-treat population"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "NIVO+IPI (n=125) | SUN (n=124) | Difference (95% CI) | NIVO+IPI (n=425) | SUN (n=422) | Difference (95% CI) | NIVO+IPI (n=550) | SUN (n=546) | Difference (95% CI)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The choice of restricted mean time was 60 months, which was the minimum follow-up time at the time of the analysis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Table 1",
+        "text": "Time on protocol Tx | 15.1 | 21.6 | –6.5 (–10.5 to –2.4) | 16.2 | 11.2 | 5.0 (2.8 to 7.1) | 16.0 | 13.6 | 2.4 (0.5 to 4.3)"
+      }
+    },
+    {
+      "id": "39060019-ip-os-mean",
+      "cohort": "cm214-intermediate-poor",
+      "kind": "restricted-mean-time",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 IMDC intermediate or poor-risk population, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "restriction": { "value": 60, "unit": "months" },
+      "meanUnit": "months",
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "mean": 38.6, "confidenceInterval": { "levelPercent": 95, "lower": 36.4, "upper": 40.8 }, "n": 425 },
+        { "group": "Sunitinib", "mean": 32.2, "confidenceInterval": { "levelPercent": 95, "lower": 30.1, "upper": 34.4 }, "n": 422 }
+      ],
+      "subgroup": {
+        "definition": "IMDC intermediate or poor risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "CheckMate 214 intent-to-treat population"
+      },
+      "context": {
+        "location": "Supplementary Table 1, jitc-12-7-s001.docx page 1",
+        "text": "Endpoint | Measure | Estimate (95% CI) | Total  (N=1096)…NIVO+IPI (n=125) | SUN (n=124) | NIVO+IPI (n=425) | SUN (n=422) | NIVO+IPI (n=550) | SUN (n=546)…Overall survival | N of events | 55 | 57 | 242 | 282 | 297 | 339 | 636"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Supplementary Table 1, jitc-12-7-s001.docx page 1",
+        "text": "60-month mean time, months | 47.9 (44.7 to 51.1) | 49.2 (46.4 to 52.1) | 38.6 (36.4 to 40.8) | 32.2 (30.1 to 34.4) | 40.7 (38.9 to 42.6) | 36.1 (34.1 to 38.0) | 38.4 (37.1 to 39.8)"
+      }
+    },
+    {
+      "id": "39060019-ip-os-60m",
+      "cohort": "cm214-intermediate-poor",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 IMDC intermediate or poor-risk population, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": { "value": 60, "unit": "months" },
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "percent": 43.0, "confidenceInterval": { "levelPercent": 95, "lower": 38.1, "upper": 47.7 }, "n": 425 },
+        { "group": "Sunitinib", "percent": 31.3, "confidenceInterval": { "levelPercent": 95, "lower": 26.8, "upper": 35.9 }, "n": 422 }
+      ],
+      "subgroup": {
+        "definition": "IMDC intermediate or poor risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "CheckMate 214 intent-to-treat population"
+      },
+      "context": {
+        "location": "Supplementary Table 1, jitc-12-7-s001.docx page 1",
+        "text": "Endpoint | Measure | Estimate (95% CI) | Total  (N=1096)…NIVO+IPI (n=125) | SUN (n=124) | NIVO+IPI (n=425) | SUN (n=422) | NIVO+IPI (n=550) | SUN (n=546)…Overall survival | N of events | 55 | 57 | 242 | 282 | 297 | 339 | 636"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Supplementary Table 1, jitc-12-7-s001.docx page 1",
+        "text": "60-month KM estimate, % | 63.4 (54.1 to 71.3) | 55.0 (45.4 to 63.7) | 43.0 (38.1 to 47.7) | 31.3 (26.8 to 35.9) | 47.6 (43.3 to 51.8) | 36.7 (32.5 to 40.9) | 42.3 (39.2 to 45.3)"
+      }
+    },
+    {
+      "id": "39060019-int-tfs",
+      "cohort": "p551-cm214-intermediate",
+      "kind": "restricted-mean-time",
+      "endpoint": "Treatment-free survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 IMDC intermediate-risk subgroup, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "restriction": { "value": 60, "unit": "months" },
+      "meanUnit": "months",
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "mean": 11.1, "n": 334 },
+        { "group": "Sunitinib", "mean": 4.5, "n": 333 }
+      ],
+      "subgroup": {
+        "definition": "IMDC intermediate risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "CheckMate 214 IMDC intermediate or poor-risk population"
+      },
+      "context": {
+        "location": "Supplementary Table 3, jitc-12-7-s001.docx page 1",
+        "text": "Supplementary Table 3 60-month mean time estimates for IMDC risk categories … 333 | SUN | 35.7 | 18.7 | 4.5 | 12.5"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Supplementary Table 3, jitc-12-7-s001.docx page 1",
+        "text": "Intermediate | 334 | NIVO+IPI | 41.3 | 13.6 | 11.1 | 16.7"
+      }
+    },
+    {
+      "id": "39060019-int-os-mean",
+      "cohort": "p551-cm214-intermediate",
+      "kind": "restricted-mean-time",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 IMDC intermediate-risk subgroup, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "restriction": { "value": 60, "unit": "months" },
+      "meanUnit": "months",
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "mean": 41.3, "n": 334 },
+        { "group": "Sunitinib", "mean": 35.7, "n": 333 }
+      ],
+      "subgroup": {
+        "definition": "IMDC intermediate risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "CheckMate 214 IMDC intermediate or poor-risk population"
+      },
+      "context": {
+        "location": "Supplementary Table 3, jitc-12-7-s001.docx page 1",
+        "text": "Supplementary Table 3 60-month mean time estimates for IMDC risk categories … 333 | SUN | 35.7 | 18.7 | 4.5 | 12.5"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Supplementary Table 3, jitc-12-7-s001.docx page 1",
+        "text": "Intermediate | 334 | NIVO+IPI | 41.3 | 13.6 | 11.1 | 16.7"
+      }
+    },
+    {
+      "id": "39060019-poor-tfs",
+      "cohort": "p551-cm214-poor",
+      "kind": "restricted-mean-time",
+      "endpoint": "Treatment-free survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 IMDC poor-risk subgroup, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "restriction": { "value": 60, "unit": "months" },
+      "meanUnit": "months",
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "mean": 6.5, "n": 91 },
+        { "group": "Sunitinib", "mean": 2.5, "n": 89 }
+      ],
+      "subgroup": {
+        "definition": "IMDC poor risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "CheckMate 214 IMDC intermediate or poor-risk population"
+      },
+      "context": {
+        "location": "Supplementary Table 3, jitc-12-7-s001.docx page 1",
+        "text": "Supplementary Table 3 60-month mean time estimates for IMDC risk categories … 89 | SUN | 19.2 | 10.2 | 2.5 | 6.5"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Supplementary Table 3, jitc-12-7-s001.docx page 1",
+        "text": "Poor | 91 | NIVO+IPI | 28.7 | 7.8 | 6.5 | 14.5"
+      }
+    },
+    {
+      "id": "39060019-poor-os-mean",
+      "cohort": "p551-cm214-poor",
+      "kind": "restricted-mean-time",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 IMDC poor-risk subgroup, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "restriction": { "value": 60, "unit": "months" },
+      "meanUnit": "months",
+      "followUp": { "statistic": "minimum", "value": 60, "unit": "months" },
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "mean": 28.7, "n": 91 },
+        { "group": "Sunitinib", "mean": 19.2, "n": 89 }
+      ],
+      "subgroup": {
+        "definition": "IMDC poor risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "CheckMate 214 IMDC intermediate or poor-risk population"
+      },
+      "context": {
+        "location": "Supplementary Table 3, jitc-12-7-s001.docx page 1",
+        "text": "Supplementary Table 3 60-month mean time estimates for IMDC risk categories … 89 | SUN | 19.2 | 10.2 | 2.5 | 6.5"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Supplementary Table 3, jitc-12-7-s001.docx page 1",
+        "text": "Poor | 91 | NIVO+IPI | 28.7 | 7.8 | 6.5 | 14.5"
+      }
+    },
+    {
+      "id": "39060019-itt-discont-any",
+      "cohort": "cm214-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Discontinuation of protocol therapy for any reason",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 intent-to-treat population, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Throughout minimum 60-month follow-up period",
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "numerator": 513, "denominator": 550 },
+        { "group": "Sunitinib", "numerator": 526, "denominator": 546 }
+      ],
+      "context": {
+        "location": "Supplementary Table 2, jitc-12-7-s001.docx page 1",
+        "text": "NIVO+IPI (n=125) | SUN (n=124) | NIVO+IPI (n=425) | SUN (n=422) | NIVO+IPI (n=550) | SUN (n=546)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Supplementary Table 2, jitc-12-7-s001.docx page 1",
+        "text": "Discontinued protocol therapy | 120 | 116 | 393 | 410 | 513 | 526 | 1039"
+      }
+    },
+    {
+      "id": "39060019-itt-discont-tox",
+      "cohort": "cm214-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Discontinuation of protocol therapy due to study drug toxicity",
+      "endpointType": "safety",
+      "population": "CheckMate 214 intent-to-treat population, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Throughout minimum 60-month follow-up period",
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "numerator": 148, "denominator": 550 },
+        { "group": "Sunitinib", "numerator": 71, "denominator": 546 }
+      ],
+      "context": {
+        "location": "Supplementary Table 2, jitc-12-7-s001.docx page 1",
+        "text": "NIVO+IPI (n=125) | SUN (n=124) | NIVO+IPI (n=425) | SUN (n=422) | NIVO+IPI (n=550) | SUN (n=546)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Supplementary Table 2, jitc-12-7-s001.docx page 1",
+        "text": "Study drug toxicity | 39 | 19 | 109 | 52 | 148 | 71 | 219"
+      }
+    },
+    {
+      "id": "39060019-itt-discont-unrelated-ae",
+      "cohort": "cm214-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Discontinuation of protocol therapy due to adverse event unrelated to study drug",
+      "endpointType": "safety",
+      "population": "CheckMate 214 intent-to-treat population, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Throughout minimum 60-month follow-up period",
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "numerator": 40, "denominator": 550 },
+        { "group": "Sunitinib", "numerator": 35, "denominator": 546 }
+      ],
+      "context": {
+        "location": "Supplementary Table 2, jitc-12-7-s001.docx page 1",
+        "text": "NIVO+IPI (n=125) | SUN (n=124) | NIVO+IPI (n=425) | SUN (n=422) | NIVO+IPI (n=550) | SUN (n=546)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Supplementary Table 2, jitc-12-7-s001.docx page 1",
+        "text": "Adverse event unrelated to study drug | 6 | 6 | 34 | 29 | 40 | 35 | 75"
+      }
+    },
+    {
+      "id": "39060019-itt-discont-pd",
+      "cohort": "cm214-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Discontinuation of protocol therapy due to disease progression",
+      "endpointType": "clinical",
+      "population": "CheckMate 214 intent-to-treat population, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Throughout minimum 60-month follow-up period",
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "numerator": 266, "denominator": 550 },
+        { "group": "Sunitinib", "numerator": 358, "denominator": 546 }
+      ],
+      "context": {
+        "location": "Supplementary Table 2, jitc-12-7-s001.docx page 1",
+        "text": "NIVO+IPI (n=125) | SUN (n=124) | NIVO+IPI (n=425) | SUN (n=422) | NIVO+IPI (n=550) | SUN (n=546)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Supplementary Table 2, jitc-12-7-s001.docx page 1",
+        "text": "Disease progression | 59 | 81 | 207 | 277 | 266 | 358 | 624"
+      }
+    },
+    {
+      "id": "39060019-fav-discont-tox",
+      "cohort": "cm214-favorable",
+      "kind": "observed-proportion",
+      "endpoint": "Discontinuation of protocol therapy due to study drug toxicity",
+      "endpointType": "safety",
+      "population": "CheckMate 214 IMDC favorable-risk subgroup, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Throughout minimum 60-month follow-up period",
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "numerator": 39, "denominator": 125 },
+        { "group": "Sunitinib", "numerator": 19, "denominator": 124 }
+      ],
+      "subgroup": {
+        "definition": "IMDC favorable risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "CheckMate 214 intent-to-treat population"
+      },
+      "context": {
+        "location": "Supplementary Table 2, jitc-12-7-s001.docx page 1",
+        "text": "NIVO+IPI (n=125) | SUN (n=124) | NIVO+IPI (n=425) | SUN (n=422) | NIVO+IPI (n=550) | SUN (n=546)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Supplementary Table 2, jitc-12-7-s001.docx page 1",
+        "text": "Study drug toxicity | 39 | 19 | 109 | 52 | 148 | 71 | 219"
+      }
+    },
+    {
+      "id": "39060019-ip-discont-tox",
+      "cohort": "cm214-intermediate-poor",
+      "kind": "observed-proportion",
+      "endpoint": "Discontinuation of protocol therapy due to study drug toxicity",
+      "endpointType": "safety",
+      "population": "CheckMate 214 IMDC intermediate or poor-risk population, untreated advanced clear-cell renal cell carcinoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Throughout minimum 60-month follow-up period",
+      "groups": [
+        { "group": "Nivolumab plus ipilimumab", "numerator": 109, "denominator": 425 },
+        { "group": "Sunitinib", "numerator": 52, "denominator": 422 }
+      ],
+      "subgroup": {
+        "definition": "IMDC intermediate or poor risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "CheckMate 214 intent-to-treat population"
+      },
+      "context": {
+        "location": "Supplementary Table 2, jitc-12-7-s001.docx page 1",
+        "text": "NIVO+IPI (n=125) | SUN (n=124) | NIVO+IPI (n=425) | SUN (n=422) | NIVO+IPI (n=550) | SUN (n=546)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11284827/",
+        "location": "Supplementary Table 2, jitc-12-7-s001.docx page 1",
+        "text": "Study drug toxicity | 39 | 19 | 109 | 52 | 148 | 71 | 219"
+      }
+    }
+  ],
+  "39102624": [
+    {
+      "id": "39102624-unresectable-recurrence",
+      "cohort": "checkmate-238-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Unresectable melanoma recurrence",
+      "endpointType": "clinical",
+      "population": "CheckMate 238 randomized population, resected stage IIIB, IIIC, or IV melanoma",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Minimum trial follow-up of 62.0 months (March 16, 2021 data cutoff); excludes new primary melanoma, baseline disease, death without recurrence, and resected recurrences with subsequent adjuvant therapy",
+      "followUp": { "statistic": "minimum", "value": 62.0, "unit": "months" },
+      "groups": [
+        { "group": "Adjuvant nivolumab", "numerator": 198, "denominator": 453 },
+        { "group": "Adjuvant ipilimumab", "numerator": 232, "denominator": 453 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11527380/",
+        "location": "RESULTS > Patient Characteristics",
+        "text": "The data cutoff for these analyses was March 16, 2021, and 283 and 270 patients in the nivolumab and ipilimumab groups, respectively, remained in follow-up (minimum follow-up of 62.0 months).6 There were 198 (44%) of 453 patients in the nivolumab group and 232 (51%) of 453 patients in the ipilimumab group who had an unresectable recurrence (Data Supplement, Appendix Fig S1, online only)."
+      }
+    },
+    {
+      "id": "39102624-time-to-recurrence",
+      "cohort": "p551-cm238-unresectable",
+      "kind": "median-time-to-event",
+      "endpoint": "Time to unresectable recurrence",
+      "endpointType": "clinical",
+      "population": "CheckMate 238 patients with unresectable melanoma recurrence",
+      "analysisUnit": "patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "followUp": { "statistic": "minimum", "value": 62.0, "unit": "months" },
+      "groups": [
+        { "group": "Adjuvant nivolumab", "median": 8.2, "confidenceInterval": { "levelPercent": 95, "lower": 6.0, "upper": 10.2 }, "n": 198 },
+        { "group": "Adjuvant ipilimumab", "median": 6.6, "confidenceInterval": { "levelPercent": 95, "lower": 5.6, "upper": 8.2 }, "n": 232 }
+      ],
+      "subgroup": {
+        "definition": "Patients who developed unresectable recurrence",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "CheckMate 238 randomized population"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11527380/",
+        "location": "RESULTS > Patient Characteristics",
+        "text": "The data cutoff for these analyses was March 16, 2021, and 283 and 270 patients in the nivolumab and ipilimumab groups, respectively, remained in follow-up (minimum follow-up of 62.0 months).6 There were 198 (44%) of 453 patients in the nivolumab group and 232 (51%) of 453 patients in the ipilimumab group who had an unresectable recurrence (Data Supplement, Appendix Fig S1, online only). In these patients, median time to recurrence from random assignment was 8.2 months (95% CI, 6.0 to 10.2) and 6.6 months (95% CI, 5.6 to 8.2) for the nivolumab and ipilimumab groups, respectively (Data Supplement, Appendix Fig S2)."
+      }
+    },
+    {
+      "id": "39102624-nivo-sst-receipt",
+      "cohort": "p551-cm238-nivo-rec",
+      "kind": "observed-proportion",
+      "endpoint": "Receipt of subsequent systemic therapy after unresectable recurrence",
+      "endpointType": "clinical",
+      "population": "CheckMate 238 patients with unresectable recurrence after adjuvant nivolumab, grouped by recurrence timing",
+      "analysisUnit": "patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "assessment": "After unresectable recurrence through March 16, 2021 data cutoff",
+      "groups": [
+        { "group": "Early recurrence (<=12 months)", "numerator": 89, "denominator": 122 },
+        { "group": "Late recurrence (>12 months)", "numerator": 54, "denominator": 76 }
+      ],
+      "subgroup": {
+        "definition": "Unresectable recurrence after adjuvant nivolumab, split by early versus late recurrence",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "CheckMate 238 randomized population"
+      },
+      "contextHeader": {
+        "location": "TABLE 1",
+        "text": "≤12 Months (n = 122) | >12 Months (n = 76) | ≤12 Months (n = 160) | >12 Months (n = 72)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11527380/",
+        "location": "TABLE 1",
+        "text": "Systemic therapy | 89 (73) | 54 (71) | 123 (77) | 52 (72)"
+      }
+    },
+    {
+      "id": "39102624-ipi-sst-receipt",
+      "cohort": "p551-cm238-ipi-rec",
+      "kind": "observed-proportion",
+      "endpoint": "Receipt of subsequent systemic therapy after unresectable recurrence",
+      "endpointType": "clinical",
+      "population": "CheckMate 238 patients with unresectable recurrence after adjuvant ipilimumab, grouped by recurrence timing",
+      "analysisUnit": "patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "assessment": "After unresectable recurrence through March 16, 2021 data cutoff",
+      "groups": [
+        { "group": "Early recurrence (<=12 months)", "numerator": 123, "denominator": 160 },
+        { "group": "Late recurrence (>12 months)", "numerator": 52, "denominator": 72 }
+      ],
+      "subgroup": {
+        "definition": "Unresectable recurrence after adjuvant ipilimumab, split by early versus late recurrence",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "CheckMate 238 randomized population"
+      },
+      "contextHeader": {
+        "location": "TABLE 1",
+        "text": "≤12 Months (n = 122) | >12 Months (n = 76) | ≤12 Months (n = 160) | >12 Months (n = 72)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11527380/",
+        "location": "TABLE 1",
+        "text": "Systemic therapy | 89 (73) | 54 (71) | 123 (77) | 52 (72)"
+      }
+    },
+    {
+      "id": "39102624-postrec-pfs-24m",
+      "cohort": "p551-cm238-sst",
+      "kind": "landmark-rate",
+      "endpoint": "Postrecurrence progression-free survival from subsequent systemic therapy initiation",
+      "endpointType": "clinical",
+      "population": "CheckMate 238 patients with unresectable recurrence who received subsequent systemic therapy",
+      "analysisUnit": "patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "timeOrigin": "start-of-treatment",
+      "landmark": { "value": 24, "unit": "months" },
+      "followUp": { "statistic": "minimum", "value": 62.0, "unit": "months" },
+      "groups": [
+        { "group": "Prior adjuvant nivolumab", "percent": 21 },
+        { "group": "Prior adjuvant ipilimumab", "percent": 22 }
+      ],
+      "missingData": "Combined SST recipient totals per adjuvant arm are not printed in the text; Table 1 prints early and late counts separately (89 and 54 for nivolumab; 123 and 52 for ipilimumab).",
+      "subgroup": {
+        "definition": "Patients who developed unresectable recurrence and received subsequent systemic therapy",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "CheckMate 238 randomized population"
+      },
+      "context": {
+        "location": "RESULTS > Patient Characteristics",
+        "text": "The data cutoff for these analyses was March 16, 2021, and 283 and 270 patients in the nivolumab and ipilimumab groups, respectively, remained in follow-up (minimum follow-up of 62.0 months).6"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11527380/",
+        "location": "RESULTS > Postrecurrence PFS Outcomes",
+        "text": "PFS at 24 months in patients who received SST was 21% in the nivolumab group and 22% in the ipilimumab group (Fig 1)."
+      }
+    },
+    {
+      "id": "39102624-nivo-pfs-early-late-median",
+      "cohort": "p551-cm238-nivo-sst",
+      "kind": "median-time-to-event",
+      "endpoint": "Postrecurrence progression-free survival from subsequent systemic therapy initiation",
+      "endpointType": "clinical",
+      "population": "CheckMate 238 patients who received subsequent systemic therapy after unresectable recurrence following adjuvant nivolumab",
+      "analysisUnit": "patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        { "group": "Early recurrence (<=12 months)", "median": 4.7, "n": 89 },
+        { "group": "Late recurrence (>12 months)", "median": 12.4, "n": 54 }
+      ],
+      "subgroup": {
+        "definition": "Unresectable recurrence after adjuvant nivolumab treated with subsequent systemic therapy, grouped by recurrence timing",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "CheckMate 238 randomized population"
+      },
+      "context": {
+        "location": "TABLE 1",
+        "text": "Systemic therapy | 89 (73) | 54 (71) | 123 (77) | 52 (72)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11527380/",
+        "location": "RESULTS > Postrecurrence PFS Outcomes",
+        "text": "Patients with late recurrences had longer PFS than those with early recurrences in both nivolumab (median 12.4 v 4.7 months; Fig 1A) and ipilimumab groups (14.1 v 7.2 months; Fig 1B), with 24-month PFS rates of 16% versus 31% and 17% versus 34%, respectively."
+      }
+    },
+    {
+      "id": "39102624-nivo-pfs-early-late-24m",
+      "cohort": "p551-cm238-nivo-sst",
+      "kind": "landmark-rate",
+      "endpoint": "Postrecurrence progression-free survival from subsequent systemic therapy initiation",
+      "endpointType": "clinical",
+      "population": "CheckMate 238 patients who received subsequent systemic therapy after unresectable recurrence following adjuvant nivolumab",
+      "analysisUnit": "patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "timeOrigin": "start-of-treatment",
+      "landmark": { "value": 24, "unit": "months" },
+      "groups": [
+        { "group": "Early recurrence (<=12 months)", "percent": 16, "n": 89 },
+        { "group": "Late recurrence (>12 months)", "percent": 31, "n": 54 }
+      ],
+      "subgroup": {
+        "definition": "Unresectable recurrence after adjuvant nivolumab treated with subsequent systemic therapy, grouped by recurrence timing",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "CheckMate 238 randomized population"
+      },
+      "context": {
+        "location": "TABLE 1",
+        "text": "Systemic therapy | 89 (73) | 54 (71) | 123 (77) | 52 (72)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11527380/",
+        "location": "RESULTS > Postrecurrence PFS Outcomes",
+        "text": "Patients with late recurrences had longer PFS than those with early recurrences in both nivolumab (median 12.4 v 4.7 months; Fig 1A) and ipilimumab groups (14.1 v 7.2 months; Fig 1B), with 24-month PFS rates of 16% versus 31% and 17% versus 34%, respectively."
+      }
+    },
+    {
+      "id": "39102624-ipi-pfs-early-late-median",
+      "cohort": "p551-cm238-ipi-sst",
+      "kind": "median-time-to-event",
+      "endpoint": "Postrecurrence progression-free survival from subsequent systemic therapy initiation",
+      "endpointType": "clinical",
+      "population": "CheckMate 238 patients who received subsequent systemic therapy after unresectable recurrence following adjuvant ipilimumab",
+      "analysisUnit": "patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        { "group": "Early recurrence (<=12 months)", "median": 7.2, "n": 123 },
+        { "group": "Late recurrence (>12 months)", "median": 14.1, "n": 52 }
+      ],
+      "subgroup": {
+        "definition": "Unresectable recurrence after adjuvant ipilimumab treated with subsequent systemic therapy, grouped by recurrence timing",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "CheckMate 238 randomized population"
+      },
+      "context": {
+        "location": "TABLE 1",
+        "text": "Systemic therapy | 89 (73) | 54 (71) | 123 (77) | 52 (72)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11527380/",
+        "location": "RESULTS > Postrecurrence PFS Outcomes",
+        "text": "Patients with late recurrences had longer PFS than those with early recurrences in both nivolumab (median 12.4 v 4.7 months; Fig 1A) and ipilimumab groups (14.1 v 7.2 months; Fig 1B), with 24-month PFS rates of 16% versus 31% and 17% versus 34%, respectively."
+      }
+    },
+    {
+      "id": "39102624-ipi-pfs-early-late-24m",
+      "cohort": "p551-cm238-ipi-sst",
+      "kind": "landmark-rate",
+      "endpoint": "Postrecurrence progression-free survival from subsequent systemic therapy initiation",
+      "endpointType": "clinical",
+      "population": "CheckMate 238 patients who received subsequent systemic therapy after unresectable recurrence following adjuvant ipilimumab",
+      "analysisUnit": "patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "timeOrigin": "start-of-treatment",
+      "landmark": { "value": 24, "unit": "months" },
+      "groups": [
+        { "group": "Early recurrence (<=12 months)", "percent": 17, "n": 123 },
+        { "group": "Late recurrence (>12 months)", "percent": 34, "n": 52 }
+      ],
+      "subgroup": {
+        "definition": "Unresectable recurrence after adjuvant ipilimumab treated with subsequent systemic therapy, grouped by recurrence timing",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "CheckMate 238 randomized population"
+      },
+      "context": {
+        "location": "TABLE 1",
+        "text": "Systemic therapy | 89 (73) | 54 (71) | 123 (77) | 52 (72)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11527380/",
+        "location": "RESULTS > Postrecurrence PFS Outcomes",
+        "text": "Patients with late recurrences had longer PFS than those with early recurrences in both nivolumab (median 12.4 v 4.7 months; Fig 1A) and ipilimumab groups (14.1 v 7.2 months; Fig 1B), with 24-month PFS rates of 16% versus 31% and 17% versus 34%, respectively."
+      }
+    },
+    {
+      "id": "39102624-postrec-os-median",
+      "cohort": "p551-cm238-sst",
+      "kind": "median-time-to-event",
+      "endpoint": "Postrecurrence overall survival from subsequent systemic therapy initiation",
+      "endpointType": "clinical",
+      "population": "CheckMate 238 patients with unresectable recurrence who received subsequent systemic therapy",
+      "analysisUnit": "patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "followUp": { "statistic": "minimum", "value": 62.0, "unit": "months" },
+      "groups": [
+        { "group": "Prior adjuvant nivolumab", "median": 23.8 },
+        { "group": "Prior adjuvant ipilimumab", "median": 37.4 }
+      ],
+      "missingData": "Combined SST recipient totals per adjuvant arm are not printed in the text; Table 1 prints early and late counts separately (89 and 54 for nivolumab; 123 and 52 for ipilimumab).",
+      "subgroup": {
+        "definition": "Patients who developed unresectable recurrence and received subsequent systemic therapy",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "CheckMate 238 randomized population"
+      },
+      "context": {
+        "location": "RESULTS > Patient Characteristics",
+        "text": "The data cutoff for these analyses was March 16, 2021, and 283 and 270 patients in the nivolumab and ipilimumab groups, respectively, remained in follow-up (minimum follow-up of 62.0 months).6"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11527380/",
+        "location": "RESULTS > Postrecurrence OS Outcomes",
+        "text": "Median postrecurrence OS in the nivolumab and ipilimumab groups from SST initiation was 23.8 and 37.4 months, respectively, with 24-month OS rates of 49% and 61% (Fig 3A)."
+      }
+    },
+    {
+      "id": "39102624-postrec-os-24m",
+      "cohort": "p551-cm238-sst",
+      "kind": "landmark-rate",
+      "endpoint": "Postrecurrence overall survival from subsequent systemic therapy initiation",
+      "endpointType": "clinical",
+      "population": "CheckMate 238 patients with unresectable recurrence who received subsequent systemic therapy",
+      "analysisUnit": "patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "timeOrigin": "start-of-treatment",
+      "landmark": { "value": 24, "unit": "months" },
+      "followUp": { "statistic": "minimum", "value": 62.0, "unit": "months" },
+      "groups": [
+        { "group": "Prior adjuvant nivolumab", "percent": 49 },
+        { "group": "Prior adjuvant ipilimumab", "percent": 61 }
+      ],
+      "missingData": "Combined SST recipient totals per adjuvant arm are not printed in the text; Table 1 prints early and late counts separately (89 and 54 for nivolumab; 123 and 52 for ipilimumab).",
+      "subgroup": {
+        "definition": "Patients who developed unresectable recurrence and received subsequent systemic therapy",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "CheckMate 238 randomized population"
+      },
+      "context": {
+        "location": "RESULTS > Patient Characteristics",
+        "text": "The data cutoff for these analyses was March 16, 2021, and 283 and 270 patients in the nivolumab and ipilimumab groups, respectively, remained in follow-up (minimum follow-up of 62.0 months).6"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11527380/",
+        "location": "RESULTS > Postrecurrence OS Outcomes",
+        "text": "Median postrecurrence OS in the nivolumab and ipilimumab groups from SST initiation was 23.8 and 37.4 months, respectively, with 24-month OS rates of 49% and 61% (Fig 3A)."
+      }
+    },
+    {
+      "id": "39102624-nivo-os-early-late-median",
+      "cohort": "p551-cm238-nivo-sst",
+      "kind": "median-time-to-event",
+      "endpoint": "Postrecurrence overall survival from subsequent systemic therapy initiation",
+      "endpointType": "clinical",
+      "population": "CheckMate 238 patients who received subsequent systemic therapy after unresectable recurrence following adjuvant nivolumab",
+      "analysisUnit": "patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        { "group": "Early recurrence (<=12 months)", "median": 19.8, "n": 89 },
+        { "group": "Late recurrence (>12 months)", "median": 42.8, "n": 54 }
+      ],
+      "subgroup": {
+        "definition": "Unresectable recurrence after adjuvant nivolumab treated with subsequent systemic therapy, grouped by recurrence timing",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "CheckMate 238 randomized population"
+      },
+      "context": {
+        "location": "TABLE 1",
+        "text": "Systemic therapy | 89 (73) | 54 (71) | 123 (77) | 52 (72)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11527380/",
+        "location": "RESULTS > Postrecurrence OS Outcomes",
+        "text": "Median OS for patients who recurred early versus late in the nivolumab group was 19.8 versus 42.8 months, with 24-month OS rates of 37% versus 73%, and for the ipilimumab group, it was 29.7 versus 45.0 months, with 24-month rates of 59% versus 67% (Figs 3B and 3C)."
+      }
+    },
+    {
+      "id": "39102624-nivo-os-early-late-24m",
+      "cohort": "p551-cm238-nivo-sst",
+      "kind": "landmark-rate",
+      "endpoint": "Postrecurrence overall survival from subsequent systemic therapy initiation",
+      "endpointType": "clinical",
+      "population": "CheckMate 238 patients who received subsequent systemic therapy after unresectable recurrence following adjuvant nivolumab",
+      "analysisUnit": "patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "timeOrigin": "start-of-treatment",
+      "landmark": { "value": 24, "unit": "months" },
+      "groups": [
+        { "group": "Early recurrence (<=12 months)", "percent": 37, "n": 89 },
+        { "group": "Late recurrence (>12 months)", "percent": 73, "n": 54 }
+      ],
+      "subgroup": {
+        "definition": "Unresectable recurrence after adjuvant nivolumab treated with subsequent systemic therapy, grouped by recurrence timing",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "CheckMate 238 randomized population"
+      },
+      "context": {
+        "location": "TABLE 1",
+        "text": "Systemic therapy | 89 (73) | 54 (71) | 123 (77) | 52 (72)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11527380/",
+        "location": "RESULTS > Postrecurrence OS Outcomes",
+        "text": "Median OS for patients who recurred early versus late in the nivolumab group was 19.8 versus 42.8 months, with 24-month OS rates of 37% versus 73%, and for the ipilimumab group, it was 29.7 versus 45.0 months, with 24-month rates of 59% versus 67% (Figs 3B and 3C)."
+      }
+    },
+    {
+      "id": "39102624-ipi-os-early-late-median",
+      "cohort": "p551-cm238-ipi-sst",
+      "kind": "median-time-to-event",
+      "endpoint": "Postrecurrence overall survival from subsequent systemic therapy initiation",
+      "endpointType": "clinical",
+      "population": "CheckMate 238 patients who received subsequent systemic therapy after unresectable recurrence following adjuvant ipilimumab",
+      "analysisUnit": "patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        { "group": "Early recurrence (<=12 months)", "median": 29.7, "n": 123 },
+        { "group": "Late recurrence (>12 months)", "median": 45.0, "n": 52 }
+      ],
+      "subgroup": {
+        "definition": "Unresectable recurrence after adjuvant ipilimumab treated with subsequent systemic therapy, grouped by recurrence timing",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "CheckMate 238 randomized population"
+      },
+      "context": {
+        "location": "TABLE 1",
+        "text": "Systemic therapy | 89 (73) | 54 (71) | 123 (77) | 52 (72)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11527380/",
+        "location": "RESULTS > Postrecurrence OS Outcomes",
+        "text": "Median OS for patients who recurred early versus late in the nivolumab group was 19.8 versus 42.8 months, with 24-month OS rates of 37% versus 73%, and for the ipilimumab group, it was 29.7 versus 45.0 months, with 24-month rates of 59% versus 67% (Figs 3B and 3C)."
+      }
+    },
+    {
+      "id": "39102624-ipi-os-early-late-24m",
+      "cohort": "p551-cm238-ipi-sst",
+      "kind": "landmark-rate",
+      "endpoint": "Postrecurrence overall survival from subsequent systemic therapy initiation",
+      "endpointType": "clinical",
+      "population": "CheckMate 238 patients who received subsequent systemic therapy after unresectable recurrence following adjuvant ipilimumab",
+      "analysisUnit": "patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "timeOrigin": "start-of-treatment",
+      "landmark": { "value": 24, "unit": "months" },
+      "groups": [
+        { "group": "Early recurrence (<=12 months)", "percent": 59, "n": 123 },
+        { "group": "Late recurrence (>12 months)", "percent": 67, "n": 52 }
+      ],
+      "subgroup": {
+        "definition": "Unresectable recurrence after adjuvant ipilimumab treated with subsequent systemic therapy, grouped by recurrence timing",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "CheckMate 238 randomized population"
+      },
+      "context": {
+        "location": "TABLE 1",
+        "text": "Systemic therapy | 89 (73) | 54 (71) | 123 (77) | 52 (72)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11527380/",
+        "location": "RESULTS > Postrecurrence OS Outcomes",
+        "text": "Median OS for patients who recurred early versus late in the nivolumab group was 19.8 versus 42.8 months, with 24-month OS rates of 37% versus 73%, and for the ipilimumab group, it was 29.7 versus 45.0 months, with 24-month rates of 59% versus 67% (Figs 3B and 3C)."
+      }
+    },
+    {
+      "id": "39102624-nivo-early-sst-class-pfs-24m",
+      "cohort": "p551-cm238-nivo-sst",
+      "kind": "landmark-rate",
+      "endpoint": "Postrecurrence progression-free survival from subsequent systemic therapy initiation",
+      "endpointType": "clinical",
+      "population": "CheckMate 238 patients with early recurrence (<=12 months) after adjuvant nivolumab who received subsequent BRAF/MEK inhibitors or anti-PD-(L)1 agents",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "timeOrigin": "start-of-treatment",
+      "landmark": { "value": 24, "unit": "months" },
+      "followUp": { "statistic": "minimum", "value": 62.0, "unit": "months" },
+      "groups": [
+        { "group": "Subsequent BRAF/MEK inhibitors", "percent": 26 },
+        { "group": "Subsequent anti-PD-(L)1 agents", "percent": 8 }
+      ],
+      "missingData": "Exact subgroup sample sizes for subsequent therapy classes are displayed only in Figure 2 and not printed in the text.",
+      "subgroup": {
+        "definition": "Early recurrence (<=12 months) after adjuvant nivolumab, grouped by non-randomised subsequent therapy class",
+        "basis": "received-treatment",
+        "formedAt": "after-randomization",
+        "containedIn": "CheckMate 238 patients who received subsequent systemic therapy after adjuvant nivolumab"
+      },
+      "context": {
+        "location": "RESULTS > Patient Characteristics",
+        "text": "The data cutoff for these analyses was March 16, 2021, and 283 and 270 patients in the nivolumab and ipilimumab groups, respectively, remained in follow-up (minimum follow-up of 62.0 months).6"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11527380/",
+        "location": "RESULTS > Postrecurrence PFS Outcomes",
+        "text": "Higher PFS rates were observed in patients who recurred early and subsequently received BRAF/MEK inhibitors (26% for nivolumab and 24% for ipilimumab) than for those who received anti–PD-(L)1 agents (8% for nivolumab and 15% for ipilimumab)."
+      }
+    },
+    {
+      "id": "39102624-nivo-antipd1-os-24m",
+      "cohort": "p551-cm238-nivo-sst",
+      "kind": "landmark-rate",
+      "endpoint": "Postrecurrence overall survival from subsequent systemic therapy initiation",
+      "endpointType": "clinical",
+      "population": "CheckMate 238 patients who received subsequent anti-PD-(L)1 therapy after unresectable recurrence following adjuvant nivolumab",
+      "analysisUnit": "patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "timeOrigin": "start-of-treatment",
+      "landmark": { "value": 24, "unit": "months" },
+      "followUp": { "statistic": "minimum", "value": 62.0, "unit": "months" },
+      "groups": [
+        { "group": "Late recurrence (>12 months)", "percent": 71 },
+        { "group": "Early recurrence (<=12 months)", "percent": 17 }
+      ],
+      "missingData": "Exact subgroup sample sizes for subsequent anti-PD-(L)1 recipients by recurrence timing are displayed only in Figure 4 and not printed in the text.",
+      "subgroup": {
+        "definition": "Unresectable recurrence after adjuvant nivolumab treated with subsequent anti-PD-(L)1 therapy, grouped by recurrence timing",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "CheckMate 238 patients who received subsequent systemic therapy after adjuvant nivolumab"
+      },
+      "context": {
+        "location": "RESULTS > Patient Characteristics",
+        "text": "The data cutoff for these analyses was March 16, 2021, and 283 and 270 patients in the nivolumab and ipilimumab groups, respectively, remained in follow-up (minimum follow-up of 62.0 months).6"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11527380/",
+        "location": "RESULTS > Postrecurrence OS Outcomes",
+        "text": "Among patients in the nivolumab group who received subsequent anti–PD-(L)1 therapy, those who recurred late had better 24-month OS rates compared with those who recurred early (71% v 17%)."
+      }
+    }
+  ],
+  "39072392": [
+    {
+      "id": "39072392-itt-diarrhea-c4",
+      "cohort": "wm-aspen-mutated",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 diarrhea symptom score change from baseline at Cycle 4",
+      "endpointType": "patient-reported",
+      "population": "ASPEN Cohort 1 intent-to-treat population, MYD88 L265P Waldenström macroglobulinaemia",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points",
+      "timepoint": "Cycle 4",
+      "group": "Zanubrutinib",
+      "referenceGroup": "Ibrutinib",
+      "groupSizes": [
+        { "group": "Zanubrutinib", "n": 102 },
+        { "group": "Ibrutinib", "n": 99 }
+      ],
+      "nAnalysed": 201,
+      "difference": -7.26,
+      "direction": "lower",
+      "confidenceInterval": { "levelPercent": 95, "lower": -12.62, "upper": -1.9 },
+      "minimalImportantDifference": 5,
+      "hypothesisTest": { "pValue": 0.01, "relation": "equal", "sidedness": "two-sided", "test": "mixed model for repeated measures (nominal, unadjusted)" },
+      "multiplicity": { "adjusted": false },
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Diarrhea",
+        "higherIsBetter": false,
+        "meaningfulChange": { "points": 5, "direction": "either" }
+      },
+      "model": {
+        "type": "linear mixed model for repeated measures",
+        "covariates": ["treatment", "study visit", "treatment by study visit interaction"]
+      },
+      "context": {
+        "location": "Materials & methods > Statistical analysis",
+        "text": "Between-group p-values were two-sided and nominal, without multiplicity adjustment. A clinically meaningful treatment difference was defined as a ≥5-point mean difference from baseline [15,16].…The ITT population consisted of a total of 201 patients (102 patients randomized to receive zanubrutinib and 99 patients randomized to receive ibrutinib)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11485878/",
+        "location": "Results > Mixed model for repeated measures analysis",
+        "text": "Treatment differences for diarrhea and nausea/vomiting were clinically meaningful at Cycle 4 (estimated mean difference for diarrhea was -7.26 [95% CI: -12.62, -1.90], p = 0.01; and for nausea/vomiting was -5.57 [95% CI -9.49, -1.66], p = 0.01)."
+      }
+    },
+    {
+      "id": "39072392-itt-nausea-c4",
+      "cohort": "wm-aspen-mutated",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 nausea and vomiting symptom score change from baseline at Cycle 4",
+      "endpointType": "patient-reported",
+      "population": "ASPEN Cohort 1 intent-to-treat population, MYD88 L265P Waldenström macroglobulinaemia",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points",
+      "timepoint": "Cycle 4",
+      "group": "Zanubrutinib",
+      "referenceGroup": "Ibrutinib",
+      "groupSizes": [
+        { "group": "Zanubrutinib", "n": 102 },
+        { "group": "Ibrutinib", "n": 99 }
+      ],
+      "nAnalysed": 201,
+      "difference": -5.57,
+      "direction": "lower",
+      "confidenceInterval": { "levelPercent": 95, "lower": -9.49, "upper": -1.66 },
+      "minimalImportantDifference": 5,
+      "hypothesisTest": { "pValue": 0.01, "relation": "equal", "sidedness": "two-sided", "test": "mixed model for repeated measures (nominal, unadjusted)" },
+      "multiplicity": { "adjusted": false },
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Nausea and vomiting",
+        "higherIsBetter": false,
+        "meaningfulChange": { "points": 5, "direction": "either" }
+      },
+      "model": {
+        "type": "linear mixed model for repeated measures",
+        "covariates": ["treatment", "study visit", "treatment by study visit interaction"]
+      },
+      "context": {
+        "location": "Materials & methods > Statistical analysis",
+        "text": "Between-group p-values were two-sided and nominal, without multiplicity adjustment. A clinically meaningful treatment difference was defined as a ≥5-point mean difference from baseline [15,16].…The ITT population consisted of a total of 201 patients (102 patients randomized to receive zanubrutinib and 99 patients randomized to receive ibrutinib)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11485878/",
+        "location": "Results > Mixed model for repeated measures analysis",
+        "text": "Treatment differences for diarrhea and nausea/vomiting were clinically meaningful at Cycle 4 (estimated mean difference for diarrhea was -7.26 [95% CI: -12.62, -1.90], p = 0.01; and for nausea/vomiting was -5.57 [95% CI -9.49, -1.66], p = 0.01)."
+      }
+    },
+    {
+      "id": "39072392-itt-eq5d-vas-c4",
+      "cohort": "wm-aspen-mutated",
+      "kind": "continuous-summary",
+      "endpoint": "EQ-5D-5L visual analogue scale change from baseline at Cycle 4",
+      "endpointType": "patient-reported",
+      "population": "ASPEN Cohort 1 intent-to-treat population with baseline and Cycle 4 EQ-5D-5L VAS scores",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "measure": "EQ-5D-5L visual analogue scale change from baseline",
+      "measureUnit": "points",
+      "patientReported": {
+        "instrument": "EQ-5D-5L VAS",
+        "domain": "Overall health status",
+        "higherIsBetter": true
+      },
+      "groups": [
+        { "group": "Zanubrutinib", "n": 53, "summary": { "statistic": "mean", "value": 9.3, "spread": { "type": "sd", "value": 16.82 } } },
+        { "group": "Ibrutinib", "n": 50, "summary": { "statistic": "mean", "value": 7.1, "spread": { "type": "sd", "value": 17.55 } } }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Time point | Zanubrutinib (N = 102) | Ibrutinib (N = 99)"
+      },
+      "context": {
+        "location": "Table 2 footnote a",
+        "text": "a Among patients who also completed the questionnaire at baseline: zanubrutinib n = 53, 53, 49 and 45 and ibrutinib n = 50, 52, 53 and 45 at Cycles 4, 7, 13 and 25, respectively."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11485878/",
+        "location": "Table 2",
+        "text": "Cycle 4 | 72 | 75.3 (15.48) | 9.3 (16.82) | 61 | 75.2 (15.85) | 7.1 (17.55)"
+      }
+    },
+    {
+      "id": "39072392-itt-eq5d-vas-c13",
+      "cohort": "wm-aspen-mutated",
+      "kind": "continuous-summary",
+      "endpoint": "EQ-5D-5L visual analogue scale change from baseline at Cycle 13",
+      "endpointType": "patient-reported",
+      "population": "ASPEN Cohort 1 intent-to-treat population with baseline and Cycle 13 EQ-5D-5L VAS scores",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "measure": "EQ-5D-5L visual analogue scale change from baseline",
+      "measureUnit": "points",
+      "patientReported": {
+        "instrument": "EQ-5D-5L VAS",
+        "domain": "Overall health status",
+        "higherIsBetter": true
+      },
+      "groups": [
+        { "group": "Zanubrutinib", "n": 49, "summary": { "statistic": "mean", "value": 13.7, "spread": { "type": "sd", "value": 14.66 } } },
+        { "group": "Ibrutinib", "n": 53, "summary": { "statistic": "mean", "value": 9.0, "spread": { "type": "sd", "value": 17.9 } } }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Time point | Zanubrutinib (N = 102) | Ibrutinib (N = 99)"
+      },
+      "context": {
+        "location": "Table 2 footnote a",
+        "text": "a Among patients who also completed the questionnaire at baseline: zanubrutinib n = 53, 53, 49 and 45 and ibrutinib n = 50, 52, 53 and 45 at Cycles 4, 7, 13 and 25, respectively."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11485878/",
+        "location": "Table 2",
+        "text": "Cycle 13 | 83 | 79.8 (14.09) | 13.7 (14.66) | 78 | 78.5 (17.95) | 9.0 (17.90)"
+      }
+    },
+    {
+      "id": "39072392-itt-eq5d-vas-c25",
+      "cohort": "wm-aspen-mutated",
+      "kind": "continuous-summary",
+      "endpoint": "EQ-5D-5L visual analogue scale change from baseline at Cycle 25",
+      "endpointType": "patient-reported",
+      "population": "ASPEN Cohort 1 intent-to-treat population with baseline and Cycle 25 EQ-5D-5L VAS scores",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "measure": "EQ-5D-5L visual analogue scale change from baseline",
+      "measureUnit": "points",
+      "patientReported": {
+        "instrument": "EQ-5D-5L VAS",
+        "domain": "Overall health status",
+        "higherIsBetter": true
+      },
+      "groups": [
+        { "group": "Zanubrutinib", "n": 45, "summary": { "statistic": "mean", "value": 11.6, "spread": { "type": "sd", "value": 15.98 } } },
+        { "group": "Ibrutinib", "n": 45, "summary": { "statistic": "mean", "value": 10.1, "spread": { "type": "sd", "value": 16.44 } } }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Time point | Zanubrutinib (N = 102) | Ibrutinib (N = 99)"
+      },
+      "context": {
+        "location": "Table 2 footnote a",
+        "text": "a Among patients who also completed the questionnaire at baseline: zanubrutinib n = 53, 53, 49 and 45 and ibrutinib n = 50, 52, 53 and 45 at Cycles 4, 7, 13 and 25, respectively."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11485878/",
+        "location": "Table 2",
+        "text": "Cycle 25 | 73 | 79.2 (14.87) | 11.6 (15.98) | 66 | 77.4 (16.35) | 10.1 (16.44)"
+      }
+    },
+    {
+      "id": "39072392-itt-ghs-c25",
+      "cohort": "wm-aspen-mutated",
+      "kind": "continuous-summary",
+      "endpoint": "EORTC QLQ-C30 Global Health Status/Quality of Life observed score at Cycle 25",
+      "endpointType": "patient-reported",
+      "population": "ASPEN Cohort 1 intent-to-treat population, MYD88 L265P Waldenström macroglobulinaemia",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "measure": "EORTC QLQ-C30 Global Health Status/Quality of Life score",
+      "measureUnit": "points",
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Global Health Status/Quality of Life",
+        "higherIsBetter": true
+      },
+      "groups": [
+        { "group": "Zanubrutinib", "summary": { "statistic": "mean", "value": 76.19, "spread": { "type": "sd", "value": 15.654 } } },
+        { "group": "Ibrutinib", "summary": { "statistic": "mean", "value": 77.6, "spread": { "type": "sd", "value": 19.654 } } }
+      ],
+      "context": {
+        "location": "Supplementary Table 1, IFON_A_2355079_SM0001.docx page 1",
+        "text": "PRO endpoint | Zanubrutinib (N = 102) | Ibrutinib (N = 99)…GHS/QoL | Baseline | Mean (SD) | 60.10 (22.344) | 60.82 (22.415)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11485878/",
+        "location": "Supplementary Table 1, IFON_A_2355079_SM0001.docx page 1",
+        "text": "Cycle 25 | Mean (SD) | 76.19 (15.654) | 77.60 (19.654)"
+      }
+    },
+    {
+      "id": "39072392-itt-phys-c25",
+      "cohort": "wm-aspen-mutated",
+      "kind": "continuous-summary",
+      "endpoint": "EORTC QLQ-C30 physical functioning observed score at Cycle 25",
+      "endpointType": "patient-reported",
+      "population": "ASPEN Cohort 1 intent-to-treat population, MYD88 L265P Waldenström macroglobulinaemia",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "measure": "EORTC QLQ-C30 physical functioning score",
+      "measureUnit": "points",
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Physical functioning",
+        "higherIsBetter": true
+      },
+      "groups": [
+        { "group": "Zanubrutinib", "summary": { "statistic": "mean", "value": 82.73, "spread": { "type": "sd", "value": 15.349 } } },
+        { "group": "Ibrutinib", "summary": { "statistic": "mean", "value": 87.08, "spread": { "type": "sd", "value": 23.409 } } }
+      ],
+      "context": {
+        "location": "Supplementary Table 1, IFON_A_2355079_SM0001.docx page 1",
+        "text": "PRO endpoint | Zanubrutinib (N = 102) | Ibrutinib (N = 99)…Physical functioning | Baseline | Mean (SD) | 76.36 (20.741) | 76.14 (21.436)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11485878/",
+        "location": "Supplementary Table 1, IFON_A_2355079_SM0001.docx page 1",
+        "text": "Cycle 25 | Mean (SD) | 82.73 (15.349) | 87.08 (23.409)"
+      }
+    },
+    {
+      "id": "39072392-itt-fatigue-c25",
+      "cohort": "wm-aspen-mutated",
+      "kind": "continuous-summary",
+      "endpoint": "EORTC QLQ-C30 fatigue symptom observed score at Cycle 25",
+      "endpointType": "patient-reported",
+      "population": "ASPEN Cohort 1 intent-to-treat population, MYD88 L265P Waldenström macroglobulinaemia",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "measure": "EORTC QLQ-C30 fatigue symptom score",
+      "measureUnit": "points",
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Fatigue",
+        "higherIsBetter": false
+      },
+      "groups": [
+        { "group": "Zanubrutinib", "summary": { "statistic": "mean", "value": 27.78, "spread": { "type": "sd", "value": 18.386 } } },
+        { "group": "Ibrutinib", "summary": { "statistic": "mean", "value": 25.16, "spread": { "type": "sd", "value": 29.796 } } }
+      ],
+      "context": {
+        "location": "Supplementary Table 1, IFON_A_2355079_SM0001.docx page 1",
+        "text": "PRO endpoint | Zanubrutinib (N = 102) | Ibrutinib (N = 99)…Fatigue | Baseline | Mean (SD) | 40.29 (24.466) | 40.03 (28.715)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11485878/",
+        "location": "Supplementary Table 1, IFON_A_2355079_SM0001.docx page 1",
+        "text": "Cycle 25 | Mean (SD) | 27.78 (18.386) | 25.16 (29.796)"
+      }
+    },
+    {
+      "id": "39072392-vgpr-diarrhea-c4",
+      "cohort": "p551-aspen-vgpr-c25",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 diarrhea symptom score change from baseline at Cycle 4",
+      "endpointType": "patient-reported",
+      "population": "ASPEN Cohort 1 post-randomisation subset achieving very good partial response by Cycle 25",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points",
+      "timepoint": "Cycle 4",
+      "group": "Zanubrutinib",
+      "referenceGroup": "Ibrutinib",
+      "groupSizes": [
+        { "group": "Zanubrutinib", "n": 31 },
+        { "group": "Ibrutinib", "n": 17 }
+      ],
+      "difference": -19.83,
+      "direction": "lower",
+      "confidenceInterval": { "levelPercent": 95, "lower": -33.43, "upper": -6.24 },
+      "minimalImportantDifference": 5,
+      "hypothesisTest": { "pValue": 0.0053, "relation": "equal", "sidedness": "two-sided", "test": "mixed model for repeated measures (nominal, unadjusted)" },
+      "multiplicity": { "adjusted": false },
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Diarrhea",
+        "higherIsBetter": false,
+        "meaningfulChange": { "points": 5, "direction": "either" }
+      },
+      "subgroup": {
+        "definition": "Patients who achieved very good partial response by Cycle 25",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "ASPEN Cohort 1 intent-to-treat population"
+      },
+      "context": {
+        "location": "Results > Mixed model for repeated measures analysis",
+        "text": "For patients who achieved VGPR by Cycle 25 (zanubrutinib, n = 31; ibrutinib, n = 17), changes in the key PRO end points from baseline are shown in Figures 3 & 4."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11485878/",
+        "location": "Results > Mixed model for repeated measures analysis",
+        "text": "Treatment differences for diarrhea and nausea/vomiting symptoms were clinically meaningful (i.e., ≥5 points) at Cycle 4 (estimated mean difference for diarrhea was -19.83 [95% CI: -33.43, -6.24]; p = 0.0053; and for nausea/vomiting was -10.98 [95% CI: -22.21, 0.24]; p = 0.0549)."
+      }
+    },
+    {
+      "id": "39072392-vgpr-nausea-c4",
+      "cohort": "p551-aspen-vgpr-c25",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 nausea and vomiting symptom score change from baseline at Cycle 4",
+      "endpointType": "patient-reported",
+      "population": "ASPEN Cohort 1 post-randomisation subset achieving very good partial response by Cycle 25",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points",
+      "timepoint": "Cycle 4",
+      "group": "Zanubrutinib",
+      "referenceGroup": "Ibrutinib",
+      "groupSizes": [
+        { "group": "Zanubrutinib", "n": 31 },
+        { "group": "Ibrutinib", "n": 17 }
+      ],
+      "difference": -10.98,
+      "direction": "lower",
+      "confidenceInterval": { "levelPercent": 95, "lower": -22.21, "upper": 0.24 },
+      "minimalImportantDifference": 5,
+      "hypothesisTest": { "pValue": 0.0549, "relation": "equal", "sidedness": "two-sided", "test": "mixed model for repeated measures (nominal, unadjusted)" },
+      "multiplicity": { "adjusted": false },
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Nausea and vomiting",
+        "higherIsBetter": false,
+        "meaningfulChange": { "points": 5, "direction": "either" }
+      },
+      "subgroup": {
+        "definition": "Patients who achieved very good partial response by Cycle 25",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "ASPEN Cohort 1 intent-to-treat population"
+      },
+      "context": {
+        "location": "Results > Mixed model for repeated measures analysis",
+        "text": "For patients who achieved VGPR by Cycle 25 (zanubrutinib, n = 31; ibrutinib, n = 17), changes in the key PRO end points from baseline are shown in Figures 3 & 4."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11485878/",
+        "location": "Results > Mixed model for repeated measures analysis",
+        "text": "Treatment differences for diarrhea and nausea/vomiting symptoms were clinically meaningful (i.e., ≥5 points) at Cycle 4 (estimated mean difference for diarrhea was -19.83 [95% CI: -33.43, -6.24]; p = 0.0053; and for nausea/vomiting was -10.98 [95% CI: -22.21, 0.24]; p = 0.0549)."
+      }
+    },
+    {
+      "id": "39072392-vgpr-phys-c7",
+      "cohort": "p551-aspen-vgpr-c25",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 physical functioning score change from baseline at Cycle 7",
+      "endpointType": "patient-reported",
+      "population": "ASPEN Cohort 1 post-randomisation subset achieving very good partial response by Cycle 25",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points",
+      "timepoint": "Cycle 7",
+      "group": "Zanubrutinib",
+      "referenceGroup": "Ibrutinib",
+      "groupSizes": [
+        { "group": "Zanubrutinib", "n": 31 },
+        { "group": "Ibrutinib", "n": 17 }
+      ],
+      "difference": 10.42,
+      "direction": "higher",
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.57, "upper": 20.28 },
+      "minimalImportantDifference": 5,
+      "hypothesisTest": { "pValue": 0.0387, "relation": "equal", "sidedness": "two-sided", "test": "mixed model for repeated measures (nominal, unadjusted)" },
+      "multiplicity": { "adjusted": false },
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Physical functioning",
+        "higherIsBetter": true,
+        "meaningfulChange": { "points": 5, "direction": "either" }
+      },
+      "subgroup": {
+        "definition": "Patients who achieved very good partial response by Cycle 25",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "ASPEN Cohort 1 intent-to-treat population"
+      },
+      "context": {
+        "location": "Results > Mixed model for repeated measures analysis",
+        "text": "For patients who achieved VGPR by Cycle 25 (zanubrutinib, n = 31; ibrutinib, n = 17), changes in the key PRO end points from baseline are shown in Figures 3 & 4.…A clinically meaningful treatment difference was defined as a ≥5-point mean difference from baseline [15,16]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11485878/",
+        "location": "Results > Mixed model for repeated measures analysis",
+        "text": "For physical functioning and fatigue symptoms, treatment differences were clinically meaningful at Cycle 7 (estimated mean difference for physical functioning was 10.42 [95% CI: 0.57, 20.28]; p = 0.0387; and for fatigue was -11.76 [95% CI: -22.24, -1.28]; p = 0.0288) and again at Cycle 25 (estimated mean difference for physical functioning was 10.45 [95% CI: 0.12, 20.79]; p = 0.0476; and for fatigue was -13.53 [95% CI: -25.00, -2.06]; p = 0.0220)."
+      }
+    },
+    {
+      "id": "39072392-vgpr-fatigue-c7",
+      "cohort": "p551-aspen-vgpr-c25",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 fatigue symptom score change from baseline at Cycle 7",
+      "endpointType": "patient-reported",
+      "population": "ASPEN Cohort 1 post-randomisation subset achieving very good partial response by Cycle 25",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points",
+      "timepoint": "Cycle 7",
+      "group": "Zanubrutinib",
+      "referenceGroup": "Ibrutinib",
+      "groupSizes": [
+        { "group": "Zanubrutinib", "n": 31 },
+        { "group": "Ibrutinib", "n": 17 }
+      ],
+      "difference": -11.76,
+      "direction": "lower",
+      "confidenceInterval": { "levelPercent": 95, "lower": -22.24, "upper": -1.28 },
+      "minimalImportantDifference": 5,
+      "hypothesisTest": { "pValue": 0.0288, "relation": "equal", "sidedness": "two-sided", "test": "mixed model for repeated measures (nominal, unadjusted)" },
+      "multiplicity": { "adjusted": false },
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Fatigue",
+        "higherIsBetter": false,
+        "meaningfulChange": { "points": 5, "direction": "either" }
+      },
+      "subgroup": {
+        "definition": "Patients who achieved very good partial response by Cycle 25",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "ASPEN Cohort 1 intent-to-treat population"
+      },
+      "context": {
+        "location": "Results > Mixed model for repeated measures analysis",
+        "text": "For patients who achieved VGPR by Cycle 25 (zanubrutinib, n = 31; ibrutinib, n = 17), changes in the key PRO end points from baseline are shown in Figures 3 & 4.…A clinically meaningful treatment difference was defined as a ≥5-point mean difference from baseline [15,16]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11485878/",
+        "location": "Results > Mixed model for repeated measures analysis",
+        "text": "For physical functioning and fatigue symptoms, treatment differences were clinically meaningful at Cycle 7 (estimated mean difference for physical functioning was 10.42 [95% CI: 0.57, 20.28]; p = 0.0387; and for fatigue was -11.76 [95% CI: -22.24, -1.28]; p = 0.0288) and again at Cycle 25 (estimated mean difference for physical functioning was 10.45 [95% CI: 0.12, 20.79]; p = 0.0476; and for fatigue was -13.53 [95% CI: -25.00, -2.06]; p = 0.0220)."
+      }
+    },
+    {
+      "id": "39072392-vgpr-phys-c25",
+      "cohort": "p551-aspen-vgpr-c25",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 physical functioning score change from baseline at Cycle 25",
+      "endpointType": "patient-reported",
+      "population": "ASPEN Cohort 1 post-randomisation subset achieving very good partial response by Cycle 25",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points",
+      "timepoint": "Cycle 25",
+      "group": "Zanubrutinib",
+      "referenceGroup": "Ibrutinib",
+      "groupSizes": [
+        { "group": "Zanubrutinib", "n": 31 },
+        { "group": "Ibrutinib", "n": 17 }
+      ],
+      "difference": 10.45,
+      "direction": "higher",
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.12, "upper": 20.79 },
+      "minimalImportantDifference": 5,
+      "hypothesisTest": { "pValue": 0.0476, "relation": "equal", "sidedness": "two-sided", "test": "mixed model for repeated measures (nominal, unadjusted)" },
+      "multiplicity": { "adjusted": false },
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Physical functioning",
+        "higherIsBetter": true,
+        "meaningfulChange": { "points": 5, "direction": "either" }
+      },
+      "subgroup": {
+        "definition": "Patients who achieved very good partial response by Cycle 25",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "ASPEN Cohort 1 intent-to-treat population"
+      },
+      "context": {
+        "location": "Results > Mixed model for repeated measures analysis",
+        "text": "For patients who achieved VGPR by Cycle 25 (zanubrutinib, n = 31; ibrutinib, n = 17), changes in the key PRO end points from baseline are shown in Figures 3 & 4.…A clinically meaningful treatment difference was defined as a ≥5-point mean difference from baseline [15,16]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11485878/",
+        "location": "Results > Mixed model for repeated measures analysis",
+        "text": "For physical functioning and fatigue symptoms, treatment differences were clinically meaningful at Cycle 7 (estimated mean difference for physical functioning was 10.42 [95% CI: 0.57, 20.28]; p = 0.0387; and for fatigue was -11.76 [95% CI: -22.24, -1.28]; p = 0.0288) and again at Cycle 25 (estimated mean difference for physical functioning was 10.45 [95% CI: 0.12, 20.79]; p = 0.0476; and for fatigue was -13.53 [95% CI: -25.00, -2.06]; p = 0.0220)."
+      }
+    },
+    {
+      "id": "39072392-vgpr-fatigue-c25",
+      "cohort": "p551-aspen-vgpr-c25",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 fatigue symptom score change from baseline at Cycle 25",
+      "endpointType": "patient-reported",
+      "population": "ASPEN Cohort 1 post-randomisation subset achieving very good partial response by Cycle 25",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points",
+      "timepoint": "Cycle 25",
+      "group": "Zanubrutinib",
+      "referenceGroup": "Ibrutinib",
+      "groupSizes": [
+        { "group": "Zanubrutinib", "n": 31 },
+        { "group": "Ibrutinib", "n": 17 }
+      ],
+      "difference": -13.53,
+      "direction": "lower",
+      "confidenceInterval": { "levelPercent": 95, "lower": -25.0, "upper": -2.06 },
+      "minimalImportantDifference": 5,
+      "hypothesisTest": { "pValue": 0.022, "relation": "equal", "sidedness": "two-sided", "test": "mixed model for repeated measures (nominal, unadjusted)" },
+      "multiplicity": { "adjusted": false },
+      "patientReported": {
+        "instrument": "EORTC QLQ-C30",
+        "domain": "Fatigue",
+        "higherIsBetter": false,
+        "meaningfulChange": { "points": 5, "direction": "either" }
+      },
+      "subgroup": {
+        "definition": "Patients who achieved very good partial response by Cycle 25",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "ASPEN Cohort 1 intent-to-treat population"
+      },
+      "context": {
+        "location": "Results > Mixed model for repeated measures analysis",
+        "text": "For patients who achieved VGPR by Cycle 25 (zanubrutinib, n = 31; ibrutinib, n = 17), changes in the key PRO end points from baseline are shown in Figures 3 & 4.…A clinically meaningful treatment difference was defined as a ≥5-point mean difference from baseline [15,16]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11485878/",
+        "location": "Results > Mixed model for repeated measures analysis",
+        "text": "For physical functioning and fatigue symptoms, treatment differences were clinically meaningful at Cycle 7 (estimated mean difference for physical functioning was 10.42 [95% CI: 0.57, 20.28]; p = 0.0387; and for fatigue was -11.76 [95% CI: -22.24, -1.28]; p = 0.0288) and again at Cycle 25 (estimated mean difference for physical functioning was 10.45 [95% CI: 0.12, 20.79]; p = 0.0476; and for fatigue was -13.53 [95% CI: -25.00, -2.06]; p = 0.0220)."
+      }
+    },
+    {
+      "id": "39072392-vgpr-eq5d-vas-c4",
+      "cohort": "p551-aspen-vgpr-c25",
+      "kind": "continuous-summary",
+      "endpoint": "EQ-5D-5L visual analogue scale change from baseline at Cycle 4",
+      "endpointType": "patient-reported",
+      "population": "ASPEN Cohort 1 post-randomisation VGPR by Cycle 25 subset with baseline and Cycle 4 EQ-5D-5L VAS scores",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "measure": "EQ-5D-5L visual analogue scale change from baseline",
+      "measureUnit": "points",
+      "patientReported": {
+        "instrument": "EQ-5D-5L VAS",
+        "domain": "Overall health status",
+        "higherIsBetter": true
+      },
+      "groups": [
+        { "group": "Zanubrutinib", "n": 15, "summary": { "statistic": "mean", "value": 13.0, "spread": { "type": "sd", "value": 10.99 } } },
+        { "group": "Ibrutinib", "n": 11, "summary": { "statistic": "mean", "value": 8.5, "spread": { "type": "sd", "value": 18.16 } } }
+      ],
+      "subgroup": {
+        "definition": "Patients who achieved very good partial response by Cycle 25",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "ASPEN Cohort 1 intent-to-treat population"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Time point | Zanubrutinib (N = 31) | Ibrutinib (N = 17)"
+      },
+      "context": {
+        "location": "Table 3 footnote a",
+        "text": "a Among patients who also completed the questionnaire at baseline: zanubrutinib n = 15, 16, 16 and 15 and ibrutinib n = 11, 11, 12 and 10 at Cycles 4, 7, 13 and 25, respectively."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11485878/",
+        "location": "Table 3",
+        "text": "Cycle 4 | 20 | 80.6 (14.43) | 13.0 (10.99) | 14 | 69.9 (18.83) | 8.5 (18.16)"
+      }
+    },
+    {
+      "id": "39072392-vgpr-eq5d-vas-c25",
+      "cohort": "p551-aspen-vgpr-c25",
+      "kind": "continuous-summary",
+      "endpoint": "EQ-5D-5L visual analogue scale change from baseline at Cycle 25",
+      "endpointType": "patient-reported",
+      "population": "ASPEN Cohort 1 post-randomisation VGPR by Cycle 25 subset with baseline and Cycle 25 EQ-5D-5L VAS scores",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "measure": "EQ-5D-5L visual analogue scale change from baseline",
+      "measureUnit": "points",
+      "patientReported": {
+        "instrument": "EQ-5D-5L VAS",
+        "domain": "Overall health status",
+        "higherIsBetter": true
+      },
+      "groups": [
+        { "group": "Zanubrutinib", "n": 15, "summary": { "statistic": "mean", "value": 15.7, "spread": { "type": "sd", "value": 10.26 } } },
+        { "group": "Ibrutinib", "n": 10, "summary": { "statistic": "mean", "value": 7.1, "spread": { "type": "sd", "value": 18.58 } } }
+      ],
+      "subgroup": {
+        "definition": "Patients who achieved very good partial response by Cycle 25",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "ASPEN Cohort 1 intent-to-treat population"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Time point | Zanubrutinib (N = 31) | Ibrutinib (N = 17)"
+      },
+      "context": {
+        "location": "Table 3 footnote a",
+        "text": "a Among patients who also completed the questionnaire at baseline: zanubrutinib n = 15, 16, 16 and 15 and ibrutinib n = 11, 11, 12 and 10 at Cycles 4, 7, 13 and 25, respectively."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11485878/",
+        "location": "Table 3",
+        "text": "Cycle 25 | 26 | 83.5 (13.35) | 15.7 (10.26) | 13 | 71.0 (16.44) | 7.1 (18.58)"
+      }
+    }
+  ]
+}

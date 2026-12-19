@@ -1,0 +1,61 @@
+{
+  "pmid": "39060019",
+  "reviewedBy": "gemini-4-neon (pool 551)",
+  "groups": {
+    "Nivolumab plus ipilimumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "NIVO+IPI",
+      "drugIds": ["nivolumab", "ipilimumab"],
+      "evidence": "The CheckMate 214 study population included 1096 patients with aRCC who were randomized 1:1 to receive NIVO+IPI (n=550) or SUN (n=546) as first-line treatment.6"
+    },
+    "Sunitinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "SUN",
+      "drugIds": ["sunitinib"],
+      "evidence": "The CheckMate 214 study population included 1096 patients with aRCC who were randomized 1:1 to receive NIVO+IPI (n=550) or SUN (n=546) as first-line treatment.6"
+    }
+  },
+  "endpoints": {
+    "Treatment-free survival": {
+      "decision": "none"
+    },
+    "Treatment-free survival with grade 2 or higher treatment-related adverse events": {
+      "decision": "none"
+    },
+    "Treatment-free survival with grade 3 or higher treatment-related adverse events": {
+      "decision": "none"
+    },
+    "Time on protocol therapy": {
+      "decision": "canonical",
+      "canonical": "treatment-duration",
+      "evidence": "Restricted mean times were estimated for time-to-event endpoint curves and survival states, which included OS, survival after subsequent therapy, TFS (with/without grade 2+ and 3+TRAEs), and time on protocol therapy (with/without grade 2+ and 3+TRAEs) (online supplemental figure 1)."
+    },
+    "Time on protocol therapy with grade 2 or higher treatment-related adverse events": {
+      "decision": "none"
+    },
+    "Survival after subsequent therapy initiation": {
+      "decision": "none"
+    },
+    "Treatment-free survival at 60 months": {
+      "decision": "none"
+    },
+    "Discontinuation of protocol therapy for any reason": {
+      "decision": "none"
+    },
+    "Discontinuation of protocol therapy due to study drug toxicity": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Of the 513 patients in the ITT NIVO+IPI group who discontinued treatment, 52% discontinued due to disease progression, 37% due to related and unrelated adverse events, and 11% for other reasons, as listed in online supplemental table 2."
+    },
+    "Discontinuation of protocol therapy due to adverse event unrelated to study drug": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Of the 513 patients in the ITT NIVO+IPI group who discontinued treatment, 52% discontinued due to disease progression, 37% due to related and unrelated adverse events, and 11% for other reasons, as listed in online supplemental table 2."
+    },
+    "Discontinuation of protocol therapy due to disease progression": {
+      "decision": "none"
+    }
+  }
+}

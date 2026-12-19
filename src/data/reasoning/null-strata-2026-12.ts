@@ -301,6 +301,18 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   // ovarian-maintenance
   ["report-paola-pfs-itt-2023", "paola-pfs-itt-2023", [
     stratum("paola-pfs-negative-2023", "PAOLA-1, HRD-negative by MyChoice. Unknown results excluded", { analysis: exploratory }),
+    stratum("36716415-pfs-hr-predefined", "Non-BRCA HRR gene mutation on the predefined 13-gene panel", { analysis: exploratory }, "Small exploratory non-BRCA homologous recombination repair gene panel subgroup from the primary PAOLA-1 data cutoff; its wide progression-free survival hazard ratio interval crosses no effect and cannot rule out benefit or harm."),
+    stratum("36716415-pfs-hr-expanded", "Non-BRCA HRR gene mutation on the expanded 18-gene panel", { subgroup, analysis: exploratory }, "Small exploratory non-BRCA homologous recombination repair gene panel subgroup from the primary PAOLA-1 data cutoff; its wide progression-free survival hazard ratio interval crosses no effect and cannot rule out benefit or harm."),
+    stratum("36716415-pfs-hr-study19", "Non-BRCA HRR gene mutation on the Study 19 gene panel", { subgroup, analysis: postHoc }, "Small exploratory post hoc non-BRCA homologous recombination repair gene panel subgroup from the primary PAOLA-1 data cutoff; its wide progression-free survival hazard ratio interval crosses no effect and cannot rule out benefit or harm."),
+    stratum("36716415-pfs-hr-nova", "Non-BRCA HRR gene mutation on the NOVA gene panel", { subgroup, analysis: postHoc }, "Small exploratory post hoc non-BRCA homologous recombination repair gene panel subgroup from the primary PAOLA-1 data cutoff; its wide progression-free survival hazard ratio interval crosses no effect and cannot rule out benefit or harm."),
+    stratum("36716415-pfs-hr-ariel3", "Non-BRCA HRR gene mutation on the ARIEL3 gene panel", { subgroup, analysis: postHoc }, "Small exploratory post hoc non-BRCA homologous recombination repair gene panel subgroup from the primary PAOLA-1 data cutoff; its wide progression-free survival hazard ratio interval crosses no effect and cannot rule out benefit or harm."),
+  ]],
+  ["ovarian-paola-pfs", "paola-pfs-itt-2023", [
+    stratum("36716415-pfs-hr-predefined", "Non-BRCA HRR gene mutation on the predefined 13-gene panel", { platinumResponse: "Patients with no evidence of disease after surgery and chemotherapy were also eligible.", analysis: exploratory }, "Small exploratory non-BRCA homologous recombination repair gene panel subgroup from the primary PAOLA-1 data cutoff; its wide progression-free survival hazard ratio interval crosses no effect and cannot rule out benefit or harm."),
+    stratum("36716415-pfs-hr-expanded", "Non-BRCA HRR gene mutation on the expanded 18-gene panel", { platinumResponse: "Patients with no evidence of disease after surgery and chemotherapy were also eligible.", subgroup, analysis: exploratory }, "Small exploratory non-BRCA homologous recombination repair gene panel subgroup from the primary PAOLA-1 data cutoff; its wide progression-free survival hazard ratio interval crosses no effect and cannot rule out benefit or harm."),
+    stratum("36716415-pfs-hr-study19", "Non-BRCA HRR gene mutation on the Study 19 gene panel", { platinumResponse: "Patients with no evidence of disease after surgery and chemotherapy were also eligible.", subgroup, analysis: postHoc }, "Small exploratory post hoc non-BRCA homologous recombination repair gene panel subgroup from the primary PAOLA-1 data cutoff; its wide progression-free survival hazard ratio interval crosses no effect and cannot rule out benefit or harm."),
+    stratum("36716415-pfs-hr-nova", "Non-BRCA HRR gene mutation on the NOVA gene panel", { platinumResponse: "Patients with no evidence of disease after surgery and chemotherapy were also eligible.", subgroup, analysis: postHoc }, "Small exploratory post hoc non-BRCA homologous recombination repair gene panel subgroup from the primary PAOLA-1 data cutoff; its wide progression-free survival hazard ratio interval crosses no effect and cannot rule out benefit or harm."),
+    stratum("36716415-pfs-hr-ariel3", "Non-BRCA HRR gene mutation on the ARIEL3 gene panel", { platinumResponse: "Patients with no evidence of disease after surgery and chemotherapy were also eligible.", subgroup, analysis: postHoc }, "Small exploratory post hoc non-BRCA homologous recombination repair gene panel subgroup from the primary PAOLA-1 data cutoff; its wide progression-free survival hazard ratio interval crosses no effect and cannot rule out benefit or harm."),
   ]],
 
   // melanoma-io
@@ -721,6 +733,16 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ]],
   ["p75-ni-all-os-hr-claim", "p75-ni-all-os-hr", [
     stratum("36401133-nivo-ipi-pdl1neg-os-hr", "Japanese subpopulation with tumour-cell PD-L1 < 1%", { timeOrigin, subgroup, analysis: exploratory }),
+  ]],
+
+  // Pool 567: ASTRUM-007 PD-L1 CPS 1 to <10 subgroup (interim OS)
+  ["36732627-os-interim-hr-claim", "36732627-os-interim-hr", [
+    stratum(
+      "36732627-os-hr-cps-1-9",
+      "PD-L1 expression 1 <= CPS < 10",
+      { immature },
+      "Prespecified lower PD-L1 subgroup in ASTRUM-007; the interim overall survival hazard ratio interval crosses no effect while pointing in the same direction as the overall intention-to-treat result.",
+    ),
   ]],
 ];
 

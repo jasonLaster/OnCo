@@ -847,7 +847,7 @@ describe("decision compiler: compiled aids", () => {
     const t = toolById("idh-mutant-glioma-decision")!;
     const id = (key: string) => `idhg-${key}`;
     const cited = (key: string) => t.cards.find((c) => c.id === id(key))!.quotes.map((q) => q.source.url.match(/\/((?:PMC)?\d+)\/$/)![1]);
-    const INDIGO = ["37272516", "41175888"], RTOG_9802 = ["27050206", "32706640"], CATNON = ["28801186", "34000245", "PMC8191233"], CODELETED = ["35731991", "23071247", "23071237"];
+    const INDIGO = ["37272516", "41175888", "PMC11445763"], RTOG_9802 = ["27050206", "32706640"], CATNON = ["28801186", "34000245", "PMC8191233"], CODELETED = ["35731991", "23071247", "23071237"];
     const wait = { type: "astrocytoma", grade: "2", prior: "surgery", remaining: "yes", need: "wait", risk: "unknown" };
     expect(t.decide(wait)).toEqual([id("vorasidenib-astrocytoma"), id("surveillance-astrocytoma")]);
     expect(t.decide({ ...wait, type: "oligodendroglioma" })).toEqual([id("vorasidenib-oligodendroglioma"), id("surveillance-oligodendroglioma")]);

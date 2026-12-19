@@ -1730,95 +1730,108 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
   color: var(--accent);
   font-weight: 600;
 }
-.ev-arm-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-  gap: 10px;
-}
-.ev-arm-card {
+.ev-arm-matrix {
+  width: 100%;
+  border-collapse: collapse;
   background: var(--paper);
   border: var(--ev-rule);
   border-radius: 10px;
-  padding: 11px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
+  overflow: hidden;
+  font-size: 12.5px;
 }
-.ev-arm-card.is-pass {
-  border-color: color-mix(in srgb, var(--ev-rep-good) 40%, var(--border));
-  background: color-mix(in srgb, var(--ev-rep-good) 3.5%, var(--paper));
+.ev-arm-matrix th, .ev-arm-matrix td {
+  padding: 9px 11px;
+  border-bottom: var(--ev-rule);
+  border-left: var(--ev-rule);
+  text-align: left;
+  vertical-align: top;
 }
-.ev-arm-card-head {
+.ev-arm-matrix th:first-child, .ev-arm-matrix td:first-child { border-left: 0; }
+.ev-arm-matrix tbody tr:last-child th, .ev-arm-matrix tbody tr:last-child td { border-bottom: 0; }
+.ev-arm-matrix thead th {
+  background: var(--ev-soft);
+  font-weight: 650;
+  vertical-align: top;
+}
+.ev-arm-matrix thead th.is-pass-col {
+  background: color-mix(in srgb, var(--ev-rep-good) 12%, var(--paper));
+}
+.ev-arm-matrix tbody td.is-pass-col {
+  background: color-mix(in srgb, var(--ev-rep-good) 4%, var(--paper));
+}
+.ev-arm-matrix tbody th {
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+  background: var(--ev-soft);
+  width: 1%;
+}
+.ev-arm-matrix-corner {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--muted);
+}
+.ev-arm-col-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-}
-.ev-arm-card-head h4 {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 650;
-  line-height: 1.25;
+  white-space: nowrap;
 }
 .ev-arm-status {
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
   border-radius: 999px;
-  font-size: 11.5px;
+  font-size: 11px;
   background: var(--tint);
   flex-shrink: 0;
 }
 .ev-arm-status.is-pass { background: var(--ev-rep-good-bg); }
 .ev-arm-status.is-miss { background: var(--ev-rep-fail-bg); }
 .ev-arm-note.is-warn {
-  font-size: 11.5px;
+  margin-top: 5px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--amber);
   background: var(--warning);
-  padding: 3px 7px;
-  border-radius: 6px;
+  padding: 2px 6px;
+  border-radius: 5px;
 }
-.ev-arm-metrics {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 4px;
+.ev-arm-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 600;
   font-size: 12px;
+  font-variant-numeric: tabular-nums;
 }
-.ev-arm-metrics li {
-  padding: 3px 7px;
-  border-radius: 6px;
-  background: var(--ev-soft);
-  color: var(--ink);
-}
-.ev-arm-metrics li.is-full {
+.ev-arm-pill.is-full {
   background: var(--ev-rep-good-bg);
-  color: var(--ink);
+  color: var(--ev-rep-good);
 }
-.ev-arm-metrics li.is-part {
+.ev-arm-pill.is-part {
   background: var(--ev-rep-fail-bg);
   color: var(--ev-bad);
 }
-.ev-arm-telemetry {
-  display: grid;
-  gap: 2px;
+.ev-arm-calls-td div { font-weight: 550; white-space: nowrap; }
+.ev-arm-calls-td small {
+  display: block;
+  margin-top: 2px;
   font-size: 11.5px;
   color: var(--muted);
   line-height: 1.4;
 }
-.ev-arm-detail {
+.ev-arm-detail-td {
   font-size: 11.5px;
   line-height: 1.45;
-  color: var(--ev-bad);
-  padding-top: 6px;
-  border-top: var(--ev-rule);
-  margin-top: auto;
+  min-width: 135px;
   overflow-wrap: anywhere;
 }
-.ev-arm-detail.is-outside { color: var(--muted); }
+.ev-arm-miss-text { color: var(--ev-bad); }
+.ev-arm-outside { color: var(--muted); }
 
 .sr-only {
   position: absolute;

@@ -307,8 +307,41 @@ function ArmOutcomesGrid({
     ? ["Clinical actions", "Evidence links", "Evidence limit", "Source roles", "IDs in reads"]
     : ["Numbers", "Decisions and limits", "Source roles", "IDs in reads", "Correctly unknown"];
 
+  const visibleArms = tools
+    .map(([arm, name], ix) => ({ arm, name, ix, row: rows[ix] }))
+    .filter(({ row }) => {
+      if (!hasBoth) return true;
+      if (filter === "pass") return row?.state === "pass";
+      if (filter === "miss") return row?.state === "miss";
+      return true;
+    });
+
+  const activeMetrics = evidence
+    ? metricLabels
+        .filter(label => visibleArms.some(({ row }) => row?.metrics.some(m => m.name === label && m.total !== undefined)))
+        .map(label => ({
+          label,
+          displayLabel:
+            chart && label === "Clinical actions"
+              ? "Reasoning checks"
+              : chart && label === "Source roles"
+                ? "Reference IDs"
+                : label,
+          text:
+            chart && label === "Clinical actions"
+              ? "reasoning checks"
+              : chart && label === "Source roles"
+                ? "reference IDs"
+                : label.toLowerCase(),
+        }))
+    : [];
+
+  const hasCalls = visibleArms.some(({ row }) => measured(row, "Tool calls") !== undefined);
+  const hasUnsupported = visibleArms.some(({ row }) => (measured(row, "Unsupported numbers") ?? 0) > 0);
+  const hasDetails = visibleArms.some(({ row }) => !!row?.detail);
+
   return (
-    <div className="ev-arm-grid-wrap" aria-label={"Outcomes for " + q.title}>
+    <div className="ev-arm-grid-wrap">
       <div className="ev-arm-grid-head">
         <span>
           <strong>Arm comparison</strong> · {passCount} / {rows.filter(r => r && r.state !== "gap").length} passed
@@ -321,88 +354,131 @@ function ArmOutcomesGrid({
           </div>
         )}
       </div>
-      <div className="ev-arm-cards">
-        {tools.map(([arm, name], ix) => {
-          const row = rows[ix];
-          const pass = row?.state === "pass";
-          const miss = row?.state === "miss";
-          if (hasBoth && ((filter === "pass" && !pass) || (filter === "miss" && !miss))) return null;
-          const calls = measured(row, "Tool calls");
-          const empty = measured(row, "Empty lookups");
-          const errors = measured(row, "Tool errors");
-          const graphCalls = graphCount(row);
-          const reads = measured(row, "Graph reads");
-          const blocked = measured(row, "Blocked calls") ?? 0;
-          const answerPassed = measured(row, "Answer") === 1;
-          const sourcesMissed = measured(row, "Sources") === 0;
-          const metrics = evidence && row
-            ? metricLabels.flatMap(label => {
-                const metric = row.metrics.find(m => m.name === label);
-                if (!metric || metric.total === undefined) return [];
-                const text = chart && label === "Clinical actions" ? "reasoning checks"
-                  : chart && label === "Source roles" ? "reference IDs"
-                  : label.toLowerCase();
-                return [{ label, text, value: metric.value, total: metric.total, full: metric.value === metric.total }];
-              })
-            : [];
-          return (
-            <div key={arm} className={"ev-arm-card" + (pass ? " is-pass" : miss ? " is-miss" : "")}>
-              <div className="ev-arm-card-head">
-                <h4>{name}</h4>
-                {row && row.state !== "gap" ? (
-                  <span className={"ev-arm-status " + (pass ? "is-pass" : "is-miss")}>
-                    <strong className={pass ? "ev-good" : "ev-miss"}>{pass ? "Pass" : "Miss"}</strong>
-                  </span>
-                ) : (
-                  <span className="ev-arm-status">—</span>
-                )}
-              </div>
-              {row && row.state !== "gap" ? (
-                <>
-                  {miss && answerPassed && sourcesMissed && (
-                    <div className="ev-arm-note is-warn">Reasoning passed · citation missed</div>
-                  )}
-                  {metrics.length > 0 && (
-                    <ul className="ev-arm-metrics">
-                      {metrics.map(m => (
-                        <li key={m.label} className={m.full ? "is-full" : "is-part"}>
-                          <span>{m.value}/{m.total} {m.text}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  <div className="ev-arm-telemetry">
-                    {calls !== undefined && (
-                      <span>
-                        {calls} tool {calls === 1 ? "call" : "calls"}
-                        {graphCalls !== undefined && " · " + graphCalls + " graph-only"}
-                        {reads !== undefined && " · " + reads + " evidence " + (reads === 1 ? "read" : "reads")}
-                        {empty !== undefined && empty > 0 && " · " + empty + " empty"}
+      <div className="ev-report-table-wrap">
+        <table className="ev-arm-matrix" aria-label={"Outcomes for " + q.title}>
+          <thead>
+            <tr>
+              <th scope="col" className="ev-arm-matrix-corner">Metric</th>
+              {visibleArms.map(({ arm, name, row }) => {
+                const pass = row?.state === "pass";
+                const miss = row?.state === "miss";
+                const answerPassed = measured(row, "Answer") === 1;
+                const sourcesMissed = measured(row, "Sources") === 0;
+                return (
+                  <th key={arm} scope="col" className={pass ? "is-pass-col" : undefined}>
+                    <div className="ev-arm-col-head">
+                      <span>{name}</span>
+                      {row && row.state !== "gap" ? (
+                        <span className={"ev-arm-status " + (pass ? "is-pass" : "is-miss")}>
+                          <strong className={pass ? "ev-good" : "ev-miss"}>{pass ? "Pass" : "Miss"}</strong>
+                        </span>
+                      ) : (
+                        <span className="ev-arm-status">—</span>
+                      )}
+                    </div>
+                    {miss && answerPassed && sourcesMissed && (
+                      <div className="ev-arm-note is-warn">Reasoning passed · citation missed</div>
+                    )}
+                  </th>
+                );
+              })}
+            </tr>
+          </thead>
+          <tbody>
+            {activeMetrics.map(m => (
+              <tr key={m.label}>
+                <th scope="row">{m.displayLabel}</th>
+                {visibleArms.map(({ arm, row }) => {
+                  const metric = row?.metrics.find(x => x.name === m.label && x.total !== undefined);
+                  const passCol = row?.state === "pass";
+                  if (!metric || metric.total === undefined) {
+                    return <td key={arm} className={passCol ? "is-pass-col" : undefined}>—</td>;
+                  }
+                  const full = metric.value === metric.total;
+                  return (
+                    <td key={arm} className={passCol ? "is-pass-col" : undefined}>
+                      <span
+                        className={"ev-arm-pill " + (full ? "is-full" : "is-part")}
+                        aria-label={`${metric.value}/${metric.total} ${m.text}`}
+                      >
+                        {metric.value}/{metric.total}
                       </span>
-                    )}
-                    {blocked > 0 && <span>{blocked} blocked by lookup limit</span>}
-                    {errors !== undefined && errors > blocked && (
-                      <span>{errors - blocked} tool {errors - blocked === 1 ? "error" : "errors"}</span>
-                    )}
-                  </div>
-                  {(measured(row, "Unsupported numbers") ?? 0) > 0 && (
-                    <div className="ev-arm-detail ev-unsupported">
-                      Unsupported numbers · {measured(row, "Unsupported numbers")}
-                    </div>
-                  )}
-                  {row.detail && (
-                    <div className={"ev-arm-detail" + (pass ? " is-outside" : "")}>
-                      {pass && !strict && !evidence ? "Content checks passed. " : pass && evidence ? "Outside this grading rule · " : ""}
-                      {detailLabel(row.detail, corpus)}
-                    </div>
-                  )}
-                </>
-              ) : (
-                <div className="ev-arm-telemetry">No recorded result</div>
-              )}
-            </div>
-          );
-        })}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+            {hasCalls && (
+              <tr>
+                <th scope="row">Tool use</th>
+                {visibleArms.map(({ arm, row }) => {
+                  const passCol = row?.state === "pass";
+                  const calls = measured(row, "Tool calls");
+                  const empty = measured(row, "Empty lookups");
+                  const errors = measured(row, "Tool errors");
+                  const graphCalls = graphCount(row);
+                  const reads = measured(row, "Graph reads");
+                  const blocked = measured(row, "Blocked calls") ?? 0;
+                  return (
+                    <td key={arm} className={"ev-arm-calls-td" + (passCol ? " is-pass-col" : "")}>
+                      {calls !== undefined ? (
+                        <>
+                          <div>{calls} tool {calls === 1 ? "call" : "calls"}</div>
+                          {(graphCalls !== undefined || reads !== undefined || (empty !== undefined && empty > 0)) && (
+                            <small>
+                              {[
+                                graphCalls !== undefined ? `${graphCalls} graph-only` : "",
+                                reads !== undefined ? `${reads} evidence ${reads === 1 ? "read" : "reads"}` : "",
+                                empty !== undefined && empty > 0 ? `${empty} empty` : "",
+                              ].filter(Boolean).join(" · ")}
+                            </small>
+                          )}
+                          {blocked > 0 && <small>{blocked} blocked by lookup limit</small>}
+                          {errors !== undefined && errors > blocked && (
+                            <small>{errors - blocked} tool {errors - blocked === 1 ? "error" : "errors"}</small>
+                          )}
+                        </>
+                      ) : "—"}
+                    </td>
+                  );
+                })}
+              </tr>
+            )}
+            {hasUnsupported && (
+              <tr>
+                <th scope="row">Unsupported</th>
+                {visibleArms.map(({ arm, row }) => {
+                  const n = measured(row, "Unsupported numbers") ?? 0;
+                  return (
+                    <td key={arm} className={row?.state === "pass" ? "is-pass-col" : undefined}>
+                      {n > 0 ? <span className="ev-unsupported">{n}</span> : "0"}
+                    </td>
+                  );
+                })}
+              </tr>
+            )}
+            {hasDetails && (
+              <tr>
+                <th scope="row">Missed / notes</th>
+                {visibleArms.map(({ arm, row }) => {
+                  const pass = row?.state === "pass";
+                  return (
+                    <td key={arm} className={"ev-arm-detail-td" + (pass ? " is-pass-col" : "")}>
+                      {row?.detail ? (
+                        <span className={pass ? "ev-arm-outside" : "ev-arm-miss-text"}>
+                          {pass && !strict && !evidence ? "Content checks passed. " : pass && evidence ? "Outside this grading rule · " : ""}
+                          {detailLabel(row.detail, corpus)}
+                        </span>
+                      ) : (
+                        <span className="ev-muted">{pass ? "None" : "—"}</span>
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
+            )}
+          </tbody>
+        </table>
       </div>
     </div>
   );

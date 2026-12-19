@@ -178,12 +178,12 @@ function RunArmChart({
 
   const baselineY = 158;
   const maxBarH = 136;
-  const barW = series.length === 4 ? 20 : series.length === 3 ? 25 : 30;
-  const gap = 3;
+  const barW = series.length === 4 ? 24 : series.length === 3 ? 28 : 32;
+  const gap = 5;
   const barsSpan = series.length * barW + (series.length - 1) * gap;
-  const groupW = Math.max(114, barsSpan + 34);
+  const groupW = Math.max(134, barsSpan + 36);
   const startX = 56;
-  const width = Math.max(540, startX + table.length * groupW + 14);
+  const width = Math.max(620, startX + table.length * groupW + 14);
 
   return (
     <div className="ev-arm-chart">

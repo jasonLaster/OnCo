@@ -608,7 +608,9 @@ it("renders the live arm comparison chart, arm-pair comparator, report banner, a
 
   const tableHtml = html(<ScenarioTable models={[{ run: holdoutRun, rows: caseRows }]} inputs={caseInputs} params={q} />);
   expect(tableHtml).toContain("Arm comparison");
-  expect(tableHtml).toContain("ev-arm-card");
+  expect(tableHtml).toContain("ev-arm-matrix");
+  expect(tableHtml).toContain("Reasoning checks");
+  expect(tableHtml).toContain("Evidence links");
   expect(tableHtml).toContain("Reasoning passed · citation missed");
   expect(tableHtml).toContain("Pass (2)");
   expect(tableHtml).toContain("Miss (3)");

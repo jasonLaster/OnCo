@@ -2,7 +2,7 @@ import { graph } from "../../src/lib/graph";
 import { paperResults } from "../../src/data/paper-results";
 import type { Arm } from "./mcp-server";
 
-type Hit = { id?: string; kind?: string; name?: string; pmid?: string; nct?: string; tldr?: string };
+type Hit = { id?: string; kind?: string; name?: string; pmid?: string; nct?: string; tldr?: string; year?: number };
 export type Args = {
   query?: string; cancer?: string; drug?: string; kind?: string; limit?: number;
   id?: string; pmid?: string; modelId?: string; resultIdOrPmid?: string;
@@ -31,8 +31,8 @@ export function redact(value: unknown) {
   return JSON.parse(JSON.stringify(value, (k, v) => restricted.test(k) ? undefined : v));
 }
 
-function summary({ id, kind, name, pmid, nct, tldr }: Hit) {
-  return { id, kind, name, pmid, nct, tldr };
+function summary({ id, kind, name, pmid, nct, tldr, year }: Hit) {
+  return { id, kind, name, pmid, nct, year, tldr };
 }
 
 function rows(pmid: string) {
@@ -68,14 +68,28 @@ export async function lookup(arm: Arm, name: string, args: Args) {
   }
   if (arm === "bare") throw new Error("Tool unavailable");
   switch (name) {
-    case "search_entities":
-      return rank(g.entities.filter(e => !args.kind || e.kind === args.kind), args,
+    case "search_entities": {
+      const hits = rank(g.entities.filter(e => !args.kind || e.kind === args.kind), args,
         e => [e.name, e.id, e.aka.join(" "), e.tldr, "pmid" in e ? e.pmid : "", "nct" in e ? e.nct : ""].join(" "))
         .map(summary);
+      if (arm !== "full-graph" || !hits.some(h => h.pmid)) return hits;
+      const { resultUpdate } = await import("./argument-tools");
+      return hits.map(hit => {
+        if (!hit.pmid) return hit;
+        const newer = rows(hit.pmid).map(resultUpdate).flatMap(r => r && r.pmid !== hit.pmid ? [r.pmid] : []);
+        return newer.length ? { ...hit, laterReportsForSomeResults: [...new Set(newer)] } : hit;
+      });
+    }
     case "get_entity": return redact(g.byId.get(args.id!) ?? null);
     case "get_paper_results": {
-      const visible = arm === "full-graph" ? rows(pmid) : redact(rows(pmid));
-      return args.view === "index" ? visible.map(resultIndex) : visible;
+      const source = rows(pmid);
+      const project = (r: object) => args.view === "index" ? resultIndex(r) : r;
+      if (arm !== "full-graph") return redact(source).map(project);
+      const { resultUpdate } = await import("./argument-tools");
+      return source.map(r => {
+        const update = resultUpdate(r);
+        return update ? { ...project(r), supersededBy: update } : project(r);
+      });
     }
     default:
       if (arm !== "full-graph") throw new Error("Tool unavailable");

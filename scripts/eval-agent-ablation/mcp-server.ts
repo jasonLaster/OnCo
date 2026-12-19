@@ -90,6 +90,19 @@ export function readPage(text: string, options: z.infer<typeof range>) {
   return "[Text offset=" + start + more + "]\n" + text.slice(start, end);
 }
 
+// Diagnostic only. Count explicitly requested papers and identifiers visible
+// on a returned page, including pointers to other reports. Never load the
+// answer key here. A mention cannot establish that any claim was verified.
+export function identifiersInRead(tool: string, args: unknown, text: string) {
+  const ids = new Set<string>();
+  if (tool.startsWith("search_")) return [];
+  if ((tool === "get_paper_results" || tool === "read_paper") && args && typeof args === "object" &&
+    "pmid" in args && typeof args.pmid === "string") ids.add(args.pmid);
+  for (const m of text.matchAll(/\bNCT[- :#]*(\d{8})\b/gi)) ids.add("NCT" + m[1]);
+  for (const m of text.matchAll(/\bpmid\b["\s:#]*(\d{1,9})\b/gi)) ids.add(m[1]);
+  return [...ids];
+}
+
 const request = z.object({
   jsonrpc: z.literal("2.0"), id: z.union([z.string(), z.number(), z.null()]).optional(),
   method: z.string(), params: z.record(z.string(), z.unknown()).optional(),
@@ -147,7 +160,8 @@ export async function handle(arm: Arm, line: string, log?: string, budget?: Retu
       }
       if (budget && !blocked) text += "\n[Evidence lookups remaining: " + budget.remaining + "]";
       if (log) appendFileSync(log, JSON.stringify({
-        ts: new Date().toISOString(), arm, tool, args, resultBytes: Buffer.byteLength(text), originalBytes, isError, found, ...(budget && { blocked, remaining: budget.remaining }),
+        ts: new Date().toISOString(), arm, tool, args,
+        readIds: found && !isError ? identifiersInRead(tool, args, text) : [], resultBytes: Buffer.byteLength(text), originalBytes, isError, found, ...(budget && { blocked, remaining: budget.remaining }),
       }) + "\n");
       return ok({ content: [{ type: "text", text }], isError });
     }

@@ -40,6 +40,16 @@ function search(a: Args) {
     });
 }
 
+// Links belong to individual estimates. A later paper can update one
+// endpoint without updating another outcome or the same time horizon.
+export function resultUpdate(row: object) {
+  if (!("id" in row) || typeof row.id !== "string" || !row.id) return;
+  const g = argumentGraph();
+  const result = g.supersededBy(row.id);
+  const pmid = result && g.results.get(result)?.pmid;
+  if (pmid) return { result, pmid, sameEstimand: g.supersededForEstimand(row.id) };
+}
+
 function trace(key: string) {
   const g = argumentGraph();
   const queue = g.results.has(key) ? [key] : [...g.results].filter(([, r]) => r.pmid === key).map(([id]) => id);

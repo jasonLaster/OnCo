@@ -7,12 +7,13 @@ import { fileURLToPath } from "node:url";
 import { parseArgs, promisify } from "node:util";
 import { z } from "zod";
 import { defaultModel, models, reportedModels } from "./models";
-import { available, conditions, permission, researchLimit, schedule, systemPrompt, toolAudit, type Condition } from "./conditions";
+import { available, conditions, isEvidenceSet, permission, researchLimit, schedule, systemPrompt, toolAudit, type Condition } from "./conditions";
 import { createHash } from "node:crypto";
 import { tasks, type Task } from "./tasks";
 import { decisions, type Decision } from "./decisions";
 import { evidence } from "./evidence";
 import { research } from "./research";
+import { briefs } from "./briefs";
 import { decisionPrompt, scoreDecision } from "./decision-grader";
 import { gradeAnswer, report, summarizeRun, type Result } from "./grader";
 
@@ -36,8 +37,8 @@ const response = z.object({
 });
 
 export function selectTasks(set: string, only?: string): (Task | Decision)[] {
-  const bank = set === "research" ? research : set === "evidence" ? evidence : set === "decisions" ? decisions : set === "core" ? tasks : undefined;
-  if (!bank) throw Error("Choose --set core, decisions, evidence or research");
+  const bank = set === "briefs" ? briefs : set === "research" ? research : set === "evidence" ? evidence : set === "decisions" ? decisions : set === "core" ? tasks : undefined;
+  if (!bank) throw Error("Choose --set core, decisions, evidence, research or briefs");
   if (only === undefined) return bank;
   const selected = bank.filter(t => t.id === only);
   if (!selected.length) throw Error("Unknown case in this question set");
@@ -71,7 +72,10 @@ async function runOne(task: Task | Decision, arm: Condition, model: string, root
       throw new Error("Reported model differs from the requested family");
     }
     const calls = audit();
-    return { ...base, modelIds, ...calls, error: undefined, ...data, grade: grade(data.result),
+    const seen = new Set(calls.readIds?.flat());
+    const rolesInReads = "references" in task && task.references && calls.readIds ?
+      Object.values(task.references).filter(r => seen.has(r.id)).length : undefined;
+    return { ...base, modelIds, ...calls, rolesInReads, error: undefined, ...data, grade: grade(data.result),
       audit: calls.toolCalls ? log : null };
   } catch (e) {
     // ChildProcess errors include the full command. Do not copy environment or stderr into reports.
@@ -102,8 +106,8 @@ async function main() {
   const model = z.enum(models).parse(v.model);
   const allowed = available(v.set!);
   const selected = v.arms === undefined ? [...allowed] : [...new Set(v.arms.split(",").map(a => z.enum(conditions).parse(a)))];
-  const studies = v.set === "research" || v.set === "evidence";
-  if (!studies && selected.includes("guided-graph")) throw Error("Use guided-graph with --set evidence or research");
+  const studies = isEvidenceSet(v.set);
+  if (!studies && selected.includes("guided-graph")) throw Error("Use guided-graph with --set evidence, research or briefs");
   const bank = selectTasks(v.set!, v.case);
   const limit = z.coerce.number().int().positive().parse(v.limit ?? bank.length);
   const concurrency = z.coerce.number().int().positive().parse(v.concurrency);

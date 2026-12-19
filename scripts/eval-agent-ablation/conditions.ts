@@ -6,8 +6,12 @@ export const conditions = [...arms, "guided-graph"] as const;
 export type Condition = typeof conditions[number];
 export const permission = (condition: Condition): Arm => condition === "guided-graph" ? "full-graph" : condition;
 
+export function isEvidenceSet(set: unknown) {
+  return set === "evidence" || set === "research" || set === "briefs";
+}
+
 export function available(set: string) {
-  return set === "evidence" || set === "research" ? conditions : arms;
+  return isEvidenceSet(set) ? conditions : arms;
 }
 
 // Rotate the first condition so the guided run is not always scheduled last.
@@ -37,7 +41,7 @@ export function systemPrompt(condition: Condition, limit?: number) {
 
 type Call = {
   tool: string; isError: boolean; found: boolean; args?: { patientSituation?: unknown }; blocked?: boolean;
-  resultBytes: number; originalBytes?: number;
+  resultBytes: number; originalBytes?: number; readIds?: string[];
 };
 export function toolAudit(condition: Condition, calls: Call[]) {
   const graph = permission(condition) === "full-graph";
@@ -48,6 +52,7 @@ export function toolAudit(condition: Condition, calls: Call[]) {
   return {
     blockedCalls: calls.filter(c => c.blocked).length,
     toolNames: calls.map(c => c.tool),
+    ...(calls.every(c => Array.isArray(c.readIds)) && { readIds: calls.map(c => c.readIds!) }),
     responseSizes: calls.map(({ resultBytes, originalBytes }) => ({ resultBytes, originalBytes })),
     toolCalls: calls.length, toolErrors: calls.filter(c => c.isError).length,
     emptyLookups: calls.filter(c => !c.isError && !c.found).length,

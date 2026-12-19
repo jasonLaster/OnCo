@@ -52,3 +52,36 @@ one case to the next. The server never imports questions, answers, grading code 
   as the pass rule changes. A successful graph read is a nonempty claim, cohort, supersession
   or evaluated situation returned by a graph-only tool. Search, field discovery, empty responses
   and rejected requests do not count. A read cannot establish that the model relied on it.
+
+## Decision briefs and repeat plan
+
+The [first eight-lookup run](https://onco.jlast.io/evals?suite=agent-ablation&set=research&run=87728334b184728100eaac53cd1503cc9bbb30124d34e7a722a19cd6076af7f5)
+on `f699fff9f` recovered all 12 answers with graph access alone and 11 with the skill.
+The guided answer to the three-drug transfer question used an earlier analysis. An incorrect
+source changed a calculated crossover and one ranking. Search and paper reads now surface links
+to later reports in both graph conditions. The skill asks the reader to verify the analysis cut
+before extracting a number. Keep the original run. Repeat **all 12** eight-lookup questions
+in both graph conditions as a separate diagnostic. A successful repeat on a known failure
+is weak evidence for generalization. Both the tool and the guidance have changed since that run.
+
+For [decision briefs](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs), freeze the
+following before collecting the first answer.
+
+- Ask ten new questions, five per topic, with the same five conditions and unrestricted lookups.
+  Then run two further independent pairs of graph and graph with guidance on **all ten**, even
+  on questions that passed. Keep those two smaller runs separate. Compare gains and losses in
+  each pass and how many briefs meet all checks in all three attempts. Do not select the best
+  attempt or replace a scored miss. This is a repeatability check on ten questions, not 30
+  independent clinical cases. Some reports and mathematical concepts recur across banks.
+- Mix quantities identifiable from the specified evidence and assumptions with requests for
+  quantities the evidence does not identify. Every quantity receives a precision instruction.
+  An unidentified value requires an explicit JSON `null`. Missing fields, zero, empty strings
+  and the string "null" all fail that check. Returning null for a calculable number also fails.
+  Count unsupported numeric answers separately from omissions and from arithmetic errors.
+- Preserve per-call identifier lists in the restricted report. Count an expected ID when it was
+  requested in a successful paper read or appeared on a returned page outside search, including
+  a pointer to a related report. A mention says nothing about whether the model read the right
+  row, cited it correctly or used the estimate. Keep this count out of the grade.
+- Report the same answer and role checks as for open research. The sources are genuine.
+  The costs, probabilities, utilities, assumed exposures and timing models are invented for
+  testing. They are not predictions or recommendations.

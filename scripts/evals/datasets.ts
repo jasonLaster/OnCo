@@ -7,6 +7,7 @@ import { benchmark } from "../../src/data/benchmark";
 import { tasks } from "../eval-agent-ablation/tasks";
 import { evidence } from "../eval-agent-ablation/evidence";
 import { research } from "../eval-agent-ablation/research";
+import { briefs } from "../eval-agent-ablation/briefs";
 import { decisions } from "../eval-agent-ablation/decisions";
 import { fieldPrompts } from "../eval-agent-ablation/decision-grader";
 import { CHECKS } from "../mobile-audit";
@@ -81,7 +82,7 @@ export function inputs({ item: { id, restricted }, blob }: Definition): Input[] 
     case "agent-ablation":
       return [
         ...tasks.map(t => ({ id: t.id, group: t.category, title: t.question, records: t.checks.allowedCitations })),
-        ...[...decisions, ...evidence, ...research].map(t => ({ id: t.id, group: t.category, title: t.question, topic: t.title,
+        ...[...decisions, ...evidence, ...research, ...briefs].map(t => ({ id: t.id, group: t.category, title: t.question, topic: t.title,
           records: t.sources.map(id => id.startsWith("NCT") ? id : "PMID " + id),
           rubric: fieldPrompts(t).map(field => [field]) })),
       ];

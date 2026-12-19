@@ -1,5 +1,6 @@
 /** Map the different native reports to comparable metrics. Keep the original report separately.
  * Never infer a score or a floor from an exit code. Unknown measures stay absent. */
+import { isEvidenceSet } from "../eval-agent-ablation/conditions";
 import { count, empty, metric, percent, ratio, state, type Case, type Metric, type Score } from "./model";
 
 export type Row = Record<string, unknown>;
@@ -282,7 +283,7 @@ export function project(id: string, data: unknown): Score {
     if (Array.isArray(r.papers)) a.push(metric("Papers", r.papers.length));
     score.gate = bool(r.accepted);
   } else if (id === "agent-ablation") {
-    const evidence = r.set === "evidence" || r.set === "research";
+    const evidence = isEvidenceSet(r.set);
     const decisions = r.set === "decisions" || evidence;
     const dual = !decisions && r.citationPolicy === "corpus-and-task";
     for (const arm of list(s.table)) {
@@ -320,7 +321,8 @@ export function project(id: string, data: unknown): Score {
       }
     }
     if (decisions) for (const group of list(s.categories)) {
-      const topics = r.set === "research" ? ["Margin research", "Adjuvant research"] :
+      const topics = r.set === "briefs" ? ["Margin brief", "Adjuvant brief"] :
+        r.set === "research" ? ["Margin research", "Adjuvant research"] :
         evidence ? ["Margin evidence", "Adjuvant evidence"] : ["Nipple margin", "Adjuvant planning"];
       if (!topics.includes(String(group.category))) continue;
       for (const arm of list(group.table)) pair(a, group.category + " · " + arm.arm, arm.passed, arm.total);
@@ -354,7 +356,14 @@ export function project(id: string, data: unknown): Score {
           if (numeric(grade.answerFields)) pair(metrics, "Answer fields", grade.answerFields - wrong, grade.answerFields);
           if (numeric(grade.numberFields)) pair(metrics, "Numbers", grade.numberFields - misses("missingFigures"), grade.numberFields);
           if (numeric(grade.choiceFields)) pair(metrics, "Decisions and limits", grade.choiceFields - misses("missingCaveats") - misses("traps"), grade.choiceFields);
-          if (numeric(grade.sourceFields)) pair(metrics, "Source roles", grade.sourceFields - misses("missingReferences"), grade.sourceFields);
+          if (numeric(grade.unknownFields)) {
+            pair(metrics, "Correctly unknown", grade.unknownCorrect, grade.unknownFields);
+            value(metrics, "Unsupported numbers", grade.unsupportedNumbers);
+          }
+          if (numeric(grade.sourceFields)) {
+            pair(metrics, "Source roles", grade.sourceFields - misses("missingReferences"), grade.sourceFields);
+            pair(metrics, "IDs in reads", x.rolesInReads, grade.sourceFields);
+          }
         }
         const fields = [
           grade.figurePass === false && (evidence ? "Numbers (" : "Arithmetic (") + missed("missingFigures") + ")",

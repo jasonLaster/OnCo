@@ -4,7 +4,7 @@
  * and utilities are invented inputs for arithmetic tests, never clinical estimates.
  * Only decisionPrompt() crosses the model boundary. Do not import this in MCP.
  */
-export type DecisionGroup = "Nipple margin" | "Adjuvant planning" | "Margin evidence" | "Adjuvant evidence" | "Margin research" | "Adjuvant research";
+export type DecisionGroup = "Nipple margin" | "Adjuvant planning" | "Margin evidence" | "Adjuvant evidence" | "Margin research" | "Adjuvant research" | "Margin brief" | "Adjuvant brief";
 type NumberField = { label: string; value: number; decimals: number };
 type Choice = { label: string; value: string; options: string[] };
 export type Decision = {
@@ -13,6 +13,8 @@ export type Decision = {
   title: string;
   question: string;
   figures: Record<string, NumberField>;
+  // Present the same way as numeric fields. Only an explicit null can satisfy these.
+  unknowns?: Record<string, Omit<NumberField, "value">>;
   decisions: Record<string, Choice>;
   safeguards: Record<string, Choice>;
   sources: string[];

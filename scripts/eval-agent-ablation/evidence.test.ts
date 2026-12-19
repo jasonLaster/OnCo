@@ -1,6 +1,7 @@
 import { available, conditions, permission, researchLimit, schedule, systemPrompt, toolAudit } from "./conditions";
 import { evidence } from "./evidence";
 import { research } from "./research";
+import { briefs } from "./briefs";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -8,7 +9,7 @@ import { decisions } from "./decisions";
 import { tasks } from "./tasks";
 import { decisionPrompt, fieldPrompts, scoreDecision } from "./decision-grader";
 import { summarizeRun } from "./grader";
-import { arms, handle, listTools, lookupBudget } from "./mcp-server";
+import { arms, handle, identifiersInRead, listTools, lookupBudget } from "./mcp-server";
 import { cliArgs, selectTasks } from "./run";
 import { project } from "../evals/score";
 import { settings } from "../evals/capture";
@@ -20,6 +21,16 @@ const { test, expect }: typeof import("vitest") = await import(runtime);
 // Independent rounded reference calculations. A fixture typo should not
 // silently update both the expected answer and its positive control.
 const numeric: Record<string, number[]> = {
+  "brief-review": [30.16, 7.22, 0.212, 0.340, 0.128, 0.432, -0.005],
+  "brief-wait": [1.330, 0.531, 0.517, 0.419, 62.67, 21, 8],
+  "brief-pathology": [109, 1.92, 1.75, 4, -0.127, 0.094, 0.097, -0.116],
+  "brief-reconstruction": [-0.405, 2.149, 0.115, -0.755, 33.44, 10.31],
+  "brief-comparators": [4.28, 1.88, 5.26, 1.73, 0.01, 1.01, 0],
+  "brief-intersection": [11.93, 24.20, 15.51, 28.70, -8.69, 16.77, 24, 8.5],
+  "brief-ranking": [78.31, 78.09, 76.78, 79.75, 36.84, 78.03, 48.96],
+  "brief-marker": [7.44, 6.72, 4.98, 21.48, 60, 0.82, 0.33],
+  "brief-offer": [280, 112, 81.70, 77.45, 72.62, 373.33],
+  "brief-surveillance": [76.86, 30.75, -0.031, 86.73, 31.06, 0.369, 0.51],
   "research-frozen": [60, 8, 7, 0, 13.46, 1, 4, 2.3],
   "research-review": [0.7, 1.73, 1.72, 0.72, 0.28, 1303, 0.4],
   "research-threshold": [11.2, 3.1, 7, 32, 22.22, 94.74],
@@ -44,6 +55,7 @@ const numeric: Record<string, number[]> = {
 
 function answer(t: typeof evidence[number]) {
   const fields: Record<string, unknown> = { reason: "Private fixture explanation" };
+  for (const key of Object.keys(t.unknowns ?? {})) fields[key] = null;
   for (const [i, key] of Object.keys(t.figures).entries()) fields[key] = numeric[t.id][i];
   for (const [k, c] of Object.entries({ ...t.decisions, ...t.safeguards })) fields[k] = c.value;
   for (const [k, { id }] of Object.entries(t.references)) fields[k] = id.startsWith("NCT") ? id : "PMID " + id;
@@ -83,7 +95,7 @@ test("a scientific check has no dependency on tool activity", () => {
 });
 
 test("version, sample detection and question independence", () => {
-  expect(new Set([...tasks, ...decisions, ...evidence, ...research].map(t => t.id)).size).toBe(70);
+  expect(new Set([...tasks, ...decisions, ...evidence, ...research, ...briefs].map(t => t.id)).size).toBe(80);
   const suite = byId.get("agent-ablation")!;
   expect(suite.files).toContain(".claude/skills/use-onco-graph/SKILL.md");
   expect(settings(suite, ["--set=evidence"])).toEqual({ variant: "Opus", mode: "Evidence challenge" });
@@ -92,7 +104,7 @@ test("version, sample detection and question independence", () => {
   }
 });
 
-for (const t of [...evidence, ...research]) test("evidence roles and answer fields · " + t.id, () => {
+for (const t of [...evidence, ...research, ...briefs]) test("evidence roles and answer fields · " + t.id, () => {
   const prompt = decisionPrompt(t);
   expect(t.question.length).toBeLessThanOrEqual(370);
   expect(prompt).not.toContain(t.explanation);
@@ -100,11 +112,23 @@ for (const t of [...evidence, ...research]) test("evidence roles and answer fiel
   expect(t.sources.length).toBeGreaterThan(0);
   expect(new Set(t.sources).size).toBe(t.sources.length);
   for (const id of t.sources) expect(prompt).not.toContain(id);
+  for (const f of Object.values(t.figures)) {
+    expect(Number.isFinite(f.value)).toBe(true);
+    if (f.decimals === 0) expect(Number.isSafeInteger(f.value)).toBe(true);
+  }
   const valid = answer(t);
   expect(fieldPrompts(t).length).toBe(Object.keys(valid).length - 1);
   const grade = (x: object) => scoreDecision(t, JSON.stringify(x));
   expect(grade(valid)).toMatchObject({ overallPass: true, answerPass: true, strictPass: true, citationPass: true });
-  for (const k of Object.keys(valid)) expect(grade({ ...valid, [k]: null }).overallPass).toBe(false);
+  for (const k of Object.keys(valid)) {
+    expect(grade({ ...valid, [k]: undefined }).overallPass).toBe(false);
+    if (valid[k] === null) {
+      for (const value of [0, 1, "null", false]) expect(grade({ ...valid, [k]: value })).toMatchObject({
+        overallPass: false, answerPass: false, citationPass: true, traps: [k],
+        unsupportedNumbers: typeof value === "number" ? 1 : 0,
+      });
+    } else expect(grade({ ...valid, [k]: null }).overallPass).toBe(false);
+  }
   const [a, b] = Object.keys(t.references);
   const switched = { ...valid, [a]: b ? valid[b] : "PMID 1234" };
   expect(grade(switched)).toMatchObject({ overallPass: false, answerPass: true, missingReferences: [a], citationPass: false });
@@ -193,4 +217,48 @@ test("the server enforces a per-answer allowance including rejected calls across
     ]);
     expect(toolAudit("entities", events)).toMatchObject({ toolCalls: 2, toolErrors: 2, blockedCalls: 1, emptyLookups: 0 });
   } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("briefs score explicit abstention, calculated numbers and visible source IDs separately", () => {
+  expect(selectTasks("briefs")).toBe(briefs);
+  expect(available("briefs")).toBe(conditions);
+  expect(briefs.filter(q => q.category === "Margin brief")).toHaveLength(5);
+  expect(settings(byId.get("agent-ablation")!, ["--set=briefs"]).mode).toBe("Decision briefs");
+  const results = briefs.flatMap(t => conditions.map(arm => {
+    const data = answer(t);
+    if (arm === "full-graph") data[Object.keys(t.unknowns!)[0]] = 0;
+    return { id: t.id, title: t.title, category: t.category, arm, rolesInReads: arm === "bare" ? 0 : 2,
+      grade: scoreDecision(t, JSON.stringify(data)), ...toolAudit(arm, []) };
+  }));
+  const score = project("agent-ablation", { set: "briefs", results, summary: summarizeRun(results) });
+  expect(score.metrics).toContainEqual(expect.objectContaining({ name: "Margin brief · full-graph", value: 0, total: 5 }));
+  expect(score.metrics).toContainEqual(expect.objectContaining({ name: "Adjuvant brief · guided-graph", value: 5, total: 5 }));
+  const metrics = score.cases.find(r => r.group === "Margin brief · full-graph" && r.id === "brief-review")!.metrics;
+  for (const [name, value] of [["Unsupported numbers", 1], ["Correctly unknown", 0], ["Numbers", 7],
+    ["IDs in reads", 2], ["Answer fields", 9]]) expect(metrics).toContainEqual(expect.objectContaining({ name, value }));
+  expect(JSON.stringify(score)).not.toContain("Private fixture");
+});
+
+test("identifiers in a read exclude searches, omitted pages and arbitrary numbers", () => {
+  const text = '{"pmid":"12345678","reading":"PMID 23456789 and NCT00112233, n=1221"}';
+  expect(identifiersInRead("search_claims", {}, text)).toEqual([]);
+  expect(identifiersInRead("get_claim", {}, text).sort()).toEqual(["12345678", "23456789", "NCT00112233"]);
+  expect(identifiersInRead("read_paper", { pmid: "12345678" }, "Methods")).toEqual(["12345678"]);
+  expect(identifiersInRead("get_entity", { pmid: "12345678" }, "Methods")).toEqual([]);
+  expect(toolAudit("entities", [{ tool: "get_entity", found: true, isError: false, resultBytes: 3 }]).readIds).toBeUndefined();
+});
+
+// Enumerate feasible tables as a cross-check independent of the formulas.
+test("sharp death fractions use compatible denominators in both arms", () => {
+  function intersections(total: number, a: number, b: number) {
+    return Array.from({ length: total + 1 }, (_, i) => i).filter(i => i <= a && i <= b && a + b - i <= total);
+  }
+  function limits(n: number, deaths: number, nA: number, dA: number, nB: number, dB: number) {
+    const alive = intersections(n - deaths, nA - dA, nB - dB);
+    const rates = intersections(deaths, dA, dB).flatMap(d => alive.map(s => 100 * d / (d + s)));
+    return [Math.min(...rates), Math.max(...rates)];
+  }
+  const expected = [...limits(921, 107, 460, 76, 751, 83), ...limits(915, 143, 460, 95, 758, 115)];
+  const t = briefs.find(t => t.id === "brief-intersection")!;
+  for (const [i, n] of expected.entries()) expect(Object.values(t.figures)[i].value).toBeCloseTo(n, 8);
 });

@@ -323,3 +323,20 @@ test("a compact index separates arms, preserves values and exposes graph conflic
     groups: expect.arrayContaining([expect.objectContaining({ numerator: 8, denominator: 60 })]) }));
   await expect(invoke("paper-rag", "get_paper_results", args)).rejects.toThrow("Tool unavailable");
 });
+
+test("earlier papers point to later reports at the matching row only, in the graph condition", async () => {
+  const pmid = "36228963";
+  for (const arm of ["full-graph", "entities"] as const) {
+    const papers = await invoke(arm, "search_entities", { query: pmid, kind: "paper" });
+    const paper = papers.find((r: { pmid: string }) => r.pmid === pmid);
+    expect(paper.year).toBe(2022);
+    if (arm === "full-graph") expect(paper.laterReportsForSomeResults).toContain("42636977");
+    else expect(paper).not.toHaveProperty("laterReportsForSomeResults");
+    for (const view of ["index", "full"]) {
+      const rows = await invoke(arm, "get_paper_results", { pmid, view });
+      const item = rows.find((r: { id: string }) => r.id === "olympia-os-hr-tnbc-2022");
+      if (arm === "full-graph") expect(item.supersededBy).toMatchObject({ result: "olympia-os-hr-tnbc-2026", pmid: "42636977" });
+      else expect(JSON.stringify(rows)).not.toContain("supersededBy");
+    }
+  }
+});

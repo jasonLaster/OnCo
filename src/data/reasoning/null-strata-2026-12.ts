@@ -42,6 +42,13 @@ function stratum(result: string, group: string, applicability: Record<string, st
 // Each entry names the supporting result so a change to the claim cannot silently orphan its subgroup lines.
 const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = [
 
+  // The two self-reported groups are disjoint. The second estimate limits generalisation.
+  ["40590326-deficient-non-asian-claim", "40590326-deficient-non-asian", [{
+    result: "40590326-deficient-asian", direction: "disputes", inference: "randomized-subgroup",
+    applicability: { subgroup: "AtTEnd did not plan the comparison by self-reported race in advance.", analysis: postHoc },
+    overlapNote: "Asian participants with deficient mismatch repair formed a separate group in AtTEnd. Their interval includes no difference. This does not establish that the effect varies by race.",
+  }]],
+
   // QuANTUM-First. Complete remission is part of composite remission. The transplant
   // subset belongs to both analyses, but not to the separate no-transplant group.
   ["40079105-cr-quiz-claim", "40079105-cr-quiz", [

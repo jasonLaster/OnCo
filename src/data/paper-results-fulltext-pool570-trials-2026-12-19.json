@@ -1,0 +1,1154 @@
+{
+  "37000452": [
+    {
+      "id": "p570-dsf-os-6m",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival at 6 months",
+      "endpointType": "clinical",
+      "population": "Werlenius et al. (NCT02678975) intention-to-treat patients with recurrent glioblastoma evaluable for 6-month survival",
+      "cohort": "p570-dsf-itt",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": { "value": 6, "unit": "months" },
+      "estimand": "event-free",
+      "groups": [
+        { "group": "SOC plus disulfiram and copper", "percent": 44, "n": 43 },
+        { "group": "SOC", "percent": 62, "n": 42 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.1,
+        "sidedness": "two-sided",
+        "prespecifiedAlpha": 0.1,
+        "test": "chi-square test",
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10066460/",
+        "location": "Results › Survival",
+        "text": "There was no significant difference in the primary outcome, namely survival at 6 months after randomization, with 62% (26 of 42 patients) alive in the SOC group compared with 44% (19 of 43 patients) in the group treated with SOC plus disulfiram and copper (P = .10)."
+      },
+      "context": {
+        "location": "Methods › Statistical Analysis",
+        "text": "The sample size calculation assumed that the experimental group would have an improvement in the proportion achieving 6-month survival from 60% to 80%, with a final sample size of 128 patients needed (64 in each group; α = .10, power = 80%, and 2-sided test).…Comparison of proportions were performed with χ2 test."
+      }
+    },
+    {
+      "id": "p570-dsf-os-median",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Werlenius et al. (NCT02678975) intention-to-treat patients with recurrent glioblastoma",
+      "cohort": "p570-dsf-itt",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "days",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 88,
+      "groups": [
+        {
+          "group": "SOC plus disulfiram and copper",
+          "median": 164,
+          "n": 43,
+          "confidenceInterval": { "levelPercent": 95, "lower": 117, "upper": 278 }
+        },
+        {
+          "group": "SOC",
+          "median": 246,
+          "n": 45,
+          "confidenceInterval": { "levelPercent": 95, "lower": 163, "upper": 307 }
+        }
+      ],
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10066460/",
+        "location": "Results › Survival",
+        "text": "Median survival was 246 days (95% CI, 163-307 days) with SOC and 164 days (95% CI, 117-278 days) with SOC plus disulfiram and copper."
+      },
+      "context": {
+        "location": "Results › Patient Characteristics",
+        "text": "There were 141 patients screened and 88 patients randomized in the trial: 45 in the SOC group and 43 in the SOC plus disulfiram and copper group."
+      }
+    },
+    {
+      "id": "p570-dsf-pfs-median",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "Werlenius et al. (NCT02678975) intention-to-treat patients with recurrent glioblastoma",
+      "cohort": "p570-dsf-itt",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "days",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "SOC plus disulfiram and copper",
+          "median": 68,
+          "n": 43,
+          "confidenceInterval": { "levelPercent": 95, "lower": 50, "upper": 78 }
+        },
+        {
+          "group": "SOC",
+          "median": 77,
+          "n": 45,
+          "confidenceInterval": { "levelPercent": 95, "lower": 73, "upper": 138 }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.07,
+        "sidedness": "two-sided",
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10066460/",
+        "location": "Table 3",
+        "text": "PFS, median (95% CI), d | 77 (73-138) | 68 (50-78) | .07"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Intention-to-treat population | SOC (n = 45) | SOC plus disulfiram and copper (n = 43) | P value"
+      }
+    },
+    {
+      "id": "p570-dsf-ae-g3",
+      "kind": "observed-proportion",
+      "endpoint": "Adverse events CTCAE grade 3 or higher",
+      "endpointType": "safety",
+      "assessment": "CTCAE version 4.0",
+      "population": "Werlenius et al. (NCT02678975) safety population with recurrent glioblastoma",
+      "cohort": "p570-dsf-safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groups": [
+        { "group": "SOC plus disulfiram and copper", "numerator": 14, "denominator": 41, "percent": 34 },
+        { "group": "SOC", "numerator": 5, "denominator": 44, "percent": 11 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10066460/",
+        "location": "Results › Safety",
+        "text": "In the treatment group with SOC plus disulfiram and copper, there were significantly more patients with adverse events (AE) CTCAE grade 3 or higher (14 patients [34%] vs SOC group: 5 [11%]; P = .02) or any SAE (17 patients [41%] vs SOC group: 7 [16%]; P = .02) (eTable 3 in Supplement 2)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "More patients in the SOC plus disulfiram and copper group had adverse events grade 3 or higher (34% [14 of 41] vs 11% [5 of 44]; P = .02) and serious adverse events (41% [17 of 41] vs 16% [7 of 44]; P = .02), and 10 patients (24%) discontinued disulfiram treatment because of adverse effects."
+      }
+    },
+    {
+      "id": "p570-dsf-sae",
+      "kind": "observed-proportion",
+      "endpoint": "Any serious adverse event",
+      "endpointType": "safety",
+      "assessment": "CTCAE version 4.0",
+      "population": "Werlenius et al. (NCT02678975) safety population with recurrent glioblastoma",
+      "cohort": "p570-dsf-safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groups": [
+        { "group": "SOC plus disulfiram and copper", "numerator": 17, "denominator": 41, "percent": 41 },
+        { "group": "SOC", "numerator": 7, "denominator": 44, "percent": 16 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10066460/",
+        "location": "Results › Safety",
+        "text": "In the treatment group with SOC plus disulfiram and copper, there were significantly more patients with adverse events (AE) CTCAE grade 3 or higher (14 patients [34%] vs SOC group: 5 [11%]; P = .02) or any SAE (17 patients [41%] vs SOC group: 7 [16%]; P = .02) (eTable 3 in Supplement 2)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "More patients in the SOC plus disulfiram and copper group had adverse events grade 3 or higher (34% [14 of 41] vs 11% [5 of 44]; P = .02) and serious adverse events (41% [17 of 41] vs 16% [7 of 44]; P = .02), and 10 patients (24%) discontinued disulfiram treatment because of adverse effects."
+      }
+    },
+    {
+      "id": "p570-dsf-disc-ae",
+      "kind": "observed-proportion",
+      "endpoint": "Discontinuation of disulfiram due to adverse events",
+      "endpointType": "safety",
+      "assessment": "CTCAE version 4.0",
+      "population": "Werlenius et al. (NCT02678975) safety population assigned to SOC plus disulfiram and copper",
+      "cohort": "p570-dsf-safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 41,
+      "groups": [
+        { "group": "SOC plus disulfiram and copper", "numerator": 10, "denominator": 41, "percent": 24 }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10066460/",
+        "location": "Abstract",
+        "text": "More patients in the SOC plus disulfiram and copper group had adverse events grade 3 or higher (34% [14 of 41] vs 11% [5 of 44]; P = .02) and serious adverse events (41% [17 of 41] vs 16% [7 of 44]; P = .02), and 10 patients (24%) discontinued disulfiram treatment because of adverse effects."
+      }
+    }
+  ],
+  "37010251": [
+    {
+      "id": "p570-ly-cast-d29",
+      "kind": "observed-proportion",
+      "endpoint": "Medical castration (serum testosterone <=50 ng/dL) at day 29",
+      "endpointType": "surrogate",
+      "assessment": "Serum testosterone <=50 ng/dL at day 29",
+      "population": "Gu et al. (NCT04563936) full analysis set of Chinese patients with prostate cancer",
+      "cohort": "p570-ly-fas",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "modified-intention-to-treat",
+      "groups": [
+        { "group": "LY01005", "numerator": 142, "denominator": 143, "percent": 99.3 },
+        { "group": "Goserelin implant", "numerator": 140, "denominator": 140, "percent": 100 }
+      ],
+      "difference": {
+        "percentagePoints": -0.7,
+        "confidenceInterval": { "levelPercent": 95, "lower": -3.9, "upper": 2.0 }
+      },
+      "statedSignificance": "significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10278759/",
+        "location": "Results › Efficacy",
+        "text": "In the FAS, testosterone concentrations fell below the predefined levels for medical castration in 99.3% (142/143) and 100% (140/140) of patients on day 29 in the LY01005 and goserelin implant groups, respectively. There was a -0.7% difference between the treatment groups, with a 95% CI of -3.9% to 2.0%, meeting the criterion for non-inferiority."
+      },
+      "context": {
+        "location": "Methods › Statistical analysis",
+        "text": "According to the current guidelines for the development of GnRH agonists, the non-inferiority margin for the difference between treatment groups was -10%.[6,7] To calculate the sample size required to detect the primary efficacy endpoint, we assumed a response rate of 92% and dropout rate of 20% in the two groups, a type I error rate of 0.025 (one-sided), and a type II error rate of 20% (80% statistical power)."
+      }
+    },
+    {
+      "id": "p570-ly-cast-d29-85",
+      "kind": "landmark-rate",
+      "endpoint": "Cumulative probability of maintaining serum testosterone <=50 ng/dL from day 29 to day 85",
+      "endpointType": "surrogate",
+      "population": "Gu et al. (NCT04563936) full analysis set of Chinese patients with prostate cancer",
+      "cohort": "p570-ly-fas",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "landmark": { "value": 85, "unit": "days" },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "LY01005",
+          "percent": 99.3,
+          "n": 143,
+          "confidenceInterval": { "levelPercent": 95, "lower": 95.1, "upper": 99.9 }
+        },
+        {
+          "group": "Goserelin implant",
+          "percent": 97.8,
+          "n": 140,
+          "confidenceInterval": { "levelPercent": 95, "lower": 93.3, "upper": 99.3 }
+        }
+      ],
+      "difference": {
+        "percentagePoints": 1.5,
+        "confidenceInterval": { "levelPercent": 95, "lower": -1.3, "upper": 4.4 }
+      },
+      "hypothesisTest": {
+        "testType": "non-inferiority",
+        "margin": -10,
+        "marginScale": "percentage-points",
+        "pValue": 0.2999,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10278759/",
+        "location": "Results › Efficacy",
+        "text": "The cumulative probabilities of maintaining castration from day 29 to 85 were 99.3% (95% CI, 95.1–99.9%) for LY01005 and 97.8% (95% CI, 93.3–99.3%) for goserelin implants. The between-group difference was 1.5% (95% CI, –1.3% to 4.4%, P = 0.2999), which also met the criterion for non-inferiority."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Non-inferiority was prespecified at a margin of -10%.…On day 29, in the LY01005 and goserelin implant groups, testosterone concentrations fell below medical-castration levels in 99.3% (142/143) and 100% (140/140) of patients, respectively"
+      }
+    },
+    {
+      "id": "p570-ly-sigcast-d29",
+      "kind": "observed-proportion",
+      "endpoint": "Significant castration (serum testosterone <=20 ng/dL) at day 29",
+      "endpointType": "surrogate",
+      "assessment": "Serum testosterone <=20 ng/dL at day 29",
+      "population": "Gu et al. (NCT04563936) full analysis set of Chinese patients with prostate cancer",
+      "cohort": "p570-ly-fas",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "groups": [
+        { "group": "LY01005", "numerator": 114, "denominator": 143, "percent": 79.7 },
+        { "group": "Goserelin implant", "numerator": 117, "denominator": 140, "percent": 83.6 }
+      ],
+      "difference": {
+        "percentagePoints": -3.9,
+        "confidenceInterval": { "levelPercent": 95, "lower": -12.9, "upper": 5.2 }
+      },
+      "hypothesisTest": {
+        "pValue": 0.4029,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10278759/",
+        "location": "Results › Efficacy",
+        "text": "The rates of significant castration at day 29 were 79.7% (114/143) and 83.6% (117/140) for patients in the LY01005 and goserelin implant groups, respectively, with a difference of –3.9% (95% CI, –12.9% to 5.2%, P = 0.4029)."
+      }
+    },
+    {
+      "id": "p570-ly-sigcast-d29-85",
+      "kind": "landmark-rate",
+      "endpoint": "Cumulative probability of maintaining serum testosterone <=20 ng/dL from day 29 to day 85",
+      "endpointType": "surrogate",
+      "population": "Gu et al. (NCT04563936) full analysis set of Chinese patients with prostate cancer",
+      "cohort": "p570-ly-fas",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "landmark": { "value": 85, "unit": "days" },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "LY01005",
+          "percent": 77.6,
+          "n": 143,
+          "confidenceInterval": { "levelPercent": 95, "lower": 70.8, "upper": 84.4 }
+        },
+        {
+          "group": "Goserelin implant",
+          "percent": 78.4,
+          "n": 140,
+          "confidenceInterval": { "levelPercent": 95, "lower": 71.6, "upper": 85.3 }
+        }
+      ],
+      "difference": {
+        "percentagePoints": -0.8,
+        "confidenceInterval": { "levelPercent": 95, "lower": -10.5, "upper": 8.8 }
+      },
+      "hypothesisTest": {
+        "pValue": 0.8424,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10278759/",
+        "location": "Results › Efficacy",
+        "text": "The cumulative probabilities of testosterone suppression to ≤20 ng/dL from day 29 to 85 were 77.6% (95% CI, 70.8–84.4%) for the LY01005 group and 78.4% (95% CI, 71.6–85.3%) for the goserelin implant group. The between-group difference was –0.8% (95% CI, –10.5% to 8.8%, P = 0.8424)."
+      },
+      "context": {
+        "location": "Results › Efficacy",
+        "text": "The rates of significant castration at day 29 were 79.7% (114/143) and 83.6% (117/140) for patients in the LY01005 and goserelin implant groups, respectively"
+      }
+    },
+    {
+      "id": "p570-ly-ae-g3",
+      "kind": "observed-proportion",
+      "endpoint": "Grade >=3 treatment-emergent adverse events",
+      "endpointType": "safety",
+      "assessment": "Treatment-emergent adverse events",
+      "population": "Gu et al. (NCT04563936) safety set of Chinese patients with prostate cancer",
+      "cohort": "p570-ly-safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groups": [
+        { "group": "LY01005", "numerator": 23, "denominator": 144, "percent": 16.0 },
+        { "group": "Goserelin implant", "numerator": 26, "denominator": 145, "percent": 17.9 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.6572,
+        "sidedness": "two-sided",
+        "test": "chi-square test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10278759/",
+        "location": "Table 2",
+        "text": "Grade ≥3 TEAEs |  | 23 (16.0) | 26 (17.9) | 0.1969 | 0.6572"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Types of events |  | LY01005 (n = 144) | Goserelin implant (n = 145) | χ 2 | P value"
+      }
+    },
+    {
+      "id": "p570-ly-adr-g3",
+      "kind": "observed-proportion",
+      "endpoint": "Grade >=3 drug-related adverse events",
+      "endpointType": "safety",
+      "assessment": "Drug-related adverse reactions (definitely, probably, or possibly related)",
+      "population": "Gu et al. (NCT04563936) safety set of Chinese patients with prostate cancer",
+      "cohort": "p570-ly-safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groups": [
+        { "group": "LY01005", "numerator": 10, "denominator": 144, "percent": 6.9 },
+        { "group": "Goserelin implant", "numerator": 11, "denominator": 145, "percent": 7.6 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.8336,
+        "sidedness": "two-sided",
+        "test": "chi-square test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10278759/",
+        "location": "Table 2",
+        "text": "Grade ≥3 adverse reactions |  | 10 (6.9) | 11 (7.6) | 0.0442 | 0.8336"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Types of events |  | LY01005 (n = 144) | Goserelin implant (n = 145) | χ 2 | P value"
+      }
+    },
+    {
+      "id": "p570-ly-disc-ae",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-emergent adverse events leading to discontinuation",
+      "endpointType": "safety",
+      "assessment": "Treatment-emergent adverse events",
+      "population": "Gu et al. (NCT04563936) safety set of Chinese patients with prostate cancer",
+      "cohort": "p570-ly-safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groups": [
+        { "group": "LY01005", "numerator": 0, "denominator": 144, "percent": 0 },
+        { "group": "Goserelin implant", "numerator": 3, "denominator": 145, "percent": 2.1 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0827,
+        "sidedness": "two-sided",
+        "test": "chi-square test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10278759/",
+        "location": "Table 2",
+        "text": "TEAEs leading to discontinuation |  | 0 | 3 (2.1) | 3.0106 | 0.0827"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Types of events |  | LY01005 (n = 144) | Goserelin implant (n = 145) | χ 2 | P value"
+      }
+    },
+    {
+      "id": "p570-ly-inj-site",
+      "kind": "observed-proportion",
+      "endpoint": "Injection-site pain",
+      "endpointType": "safety",
+      "assessment": "Local tolerance assessment",
+      "population": "Gu et al. (NCT04563936) safety set of Chinese patients with prostate cancer",
+      "cohort": "p570-ly-safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groups": [
+        { "group": "LY01005", "numerator": 0, "denominator": 144, "percent": 0 },
+        { "group": "Goserelin implant", "numerator": 2, "denominator": 145, "percent": 1.4 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10278759/",
+        "location": "Results › Safety",
+        "text": "The intramuscular LY01005 treatment was associated with a lower rate of injection-site pain than the subcutaneous goserelin implant (0 vs. 1.4% [2/145], respectively)."
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "Adverse reactions were observed in 42.4% (61/144) and 45.5% (66/145) of patients in the LY01005 and goserelin implant groups, respectively."
+      }
+    }
+  ],
+  "37012180": [
+    {
+      "id": "p570-secrab-qol-ghs",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 Global Health Status change from baseline over 2 years",
+      "endpointType": "patient-reported",
+      "instrument": "EORTC QLQ-C30",
+      "timepoint": "up to 2 years post-surgery",
+      "population": "SECRAB quality of life sub-study evaluable patients with early-stage breast cancer",
+      "cohort": "p570-secrab-qol",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 571,
+      "group": "Synchronous chemoradiotherapy",
+      "referenceGroup": "Sequential chemoradiotherapy",
+      "difference": -0.05,
+      "confidenceInterval": { "levelPercent": 95, "lower": -2.16, "upper": 2.06 },
+      "hypothesisTest": {
+        "pValue": 0.963,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10186116/",
+        "location": "Results › Quality of Life",
+        "text": "As assessed by the EORTC QLQ-C30, no significant difference was observed between the two arms over the duration of the 2-year sub-study in global health status (–0.05; 95% confidence interval –2.16, 2.06; P = 0.963; Figure 1) nor within any of the component scales or measures (see Supplementary Appendix 4)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "n = 291 (%) | n = 280 (%) | n = 571 (%) | n = 1150 (%) | n = 1146 (%)"
+      }
+    },
+    {
+      "id": "p570-secrab-cosmesis-indep",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Independent photographic cosmetic assessment (marked or mild vs minimal change after WLE)",
+      "endpointType": "clinical",
+      "population": "SECRAB cosmesis sub-study patients with independent photographic review after wide local excision",
+      "cohort": "p570-secrab-cosmesis",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "reader": "central",
+      "nAnalysed": 135,
+      "group": "Synchronous chemoradiotherapy",
+      "referenceGroup": "Sequential chemoradiotherapy",
+      "estimate": 1.04,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.49, "upper": 2.22 },
+      "hypothesisTest": {
+        "pValue": 0.918,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10186116/",
+        "location": "Table 3",
+        "text": "Mild | 19 (26) | 17 (27) | 36 (27) | 0.918 | 1.04 (0.49–2.22)"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "Total | 72 | 63 | 135 |  | "
+      }
+    },
+    {
+      "id": "p570-secrab-acute-skin",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Acute skin reaction to radiotherapy at end of treatment (moderate or severe vs none or mild)",
+      "endpointType": "safety",
+      "population": "SECRAB cosmesis sub-study patients assessed for acute skin reaction at end of radiotherapy",
+      "cohort": "p570-secrab-cosmesis",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 255,
+      "group": "Synchronous chemoradiotherapy",
+      "referenceGroup": "Sequential chemoradiotherapy",
+      "estimate": 1.2,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.66, "upper": 2.21 },
+      "hypothesisTest": {
+        "pValue": 0.551,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10186116/",
+        "location": "Table 3",
+        "text": "Mild | 103 (72) | 80 (72) | 183 (72) | 0.551 | 1.20 (0.66–2.21)"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "Total | 144 | 111 | 255 |  | "
+      }
+    },
+    {
+      "id": "p570-secrab-cddi",
+      "kind": "observed-proportion",
+      "endpoint": "Optimal course-delivered chemotherapy dose intensity (>=85%)",
+      "endpointType": "clinical",
+      "assessment": "Course-delivered dose intensity >=85% from pharmacy records",
+      "population": "SECRAB patients with calculable chemotherapy dose intensity",
+      "cohort": "p570-secrab-cddi",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 831,
+      "groups": [
+        { "group": "Synchronous chemoradiotherapy", "numerator": 372, "denominator": 421, "percent": 88 },
+        { "group": "Sequential chemoradiotherapy", "numerator": 369, "denominator": 410, "percent": 90 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.503,
+        "sidedness": "two-sided",
+        "test": "Fisher's exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10186116/",
+        "location": "Table 4",
+        "text": "≥85% CDDI | 372 (88) | 369 (90) | 741 (89)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Chemotherapy regimen | Synchronous n = 421 (%) | Sequential n = 410 (%) | Total n = 831"
+      },
+      "context": {
+        "location": "Results › Chemotherapy Dose Intensity",
+        "text": "No significant differences were observed between any of the data presented (synchronous 88% versus sequential 90%; P = 0.503)."
+      }
+    }
+  ],
+  "37037952": [
+    {
+      "id": "p570-kn059-jp-os",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "KEYNOTE-059 cohort 1 Japanese patients with advanced gastric or GEJ cancer",
+      "cohort": "p570-kn059-jp",
+      "groupBasis": "single-group",
+      "subgroup": { "definition": "Japanese patients enrolled in KEYNOTE-059 cohort 1", "basis": "measured-characteristic", "formedAt": "before-randomization", "prespecified": false },
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 34,
+      "groups": [
+        { "group": "Pembrolizumab", "median": 10, "n": 34 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10613141/",
+        "location": "Results › Overall Survival",
+        "text": "In KEYNOTE-059, median OS was 10 months in all patients and in the CPS ≥ 1 population (Fig. 1a)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "This analysis of Japanese patients included 34 patients from KEYNOTE-059, 65 patients from KEYNOTE-061, and 70 patients from KEYNOTE-062 (Table 1)."
+      }
+    },
+    {
+      "id": "p570-kn059-jp-pfs",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "KEYNOTE-059 cohort 1 Japanese patients with advanced gastric or GEJ cancer",
+      "cohort": "p570-kn059-jp",
+      "groupBasis": "single-group",
+      "subgroup": { "definition": "Japanese patients enrolled in KEYNOTE-059 cohort 1", "basis": "measured-characteristic", "formedAt": "before-randomization", "prespecified": false },
+      "analysis": "post-hoc",
+      "reader": "central",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 34,
+      "groups": [
+        { "group": "Pembrolizumab", "median": 2, "n": 34 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10613141/",
+        "location": "Results › Progression-Free Survival",
+        "text": "In KEYNOTE-059, median PFS based on independent central review was 2 months in all patients and in the CPS ≥ 1 population (Fig. 2a)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "This analysis of Japanese patients included 34 patients from KEYNOTE-059, 65 patients from KEYNOTE-061, and 70 patients from KEYNOTE-062 (Table 1)."
+      }
+    },
+    {
+      "id": "p570-kn059-jp-orr",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response rate",
+      "endpointType": "surrogate",
+      "assessment": "RECIST v1.1 by independent central review",
+      "population": "KEYNOTE-059 cohort 1 Japanese patients with advanced gastric or GEJ cancer",
+      "cohort": "p570-kn059-jp",
+      "groupBasis": "single-group",
+      "subgroup": { "definition": "Japanese patients enrolled in KEYNOTE-059 cohort 1", "basis": "measured-characteristic", "formedAt": "before-randomization", "prespecified": false },
+      "analysis": "post-hoc",
+      "reader": "central",
+      "nAnalysed": 34,
+      "groups": [
+        { "group": "Pembrolizumab", "numerator": 3, "denominator": 34, "percent": 9 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10613141/",
+        "location": "Table 3",
+        "text": "ORR | 3 (9) | 2 (15) | 2 (7) | 7 (18) | 0 | 1 (14) | 11 (29) | 11 (34) | 5 (31) | 4 (29)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "n = 34 | n = 13 | n = 27 | n = 38 | n = 12 | n = 7 | n = 38 | n = 32 | n = 16 | n = 14"
+      }
+    },
+    {
+      "id": "p570-kn059-jp-orr-cps1",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response rate (PD-L1 CPS >=1)",
+      "endpointType": "surrogate",
+      "assessment": "RECIST v1.1 by independent central review",
+      "population": "KEYNOTE-059 cohort 1 Japanese patients with PD-L1 CPS >=1 advanced gastric or GEJ cancer",
+      "cohort": "p570-kn059-jp-cps1",
+      "groupBasis": "single-group",
+      "subgroup": { "definition": "Japanese patients with PD-L1 CPS >=1 in KEYNOTE-059 cohort 1", "basis": "measured-characteristic", "formedAt": "before-randomization", "prespecified": false },
+      "analysis": "post-hoc",
+      "reader": "central",
+      "nAnalysed": 13,
+      "groups": [
+        { "group": "Pembrolizumab", "numerator": 2, "denominator": 13, "percent": 15 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10613141/",
+        "location": "Table 3",
+        "text": "ORR | 3 (9) | 2 (15) | 2 (7) | 7 (18) | 0 | 1 (14) | 11 (29) | 11 (34) | 5 (31) | 4 (29)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "n = 34 | n = 13 | n = 27 | n = 38 | n = 12 | n = 7 | n = 38 | n = 32 | n = 16 | n = 14"
+      }
+    },
+    {
+      "id": "p570-kn059-jp-trae-g3",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3-5 treatment-related adverse events",
+      "endpointType": "safety",
+      "assessment": "CTCAE version 4.0",
+      "population": "KEYNOTE-059 cohort 1 Japanese safety population",
+      "cohort": "p570-kn059-jp",
+      "groupBasis": "single-group",
+      "subgroup": { "definition": "Japanese patients enrolled in KEYNOTE-059 cohort 1", "basis": "measured-characteristic", "formedAt": "before-randomization", "prespecified": false },
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "nAnalysed": 34,
+      "groups": [
+        { "group": "Pembrolizumab", "numerator": 6, "denominator": 34, "percent": 18 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10613141/",
+        "location": "Table 4",
+        "text": "Grade 3–5 TRAE | 6 (18) a | 2 (4) | 22 (44) | 8 (21) | 19 (59)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "n = 34 | n = 47 | n = 50 | n = 38 | n = 32"
+      }
+    },
+    {
+      "id": "p570-kn059-jp-disc-trae",
+      "kind": "observed-proportion",
+      "endpoint": "Discontinuation due to treatment-related adverse events",
+      "endpointType": "safety",
+      "assessment": "CTCAE version 4.0",
+      "population": "KEYNOTE-059 cohort 1 Japanese safety population",
+      "cohort": "p570-kn059-jp",
+      "groupBasis": "single-group",
+      "subgroup": { "definition": "Japanese patients enrolled in KEYNOTE-059 cohort 1", "basis": "measured-characteristic", "formedAt": "before-randomization", "prespecified": false },
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "nAnalysed": 34,
+      "groups": [
+        { "group": "Pembrolizumab", "numerator": 2, "denominator": 34, "percent": 6 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10613141/",
+        "location": "Table 4",
+        "text": "Discontinuation due to TRAE | 2 (6) | 0 (0) | 3 (6) | 2 (5) | 9 (28)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "n = 34 | n = 47 | n = 50 | n = 38 | n = 32"
+      }
+    },
+    {
+      "id": "p570-kn061-jp-os-cps1",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (PD-L1 CPS >=1)",
+      "endpointType": "clinical",
+      "population": "KEYNOTE-061 Japanese patients with PD-L1 CPS >=1 advanced gastric or GEJ cancer",
+      "cohort": "p570-kn061-jp-cps1",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Japanese patients with PD-L1 CPS >=1 in KEYNOTE-061", "basis": "measured-characteristic", "formedAt": "before-randomization", "prespecified": false },
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 65,
+      "group": "Pembrolizumab",
+      "referenceGroup": "Chemotherapy (paclitaxel)",
+      "estimate": 0.67,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.39, "upper": 1.15 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10613141/",
+        "location": "Results › Overall Survival",
+        "text": "In the CPS ≥ 1 population of KEYNOTE-061, median OS (pembrolizumab vs. chemotherapy) was 12 versus 10 months (HR, 0.67; 95% CI, 0.39–1.15); after adjusting for selected baseline characteristics in a multivariate analysis, the HR was 0.71 (95% CI, 0.40–1.25)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "This analysis of Japanese patients included 34 patients from KEYNOTE-059, 65 patients from KEYNOTE-061, and 70 patients from KEYNOTE-062 (Table 1)."
+      }
+    },
+    {
+      "id": "p570-kn061-jp-os-cps10",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (PD-L1 CPS >=10)",
+      "endpointType": "clinical",
+      "population": "KEYNOTE-061 Japanese patients with PD-L1 CPS >=10 advanced gastric or GEJ cancer",
+      "cohort": "p570-kn061-jp-cps10",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Japanese patients with PD-L1 CPS >=10 in KEYNOTE-061", "basis": "measured-characteristic", "formedAt": "before-randomization", "prespecified": false },
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Chemotherapy (paclitaxel)",
+      "estimate": 2.06,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.63, "upper": 6.78 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10613141/",
+        "location": "Results › Overall Survival",
+        "text": "In the CPS ≥ 10 population, median OS (pembrolizumab vs. chemotherapy) was 10 versus 18 months (HR, 2.06; 95% CI, 0.63–6.78) (Fig. 1b)."
+      }
+    },
+    {
+      "id": "p570-kn061-jp-pfs-cps1",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (PD-L1 CPS >=1)",
+      "endpointType": "surrogate",
+      "population": "KEYNOTE-061 Japanese patients with PD-L1 CPS >=1 advanced gastric or GEJ cancer",
+      "cohort": "p570-kn061-jp-cps1",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Japanese patients with PD-L1 CPS >=1 in KEYNOTE-061", "basis": "measured-characteristic", "formedAt": "before-randomization", "prespecified": false },
+      "analysis": "post-hoc",
+      "reader": "central",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 65,
+      "group": "Pembrolizumab",
+      "referenceGroup": "Chemotherapy (paclitaxel)",
+      "estimate": 1.21,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.69, "upper": 2.13 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10613141/",
+        "location": "Results › Progression-Free Survival",
+        "text": "In the CPS ≥ 1 population of KEYNOTE-061, median PFS (pembrolizumab vs. chemotherapy) was 2 versus 4 months (HR, 1.21; 95% CI, 0.69–2.13) (Fig. 2b); after adjusting for selected baseline characteristics in a multivariate analysis, the HR was 1.22 (95% CI, 0.69–2.14)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "This analysis of Japanese patients included 34 patients from KEYNOTE-059, 65 patients from KEYNOTE-061, and 70 patients from KEYNOTE-062 (Table 1)."
+      }
+    },
+    {
+      "id": "p570-kn061-jp-orr-cps1",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response rate (PD-L1 CPS >=1)",
+      "endpointType": "surrogate",
+      "assessment": "RECIST v1.1 by independent central review",
+      "population": "KEYNOTE-061 Japanese patients with PD-L1 CPS >=1 advanced gastric or GEJ cancer",
+      "cohort": "p570-kn061-jp-cps1",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Japanese patients with PD-L1 CPS >=1 in KEYNOTE-061", "basis": "measured-characteristic", "formedAt": "before-randomization", "prespecified": false },
+      "analysis": "post-hoc",
+      "reader": "central",
+      "groups": [
+        { "group": "Pembrolizumab", "numerator": 2, "denominator": 27, "percent": 7 },
+        { "group": "Chemotherapy (paclitaxel)", "numerator": 7, "denominator": 38, "percent": 18 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10613141/",
+        "location": "Table 3",
+        "text": "ORR | 3 (9) | 2 (15) | 2 (7) | 7 (18) | 0 | 1 (14) | 11 (29) | 11 (34) | 5 (31) | 4 (29)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "n = 34 | n = 13 | n = 27 | n = 38 | n = 12 | n = 7 | n = 38 | n = 32 | n = 16 | n = 14"
+      }
+    },
+    {
+      "id": "p570-kn061-jp-trae-g3",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3-5 treatment-related adverse events",
+      "endpointType": "safety",
+      "assessment": "CTCAE version 4.0",
+      "population": "KEYNOTE-061 all Japanese safety population",
+      "cohort": "p570-kn061-jp-safety",
+      "groupBasis": "received-treatment",
+      "subgroup": { "definition": "All Japanese patients treated in KEYNOTE-061", "basis": "measured-characteristic", "formedAt": "before-randomization", "prespecified": false },
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "groups": [
+        { "group": "Pembrolizumab", "numerator": 2, "denominator": 47, "percent": 4 },
+        { "group": "Chemotherapy (paclitaxel)", "numerator": 22, "denominator": 50, "percent": 44 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10613141/",
+        "location": "Table 4",
+        "text": "Grade 3–5 TRAE | 6 (18) a | 2 (4) | 22 (44) | 8 (21) | 19 (59)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "n = 34 | n = 47 | n = 50 | n = 38 | n = 32"
+      }
+    },
+    {
+      "id": "p570-kn061-jp-disc-trae",
+      "kind": "observed-proportion",
+      "endpoint": "Discontinuation due to treatment-related adverse events",
+      "endpointType": "safety",
+      "assessment": "CTCAE version 4.0",
+      "population": "KEYNOTE-061 all Japanese safety population",
+      "cohort": "p570-kn061-jp-safety",
+      "groupBasis": "received-treatment",
+      "subgroup": { "definition": "All Japanese patients treated in KEYNOTE-061", "basis": "measured-characteristic", "formedAt": "before-randomization", "prespecified": false },
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "groups": [
+        { "group": "Pembrolizumab", "numerator": 0, "denominator": 47, "percent": 0 },
+        { "group": "Chemotherapy (paclitaxel)", "numerator": 3, "denominator": 50, "percent": 6 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10613141/",
+        "location": "Table 4",
+        "text": "Discontinuation due to TRAE | 2 (6) | 0 (0) | 3 (6) | 2 (5) | 9 (28)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "n = 34 | n = 47 | n = 50 | n = 38 | n = 32"
+      }
+    },
+    {
+      "id": "p570-kn062-jp-os-cps1",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (PD-L1 CPS >=1)",
+      "endpointType": "clinical",
+      "population": "KEYNOTE-062 Japanese patients with PD-L1 CPS >=1 advanced gastric or GEJ cancer",
+      "cohort": "p570-kn062-jp-cps1",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Japanese patients with PD-L1 CPS >=1 in KEYNOTE-062", "basis": "measured-characteristic", "formedAt": "before-randomization", "prespecified": false },
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 70,
+      "group": "Pembrolizumab",
+      "referenceGroup": "Chemotherapy (cisplatin plus fluorouracil or capecitabine)",
+      "estimate": 0.76,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.43, "upper": 1.33 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10613141/",
+        "location": "Results › Overall Survival",
+        "text": "In the CPS ≥ 1 population of KEYNOTE-062, median OS (pembrolizumab vs. chemotherapy) was 20 versus 18 months (HR, 0.76; 95% CI, 0.43–1.33) (Fig. 1c); after adjusting for selected baseline characteristics in a multivariate analysis, the HR was 0.58 (95% CI, 0.30–1.10)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "This analysis of Japanese patients included 34 patients from KEYNOTE-059, 65 patients from KEYNOTE-061, and 70 patients from KEYNOTE-062 (Table 1)."
+      }
+    },
+    {
+      "id": "p570-kn062-jp-os-cps10",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (PD-L1 CPS >=10)",
+      "endpointType": "clinical",
+      "population": "KEYNOTE-062 Japanese patients with PD-L1 CPS >=10 advanced gastric or GEJ cancer",
+      "cohort": "p570-kn062-jp-cps10",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Japanese patients with PD-L1 CPS >=10 in KEYNOTE-062", "basis": "measured-characteristic", "formedAt": "before-randomization", "prespecified": false },
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Chemotherapy (cisplatin plus fluorouracil or capecitabine)",
+      "estimate": 0.63,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.25, "upper": 1.6 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10613141/",
+        "location": "Results › Overall Survival",
+        "text": "In the CPS ≥ 10 population, median OS (pembrolizumab vs. chemotherapy) was not reached (NR) versus 17 months (HR, 0.63; 95% CI, 0.25–1.60) (Fig. 1c); after adjusting for selected baseline characteristics in a multivariate analysis, the HR was 0.49 (95% CI, 0.17–1.37)."
+      }
+    },
+    {
+      "id": "p570-kn062-jp-pfs-cps1",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (PD-L1 CPS >=1)",
+      "endpointType": "surrogate",
+      "population": "KEYNOTE-062 Japanese patients with PD-L1 CPS >=1 advanced gastric or GEJ cancer",
+      "cohort": "p570-kn062-jp-cps1",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Japanese patients with PD-L1 CPS >=1 in KEYNOTE-062", "basis": "measured-characteristic", "formedAt": "before-randomization", "prespecified": false },
+      "analysis": "post-hoc",
+      "reader": "central",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 70,
+      "group": "Pembrolizumab",
+      "referenceGroup": "Chemotherapy (cisplatin plus fluorouracil or capecitabine)",
+      "estimate": 1.03,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.61, "upper": 1.74 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10613141/",
+        "location": "Results › Progression-Free Survival",
+        "text": "In the CPS ≥ 1 population of KEYNOTE-062, median PFS (pembrolizumab vs. chemotherapy) was 6 versus 7 months (HR, 1.03; 95% CI, 0.61–1.74) (Fig. 2c); after adjusting for selected baseline characteristics in a multivariate analysis, the HR was 0.87 (95% CI, 0.49–1.55)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "This analysis of Japanese patients included 34 patients from KEYNOTE-059, 65 patients from KEYNOTE-061, and 70 patients from KEYNOTE-062 (Table 1)."
+      }
+    },
+    {
+      "id": "p570-kn062-jp-pfs-cps10",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (PD-L1 CPS >=10)",
+      "endpointType": "surrogate",
+      "population": "KEYNOTE-062 Japanese patients with PD-L1 CPS >=10 advanced gastric or GEJ cancer",
+      "cohort": "p570-kn062-jp-cps10",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Japanese patients with PD-L1 CPS >=10 in KEYNOTE-062", "basis": "measured-characteristic", "formedAt": "before-randomization", "prespecified": false },
+      "analysis": "post-hoc",
+      "reader": "central",
+      "timeOrigin": "not-stated",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Chemotherapy (cisplatin plus fluorouracil or capecitabine)",
+      "estimate": 0.63,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.27, "upper": 1.48 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10613141/",
+        "location": "Results › Progression-Free Survival",
+        "text": "In the CPS ≥ 10 population, median PFS (pembrolizumab vs. chemotherapy) was 7 months in each group (HR, 0.63; 95% CI, 0.27–1.48) (Fig. 2c); after adjusting for selected baseline characteristics in a multivariate analysis, the HR was 0.54 (95% CI, 0.21–1.41)."
+      }
+    },
+    {
+      "id": "p570-kn062-jp-orr-cps1",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response rate (PD-L1 CPS >=1)",
+      "endpointType": "surrogate",
+      "assessment": "RECIST v1.1 by independent central review",
+      "population": "KEYNOTE-062 Japanese patients with PD-L1 CPS >=1 advanced gastric or GEJ cancer",
+      "cohort": "p570-kn062-jp-cps1",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Japanese patients with PD-L1 CPS >=1 in KEYNOTE-062", "basis": "measured-characteristic", "formedAt": "before-randomization", "prespecified": false },
+      "analysis": "post-hoc",
+      "reader": "central",
+      "groups": [
+        { "group": "Pembrolizumab", "numerator": 11, "denominator": 38, "percent": 29 },
+        { "group": "Chemotherapy (cisplatin plus fluorouracil or capecitabine)", "numerator": 11, "denominator": 32, "percent": 34 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10613141/",
+        "location": "Table 3",
+        "text": "ORR | 3 (9) | 2 (15) | 2 (7) | 7 (18) | 0 | 1 (14) | 11 (29) | 11 (34) | 5 (31) | 4 (29)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "n = 34 | n = 13 | n = 27 | n = 38 | n = 12 | n = 7 | n = 38 | n = 32 | n = 16 | n = 14"
+      }
+    },
+    {
+      "id": "p570-kn062-jp-orr-cps10",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response rate (PD-L1 CPS >=10)",
+      "endpointType": "surrogate",
+      "assessment": "RECIST v1.1 by independent central review",
+      "population": "KEYNOTE-062 Japanese patients with PD-L1 CPS >=10 advanced gastric or GEJ cancer",
+      "cohort": "p570-kn062-jp-cps10",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Japanese patients with PD-L1 CPS >=10 in KEYNOTE-062", "basis": "measured-characteristic", "formedAt": "before-randomization", "prespecified": false },
+      "analysis": "post-hoc",
+      "reader": "central",
+      "groups": [
+        { "group": "Pembrolizumab", "numerator": 5, "denominator": 16, "percent": 31 },
+        { "group": "Chemotherapy (cisplatin plus fluorouracil or capecitabine)", "numerator": 4, "denominator": 14, "percent": 29 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10613141/",
+        "location": "Table 3",
+        "text": "ORR | 3 (9) | 2 (15) | 2 (7) | 7 (18) | 0 | 1 (14) | 11 (29) | 11 (34) | 5 (31) | 4 (29)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "n = 34 | n = 13 | n = 27 | n = 38 | n = 12 | n = 7 | n = 38 | n = 32 | n = 16 | n = 14"
+      }
+    },
+    {
+      "id": "p570-kn062-jp-trae-g3",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3-5 treatment-related adverse events",
+      "endpointType": "safety",
+      "assessment": "CTCAE version 4.0",
+      "population": "KEYNOTE-062 Japanese safety population",
+      "cohort": "p570-kn062-jp-cps1",
+      "groupBasis": "received-treatment",
+      "subgroup": { "definition": "Japanese patients treated in KEYNOTE-062", "basis": "measured-characteristic", "formedAt": "before-randomization", "prespecified": false },
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "groups": [
+        { "group": "Pembrolizumab", "numerator": 8, "denominator": 38, "percent": 21 },
+        { "group": "Chemotherapy (cisplatin plus fluorouracil or capecitabine)", "numerator": 19, "denominator": 32, "percent": 59 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10613141/",
+        "location": "Table 4",
+        "text": "Grade 3–5 TRAE | 6 (18) a | 2 (4) | 22 (44) | 8 (21) | 19 (59)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "n = 34 | n = 47 | n = 50 | n = 38 | n = 32"
+      }
+    },
+    {
+      "id": "p570-kn062-jp-disc-trae",
+      "kind": "observed-proportion",
+      "endpoint": "Discontinuation due to treatment-related adverse events",
+      "endpointType": "safety",
+      "assessment": "CTCAE version 4.0",
+      "population": "KEYNOTE-062 Japanese safety population",
+      "cohort": "p570-kn062-jp-cps1",
+      "groupBasis": "received-treatment",
+      "subgroup": { "definition": "Japanese patients treated in KEYNOTE-062", "basis": "measured-characteristic", "formedAt": "before-randomization", "prespecified": false },
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "groups": [
+        { "group": "Pembrolizumab", "numerator": 2, "denominator": 38, "percent": 5 },
+        { "group": "Chemotherapy (cisplatin plus fluorouracil or capecitabine)", "numerator": 9, "denominator": 32, "percent": 28 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10613141/",
+        "location": "Table 4",
+        "text": "Discontinuation due to TRAE | 2 (6) | 0 (0) | 3 (6) | 2 (5) | 9 (28)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "n = 34 | n = 47 | n = 50 | n = 38 | n = 32"
+      }
+    }
+  ]
+}

@@ -148,7 +148,7 @@ describe("overhead before the first source read", () => {
     const t = trajectory([ag]);
     expect(a.total).toEqual({ uncached: t.total.uncached, read: t.total.read, output: t.total.output });
     const d = diagnose(parseTranscript(ag));
-    expect(a.residency).toBe(d.residency);
+    expect(a.residency).toBe(d.input?.toolResidency);
     expect(a.readFile.residency).toBe(d.categories.find(c => c.category === "read file")?.residency);
   });
 

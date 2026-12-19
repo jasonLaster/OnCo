@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { categorize, diagnose, filesRead, parseTranscript } from "./agent-diagnose";
-import { report, type LedgerEvent } from "./ingestion-ledger";
+import { categorize, diagnose, filesRead, formatDiagnosis, parseTranscript, split } from "./agent-diagnose";
+import { report, sinkShares, storedTextSinks, type LedgerEvent, type Run } from "./ingestion-ledger";
 
 const line = (o: object) => JSON.stringify(o);
 
@@ -44,6 +44,70 @@ describe("agent diagnosis", () => {
     expect(categorize("sed -n '1,20p' src/a.ts")).toBe("read file");
     expect(categorize("git diff --stat")).toBe("git");
     expect(filesRead("cat src/a.ts; head -40 src/b.json | rg x")).toEqual(["src/a.ts", "src/b.json"]);
+  });
+});
+
+/** An Antigravity response. Its prompt is what was not cached plus what was. */
+const ask = (step: number, prompt: number, output: number, calls: string[] = []) => line({ type: "PLANNER_RESPONSE", step_index: step,
+  input_tokens: 10, cache_read_tokens: prompt - 10, output_tokens: output, tool_calls: calls.map(name => ({ name, args: {} })) });
+const got = (step: number, chars: number, cut = false) => line({ type: "GENERIC", step_index: step, status: "DONE",
+  content: "x".repeat(chars), ...(cut ? { truncated_fields: ["content"] } : {}) });
+const task = line({ type: "USER_INPUT", step_index: 0, content: "task" });
+
+describe("agent diagnosis of a truncated Antigravity transcript", () => {
+  // A 900-token result the transcript cut to 400 characters, a 200-token reply, then a whole and a cut result.
+  const lines = [task, ask(1, 1000, 50, ["read_file"]), got(2, 400, true),
+    ask(3, 1950, 200, ["run_command", "run_command"]), got(4, 80), got(5, 400, true), ask(6, 2670, 10)];
+  const d = diagnose(parseTranscript(lines));
+
+  it("sizes each arrival from prompt growth, not from the stored text", () => {
+    expect(d.sinks.map(s => [s.category, s.tokens, s.later, s.residency])).toEqual([
+      ["first prompt", 1000, 3, 3000],
+      // Stored as 100 tokens: the prompt grew by 950, of which 50 was the model's own.
+      ["read file", 900, 2, 1800],
+      // 720 gained, 200 the reply. The whole result keeps its 20; the cut one takes the rest of the 520.
+      ["other", 500, 1, 500],
+      ["model output", 200, 1, 200],
+      ["model output", 50, 2, 100],
+      ["other", 20, 1, 20],
+    ]);
+  });
+
+  it("adds up to the input the provider counted and says which part is an estimate", () => {
+    expect(d.residency).toBe(1000 + 1950 + 2670);
+    expect(d.input).toMatchObject({ tokens: 5620, explainedPct: 100, toolResidency: 2320, splitTurns: 1, splitPct: 9.3,
+      truncatedResults: 2, compactions: 0 });
+    expect(d.outputTokens).toBe(1420);
+    expect(formatDiagnosis(d)).toContain("explains 100% of 6K input tokens");
+    expect(formatDiagnosis(d)).toContain("9.3% of input is in 1 turns where several arrivals share the growth");
+  });
+
+  it("does not count a compaction's context as explained, and follows a second session in the same file", () => {
+    const compacted = [task, ask(1, 1000, 50, ["read_file"]), got(2, 40), ask(3, 3000, 100, ["read_file"]), got(4, 40),
+      line({ type: "CHECKPOINT", step_index: 5, content: "summary" }), ask(6, 1500, 10)];
+    const c = diagnose(parseTranscript(compacted));
+    expect(c.input).toMatchObject({ tokens: 5500, compactions: 1, explainedPct: 90.9 });
+    expect(c.categories.find(x => x.category === "compacted context")?.residency).toBe(500);
+    // The second session starts again at step 0, with its own first prompt and no growth from the first.
+    const two = diagnose(parseTranscript([...lines, task, ask(1, 700, 5)]));
+    expect(two.residency).toBe(5620 + 700);
+    expect(two.categories.find(x => x.category === "first prompt")?.residency).toBe(3000 + 700);
+  });
+
+  it("splits by stored size when nothing is cut or the growth is smaller than what is stored", () => {
+    expect(split(300, [{ tokens: 100, truncated: false }, { tokens: 50, truncated: false }])).toEqual([200, 100]);
+    expect(split(60, [{ tokens: 100, truncated: true }, { tokens: 50, truncated: false }])).toEqual([40, 20]);
+    expect(split(90, [{ tokens: 0, truncated: false }, { tokens: 0, truncated: false }])).toEqual([45, 45]);
+  });
+
+  it("tells a sink record sized from growth from one sized from stored text", () => {
+    const sinks = sinkShares(lines)!;
+    expect(sinks).toMatchObject({ "first prompt": 53.4, "model output": 5.3, "read file": 32 });
+    const run = (providers: string[], s?: Record<string, number>) => ({ usage: { providers }, sinks: s }) as unknown as Run;
+    expect(storedTextSinks(run(["antigravity"], sinks))).toBe(false);
+    expect(storedTextSinks(run(["antigravity"], { "read file": 47.3 }))).toBe(true);
+    expect(storedTextSinks(run(["codex"], { "read file": 47.3 }))).toBe(false);
+    expect(storedTextSinks(run(["antigravity"]))).toBe(false);
   });
 });
 

@@ -44,7 +44,7 @@ import { splitAntigravityModel, trajectory, type Trajectory } from "./worker-tra
 import { appendEvent, drain, exportLedger, importLedger, mirror, reserve, spanDirectory } from "./ledger-mirror";
 import { readWaveBaseline } from "./wave-baseline";
 import { resultLocator, resultQuotes, type HeaderQuote } from "./result-locator";
-import { diagnose, formatDiagnosis, parseTranscript } from "./agent-diagnose";
+import { diagnose, FIRST_PROMPT, formatDiagnosis, MODEL_OUTPUT, parseTranscript } from "./agent-diagnose";
 
 export const LEDGER = resolve("docs/ingestion/ledger.jsonl");
 const BRIEF = resolve("docs/ingestion/POOL-BRIEF.md");
@@ -64,7 +64,8 @@ export type Run = { reconstructed?: string; trajectory?: Trajectory; event: "run
   firstBatchPassed?: boolean;
   firstBatchFailures?: string[];
   usage?: Usage; modalRuns: number; modalSeconds: number; kind?: string;
-  /** Share of context residency by kind of tool call, in per cent, from agent-diagnose. */
+  /** Share of context residency by kind of tool call, in per cent, from agent-diagnose. Antigravity records have two
+   * measurements, told apart by storedTextSinks(). */
   sinks?: Record<string, number> };
 export type Merge = { event: "merge"; at: string; pool: string; commit: string; dropped: string[]; noCancerResults?: string[]; reconstructed?: string };
 /** A change to the process, and the measure it is meant to move. */
@@ -639,7 +640,21 @@ export function record(opts: { pool: string; branch: string; commit?: string; ba
 export function sinkShares(lines: string[]): Record<string, number> | undefined {
   const d = diagnose(parseTranscript(lines));
   if (!d.residency) return undefined;
-  return Object.fromEntries(d.categories.filter(c => c.share >= 1).map(c => [c.category, c.share]));
+  // Keep the two marker categories of a growth-sized record however small they are.
+  const marks = new Set([FIRST_PROMPT, MODEL_OUTPUT]);
+  return Object.fromEntries(d.categories.filter(c => c.share >= 1 || marks.has(c.category)).map(c => [c.category, c.share]));
+}
+
+/**
+ * True for a run event whose Antigravity sinks were sized from the transcript's stored text, which cuts every tool
+ * output at about 4,100 characters. Those shares are wrong (they overstate file reads and omit the model's own
+ * output) and are of tool output only. Every Antigravity run event recorded before this function existed is one,
+ * including those of 19 Dec 2026 up to at least pool 558 (3:22 AM PT), so the date does not tell them apart: the key
+ * does. A growth-sized record has a "first prompt" key and its shares are of all input. Past events are not
+ * rewritten. Do not compare the two, or read a change between them as a change in the workers.
+ */
+export function storedTextSinks(run: Run): boolean {
+  return !!run.sinks && !!run.usage?.providers?.includes("antigravity") && !(FIRST_PROMPT in run.sinks);
 }
 
 // ---------- report ----------

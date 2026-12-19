@@ -7,11 +7,12 @@
  *
  * Exact: request counts, prompt sizes and token spend, read from the provider's own usage counters.
  * Apportioned: the context a request gained is measured, then shared among what was added before it in proportion
- * to size in characters. A call that names several targets has its output shared equally among them.
+ * to size in characters. A call that names several targets has its output shared equally among them. Antigravity cuts
+ * stored outputs, so its read-file sizes come from agent-diagnose's prompt-growth sizing, not from characters.
  *
  * Run through `audit-ingestion-traces.ts --overhead`, which scopes it to recorded ingestion workers.
  */
-import { categorize, parseTranscript } from "./agent-diagnose";
+import { attribute, categorize, parseTranscript } from "./agent-diagnose";
 
 export const TARGETS = ["paper-source", "saved-output", "pool-brief", "workflow-docs", "framework-guide", "agent-memory",
   "gate-runner", "gate-logs", "pool-kit", "result-schema", "library-code", "ingestion-scripts", "own-pool-files",
@@ -175,13 +176,13 @@ export function overhead(lines: string[], pool?: string, ids: string[] = []) {
       growth: Object.fromEntries(Object.entries(growth).map(([k, n]) => [k, Math.round(n)])) };
   }
 
-  // Same definition as the recorded sinks: output tokens at 4 characters each, times the requests that follow.
-  const later = (at: number) => parsed.requests.filter(r => r > at).length;
+  // Same sizing as the recorded sinks. Antigravity cuts stored outputs, so its sizes come from prompt growth.
+  const measured = new Map(attribute(parsed).items.flatMap(x => x.step === undefined ? [] : [[x.step, x] as const]));
   const readFile = { calls: 0, mixedCalls: 0, tokens: 0, residency: 0, singleTargetResidency: 0,
     byTarget: {} as Record<string, { calls: number; tokens: number; residency: number }> };
   let residency = 0;
-  for (const s of steps) {
-    const tokens = Math.round(s.outputChars / 4), held = tokens * later(s.at);
+  for (const [n, s] of steps.entries()) {
+    const { tokens, residency: held } = measured.get(n)!;
     residency += held;
     if (categorize(s.command) !== "read file") continue;
     readFile.calls++; readFile.tokens += tokens; readFile.residency += held;

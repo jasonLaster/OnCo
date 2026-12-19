@@ -34,7 +34,7 @@ export const trials499: TrialInput[] = [{
   tldr: "More people had a deep response when doctors added daratumumab to three other medicines for myeloma.",
   summary: "OCTANS compared bortezomib, melphalan and prednisone with or without daratumumab. The main question was how often the myeloma responded at least as well as a very good partial response. Patients in the daratumumab group could continue it after the other medicines ended.",
   result: "At the final analysis, 80.1% had a very good partial response or better with daratumumab and 47.3% without it. The difference in overall survival remained uncertain.",
-  ...octansDesign, cancers: ["multiple-myeloma"], drugs: octansDrugs, keyPapers: ["paper-octans-final"],
+  ...octansDesign, cancers: ["multiple-myeloma"], drugs: octansDrugs, keyPapers: ["paper-octans-final", "paper-octans-quality-of-life"],
   links: [{ label: "ClinicalTrials.gov", url: "https://clinicaltrials.gov/study/NCT03217812" }, { label: "Final analysis", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11868237/" }],
 }];
 

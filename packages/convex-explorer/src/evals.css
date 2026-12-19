@@ -843,13 +843,16 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
   .ev-research-controls { gap: 8px; }
   .ev-research-controls label span { display: none; }
 }
-@media (max-width: 830px), (min-width: 936px) and (max-width: 1240px) {
+@media (max-width: 1400px) {
   .ev-set-short { display: inline; }
   .ev-model-sets .ev-set-long { display: none; }
 }
-@media (max-width: 480px) {
-  .ev-model-sets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 4px; }
-  .ev-model-sets a { text-align: center; line-height: 1.2; }
+@media (max-width: 615px) {
+  .ev-model-sets { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 5px; }
+  .ev-model-sets a { grid-column: span 3; text-align: center; line-height: 1.2; text-wrap: balance; }
+  .ev-model-sets a:nth-child(n+5) { grid-column: span 4; }
+}
+@media (min-width: 440px) and (max-width: 615px) {
   .ev-model-sets .ev-set-short { display: none; }
   .ev-model-sets .ev-set-long { display: inline; }
 }

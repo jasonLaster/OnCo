@@ -3,7 +3,7 @@ import { Check, ChevronDown, Link2, X } from "lucide-react";
 import { buildUrl, setParams } from "./router";
 import { SearchBox } from "./ui";
 import {
-  briefRun, transferRun, repeatSize, caseKey, coreRun, decisionRun, decisionTopics, evidenceGrade, evidenceRun, evidenceSet, evidenceTools, evidenceTopic, unlimited, hasCorpusGrade, modelTitle, modelSuite, modelTools, scenarioGrade, scenarioRows, uniqueCases,
+  briefRun, planRun, transferRun, repeatSize, caseKey, coreRun, decisionRun, decisionTopics, evidenceGrade, evidenceRun, evidenceSet, evidenceTools, evidenceTopic, unlimited, hasCorpusGrade, modelTitle, modelSuite, modelTools, scenarioGrade, scenarioRows, uniqueCases,
   type EvalCase, type EvalInput, type Run,
 } from "./evalData";
 
@@ -13,8 +13,8 @@ export function ModelSets({ run, params }: { run: Run; params: URLSearchParams }
   const { topic, strict } = scenarioGrade(run, params);
   const grade = evidence ? evidenceGrade(params.get("grade")) || undefined : strict ? "strict" : undefined;
   const pages = [
-    ["transfer", "New studies", "New studies"], ["briefs", "Briefs", "Decision briefs"], ["research", "Open", "Open research"], ["evidence", "Studies", "Named studies"],
-    ["decisions", "Decisions", "Decisions"], ["core", "Core", "Original benchmark"],
+    ["plans", "Plans", "Combined decisions"], ["transfer", "New studies", "New studies"], ["briefs", "Briefs", "Decision briefs"], ["research", "Open research", "Open research"], ["evidence", "Named studies", "Named studies"],
+    ["decisions", "Decisions", "Decisions"], ["core", "Original", "Original benchmark"],
   ] as const;
   return <>
     <div role="navigation" className="ev-model-sets" aria-label="Model comparison questions">
@@ -261,7 +261,7 @@ export function ScenarioTable({ models, inputs, params }: {
   const context = evidence ? { set: evidenceSet(models[0].run), budget: unlimited(models[0].run) ? "unlimited" : undefined } : {};
   return <section className="ev-panel ev-scenarios" data-paired={!solo} data-evidence={evidence} id="eval-cases" tabIndex={-1}>
     <div className="ev-case-head">
-      <h2 aria-live="polite">{topic || (core ? "Original tasks" : transferRun(models[0].run) ? "New studies" : briefRun(models[0].run) ? "Decision briefs" : evidence ? "Evidence cases" : "Scenarios")} <span>{questions.length}</span></h2>
+      <h2 aria-live="polite">{topic || (core ? "Original tasks" : planRun(models[0].run) ? "Combined decisions" : transferRun(models[0].run) ? "New studies" : briefRun(models[0].run) ? "Decision briefs" : evidence ? "Evidence cases" : "Scenarios")} <span>{questions.length}</span></h2>
       <div className="ev-toolbar">
         <SearchBox value={params.get("case") ?? ""} onChange={s => setParams({ ...context, case: s })} placeholder={"Search " + noun} />
         <select aria-label={"Filter " + noun} value={models.length < 2 && params.get("outcome") === "changed" ? "" : params.get("outcome") ?? ""}

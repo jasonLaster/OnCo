@@ -143,6 +143,8 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
         {(paired.gained + paired.lost) > 0 && <button className="subtle" onClick={() => review("skill")}>Review changes</button>}
       </div>}
       <p className="ev-caption">{criteria[grade]} Fields count individual numbers{brief ? ", choices and unknowns" : " and choices"}. Sources count correctly matched study IDs.</p>
+      {set === "plans" && <p className="ev-caption">Six synthetic decisions combine timing, risk and access.
+        They reuse earlier studies. Scores test what can be calculated from the information available at each step.</p>}
       {set === "transfer" && <p className="ev-caption">These eight questions draw on 18 publications absent from the earlier answer keys.
         Only the two graph conditions have access to recorded source conflicts.</p>}
       {brief && history && <BriefRepeats run={run} rows={rows} history={history} params={params} />}

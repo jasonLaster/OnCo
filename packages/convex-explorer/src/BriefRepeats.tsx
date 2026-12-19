@@ -1,14 +1,19 @@
 import { useQuery } from "convex/react";
 import { groupDecisions } from "./DecisionResults";
-import { evidenceSet, repeatSize, evals, evidenceGrade, evidenceOpus, evidenceTools, modelSuite, sample, type EvalCase, type Run } from "./evalData";
+import { evidenceSet, repeatSize, evals, evidenceGrade, evidenceOpus, evidenceTools, isOpus, modelSuite, sample, type EvalCase, type Run } from "./evalData";
 import { buildUrl } from "./router";
 
 type Attempt = { run: Run; rows: EvalCase[] };
 const arms = evidenceTools.slice(3);
 
-// Keep a five-condition result as the anchor. Only the first two matching
-// graph pairs after it and before the next full run can be repeats. Do not
-// choose attempts by pass rate, or combine versions of the skill or dataset.
+function interrupted(r: Run) {
+  return r.status === "complete" && r.dirty === false && !r.exclusion && r.exit === 1 &&
+    arms.some(([arm]) => r.metrics.some(m => m.name === arm + " errors" && m.value > 0));
+}
+
+// Use the first two complete graph pairs after this five-way anchor. An
+// invocation that never returned an answer cannot measure repeatability.
+// Keep those runs visible and never skip a returned answer based on score.
 export function briefRepeats(run: Run, history: Run[]) {
   const count = repeatSize(run);
   if (!count || !evidenceOpus([run], evidenceSet(run)) || !history.some(r => r.key === run.key)) return [];
@@ -18,6 +23,7 @@ export function briefRepeats(run: Run, history: Run[]) {
   const candidates: Run[] = [];
   for (const r of later) {
     if (!sample(r)) break;
+    if (interrupted(r)) continue;
     if (r.cases === 2 * count && arms.every(([arm]) => r.metrics.some(m => m.name === arm && m.total === count))) candidates.push(r);
     if (candidates.length === 2) break;
   }
@@ -75,6 +81,11 @@ export function BriefRepeats({ run, rows, history, params }: Attempt & { history
   const attempts = [{ run, rows }, a, b];
   const data = repeatedOutcomes(attempts, params);
   if (!data) return null;
+  // When an invocation fails the archive may only know the Opus alias.
+  // Link these attempts separately and never attribute them to a model version.
+  const failures = history.filter(r => isOpus(r) && sample(r) && interrupted(r) && r.source === "command" &&
+    repeatSize(r) === repeatSize(run) && r.cases === 2 * repeatSize(run)! &&
+    r.commit === run.commit && r.inputs === run.inputs && r.at > run.at && r.at < b.run.at);
   const link = (i: number, id?: string) => buildUrl("evals", "", { suite: modelSuite, set: evidenceSet(run),
     run: attempts[i]!.run.key, grade: evidenceGrade(params.get("grade")) || undefined,
     topic: params.get("topic") ?? undefined, case: id });
@@ -93,6 +104,10 @@ export function BriefRepeats({ run, rows, history, params }: Attempt & { history
       <a href={link(i)}>Attempt {i + 1}</a>
       <span>{v.gained} gained · {v.lost} lost with guidance</span>
     </li>)}</ul>
+    {failures.map(r => <p key={r.key} className="ev-caption">
+      <a href={buildUrl("evals", "", { suite: modelSuite, set: evidenceSet(run), run: r.key })}>Interrupted run</a>
+      {" "}· One or more calls returned no answer. The comparison uses the first three complete attempts.
+    </p>)}
     {data.questions.some(q => q.attempts.some(outcomes => outcomes.includes(false))) &&
       <p className="ev-caption">Select a linked pass count to open the first miss for that question and tool set.</p>}
     <table className="ev-repeat-cases" aria-label="Passes by question over three attempts">

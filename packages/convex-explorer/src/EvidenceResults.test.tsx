@@ -169,6 +169,10 @@ describe("matched repeats of decision briefs", () => {
     expect(evidenceOpus([anchor], "research")).toBeUndefined();
     expect(briefRepeats(anchor, [next(21), third, second, anchor, next(15)])).toEqual([second, third]);
     expect(briefRepeats(anchor, [anchor, second, second])).toEqual([]);
+    const interrupted = { ...second, exit: 1, metrics: [...second.metrics, count("full-graph errors", 1)] };
+    expect(briefRepeats(anchor, [anchor, interrupted, third, next(21)])).toEqual([third, next(21)]);
+    expect(briefRepeats(anchor, [anchor, { ...second, exit: 1 }, third, next(21)])).toEqual([]);
+    expect(briefRepeats(anchor, [anchor, { ...second, metrics: [...second.metrics, count("full-graph tool errors", 1)] }, third, next(21)])).toEqual([]);
     for (const patch of [{ exclusion: { reason: "removed", at: "" } }, { cases: 18 }, { inputs: "other" },
       { commit: "changed" }, { dirty: true }, { exit: 1 }, { status: "error" as const }, { variant: "Opus · 5.4" },
       { at: "2026-12-18T17:00:00Z" }, { metrics: [] }, { mode: "Open research · 8 lookups · sample" }]) {
@@ -243,4 +247,27 @@ it("identifies the original registry ambiguity from the archived field without f
   expect(original).toContain("Ambiguous trial request");
   expect(original).toContain("https://clinicaltrials.gov/study/NCT04434040");
   expect(render("Randomized postoperative Trodelvy plus pembrolizumab study")).not.toContain("Ambiguous trial request");
+});
+
+it("keeps combined decisions separate from reused publications, with three questions per topic", () => {
+  const anchor = make(6, "Combined decisions", { at: "2026-12-18T18:00:00Z" });
+  const next = (hour: number) => make(6, "Combined decisions · sample", { key: "sample" + hour,
+    at: "2026-12-18T" + hour + ":00:00Z", cases: 12, metrics: anchor.metrics.filter(m => m.name.endsWith("graph")) });
+  const other = make(8, "New studies");
+  const picks = [next(19), next(20)];
+  const history = [other, ...picks, anchor];
+  expect(evidenceOpus(history, "plans")).toBe(anchor);
+  expect(evidenceOpus(history, "transfer")).toBe(other);
+  expect(evidenceOpus([make(8, "Combined decisions")], "plans")).toBeUndefined();
+  expect(briefRepeats(anchor, history)).toEqual(picks);
+  const qs = Array.from({ length: 3 }, (_, i) => rows.map(r => ({
+    ...r, id: r.id + i, group: r.group!.replace("research", "plan"),
+  }))).flat();
+  const attempts = [{ run: anchor, rows: qs }, ...picks.map(run => ({ run, rows: qs.filter(r => r.group.endsWith("graph")) }))];
+  const p = new URLSearchParams("set=plans&topic=nipple&grade=answer");
+  expect(runUrl(anchor, undefined, p)).toContain("set=plans");
+  expect(html(<ModelSets run={anchor} params={p} />)).toContain('aria-label="Combined decisions" aria-current="page"');
+  expect(repeatedOutcomes(attempts, p)?.count).toBe(3);
+  expect(repeatedOutcomes(attempts, new URLSearchParams())?.count).toBe(6);
+  expect(evidenceBreakdown(anchor, qs, p)?.paired).toEqual({ gained: 0, lost: 0, total: 3 });
 });

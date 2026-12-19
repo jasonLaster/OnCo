@@ -77,7 +77,7 @@ export function evalName(suite: Suite) {
 export function matchesEval(suite: Suite, search: string) {
   const fields = [suite.id, suite.name, suite.description, suite.family, suite.entry, evalName(suite)];
   if (suite.id === modelSuite) {
-    fields.push("compare models side by side Claude Opus without tools no tools bare simple RAG paper retrieval entities results OnCo full argument graph graph skill guided graph evidence challenge source roles open research studies lookup budget new studies transfer decision briefs uncertainty unsupported estimates repeatability",
+    fields.push("compare models side by side Claude Opus without tools no tools bare simple RAG paper retrieval entities results OnCo full argument graph graph skill guided graph evidence challenge source roles open research studies lookup budget combined decisions treatment plans new studies transfer decision briefs uncertainty unsupported estimates repeatability",
       "clinical decisions decision scenarios nipple margin recurrence radiation timing risk adjuvant planning olaparib Trodelvy sacituzumab govitecan capecitabine",
       ...suite.recent.map(r => r.variant ?? ""));
   }
@@ -103,6 +103,10 @@ export const evidenceTools = [...modelTools, ["guided-graph", "Graph + skill", "
 export const evidenceTopics = { nipple: "Margin evidence", adjuvant: "Adjuvant evidence" } as const;
 export const researchTopics = { nipple: "Margin research", adjuvant: "Adjuvant research" } as const;
 export const briefTopics = { nipple: "Margin brief", adjuvant: "Adjuvant brief" } as const;
+export const planTopics = { nipple: "Margin plan", adjuvant: "Adjuvant plan" } as const;
+export function planRun(r?: Run) {
+  return r?.suite === modelSuite && (r.mode === "Combined decisions" || r.mode === "Combined decisions · sample");
+}
 export const transferTopics = { nipple: "Margin transfer", adjuvant: "Adjuvant transfer" } as const;
 export function transferRun(r?: Run) {
   return r?.suite === modelSuite && (r.mode === "New studies" || r.mode === "New studies · sample");
@@ -111,7 +115,7 @@ export function briefRun(r?: Run) {
   return r?.suite === modelSuite && (r.mode === "Decision briefs" || r.mode === "Decision briefs · sample");
 }
 export function repeatSize(r: Run) {
-  return transferRun(r) ? 8 : briefRun(r) ? 10 : undefined;
+  return planRun(r) ? 6 : transferRun(r) ? 8 : briefRun(r) ? 10 : undefined;
 }
 export function researchRun(r?: Run) {
   return r?.suite === modelSuite && /^Open research · (8 lookups|unlimited)( · sample)?$/.test(r.mode ?? "");
@@ -120,16 +124,16 @@ export function unlimited(r: Run) {
   return researchRun(r) && !!r.mode?.includes(" · unlimited");
 }
 export function evidenceSet(r: Run) {
-  return transferRun(r) ? "transfer" : briefRun(r) ? "briefs" : researchRun(r) ? "research" : "evidence";
+  return planRun(r) ? "plans" : transferRun(r) ? "transfer" : briefRun(r) ? "briefs" : researchRun(r) ? "research" : "evidence";
 }
 export function evidenceRun(r?: Run) {
-  return transferRun(r) || briefRun(r) || researchRun(r) || (r?.suite === modelSuite && (r.mode === "Evidence challenge" || r.mode === "Evidence challenge · sample"));
+  return planRun(r) || transferRun(r) || briefRun(r) || researchRun(r) || (r?.suite === modelSuite && (r.mode === "Evidence challenge" || r.mode === "Evidence challenge · sample"));
 }
 export function evidenceGrade(key: string | null) {
   return key === "answer" || key === "sources" || key === "strict" ? key : "";
 }
 export function evidenceTopic(key: string | null, set: string | null) {
-  const topics = set === "transfer" ? transferTopics : set === "briefs" ? briefTopics : set === "research" ? researchTopics : evidenceTopics;
+  const topics = set === "plans" ? planTopics : set === "transfer" ? transferTopics : set === "briefs" ? briefTopics : set === "research" ? researchTopics : evidenceTopics;
   return key === "nipple" || key === "adjuvant" ? topics[key] : "";
 }
 export const decisionTopics = { nipple: "Nipple margin", adjuvant: "Adjuvant planning" } as const;

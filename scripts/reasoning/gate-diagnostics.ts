@@ -38,7 +38,9 @@ export function poolFindings(g: ArgumentGraph, models: readonly DecisionModel[],
 
   // A new result can expose a gap on an older claim or a decision that never cited the new paper.
   const strata = g.citeClosure().filter(r => results.has(r.cited) || results.has(r.stratum));
-  const superseded = claims.flatMap(c => supersededSupport(g, c)).filter(row => results.has(row.supersededBy));
+  // The pool may hold the replacing report, or an interim one whose final report is already recorded.
+  const superseded = claims.flatMap(c => supersededSupport(g, c))
+    .filter(row => results.has(row.supersededBy) || citedBy.has(row.claim));
   const doubts = direct.flatMap(c => openRandomizedDoubts(g, c))
     .filter(d => d.on.result && results.has(d.on.result)).map(d => d.key);
   const numbers = claims.filter(c => touches(c.id))

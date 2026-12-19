@@ -1,0 +1,52 @@
+{
+  "pmid": "38112922",
+  "reviewedBy": "gemini-4-neon",
+  "endpoints": {
+    "Clinical response rate": {
+      "decision": "none",
+      "note": "Physician-defined radiologic or symptomatic clinical response without required confirmation; distinct from RECIST objective response rate (orr)."
+    },
+    "Duration of clinical response": {
+      "decision": "canonical",
+      "canonical": "dor",
+      "evidence": "duration of clinical response (DoCR; time from when the investigator first assessed the patient as responding to the date of progression or death from any cause, in the absence of progression)."
+    },
+    "Time to study treatment discontinuation or death": {
+      "decision": "none",
+      "note": "Composite time-to-event endpoint of study treatment discontinuation or death (TDT), distinct from treatment-duration and treatment-discontinuation."
+    },
+    "Time to first subsequent treatment or death": {
+      "decision": "canonical",
+      "canonical": "tfst",
+      "evidence": "time to first subsequent treatment or death (TFST; time from first dose of olaparib to first subsequent treatment commencement or death);"
+    },
+    "Time to second progression or death (PFS2)": {
+      "decision": "canonical",
+      "canonical": "pfs2",
+      "evidence": "PFS2 (time from first dose of olaparib to the earliest progression event after the event used for the primary endpoint or death from any cause);"
+    },
+    "Time to second subsequent treatment or death": {
+      "decision": "none",
+      "note": "Time to second subsequent treatment or death (TSST) has no canonical endpoint id."
+    },
+    "Any treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Treatment-emergent AEs (TEAEs) were defined as those with an onset date or a pre-existing AE worsening following the first dose of study treatment through to 30 days after the last dose of study treatment."
+    },
+    "Grade 3 or higher anaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most frequent grade 3 or higher TEAEs (reported in at least 2% of patients) were anemia (n = 34 [13.3%]) and neutropenia (n = 16 [6.3%])."
+    },
+    "Grade 3 or higher neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most frequent grade 3 or higher TEAEs (reported in at least 2% of patients) were anemia (n = 34 [13.3%]) and neutropenia (n = 16 [6.3%])."
+    },
+    "Dose modification due to treatment-emergent adverse event": {
+      "decision": "none",
+      "note": "Combines dose interruptions and dose reductions due to a TEAE, so neither ae-dose-interruption nor ae-dose-reduction alone fits."
+    }
+  }
+}

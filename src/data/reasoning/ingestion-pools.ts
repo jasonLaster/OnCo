@@ -359,3 +359,4 @@ import { pool531 } from "./ingestion-backfill-pool531-trials-2026-12-18"; ingest
 import { pool532 } from "./ingestion-backfill-pool532-trials-2026-12-18"; ingestionPools.push(pool532);
 import { pool534 } from "./ingestion-backfill-pool534-trials-2026-12-18"; ingestionPools.push(pool534);
 import { pool533 } from "./ingestion-backfill-pool533-trials-2026-12-18"; ingestionPools.push(pool533);
+import { pool536 } from "./ingestion-backfill-pool536-trials-2026-12-18"; ingestionPools.push(pool536);

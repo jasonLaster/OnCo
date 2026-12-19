@@ -4,7 +4,7 @@
  * and utilities are invented inputs for arithmetic tests, never clinical estimates.
  * Only decisionPrompt() crosses the model boundary. Do not import this in MCP.
  */
-export type DecisionGroup = "Nipple margin" | "Adjuvant planning";
+export type DecisionGroup = "Nipple margin" | "Adjuvant planning" | "Margin evidence" | "Adjuvant evidence";
 type NumberField = { label: string; value: number; decimals: number };
 type Choice = { label: string; value: string; options: string[] };
 export type Decision = {
@@ -17,11 +17,13 @@ export type Decision = {
   safeguards: Record<string, Choice>;
   sources: string[];
   requireSource?: boolean;
+  // When present, each named field identifies a different role in the comparison.
+  references?: Record<string, { label: string; id: string }>;
   explanation: string;
 };
 
-const num = (label: string, value: number, decimals = 1): NumberField => ({ label, value, decimals });
-const pick = (label: string, value: string, ...others: string[]): Choice =>
+export const num = (label: string, value: number, decimals = 1): NumberField => ({ label, value, decimals });
+export const pick = (label: string, value: string, ...others: string[]): Choice =>
   ({ label, value, options: [value, ...others].sort() });
 const margin = "Nipple margin", drugs = "Adjuvant planning";
 const mix = (p: number, present: number, absent: number) => p * present + (1 - p) * absent;

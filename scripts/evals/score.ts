@@ -282,7 +282,8 @@ export function project(id: string, data: unknown): Score {
     if (Array.isArray(r.papers)) a.push(metric("Papers", r.papers.length));
     score.gate = bool(r.accepted);
   } else if (id === "agent-ablation") {
-    const decisions = r.set === "decisions";
+    const evidence = r.set === "evidence";
+    const decisions = r.set === "decisions" || evidence;
     const dual = !decisions && r.citationPolicy === "corpus-and-task";
     for (const arm of list(s.table)) {
       pair(a, (r.citationPolicy === "task-allowlist" ? "Task allowlist · " : "") + arm.arm, arm.passed, arm.total);
@@ -301,6 +302,11 @@ export function project(id: string, data: unknown): Score {
         pair(a, "Decisions · " + arm.arm, arm.caveatPass, arm.total);
         pair(a, "Evidence limits · " + arm.arm, arm.trapAvoided, arm.total);
         const responses = list(r.results).filter(x => x.arm === arm.arm);
+        if (evidence) {
+          pair(a, "Answer · " + arm.arm, responses.filter(x => !x.error && obj(x.grade).answerPass === true).length, responses.length);
+          pair(a, "Sources · " + arm.arm, responses.filter(x => !x.error && obj(x.grade).citationPass === true).length, responses.length);
+          continue;
+        }
         if (responses.some(x => typeof obj(x.grade).strictPass === "boolean")) {
           for (const group of ["", "Nipple margin", "Adjuvant planning"]) {
             const subset = responses.filter(x => !group || x.category === group);
@@ -314,7 +320,8 @@ export function project(id: string, data: unknown): Score {
       }
     }
     if (decisions) for (const group of list(s.categories)) {
-      if (group.category !== "Nipple margin" && group.category !== "Adjuvant planning") continue;
+      const topics = evidence ? ["Margin evidence", "Adjuvant evidence"] : ["Nipple margin", "Adjuvant planning"];
+      if (!topics.includes(String(group.category))) continue;
       for (const arm of list(group.table)) pair(a, group.category + " · " + arm.arm, arm.passed, arm.total);
     }
     for (const x of list(r.results)) {
@@ -323,9 +330,11 @@ export function project(id: string, data: unknown): Score {
       value(metrics, "Tool calls", x.toolCalls);
       // Older runs captured a total only. Never assume all graph-arm calls
       // reached the graph, or infer zero when the split wasn't recorded.
-      if (x.arm === "full-graph" && numeric(x.toolCalls) && numeric(x.graphCalls) &&
+      if ((x.arm === "full-graph" || (evidence && x.arm === "guided-graph")) && numeric(x.toolCalls) && numeric(x.graphCalls) &&
         Number.isInteger(x.graphCalls) && x.graphCalls >= 0 && x.graphCalls <= x.toolCalls) {
         value(metrics, "Graph-only calls", x.graphCalls);
+        if (evidence && numeric(x.graphReads) && Number.isInteger(x.graphReads) && x.graphReads >= 0 && x.graphReads <= x.graphCalls)
+          value(metrics, "Graph reads", x.graphReads);
       }
       if (numeric(x.duration_ms)) metrics.push(metric("Time", x.duration_ms, "ms"));
       if (decisions) {
@@ -334,11 +343,23 @@ export function project(id: string, data: unknown): Score {
         // identifiers from the response, or raw tool output in the public case list.
         const missed = (key: string) => Array.isArray(grade[key]) ? grade[key].filter(n =>
           typeof n === "string" && /^[a-zA-Z]{1,32}$/.test(n)).join(", ") : "";
+        if (evidence) {
+          const misses = (field: string) => Array.isArray(grade[field]) ? grade[field].length : 0;
+          const wrong = misses("missingFigures") + misses("missingCaveats") + misses("traps");
+          value(metrics, "Empty lookups", x.emptyLookups);
+          pair(metrics, "Answer", !x.error && grade.answerPass ? 1 : 0, 1);
+          pair(metrics, "Sources", !x.error && grade.citationPass ? 1 : 0, 1);
+          if (numeric(grade.answerFields)) pair(metrics, "Answer fields", grade.answerFields - wrong, grade.answerFields);
+          if (numeric(grade.numberFields)) pair(metrics, "Numbers", grade.numberFields - misses("missingFigures"), grade.numberFields);
+          if (numeric(grade.choiceFields)) pair(metrics, "Decisions and limits", grade.choiceFields - misses("missingCaveats") - misses("traps"), grade.choiceFields);
+          if (numeric(grade.sourceFields)) pair(metrics, "Source roles", grade.sourceFields - misses("missingReferences"), grade.sourceFields);
+        }
         const fields = [
-          grade.figurePass === false && "Arithmetic (" + missed("missingFigures") + ")",
+          grade.figurePass === false && (evidence ? "Numbers (" : "Arithmetic (") + missed("missingFigures") + ")",
           grade.caveatPass === false && "Decision (" + missed("missingCaveats") + ")",
           grade.trapAvoided === false && "Evidence limit (" + missed("traps") + ")",
-          grade.citationPass === false && "Source check",
+          grade.citationPass === false && (evidence && missed("missingReferences") ?
+            "Source (" + missed("missingReferences") + ")" : "Source check"),
         ].filter(Boolean);
         if (grade.extraText === true) fields.push("Extra text outside JSON");
         if (typeof grade.strictPass === "boolean") pair(metrics, "Strict response", grade.strictPass ? 1 : 0, 1);

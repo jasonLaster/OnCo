@@ -1,6 +1,7 @@
 import type { Task, Category } from "./tasks";
 import type { Decision } from "./decisions";
-import { arms, type Arm } from "./mcp-server";
+import { arms } from "./mcp-server";
+import { conditions, type Condition } from "./conditions";
 
 // Verify cited PMIDs and NCTs against either the task allowlist or the full verified corpus registry
 // (so citing a real related trial NCT like NCT04622319 or NCT01808573 passes, while fabricated IDs fail).
@@ -32,12 +33,12 @@ export function gradeAnswer(task: Task, answer: string, verifiedCorpusIds?: Read
 }
 
 export type Result = {
-  arm: Arm; id: string; category: Category | Decision["category"]; grade: ReturnType<typeof gradeAnswer>; error?: string; toolCalls?: number; toolErrors?: number;
+  arm: Condition; id: string; category: Category | Decision["category"]; grade: ReturnType<typeof gradeAnswer>; error?: string; toolCalls?: number; toolErrors?: number;
 };
 const metrics = ["figurePass", "caveatPass", "trapAvoided", "citationPass", "overallPass"] as const;
 
 export function summarizeRun(results: Result[]) {
-  const active = arms.filter(arm => results.some(r => r.arm === arm));
+  const active = conditions.filter(arm => results.some(r => r.arm === arm));
   const categories = [...new Set(results.map(r => r.category))];
   const tally = (rows: Result[]) => {
     const table = active.map(arm => {
@@ -58,6 +59,14 @@ export function summarizeRun(results: Result[]) {
       });
       return { label: "D - " + "ABC"[i], difference: pairs.reduce((a, b) => a + b, 0), paired: pairs.length };
     });
+    if (active.includes("guided-graph")) {
+      const guided = rows.filter(r => r.arm === "guided-graph");
+      const paired = guided.flatMap(g => {
+        const plain = full.find(r => r.id === g.id);
+        return plain ? [Number(!g.error && g.grade.overallPass) - Number(!plain.error && plain.grade.overallPass)] : [];
+      });
+      deltas.push({ label: "E - D", difference: paired.reduce((a, b) => a + b, 0), paired: paired.length });
+    }
     return { table, deltas };
   };
   return { ...tally(results), categories: categories.map(category =>
@@ -66,7 +75,7 @@ export function summarizeRun(results: Result[]) {
 
 export function report(results: Result[], model: string) {
   const summary = summarizeRun(results);
-  const header = ["Category", ...summary.table.map(t => "ABCD"[arms.indexOf(t.arm)] + " " + t.arm),
+  const header = ["Category", ...summary.table.map(t => "ABCDE"[conditions.indexOf(t.arm)] + " " + t.arm),
     ...summary.deltas.map(d => d.label)];
   const row = (title: string, s: Pick<typeof summary, "table" | "deltas">) =>
     [title, ...s.table.map(t => t.total ? t.passed + "/" + t.total : "—"),
@@ -80,7 +89,9 @@ export function report(results: Result[], model: string) {
     "## Checks passed",
     md([["Arm", "Tasks", ...metrics, "CLI errors", "Tool calls", "Tool errors"], ...summary.table.map(t =>
       [t.arm, t.total, ...metrics.map(m => (t as Record<string, number | string>)[m]), t.errors, t.calls, t.toolErrors])]),
-    results.some(r => r.category === "Nipple margin" || r.category === "Adjuvant planning")
+    results.some(r => r.category === "Margin evidence" || r.category === "Adjuvant evidence")
+      ? "Evidence challenge. E and D have identical tools. E also receives the graph skill. Each source must match its requested role. Tool calls earn no credit."
+      : results.some(r => r.category === "Nipple margin" || r.category === "Adjuvant planning")
       ? "Synthetic decision scenarios. Checks cover calculations, choices, evidence limits and required identifiers. Explanations need human review. Scores do not validate a treatment plan."
       : "Checks are deterministic text matches against a fixed corpus snapshot. They do not certify clinical correctness.",
   ].join("\n\n") + "\n";

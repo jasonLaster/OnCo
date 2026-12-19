@@ -30,14 +30,16 @@ const spec = new Map([
   ["get_entity", tool(entity, "Read an entity by ID.", { id: key }, true)],
   ["get_paper_results", tool(entity, "Read extracted numeric results and source passages by PMID.", { pmid }, true)],
   ["search_claims", tool(full, "Find claims, cohort IDs and decision models by keywords. Filter by cancer or drug ID or kind (including absence, cohort, model).", { query: key.optional(), cancer: key.optional(), drug: key.optional(), kind: key.optional(), limit })],
-  ["get_claim", tool(full, "Read evidence, premises, applicability, defeaters and searches for a claim.", { id: key })],
-  ["get_cohort", tool(full, "Read population relationships and protocol eligibility.", { id: key })],
-  ["get_supersession", tool(full, "Trace earlier and later estimates by result ID or PMID.", { resultIdOrPmid: key })],
-  ["evaluate_decision", tool(full, "Compare options and validate each plan. Supply modelId alone to see acceptable situation fields and options. Situation uses cancer ID and arrays of categorical values. Atoms are measurements or history.", {
-    modelId: key, patientSituation: z.record(key, z.unknown()).optional(),
+  ["get_claim", tool(full, "Open a claim with its evidence and limitations. Use view=map for linked premises, PMIDs, cohorts, objections and later results.", {
+    id: key, view: z.enum(["map", "full"]).optional(),
+  }, true)],
+  ["get_cohort", tool(full, "Read population relationships and protocol eligibility.", { id: key }, true)],
+  ["get_supersession", tool(full, "Trace earlier and later estimates by result ID or PMID.", { resultIdOrPmid: key }, true)],
+  ["evaluate_decision", tool(full, "Compare options and validate each plan. Supply modelId alone to see acceptable situation fields and options. Supply modelId and fieldQuery alone to find categorical input names and values by substring. Situation uses cancer ID and arrays of categorical values. Atoms are measurements or history.", {
+    modelId: key, fieldQuery: key.optional(), patientSituation: z.record(key, z.unknown()).optional(),
     priorDrugs: z.array(key).optional(), atoms: z.record(key, z.union([key, z.number()])).optional(),
     selectedOptionIds: z.array(key).min(1).optional(),
-  })],
+  }, true)],
 ]);
 
 // The graph arm can also use entity tools. Its name alone says nothing about
@@ -57,7 +59,8 @@ export async function invoke(arm: Arm, name: string, args: unknown) {
   const t = spec.get(name);
   if (!t?.allowed.includes(arm)) throw new Error("Tool unavailable");
   const parsed = t.schema.safeParse(args);
-  if (!parsed.success) throw new Error("Invalid arguments");
+  if (!parsed.success || (parsed.data.fieldQuery && ["patientSituation", "priorDrugs", "atoms", "selectedOptionIds"]
+    .some(k => parsed.data[k] !== undefined))) throw new Error("Invalid arguments");
   // Initialize stdio before loading the corpus. No benchmark tasks or grader imported.
   const { lookup } = await import("./corpus");
   return lookup(arm, name, parsed.data);
@@ -114,12 +117,15 @@ export async function handle(arm: Arm, line: string, log?: string) {
     case "tools/call": {
       const tool = typeof params.name === "string" ? params.name : "";
       const args = params.arguments ?? {};
-      let text: string, originalBytes: number | undefined, isError = false;
+      let text: string, originalBytes: number | undefined, isError = false, found = false;
       try {
         const value = await invoke(arm, tool, args);
+        found = value != null && value !== "" && !(Array.isArray(value) && !value.length) &&
+          !(typeof value === "object" && "invalidSituation" in value);
         text = typeof value === "string" ? value : JSON.stringify(value ?? null);
         if (spec.get(tool)?.paged) {
           const page = readPage(text, range.parse(args));
+          if (page === "No literal match in the requested text range.") found = false;
           if (page !== text) originalBytes = Buffer.byteLength(text);
           text = page;
         }
@@ -129,7 +135,7 @@ export async function handle(arm: Arm, line: string, log?: string) {
           ? error.message : "Lookup failed. Check IDs and input schema.";
       }
       if (log) appendFileSync(log, JSON.stringify({
-        ts: new Date().toISOString(), arm, tool, args, resultBytes: Buffer.byteLength(text), originalBytes, isError,
+        ts: new Date().toISOString(), arm, tool, args, resultBytes: Buffer.byteLength(text), originalBytes, isError, found,
       }) + "\n");
       return ok({ content: [{ type: "text", text }], isError });
     }

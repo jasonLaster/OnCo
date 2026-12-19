@@ -5,6 +5,7 @@ import { join, relative, resolve } from "node:path";
 import { byEntry, byId, fixtureCommands, lineageBuild, lineageVariant, type Suite } from "./catalog";
 import { bundle, definition, empty, inSandbox, newKey, revision, root, workflowReference, type Bundle, type Run } from "./model";
 import { project, obj, safe } from "./score";
+import { available } from "../eval-agent-ablation/conditions";
 import { defaultModel, modelLabel } from "../eval-agent-ablation/models";
 import { connection, queue, rpc, save } from "./store";
 
@@ -20,12 +21,13 @@ export function writeReceipt(dir: string, receipt: Bundle) {
 export function settings(suite: Suite, args = process.argv.slice(2)) {
   const arg = (key: string) => args.includes(key) ? args[args.indexOf(key) + 1] : args.find(a => a.startsWith(key + "="))?.slice(key.length + 1);
   if (suite.id === "agent-ablation") {
-    const decisions = arg("--set") === "decisions";
+    const set = arg("--set") ?? "core";
+    const decisions = set === "decisions";
     if (decisions && arg("--from-run")) return { mode: "Decision scenarios · regrade" };
     const armNames = new Set(arg("--arms")?.split(","));
     const partial = !!(args.includes("--limit") || arg("--limit") || arg("--case") || process.env.ONCO_EVAL_SAMPLE === "1" ||
-      (armNames.size && !["bare", "paper-rag", "entities", "full-graph"].every(arm => armNames.has(arm))));
-    const name = decisions ? "Decision scenarios" : "Original benchmark";
+      (armNames.size && !available(set).every(arm => armNames.has(arm))));
+    const name = set === "evidence" ? "Evidence challenge" : decisions ? "Decision scenarios" : "Original benchmark";
     return { mode: partial ? name + " · sample" : name, variant: modelLabel(arg("--model") ?? defaultModel) };
   }
   const mode = ["strict", "check", "strict-all-fields", "bounds", "preflight", "verify-gold", "no-supplement"]
@@ -77,6 +79,17 @@ function begin(suite: Suite, options: { mode?: string; variant?: string }) {
     if (suite.id === "ask-retrieval-diag" && obj(data).excluded) base.variant = "Index exclusion";
     if (suite.id === "reasoning") base.variant = safe(obj(data).version);
     if (suite.id === "efficiency" && !custom) base.variant = safe(obj(obj(data).check).wave);
+    if (suite.id === "agent-ablation" && obj(data).set === "evidence") {
+      const results = obj(data).results;
+      const versions = Array.isArray(results) ? results.map(x => {
+        const ids = obj(x).modelIds;
+        return Array.isArray(ids) && ids.length === 1 ? String(ids[0]) : "";
+      }) : [];
+      const name = base.variant;
+      const m = /^claude-(opus|sonnet|haiku)-(\d+)-(\d+)(?:\[1m\])?$/.exec(versions[0] ?? "");
+      if (m && modelLabel(m[1]) === name && versions.every(v => v === versions[0]))
+        base.variant = name + " · " + m[2] + "." + m[3];
+    }
     if (suite.id === "agent-ablation" && base.mode === "Decision scenarios · regrade") {
       const replay = obj(data);
       base.variant = modelLabel(String(replay.model));

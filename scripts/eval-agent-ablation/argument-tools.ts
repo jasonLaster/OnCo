@@ -3,7 +3,8 @@ import { interventionKey } from "../../src/lib/reasoning/argument";
 import { compareOptionsForBoard, envelopeGraph } from "../../src/lib/reasoning/tumor-board";
 import { resolveCohortEnvelope } from "../../src/lib/reasoning/enrolment-envelope";
 import { validatePlan } from "../../src/lib/reasoning/reasoner";
-import { SituationSchema } from "../../src/lib/reasoning/situation";
+import { DIMENSIONS, DIMENSION_NAMES, SituationSchema, dimensionInScope, situationDimensions } from "../../src/lib/reasoning/situation";
+import { optionSituations } from "../../src/lib/reasoning/decision";
 import { rank, type Args } from "./corpus";
 
 function search(a: Args) {
@@ -14,8 +15,9 @@ function search(a: Args) {
     const drugs = [...c.intervention, ...c.comparator].map(interventionKey);
     if (a.drug && !drugs.includes(a.drug)) continue;
     const refs = c.evidence.flatMap(e => e.result ? [e.result, g.results.get(e.result)?.pmid] : []);
+    const related = c.searches.flatMap(s => [s.reading, ...(s.ongoingTrials ?? [])]);
     hits.push({ id: c.id, kind: c.kind, statement: c.statement,
-      keywords: [c.situation.cancer, ...drugs, ...refs, ...c.searches.flatMap(s => s.ongoingTrials)].join(" ") });
+      keywords: [c.situation.cancer, ...drugs, ...refs, ...c.premises, ...related].join(" ") });
   }
   if ((!a.kind || a.kind === "cohort") && !a.drug && !a.cancer) {
     for (const c of g.cohorts.values()) hits.push({ id: c.id, kind: "cohort", statement: c.description, keywords: c.trial ?? "" });
@@ -26,7 +28,7 @@ function search(a: Args) {
       const drugs = m.options.flatMap(o => o.intervention.map(interventionKey));
       if (a.drug && !drugs.includes(a.drug)) continue;
       hits.push({ id: m.id, kind: "model", statement: m.situation.cancer,
-        keywords: [...drugs, ...m.options.map(o => o.label)].join(" ") });
+        keywords: [m.title, ...drugs, ...m.options.map(o => o.label)].join(" ") });
     }
   }
   return rank(hits, a, h => [h.id, h.statement, h.keywords].join(" "))
@@ -64,6 +66,23 @@ export function reason(name: string, a: Args) {
     case "get_claim": {
       const c = g.claims.get(id);
       if (!c) return null;
+      // Keep pointers to both supporting and contrary evidence. The compact
+      // view is for navigation. The original record is still available.
+      if (a.view === "map") return {
+        id, kind: c.kind, statement: c.statement, situation: c.situation,
+        premises: c.premises.map(p => ({ id: p, statement: g.claims.get(p)?.statement })),
+        assumptions: c.assumptions ?? c.assumption,
+        objections: g.defeatersOn(c).map(d => ({ id: d.id, status: d.status, statement: d.statement, basis: d.basis })),
+        evidence: c.evidence.map(e => {
+          const row = e.result ? g.results.get(e.result) : undefined;
+          const r = row?.result;
+          return { ...e, pmid: row?.pmid, gaps: g.lineGaps(c, e),
+            cohort: r && "cohort" in r ? r.cohort : undefined,
+            endpoint: r && "endpoint" in r ? r.endpoint : undefined,
+            laterResult: e.result ? g.supersededBy(e.result) : undefined };
+        }),
+        searches: c.searches,
+      };
       return { ...c, defeaters: g.defeatersOn(c), doubts: g.doubts(c),
         ongoingTrials: c.searches.flatMap(s => s.ongoingTrials ?? []),
         evidence: c.evidence.map(e => ({ ...e, gaps: g.lineGaps(c, e),
@@ -78,7 +97,19 @@ export function reason(name: string, a: Args) {
     case "evaluate_decision": {
       const model = decisionModels.find(m => m.id === a.modelId);
       if (!model) return null;
-      if (!a.patientSituation) return model;
+      // Let callers discover the schema, including gates absent from the
+      // model's entry criteria, without guessing patient values.
+      const fields = situationDimensions(model.situation, ...model.options.flatMap(optionSituations));
+      if (a.fieldQuery) {
+        const q = a.fieldQuery.toLowerCase().replace(/[^a-z0-9]/g, "");
+        return DIMENSION_NAMES.filter(k => fields.includes(k) || dimensionInScope(k, model.situation.cancer))
+          .filter(k => q && [k, ...DIMENSIONS[k]].some(term => term.toLowerCase().replace(/[^a-z0-9]/g, "").includes(q)))
+          .map(field => ({ field, values: DIMENSIONS[field] }));
+      }
+      if (!a.patientSituation) return { ...model, inputGuide: {
+        cancer: model.situation.cancer, categoricalArrays: Object.fromEntries(fields.map(f => [f, DIMENSIONS[f]])),
+        otherFields: "Use fieldQuery with part of a field name or category to look up additional situation inputs.",
+      } };
       const parsed = SituationSchema.safeParse(a.patientSituation);
       if (!parsed.success) return { invalidSituation: parsed.error.issues };
       const patient = parsed.data;

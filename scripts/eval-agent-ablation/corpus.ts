@@ -6,6 +6,7 @@ type Hit = { id?: string; kind?: string; name?: string; pmid?: string; nct?: str
 export type Args = {
   query?: string; cancer?: string; drug?: string; kind?: string; limit?: number;
   id?: string; pmid?: string; modelId?: string; resultIdOrPmid?: string;
+  view?: "map" | "full"; fieldQuery?: string;
   patientSituation?: unknown; atoms?: Record<string, string | number>;
   priorDrugs?: string[]; selectedOptionIds?: string[];
 };

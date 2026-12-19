@@ -242,7 +242,7 @@ test("only projected read tools allow window controls and malformed requests nev
     const fields = t.inputSchema.properties as Record<string, unknown>;
     return fields.offset && fields.find;
   }).map(t => t.name);
-  expect(names.sort()).toEqual(["get_entity", "get_paper_results", "read_paper"]);
+  expect(names.sort()).toEqual(["evaluate_decision", "get_claim", "get_cohort", "get_entity", "get_paper_results", "get_supersession", "read_paper"]);
   const call = (name: string, args: unknown) => handle("entities", JSON.stringify({
     id: 1, jsonrpc: "2.0", method: "tools/call", params: { name, arguments: args },
   }));

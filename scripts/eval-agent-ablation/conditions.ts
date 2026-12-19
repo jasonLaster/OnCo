@@ -1,0 +1,51 @@
+import { readFileSync } from "node:fs";
+import { arms, graphOnly, type Arm } from "./mcp-server";
+
+// A fifth experimental condition, not a fifth tool permission level.
+export const conditions = [...arms, "guided-graph"] as const;
+export type Condition = typeof conditions[number];
+export const permission = (condition: Condition): Arm => condition === "guided-graph" ? "full-graph" : condition;
+
+export function available(set: string) {
+  return set === "evidence" ? conditions : arms;
+}
+
+// Rotate the first condition so the guided run is not always scheduled last.
+// The CLI sessions remain independent and never share a transcript.
+export function schedule<T>(tasks: T[], selected: Condition[], rotate: boolean) {
+  return tasks.flatMap((task, index) => selected.map((_, i) =>
+    ({ task, arm: selected[(i + (rotate ? index : 0)) % selected.length] })));
+}
+
+const instruction = "Answer the research question concisely in English. Use the provided evidence tools if available to verify your answer. Distinguish evidence from inference and state uncertainty. Cite only identifiers you can verify. Use PMID or NCT prefixes. Never guess.";
+let guide: string | undefined;
+export function systemPrompt(condition: Condition) {
+  if (condition !== "guided-graph") return instruction;
+  if (!guide) {
+    const file = new URL("../../.claude/skills/use-onco-graph/SKILL.md", import.meta.url);
+    const body = readFileSync(file, "utf8").replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "").trim();
+    if (!body.startsWith("# ")) throw Error("Invalid graph skill");
+    guide = body;
+  }
+  return instruction + "\n\n" + guide;
+}
+
+type Call = {
+  tool: string; isError: boolean; found: boolean; args?: { patientSituation?: unknown };
+  resultBytes: number; originalBytes?: number;
+};
+export function toolAudit(condition: Condition, calls: Call[]) {
+  const graph = permission(condition) === "full-graph";
+  // Search hits, empty pages, schema inspection and rejected situations are
+  // not evidence reads. This is a diagnostic, never an input to grading.
+  const reads = calls.filter(c => c.found && !c.isError && graphOnly(c.tool) && c.tool !== "search_claims" &&
+    (c.tool !== "evaluate_decision" || !!c.args?.patientSituation));
+  return {
+    toolNames: calls.map(c => c.tool),
+    responseSizes: calls.map(({ resultBytes, originalBytes }) => ({ resultBytes, originalBytes })),
+    toolCalls: calls.length, toolErrors: calls.filter(c => c.isError).length,
+    emptyLookups: calls.filter(c => !c.isError && !c.found).length,
+    graphCalls: graph ? calls.filter(c => graphOnly(c.tool)).length : undefined,
+    graphReads: graph ? reads.length : undefined,
+  };
+}

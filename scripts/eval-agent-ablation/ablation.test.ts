@@ -3,6 +3,7 @@ import { graph } from "../../src/lib/graph";
 import { argumentGraph, decisionModels } from "../../src/data/reasoning";
 import { paperResults } from "../../src/data/paper-results";
 import { optionSituations } from "../../src/lib/reasoning/decision";
+import { evidence } from "./evidence";
 import { tasks, categories } from "./tasks";
 import { gradeAnswer, summarizeRun } from "./grader";
 import { arms, handle, invoke, listTools } from "./mcp-server";
@@ -278,4 +279,31 @@ test("audit records measure UTF-8 output and include blocked calls", async () =>
   } finally {
     rmSync(dir, { recursive: true });
   }
+});
+
+test("each required role is available in the graph or the cited study results", () => {
+  // Some registry and protocol IDs occur only in the body of a dated search.
+  const searchText = [...g.claims.values()].flatMap(c => c.searches.map(s => s.reading)).join(" ");
+  for (const ref of new Set(evidence.flatMap(t => t.sources))) {
+    expect(Object.hasOwn(paperResults, ref) || searchText.includes(ref), ref).toBe(true);
+  }
+});
+
+test("graph navigation finds a premise, later cut, registry gap and valid decision inputs", async () => {
+  const call = (name: string, args: object) => invoke("full-graph", name, args);
+  const m = await call("get_claim", { id: "mst-close", view: "map" });
+  expect(m.premises).toContainEqual(expect.objectContaining({ id: "mst-distance-nipple", statement: expect.any(String) }));
+  expect(m.objections).toContainEqual(expect.objectContaining({ id: "mst-no-distance-guarantee" }));
+  const next = await call("get_claim", { id: "mst-distance-nipple", view: "map" });
+  expect(next.evidence[0].pmid).toBe("33423119");
+  const cuts = await call("get_supersession", { resultIdOrPmid: "36228963" });
+  expect(cuts).toContainEqual(expect.objectContaining({ pmid: "42636977", id: "olympia-os-hr-itt-2026" }));
+  const absence = await call("search_claims", { query: "CAPPA", kind: "absence" });
+  expect(absence).toContainEqual(expect.objectContaining({ id: "no-reported-rct-capecitabine-after-neoadjuvant-pembrolizumab" }));
+  const schema = await call("evaluate_decision", { modelId: "mastectomy-type-decision" });
+  expect(schema.inputGuide.categoricalArrays.nippleMargin).toContain("positive");
+  const fields = await call("evaluate_decision", { modelId: "cml-treatment-decision", fieldQuery: "inhibitor" });
+  expect(fields).toContainEqual(expect.objectContaining({ field: "cyp3a4Comedication", values: expect.arrayContaining(["strong-inhibitor"]) }));
+  await expect(call("evaluate_decision", { modelId: "cml-treatment-decision", fieldQuery: "stage", patientSituation: {} })).rejects.toThrow("Invalid arguments");
+  await expect(invoke("entities", "get_entity", { id: "paper", view: "map" })).rejects.toThrow("Invalid arguments");
 });

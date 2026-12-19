@@ -1,0 +1,53 @@
+{
+  "pmid": "40613752",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Prior surgery": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment",
+      "evidence": "RECIST response rates at week 25 for pexidartinib-treated patients were 34% and 41% for patients with and without prior surgery, respectively"
+    },
+    "No prior surgery": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment",
+      "evidence": "RECIST response rates at week 25 for pexidartinib-treated patients were 34% and 41% for patients with and without prior surgery, respectively"
+    }
+  },
+  "endpoints": {
+    "Best objective response by RECIST": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "The best overall response (OR) was based on RECIST or TVS and determined among all responses recorded from the start of treatment until the last radiographic assessment."
+    },
+    "Disease progression by RECIST": {
+      "decision": "none",
+      "note": "This counts people with progression during treatment. There is no corresponding time or survival estimate."
+    },
+    "Best objective response by tumour volume score": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "The best overall response (OR) was based on RECIST or TVS and determined among all responses recorded from the start of treatment until the last radiographic assessment."
+    },
+    "Disease progression by tumour volume score": {
+      "decision": "none",
+      "note": "This counts people with progression during treatment. There is no corresponding time or survival estimate."
+    },
+    "Time to response by RECIST": {
+      "decision": "none",
+      "note": "The clock ends at response. The time-to-recurrence label would change the outcome."
+    },
+    "AST or ALT at least 3 times the upper limit of normal": {
+      "decision": "none",
+      "note": "The paper reports a combined laboratory threshold for either enzyme."
+    },
+    "AST or ALT at least 5 times the upper limit of normal": {
+      "decision": "none",
+      "note": "The paper reports a combined laboratory threshold for either enzyme."
+    },
+    "Study discontinuation due to an adverse event": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Eleven (14%) patients discontinued due to an AE"
+    }
+  }
+}

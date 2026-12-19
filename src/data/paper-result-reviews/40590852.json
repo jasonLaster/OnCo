@@ -1,0 +1,28 @@
+{
+  "pmid": "40590852",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Gilteritinib": {
+      "decision": "arm",
+      "arm": "Gilteritinib",
+      "record": "article",
+      "evidence": "gilteritinib 120 mg per day or placebo was started in double-blinded fashion.",
+      "drugIds": [
+        "gilteritinib"
+      ]
+    },
+    "Placebo": {
+      "decision": "arm",
+      "arm": "Placebo",
+      "record": "article",
+      "evidence": "gilteritinib 120 mg per day or placebo was started in double-blinded fashion."
+    }
+  },
+  "endpoints": {
+    "Cumulative incidence of relapse": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Competing risks end points (relapse and non-relapse mortality) were summarized using the cumulative incidence function and the subdistribution hazard ratios obtained using Fine-Gray model."
+    }
+  }
+}

@@ -10,7 +10,7 @@ import { Empty, SearchBox, Skeleton } from "./ui";
 import {
   attention, cases, compareCases, date, delta, evals, filterCases, fraction, gateMiss, latestRun, number, sample, source, status, trend, value,
   chartWindow, evalName, filterInputs, historyFilter, matchesEval, modelName, modelTitle, modelPair, modelSuite, sources, studyPeer,
-  briefTopics, compatibleRuns, coreRun, decisionPair, decisionRun, decisionTopics, evidenceGrade, evidenceOpus, evidenceRun, evidenceSet, evidenceTools, evidenceTopic, evidenceTopics, researchTopics, unlimited, hasCorpusGrade, isOpus, modelTools as tools, opusRun, scenarioGrade, scenarioTopic, scoreScope, taskPrefix, toolAudit,
+  briefTopics, transferTopics, compatibleRuns, coreRun, decisionPair, decisionRun, decisionTopics, evidenceGrade, evidenceOpus, evidenceRun, evidenceSet, evidenceTools, evidenceTopic, evidenceTopics, researchTopics, unlimited, hasCorpusGrade, isOpus, modelTools as tools, opusRun, scenarioGrade, scenarioTopic, scoreScope, taskPrefix, toolAudit,
   type Detail, type EvalCase, type EvalInput, type FileCheck, type Metric, type Run, type Suite,
 } from "./evalData";
 import { criteria, ModelSets, ScenarioPrompt, ScenarioTable, toolOutcomes } from "./DecisionResults";
@@ -581,7 +581,7 @@ function SuiteDetail({ suite, params, inline = false }: { suite: Suite; params: 
   const toggle = url(browsing && !view && params.get("suite") === suite.id ? "" : suite.id,
     { ...Object.fromEntries(params), view: browsing ? view : "inputs",
     from: browsing ? undefined : view, input: undefined, ip: undefined,
-    group: !browsing && suite.id === modelSuite ? (["briefs", "research", "evidence"].includes(params.get("set") ?? "") ?
+    group: !browsing && suite.id === modelSuite ? (["transfer", "briefs", "research", "evidence"].includes(params.get("set") ?? "") ?
       evidenceTopic(params.get("topic"), params.get("set")) : scenarioTopic(params.get("topic"))) : undefined });
   const latest = latestRun(suite, params.get("status") === "excluded");
   // Pinning a run or comparison always wins. The catalog only carries the first
@@ -591,7 +591,7 @@ function SuiteDetail({ suite, params, inline = false }: { suite: Suite; params: 
   const runs = history.results.length ? history.results : suite.recent;
   const models = suite.id === modelSuite && auto;
   const requested = params.get("set");
-  const challenge = requested === "briefs" || requested === "evidence" || requested === "research";
+  const challenge = requested === "transfer" || requested === "briefs" || requested === "evidence" || requested === "research";
   const uncapped = requested === "research" && params.get("budget") === "unlimited";
   const core = !challenge && (requested === "core" || params.get("grade") === "task");
   // A topic, grading rule or old case link without a set still addresses the
@@ -602,8 +602,8 @@ function SuiteDetail({ suite, params, inline = false }: { suite: Suite; params: 
   // several pages. Fall back only when we've seen the entire history.
   const exhausted = history.status === "Exhausted";
   const evidence = models && preferEvidence ?
-    evidenceOpus(history.results, challenge ? requested : "briefs", uncapped) ??
-      (!requested && exhausted ? evidenceOpus(history.results, "research") ?? evidenceOpus(history.results, "evidence") : undefined) : undefined;
+    evidenceOpus(history.results, challenge ? requested : "transfer", uncapped) ??
+      (!requested && exhausted ? evidenceOpus(history.results, "briefs") ?? evidenceOpus(history.results, "research") ?? evidenceOpus(history.results, "evidence") : undefined) : undefined;
   const opus = models ? evidence ?? (!challenge && (!preferEvidence || exhausted) ? opusRun(history.results, core) : undefined) : undefined;
   const decisions = models && !challenge && !core && !opus ? decisionPair(history.results) : undefined;
   const seek = models && !opus && history.status === "CanLoadMore";
@@ -704,6 +704,8 @@ export function EvalTabs({ selected, view, params }: { selected?: string; view?:
 }
 
 function modelDescription(params: URLSearchParams) {
+  if (!params.get("view") && params.get("set") === "transfer")
+    return "Can Opus resolve conflicting evidence and model decisions using a different set of studies?";
   if (!params.get("view") && params.get("set") === "briefs")
     return "Can Opus model a decision and recognize what the studies leave unknown?";
   if (!params.get("view") && params.get("set") === "research")
@@ -972,6 +974,7 @@ export function InputList({ rows, params, version }: { rows: EvalInput[]; params
         </>;
         if (row.group === decisionTopics.nipple || row.group === decisionTopics.adjuvant ||
           row.group === evidenceTopics.nipple || row.group === evidenceTopics.adjuvant ||
+          row.group === transferTopics.nipple || row.group === transferTopics.adjuvant ||
           row.group === briefTopics.nipple || row.group === briefTopics.adjuvant ||
           row.group === researchTopics.nipple || row.group === researchTopics.adjuvant) return (
           <details className="ev-input-row" key={key}>

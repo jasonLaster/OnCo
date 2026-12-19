@@ -1,6 +1,6 @@
 import { useQuery } from "convex/react";
 import { groupDecisions } from "./DecisionResults";
-import { briefRun, evals, evidenceGrade, evidenceOpus, evidenceTools, modelSuite, sample, type EvalCase, type Run } from "./evalData";
+import { evidenceSet, repeatSize, evals, evidenceGrade, evidenceOpus, evidenceTools, modelSuite, sample, type EvalCase, type Run } from "./evalData";
 import { buildUrl } from "./router";
 
 type Attempt = { run: Run; rows: EvalCase[] };
@@ -10,14 +10,15 @@ const arms = evidenceTools.slice(3);
 // graph pairs after it and before the next full run can be repeats. Do not
 // choose attempts by pass rate, or combine versions of the skill or dataset.
 export function briefRepeats(run: Run, history: Run[]) {
-  if (!evidenceOpus([run], "briefs") || !history.some(r => r.key === run.key)) return [];
-  const later = history.filter(r => briefRun(r) && r.at > run.at && r.commit === run.commit &&
+  const count = repeatSize(run);
+  if (!count || !evidenceOpus([run], evidenceSet(run)) || !history.some(r => r.key === run.key)) return [];
+  const later = history.filter(r => repeatSize(r) === count && r.at > run.at && r.commit === run.commit &&
     r.inputs === run.inputs && r.variant === run.variant && r.source === "command")
     .sort((a, b) => a.at.localeCompare(b.at));
   const candidates: Run[] = [];
   for (const r of later) {
     if (!sample(r)) break;
-    if (r.cases === 20 && arms.every(([arm]) => r.metrics.some(m => m.name === arm && m.total === 10))) candidates.push(r);
+    if (r.cases === 2 * count && arms.every(([arm]) => r.metrics.some(m => m.name === arm && m.total === count))) candidates.push(r);
     if (candidates.length === 2) break;
   }
   if (candidates.length !== 2 || candidates[0]!.key === candidates[1]!.key ||
@@ -29,22 +30,31 @@ export function briefRepeats(run: Run, history: Run[]) {
 export function repeatedOutcomes(attempts: Attempt[], params: URLSearchParams) {
   if (attempts.length !== 3) return;
   const scope = new URLSearchParams({ topic: params.get("topic") ?? "", grade: evidenceGrade(params.get("grade")) });
-  const results = attempts.map(({ run, rows }) => {
+  const questions = new Map<string, { id: string; title: string }>();
+  const results = attempts.map(({ run, rows }, index) => {
     const pairs = new Map<string, boolean[]>();
     if (rows.length !== run.cases || rows.some(row => row.detail === "Invocation failed")) return pairs;
     for (const item of groupDecisions([{ run, rows }], [], scope)) {
       const pair = item.byModel[0]!.slice(3);
       if (pair.length === 2 && pair.every(r => r?.state === "miss" || r?.state === "pass")) {
-        pairs.set(item.topic + "/" + item.id, pair.map(r => r?.state === "pass"));
+        const key = item.topic + "/" + item.id;
+        if (index === 0) questions.set(key, { id: item.id, title: item.title });
+        pairs.set(key, pair.map(r => r?.state === "pass"));
       }
     }
     return pairs;
   });
   const cases = [...results[0]!.keys()];
-  const count = ["nipple", "adjuvant"].includes(scope.get("topic")!) ? 5 : 10;
+  const size = repeatSize(attempts[0]!.run);
+  if (!size || attempts.some(a => repeatSize(a.run) !== size)) return;
+  const count = ["nipple", "adjuvant"].includes(scope.get("topic")!) ? size / 2 : size;
   if (cases.length !== count || results.some(m => m.size !== count || cases.some(id => !m.has(id)))) return;
   return {
     count,
+    questions: cases.map(id => ({
+      ...questions.get(id)!,
+      attempts: arms.map((_, i) => results.map(m => m.get(id)![i]!)),
+    })),
     arms: arms.map(([arm, label], i) => {
       const scores = cases.map(id => results.filter(m => m.get(id)![i]).length);
       return { arm, label, passed: scores.reduce((sum, n) => sum + n, 0),
@@ -65,19 +75,38 @@ export function BriefRepeats({ run, rows, history, params }: Attempt & { history
   const attempts = [{ run, rows }, a, b];
   const data = repeatedOutcomes(attempts, params);
   if (!data) return null;
+  const link = (i: number, id?: string) => buildUrl("evals", "", { suite: modelSuite, set: evidenceSet(run),
+    run: attempts[i]!.run.key, grade: evidenceGrade(params.get("grade")) || undefined,
+    topic: params.get("topic") ?? undefined, case: id });
   return <details className="ev-criteria ev-repeats">
-    <summary>How consistent were the three attempts?</summary>
+    <summary>Passed all three attempts
+      <span>Graph {data.arms[0]!.always}/{data.count} · With skill {data.arms[1]!.always}/{data.count}</span>
+    </summary>
     <table aria-label="Repeatability across three attempts">
       <thead><tr><th scope="col">Tool set</th><th scope="col">Passes</th><th scope="col">All three</th><th scope="col">Varied</th></tr></thead>
       <tbody>{data.arms.map(r => <tr key={r.arm}><th scope="row">{r.label}</th>
         <td>{r.passed} / {3 * data.count}</td><td>{r.always} / {data.count}</td><td>{r.varied} / {data.count}</td></tr>)}</tbody>
     </table>
-    <p className="ev-caption">Each of the same {data.count} briefs ran three times with and without guidance.
-      “All three” counts briefs that passed every time. “Varied” counts briefs with both a pass and a miss.</p>
+    <p className="ev-caption">Each of the same {data.count} questions ran three times with and without guidance.
+      “All three” counts questions that passed every time. “Varied” counts questions with both a pass and a miss.</p>
     <ul>{data.comparisons.map((v, i) => <li key={i}>
-      <a href={buildUrl("evals", "", { suite: modelSuite, set: "briefs", run: attempts[i]!.run.key,
-        grade: evidenceGrade(params.get("grade")) || undefined, topic: params.get("topic") ?? undefined })}>Attempt {i + 1}</a>
+      <a href={link(i)}>Attempt {i + 1}</a>
       <span>{v.gained} gained · {v.lost} lost with guidance</span>
     </li>)}</ul>
+    {data.questions.some(q => q.attempts.some(outcomes => outcomes.includes(false))) &&
+      <p className="ev-caption">Select a linked pass count to open the first miss for that question and tool set.</p>}
+    <table className="ev-repeat-cases" aria-label="Passes by question over three attempts">
+      <thead><tr><th scope="col">Question</th><th scope="col">Graph</th><th scope="col">With skill</th></tr></thead>
+      <tbody>{data.questions.map(q => <tr key={q.id}>
+        <th scope="row">{q.title}</th>
+        {q.attempts.map((outcomes, i) => {
+          const firstMiss = outcomes.indexOf(false);
+          const result = outcomes.filter(Boolean).length + " / 3";
+          return <td key={arms[i]![0]}>{firstMiss < 0 ? result :
+            <a href={link(firstMiss, q.id)} aria-label={arms[i]![1] + ", " + q.title + " " + result + " passes. Open attempt " + (firstMiss + 1)}>{result}</a>}
+          </td>;
+        })}
+      </tr>)}</tbody>
+    </table>
   </details>;
 }

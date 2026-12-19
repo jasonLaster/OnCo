@@ -77,7 +77,7 @@ export function evalName(suite: Suite) {
 export function matchesEval(suite: Suite, search: string) {
   const fields = [suite.id, suite.name, suite.description, suite.family, suite.entry, evalName(suite)];
   if (suite.id === modelSuite) {
-    fields.push("compare models side by side Claude Opus without tools no tools bare simple RAG paper retrieval entities results OnCo full argument graph graph skill guided graph evidence challenge source roles open research studies lookup budget decision briefs uncertainty unsupported estimates repeatability",
+    fields.push("compare models side by side Claude Opus without tools no tools bare simple RAG paper retrieval entities results OnCo full argument graph graph skill guided graph evidence challenge source roles open research studies lookup budget new studies transfer decision briefs uncertainty unsupported estimates repeatability",
       "clinical decisions decision scenarios nipple margin recurrence radiation timing risk adjuvant planning olaparib Trodelvy sacituzumab govitecan capecitabine",
       ...suite.recent.map(r => r.variant ?? ""));
   }
@@ -103,8 +103,15 @@ export const evidenceTools = [...modelTools, ["guided-graph", "Graph + skill", "
 export const evidenceTopics = { nipple: "Margin evidence", adjuvant: "Adjuvant evidence" } as const;
 export const researchTopics = { nipple: "Margin research", adjuvant: "Adjuvant research" } as const;
 export const briefTopics = { nipple: "Margin brief", adjuvant: "Adjuvant brief" } as const;
+export const transferTopics = { nipple: "Margin transfer", adjuvant: "Adjuvant transfer" } as const;
+export function transferRun(r?: Run) {
+  return r?.suite === modelSuite && (r.mode === "New studies" || r.mode === "New studies · sample");
+}
 export function briefRun(r?: Run) {
   return r?.suite === modelSuite && (r.mode === "Decision briefs" || r.mode === "Decision briefs · sample");
+}
+export function repeatSize(r: Run) {
+  return transferRun(r) ? 8 : briefRun(r) ? 10 : undefined;
 }
 export function researchRun(r?: Run) {
   return r?.suite === modelSuite && /^Open research · (8 lookups|unlimited)( · sample)?$/.test(r.mode ?? "");
@@ -113,16 +120,16 @@ export function unlimited(r: Run) {
   return researchRun(r) && !!r.mode?.includes(" · unlimited");
 }
 export function evidenceSet(r: Run) {
-  return briefRun(r) ? "briefs" : researchRun(r) ? "research" : "evidence";
+  return transferRun(r) ? "transfer" : briefRun(r) ? "briefs" : researchRun(r) ? "research" : "evidence";
 }
 export function evidenceRun(r?: Run) {
-  return briefRun(r) || researchRun(r) || (r?.suite === modelSuite && (r.mode === "Evidence challenge" || r.mode === "Evidence challenge · sample"));
+  return transferRun(r) || briefRun(r) || researchRun(r) || (r?.suite === modelSuite && (r.mode === "Evidence challenge" || r.mode === "Evidence challenge · sample"));
 }
 export function evidenceGrade(key: string | null) {
   return key === "answer" || key === "sources" || key === "strict" ? key : "";
 }
 export function evidenceTopic(key: string | null, set: string | null) {
-  const topics = set === "briefs" ? briefTopics : set === "research" ? researchTopics : evidenceTopics;
+  const topics = set === "transfer" ? transferTopics : set === "briefs" ? briefTopics : set === "research" ? researchTopics : evidenceTopics;
   return key === "nipple" || key === "adjuvant" ? topics[key] : "";
 }
 export const decisionTopics = { nipple: "Nipple margin", adjuvant: "Adjuvant planning" } as const;
@@ -173,7 +180,7 @@ function completeMatrix(r: Run) {
   if (r.source === "study" && !audit) return false;
   if ((!decisionRun(r) && !core && !evidence) || sample(r) || !r.variant || !r.commit || r.dirty !== false || !r.inputs ||
     r.exclusion || r.status !== "complete" || (r.exit !== 0 && !(audit && r.exit === undefined)) || !r.cases || r.cases % tools.length) return false;
-  if (evidence && (r.cases !== (briefRun(r) ? 10 : researchRun(r) ? 12 : 16) * tools.length || r.source !== "command")) return false;
+  if (evidence && (r.cases !== (repeatSize(r) ?? (researchRun(r) ? 12 : 16)) * tools.length || r.source !== "command")) return false;
   // A legacy subset could be missing a sample label. The original bank is frozen at 24 questions.
   if (core && (!r.mode || audit) && r.cases !== 24 * modelTools.length) return false;
   const prefixes = evidence ? ["", "Answer · ", "Sources · "] : core ? (hasCorpusGrade(r) ? [taskPrefix, ""] : [taskPrefix]) : [""];
@@ -192,7 +199,7 @@ export function opusRun(runs: Run[], core: boolean) {
   return runs.find(r => isOpus(r) && !evidenceRun(r) && coreRun(r) === core && completeMatrix(r));
 }
 
-export function evidenceOpus(runs: Run[], set: "briefs" | "research" | "evidence", uncapped = false) {
+export function evidenceOpus(runs: Run[], set: ReturnType<typeof evidenceSet>, uncapped = false) {
   return runs.find(r => isOpus(r) && evidenceRun(r) && evidenceSet(r) === set && unlimited(r) === uncapped && completeMatrix(r));
 }
 

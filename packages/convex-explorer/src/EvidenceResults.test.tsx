@@ -176,3 +176,36 @@ describe("matched repeats of decision briefs", () => {
     expect(html(<ScenarioTable models={[attempts[0]!]} inputs={[]} params={p} />)).toContain(briefTopics.nipple);
   });
 });
+
+describe("testing the graph on different source papers", () => {
+  const anchor = make(8, "New studies", { at: "2026-12-18T18:00:00Z" });
+  const next = (n: number) => make(8, "New studies · sample", { key: "sample" + n,
+    at: "2026-12-18T" + n + ":00:00Z", cases: 16,
+    metrics: anchor.metrics.filter(m => m.name.endsWith("graph")),
+  });
+  const second = next(19), third = next(20);
+  const data = Array.from({ length: 4 }, (_, i) => rows.map(r => ({ ...r,
+    id: r.id + i, group: r.group!.replace("research", "transfer"), title: "Source check " + i }))).flat();
+  const graph = data.filter(r => r.group.endsWith("graph"));
+  it("keeps the 40-answer comparison separate from the earlier briefs and partial repeats", () => {
+    const history = [third, second, make(10, "Decision briefs"), anchor];
+    expect(evidenceOpus(history, "transfer")).toBe(anchor);
+    expect(evidenceOpus([make(10, "New studies"), second, named], "transfer")).toBeUndefined();
+    expect(briefRepeats(anchor, history)).toEqual([second, third]);
+    expect(briefRepeats(anchor, [anchor, third, { ...second, mode: "Decision briefs · sample" }])).toEqual([]);
+    const p = new URLSearchParams("set=transfer&topic=nipple&grade=answer");
+    expect(runUrl(anchor, undefined, p)).toContain("set=transfer");
+    const nav = html(<ModelSets run={anchor} params={p} />);
+    expect(nav).toContain('aria-label="New studies" aria-current="page"');
+    expect(nav).toContain('aria-label="Surgery" aria-current="page"');
+    expect(html(<AgentScores selected={anchor} rows={data} params={p} />)).toContain("18 publications");
+  });
+  it("checks every question across both follow-ups and retains the per-attempt outcomes", () => {
+    const attempts = [{ run: anchor, rows: data }, { run: second, rows: graph }, { run: third, rows: [...graph].reverse() }];
+    const totals = repeatedOutcomes(attempts, new URLSearchParams("set=transfer"));
+    expect(totals?.count).toBe(8);
+    expect(totals?.questions.find(q => q.id === "one0")?.attempts).toEqual([[false, false, false], [true, true, true]]);
+    expect(repeatedOutcomes(attempts, new URLSearchParams("topic=adjuvant&grade=answer"))?.count).toBe(4);
+    expect(repeatedOutcomes([...attempts.slice(0, 2), { run: third, rows: graph.slice(1) }], new URLSearchParams())).toBeUndefined();
+  });
+});

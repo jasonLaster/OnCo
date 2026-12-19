@@ -3,7 +3,7 @@ import { Check, ChevronDown, Link2, X } from "lucide-react";
 import { buildUrl, setParams } from "./router";
 import { SearchBox } from "./ui";
 import {
-  briefRun, caseKey, coreRun, decisionRun, decisionTopics, evidenceGrade, evidenceRun, evidenceSet, evidenceTools, evidenceTopic, unlimited, hasCorpusGrade, modelTitle, modelSuite, modelTools, scenarioGrade, scenarioRows, uniqueCases,
+  briefRun, transferRun, repeatSize, caseKey, coreRun, decisionRun, decisionTopics, evidenceGrade, evidenceRun, evidenceSet, evidenceTools, evidenceTopic, unlimited, hasCorpusGrade, modelTitle, modelSuite, modelTools, scenarioGrade, scenarioRows, uniqueCases,
   type EvalCase, type EvalInput, type Run,
 } from "./evalData";
 
@@ -13,7 +13,7 @@ export function ModelSets({ run, params }: { run: Run; params: URLSearchParams }
   const { topic, strict } = scenarioGrade(run, params);
   const grade = evidence ? evidenceGrade(params.get("grade")) || undefined : strict ? "strict" : undefined;
   const pages = [
-    ["briefs", "Briefs", "Decision briefs"], ["research", "Open", "Open research"], ["evidence", "Studies", "Named studies"],
+    ["transfer", "New studies", "New studies"], ["briefs", "Briefs", "Decision briefs"], ["research", "Open", "Open research"], ["evidence", "Studies", "Named studies"],
     ["decisions", "Decisions", "Decisions"], ["core", "Core", "Original benchmark"],
   ] as const;
   return <>
@@ -27,7 +27,7 @@ export function ModelSets({ run, params }: { run: Run; params: URLSearchParams }
     {(evidence || decisions) && <div role="navigation" className="ev-question-topics" aria-label="Clinical topic">
       {(["", "nipple", "adjuvant"] as const).map(key => {
         const active = key ? topic === (evidence ? evidenceTopic(key, current) : decisionTopics[key]) : !topic;
-        const label = key ? decisionTopics[key] : evidence ? "All cases" : "All decisions";
+        const label = key === "nipple" && current === "transfer" ? "Surgery" : key ? decisionTopics[key] : evidence ? "All cases" : "All decisions";
         return <a key={key} aria-label={label} aria-current={active ? "page" : undefined}
           href={buildUrl("evals", "", { suite: modelSuite, set: current, topic: key, grade, budget: unlimited(run) ? "unlimited" : undefined,
             run: params.get("run") ?? undefined, compare: decisions ? params.get("compare") ?? undefined : undefined })}>
@@ -246,7 +246,7 @@ export function ScenarioTable({ models, inputs, params }: {
   const context = evidence ? { set: evidenceSet(models[0].run), budget: unlimited(models[0].run) ? "unlimited" : undefined } : {};
   return <section className="ev-panel ev-scenarios" data-paired={!solo} data-evidence={evidence} id="eval-cases" tabIndex={-1}>
     <div className="ev-case-head">
-      <h2 aria-live="polite">{topic || (core ? "Original tasks" : briefRun(models[0].run) ? "Decision briefs" : evidence ? "Evidence cases" : "Scenarios")} <span>{questions.length}</span></h2>
+      <h2 aria-live="polite">{topic || (core ? "Original tasks" : transferRun(models[0].run) ? "New studies" : briefRun(models[0].run) ? "Decision briefs" : evidence ? "Evidence cases" : "Scenarios")} <span>{questions.length}</span></h2>
       <div className="ev-toolbar">
         <SearchBox value={params.get("case") ?? ""} onChange={s => setParams({ ...context, case: s })} placeholder={"Search " + noun} />
         <select aria-label={"Filter " + noun} value={models.length < 2 && params.get("outcome") === "changed" ? "" : params.get("outcome") ?? ""}
@@ -257,7 +257,7 @@ export function ScenarioTable({ models, inputs, params }: {
             {models.length === 2 && <option value="changed">Models differ</option>}
           </optgroup>
           {evidence && <optgroup label="Evidence challenge">
-            {briefRun(models[0].run) && <option value="unsupported">Unsupported number</option>}
+            {repeatSize(models[0].run) && <option value="unsupported">Unsupported number</option>}
             {skillFilters.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
           </optgroup>}
           {core && <optgroup label="Missed checks">

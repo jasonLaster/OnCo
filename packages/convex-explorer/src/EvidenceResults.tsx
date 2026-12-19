@@ -1,6 +1,6 @@
 import { BriefRepeats } from "./BriefRepeats";
 import { groupDecisions, measured } from "./DecisionResults";
-import { briefRun, evidenceGrade, evidenceSet, evidenceTools, evidenceTopic, researchRun, unlimited, modelTitle, number, type EvalCase, type Run } from "./evalData";
+import { repeatSize, evidenceGrade, evidenceSet, evidenceTools, evidenceTopic, researchRun, unlimited, modelTitle, number, type EvalCase, type Run } from "./evalData";
 import { setParams } from "./router";
 
 type Row = EvalCase | null | undefined;
@@ -84,7 +84,7 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
   const scores = evidenceBreakdown(run, rows, params);
   const set = evidenceSet(run);
   const capped = researchRun(run) && !unlimited(run);
-  const brief = briefRun(run);
+  const brief = !!repeatSize(run);
   const paired = scores?.paired;
   const graph = scores?.table.find(row => row.arm === "full-graph");
   const skill = scores?.table.find(row => row.arm === "guided-graph");
@@ -141,6 +141,8 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
         {(paired.gained + paired.lost) > 0 && <button className="subtle" onClick={() => review("skill")}>Review changes</button>}
       </div>}
       <p className="ev-caption">{criteria[grade]} Fields count individual numbers{brief ? ", choices and unknowns" : " and choices"}. Sources count correctly matched study IDs.</p>
+      {set === "transfer" && <p className="ev-caption">These eight questions draw on 18 publications absent from the earlier answer keys.
+        Only the two graph conditions have access to recorded source conflicts.</p>}
       {brief && history && <BriefRepeats run={run} rows={rows} history={history} params={params} />}
       {brief && <details className="ev-criteria">
         <summary>Unsupported numbers and source checks</summary>

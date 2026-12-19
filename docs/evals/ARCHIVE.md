@@ -35,7 +35,7 @@ Use **All eval types** to pick a suite. The selection follows you across **Suite
 and **Tests**. Clear the type to return to the full list. A specific `run` or `compare` link keeps its selection.
 
 **Model comparison** opens the latest complete, clean Opus results for the chosen question set.
-The default is [Patient charts](JUDGMENT.md#open-patient-questions). Each open answer is assessed
+The default is [Complex charts](COMPLEX.md). The [original six charts](JUDGMENT.md#open-patient-questions) remain separate. Each open answer is assessed
 on reasoning and limits, with reference ID coverage available separately. In the structured
 [Clinical judgment](JUDGMENT.md#structured-control) control each case requires four clinical actions. Switch
 the grading rule to include evidence limits and study IDs. The history shows all checks.

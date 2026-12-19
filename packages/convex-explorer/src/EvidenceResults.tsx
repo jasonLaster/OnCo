@@ -1,6 +1,6 @@
 import { SkillReview, skillSources } from "./SkillReview";
 import { BriefRepeats } from "./BriefRepeats";
-import { allIdsInReads, groupDecisions, measured } from "./DecisionResults";
+import { linkDifference, comparableAnswer, allIdsInReads, groupDecisions, measured } from "./DecisionResults";
 import { repeatSize, evidenceGrade, hasSensitivity, evidenceSet, evidenceTools, evidenceTopic, researchRun, unlimited, modelTitle, number, type EvalCase, type Run } from "./evalData";
 import { setParams } from "./router";
 
@@ -54,7 +54,7 @@ export function evidenceBreakdown(run: Run, rows: EvalCase[], params: URLSearchP
     const within = calls === undefined ? undefined : budgets.map(k =>
       results.filter(r => r.state === "pass" && measured(r, "Tool calls")! <= k).length);
     return [{ arm, label, hint, score: { correct: passed, total: results.length },
-      actions: fields(results, "Clinical actions"), limit: fields(results, "Evidence limit"),
+      links: fields(results, "Evidence links"), actions: fields(results, "Clinical actions"), limit: fields(results, "Evidence limit"),
       fields: fields(results, "Answer fields"), roles: fields(results, "Source roles"),
       numbers: fields(results, "Numbers"), decisions: fields(results, "Decisions and limits"),
       unknowns: fields(results, "Correctly unknown"), unsupported: sum(results, "Unsupported numbers"),
@@ -62,21 +62,26 @@ export function evidenceBreakdown(run: Run, rows: EvalCase[], params: URLSearchP
       reads: sum(results, "Graph reads", true),
     }];
   });
-  function compare(other: "full-graph" | "paper-rag") {
-    const graphIndex = evidenceTools.findIndex(([key]) => key === other);
-    const skillIndex = evidenceTools.findIndex(([key]) => key === "guided-graph");
+  function compare(other: "full-graph" | "paper-rag" | "entities", candidate: "full-graph" | "guided-graph" = "guided-graph") {
+    const peerIndex = evidenceTools.findIndex(([key]) => key === other);
+    const candidateIndex = evidenceTools.findIndex(([key]) => key === candidate);
     const pairs = matrix.flatMap(q => {
-      const a = q[graphIndex], b = q[skillIndex];
-      if (!scored(a) || !scored(b) || [a.detail, b.detail].some(d => d === "Invocation failed" || d === "Chart assessment failed")) return [];
+      const a = q[peerIndex], b = q[candidateIndex];
+      if (!scored(a) || !scored(b) || !comparableAnswer(a) || !comparableAnswer(b)) return [];
       return [Number(b.state === "pass") - Number(a.state === "pass")];
     });
     if (!pairs.length) return;
     return { gained: pairs.filter(n => n > 0).length, lost: pairs.filter(n => n < 0).length, total: pairs.length };
   }
-  return { table, paired: compare("full-graph"), rag: compare("paper-rag") };
+  const linkDeltas = matrix.flatMap(q => linkDifference(q[2], q[3]) ?? []);
+  const links = linkDeltas.length ? {
+    gained: linkDeltas.filter(x => x > 0).length, lost: linkDeltas.filter(x => x < 0).length, total: linkDeltas.length,
+  } : undefined;
+  return { table, links, entities: compare("entities", "full-graph"), paired: compare("full-graph"), rag: compare("paper-rag") };
 }
 
 const criteria = {
+  links: "Passing requires both evidence links.",
   actions: "A case passes when all four clinical actions are correct. Citations and evidence limits are scored separately.",
   all: "Passes require all four actions, the evidence limit and each study ID.",
   "": "Passes require the answer and every source in its correct role.",
@@ -94,7 +99,8 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
   const set = evidenceSet(run);
   const capped = researchRun(run) && !unlimited(run);
   const brief = !!repeatSize(run);
-  const charts = set === "charts";
+  const complex = set === "complex";
+  const charts = complex || set === "charts";
   const clinical = charts || set === "judgment" || set === "pathways";
   const paired = scores?.paired;
   const graph = scores?.table.find(row => row.arm === "full-graph");
@@ -123,6 +129,7 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
           onChange={e => setParams({ grade: e.target.value, set })}>
           {charts ? <>
             <option value="answer">Reasoning and limits</option>
+            {complex && <option value="links">Evidence links only</option>}
             <option value="all">Include reference IDs</option>
             <option value="sources">Reference IDs only</option>
           </> : <>
@@ -147,18 +154,30 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
       "No unambiguous results for this selection."}</p> : <>
       <table aria-label="Evidence challenge results by tool set">
         <thead><tr><th scope="col">Tool set</th><th scope="col">Passed</th>
-          <th scope="col">{charts ? "Checks" : clinical ? "Actions" : "Fields"}</th><th scope="col">{charts ? "IDs" : "Sources"}</th></tr></thead>
-        <tbody>{scores.table.map(({ arm, label, hint, score, fields, actions, roles }) => {
+          <th scope="col">{charts ? "Checks" : clinical ? "Actions" : "Fields"}</th><th scope="col">{complex && grade !== "sources" ? "Links" : charts ? "IDs" : "Sources"}</th></tr></thead>
+        <tbody>{scores.table.map(({ arm, label, hint, score, fields, actions, roles, links }) => {
           const rate = 100 * score.correct / score.total;
           return <tr key={arm}>
             <th scope="row">{label}<small>{hint}</small></th>
             <td><div><strong>{display(score)}</strong><span>{number(Math.round(rate * 10) / 10)}%</span></div>
               <div className="ev-score-track" aria-hidden="true"><i style={{ width: rate + "%" }} /></div>
             </td>
-            <td>{display(clinical && !charts ? actions : fields)}</td><td>{display(roles)}</td>
+            <td>{display(clinical && !charts ? actions : fields)}</td><td>{display(complex && grade !== "sources" ? links : roles)}</td>
           </tr>;
         })}</tbody>
       </table>
+      {complex && scores.entities && <div className="ev-paired" aria-live="polite">
+        <div><strong>Graph vs. entities</strong>
+          <span>{scores.entities.gained} graph only · {scores.entities.lost} entities only · {scores.entities.total - scores.entities.gained - scores.entities.lost} tied</span>
+        </div>
+        {!!(scores.entities.gained + scores.entities.lost) && <button className="subtle" onClick={() => review("entities")}>Review differences</button>}
+      </div>}
+      {complex && scores.links && <div className="ev-paired">
+        <div><strong>Individual links</strong>
+          <span>{scores.links.gained} graph only · {scores.links.lost} entities only · {scores.links.total - scores.links.gained - scores.links.lost} tied</span>
+        </div>
+        {!!(scores.links.gained + scores.links.lost) && <button className="subtle" onClick={() => review("link-difference")}>Review links</button>}
+      </div>}
       {paired && <div className="ev-paired" aria-live="polite">
         <div><strong>Adding the skill{brief && " on this run"}</strong>
           <span>{paired.gained} gained · {paired.lost} lost · {paired.total - paired.gained - paired.lost} unchanged</span>
@@ -167,7 +186,8 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
       </div>}
       {brief && history && <BriefRepeats run={run} rows={rows} history={history} params={params} />}
       {charts ? <p className="ev-caption">
-        {grade === "sources" ? "Passing requires all listed study IDs." : grade === "all" ? "Passing requires all five checks and every listed study ID." : "Passing requires all four reasoning checks and one evidence limit."}{" "}
+        {grade === "links" ? criteria.links : grade === "sources" ? "Passing requires all listed study IDs." : grade === "all" ? "Passing requires all five checks and every listed study ID." : "Passing requires all four reasoning checks and one evidence limit."}{" "}
+        {complex && "Two of the five checks test whether the answer connects studies and explains what the connection changes. "}
         A separate Opus session grades each written answer without the tool history. IDs measure citation coverage only.
         These exploratory scores need human review.</p> :
       clinical ? <p className="ev-caption">{grade === "answer" ? "Passes require all four actions and the evidence limit." : criteria[grade]}{" "}

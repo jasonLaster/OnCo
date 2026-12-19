@@ -998,3 +998,8 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
   .ev-chart-notes > div { grid-template-columns: 1fr; }
   .ev-clinical-sets a { text-align: center; text-wrap: balance; }
 }
+
+.ev-paired + .ev-paired { margin-top: 12px; }
+@media (max-width: 480px) {
+  .ev-question-controls .ev-clinical-sets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -2,7 +2,7 @@
 
 ## Open patient questions
 
-[Patient charts](https://onco.jlast.io/evals?suite=agent-ablation&set=charts) is the primary comparison.
+[Complex charts](COMPLEX.md) is the primary comparison. The [original charts](https://onco.jlast.io/evals?suite=agent-ablation&set=charts) remain available.
 [The amended report](https://onco.jlast.io/evals?suite=agent-ablation&set=charts&case=chart-correction)
 and [the radiation trade-off](https://onco.jlast.io/evals?suite=agent-ablation&set=charts&case=chart-nipple)
 illustrate the format. All six charts are fictional. Each model gets a short question and the same

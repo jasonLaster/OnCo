@@ -77,7 +77,7 @@ export function evalName(suite: Suite) {
 export function matchesEval(suite: Suite, search: string) {
   const fields = [suite.id, suite.name, suite.description, suite.family, suite.entry, evalName(suite)];
   if (suite.id === modelSuite) {
-    fields.push("compare models side by side Claude Opus without tools no tools bare simple RAG paper retrieval entities results OnCo full argument graph graph skill guided graph evidence challenge source roles open research studies lookup budget patient charts open questions clinical judgment care pathways tumor board local therapy combined decisions treatment plans new studies transfer decision briefs uncertainty unsupported estimates repeatability",
+    fields.push("compare models side by side Claude Opus without tools no tools bare simple RAG paper retrieval entities results OnCo full argument graph graph skill guided graph evidence challenge source roles open research studies lookup budget patient charts complex charts study overlap trial fit open questions clinical judgment care pathways tumor board local therapy combined decisions treatment plans new studies transfer decision briefs uncertainty unsupported estimates repeatability",
       "clinical decisions decision scenarios nipple margin recurrence radiation timing risk adjuvant planning olaparib Trodelvy sacituzumab govitecan capecitabine",
       ...suite.recent.map(r => r.variant ?? ""));
   }
@@ -103,9 +103,13 @@ export const evidenceTools = [...modelTools, ["guided-graph", "Graph + skill", "
 export const evidenceTopics = { nipple: "Margin evidence", adjuvant: "Adjuvant evidence" } as const;
 export const researchTopics = { nipple: "Margin research", adjuvant: "Adjuvant research" } as const;
 export const briefTopics = { nipple: "Margin brief", adjuvant: "Adjuvant brief" } as const;
+export const complexTopics = { evidence: "Evidence chart", eligibility: "Eligibility chart" } as const;
+export function complexRun(r?: Run) {
+  return r?.suite === modelSuite && /^Complex patient charts( · sample)?$/.test(r.mode ?? "");
+}
 export const chartTopics = { nipple: "Local chart", adjuvant: "Adjuvant chart" } as const;
 export function chartRun(r?: Run) {
-  return r?.suite === modelSuite && /^Patient charts( · sample)?$/.test(r.mode ?? "");
+  return complexRun(r) || (r?.suite === modelSuite && /^Patient charts( · sample)?$/.test(r.mode ?? ""));
 }
 export const judgmentTopics = { nipple: "Local judgment", adjuvant: "Adjuvant judgment" } as const;
 export const pathwayTopics = { nipple: "Local pathways", adjuvant: "Adjuvant pathways" } as const;
@@ -139,7 +143,7 @@ export function unlimited(r: Run) {
   return researchRun(r) && !!r.mode?.includes(" · unlimited");
 }
 export function evidenceSet(r: Run) {
-  return chartRun(r) ? "charts" : pathwayRun(r) ? "pathways" : judgmentRun(r) ? "judgment" : planRun(r) ? "plans" : transferRun(r) ? "transfer" : briefRun(r) ? "briefs" : researchRun(r) ? "research" : "evidence";
+  return complexRun(r) ? "complex" : chartRun(r) ? "charts" : pathwayRun(r) ? "pathways" : judgmentRun(r) ? "judgment" : planRun(r) ? "plans" : transferRun(r) ? "transfer" : briefRun(r) ? "briefs" : researchRun(r) ? "research" : "evidence";
 }
 export function evidenceRun(r?: Run) {
   return judgmentRun(r) || planRun(r) || transferRun(r) || briefRun(r) || researchRun(r) || (r?.suite === modelSuite && (r.mode === "Evidence challenge" || r.mode === "Evidence challenge · sample"));
@@ -148,12 +152,14 @@ export function hasSensitivity(run: Run) {
   return planRun(run) && run.metrics.some(m => m.name.startsWith("Sensitivity · "));
 }
 export function evidenceGrade(key: string | null, run: Run) {
+  if (complexRun(run) && key === "links") return key;
   if (chartRun(run)) return key === "sources" || key === "all" ? key : "answer";
   if (judgmentRun(run)) return key === "all" || key === "answer" || key === "sources" || key === "strict" ? key : "actions";
   if (key === "sensitivity" && hasSensitivity(run)) return key;
   return key === "answer" || key === "choices" || key === "numbers" || key === "sources" || key === "strict" ? key : "";
 }
 export function evidenceTopic(key: string | null, set: string | null) {
+  if (set === "complex") return key === "evidence" || key === "eligibility" ? complexTopics[key] : "";
   const topics = set === "charts" ? chartTopics : set === "pathways" ? pathwayTopics : set === "judgment" ? judgmentTopics : set === "plans" ? planTopics : set === "transfer" ? transferTopics : set === "briefs" ? briefTopics : set === "research" ? researchTopics : evidenceTopics;
   return key === "nipple" || key === "adjuvant" ? topics[key] : "";
 }
@@ -206,7 +212,7 @@ function completeMatrix(r: Run) {
   if (r.source === "study" && !audit) return false;
   if ((!decisionRun(r) && !core && !evidence) || sample(r) || !r.variant || !r.commit || r.dirty !== false || !r.inputs ||
     r.exclusion || r.status !== "complete" || (r.exit !== 0 && !(audit && r.exit === undefined)) || !r.cases || r.cases % tools.length) return false;
-  if (evidence && (r.cases !== (repeatSize(r) ?? (chartRun(r) ? 6 : researchRun(r) ? 12 : 16)) * tools.length || r.source !== "command")) return false;
+  if (evidence && (r.cases !== (repeatSize(r) ?? (complexRun(r) ? 8 : chartRun(r) ? 6 : researchRun(r) ? 12 : 16)) * tools.length || r.source !== "command")) return false;
   // A legacy subset could be missing a sample label. The original bank is frozen at 24 questions.
   if (core && (!r.mode || audit) && r.cases !== 24 * modelTools.length) return false;
   const prefixes = evidence ? ["", "Answer · ", "Sources · "] : core ? (hasCorpusGrade(r) ? [taskPrefix, ""] : [taskPrefix]) : [""];
@@ -268,16 +274,16 @@ export function scenarioGrade(run: Run, params: URLSearchParams) {
 
 export function scenarioRows(rows: EvalCase[], topic: string, strict: boolean, grade = "") {
   return rows.filter(r => !topic || r.group?.startsWith(topic + " · ")).map(item => {
-    if (grade === "actions" || grade === "answer" || grade === "sources" || grade === "choices" || grade === "numbers" || grade === "sensitivity") {
+    if (grade === "links" || grade === "actions" || grade === "answer" || grade === "sources" || grade === "choices" || grade === "numbers" || grade === "sensitivity") {
       // Inspect existing checks in isolation. In particular, a rounding
       // error need not have changed the selected policy or evidence limit.
-      const label = { actions: "Clinical actions", answer: "Answer", sources: "Sources", choices: "Decisions and limits", numbers: "Numbers",
+      const label = { links: "Evidence links", actions: "Clinical actions", answer: "Answer", sources: "Sources", choices: "Decisions and limits", numbers: "Numbers",
         sensitivity: "Changed assumption" }[grade];
       const scores = item.metrics.filter(m => m.name === label);
       const score = scores[0];
       if (item.state === "gap" || scores.length !== 1 || score?.unit !== "fraction" || !score.total ||
         !Number.isInteger(score.total) || score.total < 1 || !Number.isInteger(score.value) ||
-        score.value < 0 || score.value > score.total || (grade === "actions" && score.total !== 4) ||
+        score.value < 0 || score.value > score.total || (grade === "links" && score.total !== 2) || (grade === "actions" && score.total !== 4) ||
         ((grade === "answer" || grade === "sources" || grade === "sensitivity") && score.total !== 1)) return { ...item, state: "gap" as const };
       const pass = item.detail !== "Invocation failed" && score.value === score.total;
       return { ...item, state: pass ? "pass" as const : "miss" as const };

@@ -1,7 +1,7 @@
 import { renderToStaticMarkup as html } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { AgentScores, EvalTabs, HistoryScore, runUrl } from "./Evals";
-import { ModelSets, ScenarioTable, allIdsInReads, groupDecisions } from "./DecisionResults";
+import { linkDifference, ModelSets, ScenarioTable, allIdsInReads, groupDecisions } from "./DecisionResults";
 import { briefRepeats, repeatedOutcomes } from "./BriefRepeats";
 import { evidenceBreakdown } from "./EvidenceResults";
 import { reviewPairs, skillSources } from "./SkillReview";
@@ -504,4 +504,34 @@ it("uses prose grading for complete patient chart runs and keeps the structured 
   const page = html(<ScenarioTable models={models} inputs={[input]} params={p} />);
   for (const part of ["What changed?", "A corrected report.", "Read the correction", "Missed by No tools", "Full prompt", "Copy link", "Verifier"]) expect(page).toContain(part);
   expect(html(<ModelSets run={run} params={p} />)).toContain("set=judgment");
+});
+
+it("finds opposing link misses even if both cases fail and rejects inconsistent counts", () => {
+  const result = (key: string): EvalCase => ({ id: "one", state: "miss", detail: "Decision (" + key + ")",
+    metrics: [fraction("Evidence links", 1, 2)] });
+  expect(linkDifference(result("link"), result("impact"))).toEqual([1, -1]);
+  expect(linkDifference(result("link"), result("link, impact"))).toBeUndefined();
+  expect(linkDifference(result("link"), undefined)).toBeUndefined();
+});
+
+it("keeps the two evidence links and the graph versus entities comparison paired by case", () => {
+  const bank = make(8, "Complex patient charts");
+  const params = new URLSearchParams("set=complex&grade=links");
+  expect(evidenceOpus([make(6, bank.mode!), bank], "complex")).toBe(bank);
+  expect(evidenceOpus([bank], "charts")).toBeUndefined();
+  const run = { ...bank, cases: 15 };
+  const rows = [0, 1, 2].flatMap(i => evidenceTools.map(([arm]): EvalCase => ({
+    id: String(i), group: (i ? "Evidence" : "Eligibility") + " chart · " + arm, state: "miss",
+    metrics: [fraction("Answer", 0), fraction("Evidence links", Number(arm === (i ? "entities" : "full-graph")) + 1, 2)],
+    detail: i === 2 && arm === "full-graph" ? "Chart assessment failed" : undefined,
+  })));
+  expect(evidenceBreakdown(run, rows, params)?.entities).toEqual({ gained: 1, lost: 1, total: 2 });
+  params.set("outcome", "entities");
+  const filtered = () => groupDecisions([{ run, rows }], [], params).map(q => q.id);
+  expect(filtered()).toEqual(["0", "1"]);
+  params.set("topic", "eligibility");
+  expect(filtered()).toEqual(["0"]);
+  params.set("grade", "answer");
+  expect(filtered()).toEqual([]);
+  expect(html(<ModelSets run={bank} params={params} />)).toContain("Original charts");
 });

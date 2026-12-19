@@ -110,6 +110,7 @@ export function ChartTask({ input, url, run, grade, misses, sourceLink }: {
 }) {
   const [raw, setRaw] = useState(false);
   const rows = input.rubric ?? [];
+  const complex = rows.some(([kind, key]) => kind === "check" && key === "link");
   const notes = rows.filter(([kind]) => kind === "note");
   const checks = rows.filter(([kind]) => kind === "check");
   const sources = rows.filter(([kind]) => kind === "source");
@@ -119,7 +120,7 @@ export function ChartTask({ input, url, run, grade, misses, sourceLink }: {
   function field([, key, label]: string[], id?: string) {
     const miss = key && misses?.get(key);
     return <div className="ev-check" key={key}>
-      <div>{label}{id && <> · <a href={sourceLink(id)} target="_blank" rel="noreferrer">{id}</a></>}</div>
+      <div>{complex && (key === "link" || key === "impact") && <strong>Evidence link · </strong>}{label}{id && <> · <a href={sourceLink(id)} target="_blank" rel="noreferrer">{id}</a></>}</div>
       {miss && <div className="ev-miss">Missed by {miss.labels.join(", ")}</div>}
     </div>;
   }
@@ -140,11 +141,11 @@ export function ChartTask({ input, url, run, grade, misses, sourceLink }: {
     <div className="ev-task-head">
       <h3>Verifier</h3>
       {repo && <>
-        <a href={repo + "charts.ts#:~:text=" + encodeURIComponent(input.id)} target="_blank" rel="noreferrer">Rubric <ArrowUpRight size={14} aria-hidden /></a>
+        <a href={repo + (complex ? "complex" : "charts") + ".ts#:~:text=" + encodeURIComponent(input.id)} target="_blank" rel="noreferrer">Rubric <ArrowUpRight size={14} aria-hidden /></a>
         <a href={repo + "chart-grader.ts"} target="_blank" rel="noreferrer">Grader code <ArrowUpRight size={14} aria-hidden /></a>
       </>}
     </div>
-    <p>{grade === "sources" ? "Only the listed study IDs count." : grade === "all" ?
+    <p>{grade === "links" ? "Only the two evidence link checks count." : grade === "sources" ? "Only the listed study IDs count." : grade === "all" ?
       "All five checks and every listed ID must pass." : "All five checks must pass. Study IDs are scored separately."}{" "}
       A separate Opus session reviews the prose without seeing the tool set. Only the question and chart go to the answering model as its task.</p>
     <div className="ev-check-grid">

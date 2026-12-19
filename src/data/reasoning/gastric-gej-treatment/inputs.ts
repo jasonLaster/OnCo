@@ -19,7 +19,7 @@ export const inputs: ModelInputInput[] = [
   input("inf-pcr", "INFINITY pathological complete response among evaluable patients (%)", 60),
   input("cm-os", "Nivolumab primary score population five-year follow-up survival HR", 0.71),
   input("cm-pfs", "Nivolumab primary score population five-year follow-up progression-free survival HR", 0.71),
-  input("cm-one-os", "Nivolumab positive score population initial survival HR", 0.77),
+  input("cm-one-os", "Nivolumab positive score population four-year follow-up survival HR", 0.75),
   input("cm-all-os", "Nivolumab all randomised initial survival HR", 0.80),
   input("cm-ae", "Nivolumab severe treatment-related events (%)", 60, 45),
   input("k859-os", "Pembrolizumab with chemotherapy overall survival HR", 0.78),

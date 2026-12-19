@@ -48,6 +48,15 @@ const ae = "adverse-event";
 const stop = "treatment-discontinuation";
 type Treatment = Pick<ResultBindingInput, "intervention" | "comparator" | "comparatorKind" | "regimen" | "assay">;
 
+// Keep the original bindings and claim IDs. Pool 522 binds the four-year results.
+const updatedResults = new Map([
+  ["p43-cm-os-all", "40632415-all-os"],
+  ["p43-cm-pfs-all", "40632415-all-pfs"],
+  ["p43-cm-os", "40632415-five-median-os"],
+  ["p43-cm-pfs", "40632415-five-median-pfs"],
+  ["p43-cm-any-severe", "40632415-safety-severe"],
+]);
+
 // Group repeated estimates only within the same cohort, endpoint, treatment and analysis.
 function report(slice: SliceAddition, prefix: string, situation: Situation, treatment: Treatment,
   noControl?: string, applicability: Record<string, string> = {}, subgroup = false) {
@@ -60,19 +69,20 @@ function report(slice: SliceAddition, prefix: string, situation: Situation, trea
     const inference = noControl ? "single-arm" : !comparison ? "rate-description"
       : subgroup ? "randomized-subgroup" : "randomized-comparison";
     for (const result of results) slice.bindings.push({ result, population: situation, endpoint, ...treatment });
+    const cited = results.map(result => updatedResults.get(result) ?? result);
     slice.claims.push({
       id, kind: safety ? "safety" : comparison ? "effect" : "rate",
       situation, statement, intervention, comparator, regimen, assay, outcome: { endpoint },
-      evidence: results.map((result, i) => ({
+      evidence: cited.map((result, i) => ({
         result, direction: "supports", inference,
         applicability: prefix === "p43-toga-low-" && keys[i].endsWith("-hr")
           ? { ...applicability, imprecise: "The confidence interval includes no difference and is compatible with benefit or harm." }
-          : applicability,
+          : subgroup && result !== results[i] ? { ...applicability, subgroup: limit } : applicability,
         ...(i > 0 && { overlapNote: "These estimates come from the same participants and cannot independently confirm each other." }),
       })),
     });
     const target = { claim: id };
-    const basis = { result: results[0] };
+    const basis = { result: cited[0] };
     if (noControl) slice.defeaters.push({
       id: id + "-no-control", kind: "undercutting", target, basis, status: "open", statement: noControl,
     });
@@ -221,16 +231,16 @@ const high = report(gastric, "p43-cm-", cpsFive,
   { ...nivolumab, assay: "PD-L1 IHC 28-8 pharmDx assay" }, undefined, {}, true);
 cm(["os-all"], os,
   "In the overall CheckMate 649 population, the hazard ratio for death with nivolumab plus chemotherapy versus chemotherapy alone was 0.79.",
-  "The authors did not formally test this follow-up analysis. The estimate pools different tumour sites and PD-L1 scores.");
+  "The post hoc Q-TWiST report summarises survival across different tumour sites and PD-L1 scores.");
 cm(["pfs-all"], pfs,
-  "In the overall CheckMate 649 population, the hazard ratio for progression or death with nivolumab plus chemotherapy versus chemotherapy alone was 0.79.",
-  "Central review counted progression or death. This endpoint does not measure symptom relief.");
+  "In the overall CheckMate 649 population, the hazard ratio for progression or death with nivolumab plus chemotherapy versus chemotherapy alone was 0.80.",
+  "The post hoc Q-TWiST report uses centrally reviewed progression-free survival. This endpoint does not measure symptom relief.");
 high(["os"], os,
   "In the higher PD-L1 group in CheckMate 649, median survival was 14.4 months with nivolumab plus chemotherapy and 11.1 months with chemotherapy alone.",
-  "This follow-up of the same trial population could not establish whether benefit differed below a combined positive score of 5.");
+  "The post hoc Q-TWiST report cannot establish whether survival benefit differed below a combined positive score of 5.");
 high(["pfs"], pfs,
   "In the higher PD-L1 group in CheckMate 649, median progression-free survival was 8.3 months with nivolumab plus chemotherapy and 6.1 months with chemotherapy alone.",
-  "These centrally reviewed estimates concern the prespecified staining subgroup. The update did not formally test for differences between subgroups.");
+  "The post hoc Q-TWiST report gives centrally reviewed estimates for overlapping score groups. They cannot establish whether benefit differs between groups.");
 cm(["all-orr", "all-pr"], orr,
   "Among people with measurable target lesions in CheckMate 649, response rates were 58% with nivolumab plus chemotherapy and 46% with chemotherapy alone. Partial responses accounted for 47% and 39% of each group.",
   "Central reviewers required target lesion measurements at baseline. The denominators exclude some randomised participants.");

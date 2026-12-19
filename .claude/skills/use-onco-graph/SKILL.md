@@ -27,6 +27,8 @@ Treat a search snippet or a citation inside another record as a lead. Before usi
 
 For each candidate route, open the primary report’s methods or protocol through the paper record or full results. A cohort summary can omit prior-treatment exclusions. Compare the actual order of interventions and specimen collection with the required order, including what happened between definitive treatment and study entry. If a requirement is missing from the available text, keep that part of the match uncertain.
 
+Before citing a publication for a consequential eligibility decision, check that you actually read that paper. A trial record and its linked publication are separate records. For each such PMID, use `get_paper_results` with its digits and inspect the methods, or search by those digits with `kind: "paper"` and open that paper’s entity ID. If a trial summary leaves a restriction unclear, follow the publication instead of reopening the trial summary.
+
 Evaluate each variation from the original history. Recheck every affected route when a fact changes. Separate matching a historical study population from whether a site is enrolling today, and both from a clinical recommendation. Use availability to filter options only when the question calls for access.
 
 ## Check what was measured

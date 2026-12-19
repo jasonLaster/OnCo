@@ -543,6 +543,21 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ]],
 
   // nasopharyngeal-carcinoma
+  // Xie et al. split the randomised groups by nodal stage in a post hoc analysis.
+  ["40233976-dmfs-hr-claim", "40233976-dmfs-hr", [
+    stratum("40233976-n2-dmfs-hr", "N2 disease at enrolment", { subgroup, analysis: postHoc }),
+    stratum("40233976-n3-dmfs-hr", "N3 disease at enrolment", { subgroup, analysis: postHoc }),
+  ]],
+  ["40233976-os-hr-claim", "40233976-os-hr", [
+    stratum("40233976-n2-os-hr", "N2 disease at enrolment", { subgroup, analysis: postHoc }),
+    stratum("40233976-n3-os-hr", "N3 disease at enrolment", { subgroup, analysis: postHoc }),
+  ]],
+  ["40233976-lrrfs-hr-claim", "40233976-lrrfs-hr", [
+    stratum("40233976-n3-lrrfs-hr", "N3 disease at enrolment", { subgroup, analysis: postHoc }),
+  ]],
+  ["40233976-dfs-hr-claim", "40233976-dfs-hr", [
+    stratum("40233976-n3-dfs-hr", "N3 disease at enrolment", { subgroup, analysis: postHoc }),
+  ]],
   ["npc-cap-os-hr", "npc-cap-os-hr", [
     stratum("p14-gu-cap-negative", "Negative baseline plasma EBV DNA", { subgroup }),
   ]],

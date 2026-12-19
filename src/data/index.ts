@@ -142,6 +142,7 @@ import { papersPool509, trialsPool509 } from "./papers-trials-pool509-2026-12-18
 import { papersPool510, trialsPool510 } from "./papers-trials-pool510-2026-12-18";
 import { papersPool506, trialsPool506 } from "./papers-trials-pool506-2026-12-18";
 import { papersPool512, trialsPool512 } from "./papers-trials-pool512-2026-12-18";
+import { papersPool513, trialsPool513 } from "./papers-trials-pool513-2026-12-18";
 import { papersWave82Pool457 } from "./papers-wave82-pool457";
 import { wave11BreastBackfillKeyPapers, wave11BreastBackfillPapers } from "./wave11-breast-backfill-papers";
 import { shasqiTechnologies, shasqiDrugs, shasqiTrials, shasqiPapers } from "./shasqi-depth";
@@ -702,6 +703,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...trialsPool510, ...papersPool510,
   ...trialsPool506, ...papersPool506,
   ...trialsPool512, ...papersPool512,
+  ...trialsPool513, ...papersPool513,
   ...papersWave82Pool457,
   ...trialsPool502, ...papersPool502,
   rezorTrial, ...papersPool490,
@@ -1118,6 +1120,9 @@ const RECORDS: EntityInput[] = RAW_INPUTS_DEDUPED.map((base) => {
     if (TRIAL_REGISTRY_ARMS[t.id]) t = { ...t, arms: withRegistryArms(t.id, t.arms) };
     // Key papers found for trials by scripts/fetch-trial-papers.ts (wave 1), kept in one file rather than edited into every trial file.
     if (t.id === "idea-collaboration") t = { ...t, keyPapers: [...(t.keyPapers ?? []), ...wave11cPapers.filter(p => p.trials?.includes(t.id)).map(p => p.id)] };
+    if (t.id === "penelope-b" || t.id === "nct05079230") {
+      t = { ...t, keyPapers: [...(t.keyPapers ?? []), ...papersPool513.filter(p => p.trials?.includes(t.id)).map(p => p.id)] };
+    }
     if (trialKeyPapersWave1[t.id]) t = { ...t, keyPapers: [...(t.keyPapers ?? []), ...trialKeyPapersWave1[t.id].filter((id) => !(t.keyPapers ?? []).includes(id))] };
     // Sponsors verified through the ClinicalTrials.gov lead-sponsor field by scripts/fetch-company-drugs.ts (wave 6).
     if (trialCompaniesWave6[t.id]) t = { ...t, companies: [...(t.companies ?? []), ...trialCompaniesWave6[t.id].filter((id) => !(t.companies ?? []).includes(id))] };

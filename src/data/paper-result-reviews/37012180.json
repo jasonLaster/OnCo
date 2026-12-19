@@ -1,0 +1,34 @@
+{
+  "pmid": "37012180",
+  "reviewedBy": "gemini-4-neon (pool 570)",
+  "groups": {
+    "Synchronous chemoradiotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Synchronous chemoradiotherapy",
+      "evidence": "SECRAB was a prospective, open-label, multicentre, randomised phase III trial comparing synchronous to sequential chemoradiotherapy (CRT)."
+    },
+    "Sequential chemoradiotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Sequential chemoradiotherapy",
+      "evidence": "SECRAB was a prospective, open-label, multicentre, randomised phase III trial comparing synchronous to sequential chemoradiotherapy (CRT)."
+    }
+  },
+  "endpoints": {
+    "Independent photographic cosmetic assessment (marked or mild vs minimal change after WLE)": {
+      "decision": "none",
+      "note": "Photographic cosmetic assessment after wide local excision has no canonical endpoint ID in CANONICAL_ENDPOINTS."
+    },
+    "Acute skin reaction to radiotherapy at end of treatment (moderate or severe vs none or mild)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "For acute skin reactions, odds ratios of moderate/severe versus none/mild comparing synchronous to sequential CRT treatments were analysed at the two time points."
+    },
+    "Optimal course-delivered chemotherapy dose intensity (>=85%)": {
+      "decision": "canonical",
+      "canonical": "relative-dose-intensity",
+      "evidence": "Course-delivered dose intensity (CDDI) was calculated as follows: (i) a per drug dose intensity (administered dose per day divided by the planned mg m−2 day−1); (ii) a per cycle dose intensity (averaging all drug dose intensities planned for that cycle); and (iii) a per patient CDDI was calculated (averaging the above over all planned cycles)."
+    }
+  }
+}

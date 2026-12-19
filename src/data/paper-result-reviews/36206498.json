@@ -1,0 +1,52 @@
+{
+  "pmid": "36206498",
+  "reviewedBy": "gemini-4-neon (pool 561)",
+  "groups": {
+    "Toripalimab plus chemotherapy": {
+      "decision": "arm",
+      "record": "choice-01",
+      "arm": "Toripalimab 240 mg intravenously every 3 weeks plus platinum-doublet chemotherapy for 4 to 6 cycles, then maintenance toripalimab (with pemetrexed in non-squamous disease) up to 2 years",
+      "evidence": "A total of 465 patients were successfully enrolled and randomly assigned in a 2:1 ratio to the toripalimab plus chemotherapy arm (n = 309) or placebo plus chemotherapy arm (n = 156), stratified by PD-L1 expression status, histology (squamous v nonsquamous), and smoking status (Fig 1)."
+    },
+    "Placebo plus chemotherapy": {
+      "decision": "arm",
+      "record": "choice-01",
+      "arm": "Placebo intravenously every 3 weeks plus platinum-doublet chemotherapy for 4 to 6 cycles, then maintenance placebo (with pemetrexed in non-squamous disease) up to 2 years",
+      "evidence": "A total of 465 patients were successfully enrolled and randomly assigned in a 2:1 ratio to the toripalimab plus chemotherapy arm (n = 309) or placebo plus chemotherapy arm (n = 156), stratified by PD-L1 expression status, histology (squamous v nonsquamous), and smoking status (Fig 1)."
+    }
+  },
+  "endpoints": {
+    "Subsequent anti-PD-1 or PD-L1 treatment received": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "By the data cutoff date (October 31, 2021), among the ITT population, 13.3% and 65.4% patients in the toripalimab arm and placebo arm, respectively, received subsequent anti–PD-1/PD-L1 treatment (Data Supplement)."
+    },
+    "Fatal treatment-emergent adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Fatal TEAEs (5.5% v 2.6%), serious adverse events (44.8% v 35.3%), infusion-related reactions (2.6% v 1.3%), and TEAEs leading to discontinuation of toripalimab or placebo (14.3% v 3.2%) were more frequent in the toripalimab arm (Data Supplement)."
+    },
+    "Infusion-related reactions": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatal TEAEs (5.5% v 2.6%), serious adverse events (44.8% v 35.3%), infusion-related reactions (2.6% v 1.3%), and TEAEs leading to discontinuation of toripalimab or placebo (14.3% v 3.2%) were more frequent in the toripalimab arm (Data Supplement)."
+    },
+    "Any immune-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "irAEs, as assessed by blinded investigators, were more frequent in the toripalimab arm than in the placebo arm (49.4% v 21.2%; Data Supplement)."
+    },
+    "Treatment-by-TMB interaction for progression-free survival": {
+      "decision": "none",
+      "note": "Cox regression treatment-by-biomarker interaction test rather than a direct survival outcome."
+    },
+    "Treatment-by-TMB interaction for overall survival": {
+      "decision": "none",
+      "note": "Cox regression treatment-by-biomarker interaction test rather than a direct survival outcome."
+    },
+    "Treatment-by-FA-PI3K-Akt pathway mutation interaction for PFS and OS": {
+      "decision": "none",
+      "note": "Cox regression treatment-by-pathway interaction test across progression-free and overall survival."
+    }
+  }
+}

@@ -559,7 +559,7 @@ const limits = {
   cm915Pdl1Desc:
     "Both dual primary recurrence-free survival endpoints were missed (including PD-L1 below 1% at an earlier Data Monitoring Committee review); these figures are descriptive at the all-randomised database lock. Different nivolumab doses and schedules across arms prevent isolating the effect of adding ipilimumab.",
   cm915OsImmature:
-    "Both dual primary recurrence-free survival endpoints were missed, overall survival was immature with fewer deaths than planned for power, and the interval crosses no effect. The printed hazard ratio (1.09) is asymmetric inside its 95% confidence interval (0.80 to 1.32). Different nivolumab doses and schedules across arms also confound the comparison.",
+    "Both dual primary recurrence-free survival endpoints were missed, overall survival was immature with fewer deaths than planned for power, and the interval crosses no effect. The printed hazard ratio (1.09) is asymmetric inside its 95% confidence interval (0.80 to 1.32). The trial registry posts a lower ratio, close to one, with the same interval, so the printed ratio may be a misprint. Different nivolumab doses and schedules across arms also confound the comparison.",
   cm915OsSub:
     "Both dual primary recurrence-free survival endpoints were missed, overall survival remained immature, and the interval crosses no effect. Different nivolumab doses and schedules across arms prevent isolating the effect of adding ipilimumab.",
   cm915Sec:
@@ -567,7 +567,7 @@ const limits = {
   cm915Lm6:
     "Both dual primary recurrence-free survival endpoints were missed. This post hoc landmark analysis selects patients recurrence-free after treatment initiation and groups them by early toxicity discontinuation after randomisation, so it is observational rather than a randomised treatment effect.",
   cm915Safe:
-    "Safety population of CheckMate 915; both drugs had to be discontinued simultaneously without dose modification and nivolumab doses and schedules differed between arms. The main adverse-event table is image-only in the PubMed Central XML so individual table rows are unavailable.",
+    "Safety population of CheckMate 915; both drugs had to be discontinued simultaneously without dose modification and nivolumab doses and schedules differed between arms.",
   cm227Exp:
     "Exploratory five-year analysis of CheckMate 227 Part One without formal hypothesis testing; PD-L1 cohorts were randomised separately with different third arms and the trial was not powered for cross-immunotherapy comparisons.",
   cm227Sub:
@@ -576,6 +576,8 @@ const limits = {
     "Exploratory five-year subgroup analysis of CheckMate 227 Part One using an unstratified model; the study was not powered for subgroups and the confidence interval crosses no effect.",
   cm227PostRand:
     "Post hoc descriptive analysis in a subset selected after randomisation (five-year survivors, treatment completers, or patients who discontinued for toxicity); reflects post-randomisation selection rather than a randomised treatment effect.",
+  cm227Completer:
+    "Post hoc descriptive analysis of patients who completed two years of immunotherapy. They had to survive and tolerate treatment to join this group, and the groups were small (fewer than fifty-one people in any arm, and fewer than twenty-five with PD-L1 below one per cent). The figures describe these patients and do not show a treatment effect.",
   cm227Safe:
     "Post hoc pooled safety summary combining patients treated across the separately randomised PD-L1 cohorts; no new safety signals or treatment-related deaths occurred during extended follow-up.",
   fort1Primary:
@@ -585,7 +587,7 @@ const limits = {
   fort1Fgfr3:
     "Enrolment stopped before phase three because prespecified efficacy criteria were not met. This FGFR3 DNA-altered subset is retrospective, post hoc, exploratory and very small, and the authors note overall survival was slightly lower with rogaratinib in this subset.",
   fort1Safe:
-    "Safety population from the open-label phase two interim analysis of FORT-1 (enrolment stopped before phase three); more patients in the rogaratinib group had stage IV B disease at entry, and the main adverse-event tables are image-only in the PubMed Central XML.",
+    "Safety population from the open-label phase two interim analysis of FORT-1 (enrolment stopped before phase three); more patients in the rogaratinib group had stage IV B disease at entry.",
 } as const;
 
 type LimitKey = keyof typeof limits;
@@ -1068,28 +1070,28 @@ const readings: readonly PoolReading<DesignKey, LimitKey>[] = [
     "36223558-comp2yr-os5yr-pdl1-pos",
     "cm227Pos",
     "overall-survival",
-    "cm227PostRand",
+    "cm227Completer",
     "Among CheckMate 227 PD-L1 at least 1% patients who completed two years of immunotherapy, five-year overall survival rates were 72% with nivolumab plus ipilimumab and 72% with nivolumab alone.",
   ],
   [
     "36223558-comp2yr-os5yr-pdl1-neg",
     "cm227Neg",
     "overall-survival",
-    "cm227PostRand",
+    "cm227Completer",
     "Among CheckMate 227 PD-L1 below 1% patients who completed two years of immunotherapy, five-year overall survival rates were 56% with nivolumab plus ipilimumab and 64% with nivolumab plus chemotherapy.",
   ],
   [
     "36223558-comp2yr-orr-pdl1-pos",
     "cm227CompPosSingle",
     "objective-response",
-    "cm227PostRand",
+    "cm227Completer",
     "Among CheckMate 227 PD-L1 at least 1% patients who completed two years of nivolumab plus ipilimumab, the objective response rate was 88%.",
   ],
   [
     "36223558-comp2yr-orr-pdl1-neg",
     "cm227CompNegSingle",
     "objective-response",
-    "cm227PostRand",
+    "cm227Completer",
     "Among CheckMate 227 PD-L1 below 1% patients who completed two years of nivolumab plus ipilimumab, the objective response rate was 94%.",
   ],
   [
@@ -1113,7 +1115,7 @@ const readings: readonly PoolReading<DesignKey, LimitKey>[] = [
     "fort1",
     "overall-survival",
     "fort1Primary",
-    "In the FORT-1 phase two interim analysis for FGFR1/3 mRNA-positive urothelial carcinoma after platinum chemotherapy (n = 175), overall survival did not differ significantly between rogaratinib and chemotherapy (hazard ratio 1.11, 95% CI 0.71 to 1.72; one-sided P = 0.67).",
+    "In the FORT-1 phase two interim analysis for FGFR1/3 mRNA-positive urothelial carcinoma after platinum chemotherapy (n = 175), there was no clear difference in overall survival between rogaratinib and chemotherapy (hazard ratio 1.11, 95% CI 0.71 to 1.72; one-sided P = 0.67).",
   ],
   [
     "36240478-os-median",

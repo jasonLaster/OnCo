@@ -91,7 +91,7 @@ const limits = {
   ascemblJpSafety:
     "Descriptive regional subgroup of the open-label ASCEMBL trial with a very small sample and much shorter drug exposure on bosutinib than on asciminib; no comparative safety conclusion can be drawn.",
   empowerProPdl1:
-    "Open-label design can bias patient-reported outcomes; analyses were prespecified secondary endpoints without power calculation or multiplicity adjustment (two-sided nominal p values), overall mixed-model score differences stayed below the clinically meaningful threshold, questionnaire completion remained high in both arms while few chemotherapy patients remained evaluable in later cycles, high crossover from chemotherapy to cemiplimab after progression may confound comparisons, and a later journal erratum corrected two confidence limits in the original figure.",
+    "Open-label design can bias patient-reported outcomes; analyses were prespecified secondary endpoints without power calculation or multiplicity adjustment (two-sided nominal p values), the paper says its main-model score differences stayed below the clinically meaningful threshold although the figure shows a larger difference for hair loss, some sensitivity-analysis differences were larger than that threshold, questionnaire completion remained high in both arms while few chemotherapy patients remained evaluable in later cycles, high crossover from chemotherapy to cemiplimab after progression may confound comparisons, and a later journal erratum corrected two confidence limits in the original figure.",
   empowerProItt:
     "Open-label design can bias patient-reported outcomes in all randomised patients (including those outside the verified high PD-L1 population); pattern-mixture sensitivity analyses were secondary endpoints with unadjusted nominal p values, high crossover from chemotherapy to cemiplimab after progression may confound comparisons, and a later journal erratum corrected two confidence limits in the original figure.",
   sophiaPrimary:
@@ -99,7 +99,7 @@ const limits = {
   sophiaCd16a:
     "SOPHIA missed its final overall survival primary endpoint; CD16A genotype analyses were prespecified exploratory comparisons without alpha allocation, where homozygous low-affinity carriers had an upper confidence limit reaching no effect while homozygous high-affinity carriers showed an opposite survival estimate favouring trastuzumab with baseline prognostic imbalances.",
   sophiaSafety:
-    "SOPHIA missed its final overall survival primary endpoint; counts are from the open-label safety population, and for discontinuations the image-only appendix table distinguishes study discontinuation from combined antibody plus chemotherapy discontinuation.",
+    "SOPHIA missed its final overall survival primary endpoint; counts are from the open-label safety population, and for discontinuations an appendix table distinguishes study discontinuation from combined antibody plus chemotherapy discontinuation.",
   kn177Asia:
     "Unplanned post hoc regional subgroup of a small fraction of KEYNOTE-177 participants without statistical power; both progression-free and overall survival hazard ratio intervals cross no effect, high effective crossover from chemotherapy to anti-PD-1 or anti-PD-L1 therapy and baseline arm imbalances occurred, survival curves crossed early, the paper reports time from randomisation to data cut-off rather than median survival follow-up, and the global KEYNOTE-177 trial did not reach statistical significance for final overall survival.",
   kn177AsiaSafety:

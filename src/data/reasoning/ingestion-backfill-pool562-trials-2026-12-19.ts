@@ -210,13 +210,15 @@ const limits = {
   kn394PostHoc:
     "Post hoc unstratified sensitivity analysis without multiplicity adjustment; KEYNOTE-394 enrolled exclusively patients from Asia with predominantly hepatitis B virus-related hepatocellular carcinoma after sorafenib or oxaliplatin-based chemotherapy.",
   kn394Safe:
-    "Safety was assessed in treated patients from Asia in KEYNOTE-394 with longer treatment duration in the pembrolizumab arm; main safety tables are image-only in PMC XML.",
+    "Safety was assessed in treated patients from Asia in KEYNOTE-394 with longer treatment duration in the pembrolizumab arm.",
   cm651PrimAll:
     "CheckMate 651 missed both co-primary overall survival endpoints in this open-label trial; subsequent immunotherapy was much more frequent in the EXTREME arm, and the body text does not state the survival time origin.",
   cm651PrimCps20:
-    "CheckMate 651 missed both co-primary overall survival endpoints; in this open-label trial the CPS twenty or higher cohort was smaller than the planned event target, the adjusted significance threshold was below zero point zero five, subsequent immunotherapy was common in the EXTREME arm, and the body text does not state the survival time origin.",
+    "CheckMate 651 missed both co-primary overall survival endpoints; in this open-label trial the high PD-L1 cohort was smaller than the planned event target, the trial split its significance threshold between two endpoints, so the printed p value did not reach it, subsequent immunotherapy was common in the EXTREME arm, and the body text does not state the survival time origin.",
   cm651Sec:
-    "CheckMate 651 missed both co-primary overall survival endpoints, so secondary and exploratory efficacy estimates are descriptive without formal superiority confirmation; the trial was open-label and the body text does not state the survival time origin.",
+    "CheckMate 651 missed both co-primary overall survival endpoints, so secondary and exploratory efficacy estimates are descriptive without formal superiority confirmation; in people whose tumours had little or no PD-L1, the paper's subgroup figure shows shorter survival with the two immunotherapy drugs than with chemotherapy plus cetuximab; the trial was open-label and the body text does not state the survival time origin.",
+  cm651Pro:
+    "CheckMate 651 missed both co-primary overall survival endpoints, so this patient-reported result is descriptive. The trial was open-label, which can affect how people answer symptom questions.",
   cm651PostHocAdj:
     "CheckMate 651 missed both co-primary overall survival endpoints; this post hoc analysis adjusts for post-randomisation subsequent immunotherapy, making it an observational comparison without multiplicity control.",
   cm651Safe:
@@ -226,7 +228,7 @@ const limits = {
   apactDesc:
     "APACT missed its primary endpoint of independently assessed disease-free survival, so this secondary or sensitivity estimate is descriptive without multiplicity adjustment; the trial was open-label without central pathology review, and final overall survival had not yet been reached.",
   apactSafe:
-    "Open-label safety comparison at the primary cutoff in treated patients; APACT missed its primary endpoint of independently assessed disease-free survival, and the detailed safety table is image-only in PMC XML.",
+    "Open-label safety comparison at the primary cutoff in treated patients; APACT missed its primary endpoint of independently assessed disease-free survival.",
   haicItt:
     "Open-label trial conducted exclusively at five centres in China using sequentially numbered, opaque, sealed envelopes without central interactive randomisation; microvascular invasion grade was not a stratification factor, five patients in the treatment arm had recurrence found on pre-infusion hepatic arteriography while controls had no routine arteriography, and overall survival follow-up remains immature with no demonstrated survival benefit.",
   haicPp:
@@ -551,7 +553,7 @@ export const pool562 = definePool({
       "36473143-pro-fhnsi10-ttsd-cps20",
       "cm651Cps20",
       "quality-of-life",
-      "cm651Sec",
+      "cm651Pro",
       "In CheckMate 651 (Haddad and colleagues) for first-line recurrent or metastatic head and neck squamous cell carcinoma with PD-L1 CPS 20 or higher, where both primary overall survival endpoints were missed, exploratory median time to FHNSI-10 symptom deterioration was 16.7 months with nivolumab plus ipilimumab versus 7.6 months with EXTREME.",
     ],
     [
@@ -724,28 +726,28 @@ export const pool562 = definePool({
       "haicVsObs",
       "overall-survival",
       "haicItt",
-      "In NCT03192618 (Li and colleagues) for resected hepatocellular carcinoma with microvascular invasion (n = 315; 47 deaths), no overall survival difference was shown between adjuvant FOLFOX hepatic arterial infusion chemotherapy and routine follow-up (hazard ratio 0.64, 95% CI 0.36 to 1.14; P = 0.130; crosses no effect).",
+      "In NCT03192618 (Li and colleagues) for resected hepatocellular carcinoma with microvascular invasion (n = 315; 47 deaths), there was no clear difference in overall survival between adjuvant FOLFOX hepatic arterial infusion chemotherapy and routine follow-up (hazard ratio 0.64, 95% CI 0.36 to 1.14; P = 0.130; crosses no effect).",
     ],
     [
       "36525610-os-1yr-itt",
       "haicVsObs",
       "overall-survival",
       "haicItt",
-      "In NCT03192618 (Li and colleagues) for resected hepatocellular carcinoma with microvascular invasion (n = 315), where no overall survival difference was shown, intention-to-treat 1-year overall survival was 93.8% (95% CI 89.8 to 98.1) with adjuvant FOLFOX hepatic arterial infusion chemotherapy (n = 157) versus 92.0% (95% CI 87.6 to 96.7) with routine follow-up (n = 158).",
+      "In NCT03192618 (Li and colleagues) for resected hepatocellular carcinoma with microvascular invasion (n = 315), where overall survival showed no clear difference, intention-to-treat 1-year overall survival was 93.8% (95% CI 89.8 to 98.1) with adjuvant FOLFOX hepatic arterial infusion chemotherapy (n = 157) versus 92.0% (95% CI 87.6 to 96.7) with routine follow-up (n = 158).",
     ],
     [
       "36525610-os-2yr-itt",
       "haicVsObs",
       "overall-survival",
       "haicItt",
-      "In NCT03192618 (Li and colleagues) for resected hepatocellular carcinoma with microvascular invasion (n = 315), where no overall survival difference was shown, intention-to-treat 2-year overall survival was 86.4% (95% CI 80.0 to 93.2) with adjuvant FOLFOX hepatic arterial infusion chemotherapy (n = 157) versus 86.0% (95% CI 79.9 to 92.6) with routine follow-up (n = 158).",
+      "In NCT03192618 (Li and colleagues) for resected hepatocellular carcinoma with microvascular invasion (n = 315), where overall survival showed no clear difference, intention-to-treat 2-year overall survival was 86.4% (95% CI 80.0 to 93.2) with adjuvant FOLFOX hepatic arterial infusion chemotherapy (n = 157) versus 86.0% (95% CI 79.9 to 92.6) with routine follow-up (n = 158).",
     ],
     [
       "36525610-os-3yr-itt",
       "haicVsObs",
       "overall-survival",
       "haicItt",
-      "In NCT03192618 (Li and colleagues) for resected hepatocellular carcinoma with microvascular invasion (n = 315), where no overall survival difference was shown, intention-to-treat 3-year overall survival was 80.4% (95% CI 71.9 to 89.9) with adjuvant FOLFOX hepatic arterial infusion chemotherapy (n = 157) versus 74.9% (95% CI 65.5 to 85.7) with routine follow-up (n = 158).",
+      "In NCT03192618 (Li and colleagues) for resected hepatocellular carcinoma with microvascular invasion (n = 315), where overall survival showed no clear difference, intention-to-treat 3-year overall survival was 80.4% (95% CI 71.9 to 89.9) with adjuvant FOLFOX hepatic arterial infusion chemotherapy (n = 157) versus 74.9% (95% CI 65.5 to 85.7) with routine follow-up (n = 158).",
     ],
     [
       "36525610-dfs-hr-pp",
@@ -766,7 +768,7 @@ export const pool562 = definePool({
       "haicVsObs",
       "overall-survival",
       "haicPp",
-      "In the secondary per-protocol analysis of NCT03192618 (Li and colleagues) for resected hepatocellular carcinoma with microvascular invasion (44 deaths), no overall survival difference was shown between adjuvant FOLFOX hepatic arterial infusion chemotherapy and routine follow-up (hazard ratio 0.57, 95% CI 0.31 to 1.04; P = 0.067; crosses no effect).",
+      "In the secondary per-protocol analysis of NCT03192618 (Li and colleagues) for resected hepatocellular carcinoma with microvascular invasion (44 deaths), there was no clear difference in overall survival between adjuvant FOLFOX hepatic arterial infusion chemotherapy and routine follow-up (hazard ratio 0.57, 95% CI 0.31 to 1.04; P = 0.067; crosses no effect).",
     ],
     [
       "36525610-ae-operation-grade1",

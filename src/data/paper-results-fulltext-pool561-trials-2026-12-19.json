@@ -71,7 +71,7 @@
         "note": "70.1% of events at October 31, 2021 data cutoff"
       },
       "timeOrigin": "not-stated",
-      "missingData": "95% confidence intervals for median PFS are not printed in the main text (Table 2 is image-only in PMC XML).",
+      "missingData": "The text gives no confidence intervals for median PFS. Table 2, which is an image in the PubMed Central XML, prints 7.7 to 9.6 months with toripalimab and 5.5 to 6.8 months with placebo.",
       "groups": [
         {
           "group": "Toripalimab plus chemotherapy",
@@ -594,7 +594,14 @@
       "endpointType": "surrogate",
       "population": "CHOICE-01, responders in intention-to-treat population",
       "analysisUnit": "patients",
-      "groupBasis": "assigned-treatment",
+      "groupBasis": "observed-outcome",
+      "subgroup": {
+        "definition": "Patients with an objective response",
+        "basis": "observed-outcome",
+        "prespecified": false,
+        "formedAt": "after-randomization",
+        "containedIn": "CHOICE-01 intention-to-treat population"
+      },
       "analysis": "secondary",
       "group": "Toripalimab plus chemotherapy",
       "referenceGroup": "Placebo plus chemotherapy",
@@ -620,7 +627,14 @@
       "endpointType": "surrogate",
       "population": "CHOICE-01, responders in intention-to-treat population",
       "analysisUnit": "patients",
-      "groupBasis": "assigned-treatment",
+      "groupBasis": "observed-outcome",
+      "subgroup": {
+        "definition": "Patients with an objective response",
+        "basis": "observed-outcome",
+        "prespecified": false,
+        "formedAt": "after-randomization",
+        "containedIn": "CHOICE-01 intention-to-treat population"
+      },
       "analysis": "secondary",
       "unit": "months",
       "estimator": "kaplan-meier",
@@ -1750,7 +1764,14 @@
       "endpointType": "clinical",
       "population": "CASTOR patients who started a first line of subsequent therapy",
       "analysisUnit": "patients",
-      "groupBasis": "assigned-treatment",
+      "groupBasis": "observed-outcome",
+      "subgroup": {
+        "definition": "Patients who started a first line of subsequent therapy",
+        "basis": "observed-outcome",
+        "prespecified": false,
+        "formedAt": "after-randomization",
+        "containedIn": "CASTOR intention-to-treat population"
+      },
       "analysis": "exploratory",
       "unit": "months",
       "estimator": "kaplan-meier",

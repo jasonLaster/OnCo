@@ -155,15 +155,15 @@ const limits = {
   choice01OsSubgroupInterim:
     "This interim histology subgroup survival estimate is superseded by the later final survival analysis of CHOICE-01, was unadjusted for multiplicity, and reflects high crossover in the placebo arm.",
   choice01Orr:
-    "Objective response was a secondary investigator-assessed endpoint in a China-only trial; per-arm responder counts appear only in image-only tables in PubMed Central.",
+    "Objective response was a secondary investigator-assessed endpoint in a China-only trial.",
   choice01Subseq:
     "Subsequent immunotherapy use is a descriptive post-progression observation superseded by the later final survival report of CHOICE-01.",
   choice01SafetySuperseded:
-    "This safety cut from the primary report is superseded by the longer follow-up safety report of CHOICE-01; per-arm event counts appear only in image-only tables in PubMed Central.",
+    "This safety cut from the primary report is superseded by the longer follow-up safety report of CHOICE-01.",
   choice01SafetyIrr:
-    "Infusion-related reaction percentages are reported without per-arm numerators in the main text because the safety table is image-only in PubMed Central.",
+    "Infusion-related reaction percentages are reported in the main text without the number of patients affected in each arm.",
   choice01Biomarker:
-    "Exploratory whole-exome sequencing subgroup analysis without multiplicity adjustment, restricted to patients with available tumour biopsies in a China-only trial, with no stated time origin.",
+    "Exploratory whole-exome sequencing subgroup analysis without multiplicity adjustment, restricted to patients with available tumour biopsies in a China-only trial, with no stated time origin. Some of the mutation groups were very small.",
   castorOsMain:
     "Overall survival was a secondary endpoint in an open-label trial excluding bortezomib-refractory disease; control-arm patients were offered daratumumab monotherapy after progression, and no time origin is printed for overall survival in this report.",
   castorOsSubgroup:
@@ -178,6 +178,8 @@ const limits = {
     "Post hoc descriptive survival estimate in control-arm patients selected by surviving to progression and crossing over to protocol daratumumab monotherapy, subject to immortal-time and selection bias, with no time origin stated.",
   castorFirstSubseqPfs:
     "Exploratory post-randomisation subset restricted to patients who started a first subsequent therapy, subject to selection and non-randomised subsequent regimen choice, with no time origin stated.",
+  castorSecondCancer:
+    "Safety counts come from an open-label trial in which people stayed on the daratumumab regimen much longer. When the authors adjusted for time on treatment, the rates of second cancers in the two groups were close, so the raw counts overstate any difference.",
   castorSafety:
     "Safety rates come from an open-label trial with longer treatment exposure in the daratumumab arm; unadjusted rates do not account for differential duration on therapy.",
   abxPlanChange:
@@ -187,7 +189,7 @@ const limits = {
   latIptw:
     "Post hoc observational comparison of non-randomised first subsequent therapies after abiraterone in LATITUDE; the non-chemotherapy and other-treatment groups were small, wide intervals cross no effect so no difference is not established, weighting cannot remove unmeasured confounding, and later treatment switches were not modelled.",
   latUnadj:
-    "Unadjusted post hoc observational comparison of non-randomised first subsequent therapies after abiraterone in LATITUDE; baseline and time-varying confounding by indication strongly biases unadjusted contrasts and group sizes were small.",
+    "Unadjusted post hoc observational comparison of non-randomised first subsequent therapies after abiraterone in LATITUDE; baseline and time-varying confounding by indication strongly biases unadjusted contrasts and group sizes were small. After weighting for these differences, every interval included no effect, so an unadjusted ratio must not be read as a benefit of one treatment over another.",
   latIptc:
     "Post hoc observational sensitivity analysis adjusting for treatment switching and censoring in LATITUDE; group sizes in non-chemotherapy and other treatments were small, wide intervals cross no effect, and weighting cannot remove unmeasured confounding.",
   latDiscAe:
@@ -605,7 +607,7 @@ export const pool561 = definePool({
       "36413710-spm",
       "castor",
       "second-primary",
-      "castorSafety",
+      "castorSecondCancer",
       "In the CASTOR safety population (243 vs 237 patients), second primary malignancies occurred in 20 of 243 patients (8.2%) given daratumumab, bortezomib, and dexamethasone versus 5 of 237 (2.1%) given bortezomib and dexamethasone.",
     ],
 

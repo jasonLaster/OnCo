@@ -64,6 +64,7 @@ const limits = {
   imp132Os: "Regional China cohort (including an extension phase enrolled after the global trial), open-label, unstratified and not powered for statistical significance, without tumour PD-L1 testing; interim overall survival data were immature, the hazard-ratio confidence interval crosses no effect, and the global IMpower132 trial missed its co-primary overall survival endpoint.",
   imp132Orr: "Regional China cohort (including an extension phase enrolled after the global trial), open-label, investigator-assessed and not powered for statistical significance, without tumour PD-L1 testing; the global IMpower132 trial missed its co-primary overall survival endpoint.",
   imp132Safety: "Descriptive safety summary from the open-label IMpower132 China cohort (including a post-global extension phase) with longer treatment exposure in the atezolizumab arm and no formal hypothesis testing between arms.",
+  imp132Hepatitis: "Open-label IMpower132 China cohort with longer treatment exposure in the atezolizumab arm and no formal testing between arms. The paper says most of these hepatitis events were abnormal laboratory results rather than diagnosed hepatitis, and it attributes the high rate in both arms partly to how common hepatitis is in China.",
   jacobEfficacy: "JACOB missed its primary overall survival endpoint at the primary analysis; all end-of-study analyses were descriptive without formal alpha control and cannot turn a negative trial into a positive result.",
   jacobSafety: "Descriptive end-of-study safety summary from JACOB; no formal hypothesis testing was performed between arms, and JACOB missed its primary overall survival endpoint.",
   bucyOsNi: "Open-label Chinese multicentre trial analysed per protocol in standard-risk B-cell ALL in first complete remission with HLA-matched donors; the upper confidence bound lay close to the non-inferiority limit, and the comparator used a lower total body irradiation dose than higher-dose standard schedules.",
@@ -223,8 +224,8 @@ export const pool557 = definePool({
       "In the IMpower132 China safety cohort, any-grade atezolizumab adverse events of special interest occurred in 61 of 82 patients (74.4%) receiving atezolizumab plus cisplatin and pemetrexed and 34 of 81 (42.0%) receiving cisplatin and pemetrexed."],
     ["imp132-aesi-g34", "imp132", "adverse-event", "imp132Safety",
       "In the IMpower132 China safety cohort, grade 3 or 4 atezolizumab adverse events of special interest occurred in 8 of 82 patients (9.8%) receiving atezolizumab plus cisplatin and pemetrexed and 5 of 81 (6.2%) receiving cisplatin and pemetrexed."],
-    ["imp132-aesi-hepatitis", "imp132", "adverse-event", "imp132Safety",
-      "In the IMpower132 China safety cohort, any-grade immune-mediated hepatitis adverse events of special interest occurred in 44 of 82 patients (53.7%) receiving atezolizumab plus cisplatin and pemetrexed and 25 of 81 (30.9%) receiving cisplatin and pemetrexed."],
+    ["imp132-aesi-hepatitis", "imp132", "adverse-event", "imp132Hepatitis",
+      "In the IMpower132 China safety cohort, any-grade hepatitis recorded as an adverse event of special interest, mostly abnormal laboratory results, occurred in 44 of 82 patients (53.7%) receiving atezolizumab plus cisplatin and pemetrexed and 25 of 81 (30.9%) receiving cisplatin and pemetrexed."],
     ["imp132-ae-neutrophil-g34", "imp132", "adverse-event", "imp132Safety",
       "In the IMpower132 China safety cohort, grade 3 or 4 decreased neutrophil count occurred in 41 of 82 patients (50.0%) receiving atezolizumab plus cisplatin and pemetrexed and 21 of 81 (25.9%) receiving cisplatin and pemetrexed."],
 

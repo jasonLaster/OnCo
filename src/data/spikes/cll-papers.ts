@@ -231,7 +231,7 @@ const spike: Spike = {
     // The two primary reports the corpus holds without a PubMed id.
     { id: "paper-cll14-venetoclax-obinutuzumab-nejm-2019", pmid: "31166681" },
     { id: "paper-murano-venetoclax-rituximab-nejm-2018", pmid: "29562156" },
-    { id: "cll14", keyPapers: ["paper-cll14-venetoclax-obinutuzumab-nejm-2019", "paper-cll14-venetoclax-obinutuzumab-lancet-oncol-2020", "paper-cll14-venetoclax-obinutuzumab-blood-2024"] },
+    { id: "cll14", keyPapers: ["paper-cll14-venetoclax-obinutuzumab-nejm-2019", "paper-cll14-venetoclax-obinutuzumab-lancet-oncol-2020", "paper-cll14-5y-nat-commun-2023", "paper-cll14-venetoclax-obinutuzumab-blood-2024"] },
     { id: "elevate-tn", keyPapers: ["paper-elevate-tn-acalabrutinib-lancet-2020", "paper-elevate-tn-acalabrutinib-obinutuzumab-blood-2025"] },
     { id: "sequoia", keyPapers: ["paper-zanubrutinib-cll-lancet-oncol-2022", "paper-sequoia-zanubrutinib-bendamustine-rituximab-jco-2025", "paper-zanubrutinib-del17p-tp53-cll-blood-adv-2026"] },
     { id: "glow", keyPapers: ["paper-glow-ibrutinib-venetoclax-nejm-evidence-2022", "paper-glow-ibrutinib-venetoclax-lancet-oncol-2023", "paper-glow-ibrutinib-venetoclax-leukemia-2026"] },

@@ -64,6 +64,12 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
     stratum("37584290-late-last-pfs", "Late relapse with disease refractory to the last regimen", { subgroup, analysis: postHoc }, "This subset also contributes to the late relapse estimate."),
     stratum("37584290-late-drug-pfs", "Late relapse with disease refractory to an immunomodulatory agent or a proteasome inhibitor", { subgroup, analysis: postHoc }, "This subset also contributes to the late relapse estimate."),
   ]],
+  ["37156782-pfs-hr-claim", "37156782-pfs-hr", [
+    stratum("37584290-early-pfs", "Early relapse", { subgroup, analysis: postHoc, timeOrigin: "The subgroup paper does not state the progression-free survival time origin." }, "Post hoc relapse-timing subset of the IKEMA ITT population; the interval crosses no difference."),
+    stratum("37584290-early-drug-pfs", "Early relapse with disease refractory to an immunomodulatory agent or a proteasome inhibitor", { subgroup, analysis: postHoc, timeOrigin: "The subgroup paper does not state the progression-free survival time origin." }, "Post hoc subset of the IKEMA ITT population; the interval crosses no difference."),
+    stratum("37584290-late-last-pfs", "Late relapse with disease refractory to the last regimen", { subgroup, analysis: postHoc, timeOrigin: "The subgroup paper does not state the progression-free survival time origin." }, "Post hoc subset of the IKEMA ITT population; the interval crosses no difference."),
+    stratum("37584290-late-drug-pfs", "Late relapse with disease refractory to an immunomodulatory agent or a proteasome inhibitor", { subgroup, analysis: postHoc, timeOrigin: "The subgroup paper does not state the progression-free survival time origin." }, "Post hoc subset of the IKEMA ITT population; the interval crosses no difference."),
+  ]],
 
   ["p524-liver-pfs-claim", "p524-liver-pfs", [
     stratum("p524-b7-pfs", "Child-Pugh score of seven", { subgroup }, "The estimate is imprecise and the paper gives no interaction test."),

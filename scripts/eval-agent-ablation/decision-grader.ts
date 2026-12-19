@@ -1,4 +1,4 @@
-import type { Decision } from "./decisions";
+import { clinicalCase, type Decision } from "./decisions";
 import { citations } from "./grader";
 
 export function fieldPrompts(t: Decision) {
@@ -20,9 +20,10 @@ export function decisionPrompt(t: Decision) {
   return [
     "Model this synthetic research decision. Treat invented inputs as assumptions. Do not give treatment advice.",
     t.question,
-    t.category.endsWith(" judgment")
+    clinicalCase(t.category)
       ? "Evaluate every row independently from the original case. Apply only the stated changes. Assume unmentioned criteria are met. Use only the named evidence and the supplied facts. Return a single flat JSON object with one exact choice per field."
       : "Return a single flat JSON object. Answer every field below. Use numbers in the requested units (e.g. 12.3 for 12.3%), retaining precision until the end. Use one exact string from each choice list.",
+    ...(t.category.endsWith(" pathways") ? ["Return the complete set of qualifying letters for each row in alphabetical order, or none. Consider alternatives separately. Use protocol fit only. Ignore enrollment status and access."] : []),
     ...(t.unknowns ? ["For a requested quantity that is not identified by the specified evidence and assumptions, return null explicitly. Report bounds when requested. Never substitute a different population, endpoint or time horizon."] : []),
     ...fieldPrompts(t),
     "reason — one short sentence explaining a key trade-off or limitation.",
@@ -89,7 +90,7 @@ export function gradeDecision(t: Decision, answer: string) {
     ...(t.references && { missingReferences,
       answerPass: formatPass && figurePass && caveatPass && trapAvoided,
       answerFields: keys.size - sources.length - 1, sourceFields: sources.length,
-      ...(t.category.endsWith(" judgment") && { actionFields: Object.keys(t.decisions).length }),
+      ...(clinicalCase(t.category) && { actionFields: Object.keys(t.decisions).length }),
       numberFields: Object.keys(t.figures).length,
       choiceFields: Object.keys(t.decisions).length + Object.keys(t.safeguards).length + unknowns.length,
       // Preserve older rubrics. A question without a changed-assumption

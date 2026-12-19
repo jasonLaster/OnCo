@@ -1,6 +1,6 @@
 # Can an assistant find and use the right evidence?
 
-[Combined decisions](PLANS.md) · [New studies](TRANSFER.md) · [Decision briefs](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs) ·
+[Clinical judgment](JUDGMENT.md) · [Combined decisions](PLANS.md) · [New studies](TRANSFER.md) · [Decision briefs](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs) ·
 [Open research](https://onco.jlast.io/evals?suite=agent-ablation&set=research) ·
 [Named studies](https://onco.jlast.io/evals?suite=agent-ablation&set=evidence) ·
 [Decision scenarios](DECISIONS.md) · [Run instructions](../../scripts/eval-agent-ablation/README.md)

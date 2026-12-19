@@ -1,5 +1,5 @@
 import type { Task, Category } from "./tasks";
-import type { Decision } from "./decisions";
+import { clinicalCase, type Decision } from "./decisions";
 import { arms } from "./mcp-server";
 import { conditions, type Condition } from "./conditions";
 
@@ -80,7 +80,7 @@ export function report(results: Result[], model: string, lookups?: number) {
   const row = (title: string, s: Pick<typeof summary, "table" | "deltas">) =>
     [title, ...s.table.map(t => t.total ? t.passed + "/" + t.total : "—"),
       ...s.deltas.map(d => d.paired ? (d.difference > 0 ? "+" : "") + d.difference + "/" + d.paired : "—")];
-  const clinical = results.some(r => r.category.endsWith(" judgment"));
+  const clinical = results.some(r => clinicalCase(r.category));
   const checks = metrics.filter(m => !clinical || m !== "figurePass");
   const md = (rows: (string | number)[][]) => [rows[0], rows[0].map(() => "---"), ...rows.slice(1)]
     .map(cells => "| " + cells.join(" | ") + " |").join("\n");

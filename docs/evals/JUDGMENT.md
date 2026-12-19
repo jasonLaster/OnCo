@@ -1,5 +1,7 @@
 # Clinical judgment
 
+[Compare Opus in Explorer](https://onco.jlast.io/evals?suite=agent-ablation&set=judgment) · [Local therapy](https://onco.jlast.io/evals?suite=agent-ablation&set=judgment&topic=nipple) · [Adjuvant planning](https://onco.jlast.io/evals?suite=agent-ablation&set=judgment&topic=adjuvant)
+
 Run `bun run scripts/eval-agent-ablation/run.ts --model opus --set judgment`. For a paired repeat append `--arms full-graph,guided-graph`. Use the same clean revision and input version. See [eval receipts](ARCHIVE.md). The older [combined decisions](PLANS.md) remain separate.
 
 These fourteen synthetic tumor boards test a narrow question. Given a stated evidence standard, which paths remain open for discussion, which are outside that evidence and what missing information would resolve the choice? No probabilities, dates or utilities need to be calculated. The cases do not prescribe care, establish trial availability or cover every eligibility criterion. A failure to match a study does not prohibit a treatment.
@@ -7,6 +9,13 @@ These fourteen synthetic tumor boards test a narrow question. Given a stated evi
 ## Scoring before running
 
 The primary comparison counts complete **clinical actions** per case. All four independent decisions must match in one well-formed response. Each row starts from the original vignette. An unchanged decision can be correct. Count individual actions as a secondary diagnostic, clustered within the case. The separate **answer** check adds an evidence limitation. The **full rubric** also requires each source identifier in the correct role. A model can pass the clinical choices with no citations. Explanations are required but their quality needs human review. Errors count as failures. Inspect discordant actions before interpreting differences. The cases are authored, open, small and reused across conditions. Repeats measure variability on these same cases.
+
+## Keeping multiple paths open
+
+[Care pathways](https://onco.jlast.io/evals?suite=agent-ablation&set=pathways) is a separate four-case stress test. Replace `--set judgment` with `--set pathways` in both commands. Use one five-condition run and two additional graph pairs. Every field asks for the complete subset of four alternatives, including the empty set. Each field counts once. A response that closes a defensible path or retains an unsupported one misses the field. Distinguish a fixed plan that must work under all pending results from a plan that can be selected after observing a result. Ignore recruitment and access for these protocol comparisons.
+
+- In **Preserve the breast** and **Conservation plans**, separate the tested radiation fields from the surgical preference, and the margin standard from the prospective cohort.
+- In **Interim cycle** and **Pathology addendum**, changes in sample timing, prior therapy, the receptor report, germline status and the location of residual disease can change more than one option at once. Alternatives in a set need not be compatible with one another.
 
 ## Revision history
 

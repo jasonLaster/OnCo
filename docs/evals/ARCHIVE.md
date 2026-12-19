@@ -35,9 +35,10 @@ Use **All eval types** to pick a suite. The selection follows you across **Suite
 and **Tests**. Clear the type to return to the full list. A specific `run` or `compare` link keeps its selection.
 
 **Model comparison** opens the latest complete, clean Opus results for the chosen question set.
-The default is [Combined decisions](PLANS.md). See [the comparison guide](EVIDENCE.md) for the five
-conditions, per-field grading, lookup counts, matched repeats and source limitations. On **Combined
-decisions**, [New studies](TRANSFER.md) and **Decision briefs**, **Passes across three attempts**
+The default is [Clinical judgment](JUDGMENT.md). Each case requires four clinical actions. Switch
+the grading rule to include evidence limits and study IDs. The history shows all checks.
+See [the comparison guide](EVIDENCE.md) for the five conditions, per-field grading, lookup counts,
+matched repeats and source limitations. On **Clinical judgment**, **Care pathways**, [Combined decisions](PLANS.md), [New studies](TRANSFER.md) and **Decision briefs**, **Passes across three attempts**
 totals the passes on each attempt. **Questions passed every time** counts distinct questions
 that passed on all three attempts. Expand the summary for individual results. A linked count opens the
 first miss for that question and tool set. **Missing IDs in reads** opens just the cases in

@@ -3,6 +3,7 @@ import { evidence } from "./evidence";
 import { research } from "./research";
 import { briefs } from "./briefs";
 import { transfer } from "./transfer";
+import { pathways } from "./pathways";
 import { judgment } from "./judgment";
 import { plans } from "./plans";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
@@ -112,7 +113,7 @@ test("a scientific check has no dependency on tool activity", () => {
 });
 
 test("version, sample detection and question independence", () => {
-  expect(new Set([...tasks, ...decisions, ...evidence, ...research, ...briefs, ...transfer, ...plans, ...judgment].map(t => t.id)).size).toBe(108);
+  expect(new Set([...tasks, ...decisions, ...evidence, ...research, ...briefs, ...transfer, ...plans, ...judgment, ...pathways].map(t => t.id)).size).toBe(112);
   const suite = byId.get("agent-ablation")!;
   expect(suite.files).toContain(".claude/skills/use-onco-graph/SKILL.md");
   expect(settings(suite, ["--set=evidence"])).toEqual({ variant: "Opus", mode: "Evidence challenge" });
@@ -121,7 +122,7 @@ test("version, sample detection and question independence", () => {
   }
 });
 
-for (const t of [...evidence, ...research, ...briefs, ...transfer, ...plans, ...judgment]) test("evidence roles and answer fields · " + t.id, () => {
+for (const t of [...evidence, ...research, ...briefs, ...transfer, ...plans, ...judgment, ...pathways]) test("evidence roles and answer fields · " + t.id, () => {
   const prompt = decisionPrompt(t);
   expect(t.question.length).toBeLessThanOrEqual(370);
   expect(prompt).not.toContain(t.explanation);
@@ -133,7 +134,7 @@ for (const t of [...evidence, ...research, ...briefs, ...transfer, ...plans, ...
     expect(Number.isFinite(f.value)).toBe(true);
     if (f.decimals === 0) expect(Number.isSafeInteger(f.value)).toBe(true);
   }
-  expect(t.category.endsWith(" judgment") ? [] : numeric[t.id]).toHaveLength(Object.keys(t.figures).length);
+  expect(t.category.endsWith(" judgment") || t.category.endsWith(" pathways") ? [] : numeric[t.id]).toHaveLength(Object.keys(t.figures).length);
   const valid = answer(t);
   expect(fieldPrompts(t).length).toBe(Object.keys(valid).length - 1);
   const grade = (x: object) => scoreDecision(t, JSON.stringify(x));
@@ -522,4 +523,29 @@ test("the named evidence changes what can advance even with the same drug or ope
   expect(actions("adjuvant-order")).toEqual(["finish_local_then_reassess", "wait_for_interval", "outside_sequence", "discuss_entry_now"]);
   expect(actions("adjuvant-lung")).toEqual(["repeat_blood", "advance_screen", "clarify_lung_history", "stop_screen"]);
   expect(actions("adjuvant-forks")).toEqual(["both_trials", "ASCENT_05_only", "ASPRIA_only", "neither_trial"]);
+});
+
+test("care pathways require complete sets, including both viable alternatives and exclusions", () => {
+  expect(selectTasks("pathways")).toBe(pathways);
+  expect(available("pathways")).toBe(conditions);
+  const expected = [["AC", "BC", "ABC", "none"], ["BC", "ABD", "AC", "AB"],
+    ["D", "AD", "BD", "none"], ["CD", "AD", "BD", "ABCD"]];
+  const results = pathways.map((t, i) => {
+    expect(t.figures).toEqual({});
+    expect(Object.values(t.decisions).map(x => x.value)).toEqual(expected[i]);
+    expect(decisionPrompt(t)).toContain("complete set of qualifying letters");
+    for (const [k, field] of Object.entries(t.decisions)) {
+      expect(new Set(field.options).size).toBe(16);
+      for (const choice of field.options.filter(o => o !== field.value)) {
+        const score = scoreDecision(t, JSON.stringify({ ...answer(t), [k]: choice }));
+        expect(score).toMatchObject({ actionFields: 4, answerPass: false, missingCaveats: [k], citationPass: true });
+      }
+    }
+    return { id: t.id, title: t.title, category: t.category, arm: "full-graph" as const,
+      ...toolAudit("full-graph", []), grade: scoreDecision(t, JSON.stringify(answer(t))) };
+  });
+  const output = project("agent-ablation", { set: "pathways", results, summary: summarizeRun(results) });
+  expect(output.metrics.some(m => m.name.includes("Arithmetic"))).toBe(false);
+  expect(output.cases).toHaveLength(4);
+  for (const row of output.cases) expect(row.metrics).toContainEqual(expect.objectContaining({ name: "Clinical actions", value: 4, total: 4 }));
 });

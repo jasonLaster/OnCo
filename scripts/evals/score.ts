@@ -299,7 +299,7 @@ export function project(id: string, data: unknown): Score {
       value(a, arm.arm + " calls", arm.calls);
       if (decisions) {
         value(a, arm.arm + " tool errors", arm.toolErrors);
-        if (r.set !== "judgment") pair(a, "Arithmetic · " + arm.arm, arm.figurePass, arm.total);
+        if (r.set !== "judgment" && r.set !== "pathways") pair(a, "Arithmetic · " + arm.arm, arm.figurePass, arm.total);
         pair(a, "Decisions · " + arm.arm, arm.caveatPass, arm.total);
         pair(a, "Evidence limits · " + arm.arm, arm.trapAvoided, arm.total);
         const responses = list(r.results).filter(x => x.arm === arm.arm);
@@ -324,7 +324,8 @@ export function project(id: string, data: unknown): Score {
       }
     }
     if (decisions) for (const group of list(s.categories)) {
-      const topics = r.set === "judgment" ? ["Local judgment", "Adjuvant judgment"] :
+      const topics = r.set === "pathways" ? ["Local pathways", "Adjuvant pathways"] :
+        r.set === "judgment" ? ["Local judgment", "Adjuvant judgment"] :
         r.set === "plans" ? ["Margin plan", "Adjuvant plan"] :
         r.set === "transfer" ? ["Margin transfer", "Adjuvant transfer"] :
         r.set === "briefs" ? ["Margin brief", "Adjuvant brief"] :
@@ -362,7 +363,7 @@ export function project(id: string, data: unknown): Score {
           if (r.set === "plans" && typeof grade.sensitivityPass === "boolean")
             pair(metrics, "Changed assumption", !x.error && grade.sensitivityPass ? 1 : 0, 1);
           if (numeric(grade.answerFields)) pair(metrics, "Answer fields", grade.answerFields - wrong, grade.answerFields);
-          if (r.set === "judgment" && numeric(grade.actionFields)) {
+          if ((r.set === "judgment" || r.set === "pathways") && numeric(grade.actionFields)) {
             pair(metrics, "Clinical actions", !x.error && grade.formatPass ? grade.actionFields - misses("missingCaveats") : 0, grade.actionFields);
             pair(metrics, "Evidence limit", !x.error && grade.formatPass && grade.trapAvoided ? 1 : 0, 1);
           }

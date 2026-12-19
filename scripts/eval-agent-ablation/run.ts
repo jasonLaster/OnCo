@@ -10,11 +10,12 @@ import { defaultModel, models, reportedModels } from "./models";
 import { available, conditions, isEvidenceSet, permission, researchLimit, schedule, systemPrompt, toolAudit, type Condition } from "./conditions";
 import { createHash } from "node:crypto";
 import { tasks, type Task } from "./tasks";
-import { decisions, type Decision } from "./decisions";
+import { clinicalCase, decisions, type Decision } from "./decisions";
 import { evidence } from "./evidence";
 import { research } from "./research";
 import { briefs } from "./briefs";
 import { transfer } from "./transfer";
+import { pathways } from "./pathways";
 import { judgment } from "./judgment";
 import { plans } from "./plans";
 import { decisionPrompt, scoreDecision } from "./decision-grader";
@@ -40,8 +41,8 @@ const response = z.object({
 });
 
 export function selectTasks(set: string, only?: string): (Task | Decision)[] {
-  const banks = { core: tasks, decisions, evidence, research, briefs, transfer, plans, judgment };
-  if (!Object.hasOwn(banks, set)) throw Error("Choose --set core, decisions, evidence, research, briefs, transfer, plans or judgment");
+  const banks = { core: tasks, decisions, evidence, research, briefs, transfer, plans, judgment, pathways };
+  if (!Object.hasOwn(banks, set)) throw Error("Choose --set core, decisions, evidence, research, briefs, transfer, plans, judgment or pathways");
   const bank = banks[set as keyof typeof banks];
   if (only === undefined) return bank;
   const selected = bank.filter(t => t.id === only);
@@ -64,7 +65,7 @@ async function runOne(task: Task | Decision, arm: Condition, model: string, root
   const env = Object.fromEntries(["HOME", "USER", "PATH", "LANG", "TMPDIR", "SHELL", "LOGNAME"]
     .map(k => [k, process.env[k]])) as NodeJS.ProcessEnv;
   try {
-    const { stdout } = await execute("claude", cliArgs(arm, model, log, question, lookups, task.category.endsWith(" judgment")), {
+    const { stdout } = await execute("claude", cliArgs(arm, model, log, question, lookups, clinicalCase(task.category)), {
       cwd, env, timeout: 240_000, maxBuffer: 8_000_000, encoding: "utf8",
     });
     const raw = JSON.parse(stdout);
@@ -111,7 +112,7 @@ async function main() {
   const allowed = available(v.set!);
   const selected = v.arms === undefined ? [...allowed] : [...new Set(v.arms.split(",").map(a => z.enum(conditions).parse(a)))];
   const studies = isEvidenceSet(v.set);
-  if (!studies && selected.includes("guided-graph")) throw Error("Use guided-graph with --set evidence, research, briefs, transfer, plans or judgment");
+  if (!studies && selected.includes("guided-graph")) throw Error("Use guided-graph with --set evidence, research, briefs, transfer, plans, judgment or pathways");
   const bank = selectTasks(v.set!, v.case);
   const limit = z.coerce.number().int().positive().parse(v.limit ?? bank.length);
   const concurrency = z.coerce.number().int().positive().parse(v.concurrency);

@@ -1,0 +1,72 @@
+{
+  "pmid": "40069155",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Newly diagnosed": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment",
+      "evidence": "Among the 52 patients, 42 were newly diagnosed, whereas the remaining 10 had previously received at least one immunosuppressive therapy."
+    },
+    "Previously treated": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment",
+      "evidence": "Among the 52 patients, 42 were newly diagnosed, whereas the remaining 10 had previously received at least one immunosuppressive therapy."
+    },
+    "NK-cell disease": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "Among the 52 patients, 7 were diagnosed with NK-LGLL and 45 with T-LGLL"
+    },
+    "T-cell disease": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "Among the 52 patients, 7 were diagnosed with NK-LGLL and 45 with T-LGLL"
+    },
+    "STAT3 mutation": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "We then analyzed the association between STAT3 mutation status and treatment efficacy. The mutational sites and variant allele frequencies of the STAT3 gene are shown in Supplementary Table 6. Patients with STAT3 mutations had CR rates and ORRs similar to those with wild-type STAT3 (CR rates: 63.6% vs. 88.2%, P = 0.169; ORR: 90.9% vs. 88.2%, P = 1.000).",
+      "biomarker": "STAT3"
+    },
+    "Wild-type STAT3": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "We then analyzed the association between STAT3 mutation status and treatment efficacy. The mutational sites and variant allele frequencies of the STAT3 gene are shown in Supplementary Table 6. Patients with STAT3 mutations had CR rates and ORRs similar to those with wild-type STAT3 (CR rates: 63.6% vs. 88.2%, P = 0.169; ORR: 90.9% vs. 88.2%, P = 1.000).",
+      "biomarker": "STAT3"
+    },
+    "Pure red cell aplasia": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Moreover, the TPM regimen was also an effective option for patients with PRCA (n = 12). The CR rate (83.3% vs. 72.5%, P = 0.704) and ORR (91.7% vs. 90.0%, P = 1.000) were comparable between patients with and without PRCA."
+    },
+    "No pure red cell aplasia": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Moreover, the TPM regimen was also an effective option for patients with PRCA (n = 12). The CR rate (83.3% vs. 72.5%, P = 0.704) and ORR (91.7% vs. 90.0%, P = 1.000) were comparable between patients with and without PRCA."
+    }
+  },
+  "endpoints": {
+    "Partial response": {
+      "decision": "none",
+      "note": "No listed endpoint captures this outcome as defined in the paper."
+    },
+    "Transfusion independence": {
+      "decision": "none",
+      "note": "No listed endpoint captures this outcome as defined in the paper."
+    },
+    "Complete molecular response": {
+      "decision": "none",
+      "note": "No listed endpoint captures this outcome as defined in the paper."
+    },
+    "Peripheral neuropathy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common AEs of any grade were peripheral neuropathy (13/54, 24.1%) and neutropenia (4/54, 7.4%). Among the 4 patients who developed neutropenia, 2 (3.7%) experienced associated infections, including tonsillitis and urinary tract infection, both of which were classified as grade 1–2 AEs. The most common grade 3–4 AE was peripheral neuropathy (2/54, 3.7%)."
+    },
+    "Grade 3 or 4 peripheral neuropathy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common AEs of any grade were peripheral neuropathy (13/54, 24.1%) and neutropenia (4/54, 7.4%). Among the 4 patients who developed neutropenia, 2 (3.7%) experienced associated infections, including tonsillitis and urinary tract infection, both of which were classified as grade 1–2 AEs. The most common grade 3–4 AE was peripheral neuropathy (2/54, 3.7%)."
+    }
+  }
+}

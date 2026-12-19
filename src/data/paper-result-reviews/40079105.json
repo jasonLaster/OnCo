@@ -1,0 +1,67 @@
+{
+  "pmid": "40079105",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Placebo": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Placebo",
+      "evidence": "In QuANTUM-First, 539 patients were randomized to receive either quizartinib (N=268) or placebo (N=271) (Figure 1)."
+    },
+    "Quizartinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Quizartinib",
+      "evidence": "In QuANTUM-First, 539 patients were randomized to receive either quizartinib (N=268) or placebo (N=271) (Figure 1).",
+      "drugIds": [
+        "quizartinib"
+      ]
+    }
+  },
+  "endpoints": {
+    "Receipt of allogeneic transplant": {
+      "decision": "none",
+      "note": "No listed endpoint captures this outcome as defined in the paper."
+    },
+    "Post-transplant complications": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Of the 102 patients in the quizartinib arm and 91 in the placebo arm who underwent protocol-specified allo-HCT in CR1/CRc1, 57 (55.9%)/41 (45.1%), respectively, had post-transplant–related complications (Table 3)."
+    },
+    "Grade 2 or higher graft-versus-host disease": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Most complications were grade ≥2 GvHD, which affected 34 (33.3%) patients in the quizartinib arm and 22 (24.2%) patients in the placebo arm (Table 3)."
+    },
+    "Acute graft-versus-host disease": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Among patients who underwent protocol-specified allo-HCT, acute GvHD was reported in 46 (45.1%) patients in the quizartinib arm and in 35 (38.5%) patients in the placebo arm, and the percentage of patients with grade 3/4 acute GvHD was higher in the quizartinib arm (17 [16.7%]) than in the placebo arm (6 [6.6%]) (Table 3)."
+    },
+    "Grade 3 or 4 acute graft-versus-host disease": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Among patients who underwent protocol-specified allo-HCT, acute GvHD was reported in 46 (45.1%) patients in the quizartinib arm and in 35 (38.5%) patients in the placebo arm, and the percentage of patients with grade 3/4 acute GvHD was higher in the quizartinib arm (17 [16.7%]) than in the placebo arm (6 [6.6%]) (Table 3)."
+    },
+    "Chronic graft-versus-host disease": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Chronic GvHD was reported in 30 (29.4%) patients in the quizartinib arm and 18 (19.8%) in the placebo arm (Table 3)."
+    },
+    "Discontinuation associated with adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "AEsb associated with discontinuation 14 (13.7) 6 (6.6)"
+    },
+    "Discontinuation associated with treatment-emergent adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "TEAEs associated with discontinuation 14 (20.0) 5 (10.2)"
+    },
+    "Discontinuation associated with treatment-related adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "TRAEs associated with discontinuation 9 (12.9) 3 (6.1)"
+    }
+  }
+}

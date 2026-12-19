@@ -42,6 +42,19 @@ function stratum(result: string, group: string, applicability: Record<string, st
 // Each entry names the supporting result so a change to the claim cannot silently orphan its subgroup lines.
 const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = [
 
+  // QuANTUM-First. Complete remission is part of composite remission. The transplant
+  // subset belongs to both analyses, but not to the separate no-transplant group.
+  ["40079105-cr-quiz-claim", "40079105-cr-quiz", [
+    stratum("40079105-os-hct", "Donor transplant in first complete remission", {
+      subgroup, analysis: postHoc, "post-randomization": laterTherapy,
+    }, "This estimate compares the assigned drugs within transplant recipients. It cannot establish a transplant benefit."),
+  ]],
+  ["40079105-crc-quiz-claim", "40079105-crc-quiz", [
+    stratum("40079105-os-hct", "Donor transplant in first complete remission within the broader remission group", {
+      subgroup, analysis: postHoc, "post-randomization": laterTherapy,
+    }, "The narrower estimate excludes people whose blood counts had yet to recover fully."),
+  ]],
+
   // tnbc-residual
   ["report-keynote-522-efs-hr-itt-2022", "keynote-522-efs-hr-itt-2022", [
     stratum("keynote-522-efs-hr-rcb0", "Residual cancer burden category 0 at surgery", { "post-randomization": response, analysis: exploratory }),

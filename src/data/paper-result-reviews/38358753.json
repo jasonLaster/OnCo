@@ -1,0 +1,65 @@
+{
+  "pmid": "38358753",
+  "reviewedBy": "gemini-4-neon",
+  "groups": {
+    "Pegargiminase plus chemotherapy": {
+      "decision": "arm",
+      "record": "atomic-meso",
+      "arm": "Pegargiminase plus pemetrexed and cisplatin or carboplatin",
+      "evidence": "Eligible patients were randomized to receive weekly pegargiminase, 36 mg/m2, or placebo intramuscularly in a double-blinded fashion and up to 6 cycles of standard pemetrexed and cisplatin chemotherapy"
+    },
+    "Placebo plus chemotherapy": {
+      "decision": "arm",
+      "record": "atomic-meso",
+      "arm": "Placebo plus pemetrexed and cisplatin or carboplatin",
+      "evidence": "Eligible patients were randomized to receive weekly pegargiminase, 36 mg/m2, or placebo intramuscularly in a double-blinded fashion and up to 6 cycles of standard pemetrexed and cisplatin chemotherapy"
+    }
+  },
+  "endpoints": {
+    "Any treatment-emergent adverse event (both arms combined)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Treatment-emergent adverse events (TEAEs) were similar between groups, with 246 patients (98.8%) reporting at least 1 TEAE"
+    },
+    "Any grade 3 or higher adverse event related to pegargiminase or placebo": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Patients reporting ≥1 related TEAE grade ≥3 | 36 (28.8) | 21 (16.9) | .03"
+    },
+    "Fatal treatment-emergent adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "There were 7 patients (5.6%) in the pegargiminase-chemotherapy group and 12 patients (9.7%) in the placebo-chemotherapy group with fatal TEAEs"
+    },
+    "Grade 3 or higher related anaphylactic reaction": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anaphylactic reaction c | 3 (2.4) | 0 | .25"
+    },
+    "Grade 3 or higher related neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia | 6 (4.8) | 2 (1.6) | .28"
+    },
+    "Grade 3 or higher related neutrophil count decreased": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutrophil count decreased | 7 (5.6) | 2 (1.6) | .17"
+    },
+    "Grade 3 or higher related anemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia | 6 (4.8) | 3 (2.4) | .50"
+    },
+    "Grade 3 or higher related skin reaction (rash, maculopapular)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Skin (rash, maculopapular) | 2 (1.6) | 0 | .50"
+    },
+    "Grade 3 or higher related neutropenic sepsis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenic sepsis | 2 (1.6) | 1 (0.8) | >.99"
+    }
+  }
+}

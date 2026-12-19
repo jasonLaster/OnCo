@@ -1,0 +1,2494 @@
+{
+  "38329745": [
+    {
+      "id": "38329745-untx-w13-fas",
+      "cohort": "p539-mw032-fas",
+      "kind": "score-difference",
+      "endpoint": "Change from baseline to week 13 in natural log-transformed uNTx/uCr",
+      "endpointType": "surrogate",
+      "population": "Full analysis set of adults with solid-tumour bone metastases (MW032 n = 350, denosumab n = 351)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "instrument": "Natural log-transformed urinary N-telopeptide to creatinine ratio (uNTx/uCr)",
+      "measureUnit": "ln(nMBCE/mM)",
+      "timepoint": "Week 13",
+      "group": "MW032",
+      "referenceGroup": "Denosumab",
+      "groupSizes": [
+        { "group": "MW032", "n": 350 },
+        { "group": "Denosumab", "n": 351 }
+      ],
+      "nAnalysed": 701,
+      "difference": 0.02,
+      "confidenceInterval": { "levelPercent": 90, "lower": -0.04, "upper": 0.09 },
+      "hypothesisTest": {
+        "pValue": 0.5,
+        "relation": "equal",
+        "test": "ANCOVA",
+        "testType": "equivalence",
+        "margin": 0.13,
+        "marginScale": "difference"
+      },
+      "model": {
+        "type": "linear",
+        "name": "ANCOVA",
+        "covariates": ["baseline ln(uNTx/uCr)", "tumor type", "previous SRE status"]
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Table 2, Primary end point, FAS",
+        "text": "FAS | −72.0 (−73.5 to −70.4) | −72.7 (−74.2 to −71.2) | −1.27 (−1.33 to −1.22) | −1.30 (−1.35 to −1.24) | 0.02 (−0.04 to 0.09) | .50"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Variable | Change from baseline, % (95% CI) | Least square mean change from baseline (95% CI) | Difference (90% CI) | P value"
+      },
+      "context": {
+        "location": "Results › Patients; Results › Efficacy",
+        "text": "The primary end point was assessable in 701 patients (n = 350, MW032; n = 351, denosumab).…The 90% CI for the difference (−0.04 to 0.09) was within the equivalence margin (−0.13 to 0.13)."
+      }
+    },
+    {
+      "id": "38329745-untx-w13-pps",
+      "cohort": "p539-mw032-pps",
+      "kind": "score-difference",
+      "endpoint": "Change from baseline to week 13 in natural log-transformed uNTx/uCr (per-protocol set)",
+      "endpointType": "surrogate",
+      "population": "Per-protocol set (printed as PPS) of adults with solid-tumour bone metastases (MW032 n = 295, denosumab n = 305)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "per-protocol",
+      "instrument": "Natural log-transformed urinary N-telopeptide to creatinine ratio (uNTx/uCr)",
+      "measureUnit": "ln(nMBCE/mM)",
+      "timepoint": "Week 13",
+      "group": "MW032",
+      "referenceGroup": "Denosumab",
+      "groupSizes": [
+        { "group": "MW032", "n": 295 },
+        { "group": "Denosumab", "n": 305 }
+      ],
+      "nAnalysed": 600,
+      "difference": 0.03,
+      "confidenceInterval": { "levelPercent": 90, "lower": -0.03, "upper": 0.09 },
+      "hypothesisTest": {
+        "pValue": 0.45,
+        "relation": "equal",
+        "test": "ANCOVA",
+        "testType": "equivalence",
+        "margin": 0.13,
+        "marginScale": "difference"
+      },
+      "model": {
+        "type": "linear",
+        "name": "ANCOVA",
+        "covariates": ["baseline ln(uNTx/uCr)", "tumor type", "previous SRE status"]
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Table 2, Primary end point, PPS",
+        "text": "PPS | −71.4 (−73.0 to −70.0) | −72.2 (−73.7 to −70.7) | −1.25 (−1.31 to −1.20) | −1.282 (−1.34 to −1.23) | 0.03 (−0.03 to 0.09) | .45"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Variable | Change from baseline, % (95% CI) | Least square mean change from baseline (95% CI) | Difference (90% CI) | P value"
+      },
+      "context": {
+        "location": "Results › Patients; Results › Efficacy",
+        "text": "The probability proportional to size (PPS) population comprised 600 patients (n = 295, MW032; n = 305, denosumab).…The 90% CI for the difference (−0.04 to 0.09) was within the equivalence margin (−0.13 to 0.13)."
+      }
+    },
+    {
+      "id": "38329745-untx-w13-breast",
+      "cohort": "p539-mw032-breast",
+      "kind": "score-difference",
+      "endpoint": "Change from baseline to week 13 in natural log-transformed uNTx/uCr (breast cancer subgroup)",
+      "endpointType": "surrogate",
+      "population": "Breast cancer subgroup of the full analysis set (MW032 n = 165, denosumab n = 166)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Primary tumour location: breast cancer", "basis": "measured-characteristic", "formedAt": "before-randomization" },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "instrument": "Natural log-transformed urinary N-telopeptide to creatinine ratio (uNTx/uCr)",
+      "measureUnit": "ln(nMBCE/mM)",
+      "timepoint": "Week 13",
+      "group": "MW032",
+      "referenceGroup": "Denosumab",
+      "groupSizes": [
+        { "group": "MW032", "n": 165 },
+        { "group": "Denosumab", "n": 166 }
+      ],
+      "nAnalysed": 331,
+      "difference": 0.07,
+      "confidenceInterval": { "levelPercent": 90, "lower": -0.02, "upper": 0.16 },
+      "hypothesisTest": { "pValue": 0.23, "relation": "equal", "test": "ANCOVA" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Table 2, Cancer subgroup, Breast cancer",
+        "text": "Breast cancer | −70.6 (−72.8 to −68.2) | −72.5 (−74.6 to −70.2) | −1.22 (−1.30 to −1.15) | −1.29 (−1.37 to −1.21) | 0.07 (−0.02 to 0.16) | .23"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Variable | Change from baseline, % (95% CI) | Least square mean change from baseline (95% CI) | Difference (90% CI) | P value"
+      },
+      "context": {
+        "location": "Table 1, Location of primary tumor, Breast",
+        "text": "Breast | 331 (47.2) | 165 (47.1) | 166 (47.3)"
+      }
+    },
+    {
+      "id": "38329745-untx-w13-lung",
+      "cohort": "p539-mw032-lung",
+      "kind": "score-difference",
+      "endpoint": "Change from baseline to week 13 in natural log-transformed uNTx/uCr (lung cancer subgroup)",
+      "endpointType": "surrogate",
+      "population": "Lung cancer subgroup of the full analysis set (MW032 n = 97, denosumab n = 102)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Primary tumour location: lung cancer", "basis": "measured-characteristic", "formedAt": "before-randomization" },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "instrument": "Natural log-transformed urinary N-telopeptide to creatinine ratio (uNTx/uCr)",
+      "measureUnit": "ln(nMBCE/mM)",
+      "timepoint": "Week 13",
+      "group": "MW032",
+      "referenceGroup": "Denosumab",
+      "groupSizes": [
+        { "group": "MW032", "n": 97 },
+        { "group": "Denosumab", "n": 102 }
+      ],
+      "nAnalysed": 199,
+      "difference": -0.03,
+      "confidenceInterval": { "levelPercent": 90, "lower": -0.14, "upper": 0.09 },
+      "hypothesisTest": { "pValue": 0.7, "relation": "equal", "test": "ANCOVA" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Table 2, Cancer subgroup, Lung cancer",
+        "text": "Lung cancer | −72.8 (−75.5 to −69.9) | −72.1 (−74.6 to −69.4) | −1.30 (−1.41 to −1.15) | −1.28 (−1.37 to −1.18) | −0.03 (−0.14 to 0.09) | .70"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Variable | Change from baseline, % (95% CI) | Least square mean change from baseline (95% CI) | Difference (90% CI) | P value"
+      },
+      "context": {
+        "location": "Table 1, Location of primary tumor, Lung",
+        "text": "Lung | 199 (28.4) | 97 (27.7) | 102 (29.1)"
+      }
+    },
+    {
+      "id": "38329745-untx-w13-other",
+      "cohort": "p539-mw032-other",
+      "kind": "score-difference",
+      "endpoint": "Change from baseline to week 13 in natural log-transformed uNTx/uCr (other cancer subgroup)",
+      "endpointType": "surrogate",
+      "population": "Other solid tumour subgroup of the full analysis set (MW032 n = 88, denosumab n = 83)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Primary tumour location: other solid tumours", "basis": "measured-characteristic", "formedAt": "before-randomization" },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "instrument": "Natural log-transformed urinary N-telopeptide to creatinine ratio (uNTx/uCr)",
+      "measureUnit": "ln(nMBCE/mM)",
+      "timepoint": "Week 13",
+      "group": "MW032",
+      "referenceGroup": "Denosumab",
+      "groupSizes": [
+        { "group": "MW032", "n": 88 },
+        { "group": "Denosumab", "n": 83 }
+      ],
+      "nAnalysed": 171,
+      "difference": 0,
+      "confidenceInterval": { "levelPercent": 90, "lower": -0.14, "upper": 0.14 },
+      "hypothesisTest": { "pValue": 0.99, "relation": "greater-than", "test": "ANCOVA" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Table 2, Cancer subgroup, Other cancer",
+        "text": "Other cancer | −71.7 (−74.9 to −68.1) | −71.7 (−75.0 to −67.9) | −1.26 (−1.38 to −1.14) | −1.26 (−1.39 to −1.14) | 0.00 (−0.14 to 0.14) | >.99"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Variable | Change from baseline, % (95% CI) | Least square mean change from baseline (95% CI) | Difference (90% CI) | P value"
+      },
+      "context": {
+        "location": "Table 1, Location of primary tumor, Other",
+        "text": "Other | 171 (24.3) | 88 (25.2) | 83 (23.6)"
+      }
+    },
+    {
+      "id": "38329745-untx-w13-prev-sre",
+      "cohort": "p539-mw032-prev-sre",
+      "kind": "score-difference",
+      "endpoint": "Change from baseline to week 13 in natural log-transformed uNTx/uCr (previous SRE subgroup)",
+      "endpointType": "surrogate",
+      "population": "Patients with a previous skeletal-related event in the full analysis set (MW032 n = 237, denosumab n = 236)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Previous skeletal-related event: yes", "basis": "measured-characteristic", "formedAt": "before-randomization" },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "instrument": "Natural log-transformed urinary N-telopeptide to creatinine ratio (uNTx/uCr)",
+      "measureUnit": "ln(nMBCE/mM)",
+      "timepoint": "Week 13",
+      "group": "MW032",
+      "referenceGroup": "Denosumab",
+      "groupSizes": [
+        { "group": "MW032", "n": 237 },
+        { "group": "Denosumab", "n": 236 }
+      ],
+      "nAnalysed": 473,
+      "difference": 0.08,
+      "confidenceInterval": { "levelPercent": 90, "lower": -0.003, "upper": 0.16 },
+      "hypothesisTest": { "pValue": 0.11, "relation": "equal", "test": "ANCOVA" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Table 2, Previous SRE subgroup",
+        "text": "Previous SRE subgroup | −71.7 (−73.6 to −69.7) | −73.8 (−75.5 to −72.0) | −1.26 (−1.33 to −1.19) | −1.34 (−1.41 to −1.27) | 0.08 (−0.003 to 0.16) | .11"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Variable | Change from baseline, % (95% CI) | Least square mean change from baseline (95% CI) | Difference (90% CI) | P value"
+      },
+      "context": {
+        "location": "Table 1, Previous SRE, SRE",
+        "text": "SRE | 473 (67.5) | 237 (67.7) | 236 (67.2)"
+      }
+    },
+    {
+      "id": "38329745-sre-incidence",
+      "cohort": "p539-mw032-fas",
+      "kind": "observed-proportion",
+      "endpoint": "On-study skeletal-related events during 53 weeks",
+      "endpointType": "clinical",
+      "population": "Full analysis set of adults with solid-tumour bone metastases (MW032 n = 350, denosumab n = 351)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Confirmed on-study skeletal-related events during 53 weeks of follow-up",
+      "groups": [
+        { "group": "MW032", "numerator": 32, "denominator": 350 },
+        { "group": "Denosumab", "numerator": 37, "denominator": 351 }
+      ],
+      "difference": {
+        "percentagePoints": -1.4,
+        "confidenceInterval": { "levelPercent": 95, "lower": -5.8, "upper": 3 }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Results › Efficacy",
+        "text": "SREs occurred in 32 patients in the MW032 group and 37 patients in the denosumab group. No statistical difference of SRE incidence was observed between the 2 groups (−1.4%; 95% CI, −5.8% to 3.0%)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "The primary end point was assessable in 701 patients (n = 350, MW032; n = 351, denosumab)."
+      }
+    },
+    {
+      "id": "38329745-sre-or",
+      "cohort": "p539-mw032-fas",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "On-study skeletal-related events during 53 weeks",
+      "endpointType": "clinical",
+      "population": "Full analysis set of adults with solid-tumour bone metastases (MW032 n = 350, denosumab n = 351)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "adjustment": "adjusted",
+      "group": "MW032",
+      "referenceGroup": "Denosumab",
+      "nAnalysed": 701,
+      "estimate": 0.8,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.6, "upper": 1.1 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Results › Efficacy",
+        "text": "After adjusting for stratification factors, there was no statistically significant difference in the odds ratio between the 2 groups (0.8; 95% CI, 0.6-1.1)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "The primary end point was assessable in 701 patients (n = 350, MW032; n = 351, denosumab)."
+      }
+    },
+    {
+      "id": "38329745-sre-hr-fas",
+      "cohort": "p539-mw032-fas",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Time to first on-study skeletal-related event",
+      "endpointDefinition": "Time to first on-study skeletal-related event; deaths and drop-outs censored",
+      "endpointType": "clinical",
+      "population": "Full analysis set of adults with solid-tumour bone metastases (MW032 n = 350, denosumab n = 351)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "group": "MW032",
+      "referenceGroup": "Denosumab",
+      "nAnalysed": 701,
+      "estimate": 0.87,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.54, "upper": 1.39 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Results › Efficacy",
+        "text": "No significant difference was found in reduction of hazard for SREs between the 2 groups in both FAS population (HR = 0.87; 95% CI, 0.54-1.39) and PPS population (HR = 0.77; 95% CI, 0.47-1.26)."
+      },
+      "context": {
+        "location": "Results › Patients; Methods › Statistical Analysis",
+        "text": "The primary end point was assessable in 701 patients (n = 350, MW032; n = 351, denosumab).…Participants with deaths or other drop-out events were treated as censored cases."
+      },
+      "sourceConflict": {
+        "location": "Abstract › Results",
+        "text": "time to first on-study skeletal-related events (unadjusted HR, 0.86; P = .53; multiplicity adjusted HR, 0.87; P = .55)",
+        "note": "The abstract prints an unadjusted HR of 0.86 (P = .53) and adjusted HR of 0.87 (P = .55), whereas the Results text prints HR = 0.87 (95% CI, 0.54-1.39) for the FAS population before stating adjusted HR, 0.87; P = .55."
+      }
+    },
+    {
+      "id": "38329745-sre-hr-pps",
+      "cohort": "p539-mw032-pps",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Time to first on-study skeletal-related event (per-protocol set)",
+      "endpointDefinition": "Time to first on-study skeletal-related event; deaths and drop-outs censored",
+      "endpointType": "clinical",
+      "population": "Per-protocol set (printed as PPS) of adults with solid-tumour bone metastases (MW032 n = 295, denosumab n = 305)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "per-protocol",
+      "timeOrigin": "not-stated",
+      "group": "MW032",
+      "referenceGroup": "Denosumab",
+      "nAnalysed": 600,
+      "estimate": 0.77,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.47, "upper": 1.26 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Results › Efficacy",
+        "text": "No significant difference was found in reduction of hazard for SREs between the 2 groups in both FAS population (HR = 0.87; 95% CI, 0.54-1.39) and PPS population (HR = 0.77; 95% CI, 0.47-1.26)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "The probability proportional to size (PPS) population comprised 600 patients (n = 295, MW032; n = 305, denosumab)."
+      }
+    },
+    {
+      "id": "38329745-ae-any",
+      "cohort": "p539-mw032-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any treatment-emergent adverse event",
+      "endpointType": "safety",
+      "population": "Safety analysis set receiving at least 1 dose (MW032 n = 351, denosumab n = 354)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Investigator-assessed treatment-emergent adverse events (CTCAE v5.0) over 53 weeks",
+      "groups": [
+        { "group": "MW032", "numerator": 341, "denominator": 351 },
+        { "group": "Denosumab", "numerator": 342, "denominator": 354 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Table 3, Total No. of TEAEs",
+        "text": "Total No. of TEAEs | 341 (97.2) | 342 (96.6)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "MW032 (n = 351) | Denosumab (n = 354)"
+      }
+    },
+    {
+      "id": "38329745-ae-tr",
+      "cohort": "p539-mw032-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any treatment-related adverse event",
+      "endpointType": "safety",
+      "population": "Safety analysis set receiving at least 1 dose (MW032 n = 351, denosumab n = 354)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-related treatment-emergent adverse events (CTCAE v5.0) over 53 weeks",
+      "groups": [
+        { "group": "MW032", "numerator": 226, "denominator": 351 },
+        { "group": "Denosumab", "numerator": 243, "denominator": 354 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Table 3, TEAEs, Treatment-related",
+        "text": "Treatment-related | 226 (64.4) | 243 (68.6)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "MW032 (n = 351) | Denosumab (n = 354)"
+      }
+    },
+    {
+      "id": "38329745-ae-grade3plus",
+      "cohort": "p539-mw032-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any grade 3 or higher treatment-emergent adverse event",
+      "endpointType": "safety",
+      "population": "Safety analysis set receiving at least 1 dose (MW032 n = 351, denosumab n = 354)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or higher treatment-emergent adverse events (CTCAE v5.0) over 53 weeks",
+      "groups": [
+        { "group": "MW032", "numerator": 189, "denominator": 351 },
+        { "group": "Denosumab", "numerator": 204, "denominator": 354 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Table 3, TEAEs, Grade 3 and above",
+        "text": "Grade 3 and above | 189 (53.8) | 204 (57.6)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "MW032 (n = 351) | Denosumab (n = 354)"
+      }
+    },
+    {
+      "id": "38329745-ae-sae",
+      "cohort": "p539-mw032-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any treatment-emergent serious adverse event",
+      "endpointType": "safety",
+      "population": "Safety analysis set receiving at least 1 dose (MW032 n = 351, denosumab n = 354)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent serious adverse events over 53 weeks",
+      "groups": [
+        { "group": "MW032", "numerator": 130, "denominator": 351 },
+        { "group": "Denosumab", "numerator": 122, "denominator": 354 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Table 3, Treatment-emergent SAEs",
+        "text": "Treatment-emergent SAEs | 130 (37.0) | 122 (34.5)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "MW032 (n = 351) | Denosumab (n = 354)"
+      }
+    },
+    {
+      "id": "38329745-ae-tr-sae",
+      "cohort": "p539-mw032-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any treatment-related serious adverse event",
+      "endpointType": "safety",
+      "population": "Safety analysis set receiving at least 1 dose (MW032 n = 351, denosumab n = 354)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-related serious adverse events over 53 weeks",
+      "groups": [
+        { "group": "MW032", "numerator": 4, "denominator": 351 },
+        { "group": "Denosumab", "numerator": 5, "denominator": 354 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Table 3, Treatment-emergent SAEs, Treatment related",
+        "text": "Treatment related | 4 (1.1) | 5 (1.4)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "MW032 (n = 351) | Denosumab (n = 354)"
+      }
+    },
+    {
+      "id": "38329745-ae-discontinuation",
+      "cohort": "p539-mw032-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-emergent adverse events leading to discontinuation",
+      "endpointType": "safety",
+      "population": "Safety analysis set receiving at least 1 dose (MW032 n = 351, denosumab n = 354)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent adverse events leading to treatment discontinuation over 53 weeks",
+      "groups": [
+        { "group": "MW032", "numerator": 31, "denominator": 351 },
+        { "group": "Denosumab", "numerator": 34, "denominator": 354 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Table 3, TEAEs leading to discontinuation",
+        "text": "TEAEs leading to discontinuation | 31 (8.8) | 34 (9.6)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "MW032 (n = 351) | Denosumab (n = 354)"
+      }
+    },
+    {
+      "id": "38329745-ae-fatal",
+      "cohort": "p539-mw032-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-emergent adverse events leading to death",
+      "endpointType": "safety",
+      "population": "Safety analysis set receiving at least 1 dose (MW032 n = 351, denosumab n = 354)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "All-cause treatment-emergent adverse events leading to death over 53 weeks (none judged treatment-related)",
+      "groups": [
+        { "group": "MW032", "numerator": 41, "denominator": 351 },
+        { "group": "Denosumab", "numerator": 27, "denominator": 354 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Table 3, TEAEs leading to deaths",
+        "text": "TEAEs leading to deaths | 41 (11.7) | 27 (7.6)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "MW032 (n = 351) | Denosumab (n = 354)"
+      }
+    },
+    {
+      "id": "38329745-ae-tr-fatal",
+      "cohort": "p539-mw032-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-related fatal adverse event",
+      "endpointType": "safety",
+      "population": "Safety analysis set receiving at least 1 dose (MW032 n = 351, denosumab n = 354)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-related deaths during 53 weeks of follow-up",
+      "groups": [
+        { "group": "MW032", "numerator": 0, "denominator": 351 },
+        { "group": "Denosumab", "numerator": 0, "denominator": 354 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Table 3, Treatment-related death",
+        "text": "Treatment-related death | 0 | 0"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "MW032 (n = 351) | Denosumab (n = 354)"
+      }
+    },
+    {
+      "id": "38329745-ae-hypocalcemia",
+      "cohort": "p539-mw032-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Hypocalcemia",
+      "endpointType": "safety",
+      "population": "Safety analysis set receiving at least 1 dose (MW032 n = 351, denosumab n = 354)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent hypocalcemia (adverse event of special interest) over 53 weeks",
+      "groups": [
+        { "group": "MW032", "numerator": 141, "denominator": 351 },
+        { "group": "Denosumab", "numerator": 169, "denominator": 354 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Table 3, TEAEs of special interests, Hypocalcemia",
+        "text": "Hypocalcemia | 141 (40.2) | 169 (47.7)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "MW032 (n = 351) | Denosumab (n = 354)"
+      }
+    },
+    {
+      "id": "38329745-ae-tr-hypocalcemia",
+      "cohort": "p539-mw032-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-related hypocalcemia",
+      "endpointType": "safety",
+      "population": "Safety analysis set receiving at least 1 dose (MW032 n = 351, denosumab n = 354)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-related hypocalcemia over 53 weeks",
+      "groups": [
+        { "group": "MW032", "numerator": 125, "denominator": 351 },
+        { "group": "Denosumab", "numerator": 146, "denominator": 354 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Table 3, TEAEs of special interests, Hypocalcemia, Treatment related",
+        "text": "Treatment related | 125 (35.6) | 146 (41.2)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "MW032 (n = 351) | Denosumab (n = 354)"
+      }
+    },
+    {
+      "id": "38329745-ae-onj",
+      "cohort": "p539-mw032-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Adjudicated positive osteonecrosis of the jaw",
+      "endpointType": "safety",
+      "population": "Safety analysis set receiving at least 1 dose (MW032 n = 351, denosumab n = 354)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Adjudicated positive osteonecrosis of the jaw over 53 weeks",
+      "groups": [
+        { "group": "MW032", "numerator": 1, "denominator": 351 },
+        { "group": "Denosumab", "numerator": 0, "denominator": 354 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Table 3, TEAEs of special interests, Adjudicated positive ONJ",
+        "text": "Adjudicated positive ONJ | 1 (0.3) | 0"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "MW032 (n = 351) | Denosumab (n = 354)"
+      }
+    },
+    {
+      "id": "38329745-ae-tr-hypophosphatemia",
+      "cohort": "p539-mw032-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-related hypophosphatemia",
+      "endpointType": "safety",
+      "population": "Safety analysis set receiving at least 1 dose (MW032 n = 351, denosumab n = 354)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-related hypophosphatemia over 53 weeks",
+      "groups": [
+        { "group": "MW032", "numerator": 55, "denominator": 351 },
+        { "group": "Denosumab", "numerator": 38, "denominator": 354 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Table 3, Treatment-related TEAEs reported in 5% of either group, Hypophosphatemia",
+        "text": "Hypophosphatemia | 55 (15.7) | 38 (10.7)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "MW032 (n = 351) | Denosumab (n = 354)"
+      }
+    },
+    {
+      "id": "38329745-ae-infectious",
+      "cohort": "p539-mw032-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Infectious adverse events",
+      "endpointType": "safety",
+      "population": "Safety analysis set receiving at least 1 dose (MW032 n = 351, denosumab n = 354)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent infectious adverse events (adverse event of special interest) over 53 weeks",
+      "groups": [
+        { "group": "MW032", "numerator": 148, "denominator": 351 },
+        { "group": "Denosumab", "numerator": 164, "denominator": 354 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Table 3, TEAEs of special interests, Infectious adverse events",
+        "text": "Infectious adverse events | 148 (42.2) | 164 (46.3)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "MW032 (n = 351) | Denosumab (n = 354)"
+      }
+    },
+    {
+      "id": "38329745-ae-kidney-failure",
+      "cohort": "p539-mw032-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Kidney failure",
+      "endpointType": "safety",
+      "population": "Safety analysis set receiving at least 1 dose (MW032 n = 351, denosumab n = 354)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent kidney failure (adverse event of special interest) over 53 weeks",
+      "groups": [
+        { "group": "MW032", "numerator": 3, "denominator": 351 },
+        { "group": "Denosumab", "numerator": 6, "denominator": 354 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Table 3, TEAEs of special interests, Kidney failure",
+        "text": "Kidney failure | 3 (0.9) | 6 (1.7)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "MW032 (n = 351) | Denosumab (n = 354)"
+      }
+    },
+    {
+      "id": "38329745-ae-creatinine",
+      "cohort": "p539-mw032-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Increased blood creatinine",
+      "endpointType": "safety",
+      "population": "Safety analysis set receiving at least 1 dose (MW032 n = 351, denosumab n = 354)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent increased blood creatinine over 53 weeks",
+      "groups": [
+        { "group": "MW032", "numerator": 19, "denominator": 351 },
+        { "group": "Denosumab", "numerator": 29, "denominator": 354 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853867/",
+        "location": "Table 3, TEAEs of special interests, Increased blood creatinine",
+        "text": "Increased blood creatinine | 19 (5.4) | 29 (8.2)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "MW032 (n = 351) | Denosumab (n = 354)"
+      }
+    }
+  ],
+  "38358753": [
+    {
+      "id": "38358753-os-hr",
+      "cohort": "p539-atomic-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointDefinition": "Time from randomization until death",
+      "endpointType": "clinical",
+      "population": "ATOMIC-Meso phase 3 intention-to-treat population with treatment-naive unresectable nonepithelioid pleural mesothelioma (n = 249)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "minimum", "value": 12, "unit": "months" },
+      "adjustment": "adjusted",
+      "model": { "type": "cox", "stratifiedBy": ["tumor histologic subtype (biphasic vs sarcomatoid)"] },
+      "group": "Pegargiminase plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "nAnalysed": 249,
+      "estimate": 0.71,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.55, "upper": 0.93 },
+      "hypothesisTest": { "pValue": 0.02, "relation": "equal", "test": "stratified log-rank test", "sidedness": "two-sided", "prespecifiedAlpha": 0.05 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870227/",
+        "location": "Results › Overall Survival",
+        "text": "At the time of the database lock on August 19, 2022, all patients had a minimum of 12 months of follow-up for survival. A total of 105 patients (84.0%) in the pegargiminase group and 116 patients (93.5%) in the placebo group had died. OS was significantly longer in the pegargiminase group (median, 9.3 months; 95% CI, 7.9-11.8 months) than in the placebo group (median, 7.7 months; 95% CI, 6.1-9.5 months). The stratified HR for death was 0.71 (95% CI, 0.55-0.93; P = .02)"
+      },
+      "context": {
+        "location": "Results › Patients; Supplement 3, eTable 3, jamaoncol-e236789-s003.pdf (PDF page 6)",
+        "text": "a total of 249 patients with advanced nonepithelioid pleural mesothelioma were randomly assigned to receive pegargiminase-chemotherapy (125 patients) or placebo-chemotherapy (124 patients)…Overall survival was defined as the time from randomization until death."
+      },
+      "sourceConflict": {
+        "location": "Supplement 3, eTable 3, jamaoncol-e236789-s003.pdf (PDF page 6)",
+        "text": "Number (%) of Subjects with Event  108 (86.4%)  116 (93.5%)",
+        "note": "Main text reports 105 deaths (84.0%) in the pegargiminase arm and 116 (93.5%) in the placebo arm (matching eTable 1 primary reason for study termination), whereas Supplement 3 eTable 3 lists 108 OS events (86.4%) in the pegargiminase arm and 116 (93.5%) in the placebo arm; eTable 1 footnote f explains that 3 additional pegargiminase patients who stopped the study (2 withdrew consent, 1 relocated) had death dates later entered into EDC."
+      }
+    },
+    {
+      "id": "38358753-os-median",
+      "cohort": "p539-atomic-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointDefinition": "Time from randomization until death",
+      "endpointType": "clinical",
+      "population": "ATOMIC-Meso phase 3 intention-to-treat population with treatment-naive unresectable nonepithelioid pleural mesothelioma (n = 249)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "minimum", "value": 12, "unit": "months" },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        { "group": "Pegargiminase plus chemotherapy", "n": 125, "median": 9.3, "confidenceInterval": { "levelPercent": 95, "lower": 7.9, "upper": 11.8 } },
+        { "group": "Placebo plus chemotherapy", "n": 124, "median": 7.7, "confidenceInterval": { "levelPercent": 95, "lower": 6.1, "upper": 9.5 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870227/",
+        "location": "Results › Overall Survival",
+        "text": "At the time of the database lock on August 19, 2022, all patients had a minimum of 12 months of follow-up for survival. A total of 105 patients (84.0%) in the pegargiminase group and 116 patients (93.5%) in the placebo group had died. OS was significantly longer in the pegargiminase group (median, 9.3 months; 95% CI, 7.9-11.8 months) than in the placebo group (median, 7.7 months; 95% CI, 6.1-9.5 months)."
+      },
+      "context": {
+        "location": "Results › Patients; Supplement 3, eTable 3, jamaoncol-e236789-s003.pdf (PDF page 6)",
+        "text": "a total of 249 patients with advanced nonepithelioid pleural mesothelioma were randomly assigned to receive pegargiminase-chemotherapy (125 patients) or placebo-chemotherapy (124 patients)…Overall survival was defined as the time from randomization until death."
+      }
+    },
+    {
+      "id": "38358753-os-1y",
+      "cohort": "p539-atomic-itt",
+      "kind": "landmark-rate",
+      "endpoint": "1-year overall survival",
+      "endpointDefinition": "Proportion alive at 1 year from randomization",
+      "endpointType": "clinical",
+      "population": "ATOMIC-Meso phase 3 intention-to-treat population with treatment-naive unresectable nonepithelioid pleural mesothelioma (n = 249)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "minimum", "value": 12, "unit": "months" },
+      "landmark": { "value": 1, "unit": "years" },
+      "estimand": "event-free",
+      "groups": [
+        { "group": "Pegargiminase plus chemotherapy", "n": 125, "percent": 41.4, "confidenceInterval": { "levelPercent": 95, "lower": 32.7, "upper": 49.9 } },
+        { "group": "Placebo plus chemotherapy", "n": 124, "percent": 31.4, "confidenceInterval": { "levelPercent": 95, "lower": 23.5, "upper": 39.7 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870227/",
+        "location": "Results › Overall Survival",
+        "text": "the 1-year OS rate was 41.4% (95% CI, 32.7%-49.9%) in the pegargiminase group and 31.4% (95% CI, 23.5%-39.7%) in the placebo group (Figure 2A)."
+      },
+      "context": {
+        "location": "Results › Patients; Results › Overall Survival; Supplement 3, eTable 3",
+        "text": "a total of 249 patients with advanced nonepithelioid pleural mesothelioma were randomly assigned to receive pegargiminase-chemotherapy (125 patients) or placebo-chemotherapy (124 patients)…all patients had a minimum of 12 months of follow-up for survival.…Overall survival was defined as the time from randomization until death."
+      }
+    },
+    {
+      "id": "38358753-os-3y",
+      "cohort": "p539-atomic-itt",
+      "kind": "landmark-rate",
+      "endpoint": "36-month overall survival",
+      "endpointDefinition": "Proportion alive at 36 months from randomization",
+      "endpointType": "clinical",
+      "population": "ATOMIC-Meso phase 3 intention-to-treat population with treatment-naive unresectable nonepithelioid pleural mesothelioma (n = 249)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "minimum", "value": 12, "unit": "months" },
+      "landmark": { "value": 36, "unit": "months" },
+      "estimand": "event-free",
+      "groups": [
+        { "group": "Pegargiminase plus chemotherapy", "n": 125, "percent": 11.9 },
+        { "group": "Placebo plus chemotherapy", "n": 124, "percent": 3.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870227/",
+        "location": "Results › Overall Survival",
+        "text": "A therapeutic plateau was reached by 36 months with 3- to 4-fold more patients alive in the pegargiminase group compared with the placebo group (11.9% vs 3.3%; eTable 3 in Supplement 3)."
+      },
+      "context": {
+        "location": "Results › Patients; Results › Overall Survival; Supplement 3, eTable 3",
+        "text": "a total of 249 patients with advanced nonepithelioid pleural mesothelioma were randomly assigned to receive pegargiminase-chemotherapy (125 patients) or placebo-chemotherapy (124 patients)…all patients had a minimum of 12 months of follow-up for survival.…Overall survival was defined as the time from randomization until death."
+      }
+    },
+    {
+      "id": "38358753-pfs-hr",
+      "cohort": "p539-atomic-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointDefinition": "Time from randomization until date of tumor progression or death",
+      "endpointType": "clinical",
+      "population": "ATOMIC-Meso phase 3 intention-to-treat population with treatment-naive unresectable nonepithelioid pleural mesothelioma (n = 249)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "minimum", "value": 12, "unit": "months" },
+      "adjustment": "adjusted",
+      "model": { "type": "cox", "stratifiedBy": ["tumor histologic subtype (biphasic vs sarcomatoid)"] },
+      "group": "Pegargiminase plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "nAnalysed": 249,
+      "estimate": 0.65,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.46, "upper": 0.9 },
+      "hypothesisTest": { "pValue": 0.02, "relation": "equal", "test": "stratified log-rank test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870227/",
+        "location": "Results › PFS and Tumor Response",
+        "text": "The stratified HR for disease progression or death was 0.65 (95% CI, 0.46-0.90; P = .02) (Figure 2B; eTable 4 in Supplement 3)."
+      },
+      "context": {
+        "location": "Results › Patients; Results › Overall Survival; Supplement 3, eTable 4, jamaoncol-e236789-s003.pdf (PDF page 7)",
+        "text": "a total of 249 patients with advanced nonepithelioid pleural mesothelioma were randomly assigned to receive pegargiminase-chemotherapy (125 patients) or placebo-chemotherapy (124 patients)…all patients had a minimum of 12 months of follow-up for survival.…Progression‐free survival was defined as the time from randomization until date of tumor progression or death."
+      }
+    },
+    {
+      "id": "38358753-pfs-median",
+      "cohort": "p539-atomic-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointDefinition": "Time from randomization until date of tumor progression or death",
+      "endpointType": "clinical",
+      "population": "ATOMIC-Meso phase 3 intention-to-treat population with treatment-naive unresectable nonepithelioid pleural mesothelioma (n = 249)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "minimum", "value": 12, "unit": "months" },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        { "group": "Pegargiminase plus chemotherapy", "n": 125, "median": 6.2, "confidenceInterval": { "levelPercent": 95, "lower": 5.8, "upper": 7.4 } },
+        { "group": "Placebo plus chemotherapy", "n": 124, "median": 5.6, "confidenceInterval": { "levelPercent": 95, "lower": 4.1, "upper": 5.9 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870227/",
+        "location": "Results › PFS and Tumor Response",
+        "text": "The PFS was also significantly longer in the pegargiminase group (median, 6.2 months; 95% CI, 5.8-7.4 months) than in the placebo group (median, 5.6 months; 95% CI, 4.1-5.9 months)."
+      },
+      "context": {
+        "location": "Results › Patients; Results › Overall Survival; Supplement 3, eTable 4, jamaoncol-e236789-s003.pdf (PDF page 7)",
+        "text": "a total of 249 patients with advanced nonepithelioid pleural mesothelioma were randomly assigned to receive pegargiminase-chemotherapy (125 patients) or placebo-chemotherapy (124 patients)…all patients had a minimum of 12 months of follow-up for survival.…Progression‐free survival was defined as the time from randomization until date of tumor progression or death."
+      }
+    },
+    {
+      "id": "38358753-orr-ph2",
+      "cohort": "p539-atomic-ph2",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response rate (phase 2 portion)",
+      "endpointType": "surrogate",
+      "population": "ATOMIC-Meso phase 2 intention-to-treat population (pegargiminase n = 87, placebo n = 89)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "assessment": "Complete or partial response by blinded independent central review (modified RECIST / RECIST v1.1)",
+      "groups": [
+        { "group": "Pegargiminase plus chemotherapy", "numerator": 12, "denominator": 87 },
+        { "group": "Placebo plus chemotherapy", "numerator": 12, "denominator": 89 }
+      ],
+      "hypothesisTest": { "pValue": 0.9489, "relation": "equal", "test": "stratified Cochran-Mantel-Haenszel test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870227/",
+        "location": "Supplement 3, eTable 5, jamaoncol-e236789-s003.pdf (PDF page 8)",
+        "text": "Objective Response Rate  12 (13.8%)  12 (13.5%)  0.9489  1.02 (0.50, 2.11)"
+      },
+      "context": {
+        "location": "Supplement 3, eTable 5, jamaoncol-e236789-s003.pdf (PDF page 8)",
+        "text": "Best Tumor Response a  (N = 87)  (N = 89)  P‐value c  (95% CI) d"
+      }
+    },
+    {
+      "id": "38358753-orr-ph2-rr",
+      "cohort": "p539-atomic-ph2",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Objective response rate (phase 2 portion)",
+      "endpointType": "surrogate",
+      "population": "ATOMIC-Meso phase 2 intention-to-treat population (pegargiminase n = 87, placebo n = 89)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "adjustment": "adjusted",
+      "group": "Pegargiminase plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 1.02,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.5, "upper": 2.11 },
+      "hypothesisTest": { "pValue": 0.9489, "relation": "equal", "test": "stratified Cochran-Mantel-Haenszel test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870227/",
+        "location": "Supplement 3, eTable 5, jamaoncol-e236789-s003.pdf (PDF page 8)",
+        "text": "Objective Response Rate  12 (13.8%)  12 (13.5%)  0.9489  1.02 (0.50, 2.11)"
+      },
+      "context": {
+        "location": "Supplement 3, eTable 5, jamaoncol-e236789-s003.pdf (PDF page 8)",
+        "text": "Best Tumor Response a  (N = 87)  (N = 89)  P‐value c  (95% CI) d"
+      }
+    },
+    {
+      "id": "38358753-dor-ph2-hr",
+      "cohort": "p539-atomic-ph2-resp",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Duration of response (phase 2 portion)",
+      "endpointDefinition": "Time from date of initial response of CR or PR until date of tumor progression or death",
+      "endpointType": "surrogate",
+      "population": "Phase 2 objective responders (12 pegargiminase vs 12 placebo)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "reader": "central",
+      "timeOrigin": "first-response",
+      "adjustment": "adjusted",
+      "model": { "type": "cox", "stratifiedBy": ["tumor histologic subtype (biphasic vs sarcomatoid)"] },
+      "group": "Pegargiminase plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.34,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.1, "upper": 1.14 },
+      "hypothesisTest": { "pValue": 0.09, "relation": "equal", "test": "stratified log-rank test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870227/",
+        "location": "Results › PFS and Tumor Response",
+        "text": "The median duration of response (the phase 2 secondary end point) was not determined in the pegargiminase group due to high censoring and was 4.6 months (95% CI, 3.7-11.8 months) in the placebo group (HR, 0.34; 95% CI, 0.10-1.14; P = .09; eTable 6 in Supplement 3)."
+      },
+      "context": {
+        "location": "Supplement 3, eTable 6, jamaoncol-e236789-s003.pdf (PDF page 9)",
+        "text": "Number of Subjects with Best Overall Response of CR or  12  12…DOR was defined as the time from date of initial response of CR or PR until date of tumor progression or"
+      }
+    },
+    {
+      "id": "38358753-dor-ph2-median",
+      "cohort": "p539-atomic-ph2-resp",
+      "kind": "median-time-to-event",
+      "endpoint": "Duration of response (phase 2 portion)",
+      "endpointDefinition": "Time from date of initial response of CR or PR until date of tumor progression or death",
+      "endpointType": "surrogate",
+      "population": "Phase 2 objective responders (12 pegargiminase vs 12 placebo)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "reader": "central",
+      "timeOrigin": "first-response",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        { "group": "Pegargiminase plus chemotherapy", "n": 12, "median": "not-reached" },
+        { "group": "Placebo plus chemotherapy", "n": 12, "median": 4.6, "confidenceInterval": { "levelPercent": 95, "lower": 3.7, "upper": 11.8 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870227/",
+        "location": "Results › PFS and Tumor Response",
+        "text": "The median duration of response (the phase 2 secondary end point) was not determined in the pegargiminase group due to high censoring and was 4.6 months (95% CI, 3.7-11.8 months) in the placebo group (HR, 0.34; 95% CI, 0.10-1.14; P = .09; eTable 6 in Supplement 3)."
+      },
+      "context": {
+        "location": "Supplement 3, eTable 6, jamaoncol-e236789-s003.pdf (PDF page 9)",
+        "text": "Number of Subjects with Best Overall Response of CR or  12  12…DOR was defined as the time from date of initial response of CR or PR until date of tumor progression or"
+      }
+    },
+    {
+      "id": "38358753-dcr-12w",
+      "cohort": "p539-atomic-ph2",
+      "kind": "reported-percentage",
+      "endpoint": "Disease control rate at 12 weeks (phase 2 portion)",
+      "endpointType": "surrogate",
+      "population": "ATOMIC-Meso phase 2 intention-to-treat population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "assessment": "Complete response, partial response or stable disease at the 12-week assessment",
+      "groups": [
+        { "group": "Pegargiminase plus chemotherapy", "percent": 85.1, "confidenceInterval": { "levelPercent": 95, "lower": 75.8, "upper": 91.8 } },
+        { "group": "Placebo plus chemotherapy", "percent": 76.4, "confidenceInterval": { "levelPercent": 95, "lower": 66.2, "upper": 84.7 } }
+      ],
+      "hypothesisTest": { "pValue": 0.15, "relation": "equal" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870227/",
+        "location": "Results › PFS and Tumor Response",
+        "text": "Disease control (ORR and stable disease) at the 12-week assessment was numerically greater in the pegargiminase group (85.1%; 95% CI, 75.8%-91.8%) than in the placebo group (76.4%; 95% CI, 66.2%-84.7%) (P = .15)."
+      }
+    },
+    {
+      "id": "38358753-os-post-io",
+      "cohort": "p539-atomic-io-post",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival (post-study ipilimumab plus nivolumab sensitivity subgroup)",
+      "endpointDefinition": "Time from randomization until death",
+      "endpointType": "clinical",
+      "population": "Post hoc sensitivity subgroup of ATOMIC-Meso patients who received post-study ipilimumab plus nivolumab",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Post-study ipilimumab plus nivolumab sensitivity subgroup", "basis": "received-treatment", "formedAt": "after-randomization" },
+      "analysis": "post-hoc",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        { "group": "Pegargiminase plus chemotherapy", "n": 21, "median": 19.3 },
+        { "group": "Placebo plus chemotherapy", "n": 11, "median": 25.3 }
+      ],
+      "hypothesisTest": { "pValue": 0.77, "relation": "equal" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870227/",
+        "location": "Discussion › Limitations",
+        "text": "Indeed, post hoc sensitivity analysis revealed an impressive median OS; however, this was numerically higher in the placebo group compared to the pegargiminase group (25.3 months vs 19.3 months, P = .77; eTable 12 and eFigure 5 in Supplement 3)."
+      },
+      "context": {
+        "location": "Supplement 3, eTable 2, jamaoncol-e236789-s003.pdf (PDF page 5); Supplement 3, eTable 3, jamaoncol-e236789-s003.pdf (PDF page 6)",
+        "text": "Ipilimumab + Nivolumabb  21 (16.8%)  11 (8.9%)  32 (12.9%)…Overall survival was defined as the time from randomization until death."
+      }
+    },
+    {
+      "id": "38358753-ae-any",
+      "cohort": "p539-atomic-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Any treatment-emergent adverse event (both arms combined)",
+      "endpointType": "safety",
+      "population": "All randomised patients in ATOMIC-Meso (n = 249)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Patients reporting at least 1 treatment-emergent adverse event across both arms combined",
+      "groups": [
+        { "group": "All patients", "numerator": 246, "denominator": 249 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870227/",
+        "location": "Results › Exposure, Safety, and Pharmacodynamics",
+        "text": "Treatment-emergent adverse events (TEAEs) were similar between groups, with 246 patients (98.8%) reporting at least 1 TEAE"
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "a total of 249 patients with advanced nonepithelioid pleural mesothelioma were randomly assigned to receive pegargiminase-chemotherapy (125 patients) or placebo-chemotherapy (124 patients)"
+      }
+    },
+    {
+      "id": "38358753-ae-grade3plus-related",
+      "cohort": "p539-atomic-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Any grade 3 or higher adverse event related to pegargiminase or placebo",
+      "endpointType": "safety",
+      "population": "ATOMIC-Meso randomised population (pegargiminase n = 125, placebo n = 124)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Patients reporting at least 1 grade 3 or higher TEAE possibly, probably or definitely related to pegargiminase or placebo (MedDRA v19.1)",
+      "groups": [
+        { "group": "Pegargiminase plus chemotherapy", "numerator": 36, "denominator": 125 },
+        { "group": "Placebo plus chemotherapy", "numerator": 21, "denominator": 124 }
+      ],
+      "hypothesisTest": { "pValue": 0.03, "relation": "equal", "test": "Fisher exact test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870227/",
+        "location": "Table 2, Patients reporting ≥1 related TEAE grade ≥3",
+        "text": "Patients reporting ≥1 related TEAE grade ≥3 | 36 (28.8) | 21 (16.9) | .03"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Pegargiminase-chemotherapy (n = 125) | Placebo-chemotherapy (n = 124)"
+      },
+      "sourceConflict": {
+        "location": "Results › Exposure, Safety, and Pharmacodynamics",
+        "text": "Grade 3 or higher TEAEs occurred in 36 patients (28.8%) receiving pegargiminase and 21 patients (16.9%) receiving placebo (P = .03)",
+        "note": "The Results text omits the word related, whereas Table 2 title and row label specify these are grade 3 or higher TEAEs related to pegargiminase or placebo."
+      }
+    },
+    {
+      "id": "38358753-ae-discontinuation",
+      "cohort": "p539-atomic-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-emergent adverse events leading to discontinuation",
+      "endpointType": "safety",
+      "population": "ATOMIC-Meso randomised population (pegargiminase n = 125, placebo n = 124)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Patients discontinuing treatment due to treatment-emergent adverse events",
+      "groups": [
+        { "group": "Pegargiminase plus chemotherapy", "numerator": 25, "denominator": 125 },
+        { "group": "Placebo plus chemotherapy", "numerator": 17, "denominator": 124 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870227/",
+        "location": "Results › Exposure, Safety, and Pharmacodynamics",
+        "text": "TEAEs leading to discontinuation occurred in 25 patients (20.0%)receiving pegargiminase and 17 patients (13.7%) receiving placebo (eTable 11 in Supplement 3)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "a total of 249 patients with advanced nonepithelioid pleural mesothelioma were randomly assigned to receive pegargiminase-chemotherapy (125 patients) or placebo-chemotherapy (124 patients)"
+      }
+    },
+    {
+      "id": "38358753-ae-fatal",
+      "cohort": "p539-atomic-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Fatal treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "ATOMIC-Meso randomised population (pegargiminase n = 125, placebo n = 124)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Patients with fatal treatment-emergent adverse events (3 possibly related to pegargiminase [n = 2] or placebo [n = 1])",
+      "groups": [
+        { "group": "Pegargiminase plus chemotherapy", "numerator": 7, "denominator": 125 },
+        { "group": "Placebo plus chemotherapy", "numerator": 12, "denominator": 124 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870227/",
+        "location": "Results › Exposure, Safety, and Pharmacodynamics",
+        "text": "There were 7 patients (5.6%) in the pegargiminase-chemotherapy group and 12 patients (9.7%) in the placebo-chemotherapy group with fatal TEAEs, 3 of which were possibly related to pegargiminase (n = 2; sudden death, sepsis) or placebo (n = 1; sepsis)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "a total of 249 patients with advanced nonepithelioid pleural mesothelioma were randomly assigned to receive pegargiminase-chemotherapy (125 patients) or placebo-chemotherapy (124 patients)"
+      }
+    },
+    {
+      "id": "38358753-ae-anaphylaxis",
+      "cohort": "p539-atomic-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher related anaphylactic reaction",
+      "endpointType": "safety",
+      "population": "ATOMIC-Meso randomised population (pegargiminase n = 125, placebo n = 124)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Grade 3 or higher anaphylactic reaction related to pegargiminase or placebo (Table 2; footnote c notes sponsor disagreed with diagnosis for 1 case)",
+      "groups": [
+        { "group": "Pegargiminase plus chemotherapy", "numerator": 3, "denominator": 125 },
+        { "group": "Placebo plus chemotherapy", "numerator": 0, "denominator": 124 }
+      ],
+      "hypothesisTest": { "pValue": 0.25, "relation": "equal", "test": "Fisher exact test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870227/",
+        "location": "Table 2, Immune system disorders, Anaphylactic reaction",
+        "text": "Anaphylactic reaction c | 3 (2.4) | 0 | .25"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Pegargiminase-chemotherapy (n = 125) | Placebo-chemotherapy (n = 124)"
+      }
+    },
+    {
+      "id": "38358753-ae-neutropenia",
+      "cohort": "p539-atomic-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher related neutropenia",
+      "endpointType": "safety",
+      "population": "ATOMIC-Meso randomised population (pegargiminase n = 125, placebo n = 124)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Grade 3 or higher neutropenia related to pegargiminase or placebo (MedDRA preferred term)",
+      "groups": [
+        { "group": "Pegargiminase plus chemotherapy", "numerator": 6, "denominator": 125 },
+        { "group": "Placebo plus chemotherapy", "numerator": 2, "denominator": 124 }
+      ],
+      "hypothesisTest": { "pValue": 0.28, "relation": "equal", "test": "Fisher exact test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870227/",
+        "location": "Table 2, Blood and lymphatic disorders, Neutropenia",
+        "text": "Neutropenia | 6 (4.8) | 2 (1.6) | .28"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Pegargiminase-chemotherapy (n = 125) | Placebo-chemotherapy (n = 124)"
+      }
+    },
+    {
+      "id": "38358753-ae-neutrophil-dec",
+      "cohort": "p539-atomic-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher related neutrophil count decreased",
+      "endpointType": "safety",
+      "population": "ATOMIC-Meso randomised population (pegargiminase n = 125, placebo n = 124)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Grade 3 or higher neutrophil count decreased related to pegargiminase or placebo (MedDRA preferred term)",
+      "groups": [
+        { "group": "Pegargiminase plus chemotherapy", "numerator": 7, "denominator": 125 },
+        { "group": "Placebo plus chemotherapy", "numerator": 2, "denominator": 124 }
+      ],
+      "hypothesisTest": { "pValue": 0.17, "relation": "equal", "test": "Fisher exact test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870227/",
+        "location": "Table 2, Investigations, Neutrophil count decreased",
+        "text": "Neutrophil count decreased | 7 (5.6) | 2 (1.6) | .17"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Pegargiminase-chemotherapy (n = 125) | Placebo-chemotherapy (n = 124)"
+      }
+    },
+    {
+      "id": "38358753-ae-anemia",
+      "cohort": "p539-atomic-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher related anemia",
+      "endpointType": "safety",
+      "population": "ATOMIC-Meso randomised population (pegargiminase n = 125, placebo n = 124)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Grade 3 or higher anemia related to pegargiminase or placebo",
+      "groups": [
+        { "group": "Pegargiminase plus chemotherapy", "numerator": 6, "denominator": 125 },
+        { "group": "Placebo plus chemotherapy", "numerator": 3, "denominator": 124 }
+      ],
+      "hypothesisTest": { "pValue": 0.5, "relation": "equal", "test": "Fisher exact test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870227/",
+        "location": "Table 2, Blood and lymphatic disorders, Anemia",
+        "text": "Anemia | 6 (4.8) | 3 (2.4) | .50"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Pegargiminase-chemotherapy (n = 125) | Placebo-chemotherapy (n = 124)"
+      }
+    },
+    {
+      "id": "38358753-ae-skin",
+      "cohort": "p539-atomic-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher related skin reaction (rash, maculopapular)",
+      "endpointType": "safety",
+      "population": "ATOMIC-Meso randomised population (pegargiminase n = 125, placebo n = 124)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Grade 3 or higher skin reaction (rash, maculopapular) related to pegargiminase or placebo",
+      "groups": [
+        { "group": "Pegargiminase plus chemotherapy", "numerator": 2, "denominator": 125 },
+        { "group": "Placebo plus chemotherapy", "numerator": 0, "denominator": 124 }
+      ],
+      "hypothesisTest": { "pValue": 0.5, "relation": "equal", "test": "Fisher exact test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870227/",
+        "location": "Table 2, General/site administration, Skin (rash, maculopapular)",
+        "text": "Skin (rash, maculopapular) | 2 (1.6) | 0 | .50"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Pegargiminase-chemotherapy (n = 125) | Placebo-chemotherapy (n = 124)"
+      }
+    },
+    {
+      "id": "38358753-ae-neutropenic-sepsis",
+      "cohort": "p539-atomic-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher related neutropenic sepsis",
+      "endpointType": "safety",
+      "population": "ATOMIC-Meso randomised population (pegargiminase n = 125, placebo n = 124)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Grade 3 or higher neutropenic sepsis related to pegargiminase or placebo",
+      "groups": [
+        { "group": "Pegargiminase plus chemotherapy", "numerator": 2, "denominator": 125 },
+        { "group": "Placebo plus chemotherapy", "numerator": 1, "denominator": 124 }
+      ],
+      "hypothesisTest": { "pValue": 0.99, "relation": "greater-than", "test": "Fisher exact test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870227/",
+        "location": "Table 2, Infections and infestations, Neutropenic sepsis",
+        "text": "Neutropenic sepsis | 2 (1.6) | 1 (0.8) | >.99"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Pegargiminase-chemotherapy (n = 125) | Placebo-chemotherapy (n = 124)"
+      }
+    }
+  ],
+  "38377176": [
+    {
+      "id": "38377176-ae-sae",
+      "cohort": "p539-mauris-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any serious adverse event during induction",
+      "endpointType": "safety",
+      "population": "MAURIS safety set receiving at least 1 dose of atezolizumab plus carboplatin and etoposide (n = 154)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Serious adverse events during the induction phase (CTCAE v5.0)",
+      "groups": [
+        { "group": "Atezolizumab plus carboplatin and etoposide", "numerator": 46, "denominator": 154 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11067795/",
+        "location": "Table 2, SAEs",
+        "text": "SAEs | 46 (29.9%) | 14 (63.6%) | 15 (34.9%) | 17 (19.1%)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Total n = 154 | ≤3 cycles n = 22 | 4 cycles n = 43 | 5-6 cycles n = 89"
+      }
+    },
+    {
+      "id": "38377176-ae-tr-sae",
+      "cohort": "p539-mauris-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any treatment-related serious adverse event during induction",
+      "endpointType": "safety",
+      "population": "MAURIS safety set receiving at least 1 dose (n = 154)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-related serious adverse events during the induction phase",
+      "groups": [
+        { "group": "Atezolizumab plus carboplatin and etoposide", "numerator": 28, "denominator": 154 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11067795/",
+        "location": "Table 2, Treatment-related SAEs",
+        "text": "Treatment-related SAEs | 28 (18.2%) | 6 (27.3%) | 12 (27.9%) | 10 (11.2%)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Total n = 154 | ≤3 cycles n = 22 | 4 cycles n = 43 | 5-6 cycles n = 89"
+      }
+    },
+    {
+      "id": "38377176-ae-imae",
+      "cohort": "p539-mauris-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any immune-mediated adverse event during induction",
+      "endpointType": "safety",
+      "population": "MAURIS safety set receiving at least 1 dose (n = 154)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Immune-mediated adverse events requiring systemic corticosteroids or hormone replacement during induction",
+      "groups": [
+        { "group": "Atezolizumab plus carboplatin and etoposide", "numerator": 23, "denominator": 154 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11067795/",
+        "location": "Table 2, Immuno-mediated TEAEs",
+        "text": "Immuno-mediated TEAEs | 23 (14.9%) | 4 (18.2%) | 5 (11.6%) | 14 (15.7%)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Total n = 154 | ≤3 cycles n = 22 | 4 cycles n = 43 | 5-6 cycles n = 89"
+      }
+    },
+    {
+      "id": "38377176-ae-serious-imae",
+      "cohort": "p539-mauris-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any serious immune-mediated adverse event during induction",
+      "endpointType": "safety",
+      "population": "MAURIS safety set receiving at least 1 dose (n = 154)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Serious immune-mediated adverse events during induction",
+      "groups": [
+        { "group": "Atezolizumab plus carboplatin and etoposide", "numerator": 4, "denominator": 154 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11067795/",
+        "location": "Table 2, Immuno-mediated SAEs",
+        "text": "Immuno-mediated SAEs | 4 (2.6%) | 1 (4.5%) | 2 (4.7%) | 1 (1.1%)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Total n = 154 | ≤3 cycles n = 22 | 4 cycles n = 43 | 5-6 cycles n = 89"
+      }
+    },
+    {
+      "id": "38377176-ae-any",
+      "cohort": "p539-mauris-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any treatment-emergent adverse event during induction",
+      "endpointType": "safety",
+      "population": "MAURIS safety set receiving at least 1 dose (n = 154)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Any treatment-emergent adverse event during induction (CTCAE v5.0)",
+      "groups": [
+        { "group": "Atezolizumab plus carboplatin and etoposide", "numerator": 139, "denominator": 154 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11067795/",
+        "location": "Table 2, TEAEs",
+        "text": "TEAEs | 139 (90.3%) | 21 (95.5%) | 41 (95.3%) | 77 (86.5%)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Total n = 154 | ≤3 cycles n = 22 | 4 cycles n = 43 | 5-6 cycles n = 89"
+      }
+    },
+    {
+      "id": "38377176-ae-tr",
+      "cohort": "p539-mauris-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any treatment-related adverse event during induction",
+      "endpointType": "safety",
+      "population": "MAURIS safety set receiving at least 1 dose (n = 154)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-related adverse events during induction",
+      "groups": [
+        { "group": "Atezolizumab plus carboplatin and etoposide", "numerator": 117, "denominator": 154 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11067795/",
+        "location": "Table 2, Treatment-related TEAEs",
+        "text": "Treatment-related TEAEs | 117 (76.0%) | 13 (59.1%) | 35 (81.4%) | 69 (77.5%)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Total n = 154 | ≤3 cycles n = 22 | 4 cycles n = 43 | 5-6 cycles n = 89"
+      }
+    },
+    {
+      "id": "38377176-ae-grade34",
+      "cohort": "p539-mauris-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any grade 3 or 4 adverse event during induction",
+      "endpointType": "safety",
+      "population": "MAURIS safety set receiving at least 1 dose (n = 154)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 to 4 treatment-emergent adverse events during induction",
+      "groups": [
+        { "group": "Atezolizumab plus carboplatin and etoposide", "numerator": 80, "denominator": 154 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11067795/",
+        "location": "Table 2, Grades 3-4 TEAEs",
+        "text": "Grades 3-4 TEAEs | 80 (51.9%) | 13 (59.1%) | 23 (53.5%) | 44 (49.4%)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Total n = 154 | ≤3 cycles n = 22 | 4 cycles n = 43 | 5-6 cycles n = 89"
+      }
+    },
+    {
+      "id": "38377176-ae-tr-grade34",
+      "cohort": "p539-mauris-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any grade 3 or 4 treatment-related adverse event during induction",
+      "endpointType": "safety",
+      "population": "MAURIS safety set receiving at least 1 dose (n = 154)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 to 4 treatment-related adverse events during induction",
+      "groups": [
+        { "group": "Atezolizumab plus carboplatin and etoposide", "numerator": 73, "denominator": 154 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11067795/",
+        "location": "Table 2, Grades 3-4 treatment-related TEAEs",
+        "text": "Grades 3-4 treatment-related TEAEs | 73 (47.4%) | 10 (45.5%) | 22 (51.2%) | 41 (46.1%)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Total n = 154 | ≤3 cycles n = 22 | 4 cycles n = 43 | 5-6 cycles n = 89"
+      }
+    },
+    {
+      "id": "38377176-ae-discontinuation",
+      "cohort": "p539-mauris-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment discontinuations due to adverse events during induction",
+      "endpointType": "safety",
+      "population": "MAURIS safety set receiving at least 1 dose (n = 154)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment discontinuations due to treatment-emergent adverse events during induction",
+      "groups": [
+        { "group": "Atezolizumab plus carboplatin and etoposide", "numerator": 9, "denominator": 154 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11067795/",
+        "location": "Table 2, Treatment discontinuations due to TEAEs",
+        "text": "Treatment discontinuations due to TEAEs | 9 (5.8%) | 5 (22.7%) | 1 (2.3%) | 3 (3.4%)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Total n = 154 | ≤3 cycles n = 22 | 4 cycles n = 43 | 5-6 cycles n = 89"
+      }
+    },
+    {
+      "id": "38377176-ae-fatal",
+      "cohort": "p539-mauris-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-emergent adverse events leading to death during induction",
+      "endpointType": "safety",
+      "population": "MAURIS safety set receiving at least 1 dose (n = 154)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Fatal treatment-emergent adverse events during induction",
+      "groups": [
+        { "group": "Atezolizumab plus carboplatin and etoposide", "numerator": 7, "denominator": 154 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11067795/",
+        "location": "Table 2, TEAEs leading to death",
+        "text": "TEAEs leading to death | 7 (4.5%) | 6 (27.3%) | 0 (0.0%) | 1 (1.1%)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Total n = 154 | ≤3 cycles n = 22 | 4 cycles n = 43 | 5-6 cycles n = 89"
+      }
+    },
+    {
+      "id": "38377176-ae-tr-fatal",
+      "cohort": "p539-mauris-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-related fatal adverse event during induction",
+      "endpointType": "safety",
+      "population": "MAURIS safety set receiving at least 1 dose (n = 154)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-related fatal adverse events during induction (1 case of pneumonia attributed to carboplatin and etoposide)",
+      "groups": [
+        { "group": "Atezolizumab plus carboplatin and etoposide", "numerator": 1, "denominator": 154 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11067795/",
+        "location": "Table 2, Treatment-related TEAEs leading to death",
+        "text": "Treatment-related TEAEs leading to death | 1 (0.6%) | 0 (0.0%) | 0 (0.0%) | 1 (1.1%)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Total n = 154 | ≤3 cycles n = 22 | 4 cycles n = 43 | 5-6 cycles n = 89"
+      }
+    },
+    {
+      "id": "38377176-ae-dili",
+      "cohort": "p539-mauris-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Drug-induced liver injury during induction",
+      "endpointType": "safety",
+      "population": "MAURIS safety set receiving at least 1 dose (n = 154)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Adverse events associated with drug-induced liver injury during induction",
+      "groups": [
+        { "group": "Atezolizumab plus carboplatin and etoposide", "numerator": 6, "denominator": 154 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11067795/",
+        "location": "Table 2, DILI",
+        "text": "DILI | 6 (3.9%) | 1 (4.5%) | 1 (2.3%) | 4 (4.5%)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Total n = 154 | ≤3 cycles n = 22 | 4 cycles n = 43 | 5-6 cycles n = 89"
+      }
+    },
+    {
+      "id": "38377176-ae-sae-cycles",
+      "cohort": "p539-mauris-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any serious adverse event during induction by induction cycle count",
+      "endpointType": "safety",
+      "population": "MAURIS safety set grouped by induction cycles received (≤3 cycles n = 22, 4 cycles n = 43, 5–6 cycles n = 89)",
+      "groupBasis": "received-treatment",
+      "subgroup": { "definition": "Induction cycles received: ≤3, 4, or 5–6 cycles", "basis": "received-treatment", "formedAt": "after-randomization" },
+      "analysis": "interim",
+      "analysisSet": "safety",
+      "assessment": "Serious adverse events during induction stratified by received cycle count",
+      "groups": [
+        { "group": "≤3 cycles", "numerator": 14, "denominator": 22 },
+        { "group": "4 cycles", "numerator": 15, "denominator": 43 },
+        { "group": "5-6 cycles", "numerator": 17, "denominator": 89 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11067795/",
+        "location": "Table 2, SAEs",
+        "text": "SAEs | 46 (29.9%) | 14 (63.6%) | 15 (34.9%) | 17 (19.1%)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Total n = 154 | ≤3 cycles n = 22 | 4 cycles n = 43 | 5-6 cycles n = 89"
+      }
+    },
+    {
+      "id": "38377176-ae-imae-cycles",
+      "cohort": "p539-mauris-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any immune-mediated adverse event during induction by induction cycle count",
+      "endpointType": "safety",
+      "population": "MAURIS safety set grouped by induction cycles received (≤3 cycles n = 22, 4 cycles n = 43, 5–6 cycles n = 89)",
+      "groupBasis": "received-treatment",
+      "subgroup": { "definition": "Induction cycles received: ≤3, 4, or 5–6 cycles", "basis": "received-treatment", "formedAt": "after-randomization" },
+      "analysis": "interim",
+      "analysisSet": "safety",
+      "assessment": "Immune-mediated adverse events during induction stratified by received cycle count",
+      "groups": [
+        { "group": "≤3 cycles", "numerator": 4, "denominator": 22 },
+        { "group": "4 cycles", "numerator": 5, "denominator": 43 },
+        { "group": "5-6 cycles", "numerator": 14, "denominator": 89 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11067795/",
+        "location": "Table 2, Immuno-mediated TEAEs",
+        "text": "Immuno-mediated TEAEs | 23 (14.9%) | 4 (18.2%) | 5 (11.6%) | 14 (15.7%)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Total n = 154 | ≤3 cycles n = 22 | 4 cycles n = 43 | 5-6 cycles n = 89"
+      }
+    },
+    {
+      "id": "38377176-os-median",
+      "cohort": "p539-mauris-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointDefinition": "Time from start of treatment to death from any cause",
+      "endpointType": "clinical",
+      "population": "MAURIS intention-to-treat population with untreated extensive-stage small-cell lung cancer (n = 155)",
+      "groupBasis": "single-group",
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "followUp": { "statistic": "median", "value": 10.5, "unit": "months" },
+      "nEvents": 101,
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        { "group": "Atezolizumab plus carboplatin and etoposide", "n": 155, "median": 10.7, "confidenceInterval": { "levelPercent": 95, "lower": 9.9, "upper": 13.7 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11067795/",
+        "location": "Results › Efficacy",
+        "text": "The median OS in the overall ITT population was 10.7 months (95% CI, 9.9-13.7 months)."
+      },
+      "context": {
+        "location": "Patients and Methods › Outcome Measures; Results › Patient Disposition and Baseline Characteristics; Results › Efficacy",
+        "text": "overall survival (OS, time from start of treatment to death from any cause)…From August 2019 to July 2020, 155 patients were enrolled (ITT set)…the median duration of follow-up was 10.5 months…Overall, 101 patients (65.2% of ITT set) died."
+      }
+    },
+    {
+      "id": "38377176-os-1y",
+      "cohort": "p539-mauris-itt",
+      "kind": "landmark-rate",
+      "endpoint": "1-year overall survival",
+      "endpointDefinition": "Proportion alive at 1 year from start of treatment",
+      "endpointType": "clinical",
+      "population": "MAURIS intention-to-treat population with untreated extensive-stage small-cell lung cancer (n = 155)",
+      "groupBasis": "single-group",
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "followUp": { "statistic": "median", "value": 10.5, "unit": "months" },
+      "landmark": { "value": 1, "unit": "years" },
+      "estimand": "event-free",
+      "groups": [
+        { "group": "Atezolizumab plus carboplatin and etoposide", "n": 155, "percent": 41.9, "confidenceInterval": { "levelPercent": 95, "lower": 34.5, "upper": 49.8 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11067795/",
+        "location": "Results › Efficacy",
+        "text": "In the overall ITT population, 65 patients (41.9%; 95% CI, 34.5%-49.8%) were alive at 1 year."
+      },
+      "context": {
+        "location": "Patients and Methods › Outcome Measures; Results › Patient Disposition and Baseline Characteristics",
+        "text": "overall survival (OS, time from start of treatment to death from any cause)…From August 2019 to July 2020, 155 patients were enrolled (ITT set)…the median duration of follow-up was 10.5 months"
+      }
+    },
+    {
+      "id": "38377176-os-median-cycles",
+      "cohort": "p539-mauris-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival by induction cycle count",
+      "endpointDefinition": "Time from start of treatment to death from any cause",
+      "endpointType": "clinical",
+      "population": "MAURIS intention-to-treat population grouped by induction cycles received (≤3 cycles n = 23, 4 cycles n = 43, 5–6 cycles n = 89)",
+      "groupBasis": "received-treatment",
+      "subgroup": { "definition": "Induction cycles received: ≤3, 4, or 5–6 cycles", "basis": "received-treatment", "formedAt": "after-randomization" },
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "followUp": { "statistic": "median", "value": 10.5, "unit": "months" },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        { "group": "≤3 cycles", "n": 23, "median": 2.7, "confidenceInterval": { "levelPercent": 95, "lower": 1, "upper": 7.6 } },
+        { "group": "4 cycles", "n": 43, "median": 10.4, "confidenceInterval": { "levelPercent": 95, "lower": 8.6, "upper": 14.2 } },
+        { "group": "5-6 cycles", "n": 89, "median": 13.8, "confidenceInterval": { "levelPercent": 95, "lower": 10.7, "upper": 18.2 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11067795/",
+        "location": "Results › Efficacy",
+        "text": "The median OS was numerically longer in patients who received 5-6 induction cycles (13.8 months, 95% CI, 10.7-18.2 months) than in those who received 4 (10.4 months, 95% CI, 8.6-14.2 months) or ≤3 cycles (2.7 months, 95% CI, 1.0-7.6 months)."
+      },
+      "context": {
+        "location": "Results › Patient Disposition and Baseline Characteristics",
+        "text": "the median duration of follow-up was 10.5 months…Patients who received 5-6 cycles of induction (N = 89) were younger, included fewer males, more patients with ECOG PS of 0, fewer patients with hepatic metastases and previous radiotherapy, than those that received ≤3 (N = 23) or 4 (N = 43) cycles of induction."
+      }
+    },
+    {
+      "id": "38377176-os-median-maint",
+      "cohort": "p539-mauris-maint",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival (patients entering maintenance phase)",
+      "endpointDefinition": "Time from start of treatment to death from any cause",
+      "endpointType": "clinical",
+      "population": "MAURIS patients entering atezolizumab maintenance phase (n = 119)",
+      "groupBasis": "received-treatment",
+      "subgroup": { "definition": "Entered atezolizumab maintenance phase", "basis": "received-treatment", "formedAt": "after-randomization" },
+      "analysis": "interim",
+      "timeOrigin": "start-of-treatment",
+      "followUp": { "statistic": "median", "value": 10.5, "unit": "months" },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        { "group": "Entered maintenance phase", "n": 119, "median": 13.8, "confidenceInterval": { "levelPercent": 95, "lower": 11.2, "upper": 17.6 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11067795/",
+        "location": "Results › Efficacy",
+        "text": "The median OS in patients who entered the maintenance phase was 13.8 months (95% CI, 11.2-17.6 months)."
+      },
+      "context": {
+        "location": "Results › Patient Disposition and Baseline Characteristics",
+        "text": "119 (76.8%) entered the maintenance phase.…the median duration of follow-up was 10.5 months"
+      }
+    },
+    {
+      "id": "38377176-pfs-median",
+      "cohort": "p539-mauris-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointDefinition": "Time from start of treatment to first disease progression or death from any cause",
+      "endpointType": "clinical",
+      "population": "MAURIS intention-to-treat population with untreated extensive-stage small-cell lung cancer (n = 155)",
+      "groupBasis": "single-group",
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "followUp": { "statistic": "median", "value": 10.5, "unit": "months" },
+      "nEvents": 132,
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        { "group": "Atezolizumab plus carboplatin and etoposide", "n": 155, "median": 5.5, "confidenceInterval": { "levelPercent": 95, "lower": 5.3, "upper": 5.8 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11067795/",
+        "location": "Results › Efficacy",
+        "text": "The median PFS in the overall ITT population was 5.5 months (95% CI, 5.3-5.8 months)."
+      },
+      "context": {
+        "location": "Patients and Methods › Outcome Measures; Results › Patient Disposition and Baseline Characteristics; Results › Efficacy",
+        "text": "progression-free survival (PFS, time from start of treatment to the first occurrence of disease progression or death from any cause, whichever occurs first)…From August 2019 to July 2020, 155 patients were enrolled (ITT set)…the median duration of follow-up was 10.5 months…Overall, 132 patients (85.2%) had tumor progression."
+      }
+    },
+    {
+      "id": "38377176-pfs-median-cycles",
+      "cohort": "p539-mauris-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival by induction cycle count",
+      "endpointDefinition": "Time from start of treatment to first disease progression or death from any cause",
+      "endpointType": "clinical",
+      "population": "MAURIS intention-to-treat population grouped by induction cycles received (≤3 cycles n = 23, 4 cycles n = 43, 5–6 cycles n = 89)",
+      "groupBasis": "received-treatment",
+      "subgroup": { "definition": "Induction cycles received: ≤3, 4, or 5–6 cycles", "basis": "received-treatment", "formedAt": "after-randomization" },
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "followUp": { "statistic": "median", "value": 10.5, "unit": "months" },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        { "group": "≤3 cycles", "n": 23, "median": 1.8, "confidenceInterval": { "levelPercent": 95, "lower": 1, "upper": 3.9 } },
+        { "group": "4 cycles", "n": 43, "median": 4.5, "confidenceInterval": { "levelPercent": 95, "lower": 4.1, "upper": 5.5 } },
+        { "group": "5-6 cycles", "n": 89, "median": 5.8, "confidenceInterval": { "levelPercent": 95, "lower": 5.5, "upper": 6.5 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11067795/",
+        "location": "Results › Efficacy",
+        "text": "The median PFS was longer in patients who received 5-6 induction cycles (5.8 months, 95% CI, 5.5-6.5 months) than in those who received 4 (4.5 months, 95% CI, 4.1-5.5 months) or ≤3 cycles (1.8 months, 95% CI, 1.0-3.9 months)."
+      },
+      "context": {
+        "location": "Results › Patient Disposition and Baseline Characteristics",
+        "text": "the median duration of follow-up was 10.5 months…Patients who received 5-6 cycles of induction (N = 89) were younger, included fewer males, more patients with ECOG PS of 0, fewer patients with hepatic metastases and previous radiotherapy, than those that received ≤3 (N = 23) or 4 (N = 43) cycles of induction."
+      }
+    },
+    {
+      "id": "38377176-pfs-median-maint",
+      "cohort": "p539-mauris-maint",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival (patients entering maintenance phase)",
+      "endpointDefinition": "Time from start of treatment to first disease progression or death from any cause",
+      "endpointType": "clinical",
+      "population": "MAURIS patients entering atezolizumab maintenance phase (n = 119)",
+      "groupBasis": "received-treatment",
+      "subgroup": { "definition": "Entered atezolizumab maintenance phase", "basis": "received-treatment", "formedAt": "after-randomization" },
+      "analysis": "interim",
+      "timeOrigin": "start-of-treatment",
+      "followUp": { "statistic": "median", "value": 10.5, "unit": "months" },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        { "group": "Entered maintenance phase", "n": 119, "median": 5.8, "confidenceInterval": { "levelPercent": 95, "lower": 5.5, "upper": 6.4 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11067795/",
+        "location": "Results › Efficacy",
+        "text": "The median PFS in patients who entered the maintenance phase was 5.8 months (95% CI, 5.5-6.4 months)."
+      },
+      "context": {
+        "location": "Results › Patient Disposition and Baseline Characteristics",
+        "text": "119 (76.8%) entered the maintenance phase.…the median duration of follow-up was 10.5 months"
+      }
+    },
+    {
+      "id": "38377176-orr",
+      "cohort": "p539-mauris-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response rate",
+      "endpointType": "surrogate",
+      "population": "MAURIS intention-to-treat population with untreated extensive-stage small-cell lung cancer (n = 155)",
+      "groupBasis": "single-group",
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Complete or partial response by RECIST v1.1",
+      "groups": [
+        {
+          "group": "Atezolizumab plus carboplatin and etoposide",
+          "numerator": 111,
+          "denominator": 155,
+          "confidenceInterval": { "levelPercent": 95, "lower": 64.1, "upper": 78.1 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11067795/",
+        "location": "Results › Efficacy",
+        "text": "In the overall ITT population, 111 patients (71.6%; 95% CI, 64.1%-78.1%) had an objective response and 44 (28.4%; 95% CI, 21.9%-35.9%) did not respond to treatment."
+      },
+      "context": {
+        "location": "Results › Patient Disposition and Baseline Characteristics",
+        "text": "155 patients were enrolled (ITT set)"
+      }
+    },
+    {
+      "id": "38377176-orr-cycles",
+      "cohort": "p539-mauris-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response rate by induction cycle count",
+      "endpointType": "surrogate",
+      "population": "MAURIS intention-to-treat population grouped by induction cycles received (≤3 cycles n = 23, 4 cycles n = 43, 5–6 cycles n = 89)",
+      "groupBasis": "received-treatment",
+      "subgroup": { "definition": "Induction cycles received: ≤3, 4, or 5–6 cycles", "basis": "received-treatment", "formedAt": "after-randomization" },
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Complete or partial response by RECIST v1.1 stratified by induction cycles received",
+      "groups": [
+        { "group": "≤3 cycles", "numerator": 5, "denominator": 23 },
+        { "group": "4 cycles", "numerator": 31, "denominator": 43 },
+        { "group": "5-6 cycles", "numerator": 75, "denominator": 89 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11067795/",
+        "location": "Results › Efficacy",
+        "text": "The proportion of responder patients was higher in those who received 5-6 (75 patients, 84.3%) than in those who received 4 cycles (31 patients, 72.1%) or ≤ 3 cycles (5 patients, 21.7%)."
+      },
+      "context": {
+        "location": "Results › Patient Disposition and Baseline Characteristics",
+        "text": "Patients who received 5-6 cycles of induction (N = 89) were younger, included fewer males, more patients with ECOG PS of 0, fewer patients with hepatic metastases and previous radiotherapy, than those that received ≤3 (N = 23) or 4 (N = 43) cycles of induction."
+      }
+    }
+  ],
+  "38394384": [
+    {
+      "id": "38394384-ae-any-db",
+      "cohort": "p539-aramis-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any treatment-emergent adverse event (double-blind period)",
+      "endpointType": "safety",
+      "population": "ARAMIS safety population during the double-blind period (darolutamide n = 954, placebo n = 554)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "followUp": { "statistic": "median", "value": 17.9, "unit": "months" },
+      "assessment": "Treatment-emergent adverse events (CTCAE v4.03) during the double-blind period",
+      "groups": [
+        { "group": "Darolutamide", "numerator": 818, "denominator": 954 },
+        { "group": "Placebo", "numerator": 439, "denominator": 554 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224990/",
+        "location": "Table 1, Any TEAE",
+        "text": "Any TEAE | 818 (85.7) | 439 (79.2) | 857 (89.8)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "TEAEs, n (%) | Darolutamide DB (n = 954) | Placebo DB (n = 554) | Darolutamide DB + OL (n = 954)"
+      },
+      "context": {
+        "location": "Patients and Methods › Study Analyses and Safety Assessments",
+        "text": "The primary analysis of MFS was performed using the data cutoff date of September 3, 2018, after a median follow-up of 17.9 months."
+      }
+    },
+    {
+      "id": "38394384-ae-sae-db",
+      "cohort": "p539-aramis-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any serious treatment-emergent adverse event (double-blind period)",
+      "endpointType": "safety",
+      "population": "ARAMIS safety population during the double-blind period (darolutamide n = 954, placebo n = 554)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "followUp": { "statistic": "median", "value": 17.9, "unit": "months" },
+      "assessment": "Serious treatment-emergent adverse events during the double-blind period",
+      "groups": [
+        { "group": "Darolutamide", "numerator": 249, "denominator": 954 },
+        { "group": "Placebo", "numerator": 121, "denominator": 554 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224990/",
+        "location": "Table 1, Serious TEAE",
+        "text": "Serious TEAE | 249 (26.1) | 121 (21.8) | 306 (32.1)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "TEAEs, n (%) | Darolutamide DB (n = 954) | Placebo DB (n = 554) | Darolutamide DB + OL (n = 954)"
+      },
+      "context": {
+        "location": "Patients and Methods › Study Analyses and Safety Assessments",
+        "text": "The primary analysis of MFS was performed using the data cutoff date of September 3, 2018, after a median follow-up of 17.9 months."
+      }
+    },
+    {
+      "id": "38394384-ae-grade34-db",
+      "cohort": "p539-aramis-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any grade 3 or 4 treatment-emergent adverse event (double-blind period)",
+      "endpointType": "safety",
+      "population": "ARAMIS safety population during the double-blind period (darolutamide n = 954, placebo n = 554)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "followUp": { "statistic": "median", "value": 17.9, "unit": "months" },
+      "assessment": "Worst grade 3 or 4 treatment-emergent adverse events (CTCAE v4.03) during the double-blind period",
+      "groups": [
+        { "group": "Darolutamide", "numerator": 251, "denominator": 954 },
+        { "group": "Placebo", "numerator": 120, "denominator": 554 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224990/",
+        "location": "Table 1, Grade: 3 or 4",
+        "text": "Grade: 3 or 4 a | 251 (26.3) | 120 (21.7) | 303 (31.8)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "TEAEs, n (%) | Darolutamide DB (n = 954) | Placebo DB (n = 554) | Darolutamide DB + OL (n = 954)"
+      },
+      "context": {
+        "location": "Patients and Methods › Study Analyses and Safety Assessments",
+        "text": "The primary analysis of MFS was performed using the data cutoff date of September 3, 2018, after a median follow-up of 17.9 months."
+      }
+    },
+    {
+      "id": "38394384-ae-discontinuation-db",
+      "cohort": "p539-aramis-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-emergent adverse event leading to permanent discontinuation (double-blind period)",
+      "endpointType": "safety",
+      "population": "ARAMIS safety population during the double-blind period (darolutamide n = 954, placebo n = 554)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "followUp": { "statistic": "median", "value": 17.9, "unit": "months" },
+      "assessment": "Treatment-emergent adverse events leading to permanent discontinuation of study drug during the double-blind period",
+      "groups": [
+        { "group": "Darolutamide", "numerator": 85, "denominator": 954 },
+        { "group": "Placebo", "numerator": 48, "denominator": 554 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224990/",
+        "location": "Table 1, TEAE leading to permanent discontinuation of study drug",
+        "text": "TEAE leading to permanent discontinuation of study drug | 85 (8.9) | 48 (8.7) | 100 (10.5)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "TEAEs, n (%) | Darolutamide DB (n = 954) | Placebo DB (n = 554) | Darolutamide DB + OL (n = 954)"
+      },
+      "context": {
+        "location": "Patients and Methods › Study Analyses and Safety Assessments",
+        "text": "The primary analysis of MFS was performed using the data cutoff date of September 3, 2018, after a median follow-up of 17.9 months."
+      }
+    },
+    {
+      "id": "38394384-ae-tr-discontinuation-db",
+      "cohort": "p539-aramis-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Drug-related treatment-emergent adverse event leading to permanent discontinuation (double-blind period)",
+      "endpointType": "safety",
+      "population": "ARAMIS safety population during the double-blind period (darolutamide n = 954, placebo n = 554)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "assessment": "Drug-related treatment-emergent adverse events leading to permanent discontinuation during the double-blind period",
+      "groups": [
+        { "group": "Darolutamide", "numerator": 16, "denominator": 954 },
+        { "group": "Placebo", "numerator": 13, "denominator": 554 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224990/",
+        "location": "Supplementary Table S1, oyae019_suppl_supplementary_tables_s1.docx (page 1)",
+        "text": "Drug-related TEAEs leading to permanent discontinuationa | 16 (1.7) | 13 (2.3) | 17 (1.8)"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "TEAEs, n (%) | Darolutamide DB (n = 954) | Placebo DB (n = 554) | Darolutamide DB + OL (n = 954)"
+      }
+    },
+    {
+      "id": "38394384-ae-any-dbol",
+      "cohort": "p539-aramis-daro-dbol",
+      "kind": "observed-proportion",
+      "endpoint": "Any treatment-emergent adverse event (double-blind plus open-label periods)",
+      "endpointType": "safety",
+      "population": "ARAMIS darolutamide safety cohort across double-blind and open-label periods (n = 954)",
+      "groupBasis": "single-group",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "followUp": { "statistic": "median", "value": 29, "unit": "months" },
+      "assessment": "Treatment-emergent adverse events across combined double-blind and open-label periods",
+      "groups": [
+        { "group": "Darolutamide (double-blind plus open-label)", "numerator": 857, "denominator": 954 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224990/",
+        "location": "Table 1, Any TEAE",
+        "text": "Any TEAE | 818 (85.7) | 439 (79.2) | 857 (89.8)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "TEAEs, n (%) | Darolutamide DB (n = 954) | Placebo DB (n = 554) | Darolutamide DB + OL (n = 954)"
+      },
+      "context": {
+        "location": "Patients and Methods › Study Analyses and Safety Assessments",
+        "text": "The final analysis of overall survival was conducted using the data cutoff date of November 15, 2019, after a median follow-up of 29.0 months."
+      }
+    },
+    {
+      "id": "38394384-ae-sae-dbol",
+      "cohort": "p539-aramis-daro-dbol",
+      "kind": "observed-proportion",
+      "endpoint": "Any serious treatment-emergent adverse event (double-blind plus open-label periods)",
+      "endpointType": "safety",
+      "population": "ARAMIS darolutamide safety cohort across double-blind and open-label periods (n = 954)",
+      "groupBasis": "single-group",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "followUp": { "statistic": "median", "value": 29, "unit": "months" },
+      "assessment": "Serious treatment-emergent adverse events across combined double-blind and open-label periods",
+      "groups": [
+        { "group": "Darolutamide (double-blind plus open-label)", "numerator": 306, "denominator": 954 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224990/",
+        "location": "Table 1, Serious TEAE",
+        "text": "Serious TEAE | 249 (26.1) | 121 (21.8) | 306 (32.1)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "TEAEs, n (%) | Darolutamide DB (n = 954) | Placebo DB (n = 554) | Darolutamide DB + OL (n = 954)"
+      },
+      "context": {
+        "location": "Patients and Methods › Study Analyses and Safety Assessments",
+        "text": "The final analysis of overall survival was conducted using the data cutoff date of November 15, 2019, after a median follow-up of 29.0 months."
+      }
+    },
+    {
+      "id": "38394384-ae-grade34-dbol",
+      "cohort": "p539-aramis-daro-dbol",
+      "kind": "observed-proportion",
+      "endpoint": "Any grade 3 or 4 treatment-emergent adverse event (double-blind plus open-label periods)",
+      "endpointType": "safety",
+      "population": "ARAMIS darolutamide safety cohort across double-blind and open-label periods (n = 954)",
+      "groupBasis": "single-group",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "followUp": { "statistic": "median", "value": 29, "unit": "months" },
+      "assessment": "Worst grade 3 or 4 treatment-emergent adverse events across combined double-blind and open-label periods",
+      "groups": [
+        { "group": "Darolutamide (double-blind plus open-label)", "numerator": 303, "denominator": 954 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224990/",
+        "location": "Table 1, Grade: 3 or 4",
+        "text": "Grade: 3 or 4 a | 251 (26.3) | 120 (21.7) | 303 (31.8)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "TEAEs, n (%) | Darolutamide DB (n = 954) | Placebo DB (n = 554) | Darolutamide DB + OL (n = 954)"
+      },
+      "context": {
+        "location": "Patients and Methods › Study Analyses and Safety Assessments",
+        "text": "The final analysis of overall survival was conducted using the data cutoff date of November 15, 2019, after a median follow-up of 29.0 months."
+      }
+    },
+    {
+      "id": "38394384-ae-discontinuation-dbol",
+      "cohort": "p539-aramis-daro-dbol",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-emergent adverse event leading to permanent discontinuation (double-blind plus open-label periods)",
+      "endpointType": "safety",
+      "population": "ARAMIS darolutamide safety cohort across double-blind and open-label periods (n = 954)",
+      "groupBasis": "single-group",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "followUp": { "statistic": "median", "value": 29, "unit": "months" },
+      "assessment": "Treatment-emergent adverse events leading to permanent discontinuation across combined double-blind and open-label periods",
+      "groups": [
+        { "group": "Darolutamide (double-blind plus open-label)", "numerator": 100, "denominator": 954 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224990/",
+        "location": "Table 1, TEAE leading to permanent discontinuation of study drug",
+        "text": "TEAE leading to permanent discontinuation of study drug | 85 (8.9) | 48 (8.7) | 100 (10.5)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "TEAEs, n (%) | Darolutamide DB (n = 954) | Placebo DB (n = 554) | Darolutamide DB + OL (n = 954)"
+      },
+      "context": {
+        "location": "Patients and Methods › Study Analyses and Safety Assessments",
+        "text": "The final analysis of overall survival was conducted using the data cutoff date of November 15, 2019, after a median follow-up of 29.0 months."
+      }
+    },
+    {
+      "id": "38394384-ae-tr-discontinuation-dbol",
+      "cohort": "p539-aramis-daro-dbol",
+      "kind": "observed-proportion",
+      "endpoint": "Drug-related treatment-emergent adverse event leading to permanent discontinuation (double-blind plus open-label periods)",
+      "endpointType": "safety",
+      "population": "ARAMIS darolutamide safety cohort across double-blind and open-label periods (n = 954)",
+      "groupBasis": "single-group",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "assessment": "Drug-related treatment-emergent adverse events leading to permanent discontinuation across combined double-blind and open-label periods",
+      "groups": [
+        { "group": "Darolutamide (double-blind plus open-label)", "numerator": 17, "denominator": 954 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224990/",
+        "location": "Supplementary Table S1, oyae019_suppl_supplementary_tables_s1.docx (page 1)",
+        "text": "Drug-related TEAEs leading to permanent discontinuationa | 16 (1.7) | 13 (2.3) | 17 (1.8)"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "TEAEs, n (%) | Darolutamide DB (n = 954) | Placebo DB (n = 554) | Darolutamide DB + OL (n = 954)"
+      }
+    },
+    {
+      "id": "38394384-dose-mod-db",
+      "cohort": "p539-aramis-safety",
+      "kind": "reported-percentage",
+      "endpoint": "At least one dose modification (double-blind period)",
+      "endpointType": "safety",
+      "population": "ARAMIS safety population during the double-blind period (darolutamide n = 954, placebo n = 554)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "assessment": "Patients requiring at least 1 dose interruption, delay or reduction during the double-blind period (TEAEs were the primary reason in 81.9% vs 72.1%)",
+      "groups": [
+        { "group": "Darolutamide", "percent": 16.6 },
+        { "group": "Placebo", "percent": 10.5 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224990/",
+        "location": "Results",
+        "text": "At least one dose modification (interruption, delay, or reduction) was required for 16.6% of patients receiving darolutamide in the double-blind period, 10.5% of patients receiving placebo in the double-blind period, and 19.2% of patients receiving darolutamide in the double-blind plus open-label periods (Fig. 1)."
+      }
+    },
+    {
+      "id": "38394384-ci24-fatigue",
+      "cohort": "p539-aramis-safety",
+      "kind": "landmark-rate",
+      "endpoint": "Fatigue (24-month cumulative incidence, double-blind period)",
+      "endpointType": "safety",
+      "population": "ARAMIS safety population during the first 24 months of the double-blind period (darolutamide n = 954, placebo n = 554)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "landmark": { "value": 24, "unit": "months" },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        { "group": "Darolutamide", "n": 954, "percent": 12.6 },
+        { "group": "Placebo", "n": 554, "percent": 8.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224990/",
+        "location": "Results",
+        "text": "Fatigue was the only TEAE with an incidence >10% in the darolutamide group at 24 months (12.6% vs. 8.3% in the placebo group)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "TEAEs, n (%) | Darolutamide DB (n = 954) | Placebo DB (n = 554) | Darolutamide DB + OL (n = 954)"
+      }
+    },
+    {
+      "id": "38394384-ci24-memory",
+      "cohort": "p539-aramis-safety",
+      "kind": "landmark-rate",
+      "endpoint": "Memory impairment (24-month cumulative incidence, double-blind period)",
+      "endpointType": "safety",
+      "population": "ARAMIS safety population during the first 24 months of the double-blind period (darolutamide n = 954, placebo n = 554)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "landmark": { "value": 24, "unit": "months" },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        { "group": "Darolutamide", "n": 954, "percent": 0.7 },
+        { "group": "Placebo", "n": 554, "percent": 1.6 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224990/",
+        "location": "Results",
+        "text": "The other central nervous system–related adverse event commonly associated with hormone treatment, memory impairment, had a lower cumulative incidence in the darolutamide group versus the placebo group (0.7% vs. 1.6%)."
+      },
+      "context": {
+        "location": "Table 1; Results",
+        "text": "TEAEs, n (%) | Darolutamide DB (n = 954) | Placebo DB (n = 554) | Darolutamide DB + OL (n = 954)…During the first 24 months of the double-blind period, cumulative incidences of most ARi-associated and androgen-suppressive treatment–related TEAEs were low and similar for the darolutamide and placebo groups (Fig. 2)."
+      }
+    },
+    {
+      "id": "38394384-ci24-diabetes",
+      "cohort": "p539-aramis-safety",
+      "kind": "landmark-rate",
+      "endpoint": "Diabetes (24-month cumulative incidence, double-blind period)",
+      "endpointType": "safety",
+      "population": "ARAMIS safety population during the first 24 months of the double-blind period (darolutamide n = 954, placebo n = 554)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "landmark": { "value": 24, "unit": "months" },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        { "group": "Darolutamide", "n": 954, "percent": 0.9 },
+        { "group": "Placebo", "n": 554, "percent": 1.1 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224990/",
+        "location": "Results",
+        "text": "The cumulative incidences of diabetes (0.9%), dyslipidemia (0.3%), and erectile dysfunction (0.1%) were ≤1% in the darolutamide double-blind period and similar to the placebo double-blind period (1.1%, 0.2%, and 0.2%, respectively)."
+      },
+      "context": {
+        "location": "Table 1; Results",
+        "text": "TEAEs, n (%) | Darolutamide DB (n = 954) | Placebo DB (n = 554) | Darolutamide DB + OL (n = 954)…During the first 24 months of the double-blind period, cumulative incidences of most ARi-associated and androgen-suppressive treatment–related TEAEs were low and similar for the darolutamide and placebo groups (Fig. 2)."
+      }
+    },
+    {
+      "id": "38394384-ci24-dyslipidemia",
+      "cohort": "p539-aramis-safety",
+      "kind": "landmark-rate",
+      "endpoint": "Dyslipidemia (24-month cumulative incidence, double-blind period)",
+      "endpointType": "safety",
+      "population": "ARAMIS safety population during the first 24 months of the double-blind period (darolutamide n = 954, placebo n = 554)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "landmark": { "value": 24, "unit": "months" },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        { "group": "Darolutamide", "n": 954, "percent": 0.3 },
+        { "group": "Placebo", "n": 554, "percent": 0.2 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224990/",
+        "location": "Results",
+        "text": "The cumulative incidences of diabetes (0.9%), dyslipidemia (0.3%), and erectile dysfunction (0.1%) were ≤1% in the darolutamide double-blind period and similar to the placebo double-blind period (1.1%, 0.2%, and 0.2%, respectively)."
+      },
+      "context": {
+        "location": "Table 1; Results",
+        "text": "TEAEs, n (%) | Darolutamide DB (n = 954) | Placebo DB (n = 554) | Darolutamide DB + OL (n = 954)…During the first 24 months of the double-blind period, cumulative incidences of most ARi-associated and androgen-suppressive treatment–related TEAEs were low and similar for the darolutamide and placebo groups (Fig. 2)."
+      }
+    },
+    {
+      "id": "38394384-ci24-erectile",
+      "cohort": "p539-aramis-safety",
+      "kind": "landmark-rate",
+      "endpoint": "Erectile dysfunction (24-month cumulative incidence, double-blind period)",
+      "endpointType": "safety",
+      "population": "ARAMIS safety population during the first 24 months of the double-blind period (darolutamide n = 954, placebo n = 554)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "landmark": { "value": 24, "unit": "months" },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        { "group": "Darolutamide", "n": 954, "percent": 0.1 },
+        { "group": "Placebo", "n": 554, "percent": 0.2 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11224990/",
+        "location": "Results",
+        "text": "The cumulative incidences of diabetes (0.9%), dyslipidemia (0.3%), and erectile dysfunction (0.1%) were ≤1% in the darolutamide double-blind period and similar to the placebo double-blind period (1.1%, 0.2%, and 0.2%, respectively)."
+      },
+      "context": {
+        "location": "Table 1; Results",
+        "text": "TEAEs, n (%) | Darolutamide DB (n = 954) | Placebo DB (n = 554) | Darolutamide DB + OL (n = 954)…During the first 24 months of the double-blind period, cumulative incidences of most ARi-associated and androgen-suppressive treatment–related TEAEs were low and similar for the darolutamide and placebo groups (Fig. 2)."
+      }
+    }
+  ]
+}

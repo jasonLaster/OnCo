@@ -1,3 +1,4 @@
+import type { Chart } from "./charts";
 import type { Task, Category } from "./tasks";
 import { clinicalCase, type Decision } from "./decisions";
 import { arms } from "./mcp-server";
@@ -33,7 +34,7 @@ export function gradeAnswer(task: Task, answer: string, verifiedCorpusIds?: Read
 }
 
 export type Result = {
-  arm: Condition; id: string; category: Category | Decision["category"]; grade: ReturnType<typeof gradeAnswer>; error?: string; toolCalls?: number; toolErrors?: number;
+  arm: Condition; id: string; category: Chart["category"] | Category | Decision["category"]; grade: ReturnType<typeof gradeAnswer>; error?: string; toolCalls?: number; toolErrors?: number;
 };
 const metrics = ["figurePass", "caveatPass", "trapAvoided", "citationPass", "overallPass"] as const;
 
@@ -80,7 +81,8 @@ export function report(results: Result[], model: string, lookups?: number) {
   const row = (title: string, s: Pick<typeof summary, "table" | "deltas">) =>
     [title, ...s.table.map(t => t.total ? t.passed + "/" + t.total : "—"),
       ...s.deltas.map(d => d.paired ? (d.difference > 0 ? "+" : "") + d.difference + "/" + d.paired : "—")];
-  const clinical = results.some(r => clinicalCase(r.category));
+  const charts = results.some(r => r.category.endsWith(" chart"));
+  const clinical = charts || results.some(r => clinicalCase(r.category));
   const checks = metrics.filter(m => !clinical || m !== "figurePass");
   const md = (rows: (string | number)[][]) => [rows[0], rows[0].map(() => "---"), ...rows.slice(1)]
     .map(cells => "| " + cells.join(" | ") + " |").join("\n");
@@ -91,7 +93,8 @@ export function report(results: Result[], model: string, lookups?: number) {
     "## Checks passed",
     md([["Arm", "Tasks", ...checks, "CLI errors", "Tool calls", "Tool errors"], ...summary.table.map(t =>
       [t.arm, t.total, ...checks.map(m => (t as Record<string, number | string>)[m]), t.errors, t.calls, t.toolErrors])]),
-    clinical ? "Clinical judgment. Four independent actions, one evidence limit and named sources. Overall requires all checks. Explanations require human review."
+    charts ? "Synthetic charts. A separate blinded Opus session assesses four reasoning checks and one limit. Overall also requires reference IDs. Scores are exploratory and require review."
+      : clinical ? "Clinical judgment. Four independent actions, one evidence limit and named sources. Overall requires all checks. Explanations require human review."
       : results.some(r => r.category === "Margin plan" || r.category === "Adjuvant plan" ||
       r.category === "Margin transfer" || r.category === "Adjuvant transfer" ||
       r.category === "Margin brief" || r.category === "Adjuvant brief")

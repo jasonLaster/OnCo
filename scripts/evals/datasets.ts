@@ -10,6 +10,7 @@ import { research } from "../eval-agent-ablation/research";
 import { briefs } from "../eval-agent-ablation/briefs";
 import { transfer } from "../eval-agent-ablation/transfer";
 import { pathways } from "../eval-agent-ablation/pathways";
+import { charts } from "../eval-agent-ablation/charts";
 import { judgment } from "../eval-agent-ablation/judgment";
 import { plans } from "../eval-agent-ablation/plans";
 import { decisions } from "../eval-agent-ablation/decisions";
@@ -89,6 +90,11 @@ export function inputs({ item: { id, restricted }, blob }: Definition): Input[] 
         ...[...decisions, ...evidence, ...research, ...briefs, ...transfer, ...plans, ...judgment, ...pathways].map(t => ({ id: t.id, group: t.category, title: t.question, topic: t.title,
           records: t.sources.map(id => id.startsWith("NCT") ? id : "PMID " + id),
           rubric: fieldPrompts(t).map(field => [field]) })),
+        ...charts.map(t => ({ id: t.id, group: t.category, title: t.question, topic: t.title,
+          records: Object.values(t.references).map(({ id }) => id.startsWith("NCT") ? id : "PMID " + id),
+          rubric: [...t.notes.map(([name, text]) => ["note", name, text]),
+            ...t.checks.map(([key, label]) => ["check", key, label]),
+            ...Object.entries(t.references).map(([key, ref]) => ["source", key, ref.label])] })),
       ];
     case "claim-search":
       return questions.map((title, i) => ({ id: "q" + (i + 1), group: "Queries", title }));

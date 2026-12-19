@@ -549,3 +549,32 @@ test("care pathways require complete sets, including both viable alternatives an
   expect(output.cases).toHaveLength(4);
   for (const row of output.cases) expect(row.metrics).toContainEqual(expect.objectContaining({ name: "Clinical actions", value: 4, total: 4 }));
 });
+
+test("chart answers see the history without the scoring guide and are graded as prose", async () => {
+  const { chartPrompt, charts } = await import("./charts");
+  const { gradeChart, judgePrompt, readJudgment } = await import("./chart-grader");
+  expect(selectTasks("charts")).toBe(charts);
+  expect(available("charts")).toEqual(conditions);
+  expect(settings(byId.get("agent-ablation")!, ["--set", "charts"]).mode).toBe("Patient charts");
+  for (const t of charts) {
+    const prompt = chartPrompt(t);
+    expect(prompt.startsWith(t.question)).toBe(true);
+    expect(prompt).not.toMatch(/PMID|NCT\d|JSON|ASPRIA|ASCENT-05|OlympiA|CREATE-X|OPBC/);
+    expect(t.checks.map(([k]) => k)).toHaveLength(5);
+    expect(t.checks.at(-1)![0]).toBe("limit");
+    const evidence = Object.fromEntries(t.checks.map(([k,, rule]) => {
+      expect(prompt).not.toContain(rule);
+      return [k, [1]];
+    }));
+    const answer = "Example line.\nSecond line.";
+    expect(Object.keys(JSON.parse(judgePrompt(t, answer)))).toEqual(["question", "checks", "answer"]);
+    expect(readJudgment(t, answer, JSON.stringify(evidence))).toEqual(evidence);
+    for (const bad of [{}, { ...evidence, other: [] }, { ...evidence, limit: [3] }, { ...evidence, limit: true }])
+      expect(() => readJudgment(t, answer, JSON.stringify(bad))).toThrow();
+    expect(gradeChart(t, answer, evidence)).toMatchObject({ answerPass: true, citationPass: false });
+    const ids = Object.values(t.references).map(r => r.id.startsWith("NCT") ? r.id : "PMID " + r.id).join(" ");
+    expect(gradeChart(t, ids).answerPass).toBe(false);
+    expect(gradeChart(t, ids, { ...evidence, limit: [] }).answerPass).toBe(false);
+    expect(gradeChart(t, ids, evidence).overallPass).toBe(true);
+  }
+});

@@ -16,6 +16,8 @@ import { research } from "./research";
 import { briefs } from "./briefs";
 import { transfer } from "./transfer";
 import { pathways } from "./pathways";
+import { charts, chartPrompt, type Chart } from "./charts";
+import { gradeChart, judgePrompt, judgeSystem, readJudgment } from "./chart-grader";
 import { judgment } from "./judgment";
 import { plans } from "./plans";
 import { decisionPrompt, scoreDecision } from "./decision-grader";
@@ -40,9 +42,9 @@ const response = z.object({
   usage: z.record(z.string(), z.unknown()), num_turns: z.number(), duration_ms: z.number(),
 });
 
-export function selectTasks(set: string, only?: string): (Task | Decision)[] {
-  const banks = { core: tasks, decisions, evidence, research, briefs, transfer, plans, judgment, pathways };
-  if (!Object.hasOwn(banks, set)) throw Error("Choose --set core, decisions, evidence, research, briefs, transfer, plans, judgment or pathways");
+export function selectTasks(set: string, only?: string): (Task | Decision | Chart)[] {
+  const banks = { core: tasks, decisions, evidence, research, briefs, transfer, plans, judgment, pathways, charts };
+  if (!Object.hasOwn(banks, set)) throw Error("Choose --set core, decisions, evidence, research, briefs, transfer, plans, judgment, pathways or charts");
   const bank = banks[set as keyof typeof banks];
   if (only === undefined) return bank;
   const selected = bank.filter(t => t.id === only);
@@ -50,22 +52,23 @@ export function selectTasks(set: string, only?: string): (Task | Decision)[] {
   return selected;
 }
 
-async function runOne(task: Task | Decision, arm: Condition, model: string, root: string, out: string, lookups?: number) {
+async function runOne(task: Task | Decision | Chart, arm: Condition, model: string, root: string, out: string, lookups?: number) {
   const key = arm + "-" + task.id;
   const cwd = join(root, "sandbox", key);
   mkdirSync(cwd, { recursive: true, mode: 0o700 });
   const log = join(out, key + ".jsonl");
-  const question = "figures" in task ? decisionPrompt(task) : task.question;
-  const grade = (answer: string) => "figures" in task ? scoreDecision(task, answer) : gradeAnswer(task, answer);
+  const chart = "notes" in task ? task : undefined;
+  const question = "notes" in task ? chartPrompt(task) : "figures" in task ? decisionPrompt(task) : task.question;
+  const grade = (answer: string) => "notes" in task ? gradeChart(task, answer) : "figures" in task ? scoreDecision(task, answer) : gradeAnswer(task, answer);
   const audit = () => toolAudit(arm, existsSync(log) ? readFileSync(log, "utf8").split("\n").filter(Boolean).map(row => JSON.parse(row)) : []);
   const base = { id: task.id, category: task.category, arm, model, question,
     systemHash: createHash("sha256").update(systemPrompt(arm, lookups)).digest("hex"),
-    title: "figures" in task ? task.title : undefined, requireSource: "figures" in task ? !!task.requireSource : undefined };
+    title: "title" in task ? task.title : undefined, requireSource: chart ? true : "figures" in task ? !!task.requireSource : undefined };
   // Local Claude login only. No inherited API keys, custom endpoints, preload hooks or provider flags.
   const env = Object.fromEntries(["HOME", "USER", "PATH", "LANG", "TMPDIR", "SHELL", "LOGNAME"]
     .map(k => [k, process.env[k]])) as NodeJS.ProcessEnv;
   try {
-    const { stdout } = await execute("claude", cliArgs(arm, model, log, question, lookups, clinicalCase(task.category)), {
+    const { stdout } = await execute("claude", cliArgs(arm, model, log, question, lookups, !!chart || clinicalCase(task.category)), {
       cwd, env, timeout: 240_000, maxBuffer: 8_000_000, encoding: "utf8",
     });
     const raw = JSON.parse(stdout);
@@ -80,8 +83,27 @@ async function runOne(task: Task | Decision, arm: Condition, model: string, root
     const seen = new Set(calls.readIds?.flat());
     const rolesInReads = "references" in task && task.references && calls.readIds ?
       Object.values(task.references).filter(r => seen.has(r.id)).length : undefined;
-    return { ...base, modelIds, ...calls, rolesInReads, error: undefined, ...data, grade: grade(data.result),
-      audit: calls.toolCalls ? log : null };
+    const completed = { ...base, modelIds, ...calls, rolesInReads, ...data, audit: calls.toolCalls ? log : null };
+    if (!chart) return { ...completed, error: undefined, grade: grade(data.result) };
+    // Use a fresh tool-free process with no transcript, condition or lookup history.
+    const attempts = [];
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const args = cliArgs("bare", "opus", "", judgePrompt(chart, data.result));
+      args[args.indexOf("--system-prompt") + 1] = judgeSystem;
+      try {
+        const { stdout } = await execute("claude", args, { cwd, env, timeout: 120_000, maxBuffer: 8_000_000, encoding: "utf8" });
+        const raw = JSON.parse(stdout);
+        const judge = response.parse(raw);
+        const models = reportedModels(raw.modelUsage);
+        attempts.push({ ...judge, models });
+        if (!models.some(id => id.startsWith("claude-opus-"))) break;
+        const evidence = readJudgment(chart, data.result, judge.result);
+        return { ...completed, attempts, evidence, error: undefined, grade: gradeChart(chart, data.result, evidence) };
+      } catch {
+        if (attempts.length === attempt) attempts.push({ error: "Judge invocation failed" });
+      }
+    }
+    return { ...completed, attempts, error: "Chart assessment failed", grade: gradeChart(chart, data.result) };
   } catch (e) {
     // ChildProcess errors include the full command. Do not copy environment or stderr into reports.
     const code = e && typeof e === "object" && "killed" in e && e.killed ? "process killed" :
@@ -112,7 +134,7 @@ async function main() {
   const allowed = available(v.set!);
   const selected = v.arms === undefined ? [...allowed] : [...new Set(v.arms.split(",").map(a => z.enum(conditions).parse(a)))];
   const studies = isEvidenceSet(v.set);
-  if (!studies && selected.includes("guided-graph")) throw Error("Use guided-graph with --set evidence, research, briefs, transfer, plans, judgment or pathways");
+  if (!studies && selected.includes("guided-graph")) throw Error("Use guided-graph with --set evidence, research, briefs, transfer, plans, judgment, pathways or charts");
   const bank = selectTasks(v.set!, v.case);
   const limit = z.coerce.number().int().positive().parse(v.limit ?? bank.length);
   const concurrency = z.coerce.number().int().positive().parse(v.concurrency);
@@ -127,7 +149,7 @@ async function main() {
   const results: Awaited<ReturnType<typeof runOne>>[] = [];
   let next = 0;
   const meta = { revision: revision.trim(), model, set: v.set, planned: jobs.length,
-    lookupLimit: lookups, citationPolicy: studies ? "source-roles" : v.set === "decisions" ? "scenario-sources" : "task-allowlist" };
+    lookupLimit: lookups, citationPolicy: v.set === "charts" ? "reference-coverage" : studies ? "source-roles" : v.set === "decisions" ? "scenario-sources" : "task-allowlist" };
   console.log("Output", out);
   if (v.set === "research") console.log("Evidence calls per answer", lookups ?? "unlimited");
   if (runKey) console.error("Eval receipt", runKey);

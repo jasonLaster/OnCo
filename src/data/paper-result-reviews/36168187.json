@@ -1,0 +1,40 @@
+{
+  "pmid": "36168187",
+  "reviewedBy": "gemini-4-neon (pool 559)",
+  "endpoints": {
+    "Major molecular response (BCR::ABL1 IS <= 0.1%) at week 24": {
+      "decision": "none",
+      "note": "CML-specific molecular response threshold (BCR::ABL1 IS <= 0.1%) is not in CANONICAL_ENDPOINTS."
+    },
+    "BCR::ABL1 IS <= 1% at week 24": {
+      "decision": "none",
+      "note": "CML-specific BCR::ABL1 IS <= 1% molecular milestone is not in CANONICAL_ENDPOINTS."
+    },
+    "Molecular response 4 (MR4; BCR::ABL1 IS <= 0.01%) at week 24": {
+      "decision": "none",
+      "note": "CML-specific MR4 deep molecular response threshold is not in CANONICAL_ENDPOINTS."
+    },
+    "Molecular response 4.5 (MR4.5; BCR::ABL1 IS <= 0.0032%) at week 24": {
+      "decision": "none",
+      "note": "CML-specific MR4.5 deep molecular response threshold is not in CANONICAL_ENDPOINTS."
+    },
+    "Complete cytogenetic response (CCyR) at week 24": {
+      "decision": "none",
+      "note": "CML-specific cytogenetic response (0% Ph+ metaphases) is not in CANONICAL_ENDPOINTS."
+    },
+    "Time to first major molecular response": {
+      "decision": "none",
+      "note": "Time to CML-specific major molecular response among responders is not in CANONICAL_ENDPOINTS."
+    },
+    "Any treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Treatment‐related AEs were reported by six (46.2%) and three (100.0%) patients in the asciminib and bosutinib groups, respectively."
+    },
+    "Fatal serious adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "No deaths were reported during the study (Table S2)."
+    }
+  }
+}

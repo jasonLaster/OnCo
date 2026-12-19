@@ -1,0 +1,3863 @@
+{
+  "40991883": [
+    {
+      "id": "40991883-overall-agreement",
+      "kind": "reported-percentage",
+      "cohort": "p528-paired",
+      "endpoint": "Overall percent agreement between PD-L1 assays",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "population": "EMPOWER-Lung 1 screening samples with both PD-L1 assays evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Results, Concordance",
+        "text": "Concordance between Dako 22C3 and VENTANA SP263 was evaluated in 768 samples. The overall percent agreement (concordance) between the two assays was estimated to be 88% (95% CI, 85.5 to 90.1), with an 82.7% (95% CI, 78.6 to 86.1) positive percent agreement and a 93.6% (95% CI, 90.7 to 95.7) negative percent agreement (Table 1)."
+      },
+      "analysisUnit": "specimens",
+      "assessment": "Retrospective testing at the 50% threshold with Dako 22C3 as reference",
+      "groups": [
+        {
+          "group": "Overall agreement",
+          "percent": 88,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 85.5,
+            "upper": 90.1
+          }
+        }
+      ],
+      "nAnalysed": 768
+    },
+    {
+      "id": "40991883-positive-agreement",
+      "kind": "reported-percentage",
+      "cohort": "p528-paired",
+      "endpoint": "Positive percent agreement between PD-L1 assays",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "population": "EMPOWER-Lung 1 screening samples with both PD-L1 assays evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Results, Concordance",
+        "text": "Concordance between Dako 22C3 and VENTANA SP263 was evaluated in 768 samples. The overall percent agreement (concordance) between the two assays was estimated to be 88% (95% CI, 85.5 to 90.1), with an 82.7% (95% CI, 78.6 to 86.1) positive percent agreement and a 93.6% (95% CI, 90.7 to 95.7) negative percent agreement (Table 1)."
+      },
+      "analysisUnit": "specimens",
+      "assessment": "Retrospective testing at the 50% threshold with Dako 22C3 as reference",
+      "groups": [
+        {
+          "group": "Positive agreement",
+          "percent": 82.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 78.6,
+            "upper": 86.1
+          }
+        }
+      ]
+    },
+    {
+      "id": "40991883-negative-agreement",
+      "kind": "reported-percentage",
+      "cohort": "p528-paired",
+      "endpoint": "Negative percent agreement between PD-L1 assays",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "population": "EMPOWER-Lung 1 screening samples with both PD-L1 assays evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Results, Concordance",
+        "text": "Concordance between Dako 22C3 and VENTANA SP263 was evaluated in 768 samples. The overall percent agreement (concordance) between the two assays was estimated to be 88% (95% CI, 85.5 to 90.1), with an 82.7% (95% CI, 78.6 to 86.1) positive percent agreement and a 93.6% (95% CI, 90.7 to 95.7) negative percent agreement (Table 1)."
+      },
+      "analysisUnit": "specimens",
+      "assessment": "Retrospective testing at the 50% threshold with Dako 22C3 as reference",
+      "groups": [
+        {
+          "group": "Negative agreement",
+          "percent": 93.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 90.7,
+            "upper": 95.7
+          }
+        }
+      ]
+    },
+    {
+      "id": "40991883-borderline",
+      "kind": "observed-proportion",
+      "cohort": "p528-discordant",
+      "endpoint": "Borderline Dako 22C3 staining",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "population": "EMPOWER-Lung 1 screening samples with both PD-L1 assays evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Results, Concordance",
+        "text": "Among the 22C3+/SP263– population, most cases (47 of 68; 69%) were considered to have borderline PD-L1–positive status, defined as PD-L1 expression ranging from ≥50% to ≤60% tumor proportion score by the Dako 22C3 assay (Fig 2)."
+      },
+      "assessment": "Tumour proportion score of 50% to 60% among Dako-positive and SP263-negative samples",
+      "groups": [
+        {
+          "group": "Dako positive and SP263 negative",
+          "numerator": 47,
+          "denominator": 68
+        }
+      ],
+      "analysisUnit": "specimens"
+    },
+    {
+      "id": "40991883-dako-os-hr",
+      "kind": "relative-effect",
+      "cohort": "p528-dako",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1, untreated advanced non-small cell lung cancer with PD-L1 of at least 50% by Dako 22C3",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 2, Overall survival, dako",
+        "text": "HR (95% CI) | 0.57 (0.42 to 0.77) | 0.52 (0.34 to 0.80)"
+      },
+      "analysis": "primary",
+      "timeOrigin": "not-stated",
+      "endpointDefinition": "Primary assay bridging analysis. The paper does not give the survival time origin.",
+      "subgroup": {
+        "definition": "PD-L1 of at least 50% by Dako 22C3",
+        "basis": "measured-characteristic",
+        "containedIn": "Randomised EMPOWER-Lung 1 participants"
+      },
+      "nAnalysed": 563,
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "End Point | 22C3+ a (n = 563) | 22C3+/SP263+ b (n = 324)"
+      },
+      "context": {
+        "location": "Table 2, Overall survival",
+        "text": "P | <.001 | <.002"
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.42,
+        "upper": 0.77
+      }
+    },
+    {
+      "id": "40991883-dako-os-median",
+      "kind": "median-time-to-event",
+      "cohort": "p528-dako",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1, untreated advanced non-small cell lung cancer with PD-L1 of at least 50% by Dako 22C3",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 2, Overall survival, dako",
+        "text": "Median, months (95% CI) | NR (17.9 to NE) | 14.2 (11.2 to 17.5) | 22.1 (17.7 to NE) | 15.5 (11.4 to NE)"
+      },
+      "analysis": "primary",
+      "timeOrigin": "not-stated",
+      "endpointDefinition": "Primary assay bridging analysis. The paper does not give the survival time origin.",
+      "subgroup": {
+        "definition": "PD-L1 of at least 50% by Dako 22C3",
+        "basis": "measured-characteristic",
+        "containedIn": "Randomised EMPOWER-Lung 1 participants"
+      },
+      "groups": [
+        {
+          "group": "Cemiplimab",
+          "median": "not-reached",
+          "n": 283,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 17.9,
+            "upper": "not-estimable"
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "median": 14.2,
+          "n": 280,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.2,
+            "upper": 17.5
+          }
+        }
+      ],
+      "unit": "months",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Cemiplimab (n = 283) | Chemotherapy (n = 280) | Cemiplimab (n = 164) | Chemotherapy (n = 160)"
+      }
+    },
+    {
+      "id": "40991883-dual-os-hr",
+      "kind": "relative-effect",
+      "cohort": "p528-dual",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1, untreated advanced non-small cell lung cancer with PD-L1 of at least 50% by both Dako 22C3 and VENTANA SP263",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 2, Overall survival, dual",
+        "text": "HR (95% CI) | 0.57 (0.42 to 0.77) | 0.52 (0.34 to 0.80)"
+      },
+      "analysis": "primary",
+      "timeOrigin": "not-stated",
+      "endpointDefinition": "Primary assay bridging analysis. The paper does not give the survival time origin.",
+      "subgroup": {
+        "definition": "PD-L1 of at least 50% by both Dako 22C3 and VENTANA SP263",
+        "basis": "measured-characteristic",
+        "containedIn": "Randomised EMPOWER-Lung 1 participants"
+      },
+      "nAnalysed": 324,
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "End Point | 22C3+ a (n = 563) | 22C3+/SP263+ b (n = 324)"
+      },
+      "context": {
+        "location": "Table 2, Overall survival",
+        "text": "P | <.001 | <.002"
+      },
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "less-than"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.52,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.34,
+        "upper": 0.8
+      }
+    },
+    {
+      "id": "40991883-dual-os-median",
+      "kind": "median-time-to-event",
+      "cohort": "p528-dual",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1, untreated advanced non-small cell lung cancer with PD-L1 of at least 50% by both Dako 22C3 and VENTANA SP263",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 2, Overall survival, dual",
+        "text": "Median, months (95% CI) | NR (17.9 to NE) | 14.2 (11.2 to 17.5) | 22.1 (17.7 to NE) | 15.5 (11.4 to NE)"
+      },
+      "analysis": "primary",
+      "timeOrigin": "not-stated",
+      "endpointDefinition": "Primary assay bridging analysis. The paper does not give the survival time origin.",
+      "subgroup": {
+        "definition": "PD-L1 of at least 50% by both Dako 22C3 and VENTANA SP263",
+        "basis": "measured-characteristic",
+        "containedIn": "Randomised EMPOWER-Lung 1 participants"
+      },
+      "groups": [
+        {
+          "group": "Cemiplimab",
+          "median": 22.1,
+          "n": 164,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 17.7,
+            "upper": "not-estimable"
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "median": 15.5,
+          "n": 160,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.4,
+            "upper": "not-estimable"
+          }
+        }
+      ],
+      "unit": "months",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Cemiplimab (n = 283) | Chemotherapy (n = 280) | Cemiplimab (n = 164) | Chemotherapy (n = 160)"
+      }
+    },
+    {
+      "id": "40991883-valid-os-1",
+      "kind": "relative-effect",
+      "cohort": "p528-valid-model",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1 sensitivity model, valid SP263 positive results including discordant screen failures",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 3, Overall survival, Assumed inflation factor c = 1 for the discordant group.",
+        "text": "Valid SP263+, HR (95% CI) | 0.52 (0.34 to 0.80) | 0.52 (0.37 to 0.75) | 0.53 (0.37 to 0.77) | 0.55 (0.39 to 0.79) | 0.56 (0.39 to 0.81) | 0.59 (0.41 to 0.84)"
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Analysis Method | HR22C3+, SP263+ | c = 1 (best case) | c = 0.8 | c = 0.5 | c = 0.3 | c = 0 (worst case)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.52,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 0.75
+      },
+      "endpointDefinition": "Assumed inflation factor c = 1 for the discordant group. Modelled hazard ratio. The authors give neither a fitted sample size nor a survival time origin."
+    },
+    {
+      "id": "40991883-valid-os-2",
+      "kind": "relative-effect",
+      "cohort": "p528-valid-model",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1 sensitivity model, valid SP263 positive results including discordant screen failures",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 3, Overall survival, Assumed inflation factor c = 0.8 for the discordant group.",
+        "text": "Valid SP263+, HR (95% CI) | 0.52 (0.34 to 0.80) | 0.52 (0.37 to 0.75) | 0.53 (0.37 to 0.77) | 0.55 (0.39 to 0.79) | 0.56 (0.39 to 0.81) | 0.59 (0.41 to 0.84)"
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Analysis Method | HR22C3+, SP263+ | c = 1 (best case) | c = 0.8 | c = 0.5 | c = 0.3 | c = 0 (worst case)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.53,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 0.77
+      },
+      "endpointDefinition": "Assumed inflation factor c = 0.8 for the discordant group. Modelled hazard ratio. The authors give neither a fitted sample size nor a survival time origin."
+    },
+    {
+      "id": "40991883-valid-os-3",
+      "kind": "relative-effect",
+      "cohort": "p528-valid-model",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1 sensitivity model, valid SP263 positive results including discordant screen failures",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 3, Overall survival, Assumed inflation factor c = 0.5 for the discordant group.",
+        "text": "Valid SP263+, HR (95% CI) | 0.52 (0.34 to 0.80) | 0.52 (0.37 to 0.75) | 0.53 (0.37 to 0.77) | 0.55 (0.39 to 0.79) | 0.56 (0.39 to 0.81) | 0.59 (0.41 to 0.84)"
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Analysis Method | HR22C3+, SP263+ | c = 1 (best case) | c = 0.8 | c = 0.5 | c = 0.3 | c = 0 (worst case)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.55,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.39,
+        "upper": 0.79
+      },
+      "endpointDefinition": "Assumed inflation factor c = 0.5 for the discordant group. Modelled hazard ratio. The authors give neither a fitted sample size nor a survival time origin."
+    },
+    {
+      "id": "40991883-valid-os-4",
+      "kind": "relative-effect",
+      "cohort": "p528-valid-model",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1 sensitivity model, valid SP263 positive results including discordant screen failures",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 3, Overall survival, Assumed inflation factor c = 0.3 for the discordant group.",
+        "text": "Valid SP263+, HR (95% CI) | 0.52 (0.34 to 0.80) | 0.52 (0.37 to 0.75) | 0.53 (0.37 to 0.77) | 0.55 (0.39 to 0.79) | 0.56 (0.39 to 0.81) | 0.59 (0.41 to 0.84)"
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Analysis Method | HR22C3+, SP263+ | c = 1 (best case) | c = 0.8 | c = 0.5 | c = 0.3 | c = 0 (worst case)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.56,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.39,
+        "upper": 0.81
+      },
+      "endpointDefinition": "Assumed inflation factor c = 0.3 for the discordant group. Modelled hazard ratio. The authors give neither a fitted sample size nor a survival time origin."
+    },
+    {
+      "id": "40991883-valid-os-5",
+      "kind": "relative-effect",
+      "cohort": "p528-valid-model",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1 sensitivity model, valid SP263 positive results including discordant screen failures",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 3, Overall survival, Assumed inflation factor c = 0 for the discordant group.",
+        "text": "Valid SP263+, HR (95% CI) | 0.52 (0.34 to 0.80) | 0.52 (0.37 to 0.75) | 0.53 (0.37 to 0.77) | 0.55 (0.39 to 0.79) | 0.56 (0.39 to 0.81) | 0.59 (0.41 to 0.84)"
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Analysis Method | HR22C3+, SP263+ | c = 1 (best case) | c = 0.8 | c = 0.5 | c = 0.3 | c = 0 (worst case)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.59,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.41,
+        "upper": 0.84
+      },
+      "endpointDefinition": "Assumed inflation factor c = 0 for the discordant group. Modelled hazard ratio. The authors give neither a fitted sample size nor a survival time origin."
+    },
+    {
+      "id": "40991883-imputed-os-0",
+      "kind": "relative-effect",
+      "cohort": "p528-imputed-input",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1 sensitivity model, observed and imputed SP263 positive results among Dako 22C3 positive patients",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 3, Overall survival, Dako positive model input after imputation.",
+        "text": "With imputed SP263+, HR (95% CI) | 0.48 (0.33 to 0.68) | 0.48 (0.35 to 0.65) | 0.49 (0.36 to 0.66) | 0.51 (0.38 to 0.69) | 0.52 (0.38 to 0.71) | 0.54 (0.40 to 0.74)"
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Analysis Method | HR22C3+, SP263+ | c = 1 (best case) | c = 0.8 | c = 0.5 | c = 0.3 | c = 0 (worst case)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.48,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.33,
+        "upper": 0.68
+      },
+      "endpointDefinition": "Dako positive model input after imputation. Modelled hazard ratio. The authors give neither a fitted sample size nor a survival time origin."
+    },
+    {
+      "id": "40991883-imputed-os-1",
+      "kind": "relative-effect",
+      "cohort": "p528-imputed-model",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1 sensitivity model, observed and imputed SP263 positive results including discordant screen failures",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 3, Overall survival, Assumed inflation factor c = 1 for the discordant group.",
+        "text": "With imputed SP263+, HR (95% CI) | 0.48 (0.33 to 0.68) | 0.48 (0.35 to 0.65) | 0.49 (0.36 to 0.66) | 0.51 (0.38 to 0.69) | 0.52 (0.38 to 0.71) | 0.54 (0.40 to 0.74)"
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Analysis Method | HR22C3+, SP263+ | c = 1 (best case) | c = 0.8 | c = 0.5 | c = 0.3 | c = 0 (worst case)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.48,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.35,
+        "upper": 0.65
+      },
+      "endpointDefinition": "Assumed inflation factor c = 1 for the discordant group. Modelled hazard ratio. The authors give neither a fitted sample size nor a survival time origin."
+    },
+    {
+      "id": "40991883-imputed-os-2",
+      "kind": "relative-effect",
+      "cohort": "p528-imputed-model",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1 sensitivity model, observed and imputed SP263 positive results including discordant screen failures",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 3, Overall survival, Assumed inflation factor c = 0.8 for the discordant group.",
+        "text": "With imputed SP263+, HR (95% CI) | 0.48 (0.33 to 0.68) | 0.48 (0.35 to 0.65) | 0.49 (0.36 to 0.66) | 0.51 (0.38 to 0.69) | 0.52 (0.38 to 0.71) | 0.54 (0.40 to 0.74)"
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Analysis Method | HR22C3+, SP263+ | c = 1 (best case) | c = 0.8 | c = 0.5 | c = 0.3 | c = 0 (worst case)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.49,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.36,
+        "upper": 0.66
+      },
+      "endpointDefinition": "Assumed inflation factor c = 0.8 for the discordant group. Modelled hazard ratio. The authors give neither a fitted sample size nor a survival time origin."
+    },
+    {
+      "id": "40991883-imputed-os-3",
+      "kind": "relative-effect",
+      "cohort": "p528-imputed-model",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1 sensitivity model, observed and imputed SP263 positive results including discordant screen failures",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 3, Overall survival, Assumed inflation factor c = 0.5 for the discordant group.",
+        "text": "With imputed SP263+, HR (95% CI) | 0.48 (0.33 to 0.68) | 0.48 (0.35 to 0.65) | 0.49 (0.36 to 0.66) | 0.51 (0.38 to 0.69) | 0.52 (0.38 to 0.71) | 0.54 (0.40 to 0.74)"
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Analysis Method | HR22C3+, SP263+ | c = 1 (best case) | c = 0.8 | c = 0.5 | c = 0.3 | c = 0 (worst case)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.51,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.38,
+        "upper": 0.69
+      },
+      "endpointDefinition": "Assumed inflation factor c = 0.5 for the discordant group. Modelled hazard ratio. The authors give neither a fitted sample size nor a survival time origin."
+    },
+    {
+      "id": "40991883-imputed-os-4",
+      "kind": "relative-effect",
+      "cohort": "p528-imputed-model",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1 sensitivity model, observed and imputed SP263 positive results including discordant screen failures",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 3, Overall survival, Assumed inflation factor c = 0.3 for the discordant group.",
+        "text": "With imputed SP263+, HR (95% CI) | 0.48 (0.33 to 0.68) | 0.48 (0.35 to 0.65) | 0.49 (0.36 to 0.66) | 0.51 (0.38 to 0.69) | 0.52 (0.38 to 0.71) | 0.54 (0.40 to 0.74)"
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Analysis Method | HR22C3+, SP263+ | c = 1 (best case) | c = 0.8 | c = 0.5 | c = 0.3 | c = 0 (worst case)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.52,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.38,
+        "upper": 0.71
+      },
+      "endpointDefinition": "Assumed inflation factor c = 0.3 for the discordant group. Modelled hazard ratio. The authors give neither a fitted sample size nor a survival time origin."
+    },
+    {
+      "id": "40991883-imputed-os-5",
+      "kind": "relative-effect",
+      "cohort": "p528-imputed-model",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1 sensitivity model, observed and imputed SP263 positive results including discordant screen failures",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 3, Overall survival, Assumed inflation factor c = 0 for the discordant group.",
+        "text": "With imputed SP263+, HR (95% CI) | 0.48 (0.33 to 0.68) | 0.48 (0.35 to 0.65) | 0.49 (0.36 to 0.66) | 0.51 (0.38 to 0.69) | 0.52 (0.38 to 0.71) | 0.54 (0.40 to 0.74)"
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Analysis Method | HR22C3+, SP263+ | c = 1 (best case) | c = 0.8 | c = 0.5 | c = 0.3 | c = 0 (worst case)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.54,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.4,
+        "upper": 0.74
+      },
+      "endpointDefinition": "Assumed inflation factor c = 0 for the discordant group. Modelled hazard ratio. The authors give neither a fitted sample size nor a survival time origin."
+    },
+    {
+      "id": "40991883-dako-pfs-hr",
+      "kind": "relative-effect",
+      "cohort": "p528-dako",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1, untreated advanced non-small cell lung cancer with PD-L1 of at least 50% by Dako 22C3",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 2, Progression-free survival, dako",
+        "text": "HR (95% CI) | 0.54 (0.43 to 0.68) | 0.43 (0.32 to 0.59)"
+      },
+      "analysis": "primary",
+      "timeOrigin": "not-stated",
+      "endpointDefinition": "Primary assay bridging analysis. The paper does not give the survival time origin.",
+      "subgroup": {
+        "definition": "PD-L1 of at least 50% by Dako 22C3",
+        "basis": "measured-characteristic",
+        "containedIn": "Randomised EMPOWER-Lung 1 participants"
+      },
+      "nAnalysed": 563,
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "End Point | 22C3+ a (n = 563) | 22C3+/SP263+ b (n = 324)"
+      },
+      "context": {
+        "location": "Table 2, Progression-free survival",
+        "text": "P | <.001 | <.001"
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.54,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.43,
+        "upper": 0.68
+      }
+    },
+    {
+      "id": "40991883-dako-pfs-median",
+      "kind": "median-time-to-event",
+      "cohort": "p528-dako",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1, untreated advanced non-small cell lung cancer with PD-L1 of at least 50% by Dako 22C3",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 2, Progression-free survival, dako",
+        "text": "Median, months (95% CI) | 8.2 (6.1 to 8.8) | 5.7 (4.5 to 6.2) | 9.8 (8.1 to 14.5) | 5.4 (4.2 to 6.2)"
+      },
+      "analysis": "primary",
+      "timeOrigin": "not-stated",
+      "endpointDefinition": "Primary assay bridging analysis. The paper does not give the survival time origin.",
+      "subgroup": {
+        "definition": "PD-L1 of at least 50% by Dako 22C3",
+        "basis": "measured-characteristic",
+        "containedIn": "Randomised EMPOWER-Lung 1 participants"
+      },
+      "groups": [
+        {
+          "group": "Cemiplimab",
+          "median": 8.2,
+          "n": 283,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.1,
+            "upper": 8.8
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "median": 5.7,
+          "n": 280,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.5,
+            "upper": 6.2
+          }
+        }
+      ],
+      "unit": "months",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Cemiplimab (n = 283) | Chemotherapy (n = 280) | Cemiplimab (n = 164) | Chemotherapy (n = 160)"
+      }
+    },
+    {
+      "id": "40991883-dual-pfs-hr",
+      "kind": "relative-effect",
+      "cohort": "p528-dual",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1, untreated advanced non-small cell lung cancer with PD-L1 of at least 50% by both Dako 22C3 and VENTANA SP263",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 2, Progression-free survival, dual",
+        "text": "HR (95% CI) | 0.54 (0.43 to 0.68) | 0.43 (0.32 to 0.59)"
+      },
+      "analysis": "primary",
+      "timeOrigin": "not-stated",
+      "endpointDefinition": "Primary assay bridging analysis. The paper does not give the survival time origin.",
+      "subgroup": {
+        "definition": "PD-L1 of at least 50% by both Dako 22C3 and VENTANA SP263",
+        "basis": "measured-characteristic",
+        "containedIn": "Randomised EMPOWER-Lung 1 participants"
+      },
+      "nAnalysed": 324,
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "End Point | 22C3+ a (n = 563) | 22C3+/SP263+ b (n = 324)"
+      },
+      "context": {
+        "location": "Table 2, Progression-free survival",
+        "text": "P | <.001 | <.001"
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.43,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.32,
+        "upper": 0.59
+      }
+    },
+    {
+      "id": "40991883-dual-pfs-median",
+      "kind": "median-time-to-event",
+      "cohort": "p528-dual",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1, untreated advanced non-small cell lung cancer with PD-L1 of at least 50% by both Dako 22C3 and VENTANA SP263",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 2, Progression-free survival, dual",
+        "text": "Median, months (95% CI) | 8.2 (6.1 to 8.8) | 5.7 (4.5 to 6.2) | 9.8 (8.1 to 14.5) | 5.4 (4.2 to 6.2)"
+      },
+      "analysis": "primary",
+      "timeOrigin": "not-stated",
+      "endpointDefinition": "Primary assay bridging analysis. The paper does not give the survival time origin.",
+      "subgroup": {
+        "definition": "PD-L1 of at least 50% by both Dako 22C3 and VENTANA SP263",
+        "basis": "measured-characteristic",
+        "containedIn": "Randomised EMPOWER-Lung 1 participants"
+      },
+      "groups": [
+        {
+          "group": "Cemiplimab",
+          "median": 9.8,
+          "n": 164,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.1,
+            "upper": 14.5
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "median": 5.4,
+          "n": 160,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.2,
+            "upper": 6.2
+          }
+        }
+      ],
+      "unit": "months",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Cemiplimab (n = 283) | Chemotherapy (n = 280) | Cemiplimab (n = 164) | Chemotherapy (n = 160)"
+      }
+    },
+    {
+      "id": "40991883-valid-pfs-1",
+      "kind": "relative-effect",
+      "cohort": "p528-valid-model",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1 sensitivity model, valid SP263 positive results including discordant screen failures",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 3, Progression-free survival, Assumed inflation factor c = 1 for the discordant group.",
+        "text": "Valid SP263+, HR (95% CI) | 0.43 (0.32 to 0.59) | 0.43 (0.33 to 0.58) | 0.45 (0.34 to 0.58) | 0.47 (0.36 to 0.60) | 0.48 (0.37 to 0.62) | 0.50 (0.38 to 0.65)"
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Analysis Method | HR22C3+, SP263+ | c = 1 (best case) | c = 0.8 | c = 0.5 | c = 0.3 | c = 0 (worst case)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.43,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.33,
+        "upper": 0.58
+      },
+      "endpointDefinition": "Assumed inflation factor c = 1 for the discordant group. Modelled hazard ratio. The authors give neither a fitted sample size nor a survival time origin."
+    },
+    {
+      "id": "40991883-valid-pfs-2",
+      "kind": "relative-effect",
+      "cohort": "p528-valid-model",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1 sensitivity model, valid SP263 positive results including discordant screen failures",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 3, Progression-free survival, Assumed inflation factor c = 0.8 for the discordant group.",
+        "text": "Valid SP263+, HR (95% CI) | 0.43 (0.32 to 0.59) | 0.43 (0.33 to 0.58) | 0.45 (0.34 to 0.58) | 0.47 (0.36 to 0.60) | 0.48 (0.37 to 0.62) | 0.50 (0.38 to 0.65)"
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Analysis Method | HR22C3+, SP263+ | c = 1 (best case) | c = 0.8 | c = 0.5 | c = 0.3 | c = 0 (worst case)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.45,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.34,
+        "upper": 0.58
+      },
+      "endpointDefinition": "Assumed inflation factor c = 0.8 for the discordant group. Modelled hazard ratio. The authors give neither a fitted sample size nor a survival time origin."
+    },
+    {
+      "id": "40991883-valid-pfs-3",
+      "kind": "relative-effect",
+      "cohort": "p528-valid-model",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1 sensitivity model, valid SP263 positive results including discordant screen failures",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 3, Progression-free survival, Assumed inflation factor c = 0.5 for the discordant group.",
+        "text": "Valid SP263+, HR (95% CI) | 0.43 (0.32 to 0.59) | 0.43 (0.33 to 0.58) | 0.45 (0.34 to 0.58) | 0.47 (0.36 to 0.60) | 0.48 (0.37 to 0.62) | 0.50 (0.38 to 0.65)"
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Analysis Method | HR22C3+, SP263+ | c = 1 (best case) | c = 0.8 | c = 0.5 | c = 0.3 | c = 0 (worst case)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.47,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.36,
+        "upper": 0.6
+      },
+      "endpointDefinition": "Assumed inflation factor c = 0.5 for the discordant group. Modelled hazard ratio. The authors give neither a fitted sample size nor a survival time origin."
+    },
+    {
+      "id": "40991883-valid-pfs-4",
+      "kind": "relative-effect",
+      "cohort": "p528-valid-model",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1 sensitivity model, valid SP263 positive results including discordant screen failures",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 3, Progression-free survival, Assumed inflation factor c = 0.3 for the discordant group.",
+        "text": "Valid SP263+, HR (95% CI) | 0.43 (0.32 to 0.59) | 0.43 (0.33 to 0.58) | 0.45 (0.34 to 0.58) | 0.47 (0.36 to 0.60) | 0.48 (0.37 to 0.62) | 0.50 (0.38 to 0.65)"
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Analysis Method | HR22C3+, SP263+ | c = 1 (best case) | c = 0.8 | c = 0.5 | c = 0.3 | c = 0 (worst case)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.48,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 0.62
+      },
+      "endpointDefinition": "Assumed inflation factor c = 0.3 for the discordant group. Modelled hazard ratio. The authors give neither a fitted sample size nor a survival time origin."
+    },
+    {
+      "id": "40991883-valid-pfs-5",
+      "kind": "relative-effect",
+      "cohort": "p528-valid-model",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1 sensitivity model, valid SP263 positive results including discordant screen failures",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 3, Progression-free survival, Assumed inflation factor c = 0 for the discordant group.",
+        "text": "Valid SP263+, HR (95% CI) | 0.43 (0.32 to 0.59) | 0.43 (0.33 to 0.58) | 0.45 (0.34 to 0.58) | 0.47 (0.36 to 0.60) | 0.48 (0.37 to 0.62) | 0.50 (0.38 to 0.65)"
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Analysis Method | HR22C3+, SP263+ | c = 1 (best case) | c = 0.8 | c = 0.5 | c = 0.3 | c = 0 (worst case)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.5,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.38,
+        "upper": 0.65
+      },
+      "endpointDefinition": "Assumed inflation factor c = 0 for the discordant group. Modelled hazard ratio. The authors give neither a fitted sample size nor a survival time origin."
+    },
+    {
+      "id": "40991883-imputed-pfs-0",
+      "kind": "relative-effect",
+      "cohort": "p528-imputed-input",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1 sensitivity model, observed and imputed SP263 positive results among Dako 22C3 positive patients",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 3, Progression-free survival, Dako positive model input after imputation.",
+        "text": "With imputed SP263+, HR (95% CI) | 0.50 (0.39 to 0.65) | 0.50 (0.41 to 0.62) | 0.52 (0.42 to 0.64) | 0.53 (0.43 to 0.66) | 0.55 (0.44 to 0.68) | 0.57 (0.46 to 0.70)"
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Analysis Method | HR22C3+, SP263+ | c = 1 (best case) | c = 0.8 | c = 0.5 | c = 0.3 | c = 0 (worst case)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.5,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.39,
+        "upper": 0.65
+      },
+      "endpointDefinition": "Dako positive model input after imputation. Modelled hazard ratio. The authors give neither a fitted sample size nor a survival time origin."
+    },
+    {
+      "id": "40991883-imputed-pfs-1",
+      "kind": "relative-effect",
+      "cohort": "p528-imputed-model",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1 sensitivity model, observed and imputed SP263 positive results including discordant screen failures",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 3, Progression-free survival, Assumed inflation factor c = 1 for the discordant group.",
+        "text": "With imputed SP263+, HR (95% CI) | 0.50 (0.39 to 0.65) | 0.50 (0.41 to 0.62) | 0.52 (0.42 to 0.64) | 0.53 (0.43 to 0.66) | 0.55 (0.44 to 0.68) | 0.57 (0.46 to 0.70)"
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Analysis Method | HR22C3+, SP263+ | c = 1 (best case) | c = 0.8 | c = 0.5 | c = 0.3 | c = 0 (worst case)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.5,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.41,
+        "upper": 0.62
+      },
+      "endpointDefinition": "Assumed inflation factor c = 1 for the discordant group. Modelled hazard ratio. The authors give neither a fitted sample size nor a survival time origin."
+    },
+    {
+      "id": "40991883-imputed-pfs-2",
+      "kind": "relative-effect",
+      "cohort": "p528-imputed-model",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1 sensitivity model, observed and imputed SP263 positive results including discordant screen failures",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 3, Progression-free survival, Assumed inflation factor c = 0.8 for the discordant group.",
+        "text": "With imputed SP263+, HR (95% CI) | 0.50 (0.39 to 0.65) | 0.50 (0.41 to 0.62) | 0.52 (0.42 to 0.64) | 0.53 (0.43 to 0.66) | 0.55 (0.44 to 0.68) | 0.57 (0.46 to 0.70)"
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Analysis Method | HR22C3+, SP263+ | c = 1 (best case) | c = 0.8 | c = 0.5 | c = 0.3 | c = 0 (worst case)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.52,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.42,
+        "upper": 0.64
+      },
+      "endpointDefinition": "Assumed inflation factor c = 0.8 for the discordant group. Modelled hazard ratio. The authors give neither a fitted sample size nor a survival time origin."
+    },
+    {
+      "id": "40991883-imputed-pfs-3",
+      "kind": "relative-effect",
+      "cohort": "p528-imputed-model",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1 sensitivity model, observed and imputed SP263 positive results including discordant screen failures",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 3, Progression-free survival, Assumed inflation factor c = 0.5 for the discordant group.",
+        "text": "With imputed SP263+, HR (95% CI) | 0.50 (0.39 to 0.65) | 0.50 (0.41 to 0.62) | 0.52 (0.42 to 0.64) | 0.53 (0.43 to 0.66) | 0.55 (0.44 to 0.68) | 0.57 (0.46 to 0.70)"
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Analysis Method | HR22C3+, SP263+ | c = 1 (best case) | c = 0.8 | c = 0.5 | c = 0.3 | c = 0 (worst case)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.53,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.43,
+        "upper": 0.66
+      },
+      "endpointDefinition": "Assumed inflation factor c = 0.5 for the discordant group. Modelled hazard ratio. The authors give neither a fitted sample size nor a survival time origin."
+    },
+    {
+      "id": "40991883-imputed-pfs-4",
+      "kind": "relative-effect",
+      "cohort": "p528-imputed-model",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1 sensitivity model, observed and imputed SP263 positive results including discordant screen failures",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 3, Progression-free survival, Assumed inflation factor c = 0.3 for the discordant group.",
+        "text": "With imputed SP263+, HR (95% CI) | 0.50 (0.39 to 0.65) | 0.50 (0.41 to 0.62) | 0.52 (0.42 to 0.64) | 0.53 (0.43 to 0.66) | 0.55 (0.44 to 0.68) | 0.57 (0.46 to 0.70)"
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Analysis Method | HR22C3+, SP263+ | c = 1 (best case) | c = 0.8 | c = 0.5 | c = 0.3 | c = 0 (worst case)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.55,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.44,
+        "upper": 0.68
+      },
+      "endpointDefinition": "Assumed inflation factor c = 0.3 for the discordant group. Modelled hazard ratio. The authors give neither a fitted sample size nor a survival time origin."
+    },
+    {
+      "id": "40991883-imputed-pfs-5",
+      "kind": "relative-effect",
+      "cohort": "p528-imputed-model",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EMPOWER-Lung 1 sensitivity model, observed and imputed SP263 positive results including discordant screen failures",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12487655/",
+        "location": "Table 3, Progression-free survival, Assumed inflation factor c = 0 for the discordant group.",
+        "text": "With imputed SP263+, HR (95% CI) | 0.50 (0.39 to 0.65) | 0.50 (0.41 to 0.62) | 0.52 (0.42 to 0.64) | 0.53 (0.43 to 0.66) | 0.55 (0.44 to 0.68) | 0.57 (0.46 to 0.70)"
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Analysis Method | HR22C3+, SP263+ | c = 1 (best case) | c = 0.8 | c = 0.5 | c = 0.3 | c = 0 (worst case)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.46,
+        "upper": 0.7
+      },
+      "endpointDefinition": "Assumed inflation factor c = 0 for the discordant group. Modelled hazard ratio. The authors give neither a fitted sample size nor a survival time origin."
+    }
+  ],
+  "41013487": [
+    {
+      "id": "41013487-itt-weight-pct",
+      "kind": "continuous-summary",
+      "cohort": "p528-itt",
+      "endpoint": "Weight percentage change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 2, Weight, ITT",
+        "text": "% Weight change | EPA vs Placebo | −2.73 (−10.6; 5.17) | 0.4747 | −0.10 (−6.79; 6.59) | 0.9752"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, ITT analysis",
+        "text": "Between December 2015 and September 2018, 54 patients with locally advanced SCCHN were enrolled and randomly assigned to receive EPA (n = 27) or placebo (n = 27).…In the ITT analysis, the mean percentage of weight loss from baseline (T0) to the end of treatment (T2) was –7.88% (95% CI: –13.4% to –2.40%) in the EPA group and –5.15% (95% CI: –11.4% to 1.11%) in the placebo group (Fig. 3A), with no statistically significant difference between groups (−2.73, 95% CI: −10.6; 5.17; p = 0.474) (Table 2)."
+      },
+      "missingData": "Jump to reference multiple imputation",
+      "nAnalysed": 54,
+      "measure": "Adjusted difference in percentage change",
+      "measureUnit": "percentage points",
+      "difference": {
+        "value": -2.73,
+        "comparison": "EPA minus placebo",
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -10.6,
+          "upper": 5.17
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.4747,
+        "relation": "equal",
+        "test": "Analysis of covariance"
+      },
+      "groups": [
+        {
+          "group": "EPA",
+          "summary": {
+            "statistic": "mean",
+            "value": -7.88,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -13.4,
+              "upper": -2.4
+            }
+          }
+        },
+        {
+          "group": "Placebo",
+          "summary": {
+            "statistic": "mean",
+            "value": -5.15,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -11.4,
+              "upper": 1.11
+            }
+          }
+        }
+      ],
+      "sourceConflict": {
+        "text": "In the ITT analysis, the mean percentage of weight loss from baseline (T0) to the end of treatment (T2) was –7.88% (95% CI: –13.4% to –2.40%) in the EPA group and –5.15% (95% CI: –11.4% to 1.11%) in the placebo group (Fig. 3A), with no statistically significant difference between groups (−2.73, 95% CI: −10.6; 5.17; p = 0.474) (Table 2).",
+        "note": "The text prints a shorter P value than Table 2.",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "41013487-itt-weight-epa",
+      "kind": "continuous-summary",
+      "cohort": "p528-itt",
+      "endpoint": "Weight change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 2, Weight, ITT",
+        "text": "Weight (kg) | EPA: T2 vs T0 | −4.25 (−7.04; −1.45) | 0.0373 | −3.81 (−5.70; −1.91) | 0.0009"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, Study population",
+        "text": "Between December 2015 and September 2018, 54 patients with locally advanced SCCHN were enrolled and randomly assigned to receive EPA (n = 27) or placebo (n = 27)."
+      },
+      "missingData": "Jump to reference multiple imputation",
+      "measure": "Adjusted mean change within arm",
+      "measureUnit": "kg",
+      "groups": [
+        {
+          "group": "EPA",
+          "n": 27,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -4.25,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -7.04,
+              "upper": -1.45
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0373,
+        "relation": "equal",
+        "test": "Tukey comparison within arm"
+      },
+      "endpointDefinition": "Within-arm mixed model estimate. Comparison with baseline."
+    },
+    {
+      "id": "41013487-itt-weight-placebo",
+      "kind": "continuous-summary",
+      "cohort": "p528-itt",
+      "endpoint": "Weight change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 2, Weight, ITT",
+        "text": "Placebo: T0 vs T2 | −5.05 (−8.20; −1.90) | 0.0256 | −7.72 (−12.8; −6.40) | < 0.0001"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, Study population",
+        "text": "Between December 2015 and September 2018, 54 patients with locally advanced SCCHN were enrolled and randomly assigned to receive EPA (n = 27) or placebo (n = 27)."
+      },
+      "missingData": "Jump to reference multiple imputation",
+      "measure": "Adjusted mean change within arm",
+      "measureUnit": "kg",
+      "groups": [
+        {
+          "group": "Placebo",
+          "n": 27,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -5.05,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -8.2,
+              "upper": -1.9
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0256,
+        "relation": "equal",
+        "test": "Tukey comparison within arm"
+      },
+      "endpointDefinition": "Within-arm mixed model estimate. The row reverses the time order shown in the footnote. Interpret the printed sign with caution.",
+      "sourceConflict": {
+        "text": "The estimated mean change was –4.25 kg (95% CI: –7.04 to –1.45; p = 0.0373) in the EPA group and –5.05 kg (95% CI: –8.20 to –1.90; p = 0.0256) in the placebo group.",
+        "note": "The text describes a decrease from baseline while the table labels the comparison in reverse.",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "41013487-itt-bmi-epa",
+      "kind": "continuous-summary",
+      "cohort": "p528-itt",
+      "endpoint": "Body mass index change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 2, Body mass index, ITT",
+        "text": "BMI (kg/m^2) | EPA: T2 vs T0 | −1.55 (−2.54;—0.56) | 0.0286 | −1.35 (−1.96; −0.74) | 0.0002"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, Study population and ITT analysis",
+        "text": "Between December 2015 and September 2018, 54 patients with locally advanced SCCHN were enrolled and randomly assigned to receive EPA (n = 27) or placebo (n = 27).…A similar pattern was observed for BMI (Fig. 4), with mean reductions of –1.55 kg/m2 (95% CI: –2.54 to –0.56; p = 0.0286) in the EPA group and –1.75 kg/m2 (95% CI: –2.92 to –0.58; p = 0.0438) in the placebo group (Table 2)."
+      },
+      "missingData": "Jump to reference multiple imputation",
+      "measure": "Adjusted mean change within arm",
+      "measureUnit": "kg/m²",
+      "groups": [
+        {
+          "group": "EPA",
+          "n": 27,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -1.55,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -2.54,
+              "upper": -0.56
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0286,
+        "relation": "equal",
+        "test": "Tukey comparison within arm"
+      },
+      "endpointDefinition": "Within-arm mixed model estimate. Comparison with baseline."
+    },
+    {
+      "id": "41013487-itt-bmi-placebo",
+      "kind": "continuous-summary",
+      "cohort": "p528-itt",
+      "endpoint": "Body mass index change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 2, Body mass index, ITT",
+        "text": "Placebo: T2 vs T0 | −1.75 (−2.92;—0.58) | 0.0438 | −2.61 (−3.59; −1.63) | < 0.0001"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, Study population and ITT analysis",
+        "text": "Between December 2015 and September 2018, 54 patients with locally advanced SCCHN were enrolled and randomly assigned to receive EPA (n = 27) or placebo (n = 27).…A similar pattern was observed for BMI (Fig. 4), with mean reductions of –1.55 kg/m2 (95% CI: –2.54 to –0.56; p = 0.0286) in the EPA group and –1.75 kg/m2 (95% CI: –2.92 to –0.58; p = 0.0438) in the placebo group (Table 2)."
+      },
+      "missingData": "Jump to reference multiple imputation",
+      "measure": "Adjusted mean change within arm",
+      "measureUnit": "kg/m²",
+      "groups": [
+        {
+          "group": "Placebo",
+          "n": 27,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -1.75,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -2.92,
+              "upper": -0.58
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0438,
+        "relation": "equal",
+        "test": "Tukey comparison within arm"
+      },
+      "endpointDefinition": "Within-arm mixed model estimate. Comparison with baseline."
+    },
+    {
+      "id": "41013487-itt-smi-pct",
+      "kind": "continuous-summary",
+      "cohort": "p528-itt",
+      "endpoint": "Skeletal muscle index percentage change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 2, Skeletal muscle index, ITT",
+        "text": "% SMI change | EPA vs Placebo | −0.42 (−13.3; 12.5) | 0.9477 | −0.95 (−10.4; 8.44) | 0.8365"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, ITT analysis",
+        "text": "Between December 2015 and September 2018, 54 patients with locally advanced SCCHN were enrolled and randomly assigned to receive EPA (n = 27) or placebo (n = 27).…Regarding SMI, the mean percentage loss was –14.3% (95% CI: –24.9% to –3.66%) in the EPA group and –14.7% (95% CI: –23.2% to –6.19%) in the placebo group (Fig. 3B), with no significant difference between groups (difference: 0.42%, 95% CI: –12.5% to 13.3%; p = 0.9477) (Table 2)."
+      },
+      "missingData": "Jump to reference multiple imputation",
+      "nAnalysed": 54,
+      "measure": "Adjusted difference in percentage change",
+      "measureUnit": "percentage points",
+      "difference": {
+        "value": -0.42,
+        "comparison": "EPA minus placebo",
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -13.3,
+          "upper": 12.5
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.9477,
+        "relation": "equal",
+        "test": "Analysis of covariance"
+      },
+      "groups": [
+        {
+          "group": "EPA",
+          "summary": {
+            "statistic": "mean",
+            "value": -14.3,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -24.9,
+              "upper": -3.66
+            }
+          }
+        },
+        {
+          "group": "Placebo",
+          "summary": {
+            "statistic": "mean",
+            "value": -14.7,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -23.2,
+              "upper": -6.19
+            }
+          }
+        }
+      ],
+      "sourceConflict": {
+        "text": "Regarding SMI, the mean percentage loss was –14.3% (95% CI: –24.9% to –3.66%) in the EPA group and –14.7% (95% CI: –23.2% to –6.19%) in the placebo group (Fig. 3B), with no significant difference between groups (difference: 0.42%, 95% CI: –12.5% to 13.3%; p = 0.9477) (Table 2).",
+        "note": "Table 2 gives a negative difference and the text gives a positive one. The direction is unresolved.",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "41013487-itt-smi-epa",
+      "kind": "continuous-summary",
+      "cohort": "p528-itt",
+      "endpoint": "Skeletal muscle index change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 2, Skeletal muscle index, ITT",
+        "text": "SMI (cm^2/m^2) | EPA: T2 vs T0 | −7.00 (−11.3; −2.66) | 0.0235 | −4.99 (−7.52; −2.46) | 0.0015"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, Study population",
+        "text": "Between December 2015 and September 2018, 54 patients with locally advanced SCCHN were enrolled and randomly assigned to receive EPA (n = 27) or placebo (n = 27)."
+      },
+      "missingData": "Jump to reference multiple imputation",
+      "measure": "Adjusted mean change within arm",
+      "measureUnit": "cm²/m²",
+      "groups": [
+        {
+          "group": "EPA",
+          "n": 27,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -7.0,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -11.3,
+              "upper": -2.66
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0235,
+        "relation": "equal",
+        "test": "Tukey comparison within arm"
+      },
+      "endpointDefinition": "Within-arm mixed model estimate. Comparison with baseline."
+    },
+    {
+      "id": "41013487-itt-smi-placebo",
+      "kind": "continuous-summary",
+      "cohort": "p528-itt",
+      "endpoint": "Skeletal muscle index change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 2, Skeletal muscle index, ITT",
+        "text": "Placebo: T2 vs T0 | −7.67 (−11.9; −3.47) | 0.0067 | −5.68 (−9.73; −1.62) | 0.0660"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, Study population",
+        "text": "Between December 2015 and September 2018, 54 patients with locally advanced SCCHN were enrolled and randomly assigned to receive EPA (n = 27) or placebo (n = 27)."
+      },
+      "missingData": "Jump to reference multiple imputation",
+      "measure": "Adjusted mean change within arm",
+      "measureUnit": "cm²/m²",
+      "groups": [
+        {
+          "group": "Placebo",
+          "n": 27,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -7.67,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -11.9,
+              "upper": -3.47
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0067,
+        "relation": "equal",
+        "test": "Tukey comparison within arm"
+      },
+      "endpointDefinition": "Within-arm mixed model estimate. Comparison with baseline."
+    },
+    {
+      "id": "41013487-itt-vati-pct",
+      "kind": "continuous-summary",
+      "cohort": "p528-itt",
+      "endpoint": "Visceral adipose tissue index percentage change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Supplementary Table S1, 12937_2025_1203_MOESM1_ESM.docx page 1, Visceral adipose tissue index, ITT",
+        "text": "% VATI change | EPA vs Placebo | -15.1 (-143; 113) | 0.8123 | -196 (-458; 97) | 0.1380"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, Study population",
+        "text": "Between December 2015 and September 2018, 54 patients with locally advanced SCCHN were enrolled and randomly assigned to receive EPA (n = 27) or placebo (n = 27)."
+      },
+      "missingData": "Jump to reference multiple imputation",
+      "nAnalysed": 54,
+      "measure": "Adjusted difference in percentage change",
+      "measureUnit": "percentage points",
+      "difference": {
+        "value": -15.1,
+        "comparison": "EPA minus placebo",
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -143.0,
+          "upper": 113.0
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.8123,
+        "relation": "equal",
+        "test": "Analysis of covariance"
+      }
+    },
+    {
+      "id": "41013487-itt-vati-placebo",
+      "kind": "continuous-summary",
+      "cohort": "p528-itt",
+      "endpoint": "Visceral adipose tissue index change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Supplementary Table S1, 12937_2025_1203_MOESM1_ESM.docx page 1, Visceral adipose tissue index, ITT",
+        "text": "Placebo: T0 vs T2 | -19.7 (-30.2; -9.24) | 0.0046 | -26.3 (-37.9; -14.8) | 0.0002"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, Study population",
+        "text": "Between December 2015 and September 2018, 54 patients with locally advanced SCCHN were enrolled and randomly assigned to receive EPA (n = 27) or placebo (n = 27)."
+      },
+      "missingData": "Jump to reference multiple imputation",
+      "measure": "Adjusted mean change within arm",
+      "measureUnit": "cm²/m²",
+      "groups": [
+        {
+          "group": "Placebo",
+          "n": 27,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -19.7,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -30.2,
+              "upper": -9.24
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0046,
+        "relation": "equal",
+        "test": "Tukey comparison within arm"
+      },
+      "endpointDefinition": "Within-arm mixed model estimate. The row reverses the time order shown in the footnote. Interpret the printed sign with caution."
+    },
+    {
+      "id": "41013487-itt-sati-pct",
+      "kind": "continuous-summary",
+      "cohort": "p528-itt",
+      "endpoint": "Subcutaneous adipose tissue index percentage change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Supplementary Table S1, 12937_2025_1203_MOESM1_ESM.docx page 1, Subcutaneous adipose tissue index, ITT",
+        "text": "% SATI change | EPA vs Placebo | -59.1 (-207; 88.5) | 0.4234 | -279 (-617; 60) | 0.1028"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, Study population",
+        "text": "Between December 2015 and September 2018, 54 patients with locally advanced SCCHN were enrolled and randomly assigned to receive EPA (n = 27) or placebo (n = 27)."
+      },
+      "missingData": "Jump to reference multiple imputation",
+      "nAnalysed": 54,
+      "measure": "Adjusted difference in percentage change",
+      "measureUnit": "percentage points",
+      "difference": {
+        "value": -59.1,
+        "comparison": "EPA minus placebo",
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -207.0,
+          "upper": 88.5
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.4234,
+        "relation": "equal",
+        "test": "Analysis of covariance"
+      }
+    },
+    {
+      "id": "41013487-itt-sati-epa",
+      "kind": "continuous-summary",
+      "cohort": "p528-itt",
+      "endpoint": "Subcutaneous adipose tissue index change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Supplementary Table S1, 12937_2025_1203_MOESM1_ESM.docx page 1, Subcutaneous adipose tissue index, ITT",
+        "text": "SATI (cm2/m2) | EPA: T2 vs T0 | -3.27 (-10.1; 3.54) | 0.9923 | 0.74 (-3.18; 4.66) | 0.9991"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, Study population",
+        "text": "Between December 2015 and September 2018, 54 patients with locally advanced SCCHN were enrolled and randomly assigned to receive EPA (n = 27) or placebo (n = 27)."
+      },
+      "missingData": "Jump to reference multiple imputation",
+      "measure": "Adjusted mean change within arm",
+      "measureUnit": "cm²/m²",
+      "groups": [
+        {
+          "group": "EPA",
+          "n": 27,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -3.27,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -10.1,
+              "upper": 3.54
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.9923,
+        "relation": "equal",
+        "test": "Tukey comparison within arm"
+      },
+      "endpointDefinition": "Within-arm mixed model estimate. Comparison with baseline."
+    },
+    {
+      "id": "41013487-itt-sati-placebo",
+      "kind": "continuous-summary",
+      "cohort": "p528-itt",
+      "endpoint": "Subcutaneous adipose tissue index change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Supplementary Table S1, 12937_2025_1203_MOESM1_ESM.docx page 1, Subcutaneous adipose tissue index, ITT",
+        "text": "Placebo: T2 vs T0 | -8.00 (-14.5; -1.55) | 0.1488 | -3.35 (-9.61; 2.92) | 0.8997"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, Study population",
+        "text": "Between December 2015 and September 2018, 54 patients with locally advanced SCCHN were enrolled and randomly assigned to receive EPA (n = 27) or placebo (n = 27)."
+      },
+      "missingData": "Jump to reference multiple imputation",
+      "measure": "Adjusted mean change within arm",
+      "measureUnit": "cm²/m²",
+      "groups": [
+        {
+          "group": "Placebo",
+          "n": 27,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -8.0,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -14.5,
+              "upper": -1.55
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.1488,
+        "relation": "equal",
+        "test": "Tukey comparison within arm"
+      },
+      "endpointDefinition": "Within-arm mixed model estimate. Comparison with baseline."
+    },
+    {
+      "id": "41013487-itt-tati-pct",
+      "kind": "continuous-summary",
+      "cohort": "p528-itt",
+      "endpoint": "Total adipose tissue index percentage change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Supplementary Table S1, 12937_2025_1203_MOESM1_ESM.docx page 1, Total adipose tissue index, ITT",
+        "text": "% TATI change | EPA vs Placebo | -15.1 (-143; 113) | 0.8123 | -149 (-362; 64.3) | 0.1635"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, Study population",
+        "text": "Between December 2015 and September 2018, 54 patients with locally advanced SCCHN were enrolled and randomly assigned to receive EPA (n = 27) or placebo (n = 27)."
+      },
+      "missingData": "Jump to reference multiple imputation",
+      "nAnalysed": 54,
+      "measure": "Adjusted difference in percentage change",
+      "measureUnit": "percentage points",
+      "difference": {
+        "value": -15.1,
+        "comparison": "EPA minus placebo",
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -143.0,
+          "upper": 113.0
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.8123,
+        "relation": "equal",
+        "test": "Analysis of covariance"
+      }
+    },
+    {
+      "id": "41013487-itt-tati-epa",
+      "kind": "continuous-summary",
+      "cohort": "p528-itt",
+      "endpoint": "Total adipose tissue index change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Supplementary Table S1, 12937_2025_1203_MOESM1_ESM.docx page 1, Total adipose tissue index, ITT",
+        "text": "TATI (cm2/m2) | EPA: T0 vs T2 | -16.87 (-27.9; -5.87) | 0.0349 | -11.0 (-20.1; -1.90) | 0.1666"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, Study population",
+        "text": "Between December 2015 and September 2018, 54 patients with locally advanced SCCHN were enrolled and randomly assigned to receive EPA (n = 27) or placebo (n = 27)."
+      },
+      "missingData": "Jump to reference multiple imputation",
+      "measure": "Adjusted mean change within arm",
+      "measureUnit": "cm²/m²",
+      "groups": [
+        {
+          "group": "EPA",
+          "n": 27,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -16.87,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -27.9,
+              "upper": -5.87
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0349,
+        "relation": "equal",
+        "test": "Tukey comparison within arm"
+      },
+      "endpointDefinition": "Within-arm mixed model estimate. The row reverses the time order shown in the footnote. Interpret the printed sign with caution."
+    },
+    {
+      "id": "41013487-itt-tati-placebo",
+      "kind": "continuous-summary",
+      "cohort": "p528-itt",
+      "endpoint": "Total adipose tissue index change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Supplementary Table S1, 12937_2025_1203_MOESM1_ESM.docx page 1, Total adipose tissue index, ITT",
+        "text": "Placebo: T0 vs T2 | -19.7 (-30.2; -9.24) | 0.0046 | -36.6 (-38.7; -9.56) | <0.0001"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, Study population",
+        "text": "Between December 2015 and September 2018, 54 patients with locally advanced SCCHN were enrolled and randomly assigned to receive EPA (n = 27) or placebo (n = 27)."
+      },
+      "missingData": "Jump to reference multiple imputation",
+      "measure": "Adjusted mean change within arm",
+      "measureUnit": "cm²/m²",
+      "groups": [
+        {
+          "group": "Placebo",
+          "n": 27,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -19.7,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -30.2,
+              "upper": -9.24
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0046,
+        "relation": "equal",
+        "test": "Tukey comparison within arm"
+      },
+      "endpointDefinition": "Within-arm mixed model estimate. The row reverses the time order shown in the footnote. Interpret the printed sign with caution."
+    },
+    {
+      "id": "41013487-pp-weight-pct",
+      "kind": "continuous-summary",
+      "cohort": "p528-pp",
+      "endpoint": "Weight percentage change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 2, Weight, PP",
+        "text": "% Weight change | EPA vs Placebo | −2.73 (−10.6; 5.17) | 0.4747 | −0.10 (−6.79; 6.59) | 0.9752"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "per-protocol",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, PP analysis",
+        "text": "The per-protocol analysis included 33 patients who completed the intervention at T2: 16 in the EPA group and 17 in the placebo group.…The mean percentage of weight loss was −10.5% (95% CI: −15.1% to −6.02%) in the EPA group and −10.4% (95% CI: −15.8% to 5.11%) in the placebo group (Fig. 3C), with no statistically significant difference between groups (−0.10%, 95% CI: −6.79 to 6.59; p = 0.9752) (Table 2)."
+      },
+      "missingData": "Intervention completers with inverse probability weighting",
+      "nAnalysed": 33,
+      "measure": "Adjusted difference in percentage change",
+      "measureUnit": "percentage points",
+      "difference": {
+        "value": -0.1,
+        "comparison": "EPA minus placebo",
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -6.79,
+          "upper": 6.59
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.9752,
+        "relation": "equal",
+        "test": "Analysis of covariance"
+      },
+      "groups": [
+        {
+          "group": "EPA",
+          "summary": {
+            "statistic": "mean",
+            "value": -10.5,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -15.1,
+              "upper": -6.02
+            }
+          }
+        },
+        {
+          "group": "Placebo",
+          "summary": {
+            "statistic": "mean",
+            "value": -10.4,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -15.8,
+              "upper": 5.11
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "41013487-pp-weight-epa",
+      "kind": "continuous-summary",
+      "cohort": "p528-pp",
+      "endpoint": "Weight change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 2, Weight, PP",
+        "text": "Weight (kg) | EPA: T2 vs T0 | −4.25 (−7.04; −1.45) | 0.0373 | −3.81 (−5.70; −1.91) | 0.0009"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "per-protocol",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, PP analysis",
+        "text": "The per-protocol analysis included 33 patients who completed the intervention at T2: 16 in the EPA group and 17 in the placebo group."
+      },
+      "missingData": "Intervention completers with inverse probability weighting",
+      "measure": "Adjusted mean change within arm",
+      "measureUnit": "kg",
+      "groups": [
+        {
+          "group": "EPA",
+          "n": 16,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -3.81,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -5.7,
+              "upper": -1.91
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0009,
+        "relation": "equal",
+        "test": "Tukey comparison within arm"
+      },
+      "endpointDefinition": "Within-arm mixed model estimate. Comparison with baseline."
+    },
+    {
+      "id": "41013487-pp-weight-placebo",
+      "kind": "continuous-summary",
+      "cohort": "p528-pp",
+      "endpoint": "Weight change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 2, Weight, PP",
+        "text": "Placebo: T0 vs T2 | −5.05 (−8.20; −1.90) | 0.0256 | −7.72 (−12.8; −6.40) | < 0.0001"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "per-protocol",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, PP analysis",
+        "text": "The per-protocol analysis included 33 patients who completed the intervention at T2: 16 in the EPA group and 17 in the placebo group."
+      },
+      "missingData": "Intervention completers with inverse probability weighting",
+      "measure": "Adjusted mean change within arm",
+      "measureUnit": "kg",
+      "groups": [
+        {
+          "group": "Placebo",
+          "n": 17,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -7.72,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -12.8,
+              "upper": -6.4
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Tukey comparison within arm"
+      },
+      "endpointDefinition": "Within-arm mixed model estimate. The row reverses the time order shown in the footnote. Interpret the printed sign with caution.",
+      "sourceConflict": {
+        "text": "In the EPA group, the estimated mean change was –3.81 kg (95% CI: –5.70 to –1.91; p = 0.0009), compared to –7.72 kg (95% CI: –12.8 to –6.40; p < 0.001) in the placebo group.",
+        "note": "The text describes a decrease from baseline while the table labels the comparison in reverse.",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "41013487-pp-bmi-epa",
+      "kind": "continuous-summary",
+      "cohort": "p528-pp",
+      "endpoint": "Body mass index change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 2, Body mass index, PP",
+        "text": "BMI (kg/m^2) | EPA: T2 vs T0 | −1.55 (−2.54;—0.56) | 0.0286 | −1.35 (−1.96; −0.74) | 0.0002"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "per-protocol",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, PP analysis",
+        "text": "The per-protocol analysis included 33 patients who completed the intervention at T2: 16 in the EPA group and 17 in the placebo group."
+      },
+      "missingData": "Intervention completers with inverse probability weighting",
+      "measure": "Adjusted mean change within arm",
+      "measureUnit": "kg/m²",
+      "groups": [
+        {
+          "group": "EPA",
+          "n": 16,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -1.35,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -1.96,
+              "upper": -0.74
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0002,
+        "relation": "equal",
+        "test": "Tukey comparison within arm"
+      },
+      "endpointDefinition": "Within-arm mixed model estimate. Comparison with baseline."
+    },
+    {
+      "id": "41013487-pp-bmi-placebo",
+      "kind": "continuous-summary",
+      "cohort": "p528-pp",
+      "endpoint": "Body mass index change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 2, Body mass index, PP",
+        "text": "Placebo: T2 vs T0 | −1.75 (−2.92;—0.58) | 0.0438 | −2.61 (−3.59; −1.63) | < 0.0001"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "per-protocol",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, PP analysis",
+        "text": "The per-protocol analysis included 33 patients who completed the intervention at T2: 16 in the EPA group and 17 in the placebo group."
+      },
+      "missingData": "Intervention completers with inverse probability weighting",
+      "measure": "Adjusted mean change within arm",
+      "measureUnit": "kg/m²",
+      "groups": [
+        {
+          "group": "Placebo",
+          "n": 17,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -2.61,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -3.59,
+              "upper": -1.63
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Tukey comparison within arm"
+      },
+      "endpointDefinition": "Within-arm mixed model estimate. Comparison with baseline."
+    },
+    {
+      "id": "41013487-pp-smi-pct",
+      "kind": "continuous-summary",
+      "cohort": "p528-pp",
+      "endpoint": "Skeletal muscle index percentage change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 2, Skeletal muscle index, PP",
+        "text": "% SMI change | EPA vs Placebo | −0.42 (−13.3; 12.5) | 0.9477 | −0.95 (−10.4; 8.44) | 0.8365"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "per-protocol",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, PP analysis",
+        "text": "The per-protocol analysis included 33 patients who completed the intervention at T2: 16 in the EPA group and 17 in the placebo group.…SMI decreased in both groups, with a mean percentage loss of −8.3% (95% CI: −14.9% to −1.67%) in the EPA group and −9.2% (95% CI: −18.0% to −0.39%) in the placebo group (Fig. 3D). The difference was not statistically significant (mean difference: 0.95%, 95% CI: –10.4% to 8.44%; p = 0.8365)."
+      },
+      "missingData": "Intervention completers with inverse probability weighting",
+      "nAnalysed": 33,
+      "measure": "Adjusted difference in percentage change",
+      "measureUnit": "percentage points",
+      "difference": {
+        "value": -0.95,
+        "comparison": "EPA minus placebo",
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -10.4,
+          "upper": 8.44
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.8365,
+        "relation": "equal",
+        "test": "Analysis of covariance"
+      },
+      "groups": [
+        {
+          "group": "EPA",
+          "summary": {
+            "statistic": "mean",
+            "value": -8.3,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -14.9,
+              "upper": -1.67
+            }
+          }
+        },
+        {
+          "group": "Placebo",
+          "summary": {
+            "statistic": "mean",
+            "value": -9.2,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -18,
+              "upper": -0.39
+            }
+          }
+        }
+      ],
+      "sourceConflict": {
+        "text": "SMI decreased in both groups, with a mean percentage loss of −8.3% (95% CI: −14.9% to −1.67%) in the EPA group and −9.2% (95% CI: −18.0% to −0.39%) in the placebo group (Fig. 3D). The difference was not statistically significant (mean difference: 0.95%, 95% CI: –10.4% to 8.44%; p = 0.8365).",
+        "note": "Table 2 gives a negative difference and the text gives a positive one. The direction is unresolved.",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "41013487-pp-smi-epa",
+      "kind": "continuous-summary",
+      "cohort": "p528-pp",
+      "endpoint": "Skeletal muscle index change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 2, Skeletal muscle index, PP",
+        "text": "SMI (cm^2/m^2) | EPA: T2 vs T0 | −7.00 (−11.3; −2.66) | 0.0235 | −4.99 (−7.52; −2.46) | 0.0015"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "per-protocol",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, PP analysis",
+        "text": "The per-protocol analysis included 33 patients who completed the intervention at T2: 16 in the EPA group and 17 in the placebo group."
+      },
+      "missingData": "Intervention completers with inverse probability weighting",
+      "measure": "Adjusted mean change within arm",
+      "measureUnit": "cm²/m²",
+      "groups": [
+        {
+          "group": "EPA",
+          "n": 16,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -4.99,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -7.52,
+              "upper": -2.46
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0015,
+        "relation": "equal",
+        "test": "Tukey comparison within arm"
+      },
+      "endpointDefinition": "Within-arm mixed model estimate. Comparison with baseline."
+    },
+    {
+      "id": "41013487-pp-smi-placebo",
+      "kind": "continuous-summary",
+      "cohort": "p528-pp",
+      "endpoint": "Skeletal muscle index change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 2, Skeletal muscle index, PP",
+        "text": "Placebo: T2 vs T0 | −7.67 (−11.9; −3.47) | 0.0067 | −5.68 (−9.73; −1.62) | 0.0660"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "per-protocol",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, PP analysis",
+        "text": "The per-protocol analysis included 33 patients who completed the intervention at T2: 16 in the EPA group and 17 in the placebo group."
+      },
+      "missingData": "Intervention completers with inverse probability weighting",
+      "measure": "Adjusted mean change within arm",
+      "measureUnit": "cm²/m²",
+      "groups": [
+        {
+          "group": "Placebo",
+          "n": 17,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -5.68,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -9.73,
+              "upper": -1.62
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.066,
+        "relation": "equal",
+        "test": "Tukey comparison within arm"
+      },
+      "endpointDefinition": "Within-arm mixed model estimate. Comparison with baseline."
+    },
+    {
+      "id": "41013487-pp-vati-pct",
+      "kind": "continuous-summary",
+      "cohort": "p528-pp",
+      "endpoint": "Visceral adipose tissue index percentage change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Supplementary Table S1, 12937_2025_1203_MOESM1_ESM.docx page 1, Visceral adipose tissue index, PP",
+        "text": "% VATI change | EPA vs Placebo | -15.1 (-143; 113) | 0.8123 | -196 (-458; 97) | 0.1380"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "per-protocol",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, PP analysis",
+        "text": "The per-protocol analysis included 33 patients who completed the intervention at T2: 16 in the EPA group and 17 in the placebo group."
+      },
+      "missingData": "Intervention completers with inverse probability weighting",
+      "nAnalysed": 33,
+      "measure": "Adjusted difference in percentage change",
+      "measureUnit": "percentage points",
+      "difference": {
+        "value": -196.0,
+        "comparison": "EPA minus placebo",
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -458.0,
+          "upper": 97.0
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.138,
+        "relation": "equal",
+        "test": "Analysis of covariance"
+      }
+    },
+    {
+      "id": "41013487-pp-vati-epa",
+      "kind": "continuous-summary",
+      "cohort": "p528-pp",
+      "endpoint": "Visceral adipose tissue index change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Supplementary Table S1, 12937_2025_1203_MOESM1_ESM.docx page 1, Visceral adipose tissue index, PP",
+        "text": "VATI (cm2/m2) | EPA: T2 vs T0 | -16. 9 (-27.9; -5.87) | 0.0349 | -10.4 (-17.7; -3.20) | 0.0527"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "per-protocol",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, PP analysis",
+        "text": "The per-protocol analysis included 33 patients who completed the intervention at T2: 16 in the EPA group and 17 in the placebo group."
+      },
+      "missingData": "Intervention completers with inverse probability weighting",
+      "measure": "Adjusted mean change within arm",
+      "measureUnit": "cm²/m²",
+      "groups": [
+        {
+          "group": "EPA",
+          "n": 16,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -10.4,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -17.7,
+              "upper": -3.2
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0527,
+        "relation": "equal",
+        "test": "Tukey comparison within arm"
+      },
+      "endpointDefinition": "Within-arm mixed model estimate. Comparison with baseline."
+    },
+    {
+      "id": "41013487-pp-vati-placebo",
+      "kind": "continuous-summary",
+      "cohort": "p528-pp",
+      "endpoint": "Visceral adipose tissue index change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Supplementary Table S1, 12937_2025_1203_MOESM1_ESM.docx page 1, Visceral adipose tissue index, PP",
+        "text": "Placebo: T0 vs T2 | -19.7 (-30.2; -9.24) | 0.0046 | -26.3 (-37.9; -14.8) | 0.0002"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "per-protocol",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, PP analysis",
+        "text": "The per-protocol analysis included 33 patients who completed the intervention at T2: 16 in the EPA group and 17 in the placebo group."
+      },
+      "missingData": "Intervention completers with inverse probability weighting",
+      "measure": "Adjusted mean change within arm",
+      "measureUnit": "cm²/m²",
+      "groups": [
+        {
+          "group": "Placebo",
+          "n": 17,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -26.3,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -37.9,
+              "upper": -14.8
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0002,
+        "relation": "equal",
+        "test": "Tukey comparison within arm"
+      },
+      "endpointDefinition": "Within-arm mixed model estimate. The row reverses the time order shown in the footnote. Interpret the printed sign with caution."
+    },
+    {
+      "id": "41013487-pp-sati-pct",
+      "kind": "continuous-summary",
+      "cohort": "p528-pp",
+      "endpoint": "Subcutaneous adipose tissue index percentage change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Supplementary Table S1, 12937_2025_1203_MOESM1_ESM.docx page 1, Subcutaneous adipose tissue index, PP",
+        "text": "% SATI change | EPA vs Placebo | -59.1 (-207; 88.5) | 0.4234 | -279 (-617; 60) | 0.1028"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "per-protocol",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, PP analysis",
+        "text": "The per-protocol analysis included 33 patients who completed the intervention at T2: 16 in the EPA group and 17 in the placebo group."
+      },
+      "missingData": "Intervention completers with inverse probability weighting",
+      "nAnalysed": 33,
+      "measure": "Adjusted difference in percentage change",
+      "measureUnit": "percentage points",
+      "difference": {
+        "value": -279.0,
+        "comparison": "EPA minus placebo",
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -617.0,
+          "upper": 60.0
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.1028,
+        "relation": "equal",
+        "test": "Analysis of covariance"
+      }
+    },
+    {
+      "id": "41013487-pp-sati-epa",
+      "kind": "continuous-summary",
+      "cohort": "p528-pp",
+      "endpoint": "Subcutaneous adipose tissue index change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Supplementary Table S1, 12937_2025_1203_MOESM1_ESM.docx page 1, Subcutaneous adipose tissue index, PP",
+        "text": "SATI (cm2/m2) | EPA: T2 vs T0 | -3.27 (-10.1; 3.54) | 0.9923 | 0.74 (-3.18; 4.66) | 0.9991"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "per-protocol",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, PP analysis",
+        "text": "The per-protocol analysis included 33 patients who completed the intervention at T2: 16 in the EPA group and 17 in the placebo group."
+      },
+      "missingData": "Intervention completers with inverse probability weighting",
+      "measure": "Adjusted mean change within arm",
+      "measureUnit": "cm²/m²",
+      "groups": [
+        {
+          "group": "EPA",
+          "n": 16,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.74,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -3.18,
+              "upper": 4.66
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.9991,
+        "relation": "equal",
+        "test": "Tukey comparison within arm"
+      },
+      "endpointDefinition": "Within-arm mixed model estimate. Comparison with baseline."
+    },
+    {
+      "id": "41013487-pp-sati-placebo",
+      "kind": "continuous-summary",
+      "cohort": "p528-pp",
+      "endpoint": "Subcutaneous adipose tissue index change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Supplementary Table S1, 12937_2025_1203_MOESM1_ESM.docx page 1, Subcutaneous adipose tissue index, PP",
+        "text": "Placebo: T2 vs T0 | -8.00 (-14.5; -1.55) | 0.1488 | -3.35 (-9.61; 2.92) | 0.8997"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "per-protocol",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, PP analysis",
+        "text": "The per-protocol analysis included 33 patients who completed the intervention at T2: 16 in the EPA group and 17 in the placebo group."
+      },
+      "missingData": "Intervention completers with inverse probability weighting",
+      "measure": "Adjusted mean change within arm",
+      "measureUnit": "cm²/m²",
+      "groups": [
+        {
+          "group": "Placebo",
+          "n": 17,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -3.35,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -9.61,
+              "upper": 2.92
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.8997,
+        "relation": "equal",
+        "test": "Tukey comparison within arm"
+      },
+      "endpointDefinition": "Within-arm mixed model estimate. Comparison with baseline."
+    },
+    {
+      "id": "41013487-pp-tati-pct",
+      "kind": "continuous-summary",
+      "cohort": "p528-pp",
+      "endpoint": "Total adipose tissue index percentage change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Supplementary Table S1, 12937_2025_1203_MOESM1_ESM.docx page 1, Total adipose tissue index, PP",
+        "text": "% TATI change | EPA vs Placebo | -15.1 (-143; 113) | 0.8123 | -149 (-362; 64.3) | 0.1635"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "per-protocol",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, PP analysis",
+        "text": "The per-protocol analysis included 33 patients who completed the intervention at T2: 16 in the EPA group and 17 in the placebo group."
+      },
+      "missingData": "Intervention completers with inverse probability weighting",
+      "nAnalysed": 33,
+      "measure": "Adjusted difference in percentage change",
+      "measureUnit": "percentage points",
+      "difference": {
+        "value": -149.0,
+        "comparison": "EPA minus placebo",
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -362.0,
+          "upper": 64.3
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.1635,
+        "relation": "equal",
+        "test": "Analysis of covariance"
+      }
+    },
+    {
+      "id": "41013487-pp-tati-epa",
+      "kind": "continuous-summary",
+      "cohort": "p528-pp",
+      "endpoint": "Total adipose tissue index change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Supplementary Table S1, 12937_2025_1203_MOESM1_ESM.docx page 1, Total adipose tissue index, PP",
+        "text": "TATI (cm2/m2) | EPA: T0 vs T2 | -16.87 (-27.9; -5.87) | 0.0349 | -11.0 (-20.1; -1.90) | 0.1666"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "per-protocol",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, PP analysis",
+        "text": "The per-protocol analysis included 33 patients who completed the intervention at T2: 16 in the EPA group and 17 in the placebo group."
+      },
+      "missingData": "Intervention completers with inverse probability weighting",
+      "measure": "Adjusted mean change within arm",
+      "measureUnit": "cm²/m²",
+      "groups": [
+        {
+          "group": "EPA",
+          "n": 16,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -11.0,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -20.1,
+              "upper": -1.9
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.1666,
+        "relation": "equal",
+        "test": "Tukey comparison within arm"
+      },
+      "endpointDefinition": "Within-arm mixed model estimate. The row reverses the time order shown in the footnote. Interpret the printed sign with caution."
+    },
+    {
+      "id": "41013487-pp-tati-placebo",
+      "kind": "continuous-summary",
+      "cohort": "p528-pp",
+      "endpoint": "Total adipose tissue index change",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Supplementary Table S1, 12937_2025_1203_MOESM1_ESM.docx page 1, Total adipose tissue index, PP",
+        "text": "Placebo: T0 vs T2 | -19.7 (-30.2; -9.24) | 0.0046 | -36.6 (-38.7; -9.56) | <0.0001"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "per-protocol",
+      "timeOrigin": "start-of-treatment",
+      "timepoint": "Before chemotherapy to two months after radiotherapy",
+      "context": {
+        "location": "Results, PP analysis",
+        "text": "The per-protocol analysis included 33 patients who completed the intervention at T2: 16 in the EPA group and 17 in the placebo group."
+      },
+      "missingData": "Intervention completers with inverse probability weighting",
+      "measure": "Adjusted mean change within arm",
+      "measureUnit": "cm²/m²",
+      "groups": [
+        {
+          "group": "Placebo",
+          "n": 17,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": -36.6,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -38.7,
+              "upper": -9.56
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Tukey comparison within arm"
+      },
+      "endpointDefinition": "Within-arm mixed model estimate. The row reverses the time order shown in the footnote. Interpret the printed sign with caution."
+    },
+    {
+      "id": "41013487-t1-malnutrition",
+      "kind": "observed-proportion",
+      "cohort": "p528-t1",
+      "endpoint": "Malnutrition at T1",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 3, Malnutrition",
+        "text": "Malnutrition a , n (%) | 9 (50.0) | 10 (47.6) | 14 (87.5) | 14 (82.4)"
+      },
+      "assessment": "After induction chemotherapy",
+      "groups": [
+        {
+          "group": "EPA",
+          "numerator": 9,
+          "denominator": 18
+        },
+        {
+          "group": "Placebo",
+          "numerator": 10,
+          "denominator": 21
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | EPA (n = 18) | Placebo (n = 21) | EPA (n = 16) | Placebo (n = 17)"
+      }
+    },
+    {
+      "id": "41013487-t1-energy",
+      "kind": "continuous-summary",
+      "cohort": "p528-t1",
+      "endpoint": "Energy intake at T1",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 3, Energy intake",
+        "text": "Energy intake, kcal/d | 2401.1 (604.3) | 2319.9 (494.6) | 2222.8 (642.3) | 2210.4 (770.6)"
+      },
+      "measure": "Energy intake",
+      "measureUnit": "kcal/day",
+      "timepoint": "After induction chemotherapy",
+      "groups": [
+        {
+          "group": "EPA",
+          "summary": {
+            "statistic": "mean",
+            "value": 2401.1,
+            "spread": {
+              "type": "sd",
+              "value": 604.3
+            }
+          }
+        },
+        {
+          "group": "Placebo",
+          "summary": {
+            "statistic": "mean",
+            "value": 2319.9,
+            "spread": {
+              "type": "sd",
+              "value": 494.6
+            }
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | EPA (n = 18) | Placebo (n = 21) | EPA (n = 16) | Placebo (n = 17)"
+      }
+    },
+    {
+      "id": "41013487-t1-protein",
+      "kind": "continuous-summary",
+      "cohort": "p528-t1",
+      "endpoint": "Protein intake at T1",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 3, Protein intake",
+        "text": "Protein intake, g/d | 101.2 (33.1) | 86.1 (31.6) | 96.0 (36.6) | 96.8 (37.5)"
+      },
+      "measure": "Protein intake",
+      "measureUnit": "g/day",
+      "timepoint": "After induction chemotherapy",
+      "groups": [
+        {
+          "group": "EPA",
+          "summary": {
+            "statistic": "mean",
+            "value": 101.2,
+            "spread": {
+              "type": "sd",
+              "value": 33.1
+            }
+          }
+        },
+        {
+          "group": "Placebo",
+          "summary": {
+            "statistic": "mean",
+            "value": 86.1,
+            "spread": {
+              "type": "sd",
+              "value": 31.6
+            }
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | EPA (n = 18) | Placebo (n = 21) | EPA (n = 16) | Placebo (n = 17)"
+      }
+    },
+    {
+      "id": "41013487-t1-enteral",
+      "kind": "event-count",
+      "cohort": "p528-t1",
+      "endpoint": "Enteral nutrition at T1",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 3, Enteral nutrition",
+        "text": "Enteral nutrition, n (%) | 2 (7.4) | 1 (3.7) | 2 (11.8) | 6 (35.3)"
+      },
+      "endpointDefinition": "After induction chemotherapy. Counts only because the printed percentages do not consistently use the column totals.",
+      "groups": [
+        {
+          "group": "EPA",
+          "events": 2
+        },
+        {
+          "group": "Placebo",
+          "events": 1
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | EPA (n = 18) | Placebo (n = 21) | EPA (n = 16) | Placebo (n = 17)"
+      }
+    },
+    {
+      "id": "41013487-t1-grip",
+      "kind": "continuous-summary",
+      "cohort": "p528-t1",
+      "endpoint": "Hand grip strength at T1",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 3, Hand grip strength",
+        "text": "Hand-grip strength, kg | 27.8 (8.5) | 33.0 (9.6) | 25.5 (8.2) | 31.4 (12.2)"
+      },
+      "measure": "Hand grip strength",
+      "measureUnit": "kg",
+      "timepoint": "After induction chemotherapy",
+      "groups": [
+        {
+          "group": "EPA",
+          "summary": {
+            "statistic": "mean",
+            "value": 27.8,
+            "spread": {
+              "type": "sd",
+              "value": 8.5
+            }
+          }
+        },
+        {
+          "group": "Placebo",
+          "summary": {
+            "statistic": "mean",
+            "value": 33.0,
+            "spread": {
+              "type": "sd",
+              "value": 9.6
+            }
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | EPA (n = 18) | Placebo (n = 21) | EPA (n = 16) | Placebo (n = 17)"
+      }
+    },
+    {
+      "id": "41013487-t1-gps-zero",
+      "kind": "event-count",
+      "cohort": "p528-t1",
+      "endpoint": "Glasgow Prognostic Score of zero at T1",
+      "endpointType": "biomarker",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 3, Glasgow Prognostic Score of zero",
+        "text": "0 | 10 (58.8) | 10 (50.0) | 11 (68.8) | 9 (56.2)"
+      },
+      "endpointDefinition": "After induction chemotherapy. Counts only because the printed percentages do not consistently use the column totals.",
+      "groups": [
+        {
+          "group": "EPA",
+          "events": 10
+        },
+        {
+          "group": "Placebo",
+          "events": 10
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | EPA (n = 18) | Placebo (n = 21) | EPA (n = 16) | Placebo (n = 17)"
+      }
+    },
+    {
+      "id": "41013487-t1-gps-one",
+      "kind": "event-count",
+      "cohort": "p528-t1",
+      "endpoint": "Glasgow Prognostic Score of one at T1",
+      "endpointType": "biomarker",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 3, Glasgow Prognostic Score of one",
+        "text": "1 | 5 (29.4) | 10 (50.0) | 4 (25.0) | 6 (37.5)"
+      },
+      "endpointDefinition": "After induction chemotherapy. Counts only because the printed percentages do not consistently use the column totals.",
+      "groups": [
+        {
+          "group": "EPA",
+          "events": 5
+        },
+        {
+          "group": "Placebo",
+          "events": 10
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | EPA (n = 18) | Placebo (n = 21) | EPA (n = 16) | Placebo (n = 17)"
+      }
+    },
+    {
+      "id": "41013487-t1-gps-two",
+      "kind": "event-count",
+      "cohort": "p528-t1",
+      "endpoint": "Glasgow Prognostic Score of two at T1",
+      "endpointType": "biomarker",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 3, Glasgow Prognostic Score of two",
+        "text": "2 | 2 (11.8) | 0 (0.0) | 1 (6.2) | 1 (6.2)"
+      },
+      "endpointDefinition": "After induction chemotherapy. Counts only because the printed percentages do not consistently use the column totals.",
+      "groups": [
+        {
+          "group": "EPA",
+          "events": 2
+        },
+        {
+          "group": "Placebo",
+          "events": 0
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | EPA (n = 18) | Placebo (n = 21) | EPA (n = 16) | Placebo (n = 17)"
+      }
+    },
+    {
+      "id": "41013487-t1-il6",
+      "kind": "continuous-summary",
+      "cohort": "p528-t1",
+      "endpoint": "Interleukin 6 at T1",
+      "endpointType": "biomarker",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 3, Interleukin 6",
+        "text": "IL-6 c pg/mL | 16.7 (23.8) | 10.6 (7.9) | 13.8 (15.2) | 19.2 (24.5)"
+      },
+      "measure": "Interleukin 6",
+      "measureUnit": "pg/mL",
+      "timepoint": "After induction chemotherapy",
+      "groups": [
+        {
+          "group": "EPA",
+          "summary": {
+            "statistic": "mean",
+            "value": 16.7,
+            "spread": {
+              "type": "sd",
+              "value": 23.8
+            }
+          }
+        },
+        {
+          "group": "Placebo",
+          "summary": {
+            "statistic": "mean",
+            "value": 10.6,
+            "spread": {
+              "type": "sd",
+              "value": 7.9
+            }
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | EPA (n = 18) | Placebo (n = 21) | EPA (n = 16) | Placebo (n = 17)"
+      }
+    },
+    {
+      "id": "41013487-t1-nlr",
+      "kind": "continuous-summary",
+      "cohort": "p528-t1",
+      "endpoint": "Neutrophil to lymphocyte ratio at T1",
+      "endpointType": "biomarker",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 3, Neutrophil to lymphocyte ratio",
+        "text": "NLR d | 2.5 (1.6) | 2.6 (2.2) | 8.4 (14.6) | 3.5 (1.6)"
+      },
+      "measure": "Neutrophil to lymphocyte ratio",
+      "measureUnit": "ratio",
+      "timepoint": "After induction chemotherapy",
+      "groups": [
+        {
+          "group": "EPA",
+          "summary": {
+            "statistic": "mean",
+            "value": 2.5,
+            "spread": {
+              "type": "sd",
+              "value": 1.6
+            }
+          }
+        },
+        {
+          "group": "Placebo",
+          "summary": {
+            "statistic": "mean",
+            "value": 2.6,
+            "spread": {
+              "type": "sd",
+              "value": 2.2
+            }
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | EPA (n = 18) | Placebo (n = 21) | EPA (n = 16) | Placebo (n = 17)"
+      }
+    },
+    {
+      "id": "41013487-t1-plasma",
+      "kind": "continuous-summary",
+      "cohort": "p528-t1",
+      "endpoint": "Plasma EPA at T1",
+      "endpointType": "biomarker",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 3, Plasma EPA",
+        "text": "EPA (% of total plasma fatty acids) | 3.1 (2.3) | 0.7 (0.5) | 3.5 (3.1) | 0.7 (0.4)"
+      },
+      "measure": "Plasma EPA",
+      "measureUnit": "% of total plasma fatty acids",
+      "timepoint": "After induction chemotherapy",
+      "groups": [
+        {
+          "group": "EPA",
+          "summary": {
+            "statistic": "mean",
+            "value": 3.1,
+            "spread": {
+              "type": "sd",
+              "value": 2.3
+            }
+          }
+        },
+        {
+          "group": "Placebo",
+          "summary": {
+            "statistic": "mean",
+            "value": 0.7,
+            "spread": {
+              "type": "sd",
+              "value": 0.5
+            }
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | EPA (n = 18) | Placebo (n = 21) | EPA (n = 16) | Placebo (n = 17)"
+      }
+    },
+    {
+      "id": "41013487-t2-malnutrition",
+      "kind": "observed-proportion",
+      "cohort": "p528-t2",
+      "endpoint": "Malnutrition at T2",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 3, Malnutrition",
+        "text": "Malnutrition a , n (%) | 9 (50.0) | 10 (47.6) | 14 (87.5) | 14 (82.4)"
+      },
+      "assessment": "Two months after radiotherapy",
+      "groups": [
+        {
+          "group": "EPA",
+          "numerator": 14,
+          "denominator": 16
+        },
+        {
+          "group": "Placebo",
+          "numerator": 14,
+          "denominator": 17
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | EPA (n = 18) | Placebo (n = 21) | EPA (n = 16) | Placebo (n = 17)"
+      }
+    },
+    {
+      "id": "41013487-t2-energy",
+      "kind": "continuous-summary",
+      "cohort": "p528-t2",
+      "endpoint": "Energy intake at T2",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 3, Energy intake",
+        "text": "Energy intake, kcal/d | 2401.1 (604.3) | 2319.9 (494.6) | 2222.8 (642.3) | 2210.4 (770.6)"
+      },
+      "measure": "Energy intake",
+      "measureUnit": "kcal/day",
+      "timepoint": "Two months after radiotherapy",
+      "groups": [
+        {
+          "group": "EPA",
+          "summary": {
+            "statistic": "mean",
+            "value": 2222.8,
+            "spread": {
+              "type": "sd",
+              "value": 642.3
+            }
+          }
+        },
+        {
+          "group": "Placebo",
+          "summary": {
+            "statistic": "mean",
+            "value": 2210.4,
+            "spread": {
+              "type": "sd",
+              "value": 770.6
+            }
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | EPA (n = 18) | Placebo (n = 21) | EPA (n = 16) | Placebo (n = 17)"
+      }
+    },
+    {
+      "id": "41013487-t2-protein",
+      "kind": "continuous-summary",
+      "cohort": "p528-t2",
+      "endpoint": "Protein intake at T2",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 3, Protein intake",
+        "text": "Protein intake, g/d | 101.2 (33.1) | 86.1 (31.6) | 96.0 (36.6) | 96.8 (37.5)"
+      },
+      "measure": "Protein intake",
+      "measureUnit": "g/day",
+      "timepoint": "Two months after radiotherapy",
+      "groups": [
+        {
+          "group": "EPA",
+          "summary": {
+            "statistic": "mean",
+            "value": 96.0,
+            "spread": {
+              "type": "sd",
+              "value": 36.6
+            }
+          }
+        },
+        {
+          "group": "Placebo",
+          "summary": {
+            "statistic": "mean",
+            "value": 96.8,
+            "spread": {
+              "type": "sd",
+              "value": 37.5
+            }
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | EPA (n = 18) | Placebo (n = 21) | EPA (n = 16) | Placebo (n = 17)"
+      }
+    },
+    {
+      "id": "41013487-t2-enteral",
+      "kind": "event-count",
+      "cohort": "p528-t2",
+      "endpoint": "Enteral nutrition at T2",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 3, Enteral nutrition",
+        "text": "Enteral nutrition, n (%) | 2 (7.4) | 1 (3.7) | 2 (11.8) | 6 (35.3)"
+      },
+      "endpointDefinition": "Two months after radiotherapy. Counts only because the printed percentages do not consistently use the column totals.",
+      "groups": [
+        {
+          "group": "EPA",
+          "events": 2
+        },
+        {
+          "group": "Placebo",
+          "events": 6
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | EPA (n = 18) | Placebo (n = 21) | EPA (n = 16) | Placebo (n = 17)"
+      }
+    },
+    {
+      "id": "41013487-t2-grip",
+      "kind": "continuous-summary",
+      "cohort": "p528-t2",
+      "endpoint": "Hand grip strength at T2",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 3, Hand grip strength",
+        "text": "Hand-grip strength, kg | 27.8 (8.5) | 33.0 (9.6) | 25.5 (8.2) | 31.4 (12.2)"
+      },
+      "measure": "Hand grip strength",
+      "measureUnit": "kg",
+      "timepoint": "Two months after radiotherapy",
+      "groups": [
+        {
+          "group": "EPA",
+          "summary": {
+            "statistic": "mean",
+            "value": 25.5,
+            "spread": {
+              "type": "sd",
+              "value": 8.2
+            }
+          }
+        },
+        {
+          "group": "Placebo",
+          "summary": {
+            "statistic": "mean",
+            "value": 31.4,
+            "spread": {
+              "type": "sd",
+              "value": 12.2
+            }
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | EPA (n = 18) | Placebo (n = 21) | EPA (n = 16) | Placebo (n = 17)"
+      }
+    },
+    {
+      "id": "41013487-t2-gps-zero",
+      "kind": "event-count",
+      "cohort": "p528-t2",
+      "endpoint": "Glasgow Prognostic Score of zero at T2",
+      "endpointType": "biomarker",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 3, Glasgow Prognostic Score of zero",
+        "text": "0 | 10 (58.8) | 10 (50.0) | 11 (68.8) | 9 (56.2)"
+      },
+      "endpointDefinition": "Two months after radiotherapy. Counts only because the printed percentages do not consistently use the column totals.",
+      "groups": [
+        {
+          "group": "EPA",
+          "events": 11
+        },
+        {
+          "group": "Placebo",
+          "events": 9
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | EPA (n = 18) | Placebo (n = 21) | EPA (n = 16) | Placebo (n = 17)"
+      }
+    },
+    {
+      "id": "41013487-t2-gps-one",
+      "kind": "event-count",
+      "cohort": "p528-t2",
+      "endpoint": "Glasgow Prognostic Score of one at T2",
+      "endpointType": "biomarker",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 3, Glasgow Prognostic Score of one",
+        "text": "1 | 5 (29.4) | 10 (50.0) | 4 (25.0) | 6 (37.5)"
+      },
+      "endpointDefinition": "Two months after radiotherapy. Counts only because the printed percentages do not consistently use the column totals.",
+      "groups": [
+        {
+          "group": "EPA",
+          "events": 4
+        },
+        {
+          "group": "Placebo",
+          "events": 6
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | EPA (n = 18) | Placebo (n = 21) | EPA (n = 16) | Placebo (n = 17)"
+      }
+    },
+    {
+      "id": "41013487-t2-gps-two",
+      "kind": "event-count",
+      "cohort": "p528-t2",
+      "endpoint": "Glasgow Prognostic Score of two at T2",
+      "endpointType": "biomarker",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 3, Glasgow Prognostic Score of two",
+        "text": "2 | 2 (11.8) | 0 (0.0) | 1 (6.2) | 1 (6.2)"
+      },
+      "endpointDefinition": "Two months after radiotherapy. Counts only because the printed percentages do not consistently use the column totals.",
+      "groups": [
+        {
+          "group": "EPA",
+          "events": 1
+        },
+        {
+          "group": "Placebo",
+          "events": 1
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | EPA (n = 18) | Placebo (n = 21) | EPA (n = 16) | Placebo (n = 17)"
+      }
+    },
+    {
+      "id": "41013487-t2-il6",
+      "kind": "continuous-summary",
+      "cohort": "p528-t2",
+      "endpoint": "Interleukin 6 at T2",
+      "endpointType": "biomarker",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 3, Interleukin 6",
+        "text": "IL-6 c pg/mL | 16.7 (23.8) | 10.6 (7.9) | 13.8 (15.2) | 19.2 (24.5)"
+      },
+      "measure": "Interleukin 6",
+      "measureUnit": "pg/mL",
+      "timepoint": "Two months after radiotherapy",
+      "groups": [
+        {
+          "group": "EPA",
+          "summary": {
+            "statistic": "mean",
+            "value": 13.8,
+            "spread": {
+              "type": "sd",
+              "value": 15.2
+            }
+          }
+        },
+        {
+          "group": "Placebo",
+          "summary": {
+            "statistic": "mean",
+            "value": 19.2,
+            "spread": {
+              "type": "sd",
+              "value": 24.5
+            }
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | EPA (n = 18) | Placebo (n = 21) | EPA (n = 16) | Placebo (n = 17)"
+      }
+    },
+    {
+      "id": "41013487-t2-nlr",
+      "kind": "continuous-summary",
+      "cohort": "p528-t2",
+      "endpoint": "Neutrophil to lymphocyte ratio at T2",
+      "endpointType": "biomarker",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 3, Neutrophil to lymphocyte ratio",
+        "text": "NLR d | 2.5 (1.6) | 2.6 (2.2) | 8.4 (14.6) | 3.5 (1.6)"
+      },
+      "measure": "Neutrophil to lymphocyte ratio",
+      "measureUnit": "ratio",
+      "timepoint": "Two months after radiotherapy",
+      "groups": [
+        {
+          "group": "EPA",
+          "summary": {
+            "statistic": "mean",
+            "value": 8.4,
+            "spread": {
+              "type": "sd",
+              "value": 14.6
+            }
+          }
+        },
+        {
+          "group": "Placebo",
+          "summary": {
+            "statistic": "mean",
+            "value": 3.5,
+            "spread": {
+              "type": "sd",
+              "value": 1.6
+            }
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | EPA (n = 18) | Placebo (n = 21) | EPA (n = 16) | Placebo (n = 17)"
+      }
+    },
+    {
+      "id": "41013487-t2-plasma",
+      "kind": "continuous-summary",
+      "cohort": "p528-t2",
+      "endpoint": "Plasma EPA at T2",
+      "endpointType": "biomarker",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Table 3, Plasma EPA",
+        "text": "EPA (% of total plasma fatty acids) | 3.1 (2.3) | 0.7 (0.5) | 3.5 (3.1) | 0.7 (0.4)"
+      },
+      "measure": "Plasma EPA",
+      "measureUnit": "% of total plasma fatty acids",
+      "timepoint": "Two months after radiotherapy",
+      "groups": [
+        {
+          "group": "EPA",
+          "summary": {
+            "statistic": "mean",
+            "value": 3.5,
+            "spread": {
+              "type": "sd",
+              "value": 3.1
+            }
+          }
+        },
+        {
+          "group": "Placebo",
+          "summary": {
+            "statistic": "mean",
+            "value": 0.7,
+            "spread": {
+              "type": "sd",
+              "value": 0.4
+            }
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | EPA (n = 18) | Placebo (n = 21) | EPA (n = 16) | Placebo (n = 17)"
+      }
+    },
+    {
+      "id": "41013487-intolerance",
+      "kind": "observed-proportion",
+      "cohort": "p528-itt",
+      "endpoint": "Intervention discontinuation due to intolerance",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Results, EPA compliance",
+        "text": "A total of 17 participants (31.5%) discontinued the intervention due to intolerance. Reported side effects included nausea, vomiting, heartburn, gastric fullness, and reflux, and were reported in both groups: 9 in the EPA group and 8 in the placebo group."
+      },
+      "timeOrigin": "start-of-treatment",
+      "analysis": "secondary",
+      "context": {
+        "location": "Results, Study population",
+        "text": "Between December 2015 and September 2018, 54 patients with locally advanced SCCHN were enrolled and randomly assigned to receive EPA (n = 27) or placebo (n = 27)."
+      },
+      "assessment": "During supplementation across both arms",
+      "groups": [
+        {
+          "group": "Both study groups",
+          "numerator": 17,
+          "denominator": 54
+        }
+      ]
+    },
+    {
+      "id": "41013487-symptoms",
+      "kind": "event-count",
+      "cohort": "p528-itt",
+      "endpoint": "Reported adverse events during supplementation",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Results, EPA compliance",
+        "text": "A total of 17 participants (31.5%) discontinued the intervention due to intolerance. Reported side effects included nausea, vomiting, heartburn, gastric fullness, and reflux, and were reported in both groups: 9 in the EPA group and 8 in the placebo group."
+      },
+      "timeOrigin": "start-of-treatment",
+      "analysis": "secondary",
+      "context": {
+        "location": "Results, Study population",
+        "text": "Between December 2015 and September 2018, 54 patients with locally advanced SCCHN were enrolled and randomly assigned to receive EPA (n = 27) or placebo (n = 27)."
+      },
+      "nAnalysed": 54,
+      "groups": [
+        {
+          "group": "EPA",
+          "events": 9
+        },
+        {
+          "group": "Placebo",
+          "events": 8
+        }
+      ],
+      "endpointDefinition": "The paper gives counts by arm for side effects and a pooled count for stopping because of intolerance."
+    },
+    {
+      "id": "41013487-toxicity",
+      "kind": "stated-comparison",
+      "cohort": "p528-itt",
+      "endpoint": "Incidence and severity of toxicity",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Results, Toxicity",
+        "text": "No differences were observed in the incidence or severity of toxicities between the EPA and placebo groups."
+      },
+      "timeOrigin": "start-of-treatment",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "EPA"
+        },
+        {
+          "group": "Placebo"
+        }
+      ],
+      "direction": "No difference reported between groups during treatment"
+    },
+    {
+      "id": "41013487-odynophagia",
+      "kind": "event-count",
+      "cohort": "p528-induction",
+      "endpoint": "Grade 3 odynophagia after induction chemotherapy",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Results, Toxicity",
+        "text": "Odynophagia remained in six patients, with one case classified as grade 3."
+      },
+      "timeOrigin": "start-of-treatment",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Both study groups",
+          "events": 1
+        }
+      ]
+    },
+    {
+      "id": "41013487-response",
+      "kind": "stated-comparison",
+      "cohort": "p528-itt",
+      "endpoint": "Complete response after treatment",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Arribas trial of EPA during curative treatment for locally advanced head and neck squamous cell carcinoma",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12465153/",
+        "location": "Results, Study population",
+        "text": "After completion of treatment, complete response rates were similar between groups: 78% (18/27) in the EPA group vs. 67% (21/27) in the placebo group."
+      },
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "EPA",
+          "n": 27
+        },
+        {
+          "group": "Placebo",
+          "n": 27
+        }
+      ],
+      "direction": "Reported as similar. Counts and percentages disagree within each arm.",
+      "sourceConflict": {
+        "text": "After completion of treatment, complete response rates were similar between groups: 78% (18/27) in the EPA group vs. 67% (21/27) in the placebo group.",
+        "note": "The counts imply the opposite ordering to the printed percentages. Neither arm rate is reliable.",
+        "location": "Results, Study population"
+      }
+    }
+  ]
+}

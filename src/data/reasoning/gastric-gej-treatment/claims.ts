@@ -70,7 +70,13 @@ export const claims: ClaimInput[] = [
   claim("cm", cpsFive, pfs, "cm-pfs",
     "Nivolumab plus chemotherapy prolonged progression-free survival at five years in the primary population with PD-L1 CPS ≥5 (hazard ratio 0.71).", ...cmUpdate("cm-pfs")),
   claim("cm", cpsOne, os, "cm-one-os",
-    "In the broader PD-L1 CPS ≥1 group the initial hierarchical survival test favoured nivolumab plus chemotherapy (hazard ratio 0.77).", sub("cm-one-os-initial", interim)),
+    "In the broader PD-L1 CPS ≥1 group the four-year survival analysis favoured nivolumab plus chemotherapy (hazard ratio 0.75).", {
+      result: "40632415-one-os", direction: "supports", inference: "randomized-subgroup",
+      applicability: {
+        subgroup: "The post hoc Q-TWiST report includes overlapping score groups. The estimate does not isolate people with scores below five.",
+        timeOrigin: "The four-year report does not state when the survival clock started.",
+      },
+    }),
   claim("cm", negative, os, "cm-all-os",
     "Across all patients randomised between nivolumab plus chemotherapy and chemotherapy, the initial survival hazard ratio was 0.80, including oesophageal adenocarcinoma.",
     line("cm-os-initial", "randomized-comparison", interim)),

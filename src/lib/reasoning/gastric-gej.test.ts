@@ -46,6 +46,19 @@ describe("gastric and junction adenocarcinoma", () => {
     expect(g.results.get("gge-k859-high-os")?.result).toMatchObject({ estimate: 0.64, supersedes: "gge-k859-high-os-initial" });
   });
 
+  it("keeps CheckMate 649 claims on the matching four-year estimates", () => {
+    for (const [claim, result, inference] of [
+      ["gge-cm-one-os", "40632415-one-os", "randomized-subgroup"],
+      ["p43-cm-os-all-claim", "40632415-all-os", "randomized-comparison"],
+      ["p43-cm-pfs-all-claim", "40632415-all-pfs", "randomized-comparison"],
+      ["p43-cm-os-claim", "40632415-five-median-os", "randomized-subgroup"],
+      ["p43-cm-pfs-claim", "40632415-five-median-pfs", "randomized-subgroup"],
+    ]) {
+      expect(g.claims.get(claim)?.evidence).toMatchObject([{ result, direction: "supports", inference }]);
+    }
+    expect(g.claims.get("p43-cm-any-claim")?.evidence.map(l => l.result)).toEqual(["p43-cm-any", "40632415-safety-severe"]);
+  });
+
   it("does not infer HER2 or a positive score from missing tests", () => {
     expect(eligible(fit(first))).toEqual([]);
     expect(eligible(fit(negative))).toEqual([]);
@@ -80,8 +93,10 @@ describe("gastric and junction adenocarcinoma", () => {
     for (const p of papers.entities) expect(cancer.keyPapers).toContain(p.id);
     const ids = Object.values(batch).flatMap(rows => rows.map(r => r.id)).sort();
     expect(slice.bindings.map(b => b.result).sort()).toEqual(ids);
-    // A result may also be cited under a second claim as a null stratum, and a quoted label cites no result.
-    expect([...new Set(slice.claims.flatMap(c => c.evidence?.map(l => l.result) ?? []).filter(Boolean))].sort()).toEqual(ids);
+    // The original CPS ≥1 binding stays here, but the claim cites the later cut bound by Pool 522.
+    expect(g.supersededBy("gge-cm-one-os-initial")).toBe("40632415-one-os");
+    const cited = ids.map(id => id === "gge-cm-one-os-initial" ? "40632415-one-os" : id).sort();
+    expect([...new Set(slice.claims.flatMap(c => c.evidence?.map(l => l.result) ?? []).filter(Boolean))].sort()).toEqual(cited);
     const inputs = g.inputs.filter(i => i.use === "gastric-gej-treatment-plan");
     expect(inputs).toHaveLength(34);
     for (const i of inputs) expect(g.inputStanding(i).verdict, i.id).toBe("traceable");

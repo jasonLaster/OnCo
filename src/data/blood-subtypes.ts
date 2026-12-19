@@ -121,7 +121,7 @@ export const bloodSubtypes: CancerInput[] = [
     targets: ["tp53", "cd47"], pathways: ["clonal-haematopoiesis"], terms: ["secondary-malignancy", "tp53-mutated", "eln-risk", "hma", "aml-myelodysplasia-related"], technologies: ["allogeneic-hsct", "cd47-blockade"],
     links: [{ label: "Wikipedia: Acute myeloid leukaemia", url: W("Acute_myeloid_leukemia") }, { label: "NCCN Guidelines: Acute Myeloid Leukemia", url: AML.url }] },
 
-  { id: "apl", related: ["aml-paediatric", "aml-secondary", "aml-npm1-kmt2a"], kind: "cancer", trials: ["apl0406"], name: "Acute promyelocytic leukaemia", group: "haematologic", parent: "aml", asOf, tags, wikipedia: W("Acute_promyelocytic_leukemia"),
+  { id: "apl", related: ["aml-paediatric", "aml-secondary", "aml-npm1-kmt2a"], kind: "cancer", trials: ["apl-rif-consolidation", "apl0406"], name: "Acute promyelocytic leukaemia", group: "haematologic", parent: "aml", asOf, tags, wikipedia: W("Acute_promyelocytic_leukemia"),
     keyPapers: ["paper-apl0406-lo-coco-nejm-2013", "paper-tallman-atra-apl-nejm-1997", "paper-eln-apl-sanz-blood-2019"],
     aka: ["APL", "AML-M3", "PML::RARA acute leukaemia", "Promyelocytic leukaemia"],
     burden: "About one in ten cases of acute myeloid leukaemia; once the most rapidly fatal, it is now the most curable, with more than nine in ten patients cured when early bleeding is prevented.",

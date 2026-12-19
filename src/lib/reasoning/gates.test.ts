@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import { graph } from "@/lib/graph";
 import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { argumentData, argumentGraph, decisionModels } from "@/data/reasoning";
+import { unsourcedClaimNumbers } from "../../../scripts/reasoning/gate-diagnostics";
 import { readLedger } from "../../../scripts/reasoning/ingestion-ledger";
 import {
-  allowedNumbers, ArgumentGraph, cancerParentsFrom, ClaimSchema, cohortParents, cutMisalignment, InterventionSchema, interventionDrugs, resultEstimateNumbers,
+  ArgumentGraph, cancerParentsFrom, ClaimSchema, cohortParents, cutMisalignment, InterventionSchema, interventionDrugs, resultEstimateNumbers,
   statementNumbers, type ArgumentData, type CitedResult, type Claim, type InterventionItem, type ResultBinding,
 } from "./argument";
 import { DecisionOptionSchema, eligibilityOf, evaluateDecision, optionSituations, type DecisionModel } from "./decision";
@@ -168,10 +169,7 @@ describe("argument graph: structure", () => {
 
 describe("argument graph: numbers and applicability", () => {
   it("takes every number in a claim from a result it cites, a quote, a search or a premise", () => {
-    const unsourced = claims.flatMap(c => {
-      const ok = allowedNumbers(g, c);
-      return statementNumbers(c.statement).filter(n => ![String(n), n.toFixed(1), n.toFixed(2)].some(f => ok.has(f))).map(n => `${c.id}: ${n}`);
-    });
+    const unsourced = claims.flatMap(c => unsourcedClaimNumbers(g, c).map(n => `${c.id}: ${n}`));
     expect(unsourced).toEqual([]);
   });
 
@@ -775,7 +773,9 @@ describe("wave 2 engine", () => {
     const rows = g.citeClosure();
     // Reviewed in docs/REASONING-CLOSURE.md. The join also finds sibling populations,
     // other endpoints and duplicate estimates. Never cite them just to lower this bound.
-    expect(rows.length).toBeLessThanOrEqual(169);
+    const ids = rows.map(r => `${r.claim}/${r.cited}/${r.stratum}`).sort();
+    const message = "All uncited null strata (claim/supporting result/stratum). Compare with main or run pool-precheck.ts --pmids <a,b,c>.";
+    expect(rows.length, [message, ...ids].join("\n")).toBeLessThanOrEqual(169);
     const decisionClaims = new Set(decisionModels.flatMap(m => m.options.flatMap(o =>
       [...o.argumentsFor, ...o.argumentsAgainst].map(a => a.claim),
     )));
@@ -799,6 +799,44 @@ describe("wave 2 engine", () => {
       expect(c.evidence.some(l => l.result === r.stratum)).toBe(false);
       expect(r.interval.lower < 1 && r.interval.upper > 1).toBe(true);
     }
+  });
+
+  it("keeps the KEYNOTE-426 regional estimate under the whole trial and outside the RNA subgroup claims", () => {
+    const regional = g.bindings.get("39815637-os")!.population;
+    expect(within(regional, g.bindings.get("kn426-os-hr-itt-2025")!.population)).toBe(true);
+    for (const id of ["rcc-1l-pembrolizumab-axitinib-os-trend", "followup-kn426-os-hr-itt-2025"]) {
+      expect(g.claims.get(id)!.evidence).toContainEqual(expect.objectContaining({ result: "39815637-os", direction: "disputes" }));
+    }
+    for (const result of ["p04-gu-kn426-gep-os", "p04-gu-kn426-angio-low-os"]) {
+      const claim = g.claims.get(result + "-claim")!;
+      expect(g.bindings.get(result)!.population).toEqual(claim.situation);
+      expect(within(regional, claim.situation)).toBe(false);
+      expect(claim.evidence.some(l => l.result === "39815637-os")).toBe(false);
+    }
+  });
+
+  it("shows the first-line kidney cancer options without asking for tumour RNA results", () => {
+    const tool = DECISION_TOOLS.find(t => t.id === "rcc-treatment-decision")!;
+    expect(tool.inputs.map(input => input.id)).toEqual(["point", "histology"]);
+    const shown = tool.decide({ point: "advanced-first", histology: "clear-cell" });
+    expect(shown).toHaveLength(4);
+    expect(shown).toContain("opt-rcc-1l-pembrolizumab-axitinib");
+  });
+
+  it("keeps subgroup-only readings descriptive and marker associations prognostic", () => {
+    for (const result of ["39668137-os-two", "39673779-qol-global", "39772884-os-visceral", "39775763-s5a-m1",
+      "39815637-os", "39820749-pfs-liver", "39838118-pcr-positive", "39854662-os-prior", "39903903-ttr-duration", "39952901-pain-bone-c36"]) {
+      expect(g.claims.get(result + "-claim"), result).toMatchObject({
+        kind: "rate", evidence: [{ result, inference: "randomized-subgroup" }],
+      });
+    }
+    for (const result of ["39903903-ttr-ctdna-adjusted", "39903903-ttr-is-low-adjusted", "39903903-ttr-is-mid-adjusted"]) {
+      expect(g.claims.get(result + "-claim"), result).toMatchObject({
+        kind: "prognosis", evidence: [{ result, inference: "prognostic-association" }],
+      });
+    }
+    expect(g.claims.get("39853273-next-line-claim")?.kind).toBe("rate");
+    expect(g.results.get("39874903-hcc-pps")?.result).toMatchObject({ timeOrigin: "first-progression", maturity: { final: false } });
   });
 
   it("pairs decision surrogates with available survival evidence from the same comparison", () => {
@@ -1097,6 +1135,7 @@ describe("statement completeness, sample-size and design ratchets", () => {
     "start-of-treatment": /\b(?:initiation|start(?:ed)?|first (?:dose|cycle|infusion|administration))\b/i,
     "post-treatment": /\b(?:post[- ]?treatment|end of treatment|completion|last dose)\b/i,
     "first-response": /\b(?:first|initial|documented|confirmed) (?:\w+ ){0,3}response\b/i,
+    "first-progression": /\bfirst (?:occurrence of )?(?:disease )?progression\b/i,
     "index-ultrasound": /\bultrasound\b/i,
     "pet-after-two-cycles": /\bPET(?:[- ]?2|(?: scan)? after (?:two|2) cycles)\b/i,
     birth: /\bbirth\b/i,
@@ -1107,6 +1146,8 @@ describe("statement completeness, sample-size and design ratchets", () => {
     expect(clockWords.randomization.test("Time from randomisation to progression")).toBe(true);
     expect(clockWords.randomization.test("A randomized trial with 12 months of follow-up")).toBe(false);
     expect(clockWords["start-of-treatment"].test("PFS from rucaparib initiation")).toBe(true);
+    expect(clockWords["first-progression"].test("Survival from the first occurrence of disease progression")).toBe(true);
+    expect(clockWords["first-progression"].test("Progression-free survival")).toBe(false);
     expect(clockWords.diagnosis.test("Median survival was 15 months from surgery")).toBe(false);
     expect(clockWords["pet-after-two-cycles"].test("Landmark Cox models starting at PET-2")).toBe(true);
     expect(clockWords["pet-after-two-cycles"].test("Baseline PET scan before two cycles")).toBe(false);

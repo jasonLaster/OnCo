@@ -1,0 +1,4717 @@
+{
+  "39331724": [
+    {
+      "id": "39331724-mrd",
+      "cohort": "p500-auriga",
+      "kind": "observed-proportion",
+      "endpoint": "MRD-negative conversion by 12 months at 10⁻⁵",
+      "endpointType": "surrogate",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "numerator": 50,
+          "denominator": 99,
+          "percent": 50.5
+        },
+        {
+          "group": "Lenalidomide",
+          "numerator": 19,
+          "denominator": 101,
+          "percent": 18.8
+        }
+      ],
+      "assessment": "By 12 months of maintenance",
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "context": {
+        "location": "Results",
+        "text": "A total of 200 patients were enrolled and randomly assigned to D-R maintenance (n = 99) or R maintenance alone (n = 101)."
+      },
+      "nAnalysed": 200,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "The primary end point of MRD-negative (10–5) conversion rate from baseline to 12 months of maintenance treatment was achieved in 50 patients (50.5%) in the D-R group and 19 patients (18.8%) in the R group (OR, 4.51; 95% CI, 2.37-8.57; P < .0001) (Figure 2), representing a statistically significant difference."
+      },
+      "endpointDefinition": "Negative marrow test by 12 months of maintenance before progression or later myeloma treatment."
+    },
+    {
+      "id": "39331724-mrd-or",
+      "cohort": "p500-auriga",
+      "kind": "relative-effect",
+      "endpoint": "MRD-negative conversion by 12 months at 10⁻⁵",
+      "endpointType": "surrogate",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "measure": "odds-ratio",
+      "group": "Daratumumab plus lenalidomide",
+      "referenceGroup": "Lenalidomide",
+      "estimate": 4.51,
+      "confidenceInterval": {
+        "lower": 2.37,
+        "upper": 8.57,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Fisher exact test"
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "context": {
+        "location": "Results",
+        "text": "A total of 200 patients were enrolled and randomly assigned to D-R maintenance (n = 99) or R maintenance alone (n = 101)."
+      },
+      "nAnalysed": 200,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "The primary end point of MRD-negative (10–5) conversion rate from baseline to 12 months of maintenance treatment was achieved in 50 patients (50.5%) in the D-R group and 19 patients (18.8%) in the R group (OR, 4.51; 95% CI, 2.37-8.57; P < .0001) (Figure 2), representing a statistically significant difference."
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "39331724-evaluable",
+      "cohort": "p500-auriga-evaluable",
+      "kind": "observed-proportion",
+      "endpoint": "MRD-negative conversion by 12 months at 10⁻⁵",
+      "endpointType": "surrogate",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "numerator": 50,
+          "denominator": 88,
+          "percent": 56.8
+        },
+        {
+          "group": "Lenalidomide",
+          "numerator": 19,
+          "denominator": 82,
+          "percent": 23.2
+        }
+      ],
+      "assessment": "By 12 months of maintenance",
+      "subgroup": {
+        "definition": "Patients with evaluable MRD",
+        "basis": "observed-outcome",
+        "containedIn": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+        "formedAt": "after-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "Considering only the MRD-evaluable patients (D-R, 88.9% [88/99]; R, 81.2% [82/101]), higher rates of MRD-negative (10–5) conversion by 12 months were also observed for D-R than for R (56.8% [50/88] vs 23.2% [19/82], respectively; OR, 4.40; 95% CI, 2.26-8.58; P < .0001)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "the median follow-up duration was 32.3 months (D-R, 33.2 months; R, 30.3 months)"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 32.3,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "39331724-evaluable-or",
+      "cohort": "p500-auriga-evaluable",
+      "kind": "relative-effect",
+      "endpoint": "MRD-negative conversion by 12 months at 10⁻⁵",
+      "endpointType": "surrogate",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "measure": "odds-ratio",
+      "group": "Daratumumab plus lenalidomide",
+      "referenceGroup": "Lenalidomide",
+      "estimate": 4.4,
+      "confidenceInterval": {
+        "lower": 2.26,
+        "upper": 8.58,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "subgroup": {
+        "definition": "Patients with evaluable MRD",
+        "basis": "observed-outcome",
+        "containedIn": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+        "formedAt": "after-randomization"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "Considering only the MRD-evaluable patients (D-R, 88.9% [88/99]; R, 81.2% [82/101]), higher rates of MRD-negative (10–5) conversion by 12 months were also observed for D-R than for R (56.8% [50/88] vs 23.2% [19/82], respectively; OR, 4.40; 95% CI, 2.26-8.58; P < .0001)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "the median follow-up duration was 32.3 months (D-R, 33.2 months; R, 30.3 months)"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 32.3,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "39331724-responders",
+      "cohort": "p500-auriga-responders",
+      "kind": "observed-proportion",
+      "endpoint": "MRD-negative conversion by 12 months at 10⁻⁵",
+      "endpointType": "surrogate",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "numerator": 46,
+          "denominator": 75,
+          "percent": 61.3
+        },
+        {
+          "group": "Lenalidomide",
+          "numerator": 16,
+          "denominator": 62,
+          "percent": 25.8
+        }
+      ],
+      "assessment": "By 12 months of maintenance",
+      "subgroup": {
+        "definition": "Complete response or better at any time",
+        "basis": "observed-outcome",
+        "containedIn": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+        "formedAt": "after-randomization"
+      },
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "Among patients who achieved a complete response or better (≥CR) at any time during the study, similar trends favoring the D-R arm were observed (61.3% [46/75] vs 25.8% [16/62], respectively; OR, 4.62; 95% CI, 2.20-9.70; P < .0001)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "the median follow-up duration was 32.3 months (D-R, 33.2 months; R, 30.3 months)"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 32.3,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "39331724-responders-or",
+      "cohort": "p500-auriga-responders",
+      "kind": "relative-effect",
+      "endpoint": "MRD-negative conversion by 12 months at 10⁻⁵",
+      "endpointType": "surrogate",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "measure": "odds-ratio",
+      "group": "Daratumumab plus lenalidomide",
+      "referenceGroup": "Lenalidomide",
+      "estimate": 4.62,
+      "confidenceInterval": {
+        "lower": 2.2,
+        "upper": 9.7,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "subgroup": {
+        "definition": "Complete response or better at any time",
+        "basis": "observed-outcome",
+        "containedIn": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+        "formedAt": "after-randomization"
+      },
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "Among patients who achieved a complete response or better (≥CR) at any time during the study, similar trends favoring the D-R arm were observed (61.3% [46/75] vs 25.8% [16/62], respectively; OR, 4.62; 95% CI, 2.20-9.70; P < .0001)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "the median follow-up duration was 32.3 months (D-R, 33.2 months; R, 30.3 months)"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 32.3,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "39331724-mrd-cr",
+      "cohort": "p500-auriga",
+      "kind": "observed-proportion",
+      "endpoint": "MRD-negative complete response or better by 12 months",
+      "endpointType": "surrogate",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "numerator": 44,
+          "denominator": 99,
+          "percent": 44.4
+        },
+        {
+          "group": "Lenalidomide",
+          "numerator": 15,
+          "denominator": 101,
+          "percent": 14.9
+        }
+      ],
+      "assessment": "By 12 months of maintenance",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "Among randomly assigned patients, the MRD-negative (10–5) ≥CR conversion rate by 12 months of maintenance treatment was also higher for D-R than for R (44.4% [44/99] vs 14.9% [15/101], respectively; OR, 4.61; 95% CI, 2.34-9.09; P < .0001)."
+      }
+    },
+    {
+      "id": "39331724-mrd-cr-or",
+      "cohort": "p500-auriga",
+      "kind": "relative-effect",
+      "endpoint": "MRD-negative complete response or better by 12 months",
+      "endpointType": "surrogate",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "measure": "odds-ratio",
+      "group": "Daratumumab plus lenalidomide",
+      "referenceGroup": "Lenalidomide",
+      "estimate": 4.61,
+      "confidenceInterval": {
+        "lower": 2.34,
+        "upper": 9.09,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "Among randomly assigned patients, the MRD-negative (10–5) ≥CR conversion rate by 12 months of maintenance treatment was also higher for D-R than for R (44.4% [44/99] vs 14.9% [15/101], respectively; OR, 4.61; 95% CI, 2.34-9.09; P < .0001)."
+      }
+    },
+    {
+      "id": "39331724-mrd-ever",
+      "cohort": "p500-auriga",
+      "kind": "observed-proportion",
+      "endpoint": "Overall MRD-negative conversion at 10⁻⁵",
+      "endpointType": "surrogate",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "numerator": 60,
+          "denominator": 99,
+          "percent": 60.6
+        },
+        {
+          "group": "Lenalidomide",
+          "numerator": 28,
+          "denominator": 101,
+          "percent": 27.7
+        }
+      ],
+      "assessment": "During maintenance through the primary analysis",
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 32.3,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "At a median follow-up of 32.3 months, the overall MRD-negative (10–5) conversion rate was greater for D-R than for R (60.6% [60/99] vs 27.7% [28/101], respectively; OR, 4.12; 95% CI, 2.26-7.52; P < .0001)."
+      }
+    },
+    {
+      "id": "39331724-mrd-ever-or",
+      "cohort": "p500-auriga",
+      "kind": "relative-effect",
+      "endpoint": "Overall MRD-negative conversion at 10⁻⁵",
+      "endpointType": "surrogate",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "measure": "odds-ratio",
+      "group": "Daratumumab plus lenalidomide",
+      "referenceGroup": "Lenalidomide",
+      "estimate": 4.12,
+      "confidenceInterval": {
+        "lower": 2.26,
+        "upper": 7.52,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 32.3,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "At a median follow-up of 32.3 months, the overall MRD-negative (10–5) conversion rate was greater for D-R than for R (60.6% [60/99] vs 27.7% [28/101], respectively; OR, 4.12; 95% CI, 2.26-7.52; P < .0001)."
+      }
+    },
+    {
+      "id": "39331724-sustained-six",
+      "cohort": "p500-auriga",
+      "kind": "observed-proportion",
+      "endpoint": "Sustained MRD negativity for at least six months",
+      "endpointType": "surrogate",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "numerator": 35,
+          "denominator": 99,
+          "percent": 35.4
+        },
+        {
+          "group": "Lenalidomide",
+          "numerator": 14,
+          "denominator": 101,
+          "percent": 13.9
+        }
+      ],
+      "assessment": "During maintenance through the primary analysis",
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "The rate of sustained MRD negativity lasting ≥6 months for D-R was ∼2.5 times that of R (35.4% [35/99] vs 13.9% [14/101], respectively; OR, 3.40; 95% CI, 1.69-6.83; P = .0005)"
+      }
+    },
+    {
+      "id": "39331724-sustained-six-or",
+      "cohort": "p500-auriga",
+      "kind": "relative-effect",
+      "endpoint": "Sustained MRD negativity for at least six months",
+      "endpointType": "surrogate",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "measure": "odds-ratio",
+      "group": "Daratumumab plus lenalidomide",
+      "referenceGroup": "Lenalidomide",
+      "estimate": 3.4,
+      "confidenceInterval": {
+        "lower": 1.69,
+        "upper": 6.83,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0005,
+        "relation": "equal"
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "The rate of sustained MRD negativity lasting ≥6 months for D-R was ∼2.5 times that of R (35.4% [35/99] vs 13.9% [14/101], respectively; OR, 3.40; 95% CI, 1.69-6.83; P = .0005)"
+      }
+    },
+    {
+      "id": "39331724-sustained-year",
+      "cohort": "p500-auriga",
+      "kind": "observed-proportion",
+      "endpoint": "Sustained MRD negativity for at least twelve months",
+      "endpointType": "surrogate",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "numerator": 17,
+          "denominator": 99,
+          "percent": 17.2
+        },
+        {
+          "group": "Lenalidomide",
+          "numerator": 5,
+          "denominator": 101,
+          "percent": 5.0
+        }
+      ],
+      "assessment": "During maintenance through the primary analysis",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "D-R had a higher rate of sustained MRD negativity lasting ≥12 months compared with R (17.2% [17/99] vs 5.0% [5/101]; OR, 4.08; 95% CI, 1.43-11.62; P = .0065)"
+      }
+    },
+    {
+      "id": "39331724-sustained-year-or",
+      "cohort": "p500-auriga",
+      "kind": "relative-effect",
+      "endpoint": "Sustained MRD negativity for at least twelve months",
+      "endpointType": "surrogate",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "measure": "odds-ratio",
+      "group": "Daratumumab plus lenalidomide",
+      "referenceGroup": "Lenalidomide",
+      "estimate": 4.08,
+      "confidenceInterval": {
+        "lower": 1.43,
+        "upper": 11.62,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0065,
+        "relation": "equal"
+      },
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "D-R had a higher rate of sustained MRD negativity lasting ≥12 months compared with R (17.2% [17/99] vs 5.0% [5/101]; OR, 4.08; 95% CI, 1.43-11.62; P = .0065)"
+      }
+    },
+    {
+      "id": "39331724-deep",
+      "cohort": "p500-auriga",
+      "kind": "observed-proportion",
+      "endpoint": "MRD-negative conversion by 12 months at 10⁻⁶",
+      "endpointType": "surrogate",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "numerator": 23,
+          "denominator": 99,
+          "percent": 23.2
+        },
+        {
+          "group": "Lenalidomide",
+          "numerator": 5,
+          "denominator": 101,
+          "percent": 5.0
+        }
+      ],
+      "assessment": "By 12 months of maintenance",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "MRD analyses at the 10−6 threshold showed a similar trend, with higher rates of MRD-negative conversion by 12 months for D-R than for R (23.2% [23/99] vs 5.0% [5/101], respectively; OR, 5.97; 95% CI, 2.15-16.58; P = .0002)"
+      }
+    },
+    {
+      "id": "39331724-deep-or",
+      "cohort": "p500-auriga",
+      "kind": "relative-effect",
+      "endpoint": "MRD-negative conversion by 12 months at 10⁻⁶",
+      "endpointType": "surrogate",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "measure": "odds-ratio",
+      "group": "Daratumumab plus lenalidomide",
+      "referenceGroup": "Lenalidomide",
+      "estimate": 5.97,
+      "confidenceInterval": {
+        "lower": 2.15,
+        "upper": 16.58,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0002,
+        "relation": "equal"
+      },
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "MRD analyses at the 10−6 threshold showed a similar trend, with higher rates of MRD-negative conversion by 12 months for D-R than for R (23.2% [23/99] vs 5.0% [5/101], respectively; OR, 5.97; 95% CI, 2.15-16.58; P = .0002)"
+      }
+    },
+    {
+      "id": "39331724-deep-ever",
+      "cohort": "p500-auriga",
+      "kind": "observed-proportion",
+      "endpoint": "Overall MRD-negative conversion at 10⁻⁶",
+      "endpointType": "surrogate",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "numerator": 36,
+          "denominator": 99,
+          "percent": 36.4
+        },
+        {
+          "group": "Lenalidomide",
+          "numerator": 13,
+          "denominator": 101,
+          "percent": 12.9
+        }
+      ],
+      "assessment": "During maintenance through the primary analysis",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "MRD analyses at the 10−6 threshold showed a similar trend, with higher rates of MRD-negative conversion by 12 months for D-R than for R (23.2% [23/99] vs 5.0% [5/101], respectively; OR, 5.97; 95% CI, 2.15-16.58; P = .0002), and higher rates of overall MRD-negative conversion at the time of follow-up for D-R than for R (36.4% [36/99] vs 12.9% [13/101]; OR, 3.91; 95% CI, 1.91-7.99; P = .0001)."
+      }
+    },
+    {
+      "id": "39331724-deep-ever-or",
+      "cohort": "p500-auriga",
+      "kind": "relative-effect",
+      "endpoint": "Overall MRD-negative conversion at 10⁻⁶",
+      "endpointType": "surrogate",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "measure": "odds-ratio",
+      "group": "Daratumumab plus lenalidomide",
+      "referenceGroup": "Lenalidomide",
+      "estimate": 3.91,
+      "confidenceInterval": {
+        "lower": 1.91,
+        "upper": 7.99,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "equal"
+      },
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "MRD analyses at the 10−6 threshold showed a similar trend, with higher rates of MRD-negative conversion by 12 months for D-R than for R (23.2% [23/99] vs 5.0% [5/101], respectively; OR, 5.97; 95% CI, 2.15-16.58; P = .0002), and higher rates of overall MRD-negative conversion at the time of follow-up for D-R than for R (36.4% [36/99] vs 12.9% [13/101]; OR, 3.91; 95% CI, 1.91-7.99; P = .0001)."
+      }
+    },
+    {
+      "id": "39331724-cr",
+      "cohort": "p500-auriga",
+      "kind": "observed-proportion",
+      "endpoint": "Best confirmed complete response or better",
+      "endpointType": "surrogate",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "numerator": 75,
+          "denominator": 99,
+          "percent": 75.8
+        },
+        {
+          "group": "Lenalidomide",
+          "numerator": 62,
+          "denominator": 101,
+          "percent": 61.4
+        }
+      ],
+      "assessment": "During maintenance through the primary analysis",
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "According to IMWG 2016 criteria, best overall confirmed response favored D-R over R, with a greater proportion of patients in the D-R group achieving a best overall confirmed response of ≥CR compared with the R group (75.8% [75/99] vs 61.4% [62/101], respectively; OR, 2.00; 95% CI, 1.08-3.69; P = .0255)."
+      }
+    },
+    {
+      "id": "39331724-cr-or",
+      "cohort": "p500-auriga",
+      "kind": "relative-effect",
+      "endpoint": "Best confirmed complete response or better",
+      "endpointType": "surrogate",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "measure": "odds-ratio",
+      "group": "Daratumumab plus lenalidomide",
+      "referenceGroup": "Lenalidomide",
+      "estimate": 2,
+      "confidenceInterval": {
+        "lower": 1.08,
+        "upper": 3.69,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0255,
+        "relation": "equal"
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "According to IMWG 2016 criteria, best overall confirmed response favored D-R over R, with a greater proportion of patients in the D-R group achieving a best overall confirmed response of ≥CR compared with the R group (75.8% [75/99] vs 61.4% [62/101], respectively; OR, 2.00; 95% CI, 1.08-3.69; P = .0255)."
+      },
+      "sourceConflict": {
+        "location": "Methods, Statistical analysis",
+        "text": "The P value was provided by Fisher exact test.",
+        "note": "A two-sided unstratified Fisher test on the reported complete response counts gives about 0.0335. The paper gives 0.0255. The methods name Fisher for the primary outcome and do not specify the exact test for this comparison."
+      }
+    },
+    {
+      "id": "39331724-vgpr-cr",
+      "cohort": "p500-auriga-vgpr",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response after a very good partial response",
+      "endpointType": "surrogate",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Very good partial response at baseline",
+        "basis": "measured-characteristic",
+        "containedIn": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "numerator": 21,
+          "denominator": 71
+        },
+        {
+          "group": "Lenalidomide",
+          "numerator": 14,
+          "denominator": 71
+        }
+      ],
+      "assessment": "Best confirmed response on maintenance",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "Among patients who entered the study with a baseline response of VGPR (D-R, n = 71; R, n = 71), a greater number of patients in the D-R group had their response improve to ≥CR (n = 21 reached CR; n = 26 reached stringent CR) compared with the R group (n = 14 reached CR; n = 18 reached stringent CR) (supplemental Table 4)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "the median follow-up duration was 32.3 months (D-R, 33.2 months; R, 30.3 months)"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 32.3,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "39331724-vgpr-scr",
+      "cohort": "p500-auriga-vgpr",
+      "kind": "observed-proportion",
+      "endpoint": "Stringent complete response after a very good partial response",
+      "endpointType": "surrogate",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Very good partial response at baseline",
+        "basis": "measured-characteristic",
+        "containedIn": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "numerator": 26,
+          "denominator": 71
+        },
+        {
+          "group": "Lenalidomide",
+          "numerator": 18,
+          "denominator": 71
+        }
+      ],
+      "assessment": "Best confirmed response on maintenance",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "Among patients who entered the study with a baseline response of VGPR (D-R, n = 71; R, n = 71), a greater number of patients in the D-R group had their response improve to ≥CR (n = 21 reached CR; n = 26 reached stringent CR) compared with the R group (n = 14 reached CR; n = 18 reached stringent CR) (supplemental Table 4)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "the median follow-up duration was 32.3 months (D-R, 33.2 months; R, 30.3 months)"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 32.3,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "39331724-mrd-risk",
+      "cohort": "p500-auriga",
+      "kind": "effect-modification-claim",
+      "endpoint": "MRD-negative conversion by 12 months",
+      "endpointType": "surrogate",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "contrast": "Daratumumab plus lenalidomide versus lenalidomide",
+      "modifier": "Cytogenetic risk at diagnosis",
+      "strata": [
+        "Standard risk",
+        "High risk"
+      ],
+      "modifierBasis": "measured-characteristic",
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure 3",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "D-R also demonstrated a consistent benefit in MRD-negative (10–5) conversion rate by 12 months across all clinically relevant subgroups, including patients with high cytogenetic risk at diagnosis (per the standard and revised definition) and older adults (Figure 3)."
+      }
+    },
+    {
+      "id": "39331724-pfs-risk",
+      "cohort": "p500-auriga",
+      "kind": "effect-modification-claim",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "contrast": "Daratumumab plus lenalidomide versus lenalidomide",
+      "modifier": "Cytogenetic risk at diagnosis",
+      "strata": [
+        "Standard risk",
+        "High risk"
+      ],
+      "modifierBasis": "measured-characteristic",
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Supplemental Figure 1",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "PFS also favored D-R over R across most clinically relevant subgroups, including those with standard or high cytogenetic risk per both the standard and revised definitions, as well as older patients (supplemental Figure 1)."
+      }
+    },
+    {
+      "id": "39331724-pfs-events",
+      "cohort": "p500-auriga",
+      "kind": "observed-proportion",
+      "endpoint": "Progression or death",
+      "endpointType": "clinical",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "assessment": "Through the primary analysis",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "numerator": 19,
+          "denominator": 99,
+          "percent": 19.2
+        },
+        {
+          "group": "Lenalidomide",
+          "numerator": 26,
+          "denominator": 101,
+          "percent": 25.7
+        }
+      ],
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 200,
+      "context": {
+        "location": "Results",
+        "text": "A total of 200 patients were enrolled and randomly assigned to D-R maintenance (n = 99) or R maintenance alone (n = 101).…the median follow-up duration was 32.3 months (D-R, 33.2 months; R, 30.3 months)"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 32.3,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "At a median follow-up of 32.3 months, 19 PFS events (19.2%) occurred in the D-R group, as opposed to 26 events (25.7%) in the R group. PFS favored D-R over R (hazard ratio [HR], 0.53; 95% CI, 0.29-0.97), with a 47% risk reduction in disease progression or death; however, the nominal P value of .0361 did not cross the stopping boundary of .015 for this PFS interim analysis."
+      }
+    },
+    {
+      "id": "39331724-pfs",
+      "cohort": "p500-auriga",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Daratumumab plus lenalidomide",
+      "referenceGroup": "Lenalidomide",
+      "estimate": 0.53,
+      "confidenceInterval": {
+        "lower": 0.29,
+        "upper": 0.97,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 200,
+      "context": {
+        "location": "Results",
+        "text": "A total of 200 patients were enrolled and randomly assigned to D-R maintenance (n = 99) or R maintenance alone (n = 101).…the median follow-up duration was 32.3 months (D-R, 33.2 months; R, 30.3 months)"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 32.3,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0361,
+        "prespecifiedAlpha": 0.015,
+        "test": "Stratified log-rank test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "At a median follow-up of 32.3 months, 19 PFS events (19.2%) occurred in the D-R group, as opposed to 26 events (25.7%) in the R group. PFS favored D-R over R (hazard ratio [HR], 0.53; 95% CI, 0.29-0.97), with a 47% risk reduction in disease progression or death; however, the nominal P value of .0361 did not cross the stopping boundary of .015 for this PFS interim analysis."
+      }
+    },
+    {
+      "id": "39331724-os-events",
+      "cohort": "p500-auriga",
+      "kind": "observed-proportion",
+      "endpoint": "Deaths from any cause",
+      "endpointType": "clinical",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "assessment": "Through the primary analysis",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "numerator": 5,
+          "denominator": 99,
+          "percent": 5.1
+        },
+        {
+          "group": "Lenalidomide",
+          "numerator": 9,
+          "denominator": 101,
+          "percent": 8.9
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 200,
+      "context": {
+        "location": "Results",
+        "text": "A total of 200 patients were enrolled and randomly assigned to D-R maintenance (n = 99) or R maintenance alone (n = 101).…the median follow-up duration was 32.3 months (D-R, 33.2 months; R, 30.3 months)"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 32.3,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "Five events (5.1%) of death occurred in the D-R group, as opposed to 9 (8.9%) in the R group, trending favorably for the D-R arm (HR, 0.50; 95% CI, 0.17-1.50) (supplemental Figure 2)."
+      }
+    },
+    {
+      "id": "39331724-os",
+      "cohort": "p500-auriga",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Daratumumab plus lenalidomide",
+      "referenceGroup": "Lenalidomide",
+      "estimate": 0.5,
+      "confidenceInterval": {
+        "lower": 0.17,
+        "upper": 1.5,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 200,
+      "context": {
+        "location": "Results",
+        "text": "A total of 200 patients were enrolled and randomly assigned to D-R maintenance (n = 99) or R maintenance alone (n = 101).…the median follow-up duration was 32.3 months (D-R, 33.2 months; R, 30.3 months)"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 32.3,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "Five events (5.1%) of death occurred in the D-R group, as opposed to 9 (8.9%) in the R group, trending favorably for the D-R arm (HR, 0.50; 95% CI, 0.17-1.50) (supplemental Figure 2)."
+      }
+    },
+    {
+      "id": "39331724-pfs-month",
+      "cohort": "p500-auriga",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "landmark": {
+        "value": 30,
+        "unit": "months"
+      },
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 200,
+      "context": {
+        "location": "Results",
+        "text": "A total of 200 patients were enrolled and randomly assigned to D-R maintenance (n = 99) or R maintenance alone (n = 101).…the median follow-up duration was 32.3 months (D-R, 33.2 months; R, 30.3 months)"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 32.3,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "n": 99,
+          "percent": 82.7,
+          "confidenceInterval": {
+            "lower": 72.8,
+            "upper": 89.3,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Lenalidomide",
+          "n": 101,
+          "percent": 66.4,
+          "confidenceInterval": {
+            "lower": 54,
+            "upper": 76.2,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "The estimated 30-month PFS rate was 82.7% (95% CI, 72.8-89.3) for D-R and 66.4% (95% CI, 54.0-76.2) for R (Figure 4A)."
+      }
+    },
+    {
+      "id": "39331724-stop",
+      "cohort": "p500-auriga-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Stopping any treatment component for any reason",
+      "endpointType": "safety",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "numerator": 32,
+          "denominator": 96,
+          "percent": 33.3
+        },
+        {
+          "group": "Lenalidomide",
+          "numerator": 47,
+          "denominator": 98,
+          "percent": 48
+        }
+      ],
+      "assessment": "Through the primary analysis",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Patients and treatment",
+        "text": "At the time of this analysis, among patients who received treatment (D-R, n = 96; R, n = 98), 33.3% (n = 32) in the D-R group and 48.0% (n = 47) in the R group had discontinued ≥1 component of study treatment."
+      }
+    },
+    {
+      "id": "39331724-grade",
+      "cohort": "p500-auriga-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 adverse events",
+      "endpointType": "safety",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "analysis": "secondary",
+      "context": {
+        "location": "Results",
+        "text": "A total of 194 patients (D-R, n = 96; R, n = 98) received ≥1 dose of study treatment and comprised the safety analysis set."
+      },
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "percent": 74,
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "percent": 67.3,
+          "denominator": 98
+        }
+      ],
+      "assessment": "From consent through 30 days after the last dose, with a seven-day window",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Safety",
+        "text": "Grade 3/4 AEs occurred in 74.0% of patients in the D-R group and 67.3% of patients in the R group."
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "39331724-related",
+      "cohort": "p500-auriga-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related adverse events",
+      "endpointType": "safety",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "analysis": "secondary",
+      "context": {
+        "location": "Results",
+        "text": "A total of 194 patients (D-R, n = 96; R, n = 98) received ≥1 dose of study treatment and comprised the safety analysis set."
+      },
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "percent": 99,
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "percent": 99,
+          "denominator": 98
+        }
+      ],
+      "assessment": "From consent through 30 days after the last dose, with a seven-day window",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Safety",
+        "text": "Treatment-related AEs of any grade were reported in 99.0% of patients in both treatment groups."
+      }
+    },
+    {
+      "id": "39331724-serious",
+      "cohort": "p500-auriga-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "analysis": "secondary",
+      "context": {
+        "location": "Results",
+        "text": "A total of 194 patients (D-R, n = 96; R, n = 98) received ≥1 dose of study treatment and comprised the safety analysis set."
+      },
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "percent": 30.2,
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "percent": 22.4,
+          "denominator": 98
+        }
+      ],
+      "assessment": "From consent through 30 days after the last dose, with a seven-day window",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Safety",
+        "text": "Serious AEs were reported in 30.2% and 22.4% of D-R and R patients, respectively; the most frequent across both groups was pneumonia (4.2% and 4.1%, respectively)."
+      }
+    },
+    {
+      "id": "39331724-ae-stop",
+      "cohort": "p500-auriga-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Adverse events leading to stopping any treatment component",
+      "endpointType": "safety",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "analysis": "secondary",
+      "context": {
+        "location": "Results",
+        "text": "A total of 194 patients (D-R, n = 96; R, n = 98) received ≥1 dose of study treatment and comprised the safety analysis set."
+      },
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "percent": 14.6,
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "percent": 8.2,
+          "denominator": 98
+        }
+      ],
+      "assessment": "From consent through 30 days after the last dose, with a seven-day window",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Safety",
+        "text": "The proportion of patients with AEs leading to treatment discontinuation of any treatment component was 14.6% in the D-R group and 8.2% in the R group, most commonly due to myelodysplastic syndrome (D-R, 2.1%; R, 1.0%) for D-R and peripheral sensory neuropathy (0; 2.0%) for R."
+      }
+    },
+    {
+      "id": "39331724-fatal",
+      "cohort": "p500-auriga-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Fatal adverse events",
+      "endpointType": "safety",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "analysis": "secondary",
+      "context": {
+        "location": "Results",
+        "text": "A total of 194 patients (D-R, n = 96; R, n = 98) received ≥1 dose of study treatment and comprised the safety analysis set."
+      },
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "numerator": 2,
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "numerator": 1,
+          "denominator": 98
+        }
+      ],
+      "assessment": "From consent through 30 days after the last dose, with a seven-day window",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Safety",
+        "text": "AEs with an outcome of death were reported in 2 patients within the D-R group (COVID-19 pneumonia and Legionella pneumonia, n = 1 each) and 1 patient in the R group (COVID-19 pneumonia)."
+      }
+    },
+    {
+      "id": "39331724-cytopenias",
+      "cohort": "p500-auriga-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 cytopenias",
+      "endpointType": "safety",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "analysis": "secondary",
+      "context": {
+        "location": "Results",
+        "text": "A total of 194 patients (D-R, n = 96; R, n = 98) received ≥1 dose of study treatment and comprised the safety analysis set."
+      },
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "percent": 54.2,
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "percent": 46.9,
+          "denominator": 98
+        }
+      ],
+      "assessment": "From consent through 30 days after the last dose, with a seven-day window",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Safety",
+        "text": "Cytopenias of any grade were more common for D-R than for R (75.0% vs 69.4%), including grade 3/4 cytopenias (54.2% vs 46.9%)."
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "39331724-infections",
+      "cohort": "p500-auriga-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 infections",
+      "endpointType": "safety",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "analysis": "secondary",
+      "context": {
+        "location": "Results",
+        "text": "A total of 194 patients (D-R, n = 96; R, n = 98) received ≥1 dose of study treatment and comprised the safety analysis set."
+      },
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "percent": 18.8,
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "percent": 13.3,
+          "denominator": 98
+        }
+      ],
+      "assessment": "From consent through 30 days after the last dose, with a seven-day window",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Safety",
+        "text": "The overall incidence of grade 3/4 infections in the 2 treatment groups was 18.8% and 13.3% for D-R and R, respectively, with the most common being pneumonia (5.2% vs 4.1%)."
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "39331724-spm",
+      "cohort": "p500-auriga-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Second primary malignancies",
+      "endpointType": "safety",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "analysis": "secondary",
+      "context": {
+        "location": "Results",
+        "text": "A total of 194 patients (D-R, n = 96; R, n = 98) received ≥1 dose of study treatment and comprised the safety analysis set."
+      },
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "percent": 7.3,
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "percent": 4.1,
+          "denominator": 98
+        }
+      ],
+      "assessment": "From consent through 30 days after the last dose, with a seven-day window",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Safety",
+        "text": "A total of 7.3% of patients in the D-R group and 4.1% in the R group had SPMs."
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "denominator": 98
+        }
+      ],
+      "events": [
+        {
+          "term": "Neutropenia",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 62,
+              "percent": 64.6
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 60,
+              "percent": 61.2
+            }
+          ]
+        },
+        {
+          "term": "Neutropenia",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 45,
+              "percent": 46.9
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 41,
+              "percent": 41.8
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE, n (%) | D-R (n = 96) | R (n = 98)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Table 2, Neutropenia",
+        "text": "Neutropenia | 62 (64.6) | 45 (46.9) | 60 (61.2) | 41 (41.8)",
+        "tableHeader": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "denominator": 98
+        }
+      ],
+      "events": [
+        {
+          "term": "Leukopenia",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 25,
+              "percent": 26.0
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 29,
+              "percent": 29.6
+            }
+          ]
+        },
+        {
+          "term": "Leukopenia",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 9,
+              "percent": 9.4
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 6,
+              "percent": 6.1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE, n (%) | D-R (n = 96) | R (n = 98)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Table 2, Leukopenia",
+        "text": "Leukopenia | 25 (26.0) | 9 (9.4) | 29 (29.6) | 6 (6.1)",
+        "tableHeader": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "denominator": 98
+        }
+      ],
+      "events": [
+        {
+          "term": "Thrombocytopenia",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 23,
+              "percent": 24.0
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 28,
+              "percent": 28.6
+            }
+          ]
+        },
+        {
+          "term": "Thrombocytopenia",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 3,
+              "percent": 3.1
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 2,
+              "percent": 2.0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE, n (%) | D-R (n = 96) | R (n = 98)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Table 2, Thrombocytopenia",
+        "text": "Thrombocytopenia | 23 (24.0) | 3 (3.1) | 28 (28.6) | 2 (2.0)",
+        "tableHeader": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "denominator": 98
+        }
+      ],
+      "events": [
+        {
+          "term": "Lymphopenia",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 23,
+              "percent": 24.0
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 13,
+              "percent": 13.3
+            }
+          ]
+        },
+        {
+          "term": "Lymphopenia",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 10,
+              "percent": 10.4
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 5,
+              "percent": 5.1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE, n (%) | D-R (n = 96) | R (n = 98)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Table 2, Lymphopenia",
+        "text": "Lymphopenia | 23 (24.0) | 10 (10.4) | 13 (13.3) | 5 (5.1)",
+        "tableHeader": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "denominator": 98
+        }
+      ],
+      "events": [
+        {
+          "term": "Anemia",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 22,
+              "percent": 22.9
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 17,
+              "percent": 17.3
+            }
+          ]
+        },
+        {
+          "term": "Anemia",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 4,
+              "percent": 4.2
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 3,
+              "percent": 3.1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE, n (%) | D-R (n = 96) | R (n = 98)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Table 2, Anemia",
+        "text": "Anemia | 22 (22.9) | 4 (4.2) | 17 (17.3) | 3 (3.1)",
+        "tableHeader": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "denominator": 98
+        }
+      ],
+      "events": [
+        {
+          "term": "Diarrhea",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 59,
+              "percent": 61.5
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 54,
+              "percent": 55.1
+            }
+          ]
+        },
+        {
+          "term": "Diarrhea",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 3,
+              "percent": 3.1
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 5,
+              "percent": 5.1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE, n (%) | D-R (n = 96) | R (n = 98)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Table 2, Diarrhea",
+        "text": "Diarrhea | 59 (61.5) | 3 (3.1) | 54 (55.1) | 5 (5.1)",
+        "tableHeader": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "denominator": 98
+        }
+      ],
+      "events": [
+        {
+          "term": "Fatigue",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 44,
+              "percent": 45.8
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 46,
+              "percent": 46.9
+            }
+          ]
+        },
+        {
+          "term": "Fatigue",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 2,
+              "percent": 2.1
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 3,
+              "percent": 3.1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE, n (%) | D-R (n = 96) | R (n = 98)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Table 2, Fatigue",
+        "text": "Fatigue | 44 (45.8) | 2 (2.1) | 46 (46.9) | 3 (3.1)",
+        "tableHeader": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "denominator": 98
+        }
+      ],
+      "events": [
+        {
+          "term": "Upper respiratory tract infection",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 40,
+              "percent": 41.7
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 26,
+              "percent": 26.5
+            }
+          ]
+        },
+        {
+          "term": "Upper respiratory tract infection",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 0
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE, n (%) | D-R (n = 96) | R (n = 98)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Table 2, Upper respiratory tract infection",
+        "text": "Upper respiratory tract infection | 40 (41.7) | 0 | 26 (26.5) | 0",
+        "tableHeader": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "denominator": 98
+        }
+      ],
+      "events": [
+        {
+          "term": "Cough",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 37,
+              "percent": 38.5
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 36,
+              "percent": 36.7
+            }
+          ]
+        },
+        {
+          "term": "Cough",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 0
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE, n (%) | D-R (n = 96) | R (n = 98)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Table 2, Cough",
+        "text": "Cough | 37 (38.5) | 0 | 36 (36.7) | 0",
+        "tableHeader": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "denominator": 98
+        }
+      ],
+      "events": [
+        {
+          "term": "Hypokalemia",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 33,
+              "percent": 34.4
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 36,
+              "percent": 36.7
+            }
+          ]
+        },
+        {
+          "term": "Hypokalemia",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 7,
+              "percent": 7.3
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 6,
+              "percent": 6.1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE, n (%) | D-R (n = 96) | R (n = 98)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Table 2, Hypokalemia",
+        "text": "Hypokalemia | 33 (34.4) | 7 (7.3) | 36 (36.7) | 6 (6.1)",
+        "tableHeader": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "denominator": 98
+        }
+      ],
+      "events": [
+        {
+          "term": "Arthralgia",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 32,
+              "percent": 33.3
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 36,
+              "percent": 36.7
+            }
+          ]
+        },
+        {
+          "term": "Arthralgia",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 1,
+              "percent": 1.0
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 1,
+              "percent": 1.0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE, n (%) | D-R (n = 96) | R (n = 98)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Table 2, Arthralgia",
+        "text": "Arthralgia | 32 (33.3) | 1 (1.0) | 36 (36.7) | 1 (1.0)",
+        "tableHeader": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "denominator": 98
+        }
+      ],
+      "events": [
+        {
+          "term": "Back pain",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 31,
+              "percent": 32.3
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 20,
+              "percent": 20.4
+            }
+          ]
+        },
+        {
+          "term": "Back pain",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 0
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 1,
+              "percent": 1.0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE, n (%) | D-R (n = 96) | R (n = 98)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Table 2, Back pain",
+        "text": "Back pain | 31 (32.3) | 0 | 20 (20.4) | 1 (1.0)",
+        "tableHeader": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "denominator": 98
+        }
+      ],
+      "events": [
+        {
+          "term": "COVID-19",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 28,
+              "percent": 29.2
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 29,
+              "percent": 29.6
+            }
+          ]
+        },
+        {
+          "term": "COVID-19",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 1,
+              "percent": 1.0
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 3,
+              "percent": 3.1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE, n (%) | D-R (n = 96) | R (n = 98)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Table 2, COVID-19",
+        "text": "COVID-19 | 28 (29.2) | 1 (1.0) | 29 (29.6) | 3 (3.1)",
+        "tableHeader": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "denominator": 98
+        }
+      ],
+      "events": [
+        {
+          "term": "Nausea",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 26,
+              "percent": 27.1
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 26,
+              "percent": 26.5
+            }
+          ]
+        },
+        {
+          "term": "Nausea",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 0
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE, n (%) | D-R (n = 96) | R (n = 98)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Table 2, Nausea",
+        "text": "Nausea | 26 (27.1) | 0 | 26 (26.5) | 0",
+        "tableHeader": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "denominator": 98
+        }
+      ],
+      "events": [
+        {
+          "term": "Nasal congestion",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 25,
+              "percent": 26.0
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 19,
+              "percent": 19.4
+            }
+          ]
+        },
+        {
+          "term": "Nasal congestion",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 0
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE, n (%) | D-R (n = 96) | R (n = 98)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Table 2, Nasal congestion",
+        "text": "Nasal congestion | 25 (26.0) | 0 | 19 (19.4) | 0",
+        "tableHeader": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "denominator": 98
+        }
+      ],
+      "events": [
+        {
+          "term": "Headache",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 24,
+              "percent": 25.0
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 17,
+              "percent": 17.3
+            }
+          ]
+        },
+        {
+          "term": "Headache",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 1,
+              "percent": 1.0
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE, n (%) | D-R (n = 96) | R (n = 98)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Table 2, Headache",
+        "text": "Headache | 24 (25.0) | 1 (1.0) | 17 (17.3) | 0",
+        "tableHeader": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "denominator": 98
+        }
+      ],
+      "events": [
+        {
+          "term": "Constipation",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 22,
+              "percent": 22.9
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 26,
+              "percent": 26.5
+            }
+          ]
+        },
+        {
+          "term": "Constipation",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 0
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE, n (%) | D-R (n = 96) | R (n = 98)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Table 2, Constipation",
+        "text": "Constipation | 22 (22.9) | 0 | 26 (26.5) | 0",
+        "tableHeader": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "denominator": 98
+        }
+      ],
+      "events": [
+        {
+          "term": "Muscle spasms",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 22,
+              "percent": 22.9
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 21,
+              "percent": 21.4
+            }
+          ]
+        },
+        {
+          "term": "Muscle spasms",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 0
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE, n (%) | D-R (n = 96) | R (n = 98)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Table 2, Muscle spasms",
+        "text": "Muscle spasms | 22 (22.9) | 0 | 21 (21.4) | 0",
+        "tableHeader": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "denominator": 98
+        }
+      ],
+      "events": [
+        {
+          "term": "Pain in extremity",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 22,
+              "percent": 22.9
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 17,
+              "percent": 17.3
+            }
+          ]
+        },
+        {
+          "term": "Pain in extremity",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 1,
+              "percent": 1.0
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE, n (%) | D-R (n = 96) | R (n = 98)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Table 2, Pain in extremity",
+        "text": "Pain in extremity | 22 (22.9) | 1 (1.0) | 17 (17.3) | 0",
+        "tableHeader": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "denominator": 98
+        }
+      ],
+      "events": [
+        {
+          "term": "Maculopapular rash",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 21,
+              "percent": 21.9
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 17,
+              "percent": 17.3
+            }
+          ]
+        },
+        {
+          "term": "Maculopapular rash",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 1,
+              "percent": 1.0
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 2,
+              "percent": 2.0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE, n (%) | D-R (n = 96) | R (n = 98)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Table 2, Maculopapular rash",
+        "text": "Maculopapular rash | 21 (21.9) | 1 (1.0) | 17 (17.3) | 2 (2.0)",
+        "tableHeader": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "denominator": 98
+        }
+      ],
+      "events": [
+        {
+          "term": "Hypertension",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 14,
+              "percent": 14.6
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 10,
+              "percent": 10.2
+            }
+          ]
+        },
+        {
+          "term": "Hypertension",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 7,
+              "percent": 7.3
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 4,
+              "percent": 4.1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE, n (%) | D-R (n = 96) | R (n = 98)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Table 2, Hypertension",
+        "text": "Hypertension | 14 (14.6) | 7 (7.3) | 10 (10.2) | 4 (4.1)",
+        "tableHeader": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "denominator": 98
+        }
+      ],
+      "events": [
+        {
+          "term": "Pneumonia",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 10,
+              "percent": 10.4
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 14,
+              "percent": 14.3
+            }
+          ]
+        },
+        {
+          "term": "Pneumonia",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 5,
+              "percent": 5.2
+            },
+            {
+              "group": "Lenalidomide",
+              "n": 4,
+              "percent": 4.1
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE, n (%) | D-R (n = 96) | R (n = 98)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Table 2, Pneumonia",
+        "text": "Pneumonia | 10 (10.4) | 5 (5.2) | 14 (14.3) | 4 (4.1)",
+        "tableHeader": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide",
+          "denominator": 96
+        },
+        {
+          "group": "Lenalidomide",
+          "denominator": 98
+        }
+      ],
+      "events": [
+        {
+          "term": "Infusion-related reactions",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 13,
+              "percent": 13.5
+            }
+          ]
+        },
+        {
+          "term": "Infusion-related reactions",
+          "counts": [
+            {
+              "group": "Daratumumab plus lenalidomide",
+              "n": 0
+            }
+          ],
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE, n (%) | D-R (n = 96) | R (n = 98)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Table 2, Infusion-related reactions",
+        "text": "Infusion-related reactions | 13 (13.5) | 0 | N/A | N/A",
+        "tableHeader": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Any grade | Grade 3/4 | Any grade | Grade 3/4"
+      }
+    },
+    {
+      "id": "39331724-pfs-combination",
+      "cohort": "p500-auriga-combination",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "observed-outcome",
+      "subgroup": {
+        "definition": "Daratumumab plus lenalidomide maintenance",
+        "basis": "assigned-treatment",
+        "containedIn": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy"
+      },
+      "analysis": "interim",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 30,
+        "unit": "months"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 32.3,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 200 patients were enrolled and randomly assigned to D-R maintenance (n = 99) or R maintenance alone (n = 101).…the median follow-up duration was 32.3 months (D-R, 33.2 months; R, 30.3 months)"
+      },
+      "groups": [
+        {
+          "group": "Converted to MRD negative",
+          "percent": 95.2,
+          "confidenceInterval": {
+            "lower": 81.9,
+            "upper": 98.8,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Remained MRD positive",
+          "percent": 69,
+          "confidenceInterval": {
+            "lower": 52.2,
+            "upper": 80.9,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "Estimated 30-month PFS rates were higher for those who achieved MRD-negative conversion by 12 months (D-R, 95.2% [95% CI, 81.9-98.8]; R, 94.1% [95% CI, 65.0-99.1]) compared with those who remained MRD-positive (D-R, 69.0% [95% CI, 52.2-80.9]; R, 59.3% [95% CI, 45.0-71.0])."
+      },
+      "nAnalysed": 99,
+      "endpointDefinition": "From randomisation, grouped by conversion by 12 months. The comparison within an assigned arm depends on a later response."
+    },
+    {
+      "id": "39331724-pfs-lenalidomide",
+      "cohort": "p500-auriga-lenalidomide",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy",
+      "groupBasis": "observed-outcome",
+      "subgroup": {
+        "definition": "Lenalidomide maintenance",
+        "basis": "assigned-treatment",
+        "containedIn": "AURIGA, newly diagnosed myeloma with residual disease after autologous transplant, at least a very good partial response and no prior anti-CD38 therapy"
+      },
+      "analysis": "interim",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 30,
+        "unit": "months"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 32.3,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 200 patients were enrolled and randomly assigned to D-R maintenance (n = 99) or R maintenance alone (n = 101).…the median follow-up duration was 32.3 months (D-R, 33.2 months; R, 30.3 months)"
+      },
+      "groups": [
+        {
+          "group": "Converted to MRD negative",
+          "percent": 94.1,
+          "confidenceInterval": {
+            "lower": 65,
+            "upper": 99.1,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Remained MRD positive",
+          "percent": 59.3,
+          "confidenceInterval": {
+            "lower": 45,
+            "upper": 71,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11775507/",
+        "location": "Results, Efficacy",
+        "text": "Estimated 30-month PFS rates were higher for those who achieved MRD-negative conversion by 12 months (D-R, 95.2% [95% CI, 81.9-98.8]; R, 94.1% [95% CI, 65.0-99.1]) compared with those who remained MRD-positive (D-R, 69.0% [95% CI, 52.2-80.9]; R, 59.3% [95% CI, 45.0-71.0])."
+      },
+      "nAnalysed": 101,
+      "endpointDefinition": "From randomisation, grouped by conversion by 12 months. The comparison within an assigned arm depends on a later response."
+    }
+  ],
+  "39353163": [
+    {
+      "id": "39353163-hb-pps",
+      "cohort": "p500-lu-pps",
+      "kind": "continuous-summary",
+      "endpoint": "Change in haemoglobin concentration",
+      "endpointType": "clinical",
+      "population": "Chemotherapy-induced anaemia during treatment for nonmyeloid cancers in China",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "measure": "Least-squares mean change in haemoglobin",
+      "measureUnit": "g/L",
+      "timepoint": "Baseline to the average over weeks 9 to 13",
+      "groups": [
+        {
+          "group": "Roxadustat",
+          "n": 78,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 17.1,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 13.6,
+              "upper": 20.7
+            }
+          }
+        },
+        {
+          "group": "Recombinant human erythropoietin alfa",
+          "n": 62,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 15.4,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 11.3,
+              "upper": 19.5
+            }
+          }
+        }
+      ],
+      "difference": {
+        "value": 1.7,
+        "confidenceInterval": {
+          "lower": -3.39,
+          "upper": 6.84,
+          "levelPercent": 95
+        }
+      },
+      "context": {
+        "location": "Table 2 and Results, Efficacy",
+        "text": "PPS | N = 78 | — | N = 62 | — | —…The lower bound of the one-sided 97.5% CI (ie, two-sided 95% CI in the in-text tables thereafter) for the difference was –3.39 g/L, greater than the predefined noninferiority margin (–6.6 g/L)."
+      },
+      "hypothesisTest": {
+        "testType": "non-inferiority",
+        "margin": -6.6,
+        "marginScale": "difference"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11708981/",
+        "location": "Table 2, PPS",
+        "text": "LSM (95% two-sided CI) | — | 17.1 (13.6 to 20.7) | — | 15.4 (11.3 to 19.5) | 1.7 (–3.39 to 6.84)",
+        "tableHeader": "Analysis Set | Roxadustat | rHuEPO-α | Treatment Difference in Change From Baseline (95% two-sided CI)"
+      },
+      "analysisSet": "per-protocol",
+      "endpointDefinition": "Primary per-protocol analysis using a repeated measures model. The non-inferiority criterion used the lower bound of a one-sided 97.5% confidence interval."
+    },
+    {
+      "id": "39353163-hb-fas",
+      "cohort": "p500-lu-fas",
+      "kind": "continuous-summary",
+      "endpoint": "Change in haemoglobin concentration",
+      "endpointType": "clinical",
+      "population": "Chemotherapy-induced anaemia during treatment for nonmyeloid cancers in China",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "measure": "Least-squares mean change in haemoglobin",
+      "measureUnit": "g/L",
+      "timepoint": "Baseline to the average over weeks 9 to 13",
+      "groups": [
+        {
+          "group": "Roxadustat",
+          "n": 79,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 17.2,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 13.7,
+              "upper": 20.8
+            }
+          }
+        },
+        {
+          "group": "Recombinant human erythropoietin alfa",
+          "n": 65,
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 14.7,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 10.7,
+              "upper": 18.7
+            }
+          }
+        }
+      ],
+      "difference": {
+        "value": 2.5,
+        "confidenceInterval": {
+          "lower": -2.53,
+          "upper": 7.56,
+          "levelPercent": 95
+        }
+      },
+      "context": {
+        "location": "Table 2 and Results, Efficacy",
+        "text": "FAS | N = 79 | — | N = 65 | — | —…The lower bound of the one-sided 97.5% CI (ie, two-sided 95% CI in the in-text tables thereafter) for the difference was –3.39 g/L, greater than the predefined noninferiority margin (–6.6 g/L)."
+      },
+      "hypothesisTest": {
+        "testType": "non-inferiority",
+        "margin": -6.6,
+        "marginScale": "difference"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11708981/",
+        "location": "Table 2, FAS",
+        "text": "LSM (95% two-sided CI) | — | 17.2 (13.7 to 20.8) | — | 14.7 (10.7 to 18.7) | 2.5 (–2.53 to 7.56)",
+        "tableHeader": "Analysis Set | Roxadustat | rHuEPO-α | Treatment Difference in Change From Baseline (95% two-sided CI)"
+      },
+      "endpointDefinition": "Full analysis set, supporting analysis of the primary outcome."
+    },
+    {
+      "id": "39353163-hb-response",
+      "cohort": "p500-lu-pps",
+      "kind": "reported-percentage",
+      "endpoint": "Haemoglobin increase of at least 10 g/L",
+      "endpointType": "clinical",
+      "population": "Chemotherapy-induced anaemia during treatment for nonmyeloid cancers in China",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Roxadustat",
+          "percent": 88.5,
+          "denominator": 78
+        },
+        {
+          "group": "Recombinant human erythropoietin alfa",
+          "percent": 82.3,
+          "denominator": 62
+        }
+      ],
+      "context": {
+        "location": "Table 2",
+        "text": "PPS | N = 78 | — | N = 62 | — | —"
+      },
+      "difference": {
+        "confidenceBound": {
+          "levelPercent": 97.5,
+          "direction": "lower",
+          "value": -6.4
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11708981/",
+        "location": "Results, Efficacy",
+        "text": "The percentage of patients who achieved a ≥10 g/L increase from baseline in Hb during the treatment period in the PPS population was 88.5% and 82.3% in the roxadustat and rHuEPO-α groups, respectively (Data Supplement, Table S10). The lower bound of the one-sided 97.5% CI for the difference (–6.4%) was greater than –15%, indicating noninferiority of roxadustat."
+      },
+      "endpointDefinition": "Non-inferiority assessed against a margin of −15 percentage points using a one-sided 97.5% confidence bound."
+    },
+    {
+      "id": "39353163-stop",
+      "cohort": "p500-lu-treated",
+      "kind": "observed-proportion",
+      "endpoint": "Stopping study treatment for any reason",
+      "endpointType": "clinical",
+      "population": "Chemotherapy-induced anaemia during treatment for nonmyeloid cancers in China",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Roxadustat",
+          "numerator": 21,
+          "denominator": 81
+        },
+        {
+          "group": "Recombinant human erythropoietin alfa",
+          "numerator": 32,
+          "denominator": 74
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "A total of 307 patients were screened from 44 sites in China: 159 were eligible and randomly assigned, and 155 were treated (roxadustat, n = 81; rHuEPO-α, n = 74; Fig 1; Data Supplement, Fig S1)."
+      },
+      "assessment": "During treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11708981/",
+        "location": "Results, Patients and Treatment",
+        "text": "Fifty-three (33.3%) patients discontinued from study treatment (roxadustat, n = 21; rHuEPO-α, n = 32)."
+      }
+    },
+    {
+      "id": "39353163-any",
+      "cohort": "p500-lu-treated",
+      "kind": "observed-proportion",
+      "endpoint": "Any treatment-emergent adverse event",
+      "endpointType": "safety",
+      "population": "Chemotherapy-induced anaemia during treatment for nonmyeloid cancers in China",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Roxadustat",
+          "numerator": 77,
+          "denominator": 81,
+          "percent": 95.1
+        },
+        {
+          "group": "Recombinant human erythropoietin alfa",
+          "numerator": 69,
+          "denominator": 74,
+          "percent": 93.2
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Category of AEs | Roxadustat (N = 81, PEY = 15.8) | rHuEPO-α (N = 74, PEY = 12.1)"
+      },
+      "analysisSet": "safety",
+      "assessment": "First dose through 28 days after last dose",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11708981/",
+        "location": "Table 3, Any treatment-emergent adverse event",
+        "text": "Patients with any TEAE | 77 (95.1) | 488.4 | 69 (93.2) | 568.4"
+      }
+    },
+    {
+      "id": "39353163-related",
+      "cohort": "p500-lu-treated",
+      "kind": "observed-proportion",
+      "endpoint": "Drug-related adverse events",
+      "endpointType": "safety",
+      "population": "Chemotherapy-induced anaemia during treatment for nonmyeloid cancers in China",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Roxadustat",
+          "numerator": 12,
+          "denominator": 81,
+          "percent": 14.8
+        },
+        {
+          "group": "Recombinant human erythropoietin alfa",
+          "numerator": 13,
+          "denominator": 74,
+          "percent": 17.6
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Category of AEs | Roxadustat (N = 81, PEY = 15.8) | rHuEPO-α (N = 74, PEY = 12.1)"
+      },
+      "analysisSet": "safety",
+      "assessment": "First dose through 28 days after last dose",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11708981/",
+        "location": "Table 3, Drug-related adverse events",
+        "text": "Drug-related TEAEs a | 12 (14.8) | 76.1 | 13 (17.6) | 107.1"
+      }
+    },
+    {
+      "id": "39353163-severe",
+      "cohort": "p500-lu-treated",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher adverse events",
+      "endpointType": "safety",
+      "population": "Chemotherapy-induced anaemia during treatment for nonmyeloid cancers in China",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Roxadustat",
+          "numerator": 44,
+          "denominator": 81,
+          "percent": 54.3
+        },
+        {
+          "group": "Recombinant human erythropoietin alfa",
+          "numerator": 33,
+          "denominator": 74,
+          "percent": 44.6
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Category of AEs | Roxadustat (N = 81, PEY = 15.8) | rHuEPO-α (N = 74, PEY = 12.1)"
+      },
+      "analysisSet": "safety",
+      "assessment": "First dose through 28 days after last dose",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11708981/",
+        "location": "Table 3, Grade 3 or higher adverse events",
+        "text": "TEAEs with CTCAE grade 3 or greater b | 44 (54.3) | 279.1 | 33 (44.6) | 271.8"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "39353163-severe-related",
+      "cohort": "p500-lu-treated",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher drug-related adverse events",
+      "endpointType": "safety",
+      "population": "Chemotherapy-induced anaemia during treatment for nonmyeloid cancers in China",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Roxadustat",
+          "numerator": 2,
+          "denominator": 81,
+          "percent": 2.5
+        },
+        {
+          "group": "Recombinant human erythropoietin alfa",
+          "numerator": 2,
+          "denominator": 74,
+          "percent": 2.7
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Category of AEs | Roxadustat (N = 81, PEY = 15.8) | rHuEPO-α (N = 74, PEY = 12.1)"
+      },
+      "analysisSet": "safety",
+      "assessment": "First dose through 28 days after last dose",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11708981/",
+        "location": "Table 3, Grade 3 or higher drug-related adverse events",
+        "text": "Drug-related TEAEs with CTCAE grade 3 or greater a , b | 2 (2.5) | 12.7 | 2 (2.7) | 16.5"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "39353163-serious",
+      "cohort": "p500-lu-treated",
+      "kind": "observed-proportion",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "population": "Chemotherapy-induced anaemia during treatment for nonmyeloid cancers in China",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Roxadustat",
+          "numerator": 24,
+          "denominator": 81,
+          "percent": 29.6
+        },
+        {
+          "group": "Recombinant human erythropoietin alfa",
+          "numerator": 16,
+          "denominator": 74,
+          "percent": 21.6
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Category of AEs | Roxadustat (N = 81, PEY = 15.8) | rHuEPO-α (N = 74, PEY = 12.1)"
+      },
+      "analysisSet": "safety",
+      "assessment": "First dose through 28 days after last dose",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11708981/",
+        "location": "Table 3, Serious adverse events",
+        "text": "TESAEs | 24 (29.6) | 152.2 | 16 (21.6) | 131.8"
+      }
+    },
+    {
+      "id": "39353163-ae-stop",
+      "cohort": "p500-lu-treated",
+      "kind": "observed-proportion",
+      "endpoint": "Adverse events leading to treatment discontinuation",
+      "endpointType": "safety",
+      "population": "Chemotherapy-induced anaemia during treatment for nonmyeloid cancers in China",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Roxadustat",
+          "numerator": 1,
+          "denominator": 81,
+          "percent": 1.2
+        },
+        {
+          "group": "Recombinant human erythropoietin alfa",
+          "numerator": 3,
+          "denominator": 74,
+          "percent": 4.1
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Category of AEs | Roxadustat (N = 81, PEY = 15.8) | rHuEPO-α (N = 74, PEY = 12.1)"
+      },
+      "analysisSet": "safety",
+      "assessment": "First dose through 28 days after last dose",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11708981/",
+        "location": "Table 3, Adverse events leading to treatment discontinuation",
+        "text": "TEAEs leading to discontinuation of study treatment | 1 (1.2) | 6.3 | 3 (4.1) | 24.7"
+      }
+    },
+    {
+      "id": "39353163-fatal",
+      "cohort": "p500-lu-treated",
+      "kind": "observed-proportion",
+      "endpoint": "Fatal treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "Chemotherapy-induced anaemia during treatment for nonmyeloid cancers in China",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Roxadustat",
+          "numerator": 9,
+          "denominator": 81,
+          "percent": 11.1
+        },
+        {
+          "group": "Recombinant human erythropoietin alfa",
+          "numerator": 2,
+          "denominator": 74,
+          "percent": 2.7
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Category of AEs | Roxadustat (N = 81, PEY = 15.8) | rHuEPO-α (N = 74, PEY = 12.1)"
+      },
+      "analysisSet": "safety",
+      "assessment": "First dose through 28 days after last dose",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11708981/",
+        "location": "Table 3, Fatal treatment-emergent adverse events",
+        "text": "TEAEs leading to death c | 9 (11.1) | 57.1 | 2 (2.7) | 16.5"
+      },
+      "endpointDefinition": "Investigators judged none of the deaths to be related to the study drug."
+    },
+    {
+      "id": "39353163-special",
+      "cohort": "p500-lu-treated",
+      "kind": "observed-proportion",
+      "endpoint": "Adverse events of special interest",
+      "endpointType": "safety",
+      "population": "Chemotherapy-induced anaemia during treatment for nonmyeloid cancers in China",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Roxadustat",
+          "numerator": 2,
+          "denominator": 81,
+          "percent": 2.5
+        },
+        {
+          "group": "Recombinant human erythropoietin alfa",
+          "numerator": 1,
+          "denominator": 74,
+          "percent": 1.4
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Category of AEs | Roxadustat (N = 81, PEY = 15.8) | rHuEPO-α (N = 74, PEY = 12.1)"
+      },
+      "analysisSet": "safety",
+      "assessment": "First dose through 28 days after last dose",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11708981/",
+        "location": "Table 3, Adverse events of special interest",
+        "text": "TEAEs of special interest | 2 (2.5) | 12.7 | 1 (1.4) | 8.2"
+      }
+    },
+    {
+      "id": "39353163-dvt-pe",
+      "cohort": "p500-lu-treated",
+      "kind": "observed-proportion",
+      "endpoint": "Deep vein thrombosis or pulmonary embolism",
+      "endpointType": "safety",
+      "population": "Chemotherapy-induced anaemia during treatment for nonmyeloid cancers in China",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Roxadustat",
+          "numerator": 2,
+          "denominator": 81,
+          "percent": 2.5
+        },
+        {
+          "group": "Recombinant human erythropoietin alfa",
+          "numerator": 1,
+          "denominator": 74,
+          "percent": 1.4
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Category of AEs | Roxadustat (N = 81, PEY = 15.8) | rHuEPO-α (N = 74, PEY = 12.1)"
+      },
+      "analysisSet": "safety",
+      "assessment": "First dose through 28 days after last dose",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11708981/",
+        "location": "Table 3, Deep vein thrombosis or pulmonary embolism",
+        "text": "DVT and PE | 2 (2.5) | 12.7 | 1 (1.4) | 8.2"
+      }
+    },
+    {
+      "id": "39353163-hold",
+      "cohort": "p500-lu-pps",
+      "kind": "stated-comparison",
+      "endpoint": "Chemotherapy dose reduction or hold due to anaemia",
+      "endpointType": "clinical",
+      "population": "Chemotherapy-induced anaemia during treatment for nonmyeloid cancers in China",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "groups": [
+        {
+          "group": "Roxadustat"
+        },
+        {
+          "group": "Recombinant human erythropoietin alfa"
+        }
+      ],
+      "direction": "Neither group needed a reduction or hold for anaemia.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11708981/",
+        "location": "Results, Efficacy",
+        "text": "In the PPS, no chemotherapy dosage reduction/hold due to anemia was reported in either group (Data Supplement, Tables S15-S20; see Data Supplement, Results for additional details)."
+      }
+    },
+    {
+      "id": "39353163-nonresponse",
+      "cohort": "p500-lu",
+      "kind": "stated-comparison",
+      "endpoint": "Red cell transfusion or haemoglobin below 60 g/L from weeks 5 to 13",
+      "endpointType": "clinical",
+      "population": "Chemotherapy-induced anaemia during treatment for nonmyeloid cancers in China",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Roxadustat"
+        },
+        {
+          "group": "Recombinant human erythropoietin alfa"
+        }
+      ],
+      "direction": "The authors described percentages as comparable.",
+      "numbersIn": "Data Supplement, Table S13",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11708981/",
+        "location": "Results, Efficacy",
+        "text": "The percentage of nonresponders (those requiring RBC transfusion or with Hb <60 g/L from weeks 5 to 13) was comparable (Data Supplement, Table S13)."
+      }
+    },
+    {
+      "id": "39353163-hb-consistency",
+      "cohort": "p500-lu-pps",
+      "kind": "effect-modification-claim",
+      "endpoint": "Haemoglobin increase of at least 10 g/L",
+      "endpointType": "clinical",
+      "population": "Chemotherapy-induced anaemia during treatment for nonmyeloid cancers in China",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "contrast": "Roxadustat versus erythropoietin alfa",
+      "modifier": "Tumour type",
+      "strata": [
+        "Lung",
+        "Breast",
+        "Other"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Data Supplement, Table S11",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11708981/",
+        "location": "Results, Efficacy",
+        "text": "Subgroup analyses by tumor type and chemotherapy regimen were generally consistent with the overall population (Data Supplement, Table S11)."
+      },
+      "context": {
+        "location": "Methods, Study Design and Participants",
+        "text": "Participants were stratified for random assignment by screening Hb level (<90 g/L or ≥90 g/L), tumor type (lung, breast, or others), and chemotherapy regimen (platinum v nonplatinum)."
+      }
+    },
+    {
+      "id": "39353163-hb-regimen",
+      "cohort": "p500-lu-pps",
+      "kind": "effect-modification-claim",
+      "endpoint": "Haemoglobin increase of at least 10 g/L",
+      "endpointType": "clinical",
+      "population": "Chemotherapy-induced anaemia during treatment for nonmyeloid cancers in China",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "contrast": "Roxadustat versus erythropoietin alfa",
+      "modifier": "Chemotherapy regimen",
+      "strata": [
+        "Platinum",
+        "Nonplatinum"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Data Supplement, Table S11",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11708981/",
+        "location": "Results, Efficacy",
+        "text": "Subgroup analyses by tumor type and chemotherapy regimen were generally consistent with the overall population (Data Supplement, Table S11)."
+      },
+      "context": {
+        "location": "Methods, Study Design and Participants",
+        "text": "Participants were stratified for random assignment by screening Hb level (<90 g/L or ≥90 g/L), tumor type (lung, breast, or others), and chemotherapy regimen (platinum v nonplatinum)."
+      }
+    }
+  ],
+  "39378385": [
+    {
+      "id": "39378385-cure-cm",
+      "cohort": "checkmate-238-itt",
+      "kind": "continuous-summary",
+      "endpoint": "Modelled cure fraction",
+      "endpointType": "clinical",
+      "population": "CheckMate 238, resected stage IIIB, IIIC or IV melanoma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "measure": "Log-logistic mixture cure model estimate with 95% confidence interval",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 48.3,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 41.8,
+              "upper": 54.9
+            }
+          }
+        },
+        {
+          "group": "Ipilimumab",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 38.2,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 32.7,
+              "upper": 44.1
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Methods, Data and Results, Cure Rate Estimates",
+        "text": "Primary analyses used the RFS data from CheckMate 238 with a minimum follow-up of 5 years.…On the basis of the longest follow-up data, the cure rate differentials between the treatment and control arms were 10.1% (95% CI, 1.3 to 18.8) and 8.7% (95% CI, 0.8 to 16.7) in CheckMate 238 and EORTC 18071, respectively."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 5,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11895827/",
+        "location": "Results, Cure Rate Estimates",
+        "text": "In CheckMate 238, the cure rates estimated from the data set with a minimum follow-up of 5 years were 48.3% (95% CI, 41.8 to 54.9) in the NIVO arm and 38.2% (95% CI, 32.7 to 44.1) in the IPI arm."
+      },
+      "difference": {
+        "value": 10.1,
+        "confidenceInterval": {
+          "lower": 1.3,
+          "upper": 18.8,
+          "levelPercent": 95
+        }
+      }
+    },
+    {
+      "id": "39378385-cure-eortc",
+      "cohort": "p500-eortc",
+      "kind": "continuous-summary",
+      "endpoint": "Modelled cure fraction",
+      "endpointType": "clinical",
+      "population": "EORTC 18071, resected stage III melanoma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "measure": "Log-logistic mixture cure model estimate with 95% confidence interval",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Ipilimumab",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 38,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 32.1,
+              "upper": 44.2
+            }
+          }
+        },
+        {
+          "group": "Placebo",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 29.2,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 24.4,
+              "upper": 34.6
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Methods, Data and Results, Cure Rate Estimates",
+        "text": "The analyses from the EORTC 18071 study used the final RFS data with a median follow-up of 6.9 years.…On the basis of the longest follow-up data, the cure rate differentials between the treatment and control arms were 10.1% (95% CI, 1.3 to 18.8) and 8.7% (95% CI, 0.8 to 16.7) in CheckMate 238 and EORTC 18071, respectively."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 6.9,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11895827/",
+        "location": "Results, Cure Rate Estimates",
+        "text": "In EORTC 18071, the estimated cure rates were 38.0% (95% CI, 32.1 to 44.2) in the IPI arm and 29.2% (95% CI, 24.4 to 34.6) in the placebo arm."
+      },
+      "difference": {
+        "value": 8.7,
+        "confidenceInterval": {
+          "lower": 0.8,
+          "upper": 16.7,
+          "levelPercent": 95
+        }
+      }
+    },
+    {
+      "id": "39378385-cure-cm-stage",
+      "cohort": "p500-cm-stage",
+      "kind": "continuous-summary",
+      "endpoint": "Modelled cure fraction",
+      "endpointType": "clinical",
+      "population": "CheckMate 238, resected stage IIIB, IIIC or IV melanoma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "measure": "Log-logistic mixture cure model estimate with 95% confidence interval",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 46.6,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 38.6,
+              "upper": 54.8
+            }
+          }
+        },
+        {
+          "group": "Ipilimumab",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 39.1,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 32.8,
+              "upper": 45.6
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Methods, Data and Results, Cure Rate Estimates",
+        "text": "Primary analyses used the RFS data from CheckMate 238 with a minimum follow-up of 5 years."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 5,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11895827/",
+        "location": "Results, Cure Rate Estimates",
+        "text": "When restricting the subject populations from the trials to patients with stage IIIB/IIIC disease, the estimated cure rates were 46.6% (95% CI, 38.6 to 54.8) for NIVO and 39.1% (95% CI, 32.8 to 45.6) for IPI in the 5-year data cut of CheckMate 238 and 35.4% (95% CI, 29.6 to 41.6) for IPI and 25.6% (95% CI, 20.7 to 31.0) for placebo in EORTC 18071."
+      },
+      "subgroup": {
+        "definition": "Stage IIIB or IIIC",
+        "basis": "measured-characteristic",
+        "containedIn": "CheckMate 238, resected stage IIIB, IIIC or IV melanoma",
+        "formedAt": "before-randomization"
+      }
+    },
+    {
+      "id": "39378385-cure-eortc-stage",
+      "cohort": "p500-eortc-stage",
+      "kind": "continuous-summary",
+      "endpoint": "Modelled cure fraction",
+      "endpointType": "clinical",
+      "population": "EORTC 18071, resected stage III melanoma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "measure": "Log-logistic mixture cure model estimate with 95% confidence interval",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Ipilimumab",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 35.4,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 29.6,
+              "upper": 41.6
+            }
+          }
+        },
+        {
+          "group": "Placebo",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 25.6,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 20.7,
+              "upper": 31
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Methods, Data and Results, Cure Rate Estimates",
+        "text": "The analyses from the EORTC 18071 study used the final RFS data with a median follow-up of 6.9 years."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 6.9,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11895827/",
+        "location": "Results, Cure Rate Estimates",
+        "text": "When restricting the subject populations from the trials to patients with stage IIIB/IIIC disease, the estimated cure rates were 46.6% (95% CI, 38.6 to 54.8) for NIVO and 39.1% (95% CI, 32.8 to 45.6) for IPI in the 5-year data cut of CheckMate 238 and 35.4% (95% CI, 29.6 to 41.6) for IPI and 25.6% (95% CI, 20.7 to 31.0) for placebo in EORTC 18071."
+      },
+      "subgroup": {
+        "definition": "Stage IIIB or IIIC",
+        "basis": "measured-characteristic",
+        "containedIn": "EORTC 18071, resected stage III melanoma",
+        "formedAt": "before-randomization"
+      }
+    },
+    {
+      "id": "39378385-cure-cm-mut",
+      "cohort": "p500-cm-mut",
+      "kind": "continuous-summary",
+      "endpoint": "Modelled cure fraction",
+      "endpointType": "clinical",
+      "population": "CheckMate 238, resected stage IIIB, IIIC or IV melanoma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "measure": "Log-logistic mixture cure model estimate with 95% confidence interval",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 49,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 39.3,
+              "upper": 58.8
+            }
+          }
+        },
+        {
+          "group": "Ipilimumab",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 42,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 33.8,
+              "upper": 50.6
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Methods, Data and Results, Cure Rate Estimates",
+        "text": "Primary analyses used the RFS data from CheckMate 238 with a minimum follow-up of 5 years."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 5,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11895827/",
+        "location": "Results, Cure Rate Estimates",
+        "text": "On the basis of the data with a minimum follow-up of 5 years, the estimated cure rates were 49.0% (95% CI, 39.3 to 58.8) for NIVO and 42.0% (95% CI, 33.8 to 50.6) for IPI in the BRAF mutant subpopulation, and 41.5% (95% CI, 29.7 to 54.4) for NIVO and 34.7% (95% CI, 26.8 to 43.5) for IPI in the BRAF wild-type subpopulation."
+      },
+      "subgroup": {
+        "definition": "BRAF mutant",
+        "basis": "measured-characteristic",
+        "containedIn": "CheckMate 238, resected stage IIIB, IIIC or IV melanoma",
+        "formedAt": "before-randomization"
+      }
+    },
+    {
+      "id": "39378385-cure-cm-wt",
+      "cohort": "p500-cm-wt",
+      "kind": "continuous-summary",
+      "endpoint": "Modelled cure fraction",
+      "endpointType": "clinical",
+      "population": "CheckMate 238, resected stage IIIB, IIIC or IV melanoma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "measure": "Log-logistic mixture cure model estimate with 95% confidence interval",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 41.5,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 29.7,
+              "upper": 54.4
+            }
+          }
+        },
+        {
+          "group": "Ipilimumab",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 34.7,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 26.8,
+              "upper": 43.5
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Methods, Data and Results, Cure Rate Estimates",
+        "text": "Primary analyses used the RFS data from CheckMate 238 with a minimum follow-up of 5 years."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 5,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11895827/",
+        "location": "Results, Cure Rate Estimates",
+        "text": "On the basis of the data with a minimum follow-up of 5 years, the estimated cure rates were 49.0% (95% CI, 39.3 to 58.8) for NIVO and 42.0% (95% CI, 33.8 to 50.6) for IPI in the BRAF mutant subpopulation, and 41.5% (95% CI, 29.7 to 54.4) for NIVO and 34.7% (95% CI, 26.8 to 43.5) for IPI in the BRAF wild-type subpopulation."
+      },
+      "subgroup": {
+        "definition": "BRAF wild-type",
+        "basis": "measured-characteristic",
+        "containedIn": "CheckMate 238, resected stage IIIB, IIIC or IV melanoma",
+        "formedAt": "before-randomization"
+      }
+    },
+    {
+      "id": "39378385-cure-cm-joint",
+      "cohort": "p500-cm-joint",
+      "kind": "continuous-summary",
+      "endpoint": "Modelled cure fraction",
+      "endpointType": "clinical",
+      "population": "CheckMate 238, resected stage IIIB, IIIC or IV melanoma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "measure": "Log-logistic mixture cure model estimate with 95% confidence interval",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 49.8,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 38,
+              "upper": 61.6
+            }
+          }
+        },
+        {
+          "group": "Ipilimumab",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 43.4,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 34.6,
+              "upper": 52.8
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Methods, Data and Results, Cure Rate Estimates",
+        "text": "Primary analyses used the RFS data from CheckMate 238 with a minimum follow-up of 5 years."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 5,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11895827/",
+        "location": "Results, Cure Rate Estimates",
+        "text": "In a more restricted subset, for BRAF-mutant patients with stage IIIB/IIIC disease in CheckMate 238, the estimated cure rates were 49.8% (95% CI, 38.0 to 61.6) for NIVO and 43.4% (95% CI, 34.6 to 52.8) for IPI."
+      },
+      "subgroup": {
+        "definition": "BRAF mutant and stage IIIB or IIIC",
+        "basis": "measured-characteristic",
+        "containedIn": "CheckMate 238, resected stage IIIB, IIIC or IV melanoma",
+        "formedAt": "before-randomization"
+      }
+    },
+    {
+      "id": "39378385-itc-nivo",
+      "cohort": "p500-melanoma",
+      "kind": "relative-effect",
+      "endpoint": "Odds of modelled cure in the pooled regression",
+      "endpointType": "clinical",
+      "population": "Resected stage III or IV melanoma in CheckMate 238 and EORTC 18071",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "measure": "odds-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 2.33,
+      "confidenceInterval": {
+        "lower": 1.49,
+        "upper": 3.65,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "endpointDefinition": "Indirect comparison across trials using ipilimumab as the common arm. Cure is latent and estimated from recurrence-free survival.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11895827/",
+        "location": "Results, ITC of Cure Rates Between Trials",
+        "text": "Specifically, the odds of being cured were significantly higher for patients treated with NIVO than with placebo (OR, 2.33 [95% CI, 1.49 to 3.65]), consistent with the cure rate estimates obtained separately from the two trials."
+      }
+    },
+    {
+      "id": "39378385-itc-ipi",
+      "cohort": "p500-melanoma",
+      "kind": "relative-effect",
+      "endpoint": "Odds of modelled cure in the pooled regression",
+      "endpointType": "clinical",
+      "population": "Resected stage III or IV melanoma in CheckMate 238 and EORTC 18071",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "measure": "odds-ratio",
+      "group": "Ipilimumab",
+      "referenceGroup": "Placebo",
+      "estimate": 1.55,
+      "confidenceInterval": {
+        "lower": 1.13,
+        "upper": 2.12,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "endpointDefinition": "Indirect comparison across trials using ipilimumab as the common arm. Cure is latent and estimated from recurrence-free survival.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11895827/",
+        "location": "Results, ITC of Cure Rates Between Trials",
+        "text": "The odds of being cured were also significantly higher for patients treated with IPI than with placebo (OR, 1.55 [95% CI, 1.13 to 2.12])."
+      }
+    },
+    {
+      "id": "39378385-itc-age",
+      "cohort": "p500-melanoma",
+      "kind": "relative-effect",
+      "endpoint": "Odds of modelled cure in the pooled regression",
+      "endpointType": "clinical",
+      "population": "Resected stage III or IV melanoma in CheckMate 238 and EORTC 18071",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "measure": "odds-ratio",
+      "group": "Age 65 or older",
+      "referenceGroup": "Under 65",
+      "estimate": 0.67,
+      "confidenceInterval": {
+        "lower": 0.51,
+        "upper": 0.89,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "endpointDefinition": "Indirect comparison across trials using ipilimumab as the common arm. Cure is latent and estimated from recurrence-free survival.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11895827/",
+        "location": "Results, ITC of Cure Rates Between Trials",
+        "text": "Older patients (65 years and older) had significantly lower odds of being cured than their younger counterparts (OR, 0.67 [95% CI, 0.51 to 0.89])."
+      }
+    },
+    {
+      "id": "39378385-itc-stage",
+      "cohort": "p500-melanoma",
+      "kind": "relative-effect",
+      "endpoint": "Odds of modelled cure in the pooled regression",
+      "endpointType": "clinical",
+      "population": "Resected stage III or IV melanoma in CheckMate 238 and EORTC 18071",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "measure": "odds-ratio",
+      "group": "Stage IIIC",
+      "referenceGroup": "Stage IIIB",
+      "estimate": 0.6,
+      "confidenceInterval": {
+        "lower": 0.46,
+        "upper": 0.76,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "endpointDefinition": "Indirect comparison across trials using ipilimumab as the common arm. Cure is latent and estimated from recurrence-free survival.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11895827/",
+        "location": "Results, ITC of Cure Rates Between Trials",
+        "text": "Patients with stage IIIC disease had lower odds of being cured than those with stage IIIB disease (OR, 0.60 [95% CI, 0.46 to 0.76])."
+      }
+    },
+    {
+      "id": "39378385-rfs-overall",
+      "cohort": "checkmate-238-itt",
+      "kind": "continuous-summary",
+      "endpoint": "Modelled median recurrence-free survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 238, resected melanoma, overall population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "measure": "Median recurrence-free survival from the mixture cure model",
+      "measureUnit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 63.1
+          }
+        },
+        {
+          "group": "Ipilimumab",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 20.8
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11895827/",
+        "location": "Results, RFS Estimates From MCMs",
+        "text": "For example, in CheckMate 238, the estimated median RFS in the NIVO arm was 9.9 and 63.1 months for the uncured and overall populations, respectively, whereas the median RFS in the IPI arm was 7.9 and 20.8 months in these respective populations."
+      },
+      "context": {
+        "location": "Methods, Data",
+        "text": "CheckMate 238 was a double-blind phase III randomized controlled trial (RCT) involving 906 patients…Primary analyses used the RFS data from CheckMate 238 with a minimum follow-up of 5 years."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 5,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "39378385-rfs-uncured",
+      "cohort": "p500-cm-uncured",
+      "kind": "continuous-summary",
+      "endpoint": "Modelled median recurrence-free survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 238, resected melanoma, modelled uncured population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "measure": "Median recurrence-free survival from the mixture cure model",
+      "measureUnit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 9.9
+          }
+        },
+        {
+          "group": "Ipilimumab",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 7.9
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11895827/",
+        "location": "Results, RFS Estimates From MCMs",
+        "text": "For example, in CheckMate 238, the estimated median RFS in the NIVO arm was 9.9 and 63.1 months for the uncured and overall populations, respectively, whereas the median RFS in the IPI arm was 7.9 and 20.8 months in these respective populations."
+      },
+      "endpointDefinition": "Latent subgroup defined by the mixture model, not an identifiable group at baseline."
+    },
+    {
+      "id": "39378385-itc-iiia",
+      "cohort": "p500-melanoma",
+      "kind": "stated-comparison",
+      "endpoint": "Odds of modelled cure in the pooled regression",
+      "endpointType": "clinical",
+      "population": "Resected stage III or IV melanoma in CheckMate 238 and EORTC 18071",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "groups": [
+        {
+          "group": "Stage IIIA"
+        },
+        {
+          "group": "Stage IIIB"
+        }
+      ],
+      "direction": "Higher odds than stage IIIB, difference not statistically significant.",
+      "numbersIn": "Figure 5",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11895827/",
+        "location": "Results, ITC of Cure Rates Between Trials",
+        "text": "Patients with stage IIIA and IV disease had higher and lower odds of being cured, respectively, compared with patients with stage IIIB disease although these effects were not found to be statistically significant, likely because of the relatively limited number of stage IIIA and stage IV patients in the pooled population."
+      }
+    },
+    {
+      "id": "39378385-itc-iv",
+      "cohort": "p500-melanoma",
+      "kind": "stated-comparison",
+      "endpoint": "Odds of modelled cure in the pooled regression",
+      "endpointType": "clinical",
+      "population": "Resected stage III or IV melanoma in CheckMate 238 and EORTC 18071",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "groups": [
+        {
+          "group": "Stage IV"
+        },
+        {
+          "group": "Stage IIIB"
+        }
+      ],
+      "direction": "Lower odds than stage IIIB, difference not statistically significant.",
+      "numbersIn": "Figure 5",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11895827/",
+        "location": "Results, ITC of Cure Rates Between Trials",
+        "text": "Patients with stage IIIA and IV disease had higher and lower odds of being cured, respectively, compared with patients with stage IIIB disease although these effects were not found to be statistically significant, likely because of the relatively limited number of stage IIIA and stage IV patients in the pooled population."
+      }
+    }
+  ],
+  "39506905": [
+    {
+      "id": "39506905-dfs",
+      "cohort": "p500-apl",
+      "kind": "landmark-rate",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "Low or intermediate risk acute promyelocytic leukaemia in China after induction with all-trans retinoic acid and arsenic trioxide",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "endpointDefinition": "From enrolment to any relapse or death. The main analysis included participants who started consolidation.",
+      "groups": [
+        {
+          "group": "All-trans retinoic acid plus Realgar-Indigo naturalis formula",
+          "percent": 97
+        },
+        {
+          "group": "All-trans retinoic acid plus arsenic trioxide",
+          "percent": 98
+        }
+      ],
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "difference": {
+        "percentagePoints": -1,
+        "confidenceInterval": {
+          "lower": -4.8,
+          "upper": 6.9,
+          "levelPercent": 95
+        }
+      },
+      "hypothesisTest": {
+        "testType": "non-inferiority",
+        "margin": -10,
+        "marginScale": "percentage-points"
+      },
+      "sourceConflict": {
+        "location": "Methods, Statistics",
+        "text": "This multicenter randomized trial was designed with a non-inferiority margin of -5%, a type I error of 5% (two-sided), and a power of 90%.",
+        "note": "Methods give a margin of −5 percentage points and Results use −10. The abstract reports P<0.01 for non-inferiority. Results also print P=0.98 beside the two survival estimates without labelling it as that test."
+      },
+      "nAnalysed": 108,
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "The ITT analysis included 108 patients who received at least one cycle of consolidation therapy.…The median follow-up time was 29 months (range, 2 to 88) and 62% (67/108) of patients were followed-up for more than 2 years."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 29,
+        "unit": "months"
+      },
+      "timeOrigin": "registration",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11873696/",
+        "location": "Results, Response data",
+        "text": "The primary endpoint of the 2-year DFS was 97% in the ATRA-RIF group and 98% in the ATRA-ATO group in the ITT analysis (P=0.98). The percentage difference in DFS was -1% (95% confidenec interval [CI]: -4.8 to 6.9), confirming the non-inferiority of the ATRA-RIF group based on a non-inferiority margin of -10% (Figure 3)."
+      }
+    },
+    {
+      "id": "39506905-dfs-pp",
+      "cohort": "p500-apl-pp",
+      "kind": "landmark-rate",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "Low or intermediate risk acute promyelocytic leukaemia in China after induction with all-trans retinoic acid and arsenic trioxide",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "per-protocol",
+      "analysisMethod": "per-protocol",
+      "timeOrigin": "registration",
+      "groups": [
+        {
+          "group": "All-trans retinoic acid plus Realgar-Indigo naturalis formula",
+          "n": 47,
+          "percent": 97
+        },
+        {
+          "group": "All-trans retinoic acid plus arsenic trioxide",
+          "n": 47,
+          "percent": 98
+        }
+      ],
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "difference": {
+        "percentagePoints": -1,
+        "confidenceInterval": {
+          "lower": -4.9,
+          "upper": 7,
+          "levelPercent": 95
+        }
+      },
+      "endpointDefinition": "From enrolment to relapse or death in participants who completed planned treatment. The paper does not reconcile its two margins or clarify the printed P=00.99.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11873696/",
+        "location": "Results, Response data",
+        "text": "The per-protocol analysis included 47 patients in the ATRA-RIF group and 47 patients in the ATRA-ATO group who completed treatment as planned. The 2-year DFS was also 97% versus 98% in the ATRA-RIF group and ATRA-ATO group in the per-protocol analysis (P=00.99). The percentage difference between the two groups was -1% (95% CI: -4.9 to 7.0), confirming non-inferiority."
+      }
+    },
+    {
+      "id": "39506905-os",
+      "cohort": "p500-apl",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Low or intermediate risk acute promyelocytic leukaemia in China after induction with all-trans retinoic acid and arsenic trioxide",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "All-trans retinoic acid plus Realgar-Indigo naturalis formula",
+          "percent": 100
+        },
+        {
+          "group": "All-trans retinoic acid plus arsenic trioxide",
+          "percent": 100
+        }
+      ],
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "endpointDefinition": "From enrolment to death from any cause. No deaths occurred among those entering consolidation during follow-up.",
+      "nAnalysed": 108,
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "The ITT analysis included 108 patients who received at least one cycle of consolidation therapy.…The median follow-up time was 29 months (range, 2 to 88) and 62% (67/108) of patients were followed-up for more than 2 years."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 29,
+        "unit": "months"
+      },
+      "timeOrigin": "registration",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11873696/",
+        "location": "Results, Response data",
+        "text": "As of the end of the follow-up period, there have been no deaths or occurrences of secondary malignancies. The 2-year overall survival rate was 100% in both groups."
+      }
+    },
+    {
+      "id": "39506905-relapse",
+      "cohort": "p500-apl",
+      "kind": "observed-proportion",
+      "endpoint": "Relapse during follow-up",
+      "endpointType": "clinical",
+      "population": "Low or intermediate risk acute promyelocytic leukaemia in China after induction with all-trans retinoic acid and arsenic trioxide",
+      "groupBasis": "single-group",
+      "assessment": "Through follow-up",
+      "groups": [
+        {
+          "group": "Both consolidation groups",
+          "numerator": 2,
+          "denominator": 108,
+          "percent": 2
+        }
+      ],
+      "nEvents": 2,
+      "nAnalysed": 108,
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "The ITT analysis included 108 patients who received at least one cycle of consolidation therapy.…The median follow-up time was 29 months (range, 2 to 88) and 62% (67/108) of patients were followed-up for more than 2 years."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 29,
+        "unit": "months"
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11873696/",
+        "location": "Results, Response data",
+        "text": "Two patients experienced APL relapses, giving a cumulative relapse incidence of 2%."
+      }
+    },
+    {
+      "id": "39506905-mcr",
+      "cohort": "p500-apl",
+      "kind": "continuous-summary",
+      "endpoint": "Median time to molecular complete remission",
+      "endpointType": "clinical",
+      "population": "Low or intermediate risk acute promyelocytic leukaemia in China after induction with all-trans retinoic acid and arsenic trioxide",
+      "groupBasis": "assigned-treatment",
+      "measure": "Time to molecular complete remission",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "All-trans retinoic acid plus Realgar-Indigo naturalis formula",
+          "summary": {
+            "statistic": "median",
+            "value": 2
+          }
+        },
+        {
+          "group": "All-trans retinoic acid plus arsenic trioxide",
+          "summary": {
+            "statistic": "median",
+            "value": 1.8
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.41
+      },
+      "nAnalysed": 108,
+      "context": {
+        "location": "Results",
+        "text": "The ITT analysis included 108 patients who received at least one cycle of consolidation therapy."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11873696/",
+        "location": "Results, Response data",
+        "text": "The median time to MCR was 2 months and 1.8 months in the ATRA-RIF and ATRA-ATO arms, respectively (P=0.41)"
+      }
+    },
+    {
+      "id": "39506905-mcr-first",
+      "cohort": "p500-apl",
+      "kind": "observed-proportion",
+      "endpoint": "Molecular complete remission",
+      "endpointType": "clinical",
+      "population": "Low or intermediate risk acute promyelocytic leukaemia in China after induction with all-trans retinoic acid and arsenic trioxide",
+      "groupBasis": "single-group",
+      "assessment": "After one consolidation cycle",
+      "groups": [
+        {
+          "group": "Both consolidation groups",
+          "numerator": 76,
+          "denominator": 108,
+          "percent": 70
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11873696/",
+        "location": "Results, Response data",
+        "text": "The MCR rate reached 70% (76/108) after one cycle of consolidation."
+      }
+    },
+    {
+      "id": "39506905-mcr-four",
+      "cohort": "p500-apl",
+      "kind": "reported-percentage",
+      "endpoint": "Molecular complete remission",
+      "endpointType": "clinical",
+      "population": "Low or intermediate risk acute promyelocytic leukaemia in China after induction with all-trans retinoic acid and arsenic trioxide",
+      "groupBasis": "single-group",
+      "assessment": "After four consolidation cycles",
+      "groups": [
+        {
+          "group": "Both consolidation groups",
+          "percent": 100
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11873696/",
+        "location": "Results, Response data",
+        "text": "The MCR rate achieved 100% after four cycles of consolidation therapy."
+      }
+    },
+    {
+      "id": "39506905-diarrhoea",
+      "cohort": "p500-apl-survey",
+      "kind": "reported-percentage",
+      "endpoint": "Diarrhoea",
+      "endpointType": "safety",
+      "population": "Low or intermediate risk acute promyelocytic leukaemia in China after induction with all-trans retinoic acid and arsenic trioxide",
+      "groupBasis": "assigned-treatment",
+      "context": {
+        "location": "Results",
+        "text": "The adverse event surveys during the consolidation therapy were available for 99 patients (Table 2)."
+      },
+      "nAnalysed": 99,
+      "analysis": "secondary",
+      "assessment": "During consolidation",
+      "groups": [
+        {
+          "group": "All-trans retinoic acid plus Realgar-Indigo naturalis formula",
+          "percent": 18
+        },
+        {
+          "group": "All-trans retinoic acid plus arsenic trioxide",
+          "percent": 6
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.06
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11873696/",
+        "location": "Results, Adverse events and supportive care",
+        "text": "Diarrhea occurred in 18% of the ATRA-RIF group, which appeared to be more than the ATRA-ATO group, but the difference was not statistically significant (18% vs. 6%; P=0.06)."
+      }
+    },
+    {
+      "id": "39506905-white",
+      "cohort": "p500-apl",
+      "kind": "observed-proportion",
+      "endpoint": "Leukocytosis",
+      "endpointType": "safety",
+      "population": "Low or intermediate risk acute promyelocytic leukaemia in China after induction with all-trans retinoic acid and arsenic trioxide",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All-trans retinoic acid plus arsenic trioxide",
+          "numerator": 66,
+          "denominator": 108,
+          "percent": 61
+        }
+      ],
+      "assessment": "During induction before randomisation",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11873696/",
+        "location": "Results, Adverse events and supportive care",
+        "text": "In the induction phase, leukocytosis was developed in 61% (66/108) of patients with a median white blood cell (WBC) count peak of 16.9×109/L (range, 11.8-71.0), and the median time to peak was 6 (range, 3-17) days."
+      }
+    },
+    {
+      "id": "39506905-neut",
+      "cohort": "p500-apl",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or 4 neutropenia lasting over 14 days",
+      "endpointType": "safety",
+      "population": "Low or intermediate risk acute promyelocytic leukaemia in China after induction with all-trans retinoic acid and arsenic trioxide",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All-trans retinoic acid plus arsenic trioxide",
+          "numerator": 13,
+          "denominator": 108,
+          "percent": 12
+        }
+      ],
+      "assessment": "During induction before randomisation",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11873696/",
+        "location": "Results, Adverse events and supportive care",
+        "text": "Grade 3-4 neutropenia and thrombocytopenia that lasted for more than 14 days occurred in 12% (13/108) and 17% (18/108) patients, respectively."
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "39506905-platelets",
+      "cohort": "p500-apl",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or 4 thrombocytopenia lasting over 14 days",
+      "endpointType": "safety",
+      "population": "Low or intermediate risk acute promyelocytic leukaemia in China after induction with all-trans retinoic acid and arsenic trioxide",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All-trans retinoic acid plus arsenic trioxide",
+          "numerator": 18,
+          "denominator": 108,
+          "percent": 17
+        }
+      ],
+      "assessment": "During induction before randomisation",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11873696/",
+        "location": "Results, Adverse events and supportive care",
+        "text": "Grade 3-4 neutropenia and thrombocytopenia that lasted for more than 14 days occurred in 12% (13/108) and 17% (18/108) patients, respectively."
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "39506905-infection",
+      "cohort": "p500-apl",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or 4 infection",
+      "endpointType": "safety",
+      "population": "Low or intermediate risk acute promyelocytic leukaemia in China after induction with all-trans retinoic acid and arsenic trioxide",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All-trans retinoic acid plus arsenic trioxide",
+          "numerator": 21,
+          "denominator": 108,
+          "percent": 19
+        }
+      ],
+      "assessment": "During induction before randomisation",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11873696/",
+        "location": "Results, Adverse events and supportive care",
+        "text": "Grade 3-4 infection was reported in 19% (21/108) of patients."
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    }
+  ]
+}

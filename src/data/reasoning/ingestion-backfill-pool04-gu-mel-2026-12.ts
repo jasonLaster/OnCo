@@ -59,16 +59,16 @@ export const pool04GuMelBackfill: Record<string, SliceAddition> = {
 
 type Contrast = Pick<ResultBindingInput, "intervention" | "comparator" | "comparatorKind">;
 type Inference = NonNullable<ClaimInput["evidence"]>[number]["inference"];
-type Line = string | [string, Record<string, string>];
+type Line = string | [key: string, applicability: Record<string, string>, population?: Situation];
 
 function comparison(slice: SliceAddition, population: Situation, contrast: Contrast) {
   return (endpoint: Endpoint, inference: Inference, lines: Line[], statement: string, limit: string) => {
     const single = inference === "single-arm";
     const kind = endpoint === "adverse-event" ? "safety" : single || inference === "rate-description" ? "rate" : "effect";
     const evidence: NonNullable<ClaimInput["evidence"]> = lines.map((line, i) => {
-      const [key, applicability] = typeof line === "string" ? [line, {}] : line;
+      const [key, applicability, measured = population] = typeof line === "string" ? [line, {}] : line;
       const result = "p04-gu-" + key;
-      slice.bindings.push({ result, population, endpoint, ...contrast });
+      slice.bindings.push({ result, population: measured, endpoint, ...contrast });
       return { result, inference, applicability, direction: "supports",
         ...(i > 0 && { overlapNote: "These estimates come from the same trial and do not provide independent confirmation." }) };
     });
@@ -207,7 +207,9 @@ ignyte(ae, single, ["ignyte-any", "ignyte-g34", "ignyte-death"],
 
 // The existing five-year OS hazard ratio remains in place. The new analyses
 // describe this data cut and do not replace the protocol-specified analysis.
-const kn = comparison(kidney, FIRST_LINE, { intervention: ["pembrolizumab", "axitinib"], comparator: ["sunitinib"], comparatorKind: "active" });
+const keynote426 = (population: Situation) =>
+  comparison(kidney, population, { intervention: ["pembrolizumab", "axitinib"], comparator: ["sunitinib"], comparatorKind: "active" });
+const kn = keynote426(FIRST_LINE);
 const update = { analysis: "The study had already met its endpoints. The investigators conducted no formal hypothesis tests in this follow-up." };
 const biomarker = { analysis: "Exploratory analysis with a prespecified gene expression cutoff in the RNA-evaluable population." };
 const biomarkerLimit = "These exploratory estimates come from patients with usable tumour RNA. The study did not establish an interaction or validate a test for choosing treatment.";
@@ -226,11 +228,16 @@ kn("complete-response", rate, [["kn426-cr", update]],
 kn("treatment-discontinuation", rate, ["kn426-stop"],
   "By the cutoff, 381 of 429 treated patients on pembrolizumab plus axitinib and 406 of 425 on sunitinib had permanently stopped study treatment.",
   "These counts include all reasons for stopping. Disease progression was the most common reason, so the counts cannot measure toxicity alone.");
-kn(os, subgroup, [["kn426-gep-os", biomarker]],
+// Enrolment in a region alone does not place a participant in either RNA subgroup.
+const gepNonLow = keynote426({ ...FIRST_LINE, rccTCellInflamedGep: ["non-low"] });
+const angioLow: Situation = { ...FIRST_LINE, rccAngiogenesisSignature: ["below-median"] };
+const angioHigh: Situation = { ...FIRST_LINE, rccAngiogenesisSignature: ["at-or-above-median"] };
+gepNonLow(os, subgroup, [["kn426-gep-os", biomarker]],
   "In patients with a non-low T-cell-inflamed gene expression profile, the hazard ratio for death was 0.77 with pembrolizumab plus axitinib versus sunitinib.", biomarkerLimit);
-kn(pfs, subgroup, [["kn426-gep-pfs", biomarker]],
+gepNonLow(pfs, subgroup, [["kn426-gep-pfs", biomarker]],
   "In patients with a non-low T-cell-inflamed gene expression profile, the hazard ratio for progression or death was 0.58 with pembrolizumab plus axitinib versus sunitinib.", biomarkerLimit);
-kn(os, subgroup, [["kn426-angio-low-os", biomarker]],
+keynote426(angioLow)(os, subgroup, [["kn426-angio-low-os", biomarker]],
   "With an angiogenesis signature below the median, the hazard ratio for death was 0.69 with pembrolizumab plus axitinib versus sunitinib.", biomarkerLimit);
-kn(pfs, subgroup, [["kn426-angio-low-pfs", biomarker], ["kn426-angio-high-pfs", biomarker]],
+keynote426({ ...FIRST_LINE, rccAngiogenesisSignature: ["below-median", "at-or-above-median"] })(pfs, subgroup,
+  [["kn426-angio-low-pfs", biomarker, angioLow], ["kn426-angio-high-pfs", biomarker, angioHigh]],
   "The hazard ratio for progression or death with pembrolizumab plus axitinib versus sunitinib was 0.62 below the median angiogenesis score and 0.73 at or above it.", biomarkerLimit);

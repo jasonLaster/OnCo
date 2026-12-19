@@ -308,6 +308,10 @@ export const DIMENSIONS = {
   imdcRisk: ["favorable", "intermediate", "poor"],
   /** Histology of the tumour: clear-cell, or any other (papillary, chromophobe, unclassified), which the first-line and adjuvant trials largely excluded. */
   rccHistology: ["clear-cell", "non-clear-cell"],
+  // KEYNOTE-426, Fig. 4 (PMID 40750932). Each signature needs evaluable tumour RNA.
+  // The T-cell profile uses the first tertile and the angiogenesis score uses the median.
+  rccTCellInflamedGep: ["low", "non-low"],
+  rccAngiogenesisSignature: ["below-median", "at-or-above-median"],
   /*
    * Added for diffuse large B-cell lymphoma (src/data/reasoning/dlbcl-treatment), the first haematologic slice. Lymphoma
    * is staged by the line of treatment and by when the last one failed, not by receptor status or pathologic stage.
@@ -997,6 +1001,8 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   melanomaPrimary: { cancers: MELANOMA },
   imdcRisk: { cancers: RCC },
   rccHistology: { cancers: RCC },
+  rccTCellInflamedGep: { cancers: RCC },
+  rccAngiogenesisSignature: { cancers: RCC },
   dlbclLine: { cancers: DLBCL },
   dlbclIpi: { cancers: DLBCL },
   dlbclRelapseTiming: { cancers: DLBCL },

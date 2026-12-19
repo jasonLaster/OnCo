@@ -1,0 +1,4278 @@
+{
+  "39853273": [
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "repeated-measurement",
+      "analysisSet": "evaluable",
+      "kind": "stated-comparison",
+      "groups": [
+        {
+          "group": "Baseline",
+          "n": 52
+        },
+        {
+          "group": "Progression",
+          "n": 52
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Results",
+        "text": "No BTK mutations were detected at baseline (of 52 patients with evaluable samples). At PD, 8 patients (zanubrutinib, n = 5/24 [20.8%]; ibrutinib, n = 3/28 [10.7%]) acquired mutations in BTK (Figure 2; Table 1), and among INV-assessed patients who experienced PD during treatment without a drug hold (n = 33; Figure 1A), 7 patients (zanubrutinib, n = 4/14 [28.6%]; ibrutinib, n = 3/19 [15.8%]) acquired BTK mutations (Figure 1A; Table 1)."
+      },
+      "id": "39853273-baseline-btk",
+      "endpoint": "Detectable BTK mutations at baseline",
+      "direction": "No detectable BTK mutations at baseline. Eight people acquired them by progression.",
+      "nAnalysed": 52
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "received-treatment",
+      "analysisSet": "evaluable",
+      "kind": "reported-percentage",
+      "assessment": "At progression",
+      "groups": [
+        {
+          "group": "Zanubrutinib",
+          "numerator": 5,
+          "denominator": 24,
+          "percent": 20.8
+        },
+        {
+          "group": "Ibrutinib",
+          "numerator": 3,
+          "denominator": 28,
+          "percent": 10.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Results",
+        "text": "At PD, 8 patients (zanubrutinib, n = 5/24 [20.8%]; ibrutinib, n = 3/28 [10.7%]) acquired mutations in BTK (Figure 2; Table 1), and among INV-assessed patients who experienced PD during treatment without a drug hold (n = 33; Figure 1A), 7 patients (zanubrutinib, n = 4/14 [28.6%]; ibrutinib, n = 3/19 [15.8%]) acquired BTK mutations (Figure 1A; Table 1)."
+      },
+      "id": "39853273-btk",
+      "endpoint": "Acquired BTK mutations"
+    },
+    {
+      "cohort": "p506-no-hold",
+      "population": "ALPINE, investigator-assessed progression during treatment without a recent drug hold",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "received-treatment",
+      "analysisSet": "evaluable",
+      "kind": "reported-percentage",
+      "assessment": "At progression",
+      "groups": [
+        {
+          "group": "Zanubrutinib",
+          "numerator": 4,
+          "denominator": 14,
+          "percent": 28.6
+        },
+        {
+          "group": "Ibrutinib",
+          "numerator": 3,
+          "denominator": 19,
+          "percent": 15.8
+        }
+      ],
+      "subgroup": {
+        "definition": "Progression during treatment without a recent drug hold",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Results",
+        "text": "among INV-assessed patients who experienced PD during treatment without a drug hold (n = 33; Figure 1A), 7 patients (zanubrutinib, n = 4/14 [28.6%]; ibrutinib, n = 3/19 [15.8%]) acquired BTK mutations (Figure 1A; Table 1)."
+      },
+      "id": "39853273-btk-no-hold",
+      "endpoint": "Acquired BTK mutations during uninterrupted treatment"
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "kind": "observed-proportion",
+      "assessment": "At progression",
+      "groups": [
+        {
+          "group": "Paired samples",
+          "numerator": 9,
+          "denominator": 52
+        }
+      ],
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Results",
+        "text": "All patients (n = 9) with acquired BTK and/or PLCG2 mutations had PD assessed by both IRC and INV during treatment, except 1 ibrutinib-treated patient who had PD assessed only by INV after treatment."
+      },
+      "id": "39853273-either",
+      "endpoint": "Acquired BTK or PLCG2 mutations"
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "received-treatment",
+      "analysisSet": "evaluable",
+      "kind": "stated-comparison",
+      "groups": [
+        {
+          "group": "Zanubrutinib",
+          "n": 24
+        },
+        {
+          "group": "Ibrutinib",
+          "n": 28
+        }
+      ],
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Results",
+        "text": "Two ibrutinib-treated patients (patients 3 and 4) acquired PLCG2 mutations at PD (Table 1). Patient 3 had both BTK and PLCG2 mutations (Table 1). No PLCG2 mutations were detected in patients treated with zanubrutinib."
+      },
+      "id": "39853273-plcg2",
+      "endpoint": "Acquired PLCG2 mutations",
+      "direction": "No PLCG2 mutations on zanubrutinib. Two people acquired them on ibrutinib.",
+      "nAnalysed": 52
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "received-treatment",
+      "analysisSet": "evaluable",
+      "kind": "reported-percentage",
+      "assessment": "At progression",
+      "groups": [
+        {
+          "group": "Zanubrutinib",
+          "numerator": 3,
+          "denominator": 24,
+          "percent": 12.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Results",
+        "text": "Non-C481 mutations were detected in 12.5% of patients (n = 3/24) who progressed on treatment with zanubrutinib (2 with L528W [CCF = 9.58% and 17.6%] and 1 with A428D [CCF = 37.03%]); these 3 patients had progression while on the study treatment (n = 3/16 [18.8%]; Table 1; Figures 1B and 3)."
+      },
+      "id": "39853273-non-c481",
+      "endpoint": "Non-C481 BTK mutations after zanubrutinib"
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "kind": "reported-percentage",
+      "assessment": "At progression",
+      "groups": [
+        {
+          "group": "BTK single-nucleotide variants",
+          "numerator": 14,
+          "denominator": 18,
+          "percent": 77.8
+        }
+      ],
+      "analysisUnit": "variants",
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "No BTK mutations were observed at baseline; at PD, 8 patients (zanubrutinib, n = 5; ibrutinib, n = 3) acquired 17 BTK mutations, 82.4% (zanubrutinib, n = 11/14; ibrutinib, n = 3/3) at C481.",
+        "note": "The abstract counts fewer variants. The Results also describe an ibrutinib variant of uncertain significance."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Results",
+        "text": "Of 18 single-nucleotide variants in BTK, 77.8% (n = 14/18; zanubrutinib, n = 11/14; ibrutinib, n = 3/4) were at C481 (Figure 1B; Figure 3)."
+      },
+      "id": "39853273-c481",
+      "endpoint": "BTK variants at C481"
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "kind": "reported-percentage",
+      "assessment": "Before treatment",
+      "groups": [
+        {
+          "group": "Paired samples",
+          "numerator": 48,
+          "denominator": 52,
+          "percent": 92.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Results",
+        "text": "At baseline, 92.3% of patients (n = 48/52) had mutations (single-nucleotide variant or indel) in 1 of the 27 CLL driver genes described by Knisbacher et al,38 which were represented on the gene panel used in this study;"
+      },
+      "id": "39853273-drivers-one",
+      "endpoint": "At least one baseline driver gene mutation"
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "kind": "reported-percentage",
+      "assessment": "Before treatment",
+      "groups": [
+        {
+          "group": "Paired samples",
+          "numerator": 32,
+          "denominator": 52,
+          "percent": 61.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Results",
+        "text": "32 of 52 patients (61.5%) had at least 2 driver gene mutations, and the median number of mutations in these patients was 3 (range, 1-5; Figure 2)."
+      },
+      "id": "39853273-drivers-two",
+      "endpoint": "At least two baseline driver gene mutations"
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "received-treatment",
+      "analysisSet": "evaluable",
+      "kind": "observed-proportion",
+      "assessment": "Before treatment",
+      "groups": [
+        {
+          "group": "Zanubrutinib",
+          "numerator": 11,
+          "denominator": 24
+        },
+        {
+          "group": "Ibrutinib",
+          "numerator": 10,
+          "denominator": 28
+        }
+      ],
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Results",
+        "text": "Of the 27 driver genes included in our targeted panel, at baseline, the most frequently detected driver gene mutations were in NOTCH1 (n = 21; zanubrutinib, n = 11; ibrutinib, n = 10), TP53 (n = 19; zanubrutinib, n = 9; ibrutinib, n = 10), BRAF (n = 10, 5 patients in each arm), SF3B1 (n = 8; zanubrutinib, n = 3; ibrutinib, n = 5), and ATM (n = 8; zanubrutinib, n = 2; ibrutinib, n = 6)."
+      },
+      "id": "39853273-driver-notch1",
+      "endpoint": "Baseline NOTCH1 mutation"
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "received-treatment",
+      "analysisSet": "evaluable",
+      "kind": "observed-proportion",
+      "assessment": "Before treatment",
+      "groups": [
+        {
+          "group": "Zanubrutinib",
+          "numerator": 9,
+          "denominator": 24
+        },
+        {
+          "group": "Ibrutinib",
+          "numerator": 10,
+          "denominator": 28
+        }
+      ],
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Results",
+        "text": "Of the 27 driver genes included in our targeted panel, at baseline, the most frequently detected driver gene mutations were in NOTCH1 (n = 21; zanubrutinib, n = 11; ibrutinib, n = 10), TP53 (n = 19; zanubrutinib, n = 9; ibrutinib, n = 10), BRAF (n = 10, 5 patients in each arm), SF3B1 (n = 8; zanubrutinib, n = 3; ibrutinib, n = 5), and ATM (n = 8; zanubrutinib, n = 2; ibrutinib, n = 6)."
+      },
+      "id": "39853273-driver-tp53",
+      "endpoint": "Baseline TP53 mutation"
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "received-treatment",
+      "analysisSet": "evaluable",
+      "kind": "observed-proportion",
+      "assessment": "Before treatment",
+      "groups": [
+        {
+          "group": "Zanubrutinib",
+          "numerator": 5,
+          "denominator": 24
+        },
+        {
+          "group": "Ibrutinib",
+          "numerator": 5,
+          "denominator": 28
+        }
+      ],
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Results",
+        "text": "Of the 27 driver genes included in our targeted panel, at baseline, the most frequently detected driver gene mutations were in NOTCH1 (n = 21; zanubrutinib, n = 11; ibrutinib, n = 10), TP53 (n = 19; zanubrutinib, n = 9; ibrutinib, n = 10), BRAF (n = 10, 5 patients in each arm), SF3B1 (n = 8; zanubrutinib, n = 3; ibrutinib, n = 5), and ATM (n = 8; zanubrutinib, n = 2; ibrutinib, n = 6)."
+      },
+      "id": "39853273-driver-braf",
+      "endpoint": "Baseline BRAF mutation"
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "received-treatment",
+      "analysisSet": "evaluable",
+      "kind": "observed-proportion",
+      "assessment": "Before treatment",
+      "groups": [
+        {
+          "group": "Zanubrutinib",
+          "numerator": 3,
+          "denominator": 24
+        },
+        {
+          "group": "Ibrutinib",
+          "numerator": 5,
+          "denominator": 28
+        }
+      ],
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Results",
+        "text": "Of the 27 driver genes included in our targeted panel, at baseline, the most frequently detected driver gene mutations were in NOTCH1 (n = 21; zanubrutinib, n = 11; ibrutinib, n = 10), TP53 (n = 19; zanubrutinib, n = 9; ibrutinib, n = 10), BRAF (n = 10, 5 patients in each arm), SF3B1 (n = 8; zanubrutinib, n = 3; ibrutinib, n = 5), and ATM (n = 8; zanubrutinib, n = 2; ibrutinib, n = 6)."
+      },
+      "id": "39853273-driver-sf3b1",
+      "endpoint": "Baseline SF3B1 mutation"
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "received-treatment",
+      "analysisSet": "evaluable",
+      "kind": "observed-proportion",
+      "assessment": "Before treatment",
+      "groups": [
+        {
+          "group": "Zanubrutinib",
+          "numerator": 2,
+          "denominator": 24
+        },
+        {
+          "group": "Ibrutinib",
+          "numerator": 6,
+          "denominator": 28
+        }
+      ],
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Results",
+        "text": "Of the 27 driver genes included in our targeted panel, at baseline, the most frequently detected driver gene mutations were in NOTCH1 (n = 21; zanubrutinib, n = 11; ibrutinib, n = 10), TP53 (n = 19; zanubrutinib, n = 9; ibrutinib, n = 10), BRAF (n = 10, 5 patients in each arm), SF3B1 (n = 8; zanubrutinib, n = 3; ibrutinib, n = 5), and ATM (n = 8; zanubrutinib, n = 2; ibrutinib, n = 6)."
+      },
+      "id": "39853273-driver-atm",
+      "endpoint": "Baseline ATM mutation"
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "received-treatment",
+      "analysisSet": "evaluable",
+      "kind": "observed-proportion",
+      "assessment": "At progression",
+      "groups": [
+        {
+          "group": "Zanubrutinib",
+          "numerator": 1,
+          "denominator": 24
+        },
+        {
+          "group": "Ibrutinib",
+          "numerator": 5,
+          "denominator": 28
+        }
+      ],
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Results",
+        "text": "At PD, acquired driver gene mutations were observed in 1 patient in the zanubrutinib arm (who also had TP53 and XPO1 mutations) and 5 patients in the ibrutinib arm (1 with TP53, 1 with SETD2, 1 with SF3B1, and 2 with ASXL1 mutations)."
+      },
+      "id": "39853273-acquired-drivers",
+      "endpoint": "Acquired driver gene mutations"
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "analysisSet": "evaluable",
+      "kind": "observed-proportion",
+      "assessment": "At progression",
+      "groups": [
+        {
+          "group": "Paired samples",
+          "numerator": 10,
+          "denominator": 52
+        }
+      ],
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Results",
+        "text": "Acquired copy number aberrations in driver genes were observed in 10 patients (KRAS [chromosome 12] amp, 3 zanubrutinib; NRAS [chromosome 1] amp, 2 ibrutinib; CDKN1B [chromosome 12] amp, 2 zanubrutinib, 1 ibrutinib; BIRC3 [chromosome 11] del, 2 ibrutinib)."
+      },
+      "id": "39853273-acquired-cna",
+      "endpoint": "Acquired driver gene copy number changes"
+    },
+    {
+      "cohort": "p506-progression",
+      "population": "ALPINE patients with blood samples at progression",
+      "analysis": "exploratory",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "analysisSet": "evaluable",
+      "kind": "reported-percentage",
+      "assessment": "Through the September 2023 cutoff",
+      "groups": [
+        {
+          "group": "Zanubrutinib",
+          "numerator": 18,
+          "denominator": 26,
+          "percent": 69.2
+        },
+        {
+          "group": "Ibrutinib",
+          "numerator": 21,
+          "denominator": 31,
+          "percent": 67.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Results",
+        "text": "Most patients in this study received subsequent lines of therapy after study treatment discontinuation due to disease progression (zanubrutinib arm, 18/26 [69.2%]; ibrutinib arm, 21/31 [67.7%]), including all patients with acquired BTK and/or PLCG2 mutations (according to September 2023 data cutoff)."
+      },
+      "id": "39853273-next-line",
+      "endpoint": "Subsequent therapy after stopping treatment for progression"
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "kind": "continuous-summary",
+      "measure": "Driver gene mutation count",
+      "timepoint": "Baseline",
+      "groups": [
+        {
+          "group": "BTK mutation at progression",
+          "summary": {
+            "statistic": "median",
+            "value": 2,
+            "spread": {
+              "type": "range",
+              "lower": 1,
+              "upper": 4
+            }
+          }
+        },
+        {
+          "group": "Wild-type BTK at progression",
+          "summary": {
+            "statistic": "median",
+            "value": 2,
+            "spread": {
+              "type": "range",
+              "lower": 0,
+              "upper": 5
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.33
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Results",
+        "text": "The median number of baseline driver mutations did not differ between patients who later developed BTK mutations (median, 2 [range, 1-4]) vs patients who retained wild-type BTK at PD (median, 2 [range, 0-5]; P = .33; supplemental Table 7)."
+      },
+      "id": "39853273-driver-count-baseline",
+      "endpoint": "Baseline driver mutation count by BTK status at progression",
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "nAnalysed": 52
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "kind": "continuous-summary",
+      "measure": "Driver gene mutation count",
+      "timepoint": "Progression",
+      "groups": [
+        {
+          "group": "BTK mutation at progression",
+          "summary": {
+            "statistic": "median",
+            "value": 2,
+            "spread": {
+              "type": "range",
+              "lower": 1,
+              "upper": 4
+            }
+          }
+        },
+        {
+          "group": "Wild-type BTK at progression",
+          "summary": {
+            "statistic": "median",
+            "value": 1,
+            "spread": {
+              "type": "range",
+              "lower": 0,
+              "upper": 4
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.08
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Results",
+        "text": "At disease progression, the median number of driver gene mutations was 2 (range, 1-4) in patients with BTK mutations and 1 (range, 0-4) for patients with wild-type BTK (P = .08)."
+      },
+      "id": "39853273-driver-count-progression",
+      "endpoint": "Progression driver mutation count by BTK status at progression",
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "nAnalysed": 52
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "kind": "comparison-test",
+      "groups": [
+        "Acquired BTK or PLCG2 mutation",
+        "Wild type for both genes"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.544,
+        "test": "Fisher exact test"
+      },
+      "endpointDefinition": "Distribution of the baseline characteristic by mutation status at progression.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Supplemental Table 7, BLOODA_ADV-2024-014206-mmc1.pdf, page 9",
+        "text": "MUT 1 (11.1) 3 (7.0) SNV_ASXL1_SCREEN (%) 0.544 WT 8 (88.9) 40 (93.0)"
+      },
+      "id": "39853273-test-snv-asxl1",
+      "endpoint": "Baseline SNV ASXL1 by acquired BTK or PLCG2 mutation status",
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "nAnalysed": 52
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "kind": "comparison-test",
+      "groups": [
+        "Acquired BTK or PLCG2 mutation",
+        "Wild type for both genes"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.615,
+        "test": "Fisher exact test"
+      },
+      "endpointDefinition": "Distribution of the baseline characteristic by mutation status at progression.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Supplemental Table 7, BLOODA_ADV-2024-014206-mmc1.pdf, page 9",
+        "text": "MUT 2 (22.2) 6 (14.0) SNV_ATM_SCREEN (%) 0.615 WT 7 (77.8) 37 (86.0)"
+      },
+      "id": "39853273-test-snv-atm",
+      "endpoint": "Baseline SNV ATM by acquired BTK or PLCG2 mutation status",
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "nAnalysed": 52
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "kind": "comparison-test",
+      "groups": [
+        "Acquired BTK or PLCG2 mutation",
+        "Wild type for both genes"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.99,
+        "test": "Fisher exact test",
+        "relation": "greater-than"
+      },
+      "endpointDefinition": "Distribution of the baseline characteristic by mutation status at progression.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Supplemental Table 7, BLOODA_ADV-2024-014206-mmc1.pdf, page 9",
+        "text": "MUT 0 (0.0) 4 (9.3) SNV_BIRC3_SCREEN (%) >0.99 WT 9 (100.0) 39 (90.7)"
+      },
+      "id": "39853273-test-snv-birc3",
+      "endpoint": "Baseline SNV BIRC3 by acquired BTK or PLCG2 mutation status",
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "nAnalysed": 52
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "kind": "comparison-test",
+      "groups": [
+        "Acquired BTK or PLCG2 mutation",
+        "Wild type for both genes"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.99,
+        "test": "Fisher exact test",
+        "relation": "greater-than"
+      },
+      "endpointDefinition": "Distribution of the baseline characteristic by mutation status at progression.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Supplemental Table 7, BLOODA_ADV-2024-014206-mmc1.pdf, page 9",
+        "text": "MUT 2 (22.2) 8 (18.6) SNV_BRAF_SCREEN (%) >0.99 WT 7 (77.8) 35 (81.4)"
+      },
+      "id": "39853273-test-snv-braf",
+      "endpoint": "Baseline SNV BRAF by acquired BTK or PLCG2 mutation status",
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "nAnalysed": 52
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "kind": "comparison-test",
+      "groups": [
+        "Acquired BTK or PLCG2 mutation",
+        "Wild type for both genes"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.544,
+        "test": "Fisher exact test"
+      },
+      "endpointDefinition": "Distribution of the baseline characteristic by mutation status at progression.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Supplemental Table 7, BLOODA_ADV-2024-014206-mmc1.pdf, page 9",
+        "text": "MUT 1 (11.1) 3 (7.0) SNV_DDX3X_SCREEN (%) 0.544 WT 8 (88.9) 40 (93.0)"
+      },
+      "id": "39853273-test-snv-ddx3x",
+      "endpoint": "Baseline SNV DDX3X by acquired BTK or PLCG2 mutation status",
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "nAnalysed": 52
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "kind": "comparison-test",
+      "groups": [
+        "Acquired BTK or PLCG2 mutation",
+        "Wild type for both genes"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.99,
+        "test": "Fisher exact test",
+        "relation": "greater-than"
+      },
+      "endpointDefinition": "Distribution of the baseline characteristic by mutation status at progression.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Supplemental Table 7, BLOODA_ADV-2024-014206-mmc1.pdf, page 9",
+        "text": "MUT 0 (0.0) 4 (9.3) SNV_KRAS_SCREEN (%) >0.99 WT 9 (100.0) 39 (90.7)"
+      },
+      "id": "39853273-test-snv-kras",
+      "endpoint": "Baseline SNV KRAS by acquired BTK or PLCG2 mutation status",
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "nAnalysed": 52
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "kind": "comparison-test",
+      "groups": [
+        "Acquired BTK or PLCG2 mutation",
+        "Wild type for both genes"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.457,
+        "test": "Fisher exact test"
+      },
+      "endpointDefinition": "Distribution of the baseline characteristic by mutation status at progression.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Supplemental Table 7, BLOODA_ADV-2024-014206-mmc1.pdf, page 9",
+        "text": "MUT 5 (55.6) 16 (37.2) SNV_NOTCH1_SCREEN (%) 0.457 WT 4 (44.4) 27 (62.8)"
+      },
+      "id": "39853273-test-snv-notch1",
+      "endpoint": "Baseline SNV NOTCH1 by acquired BTK or PLCG2 mutation status",
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "nAnalysed": 52
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "kind": "comparison-test",
+      "groups": [
+        "Acquired BTK or PLCG2 mutation",
+        "Wild type for both genes"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.99,
+        "test": "Fisher exact test",
+        "relation": "greater-than"
+      },
+      "endpointDefinition": "Distribution of the baseline characteristic by mutation status at progression.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Supplemental Table 7, BLOODA_ADV-2024-014206-mmc1.pdf, page 9",
+        "text": "MUT 1 (11.1) 7 (16.3) SNV_SF3B1_SCREEN (%) >0.99 WT 8 (88.9) 36 (83.7)"
+      },
+      "id": "39853273-test-snv-sf3b1",
+      "endpoint": "Baseline SNV SF3B1 by acquired BTK or PLCG2 mutation status",
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "nAnalysed": 52
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "kind": "comparison-test",
+      "groups": [
+        "Acquired BTK or PLCG2 mutation",
+        "Wild type for both genes"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.059,
+        "test": "Fisher exact test"
+      },
+      "endpointDefinition": "Distribution of the baseline characteristic by mutation status at progression.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Supplemental Table 7, BLOODA_ADV-2024-014206-mmc1.pdf, page 9",
+        "text": "MUT 6 (66.7) 13 (30.2) SNV_TP53_SCREEN (%) 0.059 WT 3 (33.3) 30 (69.8)"
+      },
+      "id": "39853273-test-snv-tp53",
+      "endpoint": "Baseline SNV TP53 by acquired BTK or PLCG2 mutation status",
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "nAnalysed": 52
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "kind": "comparison-test",
+      "groups": [
+        "Acquired BTK or PLCG2 mutation",
+        "Wild type for both genes"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.99,
+        "test": "Fisher exact test",
+        "relation": "greater-than"
+      },
+      "endpointDefinition": "Distribution of the baseline characteristic by mutation status at progression.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Supplemental Table 7, BLOODA_ADV-2024-014206-mmc1.pdf, page 9",
+        "text": "MUT 1 (11.1) 6 (14.0) SNV_XPO1_SCREEN (%) >0.99 WT 8 (88.9) 37 (86.0)"
+      },
+      "id": "39853273-test-snv-xpo1",
+      "endpoint": "Baseline SNV XPO1 by acquired BTK or PLCG2 mutation status",
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "nAnalysed": 52
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "kind": "comparison-test",
+      "groups": [
+        "Acquired BTK or PLCG2 mutation",
+        "Wild type for both genes"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.13,
+        "test": "Fisher exact test"
+      },
+      "endpointDefinition": "Distribution of the baseline characteristic by mutation status at progression.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Supplemental Table 7, BLOODA_ADV-2024-014206-mmc1.pdf, page 9",
+        "text": "MUT 3 (33.3) 5 (11.6) CNA_ATM_SCREEN (%) 0.13 WT 6 (66.7) 38 (88.4)"
+      },
+      "id": "39853273-test-cna-atm",
+      "endpoint": "Baseline CNA ATM by acquired BTK or PLCG2 mutation status",
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "nAnalysed": 52
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "kind": "comparison-test",
+      "groups": [
+        "Acquired BTK or PLCG2 mutation",
+        "Wild type for both genes"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.178,
+        "test": "Fisher exact test"
+      },
+      "endpointDefinition": "Distribution of the baseline characteristic by mutation status at progression.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Supplemental Table 7, BLOODA_ADV-2024-014206-mmc1.pdf, page 10",
+        "text": "MUT 0 (0.0) 10 (23.3) CNA_CCND2_SCREEN (%) 0.178 WT 9 (100.0) 33 (76.7)"
+      },
+      "id": "39853273-test-cna-ccnd2",
+      "endpoint": "Baseline CNA CCND2 by acquired BTK or PLCG2 mutation status",
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "nAnalysed": 52
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "kind": "comparison-test",
+      "groups": [
+        "Acquired BTK or PLCG2 mutation",
+        "Wild type for both genes"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.574,
+        "test": "Fisher exact test"
+      },
+      "endpointDefinition": "Distribution of the baseline characteristic by mutation status at progression.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Supplemental Table 7, BLOODA_ADV-2024-014206-mmc1.pdf, page 10",
+        "text": "MUT 0 (0.0) 6 (14.0) CNA_KMT2D_SCREEN (%) 0.574 WT 9 (100.0) 37 (86.0)"
+      },
+      "id": "39853273-test-cna-kmt2d",
+      "endpoint": "Baseline CNA KMT2D by acquired BTK or PLCG2 mutation status",
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "nAnalysed": 52
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "kind": "comparison-test",
+      "groups": [
+        "Acquired BTK or PLCG2 mutation",
+        "Wild type for both genes"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.99,
+        "test": "Fisher exact test",
+        "relation": "greater-than"
+      },
+      "endpointDefinition": "Distribution of the baseline characteristic by mutation status at progression.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Supplemental Table 7, BLOODA_ADV-2024-014206-mmc1.pdf, page 10",
+        "text": "MUT 0 (0.0) 3 (7.0) CNA_PTPN11_SCREEN (%) >0.99 WT 9 (100.0) 40 (93.0)"
+      },
+      "id": "39853273-test-cna-ptpn11",
+      "endpoint": "Baseline CNA PTPN11 by acquired BTK or PLCG2 mutation status",
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "nAnalysed": 52
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "kind": "comparison-test",
+      "groups": [
+        "Acquired BTK or PLCG2 mutation",
+        "Wild type for both genes"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.99,
+        "test": "Fisher exact test",
+        "relation": "greater-than"
+      },
+      "endpointDefinition": "Distribution of the baseline characteristic by mutation status at progression.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Supplemental Table 7, BLOODA_ADV-2024-014206-mmc1.pdf, page 10",
+        "text": "MUT 0 (0.0) 3 (7.0) CNA_SETD2_SCREEN (%) >0.99 WT 9 (100.0) 40 (93.0)"
+      },
+      "id": "39853273-test-cna-setd2",
+      "endpoint": "Baseline CNA SETD2 by acquired BTK or PLCG2 mutation status",
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "nAnalysed": 52
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "kind": "comparison-test",
+      "groups": [
+        "Acquired BTK or PLCG2 mutation",
+        "Wild type for both genes"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.275,
+        "test": "Fisher exact test"
+      },
+      "endpointDefinition": "Distribution of the baseline characteristic by mutation status at progression.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Supplemental Table 7, BLOODA_ADV-2024-014206-mmc1.pdf, page 10",
+        "text": "MUT 2 (22.2) 4 (9.3) CNA_TP53_SCREEN (%) 0.275 WT 7 (77.8) 39 (90.7)"
+      },
+      "id": "39853273-test-cna-tp53",
+      "endpoint": "Baseline CNA TP53 by acquired BTK or PLCG2 mutation status",
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "nAnalysed": 52
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "kind": "comparison-test",
+      "groups": [
+        "Acquired BTK or PLCG2 mutation",
+        "Wild type for both genes"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.202,
+        "test": "Fisher exact test"
+      },
+      "endpointDefinition": "Distribution of the baseline characteristic by mutation status at progression.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Supplemental Table 7, BLOODA_ADV-2024-014206-mmc1.pdf, page 10",
+        "text": "with 2 (22.2) 3 (7.0) Chromosome 17p deletion status (%) 0.202 without 7 (77.8) 40 (93.0)"
+      },
+      "id": "39853273-test-chromosome-17p-deletion-status",
+      "endpoint": "Baseline Chromosome 17p deletion status by acquired BTK or PLCG2 mutation status",
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "nAnalysed": 52
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "kind": "comparison-test",
+      "groups": [
+        "Acquired BTK or PLCG2 mutation",
+        "Wild type for both genes"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.322,
+        "test": "Fisher exact test"
+      },
+      "endpointDefinition": "Distribution of the baseline characteristic by mutation status at progression.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Supplemental Table 7, BLOODA_ADV-2024-014206-mmc1.pdf, page 10",
+        "text": "unmutated 9 (100.0) 34 (81.0) IGHV mutational status (%) 0.322 mutated 0 (0.0) 8 (19.0)"
+      },
+      "id": "39853273-test-ighv-mutational-status",
+      "endpoint": "Baseline IGHV mutational status by acquired BTK or PLCG2 mutation status"
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "kind": "comparison-test",
+      "groups": [
+        "Acquired BTK or PLCG2 mutation",
+        "Wild type for both genes"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.147,
+        "test": "Fisher exact test"
+      },
+      "endpointDefinition": "Distribution of the baseline characteristic by mutation status at progression.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Supplemental Table 7, BLOODA_ADV-2024-014206-mmc1.pdf, page 10",
+        "text": "with 4 (66.7) 6 (27.3) Complex karyotypea (%) 0.147 without 2 (33.3) 16 (72.7)"
+      },
+      "id": "39853273-test-complex-karyotype",
+      "endpoint": "Baseline Complex karyotype by acquired BTK or PLCG2 mutation status"
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "kind": "comparison-test",
+      "groups": [
+        "Acquired BTK or PLCG2 mutation",
+        "Wild type for both genes"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.025,
+        "test": "Fisher exact test"
+      },
+      "endpointDefinition": "Comparison of zero or one versus at least two baseline alterations by mutation status at progression.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Supplemental Table 8, BLOODA_ADV-2024-014206-mmc1.pdf, page 11",
+        "text": "0 or 1 1(11.1) 24(55.8) Number of driver gene SNV (%) 0.025 2 or more 8(88.9) 19(44.2)"
+      },
+      "id": "39853273-test-number-of-driver-gene-snv",
+      "endpoint": "Baseline Number of driver gene SNV by acquired BTK or PLCG2 mutation status",
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "nAnalysed": 52,
+      "sourceConflict": {
+        "location": "Results",
+        "text": "32 of 52 patients (61.5%) had at least 2 driver gene mutations, and the median number of mutations in these patients was 3 (range, 1-5; Figure 2).",
+        "note": "The text counts patients with at least two driver gene mutations. The supplemental comparison is restricted to single-nucleotide variants."
+      }
+    },
+    {
+      "cohort": "p506-pairs",
+      "population": "ALPINE, relapsed or refractory chronic lymphocytic leukaemia with paired blood samples at baseline and progression without Richter transformation",
+      "analysis": "exploratory",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "analysisSet": "evaluable",
+      "kind": "comparison-test",
+      "groups": [
+        "Acquired BTK or PLCG2 mutation",
+        "Wild type for both genes"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.99,
+        "test": "Fisher exact test",
+        "relation": "greater-than"
+      },
+      "endpointDefinition": "Comparison of zero or one versus at least two baseline alterations by mutation status at progression.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008693/",
+        "location": "Supplemental Table 8, BLOODA_ADV-2024-014206-mmc1.pdf, page 11",
+        "text": "0 or 1 8(88.9) 37(86.0) Number of driver gene CNA (%) >0.99 2 or more 1(11.1) 6(14.0)"
+      },
+      "id": "39853273-test-number-of-driver-gene-cna",
+      "endpoint": "Baseline Number of driver gene CNA by acquired BTK or PLCG2 mutation status",
+      "context": {
+        "location": "Methods",
+        "text": "For BTK/PLCG2 or CLL driver gene mutation rate analysis, only patients with paired baseline and PD samples and without RT at PD (n = 52; zanubrutinib, n = 24; ibrutinib, n = 28) were included."
+      },
+      "nAnalysed": 52
+    }
+  ],
+  "39854662": [
+    {
+      "cohort": "p506-precious",
+      "population": "PRECIOUS, HER2-positive locally advanced or metastatic breast cancer after pertuzumab, intention-to-treat population",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 25.8,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true,
+        "note": "Final survival report after the primary analysis used the available alpha."
+      },
+      "analysis": "secondary",
+      "context": {
+        "location": "Results",
+        "text": "with 110 patients in the PTC group and 109 patients in the TC group across 93 institutions in Japan (Data Supplement, Table S1). … Of the 110 patients in the PTC group, two were excluded from the intention-to-treat (ITT) population (n = 108). … After a median follow-up of 25.8 months (IQR, 13.2-41.2; an additional 11.6 months from the primary analysis), 61 patients (56.5%) in the PTC group and 77 patients (70.6%) in the TC group died."
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "At the data cutoff date on December 31, 2021, 211 eligible patients were randomly assigned between August 1, 2015, and December 31, 2018, with 110 patients in the PTC group and 109 patients in the TC group across 93 institutions in Japan (Data Supplement, Table S1).",
+        "note": "The total printed here disagrees with the listed randomised arms. The analysis excludes two people from the pertuzumab arm."
+      },
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Pertuzumab, trastuzumab and chemotherapy",
+          "median": 36.2,
+          "n": 108,
+          "confidenceInterval": {
+            "lower": 24.4,
+            "upper": 43,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Trastuzumab and chemotherapy",
+          "median": 26.5,
+          "n": 109,
+          "confidenceInterval": {
+            "lower": 20,
+            "upper": 35,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058362/",
+        "location": "Results",
+        "text": "After a median follow-up of 25.8 months (IQR, 13.2-41.2; an additional 11.6 months from the primary analysis), 61 patients (56.5%) in the PTC group and 77 patients (70.6%) in the TC group died. PTC extended median OS (36.2 months [95% CI, 24.4 to 43.0]) compared with TC (26.5 months [95% CI, 20.0 to 35.0]; unstratified HR, 0.73 [one-sided 95% CI upper limit, 0.97]; Fig 2, [Data Supplement, Table S4])."
+      },
+      "id": "39854662-os-median",
+      "endpoint": "Overall survival"
+    },
+    {
+      "cohort": "p506-precious",
+      "population": "PRECIOUS, HER2-positive locally advanced or metastatic breast cancer after pertuzumab, intention-to-treat population",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 25.8,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true,
+        "note": "Final survival report after the primary analysis used the available alpha."
+      },
+      "analysis": "secondary",
+      "context": {
+        "location": "Discussion",
+        "text": "First, the population analyzed differed: the investigator-assessed PFS (N = 217) was based on the ITT population, whereas the independent reviewer-assessed PFS (N = 203) excluded patients who did not start protocol treatment and lacked imaging assessments by the independent reviewer. Second, the independent review (133 PFS events) had more censored and fewer total PFS events compared with the investigator assessment (190 PFS events) which incorporated both clinical and imaging progression on the basis of RECIST version 1.1 criteria."
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "At the data cutoff date on December 31, 2021, 211 eligible patients were randomly assigned between August 1, 2015, and December 31, 2018, with 110 patients in the PTC group and 109 patients in the TC group across 93 institutions in Japan (Data Supplement, Table S1).",
+        "note": "The total printed here disagrees with the listed randomised arms. The analysis excludes two people from the pertuzumab arm."
+      },
+      "kind": "relative-effect",
+      "group": "Pertuzumab, trastuzumab and chemotherapy",
+      "referenceGroup": "Trastuzumab and chemotherapy",
+      "measure": "hazard-ratio",
+      "estimate": 0.73,
+      "confidenceBound": {
+        "levelPercent": 95,
+        "direction": "upper",
+        "value": 0.97
+      },
+      "nAnalysed": 217,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058362/",
+        "location": "Results",
+        "text": "After a median follow-up of 25.8 months (IQR, 13.2-41.2; an additional 11.6 months from the primary analysis), 61 patients (56.5%) in the PTC group and 77 patients (70.6%) in the TC group died. PTC extended median OS (36.2 months [95% CI, 24.4 to 43.0]) compared with TC (26.5 months [95% CI, 20.0 to 35.0]; unstratified HR, 0.73 [one-sided 95% CI upper limit, 0.97]; Fig 2, [Data Supplement, Table S4])."
+      },
+      "id": "39854662-os-hr",
+      "endpoint": "Overall survival"
+    },
+    {
+      "cohort": "p506-precious",
+      "population": "PRECIOUS, HER2-positive locally advanced or metastatic breast cancer after pertuzumab, intention-to-treat population",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 25.8,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true,
+        "note": "Final survival report after the primary analysis used the available alpha."
+      },
+      "analysis": "primary",
+      "context": {
+        "location": "Results and Discussion",
+        "text": "with 110 patients in the PTC group and 109 patients in the TC group across 93 institutions in Japan (Data Supplement, Table S1). … Of the 110 patients in the PTC group, two were excluded from the intention-to-treat (ITT) population (n = 108). … After a median follow-up of 25.8 months (IQR, 13.2-41.2; an additional 11.6 months from the primary analysis), 61 patients (56.5%) in the PTC group and 77 patients (70.6%) in the TC group died. … the investigator assessment (190 PFS events)"
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "At the data cutoff date on December 31, 2021, 211 eligible patients were randomly assigned between August 1, 2015, and December 31, 2018, with 110 patients in the PTC group and 109 patients in the TC group across 93 institutions in Japan (Data Supplement, Table S1).",
+        "note": "The total printed here disagrees with the listed randomised arms. The analysis excludes two people from the pertuzumab arm."
+      },
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Pertuzumab, trastuzumab and chemotherapy",
+          "median": 5.5,
+          "n": 108,
+          "confidenceInterval": {
+            "lower": 4.1,
+            "upper": 6.5,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Trastuzumab and chemotherapy",
+          "median": 4.2,
+          "n": 109,
+          "confidenceInterval": {
+            "lower": 3.2,
+            "upper": 4.8,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058362/",
+        "location": "Results",
+        "text": "In the updated analysis of investigator-assessed PFS, 94 patients (87.0%) in the PTC group and 96 patients (88.1%) in the TC group had PFS events. PTC showed improvement in median PFS (5.5 months [95% CI, 4.1 to 6.5]) compared with TC (4.2 months [95% CI, 3.2 to 4.8]; stratified HR, 0.81 [one-sided 95% CI upper limit, 1.02]; Fig 4A, [Data Supplement, Table S4])."
+      },
+      "id": "39854662-pfs-median",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "nEvents": 190
+    },
+    {
+      "cohort": "p506-precious",
+      "population": "PRECIOUS, HER2-positive locally advanced or metastatic breast cancer after pertuzumab, intention-to-treat population",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 25.8,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true,
+        "note": "Final survival report after the primary analysis used the available alpha."
+      },
+      "analysis": "primary",
+      "context": {
+        "location": "Results and Discussion",
+        "text": "After a median follow-up of 25.8 months (IQR, 13.2-41.2; an additional 11.6 months from the primary analysis), 61 patients (56.5%) in the PTC group and 77 patients (70.6%) in the TC group died. … the investigator-assessed PFS (N = 217) was based on the ITT population, whereas the independent reviewer-assessed PFS (N = 203) … the investigator assessment (190 PFS events)"
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "At the data cutoff date on December 31, 2021, 211 eligible patients were randomly assigned between August 1, 2015, and December 31, 2018, with 110 patients in the PTC group and 109 patients in the TC group across 93 institutions in Japan (Data Supplement, Table S1).",
+        "note": "The total printed here disagrees with the listed randomised arms. The analysis excludes two people from the pertuzumab arm."
+      },
+      "kind": "relative-effect",
+      "group": "Pertuzumab, trastuzumab and chemotherapy",
+      "referenceGroup": "Trastuzumab and chemotherapy",
+      "measure": "hazard-ratio",
+      "estimate": 0.81,
+      "confidenceBound": {
+        "levelPercent": 95,
+        "direction": "upper",
+        "value": 1.02
+      },
+      "nAnalysed": 217,
+      "nEvents": 190,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058362/",
+        "location": "Results",
+        "text": "In the updated analysis of investigator-assessed PFS, 94 patients (87.0%) in the PTC group and 96 patients (88.1%) in the TC group had PFS events. PTC showed improvement in median PFS (5.5 months [95% CI, 4.1 to 6.5]) compared with TC (4.2 months [95% CI, 3.2 to 4.8]; stratified HR, 0.81 [one-sided 95% CI upper limit, 1.02]; Fig 4A, [Data Supplement, Table S4])."
+      },
+      "id": "39854662-pfs-hr",
+      "endpoint": "Investigator-assessed progression-free survival"
+    },
+    {
+      "cohort": "p506-review",
+      "population": "PRECIOUS, previously treated HER2-positive locally advanced or metastatic breast cancer with independent imaging review",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 25.8,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true,
+        "note": "Final survival report after the primary analysis used the available alpha."
+      },
+      "analysis": "secondary",
+      "context": {
+        "location": "Results",
+        "text": "For the independent reviewer-assessed population, 10 patients in the PTC group (n = 98) and four in the TC group (n = 105) were excluded. … After a median follow-up of 25.8 months (IQR, 13.2-41.2; an additional 11.6 months from the primary analysis), 61 patients (56.5%) in the PTC group and 77 patients (70.6%) in the TC group died."
+      },
+      "sourceConflict": {
+        "location": "Discussion",
+        "text": "Second, the independent review (133 PFS events) had more censored and fewer total PFS events compared with the investigator assessment (190 PFS events) which incorporated both clinical and imaging progression on the basis of RECIST version 1.1 criteria.",
+        "note": "The independent event total differs from the sum of the arm counts in Results."
+      },
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Pertuzumab, trastuzumab and chemotherapy",
+          "median": 4.4,
+          "n": 98
+        },
+        {
+          "group": "Trastuzumab and chemotherapy",
+          "median": 4.4,
+          "n": 105
+        }
+      ],
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058362/",
+        "location": "Abstract",
+        "text": "Median PFS by independent review did not show the difference between the two groups (4.4 v 4.4 months; HR, 1.03 [one side 95% CI upper limit, 1.36])."
+      },
+      "id": "39854662-review-median",
+      "endpoint": "Independent reviewer-assessed progression-free survival"
+    },
+    {
+      "cohort": "p506-review",
+      "population": "PRECIOUS, previously treated HER2-positive locally advanced or metastatic breast cancer with independent imaging review",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 25.8,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true,
+        "note": "Final survival report after the primary analysis used the available alpha."
+      },
+      "analysis": "secondary",
+      "context": {
+        "location": "Results and Discussion",
+        "text": "After a median follow-up of 25.8 months (IQR, 13.2-41.2; an additional 11.6 months from the primary analysis), 61 patients (56.5%) in the PTC group and 77 patients (70.6%) in the TC group died. … the investigator-assessed PFS (N = 217) was based on the ITT population, whereas the independent reviewer-assessed PFS (N = 203)"
+      },
+      "sourceConflict": {
+        "location": "Discussion",
+        "text": "Second, the independent review (133 PFS events) had more censored and fewer total PFS events compared with the investigator assessment (190 PFS events) which incorporated both clinical and imaging progression on the basis of RECIST version 1.1 criteria.",
+        "note": "The independent event total differs from the sum of the arm counts in Results."
+      },
+      "kind": "relative-effect",
+      "group": "Pertuzumab, trastuzumab and chemotherapy",
+      "referenceGroup": "Trastuzumab and chemotherapy",
+      "measure": "hazard-ratio",
+      "estimate": 1.03,
+      "confidenceBound": {
+        "levelPercent": 95,
+        "direction": "upper",
+        "value": 1.36
+      },
+      "nAnalysed": 203,
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058362/",
+        "location": "Abstract",
+        "text": "Median PFS by independent review did not show the difference between the two groups (4.4 v 4.4 months; HR, 1.03 [one side 95% CI upper limit, 1.36])."
+      },
+      "id": "39854662-review-hr",
+      "endpoint": "Independent reviewer-assessed progression-free survival"
+    },
+    {
+      "cohort": "p506-prior-first-line",
+      "population": "PRECIOUS, HER2-positive locally advanced or metastatic breast cancer, subgroup with previous first-line pertuzumab",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "maturity": {
+        "final": true,
+        "note": "Final survival report after the primary analysis used the available alpha."
+      },
+      "kind": "effect-modification-claim",
+      "analysis": "secondary",
+      "contrast": "Pertuzumab, trastuzumab and chemotherapy versus Trastuzumab and chemotherapy",
+      "modifier": "Duration of first-line pertuzumab",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Shorter prior treatment",
+        "Longer prior treatment"
+      ],
+      "claim": "differs",
+      "support": "stratum-estimates",
+      "numbersIn": "Figure 3, duration of previous first-line pertuzumab",
+      "context": {
+        "location": "Discussion",
+        "text": "Subgroup analysis suggested that patients with previous pertuzumab treatment of <180 days may derive less survival benefit from dual HER2 blockade. … First, the population analyzed differed: the investigator-assessed PFS (N = 217) was based on the ITT population, whereas the independent reviewer-assessed PFS (N = 203) excluded patients who did not start protocol treatment and lacked imaging assessments by the independent reviewer."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058362/",
+        "location": "Results",
+        "text": "The OS benefit was consistent across prespecified subgroups, except for the duration of previous pertuzumab as first-line treatment (Fig 3)."
+      },
+      "id": "39854662-os-prior",
+      "endpoint": "Overall survival by duration of previous pertuzumab",
+      "subgroup": {
+        "definition": "Duration of previous first-line pertuzumab",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "endpointDefinition": "Overall survival by duration of first-line pertuzumab. Figure 3 shows 19 and 20 people with less than 180 days of prior treatment and 65 and 66 with at least 180 days."
+    },
+    {
+      "cohort": "p506-precious",
+      "population": "PRECIOUS, HER2-positive locally advanced or metastatic breast cancer after pertuzumab, intention-to-treat population",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 25.8,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true,
+        "note": "Final survival report after the primary analysis used the available alpha."
+      },
+      "kind": "reported-percentage",
+      "assessment": "By the final overall survival cutoff",
+      "groups": [
+        {
+          "group": "Pertuzumab, trastuzumab and chemotherapy",
+          "numerator": 61,
+          "denominator": 108,
+          "percent": 56.5
+        },
+        {
+          "group": "Trastuzumab and chemotherapy",
+          "numerator": 77,
+          "denominator": 109,
+          "percent": 70.6
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "with 110 patients in the PTC group and 109 patients in the TC group across 93 institutions in Japan (Data Supplement, Table S1). … Of the 110 patients in the PTC group, two were excluded from the intention-to-treat (ITT) population (n = 108). … After a median follow-up of 25.8 months (IQR, 13.2-41.2; an additional 11.6 months from the primary analysis), 61 patients (56.5%) in the PTC group and 77 patients (70.6%) in the TC group died."
+      },
+      "analysis": "secondary",
+      "sourceConflict": {
+        "location": "Results",
+        "text": "At the data cutoff date on December 31, 2021, 211 eligible patients were randomly assigned between August 1, 2015, and December 31, 2018, with 110 patients in the PTC group and 109 patients in the TC group across 93 institutions in Japan (Data Supplement, Table S1).",
+        "note": "The total printed here disagrees with the listed randomised arms. The analysis excludes two people from the pertuzumab arm."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058362/",
+        "location": "Results",
+        "text": "After a median follow-up of 25.8 months (IQR, 13.2-41.2; an additional 11.6 months from the primary analysis), 61 patients (56.5%) in the PTC group and 77 patients (70.6%) in the TC group died."
+      },
+      "id": "39854662-os-events",
+      "endpoint": "Deaths"
+    },
+    {
+      "cohort": "p506-precious",
+      "population": "PRECIOUS, HER2-positive locally advanced or metastatic breast cancer after pertuzumab, intention-to-treat population",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 25.8,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true,
+        "note": "Final survival report after the primary analysis used the available alpha."
+      },
+      "kind": "reported-percentage",
+      "assessment": "By the final overall survival cutoff",
+      "groups": [
+        {
+          "group": "Pertuzumab, trastuzumab and chemotherapy",
+          "numerator": 94,
+          "denominator": 108,
+          "percent": 87
+        },
+        {
+          "group": "Trastuzumab and chemotherapy",
+          "numerator": 96,
+          "denominator": 109,
+          "percent": 88.1
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "with 110 patients in the PTC group and 109 patients in the TC group across 93 institutions in Japan (Data Supplement, Table S1). … Of the 110 patients in the PTC group, two were excluded from the intention-to-treat (ITT) population (n = 108). … After a median follow-up of 25.8 months (IQR, 13.2-41.2; an additional 11.6 months from the primary analysis), 61 patients (56.5%) in the PTC group and 77 patients (70.6%) in the TC group died."
+      },
+      "analysis": "primary",
+      "sourceConflict": {
+        "location": "Results",
+        "text": "At the data cutoff date on December 31, 2021, 211 eligible patients were randomly assigned between August 1, 2015, and December 31, 2018, with 110 patients in the PTC group and 109 patients in the TC group across 93 institutions in Japan (Data Supplement, Table S1).",
+        "note": "The total printed here disagrees with the listed randomised arms. The analysis excludes two people from the pertuzumab arm."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058362/",
+        "location": "Results",
+        "text": "In the updated analysis of investigator-assessed PFS, 94 patients (87.0%) in the PTC group and 96 patients (88.1%) in the TC group had PFS events."
+      },
+      "id": "39854662-pfs-events",
+      "endpoint": "Investigator-assessed progression or death"
+    },
+    {
+      "cohort": "p506-review",
+      "population": "PRECIOUS, previously treated HER2-positive locally advanced or metastatic breast cancer with independent imaging review",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 25.8,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true,
+        "note": "Final survival report after the primary analysis used the available alpha."
+      },
+      "kind": "reported-percentage",
+      "assessment": "By the final overall survival cutoff",
+      "groups": [
+        {
+          "group": "Pertuzumab, trastuzumab and chemotherapy",
+          "numerator": 66,
+          "denominator": 98,
+          "percent": 67.3
+        },
+        {
+          "group": "Trastuzumab and chemotherapy",
+          "numerator": 72,
+          "denominator": 105,
+          "percent": 68.6
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "with 110 patients in the PTC group and 109 patients in the TC group across 93 institutions in Japan (Data Supplement, Table S1). … Of the 110 patients in the PTC group, two were excluded from the intention-to-treat (ITT) population (n = 108). For the independent reviewer-assessed population, 10 patients in the PTC group (n = 98) and four in the TC group (n = 105) were excluded. … After a median follow-up of 25.8 months (IQR, 13.2-41.2; an additional 11.6 months from the primary analysis), 61 patients (56.5%) in the PTC group and 77 patients (70.6%) in the TC group died."
+      },
+      "analysis": "secondary",
+      "sourceConflict": {
+        "location": "Discussion",
+        "text": "Second, the independent review (133 PFS events) had more censored and fewer total PFS events compared with the investigator assessment (190 PFS events) which incorporated both clinical and imaging progression on the basis of RECIST version 1.1 criteria.",
+        "note": "The independent event total differs from the sum of the arm counts in Results."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058362/",
+        "location": "Results",
+        "text": "For independent reviewer-assessed PFS, 66 patients (67.3%) in the PTC group and 72 patients (68.6%) in the TC group had PFS events, without difference between the groups (Fig 4B, [Data Supplement, Table S4])."
+      },
+      "id": "39854662-review-events",
+      "endpoint": "Independent reviewer-assessed progression or death"
+    }
+  ],
+  "39874903": [
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 17,
+          "denominator": 149,
+          "percent": 11.4
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "endpointDefinition": "Participants with at least one severe to fatal bleed at the interim cutoff. Repeated episodes count once per person.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "A total of 21 grade 3-5 bleeding/hemorrhage events occurred in 17 patients (11.4%)."
+      },
+      "id": "39874903-bleeding",
+      "endpoint": "Grade 3 to 5 bleeding"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 46,
+          "denominator": 149,
+          "percent": 30.9
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "A total of 60 any-grade bleeding events, most of them low grade, were reported in 46 patients (30.9%) and mainly involved the respiratory (12.8% of patients; of these, only one reported hemoptysis grade 3) and the gastrointestinal (12.1% of patients; of these, 13 reported grade ≥3 events) tract."
+      },
+      "id": "39874903-any-bleeding",
+      "endpoint": "Bleeding of any grade"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 14,
+          "denominator": 149,
+          "percent": 9.4
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "Grade 3-4 bleeding/hemorrhage events were reported in 14 patients (9.4%), considering the maximum toxicity grade."
+      },
+      "id": "39874903-major-bleeding",
+      "endpoint": "Grade 3 or 4 bleeding at maximum grade"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 3,
+          "denominator": 149,
+          "percent": 2.0
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "Overall, among 32 patients with varices, the three fatal events were not reported as related to any drug.",
+        "note": "The account for patients with varices conflicts with the overall attribution of fatal events. The count here includes all causes."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "There were three grade 5 bleeding/hemorrhage events (2.0%; one case of shock hemorrhagic following two gastrointestinal bleeding events, one case of small intestinal hemorrhage, and one of upper gastrointestinal hemorrhage), two of which were deemed related to bevacizumab (Tables 2 and 3; see Supplementary Material S1, available at https://doi.org/10.1016/j.esmoop.2024.104110 for narratives of the three cases). None of the grade 5 bleeding events were evaluated by the investigator as related to atezolizumab (Table 2)."
+      },
+      "id": "39874903-fatal-bleeding",
+      "endpoint": "Fatal bleeding"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "continuous-summary",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "summary": {
+            "statistic": "observed",
+            "value": 0.14,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.08,
+              "upper": 0.21
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "A total of 21 grade 3-5 bleeding/hemorrhage events occurred in 17 patients (11.4%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "The number of patient-years at risk of events (i.e. grade 3-5 treatment-emergent bleeding/hemorrhage) was 154.2, and the annual bleeding/hemorrhage rate was 0.14 (95% CI 0.08-0.21)."
+      },
+      "id": "39874903-bleed-rate",
+      "endpoint": "Annual rate of grade 3 to 5 bleeding episodes",
+      "measure": "Annual rate of grade 3 to 5 bleeding episodes",
+      "measureUnit": "events per patient-year",
+      "timepoint": "Interim cutoff",
+      "endpointDefinition": "All severe to fatal bleeding episodes divided by patient-years at risk, with a 95% confidence interval."
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 143,
+          "denominator": 149,
+          "percent": 96
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "In the safety population, any-grade TEAEs were reported in 143 patients (96.0%) and were related to any treatment in 106 patients (71.1%; Table 4)."
+      },
+      "id": "39874903-ae",
+      "endpoint": "Any treatment-emergent adverse event"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 106,
+          "denominator": 149,
+          "percent": 71.1
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "In the safety population, any-grade TEAEs were reported in 143 patients (96.0%) and were related to any treatment in 106 patients (71.1%; Table 4)."
+      },
+      "id": "39874903-trae",
+      "endpoint": "Any treatment-related adverse event"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 90,
+          "denominator": 149,
+          "percent": 60.4
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "All-cause grade 3-4 TEAEs occurred in 90 patients (60.4%; Table 4)."
+      },
+      "id": "39874903-severe",
+      "endpoint": "Grade 3 or 4 treatment-emergent adverse event"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 60,
+          "denominator": 149,
+          "percent": 40.3
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "Treatment-related grade 3-4 events occurred in 60 patients (40.3%)."
+      },
+      "id": "39874903-severe-related",
+      "endpoint": "Grade 3 or 4 treatment-related adverse event"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 53,
+          "denominator": 149,
+          "percent": 35.6
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "A total of 90 serious TEAEs were reported in 53 patients (35.6%; Table 4): 35 serious TEAEs in 27 patients (18.1%) were related to any treatment component, 9 serious TEAEs in 8 (5.4%) patients were related to atezolizumab, 32 serious TEAEs in 24 patients (16.1%) were related to bevacizumab, and 6 serious TEAEs in 5 (3.4%) patients were related to both atezolizumab and bevacizumab."
+      },
+      "id": "39874903-serious",
+      "endpoint": "Serious treatment-emergent adverse event"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 27,
+          "denominator": 149,
+          "percent": 18.1
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "A total of 90 serious TEAEs were reported in 53 patients (35.6%; Table 4): 35 serious TEAEs in 27 patients (18.1%) were related to any treatment component, 9 serious TEAEs in 8 (5.4%) patients were related to atezolizumab, 32 serious TEAEs in 24 patients (16.1%) were related to bevacizumab, and 6 serious TEAEs in 5 (3.4%) patients were related to both atezolizumab and bevacizumab."
+      },
+      "id": "39874903-serious-related",
+      "endpoint": "Serious treatment-related adverse event"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 14,
+          "denominator": 149,
+          "percent": 9.4
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "Fourteen grade 5 TEAEs occurred in 14 (9.4%) patients (Table 4). None of these fatal TEAEs was considered related to atezolizumab and three were considered related to bevacizumab (shock hemorrhagic event, enterovesical fistula, and small intestinal hemorrhage)."
+      },
+      "id": "39874903-fatal",
+      "endpoint": "Fatal treatment-emergent adverse event"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 23,
+          "denominator": 149,
+          "percent": 15.4
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "A total of 37 imTEAEs were reported in 23 (15.4%) patients."
+      },
+      "id": "39874903-immune",
+      "endpoint": "Immune-mediated treatment-emergent event"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 9,
+          "denominator": 149,
+          "percent": 6
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "A total of nine imTEAEs grade 3-4 were reported in 9 (6.0%) patients."
+      },
+      "id": "39874903-immune-severe",
+      "endpoint": "Grade 3 or 4 immune-mediated event"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 57,
+          "denominator": 149,
+          "percent": 38.3
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "A total of 86 AESIs were reported in 57 patients (38.3%; Table 4). Thirty-four serious AESI occurred in 27 patients (18.1%) and 24 of them in 19 patients were related to any study treatment component."
+      },
+      "id": "39874903-special",
+      "endpoint": "Adverse event of special interest"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 49,
+          "denominator": 149,
+          "percent": 32.9
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "Seventy-two grade 3-4 AESIs were reported in 49 (32.9%) patients, and 49 grade 3 or 4 AESIs in 38 (25.5%) patients were related to any study treatment component (Table 4)."
+      },
+      "id": "39874903-special-severe",
+      "endpoint": "Grade 3 or 4 event of special interest"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 38,
+          "denominator": 149,
+          "percent": 25.5
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "Seventy-two grade 3-4 AESIs were reported in 49 (32.9%) patients, and 49 grade 3 or 4 AESIs in 38 (25.5%) patients were related to any study treatment component (Table 4)."
+      },
+      "id": "39874903-special-severe-related",
+      "endpoint": "Grade 3 or 4 treatment-related event of special interest"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 4,
+          "denominator": 149,
+          "percent": 2.7
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "Four AESIs in 4 (2.7%) patients were fatal, and three of them in 3 (2.0%) patients were related to bevacizumab (Table 4)."
+      },
+      "id": "39874903-special-fatal",
+      "endpoint": "Fatal event of special interest"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 44,
+          "denominator": 149,
+          "percent": 29.5
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "TEAEs leading to permanent discontinuation of any study treatment were 59, and occurred in 44 (29.5%) patients; 36 events in 30 (20.1%) patients led to the permanent discontinuation of both treatments (Table 5)."
+      },
+      "id": "39874903-stop-any",
+      "endpoint": "Permanent discontinuation of at least one drug after an adverse event"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 30,
+          "denominator": 149,
+          "percent": 20.1
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "TEAEs leading to permanent discontinuation of any study treatment were 59, and occurred in 44 (29.5%) patients; 36 events in 30 (20.1%) patients led to the permanent discontinuation of both treatments (Table 5)."
+      },
+      "id": "39874903-stop-both",
+      "endpoint": "Permanent discontinuation of both drugs after an adverse event"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 32,
+          "denominator": 149,
+          "percent": 21.5
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "TEAEs | Overall, n (%) | Discontinuation of atezolizumab, n (%) | Discontinuation of bevacizumab, n (%) | Discontinuation of both, n (%)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Table 5",
+        "text": "TEAEs leading to permanent discontinuation of any study treatment | 44 (29.5) | 32 (21.5) | 42 (28.2) | 30 (20.1)"
+      },
+      "id": "39874903-permanent-discontinuation-atezolizumab",
+      "endpoint": "Permanent discontinuation of atezolizumab after an adverse event"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 42,
+          "denominator": 149,
+          "percent": 28.2
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "TEAEs | Overall, n (%) | Discontinuation of atezolizumab, n (%) | Discontinuation of bevacizumab, n (%) | Discontinuation of both, n (%)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Table 5",
+        "text": "TEAEs leading to permanent discontinuation of any study treatment | 44 (29.5) | 32 (21.5) | 42 (28.2) | 30 (20.1)"
+      },
+      "id": "39874903-permanent-discontinuation-bevacizumab",
+      "endpoint": "Permanent discontinuation of bevacizumab after an adverse event"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 76,
+          "denominator": 149,
+          "percent": 51
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "TEAEs | Overall, n (%) | Discontinuation of atezolizumab, n (%) | Discontinuation of bevacizumab, n (%) | Discontinuation of both, n (%)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Table 5",
+        "text": "TEAEs leading to temporary interruptions of any study treatment | 94 (63.1) | 76 (51.0) | 83 (55.7) | 57 (38.3)"
+      },
+      "id": "39874903-temporary-interruption-atezolizumab",
+      "endpoint": "Temporary interruption of atezolizumab after an adverse event"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 83,
+          "denominator": 149,
+          "percent": 55.7
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "TEAEs | Overall, n (%) | Discontinuation of atezolizumab, n (%) | Discontinuation of bevacizumab, n (%) | Discontinuation of both, n (%)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Table 5",
+        "text": "TEAEs leading to temporary interruptions of any study treatment | 94 (63.1) | 76 (51.0) | 83 (55.7) | 57 (38.3)"
+      },
+      "id": "39874903-temporary-interruption-bevacizumab",
+      "endpoint": "Temporary interruption of bevacizumab after an adverse event"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 57,
+          "denominator": 149,
+          "percent": 38.3
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "TEAEs | Overall, n (%) | Discontinuation of atezolizumab, n (%) | Discontinuation of bevacizumab, n (%) | Discontinuation of both, n (%)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Table 5",
+        "text": "TEAEs leading to temporary interruptions of any study treatment | 94 (63.1) | 76 (51.0) | 83 (55.7) | 57 (38.3)"
+      },
+      "id": "39874903-temporary-interruption-both",
+      "endpoint": "Temporary interruption of both drugs after an adverse event"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 94,
+          "denominator": 149,
+          "percent": 63.1
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "TEAEs | Overall, n (%) | Discontinuation of atezolizumab, n (%) | Discontinuation of bevacizumab, n (%) | Discontinuation of both, n (%)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Table 5",
+        "text": "TEAEs leading to temporary interruptions of any study treatment | 94 (63.1) | 76 (51.0) | 83 (55.7) | 57 (38.3)"
+      },
+      "id": "39874903-temporary-interruption-either",
+      "endpoint": "Temporary interruption of at least one drug after an adverse event"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 13,
+          "denominator": 149,
+          "percent": 8.7
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Table 3",
+        "text": "Gastrointestinal disorders | 13 (8.7)/16"
+      },
+      "id": "39874903-bleed-gastrointestinal",
+      "endpoint": "Grade 3 to 5 bleeding classified under gastrointestinal disorders"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 1,
+          "denominator": 149,
+          "percent": 0.7
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Table 3",
+        "text": "Respiratory, thoracic, and mediastinal disorders | 1 (0.7)/1"
+      },
+      "id": "39874903-bleed-respiratory",
+      "endpoint": "Grade 3 to 5 bleeding classified under respiratory, thoracic, and mediastinal disorders"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 1,
+          "denominator": 149,
+          "percent": 0.7
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Table 3",
+        "text": "Skin and subcutaneous tissue disorders | 1 (0.7)/1"
+      },
+      "id": "39874903-bleed-skin",
+      "endpoint": "Grade 3 to 5 bleeding classified under skin and subcutaneous tissue disorders"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "cohort": "p506-treated",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 3,
+          "denominator": 149,
+          "percent": 2
+        }
+      ],
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Table 3",
+        "text": "Vascular disorders | 3 (2.0)/3"
+      },
+      "id": "39874903-bleed-vascular",
+      "endpoint": "Grade 3 to 5 bleeding classified under vascular disorders"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy with baseline varices",
+      "cohort": "p506-varices",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "assessment": "From first treatment through the interim cutoff",
+      "groups": [
+        {
+          "group": "Macrovascular invasion",
+          "numerator": 6,
+          "denominator": 11,
+          "percent": 54.5
+        },
+        {
+          "group": "No macrovascular invasion",
+          "numerator": 8,
+          "denominator": 21,
+          "percent": 38.1
+        }
+      ],
+      "subgroup": {
+        "definition": "Varices at baseline",
+        "basis": "measured-characteristic",
+        "containedIn": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "Among the 11 patients with varices and concomitant macrovascular invasion (MVI) at baseline, 6 (54.5%) reported bleeding events, which were grade ≥3 in 4 patients (36.4%). Among the 21 patients with varices and without MVI, 8 (38.1%) patients reported bleeding events, which were grade ≥3 in 6 (28.6%) cases."
+      },
+      "id": "39874903-varices-any",
+      "endpoint": "Any bleeding with baseline varices by macrovascular invasion"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy with baseline varices",
+      "cohort": "p506-varices",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "assessment": "From first treatment through the interim cutoff",
+      "groups": [
+        {
+          "group": "Macrovascular invasion",
+          "numerator": 4,
+          "denominator": 11,
+          "percent": 36.4
+        },
+        {
+          "group": "No macrovascular invasion",
+          "numerator": 6,
+          "denominator": 21,
+          "percent": 28.6
+        }
+      ],
+      "subgroup": {
+        "definition": "Varices at baseline",
+        "basis": "measured-characteristic",
+        "containedIn": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "Among the 11 patients with varices and concomitant macrovascular invasion (MVI) at baseline, 6 (54.5%) reported bleeding events, which were grade ≥3 in 4 patients (36.4%). Among the 21 patients with varices and without MVI, 8 (38.1%) patients reported bleeding events, which were grade ≥3 in 6 (28.6%) cases."
+      },
+      "id": "39874903-varices-severe",
+      "endpoint": "Grade 3 to 5 bleeding with baseline varices by macrovascular invasion"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, evaluable stage B patients by previous locoregional therapy",
+      "cohort": "p506-b-safety",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "kind": "reported-percentage",
+      "assessment": "From first treatment through the interim cutoff",
+      "groups": [
+        {
+          "group": "Prior locoregional therapy",
+          "numerator": 20,
+          "denominator": 20,
+          "percent": 100.0
+        },
+        {
+          "group": "No prior locoregional therapy",
+          "numerator": 27,
+          "denominator": 28,
+          "percent": 96.4
+        }
+      ],
+      "context": {
+        "location": "Supplementary Table 4, mmc1.docx, page 1",
+        "text": "Evaluable patients | 20 | 28"
+      },
+      "subgroup": {
+        "definition": "Barcelona Clinic Liver Cancer stage B",
+        "basis": "measured-characteristic",
+        "containedIn": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 4, mmc1.docx, page 1",
+        "text": "Any TEAEs G3 or G4 | 20 (100)/139 13 (65.0)/25 | 27 (96.4)/189 14 (50.0)/33"
+      },
+      "id": "39874903-bclc-teae0",
+      "endpoint": "Treatment-emergent adverse event"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, evaluable stage B patients by previous locoregional therapy",
+      "cohort": "p506-b-safety",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "kind": "reported-percentage",
+      "assessment": "From first treatment through the interim cutoff",
+      "groups": [
+        {
+          "group": "Prior locoregional therapy",
+          "numerator": 13,
+          "denominator": 20,
+          "percent": 65.0
+        },
+        {
+          "group": "No prior locoregional therapy",
+          "numerator": 14,
+          "denominator": 28,
+          "percent": 50.0
+        }
+      ],
+      "context": {
+        "location": "Supplementary Table 4, mmc1.docx, page 1",
+        "text": "Evaluable patients | 20 | 28"
+      },
+      "subgroup": {
+        "definition": "Barcelona Clinic Liver Cancer stage B",
+        "basis": "measured-characteristic",
+        "containedIn": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 4, mmc1.docx, page 1",
+        "text": "Any TEAEs G3 or G4 | 20 (100)/139 13 (65.0)/25 | 27 (96.4)/189 14 (50.0)/33"
+      },
+      "id": "39874903-bclc-teae1",
+      "endpoint": "Grade 3 or 4 treatment-emergent adverse event"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, evaluable stage B patients by previous locoregional therapy",
+      "cohort": "p506-b-safety",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "kind": "reported-percentage",
+      "assessment": "From first treatment through the interim cutoff",
+      "groups": [
+        {
+          "group": "Prior locoregional therapy",
+          "numerator": 7,
+          "denominator": 20,
+          "percent": 35.0
+        },
+        {
+          "group": "No prior locoregional therapy",
+          "numerator": 4,
+          "denominator": 28,
+          "percent": 14.3
+        }
+      ],
+      "context": {
+        "location": "Supplementary Table 4, mmc1.docx, page 1",
+        "text": "Evaluable patients | 20 | 28"
+      },
+      "subgroup": {
+        "definition": "Barcelona Clinic Liver Cancer stage B",
+        "basis": "measured-characteristic",
+        "containedIn": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 4, mmc1.docx, page 1",
+        "text": "Any bleeding/hemorrhage events ≥G3 | 7 (35.0)/7  4 (20.0)/4 | 4 (14.3)/5  0"
+      },
+      "id": "39874903-bclc-bleed0",
+      "endpoint": "Bleeding"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, evaluable stage B patients by previous locoregional therapy",
+      "cohort": "p506-b-safety",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "kind": "reported-percentage",
+      "assessment": "From first treatment through the interim cutoff",
+      "groups": [
+        {
+          "group": "Prior locoregional therapy",
+          "numerator": 4,
+          "denominator": 20,
+          "percent": 20.0
+        },
+        {
+          "group": "No prior locoregional therapy",
+          "numerator": 0,
+          "denominator": 28,
+          "percent": 0.0
+        }
+      ],
+      "context": {
+        "location": "Supplementary Table 4, mmc1.docx, page 1",
+        "text": "Evaluable patients | 20 | 28"
+      },
+      "subgroup": {
+        "definition": "Barcelona Clinic Liver Cancer stage B",
+        "basis": "measured-characteristic",
+        "containedIn": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 4, mmc1.docx, page 1",
+        "text": "Any bleeding/hemorrhage events ≥G3 | 7 (35.0)/7  4 (20.0)/4 | 4 (14.3)/5  0"
+      },
+      "id": "39874903-bclc-bleed1",
+      "endpoint": "Grade 3 or higher bleeding"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, evaluable stage B patients by previous locoregional therapy",
+      "cohort": "p506-b-safety",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "kind": "reported-percentage",
+      "assessment": "From first treatment through the interim cutoff",
+      "groups": [
+        {
+          "group": "Prior locoregional therapy",
+          "numerator": 10,
+          "denominator": 20,
+          "percent": 50.0
+        },
+        {
+          "group": "No prior locoregional therapy",
+          "numerator": 7,
+          "denominator": 28,
+          "percent": 25.0
+        }
+      ],
+      "context": {
+        "location": "Supplementary Table 4, mmc1.docx, page 1",
+        "text": "Evaluable patients | 20 | 28"
+      },
+      "subgroup": {
+        "definition": "Barcelona Clinic Liver Cancer stage B",
+        "basis": "measured-characteristic",
+        "containedIn": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 4, mmc1.docx, page 1",
+        "text": "Serious TEAEs | 10 (50.0)/12 | 7 (25.0)/9"
+      },
+      "id": "39874903-bclc-serious0",
+      "endpoint": "Serious adverse event"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, evaluable stage B patients by previous locoregional therapy",
+      "cohort": "p506-b-safety",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "kind": "reported-percentage",
+      "assessment": "From first treatment through the interim cutoff",
+      "groups": [
+        {
+          "group": "Prior locoregional therapy",
+          "numerator": 0,
+          "denominator": 20,
+          "percent": 0.0
+        },
+        {
+          "group": "No prior locoregional therapy",
+          "numerator": 4,
+          "denominator": 28,
+          "percent": 14.3
+        }
+      ],
+      "context": {
+        "location": "Supplementary Table 4, mmc1.docx, page 1",
+        "text": "Evaluable patients | 20 | 28"
+      },
+      "subgroup": {
+        "definition": "Barcelona Clinic Liver Cancer stage B",
+        "basis": "measured-characteristic",
+        "containedIn": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 4, mmc1.docx, page 1",
+        "text": "Fatal TEAEs | 0 | 4 (14.3)/4"
+      },
+      "id": "39874903-bclc-fatal0",
+      "endpoint": "Fatal adverse event"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, evaluable stage B patients by previous locoregional therapy",
+      "cohort": "p506-b-safety",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "kind": "reported-percentage",
+      "assessment": "From first treatment through the interim cutoff",
+      "groups": [
+        {
+          "group": "Prior locoregional therapy",
+          "numerator": 14,
+          "denominator": 20,
+          "percent": 70.0
+        },
+        {
+          "group": "No prior locoregional therapy",
+          "numerator": 21,
+          "denominator": 28,
+          "percent": 75.0
+        }
+      ],
+      "context": {
+        "location": "Supplementary Table 4, mmc1.docx, page 1",
+        "text": "Evaluable patients | 20 | 28"
+      },
+      "subgroup": {
+        "definition": "Barcelona Clinic Liver Cancer stage B",
+        "basis": "measured-characteristic",
+        "containedIn": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 4, mmc1.docx, page 1",
+        "text": "Any TEAEs related to any component of the study | 14 (70.0) / 46 | 21 (75.0) /45"
+      },
+      "id": "39874903-bclc-related0",
+      "endpoint": "Treatment-related event"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "kind": "adverse-event-table",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "denominator": 149
+        }
+      ],
+      "context": {
+        "location": "Supplementary Tables 2 and 3, mmc1.docx, page 1",
+        "text": "Treated patients\t149 (98.0) … TEAEs | Any grade related to any drug (≥5% of patients), n (%)/events | Grade 3–4 related to any drug (≥1% of patients), n (%)/events | Serious TEAEs (≥2% of patients), n (%)/events | Serious TEAEs related to any drug (≥1% of patients), n (%)/events"
+      },
+      "events": [
+        {
+          "term": "Hypertension",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Atezolizumab and bevacizumab",
+              "n": 17,
+              "percent": 11.4
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 3, mmc1.docx, page 1",
+        "text": "Hypertension | 39 (26.2)/50 | 17 (11.4)/20 | – | –"
+      }
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "kind": "adverse-event-table",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "denominator": 149
+        }
+      ],
+      "context": {
+        "location": "Supplementary Tables 2 and 3, mmc1.docx, page 1",
+        "text": "Treated patients\t149 (98.0) … TEAEs | Any grade related to any drug (≥5% of patients), n (%)/events | Grade 3–4 related to any drug (≥1% of patients), n (%)/events | Serious TEAEs (≥2% of patients), n (%)/events | Serious TEAEs related to any drug (≥1% of patients), n (%)/events"
+      },
+      "events": [
+        {
+          "term": "Asthenia",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Atezolizumab and bevacizumab",
+              "n": 2,
+              "percent": 1.3
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 3, mmc1.docx, page 1",
+        "text": "Asthenia | 16 (10.7)/21 | 2 (1.3)/2 | – | –"
+      }
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "kind": "adverse-event-table",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "denominator": 149
+        }
+      ],
+      "context": {
+        "location": "Supplementary Tables 2 and 3, mmc1.docx, page 1",
+        "text": "Treated patients\t149 (98.0) … TEAEs | Any grade related to any drug (≥5% of patients), n (%)/events | Grade 3–4 related to any drug (≥1% of patients), n (%)/events | Serious TEAEs (≥2% of patients), n (%)/events | Serious TEAEs related to any drug (≥1% of patients), n (%)/events"
+      },
+      "events": [
+        {
+          "term": "Proteinuria",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Atezolizumab and bevacizumab",
+              "n": 6,
+              "percent": 4.0
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 3, mmc1.docx, page 1",
+        "text": "Proteinuria | 12 (8.1)/18 | 6 (4.0)/9 | – | –"
+      }
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "kind": "adverse-event-table",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "denominator": 149
+        }
+      ],
+      "context": {
+        "location": "Supplementary Tables 2 and 3, mmc1.docx, page 1",
+        "text": "Treated patients\t149 (98.0) … TEAEs | Any grade related to any drug (≥5% of patients), n (%)/events | Grade 3–4 related to any drug (≥1% of patients), n (%)/events | Serious TEAEs (≥2% of patients), n (%)/events | Serious TEAEs related to any drug (≥1% of patients), n (%)/events"
+      },
+      "events": [
+        {
+          "term": "Arthralgia",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Atezolizumab and bevacizumab",
+              "n": 2,
+              "percent": 1.3
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 3, mmc1.docx, page 1",
+        "text": "Arthralgia | 10 (6.7)/18 | 2 (1.3)/2 | – | –"
+      }
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "kind": "adverse-event-table",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "denominator": 149
+        }
+      ],
+      "context": {
+        "location": "Supplementary Tables 2 and 3, mmc1.docx, page 1",
+        "text": "Treated patients\t149 (98.0) … TEAEs | Any grade related to any drug (≥5% of patients), n (%)/events | Grade 3–4 related to any drug (≥1% of patients), n (%)/events | Serious TEAEs (≥2% of patients), n (%)/events | Serious TEAEs related to any drug (≥1% of patients), n (%)/events"
+      },
+      "events": [
+        {
+          "term": "Decreased appetite",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Atezolizumab and bevacizumab",
+              "n": 2,
+              "percent": 1.3
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 3, mmc1.docx, page 1",
+        "text": "Decreased appetite | 9 (6.0)/10 | 2 (1.3)/2 | – | –"
+      }
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "kind": "adverse-event-table",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "denominator": 149
+        }
+      ],
+      "context": {
+        "location": "Supplementary Tables 2 and 3, mmc1.docx, page 1",
+        "text": "Treated patients\t149 (98.0) … TEAEs | Any grade related to any drug (≥5% of patients), n (%)/events | Grade 3–4 related to any drug (≥1% of patients), n (%)/events | Serious TEAEs (≥2% of patients), n (%)/events | Serious TEAEs related to any drug (≥1% of patients), n (%)/events"
+      },
+      "events": [
+        {
+          "term": "Pulmonary embolism",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Atezolizumab and bevacizumab",
+              "n": 4,
+              "percent": 2.7
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 3, mmc1.docx, page 1",
+        "text": "Pulmonary embolism | – | 4 (2.7)/4 | 5 (3.4)/5 | 4 (2.7)/4"
+      }
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "kind": "adverse-event-table",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "denominator": 149
+        }
+      ],
+      "context": {
+        "location": "Supplementary Tables 2 and 3, mmc1.docx, page 1",
+        "text": "Treated patients\t149 (98.0) … TEAEs | Any grade related to any drug (≥5% of patients), n (%)/events | Grade 3–4 related to any drug (≥1% of patients), n (%)/events | Serious TEAEs (≥2% of patients), n (%)/events | Serious TEAEs related to any drug (≥1% of patients), n (%)/events"
+      },
+      "events": [
+        {
+          "term": "Anemia",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Atezolizumab and bevacizumab",
+              "n": 2,
+              "percent": 1.3
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 3, mmc1.docx, page 1",
+        "text": "Anemia | – | 2 (1.3)/2 | 3 (2.0)/4 | 2 (1.3)/2"
+      }
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "kind": "adverse-event-table",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "denominator": 149
+        }
+      ],
+      "context": {
+        "location": "Supplementary Tables 2 and 3, mmc1.docx, page 1",
+        "text": "Treated patients\t149 (98.0) … TEAEs | Any grade related to any drug (≥5% of patients), n (%)/events | Grade 3–4 related to any drug (≥1% of patients), n (%)/events | Serious TEAEs (≥2% of patients), n (%)/events | Serious TEAEs related to any drug (≥1% of patients), n (%)/events"
+      },
+      "events": [
+        {
+          "term": "Melena",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Atezolizumab and bevacizumab",
+              "n": 2,
+              "percent": 1.3
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 3, mmc1.docx, page 1",
+        "text": "Melena | – | 2 (1.3)/2 | – | 2 (1.3)/2"
+      }
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "kind": "adverse-event-table",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "denominator": 149
+        }
+      ],
+      "context": {
+        "location": "Supplementary Tables 2 and 3, mmc1.docx, page 1",
+        "text": "Treated patients\t149 (98.0) … TEAEs | Any grade related to any drug (≥5% of patients), n (%)/events | Grade 3–4 related to any drug (≥1% of patients), n (%)/events | Serious TEAEs (≥2% of patients), n (%)/events | Serious TEAEs related to any drug (≥1% of patients), n (%)/events"
+      },
+      "events": [
+        {
+          "term": "Transient ischemic attack",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Atezolizumab and bevacizumab",
+              "n": 2,
+              "percent": 1.3
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 3, mmc1.docx, page 1",
+        "text": "Transient ischemic attack | – | 2 (1.3)/2 | – | 2 (1.3)/2"
+      }
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "kind": "adverse-event-table",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "denominator": 149
+        }
+      ],
+      "context": {
+        "location": "Supplementary Tables 2 and 3, mmc1.docx, page 1",
+        "text": "Treated patients\t149 (98.0) … TEAEs | Any grade related to any drug (≥5% of patients), n (%)/events | Grade 3–4 related to any drug (≥1% of patients), n (%)/events | Serious TEAEs (≥2% of patients), n (%)/events | Serious TEAEs related to any drug (≥1% of patients), n (%)/events"
+      },
+      "events": [
+        {
+          "term": "Hemorrhage",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Atezolizumab and bevacizumab",
+              "n": 2,
+              "percent": 1.3
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 3, mmc1.docx, page 1",
+        "text": "Hemorrhage | – | 2 (1.3)/2 | – | 2 (1.3)/2"
+      }
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "kind": "adverse-event-table",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "denominator": 149
+        }
+      ],
+      "context": {
+        "location": "Supplementary Tables 2 and 3, mmc1.docx, page 1",
+        "text": "Treated patients\t149 (98.0) … TEAEs | Any grade related to any drug (≥5% of patients), n (%)/events | Grade 3–4 related to any drug (≥1% of patients), n (%)/events | Serious TEAEs (≥2% of patients), n (%)/events | Serious TEAEs related to any drug (≥1% of patients), n (%)/events"
+      },
+      "events": [
+        {
+          "term": "Alanine aminotransferase increase",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 4
+          },
+          "counts": [
+            {
+              "group": "Atezolizumab and bevacizumab",
+              "n": 2,
+              "percent": 1.3
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 3, mmc1.docx, page 1",
+        "text": "Alanine aminotransferase increase | 2 (1.3)/2"
+      }
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, all enrolled patients",
+      "cohort": "p506-itt",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 41,
+          "denominator": 152,
+          "percent": 27
+        }
+      ],
+      "assessment": "Best response by investigator review before progression at the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "Overall, 41 patients (27.0%) experienced a response to treatment and 84 patients (55.3%) reported a stable disease."
+      },
+      "id": "39874903-response",
+      "endpoint": "Objective response"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, all enrolled patients",
+      "cohort": "p506-itt",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 84,
+          "denominator": 152,
+          "percent": 55.3
+        }
+      ],
+      "assessment": "Best response by investigator review before progression at the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "Overall, 41 patients (27.0%) experienced a response to treatment and 84 patients (55.3%) reported a stable disease."
+      },
+      "id": "39874903-stable",
+      "endpoint": "Stable disease"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, all enrolled patients",
+      "cohort": "p506-itt",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 125,
+          "denominator": 152,
+          "percent": 82.2
+        }
+      ],
+      "assessment": "Best response by investigator review before progression at the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "Disease control was achieved in 125 patients (82.2%)."
+      },
+      "id": "39874903-control",
+      "endpoint": "Disease control"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, all enrolled patients",
+      "cohort": "p506-itt",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 99,
+          "denominator": 152,
+          "percent": 65.1
+        }
+      ],
+      "assessment": "At the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "At the cut-off date, 50 patients (32.9% of ITT) were on treatment and 99 (65.1%) had permanently discontinued treatment."
+      },
+      "id": "39874903-all-stop",
+      "endpoint": "Permanent treatment discontinuation for any reason"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, all enrolled patients",
+      "cohort": "p506-itt",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 3,
+          "denominator": 152,
+          "percent": 2
+        }
+      ],
+      "assessment": "Investigator assessment at interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 5, mmc1.docx, page 1",
+        "text": "Objective response rate: Complete response Partial response | 41 (27.0) 3 (2.0) 38 (25.0)"
+      },
+      "id": "39874903-complete",
+      "endpoint": "Complete response"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, all enrolled patients",
+      "cohort": "p506-itt",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 38,
+          "denominator": 152,
+          "percent": 25
+        }
+      ],
+      "assessment": "Investigator assessment at interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 5, mmc1.docx, page 1",
+        "text": "Objective response rate: Complete response Partial response | 41 (27.0) 3 (2.0) 38 (25.0)"
+      },
+      "id": "39874903-partial",
+      "endpoint": "Partial response"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, all enrolled patients",
+      "cohort": "p506-itt",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 16,
+          "denominator": 152,
+          "percent": 10.5
+        }
+      ],
+      "assessment": "Investigator assessment at interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 5, mmc1.docx, page 1",
+        "text": "Progressive disease | 16 (10.5)"
+      },
+      "id": "39874903-pd",
+      "endpoint": "Progressive disease"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, all enrolled patients",
+      "cohort": "p506-itt",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 11,
+          "denominator": 152,
+          "percent": 7.2
+        }
+      ],
+      "assessment": "Investigator assessment at interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 5, mmc1.docx, page 1",
+        "text": "Missing | 11 (7.2)"
+      },
+      "id": "39874903-missing",
+      "endpoint": "Missing response assessment"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, all enrolled patients",
+      "cohort": "p506-itt",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "numerator": 14,
+          "denominator": 152,
+          "percent": 9.2
+        }
+      ],
+      "assessment": "Patient disposition at interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 2, mmc1.docx, page 1",
+        "text": "Adverse Event | 14 (9.2)"
+      },
+      "id": "39874903-ae-disposition",
+      "endpoint": "Adverse event as recorded reason for stopping treatment"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, all enrolled patients",
+      "cohort": "p506-itt",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 13.4,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Interim analysis"
+      },
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "median": 18.2,
+          "n": 152,
+          "confidenceInterval": {
+            "lower": 15.4,
+            "upper": "not-estimable",
+            "levelPercent": 95
+          }
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "At the cut-off date, the median OS was 18.2 months (95% CI 15.4 months to not evaluable; Figure 1A)."
+      },
+      "id": "39874903-hcc-os",
+      "endpoint": "Overall survival"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, all enrolled patients",
+      "cohort": "p506-itt",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 13.4,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Interim analysis"
+      },
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "median": 8.5,
+          "n": 152,
+          "confidenceInterval": {
+            "lower": 7.5,
+            "upper": 11.2,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "The median PFS was 8.5 months (95% CI 7.5-11.2 months; Figure 1B)."
+      },
+      "id": "39874903-hcc-pfs",
+      "endpoint": "Progression-free survival"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, all enrolled patients",
+      "cohort": "p506-itt",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 13.4,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Interim analysis"
+      },
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "median": 10.8,
+          "n": 152,
+          "confidenceInterval": {
+            "lower": 8.2,
+            "upper": 15.7,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "The median TTP was 10.8 months (95% CI 8.2-15.7 months; Figure 1C)."
+      },
+      "id": "39874903-hcc-ttp",
+      "endpoint": "Time to progression"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, assessed after progression",
+      "cohort": "p506-pps",
+      "analysisSet": "evaluable",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "first-progression",
+      "followUp": {
+        "statistic": "median",
+        "value": 13.4,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Interim analysis"
+      },
+      "groups": [
+        {
+          "group": "Atezolizumab and bevacizumab",
+          "median": 9.1,
+          "n": 73,
+          "confidenceInterval": {
+            "lower": 7.3,
+            "upper": 13.8,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "Seventy-three patients were evaluated for PPS, which was 9.1 months (95% CI 7.3-13.8 months; Figure 1D)."
+      },
+      "id": "39874903-hcc-pps",
+      "endpoint": "Survival after progression",
+      "endpointDefinition": "From first disease progression to death from any cause."
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, all enrolled patients",
+      "cohort": "p506-itt",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 13.4,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Interim analysis"
+      },
+      "groups": [
+        {
+          "group": "Albumin-bilirubin grade 1",
+          "median": "not-estimable",
+          "n": 77
+        },
+        {
+          "group": "Albumin-bilirubin grade 2",
+          "median": 15.2,
+          "confidenceInterval": {
+            "lower": 10.7,
+            "upper": 17.3,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "A post hoc analysis of OS according to the ALBI grade showed that patients with ALBI grade 1 at baseline (n = 77) reported a better outcome (OS not estimable) compared with patients with ALBI grade 2 (median OS 15.2 months; 95% CI 10.7-17.3 months; P < 0.001)."
+      },
+      "id": "39874903-albi",
+      "endpoint": "Overall survival by baseline albumin-bilirubin grade",
+      "endpointDefinition": "From treatment initiation to death by baseline albumin-bilirubin grade. The article gives only the size of the first group."
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, stage B by previous locoregional therapy",
+      "cohort": "p506-b",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "start-of-treatment",
+      "maturity": {
+        "final": false,
+        "note": "Interim analysis"
+      },
+      "groups": [
+        {
+          "group": "Prior locoregional therapy",
+          "median": 15.3,
+          "n": 21,
+          "confidenceInterval": {
+            "lower": 8.51,
+            "upper": "not-estimable",
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "No prior locoregional therapy",
+          "median": 18.2,
+          "n": 28,
+          "confidenceInterval": {
+            "lower": 15.21,
+            "upper": "not-estimable",
+            "levelPercent": 95
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.089
+      },
+      "subgroup": {
+        "definition": "Barcelona Clinic Liver Cancer stage B",
+        "basis": "measured-characteristic",
+        "containedIn": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, all enrolled patients"
+      },
+      "context": {
+        "location": "Supplementary Table 4, mmc1.docx, page 1",
+        "text": "Yes (n=21) | No (n=28)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 4, mmc1.docx, page 1",
+        "text": "mOS [95% CI] | 15.3 [8.51, NE] | 18.2 [15.21, NE] | 0.089"
+      },
+      "id": "39874903-bclc-mos",
+      "endpoint": "Overall survival"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, stage B by previous locoregional therapy",
+      "cohort": "p506-b",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "start-of-treatment",
+      "maturity": {
+        "final": false,
+        "note": "Interim analysis"
+      },
+      "groups": [
+        {
+          "group": "Prior locoregional therapy",
+          "median": 8.3,
+          "n": 21,
+          "confidenceInterval": {
+            "lower": 3.38,
+            "upper": 9.89,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "No prior locoregional therapy",
+          "median": 15.2,
+          "n": 28,
+          "confidenceInterval": {
+            "lower": 5.55,
+            "upper": "not-estimable",
+            "levelPercent": 95
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.031
+      },
+      "subgroup": {
+        "definition": "Barcelona Clinic Liver Cancer stage B",
+        "basis": "measured-characteristic",
+        "containedIn": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, all enrolled patients"
+      },
+      "context": {
+        "location": "Supplementary Table 4, mmc1.docx, page 1",
+        "text": "Yes (n=21) | No (n=28)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 4, mmc1.docx, page 1",
+        "text": "mPFS [95% CI] | 8.3 [3.38–9.89] | 15.2 [5.55–NE] | 0.031"
+      },
+      "id": "39874903-bclc-mpfs",
+      "endpoint": "Progression-free survival"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, stage B by previous locoregional therapy",
+      "cohort": "p506-b",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "kind": "reported-percentage",
+      "assessment": "Interim investigator assessment",
+      "groups": [
+        {
+          "group": "Prior locoregional therapy",
+          "numerator": 3,
+          "denominator": 21,
+          "percent": 14.3
+        },
+        {
+          "group": "No prior locoregional therapy",
+          "numerator": 10,
+          "denominator": 28,
+          "percent": 35.7
+        }
+      ],
+      "subgroup": {
+        "definition": "Barcelona Clinic Liver Cancer stage B",
+        "basis": "measured-characteristic",
+        "containedIn": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, all enrolled patients"
+      },
+      "context": {
+        "location": "Supplementary Table 4, mmc1.docx, page 1",
+        "text": "Yes (n=21) | No (n=28)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Supplementary Table 4, mmc1.docx, page 1",
+        "text": "ORR; n(%) | 3 (14.3) | 10 (35.7) | -"
+      },
+      "id": "39874903-bclc-response",
+      "endpoint": "Objective response"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients with baseline varices",
+      "cohort": "p506-varices",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Treated varices",
+          "numerator": 6,
+          "denominator": 11,
+          "percent": 54.5
+        }
+      ],
+      "subgroup": {
+        "definition": "Treated varices",
+        "basis": "measured-characteristic",
+        "containedIn": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients with baseline varices"
+      },
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "Among the 11 patients with treated varices, 6 (54.5%) reported nine grade ≥3 bleeding events (five grade 3 events, two grade 4 events, and two fatal events)."
+      },
+      "id": "39874903-varices-managed",
+      "endpoint": "Grade 3 or higher bleeding"
+    },
+    {
+      "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients with baseline varices",
+      "cohort": "p506-varices",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Untreated varices",
+          "numerator": 8,
+          "denominator": 21,
+          "percent": 38.1
+        }
+      ],
+      "subgroup": {
+        "definition": "Untreated varices",
+        "basis": "measured-characteristic",
+        "containedIn": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, treated patients with baseline varices"
+      },
+      "assessment": "From first treatment through the interim cutoff",
+      "context": {
+        "location": "Results",
+        "text": "Overall, 210 patients were screened for inclusion; 152 patients (ITT) were enrolled and 149 were treated. … At the cut-off date, the median observation time was 13.4 months [interquartile range 8.3-15.5 months; mean (SD) 12.1 (5.1) months]."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11799967/",
+        "location": "Results",
+        "text": "Among the 21 patients reporting nontreated varices, 8 (38.1%) reported 10 bleeding events, of whom four were grade ≥3 (three grade 3 events and one fatal event)."
+      },
+      "id": "39874903-varices-untreated",
+      "endpoint": "Any bleeding"
+    }
+  ]
+}

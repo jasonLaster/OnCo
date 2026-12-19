@@ -108,10 +108,14 @@ import { papersWave83Pool460 } from "./papers-wave83-pool460-2026-12";
 import { papersWave80Pool448 } from "./papers-wave80-pool448";
 import { papersWave80Pool449 } from "./papers-wave80-pool449";
 import { papersWave81Pool454 } from "./papers-wave81-pool454";
+import { papers496, trials496 } from "./papers-trials-pool496-2026-12-18";
+import { papers503, falconBreast } from "./papers-trials-pool503-2026-12-18";
+import { papers499, trials499 } from "./papers-trials-pool499-2026-12-18";
 import { checkmate73l, phaseThreeReports493 } from "./papers-trials-pool493-2026-12-18";
 import { papersPool488, trialsPool488 } from "./papers-trials-pool488-2026-12-18";
 import { subgroupTrials, trialSubgroupPapers } from "./papers-trial-subgroups-2026-12-18";
 import { papersPool492, trialsPool492 } from "./papers-trials-pool492-2026-12-18";
+import { trialOutcomePapers, trialOutcomeStudies } from "./papers-morpho-combi-icwip-2026-12-18";
 import { phaseThreeFollowUpPapers, tasukiTrial } from "./papers-phase-three-follow-up-2026-12-18";
 import { papersPool495, trialsPool495 } from "./papers-trials-pool495-2026-12-18";
 import { papersPool480, trialsPool480 } from "./papers-trials-pool480-2026-12-18";
@@ -120,12 +124,20 @@ import { papersWave90Pool483, trialsWave90Pool483 } from "./papers-wave90-pool48
 import { papersWave90Pool486, trialsWave90Pool486 } from "./papers-wave90-pool486-2026-12";
 import { papersWave90Pool489, trialsWave90Pool489 } from "./papers-wave90-pool489-2026-12";
 import { papersWave84Pool463 } from "./papers-wave84-pool463-2026-12";
+import { papersPool502, trialsPool502 } from "./papers-pool502-trials-2026-12-18";
 import { papersPool490, rezorTrial } from "./papers-pool490-trials-2026-12-18";
 import { trialsPool479, papersPool479 } from "./papers-trial-outcomes-2026-12-18";
 import { papersPool487, trialsPool487 } from "./papers-trials-pool487-2026-12-18";
 import { papersWave90Pool482, trialsWave90Pool482 } from "./papers-wave90-pool482-2026-12";
+import { papersPool498, trialsPool498 } from "./papers-trials-pool498-2026-12-18";
+import { papersPool500, trialsPool500 } from "./papers-trials-pool500-2026-12-18";
+import { papersPool501, trialsPool501 } from "./papers-trials-pool501-2026-12-18";
+import { papersPool504, trialsPool504 } from "./papers-trials-pool504-2026-12-18";
+import { papersPool505, trialsPool505 } from "./papers-trials-pool505-2026-12-18";
 import { papersPool494, trialsPool494 } from "./papers-trials-pool494-2026-12-18";
+import { papersPool507, trialsPool507 } from "./papers-pool507-trials-2026-12-18";
 import { papersPool481, trialsPool481 } from "./papers-pool481-trials-2026-12-18";
+import { papersPool506, trialsPool506 } from "./papers-trials-pool506-2026-12-18";
 import { papersWave82Pool457 } from "./papers-wave82-pool457";
 import { wave11BreastBackfillKeyPapers, wave11BreastBackfillPapers } from "./wave11-breast-backfill-papers";
 import { shasqiTechnologies, shasqiDrugs, shasqiTrials, shasqiPapers } from "./shasqi-depth";
@@ -655,10 +667,14 @@ const RAW_INPUTS: EntityInput[] = [
   ...papersWave80Pool448,
   ...papersWave80Pool449,
   ...papersWave81Pool454,
+  ...papers496, ...trials496,
   ...phaseThreeReports493, checkmate73l,
   ...papersPool488, ...trialsPool488,
   ...subgroupTrials, ...trialSubgroupPapers,
+  ...papers503, falconBreast,
+  ...papers499, ...trials499,
   ...papersPool492, ...trialsPool492,
+  ...trialOutcomePapers, ...trialOutcomeStudies,
   ...phaseThreeFollowUpPapers, tasukiTrial,
   ...papersPool480, ...trialsPool480,
   ...trialsPool485, ...papersPool485,
@@ -669,9 +685,17 @@ const RAW_INPUTS: EntityInput[] = [
   ...papersPool495, ...trialsPool495,
   ...papersPool487, ...trialsPool487,
   ...papersWave90Pool482, ...trialsWave90Pool482,
+  ...trialsPool498, ...papersPool498,
+  ...trialsPool500, ...papersPool500,
+  ...trialsPool501, ...papersPool501,
+  ...trialsPool504, ...papersPool504,
+  ...trialsPool505, ...papersPool505,
   ...trialsPool494, ...papersPool494,
+  ...trialsPool507, ...papersPool507,
   ...trialsPool481, ...papersPool481,
+  ...trialsPool506, ...papersPool506,
   ...papersWave82Pool457,
+  ...trialsPool502, ...papersPool502,
   rezorTrial, ...papersPool490,
   ...trialsPool479, ...papersPool479,
   ...papersWatch202609, ...papersWatch202611, ...trialsWatch202611, ...papersLandmark202612, ...wave11cPapers, ...papersIngestionPilot202612, ...wave11BreastBackfillPapers, ...shasqiTechnologies, ...shasqiDrugs, ...shasqiTrials, ...shasqiPapers, ...ivermectinDrugs, ...ivermectinTrials, ...ivermectinPapers,

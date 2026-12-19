@@ -231,7 +231,8 @@ export const papersPool557: PaperInput[] = [
       "JACOB missed its primary overall survival endpoint at the primary analysis (HR 0.84, 95% CI 0.71 to 1.00, p = 0.057, attributed to the prior report and not re-entered as a new result); all analyses in this end-of-study publication are descriptive and cannot turn a negative trial positive.",
       "Biomarker subgroup analyses were exploratory and underpowered with wide overlapping confidence intervals.",
       "Table 1 prints responder counts of 200 and 171 for objective response rate (among n = 351 and n = 352 with measurable disease) but lists n = 203 and n = 175 above median duration of response without explaining the difference.",
-      "Time origin for OS, PFS and duration of response is not stated in this publication.",
+      "The overall survival curves count time from randomisation (Figure 2 axis). The publication does not state the starting point for progression-free survival or duration of response.",
+      "Table 1 gives a stratified overall survival hazard ratio of 0.85 (95% CI 0.72 to 0.99), while Figure 3 prints an unstratified 0.84 (0.72 to 0.98) for all patients. Figure 1 counts 2578 people as not eligible, although 3278 screened minus 780 randomised leaves 2498.",
     ],
     safetyReporting: {
       status: "tabulated",

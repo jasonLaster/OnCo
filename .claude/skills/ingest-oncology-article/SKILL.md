@@ -26,7 +26,10 @@ before merge. Keep the paper caveat explicit, including confirmed PMC manuscript
   fulltext-digest, table-grid, wave-review, ingestion-ledger, check-results on one file and the complete
   strict supplement verification with pdftotext.
 - Resolve every DOI and PMID via Crossref or Europe PMC and read the returned abstract. Use ClinicalTrials.gov
-  for registry IDs. For PubMed absence claims rerun queries with `randomized controlled trial[pt]`, never `RCT[pt]`.
+  for registry IDs and compare the registered title with the paper: some papers print another trial's NCT number.
+  Use the right one and record the misprint as a caveat. Look up journal notices in PubMed `CommentsCorrections`
+  (erratum, correction, expression of concern). Read and link each one, or say it could not be read.
+  For PubMed absence claims rerun queries with `randomized controlled trial[pt]`, never `RCT[pt]`.
 - Use `npx tsx scripts/reasoning/fulltext-digest.ts --available <pmid,pmid>` and narrow searches for PMID, DOI and
   NCT ID. Read the owning record once by ID. Upgrade existing records and results in place, including IDs,
   cohorts, tests, analysis and timing. Coverage excludes unmerged work.
@@ -152,6 +155,13 @@ workflow stage 3 for model, test and timing details, especially time-specific ha
   or analysis-population count conflicts with the abstract (e.g. randomised versus mITT), state that contrast
   plainly in the statement. Classify discontinuations caused by adverse events or toxicity as `safety` claims
   (`kind: "safety"`), never mere trial conduct.
+- Re-read each claim before the gates. Exploratory, post hoc, nominal or untested results state the estimate, never
+  "prolonged", "improved" or "reduced". A wide interval is not "similar" or "no difference". If the trial missed its
+  primary endpoint, every secondary and subgroup claim's limit says so. Groups formed after randomisation
+  (responders, completers) are observational. State no reason or limit the paper does not give. Apply this to
+  `tldr`, `summary` and `whatItMeans` too.
+- Figures in defeaters and caveats need a source as well. On the final commit run
+  `eval.ts --only v4-e2e-free-text-numbers,adv-overlap-hygiene --strict` on Modal. It must exit 0.
 - Keep signs in claims and avoid loose digits in labels, names and summaries. Follow house style outside
   quotations, including “to” for ranges and glossary-defined abbreviations in summaries. Flag gaps and reasons.
 

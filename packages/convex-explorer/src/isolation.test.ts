@@ -95,6 +95,9 @@ describe("Convex isolation", () => {
                 expect(node.arguments[1]?.getText(file)).toBe("{}");
               } else if (name === "Evals.tsx") {
                 expect(fn === "useQuery" ? ["evals.catalog", "evals.detail", "evals.inputs"] : ["evals.history", "evals.cases", "evals.checks"]).toContain(ref);
+              } else if (name === "BriefRepeats.tsx" || name === "SkillReview.tsx") {
+                expect(fn).toBe("useQuery");
+                expect(ref).toBe("evals.detail");
               } else if (name === "Ingest.tsx") {
                 expect(["ingest.summary", "ingest.list"]).toContain(ref);
               } else {

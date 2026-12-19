@@ -712,3 +712,43 @@ Uncached input tokens per verified result for pools 527 to 531 were 1,832, 1,573
 live on hosted Convex at `b29264130`. The live Explorer build `0296df2cd` is an ancestor of `main`, and no Explorer
 file has changed since. Estimated Modal spend for 18 December is $19.75 against the $20 hold. The cap returns to $10
 at midnight PT.
+
+## Delta, 19 December 12:05 AM PT
+
+The last full hour is 11 PM PT on 18 December. Seven of nine hourly curves are within margin of the active-hour median
+for the previous 24 hours. Tokens per verified result regressed. Failed share is falling but still over margin.
+
+| Curve | 10 PM PT | 11 PM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 1.42 | 0.57 | 0.89 | ok |
+| Modal $ per job | 0.0090 | 0.0053 | 0.0091 | ok |
+| Failed jobs $ | 0.35 | 0.10 | 0.12 | ok |
+| Failed share of Modal $ | 25.0% | 16.7% | 11.6% | regressed, falling |
+| CPU used of requested | 94% | 99% | 89% | ok |
+| Jobs over memory request | 12.7% | 6.5% | 21.5% | ok |
+| Mean job wall seconds | 84 | 59 | 89 | ok |
+| Tokens per verified result | 85,602 | 197,477 | 92,415 | regressed |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Biggest opportunity: Neon pools use about twice the tokens per result.** Pools 533, 534 and 536 were the first three
+of this wave on Antigravity. They used 243K, 198K and 249K tokens per result. Codex pools 527 to 532 used 46K to 146K.
+The Neon pools also wrote about 1,700 output tokens per result against 110 to 356, and peaked at 342K to 373K of
+context against 157K to 191K. The papers differ, so the size of the gap is approximate. At the Codex median of 103K,
+the three pools would have used about 34 million fewer tokens. The owner asked for this ramp while quota allows, so
+it continues. The Ingestion Queue Manager has been asked to find what fills the context and test one limit on two
+pools.
+
+**The first-gate target is met.** One of pools 530 to 536 failed its first gates run (533, a missing note on a
+superseded cut). It was 5 of 7 for pools 521 to 528. Feedback item `fb-724736764f19b8c2430bd5e0` is done.
+
+**Pool 536 paid for two late typechecks.** Both failed on type mistakes in its own file, for about $0.06 of the hour's
+$0.10 of failures.
+
+**The wrong-table check is almost ready.** On cached papers from `main` it found 1,687 rows in the right table, none in
+the wrong one, and 654 it could not check. It flags the 13 known bad rows and none of the 26 corrected ones. These
+counts are the worker's own. The final typecheck is running. The corrected pool 532 is on `main`.
+
+Pools 531 to 534 and 536 have assign, run and merge events on `main`. Pool 535 is on a second pass. All five AI search
+questions came back from the model with no fallback. The live Explorer build `0296df2cd` is an ancestor of `main`, and
+no Explorer file has changed since. `main`, `fork/main` and the PR 571 branch are all at `ee6dc1896`. The runner
+estimates $20.33 for 18 December, just over the $20 hold and under the $25 cap. Today's cap is $10, with an $8 hold.

@@ -3,6 +3,7 @@ import { evidence } from "./evidence";
 import { research } from "./research";
 import { briefs } from "./briefs";
 import { transfer } from "./transfer";
+import { plans } from "./plans";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -22,6 +23,12 @@ const { test, expect }: typeof import("vitest") = await import(runtime);
 // Independent rounded reference calculations. A fixture typo should not
 // silently update both the expected answer and its positive control.
 const numeric: Record<string, number[]> = {
+  "plan-review": [0, 0.040, 0.052, 12.06, 0.012, 94.10, 0.132],
+  "plan-capacity": [3, 14, 1.536, 1.747, 8, 4.234, 1.263],
+  "plan-window": [14, 16, 40, 0.215, -0.205, 0.131, 0.017, 25.37],
+  "plan-assay": [77.949, 36.25, 57.93, 78.380, 0.431, 79.622, 1.243],
+  "plan-entry": [77.062, 77.143, -0.321, 0.303, -0.072, 16.98, 0.098, 0.345],
+  "plan-slot": [6, 6, 6.180, 6.028, 6.266, 25.79, 0.987, 0.783],
   "transfer-recovery": [1.371, -8.629, 86.29, 1.80, 65, 0, 1.54],
   "transfer-bilateral": [17.51, 5.75, 3.05, 25.95, 23.50, 23.97],
   "transfer-access": [31.59, 11.12, 6.262, 5.664, 6.539, 4.84, 3.36],
@@ -104,7 +111,7 @@ test("a scientific check has no dependency on tool activity", () => {
 });
 
 test("version, sample detection and question independence", () => {
-  expect(new Set([...tasks, ...decisions, ...evidence, ...research, ...briefs, ...transfer].map(t => t.id)).size).toBe(88);
+  expect(new Set([...tasks, ...decisions, ...evidence, ...research, ...briefs, ...transfer, ...plans].map(t => t.id)).size).toBe(94);
   const suite = byId.get("agent-ablation")!;
   expect(suite.files).toContain(".claude/skills/use-onco-graph/SKILL.md");
   expect(settings(suite, ["--set=evidence"])).toEqual({ variant: "Opus", mode: "Evidence challenge" });
@@ -113,7 +120,7 @@ test("version, sample detection and question independence", () => {
   }
 });
 
-for (const t of [...evidence, ...research, ...briefs, ...transfer]) test("evidence roles and answer fields · " + t.id, () => {
+for (const t of [...evidence, ...research, ...briefs, ...transfer, ...plans]) test("evidence roles and answer fields · " + t.id, () => {
   const prompt = decisionPrompt(t);
   expect(t.question.length).toBeLessThanOrEqual(370);
   expect(prompt).not.toContain(t.explanation);
@@ -324,4 +331,67 @@ test("the molecular-trigger prompt distinguishes the randomized study from a sin
   expect(scoreDecision(t, JSON.stringify({ ...answer(t), postoperative: "NCT04434040" }))).toMatchObject({
     answerPass: true, citationPass: false, missingReferences: ["postoperative"],
   });
+});
+
+test("combined decisions retain independent fields and source roles for each tool set", () => {
+  const suite = byId.get("agent-ablation")!;
+  expect(suite.files).toContain("scripts/eval-agent-ablation/plans.ts");
+  expect(available("plans")).toBe(conditions);
+  expect(selectTasks("plans")).toBe(plans);
+  expect(settings(suite, ["--set=plans"])).toMatchObject({ mode: "Combined decisions" });
+  expect(settings(suite, ["--set=plans", "--arms=full-graph,guided-graph"])).toMatchObject({ mode: "Combined decisions · sample" });
+  const results = plans.flatMap(t => conditions.map(arm => ({
+    id: t.id, title: t.title, category: t.category, arm, ...toolAudit(arm, []),
+    grade: scoreDecision(t, JSON.stringify(answer(t))),
+  })));
+  const scored = project("agent-ablation", { set: "plans", results, summary: summarizeRun(results) });
+  expect(scored.cases).toHaveLength(30);
+  for (const category of ["Margin plan", "Adjuvant plan"]) {
+    expect(scored.metrics).toContainEqual(expect.objectContaining({ name: category + " · guided-graph", value: 3, total: 3 }));
+  }
+});
+
+test("enumerating the joint tumor and access margins recovers the sharp bounds", () => {
+  // Split the entire population into eight cells. The compatible solutions
+  // include both extremes and cannot lose more trial places than slow healers.
+  const counts = [];
+  for (let a = 0; a <= 30; a++) for (let b = 0; b <= 70; b++) {
+    const cells = [a, 22 - a, 24 - a, 30 - 22 - 24 + a, b, 18 - b, 31 - b, 70 - 18 - 31 + b];
+    if (cells.every(n => n >= 0)) counts.push(a + b);
+  }
+  const t = plans.find(t => t.id === "plan-window")!;
+  expect([Math.min(...counts), Math.max(...counts)]).toEqual([t.figures.low.value, t.figures.high.value]);
+});
+
+test("holding a slot conditions on the actual negative pool, without knowledge of future demand", () => {
+  const fields = plans.find(t => t.id === "plan-slot")!.figures;
+  // Each person has one of four disjoint eventual outcomes. Propagate the
+  // joint counts, then optimize within each observable first-wave history.
+  let tree = new Map([["0,0,0", 1]]);
+  for (let i = 0; i < 8; i++) {
+    const next = new Map<string, number>();
+    for (const [k, mass] of tree) {
+      const [n, early, late] = k.split(",").map(Number);
+      for (const [a, b, c, p] of [[1, 0, 0, 117 / 161 * 0.85], [1, 0, 1, 117 / 161 * 0.15],
+        [0, 1, 0, 44 / 161 * 9 / 32], [0, 0, 0, 44 / 161 * 23 / 32]]) {
+        const path = [n + a, early + b, late + c].join(",");
+        next.set(path, (next.get(path) ?? 0) + mass * p);
+      }
+    }
+    tree = next;
+  }
+  const histories = new Map<string, { use: number; wait: number }>();
+  let perfect = 0;
+  for (const [k, mass] of tree) {
+    const [n, early, late] = k.split(",").map(Number);
+    const key = n + "," + early;
+    const v = histories.get(key) ?? { use: 0, wait: 0 };
+    if (early) v.use += 6 * mass;
+    if (late) v.wait += 10 * mass;
+    histories.set(key, v);
+    perfect += mass * (late ? 10 : early ? 6 : 0);
+  }
+  const value = [...histories.values()].reduce((s, v) => s + Math.max(v.use, v.wait), 0);
+  expect(value).toBeCloseTo(fields.contingent.value, 10);
+  expect(perfect - value).toBeCloseTo(fields.foresight.value, 10);
 });

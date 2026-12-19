@@ -321,7 +321,8 @@ export function project(id: string, data: unknown): Score {
       }
     }
     if (decisions) for (const group of list(s.categories)) {
-      const topics = r.set === "transfer" ? ["Margin transfer", "Adjuvant transfer"] :
+      const topics = r.set === "plans" ? ["Margin plan", "Adjuvant plan"] :
+        r.set === "transfer" ? ["Margin transfer", "Adjuvant transfer"] :
         r.set === "briefs" ? ["Margin brief", "Adjuvant brief"] :
         r.set === "research" ? ["Margin research", "Adjuvant research"] :
         evidence ? ["Margin evidence", "Adjuvant evidence"] : ["Nipple margin", "Adjuvant planning"];

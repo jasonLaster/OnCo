@@ -1,0 +1,83 @@
+# Combined decisions
+
+[Compare Opus in Explorer](https://onco.jlast.io/evals?suite=agent-ablation&set=plans) ·
+[Run these cases](../../scripts/eval-agent-ablation/README.md) ·
+[Grading](EVIDENCE.md#what-receives-credit) · [Tests on other publications](TRANSFER.md)
+
+The earlier exercises often scored every item correctly on the first try. These six cases
+ask what a researcher could decide **with the information available at that point**. A
+decision with advance knowledge of the outcome can look better than any achievable policy.
+
+These are synthetic calculations. The priors, test performance, joint constraints, delays,
+supply dates, eligibility, treatment weights, penalties and scores are invented. Published
+observations serve as inputs to specified thought experiments. A comparison here cannot
+establish comparative efficacy, eligibility, individual prognosis or a treatment recommendation.
+
+## Protocol fixed before running
+
+- Reuse previously checked publications and add new decisions. The questions are public and
+  the source records overlap earlier tests. This is a test of combining evidence. It is
+  unsuitable as independent validation on unseen studies.
+- Use Opus in five conditions with unrestricted lookups. Run all six cases, then repeat
+  **both** graph conditions twice on the same commit. Rotate the order within each run.
+  Only the graph pair isolates the [skill](../../.claude/skills/use-onco-graph/SKILL.md).
+  The tools and guidance were fixed at `fe9d9ee7a` before writing these cases.
+- Preserve all invocations, including errors. If the CLI fails to return an answer, retain
+  the interrupted run in history and repeat the entire group. Use the first three complete
+  attempts. A wrong, incomplete or unparseable answer is an ordinary miss and earns no retry.
+- Report the five-way scores first. For the two graph conditions report all three attempts,
+  paired gains and losses, the number of questions passed every time, and source coverage.
+  Eighteen answers per graph condition still represent six questions. The sample cannot
+  establish a general advantage. Record ceiling effects even if all answers pass.
+- Keep [the existing grading rules](EVIDENCE.md#what-receives-credit), including the numeric
+  tolerance, role-specific sources and explicit unknowns. Tool calls do not earn points.
+  Inspect disagreements manually. The grader does not assess the substance of free text.
+
+## What changes the decision?
+
+The [case definitions](../../scripts/eval-agent-ablation/plans.ts) give the complete
+arithmetic. [Independent rounded expectations and enumeration tests](../../scripts/eval-agent-ablation/evidence.test.ts)
+check the keys. Only the question and output requirements enter the model session.
+
+### Surgery and treatment timing
+
+1. [Review and access date](https://onco.jlast.io/evals?suite=agent-ablation&set=plans&case=plan-review).
+   Borrow the nipple recurrence percentage in the [post-chemotherapy series](https://pubmed.ncbi.nlm.nih.gov/32209903/)
+   or the difference in [the 1 cm distance comparison](https://pubmed.ncbi.nlm.nih.gov/33423119/).
+   Apply the breast adjuvant systemic estimate in the [delay review, systemic treatment results](https://pmc.ncbi.nlm.nih.gov/articles/PMC7610021/)
+   to the incremental wait on each path. Optimize only over actions available when the choice
+   is made. Neither recurrence proxy identifies the effect of another operation.
+2. [Limited follow-up](https://onco.jlast.io/evals?suite=agent-ablation&set=plans&case=plan-capacity).
+   Use the **adjusted counts** in [Table 5 of the robotic series](https://pmc.ncbi.nlm.nih.gov/articles/PMC12102034/)
+   and the earlier [nipple recurrence gap](https://pubmed.ncbi.nlm.nih.gov/33423119/).
+   Each joint table must reproduce both margins. Compare the largest guaranteed expected
+   benefit with the smallest worst loss relative to knowing the counts in advance.
+3. [Trial window](https://onco.jlast.io/evals?suite=agent-ablation&set=plans&case=plan-window).
+   Use **weeks** and evaluable reconstruction complication counts from the
+   [randomized postmastectomy trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC13660432/).
+   Borrow a [recurrence proxy](https://pubmed.ncbi.nlm.nih.gov/32209903/) only on paths
+   with residual tumor. Respect both conditional margins when bounding trial access.
+
+### Adjuvant planning
+
+The first two cases borrow overall survival hazard ratios from different settings.
+Use the TNBC subgroup in [CREATE-X](https://pubmed.ncbi.nlm.nih.gov/28564564/), the overall
+third interim analysis in [OlympiA](https://pmc.ncbi.nlm.nih.gov/articles/PMC13729705/),
+and the final all-randomized result in [ASCENT](https://pubmed.ncbi.nlm.nih.gov/38422473/).
+The assumed transfer weights have no clinical calibration. The studies do not randomize
+these three drugs against each other.
+
+1. [Assay information](https://onco.jlast.io/evals?suite=agent-ablation&set=plans&case=plan-assay).
+   Decide using the distribution of states given each report. Compare with the best fixed
+   action and with perfect information. No assay performance comes from these trials.
+2. [Screening and oral access](https://onco.jlast.io/evals?suite=agent-ablation&set=plans&case=plan-entry).
+   Check the comparator in the [ASCENT-05 registry](https://clinicaltrials.gov/study/NCT05633654).
+   The control mixture in the exercise is hypothetical. Apply the screening cost to everyone
+   offered screening and the opportunity cost only to those who enter.
+3. [One slot across two waves](https://onco.jlast.io/evals?suite=agent-ablation&set=plans&case=plan-slot).
+   Use two different denominators from [c-TRAK TN](https://pubmed.ncbi.nlm.nih.gov/36423745/)
+   and the 24-month distant disease-free survival contrast from the
+   [residual TNBC analysis](https://pubmed.ncbi.nlm.nih.gov/32644110/).
+   Check the [ASPRIA design](https://clinicaltrials.gov/study/NCT04434040) separately.
+   The second wave, slot rule and gains are invented. The prognostic contrast cannot
+   identify a causal benefit of molecular surveillance.

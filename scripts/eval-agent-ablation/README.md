@@ -22,9 +22,12 @@ The CLI needs the restricted mode and strict MCP flags available in Claude Code 
 Open [Model comparison](https://onco.jlast.io/evals?suite=agent-ablation) to review the
 Opus runs. [Evidence, scoring and repeat plan](../../docs/evals/EVIDENCE.md) describes the
 synthetic cases, the clinical literature and limitations.
+[Combined decisions](../../docs/evals/PLANS.md) asks six questions about acting under uncertainty.
 [New studies](../../docs/evals/TRANSFER.md) uses eight questions with a separate set of 18 publications.
 
 ```sh
+bun run scripts/eval-agent-ablation/run.ts --model opus --set plans --concurrency 2
+bun run scripts/eval-agent-ablation/run.ts --model opus --set plans --arms full-graph,guided-graph --concurrency 2
 bun run scripts/eval-agent-ablation/run.ts --model opus --set transfer --concurrency 2
 bun run scripts/eval-agent-ablation/run.ts --model opus --set transfer --arms full-graph,guided-graph --concurrency 2
 bun run scripts/eval-agent-ablation/run.ts --model opus --set briefs --concurrency 2
@@ -34,7 +37,9 @@ bun run scripts/eval-agent-ablation/run.ts --model opus --set research --unlimit
 bun run scripts/eval-agent-ablation/run.ts --model opus --set evidence --concurrency 2
 ```
 
-- **New studies** uses the first command for the 40-answer comparison. Run the second twice for
+- **Combined decisions** uses the first plans command for 30 answers. Run the plans pair twice
+  on that clean revision for 12 more answers each time. Keep the same model and tools.
+- **New studies** uses the first transfer command for 40 answers. Run the transfer pair twice for
   two independent repeats with the same graph tools and the same skill. Do this on one clean
   revision. Each repeat adds 16 answers.
 - **Decision briefs** combine several reports with conditional decisions. Each of the ten briefs
@@ -46,7 +51,7 @@ bun run scripts/eval-agent-ablation/run.ts --model opus --set evidence --concurr
   toward the eight-call limit, including lookups that fail or return nothing. The unrestricted
   version has its own run. Each complete run collects 60 answers.
 - **Named studies** supplies study names in 16 questions and collects 80 answers.
-  All three sets rotate the starting tool condition between questions.
+  All five sets rotate the starting tool condition between questions.
 
 Only the guided condition appends the body of the [OnCo skill](../../.claude/skills/use-onco-graph/SKILL.md).
 Both graph conditions use the same full-graph server. The evaluation deliberately disables
@@ -90,7 +95,7 @@ Regrades make no model calls. Tool counts and response latencies belong to the o
 | B · paper-rag | Paper titles, TLDRs and verbatim excerpts from source and context fields |
 | C · entities | Entity records and structured paper rows without argument annotations |
 | D · full-graph | C plus conflicts, evidence, claims, defeaters, cohorts, later cuts and the live decision engine |
-| E · guided-graph | D with the research skill for new studies, briefs, open research and named studies |
+| E · guided-graph | D with the research skill for combined decisions, new studies, briefs, open research and named studies |
 
 Each invocation starts in its own empty directory under the run's sandbox.
 The CLI receives a shared base prompt, no built-in tools and only the selected

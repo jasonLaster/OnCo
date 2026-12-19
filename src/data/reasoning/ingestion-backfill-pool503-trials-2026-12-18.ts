@@ -135,6 +135,7 @@ const limits = {
 export const pool503 = definePool({
   pool: 503, results: batch, additions, designs, limits,
   rules: {
+    kind: (row, context) => row.subgroup || row.kind === "interaction-test" ? "rate" : DEFAULT_RULES.kind(row, context),
     inference: (row, context) => row.kind === "interaction-test" ? "randomized-subgroup" : DEFAULT_RULES.inference(row, context),
   },
   readings: [

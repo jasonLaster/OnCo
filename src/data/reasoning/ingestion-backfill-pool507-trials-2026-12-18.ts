@@ -12,6 +12,16 @@ const designs = {
     intervention: [{ kind: "observation", id: "ctdna-positive" }],
     comparator: [{ kind: "observation", id: "ctdna-negative" }],
   },
+  scoreLow: {
+    ...colon, comparatorKind: "observation",
+    intervention: [{ kind: "observation", id: "immunoscore-low" }],
+    comparator: [{ kind: "observation", id: "immunoscore-high" }],
+  },
+  scoreMid: {
+    ...colon, comparatorKind: "observation",
+    intervention: [{ kind: "observation", id: "immunoscore-intermediate" }],
+    comparator: [{ kind: "observation", id: "immunoscore-high" }],
+  },
   detection: {
     ...colon, comparatorKind: "none",
     intervention: [{ kind: "observation", id: "postoperative-ctdna-testing" }], comparator: [],
@@ -71,6 +81,7 @@ const additions = {
 const limits = {
   plasma: "This post hoc analysis used the subset with stored plasma. The trials assigned chemotherapy duration. It could not establish whether a blood test could select the duration.",
   both: "The adjusted recurrence analysis required both marker results. This smaller post hoc sample may differ from people without usable specimens.",
+  score: "This post hoc analysis included only people with both marker results. The estimates follow the row labels in Table 2. Both confidence intervals include no difference.",
   duration: "The trials compared six months of chemotherapy with three months. These estimates come from a selected subset. The authors could not confirm a difference in treatment effect by blood test result.",
   survey: "This was a descriptive post hoc analysis of an open-label trial. People who stayed on treatment and answered later questionnaires may have had better responses.",
   subgroup: "These post hoc groups overlap. Fewer patients answered later questionnaires and the comparisons cannot establish that treatment worked differently by subgroup.",
@@ -91,8 +102,12 @@ const arms = "HLX02 versus European reference trastuzumab, both with docetaxel";
 export const pool507 = definePool({
   pool: 507, results: batch, additions, designs, limits,
   rules: {
-    kind: (r, c) => c.design === designs.marker ? "prognosis" : c.design === designs.detection ? "rate" : DEFAULT_RULES.kind(r, c),
-    inference: (r, c) => c.design === designs.marker ? "prognostic-association" : c.design === designs.detection ? "rate-description" : DEFAULT_RULES.inference(r, c),
+    kind: (r, c) => {
+      if (c.design.comparatorKind === "observation") return "prognosis";
+      if (c.design === designs.detection || r.subgroup || r.endpointType === "patient-reported") return "rate";
+      return DEFAULT_RULES.kind(r, c);
+    },
+    inference: (r, c) => c.design.comparatorKind === "observation" ? "prognostic-association" : c.design === designs.detection ? "rate-description" : DEFAULT_RULES.inference(r, c),
   },
   readings: [
     ["39903903-detection", "detection", "ctdna-detection", "plasma",
@@ -107,6 +122,10 @@ export const pool507 = definePool({
       `${idea}, the unadjusted hazard ratio for recurrence or death from colon cancer with detectable versus undetectable tumour DNA was 5.75 (95% confidence interval 4.2 to 7.87).`],
     ["39903903-ttr-ctdna-adjusted", "marker", "time-to-recurrence", "both",
       `${idea}, the adjusted hazard ratio for recurrence or death from colon cancer with detectable versus undetectable tumour DNA was 5.21 (95% confidence interval 3.59 to 7.58).`],
+    ["39903903-ttr-is-low-adjusted", "scoreLow", "time-to-recurrence", "score",
+      `${idea}, the adjusted hazard ratio for recurrence or death from colon cancer with low versus high Immunoscore was 2.00 (95% confidence interval 0.85 to 4.69).`],
+    ["39903903-ttr-is-mid-adjusted", "scoreMid", "time-to-recurrence", "score",
+      `${idea}, the adjusted hazard ratio for recurrence or death from colon cancer with intermediate versus high Immunoscore was 2.12 (95% confidence interval 0.92 to 4.93).`],
     ["39903903-ttr-duration", "duration", "time-to-recurrence", "duration",
       `${idea}, among 554 people with biomarker data, the unadjusted hazard ratio for recurrence or death from colon cancer with the longer versus shorter chemotherapy course was 0.72 (95% confidence interval 0.53 to 0.98).`],
     ["39903903-ttr-duration-adjusted", "duration", "time-to-recurrence", "duration",

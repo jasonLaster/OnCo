@@ -13,6 +13,7 @@ const additions = {
   "metastatic-her2": {
     cohorts: [
       { id: "p506-precious", trial: "precious", n: 217, description: "PRECIOUS intention-to-treat population after two exclusions from the pertuzumab group." },
+      { id: "p506-prior-first-line", trial: "precious", containedIn: "p506-precious", n: 170, description: "Figure 3 reports previous first-line pertuzumab duration for 39 people below 180 days and 131 at or above 180 days." },
       { id: "p506-review", trial: "precious", containedIn: "p506-precious", n: 203, description: "PRECIOUS patients with independent imaging review." },
     ],
     bindings: [], claims: [], defeaters: [],
@@ -49,6 +50,7 @@ const designs = {
 const limits = {
   survival: "Survival was secondary and the earlier primary analysis used the available significance level. The two groups also differed in their later treatment.",
   investigator: "Investigators knew which treatment people received. The primary test had already been done. Independent imaging review found equal medians in a smaller group.",
+  prior: "The subgroup analysis used only people with prior first-line pertuzumab. The authors did not report an interaction test to establish a difference in benefit.",
   independent: "Reviewers used imaging alone and excluded people without treatment or scans. The Results and Discussion disagree about the total number of events.",
   interim: "These interim results apply to people with preserved liver function who had an endoscopy before starting treatment.",
   harm: "The study counted events after treatment began. Liver disease itself can also cause complications, including bleeding.",
@@ -65,9 +67,17 @@ const treated = "In AMETHISTA, among people treated with first-line atezolizumab
 export const pool506 = definePool({
   pool: 506, results: batch, additions, designs, limits,
   rules: {
-    kind: (row, { design }) => row.endpointType === "safety" ? "safety" : design.slice === "metastatic-her2" ? "effect" : "rate",
-    inference: (row, { design }) => design.slice === "metastatic-her2" ? "randomized-comparison" :
-      row.endpointType === "safety" || design.slice === "cll-treatment" ? "rate-description" : "single-arm",
+    kind(row, { design }) {
+      if (row.endpointType === "safety") return "safety";
+      return design === designs.precious && row.analysisSet === "intention-to-treat" ? "effect" : "rate";
+    },
+    inference(row, { design }) {
+      if (design === designs.precious) {
+        if (row.subgroup) return "randomized-subgroup";
+        return row.analysisSet === "evaluable" ? "rate-description" : "randomized-comparison";
+      }
+      return row.endpointType === "safety" || design === designs.alpine ? "rate-description" : "single-arm";
+    },
     uncontrolled: { when: (_, { design }) => design.slice === "hcc-treatment", note: "AMETHISTA had no comparison group. " },
   },
   readings: [
@@ -78,6 +88,7 @@ export const pool506 = definePool({
     ["39854662-pfs-hr", "precious", "progression-free-survival", "investigator", `${breast} In 217 people, the investigator-assessed hazard ratio for progression or death with pertuzumab was 0.81. The one-sided 95% upper confidence limit was 1.02.`],
     ["39854662-review-median", "precious", "progression-free-survival", "independent", `${breast} Independent reviewers found the same median time without progression, 4.4 months among 98 people with pertuzumab and 105 without it.`],
     ["39854662-review-hr", "precious", "progression-free-survival", "independent", `${breast} In the 203 people with independent review, the hazard ratio for progression or death with pertuzumab was 1.03. The one-sided 95% upper confidence limit was 1.36.`],
+    ["39854662-os-prior", "precious", "overall-survival", "prior", `${breast} The authors suggested that survival benefit from retreatment might be smaller after a shorter course of first-line pertuzumab. This difference remains uncertain.`],
     ["39854662-os-events", "precious", "overall-survival", "survival", `${breast} By the final analysis, 61 of 108 people with pertuzumab and 77 of 109 without it had died.`],
     ["39854662-pfs-events", "precious", "progression-free-survival", "investigator", `${breast} Investigators recorded progression or death in 94 of 108 people with pertuzumab and 96 of 109 without it.`],
     ["39854662-review-events", "precious", "progression-free-survival", "independent", `${breast} Independent review recorded progression or death in 66 of 98 people with pertuzumab and 72 of 105 without it.`],

@@ -24,7 +24,7 @@ export const papersPool502: PaperInput[] = [
       { name: "Olaparib", medianFollowUpMonths: 48.9 }, { name: "Chemotherapy", medianFollowUpMonths: 25.4 },
     ] },
     tldr: "More tumours shrank with olaparib than with non-platinum chemotherapy. The final analysis found no clear difference in how long people lived.",
-    summary: "The trial tested olaparib as treatment for platinum-sensitive relapse in people with an inherited BRCA mutation. Overall survival was a prespecified secondary outcome. The authors also examined survival by number of previous treatments after the fact.",
+    summary: "The trial tested olaparib as treatment for platinum-sensitive relapse in people with an inherited BRCA mutation. Figures 1 and 2 measure overall survival from random assignment. This was a prespecified secondary outcome. The authors also examined survival by number of previous treatments after the fact.",
     findings: ["Median survival was 34.9 months with olaparib and 32.9 months with chemotherapy. The hazard ratio for death was 1.07 (95% confidence interval 0.76 to 1.49)."],
     whatItMeans: "The response advantage did not establish a survival advantage. The small subgroups leave uncertainty about how prior treatment affects the result.",
     caveats: ["More people withdrew before death in the chemotherapy arm. More also received a PARP inhibitor later. The survival test was descriptive.", "The separate safety tables were unavailable in the full text reviewed."],

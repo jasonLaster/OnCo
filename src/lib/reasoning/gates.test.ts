@@ -815,6 +815,30 @@ describe("wave 2 engine", () => {
     }
   });
 
+  it("shows the first-line kidney cancer options without asking for tumour RNA results", () => {
+    const tool = DECISION_TOOLS.find(t => t.id === "rcc-treatment-decision")!;
+    expect(tool.inputs.map(input => input.id)).toEqual(["point", "histology"]);
+    const shown = tool.decide({ point: "advanced-first", histology: "clear-cell" });
+    expect(shown).toHaveLength(4);
+    expect(shown).toContain("opt-rcc-1l-pembrolizumab-axitinib");
+  });
+
+  it("keeps subgroup-only readings descriptive and marker associations prognostic", () => {
+    for (const result of ["39668137-os-two", "39673779-qol-global", "39772884-os-visceral", "39775763-s5a-m1",
+      "39815637-os", "39820749-pfs-liver", "39838118-pcr-positive", "39854662-os-prior", "39903903-ttr-duration", "39952901-pain-bone-c36"]) {
+      expect(g.claims.get(result + "-claim"), result).toMatchObject({
+        kind: "rate", evidence: [{ result, inference: "randomized-subgroup" }],
+      });
+    }
+    for (const result of ["39903903-ttr-ctdna-adjusted", "39903903-ttr-is-low-adjusted", "39903903-ttr-is-mid-adjusted"]) {
+      expect(g.claims.get(result + "-claim"), result).toMatchObject({
+        kind: "prognosis", evidence: [{ result, inference: "prognostic-association" }],
+      });
+    }
+    expect(g.claims.get("39853273-next-line-claim")?.kind).toBe("rate");
+    expect(g.results.get("39874903-hcc-pps")?.result).toMatchObject({ timeOrigin: "first-progression", maturity: { final: false } });
+  });
+
   it("pairs decision surrogates with available survival evidence from the same comparison", () => {
     expect(g.surrogateClosure(decisionModels)).toEqual([]);
   });
@@ -1111,6 +1135,7 @@ describe("statement completeness, sample-size and design ratchets", () => {
     "start-of-treatment": /\b(?:initiation|start(?:ed)?|first (?:dose|cycle|infusion|administration))\b/i,
     "post-treatment": /\b(?:post[- ]?treatment|end of treatment|completion|last dose)\b/i,
     "first-response": /\b(?:first|initial|documented|confirmed) (?:\w+ ){0,3}response\b/i,
+    "first-progression": /\bfirst (?:occurrence of )?(?:disease )?progression\b/i,
     "index-ultrasound": /\bultrasound\b/i,
     "pet-after-two-cycles": /\bPET(?:[- ]?2|(?: scan)? after (?:two|2) cycles)\b/i,
     birth: /\bbirth\b/i,
@@ -1121,6 +1146,8 @@ describe("statement completeness, sample-size and design ratchets", () => {
     expect(clockWords.randomization.test("Time from randomisation to progression")).toBe(true);
     expect(clockWords.randomization.test("A randomized trial with 12 months of follow-up")).toBe(false);
     expect(clockWords["start-of-treatment"].test("PFS from rucaparib initiation")).toBe(true);
+    expect(clockWords["first-progression"].test("Survival from the first occurrence of disease progression")).toBe(true);
+    expect(clockWords["first-progression"].test("Progression-free survival")).toBe(false);
     expect(clockWords.diagnosis.test("Median survival was 15 months from surgery")).toBe(false);
     expect(clockWords["pet-after-two-cycles"].test("Landmark Cox models starting at PET-2")).toBe(true);
     expect(clockWords["pet-after-two-cycles"].test("Baseline PET scan before two cycles")).toBe(false);

@@ -414,6 +414,8 @@ export const TIME_ORIGINS = [
   "start-of-treatment", "post-treatment",
   // Duration of response can start at the first documented complete or partial response.
   "first-response",
+  // AMETHISTA (PMID 39874903) measures post-progression survival from first disease progression.
+  "first-progression",
   // Gallbladder polyp follow-up starts with the scan, before any cancer diagnosis.
   "index-ultrasound",
   // HD18/HD21 (PMID 42379221) start the PFS landmark models at PET-2.

@@ -1609,11 +1609,11 @@
       "endpoint": "Independent reviewer-assessed progression-free survival"
     },
     {
-      "cohort": "p506-precious",
-      "population": "PRECIOUS, HER2-positive locally advanced or metastatic breast cancer after pertuzumab, intention-to-treat population",
+      "cohort": "p506-prior-first-line",
+      "population": "PRECIOUS, HER2-positive locally advanced or metastatic breast cancer, subgroup with previous first-line pertuzumab",
       "endpointType": "clinical",
       "groupBasis": "assigned-treatment",
-      "analysisSet": "intention-to-treat",
+      "analysisSet": "evaluable",
       "timeOrigin": "randomization",
       "maturity": {
         "final": true,
@@ -1629,12 +1629,12 @@
         "Longer prior treatment"
       ],
       "claim": "differs",
-      "support": "statement-only",
+      "support": "stratum-estimates",
+      "numbersIn": "Figure 3, duration of previous first-line pertuzumab",
       "context": {
         "location": "Discussion",
         "text": "Subgroup analysis suggested that patients with previous pertuzumab treatment of <180 days may derive less survival benefit from dual HER2 blockade. … First, the population analyzed differed: the investigator-assessed PFS (N = 217) was based on the ITT population, whereas the independent reviewer-assessed PFS (N = 203) excluded patients who did not start protocol treatment and lacked imaging assessments by the independent reviewer."
       },
-      "nAnalysed": 217,
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12058362/",
@@ -1647,7 +1647,8 @@
         "definition": "Duration of previous first-line pertuzumab",
         "basis": "measured-characteristic",
         "prespecified": true
-      }
+      },
+      "endpointDefinition": "Overall survival by duration of first-line pertuzumab. Figure 3 shows 19 and 20 people with less than 180 days of prior treatment and 65 and 66 with at least 180 days."
     },
     {
       "cohort": "p506-precious",
@@ -3956,7 +3957,7 @@
       "kind": "median-time-to-event",
       "unit": "months",
       "estimator": "kaplan-meier",
-      "timeOrigin": "not-stated",
+      "timeOrigin": "first-progression",
       "followUp": {
         "statistic": "median",
         "value": 13.4,
@@ -3990,7 +3991,7 @@
       },
       "id": "39874903-hcc-pps",
       "endpoint": "Survival after progression",
-      "endpointDefinition": "From first progression to death from any cause. The time origin vocabulary has no progression category."
+      "endpointDefinition": "From first disease progression to death from any cause."
     },
     {
       "population": "AMETHISTA, first systemic treatment for unresectable hepatocellular carcinoma in Italy, all enrolled patients",

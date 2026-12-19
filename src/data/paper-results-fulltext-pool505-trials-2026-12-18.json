@@ -2864,7 +2864,8 @@
       "endpointType": "clinical",
       "population": "LEONARDA-1, endocrine-resistant hormone receptor-positive, HER2-negative advanced breast cancer, sensitivity analysis excluding low compliance and missing or incomplete assessments",
       "groupBasis": "assigned-treatment",
-      "analysisSet": "evaluable",
+      "analysisSet": "per-protocol",
+      "analysisMethod": "per-protocol",
       "measure": "hazard-ratio",
       "group": "Lerociclib plus fulvestrant",
       "referenceGroup": "Placebo plus fulvestrant",
@@ -2881,14 +2882,17 @@
       "reader": "local",
       "hypothesisTest": {
         "pValue": 0.0001,
-        "relation": "less-than"
+        "relation": "less-than",
+        "test": "Stratified log-rank",
+        "sidedness": "one-sided"
       },
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11739584/",
         "text": "The pre-specified sensitivity analysis for investigator-assessed PFS, excluding patients (1) who had less than 80% of treatment compliance (9 patients, all due to COVID-19 pandemic); or (2) who didn’t have any post-treatment radiological assessments (3 patients); or (3) whose baseline radiological assessment was uncomplete to allow appropriate post-treatment efficacy assessment (1 patient), further supported the primary analysis. The median PFS from the sensitivity analysis was 11.07 months in the lerociclib arm and 5.49 months in the placebo arm (HR: 0.462; 95% CI: 0.316, 0.676, p < 0.0001).",
         "location": "Results"
-      }
+      },
+      "endpointDefinition": "Investigator-assessed progression or death. The statistical analysis plan specifies the same test as the primary analysis for the per-protocol sensitivity analysis (page 151)."
     },
     {
       "id": "39820749-consistency",

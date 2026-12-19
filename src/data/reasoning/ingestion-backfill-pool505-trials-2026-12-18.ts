@@ -74,12 +74,12 @@ export const pool505 = definePool({
   rules: {
     inference(row, context) {
       if (row.kind === "effect-modification-claim") return "randomized-subgroup";
-      if (row.id === "39815637-stop-all") return "rate-description";
+      if (row.id === "39815637-stop-all" || row.analysisSet === "per-protocol") return "rate-description";
       return DEFAULT_RULES.inference(row, context);
     },
-    kind(row, context) {
-      if (row.id === "39815637-stop-all") return "rate";
-      return DEFAULT_RULES.kind(row, context);
+    kind(row) {
+      if (row.endpointType === "safety") return "safety";
+      return row.subgroup || row.kind === "effect-modification-claim" || row.analysisSet === "per-protocol" ? "rate" : "effect";
     },
   },
   readings: [

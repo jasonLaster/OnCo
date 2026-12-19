@@ -145,7 +145,7 @@ const limits = {
 export const pool502 = definePool({
   pool: 502, results: batch, additions, designs, limits, prefix: "",
   rules: {
-    kind: (r, c) => r.endpointType === "safety" ? "safety" : c.design === designs.dd ? "rate" : "effect",
+    kind: (r, c) => r.endpointType === "safety" ? "safety" : c.design === designs.dd || r.subgroup ? "rate" : "effect",
     inference: (r, c) => c.design === designs.dd ? "single-arm" : r.endpointType === "safety" ? "rate-description"
       : r.subgroup || r.kind === "interaction-test" ? "randomized-subgroup" : "randomized-comparison",
     uncontrolled: { when: (_, c) => c.design === designs.dd, note: "Everyone received the drug. There was no control arm." },

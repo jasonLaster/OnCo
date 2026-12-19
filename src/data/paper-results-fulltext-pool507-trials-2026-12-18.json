@@ -4175,13 +4175,13 @@
           "upper": 6.9
         }
       },
-      "endpointDefinition": "Complete or partial response by blinded central review through week 24. The equivalence bounds apply to the interval. The P value tests for a difference.",
+      "endpointDefinition": "Complete or partial response by blinded central review through week 24. The trial assessed equivalence by comparing the confidence interval with the margins of ±13.5 percentage points. The P value tests for a difference.",
       "hypothesisTest": {
         "pValue": 0.983,
         "relation": "equal",
-        "testType": "equivalence",
         "margin": 13.5,
-        "marginScale": "percentage-points"
+        "marginScale": "percentage-points",
+        "test": "Difference in objective response rates"
       },
       "context": {
         "location": "Discussion",

@@ -49,6 +49,7 @@ Repository entry points: [README](../README.md), [Contributing](../CONTRIBUTING.
 | --- | --- |
 | [Ask OnCo](ASK.md) | Deterministic question-answering pipeline, synthesis modules and source-conflict disclosure |
 | [Evaluation suites](evals/README.md) | Registry of eval suites, fixtures, floors, ratchets and `/admin/ops/` scoreboard mapping |
+| [Opus and graph guidance](evals/EVIDENCE.md) | [Use the skill](ACCESS.md#research-with-the-argument-graph), compare tool sets and inspect [decisions under changed assumptions](evals/PLANS.md) |
 | [Eval coverage map](evals/EVAL-COVERAGE-MAP.md) | Eval gap audit, coverage status and dated suite baselines |
 | [Testing and gates](TESTING.md) | Validation gates, GitHub Actions CI, Modal runner and load-sensitive render tests |
 

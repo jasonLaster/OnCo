@@ -3,6 +3,11 @@
 Open **Evals** in [Explorer](../../packages/convex-explorer/README.md) to browse current inputs, scores,
 case results and earlier runs. The [archive guide](ARCHIVE.md) covers capture, recovery and verification.
 
+For [Opus comparisons](https://onco.jlast.io/evals?suite=agent-ablation), the
+[graph skill](../../.claude/skills/use-onco-graph/SKILL.md) and the
+[repeated decision tests](PLANS.md) have a separate [scoring guide](EVIDENCE.md).
+These experiments use fixed answer keys. Their scores have no release floor.
+
 Use this table to find a check, its inputs and the minimum it enforces. The [coverage map](EVAL-COVERAGE-MAP.md)
 records earlier runs and the gaps they exposed. A floor is a requirement, even when the latest run falls short.
 

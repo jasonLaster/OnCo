@@ -1,5 +1,5 @@
 import { useQuery } from "convex/react";
-import { groupDecisions } from "./DecisionResults";
+import { allIdsInReads, groupDecisions } from "./DecisionResults";
 import { evidenceSet, repeatSize, evals, evidenceGrade, evidenceOpus, evidenceTools, isOpus, modelSuite, sample, type EvalCase, type Run } from "./evalData";
 import { buildUrl } from "./router";
 
@@ -35,8 +35,14 @@ export function briefRepeats(run: Run, history: Run[]) {
 
 export function repeatedOutcomes(attempts: Attempt[], params: URLSearchParams) {
   if (attempts.length !== 3) return;
-  const scope = new URLSearchParams({ topic: params.get("topic") ?? "", grade: evidenceGrade(params.get("grade")) });
+  const grade = evidenceGrade(params.get("grade"), attempts[0]!.run);
+  if (attempts.some(({ run }) => evidenceGrade(params.get("grade"), run) !== grade)) return;
+  const scope = new URLSearchParams({ topic: params.get("topic") ?? "", grade });
   const questions = new Map<string, { id: string; title: string }>();
+  // Older responses have no read IDs. Keep coverage unavailable when any
+  // observation is missing, even if the grading itself is complete.
+  const coverage = arms.map(() => [] as (boolean | undefined)[]);
+  const gaps = attempts.map(() => false);
   const results = attempts.map(({ run, rows }, index) => {
     const pairs = new Map<string, boolean[]>();
     if (rows.length !== run.cases || rows.some(row => row.detail === "Invocation failed")) return pairs;
@@ -45,7 +51,12 @@ export function repeatedOutcomes(attempts: Attempt[], params: URLSearchParams) {
       if (pair.length === 2 && pair.every(r => r?.state === "miss" || r?.state === "pass")) {
         const key = item.topic + "/" + item.id;
         if (index === 0) questions.set(key, { id: item.id, title: item.title });
-        pairs.set(key, pair.map(r => r?.state === "pass"));
+        pairs.set(key, pair.map((row, i) => {
+          const passed = row?.state === "pass", seen = allIdsInReads(row);
+          coverage[i]!.push(seen === undefined ? undefined : passed && seen);
+          if (passed && seen === false) gaps[index] = true;
+          return passed;
+        }));
       }
     }
     return pairs;
@@ -57,6 +68,8 @@ export function repeatedOutcomes(attempts: Attempt[], params: URLSearchParams) {
   if (cases.length !== count || results.some(m => m.size !== count || cases.some(id => !m.has(id)))) return;
   return {
     count,
+    traced: coverage.every(obs => !obs.includes(undefined)) ?
+      coverage.map(obs => obs.filter(Boolean).length) : undefined,
     questions: cases.map(id => ({
       ...questions.get(id)!,
       attempts: arms.map((_, i) => results.map(m => m.get(id)![i]!)),
@@ -66,9 +79,9 @@ export function repeatedOutcomes(attempts: Attempt[], params: URLSearchParams) {
       return { arm, label, passed: scores.reduce((sum, n) => sum + n, 0),
         always: scores.filter(n => n === 3).length, varied: scores.filter(n => n > 0 && n < 3).length };
     }),
-    comparisons: results.map(m => {
+    comparisons: results.map((m, i) => {
       const pairs = [...m.values()];
-      return { gained: pairs.filter(([a, b]) => !a && b).length, lost: pairs.filter(([a, b]) => a && !b).length };
+      return { gap: gaps[i], gained: pairs.filter(([a, b]) => !a && b).length, lost: pairs.filter(([a, b]) => a && !b).length };
     }),
   };
 }
@@ -86,11 +99,15 @@ export function BriefRepeats({ run, rows, history, params }: Attempt & { history
   const failures = history.filter(r => isOpus(r) && sample(r) && interrupted(r) && r.source === "command" &&
     repeatSize(r) === repeatSize(run) && r.cases === 2 * repeatSize(run)! &&
     r.commit === run.commit && r.inputs === run.inputs && r.at > run.at && r.at < b.run.at);
-  const link = (i: number, id?: string) => buildUrl("evals", "", { suite: modelSuite, set: evidenceSet(run),
-    run: attempts[i]!.run.key, grade: evidenceGrade(params.get("grade")) || undefined,
-    topic: params.get("topic") ?? undefined, case: id });
+  const link = (i: number, id?: string, outcome?: "read-gap") => buildUrl("evals", "", { suite: modelSuite, set: evidenceSet(run),
+    run: attempts[i]!.run.key, grade: evidenceGrade(params.get("grade"), attempts[i]!.run) || undefined,
+    topic: params.get("topic") ?? undefined, case: id, outcome });
   return <details className="ev-criteria ev-repeats">
-    <summary>Passed all three attempts
+    <summary>
+      <span className="ev-repeat-label">Passes across three attempts</span>
+      <span>Graph {data.arms[0]!.passed}/{3 * data.count} · With skill {data.arms[1]!.passed}/{3 * data.count}</span>
+      <br />
+      <span className="ev-repeat-label">Questions passed every time</span>
       <span>Graph {data.arms[0]!.always}/{data.count} · With skill {data.arms[1]!.always}/{data.count}</span>
     </summary>
     <table aria-label="Repeatability across three attempts">
@@ -100,9 +117,14 @@ export function BriefRepeats({ run, rows, history, params }: Attempt & { history
     </table>
     <p className="ev-caption">Each of the same {data.count} questions ran three times with and without guidance.
       “All three” counts questions that passed every time. “Varied” counts questions with both a pass and a miss.</p>
+    {data.traced && <p className="ev-caption ev-repeat-reads">Passes with all expected study IDs in reads beyond search
+      {" "}· Graph {data.traced[0]}/{3 * data.count} · With skill {data.traced[1]}/{3 * data.count}.
+      A cross-reference can count. This check does not affect the grade.</p>}
     <ul>{data.comparisons.map((v, i) => <li key={i}>
       <a href={link(i)}>Attempt {i + 1}</a>
       <span>{v.gained} gained · {v.lost} lost with guidance</span>
+      {data.traced && v.gap && <a href={link(i, undefined, "read-gap")}
+        aria-label={"Show passes missing IDs in reads for attempt " + (i + 1)}>Missing IDs in reads</a>}
     </li>)}</ul>
     {failures.map(r => <p key={r.key} className="ev-caption">
       <a href={buildUrl("evals", "", { suite: modelSuite, set: evidenceSet(run), run: r.key })}>Interrupted run</a>

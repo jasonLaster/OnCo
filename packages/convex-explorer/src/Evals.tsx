@@ -34,7 +34,7 @@ export function runUrl(run: Run, compare?: string, params?: URLSearchParams) {
   const context: Params = params ? listingParams(params) : {};
   const decision = decisionRun(run);
   const evidence = evidenceRun(run);
-  const grade = evidence ? evidenceGrade(params?.get("grade") ?? null) || undefined : decision ? params?.get("grade") === "strict" ? "strict" : undefined :
+  const grade = evidence ? evidenceGrade(params?.get("grade") ?? null, run) || undefined : decision ? params?.get("grade") === "strict" ? "strict" : undefined :
     run.suite === modelSuite && params?.get("grade") === "task" ? "task" : undefined;
   return url(context.suite === run.suite && !context.view ? "" : run.suite, {
     ...context, run: run.key, compare, grade, set: evidence ? evidenceSet(run) : decision ? "decisions" : undefined,

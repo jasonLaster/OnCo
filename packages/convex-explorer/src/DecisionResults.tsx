@@ -11,7 +11,7 @@ export function ModelSets({ run, params }: { run: Run; params: URLSearchParams }
   const evidence = evidenceRun(run), decisions = decisionRun(run);
   const current = evidence ? evidenceSet(run) : decisions ? "decisions" : "core";
   const { topic, strict } = scenarioGrade(run, params);
-  const grade = evidence ? evidenceGrade(params.get("grade")) || undefined : strict ? "strict" : undefined;
+  const grade = evidence ? evidenceGrade(params.get("grade"), run) || undefined : strict ? "strict" : undefined;
   const pages = [
     ["plans", "Plans", "Combined decisions"], ["transfer", "New studies", "New studies"], ["briefs", "Briefs", "Decision briefs"], ["research", "Open research", "Open research"], ["evidence", "Named studies", "Named studies"],
     ["decisions", "Decisions", "Decisions"], ["core", "Original", "Original benchmark"],
@@ -119,7 +119,7 @@ export function groupDecisions(models: ModelCases[], inputs: EvalInput[], params
   const { topic, strict } = scenarioGrade(models[0].run, core ? new URLSearchParams() : params);
   const evidence = evidenceRun(models[0].run);
   const tools = evidence ? evidenceTools : modelTools;
-  const grade = evidence ? evidenceGrade(params.get("grade")) : "";
+  const grade = evidence ? evidenceGrade(params.get("grade"), models[0].run) : "";
   const task = params.get("grade") === "task";
   const corpus = core && !task && hasCorpusGrade(models[0].run);
   const grouped = models.map(({ rows }) => core ? taskRows(rows, task) : scenarioRows(rows, topic, strict, grade));
@@ -253,7 +253,7 @@ export function ScenarioTable({ models, inputs, params }: {
   const corpus = core && params.get("grade") !== "task" && hasCorpusGrade(models[0].run);
   const evidence = evidenceRun(models[0].run);
   const tools = evidence ? evidenceTools : modelTools;
-  const grade = evidence ? evidenceGrade(params.get("grade")) : "";
+  const grade = evidence ? evidenceGrade(params.get("grade"), models[0].run) : "";
   const names = models.map(m => modelTitle(m.run));
   const audited = models.some(m => m.rows.some(r => graphCount(r) !== undefined));
   const solo = models.length === 1;
@@ -301,6 +301,11 @@ export function ScenarioTable({ models, inputs, params }: {
         The original question fits both <a href={sourceLink("NCT05633654")} target="_blank" rel="noreferrer">ASCENT-05</a> and{" "}
         <a href={sourceLink("NCT04434040")} target="_blank" rel="noreferrer">ASPRIA</a>. The archived score accepts only ASCENT-05.
         New runs specify the randomized trial.</p>}
+    {questions.some(q => q.id === "plan-capacity" && q.input?.rubric?.some(([field]) =>
+      field?.startsWith("lower — Lowest expected total net points with that split"))) &&
+      <p className="ev-correction" role="note"><strong>Ambiguous split in the original slot allocation question.</strong>{" "}
+        “That split” could refer to the equal allocation. The archived grade uses the allocation with the best
+        guaranteed result. Revised questions name that allocation explicitly.</p>}
     <div className="ev-scenario-line ev-columns">
       <span>{solo ? names[0] + " by tool set" : "Tool sets passed"}</span>
       {solo ? <ToolCells evidence={evidence} /> : names.map(n => <span key={n}>{n}</span>)}

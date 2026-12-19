@@ -1,6 +1,6 @@
 import { BriefRepeats } from "./BriefRepeats";
 import { allIdsInReads, groupDecisions, measured } from "./DecisionResults";
-import { repeatSize, evidenceGrade, evidenceSet, evidenceTools, evidenceTopic, researchRun, unlimited, modelTitle, number, type EvalCase, type Run } from "./evalData";
+import { repeatSize, evidenceGrade, hasSensitivity, evidenceSet, evidenceTools, evidenceTopic, researchRun, unlimited, modelTitle, number, type EvalCase, type Run } from "./evalData";
 import { setParams } from "./router";
 
 type Row = EvalCase | null | undefined;
@@ -37,7 +37,7 @@ const display = (f?: Fraction) => f ? f.correct + " / " + f.total : "—";
 // result, duplicate ID or failed invocation must never become a skill win.
 export function evidenceBreakdown(run: Run, rows: EvalCase[], params: URLSearchParams) {
   if (!run.cases || rows.length !== run.cases) return;
-  const grade = evidenceGrade(params.get("grade"));
+  const grade = evidenceGrade(params.get("grade"), run);
   const topic = evidenceTopic(params.get("topic"), evidenceSet(run));
   const scope = new URLSearchParams({ topic: params.get("topic") ?? "", grade });
   const matrix = groupDecisions([{ run, rows }], [], scope).map(q => q.byModel[0]!);
@@ -78,13 +78,14 @@ const criteria = {
   "": "Passes require the answer and every source in its correct role.",
   answer: "Passes require every number, decision and evidence limit, regardless of source IDs.",
   choices: "Only decisions, evidence limits and explicitly unknown quantities count. Numerical estimates and citations are scored separately.",
+  sensitivity: "Only the decision after changing one assumption counts. A pass can include errors in the original scenario.",
   numbers: "Only requested calculations and numeric values count. Decisions and unidentified quantities are scored separately.",
   sources: "Passes require every source ID in its correct role, regardless of the calculations.",
   strict: "Passes require the answer, every source and a JSON response with no extra text.",
 };
 
 export function EvidenceScores({ run, rows, params, history }: { run: Run; rows: EvalCase[]; params: URLSearchParams; history?: Run[] }) {
-  const grade = evidenceGrade(params.get("grade"));
+  const grade = evidenceGrade(params.get("grade"), run);
   const scores = evidenceBreakdown(run, rows, params);
   const set = evidenceSet(run);
   const capped = researchRun(run) && !unlimited(run);
@@ -117,6 +118,7 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
           <option value="">All checks</option>
           <option value="answer">Answer only</option>
           <option value="choices">Decisions and limits</option>
+          {hasSensitivity(run) && <option value="sensitivity">Changed assumption</option>}
           <option value="numbers">Numbers only</option>
           <option value="sources">Sources only</option>
           <option value="strict">Strict format</option>
@@ -141,17 +143,18 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
         })}</tbody>
       </table>
       {paired && <div className="ev-paired" aria-live="polite">
-        <div><strong>Adding the skill</strong>
+        <div><strong>Adding the skill{brief && " on this run"}</strong>
           <span>{paired.gained} gained · {paired.lost} lost · {paired.total - paired.gained - paired.lost} unchanged</span>
         </div>
         {(paired.gained + paired.lost) > 0 && <button className="subtle" onClick={() => review("skill")}>Review changes</button>}
       </div>}
+      {brief && history && <BriefRepeats run={run} rows={rows} history={history} params={params} />}
       <p className="ev-caption">{criteria[grade]} Fields count individual numbers{brief ? ", choices and unknowns" : " and choices"}. Sources count correctly matched study IDs.</p>
-      {set === "plans" && <p className="ev-caption">Six synthetic decisions combine timing, risk and access.
-        They reuse earlier studies. Scores test what can be calculated from the information available at each step.</p>}
+      {set === "plans" && <p className="ev-caption">Six synthetic decisions combine timing, risk and access using earlier studies.
+        {" "}{hasSensitivity(run) ? "Each case also asks what to do when one assumption changes." :
+          "This earlier version excludes the changed-assumption questions."}</p>}
       {set === "transfer" && <p className="ev-caption">These eight questions draw on 18 publications absent from the earlier answer keys.
         Only the two graph conditions have access to recorded source conflicts.</p>}
-      {brief && history && <BriefRepeats run={run} rows={rows} history={history} params={params} />}
       {graph?.traced !== undefined && skill?.traced !== undefined && <details className="ev-criteria ev-trace">
         <summary>Passed with all source IDs in reads
           <span>Graph {graph.traced}/{graph.score.total} · With skill {skill.traced}/{skill.score.total}</span>
@@ -194,7 +197,9 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
           A read requires a successful lookup beyond search results or input instructions.
         </p>}
         {scores.rag && <p className="ev-caption">Compared with simple RAG on {scores.rag.total} paired cases,
-          graph + skill gained {scores.rag.gained} passes and lost {scores.rag.lost}.</p>}
+          graph + skill gained {scores.rag.gained} passes and lost {scores.rag.lost}.
+          Simple RAG searches papers. The entity and graph tools can also look up trial records.
+          Only the two graph conditions isolate the effect of the skill.</p>}
         {scores.table.some(row => row.within) && <>
           <table aria-label="Passing answers by total calls">
             <thead><tr><th scope="col">Passes within</th>{budgets.map(k => <th scope="col" key={k}>{k} calls</th>)}</tr></thead>

@@ -204,6 +204,22 @@ describe("matched repeats of decision briefs", () => {
     }
     expect(briefRepeats(anchor, [anchor, second, { ...anchor, key: "later", at: "2026-12-18T19:01:00Z" }, third])).toEqual([]);
   });
+  it("counts passes with a complete record of study IDs across all attempts", () => {
+    const covered = attempts.map(a => ({ ...a, rows: a.rows.map(row => ({ ...row, metrics: row.metrics.map(m =>
+      m.name === "IDs in reads" && row.id.startsWith("two") ? fraction(m.name, 2, 2) : m) })) }));
+    expect(repeatedOutcomes(covered, params())?.traced).toEqual([15, 0]);
+    const answer = repeatedOutcomes(covered, params("topic=adjuvant&grade=answer"));
+    expect(answer?.traced).toEqual([15, 0]);
+    expect(answer?.comparisons.map(r => r.gap)).toEqual([false, false, false]);
+    const source = repeatedOutcomes(covered, params("grade=sources"));
+    expect(source?.traced).toEqual([15, 15]);
+    expect(source?.comparisons.map(r => r.gap)).toEqual([true, true, true]);
+    const partial = { run: third, rows: graphRows.map(r => ({ ...r, metrics: r.metrics.filter(m => m.name !== "IDs in reads") })) };
+    const untracked = repeatedOutcomes([covered[0]!, covered[1]!, partial], params());
+    expect(untracked?.traced).toBeUndefined();
+    expect(untracked?.count).toBe(10);
+  });
+
   it("matches questions across pages by topic and ID, respecting grade but ignoring search and outcome filters", () => {
     const p = params("case=one0&outcome=skill");
     expect(repeatedOutcomes(attempts, p)).toMatchObject({
@@ -293,5 +309,40 @@ it("keeps combined decisions separate from reused publications, with three quest
   expect(html(<ModelSets run={anchor} params={p} />)).toContain('aria-label="Combined decisions" aria-current="page"');
   expect(repeatedOutcomes(attempts, p)?.count).toBe(3);
   expect(repeatedOutcomes(attempts, new URLSearchParams())?.count).toBe(6);
+  const revised = attempts.map(a => ({
+    run: { ...a.run, metrics: [...a.run.metrics, fraction("Sensitivity · full-graph", 6, 6)] },
+    rows: a.rows.map(r => ({ ...r, metrics: [...r.metrics, fraction("Changed assumption", 1)] })),
+  }));
+  const sensitivity = new URLSearchParams("grade=sensitivity");
+  expect(repeatedOutcomes(revised, sensitivity)?.arms.map(a => a.always)).toEqual([6, 6]);
+  expect(repeatedOutcomes([revised[0]!, revised[1]!, attempts[2]!], sensitivity)).toBeUndefined();
   expect(evidenceBreakdown(anchor, qs, p)?.paired).toEqual({ gained: 0, lost: 0, total: 3 });
+});
+
+it("grades changed assumptions only when that run recorded them", () => {
+  const old = make(2, "Combined decisions");
+  const revised = { ...old, key: "revised", metrics: [...old.metrics, fraction("Sensitivity · full-graph", 1, 2)] };
+  const p = new URLSearchParams("set=plans&grade=sensitivity");
+  const cases = rows.map(row => ({
+    ...row, group: row.group!.replace("research", "plan"),
+    metrics: [...row.metrics, fraction("Changed assumption", Number(row.id !== "one" || !row.group!.endsWith("full-graph")))],
+  }));
+  const render = (r: Run) => html(<AgentScores selected={r} rows={cases} params={p} />);
+  expect(render(revised)).toContain("Changed assumption");
+  expect(render(old)).not.toContain("Changed assumption");
+  expect(runUrl(revised, undefined, p)).toContain("grade=sensitivity");
+  for (const r of [old, run]) expect(runUrl(r, undefined, p)).not.toContain("grade=sensitivity");
+  expect(evidenceBreakdown(revised, cases, p)?.paired).toEqual({ gained: 1, lost: 0, total: 2 });
+  expect(evidenceBreakdown(old, cases, p)?.paired).toEqual({ gained: 1, lost: 1, total: 2 });
+  expect(evidenceBreakdown(revised, rows, p)).toBeUndefined();
+});
+
+it("marks the original allocation ambiguity using that run’s rubric", () => {
+  const id = "plan-capacity", group = "Margin plan";
+  const cases = rows.filter(r => r.id === "one").map(r => ({ ...r, id, group: r.group!.replace("research", "plan") }));
+  const model = { run: make(6, "Combined decisions"), rows: cases };
+  const render = (label: string) => html(<ScenarioTable models={[model]} params={new URLSearchParams("set=plans")}
+    inputs={[{ id, group, title: "Slots", rubric: [["lower — Lowest expected total net points with " + label + " (at least 3 decimals)"]] }]} />);
+  expect(render("that split")).toContain("Ambiguous split");
+  expect(render("the maximin split from robust")).not.toContain("Ambiguous split");
 });

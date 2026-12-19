@@ -129,7 +129,11 @@ export function evidenceSet(r: Run) {
 export function evidenceRun(r?: Run) {
   return planRun(r) || transferRun(r) || briefRun(r) || researchRun(r) || (r?.suite === modelSuite && (r.mode === "Evidence challenge" || r.mode === "Evidence challenge · sample"));
 }
-export function evidenceGrade(key: string | null) {
+export function hasSensitivity(run: Run) {
+  return planRun(run) && run.metrics.some(m => m.name.startsWith("Sensitivity · "));
+}
+export function evidenceGrade(key: string | null, run: Run) {
+  if (key === "sensitivity" && hasSensitivity(run)) return key;
   return key === "answer" || key === "choices" || key === "numbers" || key === "sources" || key === "strict" ? key : "";
 }
 export function evidenceTopic(key: string | null, set: string | null) {
@@ -246,16 +250,17 @@ export function scenarioGrade(run: Run, params: URLSearchParams) {
 
 export function scenarioRows(rows: EvalCase[], topic: string, strict: boolean, grade = "") {
   return rows.filter(r => !topic || r.group?.startsWith(topic + " · ")).map(item => {
-    if (grade === "answer" || grade === "sources" || grade === "choices" || grade === "numbers") {
+    if (grade === "answer" || grade === "sources" || grade === "choices" || grade === "numbers" || grade === "sensitivity") {
       // Inspect existing checks in isolation. In particular, a rounding
       // error need not have changed the selected policy or evidence limit.
-      const label = { answer: "Answer", sources: "Sources", choices: "Decisions and limits", numbers: "Numbers" }[grade];
+      const label = { answer: "Answer", sources: "Sources", choices: "Decisions and limits", numbers: "Numbers",
+        sensitivity: "Changed assumption" }[grade];
       const scores = item.metrics.filter(m => m.name === label);
       const score = scores[0];
       if (item.state === "gap" || scores.length !== 1 || score?.unit !== "fraction" || !score.total ||
         !Number.isInteger(score.total) || score.total < 1 || !Number.isInteger(score.value) ||
         score.value < 0 || score.value > score.total ||
-        ((grade === "answer" || grade === "sources") && score.total !== 1)) return { ...item, state: "gap" as const };
+        ((grade === "answer" || grade === "sources" || grade === "sensitivity") && score.total !== 1)) return { ...item, state: "gap" as const };
       const pass = item.detail !== "Invocation failed" && score.value === score.total;
       return { ...item, state: pass ? "pass" as const : "miss" as const };
     }

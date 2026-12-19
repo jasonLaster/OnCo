@@ -58,16 +58,20 @@ Both graph conditions use the same full-graph server. The evaluation deliberatel
 automatic skill discovery. It archives the hash of the actual system prompt and the source
 file for the version tested. Correct answers and study roles earn credit independent of tool use.
 
-For interactive research in this checkout, a local MCP client can start the same read-only
-server. For example, register it once from the repository root in Claude Code.
+## Using the skill in a checkout
+
+For interactive research, a local MCP client can start the same read-only server.
+From the repository root in Claude Code, register it under a separate name so it can
+coexist with the public package.
 
 ```sh
-claude mcp add --scope local --transport stdio onco -- bun run "$PWD/scripts/eval-agent-ablation/mcp-server.ts" --arm full-graph
+claude mcp add --scope local --transport stdio onco-graph -- bun run "$PWD/scripts/eval-agent-ablation/mcp-server.ts" --arm full-graph
 ```
 
 In a new session, invoke `/use-onco-graph` with a public research question. Use public or
 synthetic inputs only. The server reads the checked-out records. Verify consequential details
 against the primary publication and distinguish current facts from dated searches.
+See the [lookup examples](../../docs/ACCESS.md#research-with-the-argument-graph).
 
 ## Decision scenarios
 

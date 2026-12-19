@@ -22,6 +22,9 @@ establish comparative efficacy, eligibility, individual prognosis or a treatment
   **both** graph conditions twice on the same commit. Rotate the order within each run.
   Only the graph pair isolates the [skill](../../.claude/skills/use-onco-graph/SKILL.md).
   The tools and guidance were fixed at `fe9d9ee7a` before writing these cases.
+  [Paper RAG](../../scripts/eval-agent-ablation/corpus.ts) searches paper records and their
+  excerpts. It lacks the trial record lookup available to the other retrieval conditions.
+  A difference in a registry field can reflect that difference in access.
 - Preserve all invocations, including errors. If the CLI fails to return an answer, retain
   the interrupted run in history and repeat the entire group. Use the first three complete
   attempts. A wrong, incomplete or unparseable answer is an ordinary miss and earns no retry.
@@ -65,6 +68,31 @@ Keep the model, skill, tools, base calculations and numeric tolerances fixed. Re
 the changed choices separately from full passes. Never combine repetitions across
 versions or attribute changes between question versions to the skill. These exercises
 reuse the earlier cases and are a diagnostic for robustness to changed assumptions.
+
+## Original version on Opus 5.5
+
+All three runs used `77188054f`. The last column counts paired answers the
+skill gained or lost compared with the same graph without guidance.
+
+| Archived run | No tools | Paper RAG | Entities | Graph | With skill | Gained / lost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Attempt 1](https://onco.jlast.io/evals?suite=agent-ablation&set=plans&run=d88243b226f5b0dac7e707b4b5032791b3397d7faad16c4ae4208d9f8a90ab9d) | 0/6 | 4/6 | 5/6 | 4/6 | 6/6 | 2 / 0 |
+| [Attempt 2](https://onco.jlast.io/evals?suite=agent-ablation&set=plans&run=c41e9e2b9d9c830b6b3bc8eae204e9035affba997dd8d4527edff6ead8c3a5be) | — | — | — | 5/6 | 5/6 | 0 / 0 |
+| [Attempt 3](https://onco.jlast.io/evals?suite=agent-ablation&set=plans&run=fa0760f1fdb11e6d62fbdbc4e271770d51ad3207b5d9ce1e0d9a6ff0d1f5593b) | — | — | — | 5/6 | 5/6 | 1 / 1 |
+
+The graph passed 14/18 answers and the guided graph passed 16/18. They passed 2 and 5 of the
+six questions every time, respectively. The graph used 127 calls and guidance used 131.
+Passes with every expected study ID visible in reads beyond search were 10/18 and 13/18.
+A cross-reference can supply an ID. The recorded trail cannot prove verification.
+
+Both graph conditions passed every choice, evidence limit and source check across
+all three attempts. The six misses were numerical. The ambiguous allocation accounted
+for three, including both guided misses. Each returned the equal-split bounds
+(1.263 to 1.729) in place of the maximin bounds (1.536 to 1.747).
+The other misses concerned simulated screening scores, the value of holding the slot
+and the tumor probability among delayed cases. For example, the first graph answer
+calculated 77.141 points for entrants against 77.143, with the same policy choice.
+The grade preserves the original tolerance.
 
 ## What changes the decision?
 

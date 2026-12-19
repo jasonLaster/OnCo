@@ -1,6 +1,6 @@
 # Can an assistant find and use the right evidence?
 
-[New studies](TRANSFER.md) · [Decision briefs](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs) ·
+[Combined decisions](PLANS.md) · [New studies](TRANSFER.md) · [Decision briefs](https://onco.jlast.io/evals?suite=agent-ablation&set=briefs) ·
 [Open research](https://onco.jlast.io/evals?suite=agent-ablation&set=research) ·
 [Named studies](https://onco.jlast.io/evals?suite=agent-ablation&set=evidence) ·
 [Decision scenarios](DECISIONS.md) · [Run instructions](../../scripts/eval-agent-ablation/README.md)
@@ -49,6 +49,9 @@ one case to the next. The server never imports questions, answers, grading code 
   cannot identify. **Numbers only** checks every requested numeric value. These views use
   the original field checks on each response. A small rounding miss and a wrong policy have
   different implications even though either can fail the complete response.
+- **Changed assumption** is available on the revised combined decisions. It isolates a
+  single choice after a sensitivity change. The full grade and **Decisions and limits**
+  include this choice alongside the base case. Earlier questions have no score for it.
 - Integers must match exactly. For other numbers the tolerance is half a unit in the last requested
   decimal place. Use unrounded intermediate values. A short explanation is required, but its prose
   quality and reasoning need human review. No score depends on how many tools were used.

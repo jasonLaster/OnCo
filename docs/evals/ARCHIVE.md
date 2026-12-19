@@ -8,6 +8,7 @@ directly, independently of a catalogue edition or a static site build. It works 
 | Suites by family, latest results and checks needing attention | `/evals` |
 | Compare Opus with no tools, simple paper RAG, entities, the graph and the graph with guidance | `/evals?suite=agent-ablation` |
 | Model timing, recurrence risk and access together | `/evals?suite=agent-ablation&set=plans` |
+| Check the policy after one assumption changes | `/evals?suite=agent-ablation&set=plans&grade=sensitivity` |
 | Graph passes with a study ID missing from reads beyond search | `/evals?suite=agent-ablation&set=transfer&outcome=read-gap` |
 | Audit decisions against a different set of publications | `/evals?suite=agent-ablation&set=transfer` |
 | New adjuvant cases with a missed skill check | `/evals?suite=agent-ablation&set=transfer&topic=adjuvant&outcome=skill-miss` |
@@ -36,10 +37,12 @@ and **Tests**. Clear the type to return to the full list. A specific `run` or `c
 **Model comparison** opens the latest complete, clean Opus results for the chosen question set.
 The default is [Combined decisions](PLANS.md). See [the comparison guide](EVIDENCE.md) for the five
 conditions, per-field grading, lookup counts, matched repeats and source limitations. On **Combined
-decisions**, [New studies](TRANSFER.md) and **Decision briefs**, expand **Passed all three attempts**
-to inspect repeatability when two complete matching repeats are available. A linked count opens the
-first miss for that question and tool set. Topic and grade selections carry over. The primary
-scores remain those of the full run.
+decisions**, [New studies](TRANSFER.md) and **Decision briefs**, **Passes across three attempts**
+totals the passes on each attempt. **Questions passed every time** counts distinct questions
+that passed on all three attempts. Expand the summary for individual results. A linked count opens the
+first miss for that question and tool set. **Missing IDs in reads** opens just the cases in
+that attempt where a passing graph answer lacks a study ID in the lookup record.
+Topic and grade selections carry over. The primary scores remain those of the full run.
 An interrupted pair stays in history. Execution failures are linked separately from complete attempts.
 **Passed with all source IDs in reads** counts passes where every expected ID occurred in a successful
 lookup beyond search. A cross-reference can count, so inspect the source before drawing conclusions.
@@ -50,7 +53,10 @@ The graph and skill columns compare the same model and the same tools in indepen
 Use [Decisions and limits](https://onco.jlast.io/evals?suite=agent-ablation&set=plans&grade=choices)
 to check decisions and statements of uncertainty, or
 [Numbers only](https://onco.jlast.io/evals?suite=agent-ablation&set=plans&grade=numbers)
-to check calculations. The selector applies to the same answers, including the matched repeats.
+to check calculations. Revised plans also have a
+[Changed assumption](https://onco.jlast.io/evals?suite=agent-ablation&set=plans&grade=sensitivity)
+view that checks just the additional decision. The selector applies to the same answers,
+including the matched repeats.
 It leaves the archived grade unchanged. Outcome filters narrow the case list while leaving the
 selected topic’s denominator fixed.
 

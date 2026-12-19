@@ -56,6 +56,28 @@ claude mcp add onco -- npx -y onco-mcp
 
 The `ask` tool and `onco ask` run the site's deterministic pipeline (`src/lib/ask-pipeline.ts`), bundled in at build time over `search.json`, `embeddings.json`, `ask-index.json` and `entities/<id>.json`, so the three surfaces give the same cited answer for the same question (the `/ask/` web page additionally loads the distilled argument-graph layer from `ask-reasoning/`). See [Ask OnCo](ASK.md) for the full pipeline.
 
+## Research with the argument graph
+
+Use the [graph skill](../.claude/skills/use-onco-graph/SKILL.md) with the
+[local read-only graph server](../scripts/eval-agent-ablation/README.md#using-the-skill-in-a-checkout).
+It reads this checkout and supplies the same eight tools used in both graph conditions
+of the [Opus comparison](evals/EVIDENCE.md). The public package above has a different tool list.
+
+For a public question, try `/use-onco-graph What evidence connects tumor-to-nipple
+distance with nipple recurrence? Check the cohort and objections before describing
+what the result supports.` Check the returned evidence against the original report.
+
+| Question | Where to start | What to inspect |
+| --- | --- | --- |
+| What supports a claim? | `get_claim` with `id: "mst-close"`, `view: "map"` | Open the premise `mst-distance-nipple`. Compare its evidence with the objection `mst-no-distance-guarantee`. |
+| Does a later analysis change the relevant estimate? | `get_supersession` with `resultIdOrPmid: "36228963"` | Follow the individual result links. Compare the endpoint, population and reported cut in the original and later papers. |
+| What did a prior search actually cover? | `search_claims` with `kind: "absence"`, `query: "CAPPA"` | Read the matching claim in full. Check the search date, comparison and results available then. |
+| What can a decision model represent? | `evaluate_decision` with only `modelId: "mastectomy-type-decision"` | Inspect the allowed inputs, or add `fieldQuery: "nipple"` for matching fields. Leave unknown facts out. |
+
+Use public or synthetic inputs only. Interactive work does not create a scored run.
+The [evaluation runner](../scripts/eval-agent-ablation/README.md#testing-the-graph-skill)
+captures the prompts, responses and grades for a controlled comparison.
+
 ## Building and testing the packages
 
 ```sh

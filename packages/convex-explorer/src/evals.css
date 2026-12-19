@@ -876,8 +876,16 @@ div.ev-input-row, .ev-input-row summary { padding-block: 17px; }
 .ev-repeat-cases a { min-width: 44px; justify-content: flex-end; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .ev-trace button { min-height: 44px; color: var(--accent); white-space: normal; text-align: left; }
 :is(.ev-repeats, .ev-trace) summary span { display: inline-block; margin-left: 16px; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.ev-evidence .ev-repeats { border-bottom: var(--ev-rule); margin-bottom: 12px; }
+.ev-evidence .ev-repeats summary { line-height: 1.85; }
+.ev-repeats summary .ev-repeat-label { width: 210px; margin-left: 0; font-weight: 600; color: var(--accent); }
+.ev-repeats summary .ev-repeat-label:not(:first-child) { margin-left: 14px; }
 @media (max-width: 540px) {
   :is(.ev-repeats, .ev-trace) summary span { display: block; margin: 3px 0 0 14px; }
+  .ev-evidence .ev-repeats summary { line-height: 1.5; }
+  .ev-repeats summary .ev-repeat-label:first-child { display: inline; }
+  .ev-repeats summary .ev-repeat-label:not(:first-child) { margin-top: 8px; }
+  .ev-repeats summary br { display: none; }
 }
 @media (max-width: 370px) {
   .ev-selected-type .ev-links { justify-content: space-between; column-gap: 7px; }

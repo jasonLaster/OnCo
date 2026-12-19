@@ -210,6 +210,8 @@ function figureKey(label: string) {
   return (match[1] ? "extended-" : "") + number;
 }
 
+const appendixWords = /\b(?:appendix|appendices|supplements?|supplementa(?:ry|l)|additional files?|extended data|online[- ](?:only|resources?|data)|web[- ]?(?:appendix|tables?|figures?)|e(?:tables?|figures?|figs?|appendix)(?:\d+[a-z]?)?|(?:tables?|figures?|figs?\.?)\s+(?:S|[SE]\d+[a-z]?))\b/i;
+
 export function classify(source: Span["source"], article: ReturnType<typeof parseArticle>, header = false): Status {
   const { location = "", text } = source;
   // Inline Extended Data tables have their own numbering. Neither an ordinary
@@ -227,7 +229,6 @@ export function classify(source: Span["source"], article: ReturnType<typeof pars
     return number && tables.some(t => t.number === number &&
       (containsCells(t.headers, cells) || containsCells(t.legacyHeaders, cells))) ? "matched-table" : "mismatch";
   }
-  const appendix = /\b(?:appendix|appendices|supplements?|supplementa(?:ry|l)|additional files?|extended data|online[- ](?:only|resources?|data)|web[- ]?(?:appendix|tables?|figures?)|e(?:tables?|figures?|figs?|appendix)(?:\d+[a-z]?)?|(?:tables?|figures?|figs?\.?)\s+(?:S|[SE]\d+[a-z]?))\b/i;
   const figure = /\b(?:figures?|figs?)\b/i;
   const primary = location.split(/[,;:]/, 1)[0];
   const table = !!extended || /^\s*table\b/i.test(location);
@@ -247,7 +248,7 @@ export function classify(source: Span["source"], article: ReturnType<typeof pars
     return key?.startsWith("s") ? "in-supplementary-appendix" : "in-figure";
   };
   if (!table && key?.startsWith("s") && figure.test(primary)) return figureStatus();
-  if (!extended && appendix.test(primary) && !key?.startsWith("extended-")) return "in-supplementary-appendix";
+  if (!extended && appendixWords.test(primary) && !key?.startsWith("extended-")) return "in-supplementary-appendix";
   if (!table && (/^\s*(?:extended\s+data\s+)?fig(?:ure)?s?\b/i.test(primary) || (key && /\bcaption\b/i.test(location))))
     return figureStatus();
   const footnote = /\b(?:footnotes?|fn)\b/i.test(location);
@@ -263,74 +264,114 @@ export function classify(source: Span["source"], article: ReturnType<typeof pars
     const span = tableText(text);
     if (tables.some(t => matchesFullTextSpan(span, t.text))) return "matched-table";
   }
-  if (extended || appendix.test(location)) return "in-supplementary-appendix";
+  if (extended || appendixWords.test(location)) return "in-supplementary-appendix";
   if (!table && !figure.test(location) && captionMatches()) return "matched-figure-caption";
   return figure.test(location) ? "in-figure" : "mismatch";
 }
 
 const supplementSpan = (text: string) => normalize(text.includes("|") ? text.split("|").map(normalize).join(" ") : text);
 
-type Placement = { table: string; reason?: never } | { table?: never; reason: string };
-type TableHit = { file: string; page: number } & Placement;
-type TableAudit = { status: "right-table" | "wrong-table" | "unresolved"; cited: string; found: TableHit[]; reason?: string };
+type Placement = { table: string; long?: boolean; reason?: never } | { table?: never; long?: never; reason: string };
+type TableHit = { file: string; page: number } & ({ table: string; reason?: never } | { table?: never; reason: string });
+type TableAudit = { status: "right-table" | "wrong-table" | "unresolved"; cited?: string; found: TableHit[]; reason?: string };
 
-// Preserve prefixes and panel letters. Table 1, Table S1 and eTable 1 can coexist.
-// A filename like Table1.docx is not a second citation.
-const tableLabel = /\b(e?table)(?:\s*([se]?\d+[a-z]?)|\s+([a-z]))\b(?!\.(?:\d|docx?\b|pdf\b))/i;
+// A label's number: 4, 4a, S4, E1, A3, S2.1. Preserve prefixes and panel letters: Table 1, Table S1
+// and eTable 1 can coexist. A filename like Table1.docx is not a second citation.
+const labelNumber = String.raw`[a-z]?\d+(?:\.\d+)*[a-z]?`;
+const tableLabel = new RegExp(String.raw`\b(e?table)(?:\s*(${labelNumber})|\s+([a-z])(?![\s.-]*\d))\b(?!\.(?:\d|docx?\b|pdf\b|xlsx?\b))`, "i");
 function tableName(match: RegExpMatchArray) {
   return (match[1].toLowerCase() === "etable" ? "eTable " : "Table ") + (match[2] ?? match[3]).toUpperCase();
 }
+/** "Table S4" has series S and number 4; "Table 4" has no series. eTable is its own namespace. */
+const labelParts = (name: string) => /^Table ([A-Z]?)(\d.*)$/.exec(name)?.slice(1) as [string, string] | undefined;
 
-function citedTable(location: string) {
-  const labels = Array.from(location.matchAll(new RegExp(tableLabel, "gi")));
-  if (labels.length !== 1 || /\btable\s*[se]?\d+[a-z]?\s*(?:[-–&]|and\b)\s*[se]?\d/i.test(location)) return;
-  return tableName(labels[0]);
+const mentionsTable = /(?<![a-z])(?:e|supp(?:l|lementary|lemental)?)?[-_]?tables?(?![a-z](?!\d))|\btab\./i;
+const severalTables = new RegExp(String.raw`\be?tables?\s*${labelNumber}\s*(?:[-–—&]|and\b|to\b)\s*${labelNumber}\b|\be?tables\s+${labelNumber}`, "i");
+const supplementWord = String.raw`(?:(?:supplementa(?:ry|l)|supplements?|appendix|appendices|additional files?|online|web[- ]?appendix)\b|suppl?\.|suppl\b)`;
+const wordingBefore = new RegExp(String.raw`\b${supplementWord}`, "i");
+const wordingBeside = new RegExp(String.raw`\b${supplementWord}\W*$`, "i");
+// After the label, "supplemental oxygen" or "supplements" can describe the row, so require a named document.
+const wordingAfter = /\b(?:supplementary (?:appendix|material|information|data)|(?:data|online) supplement|appendix)\b/i;
+
+type Citation = { name: string; worded: boolean };
+
+/** The one table a location cites, or why it cannot be read. Undefined when it names no table at all. */
+function citedTable(location: string): Citation | { reason: string } | undefined {
+  const labels = [...location.matchAll(new RegExp(tableLabel, "gi"))];
+  if (!labels.length && !mentionsTable.test(location)) return;
+  if (/\be?table\s*[a-z]\d+-\d+\b/i.test(location)) return { reason: "hyphenated table label, which could be a range" };
+  if (severalTables.test(location)) return { reason: "several tables cited" };
+  if (!labels.length) return { reason: "no readable table number in location" };
+  // One label may be written twice, as in a file name. Words beside a plain number make it the S label too.
+  const names = new Map<string, string[]>();
+  for (const label of labels) {
+    const name = tableName(label);
+    const [series, number] = labelParts(name) ?? [];
+    const family = series === "S" || (series === "" && wordingBeside.test(location.slice(0, label.index))) ? "supplement " + number : name;
+    names.set(family, [...names.get(family) ?? [], name]);
+  }
+  if (names.size > 1) return { reason: "several different table labels cited" };
+  const [group] = names.values();
+  const first = labels[0];
+  // Extended Data tables number separately from the S series.
+  const worded = !/\bextended\s+data\b/i.test(location) && (wordingBefore.test(location.slice(0, first.index)) ||
+    wordingAfter.test(location.slice(first.index + first[0].length)));
+  return { name: group.find(name => labelParts(name)?.[0] === "S") ?? group[0], worded };
 }
 
 /** Assign only aligned rows after a heading on this page. Don't carry a caption across
- * prose, another heading, or a page break. Default-mode PDF text loses column layout. */
-function captionRows(page: string) {
+ * prose, another heading, or a page break. Default-mode PDF text loses column layout.
+ * `breaks` marks every change of caption; `printed` lists every caption, whether or not rows can be placed under it. */
+function captionRows(page: string, pageNumber: number) {
   // Joining nonempty, normalized lines with one space yields exactly normalize(page).
   const rows: { start: number; end: number; placement: Placement }[] = [];
+  const breaks: number[] = [];
+  const printed: { table: string; long: boolean }[] = [];
   let placement: Placement = { reason: "no preceding table caption on page" };
-  let gap = 0, offset = 0;
-  let contents = false, unlabelledRows = false, previousHeading = false;
+  let gap = 0, offset = 0, lines = 0;
+  let contents = false, unlabelledRows = false, previousHeading = false, labelled = false;
   let blanks = 0;
   for (const raw of page.split("\n")) {
     const line = normalize(raw);
     if (!line) { blanks++; continue; }
-    // In particular, a caption below a DOCX table can precede many empty
-    // paragraphs and the next table. Never attach it to that next block.
-    if (blanks > 2 && placement.table) placement = { reason: "gap after caption" };
-    blanks = 0;
     const start = offset;
     offset += line.length + 1;
+    const place = (next: Placement) => { placement = next; breaks.push(start); };
+    // In particular, a caption below a DOCX table can precede many empty
+    // paragraphs and the next table. Never attach it to that next block.
+    if (blanks > 2 && placement.table) place({ reason: "gap after caption" });
+    blanks = 0;
+    // An author-manuscript running head ("Name et al.    9") is not a row of an unlabelled table.
+    const head = /\bet al\.?(?:\t| {2,})\s*(\d+)\s*$/i.exec(raw);
+    if (++lines <= 4 && !labelled && !rows.length && head && Number(head[1]) === pageNumber) continue;
     const label = tableLabel.exec(line);
     if (/^(?:(?:table of )?contents|list of (?:supplementary )?tables)\b/i.test(line)) contents = true;
     if (label || /^(?:(?:supplementary|supplemental) )?e?fig(?:ure)?\.?\s*[se]?\d/i.test(line)) {
       gap = 0;
+      labelled = true;
       // A label immediately after uncaptioned data can be a bottom caption.
       // Consecutive labels can be a list of tables rather than a data heading.
       const ambiguous = unlabelledRows || previousHeading;
-      previousHeading = !!label && /^(?:(?:supplementary|supplemental|appendix|online) )?$/i.test(line.slice(0, label.index));
+      const prefix = label && /^((?:(?:supplementary|supplemental|suppl?\.|appendix|online) )?)$/i.exec(line.slice(0, label.index));
+      previousHeading = !!prefix;
       unlabelledRows = false;
-      if (!label || !previousHeading) placement = { reason: "figure or in-text reference" };
-      else if (contents || /\.{2,}|…|(?:\t| {3,})\d+\s*$/.test(raw)) placement = { reason: "possible contents entry" };
-      else if (ambiguous) placement = { reason: "possible bottom caption or list" };
-      else {
-        // Read only heading syntax. Caption wording can contradict the endpoint.
-        const title = line.slice(label.index + label[0].length);
-        if (/\bcont(?:inued|['’]?d)?\b/i.test(title)) placement = { reason: "continued table" };
-        else if (!/^(?:$|[.:|-]| [:-]| [A-Z])/.test(title) ||
-            /^ (?:shows?|summari[sz]es?|presents?|lists?|describes?|reports?|provides?|illustrates?|compares?)\b/i.test(title))
-          placement = { reason: "unclear heading or in-text reference" };
-        else placement = { table: tableName(label) };
-      }
+      // Read only heading syntax. Caption wording can contradict the endpoint.
+      const title = label ? line.slice(label.index + label[0].length) : "";
+      const prose = /^ (?:shows?|summari[sz]es?|presents?|lists?|describes?|reports?|provides?|illustrates?|compares?)\b/i.test(title);
+      const listed = contents || /\.{2,}|…|(?:\t| {3,})\d+\s*$/.test(raw);
+      // A contents entry names a table without being its caption; a bottom caption still counts.
+      if (prefix && !listed && !prose && /^(?:$|[.:|(-]| [(:-]| [A-Z])/.test(title)) printed.push({ table: tableName(label!), long: !!prefix[1] });
+      if (!label || !prefix) place({ reason: "figure or in-text reference" });
+      else if (listed) place({ reason: "possible contents entry" });
+      else if (ambiguous) place({ reason: "possible bottom caption or list" });
+      else if (/\bcont(?:inued|['’]?d)?\b/i.test(title)) place({ reason: "continued table" });
+      else if (prose || !/^(?:$|[.:|-]| [:-]| [A-Z])/.test(title)) place({ reason: "unclear heading or in-text reference" });
+      else place({ table: tableName(label), long: !!prefix[1] });
       continue;
     }
     previousHeading = false;
     if (/^(?:continued|cont['’]?d)\b/i.test(line)) {
-      placement = { reason: "continued table" };
+      place({ reason: "continued table" });
     } else if (/\S(?:\t|[ \t]{2,})\S/.test(raw)) {
       rows.push({ start, end: offset - 1, placement });
       unlabelledRows = !placement.table;
@@ -339,49 +380,89 @@ function captionRows(page: string) {
       unlabelledRows = false;
       if (/[.!?]$/.test(line)) contents = false;
       gap++;
-      if (placement.table && (gap > 2 || (/[.!?]$/.test(line) && gap > 1))) placement = { reason: "gap after caption" };
+      if (placement.table && (gap > 2 || (/[.!?]$/.test(line) && gap > 1))) place({ reason: "gap after caption" });
     }
   }
-  return rows;
+  return { rows, breaks, printed };
+}
+
+/** Does a row under this caption satisfy the citation? "Supplementary Table 4" and "Table S4" are one
+ * table unless the supplement also prints a plain "Table 4"; then neither reading is safe. */
+function judgeCaption(cite: Citation, hit: { table: string; long: boolean }, plain: Set<string>, series: Set<string>):
+  { right: boolean; equivalent?: boolean; doubt?: string } {
+  const [wanted, number] = labelParts(cite.name) ?? [];
+  const [found, at] = labelParts(hit.table) ?? [];
+  if (number === undefined || at !== number) return { right: hit.table === cite.name };
+  if (wanted === "" && cite.worded) {
+    if (found !== "" && found !== "S") return { right: false, doubt: `caption prints ${hit.table}, location cites ${cite.name}` };
+    if (plain.has(number) && series.has(number)) return { right: false, doubt: `supplement prints both Table ${number} and Table S${number}` };
+    return { right: true, equivalent: found === "S" };
+  }
+  if (wanted === "S" && found === "" && hit.long) {
+    if (plain.has(number)) return { right: false, doubt: `supplement prints both Table ${number} and Supplementary Table ${number}` };
+    return { right: true, equivalent: true };
+  }
+  return { right: hit.table === cite.name };
 }
 
 /** Audit every occurrence independently of the first-match quotation receipt.
  * Unreadable files or unplaced matches prevent a wrong-table warning. */
 export function supplementTableAudit(location: string, text: string, supp?: Supplements, pdfText?: PdfText): TableAudit | undefined {
-  const cited = citedTable(location);
-  if (!cited) return;
+  const cite = citedTable(location);
+  if (!cite) return;
+  if ("reason" in cite) return { status: "unresolved", found: [], reason: "unchecked — " + cite.reason };
+  const cited = cite.name;
+  if (!supp) return { status: "unresolved", cited, found: [], reason: "unchecked — no supplement to read" };
   const span = supplementSpan(text);
   const found: TableHit[] = [];
+  const captions: { table: string; long: boolean }[] = [];
+  // Numbers printed as a plain "Table 4" and as "Table S4", anywhere in the supplement.
+  const plain = new Set<string>(), series = new Set<string>();
   let incomplete = false;
-  for (const file of supp?.files ?? []) {
+  for (const file of supp.files) {
     try {
       const layout = pagesOf(file, "layout", pdfText);
-      const plain = file.type === "pdf" ? pagesOf(file, "default", pdfText) : [];
-      for (let i = 0; i < Math.max(layout.length, plain.length); i++) {
+      const second = file.type === "pdf" ? pagesOf(file, "default", pdfText) : [];
+      for (let i = 0; i < Math.max(layout.length, second.length); i++) {
         const page = layout[i] ?? "";
+        const { rows, breaks, printed } = captionRows(page, i + 1);
+        for (const { table, long } of printed) {
+          const [letter, number] = labelParts(table) ?? [];
+          if (letter === "S") series.add(number!);
+          else if (letter === "" && !long) plain.add(number!);
+        }
         const hits = [...literalOffsets(span, normalize(page))];
-        const other = plain[i] ? [...literalOffsets(span, normalize(plain[i]))].length : 0;
+        const other = second[i] ? [...literalOffsets(span, normalize(second[i]))].length : 0;
         if (!hits.length && !other) continue;
         const imageOnly = textChars(page) < IMAGE_ONLY_CHARS;
-        const rows = imageOnly ? [] : captionRows(page);
         const placements = new Map<string, Placement>();
         for (const start of hits) {
-          const row = rows.find(r => start >= r.start && start + span.length <= r.end);
-          const placement: Placement = row?.placement ?? { reason: imageOnly ? "sparse or image-only page" : "no single aligned row" };
-          placements.set(placement.table ?? placement.reason, placement);
+          // A wrapped quotation may run past its first row, but never across a change of caption.
+          const row = imageOnly ? undefined : rows.find(r => start >= r.start && start < r.end);
+          const placement: Placement = row && !breaks.some(at => at > row.start && at < start + span.length)
+            ? row.placement : { reason: imageOnly ? "sparse or image-only page" : "no single aligned row" };
+          placements.set(placement.table ? `${placement.table}\0${placement.long}` : placement.reason!, placement);
         }
         // Both modes describe the same physical page. An extra occurrence in
         // reading order cannot be placed using layout coordinates.
         if (other > hits.length) placements.set("default", { reason: "default PDF text only" });
-        for (const placement of placements.values()) found.push({ file: file.name, page: i + 1, ...placement });
+        for (const { table, long, reason } of placements.values()) {
+          if (table) captions.push({ table, long: !!long });
+          const hit: TableHit = { file: file.name, page: i + 1, ...table ? { table } : { reason: reason! } };
+          if (!found.some(seen => seen.file === hit.file && seen.page === hit.page && seen.table === hit.table && seen.reason === hit.reason))
+            found.push(hit);
+        }
       }
     } catch {
       // Looking past the verified match must not turn a successful strict run into a failure.
       incomplete = true;
     }
   }
-  if (found.some(hit => hit.table === cited)) return { status: "right-table", cited, found };
-  const reason = incomplete ? "incomplete file scan" : !found.length ? "no text match" : found.find(hit => hit.reason)?.reason;
+  const verdicts = captions.map(caption => judgeCaption(cite, caption, plain, series));
+  // An unread file could print the plain label that would make an equivalence unsafe.
+  if (verdicts.some(v => v.right && (!v.equivalent || !incomplete))) return { status: "right-table", cited, found };
+  const reason = verdicts.find(v => v.doubt)?.doubt ?? (incomplete ? "incomplete file scan"
+    : !found.length ? "no text match" : found.find(hit => hit.reason)?.reason);
   if (reason) return { status: "unresolved", cited, found, reason: "unchecked — " + reason };
   return { status: "wrong-table", cited, found };
 }
@@ -496,6 +577,9 @@ export async function verifyPaper(pmid: string, spans: Span[], request: RequestX
       if (supplement) status = "matched-supplement";
       else reason = lookup.error ?? "supplement: not in any text layer of " + lookup.supp!.files.length + " file(s)";
     }
+    // A supplement table row that never reached a supplement still says why it is unchecked.
+    if (status === "xml-unavailable" && supplements && !header && appendixWords.test(source.location ?? ""))
+      tableAudit = supplementTableAudit(source.location!, source.text);
     checks.push({ pmid, pmcid, result: id, quoteHash: createHash("sha256").update(source.text).digest("hex"),
       location: source.location, status, provider: doc?.provider, sha256: doc?.sha256, sourceUrl: doc?.url,
       supplements: status === "in-supplementary-appendix" ? doc?.article?.supplements : undefined,
@@ -557,7 +641,7 @@ async function main() {
         if ("tableAudit" in c && c.tableAudit) {
           const { status, cited, found, reason } = c.tableAudit;
           const hits = found.map(h => `${h.file} p${h.page} ${h.table ?? "unresolved"}`);
-          console.log([status, c.pmid, c.result, cited, hits.join(", ") || c.location, reason].filter(Boolean).join("\t"));
+          console.log([status, c.pmid, c.result, cited ?? "unread label", hits.join(", ") || c.location, reason].filter(Boolean).join("\t"));
         }
         if (!("supplement" in c)) {
           if (c.status === "mismatch") console.log([c.status, c.pmid, c.result, c.location].join("\t"));

@@ -6,7 +6,7 @@ import { crc32, deflateRawSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { MissingToolError, describeNonZip, docxText, markerRange, readZip, requireTool, safeEntryPath,
   type PdfText, type TextMode } from "./supplements";
-import { checkedArticle, loadPapers, verifyPaper } from "./verify-fulltext-spans";
+import { checkedArticle, loadPapers, supplementTableAudit, verifyPaper } from "./verify-fulltext-spans";
 
 /** A ZIP built in memory, stored or deflated, so no fixture file or zip tool is needed. */
 function zip(files: Record<string, string | Buffer>, deflate = false) {
@@ -76,6 +76,9 @@ it("replays old whole rows only at real marker boundaries and verifies new quota
   }), async () => new Response(xml), false);
   expect(checks.map(c => c.status)).toEqual([...Array(6).fill("matched-table"), ...Array(4).fill("mismatch")]);
 });
+
+// pagesOf memoizes by path, so every audit fixture needs its own.
+let audits = 0;
 
 describe("supplement spans", () => {
   it("uses the base caption only when a panel has no exact label in the same figure series", async () => {
@@ -209,19 +212,19 @@ describe("supplement spans", () => {
     const pages = [
       [filler, "Table 3: Sensitivity", "Factor    HR", "Perforation    0.76", "Age    0.80",
         "Table 5: Sensitivity", "Factor    HR", "Perforation    0.19", "Age    0.80"].join("\n"),
-      [filler, "Supplementary Table S5. Survival", "Perforation    0.76"].join("\n"),
+      [filler, "Supplementary Table S6. Survival", "Perforation    0.76"].join("\n"),
     ];
     const checks = await verifyPaper("123", spans([
       ["Appendix, Table 5", "Perforation | 0.76"],
       ["Appendix, Table 5", "Perforation | 0.19"],
       ["Appendix, Table 5", "Age | 0.80"],
-      ["Appendix, Table S5", "Perforation | 0.76"],
+      ["Appendix, Table S6", "Perforation | 0.76"],
       ["Appendix, Table 5", "Perforation | 0.7"],
     ]), served(zip({ "a.pdf": "%PDF" })), { cacheDir, pdfText: () => pages });
     expect(checks.map(c => c.status)).toEqual([...Array(4).fill("matched-supplement"), "in-supplementary-appendix"]);
     expect(checks.map(c => c.tableAudit?.status)).toEqual(["wrong-table", "right-table", "right-table", "right-table", "unresolved"]);
     expect(checks[0].tableAudit).toEqual({ status: "wrong-table", cited: "Table 5", found: [
-      { file: "a.pdf", page: 1, table: "Table 3" }, { file: "a.pdf", page: 2, table: "Table S5" },
+      { file: "a.pdf", page: 1, table: "Table 3" }, { file: "a.pdf", page: 2, table: "Table S6" },
     ] });
     expect(checks[3].supplement).toEqual({ file: "a.pdf", page: 1, mode: "layout" });
   });
@@ -260,6 +263,92 @@ describe("supplement spans", () => {
     expect(checks[1].tableAudit?.reason).toContain("continued table");
     expect(checks.at(-1)?.status).toBe("in-supplementary-appendix");
     expect(checks.at(-2)?.tableAudit?.found[0].table).toBe("eTable 1");
+  });
+
+  const audit = (pages: string[], location: string, text = "Age | 0.77") => supplementTableAudit(location, text,
+    { pmcid: "PMC456", dir: "", cached: true, files: [{ name: "a.pdf", path: "audit-" + ++audits, type: "pdf" }] },
+    () => pages);
+  const captioned = (caption: string, row = "Age    0.77") => [filler, caption, row].join("\n");
+
+  it("treats long supplement wording and an S label as one table, in both directions", () => {
+    for (const wording of ["Supplementary", "Supplemental", "Suppl.", "Supp.", "Appendix", "Online"]) {
+      expect(audit([captioned("Table S4. Models")], `${wording} Table 4, a_MOESM1_ESM.docx page 1`))
+        .toMatchObject({ status: "right-table", cited: "Table 4" });
+    }
+    expect(audit([captioned("Table S4. Models")], "Supplementary appendix, mmc1.pdf, Table 4")?.status).toBe("right-table");
+    expect(audit([captioned("Table S4. Models")], "Table 4 (Data Supplement)")?.status).toBe("right-table");
+    expect(audit([captioned("Supplementary Table 4. Models")], "Table S4")?.status).toBe("right-table");
+    expect(audit([captioned("Table S5. Models")], "Supplementary Table 4")?.status).toBe("wrong-table");
+  });
+
+  it("does not guess when the supplement prints both a plain and an S caption", () => {
+    const other = captioned("Table 4. Baseline", "Sex    0.50");
+    for (const pages of [[captioned("Table S4. Models"), other], [captioned("Table 4. Models"), captioned("Table S4. Other", "Sex    0.50")]]) {
+      expect(audit(pages, "Supplementary Table 4")).toMatchObject({ status: "unresolved",
+        reason: "unchecked — supplement prints both Table 4 and Table S4" });
+    }
+    expect(audit([captioned("Supplementary Table 4. Models"), other], "Table S4")).toMatchObject({ status: "unresolved",
+      reason: "unchecked — supplement prints both Table 4 and Supplementary Table 4" });
+    // Exact labels stay distinct, and a row under neither is still wrong.
+    expect(audit([captioned("Table S4. Models"), other], "Table S4")?.status).toBe("right-table");
+    expect(audit([captioned("Table 7. Models"), other, captioned("Table S4. Other", "Sex    0.50")], "Supplementary Table 4")?.status)
+      .toBe("wrong-table");
+  });
+
+  it("does not count a table of contents as a second set of captions", () => {
+    const contents = [filler, "Table of contents", "Supplementary Table S4. Models.", "Supplementary Table S5. Other."].join("\n");
+    expect(audit([contents, captioned("Table 4. Models")], "Supplementary Table 4")?.status).toBe("right-table");
+    expect(audit([filler + "\nTable 4. Models ........ 2", captioned("Table S4. Models")], "Supplementary Table 4")?.status)
+      .toBe("right-table");
+  });
+
+  it("never silently matches a plain Table 4 to Table S4 or eTable 4", () => {
+    expect(audit([captioned("Table S4. Models")], "Table 4")?.status).toBe("wrong-table");
+    expect(audit([captioned("Table S4. Models")], "Extended Data Table 4")?.status).toBe("wrong-table");
+    expect(audit([captioned("Table S4. Models")], "Table 4, dietary supplements")?.status).toBe("wrong-table");
+    expect(audit([captioned("eTable 4. Models")], "Supplementary Table 4")?.status).toBe("wrong-table");
+    expect(audit([captioned("Table 4. Models")], "Table S4")?.status).toBe("wrong-table");
+  });
+
+  it("reads lettered, sub-numbered and repeated labels", () => {
+    for (const [caption, location, cited] of [
+      ["Table A3. Models", "Appendix Table A3", "Table A3"],
+      ["Table S2.1. Models", "Supplementary Table S2.1, 41591_2024_3141_MOESM1_ESM.pdf PDF page 3", "Table S2.1"],
+      ["Table S2.1. Models", "Supplementary Table 2.1", "Table 2.1"],
+      ["Table S2. Models", "Supplementary Table S2, data.zip/E3201-Table S2. Total score..docx, arm A", "Table S2"],
+      ["Table S2. Models", "Supplementary Table 2, data.zip/Table S2.docx", "Table 2"],
+      ["Table S2. Models", "Supplementary Table 2, listed there as Appendix Table S2", "Table S2"],
+    ]) expect(audit([captioned(caption)], location)).toMatchObject({ status: "right-table", cited });
+    expect(audit([captioned("Table S2.2. Models")], "Supplementary Table S2.1")?.status).toBe("wrong-table");
+    expect(audit([captioned("Table A3. Models")], "Appendix Table 3")).toMatchObject({ status: "unresolved",
+      reason: "unchecked — caption prints Table A3, location cites Table 3" });
+  });
+
+  it("gives a reason for every supplement table label it cannot read", () => {
+    for (const [location, reason] of [
+      ["Supplementary appendix, BFI tables", "no readable table number in location"],
+      ["Supplementary Table II", "no readable table number in location"],
+      ["Supplementary Table S-1", "no readable table number in location"],
+      ["Appendix Tables A3 and A4", "several tables cited"],
+      ["Supplementary Table S1-S3", "several tables cited"],
+      ["Supplementary Table A2-1, res.pdf, page 1", "hyphenated table label, which could be a range"],
+      ["Supplementary Table 1 and main Table S2", "several different table labels cited"],
+      ["Table 2 and Supplementary Table S2", "several different table labels cited"],
+    ]) expect(audit([captioned("Table S1. Models")], location)).toEqual({ status: "unresolved", found: [], reason: "unchecked — " + reason });
+    for (const location of ["Supplementary Figure 2", "Supplementary appendix, stable disease", "Appendix, acceptable safety"])
+      expect(audit([captioned("Table S1. Models")], location)).toBeUndefined();
+    expect(supplementTableAudit("Supplementary Table 1", "Age | 0.77")?.reason).toBe("unchecked — no supplement to read");
+  });
+
+  it("places a wrapped quotation under one caption, and skips an author running head", () => {
+    const running = [filler, "Rosenberg et al.                    1", "Table S4. Models", "Age    0.77"].join("\n");
+    expect(audit([running], "Table S4")?.status).toBe("right-table");
+    // The same line is data when its number is not this page's.
+    expect(audit([running.replace("  1\n", "  7\n")], "Table S4")?.reason).toBe("unchecked — possible bottom caption or list");
+    const wrapped = captioned("Table S4. Models", "Standard    1.14 (1.04, 1.25)\n care");
+    expect(audit([wrapped], "Table S4", "Standard  1.14 (1.04, 1.25)\n care")?.status).toBe("right-table");
+    const crossing = captioned("Table S4. Models", "Standard    1.14\nTable S5. More\n care");
+    expect(audit([crossing], "Table S4", "Standard 1.14 Table S5. More care")?.reason).toBe("unchecked — no single aligned row");
   });
 
   it("reads a DOCX supplement from its own XML, a merged cell once", async () => {

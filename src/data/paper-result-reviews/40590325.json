@@ -1,0 +1,55 @@
+{
+  "pmid": "40590325",
+  "reviewedBy": "Codex",
+  "endpoints": {
+    "Partial response": {
+      "decision": "none",
+      "note": "The endpoint describes a single response category outside the available canonical outcomes."
+    },
+    "Stable disease": {
+      "decision": "none",
+      "note": "The endpoint describes a single response category outside the available canonical outcomes."
+    },
+    "Progressive disease": {
+      "decision": "none",
+      "note": "The endpoint describes a single response category outside the available canonical outcomes."
+    },
+    "Immune-mediated adverse events or infusion reactions": {
+      "decision": "none",
+      "note": "This category combines immune-mediated events and infusion reactions."
+    },
+    "Grade 3 or worse immune-mediated adverse events or infusion reactions": {
+      "decision": "none",
+      "note": "This category combines immune-mediated events and infusion reactions."
+    },
+    "Discontinuation of any study treatment due to adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Discontinuation of any of the study treatments because of AEs occurred in 51% of pembrolizumab plus chemotherapy recipients and 33% of placebo plus chemotherapy recipients."
+    },
+    "Discontinuation of any study treatment due to immune-mediated events or infusion reactions": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Discontinuation of any of the study treatments because of immune-mediated AEs or infusion reactions occurred in 14% and 8% of participants from the respective treatment groups."
+    },
+    "Fatal adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "AEs led to death in two participants (4%) in the pembrolizumab plus chemotherapy group (acute pancreatitis and sepsis); these events were not considered related to study drug. No participants died because of AEs in the placebo plus chemotherapy group."
+    }
+  },
+  "groups": {
+    "Pembrolizumab plus chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Pembrolizumab plus chemotherapy",
+      "evidence": "Participants were randomized 1:1 to receive pembrolizumab 200 mg or placebo every 3 weeks for up to 35 cycles. All participants received chemotherapy with paclitaxel and cisplatin or carboplatin for up to 6 cycles, and optionally received bevacizumab at the investigator’s discretion."
+    },
+    "Placebo plus chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Placebo plus chemotherapy",
+      "evidence": "Participants were randomized 1:1 to receive pembrolizumab 200 mg or placebo every 3 weeks for up to 35 cycles. All participants received chemotherapy with paclitaxel and cisplatin or carboplatin for up to 6 cycles, and optionally received bevacizumab at the investigator’s discretion."
+    }
+  }
+}

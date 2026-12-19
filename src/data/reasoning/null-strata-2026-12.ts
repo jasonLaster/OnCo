@@ -597,6 +597,20 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ["followup-npc-r309-pfs-hr", "npc-r309-pfs-hr", [
     stratum("p45-r309-cold-pfs", "A cold tumour microenvironment", { subgroup, analysis: exploratory }),
   ]],
+  // KEYNOTE-775 East Asia exploratory regional subgroup (PMID 38302725).
+  ["gyn-k775-os", "gyn-k775-os", [
+    stratum("38302725-os-pmmr-hr", "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan) with pMMR tumors", { subgroup, analysis: exploratory }),
+    stratum("38302725-os-dmmr-hr", "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan) with dMMR tumors", { subgroup, analysis: exploratory }),
+  ]],
+  ["gyn-k775-p-os", "gyn-k775-p-os", [
+    stratum("38302725-os-pmmr-hr", "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan) with pMMR tumors", { subgroup, analysis: exploratory }),
+  ]],
+  ["gyn-k775-pfs", "gyn-k775-pfs", [
+    stratum("38302725-pfs-pmmr-hr", "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan) with pMMR tumors", { subgroup, analysis: exploratory }),
+  ]],
+  ["gyn-k775-p-pfs", "gyn-k775-p-pfs", [
+    stratum("38302725-pfs-pmmr-hr", "Patients enrolled in East Asia (Japan, Republic of Korea, and Taiwan) with pMMR tumors", { subgroup, analysis: exploratory }),
+  ]],
 ];
 
 /** Run on source slices after the last pool. A restored Convex edition already includes these lines. */

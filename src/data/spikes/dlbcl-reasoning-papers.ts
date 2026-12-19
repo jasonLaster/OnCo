@@ -89,7 +89,7 @@ const spike: Spike = {
     { id: "paper-polarix-polatuzumab-rchp-nejm-2022", pmid: "34904799", related: ["paper-polarix-five-year-jco-2025"] },
     { id: "paper-zuma-7-axi-cel-second-line-nejm-2022", pmid: "34891224", related: ["paper-zuma-7-overall-survival-nejm-2023"] },
     { id: "polarix", keyPapers: ["paper-polarix-five-year-jco-2025", "paper-polarix-patient-symptoms"], related: ["paper-polarix-five-year-jco-2025"] },
-    { id: "zuma-7", keyPapers: ["paper-zuma-7-overall-survival-nejm-2023"], related: ["paper-zuma-7-overall-survival-nejm-2023"] },
+    { id: "zuma-7", keyPapers: ["paper-zuma-7-overall-survival-nejm-2023", "paper-zuma-7-subsequent-therapies-blood-adv-2024"], related: ["paper-zuma-7-overall-survival-nejm-2023"] },
     { id: "transform", keyPapers: ["paper-transform-primary-analysis-blood-2023", "paper-transform-three-year-jco-2025"], related: ["paper-transform-primary-analysis-blood-2023", "paper-transform-three-year-jco-2025"] },
     { id: "starglo", keyPapers: ["paper-starglo-three-year-blood-advances-2026"], related: ["paper-starglo-three-year-blood-advances-2026"] },
     { id: "epcore-nhl-1", keyPapers: ["paper-epcore-nhl-1-three-year-ann-hematol-2026"], related: ["paper-epcore-nhl-1-three-year-ann-hematol-2026"] },

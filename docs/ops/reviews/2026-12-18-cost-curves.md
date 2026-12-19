@@ -823,3 +823,53 @@ Pools 541 to 549 all passed their first full gate batch. Pools 542 to 549 have a
 Edition 29 is live. All five AI search questions came back from the model with no fallback. The live Explorer build
 `0296df2cd` is an ancestor of `main`, and no Explorer file has changed since. `main`, `fork/main` and the PR 571 branch
 are all at `eaaee6c23`. Estimated Modal spend for 19 December is about $2.26 by 2 AM PT, against an $8 hold.
+
+## Delta, 19 December 3:10 AM PT
+
+The last full hour is 2 AM to 3 AM PT. Eight of nine hourly curves are within margin of the active-hour median for the
+previous 24 hours. Tokens per verified result is regressed for the fourth hour.
+
+| Curve | 1 AM PT | 2 AM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 1.33 | 1.02 | 0.93 | ok |
+| Modal $ per job | 0.0064 | 0.0062 | 0.0088 | ok |
+| Failed jobs $ | 0.07 | 0.05 | 0.09 | ok |
+| Failed share of Modal $ | 5.6% | 4.6% | 10.1% | ok |
+| CPU used of requested | 91% | 90% | 91% | ok |
+| Jobs over memory request | 4.8% | 6.1% | 18.2% | ok |
+| Mean job wall seconds | 63 | 65 | 84 | ok |
+| Tokens per verified result | 204,368 | 193,440 | 93,358 | regressed, four hours |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Biggest opportunity: Neon pools type the results file by hand.** In pools 541, 550, 551 and 556 the model wrote the
+whole results JSON in one turn, at 39K to 56K output tokens. Pools 544, 550, 553 and 556 wrote it twice. The text stays
+in context and is sent again with every later request. Across 20 transcripts, writing that file and the module that
+imports it is a median 15% of input and 44% of output. Codex pools write a short generator that copies quotes from the
+digest by region. They use about 230 output tokens per result, against 1,650 on Neon. A Sonnet 5.5 thread is building a
+shared version and must first rebuild three existing pool files exactly (`fb-463a9b19a911a18eba94767f`).
+
+**Correction: the token breakdown for Neon pools was wrong.** The saved trace cuts every tool output at about 4,100
+characters. For pool 551 the breakdown explains 4.4M of 20.7M input tokens, and it names file reads as the largest item.
+Measured from prompt growth, the largest item is the model's own output, at a median 34% over 12 pools. Paper text is
+16%. The `sinks` shares on Neon ledger events should not be used until this is fixed (`fb-e1f9c7f2e1a3c5d55668cc4f`).
+
+**Splitting a pool into two turns is not adopted.** Pools 552 to 555 missed all three token limits set beforehand.
+
+| Measure | Split, 4 pools | One turn, 14 pools | Limit |
+| --- | ---: | ---: | ---: |
+| Median input per paper | 5.92M | 5.03M | 3.5M |
+| Median uncached input per pool | 738K | 442K | 435K |
+| Lowest peak context in the second turn | 293K | n/a | 250K |
+| Median results per paper | 38 | 22 | none set |
+| Median input per result | 166K | 216K | none set |
+
+Split pools used less input per result, but their papers also yielded more results, so this small test cannot separate
+the two effects.
+
+**The unsourced caveat figures are gone.** The strict check on `main` at `f71e72e05` passes, where it found six an hour
+earlier. The same check now runs in the gates of pools 550 to 556.
+
+The Wave 90l audit of pools 541 to 546 found no P1 faults in 675 results and is live as edition 30. Pools 550 to 555 have
+assign, run and merge events on `main`. The Wave 90m audit of pools 547 to 555 is running. The live Explorer build
+`0296df2cd` is an ancestor of `main`, and no Explorer file has changed since. `main`, `fork/main` and the PR 571 branch
+are all at `3eb1d2a90`. Estimated Modal spend for 19 December is $3.35 by 3:10 AM PT, against an $8 hold.

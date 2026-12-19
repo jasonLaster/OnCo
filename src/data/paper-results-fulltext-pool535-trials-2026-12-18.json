@@ -1,0 +1,1049 @@
+{
+ "38038862": [
+  {
+   "id": "38038862-dlt",
+   "cohort": "p535-hcc",
+   "population": "Adults with untreated, unresectable or metastatic hepatocellular carcinoma given BMS-986,205 with nivolumab as first-line therapy",
+   "endpoint": "Dose-limiting toxicities",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "abstract",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10891185/",
+    "location": "Abstract, Results",
+    "text": "In the 6 evaluable patients, no dose-limiting toxicities (DLTs) were observed."
+   },
+   "analysis": "primary",
+   "assessment": "During the dose-escalation phase",
+   "groups": [
+    {
+     "group": "BMS-986,205 plus nivolumab",
+     "numerator": 0,
+     "denominator": 6
+    }
+   ],
+   "endpointDefinition": "Dose-limiting toxicities among the six patients evaluable for DLT assessment."
+  },
+  {
+   "id": "38038862-orr",
+   "cohort": "p535-hcc",
+   "population": "Adults with untreated, unresectable or metastatic hepatocellular carcinoma given BMS-986,205 with nivolumab as first-line therapy",
+   "endpoint": "Objective response rate by RECIST",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10891185/",
+    "location": "Results, Efficacy evaluation",
+    "text": "By RECIST criteria, the ORR was 12.5% with the best response of PR in 1 patient (12.5%), SD in 3 patients (37.5%) and PD in 4 patients (50%), as shown in Table 2."
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Response | All patients (n = 8) n (%)"
+   },
+   "analysis": "primary",
+   "assessment": "Best response by RECIST version 1.1",
+   "groups": [
+    {
+     "group": "BMS-986,205 plus nivolumab",
+     "numerator": 1,
+     "denominator": 8,
+     "percent": 12.5
+    }
+   ]
+  },
+  {
+   "id": "38038862-dcr",
+   "cohort": "p535-hcc",
+   "population": "Adults with untreated, unresectable or metastatic hepatocellular carcinoma given BMS-986,205 with nivolumab as first-line therapy",
+   "endpoint": "Disease control rate by RECIST",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10891185/",
+    "location": "Results, Efficacy evaluation",
+    "text": "DCR was 50%."
+   },
+   "context": {
+    "location": "Results, Efficacy evaluation",
+    "text": "By RECIST criteria, the ORR was 12.5% with the best response of PR in 1 patient (12.5%), SD in 3 patients (37.5%) and PD in 4 patients (50%), as shown in Table 2."
+   },
+   "analysis": "secondary",
+   "assessment": "Best response by RECIST version 1.1",
+   "groups": [
+    {
+     "group": "BMS-986,205 plus nivolumab",
+     "percent": 50
+    }
+   ]
+  },
+  {
+   "id": "38038862-pfs-median",
+   "cohort": "p535-hcc",
+   "population": "Adults with untreated, unresectable or metastatic hepatocellular carcinoma given BMS-986,205 with nivolumab as first-line therapy",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "median-time-to-event",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10891185/",
+    "location": "Results, Efficacy evaluation",
+    "text": "Median PFS was 8.5 weeks (95% CI 4.8 – infinity, Fig. 1)"
+   },
+   "context": {
+    "location": "Results, Efficacy evaluation",
+    "text": "All eight patients were evaluable for efficacy."
+   },
+   "analysis": "secondary",
+   "timeOrigin": "not-stated",
+   "unit": "weeks",
+   "nAnalysed": 8,
+   "groups": [
+    {
+     "group": "BMS-986,205 plus nivolumab",
+     "n": 8,
+     "median": 8.5
+    }
+   ]
+  },
+  {
+   "id": "38038862-os-median",
+   "cohort": "p535-hcc",
+   "population": "Adults with untreated, unresectable or metastatic hepatocellular carcinoma given BMS-986,205 with nivolumab as first-line therapy",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "kind": "median-time-to-event",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10891185/",
+    "location": "Results, Efficacy evaluation",
+    "text": "median OS has not been reached (Fig. 2)"
+   },
+   "context": {
+    "location": "Results, Efficacy evaluation",
+    "text": "All eight patients were evaluable for efficacy."
+   },
+   "analysis": "secondary",
+   "timeOrigin": "not-stated",
+   "unit": "weeks",
+   "nAnalysed": 8,
+   "groups": [
+    {
+     "group": "BMS-986,205 plus nivolumab",
+     "n": 8,
+     "median": "not-reached"
+    }
+   ]
+  },
+  {
+   "id": "38038862-grade4",
+   "cohort": "p535-hcc",
+   "population": "Adults with untreated, unresectable or metastatic hepatocellular carcinoma given BMS-986,205 with nivolumab as first-line therapy",
+   "endpoint": "Grade 4 treatment-related adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10891185/",
+    "location": "Results, Safety",
+    "text": "There were no Grade 4 events."
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "All 8 patients were evaluable for safety."
+   },
+   "analysisSet": "safety",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "BMS-986,205 plus nivolumab",
+     "numerator": 0,
+     "denominator": 8
+    }
+   ]
+  },
+  {
+   "id": "38038862-trdeath",
+   "cohort": "p535-hcc",
+   "population": "Adults with untreated, unresectable or metastatic hepatocellular carcinoma given BMS-986,205 with nivolumab as first-line therapy",
+   "endpoint": "Treatment-related deaths",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10891185/",
+    "location": "Results, Safety",
+    "text": "there were no treatment-related deaths"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "All 8 patients were evaluable for safety."
+   },
+   "analysisSet": "safety",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "BMS-986,205 plus nivolumab",
+     "numerator": 0,
+     "denominator": 8
+    }
+   ]
+  }
+ ],
+ "38048391": [
+  {
+   "id": "38048391-early-pfs-median",
+   "cohort": "p535-cp-early",
+   "population": "Patients with relapsed or refractory multiple myeloma and 1 prior line of therapy who progressed or relapsed less than 24 months after starting first-line therapy, pooled from CASTOR and POLLUX",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10820288/",
+    "location": "Results, Efficacy",
+    "text": "In the CASTOR/POLLUX pooled population, median PFS with daratumumab vs control was 27.9 vs 10.0 months (HR, 0.35; 95% CI, 0.26-0.48; P < .0001) in the early-relapse subgroup (<24 months)"
+   },
+   "context": {
+    "location": "Results, Patients",
+    "text": "A total of 240 and 290 patients from the pooled CASTOR/POLLUX data set were included in the early-relapse (<24 months) and late-relapse (≥24 months) subgroups, respectively."
+   },
+   "analysis": "post-hoc",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "Early relapse, less than 24 months after starting first-line therapy",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": false
+   },
+   "contextHeader": {
+    "location": "Table 1",
+    "text": "DARA (n = 125) | Control (n = 115) | DARA (n = 146) | Control (n = 144)"
+   },
+   "timeOrigin": "randomization",
+   "unit": "months",
+   "nAnalysed": 240,
+   "groups": [
+    {
+     "group": "Daratumumab-containing regimens (daratumumab, bortezomib and dexamethasone or daratumumab, lenalidomide and dexamethasone)",
+     "n": 125,
+     "median": 27.9
+    },
+    {
+     "group": "Control regimens (bortezomib and dexamethasone or lenalidomide and dexamethasone)",
+     "n": 115,
+     "median": 10.0
+    }
+   ]
+  },
+  {
+   "id": "38048391-early-pfs-hr",
+   "cohort": "p535-cp-early",
+   "population": "Patients with relapsed or refractory multiple myeloma and 1 prior line of therapy who progressed or relapsed less than 24 months after starting first-line therapy, pooled from CASTOR and POLLUX",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10820288/",
+    "location": "Results, Efficacy",
+    "text": "In the CASTOR/POLLUX pooled population, median PFS with daratumumab vs control was 27.9 vs 10.0 months (HR, 0.35; 95% CI, 0.26-0.48; P < .0001) in the early-relapse subgroup (<24 months)"
+   },
+   "context": {
+    "location": "Results, Patients",
+    "text": "A total of 240 and 290 patients from the pooled CASTOR/POLLUX data set were included in the early-relapse (<24 months) and late-relapse (≥24 months) subgroups, respectively."
+   },
+   "analysis": "post-hoc",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "Early relapse, less than 24 months after starting first-line therapy",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": false
+   },
+   "contextHeader": {
+    "location": "Table 1",
+    "text": "DARA (n = 125) | Control (n = 115) | DARA (n = 146) | Control (n = 144)"
+   },
+   "timeOrigin": "randomization",
+   "nAnalysed": 240,
+   "measure": "hazard-ratio",
+   "group": "Daratumumab-containing regimens (daratumumab, bortezomib and dexamethasone or daratumumab, lenalidomide and dexamethasone)",
+   "referenceGroup": "Control regimens (bortezomib and dexamethasone or lenalidomide and dexamethasone)",
+   "estimate": 0.35,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.26,
+    "upper": 0.48
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "model": {
+    "type": "cox",
+    "name": "Cox regression with treatment as the sole explanatory variable, stratified by study"
+   },
+   "adjustment": "unadjusted"
+  },
+  {
+   "id": "38048391-early-os-median",
+   "cohort": "p535-cp-early",
+   "population": "Patients with relapsed or refractory multiple myeloma and 1 prior line of therapy who progressed or relapsed less than 24 months after starting first-line therapy, pooled from CASTOR and POLLUX",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10820288/",
+    "location": "Results, Efficacy",
+    "text": "In the CASTOR/POLLUX pooled data set, the median OS with daratumumab vs control was 65.0 vs 38.2 months (HR, 0.62; 95% CI, 0.45-0.86; P = .0036) in the early-relapse subgroup (<24 months)"
+   },
+   "context": {
+    "location": "Results, Patients",
+    "text": "A total of 240 and 290 patients from the pooled CASTOR/POLLUX data set were included in the early-relapse (<24 months) and late-relapse (≥24 months) subgroups, respectively."
+   },
+   "analysis": "post-hoc",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "Early relapse, less than 24 months after starting first-line therapy",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": false
+   },
+   "contextHeader": {
+    "location": "Table 1",
+    "text": "DARA (n = 125) | Control (n = 115) | DARA (n = 146) | Control (n = 144)"
+   },
+   "timeOrigin": "not-stated",
+   "unit": "months",
+   "nAnalysed": 240,
+   "groups": [
+    {
+     "group": "Daratumumab-containing regimens (daratumumab, bortezomib and dexamethasone or daratumumab, lenalidomide and dexamethasone)",
+     "n": 125,
+     "median": 65.0
+    },
+    {
+     "group": "Control regimens (bortezomib and dexamethasone or lenalidomide and dexamethasone)",
+     "n": 115,
+     "median": 38.2
+    }
+   ]
+  },
+  {
+   "id": "38048391-early-os-hr",
+   "cohort": "p535-cp-early",
+   "population": "Patients with relapsed or refractory multiple myeloma and 1 prior line of therapy who progressed or relapsed less than 24 months after starting first-line therapy, pooled from CASTOR and POLLUX",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10820288/",
+    "location": "Results, Efficacy",
+    "text": "In the CASTOR/POLLUX pooled data set, the median OS with daratumumab vs control was 65.0 vs 38.2 months (HR, 0.62; 95% CI, 0.45-0.86; P = .0036) in the early-relapse subgroup (<24 months)"
+   },
+   "context": {
+    "location": "Results, Patients",
+    "text": "A total of 240 and 290 patients from the pooled CASTOR/POLLUX data set were included in the early-relapse (<24 months) and late-relapse (≥24 months) subgroups, respectively."
+   },
+   "analysis": "post-hoc",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "Early relapse, less than 24 months after starting first-line therapy",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": false
+   },
+   "contextHeader": {
+    "location": "Table 1",
+    "text": "DARA (n = 125) | Control (n = 115) | DARA (n = 146) | Control (n = 144)"
+   },
+   "timeOrigin": "not-stated",
+   "nAnalysed": 240,
+   "measure": "hazard-ratio",
+   "group": "Daratumumab-containing regimens (daratumumab, bortezomib and dexamethasone or daratumumab, lenalidomide and dexamethasone)",
+   "referenceGroup": "Control regimens (bortezomib and dexamethasone or lenalidomide and dexamethasone)",
+   "estimate": 0.62,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.45,
+    "upper": 0.86
+   },
+   "hypothesisTest": {
+    "pValue": 0.0036,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "cox",
+    "name": "Cox regression with treatment as the sole explanatory variable, stratified by study"
+   },
+   "adjustment": "unadjusted"
+  },
+  {
+   "id": "38048391-late-pfs-median",
+   "cohort": "p535-cp-late",
+   "population": "Patients with relapsed or refractory multiple myeloma and 1 prior line of therapy who progressed or relapsed 24 months or more after starting first-line therapy, pooled from CASTOR and POLLUX",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10820288/",
+    "location": "Results, Efficacy",
+    "text": "51.8 vs 14.4 months (HR, 0.35; 95% CI, 0.26-0.47; P < .0001) in the late-relapse subgroup (≥24 months; Figure 1A)"
+   },
+   "context": {
+    "location": "Results, Patients",
+    "text": "A total of 240 and 290 patients from the pooled CASTOR/POLLUX data set were included in the early-relapse (<24 months) and late-relapse (≥24 months) subgroups, respectively."
+   },
+   "analysis": "post-hoc",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "Late relapse, 24 months or more after starting first-line therapy",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": false
+   },
+   "contextHeader": {
+    "location": "Table 1",
+    "text": "DARA (n = 125) | Control (n = 115) | DARA (n = 146) | Control (n = 144)"
+   },
+   "timeOrigin": "randomization",
+   "unit": "months",
+   "nAnalysed": 290,
+   "groups": [
+    {
+     "group": "Daratumumab-containing regimens (daratumumab, bortezomib and dexamethasone or daratumumab, lenalidomide and dexamethasone)",
+     "n": 146,
+     "median": 51.8
+    },
+    {
+     "group": "Control regimens (bortezomib and dexamethasone or lenalidomide and dexamethasone)",
+     "n": 144,
+     "median": 14.4
+    }
+   ]
+  },
+  {
+   "id": "38048391-late-pfs-hr",
+   "cohort": "p535-cp-late",
+   "population": "Patients with relapsed or refractory multiple myeloma and 1 prior line of therapy who progressed or relapsed 24 months or more after starting first-line therapy, pooled from CASTOR and POLLUX",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10820288/",
+    "location": "Results, Efficacy",
+    "text": "51.8 vs 14.4 months (HR, 0.35; 95% CI, 0.26-0.47; P < .0001) in the late-relapse subgroup (≥24 months; Figure 1A)"
+   },
+   "context": {
+    "location": "Results, Patients",
+    "text": "A total of 240 and 290 patients from the pooled CASTOR/POLLUX data set were included in the early-relapse (<24 months) and late-relapse (≥24 months) subgroups, respectively."
+   },
+   "analysis": "post-hoc",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "Late relapse, 24 months or more after starting first-line therapy",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": false
+   },
+   "contextHeader": {
+    "location": "Table 1",
+    "text": "DARA (n = 125) | Control (n = 115) | DARA (n = 146) | Control (n = 144)"
+   },
+   "timeOrigin": "randomization",
+   "nAnalysed": 290,
+   "measure": "hazard-ratio",
+   "group": "Daratumumab-containing regimens (daratumumab, bortezomib and dexamethasone or daratumumab, lenalidomide and dexamethasone)",
+   "referenceGroup": "Control regimens (bortezomib and dexamethasone or lenalidomide and dexamethasone)",
+   "estimate": 0.35,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.26,
+    "upper": 0.47
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "model": {
+    "type": "cox",
+    "name": "Cox regression with treatment as the sole explanatory variable, stratified by study"
+   },
+   "adjustment": "unadjusted"
+  },
+  {
+   "id": "38048391-late-os-median",
+   "cohort": "p535-cp-late",
+   "population": "Patients with relapsed or refractory multiple myeloma and 1 prior line of therapy who progressed or relapsed 24 months or more after starting first-line therapy, pooled from CASTOR and POLLUX",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10820288/",
+    "location": "Results, Efficacy",
+    "text": "NR vs 67.3 months (HR, 0.67; 95% CI, 0.48-0.93; P = .0183) in the late-relapse subgroup (≥24 months; Figure 1B)"
+   },
+   "context": {
+    "location": "Results, Patients",
+    "text": "A total of 240 and 290 patients from the pooled CASTOR/POLLUX data set were included in the early-relapse (<24 months) and late-relapse (≥24 months) subgroups, respectively."
+   },
+   "analysis": "post-hoc",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "Late relapse, 24 months or more after starting first-line therapy",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": false
+   },
+   "contextHeader": {
+    "location": "Table 1",
+    "text": "DARA (n = 125) | Control (n = 115) | DARA (n = 146) | Control (n = 144)"
+   },
+   "timeOrigin": "not-stated",
+   "unit": "months",
+   "nAnalysed": 290,
+   "groups": [
+    {
+     "group": "Daratumumab-containing regimens (daratumumab, bortezomib and dexamethasone or daratumumab, lenalidomide and dexamethasone)",
+     "n": 146,
+     "median": "not-reached"
+    },
+    {
+     "group": "Control regimens (bortezomib and dexamethasone or lenalidomide and dexamethasone)",
+     "n": 144,
+     "median": 67.3
+    }
+   ]
+  },
+  {
+   "id": "38048391-late-os-hr",
+   "cohort": "p535-cp-late",
+   "population": "Patients with relapsed or refractory multiple myeloma and 1 prior line of therapy who progressed or relapsed 24 months or more after starting first-line therapy, pooled from CASTOR and POLLUX",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10820288/",
+    "location": "Results, Efficacy",
+    "text": "NR vs 67.3 months (HR, 0.67; 95% CI, 0.48-0.93; P = .0183) in the late-relapse subgroup (≥24 months; Figure 1B)"
+   },
+   "context": {
+    "location": "Results, Patients",
+    "text": "A total of 240 and 290 patients from the pooled CASTOR/POLLUX data set were included in the early-relapse (<24 months) and late-relapse (≥24 months) subgroups, respectively."
+   },
+   "analysis": "post-hoc",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "Late relapse, 24 months or more after starting first-line therapy",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": false
+   },
+   "contextHeader": {
+    "location": "Table 1",
+    "text": "DARA (n = 125) | Control (n = 115) | DARA (n = 146) | Control (n = 144)"
+   },
+   "timeOrigin": "not-stated",
+   "nAnalysed": 290,
+   "measure": "hazard-ratio",
+   "group": "Daratumumab-containing regimens (daratumumab, bortezomib and dexamethasone or daratumumab, lenalidomide and dexamethasone)",
+   "referenceGroup": "Control regimens (bortezomib and dexamethasone or lenalidomide and dexamethasone)",
+   "estimate": 0.67,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.48,
+    "upper": 0.93
+   },
+   "hypothesisTest": {
+    "pValue": 0.0183,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "cox",
+    "name": "Cox regression with treatment as the sole explanatory variable, stratified by study"
+   },
+   "adjustment": "unadjusted"
+  },
+  {
+   "id": "38048391-early-cr",
+   "cohort": "p535-cp-early",
+   "population": "Patients with relapsed or refractory multiple myeloma and 1 prior line of therapy who progressed or relapsed less than 24 months after starting first-line therapy, pooled from CASTOR and POLLUX",
+   "endpoint": "Complete response or better",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10820288/",
+    "location": "Table 2, ≥CR",
+    "text": "≥CR | 56 (46.3) | 15 (13.6) | <.0001 † | 83 (57.2) | 42 (29.8) | <.0001 †"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Patients evaluated, n | 121 | 110 |  | 145 | 141 | "
+   },
+   "analysis": "post-hoc",
+   "analysisSet": "evaluable",
+   "subgroup": {
+    "definition": "Early relapse, less than 24 months after starting first-line therapy",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": false
+   },
+   "contextHeader": {
+    "location": "Table 2",
+    "text": "DARA | Control | P | DARA | Control | P"
+   },
+   "assessment": "Best response in the response-evaluable population",
+   "groups": [
+    {
+     "group": "Daratumumab-containing regimens (daratumumab, bortezomib and dexamethasone or daratumumab, lenalidomide and dexamethasone)",
+     "numerator": 56,
+     "denominator": 121,
+     "percent": 46.3
+    },
+    {
+     "group": "Control regimens (bortezomib and dexamethasone or lenalidomide and dexamethasone)",
+     "numerator": 15,
+     "denominator": 110,
+     "percent": 13.6
+    }
+   ]
+  },
+  {
+   "id": "38048391-late-cr",
+   "cohort": "p535-cp-late",
+   "population": "Patients with relapsed or refractory multiple myeloma and 1 prior line of therapy who progressed or relapsed 24 months or more after starting first-line therapy, pooled from CASTOR and POLLUX",
+   "endpoint": "Complete response or better",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10820288/",
+    "location": "Table 2, ≥CR",
+    "text": "≥CR | 56 (46.3) | 15 (13.6) | <.0001 † | 83 (57.2) | 42 (29.8) | <.0001 †"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Patients evaluated, n | 121 | 110 |  | 145 | 141 | "
+   },
+   "analysis": "post-hoc",
+   "analysisSet": "evaluable",
+   "subgroup": {
+    "definition": "Late relapse, 24 months or more after starting first-line therapy",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": false
+   },
+   "contextHeader": {
+    "location": "Table 2",
+    "text": "DARA | Control | P | DARA | Control | P"
+   },
+   "assessment": "Best response in the response-evaluable population",
+   "groups": [
+    {
+     "group": "Daratumumab-containing regimens (daratumumab, bortezomib and dexamethasone or daratumumab, lenalidomide and dexamethasone)",
+     "numerator": 83,
+     "denominator": 145,
+     "percent": 57.2
+    },
+    {
+     "group": "Control regimens (bortezomib and dexamethasone or lenalidomide and dexamethasone)",
+     "numerator": 42,
+     "denominator": 141,
+     "percent": 29.8
+    }
+   ]
+  },
+  {
+   "id": "38048391-early-mrd",
+   "cohort": "p535-cp-early",
+   "population": "Patients with relapsed or refractory multiple myeloma and 1 prior line of therapy who progressed or relapsed less than 24 months after starting first-line therapy, pooled from CASTOR and POLLUX",
+   "endpoint": "Minimal residual disease negativity at 10^-5",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10820288/",
+    "location": "Table 2, MRD negative",
+    "text": "MRD negative, n (%) | 28 (22.4) | 3 (2.6) | <.0001 § | 46 (31.5) | 15 (10.4) | <.0001 §"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Patients evaluated, n | 125 | 115 |  | 146 | 144 | "
+   },
+   "analysis": "post-hoc",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "Early relapse, less than 24 months after starting first-line therapy",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": false
+   },
+   "contextHeader": {
+    "location": "Table 2",
+    "text": "DARA | Control | P | DARA | Control | P"
+   },
+   "assessment": "Bone marrow aspirate assessed by next-generation sequencing at a sensitivity of 10^-5",
+   "groups": [
+    {
+     "group": "Daratumumab-containing regimens (daratumumab, bortezomib and dexamethasone or daratumumab, lenalidomide and dexamethasone)",
+     "numerator": 28,
+     "denominator": 125,
+     "percent": 22.4
+    },
+    {
+     "group": "Control regimens (bortezomib and dexamethasone or lenalidomide and dexamethasone)",
+     "numerator": 3,
+     "denominator": 115,
+     "percent": 2.6
+    }
+   ]
+  },
+  {
+   "id": "38048391-late-mrd",
+   "cohort": "p535-cp-late",
+   "population": "Patients with relapsed or refractory multiple myeloma and 1 prior line of therapy who progressed or relapsed 24 months or more after starting first-line therapy, pooled from CASTOR and POLLUX",
+   "endpoint": "Minimal residual disease negativity at 10^-5",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10820288/",
+    "location": "Table 2, MRD negative",
+    "text": "MRD negative, n (%) | 28 (22.4) | 3 (2.6) | <.0001 § | 46 (31.5) | 15 (10.4) | <.0001 §"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Patients evaluated, n | 125 | 115 |  | 146 | 144 | "
+   },
+   "analysis": "post-hoc",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "Late relapse, 24 months or more after starting first-line therapy",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": false
+   },
+   "contextHeader": {
+    "location": "Table 2",
+    "text": "DARA | Control | P | DARA | Control | P"
+   },
+   "assessment": "Bone marrow aspirate assessed by next-generation sequencing at a sensitivity of 10^-5",
+   "groups": [
+    {
+     "group": "Daratumumab-containing regimens (daratumumab, bortezomib and dexamethasone or daratumumab, lenalidomide and dexamethasone)",
+     "numerator": 46,
+     "denominator": 146,
+     "percent": 31.5
+    },
+    {
+     "group": "Control regimens (bortezomib and dexamethasone or lenalidomide and dexamethasone)",
+     "numerator": 15,
+     "denominator": 144,
+     "percent": 10.4
+    }
+   ]
+  }
+ ],
+ "38059497": [
+  {
+   "id": "38059497-orr",
+   "cohort": "p535-agent-itt",
+   "population": "Adults with previously untreated, non-resectable metastatic colorectal adenocarcinoma given fluorouracil, oxaliplatin and bevacizumab with arfolitixorin or leucovorin",
+   "endpoint": "Overall response rate by blinded independent central review",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10765772/",
+    "location": "TABLE 2, ORR (CR + PR)",
+    "text": "ORR (CR + PR) | 118 (48.2) | 121 (49.4)"
+   },
+   "context": {
+    "location": "Results, Trial and Patient Characteristics",
+    "text": "Between December 2018 and April 2021, 594 patients were screened, 490 patients were randomized, and 245 were assigned to each treatment arm (forming the ITT population; Fig. 1)."
+   },
+   "contextHeader": {
+    "location": "TABLE 2",
+    "text": "Confirmed best overall response, n (%) | Arfolitixorin arm (n = 245) | Leucovorin arm (n = 245)"
+   },
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "assessment": "Confirmed best overall response from the start of treatment to the end of treatment or the last assessment before database lock",
+   "groups": [
+    {
+     "group": "Arfolitixorin plus fluorouracil, oxaliplatin and bevacizumab",
+     "numerator": 118,
+     "denominator": 245,
+     "percent": 48.2
+    },
+    {
+     "group": "Leucovorin plus fluorouracil, oxaliplatin and bevacizumab",
+     "numerator": 121,
+     "denominator": 245,
+     "percent": 49.4
+    }
+   ]
+  },
+  {
+   "id": "38059497-orr-test",
+   "cohort": "p535-agent-itt",
+   "population": "Adults with previously untreated, non-resectable metastatic colorectal adenocarcinoma given fluorouracil, oxaliplatin and bevacizumab with arfolitixorin or leucovorin",
+   "endpoint": "Overall response rate by blinded independent central review",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "comparison-test",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10765772/",
+    "location": "Results, Interim and Primary Efficacy Results",
+    "text": "The primary endpoint of ORR did not achieve superiority [48.2% (95% CI: 41.8−54.6) for arfolitixorin and 49.4% (95% CI: 43.0−55.8) for leucovorin; P = 0.57]"
+   },
+   "context": {
+    "location": "Results, Trial and Patient Characteristics; Materials and Methods, Statistical Analysis",
+    "text": "490 patients were randomized, and 245 were assigned to each treatment arm (forming the ITT population; Fig. 1) … a stratified Cochran Mantel–Haenszel χ2 test was used to evaluate differences between treatment arms"
+   },
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "nAnalysed": 490,
+   "groups": [
+    "Arfolitixorin plus fluorouracil, oxaliplatin and bevacizumab",
+    "Leucovorin plus fluorouracil, oxaliplatin and bevacizumab"
+   ],
+   "referenceGroup": "Leucovorin plus fluorouracil, oxaliplatin and bevacizumab",
+   "hypothesisTest": {
+    "pValue": 0.57,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "38059497-pfs-median",
+   "cohort": "p535-agent-itt",
+   "population": "Adults with previously untreated, non-resectable metastatic colorectal adenocarcinoma given fluorouracil, oxaliplatin and bevacizumab with arfolitixorin or leucovorin",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10765772/",
+    "location": "Results, Secondary Efficacy",
+    "text": "Median PFS after censoring was not significantly different between treatment arms [12.8 months for arfolitixorin and 11.6 months for leucovorin"
+   },
+   "context": {
+    "location": "Results, Trial and Patient Characteristics; Interim and Primary Efficacy Results",
+    "text": "490 patients were randomized, and 245 were assigned to each treatment arm (forming the ITT population; Fig. 1) … At this timepoint, the median follow-up was 266 days."
+   },
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "unit": "months",
+   "nAnalysed": 490,
+   "followUp": {
+    "statistic": "median",
+    "value": 266,
+    "unit": "days"
+   },
+   "groups": [
+    {
+     "group": "Arfolitixorin plus fluorouracil, oxaliplatin and bevacizumab",
+     "n": 245,
+     "median": 12.8
+    },
+    {
+     "group": "Leucovorin plus fluorouracil, oxaliplatin and bevacizumab",
+     "n": 245,
+     "median": 11.6
+    }
+   ]
+  },
+  {
+   "id": "38059497-pfs-hr",
+   "cohort": "p535-agent-itt",
+   "population": "Adults with previously untreated, non-resectable metastatic colorectal adenocarcinoma given fluorouracil, oxaliplatin and bevacizumab with arfolitixorin or leucovorin",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10765772/",
+    "location": "Results, Secondary Efficacy",
+    "text": "Median PFS after censoring was not significantly different between treatment arms [12.8 months for arfolitixorin and 11.6 months for leucovorin, HR = 0.96 (95% CI: 0.74−1.25); P = 0.38]"
+   },
+   "context": {
+    "location": "Results, Trial and Patient Characteristics; Interim and Primary Efficacy Results",
+    "text": "490 patients were randomized, and 245 were assigned to each treatment arm (forming the ITT population; Fig. 1) … At this timepoint, the median follow-up was 266 days."
+   },
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "nAnalysed": 490,
+   "followUp": {
+    "statistic": "median",
+    "value": 266,
+    "unit": "days"
+   },
+   "measure": "hazard-ratio",
+   "group": "Arfolitixorin plus fluorouracil, oxaliplatin and bevacizumab",
+   "referenceGroup": "Leucovorin plus fluorouracil, oxaliplatin and bevacizumab",
+   "estimate": 0.96,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.74,
+    "upper": 1.25
+   },
+   "hypothesisTest": {
+    "pValue": 0.38,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "38059497-os-median",
+   "cohort": "p535-agent-itt",
+   "population": "Adults with previously untreated, non-resectable metastatic colorectal adenocarcinoma given fluorouracil, oxaliplatin and bevacizumab with arfolitixorin or leucovorin",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10765772/",
+    "location": "Results, Secondary Efficacy",
+    "text": "Similarity between treatment arms was also observed for OS [23.8 months for arfolitixorin and 28.0 months for leucovorin"
+   },
+   "context": {
+    "location": "Results, Trial and Patient Characteristics; Interim and Primary Efficacy Results",
+    "text": "490 patients were randomized, and 245 were assigned to each treatment arm (forming the ITT population; Fig. 1) … At this timepoint, the median follow-up was 266 days."
+   },
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "not-stated",
+   "unit": "months",
+   "nAnalysed": 490,
+   "followUp": {
+    "statistic": "median",
+    "value": 266,
+    "unit": "days"
+   },
+   "groups": [
+    {
+     "group": "Arfolitixorin plus fluorouracil, oxaliplatin and bevacizumab",
+     "n": 245,
+     "median": 23.8
+    },
+    {
+     "group": "Leucovorin plus fluorouracil, oxaliplatin and bevacizumab",
+     "n": 245,
+     "median": 28.0
+    }
+   ]
+  },
+  {
+   "id": "38059497-os-hr",
+   "cohort": "p535-agent-itt",
+   "population": "Adults with previously untreated, non-resectable metastatic colorectal adenocarcinoma given fluorouracil, oxaliplatin and bevacizumab with arfolitixorin or leucovorin",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10765772/",
+    "location": "Results, Secondary Efficacy",
+    "text": "Similarity between treatment arms was also observed for OS [23.8 months for arfolitixorin and 28.0 months for leucovorin, HR = 1.114 (95% CI: 0.85−1.47); P = 0.78]"
+   },
+   "context": {
+    "location": "Results, Trial and Patient Characteristics; Interim and Primary Efficacy Results",
+    "text": "490 patients were randomized, and 245 were assigned to each treatment arm (forming the ITT population; Fig. 1) … At this timepoint, the median follow-up was 266 days."
+   },
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "not-stated",
+   "nAnalysed": 490,
+   "followUp": {
+    "statistic": "median",
+    "value": 266,
+    "unit": "days"
+   },
+   "measure": "hazard-ratio",
+   "group": "Arfolitixorin plus fluorouracil, oxaliplatin and bevacizumab",
+   "referenceGroup": "Leucovorin plus fluorouracil, oxaliplatin and bevacizumab",
+   "estimate": 1.114,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.85,
+    "upper": 1.47
+   },
+   "hypothesisTest": {
+    "pValue": 0.78,
+    "relation": "equal"
+   }
+  },
+  {
+   "id": "38059497-ae3",
+   "cohort": "p535-agent-safety",
+   "population": "Adults with previously untreated, non-resectable metastatic colorectal adenocarcinoma given fluorouracil, oxaliplatin and bevacizumab with arfolitixorin or leucovorin",
+   "endpoint": "Any adverse event of grade 3 or higher",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10765772/",
+    "location": "Results, Safety and Tolerability Results",
+    "text": "The proportion of patients with an AE of grade ≥3 severity was similar between arms (68.7% in the arfolitixorin arm and 67.2% in the leucovorin arm)"
+   },
+   "context": {
+    "location": "Results, Safety and Tolerability Results",
+    "text": "Safety analyses were conducted in 481 treated patients (243 in the arfolitixorin arm and 238 in the leucovorin arm), which constituted the safety analysis set."
+   },
+   "analysisSet": "safety",
+   "assessment": "During study treatment",
+   "nAnalysed": 481,
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Arfolitixorin plus fluorouracil, oxaliplatin and bevacizumab",
+     "denominator": 243,
+     "percent": 68.7
+    },
+    {
+     "group": "Leucovorin plus fluorouracil, oxaliplatin and bevacizumab",
+     "denominator": 238,
+     "percent": 67.2
+    }
+   ]
+  }
+ ]
+}

@@ -69,7 +69,7 @@ const spike: Spike = {
   cancerId: "hcc", entities: papers, patch: { keyPapers: papers.map(p => p.id) },
   supplements: [
     { id: "paper-imbrave150-nejm-2020", pmid: "32402160", trials: ["imbrave150"], drugs: ["bevacizumab"] },
-    { id: "imbrave150", keyPapers: ["paper-imbrave150-nejm-2020", "paper-atezolizumab-hcc-j-hepatol-2022"] },
+    { id: "imbrave150", keyPapers: ["paper-imbrave150-nejm-2020", "paper-atezolizumab-hcc-j-hepatol-2022", "paper-imbrave150-hyperprogression"] },
     { id: "himalaya", keyPapers: ["paper-himalaya-nejm-evidence-2022", "paper-himalaya-four-year-2024", "paper-himalaya-five-year-2025"] },
     { id: "checkmate-9dw", keyPapers: ["paper-checkmate-9dw-lancet-2025"] },
     { id: "reflect", keyPapers: ["paper-reflect-lenvatinib-lancet-2018"] },

@@ -1,0 +1,171 @@
+{
+  "pmid": "40397196",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Continue (R-)CHOP": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "eight cycles of (R-)CHOP",
+      "evidence": "Interim PET-positive patients were randomly assigned to receive another six (R-)CHOP cycles or six blocks of an intensive methotrexate-based Burkitt’s lymphoma protocol [11]"
+    },
+    "R-CHOP": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "six cycles of R-CHOP",
+      "evidence": "After two (R-)CHOP cycles, iPET-negative patients with CD20-positive lymphoma were allocated to another four cycles of R-CHOP with or without two additional doses of rituximab, while iPET-negative patients with CD20-negative lymphoma received another four cycles of CHOP.",
+      "drugIds": [
+        "rituximab",
+        "cyclophosphamide",
+        "doxorubicin",
+        "vincristine",
+        "prednisone"
+      ]
+    },
+    "R-CHOP plus two extra rituximab doses": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "six cycles of R-CHOP followed by two doses of rituximab",
+      "evidence": "After two (R-)CHOP cycles, iPET-negative patients with CD20-positive lymphoma were allocated to another four cycles of R-CHOP with or without two additional doses of rituximab, while iPET-negative patients with CD20-negative lymphoma received another four cycles of CHOP.",
+      "drugIds": [
+        "rituximab",
+        "cyclophosphamide",
+        "doxorubicin",
+        "vincristine",
+        "prednisone"
+      ]
+    },
+    "Switch to the Burkitt protocol": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "two cycles of (R-)CHOP followed by six cycles of the Burkitt protocol",
+      "evidence": "Interim PET-positive patients were randomly assigned to receive another six (R-)CHOP cycles or six blocks of an intensive methotrexate-based Burkitt’s lymphoma protocol [11]"
+    },
+    "Negative interim PET": {
+      "decision": "characteristic",
+      "characteristic": "response"
+    },
+    "Positive interim PET": {
+      "decision": "characteristic",
+      "characteristic": "response"
+    },
+    "Physical functioning above the median": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Physical functioning at or below the median": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Cognitive functioning above the median": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Cognitive functioning at or below the median": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Physical functioning one percentage point higher": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Physical functioning at the reference value": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Fatigue one percentage point higher": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Fatigue at the reference value": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Loss of appetite one percentage point higher": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Loss of appetite at the reference value": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    }
+  },
+  "endpoints": {
+    "Freedom from progression by pretreatment physical functioning": {
+      "decision": "none"
+    },
+    "Freedom from progression by pretreatment cognitive functioning": {
+      "decision": "none"
+    },
+    "Progressive disease at treatment end by pretreatment physical functioning": {
+      "decision": "none"
+    },
+    "Progressive disease at treatment end by pretreatment fatigue": {
+      "decision": "none"
+    },
+    "Progressive disease at treatment end by pretreatment loss of appetite": {
+      "decision": "none"
+    },
+    "Disease progression by interim PET result": {
+      "decision": "none"
+    },
+    "Global quality of life score": {
+      "decision": "canonical",
+      "canonical": "qlq-c30-global-health",
+      "evidence": "The EORTC QLQ-C30 is a 30-item questionnaire comprising a global quality of life scale, five functional scales (physical, role, cognitive, emotional, social) and nine symptom scales (fatigue, pain, nausea/vomiting, dyspnea, loss of appetite, insomnia, constipation, diarrhea, financial difficulties)."
+    },
+    "Physical functioning score": {
+      "decision": "canonical",
+      "canonical": "qlq-c30-physical-functioning",
+      "evidence": "The EORTC QLQ-C30 is a 30-item questionnaire comprising a global quality of life scale, five functional scales (physical, role, cognitive, emotional, social) and nine symptom scales (fatigue, pain, nausea/vomiting, dyspnea, loss of appetite, insomnia, constipation, diarrhea, financial difficulties)."
+    },
+    "Role functioning score": {
+      "decision": "canonical",
+      "canonical": "qlq-c30-role-functioning",
+      "evidence": "The EORTC QLQ-C30 is a 30-item questionnaire comprising a global quality of life scale, five functional scales (physical, role, cognitive, emotional, social) and nine symptom scales (fatigue, pain, nausea/vomiting, dyspnea, loss of appetite, insomnia, constipation, diarrhea, financial difficulties)."
+    },
+    "Emotional functioning score": {
+      "decision": "canonical",
+      "canonical": "qlq-c30-emotional-functioning",
+      "evidence": "The EORTC QLQ-C30 is a 30-item questionnaire comprising a global quality of life scale, five functional scales (physical, role, cognitive, emotional, social) and nine symptom scales (fatigue, pain, nausea/vomiting, dyspnea, loss of appetite, insomnia, constipation, diarrhea, financial difficulties)."
+    },
+    "Cognitive functioning score": {
+      "decision": "none"
+    },
+    "Social functioning score": {
+      "decision": "canonical",
+      "canonical": "qlq-c30-social-functioning",
+      "evidence": "The EORTC QLQ-C30 is a 30-item questionnaire comprising a global quality of life scale, five functional scales (physical, role, cognitive, emotional, social) and nine symptom scales (fatigue, pain, nausea/vomiting, dyspnea, loss of appetite, insomnia, constipation, diarrhea, financial difficulties)."
+    },
+    "Fatigue score": {
+      "decision": "canonical",
+      "canonical": "qlq-c30-fatigue",
+      "evidence": "The EORTC QLQ-C30 is a 30-item questionnaire comprising a global quality of life scale, five functional scales (physical, role, cognitive, emotional, social) and nine symptom scales (fatigue, pain, nausea/vomiting, dyspnea, loss of appetite, insomnia, constipation, diarrhea, financial difficulties)."
+    },
+    "Nausea and vomiting score": {
+      "decision": "none"
+    },
+    "Pain score": {
+      "decision": "canonical",
+      "canonical": "qlq-c30-pain",
+      "evidence": "The EORTC QLQ-C30 is a 30-item questionnaire comprising a global quality of life scale, five functional scales (physical, role, cognitive, emotional, social) and nine symptom scales (fatigue, pain, nausea/vomiting, dyspnea, loss of appetite, insomnia, constipation, diarrhea, financial difficulties)."
+    },
+    "Dyspnea score": {
+      "decision": "none"
+    },
+    "Insomnia score": {
+      "decision": "none"
+    },
+    "Loss of appetite score": {
+      "decision": "none"
+    },
+    "Constipation score": {
+      "decision": "none"
+    },
+    "Diarrhea score": {
+      "decision": "none"
+    },
+    "Financial difficulties score": {
+      "decision": "none"
+    }
+  }
+}

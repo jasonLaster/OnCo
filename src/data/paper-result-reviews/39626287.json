@@ -1,0 +1,160 @@
+{
+  "pmid": "39626287",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Ibrutinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "ibrutinib",
+      "drugIds": [
+        "ibrutinib"
+      ],
+      "evidence": "In cohort 1, patients with mutated MYD88 were randomly assigned 1:1 to receive either zanubrutinib 160 mg twice daily or ibrutinib 420 mg once daily in 28-day cycles."
+    },
+    "Zanubrutinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "zanubrutinib",
+      "drugIds": [
+        "zanubrutinib"
+      ],
+      "evidence": "In cohort 1, patients with mutated MYD88 were randomly assigned 1:1 to receive either zanubrutinib 160 mg twice daily or ibrutinib 420 mg once daily in 28-day cycles."
+    },
+    "Medical history of PN": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Without medical history of pn": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Major response": {
+      "decision": "characteristic",
+      "characteristic": "response"
+    },
+    "Without major response": {
+      "decision": "characteristic",
+      "characteristic": "response"
+    },
+    "Medical history pertinent to PN": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Without medical history pertinent to pn": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Prior antineoplastic therapy": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment"
+    },
+    "Without prior antineoplastic therapy": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment"
+    },
+    "Pertinent concomitant medication": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received"
+    },
+    "Without pertinent concomitant medication": {
+      "decision": "characteristic",
+      "characteristic": "treatment-received"
+    },
+    "Binary baseline anti-MAG antibody, ≤999 TU": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Anti-MAG antibody"
+    },
+    "Baseline anti-MAG antibody above 999 TU": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Anti-MAG antibody"
+    },
+    "Normalized minimum IgM less than or equal to ULN ‡": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "IgM"
+    },
+    "Minimum IgM above the upper limit of normal": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "IgM"
+    },
+    "Normalized minimum IgM ≤1.5× ULN ‡": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "IgM"
+    },
+    "Minimum IgM above 1.5 times the upper limit of normal": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "IgM"
+    },
+    "Normalized minimum IgM ≤2× ULN ‡": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "IgM"
+    },
+    "Minimum IgM above twice the upper limit of normal": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "IgM"
+    }
+  },
+  "endpoints": {
+    "Resolution of neuropathy symptoms": {
+      "decision": "none"
+    },
+    "Time to resolution of neuropathy symptoms": {
+      "decision": "none"
+    },
+    "Resolution of neuropathy symptoms after or before a major response": {
+      "decision": "none"
+    },
+    "Global health and quality of life at baseline": {
+      "decision": "canonical",
+      "canonical": "qlq-c30-global-health",
+      "evidence": "Health-related quality of life (HRQOL) was assessed using the validated European Organisation for Research and Treatment of Cancer Quality of Life Questionnaire-Core 30 (EORTC QLQ-C30)."
+    },
+    "Global health and quality of life at first time point after pn symptom resolution": {
+      "decision": "canonical",
+      "canonical": "qlq-c30-global-health",
+      "evidence": "Health-related quality of life (HRQOL) was assessed using the validated European Organisation for Research and Treatment of Cancer Quality of Life Questionnaire-Core 30 (EORTC QLQ-C30)."
+    },
+    "Global health and quality of life at final": {
+      "decision": "canonical",
+      "canonical": "qlq-c30-global-health",
+      "evidence": "Health-related quality of life (HRQOL) was assessed using the validated European Organisation for Research and Treatment of Cancer Quality of Life Questionnaire-Core 30 (EORTC QLQ-C30)."
+    },
+    "Pain at baseline": {
+      "decision": "canonical",
+      "canonical": "qlq-c30-pain",
+      "evidence": "Health-related quality of life (HRQOL) was assessed using the validated European Organisation for Research and Treatment of Cancer Quality of Life Questionnaire-Core 30 (EORTC QLQ-C30)."
+    },
+    "Pain at first time point after pn symptom resolution": {
+      "decision": "canonical",
+      "canonical": "qlq-c30-pain",
+      "evidence": "Health-related quality of life (HRQOL) was assessed using the validated European Organisation for Research and Treatment of Cancer Quality of Life Questionnaire-Core 30 (EORTC QLQ-C30)."
+    },
+    "Pain at final": {
+      "decision": "canonical",
+      "canonical": "qlq-c30-pain",
+      "evidence": "Health-related quality of life (HRQOL) was assessed using the validated European Organisation for Research and Treatment of Cancer Quality of Life Questionnaire-Core 30 (EORTC QLQ-C30)."
+    },
+    "Physical functioning at baseline": {
+      "decision": "canonical",
+      "canonical": "qlq-c30-physical-functioning",
+      "evidence": "Health-related quality of life (HRQOL) was assessed using the validated European Organisation for Research and Treatment of Cancer Quality of Life Questionnaire-Core 30 (EORTC QLQ-C30)."
+    },
+    "Physical functioning at first time point after pn symptom resolution": {
+      "decision": "canonical",
+      "canonical": "qlq-c30-physical-functioning",
+      "evidence": "Health-related quality of life (HRQOL) was assessed using the validated European Organisation for Research and Treatment of Cancer Quality of Life Questionnaire-Core 30 (EORTC QLQ-C30)."
+    },
+    "Physical functioning at final": {
+      "decision": "canonical",
+      "canonical": "qlq-c30-physical-functioning",
+      "evidence": "Health-related quality of life (HRQOL) was assessed using the validated European Organisation for Research and Treatment of Cancer Quality of Life Questionnaire-Core 30 (EORTC QLQ-C30)."
+    }
+  }
+}

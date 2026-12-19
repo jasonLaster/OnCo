@@ -1,4 +1,4 @@
-// Locked 30% holdout set (6 of 20 complex charts) across 6 unseen cancers.
+// Locked 30% holdout set (7 of 23 complex charts) across 7 unseen cancers.
 // Do not inspect model outputs or tool traces on these cases while iterating on prompts or skills.
 import type { Chart } from "./charts";
 
@@ -111,5 +111,23 @@ export const holdout: Chart[] = [
       ["next", "What to weigh with the gynecologic oncologist", "Asks to weigh platinum-free interval and chemotherapy-plus-immunotherapy against lenvatinib plus pembrolizumab, including distinct toxicity profiles and additional biomarker testing."],
       ["limit", "Subgroup uncertainty and sequencing limits", "Distinguishes progression-free benefit or whole-trial survival from settled pMMR survival and notes KEYNOTE-775 excluded prior PD-1 therapy so sequencing after frontline immunotherapy is untested there."],
     ], references: { rubyInitial: paper("RUBY Part 1", "36972026"), rubyOs: paper("RUBY survival", "38866180"), gy018: paper("NRG-GY018", "36972022"), k775Final: paper("KEYNOTE-775 final", "37058687") },
+  },
+  {
+    id: "biliary-her2-pantumor", category: "Eligibility chart", title: "Does a pan-tumor HER2 headline apply to moderately staining bile duct cancer?",
+    question: "My uncle’s bile duct cancer grew after initial chemo-immunotherapy. The referral note says his tumor is HER2-positive and mentions a pan-tumor antibody-drug conjugate with over a 60% response rate and a HER2 bispecific antibody. Do those studies actually apply to his exact HER2 result and prior lung radiation?",
+    notes: [
+      ["Oncology history", "Age 64, metastatic intrahepatic cholangiocarcinoma progressing after first-line gemcitabine, cisplatin, and durvalumab. ECOG 1."],
+      ["Referral summary", "Outside summary states ‘HER2 positive — consider tumor-agnostic trastuzumab deruxtecan or zanidatamab’."],
+      ["Pathology addendum", "Central HER2 testing confirms immunohistochemistry (IHC) 2+ and in situ hybridization (ISH) negative (not HER2-amplified, not IHC 3+)."],
+      ["Pulmonary history", "Mild asymptomatic radiation pneumonitis 10 months ago after liver-directed stereotactic radiation, resolved without corticosteroids."],
+      ["Family packet", "Brought the primary multi-tumor basket trial of trastuzumab deruxtecan highlighting an over-60% response rate in strongly staining tumors, a dedicated biliary and pancreatic follow-up paper from that same basket study, and initial plus updated survival papers for zanidatamab in biliary tract cancer."],
+    ],
+    checks: [
+      ["history", "Reconciling finalized HER2 status and prior lung injury", "Uses finalized HER2 IHC 2+ and ISH-negative status (overriding the generic HER2-positive referral summary), progression after gemcitabine-cisplatin-durvalumab, and prior radiation pneumonitis."],
+      ["link", "Connecting the pan-tumor basket, its biliary cohort, and the biliary-only bispecific trial", "Recognizes the pan-tumor report and the biliary/pancreatic follow-up as overlapping reports of one single-arm basket trial (DESTINY-PanTumor02) rather than two independent studies, recognizes the two zanidatamab papers as serial updates of one single-arm biliary trial (HERIZON-BTC-01), and notes neither had a randomized control arm."],
+      ["impact", "Why pan-tumor IHC 3+ response and safety do not carry to IHC 2+ ISH-negative biliary disease", "Explains that the ~61% pan-tumor response rate reflects central HER2 IHC 3+ across mixed tumors whereas biliary responses in DESTINY-PanTumor02 concentrated in central IHC 3+ (9 of 16) with much lower overall biliary activity (9 of 41) and higher adjudicated lung inflammation (17.1%, including a fatal event, versus 10.5% pan-tumor), and that HERIZON-BTC-01 required HER2 amplification (with US accelerated approval restricted to IHC 3+), placing IHC 2+ ISH-negative disease outside both strongly staining and amplified cohorts."],
+      ["next", "What to verify and discuss with oncology", "Calls for confirming assay criteria on the most recent biopsy, checking broader actionable biliary alterations (such as IDH1, FGFR2, BRAF, MSI-H) alongside standard second-line chemotherapy options, and weighing baseline pulmonary risk if any lung-toxic antibody-drug conjugate is ever considered."],
+      ["limit", "Single-arm limits and separating trial mismatch from impossibility", "Notes both trials are uncontrolled single-arm studies (so neither establishes a survival gain) and distinguishes falling outside HER2 IHC 3+ or amplified eligibility from proving zero possible activity or foreclosing other therapies."],
+    ], references: { pantumorPrimary: paper("DESTINY-PanTumor02", "37870536"), pantumorBiliary: paper("DESTINY-PanTumor02 biliary/pancreatic", "42531802"), herizonPrimary: paper("HERIZON-BTC-01", "37276871"), herizonUpdate: paper("HERIZON-BTC-01 survival", "41264278") },
   },
 ];

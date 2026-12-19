@@ -516,13 +516,19 @@ it("finds opposing link misses even if both cases fail and rejects inconsistent 
 
 it("keeps the two evidence links and the graph versus entities comparison paired by case", () => {
   const bank = make(8, "Complex patient charts");
-  const expanded = make(14, "Complex patient charts · 14 cases");
+  const expanded14 = make(14, "Complex patient charts · 14 cases");
+  const expanded16 = make(16, "Complex patient charts · 16 cases");
   const held = make(6, "Complex holdout charts");
+  const held7 = make(7, "Complex holdout charts · 7 cases");
   const params = new URLSearchParams("set=complex&grade=links");
   expect(evidenceOpus([make(6, bank.mode!), bank], "complex")).toBe(bank);
-  expect(evidenceOpus([expanded, bank], "complex")).toBe(expanded);
-  expect(evidenceOpus([make(8, expanded.mode!), bank], "complex")).toBe(bank);
+  expect(evidenceOpus([expanded14, bank], "complex")).toBe(expanded14);
+  expect(evidenceOpus([expanded16, expanded14, bank], "complex")).toBe(expanded16);
+  expect(evidenceOpus([make(8, expanded14.mode!), bank], "complex")).toBe(bank);
+  expect(evidenceOpus([make(14, expanded16.mode!), expanded14], "complex")).toBe(expanded14);
   expect(evidenceOpus([held, bank], "holdout")).toBe(held);
+  expect(evidenceOpus([held7, held, bank], "holdout")).toBe(held7);
+  expect(evidenceOpus([make(6, held7.mode!), held], "holdout")).toBe(held);
   expect(evidenceOpus([held], "complex")).toBeUndefined();
   expect(evidenceOpus([bank], "charts")).toBeUndefined();
   const run = { ...bank, cases: 15 };

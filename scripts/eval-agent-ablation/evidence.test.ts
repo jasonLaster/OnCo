@@ -562,11 +562,11 @@ test("chart answers see the history without the scoring guide and are graded as 
   expect(selectTasks("holdout")).toBe(holdout);
   expect(available("complex")).toEqual(conditions);
   expect(available("holdout")).toEqual(conditions);
-  expect(settings(byId.get("agent-ablation")!, ["--set", "complex"]).mode).toBe("Complex patient charts · 14 cases");
-  expect(settings(byId.get("agent-ablation")!, ["--set", "holdout"]).mode).toBe("Complex holdout charts");
-  expect(complex).toHaveLength(14);
-  expect(holdout).toHaveLength(6);
-  expect(new Set([...complex, ...holdout].map(t => t.id)).size).toBe(20);
+  expect(settings(byId.get("agent-ablation")!, ["--set", "complex"]).mode).toBe("Complex patient charts · 16 cases");
+  expect(settings(byId.get("agent-ablation")!, ["--set", "holdout"]).mode).toBe("Complex holdout charts · 7 cases");
+  expect(complex).toHaveLength(16);
+  expect(holdout).toHaveLength(7);
+  expect(new Set([...complex, ...holdout].map(t => t.id)).size).toBe(23);
   for (const t of [...complex, ...holdout]) {
     expect(t.checks.map(([key]) => key)).toEqual(["history", "link", "impact", "next", "limit"]);
     expect(t.notes.length).toBeGreaterThanOrEqual(5);
@@ -576,7 +576,7 @@ test("chart answers see the history without the scoring guide and are graded as 
   for (const t of [...charts, ...complex, ...holdout]) {
     const prompt = chartPrompt(t);
     expect(prompt.startsWith(t.question)).toBe(true);
-    expect(prompt).not.toMatch(/PMID|NCT\d|JSON|ASPRIA|ASCENT-05|OlympiA|CREATE-X|OPBC|CheckMate|KEYNOTE-|CARTITUDE|KarMMa|SPOTLIGHT|PRODIGE|ESPAC-|VIALE-|TRIANGLE|HIMALAYA|IMbrave|NADINA|COMBI-AD|ESOPEC/);
+    expect(prompt).not.toMatch(/PMID|NCT\d|JSON|ASPRIA|ASCENT-05|OlympiA|CREATE-X|OPBC|CheckMate|KEYNOTE-|CARTITUDE|KarMMa|SPOTLIGHT|PRODIGE|ESPAC-|VIALE-|TRIANGLE|HIMALAYA|IMbrave|NADINA|COMBI-AD|ESOPEC|GeparDouze|GeparNuevo|S1418|A-BRAVE|INTerpath|IMCODE|BNT122|DESTINY-|HERIZON/);
     expect(t.checks.map(([k]) => k)).toHaveLength(5);
     expect(t.checks.at(-1)![0]).toBe("limit");
     const evidence = Object.fromEntries(t.checks.map(([k,, rule]) => {

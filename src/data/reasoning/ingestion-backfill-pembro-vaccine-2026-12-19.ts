@@ -12,6 +12,7 @@ import {
 } from "./ingestion-pool";
 import { MEL_ADVANCED_FIRST } from "./melanoma-io/situations";
 import { STAGE_II_III } from "./colon-adjuvant/situations";
+import { biliary } from "./biliary-tract-treatment/situations";
 import { PCR_AFTER_IO, RESIDUAL_AFTER_IO, RESIDUAL_WITHOUT_IO, STAGE_II_III_TNBC } from "./tnbc-residual/situations";
 
 // Targeted full-text & meeting-abstract/registry ingestion (2026-12-19):
@@ -50,6 +51,7 @@ const gepNonPcrPop: Situation = {
 
 const vaccineMelanomaPop: Situation = MEL_ADVANCED_FIRST;
 const bnt122CrcPop: Situation = { ...STAGE_II_III, ctdna: ["detected"] };
+const btcAdvancedPop: Situation = { ...biliary, resectability: ["locally-advanced", "metastatic"] };
 const vaccinePd1Pop: Situation = {
   cancer: "metastatic-cancer",
   disease: ["solid-tumours"],
@@ -165,6 +167,125 @@ const s1418Claims: ClaimInput[] = [
       },
     ],
   },
+  {
+    id: "pembro-adjuvant-continuation-translated-across-io-settings",
+    statement: "No randomised trial has isolated continuing adjuvant pembrolizumab after neoadjuvant pembrolizumab in residual triple-negative breast cancer; extrapolating from trials without prior neoadjuvant immunotherapy (SWOG S1418 hazard ratio 0.92; A-BRAVE hazard ratio 0.80) or neoadjuvant-only durvalumab (GeparNuevo hazard ratio 0.56) rests on untested assumptions across prior checkpoint exposure, timing and drug.",
+    kind: "translation",
+    situation: RESIDUAL_AFTER_IO,
+    outcome: { endpoint: "invasive-disease-free-survival" },
+    intervention: ["pembrolizumab"],
+    comparator: [{ kind: "observation", id: "observation" }],
+    premises: [
+      "swog-s1418-idfs-overall-sabcs",
+      "adjuvant-avelumab-residual-without-io",
+      "geparnuevo-neoadjuvant-only-survival",
+      "no-reported-rct-adjuvant-pembrolizumab-in-residual-disease-after-io",
+    ],
+    assumptions: [
+      {
+        id: "s1418-without-neoadjuvant-io-transfers-to-continuation",
+        kind: "modifier-independence",
+        statement: "Applying SWOG S1418's null adjuvant pembrolizumab result to patients who already received neoadjuvant pembrolizumab assumes that prior checkpoint priming does not change the incremental effect of continuing adjuvant PD-1 blockade.",
+        from: ["swog-s1418-idfs-overall-sabcs"],
+        bridges: ["neoadjuvantImmunotherapy"],
+        carries: "null-effect",
+        failsTo: "unknown-direction",
+        untestedPer: "no-reported-rct-adjuvant-pembrolizumab-in-residual-disease-after-io",
+      },
+      {
+        id: "avelumab-without-neoadjuvant-io-transfers-to-pembro",
+        kind: "exposure-equivalence",
+        statement: "Applying A-BRAVE's residual-disease adjuvant avelumab estimate to continuing pembrolizumab assumes class equivalence between PD-L1 and PD-1 blockade and independence from prior neoadjuvant checkpoint exposure.",
+        from: ["adjuvant-avelumab-residual-without-io"],
+        bridges: ["neoadjuvantImmunotherapy", "intervention", "comparator"],
+        carries: "relative-effect",
+        failsTo: "source-does-not-apply",
+        untestedPer: "no-reported-rct-adjuvant-pembrolizumab-in-residual-disease-after-io",
+      },
+      {
+        id: "neoadjuvant-only-durvalumab-transfers-to-adjuvant-continuation",
+        kind: "exposure-equivalence",
+        statement: "Using GeparNuevo's survival gain with neoadjuvant-only durvalumab to argue that adjuvant continuation is unnecessary assumes durvalumab and pembrolizumab act interchangeably and that neoadjuvant-only benefit captures the full effect in residual-disease subsets.",
+        from: ["geparnuevo-neoadjuvant-only-survival"],
+        bridges: ["clinicalStage", "phase", "pathologicResponse", "neoadjuvantImmunotherapy", "intervention", "comparator"],
+        carries: "direction-only",
+        failsTo: "source-does-not-apply",
+        untestedPer: "no-reported-rct-adjuvant-pembrolizumab-in-residual-disease-after-io",
+      },
+    ],
+  },
+  {
+    id: "ici-rechallenge-toxicity-translated-to-tnbc",
+    statement: "Pooled pan-cancer observational checkpoint inhibitor rechallenge rates (index immune-related adverse event recurrence 25.4% and grade 3 or higher post-rechallenge toxicity 19.8%) can inform post-toxicity adjuvant pembrolizumab continuation in residual triple-negative breast cancer only under unverified exchangeability across tumour types, regimens and organ toxicities.",
+    kind: "translation",
+    situation: RESIDUAL_AFTER_IO,
+    outcome: { endpoint: "adverse-event" },
+    intervention: ["pembrolizumab"],
+    premises: [
+      "42989797-index-irae-recurrence-claim",
+      "42989797-grade3-irae-rechallenge-claim",
+      "no-reported-rct-stop-pembrolizumab-after-persistent-irae",
+    ],
+    assumptions: [
+      {
+        id: "pancancer-rechallenge-rates-stand-for-adjuvant-tnbc",
+        kind: "baseline-exchangeability",
+        statement: "Applying mixed solid-tumour metastatic and observational rechallenge rates to adjuvant pembrolizumab after neoadjuvant chemo-immunotherapy in triple-negative breast cancer assumes similar baseline toxicity recurrence across tumour types, organ classes and curative versus palliative treatment settings.",
+        from: ["42989797-index-irae-recurrence-claim", "42989797-grade3-irae-rechallenge-claim"],
+        bridges: ["cancer", "receptorStatus", "clinicalStage", "phase", "pathologicResponse", "neoadjuvantImmunotherapy", "intervention"],
+        carries: "absolute-risk",
+        failsTo: "source-does-not-apply",
+        untestedPer: "no-reported-rct-stop-pembrolizumab-after-persistent-irae",
+      },
+    ],
+  },
+  {
+    id: "personalized-vaccine-pd1-translation-to-tnbc",
+    statement: "No randomised trial isolates adding pembrolizumab to a personalised neoantigen mRNA vaccine; translating across melanoma adjuvant combination benefit (hazard ratio 0.42 after 6 months), negative advanced melanoma combination results (hazard ratio 0.79) and futility termination of adjuvant vaccine monotherapy in colorectal cancer requires unverified cross-cancer and regimen-equivalence assumptions.",
+    kind: "translation",
+    situation: RESIDUAL_AFTER_IO,
+    outcome: { endpoint: "recurrence-free-survival" },
+    intervention: [{ kind: "strategy", id: "individualised-mrna-vaccine" }, "pembrolizumab"],
+    comparator: [{ kind: "strategy", id: "individualised-mrna-vaccine" }],
+    premises: [
+      "intismeran-late-effect-in-melanoma",
+      "imcode001-pfs-advanced-melanoma",
+      "bnt122-01-futility-termination-crc",
+      "no-rct-pd1-added-to-personalized-neoantigen-vaccine",
+    ],
+    assumptions: [
+      {
+        id: "adjuvant-melanoma-vaccine-combo-transfers-to-tnbc-pd1-addition",
+        kind: "mechanism",
+        statement: "Using adjuvant melanoma trials comparing personalised mRNA vaccine plus pembrolizumab against pembrolizumab alone to infer what pembrolizumab adds to a vaccine in residual triple-negative breast cancer assumes shared tumour immunogenicity across cancers and that a vaccine-over-PD-1 effect implies PD-1 is required alongside the vaccine.",
+        from: ["intismeran-late-effect-in-melanoma"],
+        bridges: ["cancer", "receptorStatus", "clinicalStage", "phase", "pathologicResponse", "neoadjuvantImmunotherapy", "intervention", "comparator"],
+        carries: "direction-only",
+        failsTo: "source-does-not-apply",
+        untestedPer: "no-rct-pd1-added-to-personalized-neoantigen-vaccine",
+      },
+      {
+        id: "advanced-melanoma-imcode001-transfers-to-adjuvant-tnbc",
+        kind: "mechanism",
+        statement: "Applying IMCODE001's non-significant progression-free survival result in metastatic melanoma to adjuvant triple-negative breast cancer assumes metastatic tumour burden and vaccine platform differences do not alter combination efficacy.",
+        from: ["imcode001-pfs-advanced-melanoma"],
+        bridges: ["cancer", "receptorStatus", "clinicalStage", "phase", "pathologicResponse", "neoadjuvantImmunotherapy", "endpoint", "intervention", "comparator"],
+        carries: "null-effect",
+        failsTo: "source-does-not-apply",
+        untestedPer: "no-rct-pd1-added-to-personalized-neoantigen-vaccine",
+      },
+      {
+        id: "crc-vaccine-monotherapy-futility-transfers-to-tnbc-without-pd1",
+        kind: "mechanism",
+        statement: "Reading the futility termination of adjuvant autogene cevumeran monotherapy in ctDNA-positive colorectal cancer as evidence that a personalised vaccine fails without PD-1 in triple-negative breast cancer assumes comparable neoantigen presentation and checkpoint dependence across both tumour types and vaccine platforms.",
+        from: ["bnt122-01-futility-termination-crc"],
+        bridges: ["cancer", "receptorStatus", "phase", "pathologicResponse", "neoadjuvantImmunotherapy", "endpoint", "intervention", "comparator"],
+        carries: "direction-only",
+        failsTo: "unknown-direction",
+        untestedPer: "no-rct-pd1-added-to-personalized-neoantigen-vaccine",
+      },
+    ],
+  },
 ];
 
 const imcode001Claim: ClaimInput = {
@@ -210,6 +331,49 @@ const bnt122CrcClaim: ClaimInput = {
     },
   ],
 };
+
+const btcPantumorClaims: ClaimInput[] = [
+  {
+    id: "btc-pantumor-her2-translation",
+    statement: "Translating the pan-tumour central HER2 IHC 3+ response rate of 61.3% into advanced biliary tract cancer does not carry across lower staining intensity: in the biliary tract cohort, investigators confirmed responses in 9 of 41 patients overall and 9 of 16 with central HER2 IHC 3+.",
+    kind: "translation",
+    situation: btcAdvancedPop,
+    outcome: { endpoint: "objective-response" },
+    intervention: ["trastuzumab-deruxtecan"],
+    premises: ["cup-her2", "p43-btc-orr-claim", "p43-btc-ihc-claim"],
+    assumptions: [
+      {
+        id: "pantumor-her2-response-holds-in-biliary",
+        kind: "effect-homogeneity",
+        statement: "Applying the pooled pan-tumour HER2 IHC 3+ response rate to biliary tract cancer assumes tumour-type homogeneity and central IHC 3+ expression rather than IHC 2+ disease.",
+        from: ["cup-her2"],
+        bridges: ["cancer", "resectability"],
+        carries: "absolute-risk",
+        failsTo: "smaller-effect",
+      },
+    ],
+  },
+  {
+    id: "btc-pantumor-ild-translation",
+    statement: "Translating the pan-tumour adjudicated interstitial lung disease rate of 10.5% to biliary tract cancer understates the biliary cohort's observed 17.1% rate of adjudicated drug-related lung inflammation.",
+    kind: "translation",
+    situation: btcAdvancedPop,
+    outcome: { endpoint: "adverse-event" },
+    intervention: ["trastuzumab-deruxtecan"],
+    premises: ["cup-lung", "p43-btc-any-claim"],
+    assumptions: [
+      {
+        id: "pantumor-ild-rate-stands-for-biliary",
+        kind: "baseline-exchangeability",
+        statement: "Using the pooled pan-tumour interstitial lung disease rate for biliary tract cancer assumes equal pulmonary toxicity risk across tumour cohorts.",
+        from: ["cup-lung"],
+        bridges: ["cancer", "resectability"],
+        carries: "absolute-risk",
+        failsTo: "source-does-not-apply",
+      },
+    ],
+  },
+];
 
 const additions = {
   "tnbc-residual": {
@@ -326,6 +490,29 @@ const additions = {
         target: { claim: "bnt122-01-futility-termination-crc" },
         statement: "NCT04486378 tested adjuvant vaccine monotherapy without a checkpoint inhibitor in ctDNA-positive resected colorectal cancer; primary survival hazard ratios and event counts have not yet been published or posted on ClinicalTrials.gov.",
         basis: { claim: "bnt122-01-futility-termination-crc" },
+      },
+    ],
+  },
+  "biliary-tract-treatment": {
+    cohorts: [],
+    bindings: [],
+    claims: btcPantumorClaims,
+    defeaters: [
+      {
+        id: "btc-pantumor-her2-heterogeneity",
+        kind: "undercutting",
+        status: "open",
+        target: { claim: "btc-pantumor-her2-translation", assumption: "pantumor-her2-response-holds-in-biliary" },
+        statement: "In the biliary tract cohort of the pan-tumour basket trial, investigators confirmed responses in 9 of 41 patients overall, far below the pooled pan-tumour average, demonstrating substantial heterogeneity across tumour types and staining levels.",
+        basis: { claim: "p43-btc-orr-claim" },
+      },
+      {
+        id: "btc-pantumor-ild-higher-in-biliary",
+        kind: "undercutting",
+        status: "open",
+        target: { claim: "btc-pantumor-ild-translation", assumption: "pantumor-ild-rate-stands-for-biliary" },
+        statement: "In the biliary tract cohort, the independent committee attributed lung inflammation to trastuzumab deruxtecan in 17.1% of patients, higher than the pooled pan-tumour rate.",
+        basis: { claim: "p43-btc-any-claim" },
       },
     ],
   },

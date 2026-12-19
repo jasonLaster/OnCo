@@ -16,8 +16,9 @@ function search(a: Args) {
     if (a.drug && !drugs.includes(a.drug)) continue;
     const refs = c.evidence.flatMap(e => e.result ? [e.result, g.results.get(e.result)?.pmid] : []);
     const related = c.searches.flatMap(s => [s.reading, ...(s.ongoingTrials ?? [])]);
+    const assumptions = c.assumptions?.flatMap(x => [x.id, x.kind, x.statement, ...x.bridges, x.untestedPer ?? ""]) ?? (c.assumption ? [c.assumption] : []);
     hits.push({ id: c.id, kind: c.kind, statement: c.statement,
-      keywords: [c.situation.cancer, ...drugs, ...refs, ...c.premises, ...related].join(" ") });
+      keywords: [c.situation.cancer, ...drugs, ...refs, ...c.premises, ...related, ...assumptions].join(" ") });
   }
   if ((!a.kind || a.kind === "cohort") && !a.drug && !a.cancer) {
     for (const c of g.cohorts.values()) hits.push({ id: c.id, kind: "cohort", statement: c.description, keywords: c.trial ?? "" });

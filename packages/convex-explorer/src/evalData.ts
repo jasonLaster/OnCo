@@ -105,10 +105,10 @@ export const researchTopics = { nipple: "Margin research", adjuvant: "Adjuvant r
 export const briefTopics = { nipple: "Margin brief", adjuvant: "Adjuvant brief" } as const;
 export const complexTopics = { evidence: "Evidence chart", eligibility: "Eligibility chart" } as const;
 export function complexRun(r?: Run) {
-  return r?.suite === modelSuite && /^Complex patient charts( · 14 cases)?( · sample)?$/.test(r.mode ?? "");
+  return r?.suite === modelSuite && /^Complex patient charts( · (14|16) cases)?( · sample)?$/.test(r.mode ?? "");
 }
 export function holdoutRun(r?: Run) {
-  return r?.suite === modelSuite && /^Complex holdout charts( · sample)?$/.test(r.mode ?? "");
+  return r?.suite === modelSuite && /^Complex holdout charts( · 7 cases)?( · sample)?$/.test(r.mode ?? "");
 }
 export const chartTopics = { nipple: "Local chart", adjuvant: "Adjuvant chart" } as const;
 export function chartRun(r?: Run) {
@@ -215,7 +215,9 @@ function completeMatrix(r: Run) {
   if (r.source === "study" && !audit) return false;
   if ((!decisionRun(r) && !core && !evidence) || sample(r) || !r.variant || !r.commit || r.dirty !== false || !r.inputs ||
     r.exclusion || r.status !== "complete" || (r.exit !== 0 && !(audit && r.exit === undefined)) || !r.cases || r.cases % tools.length) return false;
-  if (evidence && (r.cases !== (repeatSize(r) ?? (complexRun(r) ? (r.mode?.includes(" · 14 cases") ? 14 : 8) : holdoutRun(r) ? 6 : chartRun(r) ? 6 : researchRun(r) ? 12 : 16)) * tools.length || r.source !== "command")) return false;
+  const complexSize = r.mode?.includes(" · 16 cases") ? 16 : r.mode?.includes(" · 14 cases") ? 14 : 8;
+  const holdoutSize = r.mode?.includes(" · 7 cases") ? 7 : 6;
+  if (evidence && (r.cases !== (repeatSize(r) ?? (complexRun(r) ? complexSize : holdoutRun(r) ? holdoutSize : chartRun(r) ? 6 : researchRun(r) ? 12 : 16)) * tools.length || r.source !== "command")) return false;
   // A legacy subset could be missing a sample label. The original bank is frozen at 24 questions.
   if (core && (!r.mode || audit) && r.cases !== 24 * modelTools.length) return false;
   const prefixes = evidence ? ["", "Answer · ", "Sources · "] : core ? (hasCorpusGrade(r) ? [taskPrefix, ""] : [taskPrefix]) : [""];

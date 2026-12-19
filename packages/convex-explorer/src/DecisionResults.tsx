@@ -281,7 +281,7 @@ function ToolCells({ rows, evidence }: { rows?: Question["byModel"][number]; evi
   })}</span>;
 }
 
-function ArmOutcomesGrid({
+export function ArmOutcomesGrid({
   q,
   run,
   tools,
@@ -289,6 +289,7 @@ function ArmOutcomesGrid({
   chart,
   strict,
   corpus,
+  standalone = false,
 }: {
   q: Question;
   run: Run;
@@ -297,6 +298,7 @@ function ArmOutcomesGrid({
   chart: boolean;
   strict: boolean;
   corpus: boolean;
+  standalone?: boolean;
 }) {
   const rows = q.byModel[0] ?? [];
   const [filter, setFilter] = useState<"all" | "pass" | "miss">("all");
@@ -346,13 +348,20 @@ function ArmOutcomesGrid({
         <span>
           <strong>Arm comparison</strong> · {passCount} / {rows.filter(r => r && r.state !== "gap").length} passed
         </span>
-        {hasBoth && (
-          <div className="ev-arm-grid-filters" role="group" aria-label="Filter arms">
-            <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>All ({tools.length})</button>
-            <button type="button" aria-pressed={filter === "pass"} onClick={() => setFilter("pass")}>Pass ({passCount})</button>
-            <button type="button" aria-pressed={filter === "miss"} onClick={() => setFilter("miss")}>Miss ({missCount})</button>
-          </div>
-        )}
+        <div className="ev-arm-grid-actions">
+          {!standalone && run.suite === modelSuite && (
+            <a className="ev-open-run-btn" href={buildUrl("evals", "runs/" + run.key, { case: q.id })}>
+              Prompt, outputs &amp; grading <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+          )}
+          {hasBoth && (
+            <div className="ev-arm-grid-filters" role="group" aria-label="Filter arms">
+              <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>All ({tools.length})</button>
+              <button type="button" aria-pressed={filter === "pass"} onClick={() => setFilter("pass")}>Pass ({passCount})</button>
+              <button type="button" aria-pressed={filter === "miss"} onClick={() => setFilter("miss")}>Miss ({missCount})</button>
+            </div>
+          )}
+        </div>
       </div>
       <div className="ev-report-table-wrap">
         <table className="ev-arm-matrix" aria-label={"Outcomes for " + q.title}>

@@ -279,3 +279,64 @@ test("a publication snapshot must be keyed to an actual published report", async
   assert.equal(detail.run.commit, undefined);
   assert.equal((await call("detail", { key, page: 0 })).revision, undefined);
 });
+
+test("public run inspector exposes sanitized prompts, outputs, and grading only for agent-ablation", async () => {
+  const { extractPublicRunReport } = await import("../convex/lib/evalInspectFormat.js");
+  const raw = {
+    model: "neon-medium",
+    set: "holdout",
+    revision: "abc123",
+    results: [
+      {
+        id: "mcl-transplant",
+        title: "Does skipping a stem cell transplant have the same proof?",
+        category: "Evidence chart",
+        arm: "guided-graph",
+        model: "neon-medium",
+        question: "Patient question\n\nSynthetic patient chart",
+        result: "Line 1\nLine 2\nLine 3",
+        audit: "/private/tmp/secret/path.jsonl",
+        total_cost_usd: 0.42,
+        toolCalls: 32,
+        emptyLookups: 2,
+        graphCalls: 23,
+        graphReads: 13,
+        toolNames: ["search_claims", "get_claim"],
+        readIds: ["38705160,42134356", "/Users/leak"],
+        grade: { overallPass: true, answerPass: true, citationPass: true, missingCaveats: [], traps: [], missingReferences: [] },
+        evidence: { link: [1, 2], impact: [3] },
+      },
+    ],
+  };
+  const summary = extractPublicRunReport(raw);
+  assert.equal(summary.cases.length, 1);
+  assert.equal(summary.cases[0].id, "mcl-transplant");
+  assert.equal(summary.cases[0].arms[0].hasResult, true);
+
+  const detail = extractPublicRunReport(raw, "mcl-transplant");
+  assert.equal(detail.caseDetail.question, "Patient question\n\nSynthetic patient chart");
+  const arm = detail.caseDetail.arms[0];
+  assert.equal(arm.result, "Line 1\nLine 2\nLine 3");
+  assert.equal(arm.audit, undefined);
+  assert.equal(arm.total_cost_usd, undefined);
+  assert.deepEqual(arm.evidence, { link: [1, 2], impact: [3] });
+  assert.deepEqual(arm.telemetry.readIds, ["38705160", "42134356"]);
+
+  const { call } = await setup();
+  const report = await put(call, JSON.stringify(raw));
+  const abKey = "c".repeat(64);
+  const abVer = await put(call, "ablation files");
+  await call("register", {
+    items: [{
+      id: "agent-ablation", name: "Model comparison", family: "Agents", description: "Compare arms",
+      entry: "scripts/eval-agent-ablation/run.ts", restricted: false,
+      files: ["scripts/eval-agent-ablation/run.ts"], version: abVer,
+    }],
+  });
+  await record(call, { ...run, key: abKey, suite: "agent-ablation", report });
+  await record(call, { ...run, report });
+  assert.equal((await call("readRunReportMeta", { key: abKey }))?.report, report);
+  assert.equal(await call("readRunReportMeta", { key }), null);
+  await call("exclude", { key: abKey, reason: "Excluded test" });
+  assert.equal(await call("readRunReportMeta", { key: abKey }), null);
+});

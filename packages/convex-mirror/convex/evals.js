@@ -51,6 +51,23 @@ export const read = internalQuery({
   },
 });
 
+export const readRunReportMeta = internalQuery({
+  args: { key: v.string() },
+  handler: async (ctx, { key }) => {
+    const run = await runFor(ctx, key);
+    if (!run || run.exclusion || restricted(run.suite) || run.suite !== "agent-ablation" || !run.report) return null;
+    return {
+      key: run.key,
+      suite: run.suite,
+      at: run.at,
+      mode: run.mode,
+      variant: run.variant,
+      commit: run.commit,
+      report: run.report,
+    };
+  },
+});
+
 const inputsFor = (ctx, suite, version) => ctx.db.query("evalInputs").withIndex("by_version",
   q => q.eq("suite", suite).eq("version", version)).unique();
 const browsable = id => /^(clinical-ask|safety-ask|observational-ask|ask-recall|ask-retrieval-diag|benchmark-(ask|run|score)|claim-search|agent-ablation|extraction-gold|real-world(-multicancer)?|multicancer-specialty|vignettes|v([6-9]|1[0-8])|link-sense-audit|mobile-audit|page-weight|perf-lighthouse)$/.test(id);

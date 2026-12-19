@@ -10,7 +10,7 @@ export function buildUrl(page: Page, id = "", params: Params = {}) {
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) if (value) query.set(key, value);
   const encodedId = id
-    ? page === "evals" && (id === "reports" || id.startsWith("reports/"))
+    ? page === "evals" && (id === "reports" || id.startsWith("reports/") || id.startsWith("runs/"))
       ? id.split("/").map(encodeURIComponent).join("/")
       : encodeURIComponent(id)
     : "";

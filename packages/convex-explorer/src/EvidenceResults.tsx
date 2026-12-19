@@ -436,7 +436,7 @@ const criteria = {
   strict: "Passes require the answer, every source and a JSON response with no extra text.",
 };
 
-export function EvidenceScores({ run, rows, params, history }: { run: Run; rows: EvalCase[]; params: URLSearchParams; history?: Run[] }) {
+export function EvidenceScores({ run, rows, params, history, standalone = false }: { run: Run; rows: EvalCase[]; params: URLSearchParams; history?: Run[]; standalone?: boolean }) {
   const grade = evidenceGrade(params.get("grade"), run);
   const scores = evidenceBreakdown(run, rows, params);
   const set = evidenceSet(run);
@@ -485,6 +485,11 @@ export function EvidenceScores({ run, rows, params, history }: { run: Run; rows:
     <div className="ev-chart-title">
       <h2>{modelTitle(run)} by tool set</h2>
       <div className="ev-research-controls">
+      {!standalone && (
+        <a className="ev-open-run-btn" href={buildUrl("evals", "runs/" + run.key)}>
+          Open run page <ArrowUpRight size={13} aria-hidden="true" />
+        </a>
+      )}
       {researchRun(run) && <label><span>Lookups</span>
         <select aria-label="Lookup allowance" value={unlimited(run) ? "unlimited" : ""}
           onChange={e => setParams({ set, budget: e.target.value, run: undefined, compare: undefined })}>

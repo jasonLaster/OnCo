@@ -16,6 +16,7 @@ import {
 import { criteria, ModelSets, ScenarioPrompt, ScenarioTable, toolOutcomes } from "./DecisionResults";
 import { EvidenceScores } from "./EvidenceResults";
 import { EvalReports } from "./EvalReports";
+import { EvalRunPage } from "./EvalRunPage";
 import "./evals.css";
 
 type Params = Record<string, string | undefined>;
@@ -258,7 +259,7 @@ function RunHistory({ catalog, params }: { catalog: Suite[]; params: URLSearchPa
         <div className="ev-panel">
           <div className="ev-log-row ev-columns"><span>Recorded</span><span>Evaluation</span><span>Result</span><span>Status</span><span>Revision</span></div>
           {results.map(r => (
-            <a key={r.key} className="ev-log-row" href={url(r.suite, { run: r.key, view: "history", ...filters })}>
+            <a key={r.key} className="ev-log-row" href={r.suite === modelSuite ? url("runs/" + r.key) : url(r.suite, { run: r.key, view: "history", ...filters })}>
               <span className="ev-name"><time dateTime={r.at}>{date(r.at)}</time><SourceMark run={r} /></span>
               <span className="ev-name"><strong>{names.get(r.suite) ?? r.suite}</strong><small>{scoreScope(r) ?? "—"}</small></span>
               <Result m={r.metrics[0]} />
@@ -537,6 +538,11 @@ function RunPanel({ suite, detail, baseline, problem, params, runs }: {
             {scoreScope(run) && <span>{scoreScope(run)}</span>}
             {duration && <span>{duration}</span>}
             {run.commit && <code title={run.commit}>{run.commit.slice(0, 9)}{run.dirty && " + changes"}</code>}
+            {run.suite === modelSuite && (
+              <a className="ev-open-run-btn" href={url("runs/" + run.key)}>
+                Open run page <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+            )}
           </div>
           {!!options.length && (
             <label className="ev-compare">
@@ -655,11 +661,12 @@ function SuiteDetail({ suite, params, inline = false }: { suite: Suite; params: 
       {browsing ? <InputBrowser suite={suite} params={params} /> : preferredLoading ? <Skeleton /> : !key ? (
         <div className="ev-panel"><Empty><h2>No runs recorded yet</h2><p>The next captured run will appear here.</p></Empty><Provenance suite={suite} /></div>
       ) : (
-        <div className="ev-detail">
+        <div className={"ev-detail" + (suite.id === modelSuite ? " is-single-col" : "")}>
           {detail === undefined || (compare && compare !== key && older === undefined) ||
             (findStudy && studies.status === "LoadingFirstPage") ? <Skeleton /> : !detail || detail.run.suite !== suite.id ?
             <Empty><h2>Record unavailable</h2><p>This record doesn’t belong to this suite or could not be found.</p><a href={latestUrl}>Show latest</a></Empty>
             : <RunPanel suite={suite} detail={detail} baseline={baseline} problem={problem} params={params} runs={runs} />}
+          {suite.id !== modelSuite && (
           <aside className="ev-panel ev-history">
             <div className="ev-history-head">
               <h2>{focused && !allModels ? "Opus runs" : "Run history"}</h2>
@@ -687,6 +694,7 @@ function SuiteDetail({ suite, params, inline = false }: { suite: Suite; params: 
               <More state={history.status} onClick={() => history.loadMore(30)} />
             </div>
           </aside>
+          )}
         </div>
       )}
     </>
@@ -737,6 +745,10 @@ export function Evals({ id, params }: { id: string; params: URLSearchParams }) {
   if (id === "reports" || id.startsWith("reports/")) {
     const slug = id.slice("reports".length).replace(/^\/+/, "");
     return <div className="ev"><EvalReports slug={slug} tabs={<EvalTabs view="reports" />} /></div>;
+  }
+  if (id.startsWith("runs/")) {
+    const runKey = id.slice("runs/".length).replace(/^\/+/, "");
+    return <div className="ev"><EvalRunPage runKey={runKey} params={params} tabs={<EvalTabs />} /></div>;
   }
   return <EvalsCatalog id={id} params={params} />;
 }

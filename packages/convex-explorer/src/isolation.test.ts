@@ -74,9 +74,13 @@ describe("Convex isolation", () => {
             checkImport(node.arguments[0]!);
           if (!name.includes(".test.")) {
             if (fn === "useAction") {
-              expect(["ArticlePane.tsx", "SmartClaimSearch.tsx"]).toContain(name);
+              expect(["ArticlePane.tsx", "SmartClaimSearch.tsx", "EvalRunPage.tsx"]).toContain(name);
               expect(node.arguments[0]?.getText(file)).toBe(
-                name === "ArticlePane.tsx" ? "api.getArticle" : "parseClaimQueryRef",
+                name === "ArticlePane.tsx"
+                  ? "api.getArticle"
+                  : name === "SmartClaimSearch.tsx"
+                    ? "parseClaimQueryRef"
+                    : "evalInspectRunResultsRef",
               );
             } else expect(fn, name).not.toMatch(
               /(?:^|\.)(?:fetch|query|action|mutation|useMutation|useAction|glob|readFileSync)$/,
@@ -95,6 +99,8 @@ describe("Convex isolation", () => {
                 expect(node.arguments[1]?.getText(file)).toBe("{}");
               } else if (name === "Evals.tsx") {
                 expect(fn === "useQuery" ? ["evals.catalog", "evals.detail", "evals.inputs"] : ["evals.history", "evals.cases", "evals.checks"]).toContain(ref);
+              } else if (name === "EvalRunPage.tsx") {
+                expect(fn === "useQuery" ? ["evals.detail", "evals.inputs"] : ["evals.cases"]).toContain(ref);
               } else if (name === "BriefRepeats.tsx" || name === "SkillReview.tsx") {
                 expect(fn).toBe("useQuery");
                 expect(ref).toBe("evals.detail");

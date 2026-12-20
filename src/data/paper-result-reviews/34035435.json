@@ -1,0 +1,33 @@
+{
+  "pmid": "34035435",
+  "reviewedBy": "Antigravity (pool 666)",
+  "groups": {
+    "Risk-adapted TARGIT-IORT": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "TARGIT-IORT",
+      "evidence": "Eligible patients diagnosed with invasive malignancy by needle biopsy were randomly assigned before their surgery, in a 1:1 ratio, to receive either a risk-adapted approach using single-dose TARGIT-IORT or EBRT as per standard schedules over several weeks, with randomisation blocks stratified by centre."
+    }
+  },
+  "endpoints": {
+    "Distant disease": {
+      "decision": "canonical",
+      "canonical": "distant-metastasis",
+      "evidence": "Local recurrence in the EBRT arm but not in the TARGIT-IORT arm predicted a higher risk of distant disease (P value for interaction P = 0.008, Fig. 3a), breast cancer mortality (P value for interaction P = 0.003, Fig. 3b), and overall mortality (P value for interaction P = 0.020, Fig. 3c)."
+    },
+    "Overall mortality": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "Local recurrence in the EBRT arm but not in the TARGIT-IORT arm predicted a higher risk of distant disease (P value for interaction P = 0.008, Fig. 3a), breast cancer mortality (P value for interaction P = 0.003, Fig. 3b), and overall mortality (P value for interaction P = 0.020, Fig. 3c)."
+    },
+    "Non-breast cancer mortality": {
+      "decision": "canonical",
+      "canonical": "other-cause-mortality",
+      "evidence": "We found that patients who had TARGIT-IORT plus EBRT (n = 241) had a statistically significant reduction in non-breast cancer mortality (HR 0.38 (95% CI 0.17–0.88), P = 0.009) when compared with those randomised to EBRT (n = 1158), in addition to the significant difference seen in the remaining 899 patients (HR 0.65 (95% CI 0.44–0.96), P = 0.0265) (Fig. 4)."
+    },
+    "Receipt of supplemental EBRT after TARGIT-IORT": {
+      "decision": "none",
+      "note": "Protocol-defined treatment delivery proportion (supplemental postoperative radiotherapy) rather than an efficacy or harm outcome."
+    }
+  }
+}

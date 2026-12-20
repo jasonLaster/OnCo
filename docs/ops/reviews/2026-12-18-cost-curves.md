@@ -1261,6 +1261,45 @@ standalone `/evidence` claims ledger and focused inspector reader, 11 files in `
 ahead of local `main` and PR 571 (`bac026ce7`, 0 behind); coordinator is already integrating pools 588–594 on top of
 `a465799bb` and was asked to include this review delta when landing. Next 2-hour live probe is due at 1:00 AM PT.
 
+## Delta, 20 December 10:00 AM PT
+
+After ten consecutive idle hours (Saturday 19 December 11:00 PM PT through Sunday 20 December 8:00 AM PT, $0, 0 jobs),
+ingestion resumed in the 9:00 AM to 10:00 AM PT hour with 47 Modal jobs ($0.5203 est, 2 failed = $0.0436) across Wave 90
+pools 596–609, audits W90s and W90t, and coordinator validation. Six of nine curves are ok, one is insufficient, and two
+regressed for a first hour (`Failed jobs $` and `Failed share of Modal $`).
+
+| Curve | 8 AM PT | 9 AM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.00 | 0.52 | 0.12 | ok |
+| Modal $ per job | — | 0.0111 | 0.0123 | ok |
+| Failed jobs $ | 0.00 | 0.04 | 0.00 | regressed, 1st hour (2 of 47) |
+| Failed share of Modal $ | — | 8.4% | 0.0% | regressed, 1st hour (2 of 47) |
+| CPU used of requested | — | 74.3% | 96.5% | ok |
+| Jobs over memory request | — | 36.2% | 31.3% | ok (within 25% margin) |
+| Mean job wall seconds | — | 86.0 | 105.0 | ok |
+| Tokens per verified result | — | — | 190,905 | insufficient (missing verification) |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Two `typecheck` exit-2 runs and missing ledger verification explain the hour.** Both failed jobs were `typecheck` exit 2
+(`t3/pool-598` $0.0166, 124.1 s, fixed in `d7e052c17`; `t3/pool-606` $0.0270, 208.6 s). All over-memory jobs were
+`typecheck` runs (10.7 to 11.2 GB vs 10.0 to 10.75 GiB request, 0 OOMs), while `typecheck` median wall dropped to 135.0 s
+(61.6% of hour Modal dollars). Twelve of fourteen recent pools (588–591 and 594–601) were recorded in `ledger.jsonl`
+without a `verification` block (pools 580–587 all had one), which caused `Tokens per verified result` to report
+insufficient for 9:00 AM PT despite six merged pools (596–601); filed `fb-7403cdeda7875b9cf0b43340` and notified the
+Ingestion Queue Manager. Across pools 595–601, Codex (`gpt-6.3-astra`, pools 595, 599, 601) used a median 2,258 uncached
+tokens/result vs 11,966 on Antigravity (`gemini-4-neon`, pools 596–598, 600). Estimated Sunday 20 December PT spend is
+$0.52 against the $8 hold and $10 cap.
+
+**Biggest opportunities.** Routing pools to Codex after the Monday 21 December 9:00 PM PT reset saves ~38.0M uncached
+tokens/week (41.7% of uncached tokens). On Modal, `typecheck` remains the largest single spend (61.6% of 9:00 AM PT
+dollars); `@typescript/native-preview` (14 to 38 s) still awaits the owner (`fb-31e9b10077b2327be28c76ae`).
+
+**Branch drift and live build.** `fork/main` (`32da1009e`, `packages/convex-explorer/src/evidence/style.css`) is 1 commit
+ahead of local `main` and PR 571 (`0bd93379b`, 0 behind) and is already live at `onco.jlast.io/build-id.txt` (HTTP 200).
+Coordinator asked to fast-forward local `main` and PR 571 to `32da1009e` and land this review delta. Next 2-hour live
+probe is due at 11:12 AM PT.
+
+
 
 
 

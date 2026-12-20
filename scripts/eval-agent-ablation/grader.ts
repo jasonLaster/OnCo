@@ -8,6 +8,9 @@ import { isAgyModel, modelLabel } from "./models";
 // Verify cited PMIDs and NCTs against either the task allowlist or the full verified corpus registry
 // (so citing a real related trial NCT like NCT04622319 or NCT01808573 passes, while fabricated IDs fail).
 export function citations(text: string) {
+  // Answers can format only the ID as inline code or bold text. Treat the
+  // delimiters as spaces so adjacent spans cannot become one identifier.
+  text = text.replace(/[`*]+/g, " ");
   const found = new Set<string>();
   for (const m of text.matchAll(/\bNCT[\s:#-]*(\d+)\b/gi)) found.add("NCT" + m[1]);
   for (const m of text.matchAll(/(?:\b(?:PMIDs?|PubMed(?:\s+IDs?)?)\b[\s:#=(\[\-]*|(?:pubmed\.ncbi\.nlm\.nih\.gov|ncbi\.nlm\.nih\.gov\/pubmed)\/)(\d+(?:\s*(?:[,;/&]|\band\b)\s*\d{5,9})*)/gi)) {

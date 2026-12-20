@@ -644,3 +644,12 @@ test("graph writes are opt-in, answer-scoped, bounded, and never count as eviden
   for(let i=0;i<10;i++) session.create("create_claim",{...claim,id:"draft-"+i});
   expect(() => session.create("create_claim",{...claim,id:"draft-over"})).toThrow(/limit/);
 });
+
+test("chart references count Markdown-formatted IDs without joining distinct numbers", async () => {
+  const { citations } = await import("./grader");
+  expect(citations("PMID: `27528719` (PMID `27528719`)")).toEqual(["27528719"]);
+  expect(citations("**PMIDs:** `27528719`, **30182349**")).toEqual(["27528719", "30182349"]);
+  expect(citations("NCT: `04434040`")).toEqual(["NCT04434040"]);
+  expect(citations("PMID `27528``719`")).not.toContain("27528719");
+  expect(citations("Year `2026` or bare `27528719`")).toEqual([]);
+});

@@ -54,7 +54,7 @@ const additions = {
 export const pool595 = definePool({
   pool: 595, results: batch, designs, additions,
   rules: {
-    kind: () => "rate",
+    kind: r => r.endpointType === "safety" ? "safety" : "rate",
     inference: (_, { result }) => result.startsWith("41125896") ? "observational-comparison" : "prognostic-association",
     uncontrolled: { when: () => true, note: "The groups were formed by observed exposure or marker status." },
   },

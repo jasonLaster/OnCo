@@ -266,11 +266,12 @@ export const papersPool599: PaperInput[] = [
     ],
     "whatItMeans": "These early results cannot separate the contribution of the cells from that of rituximab and conditioning chemotherapy.",
     "caveats": [
-      "The regimens were not randomly assigned. The registry lists 98 participants and defines survival from the first conditioning dose. The paper reports a smaller cohort. The preliminary recommended combination dose was three doses of 1.8 billion cells per cycle. The appendix results for monotherapy and pooled responses could not be verified."
+      "The regimens were not randomly assigned. The registry lists 98 participants and defines survival from the first conditioning dose. The paper reports a smaller cohort. The preliminary recommended combination dose was three doses of 1.8 billion cells per cycle."
     ],
     "participants": 86,
     "findings": [
-      "Of 89 people enrolled in the report, 86 received treatment. In the group receiving rituximab with FT596, 37 of 68 had an objective response. One dose-limiting event was prolonged severe thrombocytopenia."
+      "Of 89 people enrolled in the report, 86 received treatment. In the group receiving rituximab with FT596, 37 of 68 had an objective response. One dose-limiting event was prolonged severe thrombocytopenia.",
+      "The appendix reports objective responses in 9 of 18 people receiving FT596 without rituximab (Table S9) and 46 of 86 across both groups (Table S8)."
     ],
     "reading": {
       "version": "accepted-manuscript",
@@ -296,6 +297,10 @@ export const papersPool599: PaperInput[] = [
       {
         "label": "Full text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/"
+      },
+      {
+        "label": "Supplementary appendix, Tables S8 and S9",
+        "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0140673624024620-mmc1.pdf"
       }
     ]
   },

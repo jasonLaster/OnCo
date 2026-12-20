@@ -1,0 +1,1942 @@
+{
+  "41125896": [
+    {
+      "id": "41125896-lung-os",
+      "cohort": "p595-lung",
+      "population": "MD Anderson, stage III or IV non-small-cell lung cancer on checkpoint inhibition",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12611756/",
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "After controlling for 39 covariables with Cox proportional hazards regression, including clinical stage, histology, steroid use, performance status, mutation status, comorbidities and treatment year, we found that receipt of a COVID-19 mRNA vaccine within 100 days of initiation of ICI was associated with significantly improved median OS (20.6 months versus 37.3 months) and 3 year OS (30.8% versus 55.7%, adjusted hazard ratio (HRadj = 0.51, 95% confidence interval (CI) = 0.37–0.71, P < 0.0001) (Fig. 1a and Supplementary Tables 2 and 3)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "COVID-19 mRNA vaccine within 100 days of starting checkpoint inhibition",
+      "referenceGroup": "No COVID-19 vaccine",
+      "estimate": 0.51,
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 0.71
+      },
+      "context": {
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "We identified 180 patients who received a COVID mRNA vaccine within 100 days of ICI initiation, and 704 patients who were treated with ICI and did not receive a COVID vaccine (Supplementary Table 1a)."
+      }
+    },
+    {
+      "id": "41125896-lung-median",
+      "cohort": "p595-lung",
+      "population": "MD Anderson, stage III or IV non-small-cell lung cancer on checkpoint inhibition",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12611756/",
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "After controlling for 39 covariables with Cox proportional hazards regression, including clinical stage, histology, steroid use, performance status, mutation status, comorbidities and treatment year, we found that receipt of a COVID-19 mRNA vaccine within 100 days of initiation of ICI was associated with significantly improved median OS (20.6 months versus 37.3 months) and 3 year OS (30.8% versus 55.7%, adjusted hazard ratio (HRadj = 0.51, 95% confidence interval (CI) = 0.37–0.71, P < 0.0001) (Fig. 1a and Supplementary Tables 2 and 3)."
+      },
+      "groups": [
+        {
+          "group": "COVID-19 mRNA vaccine within 100 days of starting checkpoint inhibition",
+          "n": 180,
+          "median": 37.3
+        },
+        {
+          "group": "No COVID-19 vaccine",
+          "n": 704,
+          "median": 20.6
+        }
+      ],
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "context": {
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "We identified 180 patients who received a COVID mRNA vaccine within 100 days of ICI initiation, and 704 patients who were treated with ICI and did not receive a COVID vaccine (Supplementary Table 1a)."
+      }
+    },
+    {
+      "id": "41125896-lung-rate",
+      "cohort": "p595-lung",
+      "population": "MD Anderson, stage III or IV non-small-cell lung cancer on checkpoint inhibition",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12611756/",
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "After controlling for 39 covariables with Cox proportional hazards regression, including clinical stage, histology, steroid use, performance status, mutation status, comorbidities and treatment year, we found that receipt of a COVID-19 mRNA vaccine within 100 days of initiation of ICI was associated with significantly improved median OS (20.6 months versus 37.3 months) and 3 year OS (30.8% versus 55.7%, adjusted hazard ratio (HRadj = 0.51, 95% confidence interval (CI) = 0.37–0.71, P < 0.0001) (Fig. 1a and Supplementary Tables 2 and 3)."
+      },
+      "groups": [
+        {
+          "group": "COVID-19 mRNA vaccine within 100 days of starting checkpoint inhibition",
+          "n": 180,
+          "percent": 55.7
+        },
+        {
+          "group": "No COVID-19 vaccine",
+          "n": 704,
+          "percent": 30.8
+        }
+      ],
+      "timeOrigin": "start-of-treatment",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "context": {
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "We identified 180 patients who received a COVID mRNA vaccine within 100 days of ICI initiation, and 704 patients who were treated with ICI and did not receive a COVID vaccine (Supplementary Table 1a)."
+      }
+    },
+    {
+      "id": "41125896-iii-os",
+      "cohort": "p595-iii",
+      "population": "MD Anderson, unresectable stage III non-small-cell lung cancer on checkpoint inhibition",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12611756/",
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "This survival advantage was similar for patients with stage III unresectable NSCLC (HRadj = 0.37, 95% CI = 0.16–0.89, P = 0.0268) (Fig. 1b and Supplementary Tables 4 and 5) and stage IV NSCLC (HRadj = 0.52, 95% CI = 0.37–0.74, P = 0.0002) (Fig. 1c and Supplementary Tables 6 and 7); patients who received mRNA vaccines from either vaccine manufacturer (Extended Data Fig. 1a); and patients who had or had not received a previous COVID-19 mRNA vaccine (Extended Data Fig. 1b)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "COVID-19 mRNA vaccine within 100 days of starting checkpoint inhibition",
+      "referenceGroup": "No COVID-19 vaccine",
+      "estimate": 0.37,
+      "hypothesisTest": {
+        "pValue": 0.0268,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "unresectable stage III",
+        "basis": "measured-characteristic"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.16,
+        "upper": 0.89
+      },
+      "context": {
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "We identified 180 patients who received a COVID mRNA vaccine within 100 days of ICI initiation, and 704 patients who were treated with ICI and did not receive a COVID vaccine (Supplementary Table 1a)."
+      }
+    },
+    {
+      "id": "41125896-iv-os",
+      "cohort": "p595-iv",
+      "population": "MD Anderson, stage IV non-small-cell lung cancer on checkpoint inhibition",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12611756/",
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "This survival advantage was similar for patients with stage III unresectable NSCLC (HRadj = 0.37, 95% CI = 0.16–0.89, P = 0.0268) (Fig. 1b and Supplementary Tables 4 and 5) and stage IV NSCLC (HRadj = 0.52, 95% CI = 0.37–0.74, P = 0.0002) (Fig. 1c and Supplementary Tables 6 and 7); patients who received mRNA vaccines from either vaccine manufacturer (Extended Data Fig. 1a); and patients who had or had not received a previous COVID-19 mRNA vaccine (Extended Data Fig. 1b)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "COVID-19 mRNA vaccine within 100 days of starting checkpoint inhibition",
+      "referenceGroup": "No COVID-19 vaccine",
+      "estimate": 0.52,
+      "hypothesisTest": {
+        "pValue": 0.0002,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "stage IV",
+        "basis": "measured-characteristic"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 0.74
+      },
+      "context": {
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "We identified 180 patients who received a COVID mRNA vaccine within 100 days of ICI initiation, and 704 patients who were treated with ICI and did not receive a COVID vaccine (Supplementary Table 1a)."
+      }
+    },
+    {
+      "id": "41125896-mel-os",
+      "cohort": "p595-mel",
+      "population": "MD Anderson, metastatic melanoma on first checkpoint inhibition",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12611756/",
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "After accounting for covariables, including histology, steroid use, performance status, mutation status, comorbidities and treatment year with Cox proportional hazards regression, we found that receipt of a COVID-19 mRNA vaccine within 100 days of initiating ICI was associated with substantially improved OS (median OS, 26.67 months versus unmet; 36-month OS, 44.1% versus 67.6%; HRadj = 0.37, 95% CI = 0.18–0.74, P = 0.0048) (Fig. 1d and Supplementary Tables 8 and 9) and progression-free survival (PFS) (median PFS, 4.0 months versus 10.3 months; 36-month PFS, 23.7% versus 39.5%; HRadj = 0.63, 95% CI = 0.40–0.98, P = 0.0383) (Fig. 1e and Supplementary Tables 10 and 11)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "COVID-19 mRNA vaccine within 100 days of starting checkpoint inhibition",
+      "referenceGroup": "No COVID-19 vaccine",
+      "estimate": 0.37,
+      "hypothesisTest": {
+        "pValue": 0.0048,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.18,
+        "upper": 0.74
+      },
+      "context": {
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "We then repeated this analysis in a separate cohort of patients treated with their first round of ICI for metastatic melanoma, including 43 patients who received a COVID-19 mRNA vaccine within 100 days of initiating ICI and 167 who did not receive a COVID-19 vaccine (Supplementary Table 1b)."
+      }
+    },
+    {
+      "id": "41125896-mel-os-median",
+      "cohort": "p595-mel",
+      "population": "MD Anderson, metastatic melanoma on first checkpoint inhibition",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12611756/",
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "After accounting for covariables, including histology, steroid use, performance status, mutation status, comorbidities and treatment year with Cox proportional hazards regression, we found that receipt of a COVID-19 mRNA vaccine within 100 days of initiating ICI was associated with substantially improved OS (median OS, 26.67 months versus unmet; 36-month OS, 44.1% versus 67.6%; HRadj = 0.37, 95% CI = 0.18–0.74, P = 0.0048) (Fig. 1d and Supplementary Tables 8 and 9) and progression-free survival (PFS) (median PFS, 4.0 months versus 10.3 months; 36-month PFS, 23.7% versus 39.5%; HRadj = 0.63, 95% CI = 0.40–0.98, P = 0.0383) (Fig. 1e and Supplementary Tables 10 and 11)."
+      },
+      "groups": [
+        {
+          "group": "COVID-19 mRNA vaccine within 100 days of starting checkpoint inhibition",
+          "n": 43,
+          "median": "not-reached"
+        },
+        {
+          "group": "No COVID-19 vaccine",
+          "n": 167,
+          "median": 26.67
+        }
+      ],
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "context": {
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "We then repeated this analysis in a separate cohort of patients treated with their first round of ICI for metastatic melanoma, including 43 patients who received a COVID-19 mRNA vaccine within 100 days of initiating ICI and 167 who did not receive a COVID-19 vaccine (Supplementary Table 1b)."
+      }
+    },
+    {
+      "id": "41125896-mel-os-rate",
+      "cohort": "p595-mel",
+      "population": "MD Anderson, metastatic melanoma on first checkpoint inhibition",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12611756/",
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "After accounting for covariables, including histology, steroid use, performance status, mutation status, comorbidities and treatment year with Cox proportional hazards regression, we found that receipt of a COVID-19 mRNA vaccine within 100 days of initiating ICI was associated with substantially improved OS (median OS, 26.67 months versus unmet; 36-month OS, 44.1% versus 67.6%; HRadj = 0.37, 95% CI = 0.18–0.74, P = 0.0048) (Fig. 1d and Supplementary Tables 8 and 9) and progression-free survival (PFS) (median PFS, 4.0 months versus 10.3 months; 36-month PFS, 23.7% versus 39.5%; HRadj = 0.63, 95% CI = 0.40–0.98, P = 0.0383) (Fig. 1e and Supplementary Tables 10 and 11)."
+      },
+      "groups": [
+        {
+          "group": "COVID-19 mRNA vaccine within 100 days of starting checkpoint inhibition",
+          "n": 43,
+          "percent": 67.6
+        },
+        {
+          "group": "No COVID-19 vaccine",
+          "n": 167,
+          "percent": 44.1
+        }
+      ],
+      "timeOrigin": "start-of-treatment",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 36,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "We then repeated this analysis in a separate cohort of patients treated with their first round of ICI for metastatic melanoma, including 43 patients who received a COVID-19 mRNA vaccine within 100 days of initiating ICI and 167 who did not receive a COVID-19 vaccine (Supplementary Table 1b)."
+      }
+    },
+    {
+      "id": "41125896-mel-pfs",
+      "cohort": "p595-mel",
+      "population": "MD Anderson, metastatic melanoma on first checkpoint inhibition",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12611756/",
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "After accounting for covariables, including histology, steroid use, performance status, mutation status, comorbidities and treatment year with Cox proportional hazards regression, we found that receipt of a COVID-19 mRNA vaccine within 100 days of initiating ICI was associated with substantially improved OS (median OS, 26.67 months versus unmet; 36-month OS, 44.1% versus 67.6%; HRadj = 0.37, 95% CI = 0.18–0.74, P = 0.0048) (Fig. 1d and Supplementary Tables 8 and 9) and progression-free survival (PFS) (median PFS, 4.0 months versus 10.3 months; 36-month PFS, 23.7% versus 39.5%; HRadj = 0.63, 95% CI = 0.40–0.98, P = 0.0383) (Fig. 1e and Supplementary Tables 10 and 11)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "COVID-19 mRNA vaccine within 100 days of starting checkpoint inhibition",
+      "referenceGroup": "No COVID-19 vaccine",
+      "estimate": 0.63,
+      "hypothesisTest": {
+        "pValue": 0.0383,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.4,
+        "upper": 0.98
+      },
+      "context": {
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "We then repeated this analysis in a separate cohort of patients treated with their first round of ICI for metastatic melanoma, including 43 patients who received a COVID-19 mRNA vaccine within 100 days of initiating ICI and 167 who did not receive a COVID-19 vaccine (Supplementary Table 1b)."
+      }
+    },
+    {
+      "id": "41125896-mel-pfs-median",
+      "cohort": "p595-mel",
+      "population": "MD Anderson, metastatic melanoma on first checkpoint inhibition",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12611756/",
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "After accounting for covariables, including histology, steroid use, performance status, mutation status, comorbidities and treatment year with Cox proportional hazards regression, we found that receipt of a COVID-19 mRNA vaccine within 100 days of initiating ICI was associated with substantially improved OS (median OS, 26.67 months versus unmet; 36-month OS, 44.1% versus 67.6%; HRadj = 0.37, 95% CI = 0.18–0.74, P = 0.0048) (Fig. 1d and Supplementary Tables 8 and 9) and progression-free survival (PFS) (median PFS, 4.0 months versus 10.3 months; 36-month PFS, 23.7% versus 39.5%; HRadj = 0.63, 95% CI = 0.40–0.98, P = 0.0383) (Fig. 1e and Supplementary Tables 10 and 11)."
+      },
+      "groups": [
+        {
+          "group": "COVID-19 mRNA vaccine within 100 days of starting checkpoint inhibition",
+          "n": 43,
+          "median": 10.3
+        },
+        {
+          "group": "No COVID-19 vaccine",
+          "n": 167,
+          "median": 4
+        }
+      ],
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "context": {
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "We then repeated this analysis in a separate cohort of patients treated with their first round of ICI for metastatic melanoma, including 43 patients who received a COVID-19 mRNA vaccine within 100 days of initiating ICI and 167 who did not receive a COVID-19 vaccine (Supplementary Table 1b)."
+      }
+    },
+    {
+      "id": "41125896-mel-pfs-rate",
+      "cohort": "p595-mel",
+      "population": "MD Anderson, metastatic melanoma on first checkpoint inhibition",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12611756/",
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "After accounting for covariables, including histology, steroid use, performance status, mutation status, comorbidities and treatment year with Cox proportional hazards regression, we found that receipt of a COVID-19 mRNA vaccine within 100 days of initiating ICI was associated with substantially improved OS (median OS, 26.67 months versus unmet; 36-month OS, 44.1% versus 67.6%; HRadj = 0.37, 95% CI = 0.18–0.74, P = 0.0048) (Fig. 1d and Supplementary Tables 8 and 9) and progression-free survival (PFS) (median PFS, 4.0 months versus 10.3 months; 36-month PFS, 23.7% versus 39.5%; HRadj = 0.63, 95% CI = 0.40–0.98, P = 0.0383) (Fig. 1e and Supplementary Tables 10 and 11)."
+      },
+      "groups": [
+        {
+          "group": "COVID-19 mRNA vaccine within 100 days of starting checkpoint inhibition",
+          "n": 43,
+          "percent": 39.5
+        },
+        {
+          "group": "No COVID-19 vaccine",
+          "n": 167,
+          "percent": 23.7
+        }
+      ],
+      "timeOrigin": "start-of-treatment",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 36,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "We then repeated this analysis in a separate cohort of patients treated with their first round of ICI for metastatic melanoma, including 43 patients who received a COVID-19 mRNA vaccine within 100 days of initiating ICI and 167 who did not receive a COVID-19 vaccine (Supplementary Table 1b)."
+      }
+    },
+    {
+      "id": "41125896-matched-os",
+      "cohort": "p595-matched",
+      "population": "MD Anderson, propensity-matched metastatic melanoma cohort on checkpoint inhibition",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12611756/",
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "Moreover, the survival advantage was magnified with PSM (OS: HR = 0.44, 95% CI = 0.18–0.77, P = 0.0063; PFS: HR = 0.46, 95% CI = 0.27–0.77, P = 0.0022) (Extended Data Fig. 3j,k)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "COVID-19 mRNA vaccine within 100 days of starting checkpoint inhibition",
+      "referenceGroup": "No COVID-19 vaccine",
+      "estimate": 0.44,
+      "hypothesisTest": {
+        "pValue": 0.0063,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.18,
+        "upper": 0.77
+      },
+      "context": {
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "We then repeated this analysis in a separate cohort of patients treated with their first round of ICI for metastatic melanoma, including 43 patients who received a COVID-19 mRNA vaccine within 100 days of initiating ICI and 167 who did not receive a COVID-19 vaccine (Supplementary Table 1b)."
+      }
+    },
+    {
+      "id": "41125896-matched-pfs",
+      "cohort": "p595-matched",
+      "population": "MD Anderson, propensity-matched metastatic melanoma cohort on checkpoint inhibition",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12611756/",
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "Moreover, the survival advantage was magnified with PSM (OS: HR = 0.44, 95% CI = 0.18–0.77, P = 0.0063; PFS: HR = 0.46, 95% CI = 0.27–0.77, P = 0.0022) (Extended Data Fig. 3j,k)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "COVID-19 mRNA vaccine within 100 days of starting checkpoint inhibition",
+      "referenceGroup": "No COVID-19 vaccine",
+      "estimate": 0.46,
+      "hypothesisTest": {
+        "pValue": 0.0022,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.27,
+        "upper": 0.77
+      },
+      "context": {
+        "location": "Improved survival with COVID-19 vaccination",
+        "text": "We then repeated this analysis in a separate cohort of patients treated with their first round of ICI for metastatic melanoma, including 43 patients who received a COVID-19 mRNA vaccine within 100 days of initiating ICI and 167 who did not receive a COVID-19 vaccine (Supplementary Table 1b)."
+      }
+    },
+    {
+      "id": "41125896-broad-os",
+      "cohort": "p595-broad",
+      "population": "MD Anderson, checkpoint inhibition with tumour PD-L1 testing",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12611756/",
+        "location": "RNA vaccines amplify tumour PD-L1 broadly",
+        "text": "In this cohort, patients who received any COVID-19 vaccine within 100 days of initiating ICI experienced significantly improved survival relative to their unvaccinated peers (P = 0.0038, HR = 0.73, 95% CI = 0.60–0.90) (Fig. 5i)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Any COVID-19 vaccine within 100 days of starting checkpoint inhibition",
+      "referenceGroup": "No COVID-19 vaccine",
+      "estimate": 0.73,
+      "hypothesisTest": {
+        "pValue": 0.0038,
+        "relation": "equal"
+      },
+      "nAnalysed": 888,
+      "timeOrigin": "start-of-treatment",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 0.9
+      },
+      "context": {
+        "location": "RNA vaccines amplify tumour PD-L1 broadly",
+        "text": "We next repeated the survival analysis in this broad patient cohort, including patients at our institution with a biopsy for PD-L1 during our dates of interest who received ICI (n = 888)."
+      }
+    },
+    {
+      "id": "41125896-pandemic-os",
+      "cohort": "p595-broad",
+      "population": "MD Anderson, checkpoint inhibition with tumour PD-L1 testing",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12611756/",
+        "location": "RNA vaccines amplify tumour PD-L1 broadly",
+        "text": "This effect was consistent when limited to patients who received their vaccine within 100 days before the start of ICI (P = 0.0311, HR = 0.76, 95% CI = 0.60–0.96) (Fig. 5j) and patients who started their ICI during the pandemic era (P = 0.0056, HR = 0.74, 95% CI = 0.60–0.91) (Fig. 5k)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Any COVID-19 vaccine within 100 days of starting checkpoint inhibition",
+      "referenceGroup": "No COVID-19 vaccine",
+      "estimate": 0.74,
+      "hypothesisTest": {
+        "pValue": 0.0056,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "Started checkpoint inhibition during the pandemic",
+        "basis": "measured-characteristic"
+      },
+      "timeOrigin": "start-of-treatment",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 0.91
+      }
+    },
+    {
+      "id": "41125896-prior-os",
+      "cohort": "p595-broad",
+      "population": "MD Anderson, checkpoint inhibition with tumour PD-L1 testing",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12611756/",
+        "location": "RNA vaccines amplify tumour PD-L1 broadly",
+        "text": "This effect was consistent when limited to patients who received their vaccine within 100 days before the start of ICI (P = 0.0311, HR = 0.76, 95% CI = 0.60–0.96) (Fig. 5j) and patients who started their ICI during the pandemic era (P = 0.0056, HR = 0.74, 95% CI = 0.60–0.91) (Fig. 5k)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Vaccinated within 100 days before checkpoint inhibition",
+      "referenceGroup": "No COVID-19 vaccine",
+      "estimate": 0.76,
+      "hypothesisTest": {
+        "pValue": 0.0311,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 0.96
+      }
+    }
+  ],
+  "43085830": [
+    {
+      "id": "43085830-nivo-0",
+      "cohort": "p595-nivo",
+      "population": "CheckMate 025, advanced clear cell kidney cancer treated with nivolumab",
+      "endpoint": "First immune-related adverse event, grade 2 or higher",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810002/",
+        "location": "Association with irAEs in prospective clinical trials",
+        "text": "After controlling for age, sex, and sample purity, carriers of the risk allele in the nivolumab arm exhibited a significantly higher risk of developing irAEs (HR 3.01, 95% CI 1.59 to 5.68, p=6.9×10−4) (figure 2D,E)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "rs7816685 risk allele carrier",
+      "referenceGroup": "rs7816685 non-carrier",
+      "estimate": 3.01,
+      "hypothesisTest": {
+        "pValue": 0.00069,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.59,
+        "upper": 5.68
+      },
+      "context": {
+        "location": "Time-to-event analysis",
+        "text": "The index date was defined as the start date of the ICI regimen."
+      }
+    },
+    {
+      "id": "43085830-nivo-1",
+      "cohort": "p595-nivo",
+      "population": "CheckMate 025, advanced clear cell kidney cancer treated with nivolumab",
+      "endpoint": "First immune-related adverse event, grade 2 or higher",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810002/",
+        "location": "Association with irAEs in prospective clinical trials",
+        "text": "Specifically, carriers of the minor allele of rs16906115 displayed a higher risk of irAEs with nivolumab (HR 2.38, 95% CI 1.21 to 4.69, p=0.012) (online supplemental figure S1D), whereas no association was observed in the everolimus arm, after adjusting for confounders (HR 0.73, 95% CI 0.40 to 1.35, p=0.32) (online supplemental figure S1E)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "rs16906115 risk allele carrier",
+      "referenceGroup": "rs16906115 non-carrier",
+      "estimate": 2.38,
+      "hypothesisTest": {
+        "pValue": 0.012,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.21,
+        "upper": 4.69
+      },
+      "context": {
+        "location": "Time-to-event analysis",
+        "text": "The index date was defined as the start date of the ICI regimen."
+      }
+    },
+    {
+      "id": "43085830-nivo-2",
+      "cohort": "p595-nivo",
+      "population": "CheckMate 025, advanced clear cell kidney cancer treated with nivolumab",
+      "endpoint": "Recurrent immune-related adverse event, grade 2 or higher",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810002/",
+        "location": "Association with irAEs in prospective clinical trials",
+        "text": "We confirmed that carriers of the rs7816685 minor allele displayed a higher risk of recurrent grade 2+ irAEs with nivolumab, compared with non-carriers, after adjusting for age, sex, and sample purity (HR 1.77, 95% CI 1.15 to 2.73, p=9.5×10−3) (figure 2J)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "rs7816685 risk allele carrier",
+      "referenceGroup": "rs7816685 non-carrier",
+      "estimate": 1.77,
+      "hypothesisTest": {
+        "pValue": 0.0095,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.15,
+        "upper": 2.73
+      },
+      "context": {
+        "location": "Time-to-event analysis",
+        "text": "The index date was defined as the start date of the ICI regimen."
+      }
+    },
+    {
+      "id": "43085830-nivo-3",
+      "cohort": "p595-nivo",
+      "population": "CheckMate 025, advanced clear cell kidney cancer treated with nivolumab",
+      "endpoint": "Recurrent immune-related adverse event, grade 2 or higher",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810002/",
+        "location": "Association with irAEs in prospective clinical trials",
+        "text": "A similar association was also observed with rs16906115 (HR 1.62, 95% CI 1.01 to 2.59, p=0.046) (online supplemental figure S1F), while no association was observed in the everolimus arm of CM025 (figure 2K and online supplemental figure S1G)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "rs16906115 risk allele carrier",
+      "referenceGroup": "rs16906115 non-carrier",
+      "estimate": 1.62,
+      "hypothesisTest": {
+        "pValue": 0.046,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.01,
+        "upper": 2.59
+      },
+      "context": {
+        "location": "Time-to-event analysis",
+        "text": "The index date was defined as the start date of the ICI regimen."
+      }
+    },
+    {
+      "id": "43085830-ever-0",
+      "cohort": "p595-ever",
+      "population": "CheckMate 025, advanced clear cell kidney cancer treated with everolimus",
+      "endpoint": "First adverse event, grade 2 or higher",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810002/",
+        "location": "Association with irAEs in prospective clinical trials",
+        "text": "However, no association was detected with AEs in SNP carriers treated with everolimus (HR 0.65, 95% CI 0.33 to 1.28, p=0.22) (figure 2F,G)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "rs7816685 risk allele carrier",
+      "referenceGroup": "rs7816685 non-carrier",
+      "estimate": 0.65,
+      "hypothesisTest": {
+        "pValue": 0.22,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.33,
+        "upper": 1.28
+      },
+      "context": {
+        "location": "Time-to-event analysis",
+        "text": "The index date was defined as the start date of the ICI regimen."
+      }
+    },
+    {
+      "id": "43085830-ever-1",
+      "cohort": "p595-ever",
+      "population": "CheckMate 025, advanced clear cell kidney cancer treated with everolimus",
+      "endpoint": "First adverse event, grade 2 or higher",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810002/",
+        "location": "Association with irAEs in prospective clinical trials",
+        "text": "Specifically, carriers of the minor allele of rs16906115 displayed a higher risk of irAEs with nivolumab (HR 2.38, 95% CI 1.21 to 4.69, p=0.012) (online supplemental figure S1D), whereas no association was observed in the everolimus arm, after adjusting for confounders (HR 0.73, 95% CI 0.40 to 1.35, p=0.32) (online supplemental figure S1E)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "rs16906115 risk allele carrier",
+      "referenceGroup": "rs16906115 non-carrier",
+      "estimate": 0.73,
+      "hypothesisTest": {
+        "pValue": 0.32,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.4,
+        "upper": 1.35
+      },
+      "context": {
+        "location": "Time-to-event analysis",
+        "text": "The index date was defined as the start date of the ICI regimen."
+      }
+    },
+    {
+      "id": "43085830-pembro-0",
+      "cohort": "p595-pembro",
+      "population": "BTA-037, advanced non-small-cell lung cancer treated with pembrolizumab",
+      "endpoint": "First immune-related adverse event, any grade",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810002/",
+        "location": "Association with irAEs in prospective clinical trials",
+        "text": "In BTA-037, rs16906062 (a surrogate SNP for rs7816685) was significantly associated with an increased risk of all grade irAEs in the pembrolizumab arm (HR 2.30, 95% CI 1.16 to 4.60, p=0.017) (figure 2H,I)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "rs16906062 risk allele carrier",
+      "referenceGroup": "rs16906062 non-carrier",
+      "estimate": 2.3,
+      "hypothesisTest": {
+        "pValue": 0.017,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.16,
+        "upper": 4.6
+      },
+      "context": {
+        "location": "Time-to-event analysis",
+        "text": "The index date was defined as the start date of the ICI regimen."
+      }
+    },
+    {
+      "id": "43085830-pembro-1",
+      "cohort": "p595-pembro",
+      "population": "BTA-037, advanced non-small-cell lung cancer treated with pembrolizumab",
+      "endpoint": "First immune-related adverse event, grade 2 or higher",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810002/",
+        "location": "Association with irAEs in prospective clinical trials",
+        "text": "It was also linked to a higher, though not statistically significant, risk of grade 2+ irAEs (HR 2.5, 95% CI 0.32 to 18.8, p=0.388), likely a consequence of low statistical power for these events (online supplemental figure S2B)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "rs16906062 risk allele carrier",
+      "referenceGroup": "rs16906062 non-carrier",
+      "estimate": 2.5,
+      "hypothesisTest": {
+        "pValue": 0.388,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.32,
+        "upper": 18.8
+      },
+      "context": {
+        "location": "Time-to-event analysis",
+        "text": "The index date was defined as the start date of the ICI regimen."
+      }
+    },
+    {
+      "id": "43085830-bta-0",
+      "cohort": "p595-bta",
+      "population": "BTA-037, advanced non-small-cell lung cancer treated with bintrafusp alfa",
+      "endpoint": "First immune-related adverse event, any grade",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810002/",
+        "location": "Association with irAEs in prospective clinical trials",
+        "text": "In contrast, carrying the IL7 SNP risk allele was not associated with all grade irAEs (HR 0.63, 95% CI 0.29 to 1.4, p=0.24) (online supplemental figure S2C) or grade 2+irAEs (HR 0.26, 95% CI 0.07 to 1.0, p=0.06) (online supplemental figure S2D) in the bintrafusp alfa arm, the unconventional dual-inhibitor of programmed death-ligand 1 (PD-L1) and transforming growth factor-β (TGF-β)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "rs16906062 risk allele carrier",
+      "referenceGroup": "rs16906062 non-carrier",
+      "estimate": 0.63,
+      "hypothesisTest": {
+        "pValue": 0.24,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.29,
+        "upper": 1.4
+      },
+      "context": {
+        "location": "Time-to-event analysis",
+        "text": "The index date was defined as the start date of the ICI regimen."
+      }
+    },
+    {
+      "id": "43085830-bta-1",
+      "cohort": "p595-bta",
+      "population": "BTA-037, advanced non-small-cell lung cancer treated with bintrafusp alfa",
+      "endpoint": "First immune-related adverse event, grade 2 or higher",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810002/",
+        "location": "Association with irAEs in prospective clinical trials",
+        "text": "In contrast, carrying the IL7 SNP risk allele was not associated with all grade irAEs (HR 0.63, 95% CI 0.29 to 1.4, p=0.24) (online supplemental figure S2C) or grade 2+irAEs (HR 0.26, 95% CI 0.07 to 1.0, p=0.06) (online supplemental figure S2D) in the bintrafusp alfa arm, the unconventional dual-inhibitor of programmed death-ligand 1 (PD-L1) and transforming growth factor-β (TGF-β)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "rs16906062 risk allele carrier",
+      "referenceGroup": "rs16906062 non-carrier",
+      "estimate": 0.26,
+      "hypothesisTest": {
+        "pValue": 0.06,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.07,
+        "upper": 1
+      },
+      "context": {
+        "location": "Time-to-event analysis",
+        "text": "The index date was defined as the start date of the ICI regimen."
+      }
+    },
+    {
+      "id": "43085830-korea-0",
+      "cohort": "p595-korea",
+      "population": "K-ICI, multiple cancers in South Korea treated with checkpoint inhibition",
+      "endpoint": "First immune-related adverse event, any grade",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810002/",
+        "location": "Characterization of the IL7 SNPs in a prospective cohort of East Asian ancestry",
+        "text": "In a multivariable Cox regression model adjusted for age, sex, treatment, and cancer type, rs7816685 carrier status was significantly associated with the occurrence of a first irAE (HR 1.34, 95% CI 1.07 to 1.69, p=0.011) (figure 4B)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "rs7816685 risk allele carrier",
+      "referenceGroup": "rs7816685 non-carrier",
+      "estimate": 1.34,
+      "hypothesisTest": {
+        "pValue": 0.011,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.07,
+        "upper": 1.69
+      },
+      "context": {
+        "location": "Time-to-event analysis",
+        "text": "The index date was defined as the start date of the ICI regimen."
+      }
+    },
+    {
+      "id": "43085830-korea-1",
+      "cohort": "p595-korea",
+      "population": "K-ICI, multiple cancers in South Korea treated with checkpoint inhibition",
+      "endpoint": "First immune-related adverse event, any grade",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810002/",
+        "location": "Characterization of the IL7 SNPs in a prospective cohort of East Asian ancestry",
+        "text": "A similar association with irAEs was also seen with rs16906115 (HR 1.27, 95% CI 1.01 to 1.60, p=0.04) (figure 4C)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "rs16906115 risk allele carrier",
+      "referenceGroup": "rs16906115 non-carrier",
+      "estimate": 1.27,
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.01,
+        "upper": 1.6
+      },
+      "context": {
+        "location": "Time-to-event analysis",
+        "text": "The index date was defined as the start date of the ICI regimen."
+      }
+    },
+    {
+      "id": "43085830-korea-2",
+      "cohort": "p595-korea",
+      "population": "K-ICI, multiple cancers in South Korea treated with checkpoint inhibition",
+      "endpoint": "First immune-related adverse event, any grade adjusted for autoimmune history",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810002/",
+        "location": "Characterization of the IL7 SNPs in a prospective cohort of East Asian ancestry",
+        "text": "This association remained essentially unchanged after adjustment for baseline autoimmune disease history (HR 1.35, 95% CI 1.07 to 1.69, p=0.01 for rs7816685; HR 1.28, 95% CI 1.02 to 1.60, p=0.035 for rs16906115; online supplemental figure S4C,D), indicating that the observed association was not explained by pre-existing autoimmune disease in this cohort (online supplemental table S3)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "rs7816685 risk allele carrier",
+      "referenceGroup": "rs7816685 non-carrier",
+      "estimate": 1.35,
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.07,
+        "upper": 1.69
+      },
+      "context": {
+        "location": "Time-to-event analysis",
+        "text": "The index date was defined as the start date of the ICI regimen."
+      }
+    },
+    {
+      "id": "43085830-korea-3",
+      "cohort": "p595-korea",
+      "population": "K-ICI, multiple cancers in South Korea treated with checkpoint inhibition",
+      "endpoint": "First immune-related adverse event, any grade adjusted for autoimmune history",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810002/",
+        "location": "Characterization of the IL7 SNPs in a prospective cohort of East Asian ancestry",
+        "text": "This association remained essentially unchanged after adjustment for baseline autoimmune disease history (HR 1.35, 95% CI 1.07 to 1.69, p=0.01 for rs7816685; HR 1.28, 95% CI 1.02 to 1.60, p=0.035 for rs16906115; online supplemental figure S4C,D), indicating that the observed association was not explained by pre-existing autoimmune disease in this cohort (online supplemental table S3)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "rs16906115 risk allele carrier",
+      "referenceGroup": "rs16906115 non-carrier",
+      "estimate": 1.28,
+      "hypothesisTest": {
+        "pValue": 0.035,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.02,
+        "upper": 1.6
+      },
+      "context": {
+        "location": "Time-to-event analysis",
+        "text": "The index date was defined as the start date of the ICI regimen."
+      }
+    },
+    {
+      "id": "43085830-cm-interaction-7816685-grade",
+      "cohort": "p595-cm",
+      "population": "CheckMate 025, advanced clear cell kidney cancer",
+      "endpoint": "First adverse event, grade 2 or higher",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810002/",
+        "location": "Association with irAEs in prospective clinical trials",
+        "text": "Carrying either IL7 SNP variant (rs16906115 or rs7816685) specifically influenced the incidence of grade 2+ AEs under ICI treatment, as indicated by significant SNP-by-treatment interaction analyses (rs16906115×treatment, Pinteraction=0.0097; rs7816685×treatment, Pinteraction=0.0012)."
+      },
+      "kind": "interaction-test",
+      "contrast": "Nivolumab versus everolimus",
+      "modifier": "rs7816685 carrier status",
+      "hypothesisTest": {
+        "pValue": 0.0012
+      },
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Time-to-event analysis",
+        "text": "The index date was defined as the start date of the ICI regimen."
+      }
+    },
+    {
+      "id": "43085830-cm-interaction-16906115-grade",
+      "cohort": "p595-cm",
+      "population": "CheckMate 025, advanced clear cell kidney cancer",
+      "endpoint": "First adverse event, grade 2 or higher",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810002/",
+        "location": "Association with irAEs in prospective clinical trials",
+        "text": "Carrying either IL7 SNP variant (rs16906115 or rs7816685) specifically influenced the incidence of grade 2+ AEs under ICI treatment, as indicated by significant SNP-by-treatment interaction analyses (rs16906115×treatment, Pinteraction=0.0097; rs7816685×treatment, Pinteraction=0.0012)."
+      },
+      "kind": "interaction-test",
+      "contrast": "Nivolumab versus everolimus",
+      "modifier": "rs16906115 carrier status",
+      "hypothesisTest": {
+        "pValue": 0.0097
+      },
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Time-to-event analysis",
+        "text": "The index date was defined as the start date of the ICI regimen."
+      }
+    },
+    {
+      "id": "43085830-lungtrial-interaction-16906062-all",
+      "cohort": "p595-lungtrial",
+      "population": "BTA-037, advanced non-small-cell lung cancer",
+      "endpoint": "First adverse event, any grade",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810002/",
+        "location": "Association with irAEs in prospective clinical trials",
+        "text": "The SNP-by-treatment interaction analysis, approximated using the Welch’s test for the difference between the two effect sizes, was significant for all grade irAEs (Pinteraction=0.015), and showed a trend toward significance for grade 2+ irAEs (Pinteraction=0.069), indicating a treatment-specific association consistent with PD-1-related toxicity."
+      },
+      "kind": "interaction-test",
+      "contrast": "Pembrolizumab versus bintrafusp alfa",
+      "modifier": "rs16906062 carrier status",
+      "hypothesisTest": {
+        "pValue": 0.015
+      },
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Time-to-event analysis",
+        "text": "The index date was defined as the start date of the ICI regimen."
+      }
+    },
+    {
+      "id": "43085830-lungtrial-interaction-16906062-grade",
+      "cohort": "p595-lungtrial",
+      "population": "BTA-037, advanced non-small-cell lung cancer",
+      "endpoint": "First adverse event, grade 2 or higher",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13810002/",
+        "location": "Association with irAEs in prospective clinical trials",
+        "text": "The SNP-by-treatment interaction analysis, approximated using the Welch’s test for the difference between the two effect sizes, was significant for all grade irAEs (Pinteraction=0.015), and showed a trend toward significance for grade 2+ irAEs (Pinteraction=0.069), indicating a treatment-specific association consistent with PD-1-related toxicity."
+      },
+      "kind": "interaction-test",
+      "contrast": "Pembrolizumab versus bintrafusp alfa",
+      "modifier": "rs16906062 carrier status",
+      "hypothesisTest": {
+        "pValue": 0.069
+      },
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Time-to-event analysis",
+        "text": "The index date was defined as the start date of the ICI regimen."
+      }
+    }
+  ],
+  "39038258": [
+    {
+      "id": "39038258-msk-os",
+      "cohort": "p595-msk",
+      "population": "Advanced non-small-cell lung cancer, MSK single-agent checkpoint inhibition",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11600405/",
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI",
+        "text": "In patients treated with single-agent ICI, intratumoral Escherichia was associated with significantly longer OS (median OS 16 vs 11 months, respectively; HR 0.73, 95% CI 0.59, 0.92, p=0.0065; Figure 1A) and marginally longer PFS (median PFS 3.2 vs 2.3 months, respectively; hazard ratio [HR] 0.82, 95% CI 0.66–0.101, p=0.057; Figure S4A)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Escherichia-positive",
+      "referenceGroup": "Escherichia-negative",
+      "estimate": 0.73,
+      "hypothesisTest": {
+        "pValue": 0.0065,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "unadjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.59,
+        "upper": 0.92
+      },
+      "context": {
+        "location": "Patients",
+        "text": "For both the MSK and FMI cohorts, survival analyses were assessed from start of treatment until progression (for real-world progression-free survival (rwPFS)) or death (for real-world overall survival (rwOS) and rwPFS)."
+      }
+    },
+    {
+      "id": "39038258-msk-os-median",
+      "cohort": "p595-msk",
+      "population": "Advanced non-small-cell lung cancer, MSK single-agent checkpoint inhibition",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11600405/",
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI",
+        "text": "In patients treated with single-agent ICI, intratumoral Escherichia was associated with significantly longer OS (median OS 16 vs 11 months, respectively; HR 0.73, 95% CI 0.59, 0.92, p=0.0065; Figure 1A) and marginally longer PFS (median PFS 3.2 vs 2.3 months, respectively; hazard ratio [HR] 0.82, 95% CI 0.66–0.101, p=0.057; Figure S4A)."
+      },
+      "groups": [
+        {
+          "group": "Escherichia-positive",
+          "median": 16,
+          "n": 284
+        },
+        {
+          "group": "Escherichia-negative",
+          "median": 11,
+          "n": 147
+        }
+      ],
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "context": {
+        "location": "Patients",
+        "text": "For both the MSK and FMI cohorts, survival analyses were assessed from start of treatment until progression (for real-world progression-free survival (rwPFS)) or death (for real-world overall survival (rwOS) and rwPFS)."
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Escherichia-neg, N = 312 1 | Escherichia-pos, N = 215 1 | p-value 2 | Escherichia-neg, N = 147 1 | Escherichia-pos, N = 284 1 | p-value 2"
+      }
+    },
+    {
+      "id": "39038258-msk-os-adjusted",
+      "cohort": "p595-msk",
+      "population": "Advanced non-small-cell lung cancer, MSK single-agent checkpoint inhibition",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11600405/",
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI",
+        "text": "Consistent with univariable survival results, among patients treated with single-agent ICI, intratumoral Escherichia was significantly associated with improved OS (HR 0.76, p=0.026; Figure 1B), but not PFS (Figure S4B)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Escherichia-positive",
+      "referenceGroup": "Escherichia-negative",
+      "estimate": 0.76,
+      "hypothesisTest": {
+        "pValue": 0.026,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "context": {
+        "location": "Patients",
+        "text": "For both the MSK and FMI cohorts, survival analyses were assessed from start of treatment until progression (for real-world progression-free survival (rwPFS)) or death (for real-world overall survival (rwOS) and rwPFS)."
+      }
+    },
+    {
+      "id": "39038258-msk-pfs",
+      "cohort": "p595-msk",
+      "population": "Advanced non-small-cell lung cancer, MSK single-agent checkpoint inhibition",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11600405/",
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI",
+        "text": "In patients treated with single-agent ICI, intratumoral Escherichia was associated with significantly longer OS (median OS 16 vs 11 months, respectively; HR 0.73, 95% CI 0.59, 0.92, p=0.0065; Figure 1A) and marginally longer PFS (median PFS 3.2 vs 2.3 months, respectively; hazard ratio [HR] 0.82, 95% CI 0.66–0.101, p=0.057; Figure S4A)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Escherichia-positive",
+      "referenceGroup": "Escherichia-negative",
+      "estimate": 0.82,
+      "hypothesisTest": {
+        "pValue": 0.057,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "unadjusted",
+      "context": {
+        "location": "Patients",
+        "text": "For both the MSK and FMI cohorts, survival analyses were assessed from start of treatment until progression (for real-world progression-free survival (rwPFS)) or death (for real-world overall survival (rwOS) and rwPFS)."
+      },
+      "sourceConflict": {
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI",
+        "text": "In patients treated with single-agent ICI, intratumoral Escherichia was associated with significantly longer OS (median OS 16 vs 11 months, respectively; HR 0.73, 95% CI 0.59, 0.92, p=0.0065; Figure 1A) and marginally longer PFS (median PFS 3.2 vs 2.3 months, respectively; hazard ratio [HR] 0.82, 95% CI 0.66–0.101, p=0.057; Figure S4A).",
+        "note": "The printed upper confidence bound is below the lower bound and the estimate. The interval is omitted."
+      }
+    },
+    {
+      "id": "39038258-msk-pfs-median",
+      "cohort": "p595-msk",
+      "population": "Advanced non-small-cell lung cancer, MSK single-agent checkpoint inhibition",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11600405/",
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI",
+        "text": "In patients treated with single-agent ICI, intratumoral Escherichia was associated with significantly longer OS (median OS 16 vs 11 months, respectively; HR 0.73, 95% CI 0.59, 0.92, p=0.0065; Figure 1A) and marginally longer PFS (median PFS 3.2 vs 2.3 months, respectively; hazard ratio [HR] 0.82, 95% CI 0.66–0.101, p=0.057; Figure S4A)."
+      },
+      "groups": [
+        {
+          "group": "Escherichia-positive",
+          "median": 3.2,
+          "n": 284
+        },
+        {
+          "group": "Escherichia-negative",
+          "median": 2.3,
+          "n": 147
+        }
+      ],
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "context": {
+        "location": "Patients",
+        "text": "For both the MSK and FMI cohorts, survival analyses were assessed from start of treatment until progression (for real-world progression-free survival (rwPFS)) or death (for real-world overall survival (rwOS) and rwPFS)."
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Escherichia-neg, N = 312 1 | Escherichia-pos, N = 215 1 | p-value 2 | Escherichia-neg, N = 147 1 | Escherichia-pos, N = 284 1 | p-value 2"
+      }
+    },
+    {
+      "id": "39038258-combo-os",
+      "cohort": "p595-combo",
+      "population": "Advanced non-small-cell lung cancer, MSK chemoimmunotherapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11600405/",
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI",
+        "text": "In patients treated with combination Chemo-ICI, intratumoral Escherichia was not associated with OS (median OS 13 vs 15 months, respectively; HR 0.97, 95% CI 0.78, 1.20, p=0.80) (Figure S5A) or PFS (median PFS 5.5 vs 5.5 months, respectively; HR 1.00, 95% CI 0.83, 1.21, p=0.99) (Figure S5B)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Escherichia-positive",
+      "referenceGroup": "Escherichia-negative",
+      "estimate": 0.97,
+      "hypothesisTest": {
+        "pValue": 0.8,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "unadjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.78,
+        "upper": 1.2
+      },
+      "context": {
+        "location": "Patients",
+        "text": "For both the MSK and FMI cohorts, survival analyses were assessed from start of treatment until progression (for real-world progression-free survival (rwPFS)) or death (for real-world overall survival (rwOS) and rwPFS)."
+      }
+    },
+    {
+      "id": "39038258-combo-os-median",
+      "cohort": "p595-combo",
+      "population": "Advanced non-small-cell lung cancer, MSK chemoimmunotherapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11600405/",
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI",
+        "text": "In patients treated with combination Chemo-ICI, intratumoral Escherichia was not associated with OS (median OS 13 vs 15 months, respectively; HR 0.97, 95% CI 0.78, 1.20, p=0.80) (Figure S5A) or PFS (median PFS 5.5 vs 5.5 months, respectively; HR 1.00, 95% CI 0.83, 1.21, p=0.99) (Figure S5B)."
+      },
+      "groups": [
+        {
+          "group": "Escherichia-positive",
+          "median": 13,
+          "n": 215
+        },
+        {
+          "group": "Escherichia-negative",
+          "median": 15,
+          "n": 312
+        }
+      ],
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "context": {
+        "location": "Patients",
+        "text": "For both the MSK and FMI cohorts, survival analyses were assessed from start of treatment until progression (for real-world progression-free survival (rwPFS)) or death (for real-world overall survival (rwOS) and rwPFS)."
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Escherichia-neg, N = 312 1 | Escherichia-pos, N = 215 1 | p-value 2 | Escherichia-neg, N = 147 1 | Escherichia-pos, N = 284 1 | p-value 2"
+      }
+    },
+    {
+      "id": "39038258-combo-os-adjusted",
+      "cohort": "p595-combo",
+      "population": "Advanced non-small-cell lung cancer, MSK chemoimmunotherapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11600405/",
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI",
+        "text": "There were no associations between presence of Escherichia in the Chemo-ICI-treated cohort for OS (HR 0.97, p=0.78) (Figure S5C) or PFS (HR 1.02, p=0.89) (Figure S5D) in multivariable analyses."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Escherichia-positive",
+      "referenceGroup": "Escherichia-negative",
+      "estimate": 0.97,
+      "hypothesisTest": {
+        "pValue": 0.78,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "context": {
+        "location": "Patients",
+        "text": "For both the MSK and FMI cohorts, survival analyses were assessed from start of treatment until progression (for real-world progression-free survival (rwPFS)) or death (for real-world overall survival (rwOS) and rwPFS)."
+      }
+    },
+    {
+      "id": "39038258-combo-pfs",
+      "cohort": "p595-combo",
+      "population": "Advanced non-small-cell lung cancer, MSK chemoimmunotherapy",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11600405/",
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI",
+        "text": "In patients treated with combination Chemo-ICI, intratumoral Escherichia was not associated with OS (median OS 13 vs 15 months, respectively; HR 0.97, 95% CI 0.78, 1.20, p=0.80) (Figure S5A) or PFS (median PFS 5.5 vs 5.5 months, respectively; HR 1.00, 95% CI 0.83, 1.21, p=0.99) (Figure S5B)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Escherichia-positive",
+      "referenceGroup": "Escherichia-negative",
+      "estimate": 1,
+      "hypothesisTest": {
+        "pValue": 0.99,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "unadjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.83,
+        "upper": 1.21
+      },
+      "context": {
+        "location": "Patients",
+        "text": "For both the MSK and FMI cohorts, survival analyses were assessed from start of treatment until progression (for real-world progression-free survival (rwPFS)) or death (for real-world overall survival (rwOS) and rwPFS)."
+      }
+    },
+    {
+      "id": "39038258-combo-pfs-median",
+      "cohort": "p595-combo",
+      "population": "Advanced non-small-cell lung cancer, MSK chemoimmunotherapy",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11600405/",
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI",
+        "text": "In patients treated with combination Chemo-ICI, intratumoral Escherichia was not associated with OS (median OS 13 vs 15 months, respectively; HR 0.97, 95% CI 0.78, 1.20, p=0.80) (Figure S5A) or PFS (median PFS 5.5 vs 5.5 months, respectively; HR 1.00, 95% CI 0.83, 1.21, p=0.99) (Figure S5B)."
+      },
+      "groups": [
+        {
+          "group": "Escherichia-positive",
+          "median": 5.5,
+          "n": 215
+        },
+        {
+          "group": "Escherichia-negative",
+          "median": 5.5,
+          "n": 312
+        }
+      ],
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "context": {
+        "location": "Patients",
+        "text": "For both the MSK and FMI cohorts, survival analyses were assessed from start of treatment until progression (for real-world progression-free survival (rwPFS)) or death (for real-world overall survival (rwOS) and rwPFS)."
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Escherichia-neg, N = 312 1 | Escherichia-pos, N = 215 1 | p-value 2 | Escherichia-neg, N = 147 1 | Escherichia-pos, N = 284 1 | p-value 2"
+      }
+    },
+    {
+      "id": "39038258-combo-pfs-adjusted",
+      "cohort": "p595-combo",
+      "population": "Advanced non-small-cell lung cancer, MSK chemoimmunotherapy",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11600405/",
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI",
+        "text": "There were no associations between presence of Escherichia in the Chemo-ICI-treated cohort for OS (HR 0.97, p=0.78) (Figure S5C) or PFS (HR 1.02, p=0.89) (Figure S5D) in multivariable analyses."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Escherichia-positive",
+      "referenceGroup": "Escherichia-negative",
+      "estimate": 1.02,
+      "hypothesisTest": {
+        "pValue": 0.89,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "context": {
+        "location": "Patients",
+        "text": "For both the MSK and FMI cohorts, survival analyses were assessed from start of treatment until progression (for real-world progression-free survival (rwPFS)) or death (for real-world overall survival (rwOS) and rwPFS)."
+      }
+    },
+    {
+      "id": "39038258-fmi-os",
+      "cohort": "p595-fmi",
+      "population": "Advanced non-small-cell lung cancer, Foundation Medicine single-agent checkpoint inhibition",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11600405/",
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI in an independent cohort",
+        "text": "Presence of intratumoral Escherichia was associated with improved OS in univariable (median OS 16.0 vs 10.8 months, HR, 0.68, p=0.001) (Figure 2A) and multivariable analyses (HR=0.73, 95%CI 0.54,0.97, p=0.032) (Figure 2B)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Escherichia-positive",
+      "referenceGroup": "Escherichia-negative",
+      "estimate": 0.68,
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal"
+      },
+      "nAnalysed": 444,
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "unadjusted",
+      "context": {
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI in an independent cohort",
+        "text": "Among 1,345 patients with advanced NSCLC that underwent next-generation sequencing using FoundationOne CDx® assay, 779 were treated with anti-PD(L)-1-based regimens, alone (n=444) or in combination with platinum doublet chemotherapy (n=328) (Figure S6)."
+      },
+      "sourceConflict": {
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI in an independent cohort",
+        "text": "Among 1,345 patients with advanced NSCLC that underwent next-generation sequencing using FoundationOne CDx® assay, 779 were treated with anti-PD(L)-1-based regimens, alone (n=444) or in combination with platinum doublet chemotherapy (n=328) (Figure S6).",
+        "note": "The two regimen counts sum to the abstract total of 772 rather than the stated 779. The single-agent count is used here."
+      }
+    },
+    {
+      "id": "39038258-fmi-os-median",
+      "cohort": "p595-fmi",
+      "population": "Advanced non-small-cell lung cancer, Foundation Medicine single-agent checkpoint inhibition",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11600405/",
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI in an independent cohort",
+        "text": "Presence of intratumoral Escherichia was associated with improved OS in univariable (median OS 16.0 vs 10.8 months, HR, 0.68, p=0.001) (Figure 2A) and multivariable analyses (HR=0.73, 95%CI 0.54,0.97, p=0.032) (Figure 2B)."
+      },
+      "groups": [
+        {
+          "group": "Escherichia-positive",
+          "median": 16
+        },
+        {
+          "group": "Escherichia-negative",
+          "median": 10.8
+        }
+      ],
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "context": {
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI in an independent cohort",
+        "text": "Among 1,345 patients with advanced NSCLC that underwent next-generation sequencing using FoundationOne CDx® assay, 779 were treated with anti-PD(L)-1-based regimens, alone (n=444) or in combination with platinum doublet chemotherapy (n=328) (Figure S6)."
+      },
+      "nAnalysed": 444
+    },
+    {
+      "id": "39038258-fmi-os-adjusted",
+      "cohort": "p595-fmi",
+      "population": "Advanced non-small-cell lung cancer, Foundation Medicine single-agent checkpoint inhibition",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11600405/",
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI in an independent cohort",
+        "text": "Presence of intratumoral Escherichia was associated with improved OS in univariable (median OS 16.0 vs 10.8 months, HR, 0.68, p=0.001) (Figure 2A) and multivariable analyses (HR=0.73, 95%CI 0.54,0.97, p=0.032) (Figure 2B)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Escherichia-positive",
+      "referenceGroup": "Escherichia-negative",
+      "estimate": 0.73,
+      "hypothesisTest": {
+        "pValue": 0.032,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 0.97
+      },
+      "context": {
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI in an independent cohort",
+        "text": "Among 1,345 patients with advanced NSCLC that underwent next-generation sequencing using FoundationOne CDx® assay, 779 were treated with anti-PD(L)-1-based regimens, alone (n=444) or in combination with platinum doublet chemotherapy (n=328) (Figure S6)."
+      }
+    },
+    {
+      "id": "39038258-fmi-pfs",
+      "cohort": "p595-fmi",
+      "population": "Advanced non-small-cell lung cancer, Foundation Medicine single-agent checkpoint inhibition",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11600405/",
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI in an independent cohort",
+        "text": "Furthermore, intratumoral Escherichia was associated with improved PFS in univariable (median PFS 7.3 vs 4.7 months, HR 0.74, 95%CI 0.61–0.91, p=0.004) (Figure S7A) and multivariable analyses (HR 0.73, 95%CI 0.57–0.94, p=0.014) (Figure S7B)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Escherichia-positive",
+      "referenceGroup": "Escherichia-negative",
+      "estimate": 0.74,
+      "hypothesisTest": {
+        "pValue": 0.004,
+        "relation": "equal"
+      },
+      "nAnalysed": 444,
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "unadjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.61,
+        "upper": 0.91
+      },
+      "context": {
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI in an independent cohort",
+        "text": "Among 1,345 patients with advanced NSCLC that underwent next-generation sequencing using FoundationOne CDx® assay, 779 were treated with anti-PD(L)-1-based regimens, alone (n=444) or in combination with platinum doublet chemotherapy (n=328) (Figure S6)."
+      }
+    },
+    {
+      "id": "39038258-fmi-pfs-median",
+      "cohort": "p595-fmi",
+      "population": "Advanced non-small-cell lung cancer, Foundation Medicine single-agent checkpoint inhibition",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11600405/",
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI in an independent cohort",
+        "text": "Furthermore, intratumoral Escherichia was associated with improved PFS in univariable (median PFS 7.3 vs 4.7 months, HR 0.74, 95%CI 0.61–0.91, p=0.004) (Figure S7A) and multivariable analyses (HR 0.73, 95%CI 0.57–0.94, p=0.014) (Figure S7B)."
+      },
+      "groups": [
+        {
+          "group": "Escherichia-positive",
+          "median": 7.3
+        },
+        {
+          "group": "Escherichia-negative",
+          "median": 4.7
+        }
+      ],
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "context": {
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI in an independent cohort",
+        "text": "Among 1,345 patients with advanced NSCLC that underwent next-generation sequencing using FoundationOne CDx® assay, 779 were treated with anti-PD(L)-1-based regimens, alone (n=444) or in combination with platinum doublet chemotherapy (n=328) (Figure S6)."
+      },
+      "nAnalysed": 444
+    },
+    {
+      "id": "39038258-fmi-pfs-adjusted",
+      "cohort": "p595-fmi",
+      "population": "Advanced non-small-cell lung cancer, Foundation Medicine single-agent checkpoint inhibition",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11600405/",
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI in an independent cohort",
+        "text": "Furthermore, intratumoral Escherichia was associated with improved PFS in univariable (median PFS 7.3 vs 4.7 months, HR 0.74, 95%CI 0.61–0.91, p=0.004) (Figure S7A) and multivariable analyses (HR 0.73, 95%CI 0.57–0.94, p=0.014) (Figure S7B)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Escherichia-positive",
+      "referenceGroup": "Escherichia-negative",
+      "estimate": 0.73,
+      "hypothesisTest": {
+        "pValue": 0.014,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.57,
+        "upper": 0.94
+      },
+      "context": {
+        "location": "Intratumoral Escherichia is associated with favorable outcome to single-agent ICI in an independent cohort",
+        "text": "Among 1,345 patients with advanced NSCLC that underwent next-generation sequencing using FoundationOne CDx® assay, 779 were treated with anti-PD(L)-1-based regimens, alone (n=444) or in combination with platinum doublet chemotherapy (n=328) (Figure S6)."
+      }
+    }
+  ],
+  "38190580": [
+    {
+      "id": "38190580-new-chip",
+      "cohort": "p595-early",
+      "population": "Early breast cancer with paired blood samples",
+      "endpoint": "New CHIP variants",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11795512/",
+        "location": "Dynamics of CHIP after chemotherapy for early breast cancer",
+        "text": "In a logistic regression model adjusted for age, smoking history, and tumor stage, there was no significant increased risk of developing new CHIP variants in cohort A versus B (OR 1.16; 95% CI 0.31–4.35, P=0.820)."
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Chemotherapy with or without endocrine therapy",
+      "referenceGroup": "Endocrine therapy alone",
+      "estimate": 1.16,
+      "hypothesisTest": {
+        "pValue": 0.82,
+        "relation": "equal"
+      },
+      "analysis": "primary",
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.31,
+        "upper": 4.35
+      },
+      "context": {
+        "location": "Dynamics of CHIP after chemotherapy for early breast cancer",
+        "text": "To investigate the effect of (neo)adjuvant chemotherapy on emergence of new CHIP variants, we compared the evolution of CHIP (emergence, clearance and VAF change) between patients with eBC receiving chemotherapy with or without endocrine therapy (cohort A, 118 patients) and patients receiving endocrine therapy only (cohort B, 116 patients)."
+      }
+    },
+    {
+      "id": "38190580-new-ch",
+      "cohort": "p595-early",
+      "population": "Early breast cancer with paired blood samples",
+      "endpoint": "New clonal haematopoiesis at variant allele fraction of at least 0.005",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11795512/",
+        "location": "Prevalence and dynamics of CH with VAF≥0.005",
+        "text": "After adjusting for age, smoking history and tumor stage, patients receiving chemotherapy had significantly higher risk of developing new CH with VAF≥0.005 compared to patients receiving endocrine therapy only (OR 3.45; 95% CI 1.59–7.69, p=0.002)."
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Chemotherapy with or without endocrine therapy",
+      "referenceGroup": "Endocrine therapy alone",
+      "estimate": 3.45,
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "analysis": "exploratory",
+      "sourceConflict": {
+        "location": "DISCUSSION",
+        "text": "However, chemotherapy did increase the risk of developing new small, low-VAF clones (OR 3.57; p=0.002), including high-risk TP53 clones.",
+        "note": "Discussion gives another odds ratio for small clones. Results gives the adjusted estimate for the specified threshold."
+      },
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.59,
+        "upper": 7.69
+      },
+      "context": {
+        "location": "Dynamics of CHIP after chemotherapy for early breast cancer",
+        "text": "To investigate the effect of (neo)adjuvant chemotherapy on emergence of new CHIP variants, we compared the evolution of CHIP (emergence, clearance and VAF change) between patients with eBC receiving chemotherapy with or without endocrine therapy (cohort A, 118 patients) and patients receiving endocrine therapy only (cohort B, 116 patients)."
+      }
+    },
+    {
+      "id": "38190580-early-chip",
+      "cohort": "p595-early",
+      "population": "Early breast cancer",
+      "endpoint": "CHIP prevalence",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11795512/",
+        "location": "Prevalence of CHIP in patients with early-stage breast cancer",
+        "text": "We identified at least one CHIP variant in 35 (15.0%) out of 234 patients with eBC at baseline, for a total of 47 unique CHIP variants."
+      },
+      "kind": "reported-percentage",
+      "assessment": "At baseline blood sampling",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Early breast cancer",
+          "numerator": 35,
+          "denominator": 234,
+          "percent": 15
+        }
+      ]
+    },
+    {
+      "id": "38190580-tnbc-chip",
+      "cohort": "p595-tnbc",
+      "population": "Metastatic triple-negative breast cancer",
+      "endpoint": "CHIP prevalence",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11795512/",
+        "location": "Prevalence of CHIP in patients with metastatic breast cancer",
+        "text": "We identified 27 unique CHIP variants among 22 of 146 patients (15.1%)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "At baseline blood sampling",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Metastatic triple-negative breast cancer",
+          "numerator": 22,
+          "denominator": 146,
+          "percent": 15.1
+        }
+      ]
+    },
+    {
+      "id": "38190580-chip-os",
+      "cohort": "p595-tnbc",
+      "population": "Metastatic triple-negative breast cancer",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11795512/",
+        "location": "Impact of CHIP on overall survival in mTNBC",
+        "text": "Survival did not differ according to detection of CHIP, with a median overall survival of 9.3 (95% CI 3.1–21.9) months for patients with CHIP and 9.3 (95% CI 8.0–11.3) months in patients without CHIP (hazard ratio [HR] 0.93, 95% CI 0.58–1.51; p=0.78) (Figure S1)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "CHIP detected",
+      "referenceGroup": "No CHIP detected",
+      "estimate": 0.93,
+      "hypothesisTest": {
+        "pValue": 0.78,
+        "relation": "equal"
+      },
+      "nAnalysed": 146,
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.58,
+        "upper": 1.51
+      },
+      "context": {
+        "location": "Prevalence of CHIP in patients with metastatic breast cancer",
+        "text": "We identified 27 unique CHIP variants among 22 of 146 patients (15.1%)."
+      }
+    },
+    {
+      "id": "38190580-chip-median",
+      "cohort": "p595-tnbc",
+      "population": "Metastatic triple-negative breast cancer",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11795512/",
+        "location": "Impact of CHIP on overall survival in mTNBC",
+        "text": "At the time of analysis, 134 patients had died, 9 had been lost to follow up, and 3 were alive. Survival did not differ according to detection of CHIP, with a median overall survival of 9.3 (95% CI 3.1–21.9) months for patients with CHIP and 9.3 (95% CI 8.0–11.3) months in patients without CHIP (hazard ratio [HR] 0.93, 95% CI 0.58–1.51; p=0.78) (Figure S1)."
+      },
+      "groups": [
+        {
+          "group": "CHIP detected",
+          "median": 9.3,
+          "confidenceInterval": {
+            "lower": 3.1,
+            "upper": 21.9,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "No CHIP detected",
+          "median": 9.3,
+          "confidenceInterval": {
+            "lower": 8,
+            "upper": 11.3,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "context": {
+        "location": "Prevalence of CHIP in patients with metastatic breast cancer",
+        "text": "We identified 27 unique CHIP variants among 22 of 146 patients (15.1%)."
+      },
+      "nEvents": 134,
+      "analysis": "secondary",
+      "nAnalysed": 146
+    },
+    {
+      "id": "38190580-ch-os",
+      "cohort": "p595-tnbc",
+      "population": "Metastatic triple-negative breast cancer",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11795512/",
+        "location": "Impact of CHIP on overall survival in mTNBC",
+        "text": "Similar findings were identified with the 0.005 VAF cut-off (HR 0.95, 95% CI 0.67–1.34; p=0.77) (Figure S2)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Clone at variant allele fraction of at least 0.005",
+      "referenceGroup": "No clone meeting this threshold",
+      "estimate": 0.95,
+      "hypothesisTest": {
+        "pValue": 0.77,
+        "relation": "equal"
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.67,
+        "upper": 1.34
+      },
+      "context": {
+        "location": "Impact of CHIP on overall survival in mTNBC",
+        "text": "At the time of analysis, 134 patients had died, 9 had been lost to follow up, and 3 were alive."
+      }
+    }
+  ]
+}

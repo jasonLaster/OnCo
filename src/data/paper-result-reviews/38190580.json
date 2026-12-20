@@ -1,0 +1,40 @@
+{
+  "pmid": "38190580",
+  "reviewedBy": "Codex",
+  "groups": {
+    "CHIP detected": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "CHIP"
+    },
+    "No CHIP detected": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "CHIP"
+    },
+    "Clone at variant allele fraction of at least 0.005": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Clonal haematopoiesis at the lower threshold"
+    },
+    "No clone meeting this threshold": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Clonal haematopoiesis at the lower threshold"
+    }
+  },
+  "endpoints": {
+    "New CHIP variants": {
+      "decision": "none",
+      "note": "Blood clone detection is a molecular observation, separate from a diagnosis of a blood cancer."
+    },
+    "New clonal haematopoiesis at variant allele fraction of at least 0.005": {
+      "decision": "none",
+      "note": "Blood clone detection is a molecular observation, separate from a diagnosis of a blood cancer."
+    },
+    "CHIP prevalence": {
+      "decision": "none",
+      "note": "Blood clone detection is a molecular observation, separate from a diagnosis of a blood cancer."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "pmid": "34997314",
+  "reviewedBy": "Antigravity (Gemini)",
+  "groups": {
+    "Diphenhydramine": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "intravenous diphenhydramine 50 mg + oral placebo (control)",
+      "evidence": "They were randomly assigned to receive either intravenous diphenhydramine 50 mg + oral placebo (control) or intravenous placebo + oral cetirizine 10 mg (intervention) for their first two paclitaxel treatments."
+    },
+    "Cetirizine": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "intravenous placebo + oral cetirizine 10 mg (intervention)",
+      "evidence": "They were randomly assigned to receive either intravenous diphenhydramine 50 mg + oral placebo (control) or intravenous placebo + oral cetirizine 10 mg (intervention) for their first two paclitaxel treatments."
+    }
+  },
+  "endpoints": {
+    "Eligible patients consenting, randomized, and receiving first paclitaxel treatment": {
+      "decision": "none",
+      "evidence": "Among the 37 eligible patients, 27 (73%) consented to participate and were recruited, randomized, and received the first treatment of paclitaxel.",
+      "note": "Trial recruitment feasibility proportion; no canonical oncology endpoint matches."
+    },
+    "Change in drowsiness from baseline one hour after premedication (ΔSSS)": {
+      "decision": "none",
+      "evidence": "The increase in drowsiness compared to baseline (ΔSSS) was greater in the diphenhydramine group compared to the cetirizine group (median ΔSSS 2 (IQR 3.25) vs median ΔSSS 0 (IQR 1), p < 0.01) when measured one hour after the premedication administration.",
+      "note": "Continuous Stanford Sleepiness Scale change score; no canonical endpoint matches."
+    },
+    "Drowsiness (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Nervous system disorders, principally drowsiness, was reported by all participants in the diphenhydramine group (100%) compared to eight (57%) in the cetirizine group."
+    },
+    "Paclitaxel infusion-related reaction (grade 2)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "One participant suffered an IRR. ... The IRR was classified as grade 2. The participant was in the cetirizine group."
+    }
+  }
+}

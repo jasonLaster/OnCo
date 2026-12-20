@@ -1,0 +1,4550 @@
+{
+  "34037282": [
+    {
+      "id": "34037282-mva-os-tx",
+      "cohort": "p667-pal3-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (multivariable Cox model)",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 overall randomised population with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 521,
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.808,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.639,
+        "upper": 1.023
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 2",
+        "text": "PAL+FUL vs. PBO + FUL | 0.808 (0.639–1.023)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Prognostic factors | Hazard ratio a (95% CI)"
+      },
+      "context": {
+        "location": "Results, Baseline Demographic and Disease Characteristics",
+        "text": "The overall population in PALOMA‐3 comprised 521 randomized patients (palbociclib arm, n = 347; placebo arm, n = 174). This analysis used data from the cutoff dates of October 23, 2015 (PFS), and April 13, 2018 (OS)."
+      }
+    },
+    {
+      "id": "34037282-mva-os-ets",
+      "cohort": "p667-pal3-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (prognostic factor: sensitivity to prior hormonal therapy)",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 overall randomised population with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 521,
+      "group": "Sensitivity to prior hormonal therapy: yes",
+      "referenceGroup": "Sensitivity to prior hormonal therapy: no",
+      "estimate": 0.591,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.455,
+        "upper": 0.767
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 2",
+        "text": "Sensitivity to prior hormonal therapy (yes vs. no) | 0.591 (0.455–0.767)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Prognostic factors | Hazard ratio a (95% CI)"
+      },
+      "context": {
+        "location": "Results, Baseline Demographic and Disease Characteristics",
+        "text": "The overall population in PALOMA‐3 comprised 521 randomized patients (palbociclib arm, n = 347; placebo arm, n = 174). This analysis used data from the cutoff dates of October 23, 2015 (PFS), and April 13, 2018 (OS)."
+      }
+    },
+    {
+      "id": "34037282-mva-os-nonvisceral",
+      "cohort": "p667-pal3-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (prognostic factor: disease site)",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 overall randomised population with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 521,
+      "group": "Nonvisceral disease",
+      "referenceGroup": "Visceral disease",
+      "estimate": 0.556,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.436,
+        "upper": 0.709
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 2",
+        "text": "Disease site (nonvisceral vs. visceral) | 0.556 (0.436–0.709)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Prognostic factors | Hazard ratio a (95% CI)"
+      },
+      "context": {
+        "location": "Results, Baseline Demographic and Disease Characteristics",
+        "text": "The overall population in PALOMA‐3 comprised 521 randomized patients (palbociclib arm, n = 347; placebo arm, n = 174). This analysis used data from the cutoff dates of October 23, 2015 (PFS), and April 13, 2018 (OS)."
+      }
+    },
+    {
+      "id": "34037282-mva-os-prior-ct",
+      "cohort": "p667-pal3-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (prognostic factor: prior chemotherapy for advanced breast cancer)",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 overall randomised population with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 521,
+      "group": "Prior chemotherapy for advanced breast cancer: yes",
+      "referenceGroup": "Prior chemotherapy for advanced breast cancer: no",
+      "estimate": 1.329,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.052,
+        "upper": 1.678
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 2",
+        "text": "Prior chemotherapy for ABC (yes vs. no) | 1.329 (1.052–1.678)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Prognostic factors | Hazard ratio a (95% CI)"
+      },
+      "context": {
+        "location": "Results, Baseline Demographic and Disease Characteristics",
+        "text": "The overall population in PALOMA‐3 comprised 521 randomized patients (palbociclib arm, n = 347; placebo arm, n = 174). This analysis used data from the cutoff dates of October 23, 2015 (PFS), and April 13, 2018 (OS)."
+      }
+    },
+    {
+      "id": "34037282-mva-os-ecog",
+      "cohort": "p667-pal3-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (prognostic factor: baseline ECOG performance status)",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 overall randomised population with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 521,
+      "group": "Baseline ECOG performance status 1 or higher",
+      "referenceGroup": "Baseline ECOG performance status 0",
+      "estimate": 1.439,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.147,
+        "upper": 1.805
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 2",
+        "text": "Baseline ECOG PS (≥1 vs. 0) | 1.439 (1.147–1.805)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Prognostic factors | Hazard ratio a (95% CI)"
+      },
+      "context": {
+        "location": "Results, Baseline Demographic and Disease Characteristics",
+        "text": "The overall population in PALOMA‐3 comprised 521 randomized patients (palbociclib arm, n = 347; placebo arm, n = 174). This analysis used data from the cutoff dates of October 23, 2015 (PFS), and April 13, 2018 (OS)."
+      }
+    },
+    {
+      "id": "34037282-os-ecog0-hr",
+      "cohort": "p667-pal3-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival, baseline ECOG performance status 0 subgroup",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and baseline ECOG performance status 0",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Baseline ECOG performance status 0",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.55,
+        "upper": 1.01
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Results, Prognostic Factors for OS",
+        "text": "ECOG PS 0: median OS, 40 months vs. 29.7 months; hazard ratio, 0.75 [95% CI 0.55–1.01]"
+      }
+    },
+    {
+      "id": "34037282-os-ecog0-med",
+      "cohort": "p667-pal3-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival, baseline ECOG performance status 0 subgroup",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and baseline ECOG performance status 0",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Baseline ECOG performance status 0",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "median": 40
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "median": 29.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Results, Prognostic Factors for OS",
+        "text": "ECOG PS 0: median OS, 40 months vs. 29.7 months; hazard ratio, 0.75 [95% CI 0.55–1.01]"
+      }
+    },
+    {
+      "id": "34037282-os-ecog1-hr",
+      "cohort": "p667-pal3-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival, baseline ECOG performance status 1 subgroup",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and baseline ECOG performance status 1",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Baseline ECOG performance status 1",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 1.15
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Results, Prognostic Factors for OS",
+        "text": "ECOG PS 1: median OS, 30.1 months vs. 22.8 months; hazard ratio, 0.79 [95% CI 0.54–1.15]"
+      }
+    },
+    {
+      "id": "34037282-os-ecog1-med",
+      "cohort": "p667-pal3-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival, baseline ECOG performance status 1 subgroup",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and baseline ECOG performance status 1",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Baseline ECOG performance status 1",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "median": 30.1
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "median": 22.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Results, Prognostic Factors for OS",
+        "text": "ECOG PS 1: median OS, 30.1 months vs. 22.8 months; hazard ratio, 0.79 [95% CI 0.54–1.15]"
+      }
+    },
+    {
+      "id": "34037282-pfs-no-ct-hr",
+      "cohort": "p667-pal3-no-prior-ct",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival, without prior chemotherapy for advanced breast cancer",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer without prior chemotherapy for advanced disease",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Without prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 344,
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.49,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 0.65
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Results, Efficacy in Patients Without or With Prior Chemotherapy for ABC",
+        "text": "In the subgroup of patients who had not received prior chemotherapy in the advanced setting (n = 344), median PFS was 12.9 and 5.5 months in the palbociclib and placebo arms, respectively (hazard ratio, 0.49; 95% CI, 0.37–0.65; Fig. 1A)."
+      }
+    },
+    {
+      "id": "34037282-pfs-no-ct-med",
+      "cohort": "p667-pal3-no-prior-ct",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival, without prior chemotherapy for advanced breast cancer",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer without prior chemotherapy for advanced disease",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Without prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 344,
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 234,
+          "median": 12.9
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 110,
+          "median": 5.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Results, Efficacy in Patients Without or With Prior Chemotherapy for ABC",
+        "text": "In the subgroup of patients who had not received prior chemotherapy in the advanced setting (n = 344), median PFS was 12.9 and 5.5 months in the palbociclib and placebo arms, respectively (hazard ratio, 0.49; 95% CI, 0.37–0.65; Fig. 1A)."
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "PAL + FUL(n = 234) | PBO + FUL(n = 110) | PAL + FUL(n = 113) | PBO + FUL(n = 64)"
+      }
+    },
+    {
+      "id": "34037282-pfs-prior-ct-hr",
+      "cohort": "p667-pal3-prior-ct",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival, with prior chemotherapy for advanced breast cancer",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer with prior chemotherapy for advanced disease",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "With prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 177,
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.53,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 0.77
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Results, Efficacy in Patients Without or With Prior Chemotherapy for ABC",
+        "text": "In the subgroup of patients who received prior chemotherapy in the advanced setting (n = 177), median PFS was 9.5 months with palbociclib plus fulvestrant and 3.5 months with placebo plus fulvestrant (hazard ratio, 0.53; 95% CI, 0.37–0.77; Fig. 1B)."
+      }
+    },
+    {
+      "id": "34037282-pfs-prior-ct-med",
+      "cohort": "p667-pal3-prior-ct",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival, with prior chemotherapy for advanced breast cancer",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer with prior chemotherapy for advanced disease",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "With prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 177,
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 113,
+          "median": 9.5
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 64,
+          "median": 3.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Results, Efficacy in Patients Without or With Prior Chemotherapy for ABC",
+        "text": "In the subgroup of patients who received prior chemotherapy in the advanced setting (n = 177), median PFS was 9.5 months with palbociclib plus fulvestrant and 3.5 months with placebo plus fulvestrant (hazard ratio, 0.53; 95% CI, 0.37–0.77; Fig. 1B)."
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "PAL + FUL(n = 234) | PBO + FUL(n = 110) | PAL + FUL(n = 113) | PBO + FUL(n = 64)"
+      }
+    },
+    {
+      "id": "34037282-os-no-ct-hr",
+      "cohort": "p667-pal3-no-prior-ct",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival, without prior chemotherapy for advanced breast cancer",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer without prior chemotherapy for advanced disease",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Without prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 344,
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 1.01
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Results, Efficacy in Patients Without or With Prior Chemotherapy for ABC",
+        "text": "In patients who had not received prior chemotherapy for ABC, median OS was prolonged in the palbociclib arm compared with the placebo arm (overall population [n = 344]: 39.7 vs. 29.5 months; hazard ratio, 0.75; 95% CI, 0.56–1.01; ET‐sensitive population [n = 270]: 42.3 vs. 32.1 months; hazard ratio, 0.68; 95% CI, 0.48–0.96)."
+      }
+    },
+    {
+      "id": "34037282-os-no-ct-med",
+      "cohort": "p667-pal3-no-prior-ct",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival, without prior chemotherapy for advanced breast cancer",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer without prior chemotherapy for advanced disease",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Without prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 344,
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 234,
+          "median": 39.7
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 110,
+          "median": 29.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Results, Efficacy in Patients Without or With Prior Chemotherapy for ABC",
+        "text": "In patients who had not received prior chemotherapy for ABC, median OS was prolonged in the palbociclib arm compared with the placebo arm (overall population [n = 344]: 39.7 vs. 29.5 months; hazard ratio, 0.75; 95% CI, 0.56–1.01; ET‐sensitive population [n = 270]: 42.3 vs. 32.1 months; hazard ratio, 0.68; 95% CI, 0.48–0.96)."
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "PAL + FUL(n = 234) | PBO + FUL(n = 110) | PAL + FUL(n = 113) | PBO + FUL(n = 64)"
+      }
+    },
+    {
+      "id": "34037282-os-prior-ct-hr",
+      "cohort": "p667-pal3-prior-ct",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival, with prior chemotherapy for advanced breast cancer",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer with prior chemotherapy for advanced disease",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "With prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 177,
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.91,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.63,
+        "upper": 1.32
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Results, Efficacy in Patients Without or With Prior Chemotherapy for ABC",
+        "text": "In contrast, in patients who received prior chemotherapy for ABC, median OS in the palbociclib versus placebo arms was 25.6 versus 26.2 months (hazard ratio, 0.91; 95% CI, 0.63–1.32) in the overall population (n = 177) and 27.6 versus 28.0 months (hazard ratio, 0.84; 95% CI, 0.54–1.28) in the ET‐sensitive population (n = 140)."
+      }
+    },
+    {
+      "id": "34037282-os-prior-ct-med",
+      "cohort": "p667-pal3-prior-ct",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival, with prior chemotherapy for advanced breast cancer",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer with prior chemotherapy for advanced disease",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "With prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 177,
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 113,
+          "median": 25.6
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 64,
+          "median": 26.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Results, Efficacy in Patients Without or With Prior Chemotherapy for ABC",
+        "text": "In contrast, in patients who received prior chemotherapy for ABC, median OS in the palbociclib versus placebo arms was 25.6 versus 26.2 months (hazard ratio, 0.91; 95% CI, 0.63–1.32) in the overall population (n = 177) and 27.6 versus 28.0 months (hazard ratio, 0.84; 95% CI, 0.54–1.28) in the ET‐sensitive population (n = 140)."
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "PAL + FUL(n = 234) | PBO + FUL(n = 110) | PAL + FUL(n = 113) | PBO + FUL(n = 64)"
+      }
+    },
+    {
+      "id": "34037282-pfs-ets-no-ct-hr",
+      "cohort": "p667-pal3-ets-no-prior-ct",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival, endocrine-sensitive without prior chemotherapy for advanced breast cancer",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 endocrine-sensitive patients with HR-positive, HER2-negative advanced breast cancer without prior chemotherapy for advanced disease",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Endocrine-sensitive without prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-no-prior-ct"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 270,
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.46,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.33,
+        "upper": 0.64
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Results, Efficacy in Patients Without or With Prior Chemotherapy for ABC",
+        "text": "In the subgroup of ET‐sensitive patients who had not received prior chemotherapy in the advanced setting (n = 270), median PFS in the palbociclib and placebo arms was 13.6 and 5.5 months, respectively (hazard ratio, 0.46; 95% CI, 0.33–0.64; supplemental online Fig. 1A)."
+      }
+    },
+    {
+      "id": "34037282-os-ets-no-ct-hr",
+      "cohort": "p667-pal3-ets-no-prior-ct",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival, endocrine-sensitive without prior chemotherapy for advanced breast cancer",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 endocrine-sensitive patients with HR-positive, HER2-negative advanced breast cancer without prior chemotherapy for advanced disease",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Endocrine-sensitive without prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-no-prior-ct"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 270,
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.68,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.48,
+        "upper": 0.96
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Results, Efficacy in Patients Without or With Prior Chemotherapy for ABC",
+        "text": "In patients who had not received prior chemotherapy for ABC, median OS was prolonged in the palbociclib arm compared with the placebo arm (overall population [n = 344]: 39.7 vs. 29.5 months; hazard ratio, 0.75; 95% CI, 0.56–1.01; ET‐sensitive population [n = 270]: 42.3 vs. 32.1 months; hazard ratio, 0.68; 95% CI, 0.48–0.96)."
+      }
+    },
+    {
+      "id": "34037282-pfs-ets-prior-ct-hr",
+      "cohort": "p667-pal3-ets-prior-ct",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival, endocrine-sensitive with prior chemotherapy for advanced breast cancer",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 endocrine-sensitive patients with HR-positive, HER2-negative advanced breast cancer with prior chemotherapy for advanced disease",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Endocrine-sensitive with prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-prior-ct"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 140,
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.5,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.33,
+        "upper": 0.76
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Results, Efficacy in Patients Without or With Prior Chemotherapy for ABC",
+        "text": "In the subgroup of ET‐sensitive patients who received prior chemotherapy in the advanced setting (n = 140), median PFS was 9.5 months with palbociclib plus fulvestrant and 3.5 months with placebo plus fulvestrant (hazard ratio, 0.50; 95% CI, 0.33–0.76; supplemental online Fig. 1B)."
+      }
+    },
+    {
+      "id": "34037282-os-ets-prior-ct-hr",
+      "cohort": "p667-pal3-ets-prior-ct",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival, endocrine-sensitive with prior chemotherapy for advanced breast cancer",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 endocrine-sensitive patients with HR-positive, HER2-negative advanced breast cancer with prior chemotherapy for advanced disease",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Endocrine-sensitive with prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-prior-ct"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 140,
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 1.28
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Results, Efficacy in Patients Without or With Prior Chemotherapy for ABC",
+        "text": "In contrast, in patients who received prior chemotherapy for ABC, median OS in the palbociclib versus placebo arms was 25.6 versus 26.2 months (hazard ratio, 0.91; 95% CI, 0.63–1.32) in the overall population (n = 177) and 27.6 versus 28.0 months (hazard ratio, 0.84; 95% CI, 0.54–1.28) in the ET‐sensitive population (n = 140)."
+      }
+    },
+    {
+      "id": "34037282-os-visc-hr",
+      "cohort": "p667-pal3-visceral",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival, visceral disease",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and visceral disease",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Visceral disease",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.85,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.64,
+        "upper": 1.13
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 3, Visceral disease",
+        "text": "HR (95% CI) | 0.85 (0.64–1.13) | 0.78 (0.54–1.15) | 0.74 (0.47–1.15) | 1.00 (0.65–1.54) | 0.69 (0.46–1.04) | 0.69 (0.42–1.12) | 0.66 (0.37–1.16) | 0.74 (0.35–1.57)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + FUL(n = 206) | PBO + FUL(n = 105) | PAL + FUL(n = 129) | PBO + FUL(n = 62) | PAL + FUL(n = 85) | PBO + FUL(n = 44) | PAL + FUL(n = 77) | PBO + FUL(n = 43) | PAL + FUL(n = 141) | PBO + FUL(n = 69) | PAL + FUL(n = 105) | PBO + FUL(n = 48) | PAL + FUL(n = 76) | PBO + FUL(n = 31) | PAL + FUL(n = 36) | PBO + FUL(n = 21)"
+      },
+      "nAnalysed": 311,
+      "context": {
+        "location": "Results, Efficacy by Visceral or Nonvisceral Disease Status",
+        "text": "In the overall population, median OS in patients with visceral disease (n = 311) was similar between the palbociclib and placebo arms (27.6 and 24.7 months, respectively; hazard ratio, 0.85; 95% CI, 0.64–1.13; Table 3)."
+      }
+    },
+    {
+      "id": "34037282-os-visc-med",
+      "cohort": "p667-pal3-visceral",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival, visceral disease",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and visceral disease",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Visceral disease",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 206,
+          "median": 27.6
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 105,
+          "median": 24.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 3, Visceral disease",
+        "text": "mOS, mo | 27.6 | 24.7 | 29.5 | 25.2 | 28.8 | 24.7 | 24.1 | 21.4 | 46.9 | 35.4 | 46.9 | 37.9 | 46.9 | 35.4 | 45.8 | 28.0"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + FUL(n = 206) | PBO + FUL(n = 105) | PAL + FUL(n = 129) | PBO + FUL(n = 62) | PAL + FUL(n = 85) | PBO + FUL(n = 44) | PAL + FUL(n = 77) | PBO + FUL(n = 43) | PAL + FUL(n = 141) | PBO + FUL(n = 69) | PAL + FUL(n = 105) | PBO + FUL(n = 48) | PAL + FUL(n = 76) | PBO + FUL(n = 31) | PAL + FUL(n = 36) | PBO + FUL(n = 21)"
+      }
+    },
+    {
+      "id": "34037282-pfs-visc-hr",
+      "cohort": "p667-pal3-visceral",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival, visceral disease",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and visceral disease",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Visceral disease",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.5,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.38,
+        "upper": 0.65
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 3, Visceral disease",
+        "text": "HR (95% CI) | 0.50 (0.38–0.65) | 0.46 (0.32–0.65) | 0.34 (0.22–0.52) | 0.57 (0.37–0.88) | 0.48 (0.33–0.71) | 0.50 (0.31–0.80) | 0.47 (0.27–0.84) | 0.44 (0.22–0.87)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + FUL(n = 206) | PBO + FUL(n = 105) | PAL + FUL(n = 129) | PBO + FUL(n = 62) | PAL + FUL(n = 85) | PBO + FUL(n = 44) | PAL + FUL(n = 77) | PBO + FUL(n = 43) | PAL + FUL(n = 141) | PBO + FUL(n = 69) | PAL + FUL(n = 105) | PBO + FUL(n = 48) | PAL + FUL(n = 76) | PBO + FUL(n = 31) | PAL + FUL(n = 36) | PBO + FUL(n = 21)"
+      },
+      "nAnalysed": 311,
+      "context": {
+        "location": "Results, Efficacy by Visceral or Nonvisceral Disease Status",
+        "text": "In the overall population, median OS in patients with visceral disease (n = 311) was similar between the palbociclib and placebo arms (27.6 and 24.7 months, respectively; hazard ratio, 0.85; 95% CI, 0.64–1.13; Table 3)."
+      }
+    },
+    {
+      "id": "34037282-pfs-visc-med",
+      "cohort": "p667-pal3-visceral",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival, visceral disease",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and visceral disease",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Visceral disease",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 206,
+          "median": 9.2
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 105,
+          "median": 3.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 3, Visceral disease",
+        "text": "mPFS, mo | 9.2 | 3.5 | 10.2 | 3.5 | 11.1 | 3.5 | 7.6 | 2.9 | 16.6 | 5.6 | NR | 9.2 | NR | 9.2 | 11.3 | 3.8"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + FUL(n = 206) | PBO + FUL(n = 105) | PAL + FUL(n = 129) | PBO + FUL(n = 62) | PAL + FUL(n = 85) | PBO + FUL(n = 44) | PAL + FUL(n = 77) | PBO + FUL(n = 43) | PAL + FUL(n = 141) | PBO + FUL(n = 69) | PAL + FUL(n = 105) | PBO + FUL(n = 48) | PAL + FUL(n = 76) | PBO + FUL(n = 31) | PAL + FUL(n = 36) | PBO + FUL(n = 21)"
+      }
+    },
+    {
+      "id": "34037282-os-visc-no-ct-hr",
+      "cohort": "p667-pal3-visceral-no-ct",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival, visceral disease without prior chemotherapy for advanced breast cancer",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and visceral disease without prior chemotherapy for advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Visceral disease without prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-visceral"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.78,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 1.15
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 3, Visceral disease without prior chemotherapy for advanced breast cancer",
+        "text": "HR (95% CI) | 0.85 (0.64–1.13) | 0.78 (0.54–1.15) | 0.74 (0.47–1.15) | 1.00 (0.65–1.54) | 0.69 (0.46–1.04) | 0.69 (0.42–1.12) | 0.66 (0.37–1.16) | 0.74 (0.35–1.57)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + FUL(n = 206) | PBO + FUL(n = 105) | PAL + FUL(n = 129) | PBO + FUL(n = 62) | PAL + FUL(n = 85) | PBO + FUL(n = 44) | PAL + FUL(n = 77) | PBO + FUL(n = 43) | PAL + FUL(n = 141) | PBO + FUL(n = 69) | PAL + FUL(n = 105) | PBO + FUL(n = 48) | PAL + FUL(n = 76) | PBO + FUL(n = 31) | PAL + FUL(n = 36) | PBO + FUL(n = 21)"
+      },
+      "nAnalysed": 191,
+      "context": {
+        "location": "Results, Efficacy by Visceral or Nonvisceral Disease Status",
+        "text": "In patients with visceral disease who had not received prior chemotherapy for ABC (n = 191), median OS was 29.5 and 25.2 months in the palbociclib and placebo arms, respectively (hazard ratio, 0.78; 95% CI, 0.54–1.15)."
+      }
+    },
+    {
+      "id": "34037282-os-visc-no-ct-med",
+      "cohort": "p667-pal3-visceral-no-ct",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival, visceral disease without prior chemotherapy for advanced breast cancer",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and visceral disease without prior chemotherapy for advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Visceral disease without prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-visceral"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 129,
+          "median": 29.5
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 62,
+          "median": 25.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 3, Visceral disease without prior chemotherapy for advanced breast cancer",
+        "text": "mOS, mo | 27.6 | 24.7 | 29.5 | 25.2 | 28.8 | 24.7 | 24.1 | 21.4 | 46.9 | 35.4 | 46.9 | 37.9 | 46.9 | 35.4 | 45.8 | 28.0"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + FUL(n = 206) | PBO + FUL(n = 105) | PAL + FUL(n = 129) | PBO + FUL(n = 62) | PAL + FUL(n = 85) | PBO + FUL(n = 44) | PAL + FUL(n = 77) | PBO + FUL(n = 43) | PAL + FUL(n = 141) | PBO + FUL(n = 69) | PAL + FUL(n = 105) | PBO + FUL(n = 48) | PAL + FUL(n = 76) | PBO + FUL(n = 31) | PAL + FUL(n = 36) | PBO + FUL(n = 21)"
+      }
+    },
+    {
+      "id": "34037282-pfs-visc-no-ct-hr",
+      "cohort": "p667-pal3-visceral-no-ct",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival, visceral disease without prior chemotherapy for advanced breast cancer",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and visceral disease without prior chemotherapy for advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Visceral disease without prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-visceral"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.46,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.32,
+        "upper": 0.65
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 3, Visceral disease without prior chemotherapy for advanced breast cancer",
+        "text": "HR (95% CI) | 0.50 (0.38–0.65) | 0.46 (0.32–0.65) | 0.34 (0.22–0.52) | 0.57 (0.37–0.88) | 0.48 (0.33–0.71) | 0.50 (0.31–0.80) | 0.47 (0.27–0.84) | 0.44 (0.22–0.87)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + FUL(n = 206) | PBO + FUL(n = 105) | PAL + FUL(n = 129) | PBO + FUL(n = 62) | PAL + FUL(n = 85) | PBO + FUL(n = 44) | PAL + FUL(n = 77) | PBO + FUL(n = 43) | PAL + FUL(n = 141) | PBO + FUL(n = 69) | PAL + FUL(n = 105) | PBO + FUL(n = 48) | PAL + FUL(n = 76) | PBO + FUL(n = 31) | PAL + FUL(n = 36) | PBO + FUL(n = 21)"
+      },
+      "nAnalysed": 191,
+      "context": {
+        "location": "Results, Efficacy by Visceral or Nonvisceral Disease Status",
+        "text": "In patients with visceral disease who had not received prior chemotherapy for ABC (n = 191), median OS was 29.5 and 25.2 months in the palbociclib and placebo arms, respectively (hazard ratio, 0.78; 95% CI, 0.54–1.15)."
+      }
+    },
+    {
+      "id": "34037282-pfs-visc-no-ct-med",
+      "cohort": "p667-pal3-visceral-no-ct",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival, visceral disease without prior chemotherapy for advanced breast cancer",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and visceral disease without prior chemotherapy for advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Visceral disease without prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-visceral"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 129,
+          "median": 10.2
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 62,
+          "median": 3.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 3, Visceral disease without prior chemotherapy for advanced breast cancer",
+        "text": "mPFS, mo | 9.2 | 3.5 | 10.2 | 3.5 | 11.1 | 3.5 | 7.6 | 2.9 | 16.6 | 5.6 | NR | 9.2 | NR | 9.2 | 11.3 | 3.8"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + FUL(n = 206) | PBO + FUL(n = 105) | PAL + FUL(n = 129) | PBO + FUL(n = 62) | PAL + FUL(n = 85) | PBO + FUL(n = 44) | PAL + FUL(n = 77) | PBO + FUL(n = 43) | PAL + FUL(n = 141) | PBO + FUL(n = 69) | PAL + FUL(n = 105) | PBO + FUL(n = 48) | PAL + FUL(n = 76) | PBO + FUL(n = 31) | PAL + FUL(n = 36) | PBO + FUL(n = 21)"
+      }
+    },
+    {
+      "id": "34037282-os-visc-ct-hr",
+      "cohort": "p667-pal3-visceral-ct",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival, visceral disease with prior chemotherapy for advanced breast cancer",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and visceral disease with prior chemotherapy for advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Visceral disease with prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-visceral"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 1.0,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.65,
+        "upper": 1.54
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 3, Visceral disease with prior chemotherapy for advanced breast cancer",
+        "text": "HR (95% CI) | 0.85 (0.64–1.13) | 0.78 (0.54–1.15) | 0.74 (0.47–1.15) | 1.00 (0.65–1.54) | 0.69 (0.46–1.04) | 0.69 (0.42–1.12) | 0.66 (0.37–1.16) | 0.74 (0.35–1.57)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + FUL(n = 206) | PBO + FUL(n = 105) | PAL + FUL(n = 129) | PBO + FUL(n = 62) | PAL + FUL(n = 85) | PBO + FUL(n = 44) | PAL + FUL(n = 77) | PBO + FUL(n = 43) | PAL + FUL(n = 141) | PBO + FUL(n = 69) | PAL + FUL(n = 105) | PBO + FUL(n = 48) | PAL + FUL(n = 76) | PBO + FUL(n = 31) | PAL + FUL(n = 36) | PBO + FUL(n = 21)"
+      }
+    },
+    {
+      "id": "34037282-os-visc-ct-med",
+      "cohort": "p667-pal3-visceral-ct",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival, visceral disease with prior chemotherapy for advanced breast cancer",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and visceral disease with prior chemotherapy for advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Visceral disease with prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-visceral"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 77,
+          "median": 24.1
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 43,
+          "median": 21.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 3, Visceral disease with prior chemotherapy for advanced breast cancer",
+        "text": "mOS, mo | 27.6 | 24.7 | 29.5 | 25.2 | 28.8 | 24.7 | 24.1 | 21.4 | 46.9 | 35.4 | 46.9 | 37.9 | 46.9 | 35.4 | 45.8 | 28.0"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + FUL(n = 206) | PBO + FUL(n = 105) | PAL + FUL(n = 129) | PBO + FUL(n = 62) | PAL + FUL(n = 85) | PBO + FUL(n = 44) | PAL + FUL(n = 77) | PBO + FUL(n = 43) | PAL + FUL(n = 141) | PBO + FUL(n = 69) | PAL + FUL(n = 105) | PBO + FUL(n = 48) | PAL + FUL(n = 76) | PBO + FUL(n = 31) | PAL + FUL(n = 36) | PBO + FUL(n = 21)"
+      }
+    },
+    {
+      "id": "34037282-pfs-visc-ct-hr",
+      "cohort": "p667-pal3-visceral-ct",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival, visceral disease with prior chemotherapy for advanced breast cancer",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and visceral disease with prior chemotherapy for advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Visceral disease with prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-visceral"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 0.88
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 3, Visceral disease with prior chemotherapy for advanced breast cancer",
+        "text": "HR (95% CI) | 0.50 (0.38–0.65) | 0.46 (0.32–0.65) | 0.34 (0.22–0.52) | 0.57 (0.37–0.88) | 0.48 (0.33–0.71) | 0.50 (0.31–0.80) | 0.47 (0.27–0.84) | 0.44 (0.22–0.87)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + FUL(n = 206) | PBO + FUL(n = 105) | PAL + FUL(n = 129) | PBO + FUL(n = 62) | PAL + FUL(n = 85) | PBO + FUL(n = 44) | PAL + FUL(n = 77) | PBO + FUL(n = 43) | PAL + FUL(n = 141) | PBO + FUL(n = 69) | PAL + FUL(n = 105) | PBO + FUL(n = 48) | PAL + FUL(n = 76) | PBO + FUL(n = 31) | PAL + FUL(n = 36) | PBO + FUL(n = 21)"
+      }
+    },
+    {
+      "id": "34037282-pfs-visc-ct-med",
+      "cohort": "p667-pal3-visceral-ct",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival, visceral disease with prior chemotherapy for advanced breast cancer",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and visceral disease with prior chemotherapy for advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Visceral disease with prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-visceral"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 77,
+          "median": 7.6
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 43,
+          "median": 2.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 3, Visceral disease with prior chemotherapy for advanced breast cancer",
+        "text": "mPFS, mo | 9.2 | 3.5 | 10.2 | 3.5 | 11.1 | 3.5 | 7.6 | 2.9 | 16.6 | 5.6 | NR | 9.2 | NR | 9.2 | 11.3 | 3.8"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + FUL(n = 206) | PBO + FUL(n = 105) | PAL + FUL(n = 129) | PBO + FUL(n = 62) | PAL + FUL(n = 85) | PBO + FUL(n = 44) | PAL + FUL(n = 77) | PBO + FUL(n = 43) | PAL + FUL(n = 141) | PBO + FUL(n = 69) | PAL + FUL(n = 105) | PBO + FUL(n = 48) | PAL + FUL(n = 76) | PBO + FUL(n = 31) | PAL + FUL(n = 36) | PBO + FUL(n = 21)"
+      }
+    },
+    {
+      "id": "34037282-os-nonvisc-hr",
+      "cohort": "p667-pal3-nonvisceral",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival, nonvisceral disease",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and nonvisceral disease",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Nonvisceral disease",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.46,
+        "upper": 1.04
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 3, Nonvisceral disease",
+        "text": "HR (95% CI) | 0.85 (0.64–1.13) | 0.78 (0.54–1.15) | 0.74 (0.47–1.15) | 1.00 (0.65–1.54) | 0.69 (0.46–1.04) | 0.69 (0.42–1.12) | 0.66 (0.37–1.16) | 0.74 (0.35–1.57)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + FUL(n = 206) | PBO + FUL(n = 105) | PAL + FUL(n = 129) | PBO + FUL(n = 62) | PAL + FUL(n = 85) | PBO + FUL(n = 44) | PAL + FUL(n = 77) | PBO + FUL(n = 43) | PAL + FUL(n = 141) | PBO + FUL(n = 69) | PAL + FUL(n = 105) | PBO + FUL(n = 48) | PAL + FUL(n = 76) | PBO + FUL(n = 31) | PAL + FUL(n = 36) | PBO + FUL(n = 21)"
+      },
+      "nAnalysed": 210,
+      "context": {
+        "location": "Results, Efficacy by Visceral or Nonvisceral Disease Status",
+        "text": "For patients with nonvisceral disease (n = 210), median OS was 46.9 months with palbociclib plus fulvestrant and 35.4 months with placebo plus fulvestrant (hazard ratio, 0.69; 95% CI, 0.46–1.04)."
+      }
+    },
+    {
+      "id": "34037282-os-nonvisc-med",
+      "cohort": "p667-pal3-nonvisceral",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival, nonvisceral disease",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and nonvisceral disease",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Nonvisceral disease",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 141,
+          "median": 46.9
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 69,
+          "median": 35.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 3, Nonvisceral disease",
+        "text": "mOS, mo | 27.6 | 24.7 | 29.5 | 25.2 | 28.8 | 24.7 | 24.1 | 21.4 | 46.9 | 35.4 | 46.9 | 37.9 | 46.9 | 35.4 | 45.8 | 28.0"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + FUL(n = 206) | PBO + FUL(n = 105) | PAL + FUL(n = 129) | PBO + FUL(n = 62) | PAL + FUL(n = 85) | PBO + FUL(n = 44) | PAL + FUL(n = 77) | PBO + FUL(n = 43) | PAL + FUL(n = 141) | PBO + FUL(n = 69) | PAL + FUL(n = 105) | PBO + FUL(n = 48) | PAL + FUL(n = 76) | PBO + FUL(n = 31) | PAL + FUL(n = 36) | PBO + FUL(n = 21)"
+      }
+    },
+    {
+      "id": "34037282-pfs-nonvisc-hr",
+      "cohort": "p667-pal3-nonvisceral",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival, nonvisceral disease",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and nonvisceral disease",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Nonvisceral disease",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.48,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.33,
+        "upper": 0.71
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 3, Nonvisceral disease",
+        "text": "HR (95% CI) | 0.50 (0.38–0.65) | 0.46 (0.32–0.65) | 0.34 (0.22–0.52) | 0.57 (0.37–0.88) | 0.48 (0.33–0.71) | 0.50 (0.31–0.80) | 0.47 (0.27–0.84) | 0.44 (0.22–0.87)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + FUL(n = 206) | PBO + FUL(n = 105) | PAL + FUL(n = 129) | PBO + FUL(n = 62) | PAL + FUL(n = 85) | PBO + FUL(n = 44) | PAL + FUL(n = 77) | PBO + FUL(n = 43) | PAL + FUL(n = 141) | PBO + FUL(n = 69) | PAL + FUL(n = 105) | PBO + FUL(n = 48) | PAL + FUL(n = 76) | PBO + FUL(n = 31) | PAL + FUL(n = 36) | PBO + FUL(n = 21)"
+      },
+      "nAnalysed": 210,
+      "context": {
+        "location": "Results, Efficacy by Visceral or Nonvisceral Disease Status",
+        "text": "For patients with nonvisceral disease (n = 210), median OS was 46.9 months with palbociclib plus fulvestrant and 35.4 months with placebo plus fulvestrant (hazard ratio, 0.69; 95% CI, 0.46–1.04)."
+      }
+    },
+    {
+      "id": "34037282-pfs-nonvisc-med",
+      "cohort": "p667-pal3-nonvisceral",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival, nonvisceral disease",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and nonvisceral disease",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Nonvisceral disease",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 141,
+          "median": 16.6
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 69,
+          "median": 5.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 3, Nonvisceral disease",
+        "text": "mPFS, mo | 9.2 | 3.5 | 10.2 | 3.5 | 11.1 | 3.5 | 7.6 | 2.9 | 16.6 | 5.6 | NR | 9.2 | NR | 9.2 | 11.3 | 3.8"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + FUL(n = 206) | PBO + FUL(n = 105) | PAL + FUL(n = 129) | PBO + FUL(n = 62) | PAL + FUL(n = 85) | PBO + FUL(n = 44) | PAL + FUL(n = 77) | PBO + FUL(n = 43) | PAL + FUL(n = 141) | PBO + FUL(n = 69) | PAL + FUL(n = 105) | PBO + FUL(n = 48) | PAL + FUL(n = 76) | PBO + FUL(n = 31) | PAL + FUL(n = 36) | PBO + FUL(n = 21)"
+      }
+    },
+    {
+      "id": "34037282-os-nonvisc-no-ct-hr",
+      "cohort": "p667-pal3-nonvisceral-no-ct",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival, nonvisceral disease without prior chemotherapy for advanced breast cancer",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and nonvisceral disease without prior chemotherapy for advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Nonvisceral disease without prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-nonvisceral"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.42,
+        "upper": 1.12
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 3, Nonvisceral disease without prior chemotherapy for advanced breast cancer",
+        "text": "HR (95% CI) | 0.85 (0.64–1.13) | 0.78 (0.54–1.15) | 0.74 (0.47–1.15) | 1.00 (0.65–1.54) | 0.69 (0.46–1.04) | 0.69 (0.42–1.12) | 0.66 (0.37–1.16) | 0.74 (0.35–1.57)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + FUL(n = 206) | PBO + FUL(n = 105) | PAL + FUL(n = 129) | PBO + FUL(n = 62) | PAL + FUL(n = 85) | PBO + FUL(n = 44) | PAL + FUL(n = 77) | PBO + FUL(n = 43) | PAL + FUL(n = 141) | PBO + FUL(n = 69) | PAL + FUL(n = 105) | PBO + FUL(n = 48) | PAL + FUL(n = 76) | PBO + FUL(n = 31) | PAL + FUL(n = 36) | PBO + FUL(n = 21)"
+      },
+      "nAnalysed": 153,
+      "context": {
+        "location": "Results, Efficacy by Visceral or Nonvisceral Disease Status",
+        "text": "Patients with nonvisceral disease and no prior chemotherapy in the advanced setting (n = 153) had a median OS of 46.9 and 37.9 months in the palbociclib and placebo arms, respectively (hazard ratio, 0.69; 95% CI, 0.42–1.12)."
+      }
+    },
+    {
+      "id": "34037282-os-nonvisc-no-ct-med",
+      "cohort": "p667-pal3-nonvisceral-no-ct",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival, nonvisceral disease without prior chemotherapy for advanced breast cancer",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and nonvisceral disease without prior chemotherapy for advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Nonvisceral disease without prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-nonvisceral"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 105,
+          "median": 46.9
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 48,
+          "median": 37.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 3, Nonvisceral disease without prior chemotherapy for advanced breast cancer",
+        "text": "mOS, mo | 27.6 | 24.7 | 29.5 | 25.2 | 28.8 | 24.7 | 24.1 | 21.4 | 46.9 | 35.4 | 46.9 | 37.9 | 46.9 | 35.4 | 45.8 | 28.0"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + FUL(n = 206) | PBO + FUL(n = 105) | PAL + FUL(n = 129) | PBO + FUL(n = 62) | PAL + FUL(n = 85) | PBO + FUL(n = 44) | PAL + FUL(n = 77) | PBO + FUL(n = 43) | PAL + FUL(n = 141) | PBO + FUL(n = 69) | PAL + FUL(n = 105) | PBO + FUL(n = 48) | PAL + FUL(n = 76) | PBO + FUL(n = 31) | PAL + FUL(n = 36) | PBO + FUL(n = 21)"
+      }
+    },
+    {
+      "id": "34037282-pfs-nonvisc-no-ct-hr",
+      "cohort": "p667-pal3-nonvisceral-no-ct",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival, nonvisceral disease without prior chemotherapy for advanced breast cancer",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and nonvisceral disease without prior chemotherapy for advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Nonvisceral disease without prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-nonvisceral"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.5,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.31,
+        "upper": 0.8
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 3, Nonvisceral disease without prior chemotherapy for advanced breast cancer",
+        "text": "HR (95% CI) | 0.50 (0.38–0.65) | 0.46 (0.32–0.65) | 0.34 (0.22–0.52) | 0.57 (0.37–0.88) | 0.48 (0.33–0.71) | 0.50 (0.31–0.80) | 0.47 (0.27–0.84) | 0.44 (0.22–0.87)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + FUL(n = 206) | PBO + FUL(n = 105) | PAL + FUL(n = 129) | PBO + FUL(n = 62) | PAL + FUL(n = 85) | PBO + FUL(n = 44) | PAL + FUL(n = 77) | PBO + FUL(n = 43) | PAL + FUL(n = 141) | PBO + FUL(n = 69) | PAL + FUL(n = 105) | PBO + FUL(n = 48) | PAL + FUL(n = 76) | PBO + FUL(n = 31) | PAL + FUL(n = 36) | PBO + FUL(n = 21)"
+      },
+      "nAnalysed": 153,
+      "context": {
+        "location": "Results, Efficacy by Visceral or Nonvisceral Disease Status",
+        "text": "Patients with nonvisceral disease and no prior chemotherapy in the advanced setting (n = 153) had a median OS of 46.9 and 37.9 months in the palbociclib and placebo arms, respectively (hazard ratio, 0.69; 95% CI, 0.42–1.12)."
+      }
+    },
+    {
+      "id": "34037282-pfs-nonvisc-no-ct-med",
+      "cohort": "p667-pal3-nonvisceral-no-ct",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival, nonvisceral disease without prior chemotherapy for advanced breast cancer",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and nonvisceral disease without prior chemotherapy for advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Nonvisceral disease without prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-nonvisceral"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 105,
+          "median": "not-reached"
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 48,
+          "median": 9.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 3, Nonvisceral disease without prior chemotherapy for advanced breast cancer",
+        "text": "mPFS, mo | 9.2 | 3.5 | 10.2 | 3.5 | 11.1 | 3.5 | 7.6 | 2.9 | 16.6 | 5.6 | NR | 9.2 | NR | 9.2 | 11.3 | 3.8"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + FUL(n = 206) | PBO + FUL(n = 105) | PAL + FUL(n = 129) | PBO + FUL(n = 62) | PAL + FUL(n = 85) | PBO + FUL(n = 44) | PAL + FUL(n = 77) | PBO + FUL(n = 43) | PAL + FUL(n = 141) | PBO + FUL(n = 69) | PAL + FUL(n = 105) | PBO + FUL(n = 48) | PAL + FUL(n = 76) | PBO + FUL(n = 31) | PAL + FUL(n = 36) | PBO + FUL(n = 21)"
+      }
+    },
+    {
+      "id": "34037282-os-nonvisc-ct-hr",
+      "cohort": "p667-pal3-nonvisceral-ct",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival, nonvisceral disease with prior chemotherapy for advanced breast cancer",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and nonvisceral disease with prior chemotherapy for advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Nonvisceral disease with prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-nonvisceral"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.35,
+        "upper": 1.57
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 3, Nonvisceral disease with prior chemotherapy for advanced breast cancer",
+        "text": "HR (95% CI) | 0.85 (0.64–1.13) | 0.78 (0.54–1.15) | 0.74 (0.47–1.15) | 1.00 (0.65–1.54) | 0.69 (0.46–1.04) | 0.69 (0.42–1.12) | 0.66 (0.37–1.16) | 0.74 (0.35–1.57)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + FUL(n = 206) | PBO + FUL(n = 105) | PAL + FUL(n = 129) | PBO + FUL(n = 62) | PAL + FUL(n = 85) | PBO + FUL(n = 44) | PAL + FUL(n = 77) | PBO + FUL(n = 43) | PAL + FUL(n = 141) | PBO + FUL(n = 69) | PAL + FUL(n = 105) | PBO + FUL(n = 48) | PAL + FUL(n = 76) | PBO + FUL(n = 31) | PAL + FUL(n = 36) | PBO + FUL(n = 21)"
+      }
+    },
+    {
+      "id": "34037282-os-nonvisc-ct-med",
+      "cohort": "p667-pal3-nonvisceral-ct",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival, nonvisceral disease with prior chemotherapy for advanced breast cancer",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and nonvisceral disease with prior chemotherapy for advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Nonvisceral disease with prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-nonvisceral"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 36,
+          "median": 45.8
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 21,
+          "median": 28.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 3, Nonvisceral disease with prior chemotherapy for advanced breast cancer",
+        "text": "mOS, mo | 27.6 | 24.7 | 29.5 | 25.2 | 28.8 | 24.7 | 24.1 | 21.4 | 46.9 | 35.4 | 46.9 | 37.9 | 46.9 | 35.4 | 45.8 | 28.0"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + FUL(n = 206) | PBO + FUL(n = 105) | PAL + FUL(n = 129) | PBO + FUL(n = 62) | PAL + FUL(n = 85) | PBO + FUL(n = 44) | PAL + FUL(n = 77) | PBO + FUL(n = 43) | PAL + FUL(n = 141) | PBO + FUL(n = 69) | PAL + FUL(n = 105) | PBO + FUL(n = 48) | PAL + FUL(n = 76) | PBO + FUL(n = 31) | PAL + FUL(n = 36) | PBO + FUL(n = 21)"
+      }
+    },
+    {
+      "id": "34037282-pfs-nonvisc-ct-hr",
+      "cohort": "p667-pal3-nonvisceral-ct",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival, nonvisceral disease with prior chemotherapy for advanced breast cancer",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and nonvisceral disease with prior chemotherapy for advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Nonvisceral disease with prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-nonvisceral"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.44,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.22,
+        "upper": 0.87
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 3, Nonvisceral disease with prior chemotherapy for advanced breast cancer",
+        "text": "HR (95% CI) | 0.50 (0.38–0.65) | 0.46 (0.32–0.65) | 0.34 (0.22–0.52) | 0.57 (0.37–0.88) | 0.48 (0.33–0.71) | 0.50 (0.31–0.80) | 0.47 (0.27–0.84) | 0.44 (0.22–0.87)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + FUL(n = 206) | PBO + FUL(n = 105) | PAL + FUL(n = 129) | PBO + FUL(n = 62) | PAL + FUL(n = 85) | PBO + FUL(n = 44) | PAL + FUL(n = 77) | PBO + FUL(n = 43) | PAL + FUL(n = 141) | PBO + FUL(n = 69) | PAL + FUL(n = 105) | PBO + FUL(n = 48) | PAL + FUL(n = 76) | PBO + FUL(n = 31) | PAL + FUL(n = 36) | PBO + FUL(n = 21)"
+      }
+    },
+    {
+      "id": "34037282-pfs-nonvisc-ct-med",
+      "cohort": "p667-pal3-nonvisceral-ct",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival, nonvisceral disease with prior chemotherapy for advanced breast cancer",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and nonvisceral disease with prior chemotherapy for advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Nonvisceral disease with prior chemotherapy for advanced breast cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-nonvisceral"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 36,
+          "median": 11.3
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 21,
+          "median": 3.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 3, Nonvisceral disease with prior chemotherapy for advanced breast cancer",
+        "text": "mPFS, mo | 9.2 | 3.5 | 10.2 | 3.5 | 11.1 | 3.5 | 7.6 | 2.9 | 16.6 | 5.6 | NR | 9.2 | NR | 9.2 | 11.3 | 3.8"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + FUL(n = 206) | PBO + FUL(n = 105) | PAL + FUL(n = 129) | PBO + FUL(n = 62) | PAL + FUL(n = 85) | PBO + FUL(n = 44) | PAL + FUL(n = 77) | PBO + FUL(n = 43) | PAL + FUL(n = 141) | PBO + FUL(n = 69) | PAL + FUL(n = 105) | PBO + FUL(n = 48) | PAL + FUL(n = 76) | PBO + FUL(n = 31) | PAL + FUL(n = 36) | PBO + FUL(n = 21)"
+      }
+    },
+    {
+      "id": "34037282-os-preperi-hr",
+      "cohort": "p667-pal3-preperi",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival, overall pre- or perimenopausal",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 overall pre- or perimenopausal patients with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Overall pre- or perimenopausal",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 1.07,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.61,
+        "upper": 1.86
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 4, Overall pre- or perimenopausal",
+        "text": "HR (95% CI) | 1.07 (0.61–1.86) | 0.73 (0.37–1.46) | 0.69 (0.34–1.40) | 0.73 (0.57–0.95) | 0.72 (0.54–0.97) | 0.76 (0.55–1.06)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "PAL + FUL(n = 72) | PBO + FUL(n = 36) | PAL + FUL(n = 51) | PBO + FUL(n = 25) | PAL + FUL(n = 49) | PBO + FUL(n = 24) | PAL + FUL(n = 275) | PBO + FUL(n = 138) | PAL + FUL(n = 223) | PBO + FUL(n = 111) | PAL + FUL(n = 185) | PBO + FUL(n = 86)"
+      },
+      "nAnalysed": 108,
+      "context": {
+        "location": "Results, Efficacy in Patients by Menopausal Status",
+        "text": "In the overall population, median OS in pre‐ and perimenopausal patients (n = 108) was 38.0 months in both treatment arms (hazard ratio, 1.07; 95% CI, 0.61–1.86) [8], and median PFS was 11.3 months with palbociclib plus fulvestrant and 5.6 months with placebo plus fulvestrant (hazard ratio, 0.46; 95% CI, 0.28–0.75)."
+      }
+    },
+    {
+      "id": "34037282-os-preperi-med",
+      "cohort": "p667-pal3-preperi",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival, overall pre- or perimenopausal",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 overall pre- or perimenopausal patients with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Overall pre- or perimenopausal",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 72,
+          "median": 38.0
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 36,
+          "median": 38.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 4, Overall pre- or perimenopausal",
+        "text": "mOS, mo | 38.0 | 38.0 | 48.3 | 34.6 | 48.3 | 34.6 | 34.8 | 27.1 | 38.8 | 29.7 | 37.3 | 29.5"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "PAL + FUL(n = 72) | PBO + FUL(n = 36) | PAL + FUL(n = 51) | PBO + FUL(n = 25) | PAL + FUL(n = 49) | PBO + FUL(n = 24) | PAL + FUL(n = 275) | PBO + FUL(n = 138) | PAL + FUL(n = 223) | PBO + FUL(n = 111) | PAL + FUL(n = 185) | PBO + FUL(n = 86)"
+      }
+    },
+    {
+      "id": "34037282-pfs-preperi-hr",
+      "cohort": "p667-pal3-preperi",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival, overall pre- or perimenopausal",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 overall pre- or perimenopausal patients with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Overall pre- or perimenopausal",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.46,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.28,
+        "upper": 0.75
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 4, Overall pre- or perimenopausal",
+        "text": "HR (95% CI) | 0.46 (0.28–0.75) | 0.38 (0.21–0.68) | 0.39 (0.21–0.72) | 0.52 (0.40–0.66) | 0.49 (0.37–0.65) | 0.53 (0.39–0.73)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "PAL + FUL(n = 72) | PBO + FUL(n = 36) | PAL + FUL(n = 51) | PBO + FUL(n = 25) | PAL + FUL(n = 49) | PBO + FUL(n = 24) | PAL + FUL(n = 275) | PBO + FUL(n = 138) | PAL + FUL(n = 223) | PBO + FUL(n = 111) | PAL + FUL(n = 185) | PBO + FUL(n = 86)"
+      },
+      "nAnalysed": 108,
+      "context": {
+        "location": "Results, Efficacy in Patients by Menopausal Status",
+        "text": "In the overall population, median OS in pre‐ and perimenopausal patients (n = 108) was 38.0 months in both treatment arms (hazard ratio, 1.07; 95% CI, 0.61–1.86) [8], and median PFS was 11.3 months with palbociclib plus fulvestrant and 5.6 months with placebo plus fulvestrant (hazard ratio, 0.46; 95% CI, 0.28–0.75)."
+      }
+    },
+    {
+      "id": "34037282-pfs-preperi-med",
+      "cohort": "p667-pal3-preperi",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival, overall pre- or perimenopausal",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 overall pre- or perimenopausal patients with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Overall pre- or perimenopausal",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 72,
+          "median": 11.3
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 36,
+          "median": 5.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 4, Overall pre- or perimenopausal",
+        "text": "mPFS, mo | 11.3 | 5.6 | 13.6 | 5.6 | 15.0 | 5.6 | 11.2 | 3.9 | 11.4 | 3.8 | 11.3 | 5.4"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "PAL + FUL(n = 72) | PBO + FUL(n = 36) | PAL + FUL(n = 51) | PBO + FUL(n = 25) | PAL + FUL(n = 49) | PBO + FUL(n = 24) | PAL + FUL(n = 275) | PBO + FUL(n = 138) | PAL + FUL(n = 223) | PBO + FUL(n = 111) | PAL + FUL(n = 185) | PBO + FUL(n = 86)"
+      }
+    },
+    {
+      "id": "34037282-os-preperi-ets-hr",
+      "cohort": "p667-pal3-preperi-ets",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival, endocrine-sensitive pre- or perimenopausal",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 endocrine-sensitive pre- or perimenopausal patients with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Endocrine-sensitive pre- or perimenopausal",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-preperi"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 1.46
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 4, Endocrine-sensitive pre- or perimenopausal",
+        "text": "HR (95% CI) | 1.07 (0.61–1.86) | 0.73 (0.37–1.46) | 0.69 (0.34–1.40) | 0.73 (0.57–0.95) | 0.72 (0.54–0.97) | 0.76 (0.55–1.06)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "PAL + FUL(n = 72) | PBO + FUL(n = 36) | PAL + FUL(n = 51) | PBO + FUL(n = 25) | PAL + FUL(n = 49) | PBO + FUL(n = 24) | PAL + FUL(n = 275) | PBO + FUL(n = 138) | PAL + FUL(n = 223) | PBO + FUL(n = 111) | PAL + FUL(n = 185) | PBO + FUL(n = 86)"
+      },
+      "nAnalysed": 76,
+      "context": {
+        "location": "Results, Efficacy in Patients by Menopausal Status",
+        "text": "Pre‐ and perimenopausal patients with prior sensitivity to ET (n = 76) also derived clinical benefit from palbociclib plus fulvestrant (OS: 48.3 vs. 34.6 months; hazard ratio, 0.73; 95% CI, 0.37–1.46; PFS: 13.6 vs. 5.6 months; hazard ratio, 0.38; 95% CI, 0.21–0.68)."
+      }
+    },
+    {
+      "id": "34037282-os-preperi-ets-med",
+      "cohort": "p667-pal3-preperi-ets",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival, endocrine-sensitive pre- or perimenopausal",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 endocrine-sensitive pre- or perimenopausal patients with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Endocrine-sensitive pre- or perimenopausal",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-preperi"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 51,
+          "median": 48.3
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 25,
+          "median": 34.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 4, Endocrine-sensitive pre- or perimenopausal",
+        "text": "mOS, mo | 38.0 | 38.0 | 48.3 | 34.6 | 48.3 | 34.6 | 34.8 | 27.1 | 38.8 | 29.7 | 37.3 | 29.5"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "PAL + FUL(n = 72) | PBO + FUL(n = 36) | PAL + FUL(n = 51) | PBO + FUL(n = 25) | PAL + FUL(n = 49) | PBO + FUL(n = 24) | PAL + FUL(n = 275) | PBO + FUL(n = 138) | PAL + FUL(n = 223) | PBO + FUL(n = 111) | PAL + FUL(n = 185) | PBO + FUL(n = 86)"
+      }
+    },
+    {
+      "id": "34037282-pfs-preperi-ets-hr",
+      "cohort": "p667-pal3-preperi-ets",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival, endocrine-sensitive pre- or perimenopausal",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 endocrine-sensitive pre- or perimenopausal patients with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Endocrine-sensitive pre- or perimenopausal",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-preperi"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.38,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.21,
+        "upper": 0.68
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 4, Endocrine-sensitive pre- or perimenopausal",
+        "text": "HR (95% CI) | 0.46 (0.28–0.75) | 0.38 (0.21–0.68) | 0.39 (0.21–0.72) | 0.52 (0.40–0.66) | 0.49 (0.37–0.65) | 0.53 (0.39–0.73)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "PAL + FUL(n = 72) | PBO + FUL(n = 36) | PAL + FUL(n = 51) | PBO + FUL(n = 25) | PAL + FUL(n = 49) | PBO + FUL(n = 24) | PAL + FUL(n = 275) | PBO + FUL(n = 138) | PAL + FUL(n = 223) | PBO + FUL(n = 111) | PAL + FUL(n = 185) | PBO + FUL(n = 86)"
+      },
+      "nAnalysed": 76,
+      "context": {
+        "location": "Results, Efficacy in Patients by Menopausal Status",
+        "text": "Pre‐ and perimenopausal patients with prior sensitivity to ET (n = 76) also derived clinical benefit from palbociclib plus fulvestrant (OS: 48.3 vs. 34.6 months; hazard ratio, 0.73; 95% CI, 0.37–1.46; PFS: 13.6 vs. 5.6 months; hazard ratio, 0.38; 95% CI, 0.21–0.68)."
+      }
+    },
+    {
+      "id": "34037282-pfs-preperi-ets-med",
+      "cohort": "p667-pal3-preperi-ets",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival, endocrine-sensitive pre- or perimenopausal",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 endocrine-sensitive pre- or perimenopausal patients with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Endocrine-sensitive pre- or perimenopausal",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-preperi"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 51,
+          "median": 13.6
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 25,
+          "median": 5.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 4, Endocrine-sensitive pre- or perimenopausal",
+        "text": "mPFS, mo | 11.3 | 5.6 | 13.6 | 5.6 | 15.0 | 5.6 | 11.2 | 3.9 | 11.4 | 3.8 | 11.3 | 5.4"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "PAL + FUL(n = 72) | PBO + FUL(n = 36) | PAL + FUL(n = 51) | PBO + FUL(n = 25) | PAL + FUL(n = 49) | PBO + FUL(n = 24) | PAL + FUL(n = 275) | PBO + FUL(n = 138) | PAL + FUL(n = 223) | PBO + FUL(n = 111) | PAL + FUL(n = 185) | PBO + FUL(n = 86)"
+      }
+    },
+    {
+      "id": "34037282-os-preperi-no-ct-hr",
+      "cohort": "p667-pal3-preperi-no-ct",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival, pre- or perimenopausal without prior chemotherapy",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 pre- or perimenopausal without prior chemotherapy patients with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Pre- or perimenopausal without prior chemotherapy",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-preperi"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.34,
+        "upper": 1.4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 4, Pre- or perimenopausal without prior chemotherapy",
+        "text": "HR (95% CI) | 1.07 (0.61–1.86) | 0.73 (0.37–1.46) | 0.69 (0.34–1.40) | 0.73 (0.57–0.95) | 0.72 (0.54–0.97) | 0.76 (0.55–1.06)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "PAL + FUL(n = 72) | PBO + FUL(n = 36) | PAL + FUL(n = 51) | PBO + FUL(n = 25) | PAL + FUL(n = 49) | PBO + FUL(n = 24) | PAL + FUL(n = 275) | PBO + FUL(n = 138) | PAL + FUL(n = 223) | PBO + FUL(n = 111) | PAL + FUL(n = 185) | PBO + FUL(n = 86)"
+      }
+    },
+    {
+      "id": "34037282-os-preperi-no-ct-med",
+      "cohort": "p667-pal3-preperi-no-ct",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival, pre- or perimenopausal without prior chemotherapy",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 pre- or perimenopausal without prior chemotherapy patients with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Pre- or perimenopausal without prior chemotherapy",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-preperi"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 49,
+          "median": 48.3
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 24,
+          "median": 34.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 4, Pre- or perimenopausal without prior chemotherapy",
+        "text": "mOS, mo | 38.0 | 38.0 | 48.3 | 34.6 | 48.3 | 34.6 | 34.8 | 27.1 | 38.8 | 29.7 | 37.3 | 29.5"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "PAL + FUL(n = 72) | PBO + FUL(n = 36) | PAL + FUL(n = 51) | PBO + FUL(n = 25) | PAL + FUL(n = 49) | PBO + FUL(n = 24) | PAL + FUL(n = 275) | PBO + FUL(n = 138) | PAL + FUL(n = 223) | PBO + FUL(n = 111) | PAL + FUL(n = 185) | PBO + FUL(n = 86)"
+      }
+    },
+    {
+      "id": "34037282-pfs-preperi-no-ct-hr",
+      "cohort": "p667-pal3-preperi-no-ct",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival, pre- or perimenopausal without prior chemotherapy",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 pre- or perimenopausal without prior chemotherapy patients with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Pre- or perimenopausal without prior chemotherapy",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-preperi"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.39,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.21,
+        "upper": 0.72
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 4, Pre- or perimenopausal without prior chemotherapy",
+        "text": "HR (95% CI) | 0.46 (0.28–0.75) | 0.38 (0.21–0.68) | 0.39 (0.21–0.72) | 0.52 (0.40–0.66) | 0.49 (0.37–0.65) | 0.53 (0.39–0.73)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "PAL + FUL(n = 72) | PBO + FUL(n = 36) | PAL + FUL(n = 51) | PBO + FUL(n = 25) | PAL + FUL(n = 49) | PBO + FUL(n = 24) | PAL + FUL(n = 275) | PBO + FUL(n = 138) | PAL + FUL(n = 223) | PBO + FUL(n = 111) | PAL + FUL(n = 185) | PBO + FUL(n = 86)"
+      }
+    },
+    {
+      "id": "34037282-pfs-preperi-no-ct-med",
+      "cohort": "p667-pal3-preperi-no-ct",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival, pre- or perimenopausal without prior chemotherapy",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 pre- or perimenopausal without prior chemotherapy patients with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Pre- or perimenopausal without prior chemotherapy",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-preperi"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 49,
+          "median": 15.0
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 24,
+          "median": 5.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 4, Pre- or perimenopausal without prior chemotherapy",
+        "text": "mPFS, mo | 11.3 | 5.6 | 13.6 | 5.6 | 15.0 | 5.6 | 11.2 | 3.9 | 11.4 | 3.8 | 11.3 | 5.4"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "PAL + FUL(n = 72) | PBO + FUL(n = 36) | PAL + FUL(n = 51) | PBO + FUL(n = 25) | PAL + FUL(n = 49) | PBO + FUL(n = 24) | PAL + FUL(n = 275) | PBO + FUL(n = 138) | PAL + FUL(n = 223) | PBO + FUL(n = 111) | PAL + FUL(n = 185) | PBO + FUL(n = 86)"
+      }
+    },
+    {
+      "id": "34037282-os-post-hr",
+      "cohort": "p667-pal3-post",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival, overall postmenopausal",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 overall postmenopausal patients with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Overall postmenopausal",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.57,
+        "upper": 0.95
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 4, Overall postmenopausal",
+        "text": "HR (95% CI) | 1.07 (0.61–1.86) | 0.73 (0.37–1.46) | 0.69 (0.34–1.40) | 0.73 (0.57–0.95) | 0.72 (0.54–0.97) | 0.76 (0.55–1.06)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "PAL + FUL(n = 72) | PBO + FUL(n = 36) | PAL + FUL(n = 51) | PBO + FUL(n = 25) | PAL + FUL(n = 49) | PBO + FUL(n = 24) | PAL + FUL(n = 275) | PBO + FUL(n = 138) | PAL + FUL(n = 223) | PBO + FUL(n = 111) | PAL + FUL(n = 185) | PBO + FUL(n = 86)"
+      },
+      "nAnalysed": 413,
+      "context": {
+        "location": "Results, Efficacy in Patients by Menopausal Status",
+        "text": "Both median OS and median PFS were prolonged for postmenopausal patients in the overall population (n = 413) who received palbociclib combination therapy (OS: hazard ratio, 0.73; 95% CI, 0.57–0.95; PFS: hazard ratio, 0.52; 95% CI, 0.40–0.66) [8]."
+      }
+    },
+    {
+      "id": "34037282-os-post-med",
+      "cohort": "p667-pal3-post",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival, overall postmenopausal",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 overall postmenopausal patients with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Overall postmenopausal",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 275,
+          "median": 34.8
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 138,
+          "median": 27.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 4, Overall postmenopausal",
+        "text": "mOS, mo | 38.0 | 38.0 | 48.3 | 34.6 | 48.3 | 34.6 | 34.8 | 27.1 | 38.8 | 29.7 | 37.3 | 29.5"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "PAL + FUL(n = 72) | PBO + FUL(n = 36) | PAL + FUL(n = 51) | PBO + FUL(n = 25) | PAL + FUL(n = 49) | PBO + FUL(n = 24) | PAL + FUL(n = 275) | PBO + FUL(n = 138) | PAL + FUL(n = 223) | PBO + FUL(n = 111) | PAL + FUL(n = 185) | PBO + FUL(n = 86)"
+      }
+    },
+    {
+      "id": "34037282-pfs-post-hr",
+      "cohort": "p667-pal3-post",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival, overall postmenopausal",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 overall postmenopausal patients with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Overall postmenopausal",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.52,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.4,
+        "upper": 0.66
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 4, Overall postmenopausal",
+        "text": "HR (95% CI) | 0.46 (0.28–0.75) | 0.38 (0.21–0.68) | 0.39 (0.21–0.72) | 0.52 (0.40–0.66) | 0.49 (0.37–0.65) | 0.53 (0.39–0.73)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "PAL + FUL(n = 72) | PBO + FUL(n = 36) | PAL + FUL(n = 51) | PBO + FUL(n = 25) | PAL + FUL(n = 49) | PBO + FUL(n = 24) | PAL + FUL(n = 275) | PBO + FUL(n = 138) | PAL + FUL(n = 223) | PBO + FUL(n = 111) | PAL + FUL(n = 185) | PBO + FUL(n = 86)"
+      },
+      "nAnalysed": 413,
+      "context": {
+        "location": "Results, Efficacy in Patients by Menopausal Status",
+        "text": "Both median OS and median PFS were prolonged for postmenopausal patients in the overall population (n = 413) who received palbociclib combination therapy (OS: hazard ratio, 0.73; 95% CI, 0.57–0.95; PFS: hazard ratio, 0.52; 95% CI, 0.40–0.66) [8]."
+      }
+    },
+    {
+      "id": "34037282-pfs-post-med",
+      "cohort": "p667-pal3-post",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival, overall postmenopausal",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 overall postmenopausal patients with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Overall postmenopausal",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-itt"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 275,
+          "median": 11.2
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 138,
+          "median": 3.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 4, Overall postmenopausal",
+        "text": "mPFS, mo | 11.3 | 5.6 | 13.6 | 5.6 | 15.0 | 5.6 | 11.2 | 3.9 | 11.4 | 3.8 | 11.3 | 5.4"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "PAL + FUL(n = 72) | PBO + FUL(n = 36) | PAL + FUL(n = 51) | PBO + FUL(n = 25) | PAL + FUL(n = 49) | PBO + FUL(n = 24) | PAL + FUL(n = 275) | PBO + FUL(n = 138) | PAL + FUL(n = 223) | PBO + FUL(n = 111) | PAL + FUL(n = 185) | PBO + FUL(n = 86)"
+      }
+    },
+    {
+      "id": "34037282-os-post-ets-hr",
+      "cohort": "p667-pal3-post-ets",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival, endocrine-sensitive postmenopausal",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 endocrine-sensitive postmenopausal patients with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Endocrine-sensitive postmenopausal",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-post"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 0.97
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 4, Endocrine-sensitive postmenopausal",
+        "text": "HR (95% CI) | 1.07 (0.61–1.86) | 0.73 (0.37–1.46) | 0.69 (0.34–1.40) | 0.73 (0.57–0.95) | 0.72 (0.54–0.97) | 0.76 (0.55–1.06)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "PAL + FUL(n = 72) | PBO + FUL(n = 36) | PAL + FUL(n = 51) | PBO + FUL(n = 25) | PAL + FUL(n = 49) | PBO + FUL(n = 24) | PAL + FUL(n = 275) | PBO + FUL(n = 138) | PAL + FUL(n = 223) | PBO + FUL(n = 111) | PAL + FUL(n = 185) | PBO + FUL(n = 86)"
+      }
+    },
+    {
+      "id": "34037282-os-post-ets-med",
+      "cohort": "p667-pal3-post-ets",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival, endocrine-sensitive postmenopausal",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 endocrine-sensitive postmenopausal patients with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Endocrine-sensitive postmenopausal",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-post"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 223,
+          "median": 38.8
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 111,
+          "median": 29.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 4, Endocrine-sensitive postmenopausal",
+        "text": "mOS, mo | 38.0 | 38.0 | 48.3 | 34.6 | 48.3 | 34.6 | 34.8 | 27.1 | 38.8 | 29.7 | 37.3 | 29.5"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "PAL + FUL(n = 72) | PBO + FUL(n = 36) | PAL + FUL(n = 51) | PBO + FUL(n = 25) | PAL + FUL(n = 49) | PBO + FUL(n = 24) | PAL + FUL(n = 275) | PBO + FUL(n = 138) | PAL + FUL(n = 223) | PBO + FUL(n = 111) | PAL + FUL(n = 185) | PBO + FUL(n = 86)"
+      }
+    },
+    {
+      "id": "34037282-pfs-post-ets-hr",
+      "cohort": "p667-pal3-post-ets",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival, endocrine-sensitive postmenopausal",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 endocrine-sensitive postmenopausal patients with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Endocrine-sensitive postmenopausal",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-post"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.49,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 0.65
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 4, Endocrine-sensitive postmenopausal",
+        "text": "HR (95% CI) | 0.46 (0.28–0.75) | 0.38 (0.21–0.68) | 0.39 (0.21–0.72) | 0.52 (0.40–0.66) | 0.49 (0.37–0.65) | 0.53 (0.39–0.73)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "PAL + FUL(n = 72) | PBO + FUL(n = 36) | PAL + FUL(n = 51) | PBO + FUL(n = 25) | PAL + FUL(n = 49) | PBO + FUL(n = 24) | PAL + FUL(n = 275) | PBO + FUL(n = 138) | PAL + FUL(n = 223) | PBO + FUL(n = 111) | PAL + FUL(n = 185) | PBO + FUL(n = 86)"
+      }
+    },
+    {
+      "id": "34037282-pfs-post-ets-med",
+      "cohort": "p667-pal3-post-ets",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival, endocrine-sensitive postmenopausal",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 endocrine-sensitive postmenopausal patients with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Endocrine-sensitive postmenopausal",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-post"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 223,
+          "median": 11.4
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 111,
+          "median": 3.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 4, Endocrine-sensitive postmenopausal",
+        "text": "mPFS, mo | 11.3 | 5.6 | 13.6 | 5.6 | 15.0 | 5.6 | 11.2 | 3.9 | 11.4 | 3.8 | 11.3 | 5.4"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "PAL + FUL(n = 72) | PBO + FUL(n = 36) | PAL + FUL(n = 51) | PBO + FUL(n = 25) | PAL + FUL(n = 49) | PBO + FUL(n = 24) | PAL + FUL(n = 275) | PBO + FUL(n = 138) | PAL + FUL(n = 223) | PBO + FUL(n = 111) | PAL + FUL(n = 185) | PBO + FUL(n = 86)"
+      }
+    },
+    {
+      "id": "34037282-os-post-no-ct-hr",
+      "cohort": "p667-pal3-post-no-ct",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival, postmenopausal without prior chemotherapy",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 postmenopausal without prior chemotherapy patients with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Postmenopausal without prior chemotherapy",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-post"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.76,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.55,
+        "upper": 1.06
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 4, Postmenopausal without prior chemotherapy",
+        "text": "HR (95% CI) | 1.07 (0.61–1.86) | 0.73 (0.37–1.46) | 0.69 (0.34–1.40) | 0.73 (0.57–0.95) | 0.72 (0.54–0.97) | 0.76 (0.55–1.06)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "PAL + FUL(n = 72) | PBO + FUL(n = 36) | PAL + FUL(n = 51) | PBO + FUL(n = 25) | PAL + FUL(n = 49) | PBO + FUL(n = 24) | PAL + FUL(n = 275) | PBO + FUL(n = 138) | PAL + FUL(n = 223) | PBO + FUL(n = 111) | PAL + FUL(n = 185) | PBO + FUL(n = 86)"
+      }
+    },
+    {
+      "id": "34037282-os-post-no-ct-med",
+      "cohort": "p667-pal3-post-no-ct",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival, postmenopausal without prior chemotherapy",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 postmenopausal without prior chemotherapy patients with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Postmenopausal without prior chemotherapy",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-post"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 185,
+          "median": 37.3
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 86,
+          "median": 29.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 4, Postmenopausal without prior chemotherapy",
+        "text": "mOS, mo | 38.0 | 38.0 | 48.3 | 34.6 | 48.3 | 34.6 | 34.8 | 27.1 | 38.8 | 29.7 | 37.3 | 29.5"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "PAL + FUL(n = 72) | PBO + FUL(n = 36) | PAL + FUL(n = 51) | PBO + FUL(n = 25) | PAL + FUL(n = 49) | PBO + FUL(n = 24) | PAL + FUL(n = 275) | PBO + FUL(n = 138) | PAL + FUL(n = 223) | PBO + FUL(n = 111) | PAL + FUL(n = 185) | PBO + FUL(n = 86)"
+      }
+    },
+    {
+      "id": "34037282-pfs-post-no-ct-hr",
+      "cohort": "p667-pal3-post-no-ct",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival, postmenopausal without prior chemotherapy",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 postmenopausal without prior chemotherapy patients with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Postmenopausal without prior chemotherapy",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-post"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Palbociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "estimate": 0.53,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.39,
+        "upper": 0.73
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 4, Postmenopausal without prior chemotherapy",
+        "text": "HR (95% CI) | 0.46 (0.28–0.75) | 0.38 (0.21–0.68) | 0.39 (0.21–0.72) | 0.52 (0.40–0.66) | 0.49 (0.37–0.65) | 0.53 (0.39–0.73)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "PAL + FUL(n = 72) | PBO + FUL(n = 36) | PAL + FUL(n = 51) | PBO + FUL(n = 25) | PAL + FUL(n = 49) | PBO + FUL(n = 24) | PAL + FUL(n = 275) | PBO + FUL(n = 138) | PAL + FUL(n = 223) | PBO + FUL(n = 111) | PAL + FUL(n = 185) | PBO + FUL(n = 86)"
+      }
+    },
+    {
+      "id": "34037282-pfs-post-no-ct-med",
+      "cohort": "p667-pal3-post-no-ct",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival, postmenopausal without prior chemotherapy",
+      "endpointType": "surrogate",
+      "population": "PALOMA-3 postmenopausal without prior chemotherapy patients with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Postmenopausal without prior chemotherapy",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-pal3-post"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "n": 185,
+          "median": 11.3
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "n": 86,
+          "median": 5.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Table 4, Postmenopausal without prior chemotherapy",
+        "text": "mPFS, mo | 11.3 | 5.6 | 13.6 | 5.6 | 15.0 | 5.6 | 11.2 | 3.9 | 11.4 | 3.8 | 11.3 | 5.4"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "PAL + FUL(n = 72) | PBO + FUL(n = 36) | PAL + FUL(n = 51) | PBO + FUL(n = 25) | PAL + FUL(n = 49) | PBO + FUL(n = 24) | PAL + FUL(n = 275) | PBO + FUL(n = 138) | PAL + FUL(n = 223) | PBO + FUL(n = 111) | PAL + FUL(n = 185) | PBO + FUL(n = 86)"
+      }
+    },
+    {
+      "id": "34037282-subsequent-tx",
+      "cohort": "p667-pal3-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Subsequent systemic anticancer therapy after discontinuation from study treatment",
+      "endpointType": "clinical",
+      "population": "PALOMA-3 overall randomised population with HR-positive, HER2-negative advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "assessment": "After discontinuation from study treatment as of April 13, 2018 cutoff",
+      "groups": [
+        {
+          "group": "Palbociclib plus fulvestrant",
+          "numerator": 249,
+          "denominator": 347
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "numerator": 140,
+          "denominator": 174
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8342589/",
+        "location": "Results, Subsequent Therapies",
+        "text": "A total of 249 patients (71.8%) in the palbociclib group and 140 (80.5%) patients in the placebo group received subsequent systemic anticancer therapy after discontinuation from study treatment (supplemental online Table 1)."
+      },
+      "context": {
+        "location": "Results, Baseline Demographic and Disease Characteristics",
+        "text": "The overall population in PALOMA‐3 comprised 521 randomized patients (palbociclib arm, n = 347; placebo arm, n = 174). This analysis used data from the cutoff dates of October 23, 2015 (PFS), and April 13, 2018 (OS)."
+      }
+    }
+  ],
+  "34062004": [
+    {
+      "id": "34062004-hr-pfs-hr",
+      "cohort": "p667-boston-hr",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (IRC-assessed), high-risk cytogenetics subgroup",
+      "endpointType": "surrogate",
+      "population": "BOSTON patients with previously treated multiple myeloma and high-risk cytogenetics",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "High-risk cytogenetics (del17p, t(4;14), t(14;16), or amp1q21 >=4 copies)",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-itt"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 141,
+      "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+      "referenceGroup": "Bortezomib and dexamethasone (Vd)",
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.47,
+        "upper": 1.14
+      },
+      "hypothesisTest": {
+        "pValue": 0.083,
+        "sidedness": "one-sided",
+        "test": "log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "Results, Efficacy",
+        "text": "Median PFS in the high‐risk group was longer for patients who received XVd (12.91 months) versus 8.61 months in those that received Vd (HR, 0.73; 95% CI, 0.47–1.14; one‐sided p = 0.083) (Figure 1(A))."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Of these, 141 (35.1%) patients had MM with high‐risk cytogenetics (XVd, n = 70; Vd, n = 71) and 261 (64.9%) had MM with standard‐risk cytogenetics (XVd, n = 125; Vd, n = 136)."
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "Among patients with high‐risk MM, median PFS was 12.91 months for XVd and 8.61 months for Vd (HR, 0.73 [95% CI, (0.4673, 1.1406)], p = 0.082)",
+        "note": "Abstract prints p = 0.082 and four-decimal CI (0.4673, 1.1406), whereas Results and Table 2 print one-sided p = 0.083 and 95% CI 0.47-1.14."
+      }
+    },
+    {
+      "id": "34062004-hr-pfs-med",
+      "cohort": "p667-boston-hr",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival (IRC-assessed), high-risk cytogenetics subgroup",
+      "endpointType": "surrogate",
+      "population": "BOSTON patients with previously treated multiple myeloma and high-risk cytogenetics",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "High-risk cytogenetics (del17p, t(4;14), t(14;16), or amp1q21 >=4 copies)",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-itt"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 141,
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+          "n": 70,
+          "median": 12.91
+        },
+        {
+          "group": "Bortezomib and dexamethasone (Vd)",
+          "n": 71,
+          "median": 8.61
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "TABLE 2, High-risk cytogenetics",
+        "text": "Median PFS | 12.91 | 8.61 | 16.62 | 9.46"
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": "XVd (n = 70) | Vd (n = 71) | XVd (n = 125) | Vd (n = 136)"
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Of these, 141 (35.1%) patients had MM with high‐risk cytogenetics (XVd, n = 70; Vd, n = 71) and 261 (64.9%) had MM with standard‐risk cytogenetics (XVd, n = 125; Vd, n = 136)."
+      }
+    },
+    {
+      "id": "34062004-hr-os-hr",
+      "cohort": "p667-boston-hr",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival, high-risk cytogenetics subgroup",
+      "endpointType": "clinical",
+      "population": "BOSTON patients with previously treated multiple myeloma and high-risk cytogenetics",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "High-risk cytogenetics",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-itt"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 141,
+      "followUp": {
+        "statistic": "median",
+        "value": 21,
+        "unit": "months"
+      },
+      "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+      "referenceGroup": "Bortezomib and dexamethasone (Vd)",
+      "estimate": 0.87,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 1.46
+      },
+      "hypothesisTest": {
+        "pValue": 0.304,
+        "sidedness": "one-sided",
+        "test": "log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "Results, Efficacy",
+        "text": "In the high‐risk subgroup, the HR for OS was 0.87 (XVd vs. Vd, 95% CI [0.52, 1.46], one‐sided p = 0.304)."
+      },
+      "context": {
+        "location": "Results, Patients and Efficacy",
+        "text": "Of these, 141 (35.1%) patients had MM with high‐risk cytogenetics (XVd, n = 70; Vd, n = 71) … limited follow up (median around 21 months for all groups)"
+      }
+    },
+    {
+      "id": "34062004-hr-os-med",
+      "cohort": "p667-boston-hr",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival, high-risk cytogenetics subgroup",
+      "endpointType": "clinical",
+      "population": "BOSTON patients with previously treated multiple myeloma and high-risk cytogenetics",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "High-risk cytogenetics",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-itt"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 21,
+        "unit": "months"
+      },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+          "n": 70,
+          "median": 22.87
+        },
+        {
+          "group": "Bortezomib and dexamethasone (Vd)",
+          "n": 71,
+          "median": 24.84
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "TABLE 2, High-risk cytogenetics",
+        "text": "Median OS, months | 22.87 | 24.84 | NR | NR"
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": "XVd (n = 70) | Vd (n = 71) | XVd (n = 125) | Vd (n = 136)"
+      },
+      "context": {
+        "location": "Results, Efficacy",
+        "text": "Despite patients in the trial being relatively early in their course of disease, the limited follow up (median around 21 months for all groups), and the ability for patients on Vd with objective progression to cross over to a selinexor containing regimen, the OS in the high‐ and standard‐risk subgroups tended to favor XVd:"
+      }
+    },
+    {
+      "id": "34062004-hr-orr",
+      "cohort": "p667-boston-hr",
+      "kind": "observed-proportion",
+      "endpoint": "Overall response rate (IRC-assessed), high-risk cytogenetics subgroup",
+      "endpointType": "surrogate",
+      "population": "BOSTON patients with previously treated multiple myeloma and high-risk cytogenetics",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "High-risk cytogenetics",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-itt"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "IRC-assessed per IMWG criteria",
+      "groups": [
+        {
+          "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+          "numerator": 55,
+          "denominator": 70
+        },
+        {
+          "group": "Bortezomib and dexamethasone (Vd)",
+          "numerator": 41,
+          "denominator": 71
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "TABLE 2, High-risk cytogenetics",
+        "text": "ORR, n (%) | 55 (78.6) | 41 (57.7) | 94 (75.2) | 88 (64.7)"
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": "XVd (n = 70) | Vd (n = 71) | XVd (n = 125) | Vd (n = 136)"
+      }
+    },
+    {
+      "id": "34062004-hr-orr-or",
+      "cohort": "p667-boston-hr",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Overall response rate (IRC-assessed), high-risk cytogenetics subgroup",
+      "endpointType": "surrogate",
+      "population": "BOSTON patients with previously treated multiple myeloma and high-risk cytogenetics",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "High-risk cytogenetics",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-itt"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 141,
+      "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+      "referenceGroup": "Bortezomib and dexamethasone (Vd)",
+      "estimate": 2.68,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.28,
+        "upper": 5.62
+      },
+      "hypothesisTest": {
+        "pValue": 0.004,
+        "sidedness": "one-sided",
+        "test": "Cochran-Mantel-Haenszel"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "TABLE 2, High-risk cytogenetics",
+        "text": "OR (95% CI) | 2.68 (1.28–5.62) | 1.65 (0.97–2.83)"
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": "XVd (n = 70) | Vd (n = 71) | XVd (n = 125) | Vd (n = 136)"
+      },
+      "context": {
+        "location": "Results, Efficacy",
+        "text": "The ORR was greater for XVd than for Vd in both the high‐risk (78.6% vs. 57.7%; one‐sided p = 0.004) and standard‐risk (75.2% vs. 64.7%; p = 0.033) subgroups (Table 2). ... Of these, 141 (35.1%) patients had MM with high‐risk cytogenetics (XVd, n = 70; Vd, n = 71)"
+      }
+    },
+    {
+      "id": "34062004-hr-scr",
+      "cohort": "p667-boston-hr",
+      "kind": "observed-proportion",
+      "endpoint": "Stringent complete response rate, high-risk cytogenetics subgroup",
+      "endpointType": "surrogate",
+      "population": "BOSTON patients with previously treated multiple myeloma and high-risk cytogenetics",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "High-risk cytogenetics",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-itt"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Best overall response, IRC-assessed per IMWG criteria",
+      "groups": [
+        {
+          "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+          "numerator": 4,
+          "denominator": 70
+        },
+        {
+          "group": "Bortezomib and dexamethasone (Vd)",
+          "numerator": 3,
+          "denominator": 71
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "TABLE 2, High-risk cytogenetics",
+        "text": "Stringent CR | 4 (5.7) | 3 (4.2) | 15 (12.0) | 10 (7.4)"
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": "XVd (n = 70) | Vd (n = 71) | XVd (n = 125) | Vd (n = 136)"
+      }
+    },
+    {
+      "id": "34062004-hr-ttnt-hr",
+      "cohort": "p667-boston-hr",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Time to next therapy, high-risk cytogenetics subgroup",
+      "endpointType": "clinical",
+      "population": "BOSTON patients with previously treated multiple myeloma and high-risk cytogenetics",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "High-risk cytogenetics",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-itt"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "post-treatment",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 141,
+      "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+      "referenceGroup": "Bortezomib and dexamethasone (Vd)",
+      "estimate": 0.64,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.42,
+        "upper": 0.97
+      },
+      "hypothesisTest": {
+        "pValue": 0.018,
+        "sidedness": "one-sided",
+        "test": "log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "TABLE 2, High-risk cytogenetics",
+        "text": "HR (95% CI) | 0.64 (0.42–0.97) | 0.71 (0.51–0.98)"
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": "XVd (n = 70) | Vd (n = 71) | XVd (n = 125) | Vd (n = 136)"
+      },
+      "context": {
+        "location": "Results, Patients and Efficacy",
+        "text": "Of these, 141 (35.1%) patients had MM with high‐risk cytogenetics (XVd, n = 70; Vd, n = 71) … Median TTNT was prolonged with XVd relative to Vd in both the high‐risk (14.03 vs. 8.61 months; one‐sided p = 0.018) and standard‐risk (18.23 vs. 11.73 months; one‐sided p = 0.018) subgroups (Table 2)."
+      }
+    },
+    {
+      "id": "34062004-sr-pfs-hr",
+      "cohort": "p667-boston-sr",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (IRC-assessed), standard-risk cytogenetics subgroup",
+      "endpointType": "surrogate",
+      "population": "BOSTON patients with previously treated multiple myeloma and standard-risk cytogenetics",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Standard-risk cytogenetics",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-itt"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 261,
+      "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+      "referenceGroup": "Bortezomib and dexamethasone (Vd)",
+      "estimate": 0.61,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.42,
+        "upper": 0.88
+      },
+      "hypothesisTest": {
+        "pValue": 0.004,
+        "sidedness": "one-sided",
+        "test": "log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "Results, Efficacy",
+        "text": "Among those with standard‐risk cytogenetics, median PFS was longer for XVd than for Vd: 16.62 versus 9.46 months (HR, 0.61; 95% CI, 0.42–0.88; one‐sided p = 0.004) (Figure 1(B))."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Of these, 141 (35.1%) patients had MM with high‐risk cytogenetics (XVd, n = 70; Vd, n = 71) and 261 (64.9%) had MM with standard‐risk cytogenetics (XVd, n = 125; Vd, n = 136)."
+      }
+    },
+    {
+      "id": "34062004-sr-pfs-med",
+      "cohort": "p667-boston-sr",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival (IRC-assessed), standard-risk cytogenetics subgroup",
+      "endpointType": "surrogate",
+      "population": "BOSTON patients with previously treated multiple myeloma and standard-risk cytogenetics",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Standard-risk cytogenetics",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-itt"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 261,
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+          "n": 125,
+          "median": 16.62
+        },
+        {
+          "group": "Bortezomib and dexamethasone (Vd)",
+          "n": 136,
+          "median": 9.46
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "TABLE 2, Standard-risk cytogenetics",
+        "text": "Median PFS | 12.91 | 8.61 | 16.62 | 9.46"
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": "XVd (n = 70) | Vd (n = 71) | XVd (n = 125) | Vd (n = 136)"
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Of these, 141 (35.1%) patients had MM with high‐risk cytogenetics (XVd, n = 70; Vd, n = 71) and 261 (64.9%) had MM with standard‐risk cytogenetics (XVd, n = 125; Vd, n = 136)."
+      }
+    },
+    {
+      "id": "34062004-sr-os-hr",
+      "cohort": "p667-boston-sr",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival, standard-risk cytogenetics subgroup",
+      "endpointType": "clinical",
+      "population": "BOSTON patients with previously treated multiple myeloma and standard-risk cytogenetics",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Standard-risk cytogenetics",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-itt"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 261,
+      "followUp": {
+        "statistic": "median",
+        "value": 21,
+        "unit": "months"
+      },
+      "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+      "referenceGroup": "Bortezomib and dexamethasone (Vd)",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.46,
+        "upper": 1.23
+      },
+      "hypothesisTest": {
+        "pValue": 0.129,
+        "sidedness": "one-sided",
+        "test": "log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "Results, Efficacy",
+        "text": "In the standard‐risk subgroup, the HR for OS was 0.75 (95% CI [0.46, 1.23], one‐sided p = 0.129)."
+      },
+      "context": {
+        "location": "Results, Patients and Efficacy",
+        "text": "and 261 (64.9%) had MM with standard‐risk cytogenetics (XVd, n = 125; Vd, n = 136). … limited follow up (median around 21 months for all groups)"
+      }
+    },
+    {
+      "id": "34062004-sr-orr",
+      "cohort": "p667-boston-sr",
+      "kind": "observed-proportion",
+      "endpoint": "Overall response rate (IRC-assessed), standard-risk cytogenetics subgroup",
+      "endpointType": "surrogate",
+      "population": "BOSTON patients with previously treated multiple myeloma and standard-risk cytogenetics",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Standard-risk cytogenetics",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-itt"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "IRC-assessed per IMWG criteria",
+      "groups": [
+        {
+          "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+          "numerator": 94,
+          "denominator": 125
+        },
+        {
+          "group": "Bortezomib and dexamethasone (Vd)",
+          "numerator": 88,
+          "denominator": 136
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "TABLE 2, Standard-risk cytogenetics",
+        "text": "ORR, n (%) | 55 (78.6) | 41 (57.7) | 94 (75.2) | 88 (64.7)"
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": "XVd (n = 70) | Vd (n = 71) | XVd (n = 125) | Vd (n = 136)"
+      }
+    },
+    {
+      "id": "34062004-sr-orr-or",
+      "cohort": "p667-boston-sr",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Overall response rate (IRC-assessed), standard-risk cytogenetics subgroup",
+      "endpointType": "surrogate",
+      "population": "BOSTON patients with previously treated multiple myeloma and standard-risk cytogenetics",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Standard-risk cytogenetics",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-itt"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 261,
+      "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+      "referenceGroup": "Bortezomib and dexamethasone (Vd)",
+      "estimate": 1.65,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.97,
+        "upper": 2.83
+      },
+      "hypothesisTest": {
+        "pValue": 0.033,
+        "sidedness": "one-sided",
+        "test": "Cochran-Mantel-Haenszel"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "TABLE 2, Standard-risk cytogenetics",
+        "text": "OR (95% CI) | 2.68 (1.28–5.62) | 1.65 (0.97–2.83)"
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": "XVd (n = 70) | Vd (n = 71) | XVd (n = 125) | Vd (n = 136)"
+      },
+      "context": {
+        "location": "Results, Efficacy",
+        "text": "The ORR was greater for XVd than for Vd in both the high‐risk (78.6% vs. 57.7%; one‐sided p = 0.004) and standard‐risk (75.2% vs. 64.7%; p = 0.033) subgroups (Table 2). ... and 261 (64.9%) had MM with standard‐risk cytogenetics (XVd, n = 125; Vd, n = 136)."
+      }
+    },
+    {
+      "id": "34062004-sr-scr",
+      "cohort": "p667-boston-sr",
+      "kind": "observed-proportion",
+      "endpoint": "Stringent complete response rate, standard-risk cytogenetics subgroup",
+      "endpointType": "surrogate",
+      "population": "BOSTON patients with previously treated multiple myeloma and standard-risk cytogenetics",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Standard-risk cytogenetics",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-itt"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Best overall response, IRC-assessed per IMWG criteria",
+      "groups": [
+        {
+          "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+          "numerator": 15,
+          "denominator": 125
+        },
+        {
+          "group": "Bortezomib and dexamethasone (Vd)",
+          "numerator": 10,
+          "denominator": 136
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "TABLE 2, Standard-risk cytogenetics",
+        "text": "Stringent CR | 4 (5.7) | 3 (4.2) | 15 (12.0) | 10 (7.4)"
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": "XVd (n = 70) | Vd (n = 71) | XVd (n = 125) | Vd (n = 136)"
+      }
+    },
+    {
+      "id": "34062004-sr-ttnt-hr",
+      "cohort": "p667-boston-sr",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Time to next therapy, standard-risk cytogenetics subgroup",
+      "endpointType": "clinical",
+      "population": "BOSTON patients with previously treated multiple myeloma and standard-risk cytogenetics",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Standard-risk cytogenetics",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-itt"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "post-treatment",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 261,
+      "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+      "referenceGroup": "Bortezomib and dexamethasone (Vd)",
+      "estimate": 0.71,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.51,
+        "upper": 0.98
+      },
+      "hypothesisTest": {
+        "pValue": 0.018,
+        "sidedness": "one-sided",
+        "test": "log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "TABLE 2, Standard-risk cytogenetics",
+        "text": "HR (95% CI) | 0.64 (0.42–0.97) | 0.71 (0.51–0.98)"
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": "XVd (n = 70) | Vd (n = 71) | XVd (n = 125) | Vd (n = 136)"
+      },
+      "context": {
+        "location": "Results, Patients and Efficacy",
+        "text": "and 261 (64.9%) had MM with standard‐risk cytogenetics (XVd, n = 125; Vd, n = 136). … Median TTNT was prolonged with XVd relative to Vd in both the high‐risk (14.03 vs. 8.61 months; one‐sided p = 0.018) and standard‐risk (18.23 vs. 11.73 months; one‐sided p = 0.018) subgroups (Table 2)."
+      }
+    },
+    {
+      "id": "34062004-del17p-orr",
+      "cohort": "p667-boston-hr",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Overall response rate, del(17p) subgroup",
+      "endpointType": "surrogate",
+      "population": "BOSTON patients with previously treated multiple myeloma and del(17p)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "del(17p) cytogenetic abnormality",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-hr"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+      "referenceGroup": "Bortezomib and dexamethasone (Vd)",
+      "estimate": 5.3,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.28,
+        "upper": 22.19
+      },
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "sidedness": "one-sided",
+        "test": "Cochran-Mantel-Haenszel"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "Results, Efficacy",
+        "text": "ORR was significantly also improved with XVd compared to Vd: 76.2% vs. 37.5% (OR 5.3, CI95% 1.28–22.19; one‐sided p = 0.010), as well as median TTNT: 14.78 versus 7.62 months (HR 0.30 95% CI, 0.12–0.75; one‐sided p = 0.003)."
+      },
+      "context": {
+        "location": "Results, Efficacy",
+        "text": "The results in patients with del(17p), that is, deletion of at least one copy of the p53 TSP, demonstrated a significant increase in PFS with XVd treatment (12.22 vs. 5.91 months; HR, 0.38; 95% CI, 0.16–086; one‐sided p = 0.008)."
+      }
+    },
+    {
+      "id": "34062004-del17p-os-hr",
+      "cohort": "p667-boston-hr",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival, del(17p) subgroup",
+      "endpointType": "clinical",
+      "population": "BOSTON patients with previously treated multiple myeloma and del(17p)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "del(17p) cytogenetic abnormality",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-hr"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+      "referenceGroup": "Bortezomib and dexamethasone (Vd)",
+      "estimate": 0.43,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.16,
+        "upper": 1.16
+      },
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "sidedness": "one-sided",
+        "test": "log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "Results, Efficacy",
+        "text": "Interestingly, the OS in patients with del(17p) significantly favored XVd: HR 0.43 (95% CI 0.16–1.16; one‐sided p = 0.04), although the median values were similar: 22.21 versus 21.22 months."
+      }
+    },
+    {
+      "id": "34062004-2abn-pfs-hr",
+      "cohort": "p667-boston-hr",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival, two or more cytogenetic abnormalities subgroup",
+      "endpointType": "surrogate",
+      "population": "BOSTON patients with previously treated multiple myeloma and two or more cytogenetic abnormalities",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Two or more cytogenetic abnormalities",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-hr"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+      "referenceGroup": "Bortezomib and dexamethasone (Vd)",
+      "estimate": 0.54,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.22,
+        "upper": 1.33
+      },
+      "hypothesisTest": {
+        "pValue": 0.09,
+        "sidedness": "one-sided",
+        "test": "log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "Results, Efficacy",
+        "text": "While standard risk patients demonstrated significantly prolonged PFS with XVd, PFS in patients with ≥2 cytogenetic abnormalities receiving XVd (15.47 vs. 5.91 months; HR 0.54, 95%CI 0.22–1.33; one‐sided p = 0.09) and TTNT (14.03 vs. 7.62 months; HR 0.54, 95% CI 0.23–1.30; one‐sided p = 0.082) (Table S3) showed a trend in favor of XVd over Vd."
+      }
+    },
+    {
+      "id": "34062004-hr-g3-heme",
+      "cohort": "p667-boston-hr-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher hematologic adverse events, high-risk cytogenetics subgroup",
+      "endpointType": "safety",
+      "population": "BOSTON safety population with high-risk cytogenetics",
+      "groupBasis": "received-treatment",
+      "subgroup": {
+        "definition": "High-risk cytogenetics safety population",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-hr-safety"
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "During therapy (average duration approximately 10 months), CTCAE v4.03",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+          "numerator": 60,
+          "denominator": 70
+        },
+        {
+          "group": "Bortezomib and dexamethasone (Vd)",
+          "numerator": 45,
+          "denominator": 70
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "TABLE 3, High-risk cytogenetics",
+        "text": "Grade ≥3 hematologic AEs, n (%) c | 60 (85.7) | 45 (64.3) | 106 (84.8) | 82 (61.2)"
+      },
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "XVd (n = 70) | Vd (n = 70) | XVd (n = 125) | Vd (n = 134)"
+      }
+    },
+    {
+      "id": "34062004-sr-g3-heme",
+      "cohort": "p667-boston-sr-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher hematologic adverse events, standard-risk cytogenetics subgroup",
+      "endpointType": "safety",
+      "population": "BOSTON safety population with standard-risk cytogenetics",
+      "groupBasis": "received-treatment",
+      "subgroup": {
+        "definition": "Standard-risk cytogenetics safety population",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-sr-safety"
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "During therapy (average duration approximately 10 months), CTCAE v4.03",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+          "numerator": 106,
+          "denominator": 125
+        },
+        {
+          "group": "Bortezomib and dexamethasone (Vd)",
+          "numerator": 82,
+          "denominator": 134
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "TABLE 3, Standard-risk cytogenetics",
+        "text": "Grade ≥3 hematologic AEs, n (%) c | 60 (85.7) | 45 (64.3) | 106 (84.8) | 82 (61.2)"
+      },
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "XVd (n = 70) | Vd (n = 70) | XVd (n = 125) | Vd (n = 134)"
+      }
+    },
+    {
+      "id": "34062004-hr-g2-pn",
+      "cohort": "p667-boston-hr-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 2 or higher peripheral neuropathy, high-risk cytogenetics subgroup",
+      "endpointType": "safety",
+      "population": "BOSTON safety population with high-risk cytogenetics",
+      "groupBasis": "received-treatment",
+      "subgroup": {
+        "definition": "High-risk cytogenetics safety population",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-hr-safety"
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "During therapy, CTCAE v4.03",
+      "adverseEventGrade": {
+        "minimum": 2
+      },
+      "groups": [
+        {
+          "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+          "percent": 25.7,
+          "denominator": 70
+        },
+        {
+          "group": "Bortezomib and dexamethasone (Vd)",
+          "percent": 35.7,
+          "denominator": 70
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "Results, Safety",
+        "text": "In the high‐risk subgroup, the rate of grade ≥2 peripheral neuropathy was less common in XVd‐treated than in Vd‐treated patients (25.7% vs. 35.7%)."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "Thus, the safety analyses included 70 XVd‐treated and 70 Vd‐treated patients with high‐risk cytogenetics and 125 XVd‐treated and 134 Vd‐treated patients with standard‐risk cytogenetics."
+      }
+    },
+    {
+      "id": "34062004-sr-g2-pn",
+      "cohort": "p667-boston-sr-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 2 or higher peripheral neuropathy, standard-risk cytogenetics subgroup",
+      "endpointType": "safety",
+      "population": "BOSTON safety population with standard-risk cytogenetics",
+      "groupBasis": "received-treatment",
+      "subgroup": {
+        "definition": "Standard-risk cytogenetics safety population",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-sr-safety"
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "During therapy, CTCAE v4.03",
+      "adverseEventGrade": {
+        "minimum": 2
+      },
+      "groups": [
+        {
+          "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+          "percent": 18.4,
+          "denominator": 125
+        },
+        {
+          "group": "Bortezomib and dexamethasone (Vd)",
+          "percent": 33.6,
+          "denominator": 134
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "Results, Safety",
+        "text": "Similarly, in the standard‐risk subgroup, the rate of grade ≥2 peripheral neuropathy was lower with XVd than Vd (18.4% vs. 33.6%)."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "Thus, the safety analyses included 70 XVd‐treated and 70 Vd‐treated patients with high‐risk cytogenetics and 125 XVd‐treated and 134 Vd‐treated patients with standard‐risk cytogenetics."
+      }
+    },
+    {
+      "id": "34062004-hr-discont-ae",
+      "cohort": "p667-boston-hr-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment discontinuation due to an adverse event, high-risk cytogenetics subgroup",
+      "endpointType": "safety",
+      "population": "BOSTON safety population with high-risk cytogenetics",
+      "groupBasis": "received-treatment",
+      "subgroup": {
+        "definition": "High-risk cytogenetics safety population",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-hr-safety"
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "During therapy",
+      "groups": [
+        {
+          "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+          "numerator": 11,
+          "denominator": 70
+        },
+        {
+          "group": "Bortezomib and dexamethasone (Vd)",
+          "numerator": 6,
+          "denominator": 70
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "TABLE 3, High-risk cytogenetics",
+        "text": "Discontinuation due to an AE, n (%) | 11 (15.7) | 6 (8.6) | 30 (24.0) | 26 (19.4)"
+      },
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "XVd (n = 70) | Vd (n = 70) | XVd (n = 125) | Vd (n = 134)"
+      }
+    },
+    {
+      "id": "34062004-sr-discont-ae",
+      "cohort": "p667-boston-sr-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment discontinuation due to an adverse event, standard-risk cytogenetics subgroup",
+      "endpointType": "safety",
+      "population": "BOSTON safety population with standard-risk cytogenetics",
+      "groupBasis": "received-treatment",
+      "subgroup": {
+        "definition": "Standard-risk cytogenetics safety population",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-sr-safety"
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "During therapy",
+      "groups": [
+        {
+          "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+          "numerator": 30,
+          "denominator": 125
+        },
+        {
+          "group": "Bortezomib and dexamethasone (Vd)",
+          "numerator": 26,
+          "denominator": 134
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "TABLE 3, Standard-risk cytogenetics",
+        "text": "Discontinuation due to an AE, n (%) | 11 (15.7) | 6 (8.6) | 30 (24.0) | 26 (19.4)"
+      },
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "XVd (n = 70) | Vd (n = 70) | XVd (n = 125) | Vd (n = 134)"
+      }
+    },
+    {
+      "id": "34062004-hr-death-ae",
+      "cohort": "p667-boston-hr-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Death due to an adverse event, high-risk cytogenetics subgroup",
+      "endpointType": "safety",
+      "population": "BOSTON safety population with high-risk cytogenetics",
+      "groupBasis": "received-treatment",
+      "subgroup": {
+        "definition": "High-risk cytogenetics safety population",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-hr-safety"
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "During therapy",
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "groups": [
+        {
+          "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+          "numerator": 2,
+          "denominator": 70
+        },
+        {
+          "group": "Bortezomib and dexamethasone (Vd)",
+          "numerator": 3,
+          "denominator": 70
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "TABLE 3, High-risk cytogenetics",
+        "text": "Death due to an AE, n (%) | 2 (2.9) | 3 (4.3) | 10 (8.0) | 7 (5.2)"
+      },
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "XVd (n = 70) | Vd (n = 70) | XVd (n = 125) | Vd (n = 134)"
+      }
+    },
+    {
+      "id": "34062004-sr-death-ae",
+      "cohort": "p667-boston-sr-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Death due to an adverse event, standard-risk cytogenetics subgroup",
+      "endpointType": "safety",
+      "population": "BOSTON safety population with standard-risk cytogenetics",
+      "groupBasis": "received-treatment",
+      "subgroup": {
+        "definition": "Standard-risk cytogenetics safety population",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-sr-safety"
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "During therapy",
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "groups": [
+        {
+          "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+          "numerator": 10,
+          "denominator": 125
+        },
+        {
+          "group": "Bortezomib and dexamethasone (Vd)",
+          "numerator": 7,
+          "denominator": 134
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "TABLE 3, Standard-risk cytogenetics",
+        "text": "Death due to an AE, n (%) | 2 (2.9) | 3 (4.3) | 10 (8.0) | 7 (5.2)"
+      },
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "XVd (n = 70) | Vd (n = 70) | XVd (n = 125) | Vd (n = 134)"
+      }
+    },
+    {
+      "id": "34062004-hr-g3-thrombo",
+      "cohort": "p667-boston-hr-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher thrombocytopenia, high-risk cytogenetics subgroup",
+      "endpointType": "safety",
+      "population": "BOSTON safety population with high-risk cytogenetics",
+      "groupBasis": "received-treatment",
+      "subgroup": {
+        "definition": "High-risk cytogenetics safety population",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-hr-safety"
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "During therapy, CTCAE v4.03",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+          "numerator": 38,
+          "denominator": 70
+        },
+        {
+          "group": "Bortezomib and dexamethasone (Vd)",
+          "numerator": 14,
+          "denominator": 70
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "TABLE 3, High-risk cytogenetics",
+        "text": "Thrombocytopenia | 38 (54.3) | 14 (20.0) | 40 (32.0) | 22 (16.4)"
+      },
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "XVd (n = 70) | Vd (n = 70) | XVd (n = 125) | Vd (n = 134)"
+      }
+    },
+    {
+      "id": "34062004-sr-g3-thrombo",
+      "cohort": "p667-boston-sr-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher thrombocytopenia, standard-risk cytogenetics subgroup",
+      "endpointType": "safety",
+      "population": "BOSTON safety population with standard-risk cytogenetics",
+      "groupBasis": "received-treatment",
+      "subgroup": {
+        "definition": "Standard-risk cytogenetics safety population",
+        "basis": "measured-characteristic",
+        "containedIn": "p667-boston-sr-safety"
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "During therapy, CTCAE v4.03",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Selinexor, bortezomib, and dexamethasone (XVd)",
+          "numerator": 40,
+          "denominator": 125
+        },
+        {
+          "group": "Bortezomib and dexamethasone (Vd)",
+          "numerator": 22,
+          "denominator": 134
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457116/",
+        "location": "TABLE 3, Standard-risk cytogenetics",
+        "text": "Thrombocytopenia | 38 (54.3) | 14 (20.0) | 40 (32.0) | 22 (16.4)"
+      },
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "XVd (n = 70) | Vd (n = 70) | XVd (n = 125) | Vd (n = 134)"
+      }
+    }
+  ],
+  "34078314": [
+    {
+      "id": "34078314-ghs-m3-diff",
+      "cohort": "p667-alcyone-itt",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 Global Health Status change from baseline at month 3",
+      "endpointType": "patient-reported",
+      "population": "ALCYONE intent-to-treat population with transplant-ineligible newly diagnosed multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "instrument": "EORTC QLQ-C30 Global Health Status",
+      "measureUnit": "points",
+      "timepoint": "Month 3",
+      "group": "Daratumumab plus bortezomib, melphalan, and prednisone (D-VMP)",
+      "referenceGroup": "Bortezomib, melphalan, and prednisone (VMP)",
+      "difference": 3.4,
+      "direction": "higher",
+      "minimalImportantDifference": 10,
+      "hypothesisTest": {
+        "pValue": 0.024,
+        "sidedness": "two-sided",
+        "test": "mixed-effects model with repeated measures"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8170980/",
+        "location": "Results, Treatment effect on EORTC QLQ-C30 scores, ITT population",
+        "text": "Using a mixed-effects model with repeated measures, the least squares (LS) mean change in GHS score from baseline was 7.3 in the D-VMP group and 3.9 in the VMP group at 3 months (difference 3.4, p = 0.0240)."
+      },
+      "context": {
+        "location": "Methods, Statistical methods",
+        "text": "Here, MID thresholds to explore individual patient-level change were defined a priori as 10 points for the EORTC QLQ-C30 scale scores [18] and ≥ 7 points for EQ-5D-5L VAS [19]."
+      }
+    },
+    {
+      "id": "34078314-vas-m3-diff",
+      "cohort": "p667-alcyone-itt",
+      "kind": "score-difference",
+      "endpoint": "EQ-5D-5L visual analog scale change from baseline at month 3",
+      "endpointType": "patient-reported",
+      "population": "ALCYONE intent-to-treat population with transplant-ineligible newly diagnosed multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "instrument": "EQ-5D-5L VAS",
+      "measureUnit": "points",
+      "timepoint": "Month 3",
+      "group": "Daratumumab plus bortezomib, melphalan, and prednisone (D-VMP)",
+      "referenceGroup": "Bortezomib, melphalan, and prednisone (VMP)",
+      "difference": 3.1,
+      "direction": "higher",
+      "minimalImportantDifference": 7,
+      "hypothesisTest": {
+        "pValue": 0.016,
+        "sidedness": "two-sided",
+        "test": "mixed-effects model with repeated measures"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8170980/",
+        "location": "Results, Treatment effect on EQ-5D-5L scores, ITT population",
+        "text": "At month 3, the LS mean difference from baseline in EQ-5D-5L VAS score was 7 in the D-VMP group and 3.8 in the VMP group (difference 3.1, p = 0.0160)."
+      },
+      "context": {
+        "location": "Methods, Statistical methods",
+        "text": "Here, MID thresholds to explore individual patient-level change were defined a priori as 10 points for the EORTC QLQ-C30 scale scores [18] and ≥ 7 points for EQ-5D-5L VAS [19]."
+      }
+    },
+    {
+      "id": "34078314-vas-m3-mid-or",
+      "cohort": "p667-alcyone-itt",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Clinically meaningful improvement in EQ-5D-5L VAS score at month 3",
+      "endpointType": "patient-reported",
+      "population": "ALCYONE intent-to-treat population with transplant-ineligible newly diagnosed multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "group": "Daratumumab plus bortezomib, melphalan, and prednisone (D-VMP)",
+      "referenceGroup": "Bortezomib, melphalan, and prednisone (VMP)",
+      "estimate": 1.72,
+      "hypothesisTest": {
+        "pValue": 0.0025,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8170980/",
+        "location": "Results, Treatment effect on EQ-5D-5L scores, ITT population",
+        "text": "The proportion of patients with a clinically meaningful improvement in VAS score was significantly greater in the D-VMP group at month 3 (54.8% vs 41.3%, odds ratio 1.72, p = 0.0025); between-group differences were not significant at other time points (Fig. 3b)."
+      },
+      "context": {
+        "location": "Methods, Statistical methods",
+        "text": "Here, MID thresholds to explore individual patient-level change were defined a priori as 10 points for the EORTC QLQ-C30 scale scores [18] and ≥ 7 points for EQ-5D-5L VAS [19]."
+      }
+    },
+    {
+      "id": "34078314-vas-m3-mid-pct",
+      "cohort": "p667-alcyone-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Clinically meaningful improvement in EQ-5D-5L VAS score at month 3",
+      "endpointType": "patient-reported",
+      "population": "ALCYONE intent-to-treat population with transplant-ineligible newly diagnosed multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Month 3, minimally important difference >=7 points",
+      "groups": [
+        {
+          "group": "Daratumumab plus bortezomib, melphalan, and prednisone (D-VMP)",
+          "percent": 54.8
+        },
+        {
+          "group": "Bortezomib, melphalan, and prednisone (VMP)",
+          "percent": 41.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8170980/",
+        "location": "Results, Treatment effect on EQ-5D-5L scores, ITT population",
+        "text": "The proportion of patients with a clinically meaningful improvement in VAS score was significantly greater in the D-VMP group at month 3 (54.8% vs 41.3%, odds ratio 1.72, p = 0.0025); between-group differences were not significant at other time points (Fig. 3b)."
+      },
+      "context": {
+        "location": "Methods, Statistical methods",
+        "text": "Here, MID thresholds to explore individual patient-level change were defined a priori as 10 points for the EORTC QLQ-C30 scale scores [18] and ≥ 7 points for EQ-5D-5L VAS [19]."
+      }
+    },
+    {
+      "id": "34078314-pain-m36-mid-pct",
+      "cohort": "p667-alcyone-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Clinically meaningful change in EORTC QLQ-C30 pain score at month 36",
+      "endpointType": "patient-reported",
+      "population": "ALCYONE intent-to-treat population with transplant-ineligible newly diagnosed multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Month 36, mean change >=10 points",
+      "groups": [
+        {
+          "group": "Daratumumab plus bortezomib, melphalan, and prednisone (D-VMP)",
+          "percent": 75
+        },
+        {
+          "group": "Bortezomib, melphalan, and prednisone (VMP)",
+          "percent": 71
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8170980/",
+        "location": "Results, Treatment effect on EORTC QLQ-C30 scores, ITT population",
+        "text": "The proportions of patients with a clinically meaningful change (i.e. ≥10 points) in EORTC QLQ-C30 scores at month 36 are shown in Fig. 2. Differences between treatment groups were not statistically significant, but were numerically greater in the D-VMP group for all scales. The greatest proportion of patients experienced clinically meaningful changes in pain scores, with 75% of patients in the D-VMP group and 71% of patients in the VMP group reporting a mean change ≥10 points."
+      }
+    },
+    {
+      "id": "34078314-ttw-ghs-cr-vs-vgpr",
+      "cohort": "p667-alcyone-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Time to worsening of EORTC QLQ-C30 Global Health Status, (s)CR versus VGPR/PR",
+      "endpointType": "patient-reported",
+      "population": "ALCYONE pooled treatment arms by best clinical response",
+      "groupBasis": "observed-outcome",
+      "analysis": "exploratory",
+      "timeOrigin": "randomization",
+      "group": "Stringent complete response or complete response",
+      "referenceGroup": "Very good partial response or partial response",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 0.96
+      },
+      "hypothesisTest": {
+        "pValue": 0.025,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8170980/",
+        "location": "Table 3, GHS",
+        "text": "GHS | 0.72 (0.54–0.96) | 0.025 | 1.75 (1.16–2.66) | 0.008 | 0.70 (0.50–0.99) | 0.042"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | HR (95% CI) | p value | HR (95% CI) | p value | HR (95% CI) | p value"
+      }
+    },
+    {
+      "id": "34078314-ttw-ghs-sd-vs-vgpr",
+      "cohort": "p667-alcyone-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Time to worsening of EORTC QLQ-C30 Global Health Status, SD versus VGPR/PR",
+      "endpointType": "patient-reported",
+      "population": "ALCYONE pooled treatment arms by best clinical response",
+      "groupBasis": "observed-outcome",
+      "analysis": "exploratory",
+      "timeOrigin": "randomization",
+      "group": "Stable disease",
+      "referenceGroup": "Very good partial response or partial response",
+      "estimate": 1.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.16,
+        "upper": 2.66
+      },
+      "hypothesisTest": {
+        "pValue": 0.008,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8170980/",
+        "location": "Table 3, GHS",
+        "text": "GHS | 0.72 (0.54–0.96) | 0.025 | 1.75 (1.16–2.66) | 0.008 | 0.70 (0.50–0.99) | 0.042"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | HR (95% CI) | p value | HR (95% CI) | p value | HR (95% CI) | p value"
+      }
+    },
+    {
+      "id": "34078314-ttw-ghs-mrd",
+      "cohort": "p667-alcyone-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Time to worsening of EORTC QLQ-C30 Global Health Status, MRD-negative versus MRD-positive",
+      "endpointType": "patient-reported",
+      "population": "ALCYONE pooled treatment arms by minimal residual disease status",
+      "groupBasis": "observed-outcome",
+      "analysis": "exploratory",
+      "timeOrigin": "randomization",
+      "group": "MRD-negative",
+      "referenceGroup": "MRD-positive",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 0.99
+      },
+      "hypothesisTest": {
+        "pValue": 0.042,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8170980/",
+        "location": "Table 3, GHS",
+        "text": "GHS | 0.72 (0.54–0.96) | 0.025 | 1.75 (1.16–2.66) | 0.008 | 0.70 (0.50–0.99) | 0.042"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | HR (95% CI) | p value | HR (95% CI) | p value | HR (95% CI) | p value"
+      }
+    },
+    {
+      "id": "34078314-ttw-pain-cr-vs-vgpr",
+      "cohort": "p667-alcyone-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Time to worsening of EORTC QLQ-C30 pain, (s)CR versus VGPR/PR",
+      "endpointType": "patient-reported",
+      "population": "ALCYONE pooled treatment arms by best clinical response",
+      "groupBasis": "observed-outcome",
+      "analysis": "exploratory",
+      "timeOrigin": "randomization",
+      "group": "Stringent complete response or complete response",
+      "referenceGroup": "Very good partial response or partial response",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 0.94
+      },
+      "hypothesisTest": {
+        "pValue": 0.017,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8170980/",
+        "location": "Table 3, Pain",
+        "text": "Pain | 0.72 (0.56–0.94) | 0.017 | 1.22 (0.81–1.86) | 0.340 | 0.60 (0.43–0.83) | 0.002"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | HR (95% CI) | p value | HR (95% CI) | p value | HR (95% CI) | p value"
+      }
+    },
+    {
+      "id": "34078314-ttw-pain-mrd",
+      "cohort": "p667-alcyone-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Time to worsening of EORTC QLQ-C30 pain, MRD-negative versus MRD-positive",
+      "endpointType": "patient-reported",
+      "population": "ALCYONE pooled treatment arms by minimal residual disease status",
+      "groupBasis": "observed-outcome",
+      "analysis": "exploratory",
+      "timeOrigin": "randomization",
+      "group": "MRD-negative",
+      "referenceGroup": "MRD-positive",
+      "estimate": 0.6,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.43,
+        "upper": 0.83
+      },
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8170980/",
+        "location": "Table 3, Pain",
+        "text": "Pain | 0.72 (0.56–0.94) | 0.017 | 1.22 (0.81–1.86) | 0.340 | 0.60 (0.43–0.83) | 0.002"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | HR (95% CI) | p value | HR (95% CI) | p value | HR (95% CI) | p value"
+      }
+    },
+    {
+      "id": "34078314-ttw-dyspnea-cr-vs-vgpr",
+      "cohort": "p667-alcyone-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Time to worsening of EORTC QLQ-C30 dyspnea, (s)CR versus VGPR/PR",
+      "endpointType": "patient-reported",
+      "population": "ALCYONE pooled treatment arms by best clinical response",
+      "groupBasis": "observed-outcome",
+      "analysis": "exploratory",
+      "timeOrigin": "randomization",
+      "group": "Stringent complete response or complete response",
+      "referenceGroup": "Very good partial response or partial response",
+      "estimate": 0.64,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.48,
+        "upper": 0.84
+      },
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8170980/",
+        "location": "Table 3, Dyspnea",
+        "text": "Dyspnea | 0.64 (0.48–0.84) | 0.002 | 1.42 (0.94–2.15) | 0.096 | 0.71 (0.51–0.98) | 0.037"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | HR (95% CI) | p value | HR (95% CI) | p value | HR (95% CI) | p value"
+      }
+    },
+    {
+      "id": "34078314-ttw-dyspnea-mrd",
+      "cohort": "p667-alcyone-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Time to worsening of EORTC QLQ-C30 dyspnea, MRD-negative versus MRD-positive",
+      "endpointType": "patient-reported",
+      "population": "ALCYONE pooled treatment arms by minimal residual disease status",
+      "groupBasis": "observed-outcome",
+      "analysis": "exploratory",
+      "timeOrigin": "randomization",
+      "group": "MRD-negative",
+      "referenceGroup": "MRD-positive",
+      "estimate": 0.71,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.51,
+        "upper": 0.98
+      },
+      "hypothesisTest": {
+        "pValue": 0.037,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8170980/",
+        "location": "Table 3, Dyspnea",
+        "text": "Dyspnea | 0.64 (0.48–0.84) | 0.002 | 1.42 (0.94–2.15) | 0.096 | 0.71 (0.51–0.98) | 0.037"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | HR (95% CI) | p value | HR (95% CI) | p value | HR (95% CI) | p value"
+      }
+    },
+    {
+      "id": "34078314-ttw-pf-cr-vs-vgpr",
+      "cohort": "p667-alcyone-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Time to worsening of EORTC QLQ-C30 physical functioning, (s)CR versus VGPR/PR",
+      "endpointType": "patient-reported",
+      "population": "ALCYONE pooled treatment arms by best clinical response",
+      "groupBasis": "observed-outcome",
+      "analysis": "exploratory",
+      "timeOrigin": "randomization",
+      "group": "Stringent complete response or complete response",
+      "referenceGroup": "Very good partial response or partial response",
+      "estimate": 0.88,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.66,
+        "upper": 1.17
+      },
+      "hypothesisTest": {
+        "pValue": 0.365,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8170980/",
+        "location": "Table 3, Physical functioning",
+        "text": "Physical functioning | 0.88 (0.66–1.17) | 0.365 | 1.60 (0.05–2.45) | 0.031 | 0.79 (0.57–1.10) | 0.168"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | HR (95% CI) | p value | HR (95% CI) | p value | HR (95% CI) | p value"
+      }
+    },
+    {
+      "id": "34078314-ttw-pf-mrd",
+      "cohort": "p667-alcyone-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Time to worsening of EORTC QLQ-C30 physical functioning, MRD-negative versus MRD-positive",
+      "endpointType": "patient-reported",
+      "population": "ALCYONE pooled treatment arms by minimal residual disease status",
+      "groupBasis": "observed-outcome",
+      "analysis": "exploratory",
+      "timeOrigin": "randomization",
+      "group": "MRD-negative",
+      "referenceGroup": "MRD-positive",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.57,
+        "upper": 1.1
+      },
+      "hypothesisTest": {
+        "pValue": 0.168,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8170980/",
+        "location": "Table 3, Physical functioning",
+        "text": "Physical functioning | 0.88 (0.66–1.17) | 0.365 | 1.60 (0.05–2.45) | 0.031 | 0.79 (0.57–1.10) | 0.168"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | HR (95% CI) | p value | HR (95% CI) | p value | HR (95% CI) | p value"
+      }
+    }
+  ]
+}

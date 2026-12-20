@@ -1,0 +1,2831 @@
+{
+  "31582542": [
+    {
+      "id": "31582542-ind-pfs-mpr-vs-cpr",
+      "cohort": "p680-emn01-ind",
+      "population": "EMN01 (NCT01093196), newly diagnosed transplant-ineligible multiple myeloma patients randomised to MPR (n=217) or CPR (n=220) induction",
+      "endpoint": "Progression-free survival (induction: MPR vs CPR)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "group": "Melphalan-prednisone-lenalidomide (MPR)",
+      "referenceGroup": "Cyclophosphamide-prednisone-lenalidomide (CPR)",
+      "estimate": 0.78,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.63,
+        "upper": 0.96
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 71,
+        "unit": "months"
+      },
+      "timeOrigin": "registration",
+      "analysis": "secondary",
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 654 patients were randomly assigned to receive induction with Rd (n=217) or MPR (n=217) or CPR (n=220) (Online Supplementary Figure S1). … The median follow-up for survivors was 71 months from enrollment."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327625/",
+        "location": "Results",
+        "text": "Comparing the three arms separately, the median PFS was 18.6 months in the Rd arm, 22.2 months in the MPR arm and 18.9 months in the CPR arm (MPR vs. CPR: HR 0.78, 95% CI: 0.63-0.96, P=0.02; MPR vs. Rd: HR 0.84, 95% CI: 0.68-1.04, P=0.11) (Figure 1A)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "31582542-ind-pfs-mpr-vs-rd",
+      "cohort": "p680-emn01-ind",
+      "population": "EMN01 (NCT01093196), newly diagnosed transplant-ineligible multiple myeloma patients randomised to MPR (n=217) or Rd (n=217) induction",
+      "endpoint": "Progression-free survival (induction: MPR vs Rd)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "group": "Melphalan-prednisone-lenalidomide (MPR)",
+      "referenceGroup": "Lenalidomide-dexamethasone (Rd)",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.68,
+        "upper": 1.04
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 71,
+        "unit": "months"
+      },
+      "timeOrigin": "registration",
+      "analysis": "secondary",
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 654 patients were randomly assigned to receive induction with Rd (n=217) or MPR (n=217) or CPR (n=220) (Online Supplementary Figure S1). … The median follow-up for survivors was 71 months from enrollment."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327625/",
+        "location": "Results",
+        "text": "Comparing the three arms separately, the median PFS was 18.6 months in the Rd arm, 22.2 months in the MPR arm and 18.9 months in the CPR arm (MPR vs. CPR: HR 0.78, 95% CI: 0.63-0.96, P=0.02; MPR vs. Rd: HR 0.84, 95% CI: 0.68-1.04, P=0.11) (Figure 1A)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.11,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "31582542-ind-pfs-medians",
+      "cohort": "p680-emn01-ind",
+      "population": "EMN01 (NCT01093196), newly diagnosed transplant-ineligible multiple myeloma patients randomised to induction (n=654)",
+      "endpoint": "Progression-free survival (induction)",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groupBasis": "assigned-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 71,
+        "unit": "months"
+      },
+      "timeOrigin": "registration",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Lenalidomide-dexamethasone (Rd)",
+          "median": 18.6,
+          "n": 217
+        },
+        {
+          "group": "Melphalan-prednisone-lenalidomide (MPR)",
+          "median": 22.2,
+          "n": 217
+        },
+        {
+          "group": "Cyclophosphamide-prednisone-lenalidomide (CPR)",
+          "median": 18.9,
+          "n": 220
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "A total of 654 patients were randomly assigned to receive induction with Rd (n=217) or MPR (n=217) or CPR (n=220) (Online Supplementary Figure S1). … The median follow-up for survivors was 71 months from enrollment. Progression or death occurred in 177 patients (82%) in the Rd arm, 166 (76%) in the MPR arm, and 194 (88%) in the CPR arm."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327625/",
+        "location": "Results",
+        "text": "Comparing the three arms separately, the median PFS was 18.6 months in the Rd arm, 22.2 months in the MPR arm and 18.9 months in the CPR arm (MPR vs. CPR: HR 0.78, 95% CI: 0.63-0.96, P=0.02; MPR vs. Rd: HR 0.84, 95% CI: 0.68-1.04, P=0.11) (Figure 1A)."
+      }
+    },
+    {
+      "id": "31582542-ind-os-mpr-vs-cpr",
+      "cohort": "p680-emn01-ind",
+      "population": "EMN01 (NCT01093196), newly diagnosed transplant-ineligible multiple myeloma patients randomised to MPR (n=217) or CPR (n=220) induction",
+      "endpoint": "Overall survival (induction: MPR vs CPR)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "group": "Melphalan-prednisone-lenalidomide (MPR)",
+      "referenceGroup": "Cyclophosphamide-prednisone-lenalidomide (CPR)",
+      "estimate": 1.03,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.79,
+        "upper": 1.35
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 71,
+        "unit": "months"
+      },
+      "timeOrigin": "registration",
+      "analysis": "secondary",
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 654 patients were randomly assigned to receive induction with Rd (n=217) or MPR (n=217) or CPR (n=220) (Online Supplementary Figure S1). … The median follow-up for survivors was 71 months from enrollment."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327625/",
+        "location": "Results",
+        "text": "The median OS was 61.5 months with Rd, 65.2 months with MPR and 66.4 months with CPR (MPR vs. CPR: HR 1.03, 95% CI: 0.79-1.35, P=0.83; MPR vs. Rd: HR 0.93, 95% CI: 0.72-1.22, P=0.61) (Figure 1D)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.83,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "31582542-ind-os-mpr-vs-rd",
+      "cohort": "p680-emn01-ind",
+      "population": "EMN01 (NCT01093196), newly diagnosed transplant-ineligible multiple myeloma patients randomised to MPR (n=217) or Rd (n=217) induction",
+      "endpoint": "Overall survival (induction: MPR vs Rd)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "group": "Melphalan-prednisone-lenalidomide (MPR)",
+      "referenceGroup": "Lenalidomide-dexamethasone (Rd)",
+      "estimate": 0.93,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.72,
+        "upper": 1.22
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 71,
+        "unit": "months"
+      },
+      "timeOrigin": "registration",
+      "analysis": "secondary",
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 654 patients were randomly assigned to receive induction with Rd (n=217) or MPR (n=217) or CPR (n=220) (Online Supplementary Figure S1). … The median follow-up for survivors was 71 months from enrollment."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327625/",
+        "location": "Results",
+        "text": "The median OS was 61.5 months with Rd, 65.2 months with MPR and 66.4 months with CPR (MPR vs. CPR: HR 1.03, 95% CI: 0.79-1.35, P=0.83; MPR vs. Rd: HR 0.93, 95% CI: 0.72-1.22, P=0.61) (Figure 1D)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.61,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "31582542-ind-os-medians",
+      "cohort": "p680-emn01-ind",
+      "population": "EMN01 (NCT01093196), newly diagnosed transplant-ineligible multiple myeloma patients randomised to induction (n=654)",
+      "endpoint": "Overall survival (induction)",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groupBasis": "assigned-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 71,
+        "unit": "months"
+      },
+      "timeOrigin": "registration",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Lenalidomide-dexamethasone (Rd)",
+          "median": 61.5,
+          "n": 217
+        },
+        {
+          "group": "Melphalan-prednisone-lenalidomide (MPR)",
+          "median": 65.2,
+          "n": 217
+        },
+        {
+          "group": "Cyclophosphamide-prednisone-lenalidomide (CPR)",
+          "median": 66.4,
+          "n": 220
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "A total of 654 patients were randomly assigned to receive induction with Rd (n=217) or MPR (n=217) or CPR (n=220) (Online Supplementary Figure S1). … The median follow-up for survivors was 71 months from enrollment."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327625/",
+        "location": "Results",
+        "text": "Death occurred in 115 patients (53%) in the Rd arm, 108 (50%) in the MPR arm and 107 (49%) in the CPR arm. The median OS was 61.5 months with Rd, 65.2 months with MPR and 66.4 months with CPR (MPR vs. CPR: HR 1.03, 95% CI: 0.79-1.35, P=0.83; MPR vs. Rd: HR 0.93, 95% CI: 0.72-1.22, P=0.61) (Figure 1D)."
+      }
+    },
+    {
+      "id": "31582542-ind-fit-pfs-mpr-vs-cpr",
+      "cohort": "p680-emn01-ind-fit",
+      "population": "EMN01 (NCT01093196), IMWG fit subgroup of newly diagnosed transplant-ineligible multiple myeloma patients (post-hoc)",
+      "endpoint": "Progression-free survival (induction, fit subgroup: MPR vs CPR)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "group": "Melphalan-prednisone-lenalidomide (MPR)",
+      "referenceGroup": "Cyclophosphamide-prednisone-lenalidomide (CPR)",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 1.0
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 71,
+        "unit": "months"
+      },
+      "timeOrigin": "registration",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "IMWG fit (Frailty Score 0)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results",
+        "text": "The median follow-up for survivors was 71 months from enrollment."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327625/",
+        "location": "Results",
+        "text": "In fit patients, an advantage with the triplet regimen MPR was detected: the median PFS was 21.2 months in patients treated with Rd, 25.6 months in the MPR arm and 21.7 months in patients given CPR (MPR vs. CPR: HR 0.72, 95% CI: 0.52-1.00, P=0.05; MPR vs. Rd: HR 0.72, 95% CI: 0.52-0.99, P=0.04) (Figure 2A)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "31582542-ind-fit-pfs-mpr-vs-rd",
+      "cohort": "p680-emn01-ind-fit",
+      "population": "EMN01 (NCT01093196), IMWG fit subgroup of newly diagnosed transplant-ineligible multiple myeloma patients (post-hoc)",
+      "endpoint": "Progression-free survival (induction, fit subgroup: MPR vs Rd)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "group": "Melphalan-prednisone-lenalidomide (MPR)",
+      "referenceGroup": "Lenalidomide-dexamethasone (Rd)",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 0.99
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 71,
+        "unit": "months"
+      },
+      "timeOrigin": "registration",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "IMWG fit (Frailty Score 0)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results",
+        "text": "The median follow-up for survivors was 71 months from enrollment."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327625/",
+        "location": "Results",
+        "text": "In fit patients, an advantage with the triplet regimen MPR was detected: the median PFS was 21.2 months in patients treated with Rd, 25.6 months in the MPR arm and 21.7 months in patients given CPR (MPR vs. CPR: HR 0.72, 95% CI: 0.52-1.00, P=0.05; MPR vs. Rd: HR 0.72, 95% CI: 0.52-0.99, P=0.04) (Figure 2A)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "31582542-ind-fit-os-mpr-vs-rd",
+      "cohort": "p680-emn01-ind-fit",
+      "population": "EMN01 (NCT01093196), IMWG fit subgroup of newly diagnosed transplant-ineligible multiple myeloma patients (post-hoc)",
+      "endpoint": "Overall survival (induction, fit subgroup: MPR vs Rd)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "group": "Melphalan-prednisone-lenalidomide (MPR)",
+      "referenceGroup": "Lenalidomide-dexamethasone (Rd)",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 1.12
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 71,
+        "unit": "months"
+      },
+      "timeOrigin": "registration",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "IMWG fit (Frailty Score 0)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results",
+        "text": "The median follow-up for survivors was 71 months from enrollment."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327625/",
+        "location": "Results",
+        "text": "The median OS was 50.2 months in the Rd group, shorter than in both the MPR (79.9 months) and CPR groups (82.9 months) (MPR vs. CPR: HR 1.11, 95% CI: 0.72-1.71, P=0.65; MPR vs. Rd: HR 0.75, 95% CI: 0.50-1.12, P=0.16) (Figure 2B)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.16,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "31582542-maint-pfs-hr",
+      "cohort": "p680-emn01-maint",
+      "population": "EMN01 (NCT01093196), patients who completed induction and were randomised to maintenance with RP (n=198) or R (n=204)",
+      "endpoint": "Progression-free survival from start of maintenance (RP vs R)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "group": "Lenalidomide plus prednisone (RP)",
+      "referenceGroup": "Lenalidomide alone (R)",
+      "estimate": 0.85,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.68,
+        "upper": 1.06
+      },
+      "nAnalysed": 402,
+      "followUp": {
+        "statistic": "median",
+        "value": 62,
+        "unit": "months"
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 402 patients completed the assigned induction treatment and were randomly allocated to receive maintenance with RP (n=198) or R (n=204) (Online Supplementary Figure S1, Table 1 for baseline characteristics)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327625/",
+        "location": "Results",
+        "text": "After a median follow-up of 62 months from the random assignment to maintenance treatment arms, progression or death occurred in 153 patients (77%) in the RP group and in 164 (80%) in the R group. The median PFS was 22.2 months with RP and 18.6 months with R (HR 0.85, 95% CI: 0.68-1.06, P=0.14) (Figure 3A)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.14,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "31582542-maint-pfs-medians",
+      "cohort": "p680-emn01-maint",
+      "population": "EMN01 (NCT01093196), patients who completed induction and were randomised to maintenance with RP (n=198) or R (n=204)",
+      "endpoint": "Progression-free survival from start of maintenance",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groupBasis": "assigned-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 62,
+        "unit": "months"
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Lenalidomide plus prednisone (RP)",
+          "median": 22.2,
+          "n": 198
+        },
+        {
+          "group": "Lenalidomide alone (R)",
+          "median": 18.6,
+          "n": 204
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "A total of 402 patients completed the assigned induction treatment and were randomly allocated to receive maintenance with RP (n=198) or R (n=204) (Online Supplementary Figure S1, Table 1 for baseline characteristics)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327625/",
+        "location": "Results",
+        "text": "After a median follow-up of 62 months from the random assignment to maintenance treatment arms, progression or death occurred in 153 patients (77%) in the RP group and in 164 (80%) in the R group. The median PFS was 22.2 months with RP and 18.6 months with R (HR 0.85, 95% CI: 0.68-1.06, P=0.14) (Figure 3A)."
+      }
+    },
+    {
+      "id": "31582542-maint-os-hr",
+      "cohort": "p680-emn01-maint",
+      "population": "EMN01 (NCT01093196), patients who completed induction and were randomised to maintenance with RP (n=198) or R (n=204)",
+      "endpoint": "Overall survival from start of maintenance (RP vs R)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "group": "Lenalidomide plus prednisone (RP)",
+      "referenceGroup": "Lenalidomide alone (R)",
+      "estimate": 1.21,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.89,
+        "upper": 1.64
+      },
+      "nAnalysed": 402,
+      "followUp": {
+        "statistic": "median",
+        "value": 62,
+        "unit": "months"
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 402 patients completed the assigned induction treatment and were randomly allocated to receive maintenance with RP (n=198) or R (n=204) (Online Supplementary Figure S1, Table 1 for baseline characteristics). … After a median follow-up of 62 months from the random assignment to maintenance treatment arms"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327625/",
+        "location": "Results",
+        "text": "Death occurred in 92 patients (46%) in the RP group and 78 (38%) in the R group. The median OS was 72.3 months with RP and not reached with R therapy (HR 1.21, 95% CI: 0.89-1.64, P=0.22) (Figure 3D)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.22,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "31582542-maint-os-medians",
+      "cohort": "p680-emn01-maint",
+      "population": "EMN01 (NCT01093196), patients who completed induction and were randomised to maintenance with RP (n=198) or R (n=204)",
+      "endpoint": "Overall survival from start of maintenance",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groupBasis": "assigned-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 62,
+        "unit": "months"
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Lenalidomide plus prednisone (RP)",
+          "median": 72.3,
+          "n": 198
+        },
+        {
+          "group": "Lenalidomide alone (R)",
+          "median": "not-reached",
+          "n": 204
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "A total of 402 patients completed the assigned induction treatment and were randomly allocated to receive maintenance with RP (n=198) or R (n=204) (Online Supplementary Figure S1, Table 1 for baseline characteristics). … After a median follow-up of 62 months from the random assignment to maintenance treatment arms"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327625/",
+        "location": "Results",
+        "text": "Death occurred in 92 patients (46%) in the RP group and 78 (38%) in the R group. The median OS was 72.3 months with RP and not reached with R therapy (HR 1.21, 95% CI: 0.89-1.64, P=0.22) (Figure 3D)."
+      }
+    },
+    {
+      "id": "31582542-maint-fit-pfs-hr",
+      "cohort": "p680-emn01-maint-fit",
+      "population": "EMN01 (NCT01093196), IMWG fit subgroup randomised to maintenance treatment (post-hoc)",
+      "endpoint": "Progression-free survival from start of maintenance (fit subgroup: RP vs R)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "group": "Lenalidomide plus prednisone (RP)",
+      "referenceGroup": "Lenalidomide alone (R)",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 1.16
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 62,
+        "unit": "months"
+      },
+      "timeOrigin": "randomization",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "IMWG fit (Frailty Score 0)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results",
+        "text": "After a median follow-up of 62 months from the random assignment to maintenance treatment arms"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327625/",
+        "location": "Results",
+        "text": "In fit patients, the median PFS from start of maintenance was 24.4 months with RP and 19.6 months with R (HR 0.84, 95% CI: 0.60-1.16, P=0.29) (Figure 4A)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.29,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "31582542-ind-ae-heme-g3",
+      "cohort": "p680-emn01-ind",
+      "population": "EMN01 (NCT01093196), newly diagnosed transplant-ineligible multiple myeloma patients receiving induction",
+      "endpoint": "At least one grade 3 or higher hematologic adverse event during induction",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During induction treatment",
+      "groups": [
+        {
+          "group": "Lenalidomide-dexamethasone (Rd)",
+          "percent": 29
+        },
+        {
+          "group": "Melphalan-prednisone-lenalidomide (MPR)",
+          "percent": 68
+        },
+        {
+          "group": "Cyclophosphamide-prednisone-lenalidomide (CPR)",
+          "percent": 32
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327625/",
+        "location": "Results",
+        "text": "At least one grade ≥3 hematologic adverse event was reported in 29% of patients treated with Rd, 68% of those treated with MPR and 32% of patients treated with CPR (P<0.001)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "31582542-ind-ae-disc",
+      "cohort": "p680-emn01-ind",
+      "population": "EMN01 (NCT01093196), newly diagnosed transplant-ineligible multiple myeloma patients receiving induction",
+      "endpoint": "Discontinuation due to adverse events during induction",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During induction treatment",
+      "groups": [
+        {
+          "group": "Lenalidomide-dexamethasone (Rd)",
+          "percent": 14
+        },
+        {
+          "group": "Melphalan-prednisone-lenalidomide (MPR)",
+          "percent": 18
+        },
+        {
+          "group": "Cyclophosphamide-prednisone-lenalidomide (CPR)",
+          "percent": 15
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327625/",
+        "location": "Results",
+        "text": "The rate of discontinuation due to adverse events was similar in the three arms: 14% in the Rd arm, 18% in the MPR arm and 15% in the CPR arm."
+      }
+    },
+    {
+      "id": "31582542-maint-neutropenia-g3",
+      "cohort": "p680-emn01-maint",
+      "population": "EMN01 (NCT01093196), patients receiving maintenance treatment with RP or R",
+      "endpoint": "Grade 3 or higher neutropenia during maintenance",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During maintenance treatment",
+      "groups": [
+        {
+          "group": "Lenalidomide plus prednisone (RP)",
+          "percent": 10
+        },
+        {
+          "group": "Lenalidomide alone (R)",
+          "percent": 21
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327625/",
+        "location": "Results",
+        "text": "During maintenance, the most frequent grade ≥3 toxicity was neutropenia, which occurred in 10% of RP and 21% of R patients (P=0.001) (Table 2)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "31582542-maint-ae-disc",
+      "cohort": "p680-emn01-maint",
+      "population": "EMN01 (NCT01093196), patients receiving maintenance treatment with RP or R",
+      "endpoint": "Dose discontinuation due to adverse events during maintenance",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During maintenance treatment",
+      "groups": [
+        {
+          "group": "Lenalidomide plus prednisone (RP)",
+          "percent": 21
+        },
+        {
+          "group": "Lenalidomide alone (R)",
+          "percent": 18
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327625/",
+        "location": "Results",
+        "text": "The proportion of patients requiring dose discontinuation due to adverse events during maintenance was 18% in the R arm and 21% in the RP arm."
+      }
+    },
+    {
+      "id": "31582542-maint-spm",
+      "cohort": "p680-emn01-maint",
+      "population": "EMN01 (NCT01093196), patients receiving maintenance treatment with RP (n=198) or R (n=204)",
+      "endpoint": "Second primary malignancies during maintenance",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During maintenance follow-up",
+      "groups": [
+        {
+          "group": "Lenalidomide plus prednisone (RP)",
+          "numerator": 6,
+          "denominator": 198
+        },
+        {
+          "group": "Lenalidomide alone (R)",
+          "numerator": 9,
+          "denominator": 204
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "A total of 402 patients completed the assigned induction treatment and were randomly allocated to receive maintenance with RP (n=198) or R (n=204) (Online Supplementary Figure S1, Table 1 for baseline characteristics)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7327625/",
+        "location": "Results",
+        "text": "Fifteen cases of second primary malignancies were recorded: six (3%) in the RP group and nine (4%) in the R group."
+      }
+    }
+  ],
+  "31600365": [
+    {
+      "id": "31600365-gastrectomy-os-hr",
+      "cohort": "p680-tags-gastrectomy-itt",
+      "population": "TAGS (NCT02500043), previously treated metastatic gastric or gastroesophageal junction cancer, prior gastrectomy subgroup (ITT, n=221)",
+      "endpoint": "Overall survival (gastrectomy subgroup)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "group": "Trifluridine/tipiracil",
+      "referenceGroup": "Placebo",
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.41,
+        "upper": 0.79
+      },
+      "nAnalysed": 221,
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "Previous gastrectomy (total or partial)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "contextHeader": {
+        "location": "Table 1.",
+        "text": "Trifluridine/Tipiracil (n = 147) | Placebo (n = 74) | HR (95% CI) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 96) | HR (95% CI)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+        "location": "Table 1.",
+        "text": "Overall survival, median (95% CI), mo b | 6.0 (4.6-7.0) | 3.4 (2.7-3.8) | 0.57 (0.41-0.79) | 5.6 (4.6-6.2) | 3.8 (3.1-5.9) | 0.80 (0.60-1.06)"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "221 (43.6%) had undergone gastrectomy (147 randomized to FTD/TPI and 74 to placebo)"
+      }
+    },
+    {
+      "id": "31600365-gastrectomy-os-median",
+      "cohort": "p680-tags-gastrectomy-itt",
+      "population": "TAGS (NCT02500043), previously treated metastatic gastric or gastroesophageal junction cancer, prior gastrectomy subgroup (ITT, n=221)",
+      "endpoint": "Overall survival (gastrectomy subgroup)",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "Previous gastrectomy (total or partial)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Trifluridine/tipiracil",
+          "median": 6.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.6,
+            "upper": 7.0
+          },
+          "n": 147
+        },
+        {
+          "group": "Placebo",
+          "median": 3.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.7,
+            "upper": 3.8
+          },
+          "n": 74
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1.",
+        "text": "Trifluridine/Tipiracil (n = 147) | Placebo (n = 74) | HR (95% CI) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 96) | HR (95% CI)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+        "location": "Table 1.",
+        "text": "Overall survival, median (95% CI), mo b | 6.0 (4.6-7.0) | 3.4 (2.7-3.8) | 0.57 (0.41-0.79) | 5.6 (4.6-6.2) | 3.8 (3.1-5.9) | 0.80 (0.60-1.06)"
+      }
+    },
+    {
+      "id": "31600365-nogastrectomy-os-hr",
+      "cohort": "p680-tags-nogastrectomy-itt",
+      "population": "TAGS (NCT02500043), previously treated metastatic gastric or gastroesophageal junction cancer, no prior gastrectomy subgroup (ITT, n=286)",
+      "endpoint": "Overall survival (no gastrectomy subgroup)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "group": "Trifluridine/tipiracil",
+      "referenceGroup": "Placebo",
+      "estimate": 0.8,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 1.06
+      },
+      "nAnalysed": 286,
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "No previous gastrectomy",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "contextHeader": {
+        "location": "Table 1.",
+        "text": "Trifluridine/Tipiracil (n = 147) | Placebo (n = 74) | HR (95% CI) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 96) | HR (95% CI)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+        "location": "Table 1.",
+        "text": "Overall survival, median (95% CI), mo b | 6.0 (4.6-7.0) | 3.4 (2.7-3.8) | 0.57 (0.41-0.79) | 5.6 (4.6-6.2) | 3.8 (3.1-5.9) | 0.80 (0.60-1.06)"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "286 (56.4%) had not undergone gastrectomy (190 randomized to FTD/TPI and 96 to placebo)."
+      }
+    },
+    {
+      "id": "31600365-nogastrectomy-os-median",
+      "cohort": "p680-tags-nogastrectomy-itt",
+      "population": "TAGS (NCT02500043), previously treated metastatic gastric or gastroesophageal junction cancer, no prior gastrectomy subgroup (ITT, n=286)",
+      "endpoint": "Overall survival (no gastrectomy subgroup)",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "No previous gastrectomy",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Trifluridine/tipiracil",
+          "median": 5.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.6,
+            "upper": 6.2
+          },
+          "n": 190
+        },
+        {
+          "group": "Placebo",
+          "median": 3.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.1,
+            "upper": 5.9
+          },
+          "n": 96
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1.",
+        "text": "Trifluridine/Tipiracil (n = 147) | Placebo (n = 74) | HR (95% CI) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 96) | HR (95% CI)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+        "location": "Table 1.",
+        "text": "Overall survival, median (95% CI), mo b | 6.0 (4.6-7.0) | 3.4 (2.7-3.8) | 0.57 (0.41-0.79) | 5.6 (4.6-6.2) | 3.8 (3.1-5.9) | 0.80 (0.60-1.06)"
+      }
+    },
+    {
+      "id": "31600365-gastrectomy-pfs-hr",
+      "cohort": "p680-tags-gastrectomy-itt",
+      "population": "TAGS (NCT02500043), previously treated metastatic gastric or gastroesophageal junction cancer, prior gastrectomy subgroup (ITT, n=221)",
+      "endpoint": "Progression-free survival (gastrectomy subgroup)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "group": "Trifluridine/tipiracil",
+      "referenceGroup": "Placebo",
+      "estimate": 0.48,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.35,
+        "upper": 0.65
+      },
+      "nAnalysed": 221,
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "Previous gastrectomy (total or partial)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "contextHeader": {
+        "location": "Table 1.",
+        "text": "Trifluridine/Tipiracil (n = 147) | Placebo (n = 74) | HR (95% CI) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 96) | HR (95% CI)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+        "location": "Table 1.",
+        "text": "Progression-free survival, median (95% CI), mo b | 2.2 (1.9-3.0) | 1.8 (1.7-1.9) | 0.48 (0.35-0.65) | 1.9 (1.9-2.1) | 1.8 (1.7-1.9) | 0.65 (0.49-0.85)"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "221 (43.6%) had undergone gastrectomy (147 randomized to FTD/TPI and 74 to placebo)"
+      }
+    },
+    {
+      "id": "31600365-gastrectomy-pfs-median",
+      "cohort": "p680-tags-gastrectomy-itt",
+      "population": "TAGS (NCT02500043), previously treated metastatic gastric or gastroesophageal junction cancer, prior gastrectomy subgroup (ITT, n=221)",
+      "endpoint": "Progression-free survival (gastrectomy subgroup)",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "Previous gastrectomy (total or partial)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Trifluridine/tipiracil",
+          "median": 2.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.9,
+            "upper": 3.0
+          },
+          "n": 147
+        },
+        {
+          "group": "Placebo",
+          "median": 1.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.7,
+            "upper": 1.9
+          },
+          "n": 74
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1.",
+        "text": "Trifluridine/Tipiracil (n = 147) | Placebo (n = 74) | HR (95% CI) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 96) | HR (95% CI)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+        "location": "Table 1.",
+        "text": "Progression-free survival, median (95% CI), mo b | 2.2 (1.9-3.0) | 1.8 (1.7-1.9) | 0.48 (0.35-0.65) | 1.9 (1.9-2.1) | 1.8 (1.7-1.9) | 0.65 (0.49-0.85)"
+      }
+    },
+    {
+      "id": "31600365-nogastrectomy-pfs-hr",
+      "cohort": "p680-tags-nogastrectomy-itt",
+      "population": "TAGS (NCT02500043), previously treated metastatic gastric or gastroesophageal junction cancer, no prior gastrectomy subgroup (ITT, n=286)",
+      "endpoint": "Progression-free survival (no gastrectomy subgroup)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "group": "Trifluridine/tipiracil",
+      "referenceGroup": "Placebo",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.49,
+        "upper": 0.85
+      },
+      "nAnalysed": 286,
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "No previous gastrectomy",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "contextHeader": {
+        "location": "Table 1.",
+        "text": "Trifluridine/Tipiracil (n = 147) | Placebo (n = 74) | HR (95% CI) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 96) | HR (95% CI)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+        "location": "Table 1.",
+        "text": "Progression-free survival, median (95% CI), mo b | 2.2 (1.9-3.0) | 1.8 (1.7-1.9) | 0.48 (0.35-0.65) | 1.9 (1.9-2.1) | 1.8 (1.7-1.9) | 0.65 (0.49-0.85)"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "286 (56.4%) had not undergone gastrectomy (190 randomized to FTD/TPI and 96 to placebo)."
+      }
+    },
+    {
+      "id": "31600365-nogastrectomy-pfs-median",
+      "cohort": "p680-tags-nogastrectomy-itt",
+      "population": "TAGS (NCT02500043), previously treated metastatic gastric or gastroesophageal junction cancer, no prior gastrectomy subgroup (ITT, n=286)",
+      "endpoint": "Progression-free survival (no gastrectomy subgroup)",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "No previous gastrectomy",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Trifluridine/tipiracil",
+          "median": 1.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.9,
+            "upper": 2.1
+          },
+          "n": 190
+        },
+        {
+          "group": "Placebo",
+          "median": 1.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.7,
+            "upper": 1.9
+          },
+          "n": 96
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1.",
+        "text": "Trifluridine/Tipiracil (n = 147) | Placebo (n = 74) | HR (95% CI) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 96) | HR (95% CI)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+        "location": "Table 1.",
+        "text": "Progression-free survival, median (95% CI), mo b | 2.2 (1.9-3.0) | 1.8 (1.7-1.9) | 0.48 (0.35-0.65) | 1.9 (1.9-2.1) | 1.8 (1.7-1.9) | 0.65 (0.49-0.85)"
+      }
+    },
+    {
+      "id": "31600365-gastrectomy-os-12mo",
+      "cohort": "p680-tags-gastrectomy-itt",
+      "population": "TAGS (NCT02500043), previously treated metastatic gastric or gastroesophageal junction cancer, prior gastrectomy subgroup (ITT, n=221)",
+      "endpoint": "12-month overall survival (gastrectomy subgroup)",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "Previous gastrectomy (total or partial)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Trifluridine/tipiracil",
+          "percent": 20,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12,
+            "upper": 28
+          },
+          "n": 147
+        },
+        {
+          "group": "Placebo",
+          "percent": 9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3,
+            "upper": 19
+          },
+          "n": 74
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1.",
+        "text": "Trifluridine/Tipiracil (n = 147) | Placebo (n = 74) | HR (95% CI) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 96) | HR (95% CI)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+        "location": "Table 1.",
+        "text": "12 mo | 20 (12-28) | 9 (3-19) | NA | 22 (16-30) | 16 (8-26) | NA"
+      }
+    },
+    {
+      "id": "31600365-nogastrectomy-os-12mo",
+      "cohort": "p680-tags-nogastrectomy-itt",
+      "population": "TAGS (NCT02500043), previously treated metastatic gastric or gastroesophageal junction cancer, no prior gastrectomy subgroup (ITT, n=286)",
+      "endpoint": "12-month overall survival (no gastrectomy subgroup)",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "No previous gastrectomy",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Trifluridine/tipiracil",
+          "percent": 22,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 16,
+            "upper": 30
+          },
+          "n": 190
+        },
+        {
+          "group": "Placebo",
+          "percent": 16,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8,
+            "upper": 26
+          },
+          "n": 96
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1.",
+        "text": "Trifluridine/Tipiracil (n = 147) | Placebo (n = 74) | HR (95% CI) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 96) | HR (95% CI)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+        "location": "Table 1.",
+        "text": "12 mo | 20 (12-28) | 9 (3-19) | NA | 22 (16-30) | 16 (8-26) | NA"
+      }
+    },
+    {
+      "id": "31600365-gastrectomy-ecog-hr",
+      "cohort": "p680-tags-gastrectomy-itt",
+      "population": "TAGS (NCT02500043), previously treated metastatic gastric or gastroesophageal junction cancer, prior gastrectomy subgroup (ITT, n=221)",
+      "endpoint": "Time to deterioration of ECOG performance status to 2 or higher (gastrectomy subgroup)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "group": "Trifluridine/tipiracil",
+      "referenceGroup": "Placebo",
+      "estimate": 0.63,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.46,
+        "upper": 0.87
+      },
+      "nAnalysed": 221,
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "Previous gastrectomy (total or partial)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results › Patient Disposition and Demographics",
+        "text": "Of the 221 patients with previous gastrectomy, 153 (69.2%) had undergone total resection and 56 (25.3%) had undergone partial resection; resection status was unknown for 12 patients (5.4%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+        "location": "Results › Efficacy",
+        "text": "For the median time to deterioration of ECOG performance status to 2 or higher in the FTD/TPI group vs placebo group, the HR was 0.63 (95% CI, 0.46-0.87) in the gastrectomy subgroup and 0.74 (95% CI, 0.56-0.98) in the no gastrectomy subgroup."
+      }
+    },
+    {
+      "id": "31600365-nogastrectomy-ecog-hr",
+      "cohort": "p680-tags-nogastrectomy-itt",
+      "population": "TAGS (NCT02500043), previously treated metastatic gastric or gastroesophageal junction cancer, no prior gastrectomy subgroup (ITT, n=286)",
+      "endpoint": "Time to deterioration of ECOG performance status to 2 or higher (no gastrectomy subgroup)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "group": "Trifluridine/tipiracil",
+      "referenceGroup": "Placebo",
+      "estimate": 0.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 0.98
+      },
+      "nAnalysed": 286,
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "No previous gastrectomy",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "286 (56.4%) had not undergone gastrectomy (190 randomized to FTD/TPI and 96 to placebo)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+        "location": "Results › Efficacy",
+        "text": "For the median time to deterioration of ECOG performance status to 2 or higher in the FTD/TPI group vs placebo group, the HR was 0.63 (95% CI, 0.46-0.87) in the gastrectomy subgroup and 0.74 (95% CI, 0.56-0.98) in the no gastrectomy subgroup."
+      }
+    },
+    {
+      "id": "31600365-gastrectomy-ae-g3",
+      "cohort": "p680-tags-gastrectomy-safety",
+      "population": "TAGS (NCT02500043), as-treated safety population, prior gastrectomy subgroup (n=218)",
+      "endpoint": "Any-cause grade 3 or higher adverse events (gastrectomy subgroup)",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "assessment": "As-treated safety population through data cutoff March 31, 2018",
+      "subgroup": {
+        "definition": "Previous gastrectomy (total or partial)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Trifluridine/tipiracil",
+          "numerator": 122,
+          "denominator": 145
+        },
+        {
+          "group": "Placebo",
+          "numerator": 44,
+          "denominator": 73
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2.",
+        "text": "Trifluridine/Tipiracil (n = 145) | Placebo (n = 73) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 95)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+        "location": "Table 2.",
+        "text": "Any AE | 143 (98.6) | 122 (84.1) | 69 (94.5) | 44 (60.3) | 183 (96.3) | 145 (76.3) | 88 (92.6) | 53 (55.8)"
+      }
+    },
+    {
+      "id": "31600365-nogastrectomy-ae-g3",
+      "cohort": "p680-tags-nogastrectomy-safety",
+      "population": "TAGS (NCT02500043), as-treated safety population, no prior gastrectomy subgroup (n=285)",
+      "endpoint": "Any-cause grade 3 or higher adverse events (no gastrectomy subgroup)",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "assessment": "As-treated safety population through data cutoff March 31, 2018",
+      "subgroup": {
+        "definition": "No previous gastrectomy",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Trifluridine/tipiracil",
+          "numerator": 145,
+          "denominator": 190
+        },
+        {
+          "group": "Placebo",
+          "numerator": 53,
+          "denominator": 95
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2.",
+        "text": "Trifluridine/Tipiracil (n = 145) | Placebo (n = 73) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 95)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+        "location": "Table 2.",
+        "text": "Any AE | 143 (98.6) | 122 (84.1) | 69 (94.5) | 44 (60.3) | 183 (96.3) | 145 (76.3) | 88 (92.6) | 53 (55.8)"
+      }
+    },
+    {
+      "id": "31600365-gastrectomy-ae-disc",
+      "cohort": "p680-tags-gastrectomy-safety",
+      "population": "TAGS (NCT02500043), as-treated safety population, prior gastrectomy subgroup (n=218)",
+      "endpoint": "Treatment discontinuation due to any-cause adverse event (gastrectomy subgroup)",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "assessment": "As-treated safety population through data cutoff March 31, 2018",
+      "subgroup": {
+        "definition": "Previous gastrectomy (total or partial)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Trifluridine/tipiracil",
+          "numerator": 15,
+          "denominator": 145
+        },
+        {
+          "group": "Placebo",
+          "numerator": 12,
+          "denominator": 73
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2.",
+        "text": "Trifluridine/Tipiracil (n = 145) | Placebo (n = 73) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 95)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+        "location": "Table 2.",
+        "text": "Treatment discontinuation | 15 (10.3) | 12 (8.3) | 12 (16.4) | 8 (11.0) | 28 (14.7) | 24 (12.6) | 16 (16.8) | 13 (13.7)"
+      }
+    },
+    {
+      "id": "31600365-nogastrectomy-ae-disc",
+      "cohort": "p680-tags-nogastrectomy-safety",
+      "population": "TAGS (NCT02500043), as-treated safety population, no prior gastrectomy subgroup (n=285)",
+      "endpoint": "Treatment discontinuation due to any-cause adverse event (no gastrectomy subgroup)",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "assessment": "As-treated safety population through data cutoff March 31, 2018",
+      "subgroup": {
+        "definition": "No previous gastrectomy",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Trifluridine/tipiracil",
+          "numerator": 28,
+          "denominator": 190
+        },
+        {
+          "group": "Placebo",
+          "numerator": 16,
+          "denominator": 95
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2.",
+        "text": "Trifluridine/Tipiracil (n = 145) | Placebo (n = 73) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 95)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+        "location": "Table 2.",
+        "text": "Treatment discontinuation | 15 (10.3) | 12 (8.3) | 12 (16.4) | 8 (11.0) | 28 (14.7) | 24 (12.6) | 16 (16.8) | 13 (13.7)"
+      }
+    },
+    {
+      "id": "31600365-gastrectomy-neutropenia-g3",
+      "cohort": "p680-tags-gastrectomy-safety",
+      "population": "TAGS (NCT02500043), as-treated safety population, prior gastrectomy subgroup (n=218)",
+      "endpoint": "Grade 3 or higher neutropenia (gastrectomy subgroup)",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "assessment": "As-treated safety population through data cutoff March 31, 2018",
+      "subgroup": {
+        "definition": "Previous gastrectomy (total or partial)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Trifluridine/tipiracil",
+          "numerator": 64,
+          "denominator": 145
+        },
+        {
+          "group": "Placebo",
+          "numerator": 0,
+          "denominator": 73
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2.",
+        "text": "Trifluridine/Tipiracil (n = 145) | Placebo (n = 73) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 95)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+        "location": "Table 2.",
+        "text": "Neutropenia c | 87 (60.0) | 64 (44.1) | 1 (1.4) | 0 | 89 (46.8) | 50 (26.3) | 6 (6.3) | 0"
+      }
+    },
+    {
+      "id": "31600365-nogastrectomy-neutropenia-g3",
+      "cohort": "p680-tags-nogastrectomy-safety",
+      "population": "TAGS (NCT02500043), as-treated safety population, no prior gastrectomy subgroup (n=285)",
+      "endpoint": "Grade 3 or higher neutropenia (no gastrectomy subgroup)",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "assessment": "As-treated safety population through data cutoff March 31, 2018",
+      "subgroup": {
+        "definition": "No previous gastrectomy",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Trifluridine/tipiracil",
+          "numerator": 50,
+          "denominator": 190
+        },
+        {
+          "group": "Placebo",
+          "numerator": 0,
+          "denominator": 95
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2.",
+        "text": "Trifluridine/Tipiracil (n = 145) | Placebo (n = 73) | Trifluridine/Tipiracil (n = 190) | Placebo (n = 95)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6802061/",
+        "location": "Table 2.",
+        "text": "Neutropenia c | 87 (60.0) | 64 (44.1) | 1 (1.4) | 0 | 89 (46.8) | 50 (26.3) | 6 (6.3) | 0"
+      }
+    }
+  ],
+  "31633185": [
+    {
+      "id": "31633185-ip-os-hr",
+      "cohort": "p680-cm214-jp-ip",
+      "population": "CheckMate 214 (NCT02231749), Japanese patients with previously untreated IMDC intermediate- or poor-risk advanced clear-cell renal cell carcinoma (n=60)",
+      "endpoint": "Overall survival (Japanese IMDC intermediate/poor-risk)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Sunitinib",
+      "estimate": 0.56,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.19,
+        "upper": 1.59
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 32.4,
+        "unit": "months"
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Japanese patients with IMDC intermediate/poor-risk advanced RCC",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "most were classified as IMDC intermediate/poor-risk (31 and 29 in the NIVO+IPI and SUN arms, respectively). … Amongst all treated Japanese patients, with a median follow-up of 32.4 months (minimum [range] follow-up, 30 [0–44] months)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978670/",
+        "location": "Results › Efficacy › IMDC intermediate/poor-risk patients",
+        "text": "The Japanese patients treated with NIVO+IPI had a trend towards a late OS benefit compared with patients treated with SUN (HR 0.56; 95% CI: 0.19–1.59; P = 0.2670)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.267,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "31633185-ip-os-median",
+      "cohort": "p680-cm214-jp-ip",
+      "population": "CheckMate 214 (NCT02231749), Japanese patients with previously untreated IMDC intermediate- or poor-risk advanced clear-cell renal cell carcinoma (n=60)",
+      "endpoint": "Overall survival (Japanese IMDC intermediate/poor-risk)",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groupBasis": "assigned-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 32.4,
+        "unit": "months"
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Japanese patients with IMDC intermediate/poor-risk advanced RCC",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "median": "not-reached",
+          "n": 31
+        },
+        {
+          "group": "Sunitinib",
+          "median": 33.4,
+          "n": 29
+        }
+      ],
+      "context": {
+        "location": "Results › Patients",
+        "text": "most were classified as IMDC intermediate/poor-risk (31 and 29 in the NIVO+IPI and SUN arms, respectively). … Amongst all treated Japanese patients, with a median follow-up of 32.4 months (minimum [range] follow-up, 30 [0–44] months)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978670/",
+        "location": "Results › Efficacy › IMDC intermediate/poor-risk patients",
+        "text": "The median OS (95% CI) was not reached (33.5–NE) with NIVO+IPI and was 33.4 (32.4–NE) months with SUN (Fig. 1)."
+      }
+    },
+    {
+      "id": "31633185-ip-os-24mo",
+      "cohort": "p680-cm214-jp-ip",
+      "population": "CheckMate 214 (NCT02231749), Japanese patients with previously untreated IMDC intermediate- or poor-risk advanced clear-cell renal cell carcinoma (n=60)",
+      "endpoint": "24-month overall survival (Japanese IMDC intermediate/poor-risk)",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "groupBasis": "assigned-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 32.4,
+        "unit": "months"
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Japanese patients with IMDC intermediate/poor-risk advanced RCC",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 84,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 66,
+            "upper": 93
+          },
+          "n": 31
+        },
+        {
+          "group": "Sunitinib",
+          "percent": 76,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 56,
+            "upper": 88
+          },
+          "n": 29
+        }
+      ],
+      "context": {
+        "location": "Results › Patients",
+        "text": "most were classified as IMDC intermediate/poor-risk (31 and 29 in the NIVO+IPI and SUN arms, respectively). … Amongst all treated Japanese patients, with a median follow-up of 32.4 months (minimum [range] follow-up, 30 [0–44] months)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978670/",
+        "location": "Results › Efficacy › IMDC intermediate/poor-risk patients",
+        "text": "The 24-month OS probability (95% CI) favoured NIVO+IPI (84% [66–93]) versus SUN (76% [56–88])."
+      }
+    },
+    {
+      "id": "31633185-ip-orr",
+      "cohort": "p680-cm214-jp-ip",
+      "population": "CheckMate 214 (NCT02231749), Japanese patients with previously untreated IMDC intermediate- or poor-risk advanced clear-cell renal cell carcinoma (n=60)",
+      "endpoint": "Investigator-assessed confirmed objective response rate (Japanese IMDC intermediate/poor-risk)",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "assessment": "Investigator-assessed confirmed objective response per RECIST v1.1",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Japanese patients with IMDC intermediate/poor-risk advanced RCC",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "numerator": 12,
+          "denominator": 31,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 22,
+            "upper": 58
+          }
+        },
+        {
+          "group": "Sunitinib",
+          "numerator": 9,
+          "denominator": 29,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 15,
+            "upper": 51
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Response | NIVO+IPI (N = 31) | SUN (N = 29)"
+      },
+      "context": {
+        "location": "Results › Efficacy › IMDC intermediate/poor-risk patients",
+        "text": "Investigator-assessed confirmed ORR (95% CI) was 39% (22–58) with NIVO+IPI and 31% (15–51) with SUN (P = 0.6968)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978670/",
+        "location": "Table 2",
+        "text": "Confirmed ORR per investigator a , n (%) | 12 (39) | 9 (31)"
+      },
+      "hypothesisTest": {
+        "pValue": 0.6968,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "31633185-ip-cr",
+      "cohort": "p680-cm214-jp-ip",
+      "population": "CheckMate 214 (NCT02231749), Japanese patients with previously untreated IMDC intermediate- or poor-risk advanced clear-cell renal cell carcinoma (n=60)",
+      "endpoint": "Investigator-assessed complete response (Japanese IMDC intermediate/poor-risk)",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "assessment": "Investigator-assessed best overall response per RECIST v1.1",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Japanese patients with IMDC intermediate/poor-risk advanced RCC",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "numerator": 2,
+          "denominator": 31
+        },
+        {
+          "group": "Sunitinib",
+          "numerator": 1,
+          "denominator": 29
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Response | NIVO+IPI (N = 31) | SUN (N = 29)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978670/",
+        "location": "Table 2",
+        "text": "Complete response | 2 (6) | 1 (3)"
+      }
+    },
+    {
+      "id": "31633185-ip-pfs-hr",
+      "cohort": "p680-cm214-jp-ip",
+      "population": "CheckMate 214 (NCT02231749), Japanese patients with previously untreated IMDC intermediate- or poor-risk advanced clear-cell renal cell carcinoma (n=60)",
+      "endpoint": "Investigator-assessed progression-free survival (Japanese IMDC intermediate/poor-risk)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Sunitinib",
+      "estimate": 1.17,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.62,
+        "upper": 2.2
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 32.4,
+        "unit": "months"
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Japanese patients with IMDC intermediate/poor-risk advanced RCC",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "most were classified as IMDC intermediate/poor-risk (31 and 29 in the NIVO+IPI and SUN arms, respectively). … Amongst all treated Japanese patients, with a median follow-up of 32.4 months (minimum [range] follow-up, 30 [0–44] months)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978670/",
+        "location": "Results › Efficacy › IMDC intermediate/poor-risk patients",
+        "text": "PFS was similar in both treatment arms (HR 1.17; 95% CI: 0.62–2.20; P = 0.6220)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.622,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "31633185-ip-pfs-median",
+      "cohort": "p680-cm214-jp-ip",
+      "population": "CheckMate 214 (NCT02231749), Japanese patients with previously untreated IMDC intermediate- or poor-risk advanced clear-cell renal cell carcinoma (n=60)",
+      "endpoint": "Investigator-assessed progression-free survival (Japanese IMDC intermediate/poor-risk)",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groupBasis": "assigned-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 32.4,
+        "unit": "months"
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Japanese patients with IMDC intermediate/poor-risk advanced RCC",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "median": 12.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.2,
+            "upper": 22.2
+          },
+          "n": 31
+        },
+        {
+          "group": "Sunitinib",
+          "median": 15.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.3,
+            "upper": 26.3
+          },
+          "n": 29
+        }
+      ],
+      "context": {
+        "location": "Results › Patients",
+        "text": "most were classified as IMDC intermediate/poor-risk (31 and 29 in the NIVO+IPI and SUN arms, respectively). … Amongst all treated Japanese patients, with a median follow-up of 32.4 months (minimum [range] follow-up, 30 [0–44] months)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978670/",
+        "location": "Results › Efficacy › IMDC intermediate/poor-risk patients",
+        "text": "The median PFS (95% CI) was 12.5 (5.2–22.2) months versus 15.2 (5.3–26.3) months for NIVO+IPI versus SUN, respectively (Fig. 3)."
+      }
+    },
+    {
+      "id": "31633185-itt-os-hr",
+      "cohort": "p680-cm214-jp-itt",
+      "population": "CheckMate 214 (NCT02231749), Japanese intent-to-treat patients with previously untreated advanced clear-cell renal cell carcinoma (n=72)",
+      "endpoint": "Overall survival (Japanese ITT)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Sunitinib",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.24,
+        "upper": 1.76
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 32.4,
+        "unit": "months"
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Japanese intent-to-treat patients",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "There were 38 and 34 Japanese patients randomized to NIVO+IPI and SUN in the ITT population of the study … Amongst all treated Japanese patients, with a median follow-up of 32.4 months (minimum [range] follow-up, 30 [0–44] months)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978670/",
+        "location": "Results › Efficacy › Intent-to-treat patients",
+        "text": "The OS was similar in the NIVO+IPI and SUN treatment arms (HR 0.65; 95% CI: 0.24–1.76; P = 0.3885)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.3885,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "31633185-itt-os-24mo",
+      "cohort": "p680-cm214-jp-itt",
+      "population": "CheckMate 214 (NCT02231749), Japanese intent-to-treat patients with previously untreated advanced clear-cell renal cell carcinoma (n=72)",
+      "endpoint": "24-month overall survival (Japanese ITT)",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "groupBasis": "assigned-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 32.4,
+        "unit": "months"
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Japanese intent-to-treat patients",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 87,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 71,
+            "upper": 94
+          },
+          "n": 38
+        },
+        {
+          "group": "Sunitinib",
+          "percent": 79,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 62,
+            "upper": 90
+          },
+          "n": 34
+        }
+      ],
+      "context": {
+        "location": "Results › Patients",
+        "text": "There were 38 and 34 Japanese patients randomized to NIVO+IPI and SUN in the ITT population of the study … Amongst all treated Japanese patients, with a median follow-up of 32.4 months (minimum [range] follow-up, 30 [0–44] months)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978670/",
+        "location": "Results › Efficacy › Intent-to-treat patients",
+        "text": "The 24-month OS probability (95% CI) was 87% (71–94) with NIVO+IPI versus 79% (62–90) with SUN."
+      }
+    },
+    {
+      "id": "31633185-itt-orr",
+      "cohort": "p680-cm214-jp-itt",
+      "population": "CheckMate 214 (NCT02231749), Japanese intent-to-treat patients with previously untreated advanced clear-cell renal cell carcinoma (n=72)",
+      "endpoint": "Investigator-assessed confirmed objective response rate (Japanese ITT)",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "assessment": "Investigator-assessed confirmed objective response per RECIST v1.1",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Japanese intent-to-treat patients",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 34,
+          "denominator": 38,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 20,
+            "upper": 51
+          }
+        },
+        {
+          "group": "Sunitinib",
+          "percent": 38,
+          "denominator": 34,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 22,
+            "upper": 56
+          }
+        }
+      ],
+      "context": {
+        "location": "Results › Patients",
+        "text": "There were 38 and 34 Japanese patients randomized to NIVO+IPI and SUN in the ITT population of the study"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978670/",
+        "location": "Results › Efficacy › Intent-to-treat patients",
+        "text": "Investigator-assessed confirmed ORR (95% CI) was 34% (20–51) with NIVO+IPI and 38% (22–56) with SUN (P = 0.6195)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.6195,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "31633185-itt-pfs-hr",
+      "cohort": "p680-cm214-jp-itt",
+      "population": "CheckMate 214 (NCT02231749), Japanese intent-to-treat patients with previously untreated advanced clear-cell renal cell carcinoma (n=72)",
+      "endpoint": "Investigator-assessed progression-free survival (Japanese ITT)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "assigned-treatment",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Sunitinib",
+      "estimate": 1.33,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.74,
+        "upper": 2.38
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 32.4,
+        "unit": "months"
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Japanese intent-to-treat patients",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "There were 38 and 34 Japanese patients randomized to NIVO+IPI and SUN in the ITT population of the study … Amongst all treated Japanese patients, with a median follow-up of 32.4 months (minimum [range] follow-up, 30 [0–44] months)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978670/",
+        "location": "Results › Efficacy › Intent-to-treat patients",
+        "text": "PFS was similar in both treatment arms (HR 1.33; 95% CI: 0.74–2.38; P = 0.3406)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.3406,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "31633185-itt-pfs-median",
+      "cohort": "p680-cm214-jp-itt",
+      "population": "CheckMate 214 (NCT02231749), Japanese intent-to-treat patients with previously untreated advanced clear-cell renal cell carcinoma (n=72)",
+      "endpoint": "Investigator-assessed progression-free survival (Japanese ITT)",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groupBasis": "assigned-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 32.4,
+        "unit": "months"
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Japanese intent-to-treat patients",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "median": 12.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.1,
+            "upper": 20.8
+          },
+          "n": 38
+        },
+        {
+          "group": "Sunitinib",
+          "median": 17.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.1,
+            "upper": 27.9
+          },
+          "n": 34
+        }
+      ],
+      "context": {
+        "location": "Results › Patients",
+        "text": "There were 38 and 34 Japanese patients randomized to NIVO+IPI and SUN in the ITT population of the study … Amongst all treated Japanese patients, with a median follow-up of 32.4 months (minimum [range] follow-up, 30 [0–44] months)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978670/",
+        "location": "Results › Efficacy › Intent-to-treat patients",
+        "text": "The median PFS (95% CI) was 12.5 (8.1–20.8) months versus 17.9 (7.1–27.9) months for NIVO+IPI versus SUN, respectively (see Supplemental Fig. 2)."
+      }
+    },
+    {
+      "id": "31633185-itt-trae-g34",
+      "cohort": "p680-cm214-jp-itt",
+      "population": "CheckMate 214 (NCT02231749), Japanese intent-to-treat patients (n=72)",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events (Japanese ITT)",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "assessment": "Between first dose and 30 days after last dose of study therapy per CTCAE v4.0",
+      "subgroup": {
+        "definition": "Japanese intent-to-treat patients",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "numerator": 22,
+          "denominator": 38
+        },
+        {
+          "group": "Sunitinib",
+          "numerator": 31,
+          "denominator": 34
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Event, n (%) | NIVO+IPI (N = 38) | SUN (N = 34)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978670/",
+        "location": "Table 3",
+        "text": "Treatment-related AEs | 34 (89) | 22 (58) | 34 (100) | 31 (91)"
+      }
+    },
+    {
+      "id": "31633185-itt-trae-disc",
+      "cohort": "p680-cm214-jp-itt",
+      "population": "CheckMate 214 (NCT02231749), Japanese intent-to-treat patients (n=72)",
+      "endpoint": "Treatment-related adverse events leading to discontinuation (Japanese ITT)",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "assessment": "Between first dose and 30 days after last dose of study therapy per CTCAE v4.0",
+      "subgroup": {
+        "definition": "Japanese intent-to-treat patients",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "numerator": 12,
+          "denominator": 38
+        },
+        {
+          "group": "Sunitinib",
+          "numerator": 8,
+          "denominator": 34
+        }
+      ],
+      "context": {
+        "location": "Results › Patients",
+        "text": "There were 38 and 34 Japanese patients randomized to NIVO+IPI and SUN in the ITT population of the study"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978670/",
+        "location": "Results › Safety",
+        "text": "Treatment-related AEs leading to discontinuation occurred in 12 (32%) and 8 (24%) patients treated with NIVO+IPI and SUN, respectively."
+      }
+    }
+  ],
+  "31645648": [
+    {
+      "id": "31645648-aml02-efs-5yr",
+      "cohort": "p680-aml02-lsc6",
+      "population": "AML02 (NCT00136084) pediatric AML discovery cohort with diagnostic bone marrow microarray data (n=163)",
+      "endpoint": "5-year event-free survival by pLSC6 score (AML02)",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "registration",
+      "groups": [
+        {
+          "group": "Low pLSC6 score",
+          "percent": 78.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 70.5,
+            "upper": 86.9
+          },
+          "n": 97
+        },
+        {
+          "group": "High pLSC6 score",
+          "percent": 34.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 24.7,
+            "upper": 48.2
+          },
+          "n": 66
+        }
+      ],
+      "context": {
+        "location": "Results › Expression of six leukemic stemness genes defines a LSC6 score of prognostic value",
+        "text": "Recursive-partitioning Cox regression model was used to dichotomized pLSC6 with patients classified into low-pLSC6 score group (n=97 patients, 60%) or high-pLSC6 score group (n= 66 patients; 40%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7135934/",
+        "location": "Results › Expression of six leukemic stemness genes defines a LSC6 score of prognostic value",
+        "text": "The five-year EFS of patients with low-pLSC6 score was 78.3 (95% CI = 70.5–86.9) while that of patients with high-pLSC6 score was 34.5% (95% CI = 24.7–48.2); HR=4.14 (95% CI=2.46–6.98; p<0.0001, Figure 2A)."
+      }
+    },
+    {
+      "id": "31645648-aml02-efs-hr",
+      "cohort": "p680-aml02-lsc6",
+      "population": "AML02 (NCT00136084) pediatric AML discovery cohort with diagnostic bone marrow microarray data (n=163)",
+      "endpoint": "Event-free survival (high vs low pLSC6 score, AML02)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "High pLSC6 score",
+      "referenceGroup": "Low pLSC6 score",
+      "estimate": 4.14,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.46,
+        "upper": 6.98
+      },
+      "nAnalysed": 163,
+      "timeOrigin": "registration",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results › Expression of six leukemic stemness genes defines a LSC6 score of prognostic value",
+        "text": "LASSO Cox regression model was used to model EFS with mRNA expression data (32 LSC genes) as predictors in 163 pediatric AML patients (model-development cohort) treated on AML02(5)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7135934/",
+        "location": "Results › Expression of six leukemic stemness genes defines a LSC6 score of prognostic value",
+        "text": "The five-year EFS of patients with low-pLSC6 score was 78.3 (95% CI = 70.5–86.9) while that of patients with high-pLSC6 score was 34.5% (95% CI = 24.7–48.2); HR=4.14 (95% CI=2.46–6.98; p<0.0001, Figure 2A)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "31645648-aml02-os-hr",
+      "cohort": "p680-aml02-lsc6",
+      "population": "AML02 (NCT00136084) pediatric AML discovery cohort with diagnostic bone marrow microarray data (n=163)",
+      "endpoint": "Overall survival (high vs low pLSC6 score, AML02)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "High pLSC6 score",
+      "referenceGroup": "Low pLSC6 score",
+      "estimate": 5.18,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.67,
+        "upper": 10.1
+      },
+      "nAnalysed": 163,
+      "timeOrigin": "registration",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results › Expression of six leukemic stemness genes defines a LSC6 score of prognostic value",
+        "text": "LASSO Cox regression model was used to model EFS with mRNA expression data (32 LSC genes) as predictors in 163 pediatric AML patients (model-development cohort) treated on AML02(5)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7135934/",
+        "location": "Results › Expression of six leukemic stemness genes defines a LSC6 score of prognostic value",
+        "text": "Further high-pLSC6 score was predictive of inferior OS in AML02 cohort (HR=5.18, 95% CI=2.67–10.1; p<0.0001, Figure 2B)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "31645648-target-efs-5yr",
+      "cohort": "p680-target-lsc6",
+      "population": "TARGET (COG AAML0531 and AAML03P1) pediatric AML validation cohort with diagnostic RNA-seq data (n=205)",
+      "endpoint": "5-year event-free survival by pLSC6 score (TARGET)",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Low pLSC6 score",
+          "percent": 49.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 41.1,
+            "upper": 58.9
+          },
+          "n": 126
+        },
+        {
+          "group": "High pLSC6 score",
+          "percent": 13.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.85,
+            "upper": 23.95
+          },
+          "n": 79
+        }
+      ],
+      "context": {
+        "location": "Results › Validation of pLSC6 as a Prognostic Score",
+        "text": "Recursive partitioning resulted in similar dichotomization of the TARGET as observed in AML02 cohort with 60% of patients (n= 126) patients within in low-pLSC6 group and 40% of patients (n=79) classified into high-pLSC6 group (patient characteristics by LSC6 group summarized in Supplementary Table S2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7135934/",
+        "location": "Results › Validation of pLSC6 as a Prognostic Score",
+        "text": "In the TARGET cohort, the five-year EFS of those with low-pLSC6 was 49.2 (95% CI = 41.1 – 58.9), compared with 13.7 (95% CI = 7.85 – 23.95) for those with high-pLSC6 (HR=2.86, 95% CI=2.02–4.04, p<0.0001, Figure 2C)."
+      }
+    },
+    {
+      "id": "31645648-target-efs-hr",
+      "cohort": "p680-target-lsc6",
+      "population": "TARGET (COG AAML0531 and AAML03P1) pediatric AML validation cohort with diagnostic RNA-seq data (n=205)",
+      "endpoint": "Event-free survival (high vs low pLSC6 score, TARGET)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "High pLSC6 score",
+      "referenceGroup": "Low pLSC6 score",
+      "estimate": 2.86,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.02,
+        "upper": 4.04
+      },
+      "nAnalysed": 205,
+      "timeOrigin": "not-stated",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results › Validation of pLSC6 as a Prognostic Score",
+        "text": "To validate the prognostic value of pLSC6 in pediatric AML, we used the equation defined above to compute pLSC6 values in an independent cohort of 205 pediatric AML TARGET patients with clinical outcome and mRNA-seq expression data (model-validation cohort)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7135934/",
+        "location": "Results › Validation of pLSC6 as a Prognostic Score",
+        "text": "In the TARGET cohort, the five-year EFS of those with low-pLSC6 was 49.2 (95% CI = 41.1 – 58.9), compared with 13.7 (95% CI = 7.85 – 23.95) for those with high-pLSC6 (HR=2.86, 95% CI=2.02–4.04, p<0.0001, Figure 2C)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "31645648-target-os-hr",
+      "cohort": "p680-target-lsc6",
+      "population": "TARGET (COG AAML0531 and AAML03P1) pediatric AML validation cohort with diagnostic RNA-seq data (n=205)",
+      "endpoint": "Overall survival (high vs low pLSC6 score, TARGET)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "High pLSC6 score",
+      "referenceGroup": "Low pLSC6 score",
+      "estimate": 2.81,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.85,
+        "upper": 4.28
+      },
+      "nAnalysed": 205,
+      "timeOrigin": "not-stated",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "context": {
+        "location": "Results › Validation of pLSC6 as a Prognostic Score",
+        "text": "To validate the prognostic value of pLSC6 in pediatric AML, we used the equation defined above to compute pLSC6 values in an independent cohort of 205 pediatric AML TARGET patients with clinical outcome and mRNA-seq expression data (model-validation cohort)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7135934/",
+        "location": "Results › Validation of pLSC6 as a Prognostic Score",
+        "text": "Patients within high-pLSC6 also demonstrated inferior OS as compared to low-pLSC6 group within Target cohort (HR=2.81, 95% CI=1.85–4.28; p<0.0001, Figure 2D)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "31645648-aml02-efs-hr-mrd-adj",
+      "cohort": "p680-aml02-lsc6",
+      "population": "AML02 (NCT00136084) pediatric AML discovery cohort, adjusted for induction 1 MRD status",
+      "endpoint": "Event-free survival (high vs low pLSC6 score, MRD-adjusted, AML02)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "High pLSC6 score",
+      "referenceGroup": "Low pLSC6 score",
+      "estimate": 2.67,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.48,
+        "upper": 4.81
+      },
+      "timeOrigin": "registration",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Induction 1 MRD status"
+        ]
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7135934/",
+        "location": "Results › pLSC6 is an independent prognostic factor in the AML02 and TARGET cohorts",
+        "text": "A Cox model with dichotomized pLSC6 score and MRD as predictors found that high-pLSC6 score is associated with a 2.67-fold increased rate of EFS failure (95% CI= 1.48- 4.81, p = 0.001) and 3.31-fold increased rate of death (95% CI = 1.58- 6.97, p = 0.0015) relative to low-pLSC6 score in the AML02 cohort holding MRD constant."
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "31645648-aml02-os-hr-mrd-adj",
+      "cohort": "p680-aml02-lsc6",
+      "population": "AML02 (NCT00136084) pediatric AML discovery cohort, adjusted for induction 1 MRD status",
+      "endpoint": "Overall survival (high vs low pLSC6 score, MRD-adjusted, AML02)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "High pLSC6 score",
+      "referenceGroup": "Low pLSC6 score",
+      "estimate": 3.31,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.58,
+        "upper": 6.97
+      },
+      "timeOrigin": "registration",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Induction 1 MRD status"
+        ]
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7135934/",
+        "location": "Results › pLSC6 is an independent prognostic factor in the AML02 and TARGET cohorts",
+        "text": "A Cox model with dichotomized pLSC6 score and MRD as predictors found that high-pLSC6 score is associated with a 2.67-fold increased rate of EFS failure (95% CI= 1.48- 4.81, p = 0.001) and 3.31-fold increased rate of death (95% CI = 1.58- 6.97, p = 0.0015) relative to low-pLSC6 score in the AML02 cohort holding MRD constant."
+      },
+      "hypothesisTest": {
+        "pValue": 0.0015,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "31645648-target-efs-hr-mrd-adj",
+      "cohort": "p680-target-lsc6",
+      "population": "TARGET pediatric AML validation cohort, adjusted for induction 1 MRD status",
+      "endpoint": "Event-free survival (high vs low pLSC6 score, MRD-adjusted, TARGET)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "High pLSC6 score",
+      "referenceGroup": "Low pLSC6 score",
+      "estimate": 2.38,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.64,
+        "upper": 3.46
+      },
+      "timeOrigin": "not-stated",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Induction 1 MRD status"
+        ]
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7135934/",
+        "location": "Results › pLSC6 is an independent prognostic factor in the AML02 and TARGET cohorts",
+        "text": "A similar model found high-pLSC6 score associated with a 2.38-fold increase in EFS failure rate (95% CI = 1.64–3.46, p < 0.0001) and 2.72-fold increase in death rate (95% CI = 1.71–4.36, p < 0.0001) in the TARGET cohort."
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "31645648-target-os-hr-mrd-adj",
+      "cohort": "p680-target-lsc6",
+      "population": "TARGET pediatric AML validation cohort, adjusted for induction 1 MRD status",
+      "endpoint": "Overall survival (high vs low pLSC6 score, MRD-adjusted, TARGET)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "High pLSC6 score",
+      "referenceGroup": "Low pLSC6 score",
+      "estimate": 2.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.71,
+        "upper": 4.36
+      },
+      "timeOrigin": "not-stated",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Induction 1 MRD status"
+        ]
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7135934/",
+        "location": "Results › pLSC6 is an independent prognostic factor in the AML02 and TARGET cohorts",
+        "text": "A similar model found high-pLSC6 score associated with a 2.38-fold increase in EFS failure rate (95% CI = 1.64–3.46, p < 0.0001) and 2.72-fold increase in death rate (95% CI = 1.71–4.36, p < 0.0001) in the TARGET cohort."
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "31645648-aml02-sr-efs-hr",
+      "cohort": "p680-aml02-lsc6",
+      "population": "AML02 (NCT00136084) standard-risk pediatric AML subgroup",
+      "endpoint": "Event-free survival (high vs low pLSC6 score, standard-risk AML02)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "High pLSC6 score",
+      "referenceGroup": "Low pLSC6 score",
+      "estimate": 2.86,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.29,
+        "upper": 6.33
+      },
+      "timeOrigin": "registration",
+      "subgroup": {
+        "definition": "Standard-risk pediatric AML",
+        "basis": "measured-characteristic"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7135934/",
+        "location": "Results › pLSC6 is an independent prognostic factor in the AML02 and TARGET cohorts",
+        "text": "Of special interest, pLSC6 is significantly associated with EFS in standard risk patients of the AML02 cohort (HR= 2.86; 95% CI=1.29 – 6.33, p=0.009) and of the TARGET cohort (HR= 2.04; 95% CI=1.28 – 3.24, p=0.002), Figure 4."
+      },
+      "hypothesisTest": {
+        "pValue": 0.009,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "31645648-target-sr-efs-hr",
+      "cohort": "p680-target-lsc6",
+      "population": "TARGET standard-risk pediatric AML subgroup",
+      "endpoint": "Event-free survival (high vs low pLSC6 score, standard-risk TARGET)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "High pLSC6 score",
+      "referenceGroup": "Low pLSC6 score",
+      "estimate": 2.04,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.28,
+        "upper": 3.24
+      },
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "definition": "Standard-risk pediatric AML",
+        "basis": "measured-characteristic"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7135934/",
+        "location": "Results › pLSC6 is an independent prognostic factor in the AML02 and TARGET cohorts",
+        "text": "Of special interest, pLSC6 is significantly associated with EFS in standard risk patients of the AML02 cohort (HR= 2.86; 95% CI=1.29 – 6.33, p=0.009) and of the TARGET cohort (HR= 2.04; 95% CI=1.28 – 3.24, p=0.002), Figure 4."
+      },
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "31645648-aml02-low-tx-efs-hr",
+      "cohort": "p680-aml02-lsc6",
+      "population": "AML02 standard- and high-risk pediatric AML patients with low pLSC6 score",
+      "endpoint": "Event-free survival (transplant vs chemotherapy alone, low pLSC6, AML02)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "received-treatment",
+      "group": "Stem-cell transplant",
+      "referenceGroup": "Chemotherapy alone",
+      "estimate": 0.18,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.001,
+        "upper": 1.4
+      },
+      "timeOrigin": "registration",
+      "subgroup": {
+        "definition": "Standard- and high-risk AML with low pLSC6 score",
+        "basis": "measured-characteristic"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7135934/",
+        "location": "Results › pLSC6 may identify the best candidates for transplant",
+        "text": "Among low-pLSC6 score patients, transplant was associated with a statistically suggestive and clinically substantial improvement in EFS in the AML02 cohort (HR = 0.18; 95% CI: 0.001, 1.40; p = 0.12) and an improvement that was both clinically substantial and statistically significant in the TARGET cohort (HR = 0.14; 95% CI: 0.015,0.54; p = 0.002)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.12,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "31645648-target-low-tx-efs-hr",
+      "cohort": "p680-target-lsc6",
+      "population": "TARGET standard- and high-risk pediatric AML patients with low pLSC6 score",
+      "endpoint": "Event-free survival (transplant vs chemotherapy alone, low pLSC6, TARGET)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "received-treatment",
+      "group": "Stem-cell transplant",
+      "referenceGroup": "Chemotherapy alone",
+      "estimate": 0.14,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.015,
+        "upper": 0.54
+      },
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "definition": "Standard- and high-risk AML with low pLSC6 score",
+        "basis": "measured-characteristic"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7135934/",
+        "location": "Results › pLSC6 may identify the best candidates for transplant",
+        "text": "Among low-pLSC6 score patients, transplant was associated with a statistically suggestive and clinically substantial improvement in EFS in the AML02 cohort (HR = 0.18; 95% CI: 0.001, 1.40; p = 0.12) and an improvement that was both clinically substantial and statistically significant in the TARGET cohort (HR = 0.14; 95% CI: 0.015,0.54; p = 0.002)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "31645648-aml02-high-tx-efs-hr",
+      "cohort": "p680-aml02-lsc6",
+      "population": "AML02 standard- and high-risk pediatric AML patients with high pLSC6 score",
+      "endpoint": "Event-free survival (transplant vs chemotherapy alone, high pLSC6, AML02)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "received-treatment",
+      "group": "Stem-cell transplant",
+      "referenceGroup": "Chemotherapy alone",
+      "estimate": 1.22,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 2.44
+      },
+      "timeOrigin": "registration",
+      "subgroup": {
+        "definition": "Standard- and high-risk AML with high pLSC6 score",
+        "basis": "measured-characteristic"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7135934/",
+        "location": "Results › pLSC6 may identify the best candidates for transplant",
+        "text": "Among AML02 patients with high-pLSC6 scores, Cox regression modeling found that transplant had a non-significant association with slightly worse EFS (HR = 1.22, 95% CI: 0.6, 2.44; p = 0.56) and OS (HR = 1.43, 95% CI: 0.71, 2.85; p = 0.30; Supplementary Note 1)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.56,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "31645648-target-high-tx-efs-hr",
+      "cohort": "p680-target-lsc6",
+      "population": "TARGET standard- and high-risk pediatric AML patients with high pLSC6 score",
+      "endpoint": "Event-free survival (transplant vs chemotherapy alone, high pLSC6, TARGET)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "received-treatment",
+      "group": "Stem-cell transplant",
+      "referenceGroup": "Chemotherapy alone",
+      "estimate": 1.08,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 2.14
+      },
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "definition": "Standard- and high-risk AML with high pLSC6 score",
+        "basis": "measured-characteristic"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7135934/",
+        "location": "Results › pLSC6 may identify the best candidates for transplant",
+        "text": "Likewise, among TARGET patients with high-LSC6 scores, Cox regression modeling found that transplant had a non-significant association with slightly worse EFS (HR = 1.08, 95% CI: 0.50, 2.14; p = 0.83) and OS (HR = 1.16; 95% CI: 0.48, 2.52; p = 0.72; Supplementary Note 1)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.83,
+        "relation": "equal"
+      }
+    }
+  ]
+}

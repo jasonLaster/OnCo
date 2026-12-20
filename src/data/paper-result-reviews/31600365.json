@@ -1,0 +1,59 @@
+{
+  "pmid": "31600365",
+  "reviewedBy": "gemini-4-neon",
+  "groups": {
+    "Trifluridine/tipiracil": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Trifluridine/tipiracil",
+      "drugIds": ["trifluridine-tipiracil"],
+      "evidence": "Patients were randomized (2:1) to receive either oral FTD/TPI 35 mg/m2 twice daily plus best supportive care or placebo twice daily plus best supportive care administered on days 1 through 5 and days 8 through 12 of each 28-day treatment cycle."
+    },
+    "Placebo": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Placebo",
+      "evidence": "Patients were randomized (2:1) to receive either oral FTD/TPI 35 mg/m2 twice daily plus best supportive care or placebo twice daily plus best supportive care administered on days 1 through 5 and days 8 through 12 of each 28-day treatment cycle."
+    }
+  },
+  "endpoints": {
+    "Time to deterioration of ECOG performance status to 2 or higher (gastrectomy subgroup)": {
+      "decision": "none",
+      "note": "No canonical endpoint ID for time to deterioration of ECOG performance status."
+    },
+    "Time to deterioration of ECOG performance status to 2 or higher (no gastrectomy subgroup)": {
+      "decision": "none",
+      "note": "No canonical endpoint ID for time to deterioration of ECOG performance status."
+    },
+    "Any-cause grade 3 or higher adverse events (gastrectomy subgroup)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "The overall frequencies of any-cause AEs at grade 3 or higher with FTD/TPI treatment were similar among patients in the gastrectomy subgroup (84.1% [122 of 145]) and those in the no gastrectomy subgroup (76.3% [145 of 190]) (Table 2)."
+    },
+    "Any-cause grade 3 or higher adverse events (no gastrectomy subgroup)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "The overall frequencies of any-cause AEs at grade 3 or higher with FTD/TPI treatment were similar among patients in the gastrectomy subgroup (84.1% [122 of 145]) and those in the no gastrectomy subgroup (76.3% [145 of 190]) (Table 2)."
+    },
+    "Treatment discontinuation due to any-cause adverse event (gastrectomy subgroup)": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "15 of 145 patients (10.3%) in the gastrectomy subgroup discontinued treatment because of AEs of any cause compared with 28 of 190 (14.7%) in the no gastrectomy subgroup."
+    },
+    "Treatment discontinuation due to any-cause adverse event (no gastrectomy subgroup)": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "15 of 145 patients (10.3%) in the gastrectomy subgroup discontinued treatment because of AEs of any cause compared with 28 of 190 (14.7%) in the no gastrectomy subgroup."
+    },
+    "Grade 3 or higher neutropenia (gastrectomy subgroup)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 3 or higher neutropenia was reported in 64 of 145 patients (44.1%) in the gastrectomy subgroup and 50 of 190 patients (26.3%) in the no gastrectomy subgroup"
+    },
+    "Grade 3 or higher neutropenia (no gastrectomy subgroup)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 3 or higher neutropenia was reported in 64 of 145 patients (44.1%) in the gastrectomy subgroup and 50 of 190 patients (26.3%) in the no gastrectomy subgroup"
+    }
+  }
+}

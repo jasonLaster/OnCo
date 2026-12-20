@@ -1155,4 +1155,37 @@ returned `e0b530cde` (HTTP 200, equal to `fork/main`). Hosted Convex `overview`,
 `6759b57d1..e0b530cde`) is 4 commits ahead of local `main` and PR 571 (`4656bf205`, 0 behind); coordinator asked to
 fast-forward local `main`, PR 571 and this review delta. Next 2-hour live probe is due at 9:00 PM PT.
 
+## Delta, 19 December 8:00 PM PT
+
+The 7 PM to 8 PM PT hour ran 6 Modal jobs ($0.12, 0 failed), all `typecheck` runs on the one-question benchmark and
+eval-reader branches. Five of nine curves are ok, one is insufficient (no new ledger merges in the hour), and three
+regressed for a fourth consecutive hour (`Jobs over memory request`, `Mean job wall seconds`, and `Modal $ per job`).
+
+| Curve | 6 PM PT | 7 PM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.06 | 0.12 | 0.61 | ok |
+| Modal $ per job | 0.0147 | 0.0197 | 0.0080 | regressed, 4th hour (job mix) |
+| Failed jobs $ | 0.00 | 0.00 | 0.04 | ok |
+| Failed share of Modal $ | 0.0% | 0.0% | 5.1% | ok |
+| CPU used of requested | 96.7% | 96.5% | 93.7% | ok |
+| Jobs over memory request | 50.0% | 100.0% | 15.5% | regressed, 4th hour (6 of 6) |
+| Mean job wall seconds | 116.3 | 148.2 | 76.8 | regressed, 4th hour (job mix) |
+| Tokens per verified result | — | — | 190,617 | insufficient (no merges) |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Pure `typecheck` job mix drives all three fourth-hour regressions.** All 6 jobs were `typecheck` (121.5 to 197.9 s,
+all exit 0, peaking at 11.0 to 11.2 GB against the 10.75 GiB request, 0 OOMs). Individual `typecheck` wall times remain
+below the pre-semi-space 212.8 s median. Estimated PT-day Modal spend is $7.94 across 1,076 jobs (137 `typecheck` jobs
+= $3.55, 44.7% of day spend), $0.06 below the $8 hold and $10 cap; IQM remains idle until after midnight PT.
+
+**Biggest opportunities.** Routing pools to Codex after the Monday 21 December 9:00 PM PT reset saves ~38.0M uncached
+tokens/week (41.7% of uncached tokens). On Modal, `typecheck` remains the largest single spend (44.7% of 19 December
+dollars); `@typescript/native-preview` (14 to 38 s) still awaits the owner (`fb-31e9b10077b2327be28c76ae`).
+
+**Branch drift and live status.** `fork/main` (`b654f3a13`, 13 one-question benchmark and Explorer review commits
+`2ae861d8f..b654f3a13`) is 13 commits ahead of local `main` and PR 571 (`0fb0c7b02`, 0 behind). `onco.jlast.io/build-id.txt`
+already returns `b654f3a13` (HTTP 200). Coordinator asked to fast-forward local `main` and PR 571 to `b654f3a13` and
+land this review delta. Next 2-hour full live probe is due at 9:00 PM PT.
+
+
 

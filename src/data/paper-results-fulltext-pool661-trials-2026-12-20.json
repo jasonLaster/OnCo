@@ -1,0 +1,2786 @@
+{
+  "33683919": [
+    {
+      "id": "33683919-os-combo",
+      "cohort": "p661-combo",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Efficacy",
+        "text": "The primary end point of OS with combination therapy versus placebo was not met (HR, 0.92; 95% CI, 0.75 to 1.12; P = .37; Fig 1A)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.92,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.75,
+        "upper": 1.12
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of 1,212 enrolled patients, 834 were randomly assigned to combination therapy (n = 279), nivolumab (n = 280), or placebo (n = 275) between October 26, 2015, and January 3, 2018 (Data Supplement). … The minimum follow-up for OS (from last patient's random assignment to last visit) was 8.9 months, with 96% of patients having ≥ 12 months' follow-up."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 8.9,
+        "unit": "months"
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model stratified by performance status, sex and prophylactic cranial irradiation",
+        "covariates": [
+          "Treatment"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.37,
+        "test": "log-rank",
+        "sidedness": "two-sided"
+      }
+    },
+    {
+      "id": "33683919-os-mono",
+      "cohort": "p661-mono",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Efficacy",
+        "text": "Although not formally tested, nivolumab monotherapy did not prolong OS versus placebo (HR, 0.84; 95% CI, 0.69 to 1.02; Fig 1B)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.69,
+        "upper": 1.02
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of 1,212 enrolled patients, 834 were randomly assigned to combination therapy (n = 279), nivolumab (n = 280), or placebo (n = 275) between October 26, 2015, and January 3, 2018 (Data Supplement). … The minimum follow-up for OS (from last patient's random assignment to last visit) was 8.9 months, with 96% of patients having ≥ 12 months' follow-up."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 8.9,
+        "unit": "months"
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model stratified by performance status, sex and prophylactic cranial irradiation",
+        "covariates": [
+          "Treatment"
+        ]
+      }
+    },
+    {
+      "id": "33683919-pfs-combo",
+      "cohort": "p661-combo",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Efficacy",
+        "text": "PFS favored combination therapy over placebo (HR, 0.72; 95% CI, 0.60 to 0.87; Fig 1C) and nivolumab over placebo (HR, 0.67; 95% CI, 0.56 to 0.81; Fig 1D)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 0.87
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of 1,212 enrolled patients, 834 were randomly assigned to combination therapy (n = 279), nivolumab (n = 280), or placebo (n = 275) between October 26, 2015, and January 3, 2018 (Data Supplement). … The minimum follow-up for OS (from last patient's random assignment to last visit) was 8.9 months, with 96% of patients having ≥ 12 months' follow-up."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 8.9,
+        "unit": "months"
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model stratified by performance status, sex and prophylactic cranial irradiation",
+        "covariates": [
+          "Treatment"
+        ]
+      }
+    },
+    {
+      "id": "33683919-pfs-mono",
+      "cohort": "p661-mono",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Efficacy",
+        "text": "PFS favored combination therapy over placebo (HR, 0.72; 95% CI, 0.60 to 0.87; Fig 1C) and nivolumab over placebo (HR, 0.67; 95% CI, 0.56 to 0.81; Fig 1D)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.67,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 0.81
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of 1,212 enrolled patients, 834 were randomly assigned to combination therapy (n = 279), nivolumab (n = 280), or placebo (n = 275) between October 26, 2015, and January 3, 2018 (Data Supplement). … The minimum follow-up for OS (from last patient's random assignment to last visit) was 8.9 months, with 96% of patients having ≥ 12 months' follow-up."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 8.9,
+        "unit": "months"
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Cox model stratified by performance status, sex and prophylactic cranial irradiation",
+        "covariates": [
+          "Treatment"
+        ]
+      }
+    },
+    {
+      "id": "33683919-median-os",
+      "cohort": "p661-cm",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Efficacy",
+        "text": "The median (95% CI) OS was 9.2 (8.2 to 10.2) months with combination therapy, 10.4 (9.5 to 12.1) months with nivolumab, and 9.6 (8.2 to 11.0) months with placebo."
+      },
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "n": 279,
+          "median": 9.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.2,
+            "upper": 10.2
+          }
+        },
+        {
+          "group": "Nivolumab",
+          "n": 280,
+          "median": 10.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.5,
+            "upper": 12.1
+          }
+        },
+        {
+          "group": "Placebo",
+          "n": 275,
+          "median": 9.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.2,
+            "upper": 11
+          }
+        }
+      ],
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of 1,212 enrolled patients, 834 were randomly assigned to combination therapy (n = 279), nivolumab (n = 280), or placebo (n = 275) between October 26, 2015, and January 3, 2018 (Data Supplement). … The minimum follow-up for OS (from last patient's random assignment to last visit) was 8.9 months, with 96% of patients having ≥ 12 months' follow-up."
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 8.9,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "33683919-median-pfs",
+      "cohort": "p661-cm",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Efficacy",
+        "text": "The median PFS (95% CI) by blinded independent central review was 1.7 (1.5 to 2.6) months with combination therapy, 1.9 (1.6 to 2.6) months with nivolumab, and 1.4 (1.4 to 1.5) months with placebo."
+      },
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "n": 279,
+          "median": 1.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.5,
+            "upper": 2.6
+          }
+        },
+        {
+          "group": "Nivolumab",
+          "n": 280,
+          "median": 1.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.6,
+            "upper": 2.6
+          }
+        },
+        {
+          "group": "Placebo",
+          "n": 275,
+          "median": 1.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.4,
+            "upper": 1.5
+          }
+        }
+      ],
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of 1,212 enrolled patients, 834 were randomly assigned to combination therapy (n = 279), nivolumab (n = 280), or placebo (n = 275) between October 26, 2015, and January 3, 2018 (Data Supplement). … The minimum follow-up for OS (from last patient's random assignment to last visit) was 8.9 months, with 96% of patients having ≥ 12 months' follow-up."
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 8.9,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "33683919-any",
+      "cohort": "p661-treated",
+      "endpoint": "Any treatment-related adverse event",
+      "endpointType": "safety",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Safety",
+        "text": "Safety is summarized in Table 3. Any-grade and grade 3-4 treatment-related AEs (TRAEs) were reported in 85.6% and 52.2% of the combination arm, 60.9% and 11.5% of the nivolumab arm, and 50.2% and 8.4% of the placebo arm, respectively. Any-grade treatment-related serious AEs were more common with combination therapy versus monotherapy or placebo (37.4% v 6.1% or 2.9%, respectively), as were any-grade TRAEs leading to discontinuation (28.8% v 7.9% or 0.4%, respectively)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "During maintenance therapy",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 85.6,
+          "denominator": 278
+        },
+        {
+          "group": "Nivolumab",
+          "percent": 60.9,
+          "denominator": 279
+        },
+        {
+          "group": "Placebo",
+          "percent": 50.2,
+          "denominator": 273
+        }
+      ],
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of patients randomly assigned to combination therapy, nivolumab, or placebo, respectively, 278, 279, and 273 received ≥ 1 dose of study treatment; 8, 17, and 9 remained on treatment at database lock."
+      }
+    },
+    {
+      "id": "33683919-severe",
+      "cohort": "p661-treated",
+      "endpoint": "Grade 3 or 4 treatment-related adverse event",
+      "endpointType": "safety",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Safety",
+        "text": "Safety is summarized in Table 3. Any-grade and grade 3-4 treatment-related AEs (TRAEs) were reported in 85.6% and 52.2% of the combination arm, 60.9% and 11.5% of the nivolumab arm, and 50.2% and 8.4% of the placebo arm, respectively. Any-grade treatment-related serious AEs were more common with combination therapy versus monotherapy or placebo (37.4% v 6.1% or 2.9%, respectively), as were any-grade TRAEs leading to discontinuation (28.8% v 7.9% or 0.4%, respectively)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "During maintenance therapy",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 52.2,
+          "denominator": 278
+        },
+        {
+          "group": "Nivolumab",
+          "percent": 11.5,
+          "denominator": 279
+        },
+        {
+          "group": "Placebo",
+          "percent": 8.4,
+          "denominator": 273
+        }
+      ],
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of patients randomly assigned to combination therapy, nivolumab, or placebo, respectively, 278, 279, and 273 received ≥ 1 dose of study treatment; 8, 17, and 9 remained on treatment at database lock."
+      }
+    },
+    {
+      "id": "33683919-serious",
+      "cohort": "p661-treated",
+      "endpoint": "Serious treatment-related adverse event",
+      "endpointType": "safety",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Safety",
+        "text": "Safety is summarized in Table 3. Any-grade and grade 3-4 treatment-related AEs (TRAEs) were reported in 85.6% and 52.2% of the combination arm, 60.9% and 11.5% of the nivolumab arm, and 50.2% and 8.4% of the placebo arm, respectively. Any-grade treatment-related serious AEs were more common with combination therapy versus monotherapy or placebo (37.4% v 6.1% or 2.9%, respectively), as were any-grade TRAEs leading to discontinuation (28.8% v 7.9% or 0.4%, respectively)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "During maintenance therapy",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 37.4,
+          "denominator": 278
+        },
+        {
+          "group": "Nivolumab",
+          "percent": 6.1,
+          "denominator": 279
+        },
+        {
+          "group": "Placebo",
+          "percent": 2.9,
+          "denominator": 273
+        }
+      ],
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of patients randomly assigned to combination therapy, nivolumab, or placebo, respectively, 278, 279, and 273 received ≥ 1 dose of study treatment; 8, 17, and 9 remained on treatment at database lock."
+      }
+    },
+    {
+      "id": "33683919-stop",
+      "cohort": "p661-treated",
+      "endpoint": "Treatment-related adverse event leading to discontinuation",
+      "endpointType": "safety",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Safety",
+        "text": "Safety is summarized in Table 3. Any-grade and grade 3-4 treatment-related AEs (TRAEs) were reported in 85.6% and 52.2% of the combination arm, 60.9% and 11.5% of the nivolumab arm, and 50.2% and 8.4% of the placebo arm, respectively. Any-grade treatment-related serious AEs were more common with combination therapy versus monotherapy or placebo (37.4% v 6.1% or 2.9%, respectively), as were any-grade TRAEs leading to discontinuation (28.8% v 7.9% or 0.4%, respectively)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "During maintenance therapy",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 28.8,
+          "denominator": 278
+        },
+        {
+          "group": "Nivolumab",
+          "percent": 7.9,
+          "denominator": 279
+        },
+        {
+          "group": "Placebo",
+          "percent": 0.4,
+          "denominator": 273
+        }
+      ],
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of patients randomly assigned to combination therapy, nivolumab, or placebo, respectively, 278, 279, and 273 received ≥ 1 dose of study treatment; 8, 17, and 9 remained on treatment at database lock."
+      }
+    },
+    {
+      "id": "33683919-related-deaths",
+      "cohort": "p661-treated",
+      "endpoint": "Treatment-related deaths",
+      "endpointType": "safety",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Safety",
+        "text": "Seven treatment-related deaths occurred in the combination arm (one each from rhabdomyolysis, myocarditis, hepatic failure, limbic encephalopathy, myasthenia gravis, encephalitis, and immune colitis complicated by bowel perforation, leading to bacterial peritonitis, sepsis, and end-organ failure), one in the monotherapy arm (encephalitis), and one in the placebo arm (pneumonitis)."
+      },
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "events": 7
+        },
+        {
+          "group": "Nivolumab",
+          "events": 1
+        },
+        {
+          "group": "Placebo",
+          "events": 1
+        }
+      ]
+    },
+    {
+      "id": "33683919-response",
+      "cohort": "p661-cm",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy with at least one baseline lesion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Efficacy",
+        "text": "ORR favored combination therapy (9.1%; 95% CI, 5.9 to 13.2) and nivolumab (11.5%; 95% CI, 7.9 to 16.0) compared with placebo (4.2%; 95% CI, 2.1 to 7.4)."
+      },
+      "kind": "reported-percentage",
+      "analysis": "exploratory",
+      "assessment": "Maintenance phase in patients with a baseline lesion",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 9.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.9,
+            "upper": 13.2
+          }
+        },
+        {
+          "group": "Nivolumab",
+          "percent": 11.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.9,
+            "upper": 16
+          }
+        },
+        {
+          "group": "Placebo",
+          "percent": 4.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.1,
+            "upper": 7.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "33683919-marker-2-0",
+      "cohort": "p661-cm",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy, TMB evaluable",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Biomarker Analyses, TMB.",
+        "text": "OS for combination therapy versus placebo was similar in the TMB-evaluable (HR, 0.86; 95% CI, 0.68 to 1.09) and nonevaluable (HR, 1.06; 95% CI, 0.74 to 1.52) groups."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.68,
+        "upper": 1.09
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "TMB evaluable",
+        "basis": "measured-characteristic",
+        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy"
+      },
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of 1,212 enrolled patients, 834 were randomly assigned to combination therapy (n = 279), nivolumab (n = 280), or placebo (n = 275) between October 26, 2015, and January 3, 2018 (Data Supplement). … The minimum follow-up for OS (from last patient's random assignment to last visit) was 8.9 months, with 96% of patients having ≥ 12 months' follow-up."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 8.9,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "33683919-marker-2-1",
+      "cohort": "p661-cm",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy, TMB not evaluable",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Biomarker Analyses, TMB.",
+        "text": "OS for combination therapy versus placebo was similar in the TMB-evaluable (HR, 0.86; 95% CI, 0.68 to 1.09) and nonevaluable (HR, 1.06; 95% CI, 0.74 to 1.52) groups."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Placebo",
+      "estimate": 1.06,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.74,
+        "upper": 1.52
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "TMB not evaluable",
+        "basis": "measured-characteristic",
+        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy"
+      },
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of 1,212 enrolled patients, 834 were randomly assigned to combination therapy (n = 279), nivolumab (n = 280), or placebo (n = 275) between October 26, 2015, and January 3, 2018 (Data Supplement). … The minimum follow-up for OS (from last patient's random assignment to last visit) was 8.9 months, with 96% of patients having ≥ 12 months' follow-up."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 8.9,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "33683919-marker-2-2",
+      "cohort": "p661-cm",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy, TMB at least 13 mutations per megabase",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Biomarker Analyses, TMB.",
+        "text": "In the TMB-evaluable population, OS was improved with combination therapy versus placebo in patients with TMB ≥ 13 mut/Mb (HR, 0.61; 95% CI, 0.39 to 0.94; Fig 3A) but not in those with TMB < 13 mut/Mb (HR, 1.04; 95% CI, 0.79 to 1.37; Fig 3B)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.61,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.39,
+        "upper": 0.94
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "TMB at least 13 mutations per megabase",
+        "basis": "measured-characteristic",
+        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy"
+      },
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of 1,212 enrolled patients, 834 were randomly assigned to combination therapy (n = 279), nivolumab (n = 280), or placebo (n = 275) between October 26, 2015, and January 3, 2018 (Data Supplement). … The minimum follow-up for OS (from last patient's random assignment to last visit) was 8.9 months, with 96% of patients having ≥ 12 months' follow-up."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 8.9,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "33683919-marker-2-3",
+      "cohort": "p661-cm",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy, TMB below 13 mutations per megabase",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Biomarker Analyses, TMB.",
+        "text": "In the TMB-evaluable population, OS was improved with combination therapy versus placebo in patients with TMB ≥ 13 mut/Mb (HR, 0.61; 95% CI, 0.39 to 0.94; Fig 3A) but not in those with TMB < 13 mut/Mb (HR, 1.04; 95% CI, 0.79 to 1.37; Fig 3B)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Placebo",
+      "estimate": 1.04,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.79,
+        "upper": 1.37
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "TMB below 13 mutations per megabase",
+        "basis": "measured-characteristic",
+        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy"
+      },
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of 1,212 enrolled patients, 834 were randomly assigned to combination therapy (n = 279), nivolumab (n = 280), or placebo (n = 275) between October 26, 2015, and January 3, 2018 (Data Supplement). … The minimum follow-up for OS (from last patient's random assignment to last visit) was 8.9 months, with 96% of patients having ≥ 12 months' follow-up."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 8.9,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "33683919-marker-2-4",
+      "cohort": "p661-cm",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy, TMB evaluable",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Biomarker Analyses, TMB.",
+        "text": "For nivolumab versus placebo, OS was similar in the TMB-evaluable (HR, 0.82; 95% CI, 0.65 to 1.03) and nonevaluable (HR, 0.87; 95% CI, 0.60 to 1.26) groups."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.65,
+        "upper": 1.03
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "TMB evaluable",
+        "basis": "measured-characteristic",
+        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy"
+      },
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of 1,212 enrolled patients, 834 were randomly assigned to combination therapy (n = 279), nivolumab (n = 280), or placebo (n = 275) between October 26, 2015, and January 3, 2018 (Data Supplement). … The minimum follow-up for OS (from last patient's random assignment to last visit) was 8.9 months, with 96% of patients having ≥ 12 months' follow-up."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 8.9,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "33683919-marker-2-5",
+      "cohort": "p661-cm",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy, TMB not evaluable",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Biomarker Analyses, TMB.",
+        "text": "For nivolumab versus placebo, OS was similar in the TMB-evaluable (HR, 0.82; 95% CI, 0.65 to 1.03) and nonevaluable (HR, 0.87; 95% CI, 0.60 to 1.26) groups."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.87,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 1.26
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "TMB not evaluable",
+        "basis": "measured-characteristic",
+        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy"
+      },
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of 1,212 enrolled patients, 834 were randomly assigned to combination therapy (n = 279), nivolumab (n = 280), or placebo (n = 275) between October 26, 2015, and January 3, 2018 (Data Supplement). … The minimum follow-up for OS (from last patient's random assignment to last visit) was 8.9 months, with 96% of patients having ≥ 12 months' follow-up."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 8.9,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "33683919-marker-2-6",
+      "cohort": "p661-cm",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy, TMB at least 13 mutations per megabase",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Biomarker Analyses, TMB.",
+        "text": "A trend toward OS benefit with nivolumab versus placebo was seen in patients with TMB ≥ 13 mut/Mb (HR, 0.67; 95% CI, 0.45 to 1.01; Fig 3A), but not in those with TMB < 13 mut/Mb (HR, 0.92; 95% CI, 0.70 to 1.22; Fig 3B)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.67,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.45,
+        "upper": 1.01
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "TMB at least 13 mutations per megabase",
+        "basis": "measured-characteristic",
+        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy"
+      },
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of 1,212 enrolled patients, 834 were randomly assigned to combination therapy (n = 279), nivolumab (n = 280), or placebo (n = 275) between October 26, 2015, and January 3, 2018 (Data Supplement). … The minimum follow-up for OS (from last patient's random assignment to last visit) was 8.9 months, with 96% of patients having ≥ 12 months' follow-up."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 8.9,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "33683919-marker-2-7",
+      "cohort": "p661-cm",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy, TMB below 13 mutations per megabase",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Biomarker Analyses, TMB.",
+        "text": "A trend toward OS benefit with nivolumab versus placebo was seen in patients with TMB ≥ 13 mut/Mb (HR, 0.67; 95% CI, 0.45 to 1.01; Fig 3A), but not in those with TMB < 13 mut/Mb (HR, 0.92; 95% CI, 0.70 to 1.22; Fig 3B)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.92,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.7,
+        "upper": 1.22
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "TMB below 13 mutations per megabase",
+        "basis": "measured-characteristic",
+        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy"
+      },
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of 1,212 enrolled patients, 834 were randomly assigned to combination therapy (n = 279), nivolumab (n = 280), or placebo (n = 275) between October 26, 2015, and January 3, 2018 (Data Supplement). … The minimum follow-up for OS (from last patient's random assignment to last visit) was 8.9 months, with 96% of patients having ≥ 12 months' follow-up."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 8.9,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "33683919-marker-3-0",
+      "cohort": "p661-cm",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy, CPS evaluable",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Biomarker Analyses, CPS.",
+        "text": "OS with combination therapy versus placebo was comparable between CPS-evaluable (HR, 0.85; 95% CI, 0.63 to 1.14) and nonevaluable (HR, 0.99; 95% CI, 0.76 to 1.29) groups; similarly, OS with nivolumab versus placebo was comparable between CPS-evaluable (HR, 0.81; 95% CI, 0.60 to 1.08) and nonevaluable (HR, 0.85; 95% CI, 0.65 to 1.11) groups."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.85,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.63,
+        "upper": 1.14
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "CPS evaluable",
+        "basis": "measured-characteristic",
+        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy"
+      },
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of 1,212 enrolled patients, 834 were randomly assigned to combination therapy (n = 279), nivolumab (n = 280), or placebo (n = 275) between October 26, 2015, and January 3, 2018 (Data Supplement). … The minimum follow-up for OS (from last patient's random assignment to last visit) was 8.9 months, with 96% of patients having ≥ 12 months' follow-up."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 8.9,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "33683919-marker-3-1",
+      "cohort": "p661-cm",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy, CPS not evaluable",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Biomarker Analyses, CPS.",
+        "text": "OS with combination therapy versus placebo was comparable between CPS-evaluable (HR, 0.85; 95% CI, 0.63 to 1.14) and nonevaluable (HR, 0.99; 95% CI, 0.76 to 1.29) groups; similarly, OS with nivolumab versus placebo was comparable between CPS-evaluable (HR, 0.81; 95% CI, 0.60 to 1.08) and nonevaluable (HR, 0.85; 95% CI, 0.65 to 1.11) groups."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.99,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.76,
+        "upper": 1.29
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "CPS not evaluable",
+        "basis": "measured-characteristic",
+        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy"
+      },
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of 1,212 enrolled patients, 834 were randomly assigned to combination therapy (n = 279), nivolumab (n = 280), or placebo (n = 275) between October 26, 2015, and January 3, 2018 (Data Supplement). … The minimum follow-up for OS (from last patient's random assignment to last visit) was 8.9 months, with 96% of patients having ≥ 12 months' follow-up."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 8.9,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "33683919-marker-3-2",
+      "cohort": "p661-cm",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy, CPS evaluable",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Biomarker Analyses, CPS.",
+        "text": "OS with combination therapy versus placebo was comparable between CPS-evaluable (HR, 0.85; 95% CI, 0.63 to 1.14) and nonevaluable (HR, 0.99; 95% CI, 0.76 to 1.29) groups; similarly, OS with nivolumab versus placebo was comparable between CPS-evaluable (HR, 0.81; 95% CI, 0.60 to 1.08) and nonevaluable (HR, 0.85; 95% CI, 0.65 to 1.11) groups."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.81,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 1.08
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "CPS evaluable",
+        "basis": "measured-characteristic",
+        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy"
+      },
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of 1,212 enrolled patients, 834 were randomly assigned to combination therapy (n = 279), nivolumab (n = 280), or placebo (n = 275) between October 26, 2015, and January 3, 2018 (Data Supplement). … The minimum follow-up for OS (from last patient's random assignment to last visit) was 8.9 months, with 96% of patients having ≥ 12 months' follow-up."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 8.9,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "33683919-marker-3-3",
+      "cohort": "p661-cm",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy, CPS not evaluable",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Biomarker Analyses, CPS.",
+        "text": "OS with combination therapy versus placebo was comparable between CPS-evaluable (HR, 0.85; 95% CI, 0.63 to 1.14) and nonevaluable (HR, 0.99; 95% CI, 0.76 to 1.29) groups; similarly, OS with nivolumab versus placebo was comparable between CPS-evaluable (HR, 0.81; 95% CI, 0.60 to 1.08) and nonevaluable (HR, 0.85; 95% CI, 0.65 to 1.11) groups."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.85,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.65,
+        "upper": 1.11
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "CPS not evaluable",
+        "basis": "measured-characteristic",
+        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy"
+      },
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of 1,212 enrolled patients, 834 were randomly assigned to combination therapy (n = 279), nivolumab (n = 280), or placebo (n = 275) between October 26, 2015, and January 3, 2018 (Data Supplement). … The minimum follow-up for OS (from last patient's random assignment to last visit) was 8.9 months, with 96% of patients having ≥ 12 months' follow-up."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 8.9,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "33683919-clinical-0",
+      "cohort": "p661-cm",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy, Age below 65 years",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Efficacy",
+        "text": "There was a trend toward survival benefit with combination therapy versus placebo in patients of age < 65 years (HR, 0.72; 95% CI, 0.54 to 0.95). Trends toward survival benefit with nivolumab versus placebo were seen in patients of age < 65 years (HR, 0.74; 95% CI, 0.56 to 0.97), those with baseline lactate dehydrogenase ≤ upper limit of normal (HR, 0.79; 95% CI, 0.63 to 0.99), and those who had the last dose of first-line chemotherapy ≤ 5 weeks before random assignment (HR, 0.66; 95% CI, 0.49 to 0.91)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 0.95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Age below 65 years",
+        "basis": "measured-characteristic",
+        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy"
+      },
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of 1,212 enrolled patients, 834 were randomly assigned to combination therapy (n = 279), nivolumab (n = 280), or placebo (n = 275) between October 26, 2015, and January 3, 2018 (Data Supplement). … The minimum follow-up for OS (from last patient's random assignment to last visit) was 8.9 months, with 96% of patients having ≥ 12 months' follow-up."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 8.9,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "33683919-clinical-1",
+      "cohort": "p661-cm",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy, Age below 65 years",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Efficacy",
+        "text": "There was a trend toward survival benefit with combination therapy versus placebo in patients of age < 65 years (HR, 0.72; 95% CI, 0.54 to 0.95). Trends toward survival benefit with nivolumab versus placebo were seen in patients of age < 65 years (HR, 0.74; 95% CI, 0.56 to 0.97), those with baseline lactate dehydrogenase ≤ upper limit of normal (HR, 0.79; 95% CI, 0.63 to 0.99), and those who had the last dose of first-line chemotherapy ≤ 5 weeks before random assignment (HR, 0.66; 95% CI, 0.49 to 0.91)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 0.97
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Age below 65 years",
+        "basis": "measured-characteristic",
+        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy"
+      },
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of 1,212 enrolled patients, 834 were randomly assigned to combination therapy (n = 279), nivolumab (n = 280), or placebo (n = 275) between October 26, 2015, and January 3, 2018 (Data Supplement). … The minimum follow-up for OS (from last patient's random assignment to last visit) was 8.9 months, with 96% of patients having ≥ 12 months' follow-up."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 8.9,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "33683919-clinical-2",
+      "cohort": "p661-cm",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy, Baseline lactate dehydrogenase at or below the upper limit of normal",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Efficacy",
+        "text": "There was a trend toward survival benefit with combination therapy versus placebo in patients of age < 65 years (HR, 0.72; 95% CI, 0.54 to 0.95). Trends toward survival benefit with nivolumab versus placebo were seen in patients of age < 65 years (HR, 0.74; 95% CI, 0.56 to 0.97), those with baseline lactate dehydrogenase ≤ upper limit of normal (HR, 0.79; 95% CI, 0.63 to 0.99), and those who had the last dose of first-line chemotherapy ≤ 5 weeks before random assignment (HR, 0.66; 95% CI, 0.49 to 0.91)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.63,
+        "upper": 0.99
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Baseline lactate dehydrogenase at or below the upper limit of normal",
+        "basis": "measured-characteristic",
+        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy"
+      },
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of 1,212 enrolled patients, 834 were randomly assigned to combination therapy (n = 279), nivolumab (n = 280), or placebo (n = 275) between October 26, 2015, and January 3, 2018 (Data Supplement). … The minimum follow-up for OS (from last patient's random assignment to last visit) was 8.9 months, with 96% of patients having ≥ 12 months' follow-up."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 8.9,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "33683919-clinical-3",
+      "cohort": "p661-cm",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy, Last chemotherapy dose within five weeks of randomisation",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078251/",
+        "location": "RESULTS, Efficacy",
+        "text": "There was a trend toward survival benefit with combination therapy versus placebo in patients of age < 65 years (HR, 0.72; 95% CI, 0.54 to 0.95). Trends toward survival benefit with nivolumab versus placebo were seen in patients of age < 65 years (HR, 0.74; 95% CI, 0.56 to 0.97), those with baseline lactate dehydrogenase ≤ upper limit of normal (HR, 0.79; 95% CI, 0.63 to 0.99), and those who had the last dose of first-line chemotherapy ≤ 5 weeks before random assignment (HR, 0.66; 95% CI, 0.49 to 0.91)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.66,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.49,
+        "upper": 0.91
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Last chemotherapy dose within five weeks of randomisation",
+        "basis": "measured-characteristic",
+        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy"
+      },
+      "context": {
+        "location": "RESULTS, Patients and Treatment",
+        "text": "Of 1,212 enrolled patients, 834 were randomly assigned to combination therapy (n = 279), nivolumab (n = 280), or placebo (n = 275) between October 26, 2015, and January 3, 2018 (Data Supplement). … The minimum follow-up for OS (from last patient's random assignment to last visit) was 8.9 months, with 96% of patients having ≥ 12 months' follow-up."
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 8.9,
+        "unit": "months"
+      }
+    }
+  ],
+  "33737340": [
+    {
+      "id": "33737340-fp",
+      "cohort": "p661-oak",
+      "endpoint": "Fast progression",
+      "endpointType": "clinical",
+      "population": "OAK, treated stage IIIB or IV non-small-cell lung cancer after platinum chemotherapy",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7978260/",
+        "location": "Results, Prevalence of FP in the OAK study",
+        "text": "The prevalence of FP was similar in both treatment arms: 42 of 421 patients (10%) in the atezolizumab arm and 37 of 402 patients (9%) in the docetaxel arm (figure 1). FP rates were not significantly different between treatment arms, per the CMH test (p=0.2003, after control for key variables—including age, sex, smoking history, Eastern Cooperative Oncology Group performance status (ECOG PS), early prior treatment failure (defined as failure within 6 months of treatment initiation), baseline LDH levels, baseline SLD, number of metastatic sites, presence of brain metastases, histology, PD-L1 positive status, PD-L1 high status, bTMB, EGFR mutation status, MDM2 amplification status, KEAP11 mutation status, and STK11 mutation status."
+      },
+      "kind": "observed-proportion",
+      "assessment": "At least 50% growth in summed target lesion diameters by week 6 or death from progression within 12 weeks without a scan",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "numerator": 42,
+          "denominator": 421,
+          "percent": 10
+        },
+        {
+          "group": "Docetaxel",
+          "numerator": 37,
+          "denominator": 402,
+          "percent": 9
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.2003,
+        "test": "Cochran-Mantel-Haenszel adjusted for baseline factors"
+      }
+    },
+    {
+      "id": "33737340-growth",
+      "cohort": "p661-oak",
+      "endpoint": "Rapid target lesion growth among fast progressors",
+      "endpointType": "clinical",
+      "population": "OAK, treated stage IIIB or IV non-small-cell lung cancer after platinum chemotherapy with fast progression",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7978260/",
+        "location": "Results, Prevalence of FP in the OAK study",
+        "text": "Differences were observed within the components of the FP definition between patients in the two arms of the study: FP due to a ≥50% increase in the SLD occurred in 20 patients (48% of all patients with FP in the arm) treated with atezolizumab versus 12 patients (32%) treated with docetaxel."
+      },
+      "kind": "observed-proportion",
+      "assessment": "At least 50% growth in summed target lesion diameters by week 6 or death from progression within 12 weeks without a scan",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "numerator": 20,
+          "denominator": 42,
+          "percent": 48
+        },
+        {
+          "group": "Docetaxel",
+          "numerator": 12,
+          "denominator": 37,
+          "percent": 32
+        }
+      ],
+      "context": {
+        "location": "Results, Prevalence of FP in the OAK study",
+        "text": "The prevalence of FP was similar in both treatment arms: 42 of 421 patients (10%) in the atezolizumab arm and 37 of 402 patients (9%) in the docetaxel arm (figure 1)."
+      },
+      "sourceConflict": {
+        "location": "Abstract, Results",
+        "text": "Twenty patients with FP (48%) receiving atezolizumab versus 12 (30%) receiving docetaxel had a ≥50% SLD increase within 6 weeks.",
+        "note": "The abstract gives 30% for docetaxel. The Results value of 32% agrees with 12 of 37 after rounding."
+      }
+    },
+    {
+      "id": "33737340-death",
+      "cohort": "p661-oak",
+      "endpoint": "Death from progression without a scan among fast progressors",
+      "endpointType": "clinical",
+      "population": "OAK, treated stage IIIB or IV non-small-cell lung cancer after platinum chemotherapy with fast progression",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7978260/",
+        "location": "Results, Prevalence of FP in the OAK study",
+        "text": "Conversely, death due to disease progression within 12 weeks (without tumor assessment) occurred in 22 patients with FP (52%) in the atezolizumab arm versus 25 patients with FP (68%) in the docetaxel arm."
+      },
+      "kind": "observed-proportion",
+      "assessment": "At least 50% growth in summed target lesion diameters by week 6 or death from progression within 12 weeks without a scan",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "numerator": 22,
+          "denominator": 42,
+          "percent": 52
+        },
+        {
+          "group": "Docetaxel",
+          "numerator": 25,
+          "denominator": 37,
+          "percent": 68
+        }
+      ],
+      "context": {
+        "location": "Results, Prevalence of FP in the OAK study",
+        "text": "The prevalence of FP was similar in both treatment arms: 42 of 421 patients (10%) in the atezolizumab arm and 37 of 402 patients (9%) in the docetaxel arm (figure 1)."
+      }
+    },
+    {
+      "id": "33737340-landmark-0",
+      "cohort": "p661-oak",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "OAK, treated stage IIIB or IV non-small-cell lung cancer after platinum chemotherapy, At least 50% increase in summed lesion diameters at week 6",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7978260/",
+        "location": "Results, OS in patients with and without FP experiencing radiographic progression",
+        "text": "Median OS in the subgroup of patients with FP and a ≥50% increase in the SLD at week 6 was 5.1 months (95% CI 3.4 to 21.5) in the atezolizumab arm and 6.8 months (95% CI 4.7 to not evaluable) in the docetaxel arm; the unstratified HR was 0.89 (95% CI 0.41 to 1.92; p=0.77; figure 3A)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab",
+      "referenceGroup": "Docetaxel",
+      "estimate": 0.89,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.41,
+        "upper": 1.92
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "endpointDefinition": "Conditional survival at the six-week scan landmark",
+      "subgroup": {
+        "definition": "At least 50% increase in summed lesion diameters at week 6",
+        "basis": "measured-characteristic",
+        "containedIn": "OAK, treated stage IIIB or IV non-small-cell lung cancer after platinum chemotherapy"
+      },
+      "hypothesisTest": {
+        "pValue": 0.77,
+        "relation": "equal",
+        "test": "log-rank"
+      },
+      "context": {
+        "location": "Results, Patient population",
+        "text": "At the time of clinical data cut-off (July 7, 2016), the minimum follow-up was 19 months and the median follow-up was 21 months."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 21,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "33737340-landmark-1",
+      "cohort": "p661-oak",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "OAK, treated stage IIIB or IV non-small-cell lung cancer after platinum chemotherapy, Less than 50% increase in summed lesion diameters at week 6",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7978260/",
+        "location": "Results, OS in patients with and without FP experiencing radiographic progression",
+        "text": "In patients with a <50% increase in the SLD, median OS was 15.5 months (95% CI 13.5 to 17.3) with atezolizumab and 10.9 months (95% CI 9.3 to 12.0) with docetaxel; the unstratified HR was 0.70 (95% CI 0.59 to 0.83; p<0.01; figure 3B)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab",
+      "referenceGroup": "Docetaxel",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.59,
+        "upper": 0.83
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "endpointDefinition": "Conditional survival at the six-week scan landmark",
+      "subgroup": {
+        "definition": "Less than 50% increase in summed lesion diameters at week 6",
+        "basis": "measured-characteristic",
+        "containedIn": "OAK, treated stage IIIB or IV non-small-cell lung cancer after platinum chemotherapy"
+      },
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "less-than",
+        "test": "log-rank"
+      },
+      "context": {
+        "location": "Results, Patient population",
+        "text": "At the time of clinical data cut-off (July 7, 2016), the minimum follow-up was 19 months and the median follow-up was 21 months."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 21,
+        "unit": "months"
+      }
+    }
+  ],
+  "33748921": [
+    {
+      "id": "33748921-safety-1-2-0",
+      "cohort": "p661-meta",
+      "endpoint": "Any adverse event",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 1",
+        "text": "Any AE | 406 (98.5)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 406,
+          "denominator": 412,
+          "percent": 98.5
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      }
+    },
+    {
+      "id": "33748921-safety-1-3-0",
+      "cohort": "p661-meta",
+      "endpoint": "Grade 3 or higher adverse event",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 1",
+        "text": "Grade ≥ 3 AE | 221 (53.6)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 221,
+          "denominator": 412,
+          "percent": 53.6
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "33748921-safety-1-4-0",
+      "cohort": "p661-meta",
+      "endpoint": "Serious adverse event",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 1",
+        "text": "Serious AE | 107 (26.0)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 107,
+          "denominator": 412,
+          "percent": 26.0
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      }
+    },
+    {
+      "id": "33748921-safety-1-5-0",
+      "cohort": "p661-meta",
+      "endpoint": "Death",
+      "endpointType": "clinical",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 1",
+        "text": "Death | 87 (21.1)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 87,
+          "denominator": 412,
+          "percent": 21.1
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      }
+    },
+    {
+      "id": "33748921-safety-1-6-0",
+      "cohort": "p661-meta",
+      "endpoint": "Death due to disease progression",
+      "endpointType": "clinical",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 1",
+        "text": "Death due to disease progression | 73 (17.7)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 73,
+          "denominator": 412,
+          "percent": 17.7
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      }
+    },
+    {
+      "id": "33748921-safety-1-7-0",
+      "cohort": "p661-meta",
+      "endpoint": "Death due to adverse events",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 1",
+        "text": "Death due to AEs | 9 (2.2)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 9,
+          "denominator": 412,
+          "percent": 2.2
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      }
+    },
+    {
+      "id": "33748921-safety-1-8-0",
+      "cohort": "p661-meta",
+      "endpoint": "Death due to other causes",
+      "endpointType": "clinical",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 1",
+        "text": "Death due to other causes | 5 (1.2)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 5,
+          "denominator": 412,
+          "percent": 1.2
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      }
+    },
+    {
+      "id": "33748921-safety-1-9-0",
+      "cohort": "p661-meta",
+      "endpoint": "Related adverse event",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 1",
+        "text": "Related AE a | 399 (96.8)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 399,
+          "denominator": 412,
+          "percent": 96.8
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      }
+    },
+    {
+      "id": "33748921-safety-1-10-0",
+      "cohort": "p661-meta",
+      "endpoint": "adverse event leading to drug withdrawal",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 1",
+        "text": "AE leading to drug withdrawal a | 87 (21.1)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 87,
+          "denominator": 412,
+          "percent": 21.1
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      }
+    },
+    {
+      "id": "33748921-safety-1-11-0",
+      "cohort": "p661-meta",
+      "endpoint": "adverse event leading to drug interruption",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 1",
+        "text": "AE leading to drug interruption a | 147 (35.7)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 147,
+          "denominator": 412,
+          "percent": 35.7
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      }
+    },
+    {
+      "id": "33748921-safety-1-13-0",
+      "cohort": "p661-meta",
+      "endpoint": "Grade 3 or higher cardiac adverse event",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 1",
+        "text": "Grade ≥ 3 cardiac AE b | 3 (0.7)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 3,
+          "denominator": 412,
+          "percent": 0.7
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "33748921-safety-1-14-0",
+      "cohort": "p661-meta",
+      "endpoint": "Serious adverse event suggestive of congestive heart failure",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 1",
+        "text": "Serious AE suggestive of CHF c | 1 (0.2)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 1,
+          "denominator": 412,
+          "percent": 0.2
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      }
+    },
+    {
+      "id": "33748921-safety-1-15-0",
+      "cohort": "p661-meta",
+      "endpoint": "Cardiac death",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 1",
+        "text": "Cardiac death d | 0"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 0,
+          "denominator": 412
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      }
+    },
+    {
+      "id": "33748921-safety-2-4-0",
+      "cohort": "p661-meta",
+      "endpoint": "Any grade Leukopenia",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 2",
+        "text": "Leukopenia | 29 (7.0) | 15 (3.6)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 29,
+          "denominator": 412,
+          "percent": 7.0
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | Any grade | Grade ≥ 3"
+      }
+    },
+    {
+      "id": "33748921-safety-2-4-1",
+      "cohort": "p661-meta",
+      "endpoint": "Grade 3 or higher Leukopenia",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 2",
+        "text": "Leukopenia | 29 (7.0) | 15 (3.6)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 15,
+          "denominator": 412,
+          "percent": 3.6
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | Any grade | Grade ≥ 3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "33748921-safety-2-5-0",
+      "cohort": "p661-meta",
+      "endpoint": "Any grade Febrile neutropenia",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 2",
+        "text": "Febrile neutropenia | 35 (8.5) | 35 (8.5)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 35,
+          "denominator": 412,
+          "percent": 8.5
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | Any grade | Grade ≥ 3"
+      }
+    },
+    {
+      "id": "33748921-safety-2-5-1",
+      "cohort": "p661-meta",
+      "endpoint": "Grade 3 or higher Febrile neutropenia",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 2",
+        "text": "Febrile neutropenia | 35 (8.5) | 35 (8.5)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 35,
+          "denominator": 412,
+          "percent": 8.5
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | Any grade | Grade ≥ 3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "33748921-safety-2-6-0",
+      "cohort": "p661-meta",
+      "endpoint": "Any grade Neutropenia",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 2",
+        "text": "Neutropenia | 75 (18.2) | 52 (12.6)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 75,
+          "denominator": 412,
+          "percent": 18.2
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | Any grade | Grade ≥ 3"
+      }
+    },
+    {
+      "id": "33748921-safety-2-6-1",
+      "cohort": "p661-meta",
+      "endpoint": "Grade 3 or higher Neutropenia",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 2",
+        "text": "Neutropenia | 75 (18.2) | 52 (12.6)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 52,
+          "denominator": 412,
+          "percent": 12.6
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | Any grade | Grade ≥ 3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "33748921-safety-2-7-0",
+      "cohort": "p661-meta",
+      "endpoint": "Any grade Diarrhea",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 2",
+        "text": "Diarrhea | 261 (63.3) | 21 (5.1)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 261,
+          "denominator": 412,
+          "percent": 63.3
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | Any grade | Grade ≥ 3"
+      }
+    },
+    {
+      "id": "33748921-safety-2-7-1",
+      "cohort": "p661-meta",
+      "endpoint": "Grade 3 or higher Diarrhea",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 2",
+        "text": "Diarrhea | 261 (63.3) | 21 (5.1)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 21,
+          "denominator": 412,
+          "percent": 5.1
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | Any grade | Grade ≥ 3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "33748921-safety-2-8-0",
+      "cohort": "p661-meta",
+      "endpoint": "Any grade Mucositis",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 2",
+        "text": "Mucositis | 68 (16.5) | 3 (0.7)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 68,
+          "denominator": 412,
+          "percent": 16.5
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | Any grade | Grade ≥ 3"
+      }
+    },
+    {
+      "id": "33748921-safety-2-8-1",
+      "cohort": "p661-meta",
+      "endpoint": "Grade 3 or higher Mucositis",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 2",
+        "text": "Mucositis | 68 (16.5) | 3 (0.7)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 3,
+          "denominator": 412,
+          "percent": 0.7
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | Any grade | Grade ≥ 3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "33748921-safety-2-9-0",
+      "cohort": "p661-meta",
+      "endpoint": "Any grade Interstitial lung disease",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 2",
+        "text": "Interstitial lung disease | 5 (1.2) | 1 (0.2)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 5,
+          "denominator": 412,
+          "percent": 1.2
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | Any grade | Grade ≥ 3"
+      }
+    },
+    {
+      "id": "33748921-safety-2-9-1",
+      "cohort": "p661-meta",
+      "endpoint": "Grade 3 or higher Interstitial lung disease",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 2",
+        "text": "Interstitial lung disease | 5 (1.2) | 1 (0.2)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 1,
+          "denominator": 412,
+          "percent": 0.2
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | Any grade | Grade ≥ 3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "33748921-safety-2-10-0",
+      "cohort": "p661-meta",
+      "endpoint": "Any grade Rash",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 2",
+        "text": "Rash | 68 (16.5) | 4 (1.0)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 68,
+          "denominator": 412,
+          "percent": 16.5
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | Any grade | Grade ≥ 3"
+      }
+    },
+    {
+      "id": "33748921-safety-2-10-1",
+      "cohort": "p661-meta",
+      "endpoint": "Grade 3 or higher Rash",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 2",
+        "text": "Rash | 68 (16.5) | 4 (1.0)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 4,
+          "denominator": 412,
+          "percent": 1.0
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | Any grade | Grade ≥ 3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "33748921-safety-2-11-0",
+      "cohort": "p661-meta",
+      "endpoint": "Any grade Hypersensitivity, anaphylaxis",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 2",
+        "text": "Hypersensitivity, anaphylaxis | 1 (0.2) | 1 (0.2)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 1,
+          "denominator": 412,
+          "percent": 0.2
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | Any grade | Grade ≥ 3"
+      }
+    },
+    {
+      "id": "33748921-safety-2-11-1",
+      "cohort": "p661-meta",
+      "endpoint": "Grade 3 or higher Hypersensitivity, anaphylaxis",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 2",
+        "text": "Hypersensitivity, anaphylaxis | 1 (0.2) | 1 (0.2)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 1,
+          "denominator": 412,
+          "percent": 0.2
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | Any grade | Grade ≥ 3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "33748921-safety-2-13-0",
+      "cohort": "p661-meta",
+      "endpoint": "Any grade Administration-related reaction and local injection site reactions",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 2",
+        "text": "ARR and local injection site reactions | 87 (21.1) | 5 (1.2)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 87,
+          "denominator": 412,
+          "percent": 21.1
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | Any grade | Grade ≥ 3"
+      }
+    },
+    {
+      "id": "33748921-safety-2-13-1",
+      "cohort": "p661-meta",
+      "endpoint": "Grade 3 or higher Administration-related reaction and local injection site reactions",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 2",
+        "text": "ARR and local injection site reactions | 87 (21.1) | 5 (1.2)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 5,
+          "denominator": 412,
+          "percent": 1.2
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | Any grade | Grade ≥ 3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "33748921-safety-2-14-0",
+      "cohort": "p661-meta",
+      "endpoint": "Any grade Administration-related reaction and local injection site reactions: Only H SC-related",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 2",
+        "text": "ARR and local injection site reactions: Only H SC-related | 21 (5.1) | 0"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 21,
+          "denominator": 412,
+          "percent": 5.1
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | Any grade | Grade ≥ 3"
+      }
+    },
+    {
+      "id": "33748921-safety-2-14-1",
+      "cohort": "p661-meta",
+      "endpoint": "Grade 3 or higher Administration-related reaction and local injection site reactions: Only H SC-related",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 2",
+        "text": "ARR and local injection site reactions: Only H SC-related | 21 (5.1) | 0"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 0,
+          "denominator": 412
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | Any grade | Grade ≥ 3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "33748921-safety-2-15-0",
+      "cohort": "p661-meta",
+      "endpoint": "Any grade Administration-related reaction and local infusion site reactions: Only P IV infusion-related",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 2",
+        "text": "ARR and local infusion site reactions: Only P IV infusion-related | 22 (5.3) | 1 (0.2)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 22,
+          "denominator": 412,
+          "percent": 5.3
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | Any grade | Grade ≥ 3"
+      }
+    },
+    {
+      "id": "33748921-safety-2-15-1",
+      "cohort": "p661-meta",
+      "endpoint": "Grade 3 or higher Administration-related reaction and local infusion site reactions: Only P IV infusion-related",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 2",
+        "text": "ARR and local infusion site reactions: Only P IV infusion-related | 22 (5.3) | 1 (0.2)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 1,
+          "denominator": 412,
+          "percent": 0.2
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | Any grade | Grade ≥ 3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "33748921-safety-2-16-0",
+      "cohort": "p661-meta",
+      "endpoint": "Any grade Administration-related reaction and local infusion site reactions: Only D IV infusion-related",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 2",
+        "text": "ARR and local infusion site reactions: Only D IV infusion-related | 48 (11.7) | 4 (1.0)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 48,
+          "denominator": 412,
+          "percent": 11.7
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | Any grade | Grade ≥ 3"
+      }
+    },
+    {
+      "id": "33748921-safety-2-16-1",
+      "cohort": "p661-meta",
+      "endpoint": "Grade 3 or higher Administration-related reaction and local infusion site reactions: Only D IV infusion-related",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Table 2",
+        "text": "ARR and local infusion site reactions: Only D IV infusion-related | 48 (11.7) | 4 (1.0)"
+      },
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "assessment": "Study safety assessment using CTCAE version 4.0",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 4,
+          "denominator": 412,
+          "percent": 1.0
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | H SC + P IV + D IV (N = 412)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | Any grade | Grade ≥ 3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "33748921-median-pfs",
+      "cohort": "p661-meta",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Results, Efficacy",
+        "text": "Median investigator-assessed PFS was 18.7 months (234 events [56.8%]) (Fig. 2a). Median OS was not reached by study end (87 events [21.1%]), and OS rates at 12 and 24 months were 92.89% and 81.13%, respectively (Fig. 2b)."
+      },
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "median": 18.7,
+          "n": 412
+        }
+      ],
+      "nEvents": 234,
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 27,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, Patients and treatment exposure",
+        "text": "A total of 418 patients were enrolled in the study at 88 locations across 12 countries (May 6, 2015–February 23, 2017); 412 patients received ≥ 1 cycle of treatment and were analyzed for safety; median duration of follow-up was 27 months."
+      }
+    },
+    {
+      "id": "33748921-median-os",
+      "cohort": "p661-meta",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Results, Efficacy",
+        "text": "Median investigator-assessed PFS was 18.7 months (234 events [56.8%]) (Fig. 2a). Median OS was not reached by study end (87 events [21.1%]), and OS rates at 12 and 24 months were 92.89% and 81.13%, respectively (Fig. 2b)."
+      },
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "median": "not-reached",
+          "n": 412
+        }
+      ],
+      "nEvents": 87,
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 27,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, Patients and treatment exposure",
+        "text": "A total of 418 patients were enrolled in the study at 88 locations across 12 countries (May 6, 2015–February 23, 2017); 412 patients received ≥ 1 cycle of treatment and were analyzed for safety; median duration of follow-up was 27 months."
+      }
+    },
+    {
+      "id": "33748921-os-12",
+      "cohort": "p661-meta",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Results, Efficacy",
+        "text": "Median investigator-assessed PFS was 18.7 months (234 events [56.8%]) (Fig. 2a). Median OS was not reached by study end (87 events [21.1%]), and OS rates at 12 and 24 months were 92.89% and 81.13%, respectively (Fig. 2b)."
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "percent": 92.89,
+          "n": 412
+        }
+      ],
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 27,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, Patients and treatment exposure",
+        "text": "A total of 418 patients were enrolled in the study at 88 locations across 12 countries (May 6, 2015–February 23, 2017); 412 patients received ≥ 1 cycle of treatment and were analyzed for safety; median duration of follow-up was 27 months."
+      }
+    },
+    {
+      "id": "33748921-os-24",
+      "cohort": "p661-meta",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Results, Efficacy",
+        "text": "Median investigator-assessed PFS was 18.7 months (234 events [56.8%]) (Fig. 2a). Median OS was not reached by study end (87 events [21.1%]), and OS rates at 12 and 24 months were 92.89% and 81.13%, respectively (Fig. 2b)."
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "percent": 81.13,
+          "n": 412
+        }
+      ],
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 27,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, Patients and treatment exposure",
+        "text": "A total of 418 patients were enrolled in the study at 88 locations across 12 countries (May 6, 2015–February 23, 2017); 412 patients received ≥ 1 cycle of treatment and were analyzed for safety; median duration of follow-up was 27 months."
+      }
+    },
+    {
+      "id": "33748921-orr",
+      "cohort": "p661-meta",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Results, Efficacy",
+        "text": "Median investigator-assessed PFS was 18.7 months (234 events [56.8%]) (Fig. 2a). Median OS was not reached by study end (87 events [21.1%]), and OS rates at 12 and 24 months were 92.89% and 81.13%, respectively (Fig. 2b). ORR was 75.6%; 42 (12.5%) and 212 (63.1%) patients achieved a complete and partial response, respectively (Online Resource 5). The clinical benefit rate was 92.0% (309 patients)."
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "percent": 75.6
+        }
+      ],
+      "analysis": "secondary",
+      "assessment": "Investigator assessment at final analysis"
+    },
+    {
+      "id": "33748921-benefit",
+      "cohort": "p661-meta",
+      "endpoint": "Clinical benefit",
+      "endpointType": "clinical",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Results, Efficacy",
+        "text": "Median investigator-assessed PFS was 18.7 months (234 events [56.8%]) (Fig. 2a). Median OS was not reached by study end (87 events [21.1%]), and OS rates at 12 and 24 months were 92.89% and 81.13%, respectively (Fig. 2b). ORR was 75.6%; 42 (12.5%) and 212 (63.1%) patients achieved a complete and partial response, respectively (Online Resource 5). The clinical benefit rate was 92.0% (309 patients)."
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "percent": 92
+        }
+      ],
+      "analysis": "secondary",
+      "assessment": "Investigator assessment at final analysis"
+    },
+    {
+      "id": "33748921-lvef",
+      "cohort": "p661-meta",
+      "endpoint": "Ejection fraction below 50% with a drop of at least 10 percentage points",
+      "endpointType": "safety",
+      "population": "MetaPHER, HER2-positive metastatic breast cancer without prior non-hormonal systemic therapy for metastatic disease",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189949/",
+        "location": "Results, Safety",
+        "text": "Table 3 provides a summary of significant LVEF declines (reduction of ≥ 10% from baseline to LVEF < 50%). Median baseline LVEF was 64% and median post-baseline worst LVEF was 58%. Of the 396 patients with LVEF measurements at baseline and ≥ 1 post-baseline visit, 40 (10.1%) had a significant LVEF drop."
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Subcutaneous trastuzumab plus intravenous pertuzumab and docetaxel",
+          "numerator": 40,
+          "denominator": 396,
+          "percent": 10.1
+        }
+      ],
+      "assessment": "Patients with baseline and subsequent cardiac measurements"
+    }
+  ]
+}

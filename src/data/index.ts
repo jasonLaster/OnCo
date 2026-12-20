@@ -131,6 +131,7 @@ import { papersPool488, trialsPool488 } from "./papers-trials-pool488-2026-12-18
 import { subgroupTrials, trialSubgroupPapers } from "./papers-trial-subgroups-2026-12-18";
 import { papersPool492, trialsPool492 } from "./papers-trials-pool492-2026-12-18";
 import { trialOutcomePapers, trialOutcomeStudies } from "./papers-morpho-combi-icwip-2026-12-18";
+import { papersPool681, trialsPool681 } from "./papers-pool681-trials-2026-12-20";
 import { papersPool675, hd0801 } from "./papers-pool675-trials-2026-12-20";
 import { papersPool678, piscesTrial } from "./papers-pool678-trials-2026-12-20";
 import { papersPool679, trialsPool679 } from "./papers-pool679-trials-2026-12-20";
@@ -894,6 +895,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...papers499, ...trials499,
   ...papersPool492, ...trialsPool492,
   ...trialOutcomePapers, ...trialOutcomeStudies,
+  ...papersPool681, ...trialsPool681,
   ...papersPool675, hd0801,
   ...papersPool678, piscesTrial,
   ...trialsPool679, ...papersPool679,
@@ -1464,6 +1466,8 @@ const RECORDS: EntityInput[] = RAW_INPUTS_DEDUPED.map((base) => {
     if (t.id === "penelope-b" || t.id === "nct05079230") {
       t = { ...t, keyPapers: [...(t.keyPapers ?? []), ...papersPool513.filter(p => p.trials?.includes(t.id)).map(p => p.id)] };
     }
+    const linked681 = papersPool681.filter(p => p.trials?.includes(t.id) && !t.keyPapers?.includes(p.id));
+    if (linked681.length) t = { ...t, keyPapers: [...(t.keyPapers ?? []), ...linked681.map(p => p.id)] };
     const linked675 = papersPool675.filter(p => p.trials?.includes(t.id) && !t.keyPapers?.includes(p.id));
     if (linked675.length) t = { ...t, keyPapers: [...(t.keyPapers ?? []), ...linked675.map(p => p.id)] };
     const linked678 = papersPool678.filter(p => p.trials?.includes(t.id) && !t.keyPapers?.includes(p.id));

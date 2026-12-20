@@ -1,0 +1,5280 @@
+{
+  "31720835": [
+    {
+      "id": "31720835-inv-os-effect",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "OS a (months) | 17.6 (12.2–23.0) | 17.8 (11.9–19.5) | HR 0.90 (0.62–1.29) |"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "measure": "hazard-ratio",
+      "group": "Lenvatinib",
+      "referenceGroup": "Sorafenib",
+      "estimate": 0.9,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.62,
+        "upper": 1.29
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      },
+      "analysis": "primary",
+      "model": {
+        "type": "other",
+        "name": "Cox proportional hazards model stratified by randomisation factors"
+      }
+    },
+    {
+      "id": "31720835-inv-os",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "OS a (months) | 17.6 (12.2–23.0) | 17.8 (11.9–19.5) | HR 0.90 (0.62–1.29) |"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "median": 17.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12.2,
+            "upper": 23.0
+          },
+          "n": 81
+        },
+        {
+          "group": "Sorafenib",
+          "median": 17.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.9,
+            "upper": 19.5
+          },
+          "n": 87
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      },
+      "analysis": "primary"
+    },
+    {
+      "id": "31720835-inv-pfs-effect",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Progression-free survival by investigator mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "PFS a (months) | 7.2 (5.4–9.1) | 4.6 (3.5–5.4) | HR 0.63 (0.44–0.90) | 0.0104"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "measure": "hazard-ratio",
+      "group": "Lenvatinib",
+      "referenceGroup": "Sorafenib",
+      "estimate": 0.63,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.44,
+        "upper": 0.9
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.0104
+      },
+      "timeOrigin": "not-stated",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      },
+      "model": {
+        "type": "other",
+        "name": "Cox proportional hazards model stratified by randomisation factors"
+      }
+    },
+    {
+      "id": "31720835-inv-pfs",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Progression-free survival by investigator mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "PFS a (months) | 7.2 (5.4–9.1) | 4.6 (3.5–5.4) | HR 0.63 (0.44–0.90) | 0.0104"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "median": 7.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.4,
+            "upper": 9.1
+          },
+          "n": 81
+        },
+        {
+          "group": "Sorafenib",
+          "median": 4.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.5,
+            "upper": 5.4
+          },
+          "n": 87
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-inv-ttp-effect",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Time to progression by investigator mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "TTP a (months) | 7.2 (5.4–9.2) | 4.6 (3.5–5.4) | HR 0.62 (0.43–0.89) | 0.0087"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "measure": "hazard-ratio",
+      "group": "Lenvatinib",
+      "referenceGroup": "Sorafenib",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.43,
+        "upper": 0.89
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.0087
+      },
+      "timeOrigin": "not-stated",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      },
+      "model": {
+        "type": "other",
+        "name": "Cox proportional hazards model stratified by randomisation factors"
+      }
+    },
+    {
+      "id": "31720835-inv-ttp",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Time to progression by investigator mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "TTP a (months) | 7.2 (5.4–9.2) | 4.6 (3.5–5.4) | HR 0.62 (0.43–0.89) | 0.0087"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "median": 7.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.4,
+            "upper": 9.2
+          },
+          "n": 81
+        },
+        {
+          "group": "Sorafenib",
+          "median": 4.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.5,
+            "upper": 5.4
+          },
+          "n": 87
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-inv-orr-effect",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Objective response by investigator mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "ORR (%, 95% CI) | 24 (29.6,19.7–39.6) | 6 (6.9,1.6–12.2) | OR 7.03 (2.46–20.09) | 0.0001"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "measure": "odds-ratio",
+      "group": "Lenvatinib",
+      "referenceGroup": "Sorafenib",
+      "estimate": 7.03,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.46,
+        "upper": 20.09
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.0001
+      },
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-inv-orr",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Objective response by investigator mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "ORR (%, 95% CI) | 24 (29.6,19.7–39.6) | 6 (6.9,1.6–12.2) | OR 7.03 (2.46–20.09) | 0.0001"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "investigator mRECIST",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 29.6,
+          "numerator": 24,
+          "denominator": 81,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 19.7,
+            "upper": 39.6
+          }
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 6.9,
+          "numerator": 6,
+          "denominator": 87,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.6,
+            "upper": 12.2
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-inv-cr",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Complete response by investigator mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "CR | 1 (1.2) | 1 (1.1) |  |"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "investigator mRECIST",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 1.2,
+          "numerator": 1,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 1.1,
+          "numerator": 1,
+          "denominator": 87
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-inv-pr",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Partial response by investigator mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "PR | 23 (28.4) | 5 (5.7) |  |"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "investigator mRECIST",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 28.4,
+          "numerator": 23,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 5.7,
+          "numerator": 5,
+          "denominator": 87
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-inv-sd",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Stable disease by investigator mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "SD | 40 (49.4) | 47 (54.0) |  |"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "investigator mRECIST",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 49.4,
+          "numerator": 40,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 54.0,
+          "numerator": 47,
+          "denominator": 87
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-inv-pd",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Progressive disease by investigator mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "PD | 15 (18.5) | 23 (26.4) |  |"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "investigator mRECIST",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 18.5,
+          "numerator": 15,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 26.4,
+          "numerator": 23,
+          "denominator": 87
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-inv-unknown",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Unknown or unevaluable response by investigator mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "UNK/NE | 2 (2.5) | 11 (12.6) |  |"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "investigator mRECIST",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 2.5,
+          "numerator": 2,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 12.6,
+          "numerator": 11,
+          "denominator": 87
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-inv-dcr-effect",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Disease control by investigator mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "DCR (%, 95% CI) | 64 (79.0,70.1–87.9) | 53 (60.9,50.7–71.2) | OR 2.42 (1.20–4.87) | 0.0125"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "measure": "odds-ratio",
+      "group": "Lenvatinib",
+      "referenceGroup": "Sorafenib",
+      "estimate": 2.42,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.2,
+        "upper": 4.87
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.0125
+      },
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-inv-dcr",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Disease control by investigator mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "DCR (%, 95% CI) | 64 (79.0,70.1–87.9) | 53 (60.9,50.7–71.2) | OR 2.42 (1.20–4.87) | 0.0125"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "investigator mRECIST",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 79.0,
+          "numerator": 64,
+          "denominator": 81,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 70.1,
+            "upper": 87.9
+          }
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 60.9,
+          "numerator": 53,
+          "denominator": 87,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 50.7,
+            "upper": 71.2
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-central-pfs-effect",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Progression-free survival by masked independent mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "PFS a (months) | 7.3 (5.4–9.4) | 3.6 (3.5–5.5) | HR 0.57 (0.38–0.86) | 0.0064"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "measure": "hazard-ratio",
+      "group": "Lenvatinib",
+      "referenceGroup": "Sorafenib",
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.38,
+        "upper": 0.86
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.0064
+      },
+      "timeOrigin": "not-stated",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      },
+      "model": {
+        "type": "other",
+        "name": "Cox proportional hazards model stratified by randomisation factors"
+      }
+    },
+    {
+      "id": "31720835-central-pfs",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Progression-free survival by masked independent mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "PFS a (months) | 7.3 (5.4–9.4) | 3.6 (3.5–5.5) | HR 0.57 (0.38–0.86) | 0.0064"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "median": 7.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.4,
+            "upper": 9.4
+          },
+          "n": 81
+        },
+        {
+          "group": "Sorafenib",
+          "median": 3.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.5,
+            "upper": 5.5
+          },
+          "n": 87
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-central-ttp-effect",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Time to progression by masked independent mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "TTP a (months) | 7.4 (5.4–9.4) | 3.6 (3.5–5.5) | HR 0.56 (0.37–0.85) | 0.0052"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "measure": "hazard-ratio",
+      "group": "Lenvatinib",
+      "referenceGroup": "Sorafenib",
+      "estimate": 0.56,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 0.85
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.0052
+      },
+      "timeOrigin": "not-stated",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      },
+      "model": {
+        "type": "other",
+        "name": "Cox proportional hazards model stratified by randomisation factors"
+      }
+    },
+    {
+      "id": "31720835-central-ttp",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Time to progression by masked independent mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "TTP a (months) | 7.4 (5.4–9.4) | 3.6 (3.5–5.5) | HR 0.56 (0.37–0.85) | 0.0052"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "median": 7.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.4,
+            "upper": 9.4
+          },
+          "n": 81
+        },
+        {
+          "group": "Sorafenib",
+          "median": 3.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.5,
+            "upper": 5.5
+          },
+          "n": 87
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-central-orr-effect",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Objective response by masked independent mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "ORR (%, 95% CI) | 38 (46.9,36.0–57.8) | 11 (12.6,5.7–19.6) | OR 5.31 (2.54–11.11) | < 0.0001"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "measure": "odds-ratio",
+      "group": "Lenvatinib",
+      "referenceGroup": "Sorafenib",
+      "estimate": 5.31,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.54,
+        "upper": 11.11
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-central-orr",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Objective response by masked independent mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "ORR (%, 95% CI) | 38 (46.9,36.0–57.8) | 11 (12.6,5.7–19.6) | OR 5.31 (2.54–11.11) | < 0.0001"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "masked independent mRECIST",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 46.9,
+          "numerator": 38,
+          "denominator": 81,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 36.0,
+            "upper": 57.8
+          }
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 12.6,
+          "numerator": 11,
+          "denominator": 87,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.7,
+            "upper": 19.6
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-central-cr",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Complete response by masked independent mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "CR | 2 (2.5) | 1 (1.1) |  |"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "masked independent mRECIST",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 2.5,
+          "numerator": 2,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 1.1,
+          "numerator": 1,
+          "denominator": 87
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-central-pr",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Partial response by masked independent mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "PR | 36 (44.4) | 10 (11.5) |  |"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "masked independent mRECIST",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 44.4,
+          "numerator": 36,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 11.5,
+          "numerator": 10,
+          "denominator": 87
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-central-sd",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Stable disease by masked independent mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "SD | 26 (32.1) | 41 (47.1) |  |"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "masked independent mRECIST",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 32.1,
+          "numerator": 26,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 47.1,
+          "numerator": 41,
+          "denominator": 87
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-central-pd",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Progressive disease by masked independent mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "PD | 13 (16.0) | 23 (26.4) |  |"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "masked independent mRECIST",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 16.0,
+          "numerator": 13,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 26.4,
+          "numerator": 23,
+          "denominator": 87
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-central-unknown",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Unknown or unevaluable response by masked independent mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "UNK/NE | 13 (16.0) | 12 (13.8) |  |"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "masked independent mRECIST",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 16.0,
+          "numerator": 13,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 13.8,
+          "numerator": 12,
+          "denominator": 87
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-central-dcr-effect",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Disease control by masked independent mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "DCR (%, 95% CI) | 64 (79.0,70.1–87.9) | 52 (59.8,49.5–70.1) | OR 2.62 (1.31–5.24) | 0.0056"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "measure": "odds-ratio",
+      "group": "Lenvatinib",
+      "referenceGroup": "Sorafenib",
+      "estimate": 2.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.31,
+        "upper": 5.24
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.0056
+      },
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-central-dcr",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Disease control by masked independent mRECIST",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "DCR (%, 95% CI) | 64 (79.0,70.1–87.9) | 52 (59.8,49.5–70.1) | OR 2.62 (1.31–5.24) | 0.0056"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "masked independent mRECIST",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 79.0,
+          "numerator": 64,
+          "denominator": 81,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 70.1,
+            "upper": 87.9
+          }
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 59.8,
+          "numerator": 52,
+          "denominator": 87,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 49.5,
+            "upper": 70.1
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-recist-pfs-effect",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Progression-free survival by masked independent RECIST 1.1",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "PFS a (months) | 7.4 (5.5,9.4) | 3.6 (3.5,7.2) | HR 0.58 (0.39–0.87) | 0.0084"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "measure": "hazard-ratio",
+      "group": "Lenvatinib",
+      "referenceGroup": "Sorafenib",
+      "estimate": 0.58,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.39,
+        "upper": 0.87
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.0084
+      },
+      "timeOrigin": "not-stated",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      },
+      "model": {
+        "type": "other",
+        "name": "Cox proportional hazards model stratified by randomisation factors"
+      }
+    },
+    {
+      "id": "31720835-recist-pfs",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Progression-free survival by masked independent RECIST 1.1",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "PFS a (months) | 7.4 (5.5,9.4) | 3.6 (3.5,7.2) | HR 0.58 (0.39–0.87) | 0.0084"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "median": 7.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.5,
+            "upper": 9.4
+          },
+          "n": 81
+        },
+        {
+          "group": "Sorafenib",
+          "median": 3.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.5,
+            "upper": 7.2
+          },
+          "n": 87
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-recist-ttp-effect",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Time to progression by masked independent RECIST 1.1",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "TTP a (months) | 7.4 (5.5,10.6) | 3.7 (3.5,7.2) | HR 0.57 (0.37–0.86) | 0.0064"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "measure": "hazard-ratio",
+      "group": "Lenvatinib",
+      "referenceGroup": "Sorafenib",
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 0.86
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.0064
+      },
+      "timeOrigin": "not-stated",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      },
+      "model": {
+        "type": "other",
+        "name": "Cox proportional hazards model stratified by randomisation factors"
+      }
+    },
+    {
+      "id": "31720835-recist-ttp",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Time to progression by masked independent RECIST 1.1",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "TTP a (months) | 7.4 (5.5,10.6) | 3.7 (3.5,7.2) | HR 0.57 (0.37–0.86) | 0.0064"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "median": 7.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.5,
+            "upper": 10.6
+          },
+          "n": 81
+        },
+        {
+          "group": "Sorafenib",
+          "median": 3.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.5,
+            "upper": 7.2
+          },
+          "n": 87
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-recist-orr-effect",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Objective response by masked independent RECIST 1.1",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "ORR (%, 95% CI) | 20 (24.7,15.3–34.1) | 7 (8.0,2.3–13.8) | OR 3.54 (1.42–8.92) | 0.0045"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "measure": "odds-ratio",
+      "group": "Lenvatinib",
+      "referenceGroup": "Sorafenib",
+      "estimate": 3.54,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.42,
+        "upper": 8.92
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.0045
+      },
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-recist-orr",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Objective response by masked independent RECIST 1.1",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "ORR (%, 95% CI) | 20 (24.7,15.3–34.1) | 7 (8.0,2.3–13.8) | OR 3.54 (1.42–8.92) | 0.0045"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "masked independent RECIST 1.1",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 24.7,
+          "numerator": 20,
+          "denominator": 81,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 15.3,
+            "upper": 34.1
+          }
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 8.0,
+          "numerator": 7,
+          "denominator": 87,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.3,
+            "upper": 13.8
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-recist-cr",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Complete response by masked independent RECIST 1.1",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "CR | 1 (1.2) | 0 (0.0) |  |"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "masked independent RECIST 1.1",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 1.2,
+          "numerator": 1,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 0.0,
+          "numerator": 0,
+          "denominator": 87
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-recist-pr",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Partial response by masked independent RECIST 1.1",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "PR | 19 (23.5) | 7 (8.0) |  |"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "masked independent RECIST 1.1",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 23.5,
+          "numerator": 19,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 8.0,
+          "numerator": 7,
+          "denominator": 87
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-recist-sd",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Stable disease by masked independent RECIST 1.1",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "SD | 43 (53.1) | 45 (51.7) |  |"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "masked independent RECIST 1.1",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 53.1,
+          "numerator": 43,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 51.7,
+          "numerator": 45,
+          "denominator": 87
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-recist-pd",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Progressive disease by masked independent RECIST 1.1",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "PD | 14 (17.3) | 23 (26.4) |  |"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "masked independent RECIST 1.1",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 17.3,
+          "numerator": 14,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 26.4,
+          "numerator": 23,
+          "denominator": 87
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-recist-unknown",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Unknown or unevaluable response by masked independent RECIST 1.1",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "UNK/NE | 4 (4.9) | 12 (13.8) |  |"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "masked independent RECIST 1.1",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 4.9,
+          "numerator": 4,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 13.8,
+          "numerator": 12,
+          "denominator": 87
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-recist-dcr-effect",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Disease control by masked independent RECIST 1.1",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "DCR (%, 95% CI) | 63 (77.8,68.7–86.8) | 52 (59.8,49.5–70.1) | OR 2.46 (1.23–4.92) | 0.0101"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "measure": "odds-ratio",
+      "group": "Lenvatinib",
+      "referenceGroup": "Sorafenib",
+      "estimate": 2.46,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.23,
+        "upper": 4.92
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.0101
+      },
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-recist-dcr",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Disease control by masked independent RECIST 1.1",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 2",
+        "text": "DCR (%, 95% CI) | 63 (77.8,68.7–86.8) | 52 (59.8,49.5–70.1) | OR 2.46 (1.23–4.92) | 0.0101"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "masked independent RECIST 1.1",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 77.8,
+          "numerator": 63,
+          "denominator": 81,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 68.7,
+            "upper": 86.8
+          }
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 59.8,
+          "numerator": 52,
+          "denominator": 87,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 49.5,
+            "upper": 70.1
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "| Lenvatinib (N = 81) | Sorafenib (N = 87) | Effect size (95% CI) | P value"
+      },
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 168,
+      "context": {
+        "location": "Patients’ characteristics",
+        "text": "Of the 954 eligible patients randomized to either arm in the REFLECT study [28], 168 Japanese patients (81 receiving lenvatinib and 87 receiving sorafenib) were included in the present analysis."
+      }
+    },
+    {
+      "id": "31720835-ae-0-0",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Total treatment-related AEs any grade",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 3",
+        "text": "Total treatment-related AEs | 81 (100.0) | 51 (63.0) | 87 (100.0) | 60 (69.0)"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "Treatment-related adverse events throughout REFLECT",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Lenvatinib (N = 81) | Sorafenib (N = 87)"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 100.0,
+          "numerator": 81,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 100.0,
+          "numerator": 87,
+          "denominator": 87
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "Any Gr | Gr ≥ 3 | Any Gr | Gr ≥ 3"
+      }
+    },
+    {
+      "id": "31720835-ae-0-2",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Total treatment-related AEs grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 3",
+        "text": "Total treatment-related AEs | 81 (100.0) | 51 (63.0) | 87 (100.0) | 60 (69.0)"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "Treatment-related adverse events throughout REFLECT",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Lenvatinib (N = 81) | Sorafenib (N = 87)"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 63.0,
+          "numerator": 51,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 69.0,
+          "numerator": 60,
+          "denominator": 87
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "Any Gr | Gr ≥ 3 | Any Gr | Gr ≥ 3"
+      }
+    },
+    {
+      "id": "31720835-ae-1-0",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Palmar-plantar erythrodysaesthesia syndrome any grade",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 3",
+        "text": "PPES | 42 (51.9) | 6 (7.4) | 64 (73.6) | 15 (17.2)"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "Treatment-related adverse events throughout REFLECT",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Lenvatinib (N = 81) | Sorafenib (N = 87)"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 51.9,
+          "numerator": 42,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 73.6,
+          "numerator": 64,
+          "denominator": 87
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "Any Gr | Gr ≥ 3 | Any Gr | Gr ≥ 3"
+      }
+    },
+    {
+      "id": "31720835-ae-1-2",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Palmar-plantar erythrodysaesthesia syndrome grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 3",
+        "text": "PPES | 42 (51.9) | 6 (7.4) | 64 (73.6) | 15 (17.2)"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "Treatment-related adverse events throughout REFLECT",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Lenvatinib (N = 81) | Sorafenib (N = 87)"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 7.4,
+          "numerator": 6,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 17.2,
+          "numerator": 15,
+          "denominator": 87
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "Any Gr | Gr ≥ 3 | Any Gr | Gr ≥ 3"
+      }
+    },
+    {
+      "id": "31720835-ae-2-0",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Hypertension any grade",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 3",
+        "text": "Hypertension | 40 (49.4) | 26 (32.1) | 42 (48.3) | 23 (26.4)"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "Treatment-related adverse events throughout REFLECT",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Lenvatinib (N = 81) | Sorafenib (N = 87)"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 49.4,
+          "numerator": 40,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 48.3,
+          "numerator": 42,
+          "denominator": 87
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "Any Gr | Gr ≥ 3 | Any Gr | Gr ≥ 3"
+      }
+    },
+    {
+      "id": "31720835-ae-2-2",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Hypertension grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 3",
+        "text": "Hypertension | 40 (49.4) | 26 (32.1) | 42 (48.3) | 23 (26.4)"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "Treatment-related adverse events throughout REFLECT",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Lenvatinib (N = 81) | Sorafenib (N = 87)"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 32.1,
+          "numerator": 26,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 26.4,
+          "numerator": 23,
+          "denominator": 87
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "Any Gr | Gr ≥ 3 | Any Gr | Gr ≥ 3"
+      }
+    },
+    {
+      "id": "31720835-ae-3-0",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Decreased appetite any grade",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 3",
+        "text": "Decreased appetite | 39 (48.1) | 6 (7.4) | 15 (17.2) | 0 (0.0)"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "Treatment-related adverse events throughout REFLECT",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Lenvatinib (N = 81) | Sorafenib (N = 87)"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 48.1,
+          "numerator": 39,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 17.2,
+          "numerator": 15,
+          "denominator": 87
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "Any Gr | Gr ≥ 3 | Any Gr | Gr ≥ 3"
+      }
+    },
+    {
+      "id": "31720835-ae-3-2",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Decreased appetite grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 3",
+        "text": "Decreased appetite | 39 (48.1) | 6 (7.4) | 15 (17.2) | 0 (0.0)"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "Treatment-related adverse events throughout REFLECT",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Lenvatinib (N = 81) | Sorafenib (N = 87)"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 7.4,
+          "numerator": 6,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 0.0,
+          "numerator": 0,
+          "denominator": 87
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "Any Gr | Gr ≥ 3 | Any Gr | Gr ≥ 3"
+      }
+    },
+    {
+      "id": "31720835-ae-4-0",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Proteinuria any grade",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 3",
+        "text": "Proteinuria | 37 (45.7) | 7 (8.6) | 19 (21.8) | 1 (1.1)"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "Treatment-related adverse events throughout REFLECT",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Lenvatinib (N = 81) | Sorafenib (N = 87)"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 45.7,
+          "numerator": 37,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 21.8,
+          "numerator": 19,
+          "denominator": 87
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "Any Gr | Gr ≥ 3 | Any Gr | Gr ≥ 3"
+      }
+    },
+    {
+      "id": "31720835-ae-4-2",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Proteinuria grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 3",
+        "text": "Proteinuria | 37 (45.7) | 7 (8.6) | 19 (21.8) | 1 (1.1)"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "Treatment-related adverse events throughout REFLECT",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Lenvatinib (N = 81) | Sorafenib (N = 87)"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 8.6,
+          "numerator": 7,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 1.1,
+          "numerator": 1,
+          "denominator": 87
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "Any Gr | Gr ≥ 3 | Any Gr | Gr ≥ 3"
+      }
+    },
+    {
+      "id": "31720835-ae-5-0",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Dysphonia any grade",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 3",
+        "text": "Dysphonia | 35 (43.2) | 0 (0.0) | 21 (24.1) | 0 (0.0)"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "Treatment-related adverse events throughout REFLECT",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Lenvatinib (N = 81) | Sorafenib (N = 87)"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 43.2,
+          "numerator": 35,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 24.1,
+          "numerator": 21,
+          "denominator": 87
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "Any Gr | Gr ≥ 3 | Any Gr | Gr ≥ 3"
+      }
+    },
+    {
+      "id": "31720835-ae-5-2",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Dysphonia grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 3",
+        "text": "Dysphonia | 35 (43.2) | 0 (0.0) | 21 (24.1) | 0 (0.0)"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "Treatment-related adverse events throughout REFLECT",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Lenvatinib (N = 81) | Sorafenib (N = 87)"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 0.0,
+          "numerator": 0,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 0.0,
+          "numerator": 0,
+          "denominator": 87
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "Any Gr | Gr ≥ 3 | Any Gr | Gr ≥ 3"
+      }
+    },
+    {
+      "id": "31720835-ae-6-0",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Hypothyroidism any grade",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 3",
+        "text": "Hypothyroidism | 33 (40.7) | 0 (0.0) | 4 (4.6) | 0 (0.0)"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "Treatment-related adverse events throughout REFLECT",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Lenvatinib (N = 81) | Sorafenib (N = 87)"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 40.7,
+          "numerator": 33,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 4.6,
+          "numerator": 4,
+          "denominator": 87
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "Any Gr | Gr ≥ 3 | Any Gr | Gr ≥ 3"
+      }
+    },
+    {
+      "id": "31720835-ae-6-2",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Hypothyroidism grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 3",
+        "text": "Hypothyroidism | 33 (40.7) | 0 (0.0) | 4 (4.6) | 0 (0.0)"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "Treatment-related adverse events throughout REFLECT",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Lenvatinib (N = 81) | Sorafenib (N = 87)"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 0.0,
+          "numerator": 0,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 0.0,
+          "numerator": 0,
+          "denominator": 87
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "Any Gr | Gr ≥ 3 | Any Gr | Gr ≥ 3"
+      }
+    },
+    {
+      "id": "31720835-ae-7-0",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Diarrhea any grade",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 3",
+        "text": "Diarrhea | 30 (37.0) | 3 (3.7) | 32 (36.8) | 2 (2.3)"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "Treatment-related adverse events throughout REFLECT",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Lenvatinib (N = 81) | Sorafenib (N = 87)"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 37.0,
+          "numerator": 30,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 36.8,
+          "numerator": 32,
+          "denominator": 87
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "Any Gr | Gr ≥ 3 | Any Gr | Gr ≥ 3"
+      }
+    },
+    {
+      "id": "31720835-ae-7-2",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Diarrhea grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 3",
+        "text": "Diarrhea | 30 (37.0) | 3 (3.7) | 32 (36.8) | 2 (2.3)"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "Treatment-related adverse events throughout REFLECT",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Lenvatinib (N = 81) | Sorafenib (N = 87)"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 3.7,
+          "numerator": 3,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 2.3,
+          "numerator": 2,
+          "denominator": 87
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "Any Gr | Gr ≥ 3 | Any Gr | Gr ≥ 3"
+      }
+    },
+    {
+      "id": "31720835-ae-8-0",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Alopecia any grade",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 3",
+        "text": "Alopecia | 5 (6.2) | 0 (0.0) | 32 (36.8) | 0 (0.0)"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "Treatment-related adverse events throughout REFLECT",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Lenvatinib (N = 81) | Sorafenib (N = 87)"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 6.2,
+          "numerator": 5,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 36.8,
+          "numerator": 32,
+          "denominator": 87
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "Any Gr | Gr ≥ 3 | Any Gr | Gr ≥ 3"
+      }
+    },
+    {
+      "id": "31720835-ae-8-2",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Alopecia grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 3",
+        "text": "Alopecia | 5 (6.2) | 0 (0.0) | 32 (36.8) | 0 (0.0)"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "Treatment-related adverse events throughout REFLECT",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Lenvatinib (N = 81) | Sorafenib (N = 87)"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 0.0,
+          "numerator": 0,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 0.0,
+          "numerator": 0,
+          "denominator": 87
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "Any Gr | Gr ≥ 3 | Any Gr | Gr ≥ 3"
+      }
+    },
+    {
+      "id": "31720835-ae-9-0",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Decreased platelet count any grade",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 3",
+        "text": "Decreased platelet count | 23 (28.4) | 6 (7.4) | 16 (18.4) | 9 (10.3)"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "Treatment-related adverse events throughout REFLECT",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Lenvatinib (N = 81) | Sorafenib (N = 87)"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 28.4,
+          "numerator": 23,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 18.4,
+          "numerator": 16,
+          "denominator": 87
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "Any Gr | Gr ≥ 3 | Any Gr | Gr ≥ 3"
+      }
+    },
+    {
+      "id": "31720835-ae-9-2",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Decreased platelet count grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 3",
+        "text": "Decreased platelet count | 23 (28.4) | 6 (7.4) | 16 (18.4) | 9 (10.3)"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "Treatment-related adverse events throughout REFLECT",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Lenvatinib (N = 81) | Sorafenib (N = 87)"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 7.4,
+          "numerator": 6,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 10.3,
+          "numerator": 9,
+          "denominator": 87
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "Any Gr | Gr ≥ 3 | Any Gr | Gr ≥ 3"
+      }
+    },
+    {
+      "id": "31720835-ae-10-0",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Edema peripheral any grade",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 3",
+        "text": "Edema peripheral | 18 (22.2) | 1 (1.2) | 5 (5.7) | 0 (0.0)"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "Treatment-related adverse events throughout REFLECT",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Lenvatinib (N = 81) | Sorafenib (N = 87)"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 22.2,
+          "numerator": 18,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 5.7,
+          "numerator": 5,
+          "denominator": 87
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "Any Gr | Gr ≥ 3 | Any Gr | Gr ≥ 3"
+      }
+    },
+    {
+      "id": "31720835-ae-10-2",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Edema peripheral grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Table 3",
+        "text": "Edema peripheral | 18 (22.2) | 1 (1.2) | 5 (5.7) | 0 (0.0)"
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "Treatment-related adverse events throughout REFLECT",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Lenvatinib (N = 81) | Sorafenib (N = 87)"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 1.2,
+          "numerator": 1,
+          "denominator": 81
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 0.0,
+          "numerator": 0,
+          "denominator": 87
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "Any Gr | Gr ≥ 3 | Any Gr | Gr ≥ 3"
+      }
+    },
+    {
+      "id": "31720835-dose-0",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Dose reduction due to adverse drug reactions",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Safety",
+        "text": "Study drugs were reduced, interrupted or discontinued due to ADR occurrence in 61.7% and 59.8%, 56.8% and 46.0%, and 11.1% and 12.6% of lenvatinib-treated patients and of sorafenib-treated patients, respectively."
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "During REFLECT treatment",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 61.7
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 59.8
+        }
+      ]
+    },
+    {
+      "id": "31720835-dose-1",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Dose interruption due to adverse drug reactions",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Safety",
+        "text": "Study drugs were reduced, interrupted or discontinued due to ADR occurrence in 61.7% and 59.8%, 56.8% and 46.0%, and 11.1% and 12.6% of lenvatinib-treated patients and of sorafenib-treated patients, respectively."
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "During REFLECT treatment",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 56.8
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 46
+        }
+      ]
+    },
+    {
+      "id": "31720835-dose-2",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Discontinuation due to adverse drug reactions",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Safety",
+        "text": "Study drugs were reduced, interrupted or discontinued due to ADR occurrence in 61.7% and 59.8%, 56.8% and 46.0%, and 11.1% and 12.6% of lenvatinib-treated patients and of sorafenib-treated patients, respectively."
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "assessment": "During REFLECT treatment",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 11.1
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 12.6
+        }
+      ]
+    },
+    {
+      "id": "31720835-subsequent-0",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Subsequent sorafenib",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Post-study anticancer medications and/or procedures",
+        "text": "Of the subsequent anticancer medications received by the Japanese patients, sorafenib was used most frequently in both arms (45.7% and 27.6%), followed by antimetabolites (11.1% and 18.4%)."
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 45.7
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 27.6
+        }
+      ],
+      "assessment": "During survival follow-up"
+    },
+    {
+      "id": "31720835-subsequent-1",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Subsequent antimetabolites",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Post-study anticancer medications and/or procedures",
+        "text": "Of the subsequent anticancer medications received by the Japanese patients, sorafenib was used most frequently in both arms (45.7% and 27.6%), followed by antimetabolites (11.1% and 18.4%)."
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 11.1
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 18.4
+        }
+      ],
+      "assessment": "During survival follow-up"
+    },
+    {
+      "id": "31720835-subsequent-2",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Subsequent transarterial embolisation with or without chemotherapy",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Post-study anticancer medications and/or procedures",
+        "text": "Commonly performed anticancer procedures were similar in the two arms, including transarterial (chemo) embolization (40% and 44%), followed by hepatic intra-arterial chemotherapy (25% and 24%)."
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 40
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 44
+        }
+      ],
+      "assessment": "During survival follow-up"
+    },
+    {
+      "id": "31720835-subsequent-3",
+      "cohort": "p681-31720835",
+      "population": "REFLECT participants in Japan with unresectable hepatocellular carcinoma",
+      "endpoint": "Subsequent hepatic intra-arterial chemotherapy",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942573/",
+        "location": "Post-study anticancer medications and/or procedures",
+        "text": "Commonly performed anticancer procedures were similar in the two arms, including transarterial (chemo) embolization (40% and 44%), followed by hepatic intra-arterial chemotherapy (25% and 24%)."
+      },
+      "subgroup": {
+        "definition": "Enrolled in Japan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "REFLECT randomised population"
+      },
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 25
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 24
+        }
+      ],
+      "assessment": "During survival follow-up"
+    }
+  ],
+  "31724334": [
+    {
+      "id": "31724334-neuro",
+      "cohort": "p681-31724334",
+      "population": "Wang and colleagues, stage II or III colorectal cancer receiving adjuvant oxaliplatin",
+      "endpoint": "Cumulative grade 2 or worse neurotoxicity",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6943144/",
+        "location": "Chronic peripheral neurotoxicity",
+        "text": "The incidence rates of NCI‐CTCAE grade 2 or worse neurotoxicity were 33.7% and 31.6% for the GM1 and placebo arms, respectively (primary end point; P = .76)."
+      },
+      "groups": [
+        {
+          "group": "GM1",
+          "percent": 33.7
+        },
+        {
+          "group": "Placebo",
+          "percent": 31.6
+        }
+      ],
+      "analysis": "primary",
+      "assessment": "During adjuvant oxaliplatin",
+      "hypothesisTest": {
+        "pValue": 0.76
+      },
+      "adverseEventGrade": {
+        "minimum": 2
+      }
+    },
+    {
+      "id": "31724334-dose",
+      "cohort": "p681-31724334",
+      "population": "Wang and colleagues, stage II or III colorectal cancer receiving adjuvant oxaliplatin",
+      "endpoint": "Oxaliplatin dose reduction or withdrawal",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6943144/",
+        "location": "Chronic peripheral neurotoxicity",
+        "text": "For the dose intensity of oxaliplatin, there were no significant differences with regard to the rates of dose reduction or withdrawal of oxaliplatin between the two arms (GM1: 59.2% vs placebo: 46.9%, P = .08)."
+      },
+      "groups": [
+        {
+          "group": "GM1",
+          "percent": 59.2
+        },
+        {
+          "group": "Placebo",
+          "percent": 46.9
+        }
+      ],
+      "analysis": "secondary",
+      "assessment": "During adjuvant oxaliplatin",
+      "hypothesisTest": {
+        "pValue": 0.08
+      }
+    },
+    {
+      "id": "31724334-dfs-hr",
+      "cohort": "p681-31724334",
+      "population": "Wang and colleagues, stage II or III colorectal cancer receiving adjuvant oxaliplatin",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6943144/",
+        "location": "Evaluation of GM1 toxicity and survival",
+        "text": "After a median follow‐up period of 31.6 months (IQR: 22.59‐42.87), the 3‐year DFS rates were 85% and 83% in the GM1 and placebo arms, respectively (HR 0.59; 95% CI, 0.27‐1.30; P = .19; Figure 6)."
+      },
+      "measure": "hazard-ratio",
+      "group": "GM1",
+      "referenceGroup": "Placebo",
+      "estimate": 0.59,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.27,
+        "upper": 1.3
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.19
+      },
+      "nAnalysed": 196,
+      "context": {
+        "location": "Baseline characteristics",
+        "text": "Between September 17, 2014, and September 5, 2017, 196 patients from 4 individual sites were enrolled and randomized into the GM1 and placebo arms."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 31.6,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 22.59,
+          "upper": 42.87
+        }
+      }
+    },
+    {
+      "id": "31724334-dfs",
+      "cohort": "p681-31724334",
+      "population": "Wang and colleagues, stage II or III colorectal cancer receiving adjuvant oxaliplatin",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6943144/",
+        "location": "Evaluation of GM1 toxicity and survival",
+        "text": "After a median follow‐up period of 31.6 months (IQR: 22.59‐42.87), the 3‐year DFS rates were 85% and 83% in the GM1 and placebo arms, respectively (HR 0.59; 95% CI, 0.27‐1.30; P = .19; Figure 6)."
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "GM1",
+          "percent": 85
+        },
+        {
+          "group": "Placebo",
+          "percent": 83
+        }
+      ],
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "nAnalysed": 196,
+      "context": {
+        "location": "Baseline characteristics",
+        "text": "Between September 17, 2014, and September 5, 2017, 196 patients from 4 individual sites were enrolled and randomized into the GM1 and placebo arms."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 31.6,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 22.59,
+          "upper": 42.87
+        }
+      }
+    }
+  ],
+  "31768697": [
+    {
+      "id": "31768697-model-0",
+      "cohort": "p681-31768697",
+      "population": "Li and colleagues, advanced non-squamous non-small cell lung cancer with evaluable bevacizumab concentrations",
+      "endpoint": "Central volume",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7036079/",
+        "location": "Table 2",
+        "text": "V1 (L) | 2.99 | 0.373 | – | 2.96 | 1.92 | 3.43"
+      },
+      "model": {
+        "type": "other",
+        "name": "Two-compartment nonlinear mixed-effects pharmacokinetic model"
+      },
+      "measure": "Central volume",
+      "measureUnit": "L",
+      "timepoint": "Final population pharmacokinetic analysis",
+      "groups": [
+        {
+          "group": "Pooled bevacizumab model",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 2.99,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 1.92,
+              "upper": 3.43
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "31768697-model-1",
+      "cohort": "p681-31768697",
+      "population": "Li and colleagues, advanced non-squamous non-small cell lung cancer with evaluable bevacizumab concentrations",
+      "endpoint": "Peripheral volume",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7036079/",
+        "location": "Table 2",
+        "text": "V2 (L) | 6.09 | 0.812 | – | 6.15 | 4.61 | 7.45"
+      },
+      "model": {
+        "type": "other",
+        "name": "Two-compartment nonlinear mixed-effects pharmacokinetic model"
+      },
+      "measure": "Peripheral volume",
+      "measureUnit": "L",
+      "timepoint": "Final population pharmacokinetic analysis",
+      "groups": [
+        {
+          "group": "Pooled bevacizumab model",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 6.09,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 4.61,
+              "upper": 7.45
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "31768697-model-2",
+      "cohort": "p681-31768697",
+      "population": "Li and colleagues, advanced non-squamous non-small cell lung cancer with evaluable bevacizumab concentrations",
+      "endpoint": "Systemic clearance",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7036079/",
+        "location": "Table 2",
+        "text": "CL (L/h) | 0.0113 | 0.000384 | – | 0.0113 | 0.0105 | 0.0120"
+      },
+      "model": {
+        "type": "other",
+        "name": "Two-compartment nonlinear mixed-effects pharmacokinetic model"
+      },
+      "measure": "Systemic clearance",
+      "measureUnit": "L/h",
+      "timepoint": "Final population pharmacokinetic analysis",
+      "groups": [
+        {
+          "group": "Pooled bevacizumab model",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.0113,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.0105,
+              "upper": 0.012
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "31768697-model-3",
+      "cohort": "p681-31768697",
+      "population": "Li and colleagues, advanced non-squamous non-small cell lung cancer with evaluable bevacizumab concentrations",
+      "endpoint": "Intercompartmental clearance",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7036079/",
+        "location": "Table 2",
+        "text": "Q (L/h) | 0.269 | 0.272 | – | 0.262 | 0.0411 | 0.767"
+      },
+      "model": {
+        "type": "other",
+        "name": "Two-compartment nonlinear mixed-effects pharmacokinetic model"
+      },
+      "measure": "Intercompartmental clearance",
+      "measureUnit": "L/h",
+      "timepoint": "Final population pharmacokinetic analysis",
+      "groups": [
+        {
+          "group": "Pooled bevacizumab model",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.269,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.0411,
+              "upper": 0.767
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "31768697-model-4",
+      "cohort": "p681-31768697",
+      "population": "Li and colleagues, advanced non-squamous non-small cell lung cancer with evaluable bevacizumab concentrations",
+      "endpoint": "Weight exponent for central volume",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7036079/",
+        "location": "Table 2",
+        "text": "BWT effect on V1 | 0.468 | 0.152 | – | 0.504 | 0.315 | 0.815"
+      },
+      "model": {
+        "type": "other",
+        "name": "Two-compartment nonlinear mixed-effects pharmacokinetic model"
+      },
+      "measure": "Weight exponent for central volume",
+      "measureUnit": "model scale",
+      "timepoint": "Final population pharmacokinetic analysis",
+      "groups": [
+        {
+          "group": "Pooled bevacizumab model",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.468,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.315,
+              "upper": 0.815
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "31768697-model-5",
+      "cohort": "p681-31768697",
+      "population": "Li and colleagues, advanced non-squamous non-small cell lung cancer with evaluable bevacizumab concentrations",
+      "endpoint": "Weight exponent for clearance",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7036079/",
+        "location": "Table 2",
+        "text": "BWT effect on CL | 0.354 | 0.0591 | – | 0.352 | 0.241 | 0.474"
+      },
+      "model": {
+        "type": "other",
+        "name": "Two-compartment nonlinear mixed-effects pharmacokinetic model"
+      },
+      "measure": "Weight exponent for clearance",
+      "measureUnit": "model scale",
+      "timepoint": "Final population pharmacokinetic analysis",
+      "groups": [
+        {
+          "group": "Pooled bevacizumab model",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.354,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.241,
+              "upper": 0.474
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "31768697-model-6",
+      "cohort": "p681-31768697",
+      "population": "Li and colleagues, advanced non-squamous non-small cell lung cancer with evaluable bevacizumab concentrations",
+      "endpoint": "Sex coefficient for central volume",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7036079/",
+        "location": "Table 2",
+        "text": "Sex effect on V1 | 0.247 | 0.0411 | – | 0.264 | 0.152 | 0.480"
+      },
+      "model": {
+        "type": "other",
+        "name": "Two-compartment nonlinear mixed-effects pharmacokinetic model"
+      },
+      "measure": "Sex coefficient for central volume",
+      "measureUnit": "model scale",
+      "timepoint": "Final population pharmacokinetic analysis",
+      "groups": [
+        {
+          "group": "Pooled bevacizumab model",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.247,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.152,
+              "upper": 0.48
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "31768697-model-7",
+      "cohort": "p681-31768697",
+      "population": "Li and colleagues, advanced non-squamous non-small cell lung cancer with evaluable bevacizumab concentrations",
+      "endpoint": "Sex coefficient for clearance",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7036079/",
+        "location": "Table 2",
+        "text": "Sex effect on CL | 0.262 | 0.0342 | – | 0.262 | 0.199 | 0.332"
+      },
+      "model": {
+        "type": "other",
+        "name": "Two-compartment nonlinear mixed-effects pharmacokinetic model"
+      },
+      "measure": "Sex coefficient for clearance",
+      "measureUnit": "model scale",
+      "timepoint": "Final population pharmacokinetic analysis",
+      "groups": [
+        {
+          "group": "Pooled bevacizumab model",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.262,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.199,
+              "upper": 0.332
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "31768697-model-8",
+      "cohort": "p681-31768697",
+      "population": "Li and colleagues, advanced non-squamous non-small cell lung cancer with evaluable bevacizumab concentrations",
+      "endpoint": "Product multiplier for central volume",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7036079/",
+        "location": "Table 2",
+        "text": "Drug product effect on \\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$$ { \\rm{V}_1^{\\rm{b}}} $$\\end{document}V1b | 1.07 | 0.0369 | – | 1.07 | 0.995 | 1.18"
+      },
+      "model": {
+        "type": "other",
+        "name": "Two-compartment nonlinear mixed-effects pharmacokinetic model"
+      },
+      "measure": "Product multiplier for central volume for PF-06439535 versus European reference bevacizumab",
+      "measureUnit": "model scale",
+      "timepoint": "Final population pharmacokinetic analysis",
+      "groups": [
+        {
+          "group": "Pooled bevacizumab model",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 1.07,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.995,
+              "upper": 1.18
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "31768697-model-9",
+      "cohort": "p681-31768697",
+      "population": "Li and colleagues, advanced non-squamous non-small cell lung cancer with evaluable bevacizumab concentrations",
+      "endpoint": "Product multiplier for clearance",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7036079/",
+        "location": "Table 2",
+        "text": "Drug product effect on CL b | 1.02 | 0.0245 | – | 1.02 | 0.973 | 1.07"
+      },
+      "model": {
+        "type": "other",
+        "name": "Two-compartment nonlinear mixed-effects pharmacokinetic model"
+      },
+      "measure": "Product multiplier for clearance for PF-06439535 versus European reference bevacizumab",
+      "measureUnit": "model scale",
+      "timepoint": "Final population pharmacokinetic analysis",
+      "groups": [
+        {
+          "group": "Pooled bevacizumab model",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 1.02,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.973,
+              "upper": 1.07
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "31768697-model-10",
+      "cohort": "p681-31768697",
+      "population": "Li and colleagues, advanced non-squamous non-small cell lung cancer with evaluable bevacizumab concentrations",
+      "endpoint": "Between-patient variance in central volume",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7036079/",
+        "location": "Table 2",
+        "text": "\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$$ \\omega_{{V_{1} }}^{2} $$\\end{document}ωV12 | 0.117 | 0.0478 | 23.4 | 0.117 | 0.0745 | 0.317"
+      },
+      "model": {
+        "type": "other",
+        "name": "Two-compartment nonlinear mixed-effects pharmacokinetic model"
+      },
+      "measure": "Between-patient variance in central volume",
+      "measureUnit": "model scale",
+      "timepoint": "Final population pharmacokinetic analysis",
+      "groups": [
+        {
+          "group": "Pooled bevacizumab model",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.117,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.0745,
+              "upper": 0.317
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "31768697-model-11",
+      "cohort": "p681-31768697",
+      "population": "Li and colleagues, advanced non-squamous non-small cell lung cancer with evaluable bevacizumab concentrations",
+      "endpoint": "Between-patient variance in clearance",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7036079/",
+        "location": "Table 2",
+        "text": "\\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$$ \\omega_{\\text{CL}}^{2} $$\\end{document}ωCL2 | 0.0871 | 0.00726 | 6.74 | 0.0857 | 0.0724 | 0.101"
+      },
+      "model": {
+        "type": "other",
+        "name": "Two-compartment nonlinear mixed-effects pharmacokinetic model"
+      },
+      "measure": "Between-patient variance in clearance",
+      "measureUnit": "model scale",
+      "timepoint": "Final population pharmacokinetic analysis",
+      "groups": [
+        {
+          "group": "Pooled bevacizumab model",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.0871,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.0724,
+              "upper": 0.101
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "31768697-model-12",
+      "cohort": "p681-31768697",
+      "population": "Li and colleagues, advanced non-squamous non-small cell lung cancer with evaluable bevacizumab concentrations",
+      "endpoint": "Residual additive error",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7036079/",
+        "location": "Table 2",
+        "text": "Residual additive error | 0.284 | 0.00733 | 6.15 | 0.284 | 0.269 | 0.298"
+      },
+      "model": {
+        "type": "other",
+        "name": "Two-compartment nonlinear mixed-effects pharmacokinetic model"
+      },
+      "measure": "Residual additive error",
+      "measureUnit": "model scale",
+      "timepoint": "Final population pharmacokinetic analysis",
+      "groups": [
+        {
+          "group": "Pooled bevacizumab model",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.284,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.269,
+              "upper": 0.298
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "31785830": [
+    {
+      "id": "31785830-hr-0",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Local recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Results",
+        "text": "Ten-year local recurrence rates were 4.6% and 7.1% in the synchronous and sequential arms respectively, with a significant benefit of synchronous treatment, with a HR of 0.62 (95% CI: 0.43–0.90; p = 0.012) (Fig."
+      },
+      "measure": "hazard-ratio",
+      "group": "Synchronous",
+      "referenceGroup": "Sequential",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.43,
+        "upper": 0.9
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.012
+      },
+      "nAnalysed": 2296,
+      "context": {
+        "location": "Results",
+        "text": "A larger proportion of patients received CMF (1244/2296, 54.2%) chemotherapy than anthracycline containing treatment (1041/2296, 45.3%). … With a median follow-up of 10.2 years (IQR: 9.7, 10.5), local relapses were observed in 45 (3.9%) of the 1150 patients randomised to synchronous therapy and 72 (6.3%) of 1146 patients assigned to sequential therapy (Table 4)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 9.7,
+          "upper": 10.5
+        }
+      }
+    },
+    {
+      "id": "31785830-hr-1",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Locoregional in-field recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Results",
+        "text": "and also loco-regional in-field recurrences, with a HR of 0.63 (95% CI: 0.44–0.91; p = 0.014) (Fig."
+      },
+      "measure": "hazard-ratio",
+      "group": "Synchronous",
+      "referenceGroup": "Sequential",
+      "estimate": 0.63,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.44,
+        "upper": 0.91
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.014
+      },
+      "nAnalysed": 2296,
+      "context": {
+        "location": "Results",
+        "text": "A larger proportion of patients received CMF (1244/2296, 54.2%) chemotherapy than anthracycline containing treatment (1041/2296, 45.3%). … With a median follow-up of 10.2 years (IQR: 9.7, 10.5), local relapses were observed in 45 (3.9%) of the 1150 patients randomised to synchronous therapy and 72 (6.3%) of 1146 patients assigned to sequential therapy (Table 4)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 9.7,
+          "upper": 10.5
+        }
+      }
+    },
+    {
+      "id": "31785830-hr-2",
+      "cohort": "p681-anthracycline-cmf",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Local recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Results",
+        "text": "In those patients treated with an anthracycline-CMF regimen, the ten-year local relapse rates for synchronous and sequential patients were 3.5% versus 6.7% respectively, with a HR 0.48 (95% CI: 0.26–0.88; p = 0.018)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Synchronous",
+      "referenceGroup": "Sequential",
+      "estimate": 0.48,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.26,
+        "upper": 0.88
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "Anthracycline-CMF",
+        "basis": "measured-characteristic",
+        "containedIn": "SECRAB, early invasive breast cancer after surgery",
+        "prespecified": true
+      },
+      "hypothesisTest": {
+        "pValue": 0.018
+      },
+      "nAnalysed": 1041,
+      "context": {
+        "location": "Results",
+        "text": "A larger proportion of patients received CMF (1244/2296, 54.2%) chemotherapy than anthracycline containing treatment (1041/2296, 45.3%). … With a median follow-up of 10.2 years (IQR: 9.7, 10.5), local relapses were observed in 45 (3.9%) of the 1150 patients randomised to synchronous therapy and 72 (6.3%) of 1146 patients assigned to sequential therapy (Table 4)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 9.7,
+          "upper": 10.5
+        }
+      }
+    },
+    {
+      "id": "31785830-rate-2",
+      "cohort": "p681-anthracycline-cmf",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Local recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Results",
+        "text": "In those patients treated with an anthracycline-CMF regimen, the ten-year local relapse rates for synchronous and sequential patients were 3.5% versus 6.7% respectively, with a HR 0.48 (95% CI: 0.26–0.88; p = 0.018)."
+      },
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 3.5
+        },
+        {
+          "group": "Sequential",
+          "percent": 6.7
+        }
+      ],
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "Anthracycline-CMF",
+        "basis": "measured-characteristic",
+        "containedIn": "SECRAB, early invasive breast cancer after surgery",
+        "prespecified": true
+      },
+      "nAnalysed": 1041,
+      "context": {
+        "location": "Results",
+        "text": "A larger proportion of patients received CMF (1244/2296, 54.2%) chemotherapy than anthracycline containing treatment (1041/2296, 45.3%). … With a median follow-up of 10.2 years (IQR: 9.7, 10.5), local relapses were observed in 45 (3.9%) of the 1150 patients randomised to synchronous therapy and 72 (6.3%) of 1146 patients assigned to sequential therapy (Table 4)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 9.7,
+          "upper": 10.5
+        }
+      }
+    },
+    {
+      "id": "31785830-hr-3",
+      "cohort": "p681-cmf",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Local recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Results",
+        "text": "While for CMF, the ten-year local relapse rates of 5.6% versus 7.5% for synchronous and sequential patients respectively were observed, which was not significant (HR 0.70 (95% CI: 0.44–1.13; p = 0.149))."
+      },
+      "measure": "hazard-ratio",
+      "group": "Synchronous",
+      "referenceGroup": "Sequential",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.44,
+        "upper": 1.13
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "CMF",
+        "basis": "measured-characteristic",
+        "containedIn": "SECRAB, early invasive breast cancer after surgery"
+      },
+      "hypothesisTest": {
+        "pValue": 0.149
+      },
+      "nAnalysed": 1244,
+      "context": {
+        "location": "Results",
+        "text": "A larger proportion of patients received CMF (1244/2296, 54.2%) chemotherapy than anthracycline containing treatment (1041/2296, 45.3%). … With a median follow-up of 10.2 years (IQR: 9.7, 10.5), local relapses were observed in 45 (3.9%) of the 1150 patients randomised to synchronous therapy and 72 (6.3%) of 1146 patients assigned to sequential therapy (Table 4)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 9.7,
+          "upper": 10.5
+        }
+      }
+    },
+    {
+      "id": "31785830-rate-3",
+      "cohort": "p681-cmf",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Local recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Results",
+        "text": "While for CMF, the ten-year local relapse rates of 5.6% versus 7.5% for synchronous and sequential patients respectively were observed, which was not significant (HR 0.70 (95% CI: 0.44–1.13; p = 0.149))."
+      },
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 5.6
+        },
+        {
+          "group": "Sequential",
+          "percent": 7.5
+        }
+      ],
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "CMF",
+        "basis": "measured-characteristic",
+        "containedIn": "SECRAB, early invasive breast cancer after surgery"
+      },
+      "nAnalysed": 1244,
+      "context": {
+        "location": "Results",
+        "text": "A larger proportion of patients received CMF (1244/2296, 54.2%) chemotherapy than anthracycline containing treatment (1041/2296, 45.3%). … With a median follow-up of 10.2 years (IQR: 9.7, 10.5), local relapses were observed in 45 (3.9%) of the 1150 patients randomised to synchronous therapy and 72 (6.3%) of 1146 patients assigned to sequential therapy (Table 4)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 9.7,
+          "upper": 10.5
+        }
+      }
+    },
+    {
+      "id": "31785830-hr-4",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Distant recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Results",
+        "text": "The ten-year distant recurrence rate of 25.5% in the synchronous arm versus 24.6% in the sequential arm with an HR of 1.04 (95% CI: 0.88–1.22; p = 0.68)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Synchronous",
+      "referenceGroup": "Sequential",
+      "estimate": 1.04,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.88,
+        "upper": 1.22
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.68
+      },
+      "nAnalysed": 2296,
+      "context": {
+        "location": "Results",
+        "text": "A larger proportion of patients received CMF (1244/2296, 54.2%) chemotherapy than anthracycline containing treatment (1041/2296, 45.3%). … With a median follow-up of 10.2 years (IQR: 9.7, 10.5), local relapses were observed in 45 (3.9%) of the 1150 patients randomised to synchronous therapy and 72 (6.3%) of 1146 patients assigned to sequential therapy (Table 4)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 9.7,
+          "upper": 10.5
+        }
+      }
+    },
+    {
+      "id": "31785830-rate-4",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Distant recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Results",
+        "text": "The ten-year distant recurrence rate of 25.5% in the synchronous arm versus 24.6% in the sequential arm with an HR of 1.04 (95% CI: 0.88–1.22; p = 0.68)."
+      },
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 25.5
+        },
+        {
+          "group": "Sequential",
+          "percent": 24.6
+        }
+      ],
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "nAnalysed": 2296,
+      "context": {
+        "location": "Results",
+        "text": "A larger proportion of patients received CMF (1244/2296, 54.2%) chemotherapy than anthracycline containing treatment (1041/2296, 45.3%). … With a median follow-up of 10.2 years (IQR: 9.7, 10.5), local relapses were observed in 45 (3.9%) of the 1150 patients randomised to synchronous therapy and 72 (6.3%) of 1146 patients assigned to sequential therapy (Table 4)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 9.7,
+          "upper": 10.5
+        }
+      }
+    },
+    {
+      "id": "31785830-hr-5",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Results",
+        "text": "The ten-year disease free survival rate was 64.9% in the synchronous arm (404 recurrences) and 64.6% in the sequential arm (406 recurrences) with HR 1.00 (95% CI: 0.87–1.14; p = 0.951) (Fig."
+      },
+      "measure": "hazard-ratio",
+      "group": "Synchronous",
+      "referenceGroup": "Sequential",
+      "estimate": 1,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.87,
+        "upper": 1.14
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.951
+      },
+      "nAnalysed": 2296,
+      "context": {
+        "location": "Results",
+        "text": "A larger proportion of patients received CMF (1244/2296, 54.2%) chemotherapy than anthracycline containing treatment (1041/2296, 45.3%). … With a median follow-up of 10.2 years (IQR: 9.7, 10.5), local relapses were observed in 45 (3.9%) of the 1150 patients randomised to synchronous therapy and 72 (6.3%) of 1146 patients assigned to sequential therapy (Table 4)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 9.7,
+          "upper": 10.5
+        }
+      }
+    },
+    {
+      "id": "31785830-rate-5",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Results",
+        "text": "The ten-year disease free survival rate was 64.9% in the synchronous arm (404 recurrences) and 64.6% in the sequential arm (406 recurrences) with HR 1.00 (95% CI: 0.87–1.14; p = 0.951) (Fig."
+      },
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 64.9
+        },
+        {
+          "group": "Sequential",
+          "percent": 64.6
+        }
+      ],
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "nAnalysed": 2296,
+      "context": {
+        "location": "Results",
+        "text": "A larger proportion of patients received CMF (1244/2296, 54.2%) chemotherapy than anthracycline containing treatment (1041/2296, 45.3%). … With a median follow-up of 10.2 years (IQR: 9.7, 10.5), local relapses were observed in 45 (3.9%) of the 1150 patients randomised to synchronous therapy and 72 (6.3%) of 1146 patients assigned to sequential therapy (Table 4)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 9.7,
+          "upper": 10.5
+        }
+      }
+    },
+    {
+      "id": "31785830-hr-6",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Results",
+        "text": "The ten-year overall survival rate was 72.4% in the synchronous arm with a total of 316 deaths from any cause and 73.4% in the sequential arm with 312 deaths; HR 1.02 (95% CI: 0.87–1.19; p = 0.824) (Fig."
+      },
+      "measure": "hazard-ratio",
+      "group": "Synchronous",
+      "referenceGroup": "Sequential",
+      "estimate": 1.02,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.87,
+        "upper": 1.19
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.824
+      },
+      "nAnalysed": 2296,
+      "context": {
+        "location": "Results",
+        "text": "A larger proportion of patients received CMF (1244/2296, 54.2%) chemotherapy than anthracycline containing treatment (1041/2296, 45.3%). … With a median follow-up of 10.2 years (IQR: 9.7, 10.5), local relapses were observed in 45 (3.9%) of the 1150 patients randomised to synchronous therapy and 72 (6.3%) of 1146 patients assigned to sequential therapy (Table 4)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 9.7,
+          "upper": 10.5
+        }
+      }
+    },
+    {
+      "id": "31785830-rate-6",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Results",
+        "text": "The ten-year overall survival rate was 72.4% in the synchronous arm with a total of 316 deaths from any cause and 73.4% in the sequential arm with 312 deaths; HR 1.02 (95% CI: 0.87–1.19; p = 0.824) (Fig."
+      },
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 72.4
+        },
+        {
+          "group": "Sequential",
+          "percent": 73.4
+        }
+      ],
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "nAnalysed": 2296,
+      "context": {
+        "location": "Results",
+        "text": "A larger proportion of patients received CMF (1244/2296, 54.2%) chemotherapy than anthracycline containing treatment (1041/2296, 45.3%). … With a median follow-up of 10.2 years (IQR: 9.7, 10.5), local relapses were observed in 45 (3.9%) of the 1150 patients randomised to synchronous therapy and 72 (6.3%) of 1146 patients assigned to sequential therapy (Table 4)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 9.7,
+          "upper": 10.5
+        }
+      }
+    },
+    {
+      "id": "31785830-hr-7",
+      "cohort": "p681-anthracycline-cmf",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Results",
+        "text": "In an unplanned exploratory sub-group analysis for patients receiving anthracycline-CMF the ten-year disease free survival rate was 67.7% in the synchronous arm compared to 63.5% in the sequential arm (HR = 0.86 (95% CI: 0.70–1.06; p = 0.170))."
+      },
+      "measure": "hazard-ratio",
+      "group": "Synchronous",
+      "referenceGroup": "Sequential",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.7,
+        "upper": 1.06
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Anthracycline-CMF",
+        "basis": "measured-characteristic",
+        "containedIn": "SECRAB, early invasive breast cancer after surgery",
+        "prespecified": false
+      },
+      "hypothesisTest": {
+        "pValue": 0.17
+      },
+      "nAnalysed": 1041,
+      "context": {
+        "location": "Results",
+        "text": "A larger proportion of patients received CMF (1244/2296, 54.2%) chemotherapy than anthracycline containing treatment (1041/2296, 45.3%). … With a median follow-up of 10.2 years (IQR: 9.7, 10.5), local relapses were observed in 45 (3.9%) of the 1150 patients randomised to synchronous therapy and 72 (6.3%) of 1146 patients assigned to sequential therapy (Table 4)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 9.7,
+          "upper": 10.5
+        }
+      }
+    },
+    {
+      "id": "31785830-rate-7",
+      "cohort": "p681-anthracycline-cmf",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Results",
+        "text": "In an unplanned exploratory sub-group analysis for patients receiving anthracycline-CMF the ten-year disease free survival rate was 67.7% in the synchronous arm compared to 63.5% in the sequential arm (HR = 0.86 (95% CI: 0.70–1.06; p = 0.170))."
+      },
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 67.7
+        },
+        {
+          "group": "Sequential",
+          "percent": 63.5
+        }
+      ],
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Anthracycline-CMF",
+        "basis": "measured-characteristic",
+        "containedIn": "SECRAB, early invasive breast cancer after surgery",
+        "prespecified": false
+      },
+      "nAnalysed": 1041,
+      "context": {
+        "location": "Results",
+        "text": "A larger proportion of patients received CMF (1244/2296, 54.2%) chemotherapy than anthracycline containing treatment (1041/2296, 45.3%). … With a median follow-up of 10.2 years (IQR: 9.7, 10.5), local relapses were observed in 45 (3.9%) of the 1150 patients randomised to synchronous therapy and 72 (6.3%) of 1146 patients assigned to sequential therapy (Table 4)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 9.7,
+          "upper": 10.5
+        }
+      }
+    },
+    {
+      "id": "31785830-hr-8",
+      "cohort": "p681-anthracycline-cmf",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Results",
+        "text": "Furthermore, the overall survival rate for this unplanned exploratory sub-group analysis was 75.8% in the synchronous arm compared to 72.3% in the sequential arm (HR = 0.85 (95% CI: 0.66–1.08; p = 0.171))."
+      },
+      "measure": "hazard-ratio",
+      "group": "Synchronous",
+      "referenceGroup": "Sequential",
+      "estimate": 0.85,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.66,
+        "upper": 1.08
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Anthracycline-CMF",
+        "basis": "measured-characteristic",
+        "containedIn": "SECRAB, early invasive breast cancer after surgery",
+        "prespecified": false
+      },
+      "hypothesisTest": {
+        "pValue": 0.171
+      },
+      "nAnalysed": 1041,
+      "context": {
+        "location": "Results",
+        "text": "A larger proportion of patients received CMF (1244/2296, 54.2%) chemotherapy than anthracycline containing treatment (1041/2296, 45.3%). … With a median follow-up of 10.2 years (IQR: 9.7, 10.5), local relapses were observed in 45 (3.9%) of the 1150 patients randomised to synchronous therapy and 72 (6.3%) of 1146 patients assigned to sequential therapy (Table 4)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 9.7,
+          "upper": 10.5
+        }
+      }
+    },
+    {
+      "id": "31785830-rate-8",
+      "cohort": "p681-anthracycline-cmf",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Results",
+        "text": "Furthermore, the overall survival rate for this unplanned exploratory sub-group analysis was 75.8% in the synchronous arm compared to 72.3% in the sequential arm (HR = 0.85 (95% CI: 0.66–1.08; p = 0.171))."
+      },
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 75.8
+        },
+        {
+          "group": "Sequential",
+          "percent": 72.3
+        }
+      ],
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Anthracycline-CMF",
+        "basis": "measured-characteristic",
+        "containedIn": "SECRAB, early invasive breast cancer after surgery",
+        "prespecified": false
+      },
+      "nAnalysed": 1041,
+      "context": {
+        "location": "Results",
+        "text": "A larger proportion of patients received CMF (1244/2296, 54.2%) chemotherapy than anthracycline containing treatment (1041/2296, 45.3%). … With a median follow-up of 10.2 years (IQR: 9.7, 10.5), local relapses were observed in 45 (3.9%) of the 1150 patients randomised to synchronous therapy and 72 (6.3%) of 1146 patients assigned to sequential therapy (Table 4). … In an unplanned exploratory sub-group analysis for patients receiving anthracycline-CMF the ten-year disease free survival rate was 67.7%"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 9.7,
+          "upper": 10.5
+        }
+      }
+    },
+    {
+      "id": "31785830-local-5",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Local recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Table 4",
+        "text": "5-year | 2.7 (1.9-3.9) | 5.1 (3.9–6.6) |"
+      },
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 2.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.9,
+            "upper": 3.9
+          }
+        },
+        {
+          "group": "Sequential",
+          "percent": 5.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.9,
+            "upper": 6.6
+          }
+        }
+      ],
+      "nAnalysed": 2296,
+      "context": {
+        "location": "Results",
+        "text": "A larger proportion of patients received CMF (1244/2296, 54.2%) chemotherapy than anthracycline containing treatment (1041/2296, 45.3%). … With a median follow-up of 10.2 years (IQR: 9.7, 10.5), local relapses were observed in 45 (3.9%) of the 1150 patients randomised to synchronous therapy and 72 (6.3%) of 1146 patients assigned to sequential therapy (Table 4)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 9.7,
+          "upper": 10.5
+        }
+      }
+    },
+    {
+      "id": "31785830-local-6",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Local recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Table 4",
+        "text": "10-year | 4.6 (3.5-6.2) | 7.1 (5.7–8.9) |"
+      },
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 4.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.5,
+            "upper": 6.2
+          }
+        },
+        {
+          "group": "Sequential",
+          "percent": 7.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.7,
+            "upper": 8.9
+          }
+        }
+      ],
+      "nAnalysed": 2296,
+      "context": {
+        "location": "Results",
+        "text": "A larger proportion of patients received CMF (1244/2296, 54.2%) chemotherapy than anthracycline containing treatment (1041/2296, 45.3%). … With a median follow-up of 10.2 years (IQR: 9.7, 10.5), local relapses were observed in 45 (3.9%) of the 1150 patients randomised to synchronous therapy and 72 (6.3%) of 1146 patients assigned to sequential therapy (Table 4)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 9.7,
+          "upper": 10.5
+        }
+      }
+    },
+    {
+      "id": "31785830-local-8",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Locoregional in-field recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Table 4",
+        "text": "5-year | 2.8 (2.0-4.0) | 5.2 (4.0–6.7) |"
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 2.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.0,
+            "upper": 4.0
+          }
+        },
+        {
+          "group": "Sequential",
+          "percent": 5.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.0,
+            "upper": 6.7
+          }
+        }
+      ],
+      "nAnalysed": 2296,
+      "context": {
+        "location": "Results",
+        "text": "A larger proportion of patients received CMF (1244/2296, 54.2%) chemotherapy than anthracycline containing treatment (1041/2296, 45.3%). … With a median follow-up of 10.2 years (IQR: 9.7, 10.5), local relapses were observed in 45 (3.9%) of the 1150 patients randomised to synchronous therapy and 72 (6.3%) of 1146 patients assigned to sequential therapy (Table 4)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 9.7,
+          "upper": 10.5
+        }
+      }
+    },
+    {
+      "id": "31785830-local-9",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Locoregional in-field recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Table 4",
+        "text": "10-year | 4.8 (3.6-6.4) | 7.3 (5.8–9.1) |"
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 4.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.6,
+            "upper": 6.4
+          }
+        },
+        {
+          "group": "Sequential",
+          "percent": 7.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.8,
+            "upper": 9.1
+          }
+        }
+      ],
+      "nAnalysed": 2296,
+      "context": {
+        "location": "Results",
+        "text": "A larger proportion of patients received CMF (1244/2296, 54.2%) chemotherapy than anthracycline containing treatment (1041/2296, 45.3%). … With a median follow-up of 10.2 years (IQR: 9.7, 10.5), local relapses were observed in 45 (3.9%) of the 1150 patients randomised to synchronous therapy and 72 (6.3%) of 1146 patients assigned to sequential therapy (Table 4)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 9.7,
+          "upper": 10.5
+        }
+      }
+    },
+    {
+      "id": "31785830-rt-5",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Acute skin reaction, None",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Table 5",
+        "text": "None | 262 (22.9) | 410 (36.5) |"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 22.9,
+          "numerator": 262
+        },
+        {
+          "group": "Sequential",
+          "percent": 36.5,
+          "numerator": 410
+        }
+      ],
+      "assessment": "Acute radiation toxicity"
+    },
+    {
+      "id": "31785830-rt-6",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Acute skin reaction, Mild",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Table 5",
+        "text": "Mild | 599 (52.4) | 544 (48.4) |"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 52.4,
+          "numerator": 599
+        },
+        {
+          "group": "Sequential",
+          "percent": 48.4,
+          "numerator": 544
+        }
+      ],
+      "assessment": "Acute radiation toxicity"
+    },
+    {
+      "id": "31785830-rt-7",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Acute skin reaction, Moderate",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Table 5",
+        "text": "Moderate | 231 (20.2) | 154 (13.7) |"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 20.2,
+          "numerator": 231
+        },
+        {
+          "group": "Sequential",
+          "percent": 13.7,
+          "numerator": 154
+        }
+      ],
+      "assessment": "Acute radiation toxicity"
+    },
+    {
+      "id": "31785830-rt-8",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Acute skin reaction, Severe",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Table 5",
+        "text": "Severe | 44 (3.8) | 12 (1.1) |"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 3.8,
+          "numerator": 44
+        },
+        {
+          "group": "Sequential",
+          "percent": 1.1,
+          "numerator": 12
+        }
+      ],
+      "assessment": "Acute radiation toxicity"
+    },
+    {
+      "id": "31785830-rt-9",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Acute skin reaction, Unknown",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Table 5",
+        "text": "Unknown | 8 (0.7) | 3 (0.3) |"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 0.7,
+          "numerator": 8
+        },
+        {
+          "group": "Sequential",
+          "percent": 0.3,
+          "numerator": 3
+        }
+      ],
+      "assessment": "Acute radiation toxicity"
+    },
+    {
+      "id": "31785830-rt-10",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Pneumonitis (Acute)",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Table 5",
+        "text": "Pneumonitis (Acute) | 5 (0.4) | 1 (0.1) | 0.11"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 0.4,
+          "numerator": 5
+        },
+        {
+          "group": "Sequential",
+          "percent": 0.1,
+          "numerator": 1
+        }
+      ],
+      "assessment": "Acute radiation toxicity"
+    },
+    {
+      "id": "31785830-rt-13",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Late Moderate/severe lymphedema",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Table 5",
+        "text": "Moderate/severe lymphedema | 78 (6.8) | 65 (5.7) | 0.27"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 6.8,
+          "numerator": 78
+        },
+        {
+          "group": "Sequential",
+          "percent": 5.7,
+          "numerator": 65
+        }
+      ],
+      "assessment": "Late radiation toxicity"
+    },
+    {
+      "id": "31785830-rt-14",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Late Severe subcutaneous fibrosis",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Table 5",
+        "text": "Severe subcutaneous fibrosis | 17 (1.5) | 11 (1.0) | 0.26"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 1.5,
+          "numerator": 17
+        },
+        {
+          "group": "Sequential",
+          "percent": 1.0,
+          "numerator": 11
+        }
+      ],
+      "assessment": "Late radiation toxicity"
+    },
+    {
+      "id": "31785830-rt-15",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Late Moderate/severe telangiectasia",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Table 5",
+        "text": "Moderate/severe telangiectasia | 35 (3.0) | 19 (1.7) | 0.03"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 3.0,
+          "numerator": 35
+        },
+        {
+          "group": "Sequential",
+          "percent": 1.7,
+          "numerator": 19
+        }
+      ],
+      "assessment": "Late radiation toxicity"
+    },
+    {
+      "id": "31785830-rt-16",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Late Ischaemic heart disease",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Table 5",
+        "text": "Ischaemic heart disease | 7 (0.6) | 3 (0.3) | 0.28"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 0.6,
+          "numerator": 7
+        },
+        {
+          "group": "Sequential",
+          "percent": 0.3,
+          "numerator": 3
+        }
+      ],
+      "assessment": "Late radiation toxicity"
+    },
+    {
+      "id": "31785830-rt-17",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Late Rib fracture",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Table 5",
+        "text": "Rib fracture | 7 (0.6) | 5 (0.4) | 0.50"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 0.6,
+          "numerator": 7
+        },
+        {
+          "group": "Sequential",
+          "percent": 0.4,
+          "numerator": 5
+        }
+      ],
+      "assessment": "Late radiation toxicity"
+    },
+    {
+      "id": "31785830-rt-18",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Late Symptomatic lung fibrosis",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Table 5",
+        "text": "Symptomatic lung fibrosis | 5 (0.4) | 3 (0.3) | 0.69"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 0.4,
+          "numerator": 5
+        },
+        {
+          "group": "Sequential",
+          "percent": 0.3,
+          "numerator": 3
+        }
+      ],
+      "assessment": "Late radiation toxicity"
+    },
+    {
+      "id": "31785830-rt-19",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Late Pneumonitis",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Table 5",
+        "text": "Pneumonitis | 1 (0.1) | 1 (0.1) | 1"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 0.1,
+          "numerator": 1
+        },
+        {
+          "group": "Sequential",
+          "percent": 0.1,
+          "numerator": 1
+        }
+      ],
+      "assessment": "Late radiation toxicity"
+    },
+    {
+      "id": "31785830-rt-20",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Late Brachial plexopathy",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Table 5",
+        "text": "Brachial plexopathy | 2 (0.2) | 2 (0.2) | 1"
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 0.2,
+          "numerator": 2
+        },
+        {
+          "group": "Sequential",
+          "percent": 0.2,
+          "numerator": 2
+        }
+      ],
+      "assessment": "Late radiation toxicity"
+    },
+    {
+      "id": "31785830-skin",
+      "cohort": "p681-31785830",
+      "population": "SECRAB, early invasive breast cancer after surgery",
+      "endpoint": "Moderate or severe acute skin reaction",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7005671/",
+        "location": "Results",
+        "text": "Acute skin toxicity was more common with synchronous radiotherapy; 275 (24.0%) patients developed either a moderate or severe acute skin reaction with synchronous treatment compared to 166 (14.8%) for those treated with sequential therapy (p < 0.0001)."
+      },
+      "groups": [
+        {
+          "group": "Synchronous",
+          "percent": 24,
+          "numerator": 275
+        },
+        {
+          "group": "Sequential",
+          "percent": 14.8,
+          "numerator": 166
+        }
+      ],
+      "assessment": "Acute radiation toxicity",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1650 @@
+{
+  "34478166": [
+    {
+      "id": "34478166-response-high",
+      "cohort": "p622-high",
+      "population": "JASPER first-line advanced non-small cell lung cancer, PD-L1 tumour score at least 50% (modified intention to treat)",
+      "endpoint": "Confirmed objective response",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9293160/",
+        "location": "Results",
+        "text": "In cohort 1, the confirmed ORR was 56.3% (95% CI, 29.9%‐80.2%) with responses in 9 of 16 patients (CR, n = 2; PR, n = 7) (Fig. 2A). In cohort 2, the confirmed ORR was 20.0% (95% CI, 5.7%‐43.7%); 4 of 20 patients had a PR and 4 patients had disease progression (Fig. 2B)."
+      },
+      "analysis": "primary",
+      "assessment": "Investigator review by RECIST v1.1",
+      "groups": [
+        {
+          "group": "Niraparib plus pembrolizumab",
+          "numerator": 9,
+          "denominator": 16,
+          "percent": 56.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 29.9,
+            "upper": 80.2
+          }
+        }
+      ],
+      "analysisSet": "modified-intention-to-treat"
+    },
+    {
+      "id": "34478166-progression-free-survival-high",
+      "cohort": "p622-high",
+      "population": "JASPER first-line advanced non-small cell lung cancer, PD-L1 tumour score at least 50% (modified intention to treat)",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9293160/",
+        "location": "Results",
+        "text": "In cohorts 1 and 2, the median PFS was 8.4 months (95% CI, 3.9‐22.1 months) and 4.2 months (95% CI, 2.0‐6.2 months), respectively."
+      },
+      "unit": "months",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Results, Patient Population",
+        "text": "In cohorts 1 and 2, 16 of 17 patients and 20 of 21 patients, respectively, were included in the mITT population and were efficacy evaluable."
+      },
+      "groups": [
+        {
+          "group": "Niraparib plus pembrolizumab",
+          "n": 16,
+          "median": 8.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.9,
+            "upper": 22.1
+          }
+        }
+      ],
+      "analysisSet": "modified-intention-to-treat"
+    },
+    {
+      "id": "34478166-overall-survival-high",
+      "cohort": "p622-high",
+      "population": "JASPER first-line advanced non-small cell lung cancer, PD-L1 tumour score at least 50% (modified intention to treat)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9293160/",
+        "location": "Results",
+        "text": "At the time of data analysis, median OS for cohort 1 had not been reached (NE; 95% CI, 6.0 months to NE). In cohort 2, median OS was 7.7 months (95% CI, 4.0‐12.5 months)."
+      },
+      "unit": "months",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Results, Patient Population",
+        "text": "In cohorts 1 and 2, 16 of 17 patients and 20 of 21 patients, respectively, were included in the mITT population and were efficacy evaluable."
+      },
+      "groups": [
+        {
+          "group": "Niraparib plus pembrolizumab",
+          "n": 16,
+          "median": "not-reached",
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6,
+            "upper": "not-estimable"
+          }
+        }
+      ],
+      "analysisSet": "modified-intention-to-treat"
+    },
+    {
+      "id": "34478166-severe-high",
+      "cohort": "p622-high-safety",
+      "population": "JASPER first-line advanced non-small cell lung cancer, PD-L1 tumour score at least 50% (safety)",
+      "endpoint": "grade 3 or higher adverse event",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9293160/",
+        "location": "TABLE 3",
+        "text": "Any grade ≥3 TEAE | 15 (88.2) | 18 (85.7)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During safety monitoring",
+      "context": {
+        "location": "Results, Safety",
+        "text": "All patients in the safety populations for cohorts 1 (n = 17) and 2 (n = 21) experienced ≥1 any‐grade TEAE (Table 2)."
+      },
+      "groups": [
+        {
+          "group": "Niraparib plus pembrolizumab",
+          "numerator": 15,
+          "denominator": 17,
+          "percent": 88.2
+        }
+      ]
+    },
+    {
+      "id": "34478166-related-high",
+      "cohort": "p622-high-safety",
+      "population": "JASPER first-line advanced non-small cell lung cancer, PD-L1 tumour score at least 50% (safety)",
+      "endpoint": "grade 3 or higher treatment-related adverse event",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9293160/",
+        "location": "TABLE 3",
+        "text": "Any grade ≥3 treatment‐related TEAE | 11 (64.7) | 13 (61.9)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During safety monitoring",
+      "context": {
+        "location": "Results, Safety",
+        "text": "All patients in the safety populations for cohorts 1 (n = 17) and 2 (n = 21) experienced ≥1 any‐grade TEAE (Table 2)."
+      },
+      "groups": [
+        {
+          "group": "Niraparib plus pembrolizumab",
+          "numerator": 11,
+          "denominator": 17,
+          "percent": 64.7
+        }
+      ]
+    },
+    {
+      "id": "34478166-serious-high",
+      "cohort": "p622-high-safety",
+      "population": "JASPER first-line advanced non-small cell lung cancer, PD-L1 tumour score at least 50% (safety)",
+      "endpoint": "serious treatment-related adverse event",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9293160/",
+        "location": "Results, Safety",
+        "text": "Serious treatment‐related TEAEs occurred in 6 patients (35.3%) in cohort 1 (including anemia, pneumonia, facial paralysis, hemoptysis, encephalopathy, and dyspnea) and 5 patients (23.8%) in cohort 2 (pneumonia, respiratory failure, diarrhea, atrial fibrillation, and pneumonitis)."
+      },
+      "analysisSet": "safety",
+      "assessment": "During safety monitoring",
+      "context": {
+        "location": "Results, Safety",
+        "text": "All patients in the safety populations for cohorts 1 (n = 17) and 2 (n = 21) experienced ≥1 any‐grade TEAE (Table 2)."
+      },
+      "groups": [
+        {
+          "group": "Niraparib plus pembrolizumab",
+          "numerator": 6,
+          "denominator": 17,
+          "percent": 35.3
+        }
+      ]
+    },
+    {
+      "id": "34478166-stop-n-high",
+      "cohort": "p622-high-safety",
+      "population": "JASPER first-line advanced non-small cell lung cancer, PD-L1 tumour score at least 50% (safety)",
+      "endpoint": "adverse event leading to niraparib discontinuation",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9293160/",
+        "location": "Results, Safety",
+        "text": "Niraparib was discontinued due to TEAEs in 10 (58.8%) and 8 (38.1%) patients, and pembrolizumab was discontinued due to TEAEs in 4 (23.5%) and 5 (23.8%) patients in cohorts 1 and 2, respectively."
+      },
+      "analysisSet": "safety",
+      "assessment": "During safety monitoring",
+      "context": {
+        "location": "Results, Safety",
+        "text": "All patients in the safety populations for cohorts 1 (n = 17) and 2 (n = 21) experienced ≥1 any‐grade TEAE (Table 2)."
+      },
+      "groups": [
+        {
+          "group": "Niraparib plus pembrolizumab",
+          "numerator": 10,
+          "denominator": 17,
+          "percent": 58.8
+        }
+      ]
+    },
+    {
+      "id": "34478166-stop-p-high",
+      "cohort": "p622-high-safety",
+      "population": "JASPER first-line advanced non-small cell lung cancer, PD-L1 tumour score at least 50% (safety)",
+      "endpoint": "adverse event leading to pembrolizumab discontinuation",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9293160/",
+        "location": "Results, Safety",
+        "text": "Niraparib was discontinued due to TEAEs in 10 (58.8%) and 8 (38.1%) patients, and pembrolizumab was discontinued due to TEAEs in 4 (23.5%) and 5 (23.8%) patients in cohorts 1 and 2, respectively."
+      },
+      "analysisSet": "safety",
+      "assessment": "During safety monitoring",
+      "context": {
+        "location": "Results, Safety",
+        "text": "All patients in the safety populations for cohorts 1 (n = 17) and 2 (n = 21) experienced ≥1 any‐grade TEAE (Table 2)."
+      },
+      "groups": [
+        {
+          "group": "Niraparib plus pembrolizumab",
+          "numerator": 4,
+          "denominator": 17,
+          "percent": 23.5
+        }
+      ]
+    },
+    {
+      "id": "34478166-response-intermediate",
+      "cohort": "p622-intermediate",
+      "population": "JASPER first-line advanced non-small cell lung cancer, PD-L1 tumour score 1% to 49% (modified intention to treat)",
+      "endpoint": "Confirmed objective response",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9293160/",
+        "location": "Results",
+        "text": "In cohort 1, the confirmed ORR was 56.3% (95% CI, 29.9%‐80.2%) with responses in 9 of 16 patients (CR, n = 2; PR, n = 7) (Fig. 2A). In cohort 2, the confirmed ORR was 20.0% (95% CI, 5.7%‐43.7%); 4 of 20 patients had a PR and 4 patients had disease progression (Fig. 2B)."
+      },
+      "analysis": "primary",
+      "assessment": "Investigator review by RECIST v1.1",
+      "groups": [
+        {
+          "group": "Niraparib plus pembrolizumab",
+          "numerator": 4,
+          "denominator": 20,
+          "percent": 20,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.7,
+            "upper": 43.7
+          }
+        }
+      ],
+      "analysisSet": "modified-intention-to-treat"
+    },
+    {
+      "id": "34478166-progression-free-survival-intermediate",
+      "cohort": "p622-intermediate",
+      "population": "JASPER first-line advanced non-small cell lung cancer, PD-L1 tumour score 1% to 49% (modified intention to treat)",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9293160/",
+        "location": "Results",
+        "text": "In cohorts 1 and 2, the median PFS was 8.4 months (95% CI, 3.9‐22.1 months) and 4.2 months (95% CI, 2.0‐6.2 months), respectively."
+      },
+      "unit": "months",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Results, Patient Population",
+        "text": "In cohorts 1 and 2, 16 of 17 patients and 20 of 21 patients, respectively, were included in the mITT population and were efficacy evaluable."
+      },
+      "groups": [
+        {
+          "group": "Niraparib plus pembrolizumab",
+          "n": 20,
+          "median": 4.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2,
+            "upper": 6.2
+          }
+        }
+      ],
+      "analysisSet": "modified-intention-to-treat"
+    },
+    {
+      "id": "34478166-overall-survival-intermediate",
+      "cohort": "p622-intermediate",
+      "population": "JASPER first-line advanced non-small cell lung cancer, PD-L1 tumour score 1% to 49% (modified intention to treat)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9293160/",
+        "location": "Results",
+        "text": "At the time of data analysis, median OS for cohort 1 had not been reached (NE; 95% CI, 6.0 months to NE). In cohort 2, median OS was 7.7 months (95% CI, 4.0‐12.5 months)."
+      },
+      "unit": "months",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Results, Patient Population",
+        "text": "In cohorts 1 and 2, 16 of 17 patients and 20 of 21 patients, respectively, were included in the mITT population and were efficacy evaluable."
+      },
+      "groups": [
+        {
+          "group": "Niraparib plus pembrolizumab",
+          "n": 20,
+          "median": 7.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4,
+            "upper": 12.5
+          }
+        }
+      ],
+      "analysisSet": "modified-intention-to-treat"
+    },
+    {
+      "id": "34478166-severe-intermediate",
+      "cohort": "p622-intermediate-safety",
+      "population": "JASPER first-line advanced non-small cell lung cancer, PD-L1 tumour score 1% to 49% (safety)",
+      "endpoint": "grade 3 or higher adverse event",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9293160/",
+        "location": "TABLE 3",
+        "text": "Any grade ≥3 TEAE | 15 (88.2) | 18 (85.7)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During safety monitoring",
+      "context": {
+        "location": "Results, Safety",
+        "text": "All patients in the safety populations for cohorts 1 (n = 17) and 2 (n = 21) experienced ≥1 any‐grade TEAE (Table 2)."
+      },
+      "groups": [
+        {
+          "group": "Niraparib plus pembrolizumab",
+          "numerator": 18,
+          "denominator": 21,
+          "percent": 85.7
+        }
+      ]
+    },
+    {
+      "id": "34478166-related-intermediate",
+      "cohort": "p622-intermediate-safety",
+      "population": "JASPER first-line advanced non-small cell lung cancer, PD-L1 tumour score 1% to 49% (safety)",
+      "endpoint": "grade 3 or higher treatment-related adverse event",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9293160/",
+        "location": "TABLE 3",
+        "text": "Any grade ≥3 treatment‐related TEAE | 11 (64.7) | 13 (61.9)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During safety monitoring",
+      "context": {
+        "location": "Results, Safety",
+        "text": "All patients in the safety populations for cohorts 1 (n = 17) and 2 (n = 21) experienced ≥1 any‐grade TEAE (Table 2)."
+      },
+      "groups": [
+        {
+          "group": "Niraparib plus pembrolizumab",
+          "numerator": 13,
+          "denominator": 21,
+          "percent": 61.9
+        }
+      ]
+    },
+    {
+      "id": "34478166-serious-intermediate",
+      "cohort": "p622-intermediate-safety",
+      "population": "JASPER first-line advanced non-small cell lung cancer, PD-L1 tumour score 1% to 49% (safety)",
+      "endpoint": "serious treatment-related adverse event",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9293160/",
+        "location": "Results, Safety",
+        "text": "Serious treatment‐related TEAEs occurred in 6 patients (35.3%) in cohort 1 (including anemia, pneumonia, facial paralysis, hemoptysis, encephalopathy, and dyspnea) and 5 patients (23.8%) in cohort 2 (pneumonia, respiratory failure, diarrhea, atrial fibrillation, and pneumonitis)."
+      },
+      "analysisSet": "safety",
+      "assessment": "During safety monitoring",
+      "context": {
+        "location": "Results, Safety",
+        "text": "All patients in the safety populations for cohorts 1 (n = 17) and 2 (n = 21) experienced ≥1 any‐grade TEAE (Table 2)."
+      },
+      "groups": [
+        {
+          "group": "Niraparib plus pembrolizumab",
+          "numerator": 5,
+          "denominator": 21,
+          "percent": 23.8
+        }
+      ]
+    },
+    {
+      "id": "34478166-stop-n-intermediate",
+      "cohort": "p622-intermediate-safety",
+      "population": "JASPER first-line advanced non-small cell lung cancer, PD-L1 tumour score 1% to 49% (safety)",
+      "endpoint": "adverse event leading to niraparib discontinuation",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9293160/",
+        "location": "Results, Safety",
+        "text": "Niraparib was discontinued due to TEAEs in 10 (58.8%) and 8 (38.1%) patients, and pembrolizumab was discontinued due to TEAEs in 4 (23.5%) and 5 (23.8%) patients in cohorts 1 and 2, respectively."
+      },
+      "analysisSet": "safety",
+      "assessment": "During safety monitoring",
+      "context": {
+        "location": "Results, Safety",
+        "text": "All patients in the safety populations for cohorts 1 (n = 17) and 2 (n = 21) experienced ≥1 any‐grade TEAE (Table 2)."
+      },
+      "groups": [
+        {
+          "group": "Niraparib plus pembrolizumab",
+          "numerator": 8,
+          "denominator": 21,
+          "percent": 38.1
+        }
+      ]
+    },
+    {
+      "id": "34478166-stop-p-intermediate",
+      "cohort": "p622-intermediate-safety",
+      "population": "JASPER first-line advanced non-small cell lung cancer, PD-L1 tumour score 1% to 49% (safety)",
+      "endpoint": "adverse event leading to pembrolizumab discontinuation",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9293160/",
+        "location": "Results, Safety",
+        "text": "Niraparib was discontinued due to TEAEs in 10 (58.8%) and 8 (38.1%) patients, and pembrolizumab was discontinued due to TEAEs in 4 (23.5%) and 5 (23.8%) patients in cohorts 1 and 2, respectively."
+      },
+      "analysisSet": "safety",
+      "assessment": "During safety monitoring",
+      "context": {
+        "location": "Results, Safety",
+        "text": "All patients in the safety populations for cohorts 1 (n = 17) and 2 (n = 21) experienced ≥1 any‐grade TEAE (Table 2)."
+      },
+      "groups": [
+        {
+          "group": "Niraparib plus pembrolizumab",
+          "numerator": 5,
+          "denominator": 21,
+          "percent": 23.8
+        }
+      ]
+    },
+    {
+      "id": "34478166-control-high",
+      "cohort": "p622-high",
+      "population": "JASPER first-line advanced non-small cell lung cancer, PD-L1 tumour score at least 50% (modified intention to treat)",
+      "endpoint": "Disease control",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9293160/",
+        "location": "Results",
+        "text": "The DCR (response ≥stable disease) was 87.5% (95% CI, 61.7%‐98.4%) and 70.0% (95% CI, 45.7%‐88.1%) in cohorts 1 and 2, respectively."
+      },
+      "analysis": "secondary",
+      "assessment": "Investigator review by RECIST v1.1",
+      "groups": [
+        {
+          "group": "Niraparib plus pembrolizumab",
+          "denominator": 16,
+          "percent": 87.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 61.7,
+            "upper": 98.4
+          }
+        }
+      ],
+      "analysisSet": "modified-intention-to-treat",
+      "context": {
+        "location": "Results, Patient Population",
+        "text": "In cohorts 1 and 2, 16 of 17 patients and 20 of 21 patients, respectively, were included in the mITT population and were efficacy evaluable."
+      }
+    },
+    {
+      "id": "34478166-control-intermediate",
+      "cohort": "p622-intermediate",
+      "population": "JASPER first-line advanced non-small cell lung cancer, PD-L1 tumour score 1% to 49% (modified intention to treat)",
+      "endpoint": "Disease control",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9293160/",
+        "location": "Results",
+        "text": "The DCR (response ≥stable disease) was 87.5% (95% CI, 61.7%‐98.4%) and 70.0% (95% CI, 45.7%‐88.1%) in cohorts 1 and 2, respectively."
+      },
+      "analysis": "secondary",
+      "assessment": "Investigator review by RECIST v1.1",
+      "groups": [
+        {
+          "group": "Niraparib plus pembrolizumab",
+          "denominator": 20,
+          "percent": 70,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 45.7,
+            "upper": 88.1
+          }
+        }
+      ],
+      "analysisSet": "modified-intention-to-treat",
+      "context": {
+        "location": "Results, Patient Population",
+        "text": "In cohorts 1 and 2, 16 of 17 patients and 20 of 21 patients, respectively, were included in the mITT population and were efficacy evaluable."
+      }
+    }
+  ],
+  "34621044": [
+    {
+      "id": "34621044-albi1-overall-survival",
+      "cohort": "p622-albi1",
+      "population": "CELESTIAL advanced hepatocellular carcinoma after sorafenib, baseline ALBI grade 1",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8854685/",
+        "location": "Results",
+        "text": "the OS was longer for patients receiving cabozantinib versus placebo for the ALBI grade 1 subgroup (HR 0.63, 95% CI 0.46–0.86), while for the ALBI grade 2 subgroup, HR was 0.84 (95% CI 0.66–1.06) (Fig. 1)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Cabozantinib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.63,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.46,
+        "upper": 0.86
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "ALBI grade 1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Cabozantinib (N = 186) | Placebo (N = 102) | Total (N = 288) | Cabozantinib (N = 282) | Placebo (N = 133) | Total (N = 415)"
+      },
+      "nAnalysed": 288
+    },
+    {
+      "id": "34621044-albi1-overall-survival-median",
+      "cohort": "p622-albi1",
+      "population": "CELESTIAL advanced hepatocellular carcinoma after sorafenib, baseline ALBI grade 1",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8854685/",
+        "location": "Results",
+        "text": "The median OS was 17.5 (95% CI 14.6–19.5) months in the cabozantinib arm versus 11.4 months (95% CI 8.0–14.5) in the placebo arm for the ALBI grade 1 subgroup, and 8.0 months (95% CI 7.1–9.0) in the cabozantinib arm versus 6.4 months (95% CI 5.1–8.0) in the placebo arm for the ALBI grade 2 subgroup."
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Cabozantinib",
+          "n": 186,
+          "median": 17.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 14.6,
+            "upper": 19.5
+          }
+        },
+        {
+          "group": "Placebo",
+          "n": 102,
+          "median": 11.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8,
+            "upper": 14.5
+          }
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "ALBI grade 1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Cabozantinib (N = 186) | Placebo (N = 102) | Total (N = 288) | Cabozantinib (N = 282) | Placebo (N = 133) | Total (N = 415)"
+      },
+      "nAnalysed": 288
+    },
+    {
+      "id": "34621044-albi1-progression-free-survival",
+      "cohort": "p622-albi1",
+      "population": "CELESTIAL advanced hepatocellular carcinoma after sorafenib, baseline ALBI grade 1",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8854685/",
+        "location": "Results",
+        "text": "Progression-free survival with cabozantinib was longer than placebo for the ALBI grade 1 (HR 0.42, 95% CI 0.32–0.56) and ALBI grade 2 (HR 0.46, 95% CI 0.37–0.58) subgroups (Fig. 2)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Cabozantinib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.42,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.32,
+        "upper": 0.56
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "ALBI grade 1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Cabozantinib (N = 186) | Placebo (N = 102) | Total (N = 288) | Cabozantinib (N = 282) | Placebo (N = 133) | Total (N = 415)"
+      },
+      "nAnalysed": 288
+    },
+    {
+      "id": "34621044-albi1-progression-free-survival-median",
+      "cohort": "p622-albi1",
+      "population": "CELESTIAL advanced hepatocellular carcinoma after sorafenib, baseline ALBI grade 1",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8854685/",
+        "location": "Results",
+        "text": "In patients with ALBI grade 1, median PFS was 6.5 months (95% CI 5.6–7.4) with cabozantinib versus 1.9 months (95% CI 1.9–2.2) with placebo, while in patients with ALBI grade 2, median PFS was 3.7 months (95% CI 3.5–4.3) with cabozantinib versus 1.9 months (95% CI 1.8 − 1.9) with placebo."
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Cabozantinib",
+          "n": 186,
+          "median": 6.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.6,
+            "upper": 7.4
+          }
+        },
+        {
+          "group": "Placebo",
+          "n": 102,
+          "median": 1.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.9,
+            "upper": 2.2
+          }
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "ALBI grade 1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Cabozantinib (N = 186) | Placebo (N = 102) | Total (N = 288) | Cabozantinib (N = 282) | Placebo (N = 133) | Total (N = 415)"
+      },
+      "nAnalysed": 288
+    },
+    {
+      "id": "34621044-albi1-orr",
+      "cohort": "p622-albi1",
+      "population": "CELESTIAL advanced hepatocellular carcinoma after sorafenib, baseline ALBI grade 1",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8854685/",
+        "location": "Results",
+        "text": "The ORR was 4% in the cabozantinib arm for both the subgroups, versus 1% in the placebo arm for the ALBI grade 1 subgroup and 0% in the ALBI grade 2 subgroup (Supplemental Table S2)."
+      },
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "ALBI grade 1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Cabozantinib (N = 186) | Placebo (N = 102) | Total (N = 288) | Cabozantinib (N = 282) | Placebo (N = 133) | Total (N = 415)"
+      },
+      "assessment": "Investigator assessment by RECIST v1.1",
+      "groups": [
+        {
+          "group": "Cabozantinib",
+          "denominator": 186,
+          "percent": 4
+        },
+        {
+          "group": "Placebo",
+          "denominator": 102,
+          "percent": 1
+        }
+      ]
+    },
+    {
+      "id": "34621044-albi1-dcr",
+      "cohort": "p622-albi1",
+      "population": "CELESTIAL advanced hepatocellular carcinoma after sorafenib, baseline ALBI grade 1",
+      "endpoint": "Disease control",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8854685/",
+        "location": "Results",
+        "text": "The disease control rate (complete/partial responses + stable disease) was greater with cabozantinib versus placebo in both ALBI subgroups as well; for the ALBI grade 1 subgroup, the disease control rate was 74% in the cabozantinib arm versus 40% in the placebo arm; for the ALBI grade 2 subgroup, the disease control rate was 57% in the cabozantinib arm versus 28% in the placebo arm."
+      },
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "ALBI grade 1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Cabozantinib (N = 186) | Placebo (N = 102) | Total (N = 288) | Cabozantinib (N = 282) | Placebo (N = 133) | Total (N = 415)"
+      },
+      "assessment": "Investigator assessment by RECIST v1.1",
+      "groups": [
+        {
+          "group": "Cabozantinib",
+          "denominator": 186,
+          "percent": 74
+        },
+        {
+          "group": "Placebo",
+          "denominator": 102,
+          "percent": 40
+        }
+      ]
+    },
+    {
+      "id": "34621044-albi1-severe",
+      "cohort": "p622-albi1-safety",
+      "population": "CELESTIAL advanced hepatocellular carcinoma after sorafenib, baseline ALBI grade 1 (safety)",
+      "endpoint": "Grade 3 or 4 adverse events",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8854685/",
+        "location": "Table 4",
+        "text": "Any grade 3 or 4 adverse event, n (%) | 140 (75) | 35 (34) | 176 (63) | 50 (38)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During treatment safety monitoring",
+      "context": {
+        "location": "Table 4",
+        "text": "Cabozantinib (N = 186) | Placebo (N = 102) | Cabozantinib (N = 279) | Placebo (N = 133)"
+      },
+      "subgroup": {
+        "definition": "ALBI grade 1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Cabozantinib",
+          "numerator": 140,
+          "denominator": 186,
+          "percent": 75
+        },
+        {
+          "group": "Placebo",
+          "numerator": 35,
+          "denominator": 102,
+          "percent": 34
+        }
+      ]
+    },
+    {
+      "id": "34621044-albi1-stop",
+      "cohort": "p622-albi1-safety",
+      "population": "CELESTIAL advanced hepatocellular carcinoma after sorafenib, baseline ALBI grade 1 (safety)",
+      "endpoint": "Discontinuation due to treatment-related adverse events",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8854685/",
+        "location": "Table 3",
+        "text": "Discontinuation due to treatment-related adverse event, n (%) | 23 (12) | 2 (2) | 52 (19) | 5 (4)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During treatment safety monitoring",
+      "context": {
+        "location": "Table 3",
+        "text": "Cabozantinib (N = 186) | Placebo (N = 102) | Cabozantinib (N = 279) | Placeb (N = 133)"
+      },
+      "subgroup": {
+        "definition": "ALBI grade 1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Cabozantinib",
+          "numerator": 23,
+          "denominator": 186,
+          "percent": 12
+        },
+        {
+          "group": "Placebo",
+          "numerator": 2,
+          "denominator": 102,
+          "percent": 2
+        }
+      ]
+    },
+    {
+      "id": "34621044-albi2-overall-survival",
+      "cohort": "p622-albi2",
+      "population": "CELESTIAL advanced hepatocellular carcinoma after sorafenib, baseline ALBI grade 2",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8854685/",
+        "location": "Results",
+        "text": "the OS was longer for patients receiving cabozantinib versus placebo for the ALBI grade 1 subgroup (HR 0.63, 95% CI 0.46–0.86), while for the ALBI grade 2 subgroup, HR was 0.84 (95% CI 0.66–1.06) (Fig. 1)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Cabozantinib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.66,
+        "upper": 1.06
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "ALBI grade 2",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Cabozantinib (N = 186) | Placebo (N = 102) | Total (N = 288) | Cabozantinib (N = 282) | Placebo (N = 133) | Total (N = 415)"
+      },
+      "nAnalysed": 415
+    },
+    {
+      "id": "34621044-albi2-overall-survival-median",
+      "cohort": "p622-albi2",
+      "population": "CELESTIAL advanced hepatocellular carcinoma after sorafenib, baseline ALBI grade 2",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8854685/",
+        "location": "Results",
+        "text": "The median OS was 17.5 (95% CI 14.6–19.5) months in the cabozantinib arm versus 11.4 months (95% CI 8.0–14.5) in the placebo arm for the ALBI grade 1 subgroup, and 8.0 months (95% CI 7.1–9.0) in the cabozantinib arm versus 6.4 months (95% CI 5.1–8.0) in the placebo arm for the ALBI grade 2 subgroup."
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Cabozantinib",
+          "n": 282,
+          "median": 8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.1,
+            "upper": 9
+          }
+        },
+        {
+          "group": "Placebo",
+          "n": 133,
+          "median": 6.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.1,
+            "upper": 8
+          }
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "ALBI grade 2",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Cabozantinib (N = 186) | Placebo (N = 102) | Total (N = 288) | Cabozantinib (N = 282) | Placebo (N = 133) | Total (N = 415)"
+      },
+      "nAnalysed": 415
+    },
+    {
+      "id": "34621044-albi2-progression-free-survival",
+      "cohort": "p622-albi2",
+      "population": "CELESTIAL advanced hepatocellular carcinoma after sorafenib, baseline ALBI grade 2",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8854685/",
+        "location": "Results",
+        "text": "Progression-free survival with cabozantinib was longer than placebo for the ALBI grade 1 (HR 0.42, 95% CI 0.32–0.56) and ALBI grade 2 (HR 0.46, 95% CI 0.37–0.58) subgroups (Fig. 2)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Cabozantinib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.46,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 0.58
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "ALBI grade 2",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Cabozantinib (N = 186) | Placebo (N = 102) | Total (N = 288) | Cabozantinib (N = 282) | Placebo (N = 133) | Total (N = 415)"
+      },
+      "nAnalysed": 415
+    },
+    {
+      "id": "34621044-albi2-progression-free-survival-median",
+      "cohort": "p622-albi2",
+      "population": "CELESTIAL advanced hepatocellular carcinoma after sorafenib, baseline ALBI grade 2",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8854685/",
+        "location": "Results",
+        "text": "In patients with ALBI grade 1, median PFS was 6.5 months (95% CI 5.6–7.4) with cabozantinib versus 1.9 months (95% CI 1.9–2.2) with placebo, while in patients with ALBI grade 2, median PFS was 3.7 months (95% CI 3.5–4.3) with cabozantinib versus 1.9 months (95% CI 1.8 − 1.9) with placebo."
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Cabozantinib",
+          "n": 282,
+          "median": 3.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.5,
+            "upper": 4.3
+          }
+        },
+        {
+          "group": "Placebo",
+          "n": 133,
+          "median": 1.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.8,
+            "upper": 1.9
+          }
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "ALBI grade 2",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Cabozantinib (N = 186) | Placebo (N = 102) | Total (N = 288) | Cabozantinib (N = 282) | Placebo (N = 133) | Total (N = 415)"
+      },
+      "nAnalysed": 415
+    },
+    {
+      "id": "34621044-albi2-orr",
+      "cohort": "p622-albi2",
+      "population": "CELESTIAL advanced hepatocellular carcinoma after sorafenib, baseline ALBI grade 2",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8854685/",
+        "location": "Results",
+        "text": "The ORR was 4% in the cabozantinib arm for both the subgroups, versus 1% in the placebo arm for the ALBI grade 1 subgroup and 0% in the ALBI grade 2 subgroup (Supplemental Table S2)."
+      },
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "ALBI grade 2",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Cabozantinib (N = 186) | Placebo (N = 102) | Total (N = 288) | Cabozantinib (N = 282) | Placebo (N = 133) | Total (N = 415)"
+      },
+      "assessment": "Investigator assessment by RECIST v1.1",
+      "groups": [
+        {
+          "group": "Cabozantinib",
+          "denominator": 282,
+          "percent": 4
+        },
+        {
+          "group": "Placebo",
+          "denominator": 133,
+          "percent": 0
+        }
+      ]
+    },
+    {
+      "id": "34621044-albi2-dcr",
+      "cohort": "p622-albi2",
+      "population": "CELESTIAL advanced hepatocellular carcinoma after sorafenib, baseline ALBI grade 2",
+      "endpoint": "Disease control",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8854685/",
+        "location": "Results",
+        "text": "The disease control rate (complete/partial responses + stable disease) was greater with cabozantinib versus placebo in both ALBI subgroups as well; for the ALBI grade 1 subgroup, the disease control rate was 74% in the cabozantinib arm versus 40% in the placebo arm; for the ALBI grade 2 subgroup, the disease control rate was 57% in the cabozantinib arm versus 28% in the placebo arm."
+      },
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "ALBI grade 2",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Cabozantinib (N = 186) | Placebo (N = 102) | Total (N = 288) | Cabozantinib (N = 282) | Placebo (N = 133) | Total (N = 415)"
+      },
+      "assessment": "Investigator assessment by RECIST v1.1",
+      "groups": [
+        {
+          "group": "Cabozantinib",
+          "denominator": 282,
+          "percent": 57
+        },
+        {
+          "group": "Placebo",
+          "denominator": 133,
+          "percent": 28
+        }
+      ]
+    },
+    {
+      "id": "34621044-albi2-severe",
+      "cohort": "p622-albi2-safety",
+      "population": "CELESTIAL advanced hepatocellular carcinoma after sorafenib, baseline ALBI grade 2 (safety)",
+      "endpoint": "Grade 3 or 4 adverse events",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8854685/",
+        "location": "Table 4",
+        "text": "Any grade 3 or 4 adverse event, n (%) | 140 (75) | 35 (34) | 176 (63) | 50 (38)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During treatment safety monitoring",
+      "context": {
+        "location": "Table 4",
+        "text": "Cabozantinib (N = 186) | Placebo (N = 102) | Cabozantinib (N = 279) | Placebo (N = 133)"
+      },
+      "subgroup": {
+        "definition": "ALBI grade 2",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Cabozantinib",
+          "numerator": 176,
+          "denominator": 279,
+          "percent": 63
+        },
+        {
+          "group": "Placebo",
+          "numerator": 50,
+          "denominator": 133,
+          "percent": 38
+        }
+      ]
+    },
+    {
+      "id": "34621044-albi2-stop",
+      "cohort": "p622-albi2-safety",
+      "population": "CELESTIAL advanced hepatocellular carcinoma after sorafenib, baseline ALBI grade 2 (safety)",
+      "endpoint": "Discontinuation due to treatment-related adverse events",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8854685/",
+        "location": "Table 3",
+        "text": "Discontinuation due to treatment-related adverse event, n (%) | 23 (12) | 2 (2) | 52 (19) | 5 (4)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During treatment safety monitoring",
+      "context": {
+        "location": "Table 3",
+        "text": "Cabozantinib (N = 186) | Placebo (N = 102) | Cabozantinib (N = 279) | Placeb (N = 133)"
+      },
+      "subgroup": {
+        "definition": "ALBI grade 2",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Cabozantinib",
+          "numerator": 52,
+          "denominator": 279,
+          "percent": 19
+        },
+        {
+          "group": "Placebo",
+          "numerator": 5,
+          "denominator": 133,
+          "percent": 4
+        }
+      ]
+    }
+  ],
+  "34708297": [
+    {
+      "id": "34708297-slc-ttp",
+      "cohort": "p622-petal",
+      "population": "PETAL newly diagnosed diffuse large B-cell lymphoma with genotyping samples",
+      "endpoint": "Time to progression",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9470686/",
+        "location": "Table 5",
+        "text": "SLC2A1 XbaI, GT/TT genotypes | 1.698 | 1.081–2.667 | 0.021"
+      },
+      "adjustment": "adjusted",
+      "analysis": "exploratory",
+      "measure": "hazard-ratio",
+      "estimate": 1.698,
+      "group": "SLC2A1 XbaI GT or TT",
+      "referenceGroup": "SLC2A1 XbaI GG",
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.021,
+        "relation": "equal",
+        "test": "Likelihood ratio"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.081,
+        "upper": 2.667
+      },
+      "context": {
+        "location": "Results, SNPs and outcome",
+        "text": "With a median follow-up of 52 months"
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 52
+      }
+    },
+    {
+      "id": "34708297-apex-ttp",
+      "cohort": "p622-petal",
+      "population": "PETAL newly diagnosed diffuse large B-cell lymphoma with genotyping samples",
+      "endpoint": "Time to progression",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9470686/",
+        "location": "Table 5",
+        "text": "APEX1 D148E, GG genotype | 1.651 | 1.037–2.629 | 0.041"
+      },
+      "adjustment": "adjusted",
+      "analysis": "exploratory",
+      "measure": "hazard-ratio",
+      "estimate": 1.651,
+      "group": "APEX1 D148E GG",
+      "referenceGroup": "other APEX1 D148E genotypes",
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.041,
+        "relation": "equal",
+        "test": "Likelihood ratio"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.037,
+        "upper": 2.629
+      },
+      "context": {
+        "location": "Results, SNPs and outcome",
+        "text": "With a median follow-up of 52 months"
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 52
+      }
+    },
+    {
+      "id": "34708297-hif-ttp",
+      "cohort": "p622-petal",
+      "population": "PETAL newly diagnosed diffuse large B-cell lymphoma with genotyping samples",
+      "endpoint": "Time to progression",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9470686/",
+        "location": "Table 5",
+        "text": "HIF1A A588T, GA genotype | 0.000 | – | 0.042"
+      },
+      "adjustment": "adjusted",
+      "analysis": "exploratory",
+      "measure": "hazard-ratio",
+      "estimate": 0.0,
+      "group": "HIF1A A588T GA",
+      "referenceGroup": "other HIF1A A588T genotypes",
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.042,
+        "relation": "equal",
+        "test": "Likelihood ratio"
+      },
+      "context": {
+        "location": "Results, SNPs and outcome",
+        "text": "With a median follow-up of 52 months"
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 52
+      }
+    },
+    {
+      "id": "34708297-slc-os",
+      "cohort": "p622-petal",
+      "population": "PETAL newly diagnosed diffuse large B-cell lymphoma with genotyping samples",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9470686/",
+        "location": "Table 5",
+        "text": "SLC2A1 XbaI, GT/TT genotypes | 1.902 | 1.078–3.354 | 0.025"
+      },
+      "adjustment": "adjusted",
+      "analysis": "exploratory",
+      "measure": "hazard-ratio",
+      "estimate": 1.902,
+      "group": "SLC2A1 XbaI GT or TT",
+      "referenceGroup": "SLC2A1 XbaI GG",
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.025,
+        "relation": "equal",
+        "test": "Likelihood ratio"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.078,
+        "upper": 3.354
+      },
+      "context": {
+        "location": "Results, SNPs and outcome",
+        "text": "With a median follow-up of 52 months"
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 52
+      }
+    },
+    {
+      "id": "34708297-slc-ttp-volume",
+      "cohort": "p622-petal-volume",
+      "population": "PETAL diffuse large B-cell lymphoma with tumour volume data",
+      "endpoint": "Time to progression",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9470686/",
+        "location": "Supplementary Table 9 (DOCX page 1)",
+        "text": "SLC2A1 XbaI, GT/TT genotypes | 1.572 | 0.991-2.493 | 0.054"
+      },
+      "adjustment": "adjusted",
+      "analysis": "exploratory",
+      "measure": "hazard-ratio",
+      "estimate": 1.572,
+      "group": "SLC2A1 XbaI GT or TT",
+      "referenceGroup": "SLC2A1 XbaI GG",
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.054,
+        "relation": "equal",
+        "test": "Likelihood ratio"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.991,
+        "upper": 2.493
+      },
+      "context": {
+        "location": "Supplementary Table 9",
+        "text": "Supplementary Table 9. Cox model for time-to-progression and overall survival in 298 patients with available total metabolic tumor volume data"
+      },
+      "nAnalysed": 298
+    },
+    {
+      "id": "34708297-apex-ttp-volume",
+      "cohort": "p622-petal-volume",
+      "population": "PETAL diffuse large B-cell lymphoma with tumour volume data",
+      "endpoint": "Time to progression",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9470686/",
+        "location": "Supplementary Table 9 (DOCX page 1)",
+        "text": "APEX1 D148E, GG genotype | 1.641 | 1.009-2.670 | 0.054"
+      },
+      "adjustment": "adjusted",
+      "analysis": "exploratory",
+      "measure": "hazard-ratio",
+      "estimate": 1.641,
+      "group": "APEX1 D148E GG",
+      "referenceGroup": "other APEX1 D148E genotypes",
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.054,
+        "relation": "equal",
+        "test": "Likelihood ratio"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.009,
+        "upper": 2.67
+      },
+      "context": {
+        "location": "Supplementary Table 9",
+        "text": "Supplementary Table 9. Cox model for time-to-progression and overall survival in 298 patients with available total metabolic tumor volume data"
+      },
+      "nAnalysed": 298,
+      "sourceConflict": {
+        "location": "Supplementary Table 9",
+        "text": "APEX1 D148E, GG genotype | 1.641 | 1.009-2.670 | 0.054",
+        "note": "The printed confidence interval excludes one, while the likelihood ratio P value exceeds 0.05. Both are retained."
+      }
+    },
+    {
+      "id": "34708297-slc-os-volume",
+      "cohort": "p622-petal-volume",
+      "population": "PETAL diffuse large B-cell lymphoma with tumour volume data",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9470686/",
+        "location": "Supplementary Table 9 (DOCX page 1)",
+        "text": "SLC2A1 XbaI, GT/TT genotypes | 2.083 | 1.155-3.757 | 0.014"
+      },
+      "adjustment": "adjusted",
+      "analysis": "exploratory",
+      "measure": "hazard-ratio",
+      "estimate": 2.083,
+      "group": "SLC2A1 XbaI GT or TT",
+      "referenceGroup": "SLC2A1 XbaI GG",
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.014,
+        "relation": "equal",
+        "test": "Likelihood ratio"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.155,
+        "upper": 3.757
+      },
+      "context": {
+        "location": "Supplementary Table 9",
+        "text": "Supplementary Table 9. Cox model for time-to-progression and overall survival in 298 patients with available total metabolic tumor volume data"
+      },
+      "nAnalysed": 298
+    }
+  ],
+  "34714423": [
+    {
+      "id": "34714423-cea",
+      "cohort": "p622-critics",
+      "population": "CRITICS resectable gastric or junction adenocarcinoma with baseline markers",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8882113/",
+        "location": "Table 2",
+        "text": "> 6 µg/L | 107 (16%) | 1.43 | 1.11–1.85 | 0.007"
+      },
+      "adjustment": "adjusted",
+      "analysis": "post-hoc",
+      "measure": "hazard-ratio",
+      "estimate": 1.43,
+      "group": "CEA above 6 µg/L",
+      "referenceGroup": "CEA at or below 6 µg/L",
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.007,
+        "relation": "equal"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.11,
+        "upper": 1.85
+      },
+      "nAnalysed": 650,
+      "context": {
+        "location": "Table 2",
+        "text": "Variable | n = 650 | HR | 95% CI | p value"
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "elevated pretreatment CEA (HR 1.43; 95% CI 1.11–1.85, p < 0.001)",
+        "note": "The abstract reports P below 0.001. Table 2 and Results give 0.007 for the same adjusted association."
+      }
+    },
+    {
+      "id": "34714423-ca",
+      "cohort": "p622-critics",
+      "population": "CRITICS resectable gastric or junction adenocarcinoma with baseline markers",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8882113/",
+        "location": "Table 2",
+        "text": "> 37 kU/L | 151 (23%) | 1.79 | 1.42–2.25 | < 0.001"
+      },
+      "adjustment": "adjusted",
+      "analysis": "post-hoc",
+      "measure": "hazard-ratio",
+      "estimate": 1.79,
+      "group": "CA 19-9 above 37 kU/L",
+      "referenceGroup": "CA 19-9 at or below 37 kU/L",
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.42,
+        "upper": 2.25
+      },
+      "nAnalysed": 650,
+      "context": {
+        "location": "Table 2",
+        "text": "Variable | n = 650 | HR | 95% CI | p value"
+      }
+    },
+    {
+      "id": "34714423-cea-efs",
+      "cohort": "p622-critics",
+      "population": "CRITICS resectable gastric or junction adenocarcinoma with baseline markers",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8882113/",
+        "location": "Supplementary Table 3 (DOCX page 1)",
+        "text": "CEA | ≤6 µg/L | >6 µg/L | Missing n=138 543 (84%) 107 (16%) | * 1.58 | 1.23-2.03 | <0.001"
+      },
+      "adjustment": "adjusted",
+      "analysis": "post-hoc",
+      "measure": "hazard-ratio",
+      "estimate": 1.58,
+      "group": "CEA above 6 µg/L",
+      "referenceGroup": "CEA at or below 6 µg/L",
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.23,
+        "upper": 2.03
+      },
+      "nAnalysed": 650,
+      "context": {
+        "location": "Supplementary Table 3",
+        "text": "Variable | n=650 | HR | 95% CI | p value"
+      }
+    },
+    {
+      "id": "34714423-ca-efs",
+      "cohort": "p622-critics",
+      "population": "CRITICS resectable gastric or junction adenocarcinoma with baseline markers",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8882113/",
+        "location": "Supplementary Table 3 (DOCX page 1)",
+        "text": "CA 19-9 | ≤37kU/L | >37kU/L | Missing n=138 499 (77%) 151 (23%) | * 1.79 | 1.43-2.24 | <0.001"
+      },
+      "adjustment": "adjusted",
+      "analysis": "post-hoc",
+      "measure": "hazard-ratio",
+      "estimate": 1.79,
+      "group": "CA 19-9 above 37 kU/L",
+      "referenceGroup": "CA 19-9 at or below 37 kU/L",
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.43,
+        "upper": 2.24
+      },
+      "nAnalysed": 650,
+      "context": {
+        "location": "Supplementary Table 3",
+        "text": "Variable | n=650 | HR | 95% CI | p value"
+      }
+    }
+  ]
+}

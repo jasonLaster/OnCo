@@ -1,0 +1,2406 @@
+{
+  "40849380": [
+    {
+      "id": "40849380-wait-0-0-1",
+      "cohort": "p605-ispy2-surgery-timing",
+      "endpoint": "Event-free survival (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Table 2:",
+        "text": "5 weeks | 425 | 72 | 1.48 | 1.05,2.09 | 0.023 | 1.27 | 0.87,1.86 | 0.2"
+      },
+      "measure": "hazard-ratio",
+      "group": "5 weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 1.27,
+      "confidenceInterval": {
+        "lower": 0.87,
+        "upper": 1.86,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "context": {
+        "location": "Table 2:",
+        "text": "1-4 weeks | 526 | 61 | — | — |  | - | — | "
+      },
+      "endpointDefinition": "From treatment consent to first local or distant recurrence or death",
+      "hypothesisTest": {
+        "pValue": 0.2,
+        "relation": "equal"
+      },
+      "analysis": "primary",
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-wait-0-0-2",
+      "cohort": "p605-ispy2-surgery-timing",
+      "endpoint": "Event-free survival (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Table 2:",
+        "text": "6-8 weeks | 490 | 76 | 1.38 | 0.99,1.94 | 0.058 | 1.27 | 0.87,1.85 | 0.2"
+      },
+      "measure": "hazard-ratio",
+      "group": "6 to 8 weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 1.27,
+      "confidenceInterval": {
+        "lower": 0.87,
+        "upper": 1.85,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "context": {
+        "location": "Table 2:",
+        "text": "1-4 weeks | 526 | 61 | — | — |  | - | — | "
+      },
+      "endpointDefinition": "From treatment consent to first local or distant recurrence or death",
+      "hypothesisTest": {
+        "pValue": 0.2,
+        "relation": "equal"
+      },
+      "analysis": "primary",
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-wait-0-0-3",
+      "cohort": "p605-ispy2-surgery-timing",
+      "endpoint": "Event-free survival (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Table 2:",
+        "text": "9+ weeks | 436 | 104 | 2.22 | 1.62,3.05 | <0.001 | 1.69 | 1.17,2.43 | 0.005"
+      },
+      "measure": "hazard-ratio",
+      "group": "at least 9 weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 1.69,
+      "confidenceInterval": {
+        "lower": 1.17,
+        "upper": 2.43,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "context": {
+        "location": "Table 2:",
+        "text": "1-4 weeks | 526 | 61 | — | — |  | - | — | "
+      },
+      "endpointDefinition": "From treatment consent to first local or distant recurrence or death",
+      "hypothesisTest": {
+        "pValue": 0.005,
+        "relation": "equal"
+      },
+      "analysis": "primary",
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-wait-0-1-1",
+      "cohort": "p605-ispy2-surgery-timing",
+      "endpoint": "Local recurrence-free interval (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Table 3:",
+        "text": "5 weeks | 425 | 30 | 1.78 | 1.02,3.12 | 0.042 | 1.52 | 0.82,2.81 | 0.2"
+      },
+      "measure": "hazard-ratio",
+      "group": "5 weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 1.52,
+      "confidenceInterval": {
+        "lower": 0.82,
+        "upper": 2.81,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "context": {
+        "location": "Table 3:",
+        "text": "1–4 weeks | 526 | 21 | — | — |  | — | — | "
+      },
+      "endpointDefinition": "From treatment consent to first local recurrence",
+      "hypothesisTest": {
+        "pValue": 0.2,
+        "relation": "equal"
+      },
+      "analysis": "primary",
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-wait-0-1-2",
+      "cohort": "p605-ispy2-surgery-timing",
+      "endpoint": "Local recurrence-free interval (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Table 3:",
+        "text": "6–8 weeks | 489 | 20 | 1.05 | 0.57,1.94 | 0.9 | 0.99 | 0.50,1.93 | >0.9"
+      },
+      "measure": "hazard-ratio",
+      "group": "6 to 8 weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 0.99,
+      "confidenceInterval": {
+        "lower": 0.5,
+        "upper": 1.93,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "context": {
+        "location": "Table 3:",
+        "text": "1–4 weeks | 526 | 21 | — | — |  | — | — | "
+      },
+      "endpointDefinition": "From treatment consent to first local recurrence",
+      "hypothesisTest": {
+        "pValue": 0.9,
+        "relation": "greater-than"
+      },
+      "analysis": "primary",
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-wait-0-1-3",
+      "cohort": "p605-ispy2-surgery-timing",
+      "endpoint": "Local recurrence-free interval (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Table 3:",
+        "text": "9+ weeks | 436 | 49 | 3.01 | 1.80,5.01 | <0.001 | 1.97 | 1.08,3.58 | 0.027"
+      },
+      "measure": "hazard-ratio",
+      "group": "at least 9 weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 1.97,
+      "confidenceInterval": {
+        "lower": 1.08,
+        "upper": 3.58,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "context": {
+        "location": "Table 3:",
+        "text": "1–4 weeks | 526 | 21 | — | — |  | — | — | "
+      },
+      "endpointDefinition": "From treatment consent to first local recurrence",
+      "hypothesisTest": {
+        "pValue": 0.027,
+        "relation": "equal"
+      },
+      "analysis": "primary",
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-wait-1-0-1",
+      "cohort": "p605-ispy2-surgery-timing-1",
+      "endpoint": "Event-free survival (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2 with triple-negative tumours",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Table 4:",
+        "text": "5 weeks | 130 | 22 | 82% (75%, 90%) | 1.10 | 0.63,1.91 | 0.7 | 1.08 | 0.62,1.89 | 0.8"
+      },
+      "measure": "hazard-ratio",
+      "group": "5 weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 1.08,
+      "confidenceInterval": {
+        "lower": 0.62,
+        "upper": 1.89,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "context": {
+        "location": "Table 4:",
+        "text": "1-4 weeks | 188 | 29 | 81% (75%, 88%) | — | — | — | — | "
+      },
+      "endpointDefinition": "From treatment consent to first local or distant recurrence or death",
+      "hypothesisTest": {
+        "pValue": 0.8,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "triple-negative",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-wait-1-0-2",
+      "cohort": "p605-ispy2-surgery-timing-1",
+      "endpoint": "Event-free survival (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2 with triple-negative tumours",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Table 4:",
+        "text": "6-8 weeks | 154 | 28 | 80% (73%, 87%) | 1.26 | 0.75,2.11 | 0.4 | 1.11 | 0.66, 1.88 | 0.7"
+      },
+      "measure": "hazard-ratio",
+      "group": "6 to 8 weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 1.11,
+      "confidenceInterval": {
+        "lower": 0.66,
+        "upper": 1.88,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "context": {
+        "location": "Table 4:",
+        "text": "1-4 weeks | 188 | 29 | 81% (75%, 88%) | — | — | — | — | "
+      },
+      "endpointDefinition": "From treatment consent to first local or distant recurrence or death",
+      "hypothesisTest": {
+        "pValue": 0.7,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "triple-negative",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-wait-1-0-3",
+      "cohort": "p605-ispy2-surgery-timing-1",
+      "endpoint": "Event-free survival (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2 with triple-negative tumours",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Table 4:",
+        "text": "9+ weeks | 179 | 52 | 67% (60%, 76%) | 2.09 | 1.32,3.29 | 0.002 | 1.45 | 0.92,2.30 | 0.11"
+      },
+      "measure": "hazard-ratio",
+      "group": "at least 9 weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 1.45,
+      "confidenceInterval": {
+        "lower": 0.92,
+        "upper": 2.3,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "context": {
+        "location": "Table 4:",
+        "text": "1-4 weeks | 188 | 29 | 81% (75%, 88%) | — | — | — | — | "
+      },
+      "endpointDefinition": "From treatment consent to first local or distant recurrence or death",
+      "hypothesisTest": {
+        "pValue": 0.11,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "triple-negative",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-wait-1-1-1",
+      "cohort": "p605-ispy2-surgery-timing-1",
+      "endpoint": "Local recurrence-free interval (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2 with triple-negative tumours",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Table 4:",
+        "text": "5 weeks | 130 | 7 | 93% (88%, 99%) | 0.90 | 0.35,2.33 | 0.8 | 0.86 | 0.33,2.23 | 0.8"
+      },
+      "measure": "hazard-ratio",
+      "group": "5 weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "lower": 0.33,
+        "upper": 2.23,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "context": {
+        "location": "Table 4:",
+        "text": "1-4 weeks | 188 | 11 | 92% (87%, 97%) | — | — | — | — | "
+      },
+      "endpointDefinition": "From treatment consent to first local recurrence",
+      "hypothesisTest": {
+        "pValue": 0.8,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "triple-negative",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-wait-1-1-2",
+      "cohort": "p605-ispy2-surgery-timing-1",
+      "endpoint": "Local recurrence-free interval (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2 with triple-negative tumours",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Table 4:",
+        "text": "6-8 weeks | 153 | 9 | 93% (89%, 98%) | 1.06 | 0.44,2.56 | 0.9 | 0.98 | 0.40,2.39 | >0.9"
+      },
+      "measure": "hazard-ratio",
+      "group": "6 to 8 weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 0.98,
+      "confidenceInterval": {
+        "lower": 0.4,
+        "upper": 2.39,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "context": {
+        "location": "Table 4:",
+        "text": "1-4 weeks | 188 | 11 | 92% (87%, 97%) | — | — | — | — | "
+      },
+      "endpointDefinition": "From treatment consent to first local recurrence",
+      "hypothesisTest": {
+        "pValue": 0.9,
+        "relation": "greater-than"
+      },
+      "subgroup": {
+        "definition": "triple-negative",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-wait-1-1-3",
+      "cohort": "p605-ispy2-surgery-timing-1",
+      "endpoint": "Local recurrence-free interval (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2 with triple-negative tumours",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Table 4:",
+        "text": "9+ weeks | 179 | 29 | 81% (74%, 88%) | 3.02 | 1.51,6.04 | 0.002 | 2.12 | 1.05,4.29 | 0.036"
+      },
+      "measure": "hazard-ratio",
+      "group": "at least 9 weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 2.12,
+      "confidenceInterval": {
+        "lower": 1.05,
+        "upper": 4.29,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "context": {
+        "location": "Table 4:",
+        "text": "1-4 weeks | 188 | 11 | 92% (87%, 97%) | — | — | — | — | "
+      },
+      "endpointDefinition": "From treatment consent to first local recurrence",
+      "hypothesisTest": {
+        "pValue": 0.036,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "triple-negative",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-wait-2-0-1",
+      "cohort": "p605-ispy2-surgery-timing-2",
+      "endpoint": "Event-free survival (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2 with hormone receptor positive and HER2 negative tumours",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Table 4:",
+        "text": "5 weeks | 186 | 31 | 82% (76%, 89%) | 1.78 | 1.02,3.10 | 0.041 | 1.51 | 0.87,2.64 | 0.15"
+      },
+      "measure": "hazard-ratio",
+      "group": "5 weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 1.51,
+      "confidenceInterval": {
+        "lower": 0.87,
+        "upper": 2.64,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "context": {
+        "location": "Table 4:",
+        "text": "1-4 weeks | 220 | 21 | 89% (84%, 93%) | — | — |  | — | — | "
+      },
+      "endpointDefinition": "From treatment consent to first local or distant recurrence or death",
+      "hypothesisTest": {
+        "pValue": 0.15,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "hormone receptor positive and HER2 negative",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-wait-2-0-2",
+      "cohort": "p605-ispy2-surgery-timing-2",
+      "endpoint": "Event-free survival (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2 with hormone receptor positive and HER2 negative tumours",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Table 4:",
+        "text": "6-8 weeks | 223 | 36 | 76% (69%, 83%) | 1.79 | 1.04,3.06 | 0.034 | 1.61 | 0.94,2.78 | 0.085"
+      },
+      "measure": "hazard-ratio",
+      "group": "6 to 8 weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 1.61,
+      "confidenceInterval": {
+        "lower": 0.94,
+        "upper": 2.78,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "context": {
+        "location": "Table 4:",
+        "text": "1-4 weeks | 220 | 21 | 89% (84%, 93%) | — | — |  | — | — | "
+      },
+      "endpointDefinition": "From treatment consent to first local or distant recurrence or death",
+      "hypothesisTest": {
+        "pValue": 0.085,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "hormone receptor positive and HER2 negative",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-wait-2-0-3",
+      "cohort": "p605-ispy2-surgery-timing-2",
+      "endpoint": "Event-free survival (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2 with hormone receptor positive and HER2 negative tumours",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Table 4:",
+        "text": "9+ weeks | 182 | 42 | 73% (66%, 81%) | 2.61 | 1.55,4.41 | <0.001 | 2.19 | 1.29,3.73 | 0.004"
+      },
+      "measure": "hazard-ratio",
+      "group": "at least 9 weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 2.19,
+      "confidenceInterval": {
+        "lower": 1.29,
+        "upper": 3.73,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "context": {
+        "location": "Table 4:",
+        "text": "1-4 weeks | 220 | 21 | 89% (84%, 93%) | — | — |  | — | — | "
+      },
+      "endpointDefinition": "From treatment consent to first local or distant recurrence or death",
+      "hypothesisTest": {
+        "pValue": 0.004,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "hormone receptor positive and HER2 negative",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-wait-2-1-1",
+      "cohort": "p605-ispy2-surgery-timing-2",
+      "endpoint": "Local recurrence-free interval (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2 with hormone receptor positive and HER2 negative tumours",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Table 4:",
+        "text": "5 weeks | 186 | 14 | 91% (87%, 96%) | 2.39 | 0.96,5.91 | 0.060 | 2.11 | 0.85,5.29 | 0.11"
+      },
+      "measure": "hazard-ratio",
+      "group": "5 weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 2.11,
+      "confidenceInterval": {
+        "lower": 0.85,
+        "upper": 5.29,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "context": {
+        "location": "Table 4:",
+        "text": "1-4 weeks | 220 | 1 | 96% (93%, 99%) | — | — |  | — | — | "
+      },
+      "endpointDefinition": "From treatment consent to first local recurrence",
+      "hypothesisTest": {
+        "pValue": 0.11,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "hormone receptor positive and HER2 negative",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-wait-2-1-2",
+      "cohort": "p605-ispy2-surgery-timing-2",
+      "endpoint": "Local recurrence-free interval (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2 with hormone receptor positive and HER2 negative tumours",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Table 4:",
+        "text": "6-8 weeks | 223 | 5 | 96% (93%, 100%) | 0.73 | 0.23, 2.31 | 0.6 | 0.61 | 0.19,1.94 | 0.4"
+      },
+      "measure": "hazard-ratio",
+      "group": "6 to 8 weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 0.61,
+      "confidenceInterval": {
+        "lower": 0.19,
+        "upper": 1.94,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "context": {
+        "location": "Table 4:",
+        "text": "1-4 weeks | 220 | 1 | 96% (93%, 99%) | — | — |  | — | — | "
+      },
+      "endpointDefinition": "From treatment consent to first local recurrence",
+      "hypothesisTest": {
+        "pValue": 0.4,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "hormone receptor positive and HER2 negative",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-wait-2-1-3",
+      "cohort": "p605-ispy2-surgery-timing-2",
+      "endpoint": "Local recurrence-free interval (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2 with hormone receptor positive and HER2 negative tumours",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Table 4:",
+        "text": "9+ weeks | 182 | 16 | 90% (86%, 95%) | 2.90 | 1.19,7.05 | 0.019 | 2.27 | 0.92,5.62 | 0.076"
+      },
+      "measure": "hazard-ratio",
+      "group": "at least 9 weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 2.27,
+      "confidenceInterval": {
+        "lower": 0.92,
+        "upper": 5.62,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "context": {
+        "location": "Table 4:",
+        "text": "1-4 weeks | 220 | 1 | 96% (93%, 99%) | — | — |  | — | — | "
+      },
+      "endpointDefinition": "From treatment consent to first local recurrence",
+      "hypothesisTest": {
+        "pValue": 0.076,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "hormone receptor positive and HER2 negative",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-wait-3-0-1",
+      "cohort": "p605-ispy2-surgery-timing-3",
+      "endpoint": "Event-free survival (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2 with HER2 positive tumours",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Table 4:",
+        "text": "5 weeks | 109 | 19 | 80% (72%, 89%) | 1.92 | 0.91,4.04 | 0.085 | 1.79 | 0.82, 3.90 | 0.14"
+      },
+      "measure": "hazard-ratio",
+      "group": "5 weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 1.79,
+      "confidenceInterval": {
+        "lower": 0.82,
+        "upper": 3.9,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "context": {
+        "location": "Table 4:",
+        "text": "1-4 weeks | 118 | 11 | 90% (84%, 97%) | — | — |  | — | — | "
+      },
+      "endpointDefinition": "From treatment consent to first local or distant recurrence or death",
+      "hypothesisTest": {
+        "pValue": 0.14,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "HER2 positive",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-wait-3-0-2",
+      "cohort": "p605-ispy2-surgery-timing-3",
+      "endpoint": "Event-free survival (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2 with HER2 positive tumours",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Table 4:",
+        "text": "6-8 weeks | 113 | 12 | 88% (81%, 95%) | 1.08 | 0.48,2.44 | 0.9 | 1.05 | 0.45, 2.46 | >0.9"
+      },
+      "measure": "hazard-ratio",
+      "group": "6 to 8 weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 1.05,
+      "confidenceInterval": {
+        "lower": 0.45,
+        "upper": 2.46,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "context": {
+        "location": "Table 4:",
+        "text": "1-4 weeks | 118 | 11 | 90% (84%, 97%) | — | — |  | — | — | "
+      },
+      "endpointDefinition": "From treatment consent to first local or distant recurrence or death",
+      "hypothesisTest": {
+        "pValue": 0.9,
+        "relation": "greater-than"
+      },
+      "subgroup": {
+        "definition": "HER2 positive",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-wait-3-0-3",
+      "cohort": "p605-ispy2-surgery-timing-3",
+      "endpoint": "Event-free survival (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2 with HER2 positive tumours",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Table 4:",
+        "text": "9+ weeks | 75 | 10 | 86% (77%, 95%) | 1.39 | 0.59,3.28 | 0.4 | 1.30 | 0.54,3.13 | 0.6"
+      },
+      "measure": "hazard-ratio",
+      "group": "at least 9 weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 1.3,
+      "confidenceInterval": {
+        "lower": 0.54,
+        "upper": 3.13,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "context": {
+        "location": "Table 4:",
+        "text": "1-4 weeks | 118 | 11 | 90% (84%, 97%) | — | — |  | — | — | "
+      },
+      "endpointDefinition": "From treatment consent to first local or distant recurrence or death",
+      "hypothesisTest": {
+        "pValue": 0.6,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "HER2 positive",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-wait-3-1-1",
+      "cohort": "p605-ispy2-surgery-timing-3",
+      "endpoint": "Local recurrence-free interval (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2 with HER2 positive tumours",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Table 4:",
+        "text": "5 weeks | 109 | 9 | 90% (84%, 97%) | 3.37 | 0.91, 12.4 | 0.069 | 2.24 | 0.57, 8.72 | 0.2"
+      },
+      "measure": "hazard-ratio",
+      "group": "5 weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 2.24,
+      "confidenceInterval": {
+        "lower": 0.57,
+        "upper": 8.72,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "context": {
+        "location": "Table 4:",
+        "text": "1-4 weeks | 118 | 3 | 97% (94%, 100%) | — | — |  | — | — | "
+      },
+      "endpointDefinition": "From treatment consent to first local recurrence",
+      "hypothesisTest": {
+        "pValue": 0.2,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "HER2 positive",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-wait-3-1-2",
+      "cohort": "p605-ispy2-surgery-timing-3",
+      "endpoint": "Local recurrence-free interval (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2 with HER2 positive tumours",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Table 4:",
+        "text": "6-8 weeks | 113 | 6 | 94% (90%, 99%) | 2.01 | 0.50,8.03 | 0.3 | 1.61 | 0.37, 6.94 | 0.5"
+      },
+      "measure": "hazard-ratio",
+      "group": "6 to 8 weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 1.61,
+      "confidenceInterval": {
+        "lower": 0.37,
+        "upper": 6.94,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "context": {
+        "location": "Table 4:",
+        "text": "1-4 weeks | 118 | 3 | 97% (94%, 100%) | — | — |  | — | — | "
+      },
+      "endpointDefinition": "From treatment consent to first local recurrence",
+      "hypothesisTest": {
+        "pValue": 0.5,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "HER2 positive",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-wait-3-1-3",
+      "cohort": "p605-ispy2-surgery-timing-3",
+      "endpoint": "Local recurrence-free interval (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2 with HER2 positive tumours",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Table 4:",
+        "text": "9+ weeks | 75 | 4 | 94% (88%, 100%) | 2.12 | 0.47,9.48 | 0.3 | 1.92 | 0.41,8.93 | 0.4"
+      },
+      "measure": "hazard-ratio",
+      "group": "at least 9 weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 1.92,
+      "confidenceInterval": {
+        "lower": 0.41,
+        "upper": 8.93,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "context": {
+        "location": "Table 4:",
+        "text": "1-4 weeks | 118 | 3 | 97% (94%, 100%) | — | — |  | — | — | "
+      },
+      "endpointDefinition": "From treatment consent to first local recurrence",
+      "hypothesisTest": {
+        "pValue": 0.4,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "HER2 positive",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-rcb-0",
+      "cohort": "p605-ispy2-surgery-timing",
+      "endpoint": "Event-free survival (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Results",
+        "text": "5-year EFS and LRFI for patients with RCB Class II or III were 80% and 93% respectively for the 1-4 weeks group versus 58% and 78% respectively for the 9+ weeks group. On uni- and multivariate analysis, a TTS of 9+ weeks was also associated with a worse EFS and LRFI (HR 2.04, 95% CI 1.32-3.16, p=0.001 for EFS and HR 2.77, 95% CI 1.37-5.63, p=0.005 for LRFI)(Supplementary Table 5B)."
+      },
+      "measure": "hazard-ratio",
+      "group": "9 or more weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 2.04,
+      "confidenceInterval": {
+        "lower": 1.32,
+        "upper": 3.16,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "subgroup": {
+        "definition": "Residual cancer burden class II or III",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "endpointDefinition": "From treatment consent to first local or distant recurrence or death",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-rcb-1",
+      "cohort": "p605-ispy2-surgery-timing",
+      "endpoint": "Local recurrence-free interval (adjusted)",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Results",
+        "text": "5-year EFS and LRFI for patients with RCB Class II or III were 80% and 93% respectively for the 1-4 weeks group versus 58% and 78% respectively for the 9+ weeks group. On uni- and multivariate analysis, a TTS of 9+ weeks was also associated with a worse EFS and LRFI (HR 2.04, 95% CI 1.32-3.16, p=0.001 for EFS and HR 2.77, 95% CI 1.37-5.63, p=0.005 for LRFI)(Supplementary Table 5B)."
+      },
+      "measure": "hazard-ratio",
+      "group": "9 or more weeks",
+      "referenceGroup": "1 to 4 weeks",
+      "estimate": 2.77,
+      "confidenceInterval": {
+        "lower": 1.37,
+        "upper": 5.63,
+        "levelPercent": 95
+      },
+      "timeOrigin": "treatment-consent",
+      "subgroup": {
+        "definition": "Residual cancer burden class II or III",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "endpointDefinition": "From treatment consent to first local recurrence",
+      "hypothesisTest": {
+        "pValue": 0.005,
+        "relation": "equal"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "40849380-five-year-0",
+      "cohort": "p605-ispy2-surgery-timing",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2",
+      "groupBasis": "measured-characteristic",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Results",
+        "text": "On Kaplan-Meier analysis, significant differences in EFS and LRFI were observed between TTS groups (both log rank p<0.001) (Fig. 2A and 2D) where the 5-year EFS and LRFI of the 1-4 weeks TTS group were 86% and 95% respectively, compared to 73% and 87% in the 9+ weeks group."
+      },
+      "analysis": "primary",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "timeOrigin": "treatment-consent",
+      "groups": [
+        {
+          "group": "1 to 4 weeks",
+          "n": 526,
+          "percent": 86
+        },
+        {
+          "group": "9 weeks or more",
+          "n": 436,
+          "percent": 73
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Patients were stratified into four groups by TTS post-NAC: 1–4 weeks (28.0%, n=526), 5 weeks (22.6%, n=425), 6–8 weeks (26.1%, n=490), and 9+ weeks (23.2%, n=436)(Table 1). The single week when surgery was most frequently performed was at 5 weeks after the last dose of NAC (n=425) followed by at 4 weeks (n=382)(Fig. 1B). The mean age at entry to the I-SPY 2 clinical trial (screening consent) was 48 (range 19-80) and the median duration for last follow-up or death was 4.39 years."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 4.39,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "40849380-five-year-1",
+      "cohort": "p605-ispy2-surgery-timing",
+      "endpoint": "Local recurrence-free interval",
+      "endpointType": "clinical",
+      "population": "Van Hassel and colleagues studied 1877 people who underwent surgery after chemotherapy for high-risk breast cancer in I-SPY 2",
+      "groupBasis": "measured-characteristic",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13262329/",
+        "location": "Results",
+        "text": "On Kaplan-Meier analysis, significant differences in EFS and LRFI were observed between TTS groups (both log rank p<0.001) (Fig. 2A and 2D) where the 5-year EFS and LRFI of the 1-4 weeks TTS group were 86% and 95% respectively, compared to 73% and 87% in the 9+ weeks group."
+      },
+      "analysis": "primary",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "timeOrigin": "treatment-consent",
+      "groups": [
+        {
+          "group": "1 to 4 weeks",
+          "n": 526,
+          "percent": 95
+        },
+        {
+          "group": "9 weeks or more",
+          "n": 436,
+          "percent": 87
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Patients were stratified into four groups by TTS post-NAC: 1–4 weeks (28.0%, n=526), 5 weeks (22.6%, n=425), 6–8 weeks (26.1%, n=490), and 9+ weeks (23.2%, n=436)(Table 1). The single week when surgery was most frequently performed was at 5 weeks after the last dose of NAC (n=425) followed by at 4 weeks (n=382)(Fig. 1B). The mean age at entry to the I-SPY 2 clinical trial (screening consent) was 48 (range 19-80) and the median duration for last follow-up or death was 4.39 years."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 4.39,
+        "unit": "years"
+      }
+    }
+  ],
+  "40563598": [
+    {
+      "id": "40563598-median-0",
+      "cohort": "p605-vax-on-third-lung",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "Fabbri and colleagues matched 204 people receiving first-line checkpoint inhibitors for metastatic non-small cell lung cancer in Vax-On-Third",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12191419/",
+        "location": "Results",
+        "text": "The median follow-up duration was 22.8 (95% CI 19.2–26.0) months in the PSM-adjusted population. By the cut-off date, 22 (10.8%) patients did not show any disease progression, while 34 (16.7%) patients were censored without experiencing any events relevant to survival. Across the whole population, the median PFS and OS were 7.6 (95% CI 6.5–8.8) months and 13.1 (95% CI 11.5–14.6) months, respectively. The median PFS in the reference and exposed cohorts was 7.5 (95% CI 5.9–9.1) months and 8.2 (95% CI 6.2–10.2) months, respectively (log-rank p = 0.408; HR 0.88 [95% CI 0.66–1.18]; Figure 1A)."
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "No booster",
+          "n": 102,
+          "median": 7.5,
+          "confidenceInterval": {
+            "lower": 5.9,
+            "upper": 9.1,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Booster",
+          "n": 102,
+          "median": 8.2,
+          "confidenceInterval": {
+            "lower": 6.2,
+            "upper": 10.2,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 1.",
+        "text": "Variable | All Patients (N = 204) | Reference Cohort (N = 102) | Exposed Cohort (N = 102) | p Value | SMD"
+      },
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 22.8,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.408
+      },
+      "sourceConflict": {
+        "location": "Table 4.",
+        "text": "Vaccine exposure - no (N = 102) - yes (N = 102) | 7.6 (5.8–9.4) 8.2 (6.2–10.2) | 1.00 0.88 (0.66–1.18) | - 0.410 | 1.00 0.92 (0.65–1.29) | - 0.637",
+        "note": "The table gives different confidence limits for the reference group. The reference median also differs."
+      }
+    },
+    {
+      "id": "40563598-hr-0-0",
+      "cohort": "p605-vax-on-third-lung",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "Fabbri and colleagues matched 204 people receiving first-line checkpoint inhibitors for metastatic non-small cell lung cancer in Vax-On-Third",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12191419/",
+        "location": "Table 4.",
+        "text": "Vaccine exposure - no (N = 102) - yes (N = 102) | 7.6 (5.8–9.4) 8.2 (6.2–10.2) | 1.00 0.88 (0.66–1.18) | - 0.410 | 1.00 0.92 (0.65–1.29) | - 0.637"
+      },
+      "measure": "hazard-ratio",
+      "group": "Booster",
+      "referenceGroup": "No booster",
+      "estimate": 0.88,
+      "confidenceInterval": {
+        "lower": 0.66,
+        "upper": 1.18,
+        "levelPercent": 95
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "unadjusted",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 1.",
+        "text": "Variable | All Patients (N = 204) | Reference Cohort (N = 102) | Exposed Cohort (N = 102) | p Value | SMD"
+      },
+      "nAnalysed": 204,
+      "hypothesisTest": {
+        "pValue": 0.41,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "40563598-hr-0-1",
+      "cohort": "p605-vax-on-third-lung",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "Fabbri and colleagues matched 204 people receiving first-line checkpoint inhibitors for metastatic non-small cell lung cancer in Vax-On-Third",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12191419/",
+        "location": "Table 4.",
+        "text": "Vaccine exposure - no (N = 102) - yes (N = 102) | 7.6 (5.8–9.4) 8.2 (6.2–10.2) | 1.00 0.88 (0.66–1.18) | - 0.410 | 1.00 0.92 (0.65–1.29) | - 0.637"
+      },
+      "measure": "hazard-ratio",
+      "group": "Booster",
+      "referenceGroup": "No booster",
+      "estimate": 0.92,
+      "confidenceInterval": {
+        "lower": 0.65,
+        "upper": 1.29,
+        "levelPercent": 95
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 1.",
+        "text": "Variable | All Patients (N = 204) | Reference Cohort (N = 102) | Exposed Cohort (N = 102) | p Value | SMD"
+      },
+      "nAnalysed": 204,
+      "hypothesisTest": {
+        "pValue": 0.637,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "40563598-median-1",
+      "cohort": "p605-vax-on-third-lung",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Fabbri and colleagues matched 204 people receiving first-line checkpoint inhibitors for metastatic non-small cell lung cancer in Vax-On-Third",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12191419/",
+        "location": "Results",
+        "text": "The median follow-up duration was 22.8 (95% CI 19.2–26.0) months in the PSM-adjusted population. By the cut-off date, 22 (10.8%) patients did not show any disease progression, while 34 (16.7%) patients were censored without experiencing any events relevant to survival. Across the whole population, the median PFS and OS were 7.6 (95% CI 6.5–8.8) months and 13.1 (95% CI 11.5–14.6) months, respectively. The median PFS in the reference and exposed cohorts was 7.5 (95% CI 5.9–9.1) months and 8.2 (95% CI 6.2–10.2) months, respectively (log-rank p = 0.408; HR 0.88 [95% CI 0.66–1.18]; Figure 1A). The median OS in the reference and exposed cohorts was 10.5 (95% CI 7.9–13.4) months and 13.8 (95% CI 12.0–15.5) months, respectively (log-rank p = 0.170 [HR 0.81 [95% CI 0.59–1.09]; Figure 1B)."
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "No booster",
+          "n": 102,
+          "median": 10.5,
+          "confidenceInterval": {
+            "lower": 7.9,
+            "upper": 13.4,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Booster",
+          "n": 102,
+          "median": 13.8,
+          "confidenceInterval": {
+            "lower": 12,
+            "upper": 15.5,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 1.",
+        "text": "Variable | All Patients (N = 204) | Reference Cohort (N = 102) | Exposed Cohort (N = 102) | p Value | SMD"
+      },
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 22.8,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.17
+      },
+      "sourceConflict": {
+        "location": "Table 5.",
+        "text": "Vaccine exposure - no (N = 102) - yes (N = 102) | 10.5 (7.7–13.3) 13.8 (12.0–15.5) | 1.00 0.81 (0.59–1.09) | - 0.171 | 1.00 0.69 (0.48–1.01) | - 0.056",
+        "note": "The table gives different confidence limits for the reference group. The abstract also gives a different upper bound of 13.0 months."
+      }
+    },
+    {
+      "id": "40563598-hr-1-0",
+      "cohort": "p605-vax-on-third-lung",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Fabbri and colleagues matched 204 people receiving first-line checkpoint inhibitors for metastatic non-small cell lung cancer in Vax-On-Third",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12191419/",
+        "location": "Table 5.",
+        "text": "Vaccine exposure - no (N = 102) - yes (N = 102) | 10.5 (7.7–13.3) 13.8 (12.0–15.5) | 1.00 0.81 (0.59–1.09) | - 0.171 | 1.00 0.69 (0.48–1.01) | - 0.056"
+      },
+      "measure": "hazard-ratio",
+      "group": "Booster",
+      "referenceGroup": "No booster",
+      "estimate": 0.81,
+      "confidenceInterval": {
+        "lower": 0.59,
+        "upper": 1.09,
+        "levelPercent": 95
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "unadjusted",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 1.",
+        "text": "Variable | All Patients (N = 204) | Reference Cohort (N = 102) | Exposed Cohort (N = 102) | p Value | SMD"
+      },
+      "nAnalysed": 204,
+      "hypothesisTest": {
+        "pValue": 0.171,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "40563598-hr-1-1",
+      "cohort": "p605-vax-on-third-lung",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Fabbri and colleagues matched 204 people receiving first-line checkpoint inhibitors for metastatic non-small cell lung cancer in Vax-On-Third",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12191419/",
+        "location": "Table 5.",
+        "text": "Vaccine exposure - no (N = 102) - yes (N = 102) | 10.5 (7.7–13.3) 13.8 (12.0–15.5) | 1.00 0.81 (0.59–1.09) | - 0.171 | 1.00 0.69 (0.48–1.01) | - 0.056"
+      },
+      "measure": "hazard-ratio",
+      "group": "Booster",
+      "referenceGroup": "No booster",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "lower": 0.48,
+        "upper": 1.01,
+        "levelPercent": 95
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 1.",
+        "text": "Variable | All Patients (N = 204) | Reference Cohort (N = 102) | Exposed Cohort (N = 102) | p Value | SMD"
+      },
+      "nAnalysed": 204,
+      "hypothesisTest": {
+        "pValue": 0.056,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "40563598-monotherapy-os",
+      "cohort": "p605-vax-on-third-lung",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Fabbri and colleagues matched 204 people receiving first-line checkpoint inhibitors for metastatic non-small cell lung cancer in Vax-On-Third",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12191419/",
+        "location": "Results",
+        "text": "Regarding the subgroup of 81 (39.7%) patients with PD-L1 TPS > 50% who were given anti-PD-1 therapy alone, the comparative assessment confirmed no difference in PFS (Figure 2C) but showed significantly improved OS for patients who received booster vaccination (9.7 [95% CI 8.1–11.2] vs. 18.6 [95% CI 13.5–23.6] months; p = 0.034; HR 0.59 [95% CI 0.36–0.96]; Figure 2D)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Booster",
+      "referenceGroup": "No booster",
+      "estimate": 0.59,
+      "confidenceInterval": {
+        "lower": 0.36,
+        "upper": 0.96,
+        "levelPercent": 95
+      },
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 81,
+      "subgroup": {
+        "definition": "High PD-L1 expression and checkpoint inhibitor alone",
+        "basis": "measured-characteristic"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.034,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "40563598-monotherapy-median",
+      "cohort": "p605-vax-on-third-lung",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Fabbri and colleagues matched 204 people receiving first-line checkpoint inhibitors for metastatic non-small cell lung cancer in Vax-On-Third",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12191419/",
+        "location": "Results",
+        "text": "Regarding the subgroup of 81 (39.7%) patients with PD-L1 TPS > 50% who were given anti-PD-1 therapy alone, the comparative assessment confirmed no difference in PFS (Figure 2C) but showed significantly improved OS for patients who received booster vaccination (9.7 [95% CI 8.1–11.2] vs. 18.6 [95% CI 13.5–23.6] months; p = 0.034; HR 0.59 [95% CI 0.36–0.96]; Figure 2D)."
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "No booster",
+          "n": 42,
+          "median": 9.7,
+          "confidenceInterval": {
+            "lower": 8.1,
+            "upper": 11.2,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Booster",
+          "n": 39,
+          "median": 18.6,
+          "confidenceInterval": {
+            "lower": 13.5,
+            "upper": 23.6,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 1.",
+        "text": "PD-L1 TPS - <1% - ≥1% and ≤49% - ≥50% | 64 (31.4%) 59 (28.9%) 81 (39.7%) | 33 (32.4%) 27 (26.5%) 42 (41.2%) | 31 (30.4%) 32 (31.4%) 39 (38.2%) | 0.742 | 0.039"
+      },
+      "subgroup": {
+        "definition": "High PD-L1 expression and checkpoint inhibitor alone",
+        "basis": "measured-characteristic"
+      },
+      "sourceConflict": {
+        "location": "Table 1.",
+        "text": "PD-L1 TPS - <1% - ≥1% and ≤49% - ≥50% | 64 (31.4%) 59 (28.9%) 81 (39.7%) | 33 (32.4%) 27 (26.5%) 42 (41.2%) | 31 (30.4%) 32 (31.4%) 39 (38.2%) | 0.742 | 0.039",
+        "note": "The table includes the threshold itself while the survival paragraph uses a strict greater-than sign."
+      }
+    },
+    {
+      "id": "40563598-patients",
+      "cohort": "p605-vax-on-third-lung",
+      "endpoint": "Any immune-related adverse event",
+      "endpointType": "safety",
+      "population": "Fabbri and colleagues matched 204 people receiving first-line checkpoint inhibitors for metastatic non-small cell lung cancer in Vax-On-Third",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12191419/",
+        "location": "Results",
+        "text": "The median duration of anti-PD-1 therapy was 8.0 cycles (IQR 4.0–15.0) in the entire population adjusted for PSM. This statistic was consistent across the reference cohort (8.0 cycles [IQR 3.0–13.5]) and the exposed cohort (8.0 cycles [IQR 4.7–13.0]; p = 0.290). Over a median follow-up period of 5.6 months (IQR 2.8–10.3), we observed 72 irAEs, resulting in an overall incidence rate of 35.3% (95% CI 28.2–42.9). Immune-related toxicities involved 64 (31.4%, 95% CI 25.1–38.2) patients, with 8 (3.9%. 95% CI 3.1–4.8) experiencing two simultaneous or sequential adverse events. Immune-related thyroid dysfunctions, skin reactions, colitis, pneumonitis, arthritis, hepatitis, and pancreatitis were the most common toxicities of all grades, with an incidence rate exceeding 2% of cases. Gastrointestinal and pulmonary adverse events were the most frequently reported grade 3 irAEs. No grade 4 immune-related toxicities were observed (Table 2). With the exception of an increased incidence of mild to moderate liver toxicity in the reference subgroup, univariate analysis of any grade irAEs showed no further significant differences between the cohorts (Table 3). Multivariate analysis using comprehensive criteria confirmed that vaccine exposure did not consistently predict the likelihood of irAEs (Supplementary Table S2)."
+      },
+      "assessment": "Each cycle over median follow-up of 5.6 months",
+      "groups": [
+        {
+          "group": "Matched patients",
+          "numerator": 64,
+          "denominator": 204,
+          "percent": 31.4
+        }
+      ],
+      "context": {
+        "location": "Table 1.",
+        "text": "Variable | All Patients (N = 204) | Reference Cohort (N = 102) | Exposed Cohort (N = 102) | p Value | SMD"
+      },
+      "analysis": "primary"
+    },
+    {
+      "id": "40563598-events-0",
+      "cohort": "p605-vax-on-third-lung",
+      "endpoint": "All grades immune-related adverse events",
+      "endpointType": "safety",
+      "population": "Fabbri and colleagues matched 204 people receiving first-line checkpoint inhibitors for metastatic non-small cell lung cancer in Vax-On-Third",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12191419/",
+        "location": "Table 3.",
+        "text": "All types | 37 (36.3%) | 35 (34.3%) | 0.769 | 33 (32.4%) | 25 (24.5%) | 0.214 | 4 (3.9%) | 10 (9.8%) | 0.096"
+      },
+      "analysis": "primary",
+      "assessment": "Events per 100 matched patients during immunotherapy",
+      "groups": [
+        {
+          "group": "No booster",
+          "percent": 36.3
+        },
+        {
+          "group": "Booster",
+          "percent": 34.3
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3.",
+        "text": " | Reference Cohort (N = 102) | Exposed Cohort (N = 102) | p Value | Reference Cohort (N = 102) | Exposed Cohort (N = 102) | p Value | Reference Cohort (N = 102) | Exposed Cohort (N = 102) | p Value"
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "Over a median follow-up period of 5.6 months (IQR 2.8–10.3), we observed 72 irAEs, resulting in an overall incidence rate of 35.3% (95% CI 28.2–42.9). Immune-related toxicities involved 64 (31.4%, 95% CI 25.1–38.2) patients, with 8 (3.9%. 95% CI 3.1–4.8) experiencing two simultaneous or sequential adverse events.",
+        "note": "The table totals count events. Some patients experienced multiple events."
+      },
+      "hypothesisTest": {
+        "pValue": 0.769
+      }
+    },
+    {
+      "id": "40563598-toxicity-0",
+      "cohort": "p605-vax-on-third-lung",
+      "endpoint": "All grades immune-related adverse events",
+      "endpointType": "safety",
+      "population": "Fabbri and colleagues matched 204 people receiving first-line checkpoint inhibitors for metastatic non-small cell lung cancer in Vax-On-Third",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12191419/",
+        "location": "Supplementary Table S2, page 5",
+        "text": "- yes  0.91 (0.43-1.91)  0.812  0.60 (0.27-1.37)  0.233  4.16 (0.81-21.33)  0.087"
+      },
+      "measure": "hazard-ratio",
+      "group": "Booster",
+      "referenceGroup": "No booster",
+      "estimate": 0.91,
+      "confidenceInterval": {
+        "lower": 0.43,
+        "upper": 1.91,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "adjustment": "adjusted",
+      "analysis": "primary",
+      "context": {
+        "location": "Supplementary Table S2, page 4",
+        "text": "Supplementary Table S2. Multivariate analysis of immune-related adverse events in PSM-adjusted population (N=204)"
+      },
+      "nAnalysed": 204,
+      "hypothesisTest": {
+        "pValue": 0.812,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "40563598-events-1",
+      "cohort": "p605-vax-on-third-lung",
+      "endpoint": "Grade 1 to 2 immune-related adverse events",
+      "endpointType": "safety",
+      "population": "Fabbri and colleagues matched 204 people receiving first-line checkpoint inhibitors for metastatic non-small cell lung cancer in Vax-On-Third",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12191419/",
+        "location": "Table 3.",
+        "text": "All types | 37 (36.3%) | 35 (34.3%) | 0.769 | 33 (32.4%) | 25 (24.5%) | 0.214 | 4 (3.9%) | 10 (9.8%) | 0.096"
+      },
+      "analysis": "primary",
+      "assessment": "Events per 100 matched patients during immunotherapy",
+      "groups": [
+        {
+          "group": "No booster",
+          "percent": 32.4
+        },
+        {
+          "group": "Booster",
+          "percent": 24.5
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3.",
+        "text": " | Reference Cohort (N = 102) | Exposed Cohort (N = 102) | p Value | Reference Cohort (N = 102) | Exposed Cohort (N = 102) | p Value | Reference Cohort (N = 102) | Exposed Cohort (N = 102) | p Value"
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "Over a median follow-up period of 5.6 months (IQR 2.8–10.3), we observed 72 irAEs, resulting in an overall incidence rate of 35.3% (95% CI 28.2–42.9). Immune-related toxicities involved 64 (31.4%, 95% CI 25.1–38.2) patients, with 8 (3.9%. 95% CI 3.1–4.8) experiencing two simultaneous or sequential adverse events.",
+        "note": "The table totals count events. Some patients experienced multiple events."
+      },
+      "hypothesisTest": {
+        "pValue": 0.214
+      }
+    },
+    {
+      "id": "40563598-toxicity-1",
+      "cohort": "p605-vax-on-third-lung",
+      "endpoint": "Grade 1 to 2 immune-related adverse events",
+      "endpointType": "safety",
+      "population": "Fabbri and colleagues matched 204 people receiving first-line checkpoint inhibitors for metastatic non-small cell lung cancer in Vax-On-Third",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12191419/",
+        "location": "Supplementary Table S2, page 5",
+        "text": "- yes  0.91 (0.43-1.91)  0.812  0.60 (0.27-1.37)  0.233  4.16 (0.81-21.33)  0.087"
+      },
+      "measure": "hazard-ratio",
+      "group": "Booster",
+      "referenceGroup": "No booster",
+      "estimate": 0.6,
+      "confidenceInterval": {
+        "lower": 0.27,
+        "upper": 1.37,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "adjustment": "adjusted",
+      "analysis": "primary",
+      "context": {
+        "location": "Supplementary Table S2, page 4",
+        "text": "Supplementary Table S2. Multivariate analysis of immune-related adverse events in PSM-adjusted population (N=204)"
+      },
+      "nAnalysed": 204,
+      "hypothesisTest": {
+        "pValue": 0.233,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "40563598-events-2",
+      "cohort": "p605-vax-on-third-lung",
+      "endpoint": "Grade 3 immune-related adverse events",
+      "endpointType": "safety",
+      "population": "Fabbri and colleagues matched 204 people receiving first-line checkpoint inhibitors for metastatic non-small cell lung cancer in Vax-On-Third",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12191419/",
+        "location": "Table 3.",
+        "text": "All types | 37 (36.3%) | 35 (34.3%) | 0.769 | 33 (32.4%) | 25 (24.5%) | 0.214 | 4 (3.9%) | 10 (9.8%) | 0.096"
+      },
+      "analysis": "primary",
+      "assessment": "Events per 100 matched patients during immunotherapy",
+      "groups": [
+        {
+          "group": "No booster",
+          "percent": 3.9
+        },
+        {
+          "group": "Booster",
+          "percent": 9.8
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3.",
+        "text": " | Reference Cohort (N = 102) | Exposed Cohort (N = 102) | p Value | Reference Cohort (N = 102) | Exposed Cohort (N = 102) | p Value | Reference Cohort (N = 102) | Exposed Cohort (N = 102) | p Value"
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "Over a median follow-up period of 5.6 months (IQR 2.8–10.3), we observed 72 irAEs, resulting in an overall incidence rate of 35.3% (95% CI 28.2–42.9). Immune-related toxicities involved 64 (31.4%, 95% CI 25.1–38.2) patients, with 8 (3.9%. 95% CI 3.1–4.8) experiencing two simultaneous or sequential adverse events.",
+        "note": "The table totals count events. Some patients experienced multiple events."
+      },
+      "hypothesisTest": {
+        "pValue": 0.096
+      }
+    },
+    {
+      "id": "40563598-toxicity-2",
+      "cohort": "p605-vax-on-third-lung",
+      "endpoint": "Grade 3 immune-related adverse events",
+      "endpointType": "safety",
+      "population": "Fabbri and colleagues matched 204 people receiving first-line checkpoint inhibitors for metastatic non-small cell lung cancer in Vax-On-Third",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12191419/",
+        "location": "Supplementary Table S2, page 5",
+        "text": "- yes  0.91 (0.43-1.91)  0.812  0.60 (0.27-1.37)  0.233  4.16 (0.81-21.33)  0.087"
+      },
+      "measure": "hazard-ratio",
+      "group": "Booster",
+      "referenceGroup": "No booster",
+      "estimate": 4.16,
+      "confidenceInterval": {
+        "lower": 0.81,
+        "upper": 21.33,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "adjustment": "adjusted",
+      "analysis": "primary",
+      "context": {
+        "location": "Supplementary Table S2, page 4",
+        "text": "Supplementary Table S2. Multivariate analysis of immune-related adverse events in PSM-adjusted population (N=204)"
+      },
+      "nAnalysed": 204,
+      "hypothesisTest": {
+        "pValue": 0.087,
+        "relation": "equal"
+      }
+    }
+  ],
+  "40163689": [
+    {
+      "id": "40163689-line-1-0",
+      "cohort": "p605-punie-metastatic-tnbc",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Punie and colleagues followed 2004 people starting first-line treatment for metastatic triple-negative breast cancer in US electronic records",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11957248/",
+        "location": "Results",
+        "text": "In the overall population, median (95% CI) rwOS was 11.3 (10.7-12.0) months in patients with mTNBC initiating 1L treatment (Figure 3A) and decreased to 9.7 (9.1-10.4) months (2L) and 7.9 (7.0-9.0) months (3L) as patients advanced to subsequent LoTs. Median (95% CI) TTNTD was 4.3 (4.1-4.6) months in 1L (Figure 4A), 4.4 (4.1-4.9) months in 2L, and 3.7 (3.5-4.2) months in 3L."
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "First line",
+          "n": 2004,
+          "median": 11.3,
+          "confidenceInterval": {
+            "lower": 10.7,
+            "upper": 12,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Among 2004 patients who received 1L treatment, 51% (n = 1030) and 26% (n = 524) subsequently received a 2L and 3L treatment, respectively, during the patient identification period, and met the remaining eligibility criteria. Between each LoT, on average about 34% of the patients did not survive to receive next LoT (Figure 1B)."
+      }
+    },
+    {
+      "id": "40163689-line-1-1",
+      "cohort": "p605-punie-metastatic-tnbc",
+      "endpoint": "Time to next treatment or death",
+      "endpointType": "clinical",
+      "population": "Punie and colleagues followed 2004 people starting first-line treatment for metastatic triple-negative breast cancer in US electronic records",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11957248/",
+        "location": "Results",
+        "text": "In the overall population, median (95% CI) rwOS was 11.3 (10.7-12.0) months in patients with mTNBC initiating 1L treatment (Figure 3A) and decreased to 9.7 (9.1-10.4) months (2L) and 7.9 (7.0-9.0) months (3L) as patients advanced to subsequent LoTs. Median (95% CI) TTNTD was 4.3 (4.1-4.6) months in 1L (Figure 4A), 4.4 (4.1-4.9) months in 2L, and 3.7 (3.5-4.2) months in 3L."
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "First line",
+          "n": 2004,
+          "median": 4.3,
+          "confidenceInterval": {
+            "lower": 4.1,
+            "upper": 4.6,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Among 2004 patients who received 1L treatment, 51% (n = 1030) and 26% (n = 524) subsequently received a 2L and 3L treatment, respectively, during the patient identification period, and met the remaining eligibility criteria. Between each LoT, on average about 34% of the patients did not survive to receive next LoT (Figure 1B)."
+      }
+    },
+    {
+      "id": "40163689-line-2-0",
+      "cohort": "p605-punie-metastatic-tnbc1",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Punie and colleagues followed 2004 people starting first-line treatment for metastatic triple-negative breast cancer in US electronic records who reached second line",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11957248/",
+        "location": "Results",
+        "text": "In the overall population, median (95% CI) rwOS was 11.3 (10.7-12.0) months in patients with mTNBC initiating 1L treatment (Figure 3A) and decreased to 9.7 (9.1-10.4) months (2L) and 7.9 (7.0-9.0) months (3L) as patients advanced to subsequent LoTs. Median (95% CI) TTNTD was 4.3 (4.1-4.6) months in 1L (Figure 4A), 4.4 (4.1-4.9) months in 2L, and 3.7 (3.5-4.2) months in 3L."
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Second line",
+          "n": 1030,
+          "median": 9.7,
+          "confidenceInterval": {
+            "lower": 9.1,
+            "upper": 10.4,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Among 2004 patients who received 1L treatment, 51% (n = 1030) and 26% (n = 524) subsequently received a 2L and 3L treatment, respectively, during the patient identification period, and met the remaining eligibility criteria. Between each LoT, on average about 34% of the patients did not survive to receive next LoT (Figure 1B)."
+      }
+    },
+    {
+      "id": "40163689-line-2-1",
+      "cohort": "p605-punie-metastatic-tnbc1",
+      "endpoint": "Time to next treatment or death",
+      "endpointType": "clinical",
+      "population": "Punie and colleagues followed 2004 people starting first-line treatment for metastatic triple-negative breast cancer in US electronic records who reached second line",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11957248/",
+        "location": "Results",
+        "text": "In the overall population, median (95% CI) rwOS was 11.3 (10.7-12.0) months in patients with mTNBC initiating 1L treatment (Figure 3A) and decreased to 9.7 (9.1-10.4) months (2L) and 7.9 (7.0-9.0) months (3L) as patients advanced to subsequent LoTs. Median (95% CI) TTNTD was 4.3 (4.1-4.6) months in 1L (Figure 4A), 4.4 (4.1-4.9) months in 2L, and 3.7 (3.5-4.2) months in 3L."
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Second line",
+          "n": 1030,
+          "median": 4.4,
+          "confidenceInterval": {
+            "lower": 4.1,
+            "upper": 4.9,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Among 2004 patients who received 1L treatment, 51% (n = 1030) and 26% (n = 524) subsequently received a 2L and 3L treatment, respectively, during the patient identification period, and met the remaining eligibility criteria. Between each LoT, on average about 34% of the patients did not survive to receive next LoT (Figure 1B)."
+      }
+    },
+    {
+      "id": "40163689-line-3-0",
+      "cohort": "p605-punie-metastatic-tnbc2",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Punie and colleagues followed 2004 people starting first-line treatment for metastatic triple-negative breast cancer in US electronic records who reached third line",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11957248/",
+        "location": "Results",
+        "text": "In the overall population, median (95% CI) rwOS was 11.3 (10.7-12.0) months in patients with mTNBC initiating 1L treatment (Figure 3A) and decreased to 9.7 (9.1-10.4) months (2L) and 7.9 (7.0-9.0) months (3L) as patients advanced to subsequent LoTs. Median (95% CI) TTNTD was 4.3 (4.1-4.6) months in 1L (Figure 4A), 4.4 (4.1-4.9) months in 2L, and 3.7 (3.5-4.2) months in 3L."
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Third line",
+          "n": 524,
+          "median": 7.9,
+          "confidenceInterval": {
+            "lower": 7,
+            "upper": 9,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Among 2004 patients who received 1L treatment, 51% (n = 1030) and 26% (n = 524) subsequently received a 2L and 3L treatment, respectively, during the patient identification period, and met the remaining eligibility criteria. Between each LoT, on average about 34% of the patients did not survive to receive next LoT (Figure 1B)."
+      }
+    },
+    {
+      "id": "40163689-line-3-1",
+      "cohort": "p605-punie-metastatic-tnbc2",
+      "endpoint": "Time to next treatment or death",
+      "endpointType": "clinical",
+      "population": "Punie and colleagues followed 2004 people starting first-line treatment for metastatic triple-negative breast cancer in US electronic records who reached third line",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11957248/",
+        "location": "Results",
+        "text": "In the overall population, median (95% CI) rwOS was 11.3 (10.7-12.0) months in patients with mTNBC initiating 1L treatment (Figure 3A) and decreased to 9.7 (9.1-10.4) months (2L) and 7.9 (7.0-9.0) months (3L) as patients advanced to subsequent LoTs. Median (95% CI) TTNTD was 4.3 (4.1-4.6) months in 1L (Figure 4A), 4.4 (4.1-4.9) months in 2L, and 3.7 (3.5-4.2) months in 3L."
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Third line",
+          "n": 524,
+          "median": 3.7,
+          "confidenceInterval": {
+            "lower": 3.5,
+            "upper": 4.2,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Among 2004 patients who received 1L treatment, 51% (n = 1030) and 26% (n = 524) subsequently received a 2L and 3L treatment, respectively, during the patient identification period, and met the remaining eligibility criteria. Between each LoT, on average about 34% of the patients did not survive to receive next LoT (Figure 1B)."
+      }
+    },
+    {
+      "id": "40163689-era-os",
+      "cohort": "p605-punie-metastatic-tnbc",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Punie and colleagues followed 2004 people starting first-line treatment for metastatic triple-negative breast cancer in US electronic records",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11957248/",
+        "location": "Results",
+        "text": "Median (95% CI) 5-year survival was 10.9 (10.3-11.6) months in the early cohort and 11.9 (10.7-13.1) months in the late cohort for those who received 1L treatment (Figure 3B). HR (95% CI) after adjustment for confounding factors was 0.87 (0.78-0.96)."
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "2011 to 2017",
+          "n": 1071,
+          "median": 10.9,
+          "confidenceInterval": {
+            "lower": 10.3,
+            "upper": 11.6,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "2018 to 2022",
+          "n": 933,
+          "median": 11.9,
+          "confidenceInterval": {
+            "lower": 10.7,
+            "upper": 13.1,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Among patients with mTNBC, 53% (n = 1071) and 47% (n = 933) of patients were diagnosed before and after 2018, respectively."
+      }
+    },
+    {
+      "id": "40163689-era-hr",
+      "cohort": "p605-punie-metastatic-tnbc",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Punie and colleagues followed 2004 people starting first-line treatment for metastatic triple-negative breast cancer in US electronic records",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11957248/",
+        "location": "Results",
+        "text": "Median (95% CI) 5-year survival was 10.9 (10.3-11.6) months in the early cohort and 11.9 (10.7-13.1) months in the late cohort for those who received 1L treatment (Figure 3B). HR (95% CI) after adjustment for confounding factors was 0.87 (0.78-0.96)."
+      },
+      "measure": "hazard-ratio",
+      "group": "2018 to 2022",
+      "referenceGroup": "2011 to 2017",
+      "estimate": 0.87,
+      "confidenceInterval": {
+        "lower": 0.78,
+        "upper": 0.96,
+        "levelPercent": 95
+      },
+      "timeOrigin": "start-of-treatment",
+      "adjustment": "adjusted",
+      "context": {
+        "location": "Results",
+        "text": "Among patients with mTNBC, 53% (n = 1071) and 47% (n = 933) of patients were diagnosed before and after 2018, respectively."
+      }
+    },
+    {
+      "id": "40163689-status-0",
+      "cohort": "p605-punie-metastatic-tnbc",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Punie and colleagues followed 2004 people starting first-line treatment for metastatic triple-negative breast cancer in US electronic records",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11957248/",
+        "location": "Results",
+        "text": "Subgroup analyses of rwOS and TTNTD for patients who had received 1L treatment for mTNBC, including across age groups, PD-L1 status, HER2-IHC0 and HER2-low (IHC1+ or IHC2+/ISH-) status, ECOG performance status, and disease type (de novo metastatic and recurrent), are presented in Figure 5. Median rwOS (95% CI) among patients with an ECOG performance status ≥2 and ≤1 was 5.7 (4.4-7.0) months and 12.2 (11.3-13.1) months, respectively, and in patients with PD-L1 positive and negative disease at index date, was 15.1 (10.7-21.4) months and 10.1 (7.8-11.3) months, respectively. Similar results were observed for TTNTD."
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "ECOG at least 2",
+          "n": 254,
+          "median": 5.7,
+          "confidenceInterval": {
+            "lower": 4.4,
+            "upper": 7,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 1.",
+        "text": "≥2 | 254 (13) | 126 (12) | 128 (14)"
+      },
+      "subgroup": {
+        "definition": "ECOG at least 2",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "40163689-status-1",
+      "cohort": "p605-punie-metastatic-tnbc",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Punie and colleagues followed 2004 people starting first-line treatment for metastatic triple-negative breast cancer in US electronic records",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11957248/",
+        "location": "Results",
+        "text": "Subgroup analyses of rwOS and TTNTD for patients who had received 1L treatment for mTNBC, including across age groups, PD-L1 status, HER2-IHC0 and HER2-low (IHC1+ or IHC2+/ISH-) status, ECOG performance status, and disease type (de novo metastatic and recurrent), are presented in Figure 5. Median rwOS (95% CI) among patients with an ECOG performance status ≥2 and ≤1 was 5.7 (4.4-7.0) months and 12.2 (11.3-13.1) months, respectively, and in patients with PD-L1 positive and negative disease at index date, was 15.1 (10.7-21.4) months and 10.1 (7.8-11.3) months, respectively. Similar results were observed for TTNTD."
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "ECOG 0 to 1",
+          "n": 1252,
+          "median": 12.2,
+          "confidenceInterval": {
+            "lower": 11.3,
+            "upper": 13.1,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 1.",
+        "text": "0-1 | 1252 (62) | 584 (54) | 668 (72)"
+      },
+      "subgroup": {
+        "definition": "ECOG 0 to 1",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "40163689-status-2",
+      "cohort": "p605-punie-metastatic-tnbc",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Punie and colleagues followed 2004 people starting first-line treatment for metastatic triple-negative breast cancer in US electronic records",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11957248/",
+        "location": "Results",
+        "text": "Subgroup analyses of rwOS and TTNTD for patients who had received 1L treatment for mTNBC, including across age groups, PD-L1 status, HER2-IHC0 and HER2-low (IHC1+ or IHC2+/ISH-) status, ECOG performance status, and disease type (de novo metastatic and recurrent), are presented in Figure 5. Median rwOS (95% CI) among patients with an ECOG performance status ≥2 and ≤1 was 5.7 (4.4-7.0) months and 12.2 (11.3-13.1) months, respectively, and in patients with PD-L1 positive and negative disease at index date, was 15.1 (10.7-21.4) months and 10.1 (7.8-11.3) months, respectively. Similar results were observed for TTNTD."
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "PD-L1 positive",
+          "n": 70,
+          "median": 15.1,
+          "confidenceInterval": {
+            "lower": 10.7,
+            "upper": 21.4,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 1.",
+        "text": "Positive | 70 (37) | 3 (16) | 67 (39)"
+      },
+      "subgroup": {
+        "definition": "PD-L1 positive",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "40163689-status-3",
+      "cohort": "p605-punie-metastatic-tnbc",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Punie and colleagues followed 2004 people starting first-line treatment for metastatic triple-negative breast cancer in US electronic records",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11957248/",
+        "location": "Results",
+        "text": "Subgroup analyses of rwOS and TTNTD for patients who had received 1L treatment for mTNBC, including across age groups, PD-L1 status, HER2-IHC0 and HER2-low (IHC1+ or IHC2+/ISH-) status, ECOG performance status, and disease type (de novo metastatic and recurrent), are presented in Figure 5. Median rwOS (95% CI) among patients with an ECOG performance status ≥2 and ≤1 was 5.7 (4.4-7.0) months and 12.2 (11.3-13.1) months, respectively, and in patients with PD-L1 positive and negative disease at index date, was 15.1 (10.7-21.4) months and 10.1 (7.8-11.3) months, respectively. Similar results were observed for TTNTD."
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "PD-L1 negative",
+          "n": 120,
+          "median": 10.1,
+          "confidenceInterval": {
+            "lower": 7.8,
+            "upper": 11.3,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 1.",
+        "text": "Negative | 120 (63) | 16 (84) | 104 (61)"
+      },
+      "subgroup": {
+        "definition": "PD-L1 negative",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "40163689-received-second",
+      "cohort": "p605-punie-metastatic-tnbc",
+      "endpoint": "Receipt of second line treatment",
+      "endpointType": "clinical",
+      "population": "Punie and colleagues followed 2004 people starting first-line treatment for metastatic triple-negative breast cancer in US electronic records",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11957248/",
+        "location": "Results",
+        "text": "Among 2004 patients who received 1L treatment, 51% (n = 1030) and 26% (n = 524) subsequently received a 2L and 3L treatment, respectively, during the patient identification period, and met the remaining eligibility criteria. Between each LoT, on average about 34% of the patients did not survive to receive next LoT (Figure 1B)."
+      },
+      "assessment": "During the patient identification period",
+      "groups": [
+        {
+          "group": "First-line cohort",
+          "numerator": 1030,
+          "denominator": 2004,
+          "percent": 51
+        }
+      ]
+    },
+    {
+      "id": "40163689-received-third",
+      "cohort": "p605-punie-metastatic-tnbc",
+      "endpoint": "Receipt of third line treatment",
+      "endpointType": "clinical",
+      "population": "Punie and colleagues followed 2004 people starting first-line treatment for metastatic triple-negative breast cancer in US electronic records",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11957248/",
+        "location": "Results",
+        "text": "Among 2004 patients who received 1L treatment, 51% (n = 1030) and 26% (n = 524) subsequently received a 2L and 3L treatment, respectively, during the patient identification period, and met the remaining eligibility criteria. Between each LoT, on average about 34% of the patients did not survive to receive next LoT (Figure 1B)."
+      },
+      "assessment": "During the patient identification period",
+      "groups": [
+        {
+          "group": "First-line cohort",
+          "numerator": 524,
+          "denominator": 2004,
+          "percent": 26
+        }
+      ]
+    }
+  ],
+  "40069204": [
+    {
+      "id": "40069204-ever",
+      "cohort": "p605-bar-repeat-her2",
+      "endpoint": "At least one HER2-low result",
+      "endpointType": "biomarker",
+      "population": "Bar and colleagues reviewed biopsies from 512 people diagnosed with triple-negative breast cancer",
+      "groupBasis": "measured-characteristic",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11897376/",
+        "location": "Results",
+        "text": "We first examined the likelihood of obtaining a HER2-low result based on the total number of Bxs conducted per patient (Fig. 2a). The proportion of patients with a detected HER2-low result increased as the number of Bxs per patient increased. While 59% (116/196, 95% CI 52–66%) of patients with only one eligible Bx had a detected HER2-low result, 74% (170/231, 95% CI 67–79%) of patients with a total of 2 Bxs and 83% of patients with a total of 3 (40/48, 95% CI 68–93%) or 4 (24 /29, 95% CI 64–94%) Bxs had a detected HER2-low result. All 8 patients (100%) with 5 or more Bxs in our dataset had a detected HER2-low result."
+      },
+      "assessment": "Across all eligible biopsies",
+      "groups": [
+        {
+          "group": "One biopsy",
+          "numerator": 116,
+          "denominator": 196,
+          "percent": 59,
+          "confidenceInterval": {
+            "lower": 52,
+            "upper": 66,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Two biopsies",
+          "numerator": 170,
+          "denominator": 231,
+          "percent": 74,
+          "confidenceInterval": {
+            "lower": 67,
+            "upper": 79,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Three biopsies",
+          "numerator": 40,
+          "denominator": 48,
+          "percent": 83,
+          "confidenceInterval": {
+            "lower": 68,
+            "upper": 93,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Four biopsies",
+          "numerator": 24,
+          "denominator": 29,
+          "percent": 83,
+          "confidenceInterval": {
+            "lower": 64,
+            "upper": 94,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Five or more biopsies",
+          "numerator": 8,
+          "denominator": 8,
+          "percent": 100
+        }
+      ],
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "The proportion of patients with at least one HER2-low result increased as the number of successive Bxs increased [59%, 73%, 83%, 83%, and 100% when 1 (196 patients), 2 (231 patients), 3 (48 patients), 4 (29 patients), and ≥ 5 (8 patients) Bxs were obtained, respectively].",
+        "note": "The abstract reports 73% for two biopsies. The count in Results rounds to 74%."
+      }
+    },
+    {
+      "id": "40069204-new-0",
+      "cohort": "p605-bar-repeat-her2",
+      "endpoint": "First HER2-low result",
+      "endpointType": "biomarker",
+      "population": "Bar and colleagues reviewed biopsies from 512 people diagnosed with triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11897376/",
+        "location": "Results",
+        "text": "Subsequently, we assessed the incremental value of each successive Bx in detecting new HER2-low results for patients who previously had only HER2-0 results and were deemed ineligible for T-DXd. With each successive Bx, a new HER2-low result was identified for one-third of patients who previously had only HER2-0 results (Fig. 2c). Among the 512 patients who underwent at least one Bx, 206 patients had a HER2-0 result in their first Bx. Out of those, 126 patients proceeded to a second Bx, and 41 (33%) had a detected HER2-low result in the second Bx. Among the 24 patients without prior HER2-low results who underwent a third Bx, 8 (33%) had their first detected HER2-low result in the third Bx. Similarly, out of the 8 patients with prior only HER2-0 results who underwent a fourth Bx, 3 (38%) had a first HER2-low result in the fourth Bx. The remaining 5 patients, who had undergone four Bxs and had no previously detected HER2-low results, did not undergo additional Bxs (Fig. 2c)."
+      },
+      "assessment": "Second biopsy after exclusively HER2-zero results",
+      "groups": [
+        {
+          "group": "Second biopsy",
+          "numerator": 41,
+          "denominator": 126,
+          "percent": 33
+        }
+      ]
+    },
+    {
+      "id": "40069204-new-1",
+      "cohort": "p605-bar-repeat-her2",
+      "endpoint": "First HER2-low result",
+      "endpointType": "biomarker",
+      "population": "Bar and colleagues reviewed biopsies from 512 people diagnosed with triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11897376/",
+        "location": "Results",
+        "text": "Subsequently, we assessed the incremental value of each successive Bx in detecting new HER2-low results for patients who previously had only HER2-0 results and were deemed ineligible for T-DXd. With each successive Bx, a new HER2-low result was identified for one-third of patients who previously had only HER2-0 results (Fig. 2c). Among the 512 patients who underwent at least one Bx, 206 patients had a HER2-0 result in their first Bx. Out of those, 126 patients proceeded to a second Bx, and 41 (33%) had a detected HER2-low result in the second Bx. Among the 24 patients without prior HER2-low results who underwent a third Bx, 8 (33%) had their first detected HER2-low result in the third Bx. Similarly, out of the 8 patients with prior only HER2-0 results who underwent a fourth Bx, 3 (38%) had a first HER2-low result in the fourth Bx. The remaining 5 patients, who had undergone four Bxs and had no previously detected HER2-low results, did not undergo additional Bxs (Fig. 2c)."
+      },
+      "assessment": "Third biopsy after exclusively HER2-zero results",
+      "groups": [
+        {
+          "group": "Third biopsy",
+          "numerator": 8,
+          "denominator": 24,
+          "percent": 33
+        }
+      ]
+    },
+    {
+      "id": "40069204-new-2",
+      "cohort": "p605-bar-repeat-her2",
+      "endpoint": "First HER2-low result",
+      "endpointType": "biomarker",
+      "population": "Bar and colleagues reviewed biopsies from 512 people diagnosed with triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11897376/",
+        "location": "Results",
+        "text": "Subsequently, we assessed the incremental value of each successive Bx in detecting new HER2-low results for patients who previously had only HER2-0 results and were deemed ineligible for T-DXd. With each successive Bx, a new HER2-low result was identified for one-third of patients who previously had only HER2-0 results (Fig. 2c). Among the 512 patients who underwent at least one Bx, 206 patients had a HER2-0 result in their first Bx. Out of those, 126 patients proceeded to a second Bx, and 41 (33%) had a detected HER2-low result in the second Bx. Among the 24 patients without prior HER2-low results who underwent a third Bx, 8 (33%) had their first detected HER2-low result in the third Bx. Similarly, out of the 8 patients with prior only HER2-0 results who underwent a fourth Bx, 3 (38%) had a first HER2-low result in the fourth Bx. The remaining 5 patients, who had undergone four Bxs and had no previously detected HER2-low results, did not undergo additional Bxs (Fig. 2c)."
+      },
+      "assessment": "Fourth biopsy after exclusively HER2-zero results",
+      "groups": [
+        {
+          "group": "Fourth biopsy",
+          "numerator": 3,
+          "denominator": 8,
+          "percent": 38
+        }
+      ]
+    },
+    {
+      "id": "40069204-discordance-0",
+      "cohort": "p605-bar-repeat-her2",
+      "endpoint": "Discordant HER2 status",
+      "endpointType": "biomarker",
+      "population": "Bar and colleagues reviewed biopsies from 512 people diagnosed with triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11897376/",
+        "location": "Results",
+        "text": "HER2 status discordance was evaluated in three different sets of matched Bxs: core-surgical matched Bxs, early-metastatic matched Bxs, and two metastatic matched Bxs. Among 242 patients with core-surgical matched Bxs, HER2 status discordance was observed in 64 (26%) patients. Of those 64, HER2 status changed from 0 to low in 55% of the patients, from low to 0 in 44%, and from low to 3+ in 1% of the patients (Fig. 3b). When evaluating patients separately based on whether they received neoadjuvant therapy or had surgery as their primary intervention, similar proportions of HER2 status discordance were observed between core-surgical matched Bxs (25% and 28% of cases, respectively; Fig. 3c). Among 71 patients with early-metastatic matched Bxs, HER2 status discordance was seen in 31 (44%) patients. For the majority of those patients, HER2 status changed from low to 0. Finally, among 49 patients with two metastatic matched Bxs, HER2 status discordance was observed in 16 (33%) patients (Fig. 3b), with HER2 status changing from 0 to low for the majority of patients. HER2 status switch from HER2-low to HER2-positive, was observed in one patient (1%) in the core-surgical matched biopsies analysis, two patients (6%) in the early-metastatic matched biopsies analysis, and one patient (6%) in the matched two metastatic biopsies (Fig. 3b)."
+      },
+      "assessment": "Matched biopsy pairs",
+      "groups": [
+        {
+          "group": "Core and surgical",
+          "numerator": 64,
+          "denominator": 242,
+          "percent": 26
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "While the observed discordance in HER2 status between core-surgical matched Bxs or between two metastatic matched Bxs did not reach statistical significance (p = 0.45 and p = 0.3, respectively), significant discordance in HER2 status was observed between early-metastatic matched biopsies (p = 0.026; Fig. 3b). HER2 status discordance between core-surgical matched biopsies remained nonsignificant, regardless of whether neoadjuvant therapy was administered or not (p = 0.78 and p = 0.58, respectively; Fig. 3c)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.45
+      }
+    },
+    {
+      "id": "40069204-discordance-1",
+      "cohort": "p605-bar-repeat-her2",
+      "endpoint": "Discordant HER2 status",
+      "endpointType": "biomarker",
+      "population": "Bar and colleagues reviewed biopsies from 512 people diagnosed with triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11897376/",
+        "location": "Results",
+        "text": "HER2 status discordance was evaluated in three different sets of matched Bxs: core-surgical matched Bxs, early-metastatic matched Bxs, and two metastatic matched Bxs. Among 242 patients with core-surgical matched Bxs, HER2 status discordance was observed in 64 (26%) patients. Of those 64, HER2 status changed from 0 to low in 55% of the patients, from low to 0 in 44%, and from low to 3+ in 1% of the patients (Fig. 3b). When evaluating patients separately based on whether they received neoadjuvant therapy or had surgery as their primary intervention, similar proportions of HER2 status discordance were observed between core-surgical matched Bxs (25% and 28% of cases, respectively; Fig. 3c). Among 71 patients with early-metastatic matched Bxs, HER2 status discordance was seen in 31 (44%) patients. For the majority of those patients, HER2 status changed from low to 0. Finally, among 49 patients with two metastatic matched Bxs, HER2 status discordance was observed in 16 (33%) patients (Fig. 3b), with HER2 status changing from 0 to low for the majority of patients. HER2 status switch from HER2-low to HER2-positive, was observed in one patient (1%) in the core-surgical matched biopsies analysis, two patients (6%) in the early-metastatic matched biopsies analysis, and one patient (6%) in the matched two metastatic biopsies (Fig. 3b)."
+      },
+      "assessment": "Matched biopsy pairs",
+      "groups": [
+        {
+          "group": "Early and metastatic",
+          "numerator": 31,
+          "denominator": 71,
+          "percent": 44
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "While the observed discordance in HER2 status between core-surgical matched Bxs or between two metastatic matched Bxs did not reach statistical significance (p = 0.45 and p = 0.3, respectively), significant discordance in HER2 status was observed between early-metastatic matched biopsies (p = 0.026; Fig. 3b). HER2 status discordance between core-surgical matched biopsies remained nonsignificant, regardless of whether neoadjuvant therapy was administered or not (p = 0.78 and p = 0.58, respectively; Fig. 3c)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.026
+      }
+    },
+    {
+      "id": "40069204-discordance-2",
+      "cohort": "p605-bar-repeat-her2",
+      "endpoint": "Discordant HER2 status",
+      "endpointType": "biomarker",
+      "population": "Bar and colleagues reviewed biopsies from 512 people diagnosed with triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11897376/",
+        "location": "Results",
+        "text": "HER2 status discordance was evaluated in three different sets of matched Bxs: core-surgical matched Bxs, early-metastatic matched Bxs, and two metastatic matched Bxs. Among 242 patients with core-surgical matched Bxs, HER2 status discordance was observed in 64 (26%) patients. Of those 64, HER2 status changed from 0 to low in 55% of the patients, from low to 0 in 44%, and from low to 3+ in 1% of the patients (Fig. 3b). When evaluating patients separately based on whether they received neoadjuvant therapy or had surgery as their primary intervention, similar proportions of HER2 status discordance were observed between core-surgical matched Bxs (25% and 28% of cases, respectively; Fig. 3c). Among 71 patients with early-metastatic matched Bxs, HER2 status discordance was seen in 31 (44%) patients. For the majority of those patients, HER2 status changed from low to 0. Finally, among 49 patients with two metastatic matched Bxs, HER2 status discordance was observed in 16 (33%) patients (Fig. 3b), with HER2 status changing from 0 to low for the majority of patients. HER2 status switch from HER2-low to HER2-positive, was observed in one patient (1%) in the core-surgical matched biopsies analysis, two patients (6%) in the early-metastatic matched biopsies analysis, and one patient (6%) in the matched two metastatic biopsies (Fig. 3b)."
+      },
+      "assessment": "Matched biopsy pairs",
+      "groups": [
+        {
+          "group": "Two metastatic",
+          "numerator": 16,
+          "denominator": 49,
+          "percent": 33
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "While the observed discordance in HER2 status between core-surgical matched Bxs or between two metastatic matched Bxs did not reach statistical significance (p = 0.45 and p = 0.3, respectively), significant discordance in HER2 status was observed between early-metastatic matched biopsies (p = 0.026; Fig. 3b). HER2 status discordance between core-surgical matched biopsies remained nonsignificant, regardless of whether neoadjuvant therapy was administered or not (p = 0.78 and p = 0.58, respectively; Fig. 3c)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.3
+      }
+    }
+  ]
+}

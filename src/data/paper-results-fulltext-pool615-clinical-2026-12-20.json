@@ -1,0 +1,1405 @@
+{
+  "37574511": [
+    {
+      "id": "37574511-pfs-irc-hr",
+      "cohort": "p615-envonalkib-itt",
+      "endpoint": "IRC-assessed progression-free survival (PFS)",
+      "endpointType": "surrogate",
+      "population": "Treatment-naive advanced ALK-positive NSCLC (NCT04009317, ITT population)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "analysisMethod": "itt",
+      "reader": "central",
+      "timeOrigin": "randomization",
+      "nAnalysed": 264,
+      "followUp": {
+        "statistic": "median",
+        "value": 28.48,
+        "unit": "months"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Envonalkib",
+      "referenceGroup": "Crizotinib",
+      "estimate": 0.47,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.34,
+        "upper": 0.64
+      },
+      "hypothesisTest": {
+        "test": "stratified-log-rank",
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10423717/",
+        "location": "Results › Efficacy in the ITT population",
+        "text": "As shown in Fig. 2, the median independent review committee (IRC)-assessed PFS was significantly prolonged with envonalkib compared with crizotinib (median, 24.87 (95% confidence intervals [CI]: 15.64–30.36) vs. 11.60 (95% CI: 8.28–13.73) months; hazard ratio [HR] = 0.47, 95% CI: 0.34–0.64; log-rank p < 0.0001)."
+      },
+      "context": {
+        "location": "Results › Screening; Results › Efficacy in the ITT population",
+        "text": "Totally 317 NSCLC patients were screened, and 264 underwent randomization, including 131 and 133 in the envonalkib and crizotinib groups, respectively, both in the intent-to-treat (ITT) population and the safety set (SS).…At the data cutoff date of August 31, 2022, the median follow-up durations in the envonalkib and crizotinib groups were 28.48 (95% CI, 26.58–30.32) and 28.55 (95% CI, 26.64–32.13) months, respectively."
+      }
+    },
+    {
+      "id": "37574511-pfs-irc-median",
+      "cohort": "p615-envonalkib-itt",
+      "endpoint": "IRC-assessed median progression-free survival (PFS)",
+      "endpointType": "surrogate",
+      "population": "Treatment-naive advanced ALK-positive NSCLC (NCT04009317, ITT population)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "analysisMethod": "itt",
+      "reader": "central",
+      "timeOrigin": "randomization",
+      "nAnalysed": 264,
+      "followUp": {
+        "statistic": "median",
+        "value": 28.48,
+        "unit": "months"
+      },
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Envonalkib",
+          "n": 131,
+          "median": 24.87,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 15.64,
+            "upper": 30.36
+          }
+        },
+        {
+          "group": "Crizotinib",
+          "n": 133,
+          "median": 11.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.28,
+            "upper": 13.73
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10423717/",
+        "location": "Results › Efficacy in the ITT population",
+        "text": "As shown in Fig. 2, the median independent review committee (IRC)-assessed PFS was significantly prolonged with envonalkib compared with crizotinib (median, 24.87 (95% confidence intervals [CI]: 15.64–30.36) vs. 11.60 (95% CI: 8.28–13.73) months; hazard ratio [HR] = 0.47, 95% CI: 0.34–0.64; log-rank p < 0.0001)."
+      },
+      "context": {
+        "location": "Results › Screening; Results › Efficacy in the ITT population",
+        "text": "Totally 317 NSCLC patients were screened, and 264 underwent randomization, including 131 and 133 in the envonalkib and crizotinib groups, respectively, both in the intent-to-treat (ITT) population and the safety set (SS).…At the data cutoff date of August 31, 2022, the median follow-up durations in the envonalkib and crizotinib groups were 28.48 (95% CI, 26.58–30.32) and 28.55 (95% CI, 26.64–32.13) months, respectively."
+      }
+    },
+    {
+      "id": "37574511-pfs-inv-hr",
+      "cohort": "p615-envonalkib-itt",
+      "endpoint": "Investigator-assessed progression-free survival (PFS)",
+      "endpointType": "surrogate",
+      "population": "Treatment-naive advanced ALK-positive NSCLC (NCT04009317, ITT population)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "analysisMethod": "itt",
+      "reader": "local",
+      "timeOrigin": "randomization",
+      "nAnalysed": 264,
+      "followUp": {
+        "statistic": "median",
+        "value": 28.48,
+        "unit": "months"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Envonalkib",
+      "referenceGroup": "Crizotinib",
+      "estimate": 0.42,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.3,
+        "upper": 0.58
+      },
+      "hypothesisTest": {
+        "test": "stratified-log-rank",
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10423717/",
+        "location": "Results › Efficacy in the ITT population",
+        "text": "The investigator-assessed PFS was also significantly longer in the envonalkib group than in the crizotinib group (median, 28.71 vs. 11.96 months; HR = 0.42, 95% CI: 0.30–0.58, log-rank p < 0.0001)."
+      },
+      "context": {
+        "location": "Results › Screening; Results › Efficacy in the ITT population",
+        "text": "Totally 317 NSCLC patients were screened, and 264 underwent randomization, including 131 and 133 in the envonalkib and crizotinib groups, respectively, both in the intent-to-treat (ITT) population and the safety set (SS).…At the data cutoff date of August 31, 2022, the median follow-up durations in the envonalkib and crizotinib groups were 28.48 (95% CI, 26.58–30.32) and 28.55 (95% CI, 26.64–32.13) months, respectively."
+      }
+    },
+    {
+      "id": "37574511-pfs-subgroups-consistent",
+      "cohort": "p615-envonalkib-itt",
+      "endpoint": "IRC-assessed progression-free survival across prespecified subgroups",
+      "endpointType": "surrogate",
+      "population": "Treatment-naive advanced ALK-positive NSCLC (NCT04009317, ITT population)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 264,
+      "kind": "effect-modification-claim",
+      "contrast": "Envonalkib versus crizotinib",
+      "modifier": "Prespecified baseline patient features and stratification parameters",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Baseline patient features (Fig. 3)",
+        "Stratification parameters (Fig. 3)"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Fig. 3",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10423717/",
+        "location": "Results › Efficacy in the ITT population",
+        "text": "The HR values favored envonalkib over crizotinib across all prespecified subgroups based on baseline patient features and stratification parameters (Fig. 3)."
+      },
+      "context": {
+        "location": "Results › Screening",
+        "text": "Totally 317 NSCLC patients were screened, and 264 underwent randomization, including 131 and 133 in the envonalkib and crizotinib groups, respectively, both in the intent-to-treat (ITT) population and the safety set (SS)."
+      }
+    },
+    {
+      "id": "37574511-orr-irc",
+      "cohort": "p615-envonalkib-itt",
+      "endpoint": "IRC-assessed confirmed objective response rate (ORR)",
+      "endpointType": "surrogate",
+      "population": "Treatment-naive advanced ALK-positive NSCLC (NCT04009317, ITT population)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "assessment": "Confirmed objective response (CR or PR) per RECIST 1.1 assessed by independent review committee",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Envonalkib",
+          "numerator": 107,
+          "denominator": 131,
+          "percent": 81.68
+        },
+        {
+          "group": "Crizotinib",
+          "numerator": 94,
+          "denominator": 133,
+          "percent": 70.68
+        }
+      ],
+      "hypothesisTest": {
+        "test": "cmh",
+        "pValue": 0.056,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10423717/",
+        "location": "Table 2",
+        "text": "Confirmed ORR | 107 (81.68) | 94 (70.68) | 0.056"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Envonalkib (N\u2009=\u2009131) | Crizotinib (N\u2009=\u2009133) | p value"
+      }
+    },
+    {
+      "id": "37574511-os-hr",
+      "cohort": "p615-envonalkib-itt",
+      "endpoint": "Overall survival (OS)",
+      "endpointType": "clinical",
+      "population": "Treatment-naive advanced ALK-positive NSCLC (NCT04009317, ITT population)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "analysisMethod": "itt",
+      "timeOrigin": "randomization",
+      "nAnalysed": 264,
+      "nEvents": 50,
+      "followUp": {
+        "statistic": "median",
+        "value": 28.48,
+        "unit": "months"
+      },
+      "maturity": {
+        "eventsObserved": 50,
+        "final": false,
+        "note": "Overall survival data were immature with 50 deaths total"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Envonalkib",
+      "referenceGroup": "Crizotinib",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.48,
+        "upper": 1.47
+      },
+      "hypothesisTest": {
+        "test": "stratified-log-rank",
+        "pValue": 0.5741,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10423717/",
+        "location": "Results › Efficacy in the ITT population",
+        "text": "Data of the overall survival (OS) was immature, with deaths occurring in a total of 50 participants in the ITT population (23 [17.56%] and 27 [20.3%] participants in the envonalkib and crizotinib groups, respectively). The median OS was NR in both groups (HR = 0.84, 95% CI: 0.48–1.47; log-rank p = 0.5741)."
+      },
+      "context": {
+        "location": "Results › Screening; Results › Efficacy in the ITT population",
+        "text": "Totally 317 NSCLC patients were screened, and 264 underwent randomization, including 131 and 133 in the envonalkib and crizotinib groups, respectively, both in the intent-to-treat (ITT) population and the safety set (SS).…At the data cutoff date of August 31, 2022, the median follow-up durations in the envonalkib and crizotinib groups were 28.48 (95% CI, 26.58–30.32) and 28.55 (95% CI, 26.64–32.13) months, respectively."
+      }
+    },
+    {
+      "id": "37574511-os-24m",
+      "cohort": "p615-envonalkib-itt",
+      "endpoint": "24-month overall survival rate",
+      "endpointType": "clinical",
+      "population": "Treatment-naive advanced ALK-positive NSCLC (NCT04009317, ITT population)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 264,
+      "nEvents": 50,
+      "followUp": {
+        "statistic": "median",
+        "value": 28.48,
+        "unit": "months"
+      },
+      "maturity": {
+        "eventsObserved": 50,
+        "final": false,
+        "note": "Overall survival data were immature with 50 deaths total"
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "Envonalkib",
+          "n": 131,
+          "percent": 78.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 67.7,
+            "upper": 85.9
+          }
+        },
+        {
+          "group": "Crizotinib",
+          "n": 133,
+          "percent": 75.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 64.3,
+            "upper": 82.9
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10423717/",
+        "location": "Results › Efficacy in the ITT population",
+        "text": "The 24-month OS rates were 78.4% (95% CI, 67.7–85.9%) and 75.0% (95% CI, 64.3–82.9%) in the envonalkib and crizotinib groups, respectively."
+      },
+      "context": {
+        "location": "Results › Screening; Results › Efficacy in the ITT population",
+        "text": "Totally 317 NSCLC patients were screened, and 264 underwent randomization, including 131 and 133 in the envonalkib and crizotinib groups, respectively, both in the intent-to-treat (ITT) population and the safety set (SS).…At the data cutoff date of August 31, 2022, the median follow-up durations in the envonalkib and crizotinib groups were 28.48 (95% CI, 26.58–30.32) and 28.55 (95% CI, 26.64–32.13) months, respectively.…Data of the overall survival (OS) was immature, with deaths occurring in a total of 50 participants in the ITT population (23 [17.56%] and 27 [20.3%] participants in the envonalkib and crizotinib groups, respectively)."
+      }
+    },
+    {
+      "id": "37574511-cns-orr-target",
+      "cohort": "p615-envonalkib-cns-target",
+      "endpoint": "IRC-assessed confirmed intracranial objective response rate (CNS-ORR)",
+      "endpointType": "surrogate",
+      "population": "Treatment-naive advanced ALK-positive NSCLC with baseline intracranial target lesions (NCT04009317)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Participants with baseline intracranial target lesions (n = 40)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "assessment": "Intracranial CR or PR per RANO-BM criteria assessed by independent review committee",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Envonalkib",
+          "numerator": 15,
+          "denominator": 19,
+          "percent": 78.95
+        },
+        {
+          "group": "Crizotinib",
+          "numerator": 5,
+          "denominator": 21,
+          "percent": 23.81
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0012,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10423717/",
+        "location": "Supplementary Materials, Table S1 (41392_2023_1538_MOESM1_ESM.docx page 1)",
+        "text": "Confirmed ORR | 15 (78.95) | 5 (23.81)"
+      },
+      "context": {
+        "location": "Supplementary Materials, Table S1 (41392_2023_1538_MOESM1_ESM.docx page 1)",
+        "text": "Envonalkib (N=19) | Crizotinib (N=21)…P value | 0.0012"
+      }
+    },
+    {
+      "id": "37574511-cns-ttp-any",
+      "cohort": "p615-envonalkib-cns-any",
+      "endpoint": "IRC-assessed CNS time to progression (CNS-TTP) in baseline brain metastases",
+      "endpointType": "surrogate",
+      "population": "Treatment-naive advanced ALK-positive NSCLC with baseline brain metastases (NCT04009317)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Participants with brain metastases at baseline (n = 88)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "timeOrigin": "randomization",
+      "nAnalysed": 88,
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Envonalkib",
+          "median": 30.32
+        },
+        {
+          "group": "Crizotinib",
+          "median": 8.28
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10423717/",
+        "location": "Results › Efficacy in participants based on baseline intracranial lesions",
+        "text": "In participants with brain metastases at baseline, the benefit of envonalkib over crizotinib in IRC-assessed CNS-TTP (median, 30.32 vs. 8.28 months; p = 0.0001) was also observed (Supplementary Fig. 2)."
+      },
+      "context": {
+        "location": "Results › Efficacy in participants based on baseline intracranial lesions",
+        "text": "Totally 88 (33.33%) participants had brain metastases at baseline, among whom 40 (15.15%) had intracranial target lesions."
+      }
+    },
+    {
+      "id": "37574511-brain-met-incidence-no-cns",
+      "cohort": "p615-envonalkib-no-cns",
+      "endpoint": "IRC-assessed incidence of brain metastasis during treatment",
+      "endpointType": "surrogate",
+      "population": "Treatment-naive advanced ALK-positive NSCLC without baseline brain metastases (NCT04009317)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Participants without brain metastasis at baseline",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "assessment": "IRC-assessed incidence of brain metastasis during treatment",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Envonalkib",
+          "percent": 2.15
+        },
+        {
+          "group": "Crizotinib",
+          "percent": 11.7
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0182,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10423717/",
+        "location": "Results › Efficacy in participants based on baseline intracranial lesions",
+        "text": "In addition, in participants without brain metastasis at baseline, IRC-assessed incidence rates of brain metastasis during the treatment were notably lower after treatment with envonalkib than crizotinib (2.15% vs. 11.70%, p = 0.0182)."
+      }
+    },
+    {
+      "id": "37574511-teae-g3",
+      "cohort": "p615-envonalkib-itt",
+      "endpoint": "Grade 3 or higher treatment-emergent adverse events (TEAEs)",
+      "endpointType": "safety",
+      "population": "Treatment-naive advanced ALK-positive NSCLC (NCT04009317, safety set)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or higher TEAEs during the study (safety population)",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Envonalkib",
+          "numerator": 83,
+          "denominator": 131,
+          "percent": 63.36
+        },
+        {
+          "group": "Crizotinib",
+          "numerator": 73,
+          "denominator": 133,
+          "percent": 54.89
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10423717/",
+        "location": "Table 3",
+        "text": "All TEAEs | 130 (99.24) | 83 (63.36) | 133 (100.00) | 73 (54.89)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "TEAE | Envonalkib (N\u2009=\u2009131) | Crizotinib (N\u2009=\u2009133)"
+      }
+    },
+    {
+      "id": "37574511-trae-g3",
+      "cohort": "p615-envonalkib-itt",
+      "endpoint": "Grade 3 or higher treatment-related adverse events (TRAEs)",
+      "endpointType": "safety",
+      "population": "Treatment-naive advanced ALK-positive NSCLC (NCT04009317, safety set)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or higher TRAEs during the study (safety population)",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Envonalkib",
+          "numerator": 73,
+          "denominator": 131,
+          "percent": 55.73
+        },
+        {
+          "group": "Crizotinib",
+          "numerator": 57,
+          "denominator": 133,
+          "percent": 42.86
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10423717/",
+        "location": "Table 3",
+        "text": "TRAEs | 130 (99.24) | 73 (55.73) | 131 (98.50) | 57 (42.86)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "TEAE | Envonalkib (N\u2009=\u2009131) | Crizotinib (N\u2009=\u2009133)"
+      }
+    },
+    {
+      "id": "37574511-trae-discontinuation",
+      "cohort": "p615-envonalkib-itt",
+      "endpoint": "Treatment-related adverse events leading to treatment discontinuation",
+      "endpointType": "safety",
+      "population": "Treatment-naive advanced ALK-positive NSCLC (NCT04009317, safety set)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "TRAEs leading to permanent treatment discontinuation (safety population)",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Envonalkib",
+          "numerator": 8,
+          "denominator": 131,
+          "percent": 6.11
+        },
+        {
+          "group": "Crizotinib",
+          "numerator": 5,
+          "denominator": 133,
+          "percent": 3.76
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10423717/",
+        "location": "Table 3",
+        "text": "TRAEs leading to treatment discontinuation | 8 (6.11) | 5 (3.82) | 5 (3.76) | 1 (0.75)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "TEAE | Envonalkib (N\u2009=\u2009131) | Crizotinib (N\u2009=\u2009133)"
+      }
+    },
+    {
+      "id": "37574511-trae-death",
+      "cohort": "p615-envonalkib-itt",
+      "endpoint": "Treatment-related adverse events leading to death",
+      "endpointType": "safety",
+      "population": "Treatment-naive advanced ALK-positive NSCLC (NCT04009317, safety set)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "TRAEs leading to death during the study (safety population)",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Envonalkib",
+          "numerator": 0,
+          "denominator": 131,
+          "percent": 0
+        },
+        {
+          "group": "Crizotinib",
+          "numerator": 1,
+          "denominator": 133,
+          "percent": 0.75
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10423717/",
+        "location": "Table 3",
+        "text": "TRAEs leading to death | 0 | 0 | 1 (0.75) | 1 (0.75)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "TEAE | Envonalkib (N\u2009=\u2009131) | Crizotinib (N\u2009=\u2009133)"
+      }
+    }
+  ],
+  "37581981": [
+    {
+      "id": "37581981-ae-g3",
+      "cohort": "p615-mido-3b-safety",
+      "endpoint": "Grade 3 or higher adverse events",
+      "endpointType": "safety",
+      "population": "Newly diagnosed FLT3-mutated AML treated with midostaurin plus chemotherapy (NCT03379727, safety set)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or higher AEs regardless of relationship during induction, consolidation, maintenance and 30-day safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Midostaurin plus chemotherapy",
+          "numerator": 254,
+          "denominator": 301,
+          "percent": 84.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632658/",
+        "location": "Results › Safety",
+        "text": "Overall, 295 patients (98.0%) had at least 1 AE, regardless of relationship with study treatment, including 254 patients (84.4%) who had a grade ≥3 AE."
+      },
+      "context": {
+        "location": "Methods › Statistical analysis",
+        "text": "The safety set (N = 301) was defined as all patients who received at least 1 dose of midostaurin."
+      }
+    },
+    {
+      "id": "37581981-sae-g3",
+      "cohort": "p615-mido-3b-safety",
+      "endpoint": "Grade 3 or higher serious adverse events",
+      "endpointType": "safety",
+      "population": "Newly diagnosed FLT3-mutated AML treated with midostaurin plus chemotherapy (NCT03379727, safety set)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or higher serious adverse events during treatment and 30-day safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Midostaurin plus chemotherapy",
+          "numerator": 134,
+          "denominator": 301,
+          "percent": 44.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632658/",
+        "location": "Results › Safety",
+        "text": "SAEs were reported in 137 patients (45.5%), with 134 patients (44.5%) experiencing grade ≥3 events."
+      },
+      "context": {
+        "location": "Methods › Statistical analysis",
+        "text": "The safety set (N = 301) was defined as all patients who received at least 1 dose of midostaurin."
+      }
+    },
+    {
+      "id": "37581981-ae-discontinuation",
+      "cohort": "p615-mido-3b-safety",
+      "endpoint": "Adverse events leading to treatment discontinuation",
+      "endpointType": "safety",
+      "population": "Newly diagnosed FLT3-mutated AML treated with midostaurin plus chemotherapy (NCT03379727, safety set)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "AEs leading to treatment discontinuation throughout the entire treatment duration",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Midostaurin plus chemotherapy",
+          "numerator": 29,
+          "denominator": 301,
+          "percent": 9.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632658/",
+        "location": "Supplemental Table S5 (BLOODA_ADV-2023-009847-mmc1.pdf PDF page 7)",
+        "text": "Leading to treatment discontinuation 12 (7.5) 17 (12.0) 29 (9.6)"
+      },
+      "context": {
+        "location": "Methods › Statistical analysis",
+        "text": "The safety set (N = 301) was defined as all patients who received at least 1 dose of midostaurin."
+      },
+      "sourceConflict": {
+        "location": "Results › Safety",
+        "text": "However, older patients had a higher frequency of grade ≥3 AEs (90.1% vs 79.2%), SAEs (54.2% vs 37.7%), and AEs leading to treatment discontinuation (16.9% vs 10.1%) than younger patients.",
+        "note": "Results prose prints 16.9% (>60 years) versus 10.1% (<=60 years) for AEs leading to treatment discontinuation, whereas Supplemental Table S5 prints 17/142 (12.0%) versus 12/159 (7.5%) and 29/301 (9.6%) overall."
+      }
+    },
+    {
+      "id": "37581981-on-treatment-death",
+      "cohort": "p615-mido-3b-safety",
+      "endpoint": "On-treatment deaths",
+      "endpointType": "safety",
+      "population": "Newly diagnosed FLT3-mutated AML treated with midostaurin plus chemotherapy (NCT03379727, safety set)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Deaths occurring on treatment (16 during induction, 3 during consolidation, 0 during maintenance; 4 considered treatment-related)",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Midostaurin plus chemotherapy",
+          "numerator": 19,
+          "denominator": 301,
+          "percent": 6.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632658/",
+        "location": "Results › Safety",
+        "text": "A total of 35 patients died, including 19 patients who died on-treatment and 16 died >30 days after last treatment. Among those 19 patients (6.3%) who died on-treatment (primary reasons: cardiac arrest in 3, respiratory failure in 2, and the remaining 14 deaths were due to a different cause each time), 15 were older patients (9 patients aged >60 to ≤70 years and 6 patients aged >70 years), whereas 4 were younger (<60 years)."
+      },
+      "context": {
+        "location": "Methods › Statistical analysis",
+        "text": "The safety set (N = 301) was defined as all patients who received at least 1 dose of midostaurin."
+      }
+    },
+    {
+      "id": "37581981-ae-g3-by-age",
+      "cohort": "p615-mido-3b-safety",
+      "endpoint": "Grade 3 or higher adverse events by age group",
+      "endpointType": "safety",
+      "population": "Newly diagnosed FLT3-mutated AML treated with midostaurin plus chemotherapy by age (NCT03379727, safety set)",
+      "groupBasis": "measured-characteristic",
+      "subgroup": {
+        "definition": "Age <=60 years (n = 159) versus >60 years (n = 142)",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or higher AEs throughout the entire treatment duration by age group",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Aged <=60 years",
+          "numerator": 126,
+          "denominator": 159,
+          "percent": 79.2
+        },
+        {
+          "group": "Aged >60 years",
+          "numerator": 128,
+          "denominator": 142,
+          "percent": 90.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632658/",
+        "location": "Supplemental Table S5 (BLOODA_ADV-2023-009847-mmc1.pdf PDF page 7)",
+        "text": "Grade ≥3 126 (79.2) 128 (90.1) 254 (84.4)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "≤60 y (n = 159) | >60 y (n = 142)"
+      }
+    },
+    {
+      "id": "37581981-ae-g3-by-anthracycline",
+      "cohort": "p615-mido-3b-safety",
+      "endpoint": "Grade 3 or higher adverse events by induction anthracycline",
+      "endpointType": "safety",
+      "population": "Newly diagnosed FLT3-mutated AML treated with midostaurin plus daunorubicin or idarubicin induction (NCT03379727, safety set)",
+      "groupBasis": "received-treatment",
+      "subgroup": {
+        "definition": "Investigator-selected induction anthracycline: daunorubicin (n = 135) versus idarubicin (n = 166)",
+        "basis": "received-treatment",
+        "prespecified": true
+      },
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or higher AEs throughout the entire treatment duration by induction anthracycline",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Daunorubicin induction",
+          "numerator": 109,
+          "denominator": 135,
+          "percent": 80.7
+        },
+        {
+          "group": "Idarubicin induction",
+          "numerator": 145,
+          "denominator": 166,
+          "percent": 87.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632658/",
+        "location": "Supplemental Table S4 (BLOODA_ADV-2023-009847-mmc1.pdf PDF page 6)",
+        "text": "Grade ≥3 109 (80.7) 145 (87.3)"
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "Overall, the safety profile was comparable in patients who received daunorubicin (n = 135) or idarubicin (n = 166) in the induction phase."
+      }
+    },
+    {
+      "id": "37581981-cr-cri",
+      "cohort": "p615-mido-3b-fas",
+      "endpoint": "Complete remission or complete remission with incomplete hematologic recovery (CR + CRi)",
+      "endpointType": "surrogate",
+      "population": "Newly diagnosed FLT3-mutated AML treated with midostaurin plus chemotherapy (NCT03379727, full analysis set)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "reader": "local",
+      "assessment": "Overall CR + CRi rate per local assessment in the full analysis set (N = 300)",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Midostaurin plus chemotherapy",
+          "denominator": 300,
+          "percent": 80.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 75.74,
+            "upper": 84.98
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632658/",
+        "location": "Results › Efficacy",
+        "text": "Of 300 patients, 196 (65.3%) had a CR, whereas 46 patients (15.3%) had a CR with CRi, resulting in an overall CR + CRi rate of 80.7% (95% CI, 75.74-84.98) (Figure 3)."
+      }
+    },
+    {
+      "id": "37581981-cr",
+      "cohort": "p615-mido-3b-fas",
+      "endpoint": "Complete remission (CR)",
+      "endpointType": "surrogate",
+      "population": "Newly diagnosed FLT3-mutated AML treated with midostaurin plus chemotherapy (NCT03379727, full analysis set)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "reader": "local",
+      "assessment": "Complete remission per local assessment in the full analysis set (N = 300)",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Midostaurin plus chemotherapy",
+          "numerator": 196,
+          "denominator": 300,
+          "percent": 65.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10632658/",
+        "location": "Results › Efficacy",
+        "text": "Of 300 patients, 196 (65.3%) had a CR, whereas 46 patients (15.3%) had a CR with CRi, resulting in an overall CR + CRi rate of 80.7% (95% CI, 75.74-84.98) (Figure 3)."
+      }
+    }
+  ],
+  "37587845": [
+    {
+      "id": "37587845-ghs-qol-w12",
+      "cohort": "p615-rationale303-hrqol",
+      "endpoint": "EORTC QLQ-C30 GHS/QoL change from baseline at week 12",
+      "endpointType": "patient-reported",
+      "population": "Previously treated advanced NSCLC (RATIONALE-303, NCT03358875, HRQoL population)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "nAnalysed": 789,
+      "kind": "score-difference",
+      "instrument": "EORTC QLQ-C30 GHS/QoL",
+      "timepoint": "Week 12",
+      "group": "Tislelizumab",
+      "referenceGroup": "Docetaxel",
+      "difference": 6.0,
+      "direction": "higher",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.96,
+        "upper": 9.01
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501279/",
+        "location": "RESULTS › EORTC QLQ-C30",
+        "text": "The difference in change from baseline between the two arms was statistically significant at week 12 (difference in LS mean change: 6.0 [95% CI: 2.96–9.01, p = 0.0001]) and at week 18 (difference in LS mean change: 5.7 [95% CI: 2.38–9.07, p = 0.0008])."
+      },
+      "context": {
+        "location": "RESULTS › Compliance rates",
+        "text": "The HRQoL analysis population included 789 patients: 533 in the tislelizumab arm and 256 in the docetaxel arm."
+      }
+    },
+    {
+      "id": "37587845-ghs-qol-w18",
+      "cohort": "p615-rationale303-hrqol",
+      "endpoint": "EORTC QLQ-C30 GHS/QoL change from baseline at week 18",
+      "endpointType": "patient-reported",
+      "population": "Previously treated advanced NSCLC (RATIONALE-303, NCT03358875, HRQoL population)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "nAnalysed": 789,
+      "kind": "score-difference",
+      "instrument": "EORTC QLQ-C30 GHS/QoL",
+      "timepoint": "Week 18",
+      "group": "Tislelizumab",
+      "referenceGroup": "Docetaxel",
+      "difference": 5.7,
+      "direction": "higher",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.38,
+        "upper": 9.07
+      },
+      "hypothesisTest": {
+        "pValue": 0.0008,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501279/",
+        "location": "RESULTS › EORTC QLQ-C30",
+        "text": "The difference in change from baseline between the two arms was statistically significant at week 12 (difference in LS mean change: 6.0 [95% CI: 2.96–9.01, p = 0.0001]) and at week 18 (difference in LS mean change: 5.7 [95% CI: 2.38–9.07, p = 0.0008])."
+      },
+      "context": {
+        "location": "RESULTS › Compliance rates",
+        "text": "The HRQoL analysis population included 789 patients: 533 in the tislelizumab arm and 256 in the docetaxel arm."
+      }
+    },
+    {
+      "id": "37587845-phys-func-w18",
+      "cohort": "p615-rationale303-hrqol",
+      "endpoint": "EORTC QLQ-C30 physical functioning change from baseline at week 18",
+      "endpointType": "patient-reported",
+      "population": "Previously treated advanced NSCLC (RATIONALE-303, NCT03358875, HRQoL population)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "nAnalysed": 789,
+      "kind": "score-difference",
+      "instrument": "EORTC QLQ-C30 physical functioning",
+      "timepoint": "Week 18",
+      "group": "Tislelizumab",
+      "referenceGroup": "Docetaxel",
+      "difference": 4.0,
+      "direction": "higher",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.07,
+        "upper": 6.92
+      },
+      "hypothesisTest": {
+        "pValue": 0.0076,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501279/",
+        "location": "RESULTS › EORTC QLQ-C30",
+        "text": "The difference in change from baseline between the two arms was not significant at week 12 (difference in LS mean change: 1.8 [95% CI: −0.50 to 4.19, p = 0.1220]) and statistically significant at week 18 (difference in LS mean change: 4.0 [95% CI: 1.07 to 6.92, p = 0.0076])."
+      },
+      "context": {
+        "location": "RESULTS › Compliance rates",
+        "text": "The HRQoL analysis population included 789 patients: 533 in the tislelizumab arm and 256 in the docetaxel arm."
+      }
+    },
+    {
+      "id": "37587845-fatigue-w18",
+      "cohort": "p615-rationale303-hrqol",
+      "endpoint": "EORTC QLQ-C30 fatigue change from baseline at week 18",
+      "endpointType": "patient-reported",
+      "population": "Previously treated advanced NSCLC (RATIONALE-303, NCT03358875, HRQoL population)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "nAnalysed": 789,
+      "kind": "score-difference",
+      "instrument": "EORTC QLQ-C30 fatigue",
+      "timepoint": "Week 18",
+      "group": "Tislelizumab",
+      "referenceGroup": "Docetaxel",
+      "difference": -4.9,
+      "direction": "lower",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -8.26,
+        "upper": -1.61
+      },
+      "hypothesisTest": {
+        "pValue": 0.0037,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501279/",
+        "location": "RESULTS › EORTC QLQ-C30",
+        "text": "The difference in fatigue scores between the two arms was significant at both week 12 (difference in LS mean change: −3.2 [95% CI: −5.95 to −0.37, p = 0.0266]) and week 18 (difference in LS mean change: −4.9 [95% CI: −8.26 to −1.61, p = 0.0037])."
+      },
+      "context": {
+        "location": "RESULTS › Compliance rates",
+        "text": "The HRQoL analysis population included 789 patients: 533 in the tislelizumab arm and 256 in the docetaxel arm."
+      }
+    },
+    {
+      "id": "37587845-lc13-index-w18",
+      "cohort": "p615-rationale303-hrqol",
+      "endpoint": "EORTC QLQ-LC13 symptom index change from baseline at week 18",
+      "endpointType": "patient-reported",
+      "population": "Previously treated advanced NSCLC (RATIONALE-303, NCT03358875, HRQoL population)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "nAnalysed": 789,
+      "kind": "score-difference",
+      "instrument": "EORTC QLQ-LC13 symptom index",
+      "timepoint": "Week 18",
+      "group": "Tislelizumab",
+      "referenceGroup": "Docetaxel",
+      "difference": -6.6,
+      "direction": "lower",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -8.25,
+        "upper": -4.95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501279/",
+        "location": "RESULTS › EORTC QLQ-LC13",
+        "text": "The difference in change from baseline between the two arms was significant at both week 12 (difference in LS mean change: ‐5.5 [95% CI: −6.93 to −4.04, p < 0.0001]) and week 18 (difference in LS mean change: −6.6 [95% CI: −8.25 to −4.95, p < 0.0001])."
+      },
+      "context": {
+        "location": "RESULTS › Compliance rates",
+        "text": "The HRQoL analysis population included 789 patients: 533 in the tislelizumab arm and 256 in the docetaxel arm."
+      }
+    },
+    {
+      "id": "37587845-dyspnea-w18",
+      "cohort": "p615-rationale303-hrqol",
+      "endpoint": "EORTC QLQ-LC13 dyspnea change from baseline at week 18",
+      "endpointType": "patient-reported",
+      "population": "Previously treated advanced NSCLC (RATIONALE-303, NCT03358875, HRQoL population)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "nAnalysed": 789,
+      "kind": "score-difference",
+      "instrument": "EORTC QLQ-LC13 dyspnea",
+      "timepoint": "Week 18",
+      "group": "Tislelizumab",
+      "referenceGroup": "Docetaxel",
+      "difference": -3.2,
+      "direction": "lower",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -6.52,
+        "upper": 0.11
+      },
+      "hypothesisTest": {
+        "pValue": 0.0579,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501279/",
+        "location": "RESULTS › EORTC QLQ-LC13",
+        "text": "The difference in change from baseline between the two arms was not significant at either week 12 (difference in LS mean change: −2.5 [95% CI: −5.24 to 0.26, p = 0.0759]) or at week 18 (difference in LS mean change: −3.2 [95% CI: −6.52 to 0.11, p = 0.0579])."
+      },
+      "context": {
+        "location": "RESULTS › Compliance rates",
+        "text": "The HRQoL analysis population included 789 patients: 533 in the tislelizumab arm and 256 in the docetaxel arm."
+      }
+    },
+    {
+      "id": "37587845-coughing-w18",
+      "cohort": "p615-rationale303-hrqol",
+      "endpoint": "EORTC QLQ-LC13 coughing change from baseline at week 18",
+      "endpointType": "patient-reported",
+      "population": "Previously treated advanced NSCLC (RATIONALE-303, NCT03358875, HRQoL population)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "nAnalysed": 789,
+      "kind": "score-difference",
+      "instrument": "EORTC QLQ-LC13 coughing",
+      "timepoint": "Week 18",
+      "group": "Tislelizumab",
+      "referenceGroup": "Docetaxel",
+      "difference": -8.3,
+      "direction": "lower",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -13.02,
+        "upper": -3.51
+      },
+      "hypothesisTest": {
+        "pValue": 0.0007,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501279/",
+        "location": "RESULTS › EORTC QLQ-LC13",
+        "text": "The difference in change from baseline between the two arms was statistically significant at week 12 (−4.7 [95% CI: −8.57 to −0.78, p = 0.0188]) and at week 18 (−8.3 [95% CI: −13.02 to −3.51, p = 0.0007])."
+      },
+      "context": {
+        "location": "RESULTS › Compliance rates",
+        "text": "The HRQoL analysis population included 789 patients: 533 in the tislelizumab arm and 256 in the docetaxel arm."
+      }
+    },
+    {
+      "id": "37587845-neuropathy-w18",
+      "cohort": "p615-rationale303-hrqol",
+      "endpoint": "EORTC QLQ-LC13 peripheral neuropathy change from baseline at week 18",
+      "endpointType": "patient-reported",
+      "population": "Previously treated advanced NSCLC (RATIONALE-303, NCT03358875, HRQoL population)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "nAnalysed": 789,
+      "kind": "score-difference",
+      "instrument": "EORTC QLQ-LC13 peripheral neuropathy",
+      "timepoint": "Week 18",
+      "group": "Tislelizumab",
+      "referenceGroup": "Docetaxel",
+      "difference": -7.6,
+      "direction": "lower",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -11.07,
+        "upper": -4.14
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501279/",
+        "location": "RESULTS › EORTC QLQ-LC13",
+        "text": "The difference in change from baseline between the two arms was significant at both week 12 (difference in LS mean change: −4.7 [95% CI: −7.64 to −1.85, p = 0.0014]) and week 18 (difference in LS mean change: −7.6 [95% CI: −11.07 to −4.14, p < 0.0001])."
+      },
+      "context": {
+        "location": "RESULTS › Compliance rates",
+        "text": "The HRQoL analysis population included 789 patients: 533 in the tislelizumab arm and 256 in the docetaxel arm."
+      }
+    },
+    {
+      "id": "37587845-ttd-ghs-qol",
+      "cohort": "p615-rationale303-hrqol",
+      "endpoint": "Time to deterioration in EORTC QLQ-C30 GHS/QoL",
+      "endpointType": "patient-reported",
+      "population": "Previously treated advanced NSCLC (RATIONALE-303, NCT03358875, HRQoL population)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 789,
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Tislelizumab",
+      "referenceGroup": "Docetaxel",
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.574,
+        "upper": 1.026
+      },
+      "hypothesisTest": {
+        "test": "stratified-log-rank",
+        "pValue": 0.0375,
+        "relation": "equal",
+        "sidedness": "one-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501279/",
+        "location": "TABLE 4",
+        "text": "Stratified a HR (95% CI) | 0.77 (0.574, 1.026)"
+      },
+      "contextHeader": {
+        "location": "TABLE 4",
+        "text": " | Tislelizumab (n\u2009=\u2009533) | Docetaxel (n\u2009=\u2009256)"
+      },
+      "context": {
+        "location": "RESULTS › Compliance rates; TABLE 4",
+        "text": "The HRQoL analysis population included 789 patients: 533 in the tislelizumab arm and 256 in the docetaxel arm.…Stratified a log‐rank test p‐value | 0.0375"
+      },
+      "sourceConflict": {
+        "location": "RESULTS › Time to deterioration",
+        "text": "The tislelizumab arm had a significantly lower risk of experiencing a deterioration event relative to the docetaxel arm for the QLQ‐C30 GHS/QoL score hazard ratio (HR: 0.77 [95% CI: 0.574–1.026], p = 0.00375)",
+        "note": "TABLE 4 prints a one-sided stratified log-rank p-value of 0.0375 (consistent with the 95% CI crossing 1.0), whereas Results section 3.5 prints p = 0.00375."
+      }
+    },
+    {
+      "id": "37587845-ttd-lc13-index",
+      "cohort": "p615-rationale303-hrqol",
+      "endpoint": "Time to deterioration in EORTC QLQ-LC13 symptom index",
+      "endpointType": "patient-reported",
+      "population": "Previously treated advanced NSCLC (RATIONALE-303, NCT03358875, HRQoL population)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 789,
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Tislelizumab",
+      "referenceGroup": "Docetaxel",
+      "estimate": 0.24,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.162,
+        "upper": 0.356
+      },
+      "hypothesisTest": {
+        "test": "stratified-log-rank",
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "one-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501279/",
+        "location": "RESULTS › Time to deterioration",
+        "text": "QLQ‐LC13 symptom index scale (HR: 0.24 [95% CI: 0.162–0.356], p < 0.0001)"
+      },
+      "context": {
+        "location": "RESULTS › Compliance rates",
+        "text": "The HRQoL analysis population included 789 patients: 533 in the tislelizumab arm and 256 in the docetaxel arm."
+      }
+    },
+    {
+      "id": "37587845-ttd-dyspnea",
+      "cohort": "p615-rationale303-hrqol",
+      "endpoint": "Time to deterioration in EORTC QLQ-LC13 dyspnea",
+      "endpointType": "patient-reported",
+      "population": "Previously treated advanced NSCLC (RATIONALE-303, NCT03358875, HRQoL population)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 789,
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Tislelizumab",
+      "referenceGroup": "Docetaxel",
+      "estimate": 0.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.567,
+        "upper": 0.958
+      },
+      "hypothesisTest": {
+        "test": "stratified-log-rank",
+        "pValue": 0.0109,
+        "relation": "equal",
+        "sidedness": "one-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501279/",
+        "location": "RESULTS › Time to deterioration",
+        "text": "dyspnea (HR: 0.74 [95% CI: 0.567–0.958], p = 0.0109)"
+      },
+      "context": {
+        "location": "RESULTS › Compliance rates",
+        "text": "The HRQoL analysis population included 789 patients: 533 in the tislelizumab arm and 256 in the docetaxel arm."
+      }
+    },
+    {
+      "id": "37587845-ttd-coughing",
+      "cohort": "p615-rationale303-hrqol",
+      "endpoint": "Time to deterioration in EORTC QLQ-LC13 coughing",
+      "endpointType": "patient-reported",
+      "population": "Previously treated advanced NSCLC (RATIONALE-303, NCT03358875, HRQoL population)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 789,
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Tislelizumab",
+      "referenceGroup": "Docetaxel",
+      "estimate": 0.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.534,
+        "upper": 1.019
+      },
+      "hypothesisTest": {
+        "test": "stratified-log-rank",
+        "pValue": 0.0309,
+        "relation": "equal",
+        "sidedness": "one-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501279/",
+        "location": "RESULTS › Time to deterioration",
+        "text": "coughing (HR: 0.74 [95% CI: 0.534–1.019], p = 0.0309)"
+      },
+      "context": {
+        "location": "RESULTS › Compliance rates",
+        "text": "The HRQoL analysis population included 789 patients: 533 in the tislelizumab arm and 256 in the docetaxel arm."
+      }
+    },
+    {
+      "id": "37587845-ttd-neuropathy",
+      "cohort": "p615-rationale303-hrqol",
+      "endpoint": "Time to deterioration in EORTC QLQ-LC13 peripheral neuropathy",
+      "endpointType": "patient-reported",
+      "population": "Previously treated advanced NSCLC (RATIONALE-303, NCT03358875, HRQoL population)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 789,
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Tislelizumab",
+      "referenceGroup": "Docetaxel",
+      "estimate": 0.55,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 0.81
+      },
+      "hypothesisTest": {
+        "test": "stratified-log-rank",
+        "pValue": 0.0011,
+        "relation": "equal",
+        "sidedness": "one-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501279/",
+        "location": "RESULTS › Time to deterioration",
+        "text": "peripheral neuropathy (HR: 0.55 [95% CI: 0.370–0.810] p = 0.0011)"
+      },
+      "context": {
+        "location": "RESULTS › Compliance rates",
+        "text": "The HRQoL analysis population included 789 patients: 533 in the tislelizumab arm and 256 in the docetaxel arm."
+      }
+    }
+  ]
+}

@@ -38,7 +38,7 @@ export const pool586 = definePool({
     uncontrolled:{when:()=>true,note:"There was no concurrent control group."},
   },
   limits:{
-    il:"The small trial stopped early because of toxicity. The team lowered the injection dose partway through.",
+    il:"The trial stopped early because of toxicity after enrolling only eight participants. It did not establish an improvement in the primary outcome of pathological complete response. The team lowered the injection dose partway through.",
     sg:"The regions included different studies and breast cancer subtypes. Monitoring in Asia ended early if another cancer treatment began. Events during monitoring may have other causes.",
     dose:"One study did not collect dose reductions due to adverse events. The regions included different studies and breast cancer subtypes.",
     rt:"This small retrospective study at one centre included several drug regimens. Follow-up was short and the contribution of radiotherapy is uncertain.",

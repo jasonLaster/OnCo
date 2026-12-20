@@ -38,7 +38,7 @@ export const papersPool585: PaperInput[] = [
     analysisTiming: { medianFollowUpMonths: 68.1, population: "Follow-up from diagnosis" },
     findings: ["At surgery, 37 of 130 patients had no invasive cancer in the breast or underarm lymph nodes. The survival analysis found no clear association between subtype and either overall survival or survival without distant metastasis."],
     whatItMeans: "The response rates alone cannot tell someone how long they will live.",
-    caveats: ["Some subtypes included very few patients. The authors called for prospective validation. The supplementary documents were not verified."],
+    caveats: ["Some subtypes included very few patients. The authors called for prospective validation. The supplements describe the clustering method and list the gene expression datasets."],
   },
   {
     ...cohort("PMC8939918", "Pan-Pacific TNBC Consortium matched samples", 64), id: "masuda-tnbc-paired-subtypes",

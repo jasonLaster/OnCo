@@ -257,7 +257,7 @@ export const trialsPool635: TrialInput[] = [
     "tldr": "Maintenance immunotherapy after platinum chemotherapy for extensive-stage small-cell lung cancer.",
     "summary": "CheckMate 451 randomly assigned people whose cancer had not progressed after chemotherapy to nivolumab, nivolumab plus ipilimumab or placebo. The linked analysis examines early tumour growth in people with scans before and during treatment.",
     "keyPapers": [
-      "paper-nivolumab-early-growth"
+      "paper-nivolumab-early-growth", "paper-checkmate-451-maintenance"
     ],
     "links": [
       {

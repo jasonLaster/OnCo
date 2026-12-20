@@ -1,0 +1,96 @@
+{
+  "pmid": "34382385",
+  "reviewedBy": "Antigravity (pool 621)",
+  "groups": {
+    "Apixaban": {
+      "decision": "arm",
+      "drugIds": [
+        "apixaban"
+      ],
+      "evidence": "Consecutive adult patients with cancer who had symptomatic or incidental acute proximal DVT or PE were randomized to receive oral apixaban (10 mg twice daily for the first 7 days, followed by 5 mg twice daily) or subcutaneous dalteparin (200 IU per kilogram of body weight once daily for the first month, followed by 150 IU per kilogram once daily) for 6 months.",
+      "record": "article",
+      "arm": "Apixaban"
+    },
+    "Dalteparin": {
+      "decision": "arm",
+      "drugIds": [
+        "dalteparin"
+      ],
+      "evidence": "Consecutive adult patients with cancer who had symptomatic or incidental acute proximal DVT or PE were randomized to receive oral apixaban (10 mg twice daily for the first 7 days, followed by 5 mg twice daily) or subcutaneous dalteparin (200 IU per kilogram of body weight once daily for the first month, followed by 150 IU per kilogram once daily) for 6 months.",
+      "record": "article",
+      "arm": "Dalteparin"
+    },
+    "Moderate renal impairment (eGFR 30 to 59 mL/min)": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Patients were also categorized on the basis of estimated glomerular filtration rate (eGFR) as having no or mild RI (eGFR of 60 mL/min or higher) vs. moderate RI (eGFR lower than 60 mL/min)"
+    },
+    "No or mild renal impairment (eGFR >=60 mL/min)": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Patients were also categorized on the basis of estimated glomerular filtration rate (eGFR) as having no or mild RI (eGFR of 60 mL/min or higher) vs. moderate RI (eGFR lower than 60 mL/min)"
+    },
+    "Recurrent, locally advanced, or metastatic cancer": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Recurrent or locally-advanced or metastatic cancer (HR= 2.84, 95% CI: 1.20-6.71) was an independent predictor of major bleeding (Table 5)."
+    },
+    "Non-advanced cancer": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Recurrent or locally-advanced or metastatic cancer (HR= 2.84, 95% CI: 1.20-6.71) was an independent predictor of major bleeding (Table 5)."
+    }
+  },
+  "endpoints": {
+    "Major bleeding (moderate renal impairment versus no or mild renal impairment)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The incidence of major bleeding was similar in patients with moderate RI vs. patients with no or mild RI (4.0 vs. 3.8%; HR=1.06, 95% CI: 0.53-2.11) (Table 4)."
+    },
+    "Major bleeding incidence by baseline renal function": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The incidence of major bleeding was similar in patients with moderate RI vs. patients with no or mild RI (4.0 vs. 3.8%; HR=1.06, 95% CI: 0.53-2.11) (Table 4)."
+    },
+    "Major bleeding treatment by renal impairment interaction": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Rates of major bleeding were similar in patients randomized to apixaban or dalteparin in the two groups of moderate RI and no or mild RI (P-value for interaction 0.8819)."
+    },
+    "Recurrent venous thromboembolism (moderate renal impairment versus no or mild renal impairment)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "A numerically lower rate of recurrent VTE was observed in patients with moderate RI as compared to patients with no or mild RI (HR=0.67, 95% CI: 0.38-1.20)."
+    },
+    "Recurrent venous thromboembolism in moderate renal impairment (apixaban versus dalteparin)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "A lower incidence of recurrent VTE was observed in patients with moderate RI randomized to apixaban compared to dalteparin (2.2 vs. 8.0%; HR=0.27, 95% CI: 0.08-0.96, P-value for interaction 0.1085)."
+    },
+    "Recurrent venous thromboembolism incidence in moderate renal impairment": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "A lower incidence of recurrent VTE was observed in patients with moderate RI randomized to apixaban compared to dalteparin (2.2 vs. 8.0%; HR=0.27, 95% CI: 0.08-0.96, P-value for interaction 0.1085)."
+    },
+    "Recurrent venous thromboembolism treatment by renal impairment interaction": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "A lower incidence of recurrent VTE was observed in patients with moderate RI randomized to apixaban compared to dalteparin (2.2 vs. 8.0%; HR=0.27, 95% CI: 0.08-0.96, P-value for interaction 0.1085)."
+    },
+    "Clinically relevant non-major bleeding treatment by renal impairment interaction": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In patients with moderate RI, a two-fold increase in the incidence of clinically relevant non-major bleeding was observed with apixaban in comparison to dalteparin (P-value for interaction 0.2364)."
+    },
+    "Major bleeding associated with recurrent, locally advanced, or metastatic cancer (multivariate competing-risks model)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Recurrent or locally-advanced or metastatic cancer (HR= 2.84, 95% CI: 1.20-6.71) was an independent predictor of major bleeding (Table 5)."
+    },
+    "Recurrent venous thromboembolism for apixaban versus dalteparin (multivariate competing-risks model)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "A not significant association was found between recurrent or locally-advanced or metastatic cancer (HR=1.65, 95% CI: 0.95-2.86) or treatment with apixaban (HR=0.66, 95% CI: 0.42-1.05) and recurrent VTE."
+    }
+  }
+}

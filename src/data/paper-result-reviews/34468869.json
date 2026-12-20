@@ -1,0 +1,51 @@
+{
+  "pmid": "34468869",
+  "reviewedBy": "Antigravity (pool 621)",
+  "groups": {
+    "Pembrolizumab": {
+      "decision": "arm",
+      "drugIds": [
+        "pembrolizumab"
+      ],
+      "evidence": "Patients were randomly allocated 1:1 to intravenous pembrolizumab 200 mg every 3 weeks for up to 2 years or paclitaxel 80 mg/m2 on days 1, 8, and 15 of each 4-week cycle or until disease progression, intolerable toxicity, physician decision, or patient withdrawal of consent.",
+      "record": "article",
+      "arm": "Pembrolizumab"
+    },
+    "Paclitaxel": {
+      "decision": "arm",
+      "drugIds": [
+        "paclitaxel"
+      ],
+      "evidence": "Patients were randomly allocated 1:1 to intravenous pembrolizumab 200 mg every 3 weeks for up to 2 years or paclitaxel 80 mg/m2 on days 1, 8, and 15 of each 4-week cycle or until disease progression, intolerable toxicity, physician decision, or patient withdrawal of consent.",
+      "record": "article",
+      "arm": "Paclitaxel"
+    }
+  },
+  "endpoints": {
+    "Median overall survival in PD-L1 CPS >=1 population (2-year update)": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "At the time of data cutoff, 366 patients in the CPS ≥ 1 population had died (176/196 [89.8%] in the pembrolizumab group and 190/199 [95.5%] in the paclitaxel group); median OS was 9.1 months (95% CI 6.2–10.7) for pembrolizumab and 8.3 months (95% CI 7.6–9.0) for paclitaxel (HR for death, 0.81; 95% CI 0.66–1.00) (Fig. 2a)."
+    },
+    "Median progression-free survival (BICR) in PD-L1 CPS >=1 population (2-year update)": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "In the population with CPS ≥ 1 tumors, 377 of 395 patients (95.4%) experienced disease progression or died (185/196 [94.4%] in the pembrolizumab group and 192/199 [96.5%] in the paclitaxel group); median PFS was 1.5 months (95% CI 1.4–2.0) for pembrolizumab and 4.1 months (95% CI 3.2–4.3) for paclitaxel (HR for disease progression or death, 1.25; 95% CI 1.02–1.54) (Fig. 4a)."
+    },
+    "Median overall survival in PD-L1 CPS >=1 ECOG PS 0 subgroup": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Among patients with CPS ≥ 1 tumors and ECOG PS 0, median OS was 12.3 months (95% CI 9.7–15.9) for pembrolizumab and 9.3 months (95% CI 8.3–10.5) for paclitaxel (HR for death, 0.69; 95% CI 0.50–0.95) (Fig. 3b); the 24-month OS rates were 23.9% and 10.9%, respectively."
+    },
+    "Median overall survival in PD-L1 CPS >=1 ECOG PS 1 subgroup": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "Among patients with CPS ≥ 1 tumors and ECOG PS 1, median OS was 5.4 months (95% CI 3.7–7.7) for pembrolizumab and 7.5 months (95% CI 5.3–8.4) for paclitaxel (HR for death, 0.98; 95% CI 0.74–1.31) (Fig. 3c); the 24-month OS rates were 16.7% and 6.6%, respectively."
+    },
+    "Any treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Treatment-related adverse events (AEs) occurred in 157 of 294 patients (53.4%) treated with pembrolizumab and 233 of 276 patients (84.4%) treated with paclitaxel (Table 3); grade 3–5 treatment-related AEs were reported in 44 of 294 patients (15.0%) and 97 of 276 patients (35.1%), respectively."
+    }
+  }
+}

@@ -1460,3 +1460,42 @@ live probe green at 2:01 PM PT: `onco.jlast.io/`, `/ops`, and `/build-id.txt` HT
 `ai-gateway` (`google/gemini-2.5-flash`, 2.16–5.89 s, 0/5 fallbacks; HPV no wrong endpoint; ctDNA ok). Next 2-hour live
 probe is due at 4:00 PM PT.
 
+
+## Delta, 20 December 3:00 PM PT
+
+The 2:00 PM to 3:00 PM PT hour ran 339 Modal jobs ($1.9953 est, 67 failed) across Wave 90 pools 651–675 and Audits
+W90z–W90ac. Seven of nine curves were **ok** (`Modal $ per job` hit a new low of $0.0059, `Mean job wall seconds` fell
+to 70.2 s, `Tokens per verified result` was 102,061 against a 160,478 median, `Jobs over memory request` was 16.6%
+against 33.3% with 0 OOMs). `Failed jobs $` ($0.2590 vs $0.0170 median) and `Failed share` (13.0% vs 6.0% median)
+remained regressed for a **4th hour in a row** but continued falling steeply ($1.0105 / 39.9% at 12:00 PM PT →
+$0.4632 / 28.5% at 1:00 PM PT → $0.2590 / 13.0% at 2:00 PM PT).
+
+| Curve | 1 PM PT | 2 PM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 1.62 | 2.00 | 0.33 | ok (`$ per job` down) |
+| Modal $ per job | 0.0065 | 0.0059 | 0.0116 | ok |
+| Failed jobs $ | 0.46 | 0.26 | 0.02 | regressed (4th hr, falling; 67 of 339) |
+| Failed share of Modal $ | 28.5% | 13.0% | 6.0% | regressed (4th hr, falling) |
+| CPU used of requested | 92.9% | 105.9% | 96.3% | ok |
+| Jobs over memory request | 13.7% | 16.6% | 33.3% | ok |
+| Mean job wall seconds | 80.0 | 70.2 | 94.3 | ok |
+| Tokens per verified result | 95,394 | 102,061 | 160,478 | ok |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Failure breakdown (Step 2 stays clean).** Of the 67 failed jobs ($0.2590), 63 ($0.1949 = 75.3%) were cheap
+$0.002–$0.007 Step 1 pre-check, scoped `eval`, and review iterations catching issues before Step 2. Only 1 pool
+`typecheck` failed (`pool-659`, $0.0223), and **0 pool `gates` jobs failed** (the 3 failed `gates` jobs totaling
+$0.0418 were on `audit-w90ac`, `audit-w90z`, and `structured-reasoning-graph-study`). All 56 over-memory jobs were
+`typecheck` (28) and `gates` (28) with 0 OOMs.
+
+**Ledger, audits, and budget pace.** Eleven pools (`651`, `656–665`, 791 results) and two audits (`W90z`, `W90aa`)
+landed on `main` (`1e561a3c5`); all 11/11 pools carry `assign`/`run`/`merge`, `usage`, and strict `verification`
+blocks in `docs/ingestion/ledger.jsonl`. Estimated Sunday 20 December PT spend is **$7.51** across 1,083 jobs
+(`typecheck` 127 jobs = $2.64 = 35.1%), $0.49 under the $8 hold / $10 cap; the Ingestion Queue Manager proactively held
+Pool 676+ at 2:51 PM PT so in-flight pools (`673–675`) and audits finish cleanly under the hold. Routing pools to Codex
+after the Monday 21 December 9:00 PM PT reset remains the largest token opportunity (~38.0M uncached tokens/week, 41.7%
+share); `@typescript/native-preview` (14 to 38 s) remains the largest Modal opportunity (`fb-31e9b10077b2327be28c76ae`,
+awaiting owner).
+
+**Branches and live build.** Local `main`, `fork/main`, and PR 571 are aligned at `1e561a3c5` (0/0). Live build
+`cecf674e8` has 0 `packages/convex-explorer/` changes since; next 2-hour live probe is due at 4:00 PM PT.

@@ -28,6 +28,29 @@ export function Copier({ value, title }: { value: string; title: string }) {
   );
 }
 
+function ResponseMarkdown({ children }: { children: string }) {
+  return (
+    <Markdown
+      skipHtml
+      remarkPlugins={[gfm]}
+      components={{
+        table: ({ children }) => <table tabIndex={0}>{children}</table>,
+        img: () => null,
+        a: ({ href, children }) =>
+          href && /^https?:\/\//.test(href) ? (
+            <a href={href} rel="noreferrer" target="_blank">
+              {children}
+            </a>
+          ) : (
+            <>{children}</>
+          ),
+      }}
+    >
+      {children}
+    </Markdown>
+  );
+}
+
 const verdict = (s?: boolean) => (s === true ? "Pass" : s === false ? "Miss" : "Unscored");
 function Grading({ answer: a, input }: { answer: InspectedArm; input?: EvalInput }) {
   const g = a.grade;
@@ -56,9 +79,12 @@ function Grading({ answer: a, input }: { answer: InspectedArm; input?: EvalInput
               </summary>
               {quotes.length ? (
                 quotes.map((q) => (
-                  <p key={q.n}>
-                    <b>L{q.n}</b> {q.text}
-                  </p>
+                  <div key={q.n} className="excerpt">
+                    <b>L{q.n}</b>
+                    <div className="excerpt-body">
+                      <ResponseMarkdown>{q.text}</ResponseMarkdown>
+                    </div>
+                  </div>
                 ))
               ) : (
                 <p>No lines credited by the judge.</p>
@@ -196,24 +222,7 @@ function Answer({ a, id, tab, input }: { a: InspectedArm; id: string; tab: strin
         {raw || /^\s*[{[]/.test(a.result) ? (
           <pre>{a.result}</pre>
         ) : (
-          <Markdown
-            skipHtml
-            remarkPlugins={[gfm]}
-            components={{
-              table: ({ children }) => <table tabIndex={0}>{children}</table>,
-              img: () => null,
-              a: ({ href, children }) =>
-                href && /^https?:\/\//.test(href) ? (
-                  <a href={href} rel="noreferrer" target="_blank">
-                    {children}
-                  </a>
-                ) : (
-                  <>{children}</>
-                ),
-            }}
-          >
-            {a.result || "No archived response."}
-          </Markdown>
+          <ResponseMarkdown>{a.result || "No archived response."}</ResponseMarkdown>
         )}
       </div>
       <div className="tools">

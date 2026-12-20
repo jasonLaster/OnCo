@@ -479,7 +479,7 @@ p a,
 }
 .mrow,
 .criterion,
-.answer table {
+:is(.answer, .excerpt-body) table {
   scroll-margin-top: 134px;
 }
 .colhead {
@@ -537,14 +537,13 @@ small {
   letter-spacing: -0.02em;
   margin: 24px 0 14px;
 }
-.answer table {
+:is(.answer, .excerpt-body) table {
   display: block;
   overflow: auto;
   border-collapse: collapse;
   font-size: 14px;
 }
-.answer td,
-.answer th {
+:is(.answer, .excerpt-body) :is(td, th) {
   border: 1px solid var(--hair);
   min-width: 110px;
   padding: 8px;
@@ -561,11 +560,39 @@ small {
   width: 100%;
   color: var(--ink);
 }
-.criterion span {
+.criterion summary span {
   min-width: 38px;
 }
-.criterion b {
+.excerpt {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+  line-height: 1.65;
+}
+.excerpt > b {
   color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+.excerpt-body :is(p, ul, ol, blockquote, h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+}
+.excerpt-body :is(ul, ol) {
+  padding-left: 1.45em;
+}
+.excerpt-body :is(h1, h2, h3, h4, h5, h6) {
+  font: 600 17px/1.4 var(--serif);
+  letter-spacing: normal;
+}
+.excerpt-body a {
+  text-decoration: underline;
+}
+.excerpt-body :is(td, th) {
+  min-width: 156px;
+  vertical-align: top;
+}
+.excerpt-body th {
+  background: var(--tint);
 }
 .trace {
   padding-left: 28px;

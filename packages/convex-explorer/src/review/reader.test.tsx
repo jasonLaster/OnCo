@@ -228,3 +228,12 @@ it("links draft decisions to the session and public premises to Explorer", () =>
   expect(html).toContain("Could change the plan");
   expect(html).not.toContain("claimId=draft-");
 });
+
+it("distinguishes graph access and private drafts on one-question receipts", () => {
+  const paired = [{...cases[0]!,category:"One question",arms:["entities","full-graph","read-graph"].map(arm=>({...cases[0]!.arms[0]!,arm}))}];
+  const html = renderToStaticMarkup(<Matrix cases={paired} path="/review" graphSkill />);
+  expect(html).toContain("How one question is graded");
+  expect(html).toContain("Graph · Miss");
+  expect(html).toContain("Drafts · Miss");
+  expect(html).not.toContain("Unguided");
+});

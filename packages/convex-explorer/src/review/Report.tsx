@@ -40,8 +40,20 @@ export function Matrix({
   graphSkill?: boolean;
 }) {
   const arms = Array.from(new Set(visibleArms(cases.flatMap((c) => c.arms)).map((a) => a.arm)));
+  const paired = cases.some(c => c.category?.startsWith("One question"));
+  if (paired) arms.sort((a, b) => ["entities", "read-graph", "full-graph"].indexOf(a) - ["entities", "read-graph", "full-graph"].indexOf(b));
   return (
     <>
+      {paired && (
+        <details className="prompt">
+          <summary>How one question is graded</summary>
+          <p>Each model commits to a provisional choice, one question and a prediction before the care team replies.
+            Two independent continuations see different answers to that same question.</p>
+          <p>A pass requires asking about the decisive fact, anticipating both outcomes, responding appropriately
+            to each and grounding the reasoning in a source. Some plans should stay fixed. The scenarios use
+            fictional care-team constraints and have not been clinically validated.</p>
+        </details>
+      )}
       <div className="tools">
         <span>
           Overall · {cases.length} {cases.length === 1 ? "case" : "cases"}
@@ -52,8 +64,8 @@ export function Matrix({
           <strong>Clinical question</strong>
           {arms.map((arm) => (
             <div key={arm}>
-              <Preview className="column-info" content={armInfo(arm, graphSkill)[1]}>
-                {label(arm, graphSkill)}
+              <Preview className="column-info" content={armInfo(arm, graphSkill, paired)[1]}>
+                {label(arm, graphSkill, paired)}
                 <b>{totals(cases, arm)}</b>
               </Preview>
             </div>
@@ -73,8 +85,8 @@ export function Matrix({
                 <a
                   className={"tile " + result}
                   href={caseUrl(path, c.id, arm)}
-                  title={label(arm, graphSkill) + " · " + result}
-                  aria-label={c.title + " · " + label(arm, graphSkill) + " · " + result}
+                  title={label(arm, graphSkill, paired) + " · " + result}
+                  aria-label={c.title + " · " + label(arm, graphSkill, paired) + " · " + result}
                   key={arm}
                 >
                   {score === true ? <Check size={17} /> : score === false ? <Minus size={15} /> : "?"}

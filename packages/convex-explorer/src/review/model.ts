@@ -16,7 +16,7 @@ export function visibleArms<T extends { arm: string }>(arms: T[], includeLegacy 
   if (includeLegacy || !arms.some((a) => a.arm === "guided-graph")) return arms;
   return arms.filter((a) => a.arm !== "full-graph");
 }
-export function armInfo(arm: string, graphSkill = false): [string, string] {
+export function armInfo(arm: string, graphSkill = false, paired = false): [string, string] {
   switch (arm) {
     case "bare":
       return ["No tools", "The model answers from the question and its own knowledge."];
@@ -24,7 +24,10 @@ export function armInfo(arm: string, graphSkill = false): [string, string] {
       return ["Papers", "The model can search papers and read excerpts."];
     case "entities":
       return ["Entities", "The model can look up studies, trials and extracted results in the catalog."];
+    case "read-graph":
+      return ["Graph", "Graph research with the same skill and read-only access to existing claims and decisions."];
     case "full-graph":
+      if (paired) return ["Drafts", "Graph research plus private claims and decision drafts. Each reply gets a separate copy of the original graph."];
       return graphSkill
         ? armInfo("guided-graph")
         : ["Unguided", "Archived graph access without the research skill."];
@@ -37,7 +40,7 @@ export function armInfo(arm: string, graphSkill = false): [string, string] {
       return [arm, arm];
   }
 }
-export const label = (arm: string, skill = false) => armInfo(arm, skill)[0]!;
+export const label = (arm: string, skill = false, paired = false) => armInfo(arm, skill, paired)[0]!;
 export const date = (at: string) =>
   new Date(at).toLocaleString("en-US", {
     month: "short",

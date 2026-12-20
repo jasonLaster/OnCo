@@ -57,6 +57,13 @@ function Grading({ answer: a, input }: { answer: InspectedArm; input?: EvalInput
   const g = a.grade;
   if (!g) return <p>No grade available.</p>;
   const names = new Map(input?.rubric?.map((r) => [r[1], r[2]]));
+  if (a.evidence && "choice" in a.evidence && "forecast" in a.evidence) {
+    names.set("choice", "One decision-relevant question");
+    names.set("forecast", "Provisional choice and both predictions");
+    names.set("first", "Response to the first reply");
+    names.set("second", "Response to the second reply");
+    names.set("limit", "Evidence and patient-specific uncertainty");
+  }
   const missed = [...g.missingCaveats, ...g.traps, ...g.missingFigures];
   return (
     <div className="grading">
@@ -493,8 +500,10 @@ export function Reader({
     arms.find((a) => a.arm === q.get("arm")) ?? arms.find((a) => a.arm === "entities") ?? arms[0]!;
   const other =
     arms.find((a) => a !== first && a.arm === q.get("compare")) ??
+    (!q.has("arm") && item.category?.startsWith("One question") ? arms.find(a => a !== first && a.arm === "full-graph") : undefined) ??
     (!q.has("arm") ? [...arms].reverse().find((a) => a !== first) : undefined);
   const pos = cases.findIndex((c) => c.id === id);
+  const paired = item.category?.startsWith("One question");
   const question = item.question.split("\n\n")[0] || item.title;
   const move = (to: Scenario) =>
     caseUrl(path, to.id, first.arm, other?.arm) + (tab === "Answers" ? "" : "&view=" + tab);
@@ -570,13 +579,13 @@ export function Reader({
                   >
                     {arms.map((x) => (
                       <option key={x.arm} disabled={x === (i ? first : other)} value={x.arm}>
-                        {label(x.arm, graphSkill)}
+                        {label(x.arm, graphSkill, paired)}
                       </option>
                     ))}
                   </select>
                   {other && (
                     <button className="flip" onClick={() => select(caseUrl(path, id, other.arm, first.arm))}>
-                      {label(i ? first.arm : other.arm, graphSkill)} ⇄
+                      {label(i ? first.arm : other.arm, graphSkill, paired)} ⇄
                     </button>
                   )}
                   <span>{a.telemetry.toolCalls ?? "—"} calls</span>

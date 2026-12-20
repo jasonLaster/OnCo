@@ -1,0 +1,515 @@
+{
+  "39910301": [
+    {
+      "id": "39910301-dlt",
+      "cohort": "p587-vaccinated",
+      "population": "High-risk clear cell renal cell carcinoma after complete resection, vaccinated with or without local ipilimumab",
+      "groupBasis": "single-group",
+      "endpoint": "Dose-limiting toxicity",
+      "endpointType": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11903305/",
+        "location": "No disease recurrence after vaccination",
+        "text": "No patient experienced a grade 3 or higher (dose-limiting) toxicity."
+      },
+      "context": {
+        "location": "No disease recurrence after vaccination",
+        "text": "With a median follow-up of 40.2 months from the time of surgery, none of the 9 vaccinated patients experienced a recurrence of RCC (Fig. 1c)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Within seven weeks of treatment initiation",
+      "groups": [
+        {
+          "group": "Vaccinated patients",
+          "denominator": 9,
+          "numerator": 0
+        }
+      ],
+      "analysis": "primary",
+      "analysisSet": "safety"
+    },
+    {
+      "id": "39910301-recurrence",
+      "cohort": "p587-vaccinated",
+      "population": "High-risk clear cell renal cell carcinoma after complete resection, vaccinated with or without local ipilimumab",
+      "groupBasis": "single-group",
+      "endpoint": "Recurrence of renal cell carcinoma",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11903305/",
+        "location": "No disease recurrence after vaccination",
+        "text": "With a median follow-up of 40.2 months from the time of surgery, none of the 9 vaccinated patients experienced a recurrence of RCC (Fig. 1c)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Through the clinical data cut-off",
+      "groups": [
+        {
+          "group": "Vaccinated patients",
+          "denominator": 9,
+          "numerator": 0
+        }
+      ],
+      "timeOrigin": "surgery",
+      "followUp": {
+        "statistic": "median",
+        "value": 40.2,
+        "unit": "months"
+      },
+      "nEvents": 0,
+      "nAnalysed": 9
+    },
+    {
+      "id": "39910301-death",
+      "cohort": "p587-vaccinated",
+      "population": "High-risk clear cell renal cell carcinoma after complete resection, vaccinated with or without local ipilimumab",
+      "groupBasis": "single-group",
+      "endpoint": "Death from any cause",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11903305/",
+        "location": "No disease recurrence after vaccination",
+        "text": "One patient died from mental-health-related complications unrelated to RCC or to treatment."
+      },
+      "context": {
+        "location": "No disease recurrence after vaccination",
+        "text": "With a median follow-up of 40.2 months from the time of surgery, none of the 9 vaccinated patients experienced a recurrence of RCC (Fig. 1c)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Through the clinical data cut-off",
+      "groups": [
+        {
+          "group": "Vaccinated patients",
+          "denominator": 9,
+          "numerator": 1
+        }
+      ],
+      "timeOrigin": "surgery",
+      "followUp": {
+        "statistic": "median",
+        "value": 40.2,
+        "unit": "months"
+      },
+      "nEvents": 1,
+      "nAnalysed": 9
+    },
+    {
+      "id": "39910301-dfs",
+      "cohort": "p587-vaccinated",
+      "population": "High-risk clear cell renal cell carcinoma after complete resection, vaccinated with or without local ipilimumab",
+      "groupBasis": "single-group",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11903305/",
+        "location": "No disease recurrence after vaccination",
+        "text": "At a median follow-up of 34.7 months from initiation of the vaccination, the median disease-free survival was not reached (Fig. 1d)."
+      },
+      "context": {
+        "location": "No disease recurrence after vaccination",
+        "text": "With a median follow-up of 40.2 months from the time of surgery, none of the 9 vaccinated patients experienced a recurrence of RCC (Fig. 1c). One patient died from mental-health-related complications unrelated to RCC or to treatment."
+      },
+      "kind": "median-time-to-event",
+      "endpointDefinition": "Recurrence or death from the start of vaccination",
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Vaccinated patients",
+          "n": 9,
+          "median": "not-reached"
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 34.7,
+        "unit": "months"
+      },
+      "nEvents": 1,
+      "nAnalysed": 9
+    },
+    {
+      "id": "39910301-reaction",
+      "cohort": "p587-vaccinated",
+      "population": "High-risk clear cell renal cell carcinoma after complete resection, vaccinated with or without local ipilimumab",
+      "groupBasis": "single-group",
+      "endpoint": "Injection site reaction",
+      "endpointType": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11903305/",
+        "location": "No disease recurrence after vaccination",
+        "text": "The most common adverse events were low-grade injection-site reactions (in 100% of patients) and transient flu-like symptoms (in 8 out of 9 patients) (Table 2)."
+      },
+      "context": {
+        "location": "No disease recurrence after vaccination",
+        "text": "With a median follow-up of 40.2 months from the time of surgery, none of the 9 vaccinated patients experienced a recurrence of RCC (Fig. 1c)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Vaccinated patients",
+          "denominator": 9,
+          "numerator": 9
+        }
+      ]
+    },
+    {
+      "id": "39910301-flu",
+      "cohort": "p587-vaccinated",
+      "population": "High-risk clear cell renal cell carcinoma after complete resection, vaccinated with or without local ipilimumab",
+      "groupBasis": "single-group",
+      "endpoint": "Transient flu-like symptoms",
+      "endpointType": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11903305/",
+        "location": "No disease recurrence after vaccination",
+        "text": "The most common adverse events were low-grade injection-site reactions (in 100% of patients) and transient flu-like symptoms (in 8 out of 9 patients) (Table 2)."
+      },
+      "context": {
+        "location": "No disease recurrence after vaccination",
+        "text": "With a median follow-up of 40.2 months from the time of surgery, none of the 9 vaccinated patients experienced a recurrence of RCC (Fig. 1c)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Vaccinated patients",
+          "denominator": 9,
+          "numerator": 8
+        }
+      ]
+    },
+    {
+      "id": "39910301-immune",
+      "cohort": "p587-vaccinated",
+      "population": "High-risk clear cell renal cell carcinoma after complete resection, vaccinated with or without local ipilimumab",
+      "groupBasis": "single-group",
+      "endpoint": "Vaccine-specific immune response",
+      "endpointType": "biomarker",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11903305/",
+        "location": "PCVs are immunogenic in all patients",
+        "text": "The PCVs were immunogenic in all nine patients (Fig. 2a, Extended Data Figs. 2 and 3a and Supplementary Table 2), with five out of nine patients generating vaccine-specific immune responses to all four peptide pools."
+      },
+      "context": {
+        "location": "No disease recurrence after vaccination",
+        "text": "With a median follow-up of 40.2 months from the time of surgery, none of the 9 vaccinated patients experienced a recurrence of RCC (Fig. 1c)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "After vaccination",
+      "groups": [
+        {
+          "group": "Vaccinated patients",
+          "denominator": 9,
+          "numerator": 9
+        }
+      ],
+      "analysis": "secondary"
+    },
+    {
+      "id": "39910301-pools",
+      "cohort": "p587-vaccinated",
+      "population": "High-risk clear cell renal cell carcinoma after complete resection, vaccinated with or without local ipilimumab",
+      "groupBasis": "single-group",
+      "endpoint": "Immune response to all four peptide pools",
+      "endpointType": "biomarker",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11903305/",
+        "location": "PCVs are immunogenic in all patients",
+        "text": "The PCVs were immunogenic in all nine patients (Fig. 2a, Extended Data Figs. 2 and 3a and Supplementary Table 2), with five out of nine patients generating vaccine-specific immune responses to all four peptide pools."
+      },
+      "context": {
+        "location": "No disease recurrence after vaccination",
+        "text": "With a median follow-up of 40.2 months from the time of surgery, none of the 9 vaccinated patients experienced a recurrence of RCC (Fig. 1c)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "After vaccination",
+      "groups": [
+        {
+          "group": "Vaccinated patients",
+          "denominator": 9,
+          "numerator": 5
+        }
+      ]
+    },
+    {
+      "id": "39910301-reactivity",
+      "cohort": "p587-vaccinated",
+      "population": "High-risk clear cell renal cell carcinoma after complete resection, vaccinated with or without local ipilimumab",
+      "groupBasis": "single-group",
+      "endpoint": "T cell reactivity against the patient’s own tumour",
+      "endpointType": "biomarker",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11903305/",
+        "location": "PCVs induce durable antitumour immunity",
+        "text": "Overall, antitumour reactivity was detected in 77.8% of patients (median of 1 peptide pool per patient; range of 0–4 peptide pools per patient; Fig. 4f and Supplementary Table 2)."
+      },
+      "context": {
+        "location": "No disease recurrence after vaccination",
+        "text": "With a median follow-up of 40.2 months from the time of surgery, none of the 9 vaccinated patients experienced a recurrence of RCC (Fig. 1c)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "After vaccination",
+      "groups": [
+        {
+          "group": "Vaccinated patients",
+          "denominator": 9,
+          "percent": 77.8
+        }
+      ]
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "High-risk clear cell renal cell carcinoma after complete resection, vaccinated with or without local ipilimumab",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "gradingSystem": "CTCAE v4.0",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Vaccinated patients",
+          "denominator": 9
+        }
+      ],
+      "events": [
+        {
+          "term": "Fatigue",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "counts": [
+            {
+              "group": "Vaccinated patients",
+              "n": 1,
+              "percent": 11
+            }
+          ]
+        },
+        {
+          "term": "Fatigue",
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Vaccinated patients",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Flu-like symptoms",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "counts": [
+            {
+              "group": "Vaccinated patients",
+              "n": 6,
+              "percent": 67
+            }
+          ]
+        },
+        {
+          "term": "Flu-like symptoms",
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Vaccinated patients",
+              "n": 2,
+              "percent": 22
+            }
+          ]
+        },
+        {
+          "term": "Injection site reaction",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "counts": [
+            {
+              "group": "Vaccinated patients",
+              "n": 7,
+              "percent": 78
+            }
+          ]
+        },
+        {
+          "term": "Injection site reaction",
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Vaccinated patients",
+              "n": 2,
+              "percent": 22
+            }
+          ]
+        },
+        {
+          "term": "Malaise",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "counts": [
+            {
+              "group": "Vaccinated patients",
+              "n": 1,
+              "percent": 11
+            }
+          ]
+        },
+        {
+          "term": "Malaise",
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Vaccinated patients",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Increased alanine aminotransferase",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "counts": [
+            {
+              "group": "Vaccinated patients",
+              "n": 1,
+              "percent": 11
+            }
+          ]
+        },
+        {
+          "term": "Increased alanine aminotransferase",
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Vaccinated patients",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Decrease white blood cell count",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "counts": [
+            {
+              "group": "Vaccinated patients",
+              "n": 2,
+              "percent": 22
+            }
+          ]
+        },
+        {
+          "term": "Decrease white blood cell count",
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Vaccinated patients",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Decreased neutrophil count",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "counts": [
+            {
+              "group": "Vaccinated patients",
+              "n": 1,
+              "percent": 11
+            }
+          ]
+        },
+        {
+          "term": "Decreased neutrophil count",
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Vaccinated patients",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Dry skin",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 1
+          },
+          "counts": [
+            {
+              "group": "Vaccinated patients",
+              "n": 1,
+              "percent": 11
+            }
+          ]
+        },
+        {
+          "term": "Dry skin",
+          "adverseEventGrade": {
+            "minimum": 2,
+            "maximum": 2
+          },
+          "counts": [
+            {
+              "group": "Vaccinated patients",
+              "n": 0
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11903305/",
+        "location": "Table 2",
+        "text": "Fatigue 1 (11) 0 Flu-like symptoms 6 (67) 2 (22) Injection site reaction 7 (78) 2 (22) Malaise 1 (11) 0 Increased alanine aminotransferase 1 (11) 0 Decrease white blood cell count 2 (22) 0 Decreased neutrophil count 1 (11) 0 Dry skin 1 (11) 0"
+      },
+      "context": {
+        "location": "No disease recurrence after vaccination",
+        "text": "With a median follow-up of 40.2 months from the time of surgery, none of the 9 vaccinated patients experienced a recurrence of RCC (Fig. 1c)."
+      }
+    }
+  ]
+}

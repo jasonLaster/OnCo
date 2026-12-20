@@ -1378,3 +1378,42 @@ December dollars); `@typescript/native-preview` (14 to 38 s) still awaits the ow
 **Branch drift and live probe.** `fork/main` (`adf18cf5c`, global macOS max-workers guard, 12 tooling/test files, 0
 Explorer files) is 1 commit ahead of local `main` and PR 571 (`4c27a48c2`, 0 behind). Coordinator asked to fast-forward
 local `main` and PR 571 to `adf18cf5c` and land this review delta. Next 2-hour live probe is due at 1:38 PM PT.
+
+## Delta, 20 December 1:00 PM PT
+
+The 12:00 PM to 1:00 PM PT hour ran 356 Modal jobs ($2.3879 est, 123 failed) across Wave 90 pools 630–644 and Audits
+W90x/W90y. Two curves regressed for the **2nd hour in a row** (`Failed jobs $` at $0.9509 and `Failed share` at 39.8%
+against 0.0% medians), while seven curves were **ok** (`Mean job wall seconds` dropped to 76.4 s, ending the 2-run
+rising streak; `Tokens per verified result` fell to 84,271; `Jobs over memory request` fell to 23.9%).
+
+| Curve | 11 AM PT | 12 PM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.33 | 2.39 | 0.28 | ok (`$ per job` down) |
+| Modal $ per job | 0.0093 | 0.0067 | 0.0121 | ok |
+| Failed jobs $ | 0.03 | 0.95 | 0.00 | regressed (2nd hr; 123 of 356) |
+| Failed share of Modal $ | 8.9% | 39.8% | 0.0% | regressed (2nd hr) |
+| CPU used of requested | 100.0% | 108.4% | 96.3% | ok |
+| Jobs over memory request | 37.1% | 23.9% | 34.1% | ok |
+| Mean job wall seconds | 94.3 | 76.4 | 99.6 | ok |
+| Tokens per verified result | 204,585 | 84,271 | 190,905 | ok |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Root cause of failed-$ spike (dispatched to IQM).** Every failed `typecheck` (9/9, $0.1853) and every failed `gates`
+job (34/34, $0.4795) in the 12:00 PM PT hour ran in parallel with `pre`/`validate` in the first Modal batch on pools
+630–643 (0 failed in step 2). Seven of the 34 `gates` failures ($0.0850) were schema/validate errors already caught by
+`validate` in the same batch, 17 ($0.2557) hit the `41611341/37641544` subgroup applicability bug fixed at 12:37 PM PT
+(`804e20d3a`), and 10 ($0.1388) were other pool failures. Sent to the Ingestion Queue Manager to restore strict two-step
+gate ordering for pools 650+ (target: 0 parallel `typecheck`/`gates` failures over pools 650–655, hourly failed share
+under 10%). Also flagged pool 633's `run` event (`7d3786850`) missing its `usage` block (all 14 newly merged pools
+619, 623–631, 633–636 have `assign`/`run`/`merge` and `verification` blocks in `ledger.jsonl`).
+
+**Budget pace and biggest opportunities.** Estimated Sunday 20 December PT spend is $3.74 across 482 jobs (`typecheck`
+81 jobs = $1.65 = 44.0%), under the $8 hold / $10 cap, though a sustained $2.39/hr pace would reach the $8 hold around
+3:00 PM PT without the two-step fix. Routing pools to Codex after the Monday 21 December 9:00 PM PT reset remains the
+largest token opportunity (~38.0M uncached tokens/week, 41.7% share); `@typescript/native-preview` (14 to 38 s) remains
+the largest Modal opportunity (`fb-31e9b10077b2327be28c76ae`, awaiting owner).
+
+**Branches and live build.** Local `main`, `fork/main`, and PR 571 are aligned at `804e20d3a` (0/0). `onco.jlast.io/build-id.txt`
+returned HTTP 200 at `cecf674e8` (ancestor of `804e20d3a` with 0 `packages/convex-explorer/` changes since). Next full
+2-hour live probe is due at 1:38 PM PT.
+

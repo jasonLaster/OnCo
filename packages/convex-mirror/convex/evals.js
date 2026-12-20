@@ -76,7 +76,9 @@ export const inputs = query({
   args: { suite: v.string(), version: v.string() },
   handler: async (ctx, { suite, version }) => {
     if (!browsable(suite) || restricted(suite)) return null;
-    return (await inputsFor(ctx, suite, version))?.items ?? null;
+    const rows = (await inputsFor(ctx, suite, version))?.items;
+    return rows?.map(({ background, ...row }) =>
+      background ? { ...row, title: background + " " + row.title } : row) ?? null;
   },
 });
 
@@ -90,7 +92,9 @@ export const register = internalMutation({
       let inputCount = old?.version === item.version ? old.inputCount ?? 0 : 0;
       if (preview?.length) {
         if (item.restricted || !browsable(item.id) || preview.length > 500 || JSON.stringify(preview).length > 200000 ||
-          preview.some(p => !p.id || !p.title || !p.group || ![p.id, p.title, p.group, p.topic ?? "",
+          preview.some(p => !p.id || !p.title || !p.group ||
+            (p.background !== undefined && (item.id !== "agent-ablation" || !safeText(p.background))) ||
+            ![p.id, p.title, p.group, p.topic ?? "",
             ...(p.records ?? []), ...(p.rubric ?? []).flat()].every(safeText))) throw Error("Invalid public eval inputs");
         const prior = await inputsFor(ctx, item.id, item.version);
         if (prior && canonical(prior.items) !== canonical(preview)) throw Error("Eval input version conflict");

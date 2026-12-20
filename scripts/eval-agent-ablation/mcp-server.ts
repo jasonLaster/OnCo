@@ -4,6 +4,7 @@ import { createInterface } from "node:readline";
 import { parseArgs } from "node:util";
 import { claimInput, decisionInput, DraftError, GraphSession } from "./session-graph";
 import { z } from "zod";
+import { launchPolicy, userSession } from "./user-sessions";
 
 export const arms = ["bare", "paper-rag", "entities", "full-graph"] as const;
 export type Arm = typeof arms[number];
@@ -200,7 +201,7 @@ export async function handle(arm: Arm, line: string, log?: string, budget?: Retu
       }
       if (budget && !blocked) text += "\n[Evidence lookups remaining: " + budget.remaining + "]";
       if (log) appendFileSync(log, JSON.stringify({
-        ts: new Date().toISOString(), arm, tool, args, matches, sessionKey: typeof session === "function" ? undefined : session?.key, ...(draftRead && { draftRead }),
+        ts: new Date().toISOString(), arm, tool, args, matches, sessionKind: "eval", sessionKey: typeof session === "function" ? undefined : session?.key, ...(draftRead && { draftRead }),
         readIds: found && !isError && !draftRead ? identifiersInRead(tool, args, text) : [], resultBytes: Buffer.byteLength(text), originalBytes, isError, found, ...(budget && { blocked, remaining: budget.remaining }),
       }) + "\n");
       return ok({ content: [{ type: "text", text }], isError });
@@ -210,20 +211,22 @@ export async function handle(arm: Arm, line: string, log?: string, budget?: Retu
 }
 
 async function main() {
-  const { values } = parseArgs({ options: { consult: { type: "boolean" }, session: { type: "string" }, protocols: { type: "boolean" }, arm: { type: "string" }, log: { type: "string" }, lookups: { type: "string" } } });
+  const { values } = parseArgs({ options: {
+    consult: { type: "boolean" }, "session-kind": { type: "string" }, "read-only": { type: "boolean" }, resume: { type: "string" },
+    session: { type: "string" }, protocols: { type: "boolean" }, arm: { type: "string" }, log: { type: "string" }, lookups: { type: "string" } } });
   const arm = z.enum(["paper-rag", "entities", "full-graph"]).parse(values.arm);
   const budget = values.lookups === undefined ? undefined :
     lookupBudget(z.coerce.number().int().positive().parse(values.lookups), values.log);
   let session: (() => Promise<GraphSession>) | undefined;
-  if (values.session !== undefined) {
-    if (arm !== "full-graph") throw Error("Session writes require Graph");
-    const key = z.uuid().parse(values.session);
+  const policy = launchPolicy(arm, values);
+  if (policy.kind !== "readonly") {
     // Answer the MCP handshake before loading the corpus.
     let active: GraphSession | undefined;
     session = async () => {
       if (active) return active;
       const { argumentGraph, decisionModels } = await import("../../src/data/reasoning");
-      const graph = new GraphSession(key, argumentGraph(), decisionModels);
+      if (policy.kind === "user") return active = userSession(argumentGraph(), decisionModels, policy.resume);
+      const graph = new GraphSession(policy.key, argumentGraph(), decisionModels);
       if (values.log && existsSync(values.log)) {
         graph.restore(readFileSync(values.log, "utf8").split("\n").filter(Boolean).map(line => JSON.parse(line)));
       }

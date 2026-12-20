@@ -59,9 +59,10 @@ The `ask` tool and `onco ask` run the site's deterministic pipeline (`src/lib/as
 ## Research with the argument graph
 
 Use the [graph skill](../.claude/skills/use-onco-graph/SKILL.md) with the
-[local read-only graph server](../scripts/eval-agent-ablation/README.md#using-the-skill-in-a-checkout).
-It reads this checkout and supplies the same eight tools used in both graph conditions
-of the [Opus comparison](evals/EVIDENCE.md). The public package above has a different tool list.
+[local session graph server](../scripts/eval-agent-ablation/README.md#using-the-skill-in-a-checkout).
+It reads this checkout and adds two private drafting tools to the eight research tools.
+User sessions save review candidates locally. Use `--read-only` to opt out.
+The public package above has a different tool list.
 
 For a public question, try `/use-onco-graph What evidence connects tumor-to-nipple
 distance with nipple recurrence? Check the cohort and objections before describing

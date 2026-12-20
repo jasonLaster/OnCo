@@ -467,14 +467,20 @@ describe("public input projections", () => {
     const models = lists.get("agent-ablation")!;
     expect(models.slice(0, 24).map(row => row.id)).toEqual((await import("../eval-agent-ablation/tasks")).tasks.map(t => t.id));
     expect(JSON.stringify(models).length).toBeLessThanOrEqual(200000);
-    expect(models).toHaveLength(141 + 64);
     expect(models.filter(m => m.group === "One question")).toHaveLength(48);
     expect(models.filter(m => m.group === "One question reserve")).toHaveLength(16);
+    const { reversals } = await import("../eval-agent-ablation/reversal");
+    expect(models).toHaveLength(141 + 64 + reversals.length);
+    for (const chart of reversals) {
+      for (const update of chart.replies) expect(JSON.stringify(models)).not.toContain(update);
+    }
     const { charts } = await import("../eval-agent-ablation/charts");
     const { complex } = await import("../eval-agent-ablation/complex");
     const { holdout } = await import("../eval-agent-ablation/holdout");
-    for (const chart of [...charts, ...complex, ...holdout]) {
+    for (const chart of [...charts, ...complex, ...holdout, ...reversals]) {
       const item = models.find(t => t.id === chart.id)!;
+      expect([item.background, item.title].filter(Boolean).join(" ")).toBe(chart.question);
+      expect(item.title.length).toBeLessThanOrEqual(400);
       expect(item.rubric?.filter(r => r[0] === "note").map(r => r.slice(1))).toEqual(chart.notes);
       for (const [,, rule] of chart.checks) expect(JSON.stringify(item)).not.toContain(rule);
     }

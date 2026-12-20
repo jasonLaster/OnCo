@@ -24,9 +24,17 @@ import { unpack, type BlobData, type CatalogEntry } from "./model";
 import type { Source } from "./revisions";
 
 export type Input = {
-  id: string; group: string; title: string; topic?: string;
+  id: string; group: string; title: string; topic?: string; background?: string;
   records?: string[]; rubric?: string[][];
 };
+// Keep the actual question as the searchable title of longer narratives.
+// Preserve its preceding sentences separately for lossless prompt display.
+function chartTitle(question: string) {
+  if (question.length <= 400) return { title: question };
+  const end = question.lastIndexOf(". ");
+  if (end < 0 || end >= 400 || question.length - end - 2 > 400) throw Error("Review long chart question");
+  return { background: question.slice(0, end + 1), title: question.slice(end + 2) };
+}
 type Definition = { item: CatalogEntry; blob: BlobData };
 const text = (node?: ts.Node) => node && ts.isStringLiteralLike(node) ? node.text : "";
 function field(node: ts.Node, name: string) {
@@ -93,7 +101,7 @@ export function inputs({ item: { id, restricted }, blob }: Definition): Input[] 
         ...[...decisions, ...evidence, ...research, ...briefs, ...transfer, ...plans, ...judgment, ...pathways].map(t => ({ id: t.id, group: t.category, title: t.question, topic: t.title,
           records: t.sources.map(id => id.startsWith("NCT") ? id : "PMID " + id),
           rubric: fieldPrompts(t).map(field => [field]) })),
-        ...[...charts, ...complex, ...holdout, ...reversals].map(t => ({ id: t.id, group: t.category, title: t.question, topic: t.title,
+        ...[...charts, ...complex, ...holdout, ...reversals].map(t => ({ id: t.id, group: t.category, ...chartTitle(t.question), topic: t.title,
           records: Object.values(t.references).map(({ id }) => id.startsWith("NCT") ? id : "PMID " + id),
           rubric: [...t.notes.map(([name, text]) => ["note", name, text]),
             ...t.checks.map(([key, label]) => ["check", key, label]),

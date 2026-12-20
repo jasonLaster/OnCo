@@ -250,6 +250,12 @@ test("public input views follow registered versions and reject sealed or unrevie
     assert.equal(await fetch(id), null);
   }
   await assert.rejects(publish({ preview: [{ ...preview[0], rubric: [["/Users/private"]] }] }), /Invalid public/);
+  const version = await put(call, "chart background");
+  const chart = { ...preview[0], background: "Patient history." };
+  await assert.rejects(publish({ id:"agent-ablation", version, preview:[{ ...chart, background:"/Users/private" }] }), /Invalid public/);
+  await assert.rejects(publish({ id:"agent-ablation", version, preview:[{ ...chart, background:"x".repeat(401) }] }), /Invalid public/);
+  await publish({ id:"agent-ablation", version, preview:[chart] });
+  assert.deepEqual(await fetch("agent-ablation", version), [{...preview[0],title:"Patient history. Probe name"}]);
   const next = await put(call, "new inputs");
   await publish({ version: next, preview: [] });
   assert.equal((await call("catalog"))[0].inputCount, 0);

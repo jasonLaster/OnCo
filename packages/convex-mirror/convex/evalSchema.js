@@ -17,6 +17,7 @@ export const definition = {
 };
 // Searchable public labels. Source files, expected answers and raw reports are private.
 export const input = v.object({
+  background: v.optional(v.string()),
   id: v.string(), group: v.string(), title: v.string(), topic: v.optional(v.string()),
   records: v.optional(v.array(v.string())), rubric: v.optional(v.array(v.array(v.string()))),
 });

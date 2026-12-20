@@ -476,6 +476,8 @@ describe("public input projections", () => {
     const { holdout } = await import("../eval-agent-ablation/holdout");
     for (const chart of [...charts, ...complex, ...holdout, ...reversals]) {
       const item = models.find(t => t.id === chart.id)!;
+      expect([item.background, item.title].filter(Boolean).join(" ")).toBe(chart.question);
+      expect(item.title.length).toBeLessThanOrEqual(400);
       expect(item.rubric?.filter(r => r[0] === "note").map(r => r.slice(1))).toEqual(chart.notes);
       for (const [,, rule] of chart.checks) expect(JSON.stringify(item)).not.toContain(rule);
     }

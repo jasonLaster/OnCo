@@ -1,0 +1,82 @@
+{
+  "pmid": "34007017",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Androgen deprivation alone": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "ADT alone",
+      "evidence": "the hazard ratios for death in those who received docetaxel + ADT versus ADT alone showed benefit of docetaxel in both age groups"
+    },
+    "Docetaxel plus androgen deprivation": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "docetaxel + ADT",
+      "evidence": "the hazard ratios for death in those who received docetaxel + ADT versus ADT alone showed benefit of docetaxel in both age groups",
+      "drugIds": [
+        "docetaxel"
+      ]
+    },
+    "Age 70 or older": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    },
+    "Age under 70": {
+      "decision": "characteristic",
+      "characteristic": "age"
+    }
+  },
+  "endpoints": {
+    "Time to castration-resistant prostate cancer": {
+      "decision": "none"
+    },
+    "Dose modifications": {
+      "decision": "none"
+    },
+    "Completion of six docetaxel cycles": {
+      "decision": "canonical",
+      "canonical": "treatment-completion",
+      "evidence": "Received all 6 Cycles of Docetaxel- no. (%) | 264 (87.1%) | 71 (82.6%) | 0.28"
+    },
+    "Time to clinical progression": {
+      "decision": "canonical",
+      "canonical": "ttp",
+      "evidence": "Time to Clinical Progression - mo."
+    },
+    "Subsequent docetaxel": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "Docetaxel | 114 (37.6%) | 23 (25.6%) | 0.035 | 49 (15.8%) | 5 (5.7%) | 0.016"
+    },
+    "Subsequent cabazitaxel": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "Cabazitaxel | 36 (11.9%) | 1 (1.1%) | 0.002 | 49 (15.8%) | 8 (9.2%) | 0.12"
+    },
+    "Subsequent mitoxantrone or platinum": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "Mitoxantrone or Platinum | 26 (8.6%) | 1 (1.1%) | 0.014 | 26 (8.4%) | 3 (3.4%) | 0.12"
+    },
+    "Subsequent abiraterone or enzalutamide": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "Abiraterone or Enzalutamide | 88 (29.0%) | 16 (17.8%) | 0.033 | 85 (27.4%) | 20 (23.0%) | 0.41"
+    },
+    "Subsequent antiandrogen or ketoconazole": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "Antiandrogen or Ketoconazole | 72 (23.8%) | 19 (21.1%) | 0.6 | 64 (20.6%) | 16 (18.4%) | 0.64"
+    },
+    "Subsequent sipuleucel t": {
+      "decision": "canonical",
+      "canonical": "subsequent-systemic-therapy",
+      "evidence": "Sipuleucel T | 16 (5.3%) | 3 (3.3%) | 0.45 | 16 (5.2%) | 6 (6.9%) | 0.53"
+    },
+    "Subsequent radiation therapy": {
+      "decision": "canonical",
+      "canonical": "subsequent-anticancer-therapy",
+      "evidence": "Radiation Therapy | 67 (22.1%) | 12 (13.3%) | 0.068 | 58 (18.7%) | 11 (12.6%) | 0.19"
+    }
+  }
+}

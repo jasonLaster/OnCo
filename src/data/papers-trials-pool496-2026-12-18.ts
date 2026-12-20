@@ -107,7 +107,7 @@ export const papers496: PaperInput[] = [
 export const trialLinks496: Spike[] = [
   { cancerId: "rcc", entities: [], patch: {}, supplements: [{ id: "nct04523272", keyPapers: [renal] }] },
   { cancerId: "prostate", entities: [], patch: {}, supplements: [
-    { id: "chaarted", keyPapers: [prostate] }, { id: "enzamet", keyPapers: [prostate] },
+    { id: "chaarted", keyPapers: [prostate, "paper-chaarted-docetaxel-age-2021"] }, { id: "enzamet", keyPapers: [prostate] },
   ] },
   { cancerId: "cll", entities: [], patch: { trials: ["nct04578613"] } },
   { cancerId: "nasopharyngeal", entities: [], patch: { trials: ["nct03015727"] } },

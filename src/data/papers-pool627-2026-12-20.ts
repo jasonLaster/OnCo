@@ -173,7 +173,7 @@ export const pool627Studies = [
     asOf,
     cancers: ["cll"],
     drugs: ["ibrutinib", "obinutuzumab", "chlorambucil"],
-    keyPapers: ["paper-illuminate-final-haematologica-2022"],
+    keyPapers: ["paper-illuminate-final-haematologica-2022", "paper-illuminate-infusion-reactions-2021"],
     setting: "First-line treatment of chronic lymphocytic leukaemia or small lymphocytic lymphoma in older (aged 65 years or older) or comorbid patients",
     tldr: "In the iLLUMINATE phase 3 trial, first-line ibrutinib plus obinutuzumab substantially prolonged progression-free survival compared with chlorambucil plus obinutuzumab in older or comorbid CLL.",
     summary: "iLLUMINATE randomly assigned 229 previously untreated people with CLL or SLL to continuous ibrutinib plus obinutuzumab or fixed-duration chlorambucil plus obinutuzumab. At final analysis (median follow-up 45 months), progression-free survival remained significantly longer with ibrutinib plus obinutuzumab, while overall survival did not differ.",

@@ -833,6 +833,10 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
       "Retrospective right-sided primary subgroup in the FIRE-3 per-protocol final analysis without multiplicity adjustment; its confidence interval crosses no effect.",
     ),
     stratum("p197-fire-right-os", "Right-sided primary (retrospective analysis)", { subgroup, analysis: postHoc }),
+    stratum("35637412-ge65-all-os-hr", "Age ≥65 years", { subgroup, analysis: postHoc }, "Post hoc age subgroup in FIRE-3 RAS wild-type; the confidence interval crosses no difference and no interaction test is reported."),
+    stratum("35637412-lt65-right-os-hr", "Right-sided primary tumour, age <65 years", { subgroup, analysis: postHoc }, "Post hoc age and sidedness subgroup in FIRE-3 RAS wild-type; the confidence interval crosses no difference."),
+    stratum("35637412-ge65-left-os-hr", "Left-sided primary tumour, age ≥65 years", { subgroup, analysis: postHoc }, "Post hoc age and sidedness subgroup in FIRE-3 RAS wild-type; the confidence interval crosses no difference."),
+    stratum("35637412-ge65-right-os-hr", "Right-sided primary tumour, age ≥65 years", { subgroup, analysis: postHoc }, "Post hoc age and sidedness subgroup in FIRE-3 RAS wild-type; the confidence interval crosses no difference."),
   ]],
 ];
 

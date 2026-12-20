@@ -66,7 +66,7 @@ export const papersPool661: PaperInput[] = [
     "whatItMeans": "CheckMate 451 did not show that adding nivolumab and ipilimumab after chemotherapy extended life compared with placebo.",
     "caveats": [
       "The primary comparison missed its target, so the testing plan did not allow formal conclusions about nivolumab alone or time without progression.",
-      "The biomarker analyses covered only people with suitable samples."
+      "Only people with suitable samples contributed to the biomarker analyses. The researchers chose the tumour mutation burden cutoffs in advance, but described the survival analysis at 13 or more mutations per megabase as post hoc."
     ]
   },
   {

@@ -620,11 +620,12 @@
         "upper": 0.94
       },
       "timeOrigin": "randomization",
-      "analysis": "secondary",
+      "analysis": "post-hoc",
       "subgroup": {
         "definition": "TMB at least 13 mutations per megabase",
         "basis": "measured-characteristic",
-        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy"
+        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy",
+        "formedAt": "before-randomization"
       },
       "context": {
         "location": "RESULTS, Patients and Treatment",
@@ -664,7 +665,8 @@
       "subgroup": {
         "definition": "TMB below 13 mutations per megabase",
         "basis": "measured-characteristic",
-        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy"
+        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy",
+        "formedAt": "before-randomization"
       },
       "context": {
         "location": "RESULTS, Patients and Treatment",
@@ -780,11 +782,12 @@
         "upper": 1.01
       },
       "timeOrigin": "randomization",
-      "analysis": "secondary",
+      "analysis": "post-hoc",
       "subgroup": {
         "definition": "TMB at least 13 mutations per megabase",
         "basis": "measured-characteristic",
-        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy"
+        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy",
+        "formedAt": "before-randomization"
       },
       "context": {
         "location": "RESULTS, Patients and Treatment",
@@ -824,7 +827,8 @@
       "subgroup": {
         "definition": "TMB below 13 mutations per megabase",
         "basis": "measured-characteristic",
-        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy"
+        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy",
+        "formedAt": "before-randomization"
       },
       "context": {
         "location": "RESULTS, Patients and Treatment",
@@ -1024,7 +1028,8 @@
       "subgroup": {
         "definition": "Age below 65 years",
         "basis": "measured-characteristic",
-        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy"
+        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy",
+        "formedAt": "before-randomization"
       },
       "context": {
         "location": "RESULTS, Patients and Treatment",
@@ -1064,7 +1069,8 @@
       "subgroup": {
         "definition": "Age below 65 years",
         "basis": "measured-characteristic",
-        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy"
+        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy",
+        "formedAt": "before-randomization"
       },
       "context": {
         "location": "RESULTS, Patients and Treatment",
@@ -1104,7 +1110,8 @@
       "subgroup": {
         "definition": "Baseline lactate dehydrogenase at or below the upper limit of normal",
         "basis": "measured-characteristic",
-        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy"
+        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy",
+        "formedAt": "before-randomization"
       },
       "context": {
         "location": "RESULTS, Patients and Treatment",
@@ -1144,7 +1151,8 @@
       "subgroup": {
         "definition": "Last chemotherapy dose within five weeks of randomisation",
         "basis": "measured-characteristic",
-        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy"
+        "containedIn": "CheckMate 451, extensive-stage small-cell lung cancer without progression after first-line platinum chemotherapy",
+        "formedAt": "before-randomization"
       },
       "context": {
         "location": "RESULTS, Patients and Treatment",
@@ -1294,7 +1302,8 @@
       "subgroup": {
         "definition": "At least 50% increase in summed lesion diameters at week 6",
         "basis": "measured-characteristic",
-        "containedIn": "OAK, treated stage IIIB or IV non-small-cell lung cancer after platinum chemotherapy"
+        "containedIn": "OAK, treated stage IIIB or IV non-small-cell lung cancer after platinum chemotherapy",
+        "formedAt": "after-randomization"
       },
       "hypothesisTest": {
         "pValue": 0.77,
@@ -1340,7 +1349,8 @@
       "subgroup": {
         "definition": "Less than 50% increase in summed lesion diameters at week 6",
         "basis": "measured-characteristic",
-        "containedIn": "OAK, treated stage IIIB or IV non-small-cell lung cancer after platinum chemotherapy"
+        "containedIn": "OAK, treated stage IIIB or IV non-small-cell lung cancer after platinum chemotherapy",
+        "formedAt": "after-randomization"
       },
       "hypothesisTest": {
         "pValue": 0.01,

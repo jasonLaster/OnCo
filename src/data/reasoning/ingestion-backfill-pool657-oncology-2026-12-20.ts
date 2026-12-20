@@ -315,14 +315,14 @@ export const pool657 = definePool({
       "circeProg",
       "overall-survival",
       "circeProg",
-      "In CirCe01, baseline CTC of 5 or more per 7.5 mL was associated with shorter overall survival than fewer than 5 per 7.5 mL across 204 metastatic breast cancer patients (HR 2.3, 95% CI 1.7 to 3.0; P < 0.001; median 10.2 vs 19.4 months).",
+      "In CirCe01, baseline CTC of 5 or more per 7.5 mL was associated with shorter overall survival than fewer than 5 per 7.5 mL in people with metastatic breast cancer (HR 2.3, 95% CI 1.7 to 3.0; P < 0.001; median 10.2 vs 19.4 months).",
     ],
     [
       "33473163-ctc-pfs-hr",
       "circeProg",
       "progression-free-survival",
       "circeProg",
-      "In CirCe01, baseline CTC of 5 or more per 7.5 mL was associated with shorter progression-free survival than fewer than 5 per 7.5 mL across 204 metastatic breast cancer patients (HR 3.1, 95% CI 2.3 to 4.1; P < 0.001; median 3.6 vs 12.2 months).",
+      "In CirCe01, baseline CTC of 5 or more per 7.5 mL was associated with shorter progression-free survival than fewer than 5 per 7.5 mL in people with metastatic breast cancer (HR 3.1, 95% CI 2.3 to 4.1; P < 0.001; median 3.6 vs 12.2 months).",
     ],
     [
       "33473163-er-pfs-hr",

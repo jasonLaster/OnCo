@@ -129,3 +129,54 @@ describe("Evaluation reader", () => {
     expect(html).not.toMatch(/<script|<img|Not cited|<b>L5<\/b>/);
   });
 });
+
+it("shows ranked search results, filters and only successful later opens in this arm", () => {
+  const tool = "search_claims";
+  const matches = [
+    { id: "a&b", kind: "effect", statement: "Test statement" },
+    { id: "m", kind: "model", statement: "Test model" },
+  ];
+  const toolSteps = [
+    { tool: "get_claim", target: { claimId: "a&b" } },
+    { tool, target: { query: "my query", drug: "my drug", limit: 2 }, matches, replayed: true },
+    { tool: "get_claim", target: { claimId: "a&b" }, found: false },
+    { tool: "get_claim", target: { claimId: "a&b" }, found: true },
+    { tool, target: { kind: "model" }, matches: [] },
+    { tool },
+  ].map((s, i) => ({ ...s, index: i + 1, readIds: [] }));
+  const item = {
+    ...cases[0]!,
+    arms: [
+      {
+        arm: "full-graph",
+        modelIds: [],
+        isError: false,
+        result: "",
+        telemetry: { toolNames: [], readIds: [], toolSteps },
+      },
+    ],
+  };
+  const html = renderToStaticMarkup(
+    <Reader
+      cases={cases}
+      item={item}
+      path="/review"
+      q={new URLSearchParams("view=Tools")}
+      change={() => {}}
+    />,
+  );
+  for (const text of [
+    "my query",
+    "my drug",
+    "Limit · 2",
+    "2 matches",
+    "Test statement",
+    "Replayed",
+    "Opened at step 4",
+    "No matches",
+    "Results unavailable",
+    "/claims?claimId=a%26b",
+  ])
+    expect(html).toContain(text);
+  expect(html).not.toMatch(/Opened at step [13]|claimId=m|catalog\?q=my/);
+});

@@ -7,13 +7,14 @@ import { extractPublicRunReport } from "./lib/evalInspectFormat.js";
 const readMeta = makeFunctionReference("evals:readRunReportMeta");
 const readChunk = makeFunctionReference("evals:read");
 
-// Supplemental claim IDs from the original JSONL logs for report 01. Each
-// source report matched the archived answers, tools, byte counts and read IDs.
+// Report 01 supplements are [case, arm, step, claimId | { target, matches }].
+// Log arguments were aligned by tool order, byte counts and read IDs. Only
+// search matches were replayed, at b57b4087f, checking response size and found.
 // Key by immutable report hash so a different run can never inherit the mapping.
 const supplements = new Map([
-  ["622cf1b3a6dd98d96342800f8186e82aa2da059033c48c1e66542127fd694e81", "6bd889d6f02f9db3d722083f9113086de7625a9ffab5c5a94ce264bdfcaff51f"],
-  ["c9adedf3a976b98e4a9af6af1e4b2a8874c86d16508b0c0d281d060b7d20692b", "1ff0634881a48c47493691a609c167875e6ec71aec838fb25661ec6c1ed15884"],
-  ["3c3df4265fc3ecaf2a4eb0879a5d443690760af714e108a94083119b19bc78ac", "1ea5191886f8d32113661b1c7bc3f2e9ed4eff717b292130c58f6d2fd49c0b63"],
+  ["622cf1b3a6dd98d96342800f8186e82aa2da059033c48c1e66542127fd694e81", "a68e4954991222257de5acc3e9305fa18172bf7f20c9d030ba2011c9c841a6cc"],
+  ["c9adedf3a976b98e4a9af6af1e4b2a8874c86d16508b0c0d281d060b7d20692b", "ded7534cb215ca64c0f4523b1453b00eddfd83c51e8deefca197060fe97bcb04"],
+  ["3c3df4265fc3ecaf2a4eb0879a5d443690760af714e108a94083119b19bc78ac", "c5792b14656b44aa3763884571776bcf871830c81459f5d524d6f3a666267bc8"],
 ]);
 
 async function load(ctx, hash) {

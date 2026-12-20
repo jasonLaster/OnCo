@@ -33,14 +33,24 @@ function flattenIds(value, limit = 80) {
   return [...new Set(cleanStringArray(flat, limit))];
 }
 
-function cleanTarget(raw) {
+function cleanTarget(raw, search = false) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
   const out = {};
-  for (const key of SAFE_TARGET_KEYS) {
+  for (const key of search ? ["query", "cancer", "drug", "kind"] : SAFE_TARGET_KEYS) {
     const val = raw[key];
-    if (isSafeString(val)) out[key] = val.trim().slice(0, 180);
+    if (isSafeString(val)) out[key] = val.trim().slice(0, search ? 500 : 180);
   }
+  if (search && Number.isInteger(raw.limit) && raw.limit > 0 && raw.limit <= 30) out.limit = raw.limit;
   return Object.keys(out).length ? out : undefined;
+}
+
+function cleanMatches(rows) {
+  // Preserve rank. An incomplete projection must not turn into a zero-hit search.
+  if (!Array.isArray(rows) || rows.length > 30 || !rows.every(r =>
+    isSafeString(r?.id) && /^[a-zA-Z0-9_.:-]{1,180}$/.test(r.id) &&
+    isSafeString(r.kind) && /^[a-zA-Z_-]{1,40}$/.test(r.kind) &&
+    isSafeString(r.statement) && r.statement.length <= 4000)) return {};
+  return { matches: rows.map(({ id, kind, statement }) => ({ id, kind, statement })) };
 }
 
 function cleanEvidence(evidence) {
@@ -106,7 +116,7 @@ function cleanToolSteps(row) {
     const originalBytes =
       typeof sz?.originalBytes === "number" && Number.isFinite(sz.originalBytes) ? sz.originalBytes : undefined;
     const stepReads = flattenIds(Array.isArray(tr?.readIds) ? tr.readIds : Array.isArray(rawReads[i]) ? rawReads[i] : typeof rawReads[i] === "string" ? [rawReads[i]] : [], 24);
-    const target = cleanTarget(tr?.target);
+    const target = cleanTarget(tr?.target, tool === "search_claims");
     if (tool === "get_claim" && target?.id && !target.claimId) target.claimId = target.id;
     steps.push({
       index: i + 1,
@@ -118,6 +128,7 @@ function cleanToolSteps(row) {
       ...(typeof tr?.isError === "boolean" ? { isError: tr.isError } : {}),
       ...(tr?.blocked === true ? { blocked: true } : {}),
       ...(target ? { target } : {}),
+      ...(tool === "search_claims" && !tr?.isError && !tr?.blocked ? cleanMatches(tr?.matches) : {}),
     });
   }
   return steps;
@@ -200,10 +211,17 @@ export function extractPublicRunReport(raw, caseId, claims = []) {
         telemetry: cleanTelemetry(row),
       }))
       .sort(armSort);
-    for (const [id, arm, index, claimId] of claims) {
-      if (id !== caseId || !/^[a-zA-Z0-9_.:-]{1,180}$/.test(claimId)) continue;
+    for (const [id, arm, index, entry] of claims) {
+      if (id !== caseId) continue;
       const step = arms.find(a => a.arm === arm)?.telemetry.toolSteps?.find(s => s.index === index);
-      if (step?.tool === "get_claim" && !step.target) step.target = { claimId };
+      if (!step || step.target || step.matches || step.blocked || step.isError) continue;
+      if (step.tool === "get_claim" && typeof entry === "string" && /^[a-zA-Z0-9_.:-]{1,180}$/.test(entry)) {
+        step.target = { claimId: entry };
+      } else if (step.tool === "search_claims") {
+        const target = cleanTarget(entry?.target, true);
+        const { matches } = cleanMatches(entry?.matches);
+        if (target && matches) Object.assign(step, { target, matches, replayed: true, found: matches.length > 0 });
+      }
     }
     return {
       ...meta,

@@ -846,3 +846,63 @@ small {
   font-size: 12px;
   color: var(--dim);
 }
+
+.trace > li:focus {
+  background: var(--tint);
+}
+.claim-search summary {
+  width: 100%;
+  gap: 8px;
+  color: var(--ink);
+}
+.claim-search summary:hover b,
+.claim-search summary svg,
+.match-count {
+  color: var(--blue);
+}
+.search-query,
+.search-filters,
+.match-count span {
+  display: block;
+}
+.search-filters,
+.match-count span,
+.search-origin,
+.hit-kind {
+  color: var(--dim);
+  font-size: 12px;
+  font-weight: 450;
+}
+.match-count {
+  margin-left: auto;
+  min-width: max-content;
+  text-align: right;
+}
+.search-origin {
+  margin-top: 10px;
+}
+.claim-search ol {
+  background: #f5f5f3;
+  padding: 4px 14px 4px 32px;
+  margin-top: 8px;
+  border-radius: 6px;
+}
+.claim-search li::marker {
+  color: var(--dim);
+  font-size: 12px;
+}
+.claim-search li:last-child {
+  border: none;
+}
+.hit-kind {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+.hit-kind button {
+  font-weight: 600;
+}
+.claim-search p {
+  margin-top: 4px;
+}

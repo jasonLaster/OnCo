@@ -139,6 +139,7 @@ export async function handle(arm: Arm, line: string, log?: string, budget?: Retu
     case "tools/call": {
       const tool = typeof params.name === "string" ? params.name : "";
       const args = params.arguments ?? {};
+      let matches: { id: string; kind: string; statement: string }[] | undefined;
       let text: string, originalBytes: number | undefined, isError = false, found = false;
       const blocked = budget?.remaining === 0;
       if (blocked) {
@@ -147,6 +148,10 @@ export async function handle(arm: Arm, line: string, log?: string, budget?: Retu
       } else try {
         if (budget) budget.remaining--;
         const value = await invoke(arm, tool, args, protocols);
+        // Keep the ranked search projection separate from identifiers actually read.
+        if (log && tool === "search_claims" && Array.isArray(value)) {
+          matches = value.map(({ id, kind, statement }) => ({ id, kind, statement }));
+        }
         found = value != null && value !== "" && !(Array.isArray(value) && !value.length) &&
           !(typeof value === "object" && "invalidSituation" in value);
         text = typeof value === "string" ? value : JSON.stringify(value ?? null);
@@ -163,7 +168,7 @@ export async function handle(arm: Arm, line: string, log?: string, budget?: Retu
       }
       if (budget && !blocked) text += "\n[Evidence lookups remaining: " + budget.remaining + "]";
       if (log) appendFileSync(log, JSON.stringify({
-        ts: new Date().toISOString(), arm, tool, args,
+        ts: new Date().toISOString(), arm, tool, args, matches,
         readIds: found && !isError ? identifiersInRead(tool, args, text) : [], resultBytes: Buffer.byteLength(text), originalBytes, isError, found, ...(budget && { blocked, remaining: budget.remaining }),
       }) + "\n");
       return ok({ content: [{ type: "text", text }], isError });

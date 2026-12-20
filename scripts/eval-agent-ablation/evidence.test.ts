@@ -595,3 +595,12 @@ test("chart answers see the history without the scoring guide and are graded as 
     expect(gradeChart(t, ids, evidence).overallPass).toBe(true);
   }
 });
+
+test("claim searches save ranked matches and filters without crediting an evidence read", () => {
+  const args = { query: "residual", drug: "example", cancer: "example", kind: "absence", limit: 2 };
+  const matches = ["second", "first"].map(id => ({ id, kind: "absence", statement: "Test " + id }));
+  const search = { tool: "search_claims", args, matches, found: true, isError: false, resultBytes: 200, readIds: [] };
+  const audit = toolAudit("full-graph", [search, { ...search, matches: [], found: false }]);
+  expect(audit).toMatchObject({ graphReads: 0, readIds: [[], []], emptyLookups: 1,
+    toolTrace: [{ target: args, matches }, { target: args, matches: [] }] });
+});

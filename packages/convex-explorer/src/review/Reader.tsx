@@ -2,7 +2,7 @@ import { useState } from "react";
 import Markdown from "react-markdown";
 import gfm from "remark-gfm";
 import { ArrowLeft, ArrowRight, Copy, Check, ChevronDown, ArrowUpRight } from "lucide-react";
-import type { InspectedCaseDetail, InspectedArm } from "../EvalRunPage";
+import type { InspectedCaseDetail, InspectedArm, InspectedToolStep } from "../EvalRunPage";
 import type { EvalInput } from "../evalData";
 import { graphLinksForCase } from "../evalGraphLinks";
 import { RecordLink } from "./Preview";
@@ -132,6 +132,104 @@ function Grading({ answer: a, input }: { answer: InspectedArm; input?: EvalInput
     </div>
   );
 }
+function ClaimSearch({
+  step,
+  steps,
+  arm,
+}: {
+  step: InspectedToolStep;
+  steps: InspectedToolStep[];
+  arm: string;
+}) {
+  const { target, matches, replayed } = step;
+  const filters = [
+    target?.kind && "Kind · " + target.kind,
+    target?.cancer && "Cancer · " + target.cancer,
+    target?.drug && "Drug · " + target.drug,
+    target?.limit && "Limit · " + target.limit,
+  ].filter(Boolean);
+  const hits = matches?.map((hit) => {
+    const opened = steps.find((s) => {
+      if (s.index <= step.index || s.isError || s.blocked || s.found === false) return false;
+      if (hit.kind === "model") return s.tool === "evaluate_decision" && s.target?.modelId === hit.id;
+      if (hit.kind === "cohort")
+        return s.tool === "get_cohort" && (s.target?.cohortId || s.target?.id) === hit.id;
+      return s.tool === "get_claim" && s.target?.claimId === hit.id;
+    });
+    return { ...hit, opened };
+  });
+  const opened = hits?.filter((hit) => hit.opened).length;
+  const heading = (
+    <span>
+      <b>search claims</b>
+      {target?.query && <span className="search-query">“{target.query}”</span>}
+      {filters.length > 0 && <span className="search-filters">{filters.join("  /  ")}</span>}
+    </span>
+  );
+  if (!hits || step.blocked || step.isError) {
+    return (
+      <>
+        <small>
+          {step.blocked
+            ? "Blocked"
+            : step.isError
+              ? "Error"
+              : step.found === false
+                ? "Empty"
+                : "Results unavailable"}
+        </small>
+        {heading}
+      </>
+    );
+  }
+  return (
+    <details className="claim-search">
+      <summary>
+        {heading}
+        <span className="match-count">
+          {hits.length === 0 ? "No matches" : hits.length === 1 ? "1 match" : hits.length + " matches"}
+          {!!opened && <span>{opened} opened later</span>}
+        </span>
+        <ChevronDown size={15} />
+      </summary>
+      <div className="search-origin">
+        {replayed
+          ? "Replayed on the original graph revision. Response size matched the log."
+          : "Recorded during the run."}
+        {step.resultBytes != null && " · " + step.resultBytes.toLocaleString() + " B"}
+      </div>
+      {hits.length > 0 && (
+        <ol>
+          {hits.map(({ id, kind, statement, opened }, i) => (
+            <li key={i}>
+              <div className="hit-kind">
+                {kind}
+                {opened && (
+                  <button
+                    onClick={() => {
+                      const row = document.getElementById(arm + "-step-" + opened.index);
+                      row?.focus({ preventScroll: true });
+                      row?.scrollIntoView({ block: "center" });
+                    }}
+                  >
+                    Opened at step {opened.index} ↓
+                  </button>
+                )}
+              </div>
+              {kind === "model" || kind === "cohort" ? (
+                <b>{id}</b>
+              ) : (
+                <RecordLink claim id={id} href={targetHref({ claimId: id })!} />
+              )}
+              <p>{statement}</p>
+            </li>
+          ))}
+        </ol>
+      )}
+    </details>
+  );
+}
+
 function Trace({ answer: a, id }: { answer: InspectedArm; id: string }) {
   const t = a.telemetry;
   const links = graphLinksForCase(id);
@@ -164,7 +262,13 @@ function Trace({ answer: a, id }: { answer: InspectedArm; id: string }) {
             <p className="note">This run predates exact tool targets. Links show recorded identifiers.</p>
           )}
           <ol className="trace">
-            {t.toolSteps.map((s, i) => {
+            {t.toolSteps.map((s, i, steps) => {
+              if (s.tool === "search_claims")
+                return (
+                  <li key={i}>
+                    <ClaimSearch step={s} steps={steps} arm={a.arm} />
+                  </li>
+                );
               const href = targetHref(s.target);
               const name =
                 s.target?.claimId ||
@@ -180,7 +284,7 @@ function Trace({ answer: a, id }: { answer: InspectedArm; id: string }) {
                 (s.tool === "get_paper_results" && s.readIds.length === 1 ? s.readIds[0] : undefined);
               const title = <b>{s.tool.replaceAll("_", " ")}</b>;
               return (
-                <li key={i}>
+                <li key={i} id={a.arm + "-step-" + s.index} tabIndex={-1}>
                   {record ? (
                     <RecordLink
                       id={record}

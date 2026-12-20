@@ -47,15 +47,18 @@ export function systemPrompt(condition: Condition, limit?: number) {
 type Call = {
   tool: string; isError: boolean; found: boolean; args?: Record<string, unknown>; blocked?: boolean;
   resultBytes: number; originalBytes?: number; readIds?: string[];
+  matches?: { id: string; kind: string; statement: string }[];
 };
 const TARGET_KEYS = ["claimId", "modelId", "cohortId", "entityId", "resultId", "pmid", "sliceId", "kind", "view", "query", "q", "id"] as const;
-function pickTarget(args?: Record<string, unknown>) {
+function pickTarget({ args, tool }: Call) {
   if (!args || typeof args !== "object") return undefined;
-  const out: Record<string, string> = {};
-  for (const key of TARGET_KEYS) {
+  const search = tool === "search_claims";
+  const out: Record<string, string | number> = {};
+  if (search && typeof args.limit === "number") out.limit = args.limit;
+  for (const key of search ? ["query", "kind", "drug", "cancer"] : TARGET_KEYS) {
     const val = args[key];
     if (typeof val === "string" && val.trim()) {
-      out[key === "q" ? "query" : key] = val.trim().slice(0, 180);
+      out[key === "q" ? "query" : key] = val.trim().slice(0, search ? 500 : 180);
     }
   }
   return Object.keys(out).length ? out : undefined;
@@ -76,7 +79,8 @@ export function toolAudit(condition: Condition, calls: Call[]) {
       found: c.found,
       isError: c.isError,
       ...(c.blocked ? { blocked: true } : {}),
-      ...(pickTarget(c.args) ? { target: pickTarget(c.args) } : {}),
+      target: pickTarget(c),
+      ...(c.tool === "search_claims" && c.matches && !c.isError ? { matches: c.matches } : {}),
       ...(c.readIds?.length ? { readIds: c.readIds } : {}),
       resultBytes: c.resultBytes,
     })),

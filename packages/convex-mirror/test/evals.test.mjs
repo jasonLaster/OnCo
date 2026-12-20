@@ -363,3 +363,27 @@ test("claim supplements only fill matching empty lookups on the correct answer",
   assert.deepEqual(detail.caseDetail.arms[0].telemetry.toolSteps.map(s=>s.target?.claimId),
     ["native","linked",undefined,undefined]);
 });
+
+test("search details are bounded, scoped to the step and distinguish replay from capture", async () => {
+  const { extractPublicRunReport } = await import("../convex/lib/evalInspectFormat.js");
+  const match = { id: "example", kind: "effect", statement: "Example" };
+  const tool = "search_claims";
+  const raw = { results: [{ id: "q", arm: "full-graph", toolTrace: [
+    { tool, target: { query: "one", cancer: "c", limit: 3, drug: "/tmp/private", extra: true },
+      matches: [{ ...match, private: "secret" }] },
+    { tool }, { tool, matches: [] }, { tool, matches: [{ ...match, statement: "/Users/test" }] },
+    { tool, isError: true, matches: [match] }, { tool: "get_entity", matches: [match] },
+    { tool, matches: Array(31).fill(match) },
+  ] }] };
+  const entry = { target: { kind: "effect" }, matches: [match] };
+  const detail = extractPublicRunReport(raw, "q", [1, 2, 3, 5, 6].map(i => ["q","full-graph",i,entry]));
+  const steps = detail.caseDetail.arms[0].telemetry.toolSteps;
+  assert.deepEqual(steps[0].target, { query: "one", cancer: "c", limit: 3 });
+  assert.deepEqual(steps[0].matches, [match]);
+  assert.equal(steps[0].replayed, undefined);
+  assert.equal(steps[1].replayed, true);
+  assert.deepEqual(steps[1].matches, [match]);
+  assert.deepEqual(steps[2].matches, []);
+  assert.ok(steps.slice(3).every(s => !s.matches));
+  assert.ok(!JSON.stringify(extractPublicRunReport(raw)).includes("matches"));
+});

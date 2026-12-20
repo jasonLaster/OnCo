@@ -54,6 +54,9 @@ export type InspectedToolTarget = {
   kind?: string;
   view?: string;
   query?: string;
+  drug?: string;
+  cancer?: string;
+  limit?: number;
   id?: string;
 };
 
@@ -67,6 +70,8 @@ export type InspectedToolStep = {
   isError?: boolean;
   blocked?: boolean;
   target?: InspectedToolTarget;
+  matches?: { id: string; kind: string; statement: string }[];
+  replayed?: boolean;
 };
 
 export type InspectedArm = {

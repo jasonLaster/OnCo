@@ -1,0 +1,68 @@
+{
+  "pmid": "41579559",
+  "reviewedBy": "gemini-4-neon",
+  "groups": {
+    "All patients": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Of the 863 patients included, 528 were HER2+ and 335 were TN."
+    },
+    "HER2-positive": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "Of the 863 patients included, 528 were HER2+ and 335 were TN."
+    },
+    "Triple-negative": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "Of the 863 patients included, 528 were HER2+ and 335 were TN."
+    },
+    "Clinical stage III": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "On MVA, only receipt of T-DM1 (OR = 4.16, 95 % CI 1.59–10.92, p < 0.01) and clinical stage III vs. II (OR 2.69, 95 % CI 1.03–7.00, p = 0.04) were significantly associated with the outcome of G2P+."
+    },
+    "Clinical stage II": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "On MVA, only receipt of T-DM1 (OR = 4.16, 95 % CI 1.59–10.92, p < 0.01) and clinical stage III vs. II (OR 2.69, 95 % CI 1.03–7.00, p = 0.04) were significantly associated with the outcome of G2P+."
+    }
+  },
+  "endpoints": {
+    "Grade 2 pneumonitis within 1 year of adjuvant radiotherapy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade 2 pneumonitis occurred in 2.7 % of all patients, 3.4 % of HER2+ patients, and 1.5 % of TN patients."
+    },
+    "Grade 3 pneumonitis within 1 year of adjuvant radiotherapy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "There was 1 case of Grade 3 pneumonitis that occurred in a HER2+ patient; this patient did not receive T-DM1."
+    },
+    "Premature T-DM1 discontinuation due to grade 2 pneumonitis": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "For more than half of the patients who developed G2P+ (n = 6), T-DM1 was discontinued prematurely as a result of this side effect, and patients were maintained on trastuzumab for the remainder of anti-HER2 therapy."
+    },
+    "Grade 2 or higher pneumonitis within 1 year of adjuvant radiotherapy (multivariable logistic regression)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "On MVA, only receipt of T-DM1 (OR = 4.16, 95 % CI 1.59–10.92, p < 0.01) and clinical stage III vs. II (OR 2.69, 95 % CI 1.03–7.00, p = 0.04) were significantly associated with the outcome of G2P+."
+    },
+    "Grade 2 or higher pneumonitis within 1 year of adjuvant radiotherapy (clinical stage III vs. II, multivariable logistic regression)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "On MVA, only receipt of T-DM1 (OR = 4.16, 95 % CI 1.59–10.92, p < 0.01) and clinical stage III vs. II (OR 2.69, 95 % CI 1.03–7.00, p = 0.04) were significantly associated with the outcome of G2P+."
+    },
+    "Grade 2 or higher pneumonitis within 1 year of adjuvant radiotherapy (pembrolizumab Yes vs. No, univariate logistic regression)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Of note, there were no significant associations on UVA between the patient age, treatment side (left vs. right), current/former smoker vs non-smoker, pembrolizumab use, or fractionation type and the outcome of G2P+."
+    },
+    "Grade 2 or higher pneumonitis within 1 year of locoregional radiotherapy (T-DM1 Yes vs. No, multivariable logistic regression)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In the locoregional group, clinical stage and T-DM1 were significant on UVA, however only receipt of T-DM1 was significant on MVA (OR 5.08, 95 % CI 1.83–14.13, p < 0.01)."
+    }
+  }
+}

@@ -232,6 +232,7 @@ import { papersPool590, trialsPool590 } from "./papers-pool590-2026-12-19";
 import { papersPool591, linksPool591 } from "./papers-cell-therapy-fda-pool591-2026-12-19";
 import { papersPool596 } from "./papers-pool596-2026-12-19";
 import { papersPool598 } from "./papers-clinical-oa-pool598-2026-12-19";
+import { papersPool607, linksPool607 } from "./papers-pool607-pneumonitis-2026-12-20";
 import { papersWave82Pool457 } from "./papers-wave82-pool457";
 import { wave11BreastBackfillKeyPapers, wave11BreastBackfillPapers } from "./wave11-breast-backfill-papers";
 import { shasqiTechnologies, shasqiDrugs, shasqiTrials, shasqiPapers } from "./shasqi-depth";
@@ -882,6 +883,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...trialsPool590, ...papersPool590,
   ...papersPool591,
   ...papersPool598,
+  ...papersPool607,
   ...papersWave82Pool457,
   ...trialsPool502, ...papersPool502,
   rezorTrial, ...papersPool490,
@@ -1198,7 +1200,7 @@ const RECORDS: EntityInput[] = RAW_INPUTS_DEDUPED.map((base) => {
   const raw = withNewsweekRank(withCensusFillBacklinks(applyFulltextReview(supplemented)));
   // Paper pages written for DOIs a record cites in its external links by scripts/fetch-cited-papers.ts (wave 7): the
   // citing record, whatever its kind, gains the paper in `keyPapers`. Applied first so the kind-specific steps below see it.
-  const cited = [...(linksPool595[raw.id] ?? []), ...(linksPool584[raw.id] ?? []), ...(linksPool591[raw.id] ?? []), ...(citedPaperLinksWave7[raw.id] ?? []), ...(wave11BreastBackfillKeyPapers[raw.id] ?? [])];
+  const cited = [...(linksPool595[raw.id] ?? []), ...(linksPool584[raw.id] ?? []), ...(linksPool591[raw.id] ?? []), ...(linksPool607[raw.id] ?? []), ...(citedPaperLinksWave7[raw.id] ?? []), ...(wave11BreastBackfillKeyPapers[raw.id] ?? [])];
   let e: EntityInput = cited.length ? { ...raw, keyPapers: [...(raw.keyPapers ?? []), ...cited.filter((id) => !(raw.keyPapers ?? []).includes(id))] } : raw;
   const subjectArticles = articlesBySubject.get(e.id);
   if (subjectArticles) e = { ...e, subjectArticles: [...(e.subjectArticles ?? []), ...subjectArticles] };

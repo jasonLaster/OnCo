@@ -199,3 +199,11 @@ the same chart and frozen initial answer plus one different team update apiece.
 A fresh Neon High grader checks the prediction, both responses and evidence
 limits. The pilot measures conditional decisions under stated team preferences.
 It does not estimate real-world probabilities, safety thresholds or clinical utility.
+
+To continue a control that was denied disclosure by an earlier router, supply
+`--set reversal --model neon-medium --from-run KEY --case reversal-a --arms entities,full-graph`.
+Only select controls with an unanswered ASK line. The command verifies the
+original chart and system prompt, freezes the original prediction and question,
+and runs the router, any disclosed branches and the grader under a new receipt.
+The earlier run retains the original tool trace and score. The router checks
+whether the team has a relevant reply independently of the grading criteria.

@@ -22,6 +22,7 @@ export function settings(suite: Suite, args = process.argv.slice(2)) {
   const arg = (key: string) => args.includes(key) ? args[args.indexOf(key) + 1] : args.find(a => a.startsWith(key + "="))?.slice(key.length + 1);
   if (suite.id === "agent-ablation") {
     const set = arg("--set") ?? "core";
+    if (set === "reversal" && arg("--from-run")) return { mode: "Decision reversal · frozen controls · sample", variant: modelLabel(arg("--model") ?? defaultModel) };
     const decisions = set === "decisions";
     if (decisions && arg("--from-run")) return { mode: "Decision scenarios · regrade" };
     const armNames = new Set(arg("--arms")?.split(",").map(a => a === "guided-graph" ? "full-graph" : a));
@@ -91,6 +92,10 @@ function begin(suite: Suite, options: { mode?: string; variant?: string }) {
       const m = /^claude-(opus|sonnet|haiku)-(\d+)-(\d+)(?:\[1m\])?$/.exec(versions[0] ?? "");
       if (m && modelLabel(m[1]) === name && versions.every(v => v === versions[0]))
         base.variant = name + " · " + m[2] + "." + m[3];
+    }
+    if (suite.id === "agent-ablation" && base.mode === "Decision reversal · frozen controls · sample") {
+      const key = obj(data).replayOf;
+      if (typeof key === "string" && /^[a-f0-9]{64}$/.test(key)) base.reference = "Continued " + key;
     }
     if (suite.id === "agent-ablation" && base.mode === "Decision scenarios · regrade") {
       const replay = obj(data);

@@ -45,7 +45,7 @@ export const suites: Suite[] = [
   suite("agent-ablation", "Agent benchmark", "Agents", "Compare four tool sets and test graph guidance on patient charts, clinical judgment, care pathways, combined decisions, new studies, decision briefs, open research, named studies, decision scenarios and the original benchmark.",
     ablation + "run.ts", ["ablation.test.ts", "tasks.ts", "grader.ts", "argument-tools.ts", "session-graph.ts", "user-sessions.ts", "corpus.ts", "mcp-server.ts",
       "decisions.ts", "decision-grader.ts", "decision-replay.ts", "decisions.test.ts", "models.ts",
-      "evidence.ts", "research.ts", "briefs.ts", "transfer.ts", "plans.ts", "judgment.ts", "pathways.ts", "charts.ts", "complex.ts", "holdout.ts", "reversal.ts", "chart-grader.ts", "protocols.ts", "conditions.ts", "evidence.test.ts"].map(f => ablation + f).concat(".claude/skills/use-onco-graph/SKILL.md")),
+      "evidence.ts", "research.ts", "briefs.ts", "transfer.ts", "plans.ts", "judgment.ts", "pathways.ts", "charts.ts", "complex.ts", "holdout.ts", "reversal.ts", "reversal-replay.ts", "chart-grader.ts", "protocols.ts", "conditions.ts", "evidence.test.ts"].map(f => ablation + f).concat(".claude/skills/use-onco-graph/SKILL.md")),
   suite("extraction-gold", "Extraction gold", "Evidence", "Checks extracted endpoints, arms, numeric fields, source conflicts and provenance against reviewed cases.",
     steps + "eval-extraction-gold.ts", [steps + "gold-extraction-cases.json", steps + "eval-extraction-gold.test.ts"]),
   suite("corpus-consistency", "Corpus consistency", "Evidence", "Compares trial cards, paper prose and conflict notices with structured evidence. Skipped outcomes earn no credit.",

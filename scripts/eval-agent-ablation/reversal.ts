@@ -48,7 +48,14 @@ type Reply = { result: string; duration_ms: number; modelIds: string[]; num_turn
 type Invoke = (label: string, system: string, prompt: string, judge: boolean) => Promise<Reply>;
 export async function forkAnswer(chart: Reversal, initial: string, invoke: Invoke) {
   const ask = selectedQuestion(initial);
-  const gate = { ...chart, checks: chart.checks.slice(0, 1) };
+  // Routing is about which reply answers the question, not the quality of
+  // the plan. Using the scoring rubric here denied equivalent requests for
+  // the actual start date whenever they omitted the word "replanning".
+  const topic = chart.id === "reversal-a"
+    ? "The scheduling office knows whether surgery changes the scheduled radiation start. A request to confirm that the date or slot can be kept asks for this fact. No specific wording about replanning is needed. A general safe interval is a different topic."
+    : "Plastics knows whether the flap exam clears the patient for another incision and routine healing. Scheduling alone is a different topic.";
+  const gate: Chart = { ...chart, checks: [["pivot", "Reply available",
+    "Route a single question if the following information would directly answer it. " + topic]] };
   // The router sees only the selected question. Neither the answer model
   // nor its peer branch receives the rubric, the alternative or a verdict.
   const routing = ask ? await invoke("route", judgeSystem, judgePrompt(gate, "ASK " + ask), true) : undefined;

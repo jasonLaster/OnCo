@@ -12,7 +12,7 @@ export default defineConfig({
       configureServer(server) {
         server.middlewares.use((req, _, next) => {
           if (/^\/review(?:[/?]|$)/.test(req.url ?? "")) req.url = "/review.html";
-          else if (/^\/evidence(?:[/?]|$)/.test(req.url ?? "")) req.url = "/evidence.html";
+          else if (/^\/(?:evidence|entities)(?:[/?]|$)/.test(req.url ?? "")) req.url = "/evidence.html";
           next();
         });
       },

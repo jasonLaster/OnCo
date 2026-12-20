@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { ClaimRow, Fields, Json, Row } from "../api";
 import { defeaterKind, defeaterStatus, humanize, isDesignDefeater } from "../claimView";
 import { label, object, text } from "../format";
@@ -465,8 +465,8 @@ export function UnifiedCohortCard({ row }: { row: Row }) {
       <div className="u-card-top">
         <span className="u-card-kind">Cohort{n != null ? ` · n = ${n.toLocaleString("en-US")}` : ""}</span>
         {text(b.trial) && (
-          <a href={entityHref(text(b.trial))} className="u-link">
-            Trial: {text(b.trial)} <ArrowUpRight size={13} />
+          <a href={entityHref(text(b.trial), "trial")} className="u-link">
+            Trial: {text(b.trial)} <ArrowRight size={13} />
           </a>
         )}
       </div>

@@ -2,6 +2,8 @@
   "rewrites": [
     { "source": "/review/:path*", "destination": "/review.html" },
     { "source": "/evidence/:path*", "destination": "/evidence.html" },
+    { "source": "/entities", "destination": "/evidence.html" },
+    { "source": "/entities/:path*", "destination": "/evidence.html" },
     {
       "source": "/reports/targets",
       "destination": "/reports/targets.html"

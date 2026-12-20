@@ -8,6 +8,9 @@ import "./style.css";
 import { api, type ClaimRow } from "../api";
 import { count } from "../format";
 import { DecisionsView } from "./DecisionsView";
+import { EntitiesDirectory } from "./EntitiesDirectory";
+import { EntityDossier } from "./EntityDossier";
+import { kindLabel, parseEntitiesParams } from "./entityModel";
 import { GRAPH_SECTIONS, GraphView, type GraphSection } from "./GraphView";
 import { Inspector } from "./Inspector";
 import { FilterBar, LedgerList } from "./Ledger";
@@ -18,7 +21,7 @@ import {
   searchArgsFromState,
   type InspectorTab,
 } from "./model";
-import { decisionHref, graphHref } from "./links";
+import { classicEntityHref, decisionHref, graphHref } from "./links";
 
 const convexUrl = import.meta.env.VITE_CONVEX_URL || "http://127.0.0.1:3210";
 const client = new ConvexReactClient(convexUrl);
@@ -133,12 +136,18 @@ function EvidenceApp() {
       document.title = "Clinical Decisions · OnCo Evidence";
     } else if (route.view === "graph") {
       document.title = "Reasoning Graph · OnCo Evidence";
+    } else if (route.view === "entities") {
+      if (!route.entityId) {
+        document.title = route.entityKind
+          ? `${kindLabel(route.entityKind, true)} · OnCo Entities`
+          : "Entities · OnCo";
+      }
     } else {
       document.title = selectedRow
         ? `${selectedRow.statement.slice(0, 64)} · OnCo Evidence`
         : "Claims & Evidence · OnCo";
     }
-  }, [route.view, selectedRow]);
+  }, [route.view, route.entityKind, route.entityId, selectedRow]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -182,7 +191,7 @@ function EvidenceApp() {
       e.shiftKey ||
       a.target ||
       a.origin !== location.origin ||
-      !a.pathname.startsWith("/evidence")
+      !(a.pathname.startsWith("/evidence") || a.pathname.startsWith("/entities"))
     )
       return;
     e.preventDefault();
@@ -193,6 +202,7 @@ function EvidenceApp() {
   const showFullDossier = isClaims && inspecting && state.full;
   const showSplit = isClaims && inspecting && !state.full;
   const wideBar = showSplit || route.view === "decisions" || route.view === "graph";
+  const entitiesState = parseEntitiesParams(url.searchParams);
 
   const graphSectionRaw = url.searchParams.get("section") ?? "graph";
   const graphSection: GraphSection = VALID_GRAPH_SECTIONS.has(graphSectionRaw)
@@ -260,6 +270,9 @@ function EvidenceApp() {
             <a href="/evidence/graph" aria-current={route.view === "graph" ? "page" : undefined}>
               Graph
             </a>
+            <a href="/entities" aria-current={route.view === "entities" ? "page" : undefined}>
+              Entities
+            </a>
             <a href="/review">Evaluations</a>
           </div>
           <Copier value={url.href} />
@@ -267,7 +280,25 @@ function EvidenceApp() {
       </header>
 
       <main tabIndex={-1}>
-        {route.view === "decisions" ? (
+        {route.view === "entities" ? (
+          route.entityId ? (
+            <EntityDossier
+              entityId={route.entityId}
+              routeKind={route.entityKind ?? ""}
+              stats={stats}
+              tab={entitiesState.tab}
+              selectedPmid={entitiesState.pmid}
+              onNavigate={go}
+            />
+          ) : (
+            <EntitiesDirectory
+              stats={stats}
+              activeKind={route.entityKind ?? ""}
+              state={entitiesState}
+              onNavigate={go}
+            />
+          )
+        ) : route.view === "decisions" ? (
           !stats ? (
             <div className="shell loading" role="status">
               Reading clinical decisions…
@@ -390,8 +421,19 @@ function EvidenceApp() {
       </main>
 
       <footer>
-        OnCo · Evidence <span>Cited clinical claims &amp; decisions · Research only</span>
-        <a href={route.view === "graph" || route.view === "decisions" ? "/slices" : "/claims"}>
+        OnCo · {route.view === "entities" ? "Entities" : "Evidence"}{" "}
+        <span>Cited clinical claims, records &amp; decisions · Research only</span>
+        <a
+          href={
+            route.view === "entities"
+              ? route.entityId
+                ? classicEntityHref(route.entityId)
+                : "/catalog"
+              : route.view === "graph" || route.view === "decisions"
+                ? "/slices"
+                : "/claims"
+          }
+        >
           Classic Explorer <ArrowUpRight size={14} />
         </a>
       </footer>

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import schema from "../convex/schema.js";
-import { searchClaims, searchEvidence, upsertClaims, upsertEvidenceIndex } from "../convex/explorer.js";
+import { searchClaims, searchEntities, searchEvidence, upsertClaims, upsertEvidenceIndex } from "../convex/explorer.js";
 import { byteBatches, deriveConvexUrl, isLoopbackUrl, mapPool, sha256Hex, type RpcClient } from "./client";
 import { diffShadow, promoteChangeset, stageChangeset, type EvidenceRow, type LiveHead } from "./evidence";
 import {
@@ -733,5 +733,159 @@ describe("Explorer claim facets and read model", () => {
     expect((await upsertEvidenceIndex._handler(ctx, { entries })).unchanged).toBe(1);
     const result = await searchEvidence._handler(ctx, { hasConflict: true });
     expect(result.items[0]).toMatchObject({ rev: "rev", conflictKind: "p-value", conflictAffectsEstimate: false });
+  });
+
+  test("searchEntities supports cursor pagination, faceted indexes, and entityIds batch lookup", async () => {
+    const docs = [
+      {
+        entityId: "keynote-522",
+        kind: "trial",
+        name: "KEYNOTE-522",
+        tldr: "TNBC trial",
+        phase: "3",
+        status: "positive",
+        hasFullText: true,
+        resultCount: 84,
+        conflictCount: 0,
+        edgeCount: 42,
+        tags: [],
+      },
+      {
+        entityId: "destiny-breast04",
+        kind: "trial",
+        name: "DESTINY-Breast04",
+        tldr: "HER2-low trial",
+        phase: "3",
+        status: "positive",
+        hasFullText: true,
+        resultCount: 62,
+        conflictCount: 2,
+        edgeCount: 51,
+        tags: [],
+      },
+      {
+        entityId: "dxd",
+        kind: "term",
+        name: "DXd",
+        tldr: "Exatecan derivative payload",
+        hasFullText: false,
+        resultCount: 0,
+        conflictCount: 0,
+        edgeCount: 14,
+        tags: [],
+      },
+    ];
+
+    const usedIndexes: string[] = [];
+    const ctx = {
+      db: {
+        query: () => ({
+          withIndex: (indexName: string, apply: (idx: unknown) => void) => {
+            usedIndexes.push(indexName);
+            const eqs: Record<string, unknown> = {};
+            const gts: Record<string, number> = {};
+            const idx = {
+              eq: (field: string, value: unknown) => {
+                eqs[field] = value;
+                return idx;
+              },
+              gt: (field: string, value: number) => {
+                gts[field] = value;
+                return idx;
+              },
+            };
+            apply(idx);
+            const matched = () =>
+              docs.filter(d => {
+                for (const [k, v] of Object.entries(eqs)) {
+                  if ((d as Record<string, unknown>)[k] !== v) return false;
+                }
+                for (const [k, v] of Object.entries(gts)) {
+                  if (!(((d as Record<string, unknown>)[k] as number) > v)) return false;
+                }
+                return true;
+              });
+            return {
+              unique: () => matched()[0] ?? null,
+              order: () => {
+                const chain = {
+                  filter: () => chain,
+                  paginate: ({ numItems, cursor }: { numItems: number; cursor: string | null }) => {
+                    const start = cursor ? Number(cursor) : 0;
+                    const rows = matched();
+                    const page = rows.slice(start, start + numItems);
+                    const isDone = start + numItems >= rows.length;
+                    return { page, isDone, continueCursor: isDone ? "" : String(start + numItems) };
+                  },
+                };
+                return chain;
+              },
+            };
+          },
+        }),
+      },
+    };
+
+    const batch = await searchEntities._handler(ctx, { entityIds: ["dxd", "keynote-522"], kind: "term" });
+    expect(batch.mode).toBe("ids");
+    expect(batch.items.map((x: { entityId: string }) => x.entityId)).toEqual(["dxd"]);
+
+    const page1 = await searchEntities._handler(ctx, { kind: "trial", phase: "3", limit: 1 });
+    expect(usedIndexes).toContain("by_kind_phase_results");
+    expect(page1.mode).toBe("browse");
+    expect(page1.items.map((x: { entityId: string }) => x.entityId)).toEqual(["keynote-522"]);
+    expect(page1.isDone).toBe(false);
+    expect(page1.continueCursor).toBe("1");
+
+    const page2 = await searchEntities._handler(ctx, { kind: "trial", phase: "3", limit: 1, cursor: page1.continueCursor });
+    expect(page2.items.map((x: { entityId: string }) => x.entityId)).toEqual(["destiny-breast04"]);
+    expect(page2.isDone).toBe(true);
+
+    const conflicts = await searchEntities._handler(ctx, { kind: "trial", onlyConflicts: true });
+    expect(usedIndexes).toContain("by_kind_conflicts");
+    expect(conflicts.items.map((x: { entityId: string }) => x.entityId)).toEqual(["destiny-breast04"]);
+  });
+
+  test("searchClaims supports indexed paperId, pmid, and multi-pmids lookups", async () => {
+    const docA = { ...build({}), claimKey: "breast-tnbc/a", paperId: "keynote-522-2024", pmid: "39282906", priorityScore: 100 };
+    const docB = { ...build({}), claimKey: "breast-tnbc/b", paperId: "keynote-522-2022", pmid: "35139274", priorityScore: 90 };
+    const all = [docA, docB];
+    const usedIndexes: string[] = [];
+
+    const db = {
+      query: (table: string) => ({
+        withIndex: (indexName: string, apply: (idx: unknown) => void) => {
+          usedIndexes.push(`${table}:${indexName}`);
+          const eqs: Record<string, unknown> = {};
+          const idx = {
+            eq: (field: string, value: unknown) => {
+              eqs[field] = value;
+              return idx;
+            },
+          };
+          apply(idx);
+          const matched = () =>
+            table === "explorerClaims"
+              ? all.filter(d => Object.entries(eqs).every(([k, v]) => (d as Record<string, unknown>)[k] === v))
+              : [];
+          return {
+            unique: () => null,
+            order: () => ({
+              collect: () => matched(),
+              take: (n: number) => matched().slice(0, n),
+            }),
+          };
+        },
+      }),
+    };
+
+    const byPaper = await searchClaims._handler({ db }, { paperId: "keynote-522-2024" });
+    expect(usedIndexes).toContain("explorerClaims:by_paper_id");
+    expect(byPaper.items.map((i: { key: string }) => i.key)).toEqual(["breast-tnbc/a"]);
+
+    const byPmids = await searchClaims._handler({ db }, { pmids: ["39282906", "35139274"] });
+    expect(usedIndexes).toContain("explorerClaims:by_pmid");
+    expect(byPmids.items.map((i: { key: string }) => i.key)).toEqual(["breast-tnbc/a", "breast-tnbc/b"]);
+    expect(byPmids.totalMatched).toBe(2);
   });
 });

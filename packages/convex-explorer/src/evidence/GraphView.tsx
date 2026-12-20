@@ -1,5 +1,5 @@
 import { useQuery } from "convex/react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { api, type ClaimRow, type Row, type Slice, type Stats } from "../api";
 import { defeaterKind, defeaterStatus, isDesignDefeater } from "../claimView";
 import { count, formatPaperResultEstimate, label } from "../format";
@@ -84,8 +84,8 @@ export function ArgumentFlow({
                 <div className="u-card-top">
                   <span className="u-card-kind">Paper result</span>
                   {ev.paperId ? (
-                    <a className="u-link" href={entityHref(ev.paperId)}>
-                      {ev.pmid ? `PMID ${ev.pmid}` : "Paper"} <ArrowUpRight size={13} />
+                    <a className="u-link" href={entityHref(ev.paperId, "paper")}>
+                      {ev.pmid ? `PMID ${ev.pmid}` : "Paper"} <ArrowRight size={13} />
                     </a>
                   ) : (
                     ev.pmid && <span className="u-card-meta">PMID {ev.pmid}</span>

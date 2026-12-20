@@ -1,12 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import type { Article, ClaimRow, Row, Slice } from "../api";
+import type { Article, ClaimRow, EntityDetail, Row, Slice } from "../api";
 import { annotation } from "../annotations";
 import { DecisionCard, UnifiedBindingCard, UnifiedCohortCard, parseDecisionModel } from "./Cards";
+import { EntityDirectoryRow, PayloadsLensView } from "./EntitiesDirectory";
+import { EntityDossierContent } from "./EntityDossier";
+import { claimFilterForEntity, kindFromSlug, kindSlug, matchPayloadFamily, prevalenceMidpoint } from "./entityModel";
 import { ArgumentFlow } from "./GraphView";
 import { LedgerList } from "./Ledger";
 import { Inspector } from "./Inspector";
 import { ArticleContent } from "./ArticleView";
+import { classicEntityHref, entitiesHref, entityHref } from "./links";
 import {
   buildEvidencePath,
   buildEvidenceUrl,
@@ -548,5 +552,251 @@ describe("Evidence reader rendering", () => {
     );
     expect(bindingHtml).toContain("Event free survival");
     expect(bindingHtml).toContain("Pembrolizumab vs Placebo");
+    expect(cohortHtml).toContain("/entities/trials/keynote-522");
+  });
+
+  it("parses top-level /entities routes and builds canonical entity links", () => {
+    expect(parseEvidencePath("/entities")).toEqual({ view: "entities", sliceId: "", entityKind: "", entityId: "" });
+    expect(parseEvidencePath("/entities/trials")).toEqual({
+      view: "entities",
+      sliceId: "",
+      entityKind: "trial",
+      entityId: "",
+    });
+    expect(parseEvidencePath("/entities/papers/keynote-522-2024")).toEqual({
+      view: "entities",
+      sliceId: "",
+      entityKind: "paper",
+      entityId: "keynote-522-2024",
+    });
+    expect(parseEvidencePath("/entities/payloads")).toEqual({
+      view: "entities",
+      sliceId: "",
+      entityKind: "payloads",
+      entityId: "",
+    });
+    expect(parseEvidencePath("/entities/id/trastuzumab-deruxtecan")).toEqual({
+      view: "entities",
+      sliceId: "",
+      entityKind: "",
+      entityId: "trastuzumab-deruxtecan",
+    });
+    expect(parseEvidencePath("/evidence/entities/drugs/pembrolizumab")).toEqual({
+      view: "entities",
+      sliceId: "",
+      entityKind: "drug",
+      entityId: "pembrolizumab",
+    });
+
+    expect(entitiesHref("trial", { phase: "3" })).toBe("/entities/trials?phase=3");
+    expect(entitiesHref("payloads")).toBe("/entities/payloads");
+    expect(entityHref("keynote-522", "trial")).toBe("/entities/trials/keynote-522");
+    expect(entityHref("keynote-522")).toBe("/entities/id/keynote-522");
+    expect(classicEntityHref("keynote-522")).toBe("/entity/keynote-522");
+
+    expect(kindSlug("paper")).toBe("papers");
+    expect(kindFromSlug("key-papers")).toBe("paper");
+    expect(matchPayloadFamily("DXd (exatecan derivative)")?.familyId).toBe("dxd");
+    expect(prevalenceMidpoint("55-65")).toBe(60);
+  });
+
+  it("renders entity directory rows, payloads lens, and per-kind editorial dossiers", () => {
+    const trialRowHtml = renderToStaticMarkup(
+      <EntityDirectoryRow
+        showKind={false}
+        entity={{
+          entityId: "keynote-522",
+          kind: "trial",
+          name: "KEYNOTE-522",
+          tldr: "Perioperative pembrolizumab in stage II–III TNBC.",
+          nctId: "NCT03036488",
+          phase: "3",
+          status: "positive",
+          hasFullText: true,
+          resultCount: 84,
+          conflictCount: 0,
+          edgeCount: 42,
+          tags: [],
+        }}
+      />,
+    );
+    expect(trialRowHtml).toContain("/entities/trials/keynote-522");
+    expect(trialRowHtml).toContain("Phase 3");
+    expect(trialRowHtml).toContain("84 results");
+
+    const payloadsHtml = renderToStaticMarkup(
+      <PayloadsLensView
+        stats={null}
+        loading={false}
+        payloadTerms={[
+          {
+            entityId: "dxd",
+            kind: "term",
+            name: "DXd",
+            tldr: "Exatecan-derived topoisomerase-I inhibitor payload.",
+            hasFullText: false,
+            resultCount: 0,
+            conflictCount: 0,
+            edgeCount: 16,
+            tags: [],
+          },
+        ]}
+      />,
+    );
+    expect(payloadsHtml).toContain("DXd (deruxtecan)");
+    expect(payloadsHtml).toContain("/entities/terms/dxd");
+
+    const noop = () => {};
+
+    // Target dossier with prevalence & external gene IDs
+    const targetDetail: EntityDetail = {
+      entity: {
+        entityId: "her2",
+        kind: "target",
+        name: "HER2",
+        tldr: "Growth-signal receptor targeted by trastuzumab and T-DXd.",
+        hasFullText: false,
+        resultCount: 0,
+        conflictCount: 0,
+        edgeCount: 22,
+        tags: [],
+      },
+      payload: {
+        id: "her2",
+        kind: "target",
+        name: "HER2",
+        symbol: "ERBB2",
+        targetClass: "surface-antigen",
+        hgnc: "HGNC:3430",
+        ensembl: "ENSG00000141736",
+        uniprot: "P04626",
+        role: ["drug-target", "oncogene-driver"],
+        specificity: "tumour-associated",
+        distribution: "many-types",
+        biology: "Ligand-less receptor driving PI3K and MAPK signalling.",
+        prevalence: [{ cancerId: "breast-hr-positive", pct: "55-65", measure: "HER2-low IHC" }],
+      },
+      edgesByKind: {
+        drug: [{ toId: "trastuzumab-deruxtecan", toKind: "drug", toName: "Trastuzumab deruxtecan", direction: "in", relation: "referenced-by" }],
+      },
+      totalEdgesLoaded: 1,
+      linkedPmids: [],
+      paperResults: [],
+    };
+    const targetSpec = claimFilterForEntity(targetDetail.entity, targetDetail.payload, []);
+    const targetHtml = renderToStaticMarkup(
+      <EntityDossierContent
+        data={targetDetail}
+        stats={null}
+        tab="overview"
+        selectedPmid=""
+        claims={[]}
+        claimsTotal={18}
+        claimsLoading={false}
+        claimsSpec={targetSpec}
+        onTabChange={noop}
+        onSelectPmid={noop}
+      />,
+    );
+    expect(targetHtml).toContain("HGNC:3430");
+    expect(targetHtml).toContain("55-65%");
+    expect(targetHtml).toContain("/entities/drugs/trastuzumab-deruxtecan");
+    expect(targetHtml).toContain("/evidence?target=her2");
+
+    // Cancer dossier Standard of Care tab
+    const cancerDetail: EntityDetail = {
+      entity: {
+        entityId: "tnbc",
+        kind: "cancer",
+        name: "Triple-negative breast cancer (TNBC)",
+        tldr: "ER-, PR- and HER2-negative breast cancer.",
+        hasFullText: false,
+        resultCount: 0,
+        conflictCount: 0,
+        edgeCount: 40,
+        tags: [],
+      },
+      payload: {
+        id: "tnbc",
+        kind: "cancer",
+        group: "breast",
+        standardOfCare: [
+          {
+            setting: "Stage II-III",
+            approach: "Neoadjuvant pembrolizumab + chemotherapy (KEYNOTE-522).",
+            refs: ["keynote-522", "pembrolizumab"],
+            guideline: { nccn: "Category 1, preferred", esmoMcbs: "A" },
+          },
+        ],
+      },
+      edgesByKind: {},
+      totalEdgesLoaded: 0,
+      linkedPmids: [],
+      paperResults: [],
+    };
+    const cancerSpec = claimFilterForEntity(cancerDetail.entity, cancerDetail.payload, []);
+    expect(cancerSpec?.queryArgs).toMatchObject({ cancer: "breast-cancer", subtype: "triple-negative" });
+    const cancerSocHtml = renderToStaticMarkup(
+      <EntityDossierContent
+        data={cancerDetail}
+        stats={null}
+        tab="soc"
+        selectedPmid=""
+        claims={[]}
+        claimsTotal={42}
+        claimsLoading={false}
+        claimsSpec={cancerSpec}
+        onTabChange={noop}
+        onSelectPmid={noop}
+      />,
+    );
+    expect(cancerSocHtml).toContain("Stage II-III");
+    expect(cancerSocHtml).toContain("ESMO-MCBS A");
+    expect(cancerSocHtml).toContain("Category 1, preferred");
+
+    // Institution dossier
+    const instDetail: EntityDetail = {
+      entity: {
+        entityId: "mskcc",
+        kind: "institution",
+        name: "Memorial Sloan Kettering Cancer Center",
+        tldr: "New York cancer centre.",
+        hasFullText: false,
+        resultCount: 0,
+        conflictCount: 0,
+        edgeCount: 55,
+        tags: [],
+      },
+      payload: {
+        id: "mskcc",
+        kind: "institution",
+        city: "New York",
+        country: "US",
+        institutionType: "cancer-center",
+        nci: "comprehensive",
+        newsweekOncology2026: 1,
+        programs: ["MSK-IMPACT / OncoKB", "CAR-T (Sadelain)"],
+      },
+      edgesByKind: {},
+      totalEdgesLoaded: 0,
+      linkedPmids: [],
+      paperResults: [],
+    };
+    const instHtml = renderToStaticMarkup(
+      <EntityDossierContent
+        data={instDetail}
+        stats={null}
+        tab="overview"
+        selectedPmid=""
+        claims={[]}
+        claimsTotal={0}
+        claimsLoading={false}
+        claimsSpec={null}
+        onTabChange={noop}
+        onSelectPmid={noop}
+      />,
+    );
+    expect(instHtml).toContain("Newsweek #1");
+    expect(instHtml).toContain("MSK-IMPACT / OncoKB");
   });
 });

@@ -230,6 +230,7 @@ function App() {
             <a href="/evidence">Claims</a>
             <a href="/evidence/decisions">Decisions</a>
             <a href="/evidence/graph">Graph</a>
+            <a href="/entities">Entities</a>
             <a href="/review" aria-current={path === "/review" ? "page" : undefined}>
               Report
             </a>

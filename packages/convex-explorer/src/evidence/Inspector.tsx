@@ -29,6 +29,7 @@ import {
   compositionView,
   defeaterKind,
   defeaterStatus,
+  drugRoles,
   failsToLabel,
   groupEvidence,
   humanize,
@@ -57,7 +58,6 @@ import {
 } from "./links";
 import {
   availableTabs,
-  claimDrugComparison,
   claimOverline,
   claimStanding,
   extractSubgroup,
@@ -66,7 +66,7 @@ import {
   type InspectorTab,
 } from "./model";
 
-function DiffText({ tokens, conflict }: { tokens: DiffToken[]; conflict?: boolean }) {
+export function DiffText({ tokens, conflict }: { tokens: DiffToken[]; conflict?: boolean }) {
   return (
     <>
       {tokens.map((t, i) =>
@@ -82,7 +82,7 @@ function DiffText({ tokens, conflict }: { tokens: DiffToken[]; conflict?: boolea
   );
 }
 
-function SafetyTableBlock({ body }: { body: Fields }) {
+export function SafetyTableBlock({ body }: { body: Fields }) {
   const parsed = parseSafetyTable(body);
   if (!parsed) return null;
   const meta = [
@@ -333,9 +333,9 @@ function StudySection({
         <div>
           <h3 className="study-title">
             {first.paperId ? (
-              <a href={entityHref(first.paperId)}>
+              <a href={entityHref(first.paperId, "paper")}>
                 {title}
-                {year} <ArrowUpRight size={13} style={{ verticalAlign: "-1px" }} />
+                {year} <ArrowRight size={13} style={{ verticalAlign: "-1px" }} />
               </a>
             ) : (
               <>
@@ -700,11 +700,17 @@ function ContextTab({
   facets?: ClaimFacets | null;
 }) {
   const settings = mergeSettings(row.settings);
-  const drugs = claimDrugComparison(row, facets);
+  const drugName = (d: string) => optionLabel(facets?.drugs, d);
+  const drugs = drugRoles(row, drugName);
   const strategies = strategyChips(row.strategies);
 
   const filterLink = (key: string, value: string, display: string) => (
     <a key={key + value} className="spec-link" href={filterClaimsHref({ [key]: value })}>
+      {display}
+    </a>
+  );
+  const entityLink = (id: string, kind: string, display: string) => (
+    <a key={kind + id} className="spec-link" href={entityHref(id, kind)}>
       {display}
     </a>
   );
@@ -747,14 +753,14 @@ function ContextTab({
           <>
             <dt>Treatments</dt>
             <dd>
-              {drugs.intervention.join(", ")}
+              {drugs.intervention.map(d => entityLink(d, "drug", drugName(d)))}
               {drugs.comparator.length > 0 && (
                 <>
                   <span style={{ color: "var(--dim)" }}>vs</span>
-                  <span>{drugs.comparator.join(", ")}</span>
+                  {drugs.comparator.map(d => entityLink(d, "drug", drugName(d)))}
                 </>
               )}
-              {drugs.other.length > 0 && <span>{drugs.other.join(", ")}</span>}
+              {drugs.other.map(d => entityLink(d, "drug", drugName(d)))}
             </dd>
           </>
         )}
@@ -767,13 +773,13 @@ function ContextTab({
         {row.targets.length > 0 && (
           <>
             <dt>Targets</dt>
-            <dd>{row.targets.map(v => filterLink("target", v, optionLabel(facets?.targets, v)))}</dd>
+            <dd>{row.targets.map(v => entityLink(v, "target", optionLabel(facets?.targets, v)))}</dd>
           </>
         )}
         {row.payloads.length > 0 && (
           <>
             <dt>Payloads</dt>
-            <dd>{row.payloads.map(v => optionLabel(facets?.payloads, v)).join(", ")}</dd>
+            <dd>{row.payloads.map(v => entityLink(v, "term", optionLabel(facets?.payloads, v)))}</dd>
           </>
         )}
         {row.decisions.length > 0 && (

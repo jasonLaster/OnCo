@@ -259,33 +259,73 @@ export const searchEntities = query({
     q: v.optional(v.string()),
     kind: v.optional(v.string()),
     hasFullText: v.optional(v.boolean()),
-    sort: v.optional(v.union(v.literal("name"), v.literal("results"), v.literal("conflicts"))),
+    onlyConflicts: v.optional(v.boolean()),
+    phase: v.optional(v.string()),
+    paperType: v.optional(v.string()),
+    status: v.optional(v.string()),
+    sort: v.optional(v.union(v.literal("name"), v.literal("results"), v.literal("conflicts"), v.literal("year"))),
+    cursor: v.optional(v.string()),
+    entityIds: v.optional(v.array(v.string())),
     limit: v.optional(v.number()),
   },
-  handler: async (ctx, { q, kind, hasFullText, sort, limit }) => {
+  handler: async (
+    ctx,
+    { q, kind, hasFullText, onlyConflicts, phase, paperType, status, sort, cursor, entityIds, limit },
+  ) => {
     const take = Math.min(Math.max(limit ?? 40, 1), 100);
     const text = (q ?? "").trim();
+
+    // Direct batch lookup by entityId (e.g. payload terms / pinned sets)
+    if (entityIds && entityIds.length > 0) {
+      const seen = new Set();
+      const items = [];
+      for (const rawId of entityIds.slice(0, 30)) {
+        const id = rawId.trim();
+        if (!id || seen.has(id)) continue;
+        seen.add(id);
+        const hit = await ctx.db
+          .query("explorerEntities")
+          .withIndex("by_entity_id", idx => idx.eq("entityId", id))
+          .unique();
+        if (hit && (!kind || hit.kind === kind)) items.push(summaryOf(hit));
+      }
+      return { items, mode: "ids", continueCursor: null, isDone: true };
+    }
+
+    const matchesExtra = doc => {
+      if (hasFullText !== undefined && doc.hasFullText !== hasFullText) return false;
+      if (onlyConflicts && !(doc.conflictCount > 0)) return false;
+      if (phase && doc.phase !== phase) return false;
+      if (paperType && doc.paperType !== paperType) return false;
+      if (status && doc.status !== status) return false;
+      return true;
+    };
 
     if (text) {
       // Check exact entityId / PMID / NCT direct hit first so exact IDs always surface at #1
       const exactHits = [];
       const byId = await ctx.db.query("explorerEntities").withIndex("by_entity_id", idx => idx.eq("entityId", text)).unique();
-      if (byId && (!kind || byId.kind === kind) && (hasFullText === undefined || byId.hasFullText === hasFullText)) {
+      if (byId && (!kind || byId.kind === kind) && matchesExtra(byId)) {
         exactHits.push(byId);
       }
       if (/^\d{6,9}$/.test(text)) {
         const byPmid = await ctx.db.query("explorerEntities").withIndex("by_pmid", idx => idx.eq("pmid", text)).take(3);
         for (const hit of byPmid) {
-          if (!exactHits.some(x => x.entityId === hit.entityId) && (!kind || hit.kind === kind)) exactHits.push(hit);
+          if (!exactHits.some(x => x.entityId === hit.entityId) && (!kind || hit.kind === kind) && matchesExtra(hit)) {
+            exactHits.push(hit);
+          }
         }
       }
       if (/^NCT\d{6,10}$/i.test(text)) {
         const byNct = await ctx.db.query("explorerEntities").withIndex("by_nct", idx => idx.eq("nctId", text.toUpperCase())).take(3);
         for (const hit of byNct) {
-          if (!exactHits.some(x => x.entityId === hit.entityId) && (!kind || hit.kind === kind)) exactHits.push(hit);
+          if (!exactHits.some(x => x.entityId === hit.entityId) && (!kind || hit.kind === kind) && matchesExtra(hit)) {
+            exactHits.push(hit);
+          }
         }
       }
 
+      const hasPostFilter = Boolean(onlyConflicts || phase || paperType || status);
       const docs = await ctx.db
         .query("explorerEntities")
         .withSearchIndex("search_entities", sq => {
@@ -294,37 +334,91 @@ export const searchEntities = query({
           if (hasFullText !== undefined) builder = builder.eq("hasFullText", hasFullText);
           return builder;
         })
-        .take(take);
+        .take(hasPostFilter ? Math.min(take * 3, 200) : take);
 
       const seen = new Set(exactHits.map(x => x.entityId));
-      const merged = [...exactHits, ...docs.filter(d => !seen.has(d.entityId))].slice(0, take);
-      return { items: merged.map(summaryOf), mode: "search" };
+      const merged = [...exactHits, ...docs.filter(d => !seen.has(d.entityId) && matchesExtra(d))].slice(0, take);
+      return { items: merged.map(summaryOf), mode: "search", continueCursor: null, isDone: true };
     }
 
     const activeKind = kind || "cancer";
     const order = sort ?? (activeKind === "paper" || activeKind === "trial" ? "results" : "name");
-    let docs;
-    if (order === "results") {
-      docs = await ctx.db
+
+    let primary = "default";
+    let queryBuilder;
+    if (onlyConflicts) {
+      primary = "conflicts";
+      queryBuilder = ctx.db
+        .query("explorerEntities")
+        .withIndex("by_kind_conflicts", idx => idx.eq("kind", activeKind).gt("conflictCount", 0))
+        .order("desc");
+    } else if (phase) {
+      primary = "phase";
+      queryBuilder = ctx.db
+        .query("explorerEntities")
+        .withIndex("by_kind_phase_results", idx => idx.eq("kind", activeKind).eq("phase", phase))
+        .order("desc");
+    } else if (paperType) {
+      primary = "paperType";
+      queryBuilder = ctx.db
+        .query("explorerEntities")
+        .withIndex("by_kind_paper_type_results", idx => idx.eq("kind", activeKind).eq("paperType", paperType))
+        .order("desc");
+    } else if (status) {
+      primary = "status";
+      queryBuilder = ctx.db
+        .query("explorerEntities")
+        .withIndex("by_kind_status_results", idx => idx.eq("kind", activeKind).eq("status", status))
+        .order("desc");
+    } else if (hasFullText !== undefined) {
+      primary = "hasFullText";
+      queryBuilder = ctx.db
+        .query("explorerEntities")
+        .withIndex("by_kind_fulltext_results", idx => idx.eq("kind", activeKind).eq("hasFullText", hasFullText))
+        .order("desc");
+    } else if (order === "results") {
+      queryBuilder = ctx.db
         .query("explorerEntities")
         .withIndex("by_kind_results", idx => idx.eq("kind", activeKind))
-        .order("desc")
-        .take(hasFullText ? take * 2 : take);
+        .order("desc");
     } else if (order === "conflicts") {
-      docs = await ctx.db
+      queryBuilder = ctx.db
         .query("explorerEntities")
         .withIndex("by_kind_conflicts", idx => idx.eq("kind", activeKind))
-        .order("desc")
-        .take(hasFullText ? take * 2 : take);
+        .order("desc");
+    } else if (order === "year") {
+      queryBuilder = ctx.db
+        .query("explorerEntities")
+        .withIndex("by_kind_year", idx => idx.eq("kind", activeKind))
+        .order("desc");
     } else {
-      docs = await ctx.db
+      queryBuilder = ctx.db
         .query("explorerEntities")
         .withIndex("by_kind_name", idx => idx.eq("kind", activeKind))
-        .order("asc")
-        .take(hasFullText ? take * 2 : take);
+        .order("asc");
     }
-    if (hasFullText !== undefined) docs = docs.filter(d => d.hasFullText === hasFullText);
-    return { items: docs.slice(0, take).map(summaryOf), mode: "browse" };
+
+    // Apply any secondary filter predicates not covered by the chosen index
+    if (hasFullText !== undefined && primary !== "hasFullText") {
+      queryBuilder = queryBuilder.filter(f => f.eq(f.field("hasFullText"), hasFullText));
+    }
+    if (phase && primary !== "phase") {
+      queryBuilder = queryBuilder.filter(f => f.eq(f.field("phase"), phase));
+    }
+    if (paperType && primary !== "paperType") {
+      queryBuilder = queryBuilder.filter(f => f.eq(f.field("paperType"), paperType));
+    }
+    if (status && primary !== "status") {
+      queryBuilder = queryBuilder.filter(f => f.eq(f.field("status"), status));
+    }
+
+    const result = await queryBuilder.paginate({ numItems: take, cursor: cursor ?? null });
+    return {
+      items: result.page.map(summaryOf),
+      mode: "browse",
+      continueCursor: result.isDone ? null : result.continueCursor,
+      isDone: result.isDone,
+    };
   },
 });
 
@@ -494,6 +588,9 @@ export const searchClaims = query({
     q: v.optional(v.string()),
     claimId: v.optional(v.string()),
     claimKey: v.optional(v.string()),
+    paperId: v.optional(v.string()),
+    pmid: v.optional(v.string()),
+    pmids: v.optional(v.array(v.string())),
     cancer: v.optional(v.string()),
     subtype: v.optional(v.string()),
     setting: v.optional(v.string()),
@@ -519,6 +616,9 @@ export const searchClaims = query({
       q,
       claimId,
       claimKey,
+      paperId,
+      pmid,
+      pmids,
       cancer,
       subtype,
       setting,
@@ -544,6 +644,10 @@ export const searchClaims = query({
     const text = (q ?? "").trim();
     const exactKey = (claimKey ?? "").trim();
     const exactId = (claimId ?? "").trim();
+    const exactPaperId = (paperId ?? "").trim();
+    const exactPmid = (pmid ?? "").trim();
+    const pmidList = [...new Set((pmids ?? []).map(p => p.trim()).filter(Boolean))].slice(0, 8);
+    const pmidSet = pmidList.length ? new Set(pmidList) : null;
     const exactSignal = signal && signal !== "clinical" ? signal : undefined;
     const activeSort = sort ?? (text ? "relevance" : "priority");
 
@@ -568,7 +672,16 @@ export const searchClaims = query({
     // Infer cancer automatically when any active structured facet belongs uniquely to a single cancer
     // (e.g. triple-negative -> breast-cancer, rcb-ii -> breast-cancer) so global queries get exact B-tree completeness.
     let effectiveCancer = cancer;
-    if (!effectiveCancer && !exactKey && !exactId && !sliceId && (subtype || rcb || drug || target || payload || stage)) {
+    if (
+      !effectiveCancer &&
+      !exactKey &&
+      !exactId &&
+      !exactPaperId &&
+      !exactPmid &&
+      !pmidList.length &&
+      !sliceId &&
+      (subtype || rcb || drug || target || payload || stage)
+    ) {
       const cp = await loadCheckpoints();
       const sc = cp?.singleCancer;
       const mapped =
@@ -582,6 +695,9 @@ export const searchClaims = query({
     }
 
     const matchesFilters = d => {
+      if (exactPaperId && d.paperId !== exactPaperId) return false;
+      if (exactPmid && d.pmid !== exactPmid) return false;
+      if (pmidSet && (!d.pmid || !pmidSet.has(d.pmid))) return false;
       if (effectiveCancer && d.cancer !== effectiveCancer) return false;
       if (claimKind && d.claimKind !== claimKind) return false;
       if (endpoint && d.endpoint !== endpoint) return false;
@@ -614,6 +730,9 @@ export const searchClaims = query({
     const useStreamingBrowse =
       !exactKey &&
       !exactId &&
+      !exactPaperId &&
+      !exactPmid &&
+      !pmidList.length &&
       !sliceId &&
       !effectiveCancer &&
       inDecision !== true &&
@@ -1124,6 +1243,37 @@ export const searchClaims = query({
           .query("explorerClaims")
           .withIndex("by_claim_id", idx => idx.eq("claimId", exactId))
           .collect();
+      } else if (exactPaperId) {
+        docs = await ctx.db
+          .query("explorerClaims")
+          .withIndex("by_paper_id", idx => idx.eq("paperId", exactPaperId))
+          .order("desc")
+          .collect();
+      } else if (exactPmid) {
+        docs = await ctx.db
+          .query("explorerClaims")
+          .withIndex("by_pmid", idx => idx.eq("pmid", exactPmid))
+          .order("desc")
+          .collect();
+      } else if (pmidList.length > 0) {
+        const seen = new Set();
+        const buckets = await Promise.all(
+          pmidList.map(p =>
+            ctx.db
+              .query("explorerClaims")
+              .withIndex("by_pmid", idx => idx.eq("pmid", p))
+              .order("desc")
+              .take(150),
+          ),
+        );
+        for (const bucket of buckets) {
+          for (const d of bucket) {
+            if (!seen.has(d.claimKey)) {
+              seen.add(d.claimKey);
+              docs.push(d);
+            }
+          }
+        }
       } else if (sliceId) {
         docs = await ctx.db
           .query("explorerClaims")

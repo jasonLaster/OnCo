@@ -1,5 +1,5 @@
 import type { ClaimInput } from "@/lib/reasoning/argument";
-import { car, infusedCar, infusedKar, kar, mag, maj, prior } from "./bindings";
+import { car, infusedCar, infusedKar, kar, mag, mag32, mag32Single, maj, maj3, maj9, maj9Single, prior } from "./bindings";
 
 const pfs = { endpoint: "progression-free-survival", timeOrigin: "randomization" } as const;
 const os = { endpoint: "overall-survival", timeOrigin: "randomization" } as const;
@@ -101,5 +101,64 @@ export const relapseClaims: ClaimInput[] = [
     id: "mm-magnetismm-harms", ...mag, ...safety,
     statement: "In MagnetisMM-3 cohort A, 42.3% had grade 3 or 4 infections and 57.7% had cytokine release syndrome with elranatamab.",
     evidence: [single("mm-magnetismm-infection-updated"), single("mm-magnetismm-crs-updated", "Any-grade cytokine release in the same cohort.")],
+  },
+  {
+    id: "mm-majestec-3-pfs", ...maj3, kind: "effect", outcome: pfs,
+    statement: "In MajesTEC-3, teclistamab plus daratumumab prolonged progression-free survival versus DPd or DVd (36-month rate 83.4% versus 29.7%; hazard ratio 0.17, 95% CI 0.12 to 0.23).",
+    evidence: [
+      assigned("mm-majestec-3-pfs-hr"),
+      { result: "mm-majestec-3-pfs-36m", direction: "supports", inference: "randomized-comparison", overlapNote: "The same primary analysis reports both the hazard ratio and 36-month rates." },
+    ],
+  },
+  {
+    id: "mm-majestec-3-os", ...maj3, kind: "effect", outcome: os,
+    statement: "In MajesTEC-3, estimated 36-month overall survival was 83.3% with teclistamab plus daratumumab and 65.0% with DPd or DVd.",
+    evidence: [assigned("mm-majestec-3-os-36m", { immature: "First interim analysis at 34.5 months median follow-up; survival curves crossed around 10 months owing to early infectious deaths." })],
+  },
+  {
+    id: "mm-majestec-3-harms", ...maj3, ...safety,
+    statement: "In MajesTEC-3, serious adverse events occurred in 70.7% with teclistamab plus daratumumab versus 62.4% with DPd or DVd, and deaths from adverse events occurred in 7.1% versus 5.9%.",
+    evidence: [
+      assigned("mm-majestec-3-sae"),
+      { result: "mm-majestec-3-fatal-ae", direction: "supports", inference: "randomized-comparison", overlapNote: "Fatal adverse events reported alongside serious adverse events in the same safety population." },
+    ],
+  },
+  {
+    id: "mm-majestec-9-pfs", ...maj9, kind: "effect", outcome: pfs,
+    statement: "At the interim analysis of MajesTEC-9, teclistamab prolonged progression-free survival versus PVd or Kd (18-month rate 69.8% versus 26.9%; hazard ratio 0.29, 95% CI 0.23 to 0.38).",
+    evidence: [
+      assigned("mm-majestec-9-pfs-hr", { immature: "Interim analysis at 17.3 months median follow-up." }),
+      { result: "mm-majestec-9-pfs-18m", direction: "supports", inference: "randomized-comparison", overlapNote: "The same interim analysis reports both the hazard ratio and 18-month rates.", applicability: { immature: "Interim analysis at 17.3 months median follow-up." } },
+    ],
+  },
+  {
+    id: "mm-majestec-9-os", ...maj9, kind: "effect", outcome: os,
+    statement: "At the interim analysis of MajesTEC-9, teclistamab improved overall survival versus PVd or Kd (18-month rate 79.2% versus 68.6%; hazard ratio 0.60, 95% CI 0.43 to 0.83).",
+    evidence: [assigned("mm-majestec-9-os-hr", { immature: "Interim survival analysis at 17.3 months median follow-up." })],
+  },
+  {
+    id: "mm-majestec-9-harms", ...maj9, ...safety,
+    statement: "In MajesTEC-9, grade 3 or 4 infections occurred in 41.6% of teclistamab recipients versus 29.0% with PVd or Kd.",
+    evidence: [assigned("mm-majestec-9-infection")],
+  },
+  {
+    id: "mm-majestec-9-crs-harm", ...maj9Single, ...safety,
+    statement: "In MajesTEC-9, cytokine release syndrome occurred in 66.0% of teclistamab recipients.",
+    evidence: [infused("mm-majestec-9-crs")],
+  },
+  {
+    id: "mm-magnetismm-32-pfs", ...mag32, kind: "effect", outcome: pfs,
+    statement: "At the second interim analysis of MagnetisMM-32, elranatamab improved 12-month progression-free survival versus EPd, PVd or Kd (74.1% versus 48.3%).",
+    evidence: [assigned("mm-magnetismm-32-pfs-12m", { immature: "Prespecified second interim analysis at 9.6 months median follow-up; overall survival remained immature." })],
+  },
+  {
+    id: "mm-magnetismm-32-harms", ...mag32, ...safety,
+    statement: "In MagnetisMM-32, grade 3 or 4 infections occurred in 26.7% of elranatamab recipients versus 18.1% with combination therapy.",
+    evidence: [assigned("mm-magnetismm-32-infection")],
+  },
+  {
+    id: "mm-magnetismm-32-crs-harm", ...mag32Single, ...safety,
+    statement: "In MagnetisMM-32, cytokine release syndrome occurred in 69.8% of elranatamab recipients.",
+    evidence: [infused("mm-magnetismm-32-crs")],
   },
 ];

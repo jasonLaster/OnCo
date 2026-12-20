@@ -1,12 +1,13 @@
 import type { PaperInput } from "@/lib/schema";
 import type { Spike } from "./index";
 
-// Europe PMC identities and reports checked 11 December 2026. The publication
-// results keep the initial and later estimates under their respective PMIDs.
-function paper(p: Omit<PaperInput, "kind" | "asOf" | "links" | "cancers"> & { doi: string; pmid: string; nct: string }): PaperInput {
-  const { nct, ...rest } = p;
+// Europe PMC identities and reports checked 11 December 2026 (Phase 3 bispecific
+// reports added 19 December 2026). The publication results keep the initial and
+// later estimates under their respective PMIDs.
+function paper(p: Omit<PaperInput, "kind" | "asOf" | "links" | "cancers"> & { doi: string; pmid: string; nct: string; asOf?: string }): PaperInput {
+  const { nct, asOf = "2026-12-11", ...rest } = p;
   return {
-    ...rest, kind: "paper", asOf: "2026-12-11", cancers: ["multiple-myeloma"], tags: ["reasoning-pilot"],
+    ...rest, kind: "paper", asOf, cancers: ["multiple-myeloma"], tags: ["reasoning-pilot"],
     links: [
       { label: p.journal, url: `https://doi.org/${p.doi}` },
       { label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/` },
@@ -90,6 +91,39 @@ const spike: Spike = {
       whatItMeans: "This follow-up describes outcomes in the original cohort. It cannot establish a survival advantage over another treatment.",
       trials: ["magnetismm-3"], drugs: ["elranatamab"],
     }),
+    paper({
+      id: "paper-majestec-3-nejm-2026", asOf: "2026-12-19",
+      name: "Teclistamab plus Daratumumab in Relapsed or Refractory Multiple Myeloma",
+      authors: "Costa LJ, Bahlis NJ, Perrot A, et al.", journal: "N Engl J Med", year: 2026,
+      doi: "10.1056/nejmoa2514663", pmid: "41363801", nct: "NCT05083169", participants: 587, paperType: "rct", studyRole: "primary-report",
+      tldr: "Teclistamab with daratumumab kept myeloma under control much longer than standard daratumumab combinations after one to three prior lines.",
+      summary: "MajesTEC-3 randomly assigned 587 people with relapsed or refractory myeloma after one to three prior lines (excluding anti-CD38-refractory disease and prior BCMA therapy) to teclistamab plus daratumumab or daratumumab with dexamethasone plus pomalidomide or bortezomib. At a median follow-up of 34.5 months, estimated 36-month progression-free survival was 83.4% versus 29.7%, and estimated 36-month overall survival was 83.3% versus 65.0%, though survival curves crossed around 10 months owing to early infectious deaths.",
+      findings: ["The hazard ratio for progression or death was 0.17 (95% confidence interval 0.12 to 0.23).", "Estimated 36-month overall survival was 83.3% versus 65.0%."],
+      whatItMeans: "MajesTEC-3 establishes randomised phase 3 progression-free and overall survival benefit for teclistamab with daratumumab in early relapse, without directly comparing it against BCMA CAR-T.",
+      trials: ["majestec-3"], drugs: ["teclistamab", "daratumumab"],
+    }),
+    paper({
+      id: "paper-majestec-9-nejm-2026", asOf: "2026-12-19",
+      name: "Teclistamab in Multiple Myeloma with One to Three Previous Lines of Therapy",
+      authors: "Touzeau C, Mina R, Quach H, et al.", journal: "N Engl J Med", year: 2026,
+      doi: "10.1056/nejmoa2603870", pmid: "42212933", nct: "NCT05572515", participants: 593, paperType: "rct", studyRole: "primary-report",
+      tldr: "Teclistamab alone prolonged progression-free and overall survival compared with standard regimens after one to three prior lines including an anti-CD38 antibody and lenalidomide.",
+      summary: "MajesTEC-9 randomly assigned 593 people with relapsed or refractory myeloma after one to three prior lines including an anti-CD38 monoclonal antibody and lenalidomide to teclistamab monotherapy or investigator's choice of PVd or Kd. At an interim median follow-up of 17.3 months, estimated 18-month progression-free survival was 69.8% versus 26.9% and 18-month overall survival was 79.2% versus 68.6%. Severe infections were more frequent with teclistamab.",
+      findings: ["The interim progression-free survival hazard ratio was 0.29 (95% confidence interval 0.23 to 0.38).", "The interim overall survival hazard ratio was 0.60 (95% confidence interval 0.43 to 0.83)."],
+      whatItMeans: "MajesTEC-9 provides randomised phase 3 evidence for teclistamab monotherapy in earlier relapse, against standard drug combinations rather than CAR-T or another bispecific.",
+      trials: ["nct05572515"], drugs: ["teclistamab"],
+    }),
+    paper({
+      id: "paper-magnetismm-32-nejm-2026", asOf: "2026-12-19",
+      name: "Elranatamab for Relapsed or Refractory Multiple Myeloma after Anti-CD38 Therapy",
+      authors: "Landgren O, Mateos MV, Perrot A, et al.", journal: "N Engl J Med", year: 2026,
+      doi: "10.1056/nejmoa2613294", pmid: "43190629", nct: "NCT06152575", participants: 523, paperType: "rct", studyRole: "primary-report",
+      tldr: "Elranatamab alone prolonged progression-free survival compared with standard combinations after one to four prior lines including anti-CD38 therapy and lenalidomide.",
+      summary: "MagnetisMM-32 randomly assigned 523 people with relapsed or refractory myeloma after one to four prior lines including anti-CD38 therapy and lenalidomide to elranatamab or investigator's choice of EPd, PVd or Kd. At the prespecified second interim analysis (median follow-up 9.6 months), 12-month progression-free survival was 74.1% versus 48.3% while overall survival remained immature.",
+      findings: ["Twelve-month progression-free survival was 74.1% versus 48.3% (P<0.001).", "Grade 3 or 4 infections occurred in 26.7% versus 18.1%."],
+      whatItMeans: "MagnetisMM-32 provides randomised phase 3 progression-free survival evidence for elranatamab against standard combinations, with overall survival still immature and no direct comparison against CAR-T or teclistamab.",
+      trials: ["nct06152575"], drugs: ["elranatamab"],
+    }),
   ],
   supplements: [
     { id: "nct03539744", keyPapers: ["paper-canova-popat-jco-2026"] },
@@ -104,6 +138,9 @@ const spike: Spike = {
     { id: "cartitude-4", keyPapers: ["paper-cartitude-4-os-lancet-oncol-2026"] },
     { id: "karmma-3", keyPapers: ["paper-karmma-3-update-blood-2024"] },
     { id: "majestec-1", keyPapers: ["paper-majestec-1-cohort-c-blood-2024"] },
+    { id: "majestec-3", keyPapers: ["paper-majestec-3-nejm-2026"] },
+    { id: "nct05572515", keyPapers: ["paper-majestec-9-nejm-2026"] },
+    { id: "nct06152575", keyPapers: ["paper-magnetismm-32-nejm-2026"] },
   ],
 };
 export default spike;

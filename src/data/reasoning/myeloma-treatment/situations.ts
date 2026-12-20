@@ -39,3 +39,19 @@ export const magnetismm: Situation = {
   ...bcmaNaive, priorMyelomaLines: ["two", "three", "four", "five-or-more"],
   myelomaExposure: triple, performanceStatus: ["0-1", "2"],
 };
+// MajesTEC-3 (NCT05083169): 1-3 prior lines including a PI and lenalidomide (lenalidomide-refractory
+// if only 1 prior line), ECOG 0-2, excluding anti-CD38-refractory disease and prior BCMA therapy.
+export const majestec3: Situation = {
+  ...bcmaNaive, priorMyelomaLines: ["one", "two", "three"],
+  myelomaExposure: ["pi-imid-only", "triple-class"], performanceStatus: ["0-1", "2"],
+};
+// MajesTEC-9 (NCT05572515): 1-3 prior lines including an anti-CD38 mAb and lenalidomide, ECOG 0-2, no prior BCMA.
+export const majestec9: Situation = {
+  ...bcmaNaive, priorMyelomaLines: ["one", "two", "three"],
+  myelomaExposure: triple, performanceStatus: ["0-1", "2"],
+};
+// MagnetisMM-32 (NCT06152575): 1-4 prior lines including anti-CD38 therapy and lenalidomide, ECOG 0-2, no prior BCMA.
+export const magnetismm32: Situation = {
+  ...bcmaNaive, priorMyelomaLines: ["one", "two", "three", "four"],
+  myelomaExposure: triple, performanceStatus: ["0-1", "2"],
+};

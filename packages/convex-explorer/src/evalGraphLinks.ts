@@ -35,7 +35,14 @@ const CASE_GRAPH_REFS: Record<string, CaseGraphRef> = {
     sliceLabel: "Multiple myeloma",
     decisionId: "myeloma-treatment-decision",
     decisionLabel: "Myeloma treatment",
-    claimIds: ["mm-cartitude-pfs", "mm-cartitude-os", "mm-karmma-pfs"],
+    claimIds: [
+      "mm-bcma-choice",
+      "mm-cartitude-pfs",
+      "mm-cartitude-os",
+      "mm-karmma-pfs",
+      "mm-karmma-os",
+      "mm-magnetismm-response",
+    ],
   },
   "gastric-pdl1": {
     sliceId: "gastric-gej-treatment",

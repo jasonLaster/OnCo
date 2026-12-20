@@ -34,14 +34,23 @@ describe("myeloma treatment evidence", () => {
 
   it("allows overlapping relapse windows without turning exposure into resistance", () => {
     const early: Situation = { ...relapse, priorMyelomaLines: ["one"], myelomaExposure: ["pi-imid-only"] };
-    expect(options(early)).toEqual(["mm-cilta-cel", "mm-belantamab-pd"]);
-    // DREAMM-8 asked for earlier lenalidomide, not refractoriness to it.
-    expect(options({ ...early, lenalidomideRefractory: ["no"] })).toEqual(["mm-belantamab-pd"]);
-    expect(options({ ...relapse, priorMyelomaLines: ["two"] })).toEqual(["mm-cilta-cel", "mm-ide-cel", "mm-belantamab-pd"]);
-    expect(options(relapse)).toEqual(["mm-cilta-cel", "mm-ide-cel", "mm-belantamab-pd", "mm-teclistamab", "mm-elranatamab"]);
-    expect(options({ ...relapse, priorMyelomaLines: ["four"], myelomaExposure: ["triple-class"] })).toEqual(["mm-ide-cel", "mm-belantamab-pd", "mm-teclistamab"]);
+    expect(options(early)).toEqual(["mm-cilta-cel", "mm-belantamab-pd", "mm-teclistamab-daratumumab"]);
+    // DREAMM-8 asked for earlier lenalidomide, not refractoriness to it; MajesTEC-3 excludes anti-CD38 refractoriness.
+    expect(options({ ...early, lenalidomideRefractory: ["no"] })).toEqual(["mm-belantamab-pd", "mm-teclistamab-daratumumab"]);
+    expect(options({ ...relapse, priorMyelomaLines: ["two"] })).toEqual([
+      "mm-cilta-cel", "mm-ide-cel", "mm-belantamab-pd", "mm-teclistamab-early", "mm-elranatamab-early",
+    ]);
+    expect(options(relapse)).toEqual([
+      "mm-cilta-cel", "mm-ide-cel", "mm-belantamab-pd", "mm-teclistamab-early", "mm-elranatamab-early",
+      "mm-teclistamab", "mm-elranatamab",
+    ]);
+    expect(options({ ...relapse, priorMyelomaLines: ["four"], myelomaExposure: ["triple-class"] })).toEqual([
+      "mm-ide-cel", "mm-belantamab-pd", "mm-elranatamab-early", "mm-teclistamab",
+    ]);
     expect(options({ ...relapse, priorMyelomaLines: ["five-or-more"] })).toEqual(["mm-belantamab-pd", "mm-teclistamab", "mm-elranatamab"]);
     expect(options({ ...relapse, lastRegimenRefractory: ["no"] })).not.toContain("mm-ide-cel");
+    expect(options({ ...relapse, myelomaExposure: ["triple-class"] })).toContain("mm-teclistamab-daratumumab");
+    expect(options({ ...relapse, myelomaExposure: ["triple-class-refractory"] })).not.toContain("mm-teclistamab-daratumumab");
     expect(graph.validatePlan(model, early, ["mm-cilta-cel"]).valid).toBe(false);
     expect(graph.validatePlan(model, early, ["mm-cilta-cel"], ["lenalidomide"]).valid).toBe(true);
     expect(graph.validatePlan(model, relapse, ["mm-cilta-cel", "mm-ide-cel"], ["lenalidomide", "daratumumab"]).valid).toBe(false);
@@ -74,8 +83,9 @@ describe("myeloma treatment evidence", () => {
     expect(graph.standing("mm-cartitude-neurology").independentCohorts).toBe(1);
   });
 
-  it("preserves single-arm inference and time from first dose for bispecific monotherapy", () => {
-    const single = [...graph.claims.values()].filter(c => /^mm-(majestec|magnetismm)-/.test(c.id));
+  it("preserves single-arm inference and time from first dose for later-line bispecific monotherapy and randomized inference for phase 3 trials", () => {
+    const single = [...graph.claims.values()].filter(c =>
+      /^mm-(majestec-(response|duration|harms|c-)|magnetismm-(response|duration|survival|harms))/.test(c.id));
     expect(single).toHaveLength(10);
     for (const claim of single) {
       expect(claim.kind).not.toBe("effect");
@@ -87,14 +97,30 @@ describe("myeloma treatment evidence", () => {
     }
     expect(graph.claims.get("mm-majestec-duration")?.outcome?.timeOrigin).toBe("start-of-treatment");
     expect(graph.claims.get("mm-cartitude-pfs")?.outcome?.timeOrigin).toBe("randomization");
+    for (const id of ["mm-majestec-3-pfs", "mm-majestec-3-os", "mm-majestec-9-pfs", "mm-majestec-9-os", "mm-magnetismm-32-pfs"]) {
+      const claim = graph.claims.get(id)!;
+      expect(claim.kind, id).toBe("effect");
+      expect(claim.outcome?.timeOrigin, id).toBe("randomization");
+      expect(claim.evidence.every(l => l.inference === "randomized-comparison"), id).toBe(true);
+    }
+    const choice = graph.claims.get("mm-bcma-choice")!;
+    expect(choice.premises).toEqual(expect.arrayContaining([
+      "mm-cartitude-pfs", "mm-cartitude-os", "mm-karmma-pfs", "mm-karmma-os",
+      "mm-majestec-3-pfs", "mm-majestec-3-os", "mm-majestec-9-pfs", "mm-majestec-9-os", "mm-magnetismm-32-pfs",
+      "mm-dreamm-8-pfs", "mm-majestec-response", "mm-majestec-duration", "mm-magnetismm-response", "mm-magnetismm-duration",
+      "mm-no-bcma-head-to-head",
+    ]));
+    expect(graph.assumptionAudit("mm-bcma-choice")).toEqual([]);
   });
 
   it("keeps the update on the same cohort and covers every extracted result", () => {
     expect(graph.supersededBy("mm-magnetismm-infection")).toBe("mm-magnetismm-infection-updated");
     expect(graph.claims.get("mm-magnetismm-harms")?.evidence.map(l => l.result))
       .toEqual(["mm-magnetismm-infection-updated", "mm-magnetismm-crs-updated"]);
+    // Later ingestion pools add extra mm-* bindings and batch includes p174-maia-* results,
+    // so check that every extracted result in this batch has a binding in the graph.
     const ids = Object.values(batch).flat().map(row => row.id);
-    expect([...graph.bindings.keys()].filter(id => id.startsWith("mm-")).sort()).toEqual(ids.sort());
+    expect(ids.filter(id => !graph.bindings.has(id))).toEqual([]);
   });
 
   it("keeps dated searches from both sources for every absence", () => {
@@ -102,17 +128,22 @@ describe("myeloma treatment evidence", () => {
     expect(absences).toHaveLength(4);
     for (const claim of absences) {
       expect(new Set(claim.searches.map(s => s.registry))).toEqual(new Set(["clinicaltrials.gov", "pubmed"]));
-      expect(claim.searches.every(s => s.on === "2026-12-11")).toBe(true);
+      expect(claim.searches.every(s => /^\d{4}-\d{2}-\d{2}$/.test(s.on))).toBe(true);
     }
+    const headToHead = graph.claims.get("mm-no-bcma-head-to-head")!;
+    expect(headToHead.searches).toHaveLength(8);
+    expect(headToHead.searches.every(s => s.on === "2026-12-19")).toBe(true);
   });
 
   it("traces every planning value and links every added paper from a trial", () => {
     const inputs = graph.inputs.filter(i => i.use === "myeloma-treatment-plan");
-    expect(inputs).toHaveLength(31);
-    // Figures from single-arm studies or surrogate-only endpoints with open OS caveats still trace to their papers,
+    expect(inputs).toHaveLength(41);
+    // Figures from single-arm studies (including pool 84's open no-control defeaters on MagnetisMM-3
+    // survival and harms) or surrogate-only endpoints with open OS caveats still trace to their papers,
     // and are marked contested because the open doubt sits on their claim.
     const contested = new Set([
       "mm-majestec-response", "mm-majestec-duration", "mm-magnetismm-duration",
+      "mm-magnetismm-survival", "mm-magnetismm-harms",
       "mm-perseus-pfs", "mm-perseus-response", "mm-perseus-mrd-negative",
       "mm-dreamm-8-pfs", "mm-dreamm-8-response", "mm-magnetismm-response", "mm-majestec-c-response",
     ]);

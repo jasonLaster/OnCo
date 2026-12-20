@@ -1430,5 +1430,455 @@
     "text": "The median PFS was 17.2 months (95% CI, 9.8–not‐estimable [NE]) (Figure 1) and the median OS was 24.6 months (95% CI, 13.4–NE) (Figure 2)."
    }
   }
+ ],
+ "41363801": [
+  {
+   "id": "mm-majestec-3-pfs-hr",
+   "kind": "relative-effect",
+   "cohort": "mm-majestec-3",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "MajesTEC-3 randomised patients with relapsed or refractory myeloma after one to three previous lines of therapy, excluding anti-CD38-refractory disease and prior BCMA therapy.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "group": "Teclistamab plus daratumumab",
+   "referenceGroup": "DPd or DVd",
+   "estimate": 0.17,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.12,
+    "upper": 0.23
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 34.5,
+    "unit": "months"
+   },
+   "nAnalysed": 587,
+   "analysis": "primary",
+   "reader": "central",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median of 34.5 months, progression-free survival was significantly longer with teclistamab-daratumumab than with DPd or DVd. The estimated 36-month progression-free survival was 83.4% in the teclistamab-daratumumab group and 29.7% in the DPd or DVd group (hazard ratio, 0.17; 95% confidence interval, 0.12 to 0.23; P<0.001)."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-majestec-3-pfs-36m",
+   "kind": "landmark-rate",
+   "cohort": "mm-majestec-3",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "MajesTEC-3 randomised patients with relapsed or refractory myeloma after one to three previous lines of therapy, excluding anti-CD38-refractory disease and prior BCMA therapy.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 34.5,
+    "unit": "months"
+   },
+   "nAnalysed": 587,
+   "reader": "central",
+   "groups": [
+    {
+     "group": "Teclistamab plus daratumumab",
+     "percent": 83.4
+    },
+    {
+     "group": "DPd or DVd",
+     "percent": 29.7
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At a median of 34.5 months, progression-free survival was significantly longer with teclistamab-daratumumab than with DPd or DVd. The estimated 36-month progression-free survival was 83.4% in the teclistamab-daratumumab group and 29.7% in the DPd or DVd group (hazard ratio, 0.17; 95% confidence interval, 0.12 to 0.23; P<0.001)."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-majestec-3-os-36m",
+   "kind": "landmark-rate",
+   "cohort": "mm-majestec-3",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "MajesTEC-3 randomised patients with relapsed or refractory myeloma after one to three previous lines of therapy, excluding anti-CD38-refractory disease and prior BCMA therapy.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 34.5,
+    "unit": "months"
+   },
+   "nAnalysed": 587,
+   "analysis": "interim",
+   "maturity": {
+    "final": false,
+    "note": "First interim analysis; overall survival curves crossed around 10 months owing to early infectious deaths"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than",
+    "test": "stratified log-rank"
+   },
+   "groups": [
+    {
+     "group": "Teclistamab plus daratumumab",
+     "percent": 83.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 78.3,
+      "upper": 87.2
+     }
+    },
+    {
+     "group": "DPd or DVd",
+     "percent": 65,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 58.8,
+      "upper": 70.5
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, Efficacy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13218738/",
+    "text": "Tec-Dara demonstrated a significantly lower risk of death than DPd/DVd (stratified log-rank test P<0.0001). Estimated 36-month overall survival rate was 83.3% (95% CI, 78.3–87.2) with Tec-Dara and 65.0% (95% CI, 58.8–70.5) with DPd/DVd (Figure 2; Table S9)."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-majestec-3-sae",
+   "kind": "reported-percentage",
+   "cohort": "mm-majestec-3-safety",
+   "endpoint": "Serious adverse events",
+   "endpointType": "safety",
+   "population": "MajesTEC-3 safety population.",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-emergent events at the reported analysis",
+   "groups": [
+    {
+     "group": "Teclistamab plus daratumumab",
+     "percent": 70.7
+    },
+    {
+     "group": "DPd or DVd",
+     "percent": 62.4
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Serious adverse events occurred in 70.7% of the patients in the teclistamab-daratumumab group and in 62.4% of those in the DPd or DVd group; death from adverse events occurred in 7.1% and 5.9%, respectively."
+   },
+   "analysisSet": "safety"
+  },
+  {
+   "id": "mm-majestec-3-fatal-ae",
+   "kind": "reported-percentage",
+   "cohort": "mm-majestec-3-safety",
+   "endpoint": "Death from adverse events",
+   "endpointType": "safety",
+   "population": "MajesTEC-3 safety population.",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-emergent events at the reported analysis",
+   "adverseEventGrade": {
+    "minimum": 5,
+    "maximum": 5
+   },
+   "groups": [
+    {
+     "group": "Teclistamab plus daratumumab",
+     "percent": 7.1
+    },
+    {
+     "group": "DPd or DVd",
+     "percent": 5.9
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Serious adverse events occurred in 70.7% of the patients in the teclistamab-daratumumab group and in 62.4% of those in the DPd or DVd group; death from adverse events occurred in 7.1% and 5.9%, respectively."
+   },
+   "analysisSet": "safety"
+  }
+ ],
+ "42212933": [
+  {
+   "id": "mm-majestec-9-pfs-hr",
+   "kind": "relative-effect",
+   "cohort": "mm-majestec-9",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "MajesTEC-9 randomised patients with relapsed or refractory myeloma after one to three previous lines including an anti-CD38 monoclonal antibody and lenalidomide, without prior BCMA therapy.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "group": "Teclistamab",
+   "referenceGroup": "PVd or Kd",
+   "estimate": 0.29,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.23,
+    "upper": 0.38
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 17.3,
+    "unit": "months"
+   },
+   "nAnalysed": 593,
+   "analysis": "interim",
+   "maturity": {
+    "final": false,
+    "note": "Interim analysis at 17.3 months median follow-up"
+   },
+   "reader": "central",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At the interim analysis (median follow-up, 17.3 months), teclistamab significantly improved progression-free survival as compared with PVd or Kd (estimated 18-month progression-free survival, 69.8% vs. 26.9%; hazard ratio for disease progression or death, 0.29; 95% confidence interval [CI], 0.23 to 0.38; P<0.001)."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-majestec-9-pfs-18m",
+   "kind": "landmark-rate",
+   "cohort": "mm-majestec-9",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "MajesTEC-9 randomised patients with relapsed or refractory myeloma after one to three previous lines including an anti-CD38 monoclonal antibody and lenalidomide, without prior BCMA therapy.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "landmark": {
+    "value": 18,
+    "unit": "months"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 17.3,
+    "unit": "months"
+   },
+   "nAnalysed": 593,
+   "analysis": "interim",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "Teclistamab",
+     "percent": 69.8
+    },
+    {
+     "group": "PVd or Kd",
+     "percent": 26.9
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At the interim analysis (median follow-up, 17.3 months), teclistamab significantly improved progression-free survival as compared with PVd or Kd (estimated 18-month progression-free survival, 69.8% vs. 26.9%; hazard ratio for disease progression or death, 0.29; 95% confidence interval [CI], 0.23 to 0.38; P<0.001)."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-majestec-9-os-hr",
+   "kind": "relative-effect",
+   "cohort": "mm-majestec-9",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "MajesTEC-9 randomised patients with relapsed or refractory myeloma after one to three previous lines including an anti-CD38 monoclonal antibody and lenalidomide, without prior BCMA therapy.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "group": "Teclistamab",
+   "referenceGroup": "PVd or Kd",
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.43,
+    "upper": 0.83
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 17.3,
+    "unit": "months"
+   },
+   "nAnalysed": 593,
+   "analysis": "interim",
+   "maturity": {
+    "final": false,
+    "note": "Interim analysis at 17.3 months median follow-up"
+   },
+   "hypothesisTest": {
+    "pValue": 0.002,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Overall survival was improved with teclistamab as compared with PVd or Kd (estimated 18-month overall survival, 79.2% vs. 68.6%; hazard ratio for death, 0.60; 95% CI, 0.43 to 0.83; P = 0.002)."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-majestec-9-infection",
+   "kind": "reported-percentage",
+   "cohort": "mm-majestec-9-safety",
+   "endpoint": "Grade 3 or 4 infection",
+   "endpointType": "safety",
+   "population": "MajesTEC-9 safety population.",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-emergent events at the reported analysis",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Teclistamab",
+     "percent": 41.6
+    },
+    {
+     "group": "PVd or Kd",
+     "percent": 29
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3 or 4 infection occurred in 41.6% of teclistamab recipients and in 29.0% of PVd or Kd recipients."
+   },
+   "analysisSet": "safety"
+  },
+  {
+   "id": "mm-majestec-9-crs",
+   "kind": "reported-percentage",
+   "cohort": "mm-majestec-9-safety",
+   "endpoint": "Cytokine release syndrome",
+   "endpointType": "safety",
+   "population": "MajesTEC-9 teclistamab recipients.",
+   "groupBasis": "single-group",
+   "assessment": "Treatment-emergent events at the reported analysis",
+   "groups": [
+    {
+     "group": "Teclistamab",
+     "percent": 66
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Cytokine release syndrome, mostly of grade 1 or 2, occurred in 66.0% of teclistamab recipients, and immune effector cell-associated neurotoxicity syndrome occurred in 4.1%."
+   },
+   "analysisSet": "safety"
+  }
+ ],
+ "43190629": [
+  {
+   "id": "mm-magnetismm-32-pfs-12m",
+   "kind": "landmark-rate",
+   "cohort": "mm-magnetismm-32",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "population": "MagnetisMM-32 randomised patients with relapsed or refractory myeloma after one to four previous lines including anti-CD38 therapy and lenalidomide, without prior BCMA or CD3-redirecting therapy.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 9.6,
+    "unit": "months"
+   },
+   "nAnalysed": 523,
+   "analysis": "interim",
+   "maturity": {
+    "final": false,
+    "note": "Prespecified second interim analysis; data on overall survival remain immature"
+   },
+   "reader": "central",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "groups": [
+    {
+     "group": "Elranatamab",
+     "percent": 74.1
+    },
+    {
+     "group": "EPd, PVd or Kd",
+     "percent": 48.3
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 9.6 months, treatment with elranatamab significantly prolonged progression-free survival as compared with combination therapy (P<0.001); 12-month progression-free survival was 74.1% with elranatamab and 48.3% with combination therapy."
+   },
+   "analysisSet": "intention-to-treat"
+  },
+  {
+   "id": "mm-magnetismm-32-infection",
+   "kind": "reported-percentage",
+   "cohort": "mm-magnetismm-32-safety",
+   "endpoint": "Grade 3 or 4 infection",
+   "endpointType": "safety",
+   "population": "MagnetisMM-32 safety population.",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-emergent events at the reported analysis",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Elranatamab",
+     "percent": 26.7
+    },
+    {
+     "group": "EPd, PVd or Kd",
+     "percent": 18.1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3 or 4 infections occurred in 26.7% of patients with elranatamab and in 18.1% with combination therapy."
+   },
+   "analysisSet": "safety"
+  },
+  {
+   "id": "mm-magnetismm-32-crs",
+   "kind": "reported-percentage",
+   "cohort": "mm-magnetismm-32-safety",
+   "endpoint": "Cytokine release syndrome",
+   "endpointType": "safety",
+   "population": "MagnetisMM-32 elranatamab recipients.",
+   "groupBasis": "single-group",
+   "assessment": "Treatment-emergent events at the reported analysis",
+   "groups": [
+    {
+     "group": "Elranatamab",
+     "percent": 69.8
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Among elranatamab-treated patients, cytokine release syndrome occurred in 69.8% and immune effector cell-associated neurotoxicity syndrome in 3.9%."
+   },
+   "analysisSet": "safety"
+  }
  ]
 }

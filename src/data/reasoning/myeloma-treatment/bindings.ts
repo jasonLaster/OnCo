@@ -1,6 +1,6 @@
 import type { Endpoint, ResultBindingInput } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
-import { cartitude, cepheus, cohortC, eligible, imroz, ineligible, karmma, magnetismm, majestec, perseus } from "./situations";
+import { cartitude, cepheus, cohortC, eligible, imroz, ineligible, karmma, magnetismm, magnetismm32, majestec, majestec3, majestec9, perseus } from "./situations";
 
 const rd = ["lenalidomide", "dexamethasone"];
 const vrd = ["bortezomib", ...rd];
@@ -9,6 +9,7 @@ const dara = ["daratumumab"];
 export const cilta = ["ciltacabtagene-autoleucel"];
 export const ide = ["idecabtagene-vicleucel"];
 export const tec = ["teclistamab"];
+export const tecDara = ["teclistamab", "daratumumab"];
 export const elra = ["elranatamab"];
 
 function comparison(situation: Situation, intervention: string[], comparator: string[], regimen: string) {
@@ -22,8 +23,13 @@ export const maia = comparison(ineligible, [...dara, ...rd], rd, "D-Rd vs Rd");
 // Physician's choice is a set of alternative regimens, not a single combination of all their drugs.
 export const car = comparison(cartitude, cilta, [], "Cilta-cel strategy vs PVd or DPd");
 export const kar = comparison(karmma, ide, [], "Ide-cel strategy vs one of five standard regimens");
+export const maj3 = comparison(majestec3, tecDara, [], "Teclistamab plus daratumumab vs DPd or DVd");
+export const maj9 = comparison(majestec9, tec, [], "Teclistamab vs PVd or Kd");
+export const mag32 = comparison(magnetismm32, elra, [], "Elranatamab vs EPd, PVd or Kd");
 export const infusedCar = { situation: cartitude, intervention: cilta };
 export const infusedKar = { situation: karmma, intervention: ide };
+export const maj9Single = { situation: majestec9, intervention: tec };
+export const mag32Single = { situation: magnetismm32, intervention: elra };
 export const maj = { situation: majestec, intervention: tec };
 export const prior = { situation: cohortC, intervention: tec };
 export const mag = { situation: magnetismm, intervention: elra };
@@ -67,4 +73,14 @@ export const bindings: ResultBindingInput[] = [
   ...bind(mag, pfs, "mm-magnetismm-pfs"),
   ...bind(mag, os, "mm-magnetismm-os"),
   ...bind(mag, ae, "mm-magnetismm-infection", "mm-magnetismm-crs", "mm-magnetismm-infection-updated", "mm-magnetismm-crs-updated"),
+  ...bind(maj3, pfs, "mm-majestec-3-pfs-hr", "mm-majestec-3-pfs-36m"),
+  ...bind(maj3, os, "mm-majestec-3-os-36m"),
+  ...bind(maj3, ae, "mm-majestec-3-sae", "mm-majestec-3-fatal-ae"),
+  ...bind(maj9, pfs, "mm-majestec-9-pfs-hr", "mm-majestec-9-pfs-18m"),
+  ...bind(maj9, os, "mm-majestec-9-os-hr"),
+  ...bind(maj9, ae, "mm-majestec-9-infection"),
+  ...bind(maj9Single, ae, "mm-majestec-9-crs"),
+  ...bind(mag32, pfs, "mm-magnetismm-32-pfs-12m"),
+  ...bind(mag32, ae, "mm-magnetismm-32-infection"),
+  ...bind(mag32Single, ae, "mm-magnetismm-32-crs"),
 ];

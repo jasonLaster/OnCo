@@ -1,6 +1,6 @@
 import type { DecisionModelInput, DecisionOptionInput } from "@/lib/reasoning/decision";
-import { cep, cilta, elra, ide, isa, maia, per, tec } from "./bindings";
-import { cartitude, cepheus, cohortC, dreamm8, imroz, ineligible, karmma, magnetismm, majestec, myeloma, perseus } from "./situations";
+import { cep, cilta, elra, ide, isa, maia, per, tec, tecDara } from "./bindings";
+import { cartitude, cepheus, cohortC, dreamm8, imroz, ineligible, karmma, magnetismm, magnetismm32, majestec, majestec3, majestec9, myeloma, perseus } from "./situations";
 
 const firstLine: DecisionOptionInput[] = [
   {
@@ -84,6 +84,41 @@ const atRelapse: DecisionOptionInput[] = [
     uncertainties: ["mm-no-bcma-head-to-head"],
   },
   {
+    id: "mm-teclistamab-daratumumab", label: "Teclistamab with daratumumab after one to three prior lines without anti-CD38 refractoriness",
+    appliesTo: majestec3, intervention: tecDara, requiresPrior: ["lenalidomide"],
+    argumentsFor: [
+      { claim: "mm-majestec-3-pfs", summary: "Substantially longer progression-free survival than DPd or DVd." },
+      { claim: "mm-majestec-3-os", summary: "Higher estimated 36-month overall survival than DPd or DVd." },
+    ],
+    argumentsAgainst: [{ claim: "mm-majestec-3-harms", summary: "Serious adverse events and early infectious deaths occurred." }],
+    uncertainties: ["mm-no-bcma-head-to-head"],
+  },
+  {
+    id: "mm-teclistamab-early", label: "Teclistamab alone after one to three prior lines including an anti-CD38 antibody and lenalidomide",
+    appliesTo: majestec9, intervention: tec, requiresPrior: ["lenalidomide"],
+    argumentsFor: [
+      { claim: "mm-majestec-9-pfs", summary: "Longer interim progression-free survival than PVd or Kd." },
+      { claim: "mm-majestec-9-os", summary: "Interim overall survival favoured teclistamab over PVd or Kd." },
+    ],
+    argumentsAgainst: [
+      { claim: "mm-majestec-9-harms", summary: "Grade 3 or 4 infections were more common than with PVd or Kd." },
+      { claim: "mm-majestec-9-crs-harm", summary: "Cytokine release syndrome was common, mostly grade 1 or 2." },
+    ],
+    uncertainties: ["mm-no-bcma-head-to-head"],
+  },
+  {
+    id: "mm-elranatamab-early", label: "Elranatamab alone after one to four prior lines including an anti-CD38 antibody and lenalidomide",
+    appliesTo: magnetismm32, intervention: elra, requiresPrior: ["lenalidomide"],
+    argumentsFor: [
+      { claim: "mm-magnetismm-32-pfs", summary: "Higher interim 12-month progression-free survival than EPd, PVd or Kd." },
+    ],
+    argumentsAgainst: [
+      { claim: "mm-magnetismm-32-harms", summary: "Grade 3 or 4 infections were more common than with combination therapy." },
+      { claim: "mm-magnetismm-32-crs-harm", summary: "Cytokine release syndrome was common." },
+    ],
+    uncertainties: ["mm-no-bcma-head-to-head"],
+  },
+  {
     id: "mm-teclistamab", label: "Teclistamab alone without previous BCMA therapy",
     appliesTo: majestec, intervention: tec,
     argumentsFor: [
@@ -127,7 +162,7 @@ export const decisions: DecisionModelInput[] = [{
       against.push({ claim: "mm-quadruplet-choice", summary: "Differences between IMROZ and CEPHEUS prevent ranking the quadruplets." });
     }
     if (option.uncertainties?.includes("mm-no-bcma-head-to-head")) {
-      against.push({ claim: "mm-bcma-choice", summary: "Trials with different controls or no control cannot establish superiority over other BCMA options." });
+      against.push({ claim: "mm-bcma-choice", summary: "Separate standard-care trials and later-line single-arm studies differ in controls, eligibility, crossover and time at risk, so cross-trial comparisons cannot establish superiority over other BCMA options." });
     }
     return { ...option, argumentsAgainst: against, conflictsWith: group.filter(other => other.id !== option.id).map(other => other.id) };
   })),

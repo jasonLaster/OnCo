@@ -66,8 +66,25 @@ export const defeaters: Defeater[] = [
   },
   {
     id: "mm-bcma-ranking", target: { claim: "mm-bcma-choice", assumption: "separate-studies-read-side-by-side" }, kind: "undercutting", status: "open",
-    statement: "The CAR-T trials have different controls and entry criteria. The single-arm bispecific studies cannot resolve which treatment gives better outcomes.",
+    statement: "No randomised trial compares BCMA CAR-T products, bispecific antibodies or belantamab mafodotin head to head. The randomised trials differ in control regimens, prior-line eligibility, anti-CD38 refractoriness, crossover (56% in KarMMa-3) and follow-up, and MajesTEC-1 and MagnetisMM-3 lack concurrent controls and measure time from first dose rather than randomisation, so side-by-side results cannot rank these options.",
     basis: { claim: "mm-no-bcma-head-to-head" },
+  },
+  {
+    id: "mm-majestec-3-os-crossing", target: { claim: "mm-majestec-3-os" }, kind: "undercutting", status: "residual",
+    statement: "Overall survival curves in MajesTEC-3 crossed around 10 months owing to early infectious deaths with teclistamab plus daratumumab, so early mortality risk differed from the later survival gain.",
+    basis: { quote: { checkedOn: "2026-12-19", label: "MajesTEC-3, Results", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13218738/",
+      text: "The overall survival curves crossed around 10 months of follow-up, primarily due to early infectious deaths in the Tec-Dara group." } },
+  },
+  {
+    id: "mm-majestec-3-eligibility", target: { claim: "mm-majestec-3-pfs" }, kind: "undercutting", status: "residual",
+    statement: "MajesTEC-3 excluded disease refractory to an anti-CD38 monoclonal antibody and required lenalidomide refractoriness for participants with only one prior line, so the trial does not establish the same benefit in anti-CD38-refractory myeloma.",
+    basis: { quote: { checkedOn: "2026-12-19", label: "MajesTEC-3, ClinicalTrials.gov eligibility", url: "https://clinicaltrials.gov/study/NCT05083169",
+      text: "Has disease that is considered refractory to an anti-cluster of differentiation 38 (CD38) monoclonal antibody per IMWG" } },
+  },
+  {
+    id: "mm-magnetismm-32-os-immature", target: { claim: "mm-magnetismm-32-pfs" }, kind: "undercutting", status: "residual",
+    statement: "MagnetisMM-32 reported a prespecified second interim analysis at 9.6 months median follow-up with overall survival still immature, so progression-free survival does not yet establish a survival advantage.",
+    basis: { result: "mm-magnetismm-32-pfs-12m" },
   },
   {
     id: "mm-majestec-response-no-control", kind: "undercutting", status: "open", target: { claim: "mm-majestec-response" },

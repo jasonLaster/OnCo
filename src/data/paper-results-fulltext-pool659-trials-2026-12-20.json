@@ -1,0 +1,1681 @@
+{
+  "33599794": [
+    {
+      "id": "33599794-asian-orr",
+      "cohort": "p659-columba-asian",
+      "kind": "observed-proportion",
+      "endpoint": "Overall response rate (partial response or better)",
+      "endpointType": "clinical",
+      "population": "Asian intent-to-treat subgroup of COLUMBA (relapsed or refractory multiple myeloma; DARA SC n = 30, DARA IV n = 37)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Overall best confirmed response (partial response or better) per IMWG criteria in the Asian ITT subgroup",
+      "groups": [
+        {
+          "group": "Subcutaneous daratumumab",
+          "numerator": 20,
+          "denominator": 30,
+          "percent": 66.7
+        },
+        {
+          "group": "Intravenous daratumumab",
+          "numerator": 16,
+          "denominator": 37,
+          "percent": 43.2
+        }
+      ],
+      "subgroup": {
+        "definition": "Asian patients (Japanese, Taiwanese, and Korean)",
+        "basis": "measured-characteristic",
+        "containedIn": "COLUMBA global ITT population (N = 522)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7960612/",
+        "location": "Table 2",
+        "text": "ORR, n (%) | 102 (39.4) | 114 (43.3) | 16 (43.2) | 20 (66.7) | 7 (41.2) | 6 (50.0) | 11 (35.5) | 16 (66.7) | 5 (100.0) | 4 (66.7)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "DARA IV (n = 259) | DARA SC (n = 263) | DARA IV (n = 37) | DARA SC (n = 30) | DARA IV (n = 17) | DARA SC (n = 12) | DARA IV (n = 31) | DARA SC (n = 24) | DARA IV (n = 5) | DARA SC (n = 6)"
+      }
+    },
+    {
+      "id": "33599794-asian-orr-rr",
+      "cohort": "p659-columba-asian",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Overall response rate (partial response or better)",
+      "endpointType": "clinical",
+      "population": "Asian intent-to-treat subgroup of COLUMBA (DARA SC n = 30 vs DARA IV n = 37)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "group": "Subcutaneous daratumumab",
+      "referenceGroup": "Intravenous daratumumab",
+      "nAnalysed": 67,
+      "estimate": 1.54,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.99,
+        "upper": 2.46
+      },
+      "subgroup": {
+        "definition": "Asian patients",
+        "basis": "measured-characteristic",
+        "containedIn": "COLUMBA global ITT population (N = 522)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 522 patients were randomized in COLUMBA; 67 (12.8%) patients were Asian (DARA SC, n = 30; DARA IV, n = 37), including 11 Korean (DARA SC, n = 4; DARA IV, n = 7), 14 Taiwanese (DARA SC, n = 8; DARA IV, n = 6), and 42 Japanese (DARA SC, n = 18; DARA IV, n = 24) patients."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7960612/",
+        "location": "Results › Efficacy",
+        "text": "Consistent with the global COLUMBA ITT population, comparable ORRs for DARA SC versus DARA IV were seen (relative risk, 1.54; 95% confidence interval (CI), 0.99–2.46), including in the ≤ 65-kg subgroup (relative risk, 1.88; 95% CI, 1.09–3.35)."
+      }
+    },
+    {
+      "id": "33599794-asian-cr-or-better",
+      "cohort": "p659-columba-asian",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response or better",
+      "endpointType": "clinical",
+      "population": "Asian intent-to-treat subgroup of COLUMBA (DARA SC n = 30, DARA IV n = 37)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Confirmed complete response or stringent complete response in the Asian ITT subgroup",
+      "groups": [
+        {
+          "group": "Subcutaneous daratumumab",
+          "numerator": 3,
+          "denominator": 30,
+          "percent": 10.0
+        },
+        {
+          "group": "Intravenous daratumumab",
+          "numerator": 1,
+          "denominator": 37,
+          "percent": 2.7
+        }
+      ],
+      "subgroup": {
+        "definition": "Asian patients",
+        "basis": "measured-characteristic",
+        "containedIn": "COLUMBA global ITT population (N = 522)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7960612/",
+        "location": "Table 2",
+        "text": "≥ CR | 12 (4.6) | 8 (3.0) | 1 (2.7) | 3 (10.0) | 1 (5.9) | 0 | 1 (3.2) | 3 (12.5) | 0 | 0"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "DARA IV (n = 259) | DARA SC (n = 263) | DARA IV (n = 37) | DARA SC (n = 30) | DARA IV (n = 17) | DARA SC (n = 12) | DARA IV (n = 31) | DARA SC (n = 24) | DARA IV (n = 5) | DARA SC (n = 6)"
+      }
+    },
+    {
+      "id": "33599794-asian-pfs-hr",
+      "cohort": "p659-columba-asian",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "Asian intent-to-treat subgroup of COLUMBA (DARA SC n = 30 vs DARA IV n = 37)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "group": "Subcutaneous daratumumab",
+      "referenceGroup": "Intravenous daratumumab",
+      "nAnalysed": 67,
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.32,
+        "upper": 1.22
+      },
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 13.7,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.03,
+          "upper": 19.4
+        },
+        "method": "not-stated"
+      },
+      "subgroup": {
+        "definition": "Asian patients",
+        "basis": "measured-characteristic",
+        "containedIn": "COLUMBA global ITT population (N = 522)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 522 patients were randomized in COLUMBA; 67 (12.8%) patients were Asian (DARA SC, n = 30; DARA IV, n = 37), including 11 Korean (DARA SC, n = 4; DARA IV, n = 7), 14 Taiwanese (DARA SC, n = 8; DARA IV, n = 6), and 42 Japanese (DARA SC, n = 18; DARA IV, n = 24) patients."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7960612/",
+        "location": "Results › Efficacy",
+        "text": "After a median follow-up of 13.7 (range, 0.03–19.4) months for the ITT population, the median PFS in the Asian cohort was 11.1 months with DARA SC versus 6.6 months with DARA IV (hazard ratio (HR), 0.62; 95% CI, 0.32–1.22; P = 0.1612; Fig. 1a); 6-month and 12-month PFS rates were 72.4% versus 50.3% and 46.6% versus 28.3%, respectively."
+      },
+      "hypothesisTest": {
+        "pValue": 0.1612,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "33599794-asian-pfs-median",
+      "cohort": "p659-columba-asian",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "Asian intent-to-treat subgroup of COLUMBA (DARA SC n = 30, DARA IV n = 37)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 13.7,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.03,
+          "upper": 19.4
+        },
+        "method": "not-stated"
+      },
+      "groups": [
+        {
+          "group": "Subcutaneous daratumumab",
+          "n": 30,
+          "median": 11.1
+        },
+        {
+          "group": "Intravenous daratumumab",
+          "n": 37,
+          "median": 6.6
+        }
+      ],
+      "subgroup": {
+        "definition": "Asian patients",
+        "basis": "measured-characteristic",
+        "containedIn": "COLUMBA global ITT population (N = 522)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 522 patients were randomized in COLUMBA; 67 (12.8%) patients were Asian (DARA SC, n = 30; DARA IV, n = 37), including 11 Korean (DARA SC, n = 4; DARA IV, n = 7), 14 Taiwanese (DARA SC, n = 8; DARA IV, n = 6), and 42 Japanese (DARA SC, n = 18; DARA IV, n = 24) patients."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7960612/",
+        "location": "Results › Efficacy",
+        "text": "After a median follow-up of 13.7 (range, 0.03–19.4) months for the ITT population, the median PFS in the Asian cohort was 11.1 months with DARA SC versus 6.6 months with DARA IV (hazard ratio (HR), 0.62; 95% CI, 0.32–1.22; P = 0.1612; Fig. 1a); 6-month and 12-month PFS rates were 72.4% versus 50.3% and 46.6% versus 28.3%, respectively."
+      }
+    },
+    {
+      "id": "33599794-jp-pfs-hr",
+      "cohort": "p659-columba-japanese",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "Japanese-only intent-to-treat subgroup of COLUMBA (DARA SC n = 18 vs DARA IV n = 24)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "group": "Subcutaneous daratumumab",
+      "referenceGroup": "Intravenous daratumumab",
+      "nAnalysed": 42,
+      "estimate": 0.89,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.36,
+        "upper": 2.16
+      },
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 13.7,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.03,
+          "upper": 19.4
+        },
+        "method": "not-stated"
+      },
+      "subgroup": {
+        "definition": "Japanese patients",
+        "basis": "measured-characteristic",
+        "containedIn": "Asian ITT subgroup of COLUMBA (n = 67)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 522 patients were randomized in COLUMBA; 67 (12.8%) patients were Asian (DARA SC, n = 30; DARA IV, n = 37), including 11 Korean (DARA SC, n = 4; DARA IV, n = 7), 14 Taiwanese (DARA SC, n = 8; DARA IV, n = 6), and 42 Japanese (DARA SC, n = 18; DARA IV, n = 24) patients. … After a median follow-up of 13.7 (range, 0.03–19.4) months for the ITT population"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7960612/",
+        "location": "Results › Efficacy",
+        "text": "In the Japanese-only cohort, the median PFS was 8.3 months with DARA SC versus 9.3 months with DARA IV (HR, 0.89; 95% CI, 0.36–2.16; P = 0.7870; Supplementary Fig. 1a in the Supplementary information); 6-month and 12-month PFS rates were 70.6% versus 54.2% and 34.3% versus 0%, respectively."
+      },
+      "hypothesisTest": {
+        "pValue": 0.787,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "33599794-asian-g34-teae",
+      "cohort": "p659-columba-asian",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or 4 treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "Asian safety subgroup of COLUMBA (DARA SC n = 30, DARA IV n = 37)",
+      "groupBasis": "received-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "assessment": "Any grade 3 or 4 treatment-emergent adverse event in the Asian safety subgroup",
+      "groups": [
+        {
+          "group": "Subcutaneous daratumumab",
+          "numerator": 16,
+          "denominator": 30,
+          "percent": 53.3
+        },
+        {
+          "group": "Intravenous daratumumab",
+          "numerator": 21,
+          "denominator": 37,
+          "percent": 56.8
+        }
+      ],
+      "subgroup": {
+        "definition": "Asian patients",
+        "basis": "measured-characteristic",
+        "containedIn": "COLUMBA global safety population (N = 518)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 522 patients were randomized in COLUMBA; 67 (12.8%) patients were Asian (DARA SC, n = 30; DARA IV, n = 37), including 11 Korean (DARA SC, n = 4; DARA IV, n = 7), 14 Taiwanese (DARA SC, n = 8; DARA IV, n = 6), and 42 Japanese (DARA SC, n = 18; DARA IV, n = 24) patients."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7960612/",
+        "location": "Results › Safety",
+        "text": "In the Asian cohort, grade 3/4 TEAEs were reported in 16 (53.3%) patients in the DARA SC group and 21 (56.8%) patients in the DARA IV group (Supplementary Table 4 in the Supplementary information)."
+      }
+    },
+    {
+      "id": "33599794-asian-g34-neutropenia",
+      "cohort": "p659-columba-asian",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or 4 neutropenia",
+      "endpointType": "safety",
+      "population": "Asian safety subgroup of COLUMBA (DARA SC n = 30, DARA IV n = 37)",
+      "groupBasis": "received-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or 4 treatment-emergent neutropenia in the Asian safety subgroup",
+      "groups": [
+        {
+          "group": "Subcutaneous daratumumab",
+          "numerator": 8,
+          "denominator": 30,
+          "percent": 26.7
+        },
+        {
+          "group": "Intravenous daratumumab",
+          "numerator": 5,
+          "denominator": 37,
+          "percent": 13.5
+        }
+      ],
+      "subgroup": {
+        "definition": "Asian patients",
+        "basis": "measured-characteristic",
+        "containedIn": "COLUMBA global safety population (N = 518)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7960612/",
+        "location": "Table 3",
+        "text": "Neutropenia | 20 (7.8) | 34 (13.1) | 5 (13.5) | 8 (26.7) | 2 (11.8) | 3 (25.0) | 5 (16.1) | 6 (25.0) | 0 | 2 (33.3)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "DARA IV (n = 258) | DARA SC (n = 260) | DARA IV (n = 37) | DARA SC (n = 30) | DARA IV (n = 17) | DARA SC (n = 12) | DARA IV (n = 31) | DARA SC (n = 24) | DARA IV (n = 5) | DARA SC (n = 6)"
+      }
+    },
+    {
+      "id": "33599794-asian-irr-or",
+      "cohort": "p659-columba-asian",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Infusion-related reactions",
+      "endpointType": "safety",
+      "population": "Asian safety subgroup of COLUMBA (DARA SC n = 30 vs DARA IV n = 37)",
+      "groupBasis": "received-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "group": "Subcutaneous daratumumab",
+      "referenceGroup": "Intravenous daratumumab",
+      "nAnalysed": 67,
+      "estimate": 0.48,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.11,
+        "upper": 2.03
+      },
+      "subgroup": {
+        "definition": "Asian patients",
+        "basis": "measured-characteristic",
+        "containedIn": "COLUMBA global safety population (N = 518)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 522 patients were randomized in COLUMBA; 67 (12.8%) patients were Asian (DARA SC, n = 30; DARA IV, n = 37), including 11 Korean (DARA SC, n = 4; DARA IV, n = 7), 14 Taiwanese (DARA SC, n = 8; DARA IV, n = 6), and 42 Japanese (DARA SC, n = 18; DARA IV, n = 24) patients."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7960612/",
+        "location": "Results › Safety",
+        "text": "In the Asian cohort, the IRR rate was lower with DARA SC versus DARA IV (10.0% vs 18.9%, respectively; odds ratio, 0.48; 95% CI, 0.11–2.03; P = 0.3120; Supplementary Table 4), which was similar to that reported in the global COLUMBA safety population (12.7% vs 34.5%; odds ratio, 0.28; 95% CI, 0.18–0.44; P < 0.0001)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.312,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "33599794-asian-ae-discont",
+      "cohort": "p659-columba-asian",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-emergent adverse events leading to treatment discontinuation",
+      "endpointType": "safety",
+      "population": "Asian safety subgroup of COLUMBA (DARA SC n = 30, DARA IV n = 37)",
+      "groupBasis": "received-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "assessment": "Treatment discontinuation due to treatment-emergent adverse events in the Asian safety subgroup",
+      "groups": [
+        {
+          "group": "Subcutaneous daratumumab",
+          "numerator": 1,
+          "denominator": 30,
+          "percent": 3.3
+        },
+        {
+          "group": "Intravenous daratumumab",
+          "numerator": 1,
+          "denominator": 37,
+          "percent": 2.7
+        }
+      ],
+      "subgroup": {
+        "definition": "Asian patients",
+        "basis": "measured-characteristic",
+        "containedIn": "COLUMBA global safety population (N = 518)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 522 patients were randomized in COLUMBA; 67 (12.8%) patients were Asian (DARA SC, n = 30; DARA IV, n = 37), including 11 Korean (DARA SC, n = 4; DARA IV, n = 7), 14 Taiwanese (DARA SC, n = 8; DARA IV, n = 6), and 42 Japanese (DARA SC, n = 18; DARA IV, n = 24) patients."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7960612/",
+        "location": "Results › Safety",
+        "text": "TEAEs leading to treatment discontinuations in the Asian cohort occurred in 1 (3.3%) patient with DARA SC (increased alanine and aspartate aminotransferase) and 1 (2.7%) patient with DARA IV (hepatitis B reactivation); all were in the ≤ 65-kg subgroup."
+      }
+    }
+  ],
+  "33610215": [
+    {
+      "id": "33610215-primary-dysphagia-or",
+      "cohort": "p659-rocs-complete",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Dysphagia deterioration or death by 12 weeks after stent insertion",
+      "endpointDefinition": "Composite of dysphagia deterioration (>11-point worsening on EORTC QLQ-OG25 or confirmed dysphagia-related primary event) or death from any cause by 12 weeks in complete-case modified ITT population",
+      "endpointType": "clinical",
+      "population": "ROCS complete-case modified ITT population at 12 weeks (EBRT plus usual care n = 75 vs usual care alone n = 74)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "modified-intention-to-treat",
+      "group": "External beam radiotherapy plus usual care",
+      "referenceGroup": "Usual care alone",
+      "estimate": 0.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.4,
+        "upper": 1.68
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "treating centre",
+          "stage at diagnosis (I-III vs IV)",
+          "histology (squamous vs non-squamous)",
+          "MDT intent to give chemotherapy (yes vs no)"
+        ]
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7955283/",
+        "location": "Results",
+        "text": "Our primary analysis of complete case data showed no significant difference in the proportion of patients with a dysphagia deterioration event up to 12 weeks after stent insertion between the groups (36 [49%] of 74 patients vs 34 [45%] of 75 patients; adjusted OR 0·82 [95% CI 0·40–1·68], p=0·59)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.59,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "33610215-primary-dysphagia-prop",
+      "cohort": "p659-rocs-complete",
+      "kind": "observed-proportion",
+      "endpoint": "Dysphagia deterioration or death by 12 weeks after stent insertion",
+      "endpointType": "clinical",
+      "population": "ROCS complete-case modified ITT population at 12 weeks (EBRT plus usual care n = 75, usual care alone n = 74)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "modified-intention-to-treat",
+      "assessment": "Primary composite endpoint of dysphagia deterioration or death by 12 weeks in complete-case modified ITT population",
+      "groups": [
+        {
+          "group": "External beam radiotherapy plus usual care",
+          "numerator": 34,
+          "denominator": 75,
+          "percent": 45
+        },
+        {
+          "group": "Usual care alone",
+          "numerator": 36,
+          "denominator": 74,
+          "percent": 49
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7955283/",
+        "location": "Table 2",
+        "text": "Number of primary events or deaths | 36/74 (49%) | 34/75 (45%) | 0·82 (0·40–1·68) | 0·59"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Usual care group (n=102) | External beam radiotherapy group (n=97) | Adjusted odds ratio * (95% CI) | p-value"
+      }
+    },
+    {
+      "id": "33610215-ddfs-hr",
+      "cohort": "p659-rocs-mitt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Dysphagia deterioration-free survival",
+      "endpointType": "clinical",
+      "population": "ROCS modified ITT population (EBRT plus usual care n = 97 vs usual care alone n = 102)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "group": "External beam radiotherapy plus usual care",
+      "referenceGroup": "Usual care alone",
+      "nAnalysed": 199,
+      "estimate": 0.92,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.68,
+        "upper": 1.26
+      },
+      "adjustment": "adjusted",
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Abstract",
+        "text": "The modified ITT population (n=199) comprised 102 patients in the usual care group and 97 patients in the EBRT group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7955283/",
+        "location": "Results",
+        "text": "Analysis of DDFS showed median time to a dysphagia event or death was 13·1 weeks (95% CI 10·0–17·9) in the usual care group and 14·7 weeks (12·1–17·4) in the EBRT group (adjusted HR 0·92 [95% CI 0·68–1·26], p=0·62; figure 2A)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.62,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "33610215-os-hr",
+      "cohort": "p659-rocs-mitt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointDefinition": "Calculated from the date of stent insertion to the date of death from any cause",
+      "endpointType": "clinical",
+      "population": "ROCS modified ITT population (EBRT plus usual care n = 97 vs usual care alone n = 102)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "group": "External beam radiotherapy plus usual care",
+      "referenceGroup": "Usual care alone",
+      "nAnalysed": 199,
+      "estimate": 1.06,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.78,
+        "upper": 1.45
+      },
+      "adjustment": "adjusted",
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Abstract; Methods › Outcomes",
+        "text": "The modified ITT population (n=199) comprised 102 patients in the usual care group and 97 patients in the EBRT group. … Overall survival was calculated from the date of stent insertion to the date of death from any cause."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7955283/",
+        "location": "Results",
+        "text": "Median overall survival was 19·7 weeks (95% CI 14·4–27·7) in the usual care group versus 18·9 weeks (14·7–25·6) in the EBRT group (adjusted HR 1·06 [95% CI 0·78–1·45], p=0·70; figure 2B)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.7,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "33610215-os-median",
+      "cohort": "p659-rocs-mitt",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "ROCS modified ITT population (EBRT plus usual care n = 97, usual care alone n = 102)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "unit": "weeks",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "External beam radiotherapy plus usual care",
+          "n": 97,
+          "median": 18.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 14.7,
+            "upper": 25.6
+          }
+        },
+        {
+          "group": "Usual care alone",
+          "n": 102,
+          "median": 19.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 14.4,
+            "upper": 27.7
+          }
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "The modified ITT population comprised 102 patients in the usual care group and 97 in the EBRT group. … Overall survival was calculated from the date of stent insertion to the date of death from any cause."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7955283/",
+        "location": "Results",
+        "text": "Median overall survival was 19·7 weeks (95% CI 14·4–27·7) in the usual care group versus 18·9 weeks (14·7–25·6) in the EBRT group (adjusted HR 1·06 [95% CI 0·78–1·45], p=0·70; figure 2B)."
+      }
+    },
+    {
+      "id": "33610215-bleeding-shr",
+      "cohort": "p659-rocs-mitt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Time to first upper gastrointestinal-related bleeding event or hospital admission for bleeding",
+      "endpointDefinition": "Competing-risks subdistribution hazard ratio (death as competing risk) adjusted for randomisation stratification factors",
+      "endpointType": "clinical",
+      "population": "ROCS modified ITT population (EBRT plus usual care n = 97 vs usual care alone n = 102)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "group": "External beam radiotherapy plus usual care",
+      "referenceGroup": "Usual care alone",
+      "nAnalysed": 199,
+      "estimate": 0.52,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.28,
+        "upper": 0.97
+      },
+      "adjustment": "adjusted",
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Abstract",
+        "text": "The modified ITT population (n=199) comprised 102 patients in the usual care group and 97 patients in the EBRT group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7955283/",
+        "location": "Results",
+        "text": "Median time to first upper gastrointestinal-related bleeding or hospital admission for a bleeding event was longer with EBRT than with usual care (65·9 weeks [52·7–not reached] vs 49·0 weeks [95% CI 33·3–not reached]; adjusted subhazard ratio 0·52 [95% CI 0·28–0·97], p=0·038; appendix p 26)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.038,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "33610215-bleeding-overall-prop",
+      "cohort": "p659-rocs-mitt",
+      "kind": "observed-proportion",
+      "endpoint": "Upper gastrointestinal-related bleeding events over overall study period",
+      "endpointType": "clinical",
+      "population": "ROCS modified ITT population (EBRT plus usual care n = 97, usual care alone n = 102)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "assessment": "Patients with at least one confirmed upper gastrointestinal-related bleeding event over the overall study period",
+      "groups": [
+        {
+          "group": "External beam radiotherapy plus usual care",
+          "numerator": 16,
+          "denominator": 97,
+          "percent": 16
+        },
+        {
+          "group": "Usual care alone",
+          "numerator": 29,
+          "denominator": 102,
+          "percent": 28
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7955283/",
+        "location": "Table 3",
+        "text": "Number of patients with ≥1 event | 29 (28%) | 16 (16%)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Usual care group (n=102) | External beam radiotherapy group (n=97)"
+      }
+    },
+    {
+      "id": "33610215-g34-fatigue",
+      "cohort": "p659-rocs-mitt",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or 4 fatigue at weeks 0 to 16 after stent insertion",
+      "endpointType": "safety",
+      "population": "ROCS modified ITT safety population (EBRT plus usual care n = 97, usual care alone n = 102)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "assessment": "Treatment-emergent grade 3–4 fatigue between week 0 and week 16 after stent insertion",
+      "groups": [
+        {
+          "group": "External beam radiotherapy plus usual care",
+          "numerator": 22,
+          "denominator": 97,
+          "percent": 23
+        },
+        {
+          "group": "Usual care alone",
+          "numerator": 19,
+          "denominator": 102,
+          "percent": 19
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7955283/",
+        "location": "Table 4",
+        "text": "Fatigue | 19 (19%) | 22 (23%)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": " | Usual caregroup (n=102) | External beam radiotherapy group (n=97)"
+      }
+    },
+    {
+      "id": "33610215-g34-vomiting",
+      "cohort": "p659-rocs-mitt",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or 4 vomiting at weeks 0 to 16 after stent insertion",
+      "endpointType": "safety",
+      "population": "ROCS modified ITT safety population (EBRT plus usual care n = 97, usual care alone n = 102)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "assessment": "Treatment-emergent grade 3–4 vomiting between week 0 and week 16 after stent insertion",
+      "groups": [
+        {
+          "group": "External beam radiotherapy plus usual care",
+          "numerator": 11,
+          "denominator": 97,
+          "percent": 11
+        },
+        {
+          "group": "Usual care alone",
+          "numerator": 4,
+          "denominator": 102,
+          "percent": 4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7955283/",
+        "location": "Table 4",
+        "text": "Vomiting | 4 (4%) | 11 (11%)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": " | Usual caregroup (n=102) | External beam radiotherapy group (n=97)"
+      }
+    },
+    {
+      "id": "33610215-additional-rt-rr",
+      "cohort": "p659-rocs-mitt",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Receipt of additional palliative radiotherapy",
+      "endpointType": "clinical",
+      "population": "ROCS modified ITT population (EBRT plus usual care n = 97 vs usual care alone n = 102)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "modified-intention-to-treat",
+      "group": "External beam radiotherapy plus usual care",
+      "referenceGroup": "Usual care alone",
+      "nAnalysed": 199,
+      "estimate": 0.47,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.23,
+        "upper": 0.99
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7955283/",
+        "location": "Results",
+        "text": "Additional palliative radiotherapy was received by 20 (20%) of 102 patients in the usual care group and nine (9%) of 97 in the EBRT group (RR 0·47 [95% CI 0·23–0·99], p=0·039; appendix p 18)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.039,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The modified ITT population (n=199) comprised 102 patients in the usual care group and 97 patients in the EBRT group."
+      }
+    },
+    {
+      "id": "33610215-post-stent-chemo-rr",
+      "cohort": "p659-rocs-chemo-intended",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Receipt of post-stent chemotherapy among MDT-intended patients",
+      "endpointType": "clinical",
+      "population": "ROCS modified ITT patients with MDT intent to give chemotherapy after stent insertion (EBRT n = 34 vs usual care n = 36)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "modified-intention-to-treat",
+      "group": "External beam radiotherapy plus usual care",
+      "referenceGroup": "Usual care alone",
+      "estimate": 0.55,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.36,
+        "upper": 0.83
+      },
+      "subgroup": {
+        "definition": "MDT intended to give chemotherapy after stent insertion",
+        "basis": "measured-characteristic",
+        "containedIn": "ROCS modified ITT population (n = 199)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7955283/",
+        "location": "Results",
+        "text": "The MDT intended to give chemotherapy after stent insertion to 36 (35%) of 102 patients in the usual care group and 34 (35%) of 97 patients in the EBRT group (table 1). Among these patients, 29 (81%) in the usual care group were given chemotherapy, whereas, less than half (15 [44%]) in the EBRT group were given chemotherapy (RR 0·55 [95% CI 0·36–0·83], p=0·0016; appendix p 19)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.0016,
+        "relation": "equal"
+      }
+    }
+  ],
+  "33621109": [
+    {
+      "id": "33621109-pfs-hr",
+      "cohort": "p659-robust-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival by independent central radiology review",
+      "endpointDefinition": "Time from random assignment to objective disease progression or death from any cause per 2014 IWG criteria by IRAC with FDA censoring rules",
+      "endpointType": "clinical",
+      "population": "ROBUST intent-to-treat population with previously untreated ABC-type DLBCL (R2-CHOP n = 285 vs placebo/R-CHOP n = 285)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "group": "Lenalidomide plus R-CHOP (R2-CHOP)",
+      "referenceGroup": "Placebo plus R-CHOP",
+      "nAnalysed": 570,
+      "estimate": 0.85,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.63,
+        "upper": 1.14
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 27.1,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0,
+          "upper": 47
+        },
+        "method": "survivors-only"
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "570 patients with ABC-DLBCL met eligibility criteria for enrollment at 257 active study centers in 21 countries (Fig 1). … In the intent-to-treat analysis, 285 patients in each arm were randomly assigned 1:1 to experimental R2-CHOP and control placebo/R-CHOP groups. … Median follow-up time for all surviving patients was 27.1 months (range, 0-47 months)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078325/",
+        "location": "RESULTS › Efficacy › Primary end point.",
+        "text": "The primary end point of PFS was not met (HR, 0.85; 95% CI, 0.63 to 1.14; P = .29; Table 2; Fig 2A). Median PFS was not reached in either arm; 2-year PFS was 67% for R2-CHOP and 64% for placebo/R-CHOP."
+      },
+      "hypothesisTest": {
+        "pValue": 0.29,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "33621109-pfs-2y",
+      "cohort": "p659-robust-itt",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "ROBUST intent-to-treat population with previously untreated ABC-type DLBCL (R2-CHOP n = 285, placebo/R-CHOP n = 285)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 27.1,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0,
+          "upper": 47
+        },
+        "method": "survivors-only"
+      },
+      "groups": [
+        {
+          "group": "Lenalidomide plus R-CHOP (R2-CHOP)",
+          "n": 285,
+          "percent": 67
+        },
+        {
+          "group": "Placebo plus R-CHOP",
+          "n": 285,
+          "percent": 64
+        }
+      ],
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "In the intent-to-treat analysis, 285 patients in each arm were randomly assigned 1:1 to experimental R2-CHOP and control placebo/R-CHOP groups. … Median follow-up time for all surviving patients was 27.1 months (range, 0-47 months)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078325/",
+        "location": "RESULTS › Efficacy › Primary end point.",
+        "text": "The primary end point of PFS was not met (HR, 0.85; 95% CI, 0.63 to 1.14; P = .29; Table 2; Fig 2A). Median PFS was not reached in either arm; 2-year PFS was 67% for R2-CHOP and 64% for placebo/R-CHOP."
+      }
+    },
+    {
+      "id": "33621109-efs-hr",
+      "cohort": "p659-robust-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Event-free survival",
+      "endpointDefinition": "Time from random assignment to disease progression, relapse from complete response, initiation of subsequent antilymphoma therapy, or death from any cause",
+      "endpointType": "clinical",
+      "population": "ROBUST intent-to-treat population with previously untreated ABC-type DLBCL (R2-CHOP n = 285 vs placebo/R-CHOP n = 285)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "group": "Lenalidomide plus R-CHOP (R2-CHOP)",
+      "referenceGroup": "Placebo plus R-CHOP",
+      "nAnalysed": 570,
+      "estimate": 1.04,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.8,
+        "upper": 1.34
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 27.1,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0,
+          "upper": 47
+        },
+        "method": "survivors-only"
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "570 patients with ABC-DLBCL met eligibility criteria for enrollment at 257 active study centers in 21 countries (Fig 1). … In the intent-to-treat analysis, 285 patients in each arm were randomly assigned 1:1 to experimental R2-CHOP and control placebo/R-CHOP groups. … Median follow-up time for all surviving patients was 27.1 months (range, 0-47 months)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078325/",
+        "location": "RESULTS › Efficacy › Secondary and exploratory efficacy end points.",
+        "text": "The key secondary efficacy end point EFS was also not met (HR, 1.04 [95% CI, 0.80 to 1.34]; P = .73); medians were not reached (Table 2; Fig 2B)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.73,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "33621109-os-2y",
+      "cohort": "p659-robust-itt",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "ROBUST intent-to-treat population with previously untreated ABC-type DLBCL (R2-CHOP n = 285, placebo/R-CHOP n = 285)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 27.1,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0,
+          "upper": 47
+        },
+        "method": "survivors-only"
+      },
+      "groups": [
+        {
+          "group": "Lenalidomide plus R-CHOP (R2-CHOP)",
+          "n": 285,
+          "percent": 79
+        },
+        {
+          "group": "Placebo plus R-CHOP",
+          "n": 285,
+          "percent": 80
+        }
+      ],
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "In the intent-to-treat analysis, 285 patients in each arm were randomly assigned 1:1 to experimental R2-CHOP and control placebo/R-CHOP groups. … Median follow-up time for all surviving patients was 27.1 months (range, 0-47 months)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078325/",
+        "location": "RESULTS › Efficacy › Secondary and exploratory efficacy end points.",
+        "text": "OS data were immature; estimated 2-year OS rates were 79% R2-CHOP and 80% placebo/R-CHOP; medians were not reached (Table 2; Fig 2C)."
+      }
+    },
+    {
+      "id": "33621109-orr",
+      "cohort": "p659-robust-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Overall response rate",
+      "endpointType": "clinical",
+      "population": "ROBUST intent-to-treat population with previously untreated ABC-type DLBCL (R2-CHOP n = 285, placebo/R-CHOP n = 285)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Overall response rate per 2014 IWG criteria in the ITT population",
+      "groups": [
+        {
+          "group": "Lenalidomide plus R-CHOP (R2-CHOP)",
+          "denominator": 285,
+          "percent": 91
+        },
+        {
+          "group": "Placebo plus R-CHOP",
+          "denominator": 285,
+          "percent": 91
+        }
+      ],
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "In the intent-to-treat analysis, 285 patients in each arm were randomly assigned 1:1 to experimental R2-CHOP and control placebo/R-CHOP groups."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078325/",
+        "location": "RESULTS › Efficacy › Secondary and exploratory efficacy end points.",
+        "text": "Overall response rates were 91% for both arms, with 69% versus 65% complete responses for R2-CHOP versus placebo/R-CHOP, respectively (Table 2)."
+      }
+    },
+    {
+      "id": "33621109-cr",
+      "cohort": "p659-robust-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Complete response rate",
+      "endpointType": "clinical",
+      "population": "ROBUST intent-to-treat population with previously untreated ABC-type DLBCL (R2-CHOP n = 285, placebo/R-CHOP n = 285)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Complete response rate per 2014 IWG criteria in the ITT population",
+      "groups": [
+        {
+          "group": "Lenalidomide plus R-CHOP (R2-CHOP)",
+          "denominator": 285,
+          "percent": 69
+        },
+        {
+          "group": "Placebo plus R-CHOP",
+          "denominator": 285,
+          "percent": 65
+        }
+      ],
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "In the intent-to-treat analysis, 285 patients in each arm were randomly assigned 1:1 to experimental R2-CHOP and control placebo/R-CHOP groups."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078325/",
+        "location": "RESULTS › Efficacy › Secondary and exploratory efficacy end points.",
+        "text": "Overall response rates were 91% for both arms, with 69% versus 65% complete responses for R2-CHOP versus placebo/R-CHOP, respectively (Table 2)."
+      }
+    },
+    {
+      "id": "33621109-g3plus-teae",
+      "cohort": "p659-robust-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "ROBUST safety population (R2-CHOP n = 283, placebo/R-CHOP n = 284)",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Patients experiencing at least one grade 3 or higher treatment-emergent adverse event per NCI-CTCAE v4.03",
+      "groups": [
+        {
+          "group": "Lenalidomide plus R-CHOP (R2-CHOP)",
+          "denominator": 283,
+          "percent": 78
+        },
+        {
+          "group": "Placebo plus R-CHOP",
+          "denominator": 284,
+          "percent": 71
+        }
+      ],
+      "context": {
+        "location": "RESULTS › Safety",
+        "text": "The safety population included 283 R2-CHOP and 284 placebo/R-CHOP patients."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078325/",
+        "location": "RESULTS › Safety",
+        "text": "Nearly all patients experienced ≥ 1 any-grade TEAE (99% R2-CHOP and 98% placebo/R-CHOP patients), and 78% R2-CHOP and 71% placebo/R-CHOP patients had ≥ 1 grade ≥ 3 TEAE."
+      }
+    },
+    {
+      "id": "33621109-g34-neutropenia",
+      "cohort": "p659-robust-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 neutropenia",
+      "endpointType": "safety",
+      "population": "ROBUST safety population (R2-CHOP n = 283, placebo/R-CHOP n = 284)",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or 4 treatment-emergent neutropenia per NCI-CTCAE v4.03",
+      "groups": [
+        {
+          "group": "Lenalidomide plus R-CHOP (R2-CHOP)",
+          "denominator": 283,
+          "percent": 60
+        },
+        {
+          "group": "Placebo plus R-CHOP",
+          "denominator": 284,
+          "percent": 48
+        }
+      ],
+      "context": {
+        "location": "RESULTS › Safety",
+        "text": "The safety population included 283 R2-CHOP and 284 placebo/R-CHOP patients."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078325/",
+        "location": "RESULTS › Safety",
+        "text": "Most common grade 3/4 TEAEs (≥ 10%) for R2-CHOP versus placebo/R-CHOP, respectively, were neutropenia (60% v 48%), anemia (22% v 14%), thrombocytopenia (17% v 11%), leukopenia (14% v 15%), febrile neutropenia (14% v 9%), and lymphopenia (11% v 8%; Table 3)."
+      }
+    },
+    {
+      "id": "33621109-g34-febrile-neutropenia",
+      "cohort": "p659-robust-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 febrile neutropenia",
+      "endpointType": "safety",
+      "population": "ROBUST safety population (R2-CHOP n = 283, placebo/R-CHOP n = 284)",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or 4 treatment-emergent febrile neutropenia per NCI-CTCAE v4.03",
+      "groups": [
+        {
+          "group": "Lenalidomide plus R-CHOP (R2-CHOP)",
+          "denominator": 283,
+          "percent": 14
+        },
+        {
+          "group": "Placebo plus R-CHOP",
+          "denominator": 284,
+          "percent": 9
+        }
+      ],
+      "context": {
+        "location": "RESULTS › Safety",
+        "text": "The safety population included 283 R2-CHOP and 284 placebo/R-CHOP patients."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078325/",
+        "location": "RESULTS › Safety",
+        "text": "Most common grade 3/4 TEAEs (≥ 10%) for R2-CHOP versus placebo/R-CHOP, respectively, were neutropenia (60% v 48%), anemia (22% v 14%), thrombocytopenia (17% v 11%), leukopenia (14% v 15%), febrile neutropenia (14% v 9%), and lymphopenia (11% v 8%; Table 3)."
+      }
+    },
+    {
+      "id": "33621109-ae-discont",
+      "cohort": "p659-robust-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Discontinuation of lenalidomide or placebo due to adverse events",
+      "endpointType": "safety",
+      "population": "ROBUST safety population (R2-CHOP n = 283, placebo/R-CHOP n = 284)",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Discontinuation of lenalidomide or placebo because of adverse events in the safety population",
+      "groups": [
+        {
+          "group": "Lenalidomide plus R-CHOP (R2-CHOP)",
+          "denominator": 283,
+          "percent": 17
+        },
+        {
+          "group": "Placebo plus R-CHOP",
+          "denominator": 284,
+          "percent": 11
+        }
+      ],
+      "context": {
+        "location": "RESULTS › Safety",
+        "text": "The safety population included 283 R2-CHOP and 284 placebo/R-CHOP patients."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078325/",
+        "location": "RESULTS › Safety",
+        "text": "Discontinuation rates for R2-CHOP versus placebo/R-CHOP, respectively, because of AEs were 17% versus 11%, predominantly because of neutropenia (8% v 5%; Appendix Table A2)."
+      }
+    }
+  ],
+  "33627164": [
+    {
+      "id": "33627164-durable-cr",
+      "cohort": "p659-moxetumomab-hcl",
+      "kind": "observed-proportion",
+      "endpoint": "Durable complete response (CR with hematologic remission lasting > 180 days)",
+      "endpointType": "clinical",
+      "population": "Heavily pre-treated relapsed/refractory hairy cell leukemia ITT population treated with moxetumomab pasudotox (N = 80)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Durable complete response (CR with hematologic remission > 180 days) by blinded independent central review",
+      "groups": [
+        {
+          "group": "Moxetumomab pasudotox",
+          "numerator": 29,
+          "denominator": 80,
+          "percent": 36,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 26,
+            "upper": 48
+          }
+        }
+      ],
+      "context": {
+        "location": "Results › Patients",
+        "text": "Eighty patients were enrolled and treated with moxetumomab pasudotox (Table 1)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7905554/",
+        "location": "Results › Efficacy",
+        "text": "At a median follow-up of 24.6 months (range: 1.2–71.7 months), the durable CR rate (CR with HR > 180 days) was 36% (29 patients; 95% CI, 26–48%)."
+      }
+    },
+    {
+      "id": "33627164-cr-360d",
+      "cohort": "p659-moxetumomab-hcl",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response with hematologic remission lasting ≥ 360 days",
+      "endpointType": "clinical",
+      "population": "Heavily pre-treated relapsed/refractory hairy cell leukemia ITT population treated with moxetumomab pasudotox (N = 80)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Complete response with hematologic remission ≥ 360 days by blinded independent central review",
+      "groups": [
+        {
+          "group": "Moxetumomab pasudotox",
+          "numerator": 26,
+          "denominator": 80,
+          "percent": 33,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 22,
+            "upper": 44
+          }
+        }
+      ],
+      "context": {
+        "location": "Results › Patients",
+        "text": "Eighty patients were enrolled and treated with moxetumomab pasudotox (Table 1)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7905554/",
+        "location": "Results › Efficacy",
+        "text": "Moreover, the CR rate with HR ≥ 360 days was 33% (26 patients; 95% CI 22–44%)."
+      }
+    },
+    {
+      "id": "33627164-cr",
+      "cohort": "p659-moxetumomab-hcl",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response",
+      "endpointType": "clinical",
+      "population": "Heavily pre-treated relapsed/refractory hairy cell leukemia ITT population treated with moxetumomab pasudotox (N = 80)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Best overall complete response by blinded independent central review",
+      "groups": [
+        {
+          "group": "Moxetumomab pasudotox",
+          "numerator": 33,
+          "denominator": 80,
+          "percent": 41,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 30,
+            "upper": 53
+          }
+        }
+      ],
+      "context": {
+        "location": "Results › Patients",
+        "text": "Eighty patients were enrolled and treated with moxetumomab pasudotox (Table 1)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7905554/",
+        "location": "Results › Efficacy",
+        "text": "Based on BICR, 60 patients (75%; 95% CI, 64–84%) had an OR, of which 33 (41%; 95% CI, 30–53%) had a CR; both the median CR duration and median HR duration from the onset of CR were 62.8 months (Fig. 1a, b)."
+      }
+    },
+    {
+      "id": "33627164-orr",
+      "cohort": "p659-moxetumomab-hcl",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response rate (CR or PR)",
+      "endpointType": "clinical",
+      "population": "Heavily pre-treated relapsed/refractory hairy cell leukemia ITT population treated with moxetumomab pasudotox (N = 80)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Objective response (complete or partial response) by blinded independent central review",
+      "groups": [
+        {
+          "group": "Moxetumomab pasudotox",
+          "numerator": 60,
+          "denominator": 80,
+          "percent": 75,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 64,
+            "upper": 84
+          }
+        }
+      ],
+      "context": {
+        "location": "Results › Patients",
+        "text": "Eighty patients were enrolled and treated with moxetumomab pasudotox (Table 1)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7905554/",
+        "location": "Results › Efficacy",
+        "text": "Based on BICR, 60 patients (75%; 95% CI, 64–84%) had an OR, of which 33 (41%; 95% CI, 30–53%) had a CR; both the median CR duration and median HR duration from the onset of CR were 62.8 months (Fig. 1a, b)."
+      }
+    },
+    {
+      "id": "33627164-cr-mrd-neg",
+      "cohort": "p659-moxetumomab-hcl",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response with minimal residual disease negativity",
+      "endpointType": "biomarker",
+      "population": "Heavily pre-treated relapsed/refractory hairy cell leukemia ITT population treated with moxetumomab pasudotox (N = 80)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Complete response with MRD negativity determined by IHC on bone marrow biopsy by blinded independent central review",
+      "groups": [
+        {
+          "group": "Moxetumomab pasudotox",
+          "numerator": 27,
+          "denominator": 80,
+          "percent": 34
+        }
+      ],
+      "context": {
+        "location": "Results › Patients",
+        "text": "Eighty patients were enrolled and treated with moxetumomab pasudotox (Table 1)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7905554/",
+        "location": "Results › Efficacy",
+        "text": "Overall, 27 (82%) of the 33 patients with a CR also demonstrated MRD negativity (BICR), representing 34% of all patients."
+      }
+    },
+    {
+      "id": "33627164-cr-60m-landmark",
+      "cohort": "p659-moxetumomab-hcl-cr",
+      "kind": "landmark-rate",
+      "endpoint": "Duration of complete response",
+      "endpointType": "clinical",
+      "population": "Patients achieving complete response by BICR in the moxetumomab pasudotox pivotal trial (n = 33)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "landmark": {
+        "value": 60,
+        "unit": "months"
+      },
+      "timeOrigin": "first-response",
+      "followUp": {
+        "statistic": "median",
+        "value": 24.6,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 1.2,
+          "upper": 71.7
+        },
+        "method": "not-stated"
+      },
+      "groups": [
+        {
+          "group": "Moxetumomab pasudotox complete responders",
+          "n": 33,
+          "percent": 61
+        }
+      ],
+      "context": {
+        "location": "Results › Efficacy",
+        "text": "At a median follow-up of 24.6 months (range: 1.2–71.7 months), the durable CR rate (CR with HR > 180 days) was 36% (29 patients; 95% CI, 26–48%). … Based on BICR, 60 patients (75%; 95% CI, 64–84%) had an OR, of which 33 (41%; 95% CI, 30–53%) had a CR; both the median CR duration and median HR duration from the onset of CR were 62.8 months (Fig. 1a, b)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7905554/",
+        "location": "Results › Efficacy",
+        "text": "Landmark rates of CR at 6, 12, 18, 24, 36, 48, and 60 months were 94%, 77%, 74%, 70%, 61%, 61%, and 61%, respectively."
+      }
+    },
+    {
+      "id": "33627164-pfs-median-any-cr-loss",
+      "cohort": "p659-moxetumomab-hcl",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival (loss of any CR criteria)",
+      "endpointType": "clinical",
+      "population": "Heavily pre-treated relapsed/refractory hairy cell leukemia ITT population treated with moxetumomab pasudotox (N = 80)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 24.6,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 1.2,
+          "upper": 71.7
+        },
+        "method": "not-stated"
+      },
+      "groups": [
+        {
+          "group": "Moxetumomab pasudotox",
+          "n": 80,
+          "median": 41.5
+        }
+      ],
+      "context": {
+        "location": "Results › Patients",
+        "text": "Eighty patients were enrolled and treated with moxetumomab pasudotox (Table 1) … At a median follow-up of 24.6 months (range: 1.2–71.7 months)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7905554/",
+        "location": "Results › Efficacy",
+        "text": "Finally, median PFS was 41.5 months if a progression event was considered as the loss of any CR criteria; median PFS was longer (71.7 months) if a progression event had to be accompanied by loss of HR (Fig. 1d)."
+      }
+    },
+    {
+      "id": "33627164-pfs-median-hr-loss",
+      "cohort": "p659-moxetumomab-hcl",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival (progression accompanied by loss of hematologic remission)",
+      "endpointType": "clinical",
+      "population": "Heavily pre-treated relapsed/refractory hairy cell leukemia ITT population treated with moxetumomab pasudotox (N = 80)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 24.6,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 1.2,
+          "upper": 71.7
+        },
+        "method": "not-stated"
+      },
+      "groups": [
+        {
+          "group": "Moxetumomab pasudotox",
+          "n": 80,
+          "median": 71.7
+        }
+      ],
+      "context": {
+        "location": "Results › Patients",
+        "text": "Eighty patients were enrolled and treated with moxetumomab pasudotox (Table 1) … At a median follow-up of 24.6 months (range: 1.2–71.7 months)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7905554/",
+        "location": "Results › Efficacy",
+        "text": "Finally, median PFS was 41.5 months if a progression event was considered as the loss of any CR criteria; median PFS was longer (71.7 months) if a progression event had to be accompanied by loss of HR (Fig. 1d)."
+      }
+    },
+    {
+      "id": "33627164-tr-g34-ae",
+      "cohort": "p659-moxetumomab-hcl",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-related grade 3 or 4 adverse events",
+      "endpointType": "safety",
+      "population": "Heavily pre-treated relapsed/refractory hairy cell leukemia safety population treated with moxetumomab pasudotox (N = 80)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-related grade 3–4 adverse events per NCI-CTCAE v4.03 up to 30 days after last dose",
+      "groups": [
+        {
+          "group": "Moxetumomab pasudotox",
+          "numerator": 24,
+          "denominator": 80,
+          "percent": 30
+        }
+      ],
+      "context": {
+        "location": "Results › Patients",
+        "text": "Eighty patients were enrolled and treated with moxetumomab pasudotox (Table 1)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7905554/",
+        "location": "Results › Safety",
+        "text": "Treatment-related grade 3–4 AEs were reported in 24 patients (30%) and treatment-related SAEs in 14 (18%)."
+      }
+    },
+    {
+      "id": "33627164-tr-ae-discont",
+      "cohort": "p659-moxetumomab-hcl",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-related adverse events leading to study drug discontinuation",
+      "endpointType": "safety",
+      "population": "Heavily pre-treated relapsed/refractory hairy cell leukemia safety population treated with moxetumomab pasudotox (N = 80)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Study drug discontinuation due to treatment-related adverse events",
+      "groups": [
+        {
+          "group": "Moxetumomab pasudotox",
+          "numerator": 8,
+          "denominator": 80,
+          "percent": 10
+        }
+      ],
+      "context": {
+        "location": "Results › Patients",
+        "text": "Eighty patients were enrolled and treated with moxetumomab pasudotox (Table 1)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7905554/",
+        "location": "Results › Safety",
+        "text": "Overall, treatment-related AEs led to study drug discontinuation in 8 patients (10%): hemolytic uremic syndrome (HUS; 4 patients, 5%), capillary leak syndrome (CLS; 2 patients, 3%), and increased blood creatinine (2 patients, 3%)."
+      }
+    },
+    {
+      "id": "33627164-tr-g34-hus",
+      "cohort": "p659-moxetumomab-hcl",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or 4 treatment-related hemolytic uremic syndrome",
+      "endpointType": "safety",
+      "population": "Heavily pre-treated relapsed/refractory hairy cell leukemia safety population treated with moxetumomab pasudotox (N = 80)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3–4 treatment-related hemolytic uremic syndrome per NCI-CTCAE v4.03",
+      "groups": [
+        {
+          "group": "Moxetumomab pasudotox",
+          "numerator": 4,
+          "denominator": 80,
+          "percent": 5
+        }
+      ],
+      "context": {
+        "location": "Results › Patients",
+        "text": "Eighty patients were enrolled and treated with moxetumomab pasudotox (Table 1)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7905554/",
+        "location": "Table 3",
+        "text": "Hemolytic uremic syndrome | 6 (8) | 4 (5)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Treatment-related AEs of all grades | Grade 3–4 treatment-related AEs"
+      }
+    },
+    {
+      "id": "33627164-tr-g34-cls",
+      "cohort": "p659-moxetumomab-hcl",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or 4 treatment-related capillary leak syndrome",
+      "endpointType": "safety",
+      "population": "Heavily pre-treated relapsed/refractory hairy cell leukemia safety population treated with moxetumomab pasudotox (N = 80)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3–4 treatment-related capillary leak syndrome per NCI-CTCAE v4.03",
+      "groups": [
+        {
+          "group": "Moxetumomab pasudotox",
+          "numerator": 2,
+          "denominator": 80,
+          "percent": 3
+        }
+      ],
+      "context": {
+        "location": "Results › Patients",
+        "text": "Eighty patients were enrolled and treated with moxetumomab pasudotox (Table 1)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7905554/",
+        "location": "Table 3",
+        "text": "Capillary leak syndrome | 7 (9) | 2 (3)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Treatment-related AEs of all grades | Grade 3–4 treatment-related AEs"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "pmid": "33627164",
+  "reviewedBy": "gemini-4-neon",
+  "endpoints": {
+    "Durable complete response (CR with hematologic remission lasting > 180 days)": {
+      "decision": "none",
+      "note": "Primary composite endpoint requiring complete response with hematologic remission lasting more than 180 days; narrower than overall CR."
+    },
+    "Duration of complete response": {
+      "decision": "canonical",
+      "canonical": "dor",
+      "evidence": "Landmark rates of CR at 6, 12, 18, 24, 36, 48, and 60 months were 94%, 77%, 74%, 70%, 61%, 61%, and 61%, respectively."
+    },
+    "Grade 3 or 4 treatment-related hemolytic uremic syndrome": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hemolytic uremic syndrome | 6 (8) | 4 (5)"
+    },
+    "Grade 3 or 4 treatment-related capillary leak syndrome": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Capillary leak syndrome | 7 (9) | 2 (3)"
+    }
+  }
+}

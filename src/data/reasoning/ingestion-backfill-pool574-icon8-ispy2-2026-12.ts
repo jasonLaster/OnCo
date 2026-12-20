@@ -41,7 +41,7 @@ export const pool574 = definePool({
   pool: 574, results: batch, designs, additions, limits,
   rules: {
     kind: r => r.endpointType === "safety" ? "safety" : r.id.startsWith("37325931") || descriptiveAnalysis(r) ? "rate" : "effect",
-    inference: r => r.id.startsWith("37325931") ? "observational-comparison" : r.id.startsWith("35623341") ? "rate-description" : r.endpointType === "safety" ? "rate-description" : r.subgroup ? "randomized-subgroup" : "randomized-comparison",
+    inference: r => r.id.startsWith("37325931") ? "observational-comparison" : r.id.startsWith("35623341") ? "observational-rate" : r.endpointType === "safety" ? "rate-description" : r.subgroup ? "randomized-subgroup" : "randomized-comparison",
   },
   readings: [
     ["31791688-severe", "schedules", "adverse-event", "safety", "At the first ICON8 analysis for newly diagnosed ovarian, fallopian tube or primary peritoneal cancer, grade 3 or 4 adverse events affected 213 of 508 women given both drugs every three weeks, 320 of 513 given weekly paclitaxel and carboplatin every three weeks, and 269 of 510 given both weekly."],

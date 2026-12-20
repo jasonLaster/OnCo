@@ -284,7 +284,7 @@ const additions = {
 const limits = {
   dsfPrimary: "The open-label Nordic trial stopped early at interim analysis for futility and excess serious adverse events before reaching planned accrual, and three control patients had shorter follow-up than the primary window.",
   dsfSecondary: "The open-label trial missed its primary survival endpoint and stopped early for futility and excess serious adverse events; secondary endpoints were exploratory without multiplicity adjustment.",
-  dsfSafety: "The trial was open-label, creating risk of investigator reporting bias for adverse events, and stopped early at interim analysis for futility and excess serious adverse events.",
+  dsfSafety: "The trial missed its primary survival endpoint and stopped early for futility and excess serious adverse events. Investigators knew which treatment patients received, which could influence reporting.",
   lySafety: "Open-label single-country trial in a mixed localised, locally advanced, and metastatic prostate cancer population with concurrent bicalutamide and short follow-up; rare or late metabolic and cardiovascular events could not be assessed.",
   secrabSub: "Exploratory, unpowered sub-study from self-selected UK centres with baseline differences from the parent SECRAB trial, incomplete follow-up, and non-taxane chemotherapy regimens.",
   kn059Single: "Small retrospective Japanese subgroup from single-arm KEYNOTE-059 cohort one with no comparator arm, no formal statistical testing, and unstated survival time origin.",
@@ -317,7 +317,7 @@ export const pool570 = definePool({
       }
       return notes;
     },
-    kind: (r) => (r.endpointType === "safety" ? "safety" : descriptiveAnalysis(r) ? "rate" : "effect"),
+    kind: (r) => (r.id.startsWith("p570-kn") ? "rate" : r.endpointType === "safety" ? "safety" : descriptiveAnalysis(r) ? "rate" : "effect"),
     inference: (r) => {
       if (r.groupBasis === "single-group") return "single-arm";
       if ("subgroup" in r && r.subgroup) return "randomized-subgroup";

@@ -20,7 +20,7 @@ export const papersPool573: PaperInput[] = [
     "whatItMeans": "The blood test may add information about risk even when surgery finds residual cancer. The study did not test whether changing treatment based on the result helps.",
     "caveats": [
       "This analysis expands an earlier I-SPY 2 cohort. Blood test groups were formed during treatment and follow-up began at consent.",
-      "The manuscript supplements could not be verified. Figure 1E and the text give different early clearance percentages for hormone receptor-positive disease."
+      "Figure 1E and the text give different early clearance percentages for hormone receptor-positive disease."
     ],
     "cohorts": [
       {
@@ -92,7 +92,7 @@ export const papersPool573: PaperInput[] = [
     "whatItMeans": "A negative blood test could still occur with residual cancer. The matched sample cannot estimate recurrence risk for everyone starting treatment.",
     "caveats": [
       "Selection depended on response, available tissue and serial samples. The recurrence analysis was separate.",
-      "The ultrasound comparison uses a different complete-response denominator from the blood analysis. The manuscript supplements could not be verified."
+      "The ultrasound comparison uses a different complete-response denominator from the blood analysis."
     ],
     "cohorts": [
       {

@@ -82,7 +82,7 @@ export const papersPool571: PaperInput[] = [
     drugs: ["lenvatinib", "pembrolizumab", "doxorubicin", "paclitaxel"],
     participants: 752,
     analysisTiming: { dataCutoff: "2020-10-26" },
-    tldr: "At week 12 in KEYNOTE-775, overall quality-of-life scores changed by similar amounts with lenvatinib plus pembrolizumab and with physician-choice chemotherapy.",
+    tldr: "At week 12 in KEYNOTE-775, there was no clear difference in the change in overall quality-of-life scores between lenvatinib plus pembrolizumab and physician-choice chemotherapy.",
     summary: "Among 752 treated patients with at least one questionnaire assessment in KEYNOTE-775 (388 on lenvatinib plus pembrolizumab and 364 on doxorubicin or paclitaxel), week 12 was the latest timepoint meeting prespecified completion and compliance thresholds. The least-squares mean difference in global health status and quality of life at week 12 was 1.01 points (95% CI -2.28 to 4.31; nominal P = 0.5460) overall and 1.16 points (95% CI -2.49 to 4.81) in mismatch repair-proficient disease.",
     findings: [
       "EORTC QLQ-C30 global health status and quality of life change from baseline to week 12 differed by 1.01 points (95% CI -2.28 to 4.31) between lenvatinib plus pembrolizumab and chemotherapy.",

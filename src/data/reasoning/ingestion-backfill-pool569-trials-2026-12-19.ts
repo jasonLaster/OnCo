@@ -169,10 +169,10 @@ const designs = {
 } as const satisfies Record<string, PoolDesign>;
 
 const limits = {
-  ctongOs: "Open-label phase II trial in China with a small sample size not powered for overall survival; not all patients had pathologically confirmed N2 disease, and higher subsequent EGFR-TKI crossover in the chemotherapy arm may confound survival. The confidence interval crosses no effect.",
-  ctongPfs: "Open-label phase II trial in China with a small sample size; progression-free survival was measured from surgery rather than randomisation, and not all patients had pathologically confirmed N2 disease.",
-  ctongPost: "Post hoc analysis restricted to patients who relapsed after surgery; groups were formed after randomisation, so this is an observational comparison rather than a randomised treatment effect.",
-  ctongSafe: "Open-label phase II safety population during postoperative therapy only; one randomised chemotherapy patient refused treatment and was excluded.",
+  ctongOs: "The trial missed its primary objective response endpoint. Open-label phase II trial in China with a small sample size not powered for overall survival; not all patients had pathologically confirmed N2 disease, and higher subsequent EGFR-TKI crossover in the chemotherapy arm may confound survival. The confidence interval crosses no effect.",
+  ctongPfs: "The trial missed its primary objective response endpoint. Open-label phase II trial in China with a small sample size; progression-free survival was measured from surgery rather than randomisation, and not all patients had pathologically confirmed N2 disease.",
+  ctongPost: "The trial missed its primary objective response endpoint. This post hoc comparison depends on events after randomisation. It cannot establish a treatment effect.",
+  ctongSafe: "The trial missed its primary objective response endpoint. Open-label phase II safety population during postoperative therapy only; one randomised chemotherapy patient refused treatment and was excluded.",
   yuanPrimary: "Open-label single-centre trial in China comparing EP against every-3-week EC-P rather than dose-dense EC-P; genomic assays and BRCA status were not assessed.",
   yuanSec: "Secondary endpoint in an open-label single-centre trial in China against every-3-week EC-P; the confidence interval crosses no effect and does not establish equivalence.",
   yuanSub: "Exploratory subgroup analysis in an open-label single-centre trial, underpowered and not adjusted for multiple testing; no formal interaction test is reported.",
@@ -182,11 +182,11 @@ const limits = {
   gogSec: "Secondary or subgroup analysis from NRG/GOG-240, whose chemotherapy backbone comparison missed its primary overall survival endpoint; conducted before first-line immunotherapy.",
   gogExp: "Exploratory analysis from NRG/GOG-240, whose chemotherapy backbone comparison missed its primary overall survival endpoint; not controlled for multiple testing.",
   gogPps: "Exploratory post-progression analysis conditioned on progression after randomisation in NRG/GOG-240, whose chemotherapy backbone comparison missed its primary overall survival endpoint.",
-  gogSafe: "Open-label safety analysis in NRG/GOG-240; text reports no toxic deaths attributed to either chemotherapy backbone whereas the adverse-events table lists one grade 5 gastrointestinal event per backbone.",
+  gogSafe: "The chemotherapy comparison missed its primary overall survival endpoint. Open-label safety analysis in NRG/GOG-240; text reports no toxic deaths attributed to either chemotherapy backbone whereas the adverse-events table lists one grade 5 gastrointestinal event per backbone.",
   remodlbPrimary: "Open-label phase III update restricted to patients retrospectively classified by gene expression profile (including eight nonrandomised patients); 95% confidence interval is not printed in the main text or abstract, time origin is not stated, and the overall comparison crossed no effect.",
   remodlbSub: "REMoDL-B missed its overall primary progression-free survival endpoint. Molecular subgroups were defined by a retrospective gene expression classifier with no adjustment for multiple testing, and time origin is not stated.",
   remodlbMhg: "REMoDL-B missed its overall primary progression-free survival endpoint. The molecular high-grade subgroup was small, defined retrospectively with no multiple-testing adjustment, and time origin is not stated.",
-  remodlbSafe: "Open-label safety analysis in REMoDL-B; per-arm safety denominators are not printed in the main text for neuropathy, serious adverse events, or second cancers.",
+  remodlbSafe: "The trial missed its primary progression-free survival endpoint. Open-label safety analysis in REMoDL-B; per-arm safety denominators are not printed in the main text for neuropathy, serious adverse events, or second cancers.",
 } as const;
 
 type DesignKey = keyof typeof designs;
@@ -219,9 +219,9 @@ const readings: readonly PoolReading<DesignKey, LimitKey>[] = [
   ["ctong1103-pps-hr", "ctong", os, "ctongPost",
     "In a post hoc analysis of EMERGING-CTONG1103, post-progression survival hazard ratio for erlotinib versus gemcitabine plus cisplatin was 1.07 (95% CI 0.60 to 1.91, P = 0.806)."],
   ["ctong1103-subsequent-any", "ctong", txRec, "ctongPost",
-    "In EMERGING-CTONG1103, subsequent treatment after relapse was given to 23 of 32 patients (71.9%) in the erlotinib arm and 27 of 33 (81.8%) in the gemcitabine plus cisplatin arm (P = 0.165)."],
+    "Among EMERGING-CTONG1103 patients with relapse or death, subsequent treatment after relapse was given to 23 of 32 patients (71.9%) in the erlotinib arm and 27 of 33 (81.8%) in the gemcitabine plus cisplatin arm."],
   ["ctong1103-subsequent-tki", "ctong", txRec, "ctongPost",
-    "In EMERGING-CTONG1103, subsequent targeted therapy after relapse was given to 15 of 32 patients (46.9%) in the erlotinib arm and 23 of 33 (69.7%) in the gemcitabine plus cisplatin arm."],
+    "Among EMERGING-CTONG1103 patients with relapse or death, subsequent targeted therapy after relapse was given to 15 of 32 patients (46.9%) in the erlotinib arm and 23 of 33 (69.7%) in the gemcitabine plus cisplatin arm."],
   ["ctong1103-ae-any", "ctong", ae, "ctongSafe",
     "In EMERGING-CTONG1103, any-grade adverse events during postoperative therapy occurred in 26 of 37 patients (70.3%) receiving erlotinib and 20 of 34 (58.8%) receiving gemcitabine plus cisplatin."],
   ["ctong1103-ae-g34", "ctong", ae, "ctongSafe",
@@ -335,7 +335,7 @@ const readings: readonly PoolReading<DesignKey, LimitKey>[] = [
   ["remodlb-ae-second-cancers", "remodlbAll", ae, "remodlbSafe",
     "In REMoDL-B safety analyses, second cancers were reported in 1.4% of patients given RB-CHOP versus 2.3% given R-CHOP."],
   ["remodlb-completion-rbchop", "remodlbAll", txRec, "remodlbSafe",
-    "In REMoDL-B, 398 of 459 participants (87.1%) assigned to RB-CHOP completed six planned cycles of treatment."],
+    "In REMoDL-B, 398 of 459 participants assigned to RB-CHOP completed six planned cycles of treatment."],
 ];
 
 const postRandIds = new Set([

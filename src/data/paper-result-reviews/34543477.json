@@ -1,7 +1,23 @@
 {
   "pmid": "34543477",
   "reviewedBy": "GPT-6.3 Astra",
-  "groups": {},
+  "groups": {
+    "Pembrolizumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "pembrolizumab",
+      "drugIds": [
+        "pembrolizumab"
+      ],
+      "evidence": "patients were randomly assigned in a 1:1 ratio to receive either pembrolizumab 200 mg i.v. every 3 weeks for up to 35 cycles or the investigator’s choice of one of the following five platinum‐based chemotherapy regimens"
+    },
+    "Platinum-based chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "platinum‐based chemotherapy",
+      "evidence": "patients were randomly assigned in a 1:1 ratio to receive either pembrolizumab 200 mg i.v. every 3 weeks for up to 35 cycles or the investigator’s choice of one of the following five platinum‐based chemotherapy regimens"
+    }
+  },
   "endpoints": {
     "Grade 3 to 5 treatment-related pyrexia": {
       "decision": "canonical",

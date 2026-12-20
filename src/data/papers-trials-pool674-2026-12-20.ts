@@ -79,7 +79,7 @@ export const papersPool674: PaperInput[] = [
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8401338/",
       },
     ],
-    tldr: "In the QUAZAR AML-001 safety population (n = 469), oral azacitidine maintenance caused mostly low-grade gastrointestinal events and grade 3 to 4 cytopenias (neutropenia in 41% versus 24% with placebo), with permanent discontinuation for adverse events in 13% versus 4%.",
+    tldr: "In the QUAZAR AML-001 safety population (n = 469), patients taking oral azacitidine reported mostly low-grade gastrointestinal events and had grade 3 to 4 cytopenias (neutropenia in 41% versus 24% with placebo), with permanent discontinuation for adverse events in 13% versus 4%.",
     summary:
       "This secondary safety analysis of the phase 3 randomised QUAZAR AML-001 trial details the frequency, timing, severity, and supportive management of gastrointestinal, hematologic, and infectious adverse events among 469 safety-evaluable patients (236 oral azacitidine, 233 placebo) with acute myeloid leukaemia in first remission who were not transplant candidates.",
     whatItMeans:
@@ -182,10 +182,10 @@ export const papersPool674: PaperInput[] = [
     summary:
       "This final analysis of the randomised phase 3 ALCANZA trial reports long-term efficacy and peripheral neuropathy resolution at a median follow-up of 45.9 months (data cutoff 28 September 2018) among 128 intention-to-treat adults with previously treated CD30-positive mycosis fungoides or primary cutaneous anaplastic large-cell lymphoma assigned 1:1 to brentuximab vedotin (n = 64) or physician’s choice of methotrexate or bexarotene (n = 64).",
     whatItMeans:
-      "Final ALCANZA data confirm durable response, progression-free survival, and time-to-next-treatment advantages for brentuximab vedotin across both mycosis fungoides and primary cutaneous anaplastic large-cell lymphoma, with most peripheral neuropathy resolving or improving to grade 1 or 2. Overall survival did not differ significantly, confounded by 69% crossover to subsequent brentuximab vedotin in the control arm.",
+      "More patients had a durable response with brentuximab vedotin, and median progression-free survival was longer. The time to next treatment analysis was exploratory. Later use of brentuximab vedotin in the control group complicates the survival comparison.",
     caveats: [
       "Following adjudication after the primary 31 May 2016 cutoff (Lancet 2017, PMID 28600132), 1 brentuximab vedotin patient was reclassified as not achieving ORR4, changing ORR4 from 36 of 64 (56.3%) to 35 of 64 (54.7%).",
-      "Overall survival was not a prespecified endpoint and interpretation is limited because 69% of patients in the physician’s choice arm subsequently received brentuximab vedotin.",
+      "Overall response without a duration requirement, time to next treatment and overall survival were not prespecified. Survival is hard to interpret because 69% of patients in the physician’s choice arm subsequently received brentuximab vedotin.",
       "Subgroup analyses by disease subtype (mycosis fungoides versus primary cutaneous anaplastic large-cell lymphoma) and stage were descriptive only.",
       "An erratum (PMID 38743412, PMC11116995, DOI 10.1182/bloodadvances.2024012976) corrected the final data cutoff date in the Introduction to 28 September 2018 (not 2019) and moved Table 1 footnote † (median OS follow-up 48.4 months in the brentuximab vedotin arm) from median PFS to the 3-year OS rate.",
       "This extraction covers the main article and Tables 1, 3, and 4; supplementary material (advancesADV2021004710-suppl1.pdf) is outside its scope.",

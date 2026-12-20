@@ -21,7 +21,7 @@ export const papersPool621: PaperInput[] = [
     caveats: [
       "The primary progression-free survival endpoint could not be formally answered because only 46 of the 129 required events occurred by study end.",
       "An early wording difference in the protocol caused uneven adverse event collection between arms in Maintenance II until a retrospective amendment for grade 3 or higher events was applied.",
-      "Tables 1 and 2 are embedded as images in the PMC XML; extracted results come from the verified full-text prose."
+      "Table 2 lists grade 3 or higher events affecting at least 1% of patients in either arm. It reports 48 of 138 patients on extended maintenance and 40 of 138 under observation."
     ],
     cohorts: [
       { name: "Induction ITT population", n: 692, role: "study-cohort" },
@@ -114,7 +114,7 @@ export const papersPool621: PaperInput[] = [
     caveats: [
       "Subgroup comparisons by baseline kidney function were exploratory with no adjustment for multiple testing, and interaction P values for treatment by renal impairment were not statistically significant.",
       "Patients with severe renal impairment (creatinine clearance below 30 mL per minute) were excluded from Caravaggio.",
-      "Tables 1 to 5 are embedded as images in the PMC XML; extracted results come from the verified full-text prose."
+      "In Table 4, recurrent clots occurred in 3 of 137 patients on apixaban and 11 of 138 on dalteparin in the moderate kidney impairment subgroup."
     ],
     cohorts: [
       { name: "Caravaggio renal function analysis set", n: 1142, role: "study-cohort" },

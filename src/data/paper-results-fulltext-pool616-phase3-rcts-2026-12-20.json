@@ -659,8 +659,7 @@
       "subgroup": {
         "definition": "Tumour PD-L1 expression below 1% or indeterminate",
         "basis": "measured-characteristic",
-        "formedAt": "before-randomization",
-        "prespecified": true
+        "formedAt": "before-randomization"
       },
       "group": "Nivolumab with carboplatin, paclitaxel and bevacizumab",
       "referenceGroup": "Placebo with carboplatin, paclitaxel and bevacizumab",
@@ -699,8 +698,7 @@
       "subgroup": {
         "definition": "Tumour PD-L1 expression 1% to 49%",
         "basis": "measured-characteristic",
-        "formedAt": "before-randomization",
-        "prespecified": true
+        "formedAt": "before-randomization"
       },
       "group": "Nivolumab with carboplatin, paclitaxel and bevacizumab",
       "referenceGroup": "Placebo with carboplatin, paclitaxel and bevacizumab",
@@ -739,8 +737,7 @@
       "subgroup": {
         "definition": "Tumour PD-L1 expression 50% or higher",
         "basis": "measured-characteristic",
-        "formedAt": "before-randomization",
-        "prespecified": true
+        "formedAt": "before-randomization"
       },
       "group": "Nivolumab with carboplatin, paclitaxel and bevacizumab",
       "referenceGroup": "Placebo with carboplatin, paclitaxel and bevacizumab",
@@ -769,7 +766,8 @@
   "37651676": [
     {
       "id": "37651676-orr-or",
-      "cohort": "p616-pivot-itt",
+      "cohort": "p616-pivot-orr",
+      "nAnalysed": 543,
       "kind": "relative-effect",
       "endpoint": "Objective response rate per BICR",
       "endpointType": "clinical",
@@ -796,13 +794,14 @@
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10602507/",
-        "location": "RESULTS › Efficacy",
+        "location": "RESULTS › Efficacy (arm sizes in Table 2)",
         "text": "The ORR per BICR was 27.7% (95% CI, 22.4 to 33.4) with BEMPEG plus NIVO and 36.0% (95% CI, 30.3 to 42.0) with NIVO (OR, 0.66; 99.9% CI, 0.35 to 1.24; P = .0311; Table 2; Appendix Fig A1, online only)."
       }
     },
     {
       "id": "37651676-orr-rate",
-      "cohort": "p616-pivot-itt",
+      "cohort": "p616-pivot-orr",
+      "nAnalysed": 543,
       "kind": "reported-percentage",
       "endpoint": "Objective response rate per BICR",
       "endpointType": "clinical",
@@ -814,6 +813,7 @@
         {
           "group": "Bempegaldesleukin plus nivolumab",
           "percent": 27.7,
+          "denominator": 271,
           "confidenceInterval": {
             "levelPercent": 95,
             "lower": 22.4,
@@ -823,6 +823,7 @@
         {
           "group": "Nivolumab",
           "percent": 36.0,
+          "denominator": 272,
           "confidenceInterval": {
             "levelPercent": 95,
             "lower": 30.3,
@@ -833,7 +834,7 @@
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10602507/",
-        "location": "RESULTS › Efficacy",
+        "location": "RESULTS › Efficacy (arm sizes in Table 2)",
         "text": "The ORR per BICR was 27.7% (95% CI, 22.4 to 33.4) with BEMPEG plus NIVO and 36.0% (95% CI, 30.3 to 42.0) with NIVO (OR, 0.66; 99.9% CI, 0.35 to 1.24; P = .0311; Table 2; Appendix Fig A1, online only)."
       }
     },

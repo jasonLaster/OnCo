@@ -329,7 +329,7 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
     stratum("36716415-pfs-hr-ariel3", "Non-BRCA HRR gene mutation on the ARIEL3 gene panel", { platinumResponse: "Patients with no evidence of disease after surgery and chemotherapy were also eligible.", subgroup, analysis: postHoc }, "Small exploratory post hoc non-BRCA homologous recombination repair gene panel subgroup from the primary PAOLA-1 data cutoff; its wide progression-free survival hazard ratio interval crosses no effect and cannot rule out benefit or harm."),
   ]],
   ["ovarian-paola-os-hrd", "paola-os-hrd", [
-    stratum("37945748-os-hr-brcawt-hrd-shrd", "BRCA1/2 wild-type, HRD-positive by shallowHRDv2", { platinumResponse: "Patients with no evidence of disease after surgery and chemotherapy were also eligible.", subgroup }, "Biomarker substudy of PAOLA-1 restricted to available tumour DNA samples; the overall survival hazard ratio confidence interval in BRCA wild-type HRD-positive tumours crosses no effect."),
+    stratum("37945748-os-hr-brcawt-hrd-shrd", "BRCA1/2 wild-type, HRD-positive by shallowHRDv2", { platinumResponse: "Patients with no evidence of disease after surgery and chemotherapy were also eligible.", subgroup, timeOrigin }, "Biomarker substudy of PAOLA-1 restricted to available tumour DNA samples; the overall survival hazard ratio confidence interval in BRCA wild-type HRD-positive tumours crosses no effect."),
   ]],
 
   // melanoma-io

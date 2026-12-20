@@ -139,7 +139,7 @@ export const pool616Papers: PaperInput[] = [
     whatItMeans: "Bempegaldesleukin added toxicity without improving outcomes over nivolumab alone in first-line advanced melanoma, ending further development of the combination.",
     caveats: [
       "The trial was open-label and stopped further overall survival analyses after the first interim cut because objective response rate and progression-free survival failed.",
-      "The PubMed Central XML omits table cell data for Tables 1 to 3 and A1 to A3, so the exact objective response population denominators and subgroup counts were not available in the machine-readable text.",
+      "The response analysis required at least six months of follow-up. Table 2 includes 271 patients on the combination and 272 on nivolumab alone.",
       "Exact time-origin definitions for progression-free and overall survival were deferred to the online protocol.",
     ],
   },

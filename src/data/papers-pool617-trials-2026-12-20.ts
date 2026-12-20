@@ -85,7 +85,7 @@ export const papersPool617: PaperInput[] = [
     "whatItMeans": "The estimates for cancer in the opposite breast and cancers outside the breast both allow for lower or higher risk.",
     "caveats": [
       "Only the opposite-breast outcome was a planned secondary endpoint among these new cancer analyses. The overall and nonbreast analyses were exploratory. The hormone receptor-negative group stopped study medication early.",
-      "The estimates here come from the Results section. The curves in Figure 1 use Gray’s test and show slightly different estimates. The authors describe adjusted likelihood ratio tests in the text. The subgroup table appears as an image and its additional estimates are outside the verified text."
+      "The estimates here come from the Results section. The curves in Figure 1 use Gray’s test and show slightly different estimates. The authors describe adjusted likelihood ratio tests in the text. Table 2 reports unadjusted estimates by body mass index, metabolic markers, smoking history and genotype."
     ],
     "registrations": [
       {
@@ -145,7 +145,7 @@ export const papersPool617: PaperInput[] = [
     "whatItMeans": "Without a comparison group, the study cannot tell how much magrolimab added to azacitidine.",
     "caveats": [
       "The registry includes other blood cancers and lists the study as terminated. This report covers only the combination in acute myeloid leukaemia.",
-      "The full group’s median survival and overall response rate appear in image tables. The verified text gives survival by TP53 status. These groups differed in size and patients were not randomly assigned."
+      "In Table 3, the overall response rate was 47.1% and median overall survival was 10.8 months among all 87 patients. The TP53 groups differed in size and patients were not randomly assigned."
     ],
     "registrations": [
       {

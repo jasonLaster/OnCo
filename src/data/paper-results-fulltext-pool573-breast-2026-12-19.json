@@ -1,0 +1,2704 @@
+{
+  "37146605": [
+    {
+      "id": "37146605-pcr",
+      "cohort": "p573-37146605-all",
+      "population": "I-SPY 2, high-risk early HER2-negative breast cancer treated before surgery",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10330514/",
+        "location": "Results",
+        "text": "In this cohort, the pCR rates were 14.5% (21/145) in HR-positive/HER2-negative and 23.2% (32/138) in TNBC patients (Table 1)."
+      },
+      "assessment": "At surgery",
+      "groups": [
+        {
+          "group": "HR-positive and HER2-negative",
+          "numerator": 21,
+          "denominator": 145
+        },
+        {
+          "group": "Triple-negative",
+          "numerator": 32,
+          "denominator": 138
+        }
+      ]
+    },
+    {
+      "id": "37146605-early-pcr",
+      "cohort": "p573-37146605-all",
+      "population": "I-SPY 2, high-risk early HER2-negative breast cancer treated before surgery",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10330514/",
+        "location": "Results",
+        "text": "Early clearance was a significant predictor of pCR in the TNBC group (Odds ratio 13.06, 95% CI: 3.54–57.95) but not in HR-positive/HER2-negative group (Figure 1G and 1H)."
+      },
+      "group": "Clearance at week three sustained at week twelve",
+      "referenceGroup": "Persistently detectable through week twelve",
+      "measure": "odds-ratio",
+      "estimate": 13.06,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 3.54,
+        "upper": 57.95
+      },
+      "subgroup": {
+        "definition": "Triple-negative disease with detectable baseline ctDNA and serial samples",
+        "basis": "measured-characteristic",
+        "containedIn": "I-SPY 2, high-risk early HER2-negative breast cancer treated before surgery"
+      },
+      "context": {
+        "text": "Complete ctDNA data for the first 3 time points were available from 83 (57.2%) HR-positive/HER2-negative and 85 (61.6%) TNBC patients.",
+        "location": "Results"
+      },
+      "nAnalysed": 85
+    },
+    {
+      "id": "37146605-early-rcb",
+      "cohort": "p573-37146605-all",
+      "population": "I-SPY 2, high-risk early HER2-negative breast cancer treated before surgery",
+      "endpoint": "Residual cancer burden class 0 or I",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10330514/",
+        "location": "Results",
+        "text": "Early clearance was a significant predictor of RCB-0/I in the TNBC group (Odds ratio 19.00, 95% CI: 4.98–89.06) (Figure 1J) but not in HR-positive/HER2-negative group (Figure 1I)."
+      },
+      "group": "Clearance at week three sustained at week twelve",
+      "referenceGroup": "Persistently detectable through week twelve",
+      "measure": "odds-ratio",
+      "estimate": 19,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 4.98,
+        "upper": 89.06
+      },
+      "subgroup": {
+        "definition": "Triple-negative disease with detectable baseline ctDNA and serial samples",
+        "basis": "measured-characteristic",
+        "containedIn": "I-SPY 2, high-risk early HER2-negative breast cancer treated before surgery"
+      },
+      "context": {
+        "text": "Complete ctDNA data for the first 3 time points were available from 83 (57.2%) HR-positive/HER2-negative and 85 (61.6%) TNBC patients.",
+        "location": "Results"
+      },
+      "nAnalysed": 85
+    },
+    {
+      "id": "37146605-hr-residual",
+      "cohort": "p573-37146605-all",
+      "population": "I-SPY 2, high-risk early HER2-negative breast cancer treated before surgery",
+      "endpoint": "Distant recurrence-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10330514/",
+        "location": "Results",
+        "text": "For those who failed to achieve pCR, DRFS was significantly worse in ctDNA-positive patients compared to ctDNA-negative (Hazard ratio 5.89; 95% CI 2.68–12.98)."
+      },
+      "group": "ctDNA detected before surgery",
+      "referenceGroup": "ctDNA undetectable before surgery",
+      "estimate": 5.89,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.68,
+        "upper": 12.98
+      },
+      "measure": "hazard-ratio",
+      "timeOrigin": "registration",
+      "endpointDefinition": "From consent for treatment to metastatic recurrence or death from any cause.",
+      "subgroup": {
+        "definition": "HR-positive and HER2-negative without complete response",
+        "basis": "observed-outcome",
+        "containedIn": "I-SPY 2, high-risk early HER2-negative breast cancer treated before surgery"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 3.1,
+        "unit": "years"
+      },
+      "context": {
+        "text": "The median follow-up was 3.10 years (range 0.46–7.6) for the HR-positive/HER2-negative group and 3.12 years (range 0.31–7.91) for the TNBC group.",
+        "location": "STAR METHODS"
+      },
+      "missingData": "Follow-up is for the subtype. The subgroup risk sets appear in Figure 2."
+    },
+    {
+      "id": "37146605-tn-residual",
+      "cohort": "p573-37146605-all",
+      "population": "I-SPY 2, high-risk early HER2-negative breast cancer treated before surgery",
+      "endpoint": "Distant recurrence-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10330514/",
+        "location": "Results",
+        "text": "Similar results were observed in TNBC: ctDNA-positive patients had a significantly increased risk of relapse and death compared to ctDNA-negative (Hazard ratio 3.79; 95% CI 1.87–7.68, Figure 2B)."
+      },
+      "group": "ctDNA detected before surgery",
+      "referenceGroup": "ctDNA undetectable before surgery",
+      "estimate": 3.79,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.87,
+        "upper": 7.68
+      },
+      "measure": "hazard-ratio",
+      "timeOrigin": "registration",
+      "endpointDefinition": "From consent for treatment to metastatic recurrence or death from any cause.",
+      "subgroup": {
+        "definition": "Triple-negative without complete response",
+        "basis": "observed-outcome",
+        "containedIn": "I-SPY 2, high-risk early HER2-negative breast cancer treated before surgery"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 3.12,
+        "unit": "years"
+      },
+      "context": {
+        "text": "The median follow-up was 3.10 years (range 0.46–7.6) for the HR-positive/HER2-negative group and 3.12 years (range 0.31–7.91) for the TNBC group.",
+        "location": "STAR METHODS"
+      },
+      "missingData": "Follow-up is for the subtype. The subgroup risk sets appear in Figure 2."
+    },
+    {
+      "id": "37146605-hr-rcb",
+      "cohort": "p573-37146605-all",
+      "population": "I-SPY 2, high-risk early HER2-negative breast cancer treated before surgery",
+      "endpoint": "Distant recurrence-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10330514/",
+        "location": "Results",
+        "text": "In the HR-positive/HER2-negative group, patients classified as RCB-II/III who tested ctDNA-positive at T3 had a significantly higher risk of metastatic recurrence and death than RCB-II/III patients who tested negative (Hazard ratio 5.65; 95% CI 2.45–12.99) (Figure 2C)."
+      },
+      "group": "ctDNA detected before surgery",
+      "referenceGroup": "ctDNA undetectable before surgery",
+      "estimate": 5.65,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.45,
+        "upper": 12.99
+      },
+      "measure": "hazard-ratio",
+      "timeOrigin": "registration",
+      "endpointDefinition": "From consent for treatment to metastatic recurrence or death from any cause.",
+      "subgroup": {
+        "definition": "HR-positive and HER2-negative with RCB-II or III",
+        "basis": "observed-outcome",
+        "containedIn": "I-SPY 2, high-risk early HER2-negative breast cancer treated before surgery"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 3.1,
+        "unit": "years"
+      },
+      "context": {
+        "text": "The median follow-up was 3.10 years (range 0.46–7.6) for the HR-positive/HER2-negative group and 3.12 years (range 0.31–7.91) for the TNBC group.",
+        "location": "STAR METHODS"
+      },
+      "missingData": "Follow-up is for the subtype. The subgroup risk sets appear in Figure 2."
+    },
+    {
+      "id": "37146605-tn-rcb",
+      "cohort": "p573-37146605-all",
+      "population": "I-SPY 2, high-risk early HER2-negative breast cancer treated before surgery",
+      "endpoint": "Distant recurrence-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10330514/",
+        "location": "Results",
+        "text": "Survival analysis in TNBC showed similar results: ctDNA-positivity at T3 was associated with significantly worse outcomes (Hazard ratio 3.84; 95% CI 1.70–8.66, Figure 2D)."
+      },
+      "group": "ctDNA detected before surgery",
+      "referenceGroup": "ctDNA undetectable before surgery",
+      "estimate": 3.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.7,
+        "upper": 8.66
+      },
+      "measure": "hazard-ratio",
+      "timeOrigin": "registration",
+      "endpointDefinition": "From consent for treatment to metastatic recurrence or death from any cause.",
+      "subgroup": {
+        "definition": "Triple-negative with RCB-II or III",
+        "basis": "observed-outcome",
+        "containedIn": "I-SPY 2, high-risk early HER2-negative breast cancer treated before surgery"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 3.12,
+        "unit": "years"
+      },
+      "context": {
+        "text": "The median follow-up was 3.10 years (range 0.46–7.6) for the HR-positive/HER2-negative group and 3.12 years (range 0.31–7.91) for the TNBC group.",
+        "location": "STAR METHODS"
+      },
+      "missingData": "Follow-up is for the subtype. The subgroup risk sets appear in Figure 2."
+    }
+  ],
+  "37597579": [
+    {
+      "id": "37597579-w0",
+      "cohort": "p573-37597579-all",
+      "population": "TBCRC 030 matched responders and non-responders with triple-negative breast cancer",
+      "endpoint": "Circulating tumour DNA detection",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10898256/",
+        "location": "Results",
+        "text": "At W0, all 38 patients (100%) were positive for ctDNA, with a median TFx of 3.1 × 10−3 (range: 2.2 × 10−6 to 4.9 × 10−1)."
+      },
+      "assessment": "Before treatment",
+      "groups": [
+        {
+          "group": "Matched cohort",
+          "numerator": 38,
+          "denominator": 38
+        }
+      ],
+      "context": {
+        "text": "Personalized MAESTRO tumor-informed, mutation enrichment sequencing MRD assays were designed targeting 319–1000 (median 1000) genome-wide, somatic mutations per patient and applied to 114 plasma samples (W0 = 38; W3 = 38; W12 = 38, Figure 1B, 13).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "37597579-w3",
+      "cohort": "p573-37597579-all",
+      "population": "TBCRC 030 matched responders and non-responders with triple-negative breast cancer",
+      "endpoint": "Circulating tumour DNA detection",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10898256/",
+        "location": "Results",
+        "text": "At W3 and W12, n = 30 patients (79%) and n = 21 patients (55%) were positive for ctDNA, respectively (Figure 2A, Supplementary Fig 3, Supplementary Fig 4, Supplementary Fig 5)."
+      },
+      "assessment": "Week 3",
+      "groups": [
+        {
+          "group": "Matched cohort",
+          "numerator": 30,
+          "denominator": 38
+        }
+      ],
+      "context": {
+        "text": "Personalized MAESTRO tumor-informed, mutation enrichment sequencing MRD assays were designed targeting 319–1000 (median 1000) genome-wide, somatic mutations per patient and applied to 114 plasma samples (W0 = 38; W3 = 38; W12 = 38, Figure 1B, 13).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "37597579-w12",
+      "cohort": "p573-37597579-all",
+      "population": "TBCRC 030 matched responders and non-responders with triple-negative breast cancer",
+      "endpoint": "Circulating tumour DNA detection",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10898256/",
+        "location": "Results",
+        "text": "At W3 and W12, n = 30 patients (79%) and n = 21 patients (55%) were positive for ctDNA, respectively (Figure 2A, Supplementary Fig 3, Supplementary Fig 4, Supplementary Fig 5)."
+      },
+      "assessment": "Week 12",
+      "groups": [
+        {
+          "group": "Matched cohort",
+          "numerator": 21,
+          "denominator": 38
+        }
+      ],
+      "context": {
+        "text": "Personalized MAESTRO tumor-informed, mutation enrichment sequencing MRD assays were designed targeting 319–1000 (median 1000) genome-wide, somatic mutations per patient and applied to 114 plasma samples (W0 = 38; W3 = 38; W12 = 38, Figure 1B, 13).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "37597579-clearance",
+      "cohort": "p573-37597579-all",
+      "population": "TBCRC 030 matched responders and non-responders with triple-negative breast cancer",
+      "endpoint": "Circulating tumour DNA clearance by residual cancer burden",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10898256/",
+        "location": "Results",
+        "text": "At W12, ctDNA was cleared in 10 of 11 patients with RCB 0, 3 of 8 patients with RCB 1, 4 of 15 patients with RCB 2, and 0 of 4 patients with RCB 3 (Figure 2C)."
+      },
+      "assessment": "Week 12 after starting chemotherapy",
+      "groups": [
+        {
+          "group": "RCB 0",
+          "numerator": 10,
+          "denominator": 11
+        },
+        {
+          "group": "RCB 1",
+          "numerator": 3,
+          "denominator": 8
+        },
+        {
+          "group": "RCB 2",
+          "numerator": 4,
+          "denominator": 15
+        },
+        {
+          "group": "RCB 3",
+          "numerator": 0,
+          "denominator": 4
+        }
+      ]
+    },
+    {
+      "id": "37597579-recurrence",
+      "cohort": "p573-37597579-rec",
+      "population": "TBCRC 030 separate recurrence analysis in triple-negative breast cancer with week twelve plasma",
+      "endpoint": "Persistent circulating tumour DNA",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10898256/",
+        "location": "Results",
+        "text": "Among the 8 patients with documented recurrence, 6 had plasma collected at W12 and 5/6 of these had persistent ctDNA with a median TFx of 4.0 × 10−3 (range: 2.0 × 10−5 to 7.9 × 10−2)."
+      },
+      "assessment": "Week 12",
+      "groups": [
+        {
+          "group": "Known recurrence",
+          "numerator": 5,
+          "denominator": 6
+        }
+      ],
+      "analysis": "exploratory"
+    },
+    {
+      "id": "37597579-no-recurrence",
+      "cohort": "p573-37597579-rec",
+      "population": "TBCRC 030 separate recurrence analysis in triple-negative breast cancer with week twelve plasma",
+      "endpoint": "Persistent circulating tumour DNA",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10898256/",
+        "location": "Results",
+        "text": "Among the 8 patients without known recurrence, 7 had plasma collected at W12 and 5/7 had cleared ctDNA. The 2 patients with persistent ctDNA at W12 had TFxs of 1.5 × 10−5 and 2.9 × 10−5, which was less than 6/6 and 5/6 patients with known recurrence at W12, respectively."
+      },
+      "assessment": "Week 12",
+      "groups": [
+        {
+          "group": "No known recurrence",
+          "numerator": 2,
+          "denominator": 7
+        }
+      ],
+      "analysis": "exploratory"
+    }
+  ],
+  "41033284": [
+    {
+      "id": "41033284-ttnt-all",
+      "cohort": "p573-41033284-all",
+      "population": "Metastatic breast cancer treated with sacituzumab govitecan",
+      "endpoint": "Time to next treatment or death",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12514483/",
+        "location": "Results",
+        "text": "After a median follow-up of 23.5 months (95% CI 17.1-28.77 months), 167 patients experienced a TTNT event and 131 died. The median TTNT was 4.2 months (95% CI 3.7-4.7 months) in the overall population, and similar across tumor subtypes: 4.3 months (95% CI 3.7-5.0 months) for TNBC, 4.2 months (95% CI 2.8-4.9 months) for HR-positive/HER2-negative, and 4.4 months (95% CI 0.9-57.2 months) for HER2-positive MBC."
+      },
+      "groups": [
+        {
+          "group": "All patients",
+          "n": 184,
+          "median": 4.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.7,
+            "upper": 4.7
+          }
+        }
+      ],
+      "context": {
+        "text": "We identified a total of 184 patients who received SG between June 2014 and January 2023, including 121 with TNBC, 59 with HR-positive/HER2-negative MBC, and 4 with HER2-positive MBC at the time of SG start (Figure 1).",
+        "location": "Results"
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nEvents": 167,
+      "followUp": {
+        "statistic": "median",
+        "value": 23.5,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "41033284-ttnt-tn",
+      "cohort": "p573-41033284-all",
+      "population": "Metastatic breast cancer treated with sacituzumab govitecan",
+      "endpoint": "Time to next treatment or death",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12514483/",
+        "location": "Results",
+        "text": "After a median follow-up of 23.5 months (95% CI 17.1-28.77 months), 167 patients experienced a TTNT event and 131 died. The median TTNT was 4.2 months (95% CI 3.7-4.7 months) in the overall population, and similar across tumor subtypes: 4.3 months (95% CI 3.7-5.0 months) for TNBC, 4.2 months (95% CI 2.8-4.9 months) for HR-positive/HER2-negative, and 4.4 months (95% CI 0.9-57.2 months) for HER2-positive MBC."
+      },
+      "groups": [
+        {
+          "group": "Triple-negative",
+          "n": 121,
+          "median": 4.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.7,
+            "upper": 5
+          }
+        }
+      ],
+      "context": {
+        "text": "We identified a total of 184 patients who received SG between June 2014 and January 2023, including 121 with TNBC, 59 with HR-positive/HER2-negative MBC, and 4 with HER2-positive MBC at the time of SG start (Figure 1).",
+        "location": "Results"
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "subgroup": {
+        "definition": "Triple-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "Metastatic breast cancer treated with sacituzumab govitecan"
+      }
+    },
+    {
+      "id": "41033284-ttnt-hr",
+      "cohort": "p573-41033284-all",
+      "population": "Metastatic breast cancer treated with sacituzumab govitecan",
+      "endpoint": "Time to next treatment or death",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12514483/",
+        "location": "Results",
+        "text": "After a median follow-up of 23.5 months (95% CI 17.1-28.77 months), 167 patients experienced a TTNT event and 131 died. The median TTNT was 4.2 months (95% CI 3.7-4.7 months) in the overall population, and similar across tumor subtypes: 4.3 months (95% CI 3.7-5.0 months) for TNBC, 4.2 months (95% CI 2.8-4.9 months) for HR-positive/HER2-negative, and 4.4 months (95% CI 0.9-57.2 months) for HER2-positive MBC."
+      },
+      "groups": [
+        {
+          "group": "HR-positive and HER2-negative",
+          "n": 59,
+          "median": 4.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.8,
+            "upper": 4.9
+          }
+        }
+      ],
+      "context": {
+        "text": "We identified a total of 184 patients who received SG between June 2014 and January 2023, including 121 with TNBC, 59 with HR-positive/HER2-negative MBC, and 4 with HER2-positive MBC at the time of SG start (Figure 1).",
+        "location": "Results"
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "subgroup": {
+        "definition": "HR-positive and HER2-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "Metastatic breast cancer treated with sacituzumab govitecan"
+      }
+    },
+    {
+      "id": "41033284-ttnt-her",
+      "cohort": "p573-41033284-all",
+      "population": "Metastatic breast cancer treated with sacituzumab govitecan",
+      "endpoint": "Time to next treatment or death",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12514483/",
+        "location": "Results",
+        "text": "After a median follow-up of 23.5 months (95% CI 17.1-28.77 months), 167 patients experienced a TTNT event and 131 died. The median TTNT was 4.2 months (95% CI 3.7-4.7 months) in the overall population, and similar across tumor subtypes: 4.3 months (95% CI 3.7-5.0 months) for TNBC, 4.2 months (95% CI 2.8-4.9 months) for HR-positive/HER2-negative, and 4.4 months (95% CI 0.9-57.2 months) for HER2-positive MBC."
+      },
+      "groups": [
+        {
+          "group": "HER2-positive",
+          "n": 4,
+          "median": 4.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.9,
+            "upper": 57.2
+          }
+        }
+      ],
+      "context": {
+        "text": "We identified a total of 184 patients who received SG between June 2014 and January 2023, including 121 with TNBC, 59 with HR-positive/HER2-negative MBC, and 4 with HER2-positive MBC at the time of SG start (Figure 1).",
+        "location": "Results"
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "subgroup": {
+        "definition": "HER2-positive",
+        "basis": "measured-characteristic",
+        "containedIn": "Metastatic breast cancer treated with sacituzumab govitecan"
+      }
+    },
+    {
+      "id": "41033284-os-all",
+      "cohort": "p573-41033284-all",
+      "population": "Metastatic breast cancer treated with sacituzumab govitecan",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12514483/",
+        "location": "Results",
+        "text": "After a median follow-up of 23.5 months (95% CI 17.1-28.77 months), 167 patients experienced a TTNT event and 131 died. The median TTNT was 4.2 months (95% CI 3.7-4.7 months) in the overall population, and similar across tumor subtypes: 4.3 months (95% CI 3.7-5.0 months) for TNBC, 4.2 months (95% CI 2.8-4.9 months) for HR-positive/HER2-negative, and 4.4 months (95% CI 0.9-57.2 months) for HER2-positive MBC. Outcomes did not differ after adjusting for age (≥65 years versus <65 years), presence of brain metastases (yes versus no), presence of visceral disease (yes versus no), and number of prior lines of therapy for MBC (≤3 or >3) (Supplementary Table S1, available at https://doi.org/10.1016/j.esmoop.2025.105828). The median OS was 10.3 months (95% CI 8.5-11.3 months) in the overall population, 10.4 months (95% CI 8.0-13.3 months) for TNBC, 10.2 months (95% CI 7.0-12.6 months) for HR-positive/HER2-negative, and 8.3 months (95% CI 4.9-62.2 months) for HER2-positive MBC (Figure 2)."
+      },
+      "groups": [
+        {
+          "group": "All patients",
+          "n": 184,
+          "median": 10.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.5,
+            "upper": 11.3
+          }
+        }
+      ],
+      "context": {
+        "text": "We identified a total of 184 patients who received SG between June 2014 and January 2023, including 121 with TNBC, 59 with HR-positive/HER2-negative MBC, and 4 with HER2-positive MBC at the time of SG start (Figure 1).",
+        "location": "Results"
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nEvents": 131,
+      "followUp": {
+        "statistic": "median",
+        "value": 23.5,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "41033284-os-tn",
+      "cohort": "p573-41033284-all",
+      "population": "Metastatic breast cancer treated with sacituzumab govitecan",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12514483/",
+        "location": "Results",
+        "text": "After a median follow-up of 23.5 months (95% CI 17.1-28.77 months), 167 patients experienced a TTNT event and 131 died. The median TTNT was 4.2 months (95% CI 3.7-4.7 months) in the overall population, and similar across tumor subtypes: 4.3 months (95% CI 3.7-5.0 months) for TNBC, 4.2 months (95% CI 2.8-4.9 months) for HR-positive/HER2-negative, and 4.4 months (95% CI 0.9-57.2 months) for HER2-positive MBC. Outcomes did not differ after adjusting for age (≥65 years versus <65 years), presence of brain metastases (yes versus no), presence of visceral disease (yes versus no), and number of prior lines of therapy for MBC (≤3 or >3) (Supplementary Table S1, available at https://doi.org/10.1016/j.esmoop.2025.105828). The median OS was 10.3 months (95% CI 8.5-11.3 months) in the overall population, 10.4 months (95% CI 8.0-13.3 months) for TNBC, 10.2 months (95% CI 7.0-12.6 months) for HR-positive/HER2-negative, and 8.3 months (95% CI 4.9-62.2 months) for HER2-positive MBC (Figure 2)."
+      },
+      "groups": [
+        {
+          "group": "Triple-negative",
+          "n": 121,
+          "median": 10.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8,
+            "upper": 13.3
+          }
+        }
+      ],
+      "context": {
+        "text": "We identified a total of 184 patients who received SG between June 2014 and January 2023, including 121 with TNBC, 59 with HR-positive/HER2-negative MBC, and 4 with HER2-positive MBC at the time of SG start (Figure 1).",
+        "location": "Results"
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "subgroup": {
+        "definition": "Triple-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "Metastatic breast cancer treated with sacituzumab govitecan"
+      }
+    },
+    {
+      "id": "41033284-os-hr",
+      "cohort": "p573-41033284-all",
+      "population": "Metastatic breast cancer treated with sacituzumab govitecan",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12514483/",
+        "location": "Results",
+        "text": "After a median follow-up of 23.5 months (95% CI 17.1-28.77 months), 167 patients experienced a TTNT event and 131 died. The median TTNT was 4.2 months (95% CI 3.7-4.7 months) in the overall population, and similar across tumor subtypes: 4.3 months (95% CI 3.7-5.0 months) for TNBC, 4.2 months (95% CI 2.8-4.9 months) for HR-positive/HER2-negative, and 4.4 months (95% CI 0.9-57.2 months) for HER2-positive MBC. Outcomes did not differ after adjusting for age (≥65 years versus <65 years), presence of brain metastases (yes versus no), presence of visceral disease (yes versus no), and number of prior lines of therapy for MBC (≤3 or >3) (Supplementary Table S1, available at https://doi.org/10.1016/j.esmoop.2025.105828). The median OS was 10.3 months (95% CI 8.5-11.3 months) in the overall population, 10.4 months (95% CI 8.0-13.3 months) for TNBC, 10.2 months (95% CI 7.0-12.6 months) for HR-positive/HER2-negative, and 8.3 months (95% CI 4.9-62.2 months) for HER2-positive MBC (Figure 2)."
+      },
+      "groups": [
+        {
+          "group": "HR-positive and HER2-negative",
+          "n": 59,
+          "median": 10.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7,
+            "upper": 12.6
+          }
+        }
+      ],
+      "context": {
+        "text": "We identified a total of 184 patients who received SG between June 2014 and January 2023, including 121 with TNBC, 59 with HR-positive/HER2-negative MBC, and 4 with HER2-positive MBC at the time of SG start (Figure 1).",
+        "location": "Results"
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "subgroup": {
+        "definition": "HR-positive and HER2-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "Metastatic breast cancer treated with sacituzumab govitecan"
+      }
+    },
+    {
+      "id": "41033284-os-her",
+      "cohort": "p573-41033284-all",
+      "population": "Metastatic breast cancer treated with sacituzumab govitecan",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12514483/",
+        "location": "Results",
+        "text": "After a median follow-up of 23.5 months (95% CI 17.1-28.77 months), 167 patients experienced a TTNT event and 131 died. The median TTNT was 4.2 months (95% CI 3.7-4.7 months) in the overall population, and similar across tumor subtypes: 4.3 months (95% CI 3.7-5.0 months) for TNBC, 4.2 months (95% CI 2.8-4.9 months) for HR-positive/HER2-negative, and 4.4 months (95% CI 0.9-57.2 months) for HER2-positive MBC. Outcomes did not differ after adjusting for age (≥65 years versus <65 years), presence of brain metastases (yes versus no), presence of visceral disease (yes versus no), and number of prior lines of therapy for MBC (≤3 or >3) (Supplementary Table S1, available at https://doi.org/10.1016/j.esmoop.2025.105828). The median OS was 10.3 months (95% CI 8.5-11.3 months) in the overall population, 10.4 months (95% CI 8.0-13.3 months) for TNBC, 10.2 months (95% CI 7.0-12.6 months) for HR-positive/HER2-negative, and 8.3 months (95% CI 4.9-62.2 months) for HER2-positive MBC (Figure 2)."
+      },
+      "groups": [
+        {
+          "group": "HER2-positive",
+          "n": 4,
+          "median": 8.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.9,
+            "upper": 62.2
+          }
+        }
+      ],
+      "context": {
+        "text": "We identified a total of 184 patients who received SG between June 2014 and January 2023, including 121 with TNBC, 59 with HR-positive/HER2-negative MBC, and 4 with HER2-positive MBC at the time of SG start (Figure 1).",
+        "location": "Results"
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "subgroup": {
+        "definition": "HER2-positive",
+        "basis": "measured-characteristic",
+        "containedIn": "Metastatic breast cancer treated with sacituzumab govitecan"
+      }
+    },
+    {
+      "id": "41033284-dna-uni-luminal-high-ttnt",
+      "cohort": "p573-41033284-dna",
+      "population": "HER2-negative metastatic breast cancer with plasma sampled before sacituzumab govitecan",
+      "endpoint": "Time to next treatment or death",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12514483/",
+        "location": "Supplementary Table 2, mmc1.docx page 1",
+        "text": "Luminal-high | 1.10 (0.54-2.26) | 0.789 | 0.95 (0.40-2.27) | 0.903"
+      },
+      "group": "Luminal-high",
+      "referenceGroup": "TF-low",
+      "estimate": 1.1,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 2.26
+      },
+      "measure": "hazard-ratio",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "exploratory",
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.789,
+        "relation": "equal"
+      },
+      "context": {
+        "text": "Overall, we identified 74 plasma samples collected before starting SG [median of 94 days before SG start, interquartile range (IQR) 171.25 days].",
+        "location": "Results"
+      },
+      "nAnalysed": 74
+    },
+    {
+      "id": "41033284-dna-uni-luminal-high-os",
+      "cohort": "p573-41033284-dna",
+      "population": "HER2-negative metastatic breast cancer with plasma sampled before sacituzumab govitecan",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12514483/",
+        "location": "Supplementary Table 2, mmc1.docx page 1",
+        "text": "Luminal-high | 1.10 (0.54-2.26) | 0.789 | 0.95 (0.40-2.27) | 0.903"
+      },
+      "group": "Luminal-high",
+      "referenceGroup": "TF-low",
+      "estimate": 0.95,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.4,
+        "upper": 2.27
+      },
+      "measure": "hazard-ratio",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "exploratory",
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.903,
+        "relation": "equal"
+      },
+      "context": {
+        "text": "Overall, we identified 74 plasma samples collected before starting SG [median of 94 days before SG start, interquartile range (IQR) 171.25 days].",
+        "location": "Results"
+      },
+      "nAnalysed": 74
+    },
+    {
+      "id": "41033284-dna-uni-basal-related-ttnt",
+      "cohort": "p573-41033284-dna",
+      "population": "HER2-negative metastatic breast cancer with plasma sampled before sacituzumab govitecan",
+      "endpoint": "Time to next treatment or death",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12514483/",
+        "location": "Supplementary Table 2, mmc1.docx page 1",
+        "text": "Basal-related | 1.51 (0.81-2.83) | 0.195 | 2.29 (1.15-4.57) | 0.018"
+      },
+      "group": "Basal-related",
+      "referenceGroup": "TF-low",
+      "estimate": 1.51,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.81,
+        "upper": 2.83
+      },
+      "measure": "hazard-ratio",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "exploratory",
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.195,
+        "relation": "equal"
+      },
+      "context": {
+        "text": "Overall, we identified 74 plasma samples collected before starting SG [median of 94 days before SG start, interquartile range (IQR) 171.25 days].",
+        "location": "Results"
+      },
+      "nAnalysed": 74
+    },
+    {
+      "id": "41033284-dna-uni-basal-related-os",
+      "cohort": "p573-41033284-dna",
+      "population": "HER2-negative metastatic breast cancer with plasma sampled before sacituzumab govitecan",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12514483/",
+        "location": "Supplementary Table 2, mmc1.docx page 1",
+        "text": "Basal-related | 1.51 (0.81-2.83) | 0.195 | 2.29 (1.15-4.57) | 0.018"
+      },
+      "group": "Basal-related",
+      "referenceGroup": "TF-low",
+      "estimate": 2.29,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.15,
+        "upper": 4.57
+      },
+      "measure": "hazard-ratio",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "exploratory",
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.018,
+        "relation": "equal"
+      },
+      "context": {
+        "text": "Overall, we identified 74 plasma samples collected before starting SG [median of 94 days before SG start, interquartile range (IQR) 171.25 days].",
+        "location": "Results"
+      },
+      "nAnalysed": 74
+    },
+    {
+      "id": "41033284-dna-uni-proliferative-ttnt",
+      "cohort": "p573-41033284-dna",
+      "population": "HER2-negative metastatic breast cancer with plasma sampled before sacituzumab govitecan",
+      "endpoint": "Time to next treatment or death",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12514483/",
+        "location": "Supplementary Table 2, mmc1.docx page 1",
+        "text": "Proliferative | 2.87 (1.47-5.61) | 0.002 | 2.01 (0.97-4.15) | 0.059"
+      },
+      "group": "Proliferative",
+      "referenceGroup": "TF-low",
+      "estimate": 2.87,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.47,
+        "upper": 5.61
+      },
+      "measure": "hazard-ratio",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "exploratory",
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "context": {
+        "text": "Overall, we identified 74 plasma samples collected before starting SG [median of 94 days before SG start, interquartile range (IQR) 171.25 days].",
+        "location": "Results"
+      },
+      "nAnalysed": 74
+    },
+    {
+      "id": "41033284-dna-uni-proliferative-os",
+      "cohort": "p573-41033284-dna",
+      "population": "HER2-negative metastatic breast cancer with plasma sampled before sacituzumab govitecan",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12514483/",
+        "location": "Supplementary Table 2, mmc1.docx page 1",
+        "text": "Proliferative | 2.87 (1.47-5.61) | 0.002 | 2.01 (0.97-4.15) | 0.059"
+      },
+      "group": "Proliferative",
+      "referenceGroup": "TF-low",
+      "estimate": 2.01,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.97,
+        "upper": 4.15
+      },
+      "measure": "hazard-ratio",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "exploratory",
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.059,
+        "relation": "equal"
+      },
+      "context": {
+        "text": "Overall, we identified 74 plasma samples collected before starting SG [median of 94 days before SG start, interquartile range (IQR) 171.25 days].",
+        "location": "Results"
+      },
+      "nAnalysed": 74
+    },
+    {
+      "id": "41033284-dna-adj-luminal-high-ttnt",
+      "cohort": "p573-41033284-dna",
+      "population": "HER2-negative metastatic breast cancer with plasma sampled before sacituzumab govitecan",
+      "endpoint": "Time to next treatment or death",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12514483/",
+        "location": "Supplementary Table 2, mmc1.docx page 1",
+        "text": "Luminal-high | 1.02 (0.48-2.17) | 0.958 | 0.91 (0.36-2.29) | 0.841"
+      },
+      "group": "Luminal-high",
+      "referenceGroup": "TF-low",
+      "estimate": 1.02,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.48,
+        "upper": 2.17
+      },
+      "measure": "hazard-ratio",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "exploratory",
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.958,
+        "relation": "equal"
+      },
+      "context": {
+        "text": "Overall, we identified 74 plasma samples collected before starting SG [median of 94 days before SG start, interquartile range (IQR) 171.25 days].",
+        "location": "Results"
+      },
+      "nAnalysed": 74
+    },
+    {
+      "id": "41033284-dna-adj-luminal-high-os",
+      "cohort": "p573-41033284-dna",
+      "population": "HER2-negative metastatic breast cancer with plasma sampled before sacituzumab govitecan",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12514483/",
+        "location": "Supplementary Table 2, mmc1.docx page 1",
+        "text": "Luminal-high | 1.02 (0.48-2.17) | 0.958 | 0.91 (0.36-2.29) | 0.841"
+      },
+      "group": "Luminal-high",
+      "referenceGroup": "TF-low",
+      "estimate": 0.91,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.36,
+        "upper": 2.29
+      },
+      "measure": "hazard-ratio",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "exploratory",
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.841,
+        "relation": "equal"
+      },
+      "context": {
+        "text": "Overall, we identified 74 plasma samples collected before starting SG [median of 94 days before SG start, interquartile range (IQR) 171.25 days].",
+        "location": "Results"
+      },
+      "nAnalysed": 74
+    },
+    {
+      "id": "41033284-dna-adj-basal-related-ttnt",
+      "cohort": "p573-41033284-dna",
+      "population": "HER2-negative metastatic breast cancer with plasma sampled before sacituzumab govitecan",
+      "endpoint": "Time to next treatment or death",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12514483/",
+        "location": "Supplementary Table 2, mmc1.docx page 1",
+        "text": "Basal-related | 1.51 (0.81-2.83) | 0.195 | 2.29 (1.15-4.56) | 0.019"
+      },
+      "group": "Basal-related",
+      "referenceGroup": "TF-low",
+      "estimate": 1.51,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.81,
+        "upper": 2.83
+      },
+      "measure": "hazard-ratio",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "exploratory",
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.195,
+        "relation": "equal"
+      },
+      "context": {
+        "text": "Overall, we identified 74 plasma samples collected before starting SG [median of 94 days before SG start, interquartile range (IQR) 171.25 days].",
+        "location": "Results"
+      },
+      "nAnalysed": 74
+    },
+    {
+      "id": "41033284-dna-adj-basal-related-os",
+      "cohort": "p573-41033284-dna",
+      "population": "HER2-negative metastatic breast cancer with plasma sampled before sacituzumab govitecan",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12514483/",
+        "location": "Supplementary Table 2, mmc1.docx page 1",
+        "text": "Basal-related | 1.51 (0.81-2.83) | 0.195 | 2.29 (1.15-4.56) | 0.019"
+      },
+      "group": "Basal-related",
+      "referenceGroup": "TF-low",
+      "estimate": 2.29,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.15,
+        "upper": 4.56
+      },
+      "measure": "hazard-ratio",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "exploratory",
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.019,
+        "relation": "equal"
+      },
+      "context": {
+        "text": "Overall, we identified 74 plasma samples collected before starting SG [median of 94 days before SG start, interquartile range (IQR) 171.25 days].",
+        "location": "Results"
+      },
+      "nAnalysed": 74,
+      "sourceConflict": {
+        "text": "After adjusting for tumor subtype, the risk of death remained significantly higher for tumors classified as basal-related cluster (X3) compared with TF-low (hazard ratio 2.29, 95% CI 1.14-4.57, P = 0.019)",
+        "location": "Results",
+        "note": "The text gives slightly different confidence limits for the same adjusted estimate. The structured interval follows the multivariable table."
+      }
+    },
+    {
+      "id": "41033284-dna-adj-proliferative-ttnt",
+      "cohort": "p573-41033284-dna",
+      "population": "HER2-negative metastatic breast cancer with plasma sampled before sacituzumab govitecan",
+      "endpoint": "Time to next treatment or death",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12514483/",
+        "location": "Supplementary Table 2, mmc1.docx page 1",
+        "text": "Proliferative | 2.68 (1.33-5.39) | 0.006 | 1.92 (0.85-4.30) | 0.115"
+      },
+      "group": "Proliferative",
+      "referenceGroup": "TF-low",
+      "estimate": 2.68,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.33,
+        "upper": 5.39
+      },
+      "measure": "hazard-ratio",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "exploratory",
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.006,
+        "relation": "equal"
+      },
+      "context": {
+        "text": "Overall, we identified 74 plasma samples collected before starting SG [median of 94 days before SG start, interquartile range (IQR) 171.25 days].",
+        "location": "Results"
+      },
+      "nAnalysed": 74
+    },
+    {
+      "id": "41033284-dna-adj-proliferative-os",
+      "cohort": "p573-41033284-dna",
+      "population": "HER2-negative metastatic breast cancer with plasma sampled before sacituzumab govitecan",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12514483/",
+        "location": "Supplementary Table 2, mmc1.docx page 1",
+        "text": "Proliferative | 2.68 (1.33-5.39) | 0.006 | 1.92 (0.85-4.30) | 0.115"
+      },
+      "group": "Proliferative",
+      "referenceGroup": "TF-low",
+      "estimate": 1.92,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.85,
+        "upper": 4.3
+      },
+      "measure": "hazard-ratio",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "exploratory",
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.115,
+        "relation": "equal"
+      },
+      "context": {
+        "text": "Overall, we identified 74 plasma samples collected before starting SG [median of 94 days before SG start, interquartile range (IQR) 171.25 days].",
+        "location": "Results"
+      },
+      "nAnalysed": 74
+    }
+  ],
+  "32579551": [
+    {
+      "id": "32579551-rfs-eight",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Results",
+        "text": "With a median follow-up of 99.9 months, [range (9.3–184.2 months)], 205 patients experienced relapse, and 133 were deceased. Among the whole population, RCB was significantly associated with RFS (Fig 4A), and this association was significant after both univariate analysis and multivariate analysis (Table 3). Eight-years relapse free survival was good in RCB-0 and RCB-I group (89.9%, CI [85.6–94.4] and 89.0% CI [80.7–98.2] respectively), whereas the prognosis was intermediate in RCB-II patients (67.8%, CI [62.4–73.5]) and poor in RCB-III patients (52.7%, CI [44.8–62.0])."
+      },
+      "timeOrigin": "surgery",
+      "landmark": {
+        "value": 8,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "followUp": {
+        "statistic": "median",
+        "value": 99.9,
+        "unit": "months"
+      },
+      "context": {
+        "text": "A total of 717 patients were included in the cohort.",
+        "location": "Results"
+      },
+      "nAnalysed": 717,
+      "groups": [
+        {
+          "group": "RCB-0",
+          "percent": 89.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 85.6,
+            "upper": 94.4
+          }
+        },
+        {
+          "group": "RCB-I",
+          "percent": 89,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 80.7,
+            "upper": 98.2
+          }
+        },
+        {
+          "group": "RCB-II",
+          "percent": 67.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 62.4,
+            "upper": 73.5
+          }
+        },
+        {
+          "group": "RCB-III",
+          "percent": 52.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 44.8,
+            "upper": 62
+          }
+        }
+      ]
+    },
+    {
+      "id": "32579551-rfs-all-rcb-i-uni",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Table 3",
+        "text": " | RCB-I | 65 | 7 | 0.98 | [0.42–2.3] | 0.972 |  | 1,17 | [0.50–2.74] | 0.48"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.972,
+        "relation": "equal"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-I",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 0.98,
+      "context": {
+        "text": "RCB class | pCR | 202 | 23 | 1 |  |  | <0.001 | 1 | - | -",
+        "location": "Table 3"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.42,
+        "upper": 2.3
+      }
+    },
+    {
+      "id": "32579551-rfs-all-rcb-i-adj",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Table 3",
+        "decimalSeparator": ",",
+        "text": " | RCB-I | 65 | 7 | 0.98 | [0.42–2.3] | 0.972 |  | 1,17 | [0.50–2.74] | 0.48"
+      },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.48,
+        "relation": "equal"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-I",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 1.17,
+      "context": {
+        "text": "RCB class | pCR | 202 | 23 | 1 |  |  | <0.001 | 1 | - | -",
+        "location": "Table 3"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 2.74
+      }
+    },
+    {
+      "id": "32579551-rfs-all-rcb-ii-uni",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Table 3",
+        "text": " | RCB-II | 309 | 102 | 3.25 | [2.07–5.11] | <0.001 |  | 3,38 | [2.11–5.39] | <0.001"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-II",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 3.25,
+      "context": {
+        "text": "RCB class | pCR | 202 | 23 | 1 |  |  | <0.001 | 1 | - | -",
+        "location": "Table 3"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.07,
+        "upper": 5.11
+      }
+    },
+    {
+      "id": "32579551-rfs-all-rcb-ii-adj",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Table 3",
+        "decimalSeparator": ",",
+        "text": " | RCB-II | 309 | 102 | 3.25 | [2.07–5.11] | <0.001 |  | 3,38 | [2.11–5.39] | <0.001"
+      },
+      "adjustment": "adjusted",
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-II",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 3.38,
+      "context": {
+        "text": "RCB class | pCR | 202 | 23 | 1 |  |  | <0.001 | 1 | - | -",
+        "location": "Table 3"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.11,
+        "upper": 5.39
+      }
+    },
+    {
+      "id": "32579551-rfs-all-rcb-iii-uni",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Table 3",
+        "text": " | RCB-III | 141 | 73 | 5.61 | [3.51–8.97] | <0.001 |  | 6,29 | [3.73–10.62] | <0.001"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-III",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 5.61,
+      "context": {
+        "text": "RCB class | pCR | 202 | 23 | 1 |  |  | <0.001 | 1 | - | -",
+        "location": "Table 3"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 3.51,
+        "upper": 8.97
+      }
+    },
+    {
+      "id": "32579551-rfs-all-rcb-iii-adj",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Table 3",
+        "decimalSeparator": ",",
+        "text": " | RCB-III | 141 | 73 | 5.61 | [3.51–8.97] | <0.001 |  | 6,29 | [3.73–10.62] | <0.001"
+      },
+      "adjustment": "adjusted",
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-III",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 6.29,
+      "context": {
+        "text": "RCB class | pCR | 202 | 23 | 1 |  |  | <0.001 | 1 | - | -",
+        "location": "Table 3"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 3.73,
+        "upper": 10.62
+      }
+    },
+    {
+      "id": "32579551-os-all-rcb-i-uni",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Table 4",
+        "text": " | RCB-I | 65 | 2 | 0.55 | [0.12–2.45] | 0.43 |  | 0.75 | [0.17–3.38] | 0.711"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.43,
+        "relation": "equal"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-I",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 0.55,
+      "context": {
+        "text": "RCB class | pCR | 202 | 12 | 1 |  |  | <0.001 | 1 | - | -",
+        "location": "Table 4"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.12,
+        "upper": 2.45
+      }
+    },
+    {
+      "id": "32579551-os-all-rcb-i-adj",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Table 4",
+        "text": " | RCB-I | 65 | 2 | 0.55 | [0.12–2.45] | 0.43 |  | 0.75 | [0.17–3.38] | 0.711"
+      },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.711,
+        "relation": "equal"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-I",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 0.75,
+      "context": {
+        "text": "RCB class | pCR | 202 | 12 | 1 |  |  | <0.001 | 1 | - | -",
+        "location": "Table 4"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.17,
+        "upper": 3.38
+      }
+    },
+    {
+      "id": "32579551-os-all-rcb-ii-uni",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Table 4",
+        "text": " | RCB-II | 309 | 68 | 3.85 | [2.09–7.12] | <0.001 |  | 4.17 | [2.21–7.86] | <0.001"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-II",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 3.85,
+      "context": {
+        "text": "RCB class | pCR | 202 | 12 | 1 |  |  | <0.001 | 1 | - | -",
+        "location": "Table 4"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.09,
+        "upper": 7.12
+      }
+    },
+    {
+      "id": "32579551-os-all-rcb-ii-adj",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Table 4",
+        "text": " | RCB-II | 309 | 68 | 3.85 | [2.09–7.12] | <0.001 |  | 4.17 | [2.21–7.86] | <0.001"
+      },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-II",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 4.17,
+      "context": {
+        "text": "RCB class | pCR | 202 | 12 | 1 |  |  | <0.001 | 1 | - | -",
+        "location": "Table 4"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.21,
+        "upper": 7.86
+      }
+    },
+    {
+      "id": "32579551-os-all-others-uni",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Table 4",
+        "text": " | others | 141 | 51 | 6.59 | [3.51–12.37] | <0.001 |  | 6.6 | [3.28–13.27] | <0.001"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "others",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 6.59,
+      "context": {
+        "text": "RCB class | pCR | 202 | 12 | 1 |  |  | <0.001 | 1 | - | -",
+        "location": "Table 4"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 3.51,
+        "upper": 12.37
+      }
+    },
+    {
+      "id": "32579551-os-all-others-adj",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Table 4",
+        "text": " | others | 141 | 51 | 6.59 | [3.51–12.37] | <0.001 |  | 6.6 | [3.28–13.27] | <0.001"
+      },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "others",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 6.6,
+      "context": {
+        "text": "RCB class | pCR | 202 | 12 | 1 |  |  | <0.001 | 1 | - | -",
+        "location": "Table 4"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 3.28,
+        "upper": 13.27
+      }
+    },
+    {
+      "id": "32579551-rfs-luminal-rcb-i-uni",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 1, pone.0234191.s001.pdf PDF page 6",
+        "text": "RCB-I  18  2  0.37  [0.06 - 2.23]  0.277"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.277,
+        "relation": "equal"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-I",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 0.37,
+      "context": {
+        "text": "RCB class  pCR  11  3  1  0.142",
+        "location": "Supplementary Table 1, pone.0234191.s001.pdf PDF page 6"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.06,
+        "upper": 2.23
+      },
+      "subgroup": {
+        "definition": "Luminal",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-rfs-luminal-rcb-ii-uni",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 1, pone.0234191.s001.pdf PDF page 6",
+        "text": "RCB-II  109  33  1.13  [0.35 - 3.69]  0.839"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.839,
+        "relation": "equal"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-II",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 1.13,
+      "context": {
+        "text": "RCB class  pCR  11  3  1  0.142",
+        "location": "Supplementary Table 1, pone.0234191.s001.pdf PDF page 6"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.35,
+        "upper": 3.69
+      },
+      "subgroup": {
+        "definition": "Luminal",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-rfs-luminal-rcb-iii-uni",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 1, pone.0234191.s001.pdf PDF page 6",
+        "text": "RCB-III  84  37  1.58  [0.49 - 5.14]  0.446"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.446,
+        "relation": "equal"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-III",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 1.58,
+      "context": {
+        "text": "RCB class  pCR  11  3  1  0.142",
+        "location": "Supplementary Table 1, pone.0234191.s001.pdf PDF page 6"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.49,
+        "upper": 5.14
+      },
+      "subgroup": {
+        "definition": "Luminal",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-rfs-tnbc-rcb-i-uni",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 2, pone.0234191.s001.pdf PDF page 7",
+        "text": "RCB-I  23  4  1.23  [0.42 - 3.63]  0.711  1,18  [ 0.4 - 3.53 ]  0,762"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.711,
+        "relation": "equal"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-I",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 1.23,
+      "context": {
+        "text": "RCB class  pCR  123  18  1  <0.001  1  -  -",
+        "location": "Supplementary Table 2, pone.0234191.s001.pdf PDF page 7"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.42,
+        "upper": 3.63
+      },
+      "subgroup": {
+        "definition": "Triple-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-rfs-tnbc-rcb-i-adj",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 2, pone.0234191.s001.pdf PDF page 7",
+        "decimalSeparator": ",",
+        "text": "RCB-I  23  4  1.23  [0.42 - 3.63]  0.711  1,18  [ 0.4 - 3.53 ]  0,762"
+      },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.762,
+        "relation": "equal"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-I",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 1.18,
+      "context": {
+        "text": "RCB class  pCR  123  18  1  <0.001  1  -  -",
+        "location": "Supplementary Table 2, pone.0234191.s001.pdf PDF page 7"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.4,
+        "upper": 3.53
+      },
+      "subgroup": {
+        "definition": "Triple-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-rfs-tnbc-rcb-ii-uni",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 2, pone.0234191.s001.pdf PDF page 7",
+        "text": "RCB-II  131  50  3.1  [1.81 - 5.31]  <0.001  2,7  [ 1.55 - 4.7 ]  <0.001"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-II",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 3.1,
+      "context": {
+        "text": "RCB class  pCR  123  18  1  <0.001  1  -  -",
+        "location": "Supplementary Table 2, pone.0234191.s001.pdf PDF page 7"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.81,
+        "upper": 5.31
+      },
+      "subgroup": {
+        "definition": "Triple-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-rfs-tnbc-rcb-ii-adj",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 2, pone.0234191.s001.pdf PDF page 7",
+        "decimalSeparator": ",",
+        "text": "RCB-II  131  50  3.1  [1.81 - 5.31]  <0.001  2,7  [ 1.55 - 4.7 ]  <0.001"
+      },
+      "adjustment": "adjusted",
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-II",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 2.7,
+      "context": {
+        "text": "RCB class  pCR  123  18  1  <0.001  1  -  -",
+        "location": "Supplementary Table 2, pone.0234191.s001.pdf PDF page 7"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.55,
+        "upper": 4.7
+      },
+      "subgroup": {
+        "definition": "Triple-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-rfs-tnbc-rcb-iii-uni",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 2, pone.0234191.s001.pdf PDF page 7",
+        "text": "RCB-III  42  30  9.01  [4.99 - 16.27]  <0.001  6,77  [ 3.52 - 13.01 ]  <0.001"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-III",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 9.01,
+      "context": {
+        "text": "RCB class  pCR  123  18  1  <0.001  1  -  -",
+        "location": "Supplementary Table 2, pone.0234191.s001.pdf PDF page 7"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 4.99,
+        "upper": 16.27
+      },
+      "subgroup": {
+        "definition": "Triple-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-rfs-tnbc-rcb-iii-adj",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 2, pone.0234191.s001.pdf PDF page 7",
+        "decimalSeparator": ",",
+        "text": "RCB-III  42  30  9.01  [4.99 - 16.27]  <0.001  6,77  [ 3.52 - 13.01 ]  <0.001"
+      },
+      "adjustment": "adjusted",
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-III",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 6.77,
+      "context": {
+        "text": "RCB class  pCR  123  18  1  <0.001  1  -  -",
+        "location": "Supplementary Table 2, pone.0234191.s001.pdf PDF page 7"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 3.52,
+        "upper": 13.01
+      },
+      "subgroup": {
+        "definition": "Triple-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-rfs-her2-rcb-i-uni",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 3, pone.0234191.s001.pdf PDF page 8",
+        "text": "RCB-I  24  1  1.52  [0.14 - 16.81]  0.731  2,72  [ 0.24 - 31.02 ]  0,421"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.731,
+        "relation": "equal"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-I",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 1.52,
+      "context": {
+        "text": "RCB class  pCR  68  2  1  0.002  1  -  -",
+        "location": "Supplementary Table 3, pone.0234191.s001.pdf PDF page 8"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.14,
+        "upper": 16.81
+      },
+      "subgroup": {
+        "definition": "HER2-positive",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-rfs-her2-rcb-i-adj",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 3, pone.0234191.s001.pdf PDF page 8",
+        "decimalSeparator": ",",
+        "text": "RCB-I  24  1  1.52  [0.14 - 16.81]  0.731  2,72  [ 0.24 - 31.02 ]  0,421"
+      },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.421,
+        "relation": "equal"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-I",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 2.72,
+      "context": {
+        "text": "RCB class  pCR  68  2  1  0.002  1  -  -",
+        "location": "Supplementary Table 3, pone.0234191.s001.pdf PDF page 8"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.24,
+        "upper": 31.02
+      },
+      "subgroup": {
+        "definition": "HER2-positive",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-rfs-her2-rcb-ii-uni",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 3, pone.0234191.s001.pdf PDF page 8",
+        "text": "RCB-II  69  19  10.27  [2.39 - 44.11]  0.002  7,17  [ 1.56 - 32.89 ]  0,011"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-II",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 10.27,
+      "context": {
+        "text": "RCB class  pCR  68  2  1  0.002  1  -  -",
+        "location": "Supplementary Table 3, pone.0234191.s001.pdf PDF page 8"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.39,
+        "upper": 44.11
+      },
+      "subgroup": {
+        "definition": "HER2-positive",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-rfs-her2-rcb-ii-adj",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 3, pone.0234191.s001.pdf PDF page 8",
+        "decimalSeparator": ",",
+        "text": "RCB-II  69  19  10.27  [2.39 - 44.11]  0.002  7,17  [ 1.56 - 32.89 ]  0,011"
+      },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.011,
+        "relation": "equal"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-II",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 7.17,
+      "context": {
+        "text": "RCB class  pCR  68  2  1  0.002  1  -  -",
+        "location": "Supplementary Table 3, pone.0234191.s001.pdf PDF page 8"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.56,
+        "upper": 32.89
+      },
+      "subgroup": {
+        "definition": "HER2-positive",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-rfs-her2-rcb-iii-uni",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 3, pone.0234191.s001.pdf PDF page 8",
+        "text": "RCB-III  15  6  16.53  [3.33 - 82.01]  <0.001  12,51  [ 2.36 - 66.27 ]  0,003"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-III",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 16.53,
+      "context": {
+        "text": "RCB class  pCR  68  2  1  0.002  1  -  -",
+        "location": "Supplementary Table 3, pone.0234191.s001.pdf PDF page 8"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 3.33,
+        "upper": 82.01
+      },
+      "subgroup": {
+        "definition": "HER2-positive",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-rfs-her2-rcb-iii-adj",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 3, pone.0234191.s001.pdf PDF page 8",
+        "decimalSeparator": ",",
+        "text": "RCB-III  15  6  16.53  [3.33 - 82.01]  <0.001  12,51  [ 2.36 - 66.27 ]  0,003"
+      },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-III",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 12.51,
+      "context": {
+        "text": "RCB class  pCR  68  2  1  0.002  1  -  -",
+        "location": "Supplementary Table 3, pone.0234191.s001.pdf PDF page 8"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.36,
+        "upper": 66.27
+      },
+      "subgroup": {
+        "definition": "HER2-positive",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-os-luminal-rcb-i-uni",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 4, pone.0234191.s001.pdf PDF page 9",
+        "text": "RCB-I  18  0  0  [0 - Inf]  0.997"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.997,
+        "relation": "equal"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-I",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 0.0,
+      "context": {
+        "text": "RCB  pCR  11  2  1  0.968",
+        "location": "Supplementary Table 4, pone.0234191.s001.pdf PDF page 9"
+      },
+      "missingData": "No deaths in this class. The interval runs from zero to infinity and the fitted ratio is uninformative.",
+      "subgroup": {
+        "definition": "Luminal",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-os-luminal-rcb-ii-uni",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 4, pone.0234191.s001.pdf PDF page 9",
+        "text": "RCB-II  109  22  1.08  [0.25 - 4.6]  0.918"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.918,
+        "relation": "equal"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-II",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 1.08,
+      "context": {
+        "text": "RCB  pCR  11  2  1  0.968",
+        "location": "Supplementary Table 4, pone.0234191.s001.pdf PDF page 9"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.25,
+        "upper": 4.6
+      },
+      "subgroup": {
+        "definition": "Luminal",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-os-luminal-rcb-iii-uni",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 4, pone.0234191.s001.pdf PDF page 9",
+        "text": "RCB-III  84  22  1.24  [0.29 - 5.32]  0.769"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.769,
+        "relation": "equal"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-III",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 1.24,
+      "context": {
+        "text": "RCB  pCR  11  2  1  0.968",
+        "location": "Supplementary Table 4, pone.0234191.s001.pdf PDF page 9"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.29,
+        "upper": 5.32
+      },
+      "subgroup": {
+        "definition": "Luminal",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-os-tnbc-rcb-i-uni",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 5, pone.0234191.s001.pdf PDF page 10",
+        "text": "RCB-I  23  2  1.24  [0.27 - 5.74]  0.784  1.18  [ 0.25 - 5.51 ]  0,834"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.784,
+        "relation": "equal"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-I",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 1.24,
+      "context": {
+        "text": "RCB class  pCR  123  9  1  <0.001  1  -  -",
+        "location": "Supplementary Table 5, pone.0234191.s001.pdf PDF page 10"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.27,
+        "upper": 5.74
+      },
+      "subgroup": {
+        "definition": "Triple-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-os-tnbc-rcb-i-adj",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 5, pone.0234191.s001.pdf PDF page 10",
+        "decimalSeparator": ",",
+        "text": "RCB-I  23  2  1.24  [0.27 - 5.74]  0.784  1.18  [ 0.25 - 5.51 ]  0,834"
+      },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.834,
+        "relation": "equal"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-I",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 1.18,
+      "context": {
+        "text": "RCB class  pCR  123  9  1  <0.001  1  -  -",
+        "location": "Supplementary Table 5, pone.0234191.s001.pdf PDF page 10"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.25,
+        "upper": 5.51
+      },
+      "subgroup": {
+        "definition": "Triple-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-os-tnbc-rcb-ii-uni",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 5, pone.0234191.s001.pdf PDF page 10",
+        "text": "RCB-II  131  39  4.71  [2.28 - 9.73]  <0.001  4  [ 1.9 - 8.41 ]  <0.001"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-II",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 4.71,
+      "context": {
+        "text": "RCB class  pCR  123  9  1  <0.001  1  -  -",
+        "location": "Supplementary Table 5, pone.0234191.s001.pdf PDF page 10"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.28,
+        "upper": 9.73
+      },
+      "subgroup": {
+        "definition": "Triple-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-os-tnbc-rcb-ii-adj",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 5, pone.0234191.s001.pdf PDF page 10",
+        "text": "RCB-II  131  39  4.71  [2.28 - 9.73]  <0.001  4  [ 1.9 - 8.41 ]  <0.001"
+      },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-II",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 4.0,
+      "context": {
+        "text": "RCB class  pCR  123  9  1  <0.001  1  -  -",
+        "location": "Supplementary Table 5, pone.0234191.s001.pdf PDF page 10"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.9,
+        "upper": 8.41
+      },
+      "subgroup": {
+        "definition": "Triple-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-os-tnbc-rcb-iii-uni",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 5, pone.0234191.s001.pdf PDF page 10",
+        "text": "RCB-III  42  26  12.09  [5.65 - 25.87]  <0.001  8.38  [ 3.66 - 19.15 ]  <0.001"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-III",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 12.09,
+      "context": {
+        "text": "RCB class  pCR  123  9  1  <0.001  1  -  -",
+        "location": "Supplementary Table 5, pone.0234191.s001.pdf PDF page 10"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 5.65,
+        "upper": 25.87
+      },
+      "subgroup": {
+        "definition": "Triple-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-os-tnbc-rcb-iii-adj",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 5, pone.0234191.s001.pdf PDF page 10",
+        "text": "RCB-III  42  26  12.09  [5.65 - 25.87]  <0.001  8.38  [ 3.66 - 19.15 ]  <0.001"
+      },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-III",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 8.38,
+      "context": {
+        "text": "RCB class  pCR  123  9  1  <0.001  1  -  -",
+        "location": "Supplementary Table 5, pone.0234191.s001.pdf PDF page 10"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 3.66,
+        "upper": 19.15
+      },
+      "subgroup": {
+        "definition": "Triple-negative",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-os-her2-rcb-i-uni",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 6, pone.0234191.s001.pdf PDF page 11",
+        "text": "RCB-I  24  0  0  [0 - Inf]  0.998"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.998,
+        "relation": "equal"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-I",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 0.0,
+      "context": {
+        "text": "RCB class  pCR  68  1  1  0.146",
+        "location": "Supplementary Table 6, pone.0234191.s001.pdf PDF page 11"
+      },
+      "missingData": "No deaths in this class. The interval runs from zero to infinity and the fitted ratio is uninformative.",
+      "subgroup": {
+        "definition": "HER2-positive",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-os-her2-rcb-ii-uni",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 6, pone.0234191.s001.pdf PDF page 11",
+        "text": "RCB-II  69  7  6.07  [0.75 - 49.48]  0.092"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.092,
+        "relation": "equal"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-II",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 6.07,
+      "context": {
+        "text": "RCB class  pCR  68  1  1  0.146",
+        "location": "Supplementary Table 6, pone.0234191.s001.pdf PDF page 11"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.75,
+        "upper": 49.48
+      },
+      "subgroup": {
+        "definition": "HER2-positive",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    },
+    {
+      "id": "32579551-os-her2-rcb-iii-uni",
+      "cohort": "p573-32579551-all",
+      "population": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7313974/",
+        "location": "Supplementary Table 6, pone.0234191.s001.pdf PDF page 11",
+        "text": "RCB-III  15  3  14.25  [1.48 - 137.27]  0.022"
+      },
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.022,
+        "relation": "equal"
+      },
+      "timeOrigin": "surgery",
+      "measure": "hazard-ratio",
+      "group": "RCB-III",
+      "referenceGroup": "Pathologic complete response",
+      "estimate": 14.25,
+      "context": {
+        "text": "RCB class  pCR  68  1  1  0.146",
+        "location": "Supplementary Table 6, pone.0234191.s001.pdf PDF page 11"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.48,
+        "upper": 137.27
+      },
+      "subgroup": {
+        "definition": "HER2-positive",
+        "basis": "measured-characteristic",
+        "containedIn": "Non-metastatic breast cancer treated with neoadjuvant chemotherapy and surgery"
+      }
+    }
+  ]
+}

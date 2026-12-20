@@ -283,6 +283,7 @@ export function project(id: string, data: unknown): Score {
     if (Array.isArray(r.papers)) a.push(metric("Papers", r.papers.length));
     score.gate = bool(r.accepted);
   } else if (id === "agent-ablation") {
+    const question = r.set === "question" || r.set === "question-reserve";
     const evidence = isEvidenceSet(r.set);
     const decisions = r.set === "decisions" || evidence;
     const dual = !decisions && r.citationPolicy === "corpus-and-task";
@@ -349,6 +350,13 @@ export function project(id: string, data: unknown): Score {
           value(metrics, "Graph reads", x.graphReads);
       }
       if (numeric(x.duration_ms)) metrics.push(metric("Time", x.duration_ms, "ms"));
+      if (question) {
+        const misses = [...(Array.isArray(grade.missingCaveats) ? grade.missingCaveats : []),
+          ...(Array.isArray(grade.missingReferences) ? grade.missingReferences : [])];
+        add({ id: String(x.id), title: safe(x.title), group: [safe(x.category),safe(x.arm)].join(" · "),
+          state: x.error ? "gap" : state(!!grade.overallPass), metrics, detail: safe(x.error || misses.join(", ")) });
+        continue;
+      }
       if (decisions) {
         value(metrics, "Tool errors", x.toolErrors);
         // These names are fixed by the rubric. Never publish generated explanations,

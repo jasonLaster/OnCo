@@ -54,13 +54,22 @@ export function graphOnly(name: string) {
 
 export const writesDraft = (name: string) => name === "create_claim" || name === "create_decision";
 
-export function listTools(arm: Arm, writable = false) {
-  return [...spec].filter(([name, t]) => t.allowed.includes(arm) && (writable || !writesDraft(name))).map(([name, t]) => ({
+export const questionInput = z.strictObject({
+  question: key, provisional: z.string().trim().min(1).max(2400), forecast: z.string().trim().min(1).max(1800),
+});
+export function listTools(arm: Arm, writable = false, consult = false) {
+  const tools = [...spec].filter(([name, t]) => t.allowed.includes(arm) && (writable || !writesDraft(name))).map(([name, t]) => ({
     name, description: arm === "full-graph" && name === "get_paper_results"
       ? t.description + " Follow citingClaims with get_claim to check objections and eligibility, and supersededBy for updates."
       : t.description,
     inputSchema: z.toJSONSchema(t.schema, { target: "draft-7" }),
   }));
+  if (consult) tools.push({
+    name: "ask_care_team",
+    description: "Commit once, at the end. Give your provisional recommendation with evidence, one question about a single missing fact and your forecast for two possible replies. The coordinator will deliver a reply in the next turn.",
+    inputSchema: z.toJSONSchema(questionInput, { target: "draft-7" }),
+  });
+  return tools;
 }
 
 export async function invoke(arm: Arm, name: string, args: unknown, protocols = false, session?: GraphSession) {
@@ -123,7 +132,7 @@ export function lookupBudget(limit: number, log?: string) {
   const spent = log && existsSync(log) ? readFileSync(log, "utf8").split("\n").filter(Boolean).length : 0;
   return { remaining: Math.max(0, limit - spent) };
 }
-export async function handle(arm: Arm, line: string, log?: string, budget?: ReturnType<typeof lookupBudget>, protocols = false, session?: GraphSession | (() => Promise<GraphSession>)) {
+export async function handle(arm: Arm, line: string, log?: string, budget?: ReturnType<typeof lookupBudget>, protocols = false, session?: GraphSession | (() => Promise<GraphSession>), consult = false) {
   const failure = (code: number, message: string, id: unknown = null) =>
     ({ jsonrpc: "2.0", id, error: { code, message } });
   let raw: unknown;
@@ -141,15 +150,24 @@ export async function handle(arm: Arm, line: string, log?: string, budget?: Retu
         capabilities: { tools: {} }, serverInfo: { name: "onco", version: "1.0.0" },
       });
     case "ping": return ok({});
-    case "tools/list": return ok({ tools: listTools(arm, !!session) });
+    case "tools/list": return ok({ tools: listTools(arm, !!session, consult) });
     case "tools/call": {
       const tool = typeof params.name === "string" ? params.name : "";
       const args = params.arguments ?? {};
       let draftRead = false;
       let matches: { id: string; kind: string; statement: string }[] | undefined;
       let text: string, originalBytes: number | undefined, isError = false, found = false;
-      const blocked = budget?.remaining === 0;
-      if (blocked) {
+      const asking = consult && tool === "ask_care_team";
+      const blocked = !asking && budget?.remaining === 0;
+      if (asking) {
+        // No case bank, replies or rubric in this process. The runner reads
+        // the first valid commitment from the durable journal after exit.
+        const prior = log && existsSync(log) && readFileSync(log, "utf8").split("\n").filter(Boolean)
+          .some(line => { const e = JSON.parse(line); return e.tool === tool && e.found; });
+        found = !!log && !prior && questionInput.safeParse(args).success;
+        isError = !found;
+        text = found ? "Recorded. End this turn now." : prior ? "Question already recorded." : "Invalid arguments";
+      } else if (blocked) {
         text = "Lookup allowance exhausted. Answer now using available evidence. Leave unknown fields null.";
         isError = true;
       } else try {
@@ -192,7 +210,7 @@ export async function handle(arm: Arm, line: string, log?: string, budget?: Retu
 }
 
 async function main() {
-  const { values } = parseArgs({ options: { session: { type: "string" }, protocols: { type: "boolean" }, arm: { type: "string" }, log: { type: "string" }, lookups: { type: "string" } } });
+  const { values } = parseArgs({ options: { consult: { type: "boolean" }, session: { type: "string" }, protocols: { type: "boolean" }, arm: { type: "string" }, log: { type: "string" }, lookups: { type: "string" } } });
   const arm = z.enum(["paper-rag", "entities", "full-graph"]).parse(values.arm);
   const budget = values.lookups === undefined ? undefined :
     lookupBudget(z.coerce.number().int().positive().parse(values.lookups), values.log);
@@ -214,7 +232,7 @@ async function main() {
   }
   for await (const line of createInterface({ input: process.stdin, crlfDelay: Infinity })) {
     if (!line.trim()) continue;
-    const response = await handle(arm, line, values.log, budget, values.protocols, session);
+    const response = await handle(arm, line, values.log, budget, values.protocols, session, values.consult);
     if (response) process.stdout.write(JSON.stringify(response) + "\n");
   }
 }

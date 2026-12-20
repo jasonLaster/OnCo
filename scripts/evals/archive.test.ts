@@ -466,7 +466,10 @@ describe("public input projections", () => {
     expect(lists.get("v18")![0].id).toBe("v18-a01-alectinib-cpk-hold");
     const models = lists.get("agent-ablation")!;
     expect(models.slice(0, 24).map(row => row.id)).toEqual((await import("../eval-agent-ablation/tasks")).tasks.map(t => t.id));
-    expect(models).toHaveLength(141);
+    expect(JSON.stringify(models).length).toBeLessThanOrEqual(200000);
+    expect(models).toHaveLength(141 + 64);
+    expect(models.filter(m => m.group === "One question")).toHaveLength(48);
+    expect(models.filter(m => m.group === "One question reserve")).toHaveLength(16);
     const { charts } = await import("../eval-agent-ablation/charts");
     const { complex } = await import("../eval-agent-ablation/complex");
     const { holdout } = await import("../eval-agent-ablation/holdout");

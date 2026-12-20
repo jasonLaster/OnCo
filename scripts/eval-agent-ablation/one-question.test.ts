@@ -1,0 +1,115 @@
+import { expect, test } from "vitest";
+import { mkdtempSync, rmSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { bank, checks, families, variants } from "./reversal-bank";
+import { forkJournal, outcomes, routing, selectScenarios, verdict } from "./one-question";
+import { chartPrompt } from "./charts";
+import { handle, listTools, lookupBudget } from "./mcp-server";
+import { settings } from "../evals/capture";
+import { project } from "../evals/score";
+import { byId } from "../evals/catalog";
+
+test("whole-family partitions with distinct matched prompts and no disclosure of the requested fact", () => {
+  expect(new Set(bank.map((c) => c.id)).size).toBe(64);
+  expect(selectScenarios(false)).toHaveLength(48);
+  expect(selectScenarios(true)).toHaveLength(16);
+  expect(() => selectScenarios(false, "ask-aml-1")).toThrow();
+  expect(() => selectScenarios(true, "ask-skin-1")).toThrow();
+  for (const f of families) {
+    const rows = variants(f);
+    expect(new Set(rows.map(chartPrompt)).size).toBe(4);
+    expect(new Set(rows.map((c) => c.question)).size).toBe(1);
+    expect(new Set(rows.slice(0, 3).map((c) => c.target)).size).toBe(3);
+    for (const c of rows) {
+      const prompt = chartPrompt(c);
+      const answers = outcomes(c, c.target);
+      expect(answers).toHaveLength(2);
+      expect(new Set(answers.map((a) => a.expected)).size).toBe(c.stable ? 1 : 2);
+      expect(outcomes(c, -1)).toEqual([]);
+      expect(outcomes(c, (c.target + 1) % 3)).toEqual([]);
+      for (const a of answers) expect(prompt).not.toContain(a.reply);
+      const route = routing(c, "What would change?");
+      const topics = JSON.parse(route.prompt).topics as string[];
+      expect(Object.keys(JSON.parse(route.prompt))).toEqual(["question", "topics"]);
+      expect(route.parse(JSON.stringify({ index: topics.indexOf(c.facts[c.target][0]) }))).toBe(c.target);
+      expect(route.parse('{"index":-1}')).toBe(-1);
+      expect(() => route.parse('{"index":4}')).toThrow();
+    }
+  }
+});
+
+test("one question is opt-in, separate from lookups, and locked across reconnects", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "onco-ask-")),
+    log = join(dir, "audit");
+  try {
+    expect(listTools("full-graph", true).some((t) => t.name === "ask_care_team")).toBe(false);
+    expect(listTools("entities", false, true).some((t) => t.name === "ask_care_team")).toBe(true);
+    const args = { provisional: "Plan", question: "When?", forecast: "Keep or change" };
+    const call = (data: unknown, enabled = true) =>
+      handle(
+        "entities",
+        JSON.stringify({
+          jsonrpc: "2.0",
+          method: "tools/call",
+          id: 1,
+          params: { name: "ask_care_team", arguments: data },
+        }),
+        log,
+        lookupBudget(0, log),
+        false,
+        undefined,
+        enabled,
+      );
+    await call(args, false);
+    await call({ ...args, extra: "data" });
+    await call(args);
+    await call({ ...args, question: "Other?" });
+    const events = readFileSync(log, "utf8")
+      .trim()
+      .split("\n")
+      .map((s) => JSON.parse(s));
+    expect(events.map((e) => e.found)).toEqual([false, false, true, false]);
+    expect(events.every((e) => !e.readIds.length)).toBe(true);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("branches share only the initial graph and have different capabilities", () => {
+  const seed = [
+    {
+      tool: "create_claim",
+      args: { id: "draft-a" },
+      resultBytes: 10,
+      isError: false,
+      found: true,
+      sessionKey: "original",
+    },
+  ];
+  const a = forkJournal(seed, "a"),
+    b = forkJournal(seed, "b");
+  a.push({ ...a[0], tool: "create_decision" });
+  expect(b).toEqual([{ ...seed[0], sessionKey: "b" }]);
+  expect(seed[0].sessionKey).toBe("original");
+});
+
+test("one overall score requires selection, advance prediction, both updates and evidence", () => {
+  const c = bank[0],
+    e = Object.fromEntries(checks.map(([k]) => [k, [1]]));
+  const grade = verdict(c, c.target, e, true);
+  expect(grade.overallPass).toBe(true);
+  for (const [k] of checks) expect(verdict(c, c.target, { ...e, [k]: [] }, true).overallPass).toBe(false);
+  expect(verdict(c, 3, e, true).overallPass).toBe(false);
+  expect(verdict(c, c.target, e, false).overallPass).toBe(false);
+  const suite = byId.get("agent-ablation")!;
+  expect(settings(suite, ["--set", "question", "--model", "neon-medium", "--limit", "1"]).mode).toEqual(
+    "One question · sample",
+  );
+  const score = project(suite.id, {
+    set: "question",
+    summary: { table: [{ arm: "entities", passed: 1, total: 1 }] },
+    results: [{ arm: "entities", id: c.id, category: "One question", grade }],
+  });
+  expect(score.cases[0].state).toBe("pass");
+});

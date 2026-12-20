@@ -12,6 +12,7 @@ import { transfer } from "../eval-agent-ablation/transfer";
 import { pathways } from "../eval-agent-ablation/pathways";
 import { complex } from "../eval-agent-ablation/complex";
 import { holdout } from "../eval-agent-ablation/holdout";
+import { bank } from "../eval-agent-ablation/reversal-bank";
 import { charts } from "../eval-agent-ablation/charts";
 import { judgment } from "../eval-agent-ablation/judgment";
 import { plans } from "../eval-agent-ablation/plans";
@@ -92,6 +93,12 @@ export function inputs({ item: { id, restricted }, blob }: Definition): Input[] 
         ...[...decisions, ...evidence, ...research, ...briefs, ...transfer, ...plans, ...judgment, ...pathways].map(t => ({ id: t.id, group: t.category, title: t.question, topic: t.title,
           records: t.sources.map(id => id.startsWith("NCT") ? id : "PMID " + id),
           rubric: fieldPrompts(t).map(field => [field]) })),
+        ...(files.some(f => f.file.endsWith("/reversal-bank.ts")) ? bank.map(t => ({
+          id: t.id, group: t.reserve ? "One question reserve" : "One question", title: t.question, topic: t.title,
+          // The complete prompt and paired replies live in each run. Keep
+          // the catalog compact and the counterfactuals outside the preview.
+          records: ["PMID " + t.pmid],
+        })) : []),
         ...[...charts, ...complex, ...holdout].map(t => ({ id: t.id, group: t.category, title: t.question, topic: t.title,
           records: Object.values(t.references).map(({ id }) => id.startsWith("NCT") ? id : "PMID " + id),
           rubric: [...t.notes.map(([name, text]) => ["note", name, text]),

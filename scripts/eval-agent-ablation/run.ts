@@ -70,19 +70,19 @@ const agyDenySettings = JSON.stringify({
   },
 });
 
-function toolCatalogNote(arm: Condition, writable: boolean) {
+function toolCatalogNote(arm: Condition, writable: boolean, consult = false) {
   const level = permission(arm);
   if (level === "bare") return "";
-  const tools = listTools(level, writable);
+  const tools = listTools(level, writable, consult);
   return "\n\n## Available OnCo MCP Tools (ServerName: `onco_onco`)\n\nCall these tools via `call_mcp_tool` with `ServerName: \"onco_onco\"`, `ToolName`, and `Arguments`:\n" +
     tools.map(t => `- \`${t.name}\`: ${t.description} Schema: ${JSON.stringify(t.inputSchema)}`).join("\n");
 }
 
-function setupAgySandbox(dir: string, system: string, arm: Condition, log: string, lookups?: number, protocols = false, excludeDefaults = false, session?: string) {
+export function setupAgySandbox(dir: string, system: string, arm: Condition, log: string, lookups?: number, protocols = false, excludeDefaults = false, session?: string, consult = false) {
   mkdirSync(join(dir, ".git"), { recursive: true, mode: 0o700 });
   mkdirSync(join(dir, ".agents", "agents", "eval-arm"), { recursive: true, mode: 0o700 });
   writeFileSync(join(dir, ".agents", "agents", "eval-arm", "agent.md"),
-    `---\nname: eval-arm\ndescription: Isolated oncology benchmark agent.\nexcludeDefaultComponents: ${excludeDefaults}\nmainAgent: true\nsubagent: false\ntools: []\n---\n\n${system}${excludeDefaults ? "" : toolCatalogNote(arm, !!session)}\n`);
+    `---\nname: eval-arm\ndescription: Isolated oncology benchmark agent.\nexcludeDefaultComponents: ${excludeDefaults}\nmainAgent: true\nsubagent: false\ntools: []\n---\n\n${system}${excludeDefaults ? "" : toolCatalogNote(arm, !!session, consult)}\n`);
   const level = permission(arm);
   if (level !== "bare" && !excludeDefaults) {
     mkdirSync(join(dir, ".agents", "plugins", "onco"), { recursive: true, mode: 0o700 });
@@ -91,14 +91,14 @@ function setupAgySandbox(dir: string, system: string, arm: Condition, log: strin
       mcpServers: {
         onco: {
           command: process.execPath,
-          args: ["run", server, "--arm", level, "--log", log, ...(session ? ["--session", session] : []), ...(protocols ? ["--protocols"] : []), ...(lookups ? ["--lookups", String(lookups)] : [])],
+          args: ["run", server, "--arm", level, "--log", log, ...(consult ? ["--consult"] : []), ...(session ? ["--session", session] : []), ...(protocols ? ["--protocols"] : []), ...(lookups ? ["--lookups", String(lookups)] : [])],
         },
       },
     }));
   }
 }
 
-async function invokeAgy(dir: string, modelId: string, prompt: string, env: NodeJS.ProcessEnv, timeout: number) {
+export async function invokeAgy(dir: string, modelId: string, prompt: string, env: NodeJS.ProcessEnv, timeout: number) {
   const args = ["--model", modelId, "--agent", "eval-arm", "--disable-slash-commands",
     "--output-format", "json", "--dangerously-skip-permissions", "--settings", agyDenySettings,
     `-p=${prompt}`];
@@ -216,6 +216,19 @@ async function main() {
     return;
   }
   const model = z.enum(models).parse(v.model);
+  if (v.set === "question" || v.set === "question-reserve") {
+    if (model !== "neon-medium" || v["session-graph"]) throw Error("Use --model neon-medium. The three conditions already include session writes.");
+    const root = mkdtempSync("/tmp/onco-question-");
+    const { stdout } = await execute("git", ["rev-parse", "HEAD"], { cwd: fileURLToPath(new URL(".", import.meta.url)) });
+    const out = v.out ? resolve(v.out) : join(root, "output");
+    console.log("Output", out);
+    if (runKey) console.error("Eval receipt", runKey);
+    return (await import("./one-question")).runStudy({
+      reserve: v.set === "question-reserve", only: v.case, limit: v.limit, arms: v.arms,
+      concurrency: z.coerce.number().int().positive().parse(v.concurrency),
+      root, out, revision: stdout.trim(), record: recordEval,
+    });
+  }
   const allowed = available(v.set!);
   const selected = v.arms === undefined ? [...allowed] : selectedArms(v.arms.split(",").map(a => z.enum(conditions).parse(a)));
   if (v["session-graph"] && ((model !== "opus" && model !== "neon-medium") || !selected.includes("full-graph"))) {

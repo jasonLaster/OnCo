@@ -22,6 +22,11 @@ export function settings(suite: Suite, args = process.argv.slice(2)) {
   const arg = (key: string) => args.includes(key) ? args[args.indexOf(key) + 1] : args.find(a => a.startsWith(key + "="))?.slice(key.length + 1);
   if (suite.id === "agent-ablation") {
     const set = arg("--set") ?? "core";
+    if (set === "question" || set === "question-reserve") {
+      const sample = args.includes("--limit") || arg("--limit") || arg("--case") || arg("--arms");
+      return { mode: "One question" + (set === "question-reserve" ? " · reserve" : "") + (sample ? " · sample" : ""),
+        variant: modelLabel(arg("--model") ?? defaultModel) };
+    }
     const decisions = set === "decisions";
     if (decisions && arg("--from-run")) return { mode: "Decision scenarios · regrade" };
     const armNames = new Set(arg("--arms")?.split(",").map(a => a === "guided-graph" ? "full-graph" : a));

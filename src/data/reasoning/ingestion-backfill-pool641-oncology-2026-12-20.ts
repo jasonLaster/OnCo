@@ -17,7 +17,7 @@ const additions = {
     bindings: [], claims: [], defeaters: [],
   },
   "ovarian-maintenance": {
-    cohorts: [{id:"p641-kov",description:"KOV-HIPEC-01 randomised cohort",n:184,trial:"kov-hipec-01"}],
+    cohorts: [{id:"p641-kov",description:"KOV-HIPEC-01 randomised cohort",n:184,trial:"lim-ovarian-hipec"}],
     bindings: [], claims: [], defeaters: [],
   },
   "metastatic-nsclc": {

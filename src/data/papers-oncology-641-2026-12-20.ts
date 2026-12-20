@@ -1,42 +1,4 @@
-import type { PaperInput, TrialInput } from "@/lib/schema";
-
-export const kovHipecTrial: TrialInput = {
-  "id": "kov-hipec-01",
-  "name": "KOV-HIPEC-01",
-  "kind": "trial",
-  "phase": "2/3",
-  "status": "completed",
-  "nct": "NCT01091636",
-  "setting": "Primary ovarian cancer undergoing cytoreductive surgery",
-  "enrolled": 184,
-  "cancers": [
-    "ovarian"
-  ],
-  "asOf": "2026-12-20",
-  "tldr": "Researchers tested adding heated chemotherapy in the abdomen during surgery for ovarian cancer.",
-  "summary": "People with ovarian cancer reported no clear difference in overall quality of life between surgery with and without heated chemotherapy in the abdomen.",
-  "links": [
-    {
-      "label": "Full text",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9250851/"
-    },
-    {
-      "label": "Journal article",
-      "url": "https://doi.org/10.3802/jgo.2022.33.e54"
-    },
-    {
-      "label": "NCT01091636",
-      "url": "https://clinicaltrials.gov/study/NCT01091636"
-    },
-    {
-      "label": "Accompanying commentary",
-      "url": "https://doi.org/10.3802/jgo.2022.33.e68"
-    }
-  ],
-  "keyPapers": [
-    "paper-kov-hipec-quality-of-life"
-  ]
-};
+import type { PaperInput } from "@/lib/schema";
 
 export const papers641: PaperInput[] = [
   {
@@ -147,7 +109,7 @@ export const papers641: PaperInput[] = [
       }
     ],
     "trials": [
-      "kov-hipec-01"
+      "lim-ovarian-hipec"
     ],
     "cancers": [
       "ovarian"

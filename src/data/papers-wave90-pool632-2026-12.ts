@@ -51,8 +51,8 @@ export const trialsWave90Pool632: TrialInput[] = [
     ],
     cancers: ["ovarian"],
     drugs: ["cisplatin"],
-    keyPapers: ["paper-lim-ovarian-hipec-jamasurg-2022"],
-    links: [trialLink("NCT01091636"), paperLink("35262624")],
+    keyPapers: ["paper-lim-ovarian-hipec-jamasurg-2022", "paper-kov-hipec-quality-of-life"],
+    links: [trialLink("NCT01091636"), paperLink("35262624"), { label: "PubMed Central (QoL report)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9250851/" }],
   },
 ];
 

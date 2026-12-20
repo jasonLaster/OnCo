@@ -1,0 +1,30 @@
+{
+  "pmid": "42911610",
+  "reviewedBy": "GPT-6.3 Astra",
+  "endpoints": {
+    "Interstitial lung disease": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "ILD occurred for 14 participants (13%), predominantly during block A treatment (13 [12%]), and was mostly low grade, with 1 brief grade 3 event."
+    },
+    "Grade three or higher adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Across all blocks, grade 3 or higher events occurred in 40 participants (38.1%), including neutropenia, with 1 grade 5 sepsis event."
+    }
+  },
+  "groups": {
+    "Rilvegostomig plus trastuzumab deruxtecan strategy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "RT-DXd",
+      "evidence": "The RT-DXd arm was open for randomization between May 22, 2024, and May 14, 2025; the concurrent control arm opened for enrollment on June 1, 2024. A total of 656 patients were screened, with 377 eligible and randomized. Eighty-eight were randomized to the concurrent control arm, and 108 of 289 remaining participants (37%) were randomized to RT-DXd."
+    },
+    "Concurrent control": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "concurrent control arm",
+      "evidence": "The RT-DXd arm was open for randomization between May 22, 2024, and May 14, 2025; the concurrent control arm opened for enrollment on June 1, 2024. A total of 656 patients were screened, with 377 eligible and randomized. Eighty-eight were randomized to the concurrent control arm, and 108 of 289 remaining participants (37%) were randomized to RT-DXd."
+    }
+  }
+}

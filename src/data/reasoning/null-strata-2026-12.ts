@@ -47,6 +47,10 @@ function stratum(result: string, group: string, applicability: Record<string, st
 
 // Each entry names the supporting result so a change to the claim cannot silently orphan its subgroup lines.
 const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = [
+  ["41115255-os-claim", "41115255-os", [
+    stratum("41115255-os-postmenopausal", "Postmenopausal women", { subgroup },
+      "The overall survival hazard ratio in this group does not clearly favour carboplatin. The primary event-free survival comparison was inconclusive and subgroup tests were nominal."),
+  ]],
 
   ["41365333-dfs-claim", "41365333-dfs", [
     stratum("41365333-dfs-young", "Age at most 50 years", { subgroup, analysis: exploratory }, "The disease-free survival hazard ratio points in the opposite direction from the overall estimate."),

@@ -1,0 +1,57 @@
+{
+  "pmid": "34133211",
+  "reviewedBy": "Antigravity (Gemini)",
+  "groups": {
+    "Neoadjuvant DOS plus D2 surgery and adjuvant S-1 (CSC)": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Neoadjuvant DOS plus D2 surgery and adjuvant S-1 (CSC)",
+      "drugIds": [
+        "docetaxel",
+        "oxaliplatin",
+        "tegafur-gimeracil-oteracil"
+      ],
+      "evidence": "neoadjuvant DOS (docetaxel 50 mg/m2, oxaliplatin 100 mg/m2 intravenously day 1, S-1 40 mg/m2 orally twice a day, days 1-14 every 3 weeks for three cycles) before D2 surgery, followed by adjuvant S-1 (CSC group)"
+    },
+    "Upfront D2 surgery and adjuvant S-1 (SC)": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Upfront D2 surgery and adjuvant S-1 (SC)",
+      "drugIds": [
+        "tegafur-gimeracil-oteracil"
+      ],
+      "evidence": "randomly assigned to D2 surgery followed by adjuvant S-1 (40-60 mg orally twice a day, days 1-28 every 6 weeks for eight cycles; SC group)"
+    }
+  },
+  "endpoints": {
+    "R0 resection rate (full analysis set)": {
+      "decision": "none",
+      "note": "Surgical R0 resection rate is not in CANONICAL_ENDPOINTS."
+    },
+    "Grade 3 or higher neutropenia during neoadjuvant DOS": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade ≥ 3 treatment-emergent AEs included neutropenia (30 of 238 patients; 12.6%), febrile neutropenia (n = 22; 9.2%), and diarrhea (n = 12; 5.0%)."
+    },
+    "Grade 3 or higher febrile neutropenia during neoadjuvant DOS": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Grade ≥ 3 treatment-emergent AEs included neutropenia (30 of 238 patients; 12.6%), febrile neutropenia (n = 22; 9.2%), and diarrhea (n = 12; 5.0%)."
+    },
+    "Non-completion of neoadjuvant DOS due to adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Reasons for not completing neoadjuvant therapy were AEs (n = 13; 5.5%), PD (n = 2; 0.8%), patient request (n = 3; 1.3%), and other reasons (n = 6; 2.5%)."
+    },
+    "Non-completion of adjuvant S-1 due to adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Reasons for not completing adjuvant chemotherapy were PD or death (13 [7.0%] of 187 SC patients; 18 [8.8%] of 204 CSC patients), AEs (12 SC patients [6.4%]; 11 CSC patients [5.4%])"
+    },
+    "Grade 3 or higher neutropenia during adjuvant S-1": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade ≥ 3 AE was neutropenia, which occurred in 10 of 187 patients (5.3%) in the SC safety population and 13 of 204 patients (6.4%) in the CSC safety population"
+    }
+  }
+}

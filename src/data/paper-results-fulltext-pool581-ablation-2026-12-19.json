@@ -1,0 +1,2082 @@
+{
+  "28843370": [
+    {
+      "id": "28843370-response",
+      "cohort": "p581-woodward",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "population": "Woodward, women with advanced breast cancer who received protocol capecitabine and radiotherapy",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Capecitabine with radiotherapy",
+          "numerator": 19,
+          "denominator": 26
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "From 2009–2012, 32 patients were accrued, and 26 received protocol specific treatment."
+      },
+      "assessment": "RECIST after 45 Gy",
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6072264/",
+        "location": "Results",
+        "text": "Nineteen patients (73%) had a partial or complete response. Two patients (8%) had a CR and 17 (65%) had a PR."
+      }
+    },
+    {
+      "id": "28843370-operable",
+      "cohort": "p581-preop",
+      "endpoint": "Conversion to operability",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "population": "Woodward, initially inoperable breast cancer treated preoperatively",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Capecitabine with radiotherapy",
+          "numerator": 3,
+          "denominator": 4
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "4 (15%) had inoperable disease after chemotherapy"
+      },
+      "assessment": "After preoperative radiotherapy",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6072264/",
+        "location": "Results",
+        "text": "Four inoperable patients were treated with pre-operative radiation therapy and 3 (75%) converted to operable."
+      }
+    },
+    {
+      "id": "28843370-tox",
+      "cohort": "p581-woodward",
+      "endpoint": "Grade 3 non-dermatitis adverse events",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "population": "Woodward, women with advanced breast cancer who received protocol capecitabine and radiotherapy",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Capecitabine with radiotherapy",
+          "numerator": 14,
+          "denominator": 26
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Thirteen out of 26 patients (50%) had grade 3 and higher treatment-related dermatologic toxicity."
+      },
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6072264/",
+        "location": "Results",
+        "text": "Fourteen patients (53.9%) experienced at least one grade 3 non-dermatitis toxicity including 7/9 (78%) treated with continuous dosing. Of patients who received non-continuous CAP twice daily 5 days per week, 7/17 (41%) experienced grade 3 non-dermatitis toxicity."
+      }
+    },
+    {
+      "id": "28843370-schedule",
+      "cohort": "p581-woodward",
+      "endpoint": "Grade 3 non-dermatitis adverse events by schedule",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "population": "Woodward, women with advanced breast cancer who received protocol capecitabine and radiotherapy",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Continuous capecitabine",
+          "numerator": 7,
+          "denominator": 9
+        },
+        {
+          "group": "Weekday capecitabine",
+          "numerator": 7,
+          "denominator": 17
+        }
+      ],
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6072264/",
+        "location": "Results",
+        "text": "Fourteen patients (53.9%) experienced at least one grade 3 non-dermatitis toxicity including 7/9 (78%) treated with continuous dosing. Of patients who received non-continuous CAP twice daily 5 days per week, 7/17 (41%) experienced grade 3 non-dermatitis toxicity."
+      }
+    },
+    {
+      "id": "28843370-skin",
+      "cohort": "p581-woodward",
+      "endpoint": "Grade 3 or higher dermatologic adverse events",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "population": "Woodward, women with advanced breast cancer who received protocol capecitabine and radiotherapy",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Capecitabine with radiotherapy",
+          "numerator": 13,
+          "denominator": 26
+        }
+      ],
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6072264/",
+        "location": "Results",
+        "text": "Thirteen out of 26 patients (50%) had grade 3 and higher treatment-related dermatologic toxicity."
+      }
+    },
+    {
+      "id": "28843370-os",
+      "cohort": "p581-woodward",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "population": "Woodward, women with advanced breast cancer who received protocol capecitabine and radiotherapy",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Capecitabine with radiotherapy",
+          "n": 26,
+          "percent": 54
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Only patients receiving protocol specific treatment were analyzed (n=26).…The median duration of patient follow up was 12.9 months"
+      },
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 12.9
+      },
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6072264/",
+        "location": "Results",
+        "text": "The one-year actuarial overall survival (OS) was 54%"
+      }
+    },
+    {
+      "id": "28843370-lrfs",
+      "cohort": "p581-woodward",
+      "endpoint": "Locoregional recurrence-free survival",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "population": "Woodward, women with advanced breast cancer who received protocol capecitabine and radiotherapy",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Capecitabine with radiotherapy",
+          "n": 26,
+          "percent": 65
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Only patients receiving protocol specific treatment were analyzed (n=26).…The median duration of patient follow up was 12.9 months"
+      },
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 12.9
+      },
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6072264/",
+        "location": "Results",
+        "text": "One-year actuarial locoregional recurrence free survival was 65%"
+      }
+    },
+    {
+      "id": "28843370-subtype-os",
+      "cohort": "p581-woodward",
+      "endpoint": "Overall survival by receptor status",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "population": "Woodward, women with advanced breast cancer who received protocol capecitabine and radiotherapy",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Other receptor status",
+          "n": 16,
+          "median": 22.8
+        },
+        {
+          "group": "Triple-negative",
+          "n": 10,
+          "median": 5.1
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "9 of the 10 patients with TN disease as compared to 6 of the 16 patients with non-TN disease (P = 0.014)"
+      },
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6072264/",
+        "location": "Results",
+        "text": "Median OS, 1-yr actuarial OS, and 1-yr LRFS among non-TN vs. TN patients were 22.8 vs. 5.1 months, 75% vs. 20% (P = 0.001) and 63% vs. 20% (P = 0.007), respectively"
+      }
+    },
+    {
+      "id": "28843370-subtype-os-year",
+      "cohort": "p581-woodward",
+      "endpoint": "Overall survival by receptor status",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "population": "Woodward, women with advanced breast cancer who received protocol capecitabine and radiotherapy",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Other receptor status",
+          "n": 16,
+          "percent": 75
+        },
+        {
+          "group": "Triple-negative",
+          "n": 10,
+          "percent": 20
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "9 of the 10 patients with TN disease as compared to 6 of the 16 patients with non-TN disease (P = 0.014)"
+      },
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6072264/",
+        "location": "Results",
+        "text": "Median OS, 1-yr actuarial OS, and 1-yr LRFS among non-TN vs. TN patients were 22.8 vs. 5.1 months, 75% vs. 20% (P = 0.001) and 63% vs. 20% (P = 0.007), respectively"
+      }
+    },
+    {
+      "id": "28843370-subtype-lrfs-year",
+      "cohort": "p581-woodward",
+      "endpoint": "Locoregional recurrence-free survival by receptor status",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "population": "Woodward, women with advanced breast cancer who received protocol capecitabine and radiotherapy",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Other receptor status",
+          "n": 16,
+          "percent": 63
+        },
+        {
+          "group": "Triple-negative",
+          "n": 10,
+          "percent": 20
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "9 of the 10 patients with TN disease as compared to 6 of the 16 patients with non-TN disease (P = 0.014)"
+      },
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6072264/",
+        "location": "Results",
+        "text": "Median OS, 1-yr actuarial OS, and 1-yr LRFS among non-TN vs. TN patients were 22.8 vs. 5.1 months, 75% vs. 20% (P = 0.001) and 63% vs. 20% (P = 0.007), respectively"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "Woodward, women with advanced breast cancer who received protocol capecitabine and radiotherapy",
+      "groupBasis": "received-treatment",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Continuous capecitabine",
+          "denominator": 9
+        },
+        {
+          "group": "Weekday capecitabine",
+          "denominator": 17
+        }
+      ],
+      "events": [
+        {
+          "term": "Any Grade ≥ 3 Adverse Event",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Continuous capecitabine",
+              "n": 7
+            },
+            {
+              "group": "Weekday capecitabine",
+              "n": 7
+            }
+          ]
+        },
+        {
+          "term": "Hand-foot skin reaction",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Continuous capecitabine",
+              "n": 4
+            },
+            {
+              "group": "Weekday capecitabine",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "term": "Diarrhea",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Continuous capecitabine",
+              "n": 1
+            },
+            {
+              "group": "Weekday capecitabine",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Nausea",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Continuous capecitabine",
+              "n": 1
+            },
+            {
+              "group": "Weekday capecitabine",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "term": "Vomiting",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Continuous capecitabine",
+              "n": 2
+            },
+            {
+              "group": "Weekday capecitabine",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "term": "Dehydration",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Continuous capecitabine",
+              "n": 1
+            },
+            {
+              "group": "Weekday capecitabine",
+              "n": 0
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6072264/",
+        "location": "Table 2",
+        "text": "Any Grade ≥ 3 Adverse Event 7 7 Hand-foot skin reaction 4 2 Diarrhea 1 0 Nausea 1 1 Vomiting 2 4 Dehydration 1 0"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Fourteen patients (53.9%) experienced at least one grade 3 non-dermatitis toxicity including 7/9 (78%) treated with continuous dosing. Of patients who received non-continuous CAP twice daily 5 days per week, 7/17 (41%) experienced grade 3 non-dermatitis toxicity."
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "Woodward, women with advanced breast cancer who received protocol capecitabine and radiotherapy",
+      "groupBasis": "received-treatment",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Continuous capecitabine",
+          "denominator": 9
+        },
+        {
+          "group": "Weekday capecitabine",
+          "denominator": 17
+        }
+      ],
+      "events": [
+        {
+          "term": "Fatigue",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Continuous capecitabine",
+              "n": 1
+            },
+            {
+              "group": "Weekday capecitabine",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Neutropenia",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Continuous capecitabine",
+              "n": 1
+            },
+            {
+              "group": "Weekday capecitabine",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Leukopenia",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Continuous capecitabine",
+              "n": 1
+            },
+            {
+              "group": "Weekday capecitabine",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Opportunistic infection",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Continuous capecitabine",
+              "n": 1
+            },
+            {
+              "group": "Weekday capecitabine",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Non-opportunistic infection",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Continuous capecitabine",
+              "n": 2
+            },
+            {
+              "group": "Weekday capecitabine",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Fibrosis of deep connective tissue",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Continuous capecitabine",
+              "n": 1
+            },
+            {
+              "group": "Weekday capecitabine",
+              "n": 0
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6072264/",
+        "location": "Table 2",
+        "text": "Fatigue 1 0 Neutropenia 1 0 Leukopenia 1 0 Opportunistic infection 1 0 Non-opportunistic infection 2 0 Fibrosis of deep connective tissue 1 0"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Fourteen patients (53.9%) experienced at least one grade 3 non-dermatitis toxicity including 7/9 (78%) treated with continuous dosing. Of patients who received non-continuous CAP twice daily 5 days per week, 7/17 (41%) experienced grade 3 non-dermatitis toxicity."
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "Woodward, women with advanced breast cancer who received protocol capecitabine and radiotherapy",
+      "groupBasis": "received-treatment",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Continuous capecitabine",
+          "denominator": 9
+        },
+        {
+          "group": "Weekday capecitabine",
+          "denominator": 17
+        }
+      ],
+      "events": [
+        {
+          "term": "Edema - limb",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Continuous capecitabine",
+              "n": 2
+            },
+            {
+              "group": "Weekday capecitabine",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Edema - truncal",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Continuous capecitabine",
+              "n": 2
+            },
+            {
+              "group": "Weekday capecitabine",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Pain - skin",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Continuous capecitabine",
+              "n": 1
+            },
+            {
+              "group": "Weekday capecitabine",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "term": "Pain - extremity",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Continuous capecitabine",
+              "n": 2
+            },
+            {
+              "group": "Weekday capecitabine",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "term": "Pain - chest wall",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Continuous capecitabine",
+              "n": 2
+            },
+            {
+              "group": "Weekday capecitabine",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Pain - bone",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Continuous capecitabine",
+              "n": 1
+            },
+            {
+              "group": "Weekday capecitabine",
+              "n": 0
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6072264/",
+        "location": "Table 2",
+        "text": "Edema - limb 2 0 Edema - truncal 2 0 Pain - skin 1 2 Pain - extremity 2 1 Pain - chest wall 2 0 Pain - bone 1 0"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Fourteen patients (53.9%) experienced at least one grade 3 non-dermatitis toxicity including 7/9 (78%) treated with continuous dosing. Of patients who received non-continuous CAP twice daily 5 days per week, 7/17 (41%) experienced grade 3 non-dermatitis toxicity."
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "Woodward, women with advanced breast cancer who received protocol capecitabine and radiotherapy",
+      "groupBasis": "received-treatment",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Continuous capecitabine",
+          "denominator": 9
+        },
+        {
+          "group": "Weekday capecitabine",
+          "denominator": 17
+        }
+      ],
+      "events": [
+        {
+          "term": "Pain - stomach",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Continuous capecitabine",
+              "n": 2
+            },
+            {
+              "group": "Weekday capecitabine",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "term": "Pain - esophageal",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Continuous capecitabine",
+              "n": 1
+            },
+            {
+              "group": "Weekday capecitabine",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "term": "Esophagitis",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Continuous capecitabine",
+              "n": 1
+            },
+            {
+              "group": "Weekday capecitabine",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "term": "Dyspnea",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Continuous capecitabine",
+              "n": 1
+            },
+            {
+              "group": "Weekday capecitabine",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Thrombus",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Continuous capecitabine",
+              "n": 1
+            },
+            {
+              "group": "Weekday capecitabine",
+              "n": 3
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6072264/",
+        "location": "Table 2",
+        "text": "Pain - stomach 2 4 Pain - esophageal 1 1 Esophagitis 1 1 Dyspnea 1 0 Thrombus 1 3"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Fourteen patients (53.9%) experienced at least one grade 3 non-dermatitis toxicity including 7/9 (78%) treated with continuous dosing. Of patients who received non-continuous CAP twice daily 5 days per week, 7/17 (41%) experienced grade 3 non-dermatitis toxicity."
+      }
+    }
+  ],
+  "29487221": [
+    {
+      "id": "29487221-pfr",
+      "cohort": "p581-hirbe",
+      "endpoint": "Progression-free rate",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "population": "Hirbe, metastatic soft tissue sarcoma stable on chemotherapy before ablation",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Tumour ablation",
+          "n": 8,
+          "percent": 75
+        }
+      ],
+      "context": {
+        "location": "Primary Assessment Method for Phase II Control",
+        "text": "Title Total Patient Population Number of Patients Screened 9 Number of Patients Enrolled 8 Number of Patients Evaluable for Toxicity 8 Number of Patients Evaluated for Efficacy 8 Evaluation Method RECIST, version 1.1 Response Assessment CR n = 6 (75%) (Median) Duration Assessments PFS 19.74 months"
+      },
+      "timeOrigin": "post-treatment",
+      "landmark": {
+        "value": 3,
+        "unit": "months"
+      },
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6058323/",
+        "location": "Discussion",
+        "text": "In this phase II trial of patients with metastatic soft tissue sarcoma, we demonstrate a 3‐month PFR of 75% after ablation."
+      }
+    },
+    {
+      "id": "29487221-pfs",
+      "cohort": "p581-hirbe",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "population": "Hirbe, metastatic soft tissue sarcoma stable on chemotherapy before ablation",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Tumour ablation",
+          "n": 8,
+          "median": 19.74
+        }
+      ],
+      "context": {
+        "location": "Primary Assessment Method for Phase II Control",
+        "text": "Title Total Patient Population Number of Patients Screened 9 Number of Patients Enrolled 8 Number of Patients Evaluable for Toxicity 8 Number of Patients Evaluated for Efficacy 8 Evaluation Method RECIST, version 1.1 Response Assessment CR n = 6 (75%) (Median) Duration Assessments PFS 19.74 months"
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "endpointDefinition": "From just before ablation to progression or death",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6058323/",
+        "location": "Discussion",
+        "text": "In conclusion, we have shown a 75% PFR with a median PFS of 19.74 months for patients stable on chemotherapy who then underwent ablation of residual sites of disease"
+      }
+    },
+    {
+      "id": "29487221-os",
+      "cohort": "p581-hirbe",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "population": "Hirbe, metastatic soft tissue sarcoma stable on chemotherapy before ablation",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Tumour ablation",
+          "n": 8,
+          "median": "not-reached"
+        }
+      ],
+      "context": {
+        "location": "Primary Assessment Method for Phase II Control",
+        "text": "Title Total Patient Population Number of Patients Screened 9 Number of Patients Enrolled 8 Number of Patients Evaluable for Toxicity 8 Number of Patients Evaluated for Efficacy 8 Evaluation Method RECIST, version 1.1 Response Assessment CR n = 6 (75%) (Median) Duration Assessments PFS 19.74 months"
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "endpointDefinition": "From before chemotherapy to death",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6058323/",
+        "location": "Discussion",
+        "text": "median overall survival had not been reached at the time of manuscript preparation"
+      }
+    },
+    {
+      "id": "29487221-ae",
+      "cohort": "p581-hirbe",
+      "endpoint": "Any adverse event",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "population": "Hirbe, metastatic soft tissue sarcoma stable on chemotherapy before ablation",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Tumour ablation",
+          "numerator": 2,
+          "denominator": 8
+        }
+      ],
+      "context": {
+        "location": "Primary Assessment Method for Phase II Control",
+        "text": "Title Total Patient Population Number of Patients Screened 9 Number of Patients Enrolled 8 Number of Patients Evaluable for Toxicity 8 Number of Patients Evaluated for Efficacy 8 Evaluation Method RECIST, version 1.1 Response Assessment CR n = 6 (75%) (Median) Duration Assessments PFS 19.74 months"
+      },
+      "assessment": "After ablation",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6058323/",
+        "location": "Adverse Events Legend",
+        "text": "Two patients experienced adverse events, which are summarized in the above table."
+      }
+    }
+  ],
+  "41317597": [
+    {
+      "id": "41317597-a-pfs",
+      "cohort": "p581-bianco-a",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "population": "Bianco, visceral oligoprogressive metastatic breast cancer",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Thermal ablation",
+          "n": 43,
+          "median": 9.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.8,
+            "upper": 13.4
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, oligoprogressive disease (cohort A)",
+        "text": "Among patients with visceral oligoprogressive mBC (N = 43)"
+      },
+      "unit": "months",
+      "timeOrigin": "first-progression",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 42.3
+      },
+      "endpointDefinition": "From the first scan showing oligoprogressive disease to progression at any site or death",
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12702380/",
+        "location": "Results, oligoprogressive disease (cohort A)",
+        "text": "After a median follow-up of 42.3 months (95 % CI, 24.8–59.8), 36 patients experience a subsequent progression of disease: 9 in a TA-treated lesions and 27 due to the appearance or progression of new lesions. The median pTA-PFS was 9.1 months (95 % CI, 4.8–13.4) (Fig. 1A)."
+      }
+    },
+    {
+      "id": "41317597-a-ttf",
+      "cohort": "p581-bianco-a",
+      "endpoint": "Time to treatment failure",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "population": "Bianco, visceral oligoprogressive metastatic breast cancer",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Thermal ablation",
+          "n": 43,
+          "median": 11,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.8,
+            "upper": 16.1
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, oligoprogressive disease (cohort A)",
+        "text": "Among patients with visceral oligoprogressive mBC (N = 43)…After a median follow-up of 42.3 months"
+      },
+      "unit": "months",
+      "timeOrigin": "first-progression",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 42.3
+      },
+      "endpointDefinition": "From the first scan showing oligoprogressive disease to systemic treatment discontinuation or death",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12702380/",
+        "location": "Results, oligoprogressive disease (cohort A)",
+        "text": "Thirty-four patients interrupted the systemic treatment, the median pTA-TTF was 11.0 months (95 % CI, 5.8–16.1) (Fig. 1B)."
+      }
+    },
+    {
+      "id": "41317597-continue",
+      "cohort": "p581-continue",
+      "endpoint": "Progression-free survival with unchanged systemic therapy",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "population": "Bianco, visceral oligoprogressive metastatic breast cancer continuing systemic therapy after ablation",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Thermal ablation",
+          "n": 32,
+          "median": 9.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.5,
+            "upper": 13.7
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "first-progression",
+      "endpointDefinition": "From the scan showing oligoprogression to further progression or death",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12702380/",
+        "location": "Results, oligoprogressive disease (cohort A)",
+        "text": "After excluding 11 patients who switched the systemic treatment, the median pTA-PFS among 32 patients continuing the same systemic treatment after the procedure was 9.1 months (95 % CI, 4.5–13.7)."
+      }
+    },
+    {
+      "id": "41317597-a-cr",
+      "cohort": "p581-bianco-a",
+      "endpoint": "Complete radiographic response in treated lesions",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "population": "Bianco, visceral oligoprogressive metastatic breast cancer",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Thermal ablation",
+          "numerator": 40,
+          "denominator": 43
+        }
+      ],
+      "context": {
+        "location": "Results, oligoprogressive disease (cohort A)",
+        "text": "Among patients with visceral oligoprogressive mBC (N = 43)"
+      },
+      "assessment": "Best response in ablated lesions",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12702380/",
+        "location": "Results, oligoprogressive disease (cohort A)",
+        "text": "The best radiographic response in the treated lesions was complete response, partial response and progressive disease in 40 (93 %), 1 (2 %) and 2 (5 %) patients, respectively."
+      }
+    },
+    {
+      "id": "41317597-b-pfs",
+      "cohort": "p581-bianco-b",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "population": "Bianco, visceral oligopersistent metastatic breast cancer",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Thermal ablation",
+          "n": 43,
+          "median": 16.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.1,
+            "upper": 22.2
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, oligopersistent disease (cohort B)",
+        "text": "Among patients with visceral oligopersistent mBC (N = 43)"
+      },
+      "unit": "months",
+      "timeOrigin": "post-treatment",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 57.5
+      },
+      "endpointDefinition": "From the first scan showing oligopersistent disease to progression at any site or death",
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12702380/",
+        "location": "Results, oligopersistent disease (cohort B)",
+        "text": "After a median follow-up of 57.5 months (95 % CI, 35.8–79.2), 32 patients experienced a subsequent progression of disease: 9 in a TA-treated lesion and 23 due to the appearance of new lesions. The pTA-PFS was 16.7 months (95 % CI, 11.1–22.2) (Fig. 2A)."
+      }
+    },
+    {
+      "id": "41317597-b-ttf",
+      "cohort": "p581-bianco-b",
+      "endpoint": "Time to treatment failure",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "population": "Bianco, visceral oligopersistent metastatic breast cancer",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Thermal ablation",
+          "n": 43,
+          "median": 16.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.9,
+            "upper": 21.4
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, oligopersistent disease (cohort B)",
+        "text": "Among patients with visceral oligopersistent mBC (N = 43)"
+      },
+      "unit": "months",
+      "timeOrigin": "post-treatment",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 57.5
+      },
+      "endpointDefinition": "From the first scan showing oligopersistent disease to systemic treatment discontinuation or death",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12702380/",
+        "location": "Results, oligopersistent disease (cohort B)",
+        "text": "After a median follow-up of 57.5 months (95 % CI, 35.8–79.2), 32 patients experienced a subsequent progression of disease: 9 in a TA-treated lesion and 23 due to the appearance of new lesions. The pTA-PFS was 16.7 months (95 % CI, 11.1–22.2) (Fig. 2A). Thirteen patients underwent a second local treatment with TA in the same or subsequent systemic lines of treatment. Thirty patients interrupted the systemic treatment, reporting a median pTA-TTF of 16.7 months (95 % CI, 11.9–21.4) (Fig. 2B)."
+      }
+    },
+    {
+      "id": "41317597-b-cr",
+      "cohort": "p581-bianco-b",
+      "endpoint": "Complete radiographic response in treated lesions",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "population": "Bianco, visceral oligopersistent metastatic breast cancer",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Thermal ablation",
+          "numerator": 38,
+          "denominator": 43
+        }
+      ],
+      "context": {
+        "location": "Results, oligopersistent disease (cohort B)",
+        "text": "Among patients with visceral oligopersistent mBC (N = 43)"
+      },
+      "assessment": "Best response in ablated lesions",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12702380/",
+        "location": "Results, oligopersistent disease (cohort B)",
+        "text": "The best radiographic response in the treated lesions was complete response, partial response and progressive disease in 38 (88 %), 3 (7 %) and 2 (5 %) patients, respectively."
+      }
+    },
+    {
+      "id": "41317597-ae",
+      "cohort": "p581-bianco",
+      "endpoint": "Any ablation-related adverse event",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "population": "Bianco, visceral oligoprogressive or oligopersistent metastatic breast cancer",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Oligoprogressive disease",
+          "numerator": 3,
+          "denominator": 43
+        },
+        {
+          "group": "Oligopersistent disease",
+          "numerator": 1,
+          "denominator": 43
+        }
+      ],
+      "assessment": "After thermal ablation",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | Cohort A Oligoprogressive disease (N = 43) | Cohort B Oligopersistent disease (N = 43)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12702380/",
+        "location": "Table 1",
+        "text": "Adverse Events, n (%) | 3 (7) | 1 (2)"
+      }
+    }
+  ],
+  "41817106": [
+    {
+      "id": "41817106-pfs-hr",
+      "cohort": "p581-jameson",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "population": "Jameson, evaluable patients with untreated metastatic pancreatic ductal adenocarcinoma receiving gemcitabine, nab-paclitaxel and cisplatin",
+      "groupBasis": "assigned-treatment",
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Fifty‐six patients with untreated metastatic PDAC were consented, of which 41 were eligible and 36 were enrolled and randomized (Figure 1). Among 32 evaluable patients (median age 65.9 years; 53% male), 16 were randomized to each arm."
+      },
+      "group": "Supervised ketogenic diet",
+      "referenceGroup": "Usual diet",
+      "measure": "hazard-ratio",
+      "estimate": 0.53,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.21,
+        "upper": 1.37
+      },
+      "model": {
+        "type": "cox"
+      },
+      "hypothesisTest": {
+        "pValue": 0.096,
+        "sidedness": "one-sided"
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "analysisSet": "modified-intention-to-treat",
+      "nAnalysed": 32,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12980701/",
+        "location": "Results, efficacy and survival outcomes",
+        "text": "Using RECIST criteria, patients on the MSKD arm had a median PFS of 8.5 months, as compared to 6.2 months on the non‐MSKD arm, HR 0.53 (95% CI, 0.21–1.37, one‐sided p = .096) (Table 3 and Figure 2)."
+      }
+    },
+    {
+      "id": "41817106-pfs",
+      "cohort": "p581-jameson",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "population": "Jameson, evaluable patients with untreated metastatic pancreatic ductal adenocarcinoma receiving gemcitabine, nab-paclitaxel and cisplatin",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Supervised ketogenic diet",
+          "n": 16,
+          "median": 8.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.7,
+            "upper": 9.6
+          }
+        },
+        {
+          "group": "Usual diet",
+          "n": 16,
+          "median": 6.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.2,
+            "upper": "not-estimable"
+          }
+        }
+      ],
+      "unit": "months",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Outcome | Non‐MSKD (n = 16) | MSKD (n = 16) | p two‐sided | p one‐sided"
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "analysisSet": "modified-intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12980701/",
+        "location": "Table 3, PFS",
+        "text": "Median survival (95% CI), months | 6.2 (3.2– a ) | 8.5 (4.7–9.6)"
+      }
+    },
+    {
+      "id": "41817106-pfs-test",
+      "cohort": "p581-jameson",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "kind": "comparison-test",
+      "population": "Jameson, evaluable patients with untreated metastatic pancreatic ductal adenocarcinoma receiving gemcitabine, nab-paclitaxel and cisplatin",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        "Supervised ketogenic diet",
+        "Usual diet"
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Outcome | Non‐MSKD (n = 16) | MSKD (n = 16) | p two‐sided | p one‐sided"
+      },
+      "hypothesisTest": {
+        "test": "Log-rank",
+        "pValue": 0.091,
+        "sidedness": "one-sided"
+      },
+      "groupSizes": [
+        {
+          "group": "Supervised ketogenic diet",
+          "n": 16
+        },
+        {
+          "group": "Usual diet",
+          "n": 16
+        }
+      ],
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "analysisSet": "modified-intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12980701/",
+        "location": "Table 3, PFS",
+        "text": "Log‐rank test |  |  | .182 | .091"
+      }
+    },
+    {
+      "id": "41817106-pfs-events",
+      "cohort": "p581-jameson",
+      "endpoint": "Progression-free survival events",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "population": "Jameson, evaluable patients with untreated metastatic pancreatic ductal adenocarcinoma receiving gemcitabine, nab-paclitaxel and cisplatin",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Supervised ketogenic diet",
+          "numerator": 8,
+          "denominator": 16
+        },
+        {
+          "group": "Usual diet",
+          "numerator": 10,
+          "denominator": 16
+        }
+      ],
+      "assessment": "At survival analysis",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Outcome | Non‐MSKD (n = 16) | MSKD (n = 16) | p two‐sided | p one‐sided"
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "analysisSet": "modified-intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12980701/",
+        "location": "Table 3, PFS",
+        "text": "Failure, n (%) | 10 (62.5%) | 8 (50.0%)"
+      }
+    },
+    {
+      "id": "41817106-os-hr",
+      "cohort": "p581-jameson",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "population": "Jameson, evaluable patients with untreated metastatic pancreatic ductal adenocarcinoma receiving gemcitabine, nab-paclitaxel and cisplatin",
+      "groupBasis": "assigned-treatment",
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Fifty‐six patients with untreated metastatic PDAC were consented, of which 41 were eligible and 36 were enrolled and randomized (Figure 1). Among 32 evaluable patients (median age 65.9 years; 53% male), 16 were randomized to each arm."
+      },
+      "group": "Supervised ketogenic diet",
+      "referenceGroup": "Usual diet",
+      "measure": "hazard-ratio",
+      "estimate": 0.58,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.25,
+        "upper": 1.37
+      },
+      "model": {
+        "type": "cox"
+      },
+      "hypothesisTest": {
+        "pValue": 0.107,
+        "sidedness": "one-sided"
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "nAnalysed": 32,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12980701/",
+        "location": "Results, efficacy and survival outcomes",
+        "text": "Furthermore, patients in the MSKD arm had an improved median OS compared to those on the non‐MSKD arm, 13.7 versus 10.2 months, HR 0.58 (95% CI 0.25–1.37, one‐sided p = .107) (Figure 3)."
+      }
+    },
+    {
+      "id": "41817106-os",
+      "cohort": "p581-jameson",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "population": "Jameson, evaluable patients with untreated metastatic pancreatic ductal adenocarcinoma receiving gemcitabine, nab-paclitaxel and cisplatin",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Supervised ketogenic diet",
+          "n": 16,
+          "median": 13.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.1,
+            "upper": "not-estimable"
+          }
+        },
+        {
+          "group": "Usual diet",
+          "n": 16,
+          "median": 10.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.7,
+            "upper": 16
+          }
+        }
+      ],
+      "unit": "months",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Outcome | Non‐MSKD (n = 16) | MSKD (n = 16) | p two‐sided | p one‐sided"
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12980701/",
+        "location": "Table 3, OS",
+        "text": "Median survival (95% CI), months | 10.2 (4.7–16.0) | 13.7 (9.1– a )"
+      }
+    },
+    {
+      "id": "41817106-os-test",
+      "cohort": "p581-jameson",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "comparison-test",
+      "population": "Jameson, evaluable patients with untreated metastatic pancreatic ductal adenocarcinoma receiving gemcitabine, nab-paclitaxel and cisplatin",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        "Supervised ketogenic diet",
+        "Usual diet"
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Outcome | Non‐MSKD (n = 16) | MSKD (n = 16) | p two‐sided | p one‐sided"
+      },
+      "hypothesisTest": {
+        "test": "Log-rank",
+        "pValue": 0.104,
+        "sidedness": "one-sided"
+      },
+      "groupSizes": [
+        {
+          "group": "Supervised ketogenic diet",
+          "n": 16
+        },
+        {
+          "group": "Usual diet",
+          "n": 16
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12980701/",
+        "location": "Table 3, OS",
+        "text": "Log‐rank test |  |  | .209 | .104"
+      }
+    },
+    {
+      "id": "41817106-os-events",
+      "cohort": "p581-jameson",
+      "endpoint": "Overall survival events",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "population": "Jameson, evaluable patients with untreated metastatic pancreatic ductal adenocarcinoma receiving gemcitabine, nab-paclitaxel and cisplatin",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Supervised ketogenic diet",
+          "numerator": 9,
+          "denominator": 16
+        },
+        {
+          "group": "Usual diet",
+          "numerator": 13,
+          "denominator": 16
+        }
+      ],
+      "assessment": "At survival analysis",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Outcome | Non‐MSKD (n = 16) | MSKD (n = 16) | p two‐sided | p one‐sided"
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12980701/",
+        "location": "Table 3, OS",
+        "text": "Failure, n (%) | 13 (81.2%) | 9 (56.2%)"
+      }
+    },
+    {
+      "id": "41817106-pr",
+      "cohort": "p581-jameson",
+      "endpoint": "Partial response",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "population": "Jameson, evaluable patients with untreated metastatic pancreatic ductal adenocarcinoma receiving gemcitabine, nab-paclitaxel and cisplatin",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Supervised ketogenic diet",
+          "numerator": 11,
+          "denominator": 16
+        },
+        {
+          "group": "Usual diet",
+          "numerator": 5,
+          "denominator": 16
+        }
+      ],
+      "assessment": "Best RECIST response",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Outcome | Non‐MSKD (n = 16) | MSKD (n = 16) | p two‐sided | p one‐sided"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12980701/",
+        "location": "Table 3",
+        "text": "Partial response | 5 (31.2%) | 11 (68.8%)"
+      }
+    },
+    {
+      "id": "41817106-dcr",
+      "cohort": "p581-jameson",
+      "endpoint": "Disease control at 9 weeks",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "population": "Jameson, evaluable patients with untreated metastatic pancreatic ductal adenocarcinoma receiving gemcitabine, nab-paclitaxel and cisplatin",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Supervised ketogenic diet",
+          "numerator": 15,
+          "denominator": 16
+        },
+        {
+          "group": "Usual diet",
+          "numerator": 14,
+          "denominator": 16
+        }
+      ],
+      "assessment": "At 9 weeks including two earlier scans",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Outcome | Non‐MSKD (n = 16) | MSKD (n = 16) | p two‐sided | p one‐sided"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12980701/",
+        "location": "Table 3",
+        "text": "DCR at 9 weeks c | 14 (87.5%) | 15 (93.8%)"
+      }
+    },
+    {
+      "id": "41817106-stop",
+      "cohort": "p581-jameson",
+      "endpoint": "Diet discontinuation due to adverse events",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "population": "Jameson, evaluable patients with untreated metastatic pancreatic ductal adenocarcinoma receiving gemcitabine, nab-paclitaxel and cisplatin",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Supervised ketogenic diet",
+          "numerator": 0,
+          "denominator": 16
+        }
+      ],
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Fifty‐six patients with untreated metastatic PDAC were consented, of which 41 were eligible and 36 were enrolled and randomized (Figure 1). Among 32 evaluable patients (median age 65.9 years; 53% male), 16 were randomized to each arm."
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12980701/",
+        "location": "Discussion",
+        "text": "no patients assigned to the MSKD discontinued the diet because of adverse events"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "Jameson, evaluable patients with untreated metastatic pancreatic ductal adenocarcinoma receiving gemcitabine, nab-paclitaxel and cisplatin",
+      "groupBasis": "assigned-treatment",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Usual diet",
+          "denominator": 16
+        },
+        {
+          "group": "Supervised ketogenic diet",
+          "denominator": 16
+        }
+      ],
+      "events": [
+        {
+          "term": "Anemia",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Usual diet",
+              "n": 9
+            },
+            {
+              "group": "Supervised ketogenic diet",
+              "n": 6
+            }
+          ]
+        },
+        {
+          "term": "Neutrophil count decreased",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Usual diet",
+              "n": 6
+            },
+            {
+              "group": "Supervised ketogenic diet",
+              "n": 8
+            }
+          ]
+        },
+        {
+          "term": "Febrile neutropenia",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Usual diet",
+              "n": 1
+            },
+            {
+              "group": "Supervised ketogenic diet",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Platelet count decreased",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Usual diet",
+              "n": 13
+            },
+            {
+              "group": "Supervised ketogenic diet",
+              "n": 9
+            }
+          ]
+        },
+        {
+          "term": "WBC decreased",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Usual diet",
+              "n": 2
+            },
+            {
+              "group": "Supervised ketogenic diet",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "term": "Dehydration",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Usual diet",
+              "n": 0
+            },
+            {
+              "group": "Supervised ketogenic diet",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12980701/",
+        "location": "Table 2",
+        "text": "Anemia 9 (56.3%) 6 (37.5%) Neutrophil count decreased 6 (37.5%) 8 (50%) Febrile neutropenia 1 (6.2%) 0 Platelet count decreased 13 (81.2%) 9 (56.2%) WBC decreased 2 (12.5%) 2 (12.5%) Dehydration 0 1 (6.2%)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Among 32 evaluable patients (median age 65.9 years; 53% male), 16 were randomized to each arm.…When examining Grade ≥ 3 chemotherapy‐related AEs between the groups"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "Jameson, evaluable patients with untreated metastatic pancreatic ductal adenocarcinoma receiving gemcitabine, nab-paclitaxel and cisplatin",
+      "groupBasis": "assigned-treatment",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Usual diet",
+          "denominator": 16
+        },
+        {
+          "group": "Supervised ketogenic diet",
+          "denominator": 16
+        }
+      ],
+      "events": [
+        {
+          "term": "Hypokalemia",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Usual diet",
+              "n": 2
+            },
+            {
+              "group": "Supervised ketogenic diet",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "term": "Hyponatremia",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Usual diet",
+              "n": 1
+            },
+            {
+              "group": "Supervised ketogenic diet",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Hypophosphatemia",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Usual diet",
+              "n": 1
+            },
+            {
+              "group": "Supervised ketogenic diet",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Peripheral sensory neuropathy",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Usual diet",
+              "n": 0
+            },
+            {
+              "group": "Supervised ketogenic diet",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "term": "Hematuria",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Usual diet",
+              "n": 1
+            },
+            {
+              "group": "Supervised ketogenic diet",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Pulmonary embolism",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Usual diet",
+              "n": 0
+            },
+            {
+              "group": "Supervised ketogenic diet",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12980701/",
+        "location": "Table 2",
+        "text": "Hypokalemia 2 (12.5%) 1 (6.2%) Hyponatremia 1 (6.2%) 0 Hypophosphatemia 1 (6.2%) 0 Peripheral sensory neuropathy 0 1 (6.2%) Hematuria 1 (6.2%) 0 Pulmonary embolism 0 1 (6.2%)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Among 32 evaluable patients (median age 65.9 years; 53% male), 16 were randomized to each arm.…When examining Grade ≥ 3 chemotherapy‐related AEs between the groups"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "Jameson, evaluable patients with untreated metastatic pancreatic ductal adenocarcinoma receiving gemcitabine, nab-paclitaxel and cisplatin",
+      "groupBasis": "assigned-treatment",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Usual diet",
+          "denominator": 16
+        },
+        {
+          "group": "Supervised ketogenic diet",
+          "denominator": 16
+        }
+      ],
+      "events": [
+        {
+          "term": "Sepsis",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Usual diet",
+              "n": 1
+            },
+            {
+              "group": "Supervised ketogenic diet",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Colitis",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Usual diet",
+              "n": 1
+            },
+            {
+              "group": "Supervised ketogenic diet",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Diarrhea",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Usual diet",
+              "n": 3
+            },
+            {
+              "group": "Supervised ketogenic diet",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "GI hemorrhage",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Usual diet",
+              "n": 1
+            },
+            {
+              "group": "Supervised ketogenic diet",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Intra‐abdominal hemorrhage",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Usual diet",
+              "n": 1
+            },
+            {
+              "group": "Supervised ketogenic diet",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Nausea",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Usual diet",
+              "n": 0
+            },
+            {
+              "group": "Supervised ketogenic diet",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12980701/",
+        "location": "Table 2",
+        "text": "Sepsis 1 (6.2%) 0 Colitis 1 (6.2%) 0 Diarrhea 3 (18.8%) 0 GI hemorrhage 1 (6.2%) 0 Intra‐abdominal hemorrhage 1 (6.2%) 0 Nausea 0 1 (6.2%)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Among 32 evaluable patients (median age 65.9 years; 53% male), 16 were randomized to each arm.…When examining Grade ≥ 3 chemotherapy‐related AEs between the groups"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "Jameson, evaluable patients with untreated metastatic pancreatic ductal adenocarcinoma receiving gemcitabine, nab-paclitaxel and cisplatin",
+      "groupBasis": "assigned-treatment",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Usual diet",
+          "denominator": 16
+        },
+        {
+          "group": "Supervised ketogenic diet",
+          "denominator": 16
+        }
+      ],
+      "events": [
+        {
+          "term": "Vomiting",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Usual diet",
+              "n": 0
+            },
+            {
+              "group": "Supervised ketogenic diet",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "term": "Aspartate transaminase increased",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Usual diet",
+              "n": 0
+            },
+            {
+              "group": "Supervised ketogenic diet",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "term": "Fatigue",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Usual diet",
+              "n": 0
+            },
+            {
+              "group": "Supervised ketogenic diet",
+              "n": 1
+            }
+          ]
+        },
+        {
+          "term": "Mucosal inflammation",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Usual diet",
+              "n": 1
+            },
+            {
+              "group": "Supervised ketogenic diet",
+              "n": 0
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12980701/",
+        "location": "Table 2",
+        "text": "Vomiting 0 1 (6.2%) Aspartate transaminase increased 0 1 (6.2%) Fatigue 0 1 (6.2%) Mucosal inflammation 1 (6.2%) 0"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Among 32 evaluable patients (median age 65.9 years; 53% male), 16 were randomized to each arm.…When examining Grade ≥ 3 chemotherapy‐related AEs between the groups"
+      }
+    }
+  ]
+}

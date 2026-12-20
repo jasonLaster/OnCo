@@ -280,6 +280,13 @@ a new ID. In the trace, check for a successful source read between the two decis
 and follow its ID into the revised arguments. These are workflow diagnostics. The
 judge sees the same chart and answer rubric in both conditions.
 
+Runs marked **patient questions** also ask the model to reconcile chart entries
+and record missing facts in `create_decision.patientQuestions`. Each entry names
+who to ask, what to check and how the answer could change the decision. Use
+`revises` to link a revision to a prior draft in the same session. Its questions
+are carried forward by `evaluate_decision`. A paper lookup cannot resolve them.
+The judge receives neither the questions nor the trace.
+
 Each writable answer gets a fresh random session key. Only its MCP process owns the
 derived graph. Reconnecting requires the same key and local audit. The model cannot
 supply a key. At most 12 draft claims and decisions can be added per answer. Existing

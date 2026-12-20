@@ -146,7 +146,9 @@ export function reason(name: string, a: Args, session?: GraphSession) {
       if (session?.has(model.id)) {
         // Draft decisions compare arguments only. Do not imply medical eligibility
         // or safety from a model authored without validated patient gates.
+        const patientQuestions = session.patientQuestions(model.id);
         return { id: model.id, title: model.title,
+          ...(patientQuestions?.length && { patientQuestions }),
           status: "Unreviewed session comparison. No eligibility, treatment or safety assessment.",
           options: evaluateDecision(g, model, model.situation).map(({ id, label, argumentsFor, argumentsAgainst }) =>
             ({ id, label, argumentsFor, argumentsAgainst })) };

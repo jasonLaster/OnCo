@@ -35,7 +35,7 @@ const spec = new Map([
     id: key, view: z.enum(["map", "full"]).optional(),
   }, true)],
   ["create_claim", tool(full, "Create a session-only inference from opened claims. Use a unique draft- prefixed kebab-case id and state a limitation.", claimInput.shape)],
-  ["create_decision", tool(full, "Compare 2–5 choices using a unique draft- prefixed modelId. Link opened claim IDs under supports or opposes for each option, including a draft claim. Use [] for an empty side. No treatment or safety validation.", decisionInput.shape)],
+  ["create_decision", tool(full, "Compare 2–5 choices using a unique draft- prefixed modelId. Link opened claim IDs under supports or opposes for each option, including a draft claim. Use [] for an empty side. Add patientQuestions for unknowns only the patient or care team can settle (ask = who, question = what to check, impact = how it changes the choice). Set revises to a previous draft decision ID to inherit its open questions. No treatment or safety validation.", decisionInput.shape)],
   ["get_cohort", tool(full, "Read population relationships and protocol eligibility.", { id: key }, true)],
   ["get_supersession", tool(full, "Trace earlier and later estimates by result ID or PMID.", { resultIdOrPmid: key }, true)],
   ["evaluate_decision", tool(full, "Compare options and validate each plan. Supply modelId alone to see acceptable situation fields and options. Supply modelId and fieldQuery alone to find categorical input names and values by substring. Situation uses cancer ID and arrays of categorical values. Atoms are measurements or history.", {

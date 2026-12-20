@@ -10,7 +10,13 @@ const refs = z.array(ref).max(6);
 export const claimInput = z.strictObject({
   id: draftId, statement: text, premises: refs.min(1), limitation: text,
 });
+const patientQuestion = z.strictObject({
+  ask: text, question: text, impact: text,
+});
+type PatientQuestion = z.infer<typeof patientQuestion>;
 export const decisionInput = z.strictObject({
+  revises: draftId.optional(),
+  patientQuestions: z.array(patientQuestion).max(4).optional(),
   modelId: draftId, title: text,
   options: z.array(z.strictObject({
     id: ref, label: text, supports: refs, opposes: refs,
@@ -25,6 +31,12 @@ export class DraftError extends Error {}
 export class GraphSession {
   private opened = new Set<string>();
   private created = new Set<string>();
+  // Patient-specific unknowns are neither claims nor evidence. Literature
+  // lookups cannot close them. Each revision retains its parent's questions.
+  private questions = new Map<string, readonly PatientQuestion[]>();
+
+  patientQuestions(modelId: string) { return this.questions.get(modelId); }
+
   graph: ArgumentGraph;
   models: DecisionModel[];
   constructor(readonly key: string, base: ArgumentGraph, models: DecisionModel[]) {
@@ -77,7 +89,14 @@ export class GraphSession {
         return { id: o.id, label: o.label, appliesTo: situation,
           argumentsFor: o.supports.map(argument), argumentsAgainst: o.opposes.map(argument) };
       });
+      const inherited = draft.revises ? this.questions.get(draft.revises) : [];
+      if (!inherited) throw new DraftError("Revise a decision from this session.");
+      const questions = new Map(inherited.map(q => [q.question, q]));
+      for (const q of draft.patientQuestions ?? []) {
+        if (!questions.has(q.question)) questions.set(q.question, q);
+      }
       this.models.push(DecisionModelSchema.parse({ id, title: draft.title, situation, options }));
+      this.questions.set(id, [...questions.values()]);
     }
     this.created.add(id);
     return { id, status: "Unreviewed session draft", next: tool === "create_claim" ? "get_claim" : "evaluate_decision" };

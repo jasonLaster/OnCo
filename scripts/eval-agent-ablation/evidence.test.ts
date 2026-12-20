@@ -105,6 +105,8 @@ test("early decision drafting stays confined to writable Graph sessions", () => 
   const writable = systemPrompt("full-graph", undefined, true);
   expect(writable.startsWith(control + "\n\n")).toBe(true);
   expect(control).not.toContain("create_decision");
+  expect(control).not.toContain("patientQuestions");
+  expect(writable).toMatch(/patientQuestions[\s\S]*revises/);
   expect(writable).toMatch(/create_decision.*evaluate_decision[\s\S]*counterevidence[\s\S]*revised decision.*evaluate_decision/);
   expect(systemPrompt("entities", undefined, true)).toBe(systemPrompt("entities"));
   const suite = byId.get("agent-ablation")!;
@@ -629,7 +631,8 @@ test("graph writes are opt-in, answer-scoped, bounded, and never count as eviden
     },
   } as unknown as Graph;
   const claim = { id: "draft-summary", statement:"Inference", limitation:"Uncertain", premises:["source"] };
-  const decision = { modelId:"draft-choice", title:"Choice", options:[
+  const question = { ask: "Care team", question: "What is still pending?", impact: "Could change the choice" };
+  const decision = { modelId:"draft-choice", title:"Choice", patientQuestions:[question], options:[
     {id:"a",label:"A",supports:[claim.id],opposes:[]}, {id:"b",label:"B",supports:[],opposes:["source"]},
   ] };
   const session = new GraphSession("one",base,[]);
@@ -648,12 +651,20 @@ test("graph writes are opt-in, answer-scoped, bounded, and never count as eviden
   const fresh = new GraphSession("two", base, []);
   fresh.restore(events);
   expect(fresh.models).toHaveLength(0);
+  expect(fresh.patientQuestions(decision.modelId)).toBeUndefined();
+  const revision = { ...decision, modelId: "draft-revision", revises: decision.modelId };
+  expect(() => session.create("create_decision", { ...revision, revises: claim.id })).toThrow(/this session/);
+  expect(() => session.create("create_decision", { ...revision, patientQuestions: [{ ...question, impact: "" }] })).toThrow();
+  const extra = { ...question, question: "When will the result arrive?" };
+  session.create("create_decision", { ...revision, patientQuestions: [question, extra] });
+  expect(session.patientQuestions(revision.modelId)).toEqual([question, extra]);
+  expect(session.patientQuestions(decision.modelId)).toEqual([question]);
   expect(fresh.graph.claims.has(claim.id)).toBe(false);
   expect(base.claims.size).toBe(1);
   const audit = toolAudit("full-graph",[...events,{...events[0],draftRead:true}]);
   expect(audit.graphReads).toBe(1);
   expect(JSON.stringify(audit)).not.toContain("sessionKey");
-  for(let i=0;i<10;i++) session.create("create_claim",{...claim,id:"draft-"+i});
+  for(let i=0;i<9;i++) session.create("create_claim",{...claim,id:"draft-"+i});
   expect(() => session.create("create_claim",{...claim,id:"draft-over"})).toThrow(/limit/);
 });
 

@@ -1,0 +1,66 @@
+{
+  "pmid": "41836225",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Hormone receptor-positive": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Triple-negative": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "BRCA mutation": {
+      "decision": "characteristic",
+      "characteristic": "biomarker"
+    },
+    "Negative test": {
+      "decision": "characteristic",
+      "characteristic": "biomarker"
+    },
+    "Unknown result": {
+      "decision": "characteristic",
+      "characteristic": "biomarker"
+    }
+  },
+  "endpoints": {
+    "BRCA testing before metastatic diagnosis": {
+      "decision": "none"
+    },
+    "BRCA mutation prevalence by receptor status": {
+      "decision": "none"
+    },
+    "Definitive surgery": {
+      "decision": "none"
+    },
+    "Breast-conserving": {
+      "decision": "none"
+    },
+    "Mastectomy": {
+      "decision": "none"
+    },
+    "Radiation to primary site": {
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
+      "evidence": "Overall, 1371 of 1985 patients (69%) received radiation at the primary site, most of them in the adjuvant setting (1330, 97%; Table 3)."
+    },
+    "Neoadjuvant only systemic therapy": {
+      "decision": "none"
+    },
+    "Adjuvant only systemic therapy": {
+      "decision": "none"
+    },
+    "Neoadjuvant + adjuvant systemic therapy": {
+      "decision": "none"
+    },
+    "No recorded neoadjuvant or adjuvant systemic therapy": {
+      "decision": "none"
+    },
+    "Adjuvant therapy by receptor status": {
+      "decision": "none"
+    },
+    "Adjuvant olaparib regimen": {
+      "decision": "none"
+    }
+  }
+}

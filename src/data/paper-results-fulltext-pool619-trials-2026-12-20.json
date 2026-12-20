@@ -1,0 +1,2111 @@
+{
+  "37796513": [
+    {
+      "id": "37796513-os-hr",
+      "cohort": "p554-r301-itt",
+      "population": "RATIONALE-301, systemic therapy-naive adults with unresectable hepatocellular carcinoma (BCLC stage B or C, Child-Pugh class A, ECOG PS 0 to 1)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Tislelizumab",
+      "referenceGroup": "Sorafenib",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "region (Asia vs rest of world)",
+          "macrovascular invasion and/or extrahepatic spread",
+          "etiology (hepatitis C virus vs other)",
+          "ECOG performance status (0 vs 1)"
+        ]
+      },
+      "estimate": 0.85,
+      "confidenceInterval": {
+        "lower": 0.71,
+        "upper": 1.02,
+        "levelPercent": 95.003
+      },
+      "hypothesisTest": {
+        "testType": "non-inferiority",
+        "margin": 1.08,
+        "marginScale": "hazard-ratio",
+        "test": "stratified Cox proportional hazards model"
+      },
+      "nAnalysed": 674,
+      "followUp": {
+        "statistic": "minimum",
+        "value": 33,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true,
+        "note": "242 deaths (70.8%) in the tislelizumab arm and 255 (76.8%) in the sorafenib arm; final analysis. Superiority of OS was not met (1-sided P = .04 vs prespecified 1-sided alpha 0.0223)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10557031/",
+        "location": "Results › Efficacy",
+        "text": "The number of deaths in the tislelizumab and sorafenib arms were 242 (70.8%) and 255 (76.8%), respectively. The study met its primary end point of OS noninferiority with tislelizumab vs sorafenib in the ITT analysis set (HR, 0.85 [95.003% CI, 0.71-1.02]; noninferiority margin upper limit of 95.003% CI for HR <1.08). Median OS was 15.9 (95% CI, 13.2-19.7) months in the tislelizumab arm vs 14.1 (95% CI, 12.6-17.4) months in the sorafenib arm (Figure 2A). Superiority of OS for tislelizumab vs sorafenib was not met (1-sided P = .04)."
+      },
+      "context": {
+        "location": "Results › Patients and Treatment",
+        "text": "Between December 27, 2017, and October 2, 2019, 674 patients were randomized to treatment and included in the ITT analysis set (342 in the tislelizumab arm and 332 in the sorafenib arm) (Figure 1). … At the time of data cutoff (July 11, 2022), minimum study follow-up time, defined as the time between the date of cutoff to the last patient randomized, was 33 months in both treatment arms."
+      }
+    },
+    {
+      "id": "37796513-os-median",
+      "cohort": "p554-r301-itt",
+      "population": "RATIONALE-301, systemic therapy-naive adults with unresectable hepatocellular carcinoma (BCLC stage B or C, Child-Pugh class A, ECOG PS 0 to 1)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 674,
+      "followUp": {
+        "statistic": "minimum",
+        "value": 33,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true,
+        "note": "242 deaths (70.8%) in tislelizumab arm and 255 (76.8%) in sorafenib arm at final analysis"
+      },
+      "groups": [
+        {
+          "group": "Tislelizumab",
+          "n": 342,
+          "median": 15.9,
+          "confidenceInterval": {
+            "lower": 13.2,
+            "upper": 19.7,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Sorafenib",
+          "n": 332,
+          "median": 14.1,
+          "confidenceInterval": {
+            "lower": 12.6,
+            "upper": 17.4,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "prespecifiedAlpha": 0.0223,
+        "testType": "superiority",
+        "test": "stratified log-rank test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10557031/",
+        "location": "Results › Efficacy",
+        "text": "The number of deaths in the tislelizumab and sorafenib arms were 242 (70.8%) and 255 (76.8%), respectively. The study met its primary end point of OS noninferiority with tislelizumab vs sorafenib in the ITT analysis set (HR, 0.85 [95.003% CI, 0.71-1.02]; noninferiority margin upper limit of 95.003% CI for HR <1.08). Median OS was 15.9 (95% CI, 13.2-19.7) months in the tislelizumab arm vs 14.1 (95% CI, 12.6-17.4) months in the sorafenib arm (Figure 2A). Superiority of OS for tislelizumab vs sorafenib was not met (1-sided P = .04)."
+      },
+      "context": {
+        "location": "Methods › Statistical Analysis; Results › Patients and Treatment",
+        "text": "Superiority of OS between treatment arms was claimed at 1-sided P < .0223. … Between December 27, 2017, and October 2, 2019, 674 patients were randomized to treatment and included in the ITT analysis set (342 in the tislelizumab arm and 332 in the sorafenib arm) (Figure 1). … At the time of data cutoff (July 11, 2022), minimum study follow-up time, defined as the time between the date of cutoff to the last patient randomized, was 33 months in both treatment arms."
+      }
+    },
+    {
+      "id": "37796513-os-24m",
+      "cohort": "p554-r301-itt",
+      "population": "RATIONALE-301, systemic therapy-naive adults with unresectable hepatocellular carcinoma (BCLC stage B or C, Child-Pugh class A, ECOG PS 0 to 1)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "nAnalysed": 674,
+      "followUp": {
+        "statistic": "minimum",
+        "value": 33,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Tislelizumab",
+          "n": 342,
+          "percent": 39.0
+        },
+        {
+          "group": "Sorafenib",
+          "n": 332,
+          "percent": 31.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10557031/",
+        "location": "Results › Efficacy",
+        "text": "Overall survival rates with tislelizumab (calculated using Kaplan-Meier estimate and Greenwood formula) were similar to those with sorafenib at 12 months and numerically higher than those for sorafenib at both 24 months (39.0% vs 31.8%) and 36 months (29.2% vs 20.3%) (Figure 2A)."
+      },
+      "context": {
+        "location": "Results › Patients and Treatment",
+        "text": "Between December 27, 2017, and October 2, 2019, 674 patients were randomized to treatment and included in the ITT analysis set (342 in the tislelizumab arm and 332 in the sorafenib arm) (Figure 1). … At the time of data cutoff (July 11, 2022), minimum study follow-up time, defined as the time between the date of cutoff to the last patient randomized, was 33 months in both treatment arms."
+      }
+    },
+    {
+      "id": "37796513-os-36m",
+      "cohort": "p554-r301-itt",
+      "population": "RATIONALE-301, systemic therapy-naive adults with unresectable hepatocellular carcinoma (BCLC stage B or C, Child-Pugh class A, ECOG PS 0 to 1)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 36,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "nAnalysed": 674,
+      "followUp": {
+        "statistic": "minimum",
+        "value": 33,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Tislelizumab",
+          "n": 342,
+          "percent": 29.2
+        },
+        {
+          "group": "Sorafenib",
+          "n": 332,
+          "percent": 20.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10557031/",
+        "location": "Results › Efficacy",
+        "text": "Overall survival rates with tislelizumab (calculated using Kaplan-Meier estimate and Greenwood formula) were similar to those with sorafenib at 12 months and numerically higher than those for sorafenib at both 24 months (39.0% vs 31.8%) and 36 months (29.2% vs 20.3%) (Figure 2A)."
+      },
+      "context": {
+        "location": "Results › Patients and Treatment",
+        "text": "Between December 27, 2017, and October 2, 2019, 674 patients were randomized to treatment and included in the ITT analysis set (342 in the tislelizumab arm and 332 in the sorafenib arm) (Figure 1). … At the time of data cutoff (July 11, 2022), minimum study follow-up time, defined as the time between the date of cutoff to the last patient randomized, was 33 months in both treatment arms."
+      }
+    },
+    {
+      "id": "37796513-os-subgroups",
+      "cohort": "p554-r301-itt",
+      "population": "RATIONALE-301, systemic therapy-naive adults with unresectable hepatocellular carcinoma (BCLC stage B or C, Child-Pugh class A, ECOG PS 0 to 1)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "effect-modification-claim",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "contrast": "Tislelizumab versus sorafenib",
+      "modifier": "Baseline demographic and disease subgroups",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Geographic region and etiology subgroups (eFigure 2)",
+        "Baseline disease burden and ECOG performance status subgroups (eFigure 2)"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "eFigure 2 in Supplement 1 (image-only forest plot without verifiable text layer)",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10557031/",
+        "location": "Results › Efficacy",
+        "text": "The OS results observed in the overall population were consistent across all subgroups analyzed (nonprespecified analysis) based on the HR estimates (eFigure 2 in Supplement 1)."
+      }
+    },
+    {
+      "id": "37796513-pfs-hr",
+      "cohort": "p554-r301-itt",
+      "population": "RATIONALE-301, systemic therapy-naive adults with unresectable hepatocellular carcinoma (BCLC stage B or C, Child-Pugh class A, ECOG PS 0 to 1)",
+      "endpoint": "Progression-free survival by blinded independent review committee",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Tislelizumab",
+      "referenceGroup": "Sorafenib",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "estimate": 1.11,
+      "confidenceInterval": {
+        "lower": 0.92,
+        "upper": 1.33,
+        "levelPercent": 95
+      },
+      "nAnalysed": 674,
+      "followUp": {
+        "statistic": "minimum",
+        "value": 33,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10557031/",
+        "location": "Results › Efficacy",
+        "text": "Median PFS by BIRC was 2.1 (95% CI, 2.1-3.5) months in the tislelizumab arm vs 3.4 (95% CI, 2.2-4.1) months in the sorafenib arm (HR, 1.11 [95% CI, 0.92-1.33]) (Figure 2B)."
+      },
+      "context": {
+        "location": "Results › Patients and Treatment",
+        "text": "Between December 27, 2017, and October 2, 2019, 674 patients were randomized to treatment and included in the ITT analysis set (342 in the tislelizumab arm and 332 in the sorafenib arm) (Figure 1). … At the time of data cutoff (July 11, 2022), minimum study follow-up time, defined as the time between the date of cutoff to the last patient randomized, was 33 months in both treatment arms."
+      }
+    },
+    {
+      "id": "37796513-pfs-median",
+      "cohort": "p554-r301-itt",
+      "population": "RATIONALE-301, systemic therapy-naive adults with unresectable hepatocellular carcinoma (BCLC stage B or C, Child-Pugh class A, ECOG PS 0 to 1)",
+      "endpoint": "Progression-free survival by blinded independent review committee",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 674,
+      "followUp": {
+        "statistic": "minimum",
+        "value": 33,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Tislelizumab",
+          "n": 342,
+          "median": 2.1,
+          "confidenceInterval": {
+            "lower": 2.1,
+            "upper": 3.5,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Sorafenib",
+          "n": 332,
+          "median": 3.4,
+          "confidenceInterval": {
+            "lower": 2.2,
+            "upper": 4.1,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10557031/",
+        "location": "Results › Efficacy",
+        "text": "Median PFS by BIRC was 2.1 (95% CI, 2.1-3.5) months in the tislelizumab arm vs 3.4 (95% CI, 2.2-4.1) months in the sorafenib arm (HR, 1.11 [95% CI, 0.92-1.33]) (Figure 2B)."
+      },
+      "context": {
+        "location": "Results › Patients and Treatment",
+        "text": "Between December 27, 2017, and October 2, 2019, 674 patients were randomized to treatment and included in the ITT analysis set (342 in the tislelizumab arm and 332 in the sorafenib arm) (Figure 1). … At the time of data cutoff (July 11, 2022), minimum study follow-up time, defined as the time between the date of cutoff to the last patient randomized, was 33 months in both treatment arms."
+      }
+    },
+    {
+      "id": "37796513-orr",
+      "cohort": "p554-r301-itt",
+      "population": "RATIONALE-301, systemic therapy-naive adults with unresectable hepatocellular carcinoma (BCLC stage B or C, Child-Pugh class A, ECOG PS 0 to 1)",
+      "endpoint": "Confirmed objective response rate by blinded independent review committee",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "assessment": "Confirmed response by BIRC per RECIST v1.1 at July 11, 2022 data cutoff",
+      "groups": [
+        {
+          "group": "Tislelizumab",
+          "numerator": 49,
+          "denominator": 342,
+          "percent": 14.3,
+          "confidenceInterval": {
+            "lower": 10.8,
+            "upper": 18.5,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Sorafenib",
+          "numerator": 18,
+          "denominator": 332,
+          "percent": 5.4,
+          "confidenceInterval": {
+            "lower": 3.2,
+            "upper": 8.4,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "difference": {
+        "percentagePoints": 8.28,
+        "confidenceInterval": {
+          "lower": 3.85,
+          "upper": 12.7,
+          "levelPercent": 95
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10557031/",
+        "location": "Table 2",
+        "text": "ORR, No. (%) [95% CI] b | 49 (14.3) [10.8-18.5] | 18 (5.4) [3.2-8.4]"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Tislelizumab (n = 342) | Sorafenib (n = 332)"
+      },
+      "context": {
+        "location": "Results › Efficacy",
+        "text": "Confirmed ORR by BIRC was numerically higher in the tislelizumab arm than in the sorafenib arm (49 [14.3%] vs 18 [5.4%]; ORR difference, 8.28% [95% CI, 3.85%-12.70%]) (Table 2)."
+      }
+    },
+    {
+      "id": "37796513-cr",
+      "cohort": "p554-r301-itt",
+      "population": "RATIONALE-301, systemic therapy-naive adults with unresectable hepatocellular carcinoma (BCLC stage B or C, Child-Pugh class A, ECOG PS 0 to 1)",
+      "endpoint": "Complete response by blinded independent review committee",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "assessment": "Confirmed best overall response by BIRC per RECIST v1.1 at July 11, 2022 data cutoff",
+      "groups": [
+        {
+          "group": "Tislelizumab",
+          "numerator": 10,
+          "denominator": 342,
+          "percent": 2.9
+        },
+        {
+          "group": "Sorafenib",
+          "numerator": 1,
+          "denominator": 332,
+          "percent": 0.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10557031/",
+        "location": "Table 2",
+        "text": "Complete response | 10 (2.9) | 1 (0.3)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Tislelizumab (n = 342) | Sorafenib (n = 332)"
+      }
+    },
+    {
+      "id": "37796513-dor-median",
+      "cohort": "p619-r301-responders",
+      "population": "RATIONALE-301, patients with a confirmed objective response by BIRC",
+      "endpoint": "Duration of response by blinded independent review committee",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "groupBasis": "observed-outcome",
+      "subgroup": {
+        "definition": "Patients with a confirmed objective response by BIRC",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "p554-r301-itt"
+      },
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "first-response",
+      "reader": "central",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Tislelizumab",
+          "n": 49,
+          "median": 36.1,
+          "confidenceInterval": {
+            "lower": 16.8,
+            "upper": "not-estimable",
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Sorafenib",
+          "n": 18,
+          "median": 11.0,
+          "confidenceInterval": {
+            "lower": 6.2,
+            "upper": 14.7,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10557031/",
+        "location": "Results › Efficacy",
+        "text": "Tislelizumab was associated with more durable responses compared with sorafenib (median DOR, 36.1 [95% CI, 16.8 to not evaluable] months vs 11.0 [95% CI, 6.2-14.7] months) (eFigure 3 in Supplement 1), and the median time to response was approximately half that with sorafenib (2.2 [range, 1.8-24.4] months vs 4.0 [range, 1.9-13.2] months)."
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Patients with treatment response, No. | 49 | 18"
+      }
+    },
+    {
+      "id": "37796513-teae-grade3plus",
+      "cohort": "p619-r301-safety",
+      "population": "RATIONALE-301 safety analysis set (patients receiving at least one dose of study drug)",
+      "endpoint": "Grade 3 or higher treatment-emergent adverse events",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety analysis set at July 11, 2022 data cutoff",
+      "nAnalysed": 662,
+      "groups": [
+        {
+          "group": "Tislelizumab",
+          "numerator": 163,
+          "denominator": 338,
+          "percent": 48.2
+        },
+        {
+          "group": "Sorafenib",
+          "numerator": 212,
+          "denominator": 324,
+          "percent": 65.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10557031/",
+        "location": "Results › Safety and Tolerability",
+        "text": "A total of 662 patients were included in the safety analysis set (338 received tislelizumab; 324 received sorafenib). The incidence of TEAEs was similar between treatment arms (Table 3). Grade 3 or greater TEAEs were experienced by 163 patients (48.2%) in the tislelizumab arm vs 212 (65.4%) in the sorafenib arm."
+      }
+    },
+    {
+      "id": "37796513-trae-grade3plus",
+      "cohort": "p619-r301-safety",
+      "population": "RATIONALE-301 safety analysis set (patients receiving at least one dose of study drug)",
+      "endpoint": "Grade 3 or higher treatment-related adverse events",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety analysis set at July 11, 2022 data cutoff",
+      "nAnalysed": 662,
+      "groups": [
+        {
+          "group": "Tislelizumab",
+          "numerator": 75,
+          "denominator": 338,
+          "percent": 22.2
+        },
+        {
+          "group": "Sorafenib",
+          "numerator": 173,
+          "denominator": 324,
+          "percent": 53.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10557031/",
+        "location": "Results › Safety and Tolerability",
+        "text": "Incidence of treatment-related AEs (TRAEs) was 76.6% (n = 259) with tislelizumab vs 96.0% (n = 311) with sorafenib, while 75 (22.2%) and 173 patients (53.4%), respectively, had grade 3 or greater TRAEs."
+      },
+      "context": {
+        "location": "Results › Safety and Tolerability",
+        "text": "A total of 662 patients were included in the safety analysis set (338 received tislelizumab; 324 received sorafenib)."
+      }
+    },
+    {
+      "id": "37796513-teae-disc",
+      "cohort": "p619-r301-safety",
+      "population": "RATIONALE-301 safety analysis set (patients receiving at least one dose of study drug)",
+      "endpoint": "Treatment-emergent adverse events leading to discontinuation",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety analysis set at July 11, 2022 data cutoff",
+      "nAnalysed": 662,
+      "groups": [
+        {
+          "group": "Tislelizumab",
+          "numerator": 37,
+          "denominator": 338,
+          "percent": 10.9
+        },
+        {
+          "group": "Sorafenib",
+          "numerator": 60,
+          "denominator": 324,
+          "percent": 18.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10557031/",
+        "location": "Results › Safety and Tolerability",
+        "text": "Numerically lower proportions of patients discontinued tislelizumab than discontinued sorafenib due to either TEAEs (37 [10.9%] vs 60 [18.5%]) or TRAEs (21 [6.2%] vs 33 [10.2%]), and fewer patients in the tislelizumab arm experienced TEAEs (105 [31.1%] vs 210 [64.8%]) and TRAEs (68 [20.1%] vs 187 [57.7%]) leading to treatment modifications (Table 3)."
+      },
+      "context": {
+        "location": "Results › Safety and Tolerability",
+        "text": "A total of 662 patients were included in the safety analysis set (338 received tislelizumab; 324 received sorafenib)."
+      }
+    },
+    {
+      "id": "37796513-trae-disc",
+      "cohort": "p619-r301-safety",
+      "population": "RATIONALE-301 safety analysis set (patients receiving at least one dose of study drug)",
+      "endpoint": "Treatment-related adverse events leading to discontinuation",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety analysis set at July 11, 2022 data cutoff",
+      "nAnalysed": 662,
+      "groups": [
+        {
+          "group": "Tislelizumab",
+          "numerator": 21,
+          "denominator": 338,
+          "percent": 6.2
+        },
+        {
+          "group": "Sorafenib",
+          "numerator": 33,
+          "denominator": 324,
+          "percent": 10.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10557031/",
+        "location": "Results › Safety and Tolerability",
+        "text": "Numerically lower proportions of patients discontinued tislelizumab than discontinued sorafenib due to either TEAEs (37 [10.9%] vs 60 [18.5%]) or TRAEs (21 [6.2%] vs 33 [10.2%]), and fewer patients in the tislelizumab arm experienced TEAEs (105 [31.1%] vs 210 [64.8%]) and TRAEs (68 [20.1%] vs 187 [57.7%]) leading to treatment modifications (Table 3)."
+      },
+      "context": {
+        "location": "Results › Safety and Tolerability",
+        "text": "A total of 662 patients were included in the safety analysis set (338 received tislelizumab; 324 received sorafenib)."
+      }
+    },
+    {
+      "id": "37796513-trae-death",
+      "cohort": "p619-r301-safety",
+      "population": "RATIONALE-301 safety analysis set (patients receiving at least one dose of study drug)",
+      "endpoint": "Treatment-related adverse events leading to death",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety analysis set at July 11, 2022 data cutoff",
+      "nAnalysed": 662,
+      "groups": [
+        {
+          "group": "Tislelizumab",
+          "numerator": 3,
+          "denominator": 338,
+          "percent": 0.9
+        },
+        {
+          "group": "Sorafenib",
+          "numerator": 2,
+          "denominator": 324,
+          "percent": 0.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10557031/",
+        "location": "Results › Safety and Tolerability",
+        "text": "Treatment-emergent AEs and TRAEs leading to death occurred in 15 (4.4%) and 3 (0.9%) patients, respectively, in the tislelizumab arm and in 17 (5.2%) and 2 (0.6%) patients, respectively, in the sorafenib arm (Table 3)."
+      },
+      "context": {
+        "location": "Results › Safety and Tolerability",
+        "text": "A total of 662 patients were included in the safety analysis set (338 received tislelizumab; 324 received sorafenib)."
+      }
+    },
+    {
+      "id": "37796513-imae-grade3plus",
+      "cohort": "p619-r301-safety",
+      "population": "RATIONALE-301 safety analysis set (patients receiving at least one dose of study drug)",
+      "endpoint": "Grade 3 or higher immune-mediated adverse events",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety analysis set at July 11, 2022 data cutoff",
+      "groups": [
+        {
+          "group": "Tislelizumab",
+          "numerator": 28,
+          "denominator": 338,
+          "percent": 8.3
+        },
+        {
+          "group": "Sorafenib",
+          "numerator": 0,
+          "denominator": 324
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10557031/",
+        "location": "Table 3",
+        "text": "Grade ≥3 | 28 (8.3) | 0"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Tislelizumab (n = 338) | Sorafenib (n = 324)"
+      }
+    }
+  ],
+  "37801315": [
+    {
+      "id": "37801315-high-risk-shr",
+      "cohort": "p619-dfci05043-all",
+      "population": "DFCI 05-043, men with nonmetastatic unfavorable-risk prostate cancer treated with ADT and radiotherapy with or without docetaxel",
+      "endpoint": "Time to PSA failure",
+      "endpointDefinition": "Time from randomization to earliest date of PSA nadir plus 2 ng/mL or initiation of salvage therapies; non-prostate cancer deaths treated as competing events",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "High-risk category (age <70 years, PSA >=10 ng/mL, and Gleason score 8 to 10)",
+      "referenceGroup": "Low-risk category",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "fine-gray",
+        "covariates": [
+          "risk category",
+          "clinical T category",
+          "ECOG performance status",
+          "use of pelvic radiotherapy"
+        ]
+      },
+      "estimate": 2.69,
+      "confidenceInterval": {
+        "lower": 1.84,
+        "upper": 3.93,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Fine and Gray competing-risks regression"
+      },
+      "nAnalysed": 350,
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 8.0,
+          "upper": 11.4
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10559177/",
+        "location": "Results › Factors of Time to PSA Failure",
+        "text": "In addition to higher clinical T stage and the use of pelvic radiotherapy, the high risk category (sHR, 2.69; 95% CI, 1.84-3.93; P < .001) was also associated with a shorter time to PSA failure (Table 3)."
+      },
+      "context": {
+        "location": "Results › Patient Characteristics",
+        "text": "The median (IQR) follow-up was 10.2 (8.0-11.4) years. The overall sample size for the primary analysis included a total of 350 patients."
+      }
+    },
+    {
+      "id": "37801315-high-risk-cir-5y",
+      "cohort": "p619-dfci05043-all",
+      "population": "DFCI 05-043, men with nonmetastatic unfavorable-risk prostate cancer treated with ADT and radiotherapy with or without docetaxel",
+      "endpoint": "Cumulative incidence of PSA failure",
+      "endpointDefinition": "Cumulative incidence of PSA failure (PSA nadir plus 2 ng/mL or initiation of salvage therapy), treating non-prostate cancer deaths as competing events",
+      "endpointType": "surrogate",
+      "kind": "landmark-rate",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "competingRisks": "Deaths from non-prostate cancer causes treated as competing events",
+      "nAnalysed": 350,
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 8.0,
+          "upper": 11.4
+        }
+      },
+      "groups": [
+        {
+          "group": "High-risk category (age <70 years, PSA >=10 ng/mL, Gleason 8 to 10)",
+          "percent": 60.5,
+          "confidenceInterval": {
+            "lower": 47.6,
+            "upper": 71.2,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Low-risk category",
+          "percent": 29.0,
+          "confidenceInterval": {
+            "lower": 23.6,
+            "upper": 34.5,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Gray test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10559177/",
+        "location": "Results › Factors of Time to PSA Failure",
+        "text": "As shown in Figure 2, CIR curves of PSA failure were significantly different between the 2 risk categories (5-year CIR: 60.5% ;95% CI, 47.6%-71.2%; vs 29.0%; 95% CI, 23.6%-34.5%; P <.001)."
+      },
+      "context": {
+        "location": "Results › Patient Characteristics",
+        "text": "The median (IQR) follow-up was 10.2 (8.0-11.4) years. The overall sample size for the primary analysis included a total of 350 patients."
+      }
+    },
+    {
+      "id": "37801315-high-risk-cir-3y",
+      "cohort": "p619-dfci05043-high-risk",
+      "population": "DFCI 05-043, high-risk subgroup (age <70 years, PSA >=10 ng/mL, and Gleason score 8 to 10)",
+      "endpoint": "Cumulative incidence of PSA failure",
+      "endpointType": "surrogate",
+      "kind": "landmark-rate",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Age <70 years, baseline PSA >=10 ng/mL, and biopsy Gleason score 8 to 10",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false,
+        "containedIn": "p619-dfci05043-all"
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "competingRisks": "Deaths from non-prostate cancer causes treated as competing events",
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 8.0,
+          "upper": 11.4
+        }
+      },
+      "groups": [
+        {
+          "group": "High-risk category",
+          "n": 72,
+          "percent": 43.8,
+          "confidenceInterval": {
+            "lower": 31.8,
+            "upper": 55.2,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10559177/",
+        "location": "Data Supplement, eTable 2 (jamanetwopen-e2336390-s001.pdf, PDF page 3)",
+        "text": "High risk  47/72  43.8 (31.8-55.2) 60.5 (47.6-71.2)"
+      },
+      "context": {
+        "location": "Results › Patient Characteristics",
+        "text": "The median (IQR) follow-up was 10.2 (8.0-11.4) years. The overall sample size for the primary analysis included a total of 350 patients."
+      }
+    },
+    {
+      "id": "37801315-psa-10-20-shr",
+      "cohort": "p619-dfci05043-all",
+      "population": "DFCI 05-043, men with nonmetastatic unfavorable-risk prostate cancer treated with ADT and radiotherapy with or without docetaxel",
+      "endpoint": "Time to PSA failure",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Baseline PSA 10 to 20 ng/mL",
+      "referenceGroup": "Reference PSA category (4 to <10 ng/mL per Methods and Supplement eTable 2; misprinted as 10-20 in Table 2)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "fine-gray",
+        "covariates": [
+          "age per 5-year increment",
+          "baseline PSA",
+          "biopsy Gleason score",
+          "clinical T category",
+          "ECOG performance status",
+          "use of pelvic radiotherapy"
+        ]
+      },
+      "estimate": 1.98,
+      "confidenceInterval": {
+        "lower": 1.28,
+        "upper": 3.07,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal",
+        "test": "Fine and Gray competing-risks regression"
+      },
+      "nAnalysed": 350,
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 8.0,
+          "upper": 11.4
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10559177/",
+        "location": "Results › Factors of Time to PSA Failure",
+        "text": "Factors significantly associated with a shorter time to PSA failure were higher PSA category (PSA 10 ng/mL to 20 ng/mL: sHR, 1.98; 95% CI, 1.28-3.07; P = .002; and PSA >20 ng/mL: sHR, 3.44; 95% CI, 2.25-5.26; P < .001) and a Gleason score of 8 to 10 (sHR, 2.55; 95% CI, 1.63-3.99; P < .001)."
+      },
+      "context": {
+        "location": "Results › Patient Characteristics",
+        "text": "The median (IQR) follow-up was 10.2 (8.0-11.4) years. The overall sample size for the primary analysis included a total of 350 patients."
+      }
+    },
+    {
+      "id": "37801315-psa-gt20-shr",
+      "cohort": "p619-dfci05043-all",
+      "population": "DFCI 05-043, men with nonmetastatic unfavorable-risk prostate cancer treated with ADT and radiotherapy with or without docetaxel",
+      "endpoint": "Time to PSA failure",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Baseline PSA >20 ng/mL",
+      "referenceGroup": "Reference PSA category (4 to <10 ng/mL per Methods and Supplement eTable 2; misprinted as 10-20 in Table 2)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "adjusted",
+      "estimate": 3.44,
+      "confidenceInterval": {
+        "lower": 2.25,
+        "upper": 5.26,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Fine and Gray competing-risks regression"
+      },
+      "nAnalysed": 350,
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 8.0,
+          "upper": 11.4
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10559177/",
+        "location": "Results › Factors of Time to PSA Failure",
+        "text": "Factors significantly associated with a shorter time to PSA failure were higher PSA category (PSA 10 ng/mL to 20 ng/mL: sHR, 1.98; 95% CI, 1.28-3.07; P = .002; and PSA >20 ng/mL: sHR, 3.44; 95% CI, 2.25-5.26; P < .001) and a Gleason score of 8 to 10 (sHR, 2.55; 95% CI, 1.63-3.99; P < .001)."
+      },
+      "context": {
+        "location": "Results › Patient Characteristics",
+        "text": "The median (IQR) follow-up was 10.2 (8.0-11.4) years. The overall sample size for the primary analysis included a total of 350 patients."
+      }
+    },
+    {
+      "id": "37801315-gleason-8-10-shr",
+      "cohort": "p619-dfci05043-all",
+      "population": "DFCI 05-043, men with nonmetastatic unfavorable-risk prostate cancer treated with ADT and radiotherapy with or without docetaxel",
+      "endpoint": "Time to PSA failure",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Biopsy Gleason score 8 to 10",
+      "referenceGroup": "Biopsy Gleason score 6 or 3+4",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "adjusted",
+      "estimate": 2.55,
+      "confidenceInterval": {
+        "lower": 1.63,
+        "upper": 3.99,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Fine and Gray competing-risks regression"
+      },
+      "nAnalysed": 350,
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 8.0,
+          "upper": 11.4
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10559177/",
+        "location": "Results › Factors of Time to PSA Failure",
+        "text": "Factors significantly associated with a shorter time to PSA failure were higher PSA category (PSA 10 ng/mL to 20 ng/mL: sHR, 1.98; 95% CI, 1.28-3.07; P = .002; and PSA >20 ng/mL: sHR, 3.44; 95% CI, 2.25-5.26; P < .001) and a Gleason score of 8 to 10 (sHR, 2.55; 95% CI, 1.63-3.99; P < .001)."
+      },
+      "context": {
+        "location": "Results › Patient Characteristics",
+        "text": "The median (IQR) follow-up was 10.2 (8.0-11.4) years. The overall sample size for the primary analysis included a total of 350 patients."
+      }
+    },
+    {
+      "id": "37801315-age-per5y-shr",
+      "cohort": "p619-dfci05043-all",
+      "population": "DFCI 05-043, men with nonmetastatic unfavorable-risk prostate cancer treated with ADT and radiotherapy with or without docetaxel",
+      "endpoint": "Time to PSA failure",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Older age",
+      "perUnit": "5 years",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "adjusted",
+      "estimate": 0.82,
+      "confidenceInterval": {
+        "lower": 0.72,
+        "upper": 0.93,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal",
+        "test": "Fine and Gray competing-risks regression"
+      },
+      "nAnalysed": 350,
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 8.0,
+          "upper": 11.4
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10559177/",
+        "location": "Results › Factors of Time to PSA Failure",
+        "text": "Older age was associated with reduced risk for PSA failure (sHR, 0.82; 95% CI, 0.72-0.93; P = .002)."
+      },
+      "context": {
+        "location": "Results › Patient Characteristics; Table 2",
+        "text": "The median (IQR) follow-up was 10.2 (8.0-11.4) years. The overall sample size for the primary analysis included a total of 350 patients. … Age per 5-y increment b | −0.20 | 0.82 (0.72 to 0.93) | .002"
+      }
+    },
+    {
+      "id": "37801315-pelvic-rt-shr",
+      "cohort": "p619-dfci05043-all",
+      "population": "DFCI 05-043, men with nonmetastatic unfavorable-risk prostate cancer treated with ADT and radiotherapy with or without docetaxel",
+      "endpoint": "Time to PSA failure",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pelvic radiotherapy used",
+      "referenceGroup": "No pelvic radiotherapy",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "adjustment": "adjusted",
+      "estimate": 0.58,
+      "confidenceInterval": {
+        "lower": 0.37,
+        "upper": 0.94,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "test": "Fine and Gray competing-risks regression"
+      },
+      "nAnalysed": 350,
+      "followUp": {
+        "statistic": "median",
+        "value": 10.2,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 8.0,
+          "upper": 11.4
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10559177/",
+        "location": "Table 2",
+        "text": "Yes | −0.54 | 0.58 (0.37 to 0.94) | .03"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Parameter | Parameter estimate a | sHR (95% CI) | P value"
+      },
+      "context": {
+        "location": "Results › Patient Characteristics",
+        "text": "The median (IQR) follow-up was 10.2 (8.0-11.4) years. The overall sample size for the primary analysis included a total of 350 patients."
+      }
+    }
+  ],
+  "37903590": [
+    {
+      "id": "37903590-concordance-pdl1-1",
+      "cohort": "p619-imp010-combined-bep",
+      "population": "IMpower010, stage II to IIIA resected NSCLC combined biomarker-evaluable population assessed by both SP263 and 22C3",
+      "endpoint": "Overall concordance between SP263 and 22C3 at PD-L1 >=1% cutoff",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "assessment": "Central laboratory retrospective PD-L1 IHC assessment by VENTANA SP263 (TC>=1%) and Dako 22C3 (TPS>=1%)",
+      "nAnalysed": 524,
+      "groups": [
+        {
+          "group": "SP263 and 22C3 concordant at >=1% cutoff",
+          "numerator": 433,
+          "denominator": 524,
+          "percent": 82.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10619123/",
+        "location": "Results",
+        "text": "In total, at the PD-L1 TC or TPS≥1% cut-off, 82.6% (433/524) of patients were characterized into the same PD-L1 tumor expression level category by both assays (figure 2B)."
+      }
+    },
+    {
+      "id": "37903590-concordance-pdl1-50",
+      "cohort": "p619-imp010-combined-bep",
+      "population": "IMpower010, stage II to IIIA resected NSCLC combined biomarker-evaluable population assessed by both SP263 and 22C3",
+      "endpoint": "Overall concordance between SP263 and 22C3 at PD-L1 >=50% cutoff",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "assessment": "Central laboratory retrospective PD-L1 IHC assessment by VENTANA SP263 (TC>=50%) and Dako 22C3 (TPS>=50%)",
+      "nAnalysed": 524,
+      "groups": [
+        {
+          "group": "SP263 and 22C3 concordant at >=50% cutoff",
+          "numerator": 481,
+          "denominator": 524,
+          "percent": 91.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10619123/",
+        "location": "Results",
+        "text": "In total, 91.8% (481/524) of patients were characterized into the same PD-L1 tumor expression level category by both the 22C3 and SP263 assays at the PD-L1 TC or TPS≥50% expression level cut-off (figure 2B)."
+      }
+    },
+    {
+      "id": "37903590-dfs-22c3-bep",
+      "cohort": "p619-imp010-22c3-bep",
+      "population": "IMpower010, stage II to IIIA resected NSCLC 22C3 biomarker-evaluable population",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab",
+      "referenceGroup": "Best supportive care",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Stage II to IIIA patients with available tissue analysed by Dako 22C3 (excludes China cohort)",
+        "basis": "measured-characteristic",
+        "formedAt": "after-randomization",
+        "prespecified": false,
+        "containedIn": "p619-imp010-stage-ii-iiia"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "adjustment": "unadjusted",
+      "nAnalysed": 527,
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "lower": 0.56,
+        "upper": 0.95,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10619123/",
+        "location": "Results",
+        "text": "At data cut-off (January 21, 2021), clinical outcomes for atezolizumab compared with BSC among the stage II–IIIA 22C3-BEP (n=527) were similar to those of all stage II–IIIA patients (n=882), with similar DFS HRs (0.73; 95% CI: 0.56 to 0.95 vs 0.78; 95% CI: 0.63 to 0.95; figure 3A)."
+      }
+    },
+    {
+      "id": "37903590-dfs-sp263-pos",
+      "cohort": "p619-imp010-sp263-pos",
+      "population": "IMpower010, stage II to IIIA resected NSCLC combined-BEP with PD-L1 TC >=1% by SP263",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab",
+      "referenceGroup": "Best supportive care",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Stage II to IIIA combined-BEP with PD-L1 TC >=1% by VENTANA SP263",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false,
+        "containedIn": "p619-imp010-combined-bep"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "adjustment": "unadjusted",
+      "nAnalysed": 272,
+      "estimate": 0.58,
+      "confidenceInterval": {
+        "lower": 0.4,
+        "upper": 0.85,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10619123/",
+        "location": "Results",
+        "text": "In the SP263-defined PD-L1-positive subgroup (TC≥1%), the DFS HR was 0.58 (95% CI: 0.40 to 0.85) versus 0.65 (95% CI: 0.45, 0.95) in the 22C3-defined PD-L1-positive subgroup (TPS≥1%)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The SP263 assay identified 51.9% (272/524) of patients in the combined-BEP who were PD-L1 positive (TC≥1%) compared with 58.1% (306/527) of patients in the 22C3-BEP who were 22C3 PD-L1 positive (TPS≥1%)."
+      }
+    },
+    {
+      "id": "37903590-dfs-22c3-pos",
+      "cohort": "p619-imp010-22c3-pos",
+      "population": "IMpower010, stage II to IIIA resected NSCLC 22C3-BEP with PD-L1 TPS >=1% by 22C3",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab",
+      "referenceGroup": "Best supportive care",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Stage II to IIIA 22C3-BEP with PD-L1 TPS >=1% by Dako 22C3",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false,
+        "containedIn": "p619-imp010-22c3-bep"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "adjustment": "unadjusted",
+      "nAnalysed": 306,
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "lower": 0.45,
+        "upper": 0.95,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10619123/",
+        "location": "Results",
+        "text": "In the SP263-defined PD-L1-positive subgroup (TC≥1%), the DFS HR was 0.58 (95% CI: 0.40 to 0.85) versus 0.65 (95% CI: 0.45, 0.95) in the 22C3-defined PD-L1-positive subgroup (TPS≥1%)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The SP263 assay identified 51.9% (272/524) of patients in the combined-BEP who were PD-L1 positive (TC≥1%) compared with 58.1% (306/527) of patients in the 22C3-BEP who were 22C3 PD-L1 positive (TPS≥1%)."
+      }
+    },
+    {
+      "id": "37903590-dfs-sp263-high",
+      "cohort": "p619-imp010-sp263-high",
+      "population": "IMpower010, stage II to IIIA resected NSCLC combined-BEP with PD-L1 TC >=50% by SP263",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab",
+      "referenceGroup": "Best supportive care",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Stage II to IIIA combined-BEP with PD-L1 TC >=50% by VENTANA SP263",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false,
+        "containedIn": "p619-imp010-combined-bep"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "adjustment": "unadjusted",
+      "nAnalysed": 128,
+      "estimate": 0.27,
+      "confidenceInterval": {
+        "lower": 0.14,
+        "upper": 0.53,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10619123/",
+        "location": "Results",
+        "text": "Finally, in the SP263-defined PD-L1-high subgroup (TC≥50%), the DFS HR was 0.27 (95% CI: 0.14 to 0.53) versus 0.31 (95% CI: 0.16 to 0.60) in the 22C3-defined PD-L1-high subgroup (TPS≥50%)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Likewise, 24.4% (128/524) of patients in the combined-BEP were SP263 PD-L1 high (TC≥50%) compared with 23.3% (123/527) of patients in the 22C3-BEP who were 22C3 PD-L1 high (TPS≥50%) (figure 2A)."
+      }
+    },
+    {
+      "id": "37903590-dfs-22c3-high",
+      "cohort": "p619-imp010-22c3-high",
+      "population": "IMpower010, stage II to IIIA resected NSCLC 22C3-BEP with PD-L1 TPS >=50% by 22C3",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab",
+      "referenceGroup": "Best supportive care",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Stage II to IIIA 22C3-BEP with PD-L1 TPS >=50% by Dako 22C3",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false,
+        "containedIn": "p619-imp010-22c3-bep"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "adjustment": "unadjusted",
+      "nAnalysed": 123,
+      "estimate": 0.31,
+      "confidenceInterval": {
+        "lower": 0.16,
+        "upper": 0.6,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10619123/",
+        "location": "Results",
+        "text": "Finally, in the SP263-defined PD-L1-high subgroup (TC≥50%), the DFS HR was 0.27 (95% CI: 0.14 to 0.53) versus 0.31 (95% CI: 0.16 to 0.60) in the 22C3-defined PD-L1-high subgroup (TPS≥50%)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Likewise, 24.4% (128/524) of patients in the combined-BEP were SP263 PD-L1 high (TC≥50%) compared with 23.3% (123/527) of patients in the 22C3-BEP who were 22C3 PD-L1 high (TPS≥50%) (figure 2A)."
+      }
+    }
+  ],
+  "37907210": [
+    {
+      "id": "37907210-pfs-inv-hr",
+      "cohort": "p488-phila",
+      "population": "PHILA, women with untreated HER2-positive metastatic breast cancer without CNS metastases",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pyrotinib plus trastuzumab and docetaxel",
+      "referenceGroup": "Placebo plus trastuzumab and docetaxel",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "local",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "previous (neo)adjuvant trastuzumab",
+          "hormone receptor status"
+        ]
+      },
+      "estimate": 0.41,
+      "confidenceInterval": {
+        "lower": 0.32,
+        "upper": 0.53,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "one-sided",
+        "prespecifiedAlpha": 0.0064,
+        "testType": "superiority",
+        "test": "stratified log-rank test"
+      },
+      "nAnalysed": 590,
+      "nEvents": 277,
+      "followUp": {
+        "statistic": "median",
+        "value": 15.5,
+        "unit": "months"
+      },
+      "maturity": {
+        "eventsObserved": 277,
+        "eventsPlanned": 410,
+        "final": false,
+        "note": "Pre-specified interim analysis at 68% of expected events (data cut-off 25 May 2022); superseded by 2026 final PFS report (PMID 41839514)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10616786/",
+        "location": "Results › Efficacy",
+        "text": "Disease progressions or deaths (assessed by the investigator) were reported in 99 (33%) of the 297 patients in the pyrotinib group and 178 (61%) of 293 patients in the placebo group. Pyrotinib, trastuzumab, and docetaxel significantly improved progression-free survival in comparison with placebo, trastuzumab, and docetaxel (24.3 (95% confidence interval 19.1 to 33.0) months versus 10.4 (9.3 to 12.3) months; hazard ratio 0.41 (95% confidence interval 0.32 to 0.53); stratified one sided P<0.001) (fig 2, top)."
+      },
+      "context": {
+        "location": "Methods › Statistical analysis; Results › Patients",
+        "text": "Assuming a median progression-free survival of 12.5 months with trastuzumab and docetaxel, 410 progression-free survival events would provide 80% power … As of 25 May 2022, 277 progression-free survival events had occurred, accounting for 68% of the expected events. Based on the observed number of progressions or deaths, the threshold of the one sided α level for the interim analysis of progression-free survival was 0.0064 … 590 eligible patients were randomly assigned to study treatment … At the data cut-off for this interim analysis, the median follow-up was 15.5 months overall"
+      }
+    },
+    {
+      "id": "37907210-pfs-inv-median",
+      "cohort": "p488-phila",
+      "population": "PHILA, women with untreated HER2-positive metastatic breast cancer without CNS metastases",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "local",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 590,
+      "nEvents": 277,
+      "followUp": {
+        "statistic": "median",
+        "value": 15.5,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Pyrotinib plus trastuzumab and docetaxel",
+          "n": 297,
+          "median": 24.3,
+          "confidenceInterval": {
+            "lower": 19.1,
+            "upper": 33.0,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Placebo plus trastuzumab and docetaxel",
+          "n": 293,
+          "median": 10.4,
+          "confidenceInterval": {
+            "lower": 9.3,
+            "upper": 12.3,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10616786/",
+        "location": "Results › Efficacy",
+        "text": "Disease progressions or deaths (assessed by the investigator) were reported in 99 (33%) of the 297 patients in the pyrotinib group and 178 (61%) of 293 patients in the placebo group. Pyrotinib, trastuzumab, and docetaxel significantly improved progression-free survival in comparison with placebo, trastuzumab, and docetaxel (24.3 (95% confidence interval 19.1 to 33.0) months versus 10.4 (9.3 to 12.3) months; hazard ratio 0.41 (95% confidence interval 0.32 to 0.53); stratified one sided P<0.001) (fig 2, top)."
+      },
+      "context": {
+        "location": "Methods › Statistical analysis; Results › Patients",
+        "text": "As of 25 May 2022, 277 progression-free survival events had occurred … 590 eligible patients were randomly assigned to study treatment … At the data cut-off for this interim analysis, the median follow-up was 15.5 months overall"
+      }
+    },
+    {
+      "id": "37907210-pfs-inv-12m",
+      "cohort": "p488-phila",
+      "population": "PHILA, women with untreated HER2-positive metastatic breast cancer without CNS metastases",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "local",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "nAnalysed": 590,
+      "followUp": {
+        "statistic": "median",
+        "value": 15.5,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Pyrotinib plus trastuzumab and docetaxel",
+          "n": 297,
+          "percent": 74.3,
+          "confidenceInterval": {
+            "lower": 68.1,
+            "upper": 79.5,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Placebo plus trastuzumab and docetaxel",
+          "n": 293,
+          "percent": 44.0,
+          "confidenceInterval": {
+            "lower": 37.5,
+            "upper": 50.3,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10616786/",
+        "location": "Results › Efficacy",
+        "text": "The estimated progression-free survival rate at 12 months and 24 months was 74.3% (95% confidence interval 68.1% to 79.5%) and 50.3% (41.9% to 58.1%) in the pyrotinib group and 44.0% (37.5% to 50.3%) and 16.6% (10.7% to 23.7%) in the placebo group."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "590 eligible patients were randomly assigned to study treatment, of whom 297 were assigned to the pyrotinib, trastuzumab, and docetaxel group (pyrotinib group) and 293 to the placebo, trastuzumab, and docetaxel group (placebo group). … At the data cut-off for this interim analysis, the median follow-up was 15.5 months overall"
+      }
+    },
+    {
+      "id": "37907210-pfs-inv-24m",
+      "cohort": "p488-phila",
+      "population": "PHILA, women with untreated HER2-positive metastatic breast cancer without CNS metastases",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "local",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "nAnalysed": 590,
+      "followUp": {
+        "statistic": "median",
+        "value": 15.5,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Pyrotinib plus trastuzumab and docetaxel",
+          "n": 297,
+          "percent": 50.3,
+          "confidenceInterval": {
+            "lower": 41.9,
+            "upper": 58.1,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Placebo plus trastuzumab and docetaxel",
+          "n": 293,
+          "percent": 16.6,
+          "confidenceInterval": {
+            "lower": 10.7,
+            "upper": 23.7,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10616786/",
+        "location": "Results › Efficacy",
+        "text": "The estimated progression-free survival rate at 12 months and 24 months was 74.3% (95% confidence interval 68.1% to 79.5%) and 50.3% (41.9% to 58.1%) in the pyrotinib group and 44.0% (37.5% to 50.3%) and 16.6% (10.7% to 23.7%) in the placebo group."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "590 eligible patients were randomly assigned to study treatment, of whom 297 were assigned to the pyrotinib, trastuzumab, and docetaxel group (pyrotinib group) and 293 to the placebo, trastuzumab, and docetaxel group (placebo group). … At the data cut-off for this interim analysis, the median follow-up was 15.5 months overall"
+      }
+    },
+    {
+      "id": "37907210-pfs-irc-hr",
+      "cohort": "p488-phila",
+      "population": "PHILA, women with untreated HER2-positive metastatic breast cancer without CNS metastases",
+      "endpoint": "Independent review committee-assessed progression-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pyrotinib plus trastuzumab and docetaxel",
+      "referenceGroup": "Placebo plus trastuzumab and docetaxel",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "adjustment": "adjusted",
+      "estimate": 0.35,
+      "confidenceInterval": {
+        "lower": 0.27,
+        "upper": 0.46,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "one-sided",
+        "test": "stratified log-rank test"
+      },
+      "nAnalysed": 590,
+      "followUp": {
+        "statistic": "median",
+        "value": 15.5,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10616786/",
+        "location": "Results › Efficacy",
+        "text": "Independent review committee assessed progression-free survival showed consistent improvement with pyrotinib, trastuzumab, and docetaxel compared with placebo, trastuzumab, and docetaxel (33.0 (19.4 to not reached) months versus 10.4 (10.2 to 12.2) months; hazard ratio 0.35 (0.27 to 0.46); one sided P<0.001) (fig 2, bottom)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "590 eligible patients were randomly assigned to study treatment, of whom 297 were assigned to the pyrotinib, trastuzumab, and docetaxel group (pyrotinib group) and 293 to the placebo, trastuzumab, and docetaxel group (placebo group). … At the data cut-off for this interim analysis, the median follow-up was 15.5 months overall"
+      }
+    },
+    {
+      "id": "37907210-pfs-irc-median",
+      "cohort": "p488-phila",
+      "population": "PHILA, women with untreated HER2-positive metastatic breast cancer without CNS metastases",
+      "endpoint": "Independent review committee-assessed progression-free survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 590,
+      "followUp": {
+        "statistic": "median",
+        "value": 15.5,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Pyrotinib plus trastuzumab and docetaxel",
+          "n": 297,
+          "median": 33.0,
+          "confidenceInterval": {
+            "lower": 19.4,
+            "upper": "not-reached",
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Placebo plus trastuzumab and docetaxel",
+          "n": 293,
+          "median": 10.4,
+          "confidenceInterval": {
+            "lower": 10.2,
+            "upper": 12.2,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10616786/",
+        "location": "Results › Efficacy",
+        "text": "Independent review committee assessed progression-free survival showed consistent improvement with pyrotinib, trastuzumab, and docetaxel compared with placebo, trastuzumab, and docetaxel (33.0 (19.4 to not reached) months versus 10.4 (10.2 to 12.2) months; hazard ratio 0.35 (0.27 to 0.46); one sided P<0.001) (fig 2, bottom)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "590 eligible patients were randomly assigned to study treatment, of whom 297 were assigned to the pyrotinib, trastuzumab, and docetaxel group (pyrotinib group) and 293 to the placebo, trastuzumab, and docetaxel group (placebo group). … At the data cut-off for this interim analysis, the median follow-up was 15.5 months overall"
+      }
+    },
+    {
+      "id": "37907210-pfs-subgroups",
+      "cohort": "p488-phila",
+      "population": "PHILA, women with untreated HER2-positive metastatic breast cancer without CNS metastases",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "kind": "effect-modification-claim",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "contrast": "Pyrotinib plus trastuzumab and docetaxel versus placebo plus trastuzumab and docetaxel",
+      "modifier": "Baseline demographic and prior-therapy subgroups (including previous neoadjuvant or adjuvant trastuzumab and treatment-free interval)",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Previous (neo)adjuvant trastuzumab (HR 0.23, 95% CI 0.12 to 0.46)",
+        "No previous (neo)adjuvant trastuzumab (HR 0.45, 95% CI 0.34 to 0.59)",
+        "Treatment-free interval >=12 to <24 months (HR 0.22, 95% CI 0.10 to 0.50)",
+        "Treatment-free interval >=24 months (HR 0.57, 95% CI 0.37 to 0.87)"
+      ],
+      "claim": "consistent",
+      "support": "stratum-estimates",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10616786/",
+        "location": "Results › Efficacy",
+        "text": "Results of subgroup analysis of progression-free survival were generally consistent with those for all patients (fig 3). Progression-free survival benefits with pyrotinib, trastuzumab, and docetaxel were apparent in patients with previous (neo)adjuvant trastuzumab (hazard ratio 0.23, 0.12 to 0.46; supplementary figure S1A), those without previous (neo)adjuvant trastuzumab (0.45, 0.34 to 0.59; supplementary figure S1B), those who had a treatment-free interval of ≥12 to <24 months for previous adjuvant therapy (0.22, 0.10 to 0.50; supplementary figure S2A), and those who had a treatment-free interval of ≥24 months for previous adjuvant therapy (0.57, 0.37 to 0.87; supplementary figure S2B)."
+      }
+    },
+    {
+      "id": "37907210-orr-inv",
+      "cohort": "p488-phila",
+      "population": "PHILA, women with untreated HER2-positive metastatic breast cancer without CNS metastases",
+      "endpoint": "Investigator-assessed objective response rate",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "assessment": "Investigator-assessed RECIST v1.1 at May 25, 2022 data cutoff",
+      "groups": [
+        {
+          "group": "Pyrotinib plus trastuzumab and docetaxel",
+          "numerator": 246,
+          "denominator": 297,
+          "percent": 83,
+          "confidenceInterval": {
+            "lower": 78,
+            "upper": 87,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Placebo plus trastuzumab and docetaxel",
+          "numerator": 207,
+          "denominator": 293,
+          "percent": 71,
+          "confidenceInterval": {
+            "lower": 65,
+            "upper": 76,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "difference": {
+        "percentagePoints": 12.2,
+        "confidenceInterval": {
+          "lower": 5.4,
+          "upper": 18.9,
+          "levelPercent": 95
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "one-sided",
+        "test": "stratified Cochran-Mantel-Haenszel test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10616786/",
+        "location": "Results › Efficacy",
+        "text": "Objective responses were achieved in 246 (83%, 95% confidence interval 78% to 87%) of the 297 patients in the pyrotinib group and 207 (71%, 65% to 76%) of the 293 patients in the placebo group (difference 12.2%, 95% confidence interval 5.4% to 18.9%; stratified one sided P<0.001) (table 2)."
+      }
+    },
+    {
+      "id": "37907210-cr-inv",
+      "cohort": "p488-phila",
+      "population": "PHILA, women with untreated HER2-positive metastatic breast cancer without CNS metastases",
+      "endpoint": "Investigator-assessed complete response",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "assessment": "Investigator-assessed RECIST v1.1 at May 25, 2022 data cutoff",
+      "groups": [
+        {
+          "group": "Pyrotinib plus trastuzumab and docetaxel",
+          "numerator": 19,
+          "denominator": 297,
+          "percent": 6
+        },
+        {
+          "group": "Placebo plus trastuzumab and docetaxel",
+          "numerator": 8,
+          "denominator": 293,
+          "percent": 3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10616786/",
+        "location": "Table 2",
+        "text": "Complete response | 19 (6) | 8 (3) |  | 13 (4) | 6 (2)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Pyrotinib group (n=297) | Placebo group (n=293) | Pyrotinib group (n=297) | Placebo group (n=293)"
+      }
+    },
+    {
+      "id": "37907210-orr-irc",
+      "cohort": "p488-phila",
+      "population": "PHILA, women with untreated HER2-positive metastatic breast cancer without CNS metastases",
+      "endpoint": "Independent review committee-assessed objective response rate",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "assessment": "Independent review committee-assessed RECIST v1.1 at May 25, 2022 data cutoff",
+      "groups": [
+        {
+          "group": "Pyrotinib plus trastuzumab and docetaxel",
+          "numerator": 262,
+          "denominator": 297,
+          "percent": 88,
+          "confidenceInterval": {
+            "lower": 84,
+            "upper": 92,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Placebo plus trastuzumab and docetaxel",
+          "numerator": 213,
+          "denominator": 293,
+          "percent": 73,
+          "confidenceInterval": {
+            "lower": 67,
+            "upper": 78,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "difference": {
+        "percentagePoints": 15.5,
+        "confidenceInterval": {
+          "lower": 9.2,
+          "upper": 21.8,
+          "levelPercent": 95
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "one-sided",
+        "test": "stratified Cochran-Mantel-Haenszel test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10616786/",
+        "location": "Results › Efficacy",
+        "text": "The proportion of patients who achieved objective responses was 88% (262/297; 84% to 92%) in the pyrotinib group and 73% (213/293; 67% to 78%) in the placebo group (difference 15.5%, 9.2% to 21.8%; stratified one sided P<0.001) (table 2)."
+      }
+    },
+    {
+      "id": "37907210-deaths",
+      "cohort": "p488-phila",
+      "population": "PHILA, women with untreated HER2-positive metastatic breast cancer without CNS metastases",
+      "endpoint": "Overall survival (deaths at interim analysis)",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Interim analysis at May 25, 2022 data cutoff (median follow-up 15.5 months); median OS immature",
+      "followUp": {
+        "statistic": "median",
+        "value": 15.5,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Median overall survival data in both groups were immature (30 vs 31 deaths); superseded by 2026 long-term survival report (PMID 41839514)"
+      },
+      "groups": [
+        {
+          "group": "Pyrotinib plus trastuzumab and docetaxel",
+          "numerator": 30,
+          "denominator": 297,
+          "percent": 10
+        },
+        {
+          "group": "Placebo plus trastuzumab and docetaxel",
+          "numerator": 31,
+          "denominator": 293,
+          "percent": 11
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10616786/",
+        "location": "Results › Efficacy",
+        "text": "Only 30 (10%) of the 297 patients in the pyrotinib group and 31 (11%) of the 293 patients in the placebo group died. The median overall survival data in both groups were immature."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "At the data cut-off for this interim analysis, the median follow-up was 15.5 months overall"
+      }
+    },
+    {
+      "id": "37907210-trae-grade3plus",
+      "cohort": "p488-phila",
+      "population": "PHILA safety analysis set (all 590 randomised women received at least one dose)",
+      "endpoint": "Grade 3 or higher treatment-related adverse events",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety analysis set at May 25, 2022 data cutoff",
+      "groups": [
+        {
+          "group": "Pyrotinib plus trastuzumab and docetaxel",
+          "numerator": 267,
+          "denominator": 297,
+          "percent": 90
+        },
+        {
+          "group": "Placebo plus trastuzumab and docetaxel",
+          "numerator": 224,
+          "denominator": 293,
+          "percent": 76
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10616786/",
+        "location": "Results › Safety",
+        "text": "Grade 3 or above treatment related adverse events were reported in 267 (90%) of the 297 patients in the pyrotinib group and 224 (76%) of the 293 patients in the placebo group, with decreased neutrophil count (63% v 65%), decreased white blood cell count (53% v 51%), and diarrhoea (46% v 3%) being the most frequently reported adverse events."
+      }
+    },
+    {
+      "id": "37907210-trae-serious",
+      "cohort": "p488-phila",
+      "population": "PHILA safety analysis set (all 590 randomised women received at least one dose)",
+      "endpoint": "Treatment-related serious adverse events",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety analysis set at May 25, 2022 data cutoff",
+      "nAnalysed": 590,
+      "groups": [
+        {
+          "group": "Pyrotinib plus trastuzumab and docetaxel",
+          "numerator": 74,
+          "denominator": 297,
+          "percent": 25
+        },
+        {
+          "group": "Placebo plus trastuzumab and docetaxel",
+          "numerator": 18,
+          "denominator": 293,
+          "percent": 6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10616786/",
+        "location": "Results › Safety",
+        "text": "A total of 74 (25%) patients in the pyrotinib group and 18 (6%) patients in the placebo group had treatment related serious adverse events; those with a frequency of ≥3% were diarrhoea (5% v 0), increased alanine aminotransferase (3% v <1%), and febrile neutropenia (3% v 2%) (supplementary table S3)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "590 eligible patients were randomly assigned to study treatment, of whom 297 were assigned to the pyrotinib, trastuzumab, and docetaxel group (pyrotinib group) and 293 to the placebo, trastuzumab, and docetaxel group (placebo group)."
+      }
+    },
+    {
+      "id": "37907210-trae-disc",
+      "cohort": "p488-phila",
+      "population": "PHILA safety analysis set (all 590 randomised women received at least one dose)",
+      "endpoint": "Discontinuation of any study drug component due to treatment-related adverse events",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety analysis set at May 25, 2022 data cutoff",
+      "groups": [
+        {
+          "group": "Pyrotinib plus trastuzumab and docetaxel",
+          "numerator": 39,
+          "denominator": 297,
+          "percent": 13.1
+        },
+        {
+          "group": "Placebo plus trastuzumab and docetaxel",
+          "numerator": 21,
+          "denominator": 293,
+          "percent": 7.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10616786/",
+        "location": "Data Supplement, Table S4 (mafe076065.ww2.pdf, PDF page 11)",
+        "text": "Any  39 (13.1)  21 (7.2)"
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "590 eligible patients were randomly assigned to study treatment, of whom 297 were assigned to the pyrotinib, trastuzumab, and docetaxel group (pyrotinib group) and 293 to the placebo, trastuzumab, and docetaxel group (placebo group)."
+      }
+    },
+    {
+      "id": "37907210-trae-dose-reduction",
+      "cohort": "p488-phila",
+      "population": "PHILA safety analysis set (all 590 randomised women received at least one dose)",
+      "endpoint": "Treatment-related adverse events leading to dose reduction of any component",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety analysis set at May 25, 2022 data cutoff",
+      "groups": [
+        {
+          "group": "Pyrotinib plus trastuzumab and docetaxel",
+          "numerator": 77,
+          "denominator": 297,
+          "percent": 26
+        },
+        {
+          "group": "Placebo plus trastuzumab and docetaxel",
+          "numerator": 9,
+          "denominator": 293,
+          "percent": 3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10616786/",
+        "location": "Results › Safety",
+        "text": "Treatment related adverse events leading to a dose reduction of any treatment component were reported in 77 (26%) of the 297 patients in the pyrotinib group and 9 (3%) of the 293 patients in the placebo group."
+      }
+    },
+    {
+      "id": "37907210-trae-deaths",
+      "cohort": "p488-phila",
+      "population": "PHILA safety analysis set (all 590 randomised women received at least one dose)",
+      "endpoint": "Treatment-related deaths",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety analysis set at May 25, 2022 data cutoff",
+      "nAnalysed": 590,
+      "groups": [
+        {
+          "group": "Pyrotinib plus trastuzumab and docetaxel",
+          "numerator": 0,
+          "denominator": 297
+        },
+        {
+          "group": "Placebo plus trastuzumab and docetaxel",
+          "numerator": 1,
+          "denominator": 293
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10616786/",
+        "location": "Results › Safety",
+        "text": "No treatment related deaths occurred in the pyrotinib group, and one (<1%; diabetic hyperosmolar coma) treatment related death occurred in the placebo group."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "590 eligible patients were randomly assigned to study treatment, of whom 297 were assigned to the pyrotinib, trastuzumab, and docetaxel group (pyrotinib group) and 293 to the placebo, trastuzumab, and docetaxel group (placebo group)."
+      }
+    }
+  ]
+}

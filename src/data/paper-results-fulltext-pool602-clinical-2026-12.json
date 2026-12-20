@@ -1,0 +1,1438 @@
+{
+  "39526177": [
+    {
+      "id": "39526177-os-hr",
+      "cohort": "p602-epic-itt",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "EPIC intention-to-treat population with metastatic upper gastrointestinal cancer (n = 470: 233 EPC plus SOC, 237 SOC alone)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "analysisMethod": "itt",
+      "timeOrigin": "randomization",
+      "nAnalysed": 470,
+      "nEvents": 435,
+      "followUp": {
+        "statistic": "median",
+        "value": 46,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true,
+        "eventsObserved": 435,
+        "eventsPlanned": 381
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Early palliative care plus standard oncological care",
+      "referenceGroup": "Standard oncological care alone",
+      "estimate": 1.04,
+      "confidenceInterval": {
+        "lower": 0.86,
+        "upper": 1.26,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "primary site",
+          "performance status"
+        ]
+      },
+      "hypothesisTest": {
+        "test": "stratified Cox model",
+        "testType": "superiority",
+        "pValue": 0.68,
+        "sidedness": "two-sided",
+        "prespecifiedAlpha": 0.049
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11544378/",
+        "location": "Results",
+        "text": "At the time of data cut-off (November 7, 2022), with a median follow-up of 46 months, 435/470 patients died. We did not observe any overall survival difference between arms (EPC arm: median overall survival = 7.0 months [95% CI: 6.1–8.8 months] and 1-year overall survival = 33.1% [27.1–39.2]; SOC arm: median overall survival = 8.6 months [6.8–9.8 months] and 1-year overall survival = 32.3% [26.4–38.3]; stratified HR = 1.04 [0.86–1.26], p = 0.68) in the intent-to-treat population (Fig. 3)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "A total of 381 deaths were required to ensure 80% power for the treatment effect, with a two-sided alpha of 5%. … The significance level was fixed at p = 0.003 for the interim analysis and p = 0.049 for the final analysis (Lan de Mets alpha-spending function with an O'Brien–Fleming efficacy stopping rule).15 Overall survival curves were estimated using the Kaplan–Meier method. The treatment effect of the EPC arm compared with that of the SOC arm was based on the estimation of the HR of death in a Cox model, controlling for primary site and performance status (stratification variables), and tested against the null hypothesis of no treatment effect with a two-sided alpha of 5%."
+      }
+    },
+    {
+      "id": "39526177-os-median",
+      "cohort": "p602-epic-itt",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "EPIC intention-to-treat population with metastatic upper gastrointestinal cancer (n = 470: 233 EPC plus SOC, 237 SOC alone)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "analysisMethod": "itt",
+      "timeOrigin": "randomization",
+      "nAnalysed": 470,
+      "nEvents": 435,
+      "followUp": {
+        "statistic": "median",
+        "value": 46,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true,
+        "eventsObserved": 435,
+        "eventsPlanned": 381
+      },
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Early palliative care plus standard oncological care",
+          "n": 233,
+          "median": 7.0,
+          "confidenceInterval": {
+            "lower": 6.1,
+            "upper": 8.8,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Standard oncological care alone",
+          "n": 237,
+          "median": 8.6,
+          "confidenceInterval": {
+            "lower": 6.8,
+            "upper": 9.8,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11544378/",
+        "location": "Results",
+        "text": "At the time of data cut-off (November 7, 2022), with a median follow-up of 46 months, 435/470 patients died. We did not observe any overall survival difference between arms (EPC arm: median overall survival = 7.0 months [95% CI: 6.1–8.8 months] and 1-year overall survival = 33.1% [27.1–39.2]; SOC arm: median overall survival = 8.6 months [6.8–9.8 months] and 1-year overall survival = 32.3% [26.4–38.3]; stratified HR = 1.04 [0.86–1.26], p = 0.68) in the intent-to-treat population (Fig. 3)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis; Results",
+        "text": "A total of 381 deaths were required to ensure 80% power for the treatment effect, with a two-sided alpha of 5%. … In the EPC group, 216/233 patients (92.7%) received at least one palliative care visit, whereas 17/233 patients (7.3%) did not. … In the SOC group (n = 237), only three patients (1.3%) had at least one palliative care visit within the first 6 months after randomisation for reasons other than worsening of their health condition and were classified as a major deviation (crossover to the EPC arm)."
+      }
+    },
+    {
+      "id": "39526177-os-1yr",
+      "cohort": "p602-epic-itt",
+      "endpoint": "1-year overall survival",
+      "endpointType": "clinical",
+      "population": "EPIC intention-to-treat population with metastatic upper gastrointestinal cancer (n = 470: 233 EPC plus SOC, 237 SOC alone)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "analysisMethod": "itt",
+      "timeOrigin": "randomization",
+      "nAnalysed": 470,
+      "nEvents": 435,
+      "followUp": {
+        "statistic": "median",
+        "value": 46,
+        "unit": "months"
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "Early palliative care plus standard oncological care",
+          "n": 233,
+          "percent": 33.1,
+          "confidenceInterval": {
+            "lower": 27.1,
+            "upper": 39.2,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Standard oncological care alone",
+          "n": 237,
+          "percent": 32.3,
+          "confidenceInterval": {
+            "lower": 26.4,
+            "upper": 38.3,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11544378/",
+        "location": "Results",
+        "text": "At the time of data cut-off (November 7, 2022), with a median follow-up of 46 months, 435/470 patients died. We did not observe any overall survival difference between arms (EPC arm: median overall survival = 7.0 months [95% CI: 6.1–8.8 months] and 1-year overall survival = 33.1% [27.1–39.2]; SOC arm: median overall survival = 8.6 months [6.8–9.8 months] and 1-year overall survival = 32.3% [26.4–38.3]; stratified HR = 1.04 [0.86–1.26], p = 0.68) in the intent-to-treat population (Fig. 3)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "In the EPC group, 216/233 patients (92.7%) received at least one palliative care visit, whereas 17/233 patients (7.3%) did not. … In the SOC group (n = 237), only three patients (1.3%) had at least one palliative care visit within the first 6 months after randomisation for reasons other than worsening of their health condition and were classified as a major deviation (crossover to the EPC arm)."
+      }
+    },
+    {
+      "id": "39526177-os-pp-hr",
+      "cohort": "p602-epic-pp",
+      "endpoint": "Overall survival (per-protocol sensitivity analysis)",
+      "endpointType": "clinical",
+      "population": "EPIC per-protocol dataset (n = 468 at risk at randomisation: 231 EPC plus SOC, 237 SOC alone)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "analysisMethod": "per-protocol",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Early palliative care plus standard oncological care",
+      "referenceGroup": "Standard oncological care alone",
+      "estimate": 1.04,
+      "confidenceInterval": {
+        "lower": 0.84,
+        "upper": 1.29,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "primary tumour site",
+          "ECOG performance status"
+        ]
+      },
+      "hypothesisTest": {
+        "test": "stratified Cox model",
+        "pValue": 0.71,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11544378/",
+        "location": "Supplementary Appendix (mmc1.pdf), Supplementary Figure 2 (PDF page 3)",
+        "text": "The hazard ratio of EPC/SOC was 1·04 (0·84-1·29) (p-value=0·71) in the Cox model stratified on the primary tumour site (with the four strata previously defined), and the ECOG performance status was 0-1 versus 2."
+      }
+    },
+    {
+      "id": "39526177-os-pp-median",
+      "cohort": "p602-epic-pp",
+      "endpoint": "Overall survival (per-protocol sensitivity analysis)",
+      "endpointType": "clinical",
+      "population": "EPIC per-protocol dataset (n = 468 at risk at randomisation: 231 EPC plus SOC, 237 SOC alone)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "analysisMethod": "per-protocol",
+      "timeOrigin": "randomization",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Early palliative care plus standard oncological care",
+          "n": 231,
+          "median": 7.4,
+          "confidenceInterval": {
+            "lower": 6.0,
+            "upper": 9.6,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Standard oncological care alone",
+          "n": 237,
+          "median": 8.6,
+          "confidenceInterval": {
+            "lower": 6.9,
+            "upper": 9.9,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11544378/",
+        "location": "Supplementary Appendix (mmc1.pdf), Supplementary Figure 2 (PDF page 3)",
+        "text": "In the per protocol analysis, the median overall survival was 7·4 (6·0-9·6) the EPC group and 8·6 (6·9-9·9) in the SOC group."
+      },
+      "context": {
+        "location": "Supplementary Appendix (mmc1.pdf), Supplementary Figure 2 (PDF page 3)",
+        "text": "Number at risk SOC 237 144 72 38 20 14 10 EPC 231 79 47 22 12 11 6"
+      }
+    },
+    {
+      "id": "39526177-os-int-site",
+      "cohort": "p602-epic-itt",
+      "endpoint": "Overall survival heterogeneity by primary tumour location",
+      "endpointType": "clinical",
+      "population": "EPIC intention-to-treat population (n = 470)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 470,
+      "subgroup": {
+        "definition": "Primary tumour location (oesophagus, gastric/oesogastric junction, pancreas, biliary tract)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "kind": "interaction-test",
+      "contrast": "Early palliative care plus standard oncological care versus standard oncological care alone",
+      "modifier": "Primary tumour location",
+      "hypothesisTest": {
+        "test": "interaction test",
+        "pValue": 0.24,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11544378/",
+        "location": "Results",
+        "text": "We did not observe any significant heterogeneity in this finding across sexes (interaction test, p = 0.77), age groups (p = 0.49), primary tumour locations (interaction test, p = 0.24), ECOG performance status groups (p = 0.17), and period of inclusion (p = 0.69) (Fig. 4)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis; Results",
+        "text": "Heterogeneity of treatment effects by primary site and ECOG performance status (pre-planned analyses) as well as by sex, age group, period of inclusion (post hoc analysis) was evaluated using forest plots and interaction tests. … Because three patients from the EPC arm withdrew their consent immediately after consenting to the study, the intention-to-treat population was 470 (Fig. 1)."
+      }
+    },
+    {
+      "id": "39526177-os-int-ecog",
+      "cohort": "p602-epic-itt",
+      "endpoint": "Overall survival heterogeneity by ECOG performance status",
+      "endpointType": "clinical",
+      "population": "EPIC intention-to-treat population (n = 470)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 470,
+      "subgroup": {
+        "definition": "ECOG performance status",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "kind": "interaction-test",
+      "contrast": "Early palliative care plus standard oncological care versus standard oncological care alone",
+      "modifier": "ECOG performance status",
+      "hypothesisTest": {
+        "test": "interaction test",
+        "pValue": 0.17,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11544378/",
+        "location": "Results",
+        "text": "We did not observe any significant heterogeneity in this finding across sexes (interaction test, p = 0.77), age groups (p = 0.49), primary tumour locations (interaction test, p = 0.24), ECOG performance status groups (p = 0.17), and period of inclusion (p = 0.69) (Fig. 4)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis; Results",
+        "text": "Heterogeneity of treatment effects by primary site and ECOG performance status (pre-planned analyses) as well as by sex, age group, period of inclusion (post hoc analysis) was evaluated using forest plots and interaction tests. … Because three patients from the EPC arm withdrew their consent immediately after consenting to the study, the intention-to-treat population was 470 (Fig. 1)."
+      }
+    },
+    {
+      "id": "39526177-qol-tudd-ghs",
+      "cohort": "p602-epic-itt",
+      "endpoint": "Time until definitive deterioration in EORTC QLQ-C30 global health status",
+      "endpointType": "patient-reported",
+      "population": "EPIC intention-to-treat population with at least one EORTC QLQ-C30 global health status score",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Early palliative care plus standard oncological care",
+      "referenceGroup": "Standard oncological care alone",
+      "estimate": 1.02,
+      "confidenceInterval": {
+        "lower": 0.84,
+        "upper": 1.24,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "test": "Cox model",
+        "pValue": 0.83,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11544378/",
+        "location": "Supplementary Appendix (mmc1.pdf), Supplementary Table 2 (PDF page 7)",
+        "text": "Global health status 216 62 5.4 (3.8-6.1) 210 50 5.4 (4.4-6) 1.02 (0.84-1.24) 0.83"
+      },
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "Thus, the TUDD for quality of life scores was defined as the time from randomisation to the first observation of a definitive deterioration in the QLQ-C30 score or death."
+      }
+    },
+    {
+      "id": "39526177-qol-tudd-pain",
+      "cohort": "p602-epic-itt",
+      "endpoint": "Time until definitive deterioration in EORTC QLQ-C30 pain",
+      "endpointType": "patient-reported",
+      "population": "EPIC intention-to-treat population with at least one EORTC QLQ-C30 pain score",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Early palliative care plus standard oncological care",
+      "referenceGroup": "Standard oncological care alone",
+      "estimate": 0.99,
+      "confidenceInterval": {
+        "lower": 0.82,
+        "upper": 1.19,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "test": "Cox model",
+        "pValue": 0.88,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11544378/",
+        "location": "Supplementary Appendix (mmc1.pdf), Supplementary Table 2 (PDF page 7)",
+        "text": "Pain 222 77 4.2 (3.2-5.7) 214 76 4 (3.3-5.1) 0.99 (0.82-1.19) 0.88"
+      },
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "Thus, the TUDD for quality of life scores was defined as the time from randomisation to the first observation of a definitive deterioration in the QLQ-C30 score or death."
+      }
+    },
+    {
+      "id": "39526177-chemo-last-month",
+      "cohort": "p602-epic-itt",
+      "endpoint": "Chemotherapy received in the last month of life",
+      "endpointType": "clinical",
+      "population": "EPIC deceased patients with end-of-life care data (n = 432: 214 EPC plus SOC, 218 SOC alone)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "Chemotherapy administered within 30 days before death",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Early palliative care plus standard oncological care",
+          "numerator": 77,
+          "denominator": 214,
+          "percent": 36.0
+        },
+        {
+          "group": "Standard oncological care alone",
+          "numerator": 67,
+          "denominator": 218,
+          "percent": 30.7
+        }
+      ],
+      "hypothesisTest": {
+        "test": "chi-square",
+        "pValue": 0.25,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11544378/",
+        "location": "Results",
+        "text": "When looking at markers of aggressiveness of care at the end of life, the percentage of patients who received chemotherapy in the last month of life (67/218, 30.7% in the SOC arm vs. 77/214, 36.0% in the EPC arm) and the percentage of patients who completed an advanced directive (26/215, 12.1% in the SOC arm vs. 38/212, 17.9% in the EPC arm) did not significantly differ between the study groups (p = 0.25 and p = 0.091, respectively)."
+      }
+    },
+    {
+      "id": "39526177-advanced-directive",
+      "cohort": "p602-epic-itt",
+      "endpoint": "Completion of an advanced directive",
+      "endpointType": "clinical",
+      "population": "EPIC patients with advanced directive data (n = 427: 212 EPC plus SOC, 215 SOC alone)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "Completion of an advanced directive recorded during follow-up",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Early palliative care plus standard oncological care",
+          "numerator": 38,
+          "denominator": 212,
+          "percent": 17.9
+        },
+        {
+          "group": "Standard oncological care alone",
+          "numerator": 26,
+          "denominator": 215,
+          "percent": 12.1
+        }
+      ],
+      "hypothesisTest": {
+        "test": "chi-square",
+        "pValue": 0.091,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11544378/",
+        "location": "Results",
+        "text": "When looking at markers of aggressiveness of care at the end of life, the percentage of patients who received chemotherapy in the last month of life (67/218, 30.7% in the SOC arm vs. 77/214, 36.0% in the EPC arm) and the percentage of patients who completed an advanced directive (26/215, 12.1% in the SOC arm vs. 38/212, 17.9% in the EPC arm) did not significantly differ between the study groups (p = 0.25 and p = 0.091, respectively)."
+      }
+    },
+    {
+      "id": "39526177-epc-adherence",
+      "cohort": "p602-epic-itt",
+      "endpoint": "Receipt of at least one early palliative care visit in the EPC arm",
+      "endpointType": "clinical",
+      "population": "EPIC patients randomised to early palliative care plus standard oncological care (n = 233)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "At least one outpatient palliative care visit completed after randomisation",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Early palliative care plus standard oncological care",
+          "numerator": 216,
+          "denominator": 233,
+          "percent": 92.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11544378/",
+        "location": "Results",
+        "text": "In the EPC group, 216/233 patients (92.7%) received at least one palliative care visit, whereas 17/233 patients (7.3%) did not."
+      }
+    }
+  ],
+  "40234477": [
+    {
+      "id": "40234477-hrpos-sg-tdxd-rwrr",
+      "cohort": "p602-huppert-hrpos-sg-tdxd",
+      "endpoint": "Real-world response rate (investigator-assessed)",
+      "endpointType": "surrogate",
+      "population": "HR-positive/HER2-low metastatic breast cancer treated with sacituzumab govitecan followed by trastuzumab deruxtecan (n = 24; 22 evaluable for ADC1, 23 evaluable for ADC2)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "assessment": "Investigator-assessed response on first scan (non-RECIST retrospective chart review)",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Sacituzumab govitecan (ADC1)",
+          "numerator": 17,
+          "denominator": 22,
+          "percent": 77.3
+        },
+        {
+          "group": "Trastuzumab deruxtecan (ADC2)",
+          "numerator": 8,
+          "denominator": 23,
+          "percent": 34.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12000457/",
+        "location": "Results, Efficacy data and survival status by HR status and ADC sequence order",
+        "text": "The real-world response rate for evaluable patients was 17/22 (77.3%) for SG (ADC1) and 8/23 (34.8%) for T-DXd (ADC2)."
+      }
+    },
+    {
+      "id": "40234477-hrpos-tdxd-sg-rwrr",
+      "cohort": "p602-huppert-hrpos-tdxd-sg",
+      "endpoint": "Real-world response rate (investigator-assessed)",
+      "endpointType": "surrogate",
+      "population": "HR-positive/HER2-low metastatic breast cancer treated with trastuzumab deruxtecan followed by sacituzumab govitecan (n = 32; 32 evaluable for ADC1, 29 evaluable for ADC2)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "assessment": "Investigator-assessed response on first scan (non-RECIST retrospective chart review)",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Trastuzumab deruxtecan (ADC1)",
+          "numerator": 15,
+          "denominator": 32,
+          "percent": 46.9
+        },
+        {
+          "group": "Sacituzumab govitecan (ADC2)",
+          "numerator": 5,
+          "denominator": 29,
+          "percent": 17.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12000457/",
+        "location": "Results, Efficacy data and survival status by HR status and ADC sequence order",
+        "text": "The real-world response rate was 15/32 (46.9%) for T-DXd (ADC1) and 5/29 (17.2%) for SG (ADC2)."
+      }
+    },
+    {
+      "id": "40234477-hrneg-sg-tdxd-rwrr",
+      "cohort": "p602-huppert-hrneg-sg-tdxd",
+      "endpoint": "Real-world response rate (investigator-assessed)",
+      "endpointType": "surrogate",
+      "population": "HR-negative/HER2-low metastatic breast cancer treated with sacituzumab govitecan followed by trastuzumab deruxtecan (n = 25; 25 evaluable for ADC1, 21 evaluable for ADC2)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "assessment": "Investigator-assessed response on first scan (non-RECIST retrospective chart review)",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Sacituzumab govitecan (ADC1)",
+          "numerator": 17,
+          "denominator": 25,
+          "percent": 68.0
+        },
+        {
+          "group": "Trastuzumab deruxtecan (ADC2)",
+          "numerator": 7,
+          "denominator": 21,
+          "percent": 33.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12000457/",
+        "location": "Results, Efficacy data and survival status by HR status and ADC sequence order",
+        "text": "The real-world response rate was 17/25 (68.0%) for SG (ADC1) and 7/21 (33.3%) for T-DXd (ADC2)."
+      }
+    },
+    {
+      "id": "40234477-hrneg-tdxd-sg-rwrr",
+      "cohort": "p602-huppert-hrneg-tdxd-sg",
+      "endpoint": "Real-world response rate (investigator-assessed)",
+      "endpointType": "surrogate",
+      "population": "HR-negative/HER2-low metastatic breast cancer treated with trastuzumab deruxtecan followed by sacituzumab govitecan (n = 3; 3 evaluable for ADC1, 2 evaluable for ADC2)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "assessment": "Investigator-assessed response on first scan (non-RECIST retrospective chart review)",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Trastuzumab deruxtecan (ADC1)",
+          "numerator": 1,
+          "denominator": 3,
+          "percent": 33.3
+        },
+        {
+          "group": "Sacituzumab govitecan (ADC2)",
+          "numerator": 0,
+          "denominator": 2,
+          "percent": 0.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12000457/",
+        "location": "Results, Efficacy data and survival status by HR status and ADC sequence order",
+        "text": "The real-world response rate was 1/3 (33.3%) for T-DXd (ADC1) and 0/2 (0.0%) for SG (ADC2)."
+      }
+    },
+    {
+      "id": "40234477-hrpos-sg-tdxd-ttf",
+      "cohort": "p602-huppert-hrpos-sg-tdxd",
+      "endpoint": "Time to treatment failure (TTF)",
+      "endpointType": "surrogate",
+      "population": "HR-positive/HER2-low metastatic breast cancer treated with sacituzumab govitecan followed by trastuzumab deruxtecan (n = 24)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Sacituzumab govitecan (ADC1)",
+          "n": 24,
+          "median": 6.3
+        },
+        {
+          "group": "Trastuzumab deruxtecan (ADC2)",
+          "n": 24,
+          "median": 3.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12000457/",
+        "location": "Results, Efficacy data and survival status by HR status and ADC sequence order",
+        "text": "The median TTF was 6.3 months for SG (ADC1) and 3.6 months for T-DXd (ADC2)."
+      },
+      "context": {
+        "location": "Results, Efficacy data and survival status by HR status and ADC sequence order; Methods, Efficacy analysis",
+        "text": "Of the patients with HR + /HER2-low MBC (n = 56), 24 patients (42.9%) were treated with SG prior to T-DXd (Fig. 1A). … Time to treatment failure (TTF) was defined as the time from start of ADC to discontinuation for any reason, including progression of disease, treatment toxicity, or death."
+      }
+    },
+    {
+      "id": "40234477-hrpos-tdxd-sg-ttf",
+      "cohort": "p602-huppert-hrpos-tdxd-sg",
+      "endpoint": "Time to treatment failure (TTF)",
+      "endpointType": "surrogate",
+      "population": "HR-positive/HER2-low metastatic breast cancer treated with trastuzumab deruxtecan followed by sacituzumab govitecan (n = 32)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Trastuzumab deruxtecan (ADC1)",
+          "n": 32,
+          "median": 5.3
+        },
+        {
+          "group": "Sacituzumab govitecan (ADC2)",
+          "n": 32,
+          "median": 2.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12000457/",
+        "location": "Results, Efficacy data and survival status by HR status and ADC sequence order",
+        "text": "The median TTF was 5.3 months for T-DXd (ADC1) and 2.1 months for SG (ADC2)."
+      },
+      "context": {
+        "location": "Results, Efficacy data and survival status by HR status and ADC sequence order; Methods, Efficacy analysis",
+        "text": "Of the patients with HR + /HER2-low MBC (n = 56), 32 patients (57.1%) were treated with T-DXd prior to SG (Fig. 1B). … Time to treatment failure (TTF) was defined as the time from start of ADC to discontinuation for any reason, including progression of disease, treatment toxicity, or death."
+      }
+    },
+    {
+      "id": "40234477-hrneg-sg-tdxd-ttf",
+      "cohort": "p602-huppert-hrneg-sg-tdxd",
+      "endpoint": "Time to treatment failure (TTF)",
+      "endpointType": "surrogate",
+      "population": "HR-negative/HER2-low metastatic breast cancer treated with sacituzumab govitecan followed by trastuzumab deruxtecan (n = 25)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Sacituzumab govitecan (ADC1)",
+          "n": 25,
+          "median": 7.5
+        },
+        {
+          "group": "Trastuzumab deruxtecan (ADC2)",
+          "n": 25,
+          "median": 2.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12000457/",
+        "location": "Results, Efficacy data and survival status by HR status and ADC sequence order",
+        "text": "The median TTF was 7.5 months for SG (ADC1) and 2.8 months for T-DXd (ADC2)."
+      },
+      "context": {
+        "location": "Results, Efficacy data and survival status by HR status and ADC sequence order; Methods, Efficacy analysis",
+        "text": "Of the patients with HR-/HER2-low MBC (n = 28), 25 patients (89.3%) were treated with SG prior to T-DXd (Fig. 1C). … Time to treatment failure (TTF) was defined as the time from start of ADC to discontinuation for any reason, including progression of disease, treatment toxicity, or death."
+      }
+    },
+    {
+      "id": "40234477-hrpos-sg-tdxd-rwos",
+      "cohort": "p602-huppert-hrpos-sg-tdxd",
+      "endpoint": "Real-world overall survival (rwOS)",
+      "endpointType": "clinical",
+      "population": "HR-positive/HER2-low metastatic breast cancer treated with sacituzumab govitecan followed by trastuzumab deruxtecan (n = 24)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "From start of sacituzumab govitecan (ADC1)",
+          "n": 24,
+          "median": 22.8
+        },
+        {
+          "group": "From start of trastuzumab deruxtecan (ADC2)",
+          "n": 24,
+          "median": 7.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12000457/",
+        "location": "Results, Efficacy data and survival status by HR status and ADC sequence order",
+        "text": "The median rwOS from the start of ADC1 was 22.8 months for SG (ADC1) and 7.8 months from the start of ADC2 for T-DXd (ADC2)."
+      },
+      "context": {
+        "location": "Results, Efficacy data and survival status by HR status and ADC sequence order; Methods, Efficacy analysis",
+        "text": "Of the patients with HR + /HER2-low MBC (n = 56), 24 patients (42.9%) were treated with SG prior to T-DXd (Fig. 1A). … rwOS was defined as the date from start of each ADC to date of death or last known clinical follow up."
+      }
+    },
+    {
+      "id": "40234477-hrpos-tdxd-sg-rwos",
+      "cohort": "p602-huppert-hrpos-tdxd-sg",
+      "endpoint": "Real-world overall survival (rwOS)",
+      "endpointType": "clinical",
+      "population": "HR-positive/HER2-low metastatic breast cancer treated with trastuzumab deruxtecan followed by sacituzumab govitecan (n = 32)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "From start of trastuzumab deruxtecan (ADC1)",
+          "n": 32,
+          "median": 17.7
+        },
+        {
+          "group": "From start of sacituzumab govitecan (ADC2)",
+          "n": 32,
+          "median": 5.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12000457/",
+        "location": "Results, Efficacy data and survival status by HR status and ADC sequence order",
+        "text": "The median rwOS was 17.7 months from the start of ADC1 for T-DXd (ADC1) and 5.8 months from the start of ADC2 for SG (ADC2)."
+      },
+      "context": {
+        "location": "Results, Efficacy data and survival status by HR status and ADC sequence order; Methods, Efficacy analysis",
+        "text": "Of the patients with HR + /HER2-low MBC (n = 56), 32 patients (57.1%) were treated with T-DXd prior to SG (Fig. 1B). … rwOS was defined as the date from start of each ADC to date of death or last known clinical follow up."
+      }
+    },
+    {
+      "id": "40234477-hrneg-sg-tdxd-rwos",
+      "cohort": "p602-huppert-hrneg-sg-tdxd",
+      "endpoint": "Real-world overall survival (rwOS)",
+      "endpointType": "clinical",
+      "population": "HR-negative/HER2-low metastatic breast cancer treated with sacituzumab govitecan followed by trastuzumab deruxtecan (n = 25)",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "From start of sacituzumab govitecan (ADC1)",
+          "n": 25,
+          "median": 16.5
+        },
+        {
+          "group": "From start of trastuzumab deruxtecan (ADC2)",
+          "n": 25,
+          "median": 6.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12000457/",
+        "location": "Results, Efficacy data and survival status by HR status and ADC sequence order",
+        "text": "The median rwOS was 16.5 months for SG (ADC1) and 6.5 months for T-DXd (ADC2)."
+      },
+      "context": {
+        "location": "Results, Efficacy data and survival status by HR status and ADC sequence order; Methods, Efficacy analysis",
+        "text": "Of the patients with HR-/HER2-low MBC (n = 28), 25 patients (89.3%) were treated with SG prior to T-DXd (Fig. 1C). … rwOS was defined as the date from start of each ADC to date of death or last known clinical follow up."
+      }
+    },
+    {
+      "id": "40234477-rwos-seq-mva",
+      "cohort": "p602-huppert-all",
+      "endpoint": "Real-world overall survival from start of ADC1 (multivariable Cox model)",
+      "endpointType": "clinical",
+      "population": "All HER2-low metastatic breast cancer patients treated sequentially with T-DXd and SG (n = 84, stratified by HR status)",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 84,
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Sacituzumab govitecan then trastuzumab deruxtecan",
+      "referenceGroup": "Trastuzumab deruxtecan then sacituzumab govitecan",
+      "estimate": 0.461,
+      "confidenceInterval": {
+        "lower": 0.246,
+        "upper": 0.864,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "age at start of ADC1",
+          "time from MBC diagnosis to start of ADC1",
+          "lines of chemotherapy prior to ADC1",
+          "visceral metastasis"
+        ]
+      },
+      "hypothesisTest": {
+        "test": "multivariable stratified Cox model",
+        "pValue": 0.016,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12000457/",
+        "location": "Results, Factors associated with rwOS from start of ADC1 in univariable and multivariable analysis",
+        "text": "In multivariate analysis, age at start of ADC1 (HR 0.864, 95% CI 0.746–1.000 using linear terms, p = 0.050), time from MBC diagnosis to start of ADC1 (HR 0.985, 95% CI 0.974–0.997, p = 0.012), and ADC sequence order SG→T-DXd vs. T-DXd to SG (HR 0.461, 95% CI 0.246–0.864, p = 0.016) were associated with longer rwOS from start of ADC1."
+      },
+      "context": {
+        "location": "Table 3; Methods, Efficacy analysis",
+        "text": "Stratified Cox analysis by hormone receptor status … Multivariable (or adjusted effects) N = 84 … rwOS was defined as the date from start of each ADC to date of death or last known clinical follow up."
+      }
+    },
+    {
+      "id": "40234477-tdxd-ild",
+      "cohort": "p602-huppert-all",
+      "endpoint": "Any-grade interstitial lung disease or pneumonitis during T-DXd",
+      "endpointType": "safety",
+      "population": "All HER2-low metastatic breast cancer patients treated sequentially with T-DXd and SG (n = 84)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE v5.0 per investigator chart review",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "All patients receiving T-DXd",
+          "numerator": 14,
+          "denominator": 84,
+          "percent": 16.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12000457/",
+        "location": "Results, Safety data by hormone receptor status and ADC sequence order",
+        "text": "Fourteen of 84 patients (16.7%) were diagnosed with any grade interstitial lung disease (ILD)/pneumonitis, including 9 patients with HR + /HER2-low MBC (16.1%) and 5 patients with HR-/HER2-low MBC (17.9%)."
+      }
+    },
+    {
+      "id": "40234477-tdxd-ild-g5",
+      "cohort": "p602-huppert-all",
+      "endpoint": "Grade 5 (fatal) interstitial lung disease or pneumonitis during T-DXd",
+      "endpointType": "safety",
+      "population": "All HER2-low metastatic breast cancer patients treated sequentially with T-DXd and SG (n = 84)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE v5.0 peak grade per investigator assessment",
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "All patients receiving T-DXd",
+          "numerator": 3,
+          "denominator": 84,
+          "percent": 3.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12000457/",
+        "location": "Results, Safety data by hormone receptor status and ADC sequence order",
+        "text": "Peak grade of ILD/pneumonitis by investigator assessment was: grade 1 (n = 3, 3.6%), grade 2 (n = 4, 4.8%), grade 3 (n = 1, 1.2%), grade 4 (n = 3, 3.6%), and grade 5 (n = 3, 3.6%)."
+      },
+      "context": {
+        "location": "Results, Safety data by hormone receptor status and ADC sequence order",
+        "text": "Fourteen of 84 patients (16.7%) were diagnosed with any grade interstitial lung disease (ILD)/pneumonitis, including 9 patients with HR + /HER2-low MBC (16.1%) and 5 patients with HR-/HER2-low MBC (17.9%)."
+      }
+    },
+    {
+      "id": "40234477-tdxd-disc",
+      "cohort": "p602-huppert-all",
+      "endpoint": "Treatment discontinuation of T-DXd due to toxicity",
+      "endpointType": "safety",
+      "population": "All HER2-low metastatic breast cancer patients treated sequentially with T-DXd and SG (n = 84)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Attribution for discontinuation determined by site investigator per chart review",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "All patients receiving T-DXd",
+          "numerator": 10,
+          "denominator": 84,
+          "percent": 11.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12000457/",
+        "location": "Results, Safety data by hormone receptor status and ADC sequence order",
+        "text": "Ten patients (11.9%) discontinued T-DXd due to toxicity per investigator assessment."
+      },
+      "context": {
+        "location": "Results, Safety data by hormone receptor status and ADC sequence order",
+        "text": "During treatment with T-DXd, 15/84 patients (17.9%) required a dose reduction due to lab abnormalities (n = 4, 4.8%), symptoms (n = 5, 6.0%), or other reasons (n = 6, 7.1%)."
+      }
+    },
+    {
+      "id": "40234477-sg-disc",
+      "cohort": "p602-huppert-all",
+      "endpoint": "Treatment discontinuation of sacituzumab govitecan due to toxicity",
+      "endpointType": "safety",
+      "population": "All HER2-low metastatic breast cancer patients treated sequentially with T-DXd and SG (n = 84)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Attribution for discontinuation determined by site investigator per chart review",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "All patients receiving sacituzumab govitecan",
+          "numerator": 8,
+          "denominator": 84,
+          "percent": 9.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12000457/",
+        "location": "Results, Safety data by hormone receptor status and ADC sequence order",
+        "text": "Eight patients (9.5%) discontinued SG due to toxicity per investigator assessment, including 7 patients with HR + /HER2-low MBC (12.5%) and one patient with HR-/HER2-low MBC (3.6%)."
+      },
+      "context": {
+        "location": "Results, Safety data by hormone receptor status and ADC sequence order",
+        "text": "During treatment with SG, 41/84 patients (48.8%) required a dose reduction due to lab abnormalities (n = 26, 31.0%), symptoms (n = 12, 14.3%), or other reasons (n = 3, 3.6%)."
+      }
+    }
+  ],
+  "39851917": [
+    {
+      "id": "39851917-orr",
+      "cohort": "p602-lazaratos-eval",
+      "endpoint": "Objective response rate (RECIST 1.1)",
+      "endpointType": "surrogate",
+      "population": "Heavily pretreated HER2-positive and HER2-low metastatic breast cancer patients evaluable for response to T-DXd (n = 33)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "assessment": "RECIST 1.1 criteria; data cut-off 11 January 2024",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "T-DXd evaluable cohort",
+          "numerator": 21,
+          "denominator": 33,
+          "percent": 63.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11763754/",
+        "location": "3. Results, 3.2. Responses to TDXd",
+        "text": "A total of 33 patients were evaluable for response (Table 2). Twenty-one of thirty-three patients experienced a RECIST 1.1 response to TDXd (63.6%), including 3 complete responses (9.1%) and 18 partial responses (54.5%) (Figure 1A)."
+      }
+    },
+    {
+      "id": "39851917-cr",
+      "cohort": "p602-lazaratos-eval",
+      "endpoint": "Complete response rate (RECIST 1.1)",
+      "endpointType": "surrogate",
+      "population": "Heavily pretreated HER2-positive and HER2-low metastatic breast cancer patients evaluable for response to T-DXd (n = 33)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "assessment": "RECIST 1.1 criteria; data cut-off 11 January 2024",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "T-DXd evaluable cohort",
+          "numerator": 3,
+          "denominator": 33,
+          "percent": 9.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11763754/",
+        "location": "3. Results, 3.2. Responses to TDXd",
+        "text": "A total of 33 patients were evaluable for response (Table 2). Twenty-one of thirty-three patients experienced a RECIST 1.1 response to TDXd (63.6%), including 3 complete responses (9.1%) and 18 partial responses (54.5%) (Figure 1A)."
+      }
+    },
+    {
+      "id": "39851917-pfs",
+      "cohort": "p602-lazaratos-all",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "Heavily pretreated HER2-positive and HER2-low metastatic breast cancer patients treated with T-DXd (n = 38)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 38,
+      "followUp": {
+        "statistic": "median",
+        "value": 245,
+        "unit": "days"
+      },
+      "kind": "median-time-to-event",
+      "unit": "days",
+      "groups": [
+        {
+          "group": "T-DXd entire cohort",
+          "n": 38,
+          "median": 301
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11763754/",
+        "location": "3. Results, 3.2. Responses to TDXd",
+        "text": "The median PFS was 301 days, and the median OS was 434 days (Figure 1B,C)."
+      },
+      "context": {
+        "location": "3. Results, 3.1. Patient Characteristics; 3.2. Responses to TDXd",
+        "text": "We identified a total of 38 patients with metastatic breast cancer who were treated with TDXd (Table 1, Supplemental Figure S1). … The median follow-up time was 245 days."
+      }
+    },
+    {
+      "id": "39851917-os",
+      "cohort": "p602-lazaratos-all",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Heavily pretreated HER2-positive and HER2-low metastatic breast cancer patients treated with T-DXd (n = 38)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 38,
+      "followUp": {
+        "statistic": "median",
+        "value": 245,
+        "unit": "days"
+      },
+      "kind": "median-time-to-event",
+      "unit": "days",
+      "groups": [
+        {
+          "group": "T-DXd entire cohort",
+          "n": 38,
+          "median": 434
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11763754/",
+        "location": "3. Results, 3.2. Responses to TDXd",
+        "text": "The median PFS was 301 days, and the median OS was 434 days (Figure 1B,C)."
+      },
+      "context": {
+        "location": "3. Results, 3.1. Patient Characteristics; 3.2. Responses to TDXd",
+        "text": "We identified a total of 38 patients with metastatic breast cancer who were treated with TDXd (Table 1, Supplemental Figure S1). … The median follow-up time was 245 days."
+      }
+    },
+    {
+      "id": "39851917-cns-os",
+      "cohort": "p602-lazaratos-cns",
+      "endpoint": "Overall survival in patients with CNS metastases",
+      "endpointType": "clinical",
+      "population": "Heavily pretreated HER2-positive and HER2-low metastatic breast cancer patients with CNS metastases at T-DXd initiation (n = 15)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 15,
+      "followUp": {
+        "statistic": "median",
+        "value": 245,
+        "unit": "days"
+      },
+      "kind": "median-time-to-event",
+      "unit": "days",
+      "groups": [
+        {
+          "group": "CNS metastases cohort",
+          "n": 15,
+          "median": 420
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11763754/",
+        "location": "3. Results, 3.3. Responses to TDXd in the CNS Cohort",
+        "text": "In patients with a CNS metastasis, the median PFS was not reached, and the median OS was 420 days (Figure 2B,C)."
+      },
+      "context": {
+        "location": "3. Results, 3.2. Responses to TDXd; 3.3. Responses to TDXd in the CNS Cohort",
+        "text": "The median follow-up time was 245 days. … All 15 patients with CNS metastases at the time of TDXd initiation were treated with local modalities (radiation and/or surgery) prior to initiating TDXd treatment."
+      }
+    },
+    {
+      "id": "39851917-ae-g45",
+      "cohort": "p602-lazaratos-all",
+      "endpoint": "Grade 4 or 5 adverse events",
+      "endpointType": "safety",
+      "population": "Heavily pretreated HER2-positive and HER2-low metastatic breast cancer patients treated with T-DXd (n = 38)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE v5.0 during T-DXd treatment through 11 January 2024",
+      "adverseEventGrade": {
+        "minimum": 4,
+        "maximum": 5
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "T-DXd entire cohort",
+          "numerator": 0,
+          "denominator": 38
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11763754/",
+        "location": "Abstract, Results",
+        "text": "No patients experienced grade 4 or 5 toxicities, and four of thirty-eight patients (10.5%) experienced pneumonitis (two patients with grade 3 pneumonitis, one patient with grade 2 and one patient with grade 1), resulting in TDXd discontinuation for three patients (with steroid administration in two patients)."
+      },
+      "context": {
+        "location": "3. Results, 3.4. Adverse Events",
+        "text": "No grade 4 or grade 5 toxicities were experienced in the cohort, but four patients had grade 3 toxicities (14.8%)."
+      }
+    },
+    {
+      "id": "39851917-ae-any",
+      "cohort": "p602-lazaratos-all",
+      "endpoint": "Any adverse event on T-DXd",
+      "endpointType": "safety",
+      "population": "Heavily pretreated HER2-positive and HER2-low metastatic breast cancer patients treated with T-DXd (n = 38)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE v5.0 during T-DXd treatment through 11 January 2024",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "T-DXd entire cohort",
+          "numerator": 27,
+          "denominator": 38,
+          "percent": 71.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11763754/",
+        "location": "3. Results, 3.4. Adverse Events",
+        "text": "Twenty-seven of thirty-eight patients treated with TDXd experienced adverse events on treatment (71.1%) (Table 5)."
+      }
+    },
+    {
+      "id": "39851917-ae-g3",
+      "cohort": "p602-lazaratos-all",
+      "endpoint": "Grade 3 adverse events",
+      "endpointType": "safety",
+      "population": "Heavily pretreated HER2-positive and HER2-low metastatic breast cancer patients treated with T-DXd (n = 38)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE v5.0 during T-DXd treatment through 11 January 2024",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "T-DXd entire cohort (Table 5)",
+          "numerator": 6,
+          "denominator": 38,
+          "percent": 15.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11763754/",
+        "location": "Table 5, Individual patient adverse events",
+        "text": "Grade 3 | 6 (15.8) | 4 (17.4) | 2 (13.3) | 0.556"
+      },
+      "context": {
+        "location": "Table 5",
+        "text": "HER2 status | 38 (100) | 23 (60.5) | 15 (39.5)"
+      },
+      "sourceConflict": {
+        "location": "3. Results, 3.4. Adverse Events",
+        "text": "No grade 4 or grade 5 toxicities were experienced in the cohort, but four patients had grade 3 toxicities (14.8%).",
+        "note": "Table 5 reports 6/38 (15.8%) patients with grade 3 adverse events, whereas Section 3.4 reports 4 patients (14.8%, using the 27 patients with any adverse event as denominator)."
+      }
+    },
+    {
+      "id": "39851917-ae-pneumonitis",
+      "cohort": "p602-lazaratos-all",
+      "endpoint": "Pneumonitis during T-DXd",
+      "endpointType": "safety",
+      "population": "Heavily pretreated HER2-positive and HER2-low metastatic breast cancer patients treated with T-DXd (n = 38)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE v5.0 during T-DXd treatment through 11 January 2024",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "T-DXd entire cohort",
+          "numerator": 4,
+          "denominator": 38,
+          "percent": 10.5
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11763754/",
+        "location": "Abstract, Results",
+        "text": "No patients experienced grade 4 or 5 toxicities, and four of thirty-eight patients (10.5%) experienced pneumonitis (two patients with grade 3 pneumonitis, one patient with grade 2 and one patient with grade 1), resulting in TDXd discontinuation for three patients (with steroid administration in two patients)."
+      },
+      "sourceConflict": {
+        "location": "3. Results, 3.4. Adverse Events",
+        "text": "pneumonitis (four patients experienced pneumonitis, three grade 2 and one grade 1, 14.8%)",
+        "note": "Abstract reports 4/38 (10.5%) with two grade 3, one grade 2, and one grade 1 pneumonitis, whereas Section 3.4 reports three grade 2 and one grade 1 pneumonitis (14.8% of the 27 patients with adverse events)."
+      }
+    },
+    {
+      "id": "39851917-ae-disc",
+      "cohort": "p602-lazaratos-all",
+      "endpoint": "Discontinuation of T-DXd due to adverse events",
+      "endpointType": "safety",
+      "population": "Heavily pretreated HER2-positive and HER2-low metastatic breast cancer patients treated with T-DXd (n = 38)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment discontinuation attributed to adverse events through 11 January 2024",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "T-DXd entire cohort",
+          "numerator": 3,
+          "denominator": 38,
+          "percent": 7.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11763754/",
+        "location": "3. Results, 3.2. Responses to TDXd",
+        "text": "A total of 21 patients remained on TDXd at the data cut-off time point (55.3%), with 14 patients stopping treatment due to progressive disease (36.8%) and 3 patients stopping TDXd due to adverse events (7.9%)."
+      },
+      "context": {
+        "location": "3. Results, 3.1. Patient Characteristics",
+        "text": "We identified a total of 38 patients with metastatic breast cancer who were treated with TDXd (Table 1, Supplemental Figure S1)."
+      },
+      "sourceConflict": {
+        "location": "Table 5, Individual patient adverse events",
+        "text": "Stopped | 3 (11.1) | 2 (14.3) | 1 (7.7) | 0.356",
+        "note": "Section 3.2 reports 3/38 (7.9%) discontinuing due to adverse events, whereas Table 5 prints 3 (11.1%) using the 27 patients with any adverse event as denominator."
+      }
+    }
+  ],
+  "39510069": [
+    {
+      "id": "39510069-pcr-til-low",
+      "cohort": "p602-ispy2-pembro-mif",
+      "endpoint": "Pathologic complete response in TIL-low tumours (<12.5% of total cells)",
+      "endpointType": "surrogate",
+      "population": "I-SPY 2 HER2-negative early breast cancer patients on pembrolizumab plus chemotherapy evaluated by multiplex immunofluorescence with low TILs (n = 9: 8 HR+HER2-, 1 TN)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "assessment": "Pathologic complete response at surgery after neoadjuvant pembrolizumab plus paclitaxel followed by anthracycline chemotherapy",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "TIL-low (<12.5% of total cells)",
+          "percent": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11604542/",
+        "location": "Results, Immune microenvironments associated with response to pembrolizumab",
+        "text": "In this study, 29% (8/28) of HR+HER2− tumors were TIL low (<12.5% of total cells) whereas only 4% (1/23) of TN tumors were TIL low (Figure 7A). Irrespective of subtype, tumors with low TILs did not respond to pembrolizumab (0% pCR rates; Figure 7A)."
+      }
+    },
+    {
+      "id": "39510069-pcr-til-high",
+      "cohort": "p602-ispy2-pembro-mif",
+      "endpoint": "Pathologic complete response in TIL-high tumours by receptor subtype",
+      "endpointType": "surrogate",
+      "population": "I-SPY 2 HER2-negative early breast cancer patients on pembrolizumab plus chemotherapy evaluated by multiplex immunofluorescence with high TILs",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "assessment": "Pathologic complete response at surgery after neoadjuvant pembrolizumab plus paclitaxel followed by anthracycline chemotherapy",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Triple-negative, TIL-high",
+          "percent": 82
+        },
+        {
+          "group": "HR+HER2-, TIL-high",
+          "percent": 45
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11604542/",
+        "location": "Results, Immune microenvironments associated with response to pembrolizumab",
+        "text": "In contrast, tumors with high TILs demonstrated higher pCR rates, and these differed by subtype: 82% in TN vs. 45% in HR+HER2−."
+      }
+    },
+    {
+      "id": "39510069-pcr-hrpos-coloc",
+      "cohort": "p602-ispy2-pembro-hrpos-tilhigh",
+      "endpoint": "Pathologic complete response in HR+HER2- TIL-high tumours by PD-1+ Tc and PD-L1+ colocalization",
+      "endpointType": "surrogate",
+      "population": "I-SPY 2 HR+HER2- early breast cancer patients on pembrolizumab plus chemotherapy with high TILs (n = 20)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "assessment": "Pathologic complete response at surgery stratified by median Morisita-Horn colocalization score (PD1Tc_PDL1-MH)",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "HR+HER2- TIL-high, high PD1Tc_PDL1-MH",
+          "percent": 69
+        },
+        {
+          "group": "HR+HER2- TIL-high, low PD1Tc_PDL1-MH",
+          "percent": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11604542/",
+        "location": "Results, Immune microenvironments associated with response to pembrolizumab",
+        "text": "Thirty-five percent (7/20) of HR+HER2− tumors with high TILs had low PD1Tc_PDL1-MH scores with a 0% pCR rate. In contrast, the pCR rate for TIL-high HR+HER2− tumors with high PD1Tc_PDL1-MH scores was 69% compared to 45% for the HR+HER2− TIL-high-only group."
+      }
+    },
+    {
+      "id": "39510069-pcr-tn-coloc",
+      "cohort": "p602-ispy2-pembro-tn-tilhigh",
+      "endpoint": "Pathologic complete response in triple-negative TIL-high tumours with high PD-1+ Tc and PD-L1+ spatial proximity",
+      "endpointType": "surrogate",
+      "population": "I-SPY 2 triple-negative early breast cancer patients on pembrolizumab plus chemotherapy with high TILs and high PD1Tc_PDL1 colocalization",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "assessment": "Pathologic complete response at surgery stratified by TILs and PD1Tc_PDL1 spatial colocalization",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "TN TIL-high, high PD1Tc_PDL1",
+          "percent": 100
+        },
+        {
+          "group": "TN TIL-high overall",
+          "percent": 82
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11604542/",
+        "location": "Results, Immune microenvironments associated with response to pembrolizumab",
+        "text": "Taking into account the PD1Tc_PDL1 spatial proximity in the TN tumors, pCR rates also increased, from 82% (TN TIL-high group) to 100% (TN TIL-high/PD1Tc_PDL1-high) (Figure 7A)."
+      }
+    }
+  ]
+}

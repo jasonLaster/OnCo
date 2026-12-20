@@ -1,0 +1,1288 @@
+{
+  "39436619": [
+    {
+      "id": "39436619-bct",
+      "cohort": "p572-connors",
+      "population": "Connors cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Breast conservation therapy",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11843215/",
+        "location": "Results",
+        "text": "Despite the significant difference in pCR rate with KEYNOTE-522, there was no significant difference in the BCT rate between the KEYNOTE-522 versus control, 32.1% (27/84) versus 33.1% (51/154), respectively (p= 0.47)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Breast surgery",
+      "groups": [
+        {
+          "group": "KEYNOTE-522 regimen",
+          "numerator": 27,
+          "denominator": 84,
+          "percent": 32.1
+        },
+        {
+          "group": "Control chemotherapy",
+          "numerator": 51,
+          "denominator": 154,
+          "percent": 33.1
+        }
+      ],
+      "context": {
+        "text": "A total of 240 female patients diagnosed with stage II–III TNBC who underwent NAT followed by surgery at our institution were identified. A total of 86 patients received the KEYNOTE-522 regimen, whereas 154 patients underwent NAT with standard of care chemotherapy (“control group”).",
+        "location": "Results"
+      },
+      "analysis": "primary",
+      "sourceConflict": {
+        "text": "BCT | 27 (31.4) | 51 (33.1) | 0.78",
+        "location": "Table 1",
+        "note": "The table includes patients who had axillary surgery alone. The text restricts the denominator to those having breast surgery. The reported test is omitted because the denominators and P values differ."
+      }
+    },
+    {
+      "id": "39436619-pcr",
+      "cohort": "p572-connors",
+      "population": "Connors cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11843215/",
+        "location": "Results",
+        "text": "The frequency of pCR (ypT0/is, N0/Ni+) was significantly higher in the KEYNOTE-522 compared to the control group, 59.3%, and 33.1%, respectively"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Surgical pathology after neoadjuvant therapy",
+      "groups": [
+        {
+          "group": "KEYNOTE-522 regimen",
+          "denominator": 86,
+          "percent": 59.3
+        },
+        {
+          "group": "Control chemotherapy",
+          "denominator": 154,
+          "percent": 33.1
+        }
+      ],
+      "context": {
+        "text": "A total of 240 female patients diagnosed with stage II–III TNBC who underwent NAT followed by surgery at our institution were identified. A total of 86 patients received the KEYNOTE-522 regimen, whereas 154 patients underwent NAT with standard of care chemotherapy (“control group”).",
+        "location": "Results"
+      },
+      "analysis": "secondary"
+    },
+    {
+      "id": "39436619-alnd",
+      "cohort": "p572-connors",
+      "population": "Connors cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Axillary lymph node dissection",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11843215/",
+        "location": "Table 1",
+        "text": "ALND—no. (%) | 22 (25.6) | 61 (39.6) | 0.03"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Axillary surgery",
+      "groups": [
+        {
+          "group": "KEYNOTE-522 regimen",
+          "numerator": 22,
+          "denominator": 86,
+          "percent": 25.6
+        },
+        {
+          "group": "Control chemotherapy",
+          "numerator": 61,
+          "denominator": 154,
+          "percent": 39.6
+        }
+      ],
+      "context": {
+        "text": "A total of 240 female patients diagnosed with stage II–III TNBC who underwent NAT followed by surgery at our institution were identified. A total of 86 patients received the KEYNOTE-522 regimen, whereas 154 patients underwent NAT with standard of care chemotherapy (“control group”).",
+        "location": "Results"
+      },
+      "sourceConflict": {
+        "text": "Therefore, the rate of ALND was significantly lower after KEYNOTE compared with control (39.6% versus 25.6%, p = 0.03).",
+        "location": "Results",
+        "note": "The sentence lists percentages in reverse order. Table headings and the abstract agree on the treatment groups."
+      }
+    },
+    {
+      "id": "39436619-nodal",
+      "cohort": "p572-connors",
+      "population": "Connors cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Nodal pathological complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11843215/",
+        "location": "Table 1",
+        "text": "Nodal pCR—no. (%) | 27/40 (67.5) | 31/70 (44.3) | 0.02"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Surgical pathology after neoadjuvant therapy",
+      "groups": [
+        {
+          "group": "KEYNOTE-522 regimen",
+          "numerator": 27,
+          "denominator": 40,
+          "percent": 67.5
+        },
+        {
+          "group": "Control chemotherapy",
+          "numerator": 31,
+          "denominator": 70,
+          "percent": 44.3
+        }
+      ],
+      "context": {
+        "text": "A total of 240 female patients diagnosed with stage II–III TNBC who underwent NAT followed by surgery at our institution were identified. A total of 86 patients received the KEYNOTE-522 regimen, whereas 154 patients underwent NAT with standard of care chemotherapy (“control group”).",
+        "location": "Results"
+      },
+      "subgroup": {
+        "definition": "Biopsy-proven nodal metastasis",
+        "basis": "measured-characteristic",
+        "containedIn": "p572-connors"
+      }
+    },
+    {
+      "id": "39436619-brca",
+      "cohort": "p572-connors",
+      "population": "Connors cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11843215/",
+        "location": "Results",
+        "text": "In the subset of 17 patients with a pathogenic BRCA1 variant, there was no significant difference in pCR rate between those who received the KEYNOTE-522 regimen versus control, 80.0% (4/5) and 75% (9/12), respectively (p = 1)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Surgical pathology after neoadjuvant therapy",
+      "groups": [
+        {
+          "group": "KEYNOTE-522 regimen",
+          "numerator": 4,
+          "denominator": 5,
+          "percent": 80
+        },
+        {
+          "group": "Control chemotherapy",
+          "numerator": 9,
+          "denominator": 12,
+          "percent": 75
+        }
+      ],
+      "context": {
+        "text": "A total of 240 female patients diagnosed with stage II–III TNBC who underwent NAT followed by surgery at our institution were identified. A total of 86 patients received the KEYNOTE-522 regimen, whereas 154 patients underwent NAT with standard of care chemotherapy (“control group”).",
+        "location": "Results"
+      },
+      "subgroup": {
+        "definition": "Pathogenic BRCA1 variant",
+        "basis": "measured-characteristic",
+        "containedIn": "p572-connors"
+      }
+    },
+    {
+      "id": "39436619-efs",
+      "cohort": "p572-connors",
+      "population": "Connors cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11843215/",
+        "location": "Results",
+        "text": "At a median follow-up of 2.4 years, there was no significant difference in the rate of event-free survival defined as locoregional recurrence, distant recurrence or death from any cause between the KEYNOTE-522 and control (Fig. 4) (hazard ratio 0.59; 95% CI 0.31–1.14; p = 0.12)"
+      },
+      "context": {
+        "text": "A total of 240 female patients diagnosed with stage II–III TNBC who underwent NAT followed by surgery at our institution were identified. A total of 86 patients received the KEYNOTE-522 regimen, whereas 154 patients underwent NAT with standard of care chemotherapy (“control group”).",
+        "location": "Results"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.59,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.31,
+        "upper": 1.14
+      },
+      "timeOrigin": "diagnosis",
+      "group": "KEYNOTE-522 regimen",
+      "referenceGroup": "Control chemotherapy",
+      "nAnalysed": 240,
+      "followUp": {
+        "statistic": "median",
+        "value": 2.4,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "39436619-irae",
+      "cohort": "p572-connors-pembro",
+      "population": "Connors-pembro cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Immune-related adverse events of grade 2 or higher",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11843215/",
+        "location": "Results",
+        "text": "The incidence of adverse events (grade 2 or higher) attributable to pembrolizumab was 34.9% in patients who underwent the KEYNOTE-522 regimen. It was noted that 10 (33.3%) patients diagnosed with irAEs experienced multiorgan involvement. A total of 42 irAEs were identified among the 30 patients affected"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During neoadjuvant and adjuvant treatment",
+      "groups": [
+        {
+          "group": "KEYNOTE-522 regimen",
+          "numerator": 30,
+          "denominator": 86,
+          "percent": 34.9
+        }
+      ],
+      "context": {
+        "text": "A total of 240 female patients diagnosed with stage II–III TNBC who underwent NAT followed by surgery at our institution were identified. A total of 86 patients received the KEYNOTE-522 regimen, whereas 154 patients underwent NAT with standard of care chemotherapy (“control group”).",
+        "location": "Results"
+      }
+    }
+  ],
+  "41711493": [
+    {
+      "id": "41711493-efs-pembro",
+      "cohort": "p572-maunu-pembro",
+      "population": "Maunu, early triple-negative breast cancer treated with pembrolizumab before surgery",
+      "endpoint": "Event-free survival by pathological response",
+      "endpointType": "clinical",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12931073/",
+        "location": "Results",
+        "text": "In the pembrolizumab cohort, patients with pCR had longer EFS (p = 0.017) (Figure 2) than those with residual invasive cancer after surgery cohort. Median follow-up was 22 months (range 9–31)."
+      },
+      "context": {
+        "text": "A total of 75 patients with early TNBC were treated with pembrolizumab in combination with neoadjuvant chemotherapy between December 2022 and August 2024, and 102 patients with early TNBC were treated with NAT without pembrolizumab between January 2021 and August 2024 at the HUS CCC, Finland.",
+        "location": "Results"
+      },
+      "kind": "comparison-test",
+      "groups": [
+        "Pathological complete response",
+        "Residual invasive disease"
+      ],
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "From preoperative core needle biopsy to progression, recurrence or death.",
+      "followUp": {
+        "statistic": "median",
+        "value": 22,
+        "unit": "months"
+      },
+      "nAnalysed": 75,
+      "hypothesisTest": {
+        "pValue": 0.017
+      },
+      "direction": "Longer with pathological complete response"
+    },
+    {
+      "id": "41711493-efs-control",
+      "cohort": "p572-maunu-control",
+      "population": "Maunu, early triple-negative breast cancer treated without pembrolizumab before surgery",
+      "endpoint": "Event-free survival by pathological response",
+      "endpointType": "clinical",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12931073/",
+        "location": "Results",
+        "text": "In the cohort with patients who did not receive pembrolizumab, patients with pCR had a longer EFS than those with residual invasive cancer after surgery (p = 0.006), and the median follow-up was 35 months (range 2–53)."
+      },
+      "context": {
+        "text": "A total of 75 patients with early TNBC were treated with pembrolizumab in combination with neoadjuvant chemotherapy between December 2022 and August 2024, and 102 patients with early TNBC were treated with NAT without pembrolizumab between January 2021 and August 2024 at the HUS CCC, Finland.",
+        "location": "Results"
+      },
+      "kind": "comparison-test",
+      "groups": [
+        "Pathological complete response",
+        "Residual invasive disease"
+      ],
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "From preoperative core needle biopsy to progression, recurrence or death.",
+      "followUp": {
+        "statistic": "median",
+        "value": 35,
+        "unit": "months"
+      },
+      "nAnalysed": 102,
+      "hypothesisTest": {
+        "pValue": 0.006
+      },
+      "direction": "Longer with pathological complete response"
+    },
+    {
+      "id": "41711493-multifocal-yes",
+      "cohort": "p572-maunu-pembro",
+      "population": "Maunu-pembro cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12931073/",
+        "location": "Table 4",
+        "text": "Yes | 21 (27.3) | 4 (19.0) | Fisher"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Surgical pathology after neoadjuvant therapy",
+      "groups": [
+        {
+          "group": "Multifocality: Yes",
+          "numerator": 4,
+          "denominator": 21
+        }
+      ],
+      "context": {
+        "text": "A total of 75 patients with early TNBC were treated with pembrolizumab in combination with neoadjuvant chemotherapy between December 2022 and August 2024, and 102 patients with early TNBC were treated with NAT without pembrolizumab between January 2021 and August 2024 at the HUS CCC, Finland.",
+        "location": "Results"
+      },
+      "analysisUnit": "tumours",
+      "subgroup": {
+        "definition": "multifocal Yes",
+        "basis": "measured-characteristic",
+        "containedIn": "p572-maunu-pembro"
+      }
+    },
+    {
+      "id": "41711493-multifocal-no",
+      "cohort": "p572-maunu-pembro",
+      "population": "Maunu-pembro cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12931073/",
+        "location": "Table 4",
+        "text": "No | 56 (72.7) | 39 (69.6) |"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Surgical pathology after neoadjuvant therapy",
+      "groups": [
+        {
+          "group": "Multifocality: No",
+          "numerator": 39,
+          "denominator": 56
+        }
+      ],
+      "context": {
+        "text": "A total of 75 patients with early TNBC were treated with pembrolizumab in combination with neoadjuvant chemotherapy between December 2022 and August 2024, and 102 patients with early TNBC were treated with NAT without pembrolizumab between January 2021 and August 2024 at the HUS CCC, Finland.",
+        "location": "Results"
+      },
+      "analysisUnit": "tumours",
+      "subgroup": {
+        "definition": "multifocal No",
+        "basis": "measured-characteristic",
+        "containedIn": "p572-maunu-pembro"
+      }
+    },
+    {
+      "id": "41711493-nodal-positive",
+      "cohort": "p572-maunu-pembro",
+      "population": "Maunu-pembro cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12931073/",
+        "location": "Table 4",
+        "text": "Positive | 34 (44.2) | 13 (38.2) | Fisher"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Surgical pathology after neoadjuvant therapy",
+      "groups": [
+        {
+          "group": "Nodal involvement: Positive",
+          "numerator": 13,
+          "denominator": 34
+        }
+      ],
+      "context": {
+        "text": "A total of 75 patients with early TNBC were treated with pembrolizumab in combination with neoadjuvant chemotherapy between December 2022 and August 2024, and 102 patients with early TNBC were treated with NAT without pembrolizumab between January 2021 and August 2024 at the HUS CCC, Finland.",
+        "location": "Results"
+      },
+      "analysisUnit": "tumours",
+      "subgroup": {
+        "definition": "nodal Positive",
+        "basis": "measured-characteristic",
+        "containedIn": "p572-maunu-pembro"
+      }
+    },
+    {
+      "id": "41711493-nodal-negative",
+      "cohort": "p572-maunu-pembro",
+      "population": "Maunu-pembro cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12931073/",
+        "location": "Table 4",
+        "text": "Negative | 43 (55.8) | 30 (69.8) |"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Surgical pathology after neoadjuvant therapy",
+      "groups": [
+        {
+          "group": "Nodal involvement: Negative",
+          "numerator": 30,
+          "denominator": 43
+        }
+      ],
+      "context": {
+        "text": "A total of 75 patients with early TNBC were treated with pembrolizumab in combination with neoadjuvant chemotherapy between December 2022 and August 2024, and 102 patients with early TNBC were treated with NAT without pembrolizumab between January 2021 and August 2024 at the HUS CCC, Finland.",
+        "location": "Results"
+      },
+      "analysisUnit": "tumours",
+      "subgroup": {
+        "definition": "nodal Negative",
+        "basis": "measured-characteristic",
+        "containedIn": "p572-maunu-pembro"
+      }
+    },
+    {
+      "id": "41711493-cycles",
+      "cohort": "p572-maunu-pembro",
+      "population": "Maunu-pembro cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12931073/",
+        "location": "Results",
+        "text": "No statistical association was seen between the number of neoadjuvant pembrolizumab cycles and achieving pCR (p = 0.531)."
+      },
+      "context": {
+        "text": "A total of 75 patients with early TNBC were treated with pembrolizumab in combination with neoadjuvant chemotherapy between December 2022 and August 2024, and 102 patients with early TNBC were treated with NAT without pembrolizumab between January 2021 and August 2024 at the HUS CCC, Finland.",
+        "location": "Results"
+      },
+      "kind": "comparison-test",
+      "groups": [
+        "1 preoperative pembrolizumab cycle",
+        "2 preoperative pembrolizumab cycles",
+        "3 preoperative pembrolizumab cycles",
+        "4 preoperative pembrolizumab cycles",
+        "5 preoperative pembrolizumab cycles",
+        "6 preoperative pembrolizumab cycles",
+        "7 preoperative pembrolizumab cycles",
+        "8 preoperative pembrolizumab cycles"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.531
+      },
+      "missingData": "The table lists individual cycle counts. The test covers the distribution across all cycle counts."
+    },
+    {
+      "id": "41711493-pcr",
+      "cohort": "p572-maunu",
+      "population": "Maunu cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12931073/",
+        "location": "Results",
+        "text": "A total of 42 patients (56.0%) achieved pCR in the pembrolizumab cohort, while pCR was seen in 47 patients (46.1%) of the cohort treated without pembrolizumab."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Surgical pathology after neoadjuvant therapy",
+      "groups": [
+        {
+          "group": "Chemotherapy with pembrolizumab",
+          "numerator": 42,
+          "denominator": 75,
+          "percent": 56
+        },
+        {
+          "group": "Chemotherapy without pembrolizumab",
+          "numerator": 47,
+          "denominator": 102,
+          "percent": 46.1
+        }
+      ],
+      "context": {
+        "text": "A total of 75 patients with early TNBC were treated with pembrolizumab in combination with neoadjuvant chemotherapy between December 2022 and August 2024, and 102 patients with early TNBC were treated with NAT without pembrolizumab between January 2021 and August 2024 at the HUS CCC, Finland.",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "41711493-irae",
+      "cohort": "p572-maunu-pembro",
+      "population": "Maunu-pembro cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Immune-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12931073/",
+        "location": "Table 5",
+        "text": "Immune-related adverse event | 34 (45.3) | 22 (29.3)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During pembrolizumab treatment",
+      "groups": [
+        {
+          "group": "Chemotherapy with pembrolizumab",
+          "numerator": 34,
+          "denominator": 75,
+          "percent": 45.3
+        }
+      ],
+      "context": {
+        "text": "A total of 75 patients with early TNBC were treated with pembrolizumab in combination with neoadjuvant chemotherapy between December 2022 and August 2024, and 102 patients with early TNBC were treated with NAT without pembrolizumab between January 2021 and August 2024 at the HUS CCC, Finland.",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "41711493-heart",
+      "cohort": "p572-maunu-pembro",
+      "population": "Maunu-pembro cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Myocarditis",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12931073/",
+        "location": "Table 5",
+        "text": "Myocarditis | 11 (14.7) | 0"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During pembrolizumab treatment",
+      "groups": [
+        {
+          "group": "Chemotherapy with pembrolizumab",
+          "numerator": 11,
+          "denominator": 75,
+          "percent": 14.7
+        }
+      ],
+      "context": {
+        "text": "A total of 75 patients with early TNBC were treated with pembrolizumab in combination with neoadjuvant chemotherapy between December 2022 and August 2024, and 102 patients with early TNBC were treated with NAT without pembrolizumab between January 2021 and August 2024 at the HUS CCC, Finland.",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "41711493-severe",
+      "cohort": "p572-maunu-pembro",
+      "population": "Maunu-pembro cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Grade 3 or 4 immune-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12931073/",
+        "location": "Table 5",
+        "text": "Immune-related adverse event | 34 (45.3) | 22 (29.3)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During pembrolizumab treatment",
+      "groups": [
+        {
+          "group": "Chemotherapy with pembrolizumab",
+          "numerator": 22,
+          "denominator": 75,
+          "percent": 29.3
+        }
+      ],
+      "context": {
+        "text": "A total of 75 patients with early TNBC were treated with pembrolizumab in combination with neoadjuvant chemotherapy between December 2022 and August 2024, and 102 patients with early TNBC were treated with NAT without pembrolizumab between January 2021 and August 2024 at the HUS CCC, Finland.",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "41711493-stop",
+      "cohort": "p572-maunu-pembro",
+      "population": "Maunu-pembro cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Pembrolizumab discontinuation due to adverse events before surgery",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12931073/",
+        "location": "Results",
+        "text": "Pembrolizumab was discontinued in 22 patients (29.3%) due to AEs in the preoperative setting"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Before surgery",
+      "groups": [
+        {
+          "group": "Chemotherapy with pembrolizumab",
+          "numerator": 22,
+          "denominator": 75,
+          "percent": 29.3
+        }
+      ],
+      "context": {
+        "text": "A total of 75 patients with early TNBC were treated with pembrolizumab in combination with neoadjuvant chemotherapy between December 2022 and August 2024, and 102 patients with early TNBC were treated with NAT without pembrolizumab between January 2021 and August 2024 at the HUS CCC, Finland.",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "41711493-post",
+      "cohort": "p572-maunu-pembro",
+      "population": "Maunu-pembro cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Pembrolizumab discontinuation due to adverse events after surgery",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12931073/",
+        "location": "Results",
+        "text": "Additionally, adjuvant pembrolizumab was started but later discontinued due to AEs in eight of 34 patients (23.5%)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Among those starting adjuvant treatment",
+      "groups": [
+        {
+          "group": "Chemotherapy with pembrolizumab",
+          "denominator": 34,
+          "percent": 23.5
+        }
+      ],
+      "context": {
+        "text": "A total of 75 patients with early TNBC were treated with pembrolizumab in combination with neoadjuvant chemotherapy between December 2022 and August 2024, and 102 patients with early TNBC were treated with NAT without pembrolizumab between January 2021 and August 2024 at the HUS CCC, Finland.",
+        "location": "Results"
+      },
+      "subgroup": {
+        "definition": "Started postoperative pembrolizumab",
+        "basis": "received-treatment",
+        "containedIn": "p572-maunu-pembro"
+      }
+    }
+  ],
+  "35313558": [
+    {
+      "id": "35313558-pcr",
+      "cohort": "p572-landry",
+      "population": "Landry cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8934152/",
+        "location": "Table 2",
+        "text": "Overall [95% CI] | 41 (54%) [42–65%] | 16 (55%) [36–74%] | 25 (53%) [38–68%]"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Surgical pathology after neoadjuvant therapy",
+      "groups": [
+        {
+          "group": "Weekly carboplatin",
+          "numerator": 25,
+          "denominator": 47,
+          "percent": 53,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 38,
+            "upper": 68
+          }
+        },
+        {
+          "group": "Carboplatin every three weeks",
+          "numerator": 16,
+          "denominator": 29,
+          "percent": 55,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 36,
+            "upper": 74
+          }
+        }
+      ],
+      "context": {
+        "text": "Participants (n) | 76 | 29 | 47",
+        "location": "Table 2"
+      }
+    },
+    {
+      "id": "35313558-operable",
+      "cohort": "p572-landry",
+      "population": "Landry cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8934152/",
+        "location": "Table 2",
+        "text": "Operable disease | 39/69 (57%) | 16/27 (59%) | 23/42 (54.8%)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Surgical pathology after neoadjuvant therapy",
+      "groups": [
+        {
+          "group": "Weekly carboplatin",
+          "numerator": 23,
+          "denominator": 42,
+          "percent": 54.8
+        },
+        {
+          "group": "Carboplatin every three weeks",
+          "numerator": 16,
+          "denominator": 27,
+          "percent": 59
+        }
+      ],
+      "context": {
+        "text": "Participants (n) | 76 | 29 | 47",
+        "location": "Table 2"
+      },
+      "subgroup": {
+        "definition": "Operable disease",
+        "basis": "measured-characteristic",
+        "containedIn": "p572-landry"
+      }
+    },
+    {
+      "id": "35313558-inoperable",
+      "cohort": "p572-landry",
+      "population": "Landry cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8934152/",
+        "location": "Table 2",
+        "text": "Inoperable disease | 2/7 (29%) | 0/2 (0%) | 2/5 (40%)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Surgical pathology after neoadjuvant therapy",
+      "groups": [
+        {
+          "group": "Weekly carboplatin",
+          "numerator": 2,
+          "denominator": 5,
+          "percent": 40
+        },
+        {
+          "group": "Carboplatin every three weeks",
+          "numerator": 0,
+          "denominator": 2,
+          "percent": 0
+        }
+      ],
+      "context": {
+        "text": "Participants (n) | 76 | 29 | 47",
+        "location": "Table 2"
+      },
+      "subgroup": {
+        "definition": "Inoperable disease",
+        "basis": "measured-characteristic",
+        "containedIn": "p572-landry"
+      }
+    },
+    {
+      "id": "35313558-higher",
+      "cohort": "p572-landry",
+      "population": "Landry cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8934152/",
+        "location": "Table 2",
+        "text": "Received >90% doses of weekly paclitaxel | 32/61 (52%) | 10/19 (53%) | 22/42 (53%)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Surgical pathology after neoadjuvant therapy",
+      "groups": [
+        {
+          "group": "Weekly carboplatin",
+          "numerator": 22,
+          "denominator": 42
+        },
+        {
+          "group": "Carboplatin every three weeks",
+          "numerator": 10,
+          "denominator": 19,
+          "percent": 53
+        }
+      ],
+      "context": {
+        "text": "Participants (n) | 76 | 29 | 47",
+        "location": "Table 2"
+      },
+      "subgroup": {
+        "definition": "Received >90% of weekly paclitaxel doses",
+        "basis": "received-treatment",
+        "containedIn": "p572-landry"
+      }
+    },
+    {
+      "id": "35313558-lower",
+      "cohort": "p572-landry",
+      "population": "Landry cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8934152/",
+        "location": "Table 2",
+        "text": "Received ≤90% doses of weekly paclitaxel | 4/7 (57%) | 1 /2 (50%) | 3/5 (60%)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Surgical pathology after neoadjuvant therapy",
+      "groups": [
+        {
+          "group": "Weekly carboplatin",
+          "numerator": 3,
+          "denominator": 5,
+          "percent": 60
+        },
+        {
+          "group": "Carboplatin every three weeks",
+          "numerator": 1,
+          "denominator": 2,
+          "percent": 50
+        }
+      ],
+      "context": {
+        "text": "Participants (n) | 76 | 29 | 47",
+        "location": "Table 2"
+      },
+      "subgroup": {
+        "definition": "Received ≤90% of weekly paclitaxel doses",
+        "basis": "received-treatment",
+        "containedIn": "p572-landry"
+      }
+    },
+    {
+      "id": "35313558-rfs",
+      "cohort": "p572-landry",
+      "population": "Landry cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Free from recurrence at last follow-up",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8934152/",
+        "location": "Table 2",
+        "text": "Relapse free survival | 64/76 (84%) | 26/29 (90%) | 38/47 (81%)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Last oncological follow-up",
+      "groups": [
+        {
+          "group": "Weekly carboplatin",
+          "numerator": 38,
+          "denominator": 47,
+          "percent": 81
+        },
+        {
+          "group": "Carboplatin every three weeks",
+          "numerator": 26,
+          "denominator": 29,
+          "percent": 90
+        }
+      ],
+      "context": {
+        "text": "Participants (n) | 76 | 29 | 47",
+        "location": "Table 2"
+      },
+      "sourceConflict": {
+        "text": "As of last oncologic follow-up, 81% (38/37) of patients in the weekly carboplatin cohort and 90% (26/29) of patients in the every 3-week cohort were free from recurrence, but median follow-up for the latter group was much longer (53 months vs 13.5 months).",
+        "location": "Results",
+        "note": "The weekly denominator in the text is smaller than the numerator. The table agrees with enrolment and the reported percentage. Follow-up was shorter with weekly dosing."
+      }
+    }
+  ],
+  "36396818": [
+    {
+      "id": "36396818-til-unadjusted",
+      "cohort": "p572-dieci-paired",
+      "population": "Dieci, residual triple-negative breast cancer with paired lymphocyte measurements before treatment and at surgery",
+      "endpoint": "Distant disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9902542/",
+        "location": "Results",
+        "text": "In particular, 4-year D-DFS in the subgroups with TILs increase vs TILs no increase was 77.9% vs 41.7%, respectively; HR 0.35 (95% CI 0.16–0.76), P = 0.01"
+      },
+      "context": {
+        "text": "In the subgroup of patients failing to achieve pCR, matched evaluation of baseline and RD-TILs was available for 80 cases.",
+        "location": "Results"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.35,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.16,
+        "upper": 0.76
+      },
+      "adjustment": "unadjusted",
+      "group": "Increase in stromal lymphocytes",
+      "referenceGroup": "No increase in stromal lymphocytes",
+      "timeOrigin": "diagnosis",
+      "missingData": "The paired cohort size does not establish the number included in the survival model."
+    },
+    {
+      "id": "36396818-til-adjusted",
+      "cohort": "p572-dieci-paired",
+      "population": "Dieci, residual triple-negative breast cancer with paired lymphocyte measurements before treatment and at surgery",
+      "endpoint": "Distant disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9902542/",
+        "location": "Supplementary Table 3, 41416_2022_2050_MOESM1_ESM.docx PDF page 1",
+        "text": "TIL delta Continuous TIL increase vs NO TIL increase | 0.97 (0.95-1.00) 0.35 (0.16-0.76) | 0.05 0.01 | 0.97 (0.94-1.00) 0.43 (0.19-1.00) | 0.05 0.05"
+      },
+      "context": {
+        "text": "In the subgroup of patients failing to achieve pCR, matched evaluation of baseline and RD-TILs was available for 80 cases.",
+        "location": "Results"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.43,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.19,
+        "upper": 1
+      },
+      "adjustment": "adjusted",
+      "group": "Increase in stromal lymphocytes",
+      "referenceGroup": "No increase in stromal lymphocytes",
+      "timeOrigin": "diagnosis",
+      "missingData": "The paired cohort size does not establish the number included in the survival model."
+    },
+    {
+      "id": "36396818-til-four",
+      "cohort": "p572-dieci-paired",
+      "population": "Dieci, residual triple-negative breast cancer with paired lymphocyte measurements before treatment and at surgery",
+      "endpoint": "Distant disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9902542/",
+        "location": "Results",
+        "text": "In particular, 4-year D-DFS in the subgroups with TILs increase vs TILs no increase was 77.9% vs 41.7%, respectively; HR 0.35 (95% CI 0.16–0.76), P = 0.01"
+      },
+      "context": {
+        "text": "In the subgroup of patients failing to achieve pCR, matched evaluation of baseline and RD-TILs was available for 80 cases.",
+        "location": "Results"
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      },
+      "timeOrigin": "diagnosis",
+      "groups": [
+        {
+          "group": "Increase in stromal lymphocytes",
+          "percent": 77.9
+        },
+        {
+          "group": "No increase in stromal lymphocytes",
+          "percent": 41.7
+        }
+      ]
+    },
+    {
+      "id": "36396818-pcr",
+      "cohort": "p572-dieci",
+      "population": "Dieci cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9902542/",
+        "location": "Results",
+        "text": "pCR rates were 34.2% vs 51.9% in the A-T vs A-TCb cohort"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Surgical pathology after neoadjuvant therapy",
+      "groups": [
+        {
+          "group": "Anthracycline and paclitaxel with weekly carboplatin",
+          "denominator": 79,
+          "percent": 51.9
+        },
+        {
+          "group": "Anthracycline and paclitaxel without carboplatin",
+          "denominator": 79,
+          "percent": 34.2
+        }
+      ],
+      "context": {
+        "text": "Clinicopathological characteristics of patients included in the propensity-score matched population (overall n = 158; AT, n = 79; AT-Cb, n = 79) are shown in Table 1.",
+        "location": "Results"
+      },
+      "analysis": "primary"
+    },
+    {
+      "id": "36396818-adjusted",
+      "cohort": "p572-dieci",
+      "population": "Dieci cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9902542/",
+        "location": "Results",
+        "text": "The significant impact on pCR of adding Cb to A-T was confirmed at multivariable logistic regression analysis corrected for matching variables (OR = 2.40, 95% CI 1.21–4.78, P = 0.01)"
+      },
+      "context": {
+        "text": "Clinicopathological characteristics of patients included in the propensity-score matched population (overall n = 158; AT, n = 79; AT-Cb, n = 79) are shown in Table 1.",
+        "location": "Results"
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "estimate": 2.4,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.21,
+        "upper": 4.78
+      },
+      "adjustment": "adjusted",
+      "group": "Anthracycline and paclitaxel with weekly carboplatin",
+      "referenceGroup": "Anthracycline and paclitaxel without carboplatin",
+      "nAnalysed": 158
+    },
+    {
+      "id": "36396818-ddfs",
+      "cohort": "p572-dieci",
+      "population": "Dieci cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Distant disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9902542/",
+        "location": "Results",
+        "text": "Survival data were available for 156 patients. Overall, median duration of follow-up was 58.2 months (70.2 months in A-T and 45.4 months in A-TCb). When assessing the impact of adding Cb to A-T, no statistically significant difference in terms of D-DFS was observed, with 4-year D-DFS 80.2% vs 81.0% for A-TCb vs A-T, respectively (HR = 1.19, 95% CI 0.56–2.54, P = 0.647)."
+      },
+      "context": {
+        "text": "Clinicopathological characteristics of patients included in the propensity-score matched population (overall n = 158; AT, n = 79; AT-Cb, n = 79) are shown in Table 1.",
+        "location": "Results"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 1.19,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 2.54
+      },
+      "timeOrigin": "diagnosis",
+      "group": "Anthracycline and paclitaxel with weekly carboplatin",
+      "referenceGroup": "Anthracycline and paclitaxel without carboplatin",
+      "nAnalysed": 156,
+      "followUp": {
+        "statistic": "median",
+        "value": 58.2,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "36396818-four",
+      "cohort": "p572-dieci",
+      "population": "Dieci cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Distant disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9902542/",
+        "location": "Results",
+        "text": "Survival data were available for 156 patients. Overall, median duration of follow-up was 58.2 months (70.2 months in A-T and 45.4 months in A-TCb). When assessing the impact of adding Cb to A-T, no statistically significant difference in terms of D-DFS was observed, with 4-year D-DFS 80.2% vs 81.0% for A-TCb vs A-T, respectively (HR = 1.19, 95% CI 0.56–2.54, P = 0.647)."
+      },
+      "context": {
+        "text": "Clinicopathological characteristics of patients included in the propensity-score matched population (overall n = 158; AT, n = 79; AT-Cb, n = 79) are shown in Table 1.",
+        "location": "Results"
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      },
+      "timeOrigin": "diagnosis",
+      "nAnalysed": 156,
+      "followUp": {
+        "statistic": "median",
+        "value": 58.2,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Anthracycline and paclitaxel with weekly carboplatin",
+          "percent": 80.2
+        },
+        {
+          "group": "Anthracycline and paclitaxel without carboplatin",
+          "percent": 81
+        }
+      ]
+    },
+    {
+      "id": "36396818-leukopenia",
+      "cohort": "p572-dieci",
+      "population": "Dieci cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Grade 3 or 4 leukopenia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9902542/",
+        "location": "Supplementary Table 2, 41416_2022_2050_MOESM1_ESM.docx PDF page 1",
+        "text": "Leukopenia G3/G4 | 12 (75) | 16,0% | 13 (76) | 17,1%"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During neoadjuvant therapy in the matched cohort",
+      "groups": [
+        {
+          "group": "Anthracycline and paclitaxel with weekly carboplatin",
+          "numerator": 13,
+          "denominator": 76
+        },
+        {
+          "group": "Anthracycline and paclitaxel without carboplatin",
+          "numerator": 12,
+          "denominator": 75
+        }
+      ]
+    },
+    {
+      "id": "36396818-neutropenia",
+      "cohort": "p572-dieci",
+      "population": "Dieci cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Grade 3 or 4 neutropenia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9902542/",
+        "location": "Supplementary Table 2, 41416_2022_2050_MOESM1_ESM.docx PDF page 1",
+        "text": "Neutropenia G3/G4 | 21 (75) | 28,0% | 28 (76) | 36,8%"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During neoadjuvant therapy in the matched cohort",
+      "groups": [
+        {
+          "group": "Anthracycline and paclitaxel with weekly carboplatin",
+          "numerator": 28,
+          "denominator": 76
+        },
+        {
+          "group": "Anthracycline and paclitaxel without carboplatin",
+          "numerator": 21,
+          "denominator": 75
+        }
+      ]
+    },
+    {
+      "id": "36396818-febrile",
+      "cohort": "p572-dieci",
+      "population": "Dieci cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Febrile neutropenia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9902542/",
+        "location": "Supplementary Table 2, 41416_2022_2050_MOESM1_ESM.docx PDF page 1",
+        "text": "Febrile Neutropenia | 4 (72) | 5,6% | 2 (76) | 2,6%"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During neoadjuvant therapy in the matched cohort",
+      "groups": [
+        {
+          "group": "Anthracycline and paclitaxel with weekly carboplatin",
+          "numerator": 2,
+          "denominator": 76
+        },
+        {
+          "group": "Anthracycline and paclitaxel without carboplatin",
+          "numerator": 4,
+          "denominator": 72
+        }
+      ]
+    },
+    {
+      "id": "36396818-anemia",
+      "cohort": "p572-dieci",
+      "population": "Dieci cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Grade 3 or 4 anaemia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9902542/",
+        "location": "Supplementary Table 2, 41416_2022_2050_MOESM1_ESM.docx PDF page 1",
+        "text": "Anemia G3/G4 | 1 (75) | 1,3% | 0 (74) | 0%"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During neoadjuvant therapy in the matched cohort",
+      "groups": [
+        {
+          "group": "Anthracycline and paclitaxel with weekly carboplatin",
+          "numerator": 0,
+          "denominator": 74
+        },
+        {
+          "group": "Anthracycline and paclitaxel without carboplatin",
+          "numerator": 1,
+          "denominator": 75
+        }
+      ]
+    },
+    {
+      "id": "36396818-thrombocytopenia",
+      "cohort": "p572-dieci",
+      "population": "Dieci cohort with triple-negative breast cancer treated before surgery",
+      "endpoint": "Grade 3 or 4 thrombocytopenia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9902542/",
+        "location": "Supplementary Table 2, 41416_2022_2050_MOESM1_ESM.docx PDF page 1",
+        "text": "Thrombocytopenia G3/G4 | 0 (75) | 0% | 0 (76) | 0%"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During neoadjuvant therapy in the matched cohort",
+      "groups": [
+        {
+          "group": "Anthracycline and paclitaxel with weekly carboplatin",
+          "numerator": 0,
+          "denominator": 76
+        },
+        {
+          "group": "Anthracycline and paclitaxel without carboplatin",
+          "numerator": 0,
+          "denominator": 75
+        }
+      ]
+    }
+  ]
+}

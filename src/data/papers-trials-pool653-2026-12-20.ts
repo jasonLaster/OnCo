@@ -32,17 +32,17 @@ export const papersPool653: PaperInput[] = [
       },
     ],
     tldr: "In the phase II DIRECT trial, adding a fasting mimicking diet to neoadjuvant chemotherapy for HER2-negative breast cancer did not significantly change overall quality of life or distress in intention-to-treat analyses, though diet-assigned patients reported better understanding of side effects and less concern over time.",
-    summary: "This secondary analysis of the randomised phase II DIRECT trial (BOOG 2013-14) evaluated patient-reported quality of life, psychosocial distress, and illness perceptions in 129 evaluable women with HER2-negative stage II or III breast cancer receiving neoadjuvant chemotherapy with either a fasting mimicking diet or a regular diet. Global health status and most functioning and symptom scales changed similarly in both arms in intention-to-treat analyses, while fasting-assigned patients reported higher understanding of side effects and lower concern before the final chemotherapy cycle.",
+    summary: "This secondary analysis of the randomised phase II DIRECT trial (BOOG 2013-14) evaluated patient-reported quality of life, psychosocial distress, and illness perceptions in a cohort of 129 women with HER2-negative stage II or III breast cancer receiving neoadjuvant chemotherapy with either a fasting mimicking diet or a regular diet. Global health status and most functioning and symptom scales changed similarly in both arms in intention-to-treat analyses, while fasting-assigned patients reported higher understanding of side effects and lower concern before the final chemotherapy cycle.",
     whatItMeans: "Adherence to the fasting mimicking diet fell sharply across chemotherapy cycles, and overall quality of life declined during chemotherapy in both groups before recovering after surgery. Per-protocol analyses favouring adherent patients are post hoc and cannot separate diet effects from the ability to tolerate the diet.",
     caveats: [
       "Quality of life and illness perceptions were secondary endpoints in an open-label phase II trial without adjustment for multiple comparisons.",
-      "Adherence to the fasting mimicking diet declined from 81.5% in cycle 1 to 33.8% for at least four cycles, and questionnaire non-response before the last cycle was higher in the diet arm.",
+      "Adherence to the fasting mimicking diet declined from 81.5% in cycle 1 to 33.8% for at least four cycles, and questionnaire completion varied over time. Before the last cycle, 87 of 129 women completed the questionnaire set. Non-response was higher with the fasting mimicking diet than with the regular diet (41% versus 23%).",
       "This extraction covers the main article text and tables. Supplementary per-protocol tables and figures are outside its scope.",
     ],
     findings: [
       "Adherence to the fasting mimicking diet was 81.5% (53 of 65) in the first cycle and 33.8% (22 of 65) for at least four cycles.",
       "Mean EORTC QLQ-C30 global health status before the last chemotherapy cycle was 61.5 with the fasting mimicking diet versus 59.2 with a regular diet (P = 0.298 for randomisation).",
-      "Before the last chemotherapy cycle, Brief Illness Perception Questionnaire understanding scores were higher (7.75 vs 6.57; P = 0.009) and concern scores declined more over time (4.24 vs 5.54; P = 0.033) with the fasting mimicking diet.",
+      "Before the last chemotherapy cycle, mean scores for understanding side effects were 7.75 with the fasting mimicking diet and 6.57 with the regular diet. The test across time points found a difference between groups (P = 0.009). Concern scores were 4.24 and 5.54, respectively, and changed differently over time (interaction P = 0.033).",
     ],
   },
   {

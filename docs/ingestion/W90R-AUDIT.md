@@ -18,7 +18,7 @@ PMIDs 33479501 and 23948975. The count includes Masuda's blanket statement that 
 | P2 findings | 0 | 1 | 0 | 0 | 1 | 1 | 0 |
 | P3 findings fixed | 1 | 2 | 1 | 1 | 2 | 0 | 0 |
 | Results corrected | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Claims corrected, including limits | 4 | 4 | 3 | 2 | 16 | 5 | 0 |
+| Claims corrected, including limits | 4 | 4 | 3 | 2 | 18 | 5 | 0 |
 | Corrections per 100 results | 0 | 0 | 0 | 0 | 0 | 11.1 | 0 |
 | Paper records corrected | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
 | Unreadable-source mistakes | 0 | 1 | 0 | 0 | 1 | 0 | 0 |

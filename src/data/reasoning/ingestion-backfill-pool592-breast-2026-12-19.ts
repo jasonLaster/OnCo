@@ -5,9 +5,9 @@ const slice = "tnbc-residual";
 const additions = {
   [slice]: {
     cohorts: [
-      { id: "neo-real-til", description: "Neo-Real with pretreatment stromal lymphocyte scores", n: 248 },
+      { id: "neo-real-til", description: "Neo-Real with pretreatment stromal lymphocyte scores", n: 248, containedIn: "neo-real-all" },
       { id: "neo-real-dual", description: "High lymphocyte score and high Ki-67", n: 27, containedIn: "neo-real-til" },
-      { id: "neo-real-pcr", description: "Complete response at surgery", n: 148, containedIn: "neo-real-til" },
+      { id: "neo-real-til-pcr", description: "Complete response at surgery", n: 148, containedIn: ["neo-real-til", "neo-real-pcr"] },
       { id: "neo-real-residual", description: "Residual invasive disease at surgery", n: 80, containedIn: "neo-real-til" },
       { id: "yan-all", description: "Yan liver biopsy cohort", n: 542 },
       { id: "yan-pairs", description: "Paired receptor tests", n: 453, containedIn: "yan-all" },

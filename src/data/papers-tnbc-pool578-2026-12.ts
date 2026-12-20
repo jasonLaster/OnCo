@@ -142,7 +142,7 @@ export const papers578: PaperInput[] = [
     "cancers": [
       "tnbc-early"
     ],
-    "tldr": "The difference in recurrence risk with carboplatin was greatest in the first year after surgery and narrowed over time.",
+    "tldr": "Disease-free survival favoured carboplatin in the first year after randomisation. Later estimates showed no clear difference.",
     "summary": "In high-risk triple-negative breast cancer, estimated disease-free survival at three years was 92.3% with carboplatin and 85.8% without it. Severe treatment-related side effects were more frequent with carboplatin.",
     "whatItMeans": "The trial compared chemotherapy schedules after surgery at one centre in China. The overall hazard ratio does not describe the difference at every point in time.",
     "caveats": [

@@ -30,7 +30,7 @@ const additions = {
 export const pool579 = definePool({
   pool:579, results:batch, additions, designs,
   rules:{
-    kind:r=>r.endpointType==="safety"?"safety":r.groupBasis!=="assigned-treatment"||descriptiveAnalysis(r)?"rate":"effect",
+    kind:r=>r.groupBasis==="single-group"?"rate":r.endpointType==="safety"?"safety":r.groupBasis!=="assigned-treatment"||descriptiveAnalysis(r)?"rate":"effect",
     inference:r=>r.groupBasis==="received-treatment"?"observational-comparison":r.cohort==="p579-micro"?"observational-rate":r.groupBasis==="single-group"?"single-arm":r.subgroup?"randomized-subgroup":r.endpointType==="safety"?"rate-description":"randomized-comparison",
     uncontrolled:{when:r=>r.groupBasis==="single-group"||r.groupBasis==="received-treatment",note:"This estimate has no randomised comparison."}
   },

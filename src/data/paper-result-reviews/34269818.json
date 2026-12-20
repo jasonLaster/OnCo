@@ -1,0 +1,77 @@
+{
+  "pmid": "34269818",
+  "reviewedBy": "Antigravity (pool 621)",
+  "groups": {
+    "D-Rd": {
+      "decision": "arm",
+      "drugIds": [
+        "daratumumab",
+        "lenalidomide",
+        "dexamethasone"
+      ],
+      "evidence": "In MAIA, all patients received lenalidomide (25 mg orally on days 1-21) and dexamethasone (40 mg weekly) during each 28-day cycle. Patients in the D-Rd group received daratumumab (16 mg/kg) weekly for cycles 1 and 2, every other week for cycles 3 to 6, and every 4 weeks thereafter.",
+      "record": "article",
+      "arm": "D-Rd"
+    },
+    "Rd": {
+      "decision": "arm",
+      "drugIds": [
+        "lenalidomide",
+        "dexamethasone"
+      ],
+      "evidence": "In MAIA, all patients received lenalidomide (25 mg orally on days 1-21) and dexamethasone (40 mg weekly) during each 28-day cycle.",
+      "record": "article",
+      "arm": "Rd"
+    },
+    "D-VMP": {
+      "decision": "arm",
+      "drugIds": [
+        "daratumumab",
+        "bortezomib",
+        "melphalan",
+        "prednisone"
+      ],
+      "evidence": "In the D-VMP group, patients received daratumumab (16 mg/kg intravenously) weekly in cycle 1, every 3 weeks in cycles 2 to 9, and every 4 weeks thereafter until disease progression or unacceptable toxicity.",
+      "record": "article",
+      "arm": "D-VMP"
+    },
+    "VMP": {
+      "decision": "arm",
+      "drugIds": [
+        "bortezomib",
+        "melphalan",
+        "prednisone"
+      ],
+      "evidence": "In ALCYONE, all patients received up to nine 42-day cycles of bortezomib (1.3 mg/m2 subcutaneously twice weekly during weeks 1, 2, 4, and 5 of cycle 1 and once weekly during weeks 1, 2, 4, and 5 of cycles 2-9), melphalan (9 mg/m2 orally on days 1-4 of each cycle), and prednisone (60 mg/m2 orally on days 1-4 of each cycle).",
+      "record": "article",
+      "arm": "VMP"
+    },
+    "Daratumumab-containing regimens (D-Rd or D-VMP)": {
+      "decision": "arm",
+      "drugIds": [
+        "daratumumab"
+      ],
+      "evidence": "Among patients achieving MRD negativity, daratumumab-containing regimens improved PFS compared with standard of care (HR, 0.51 [95% CI, 0.28-0.92]; P < .0253; Figure 3B).",
+      "record": "article",
+      "arm": "Daratumumab-containing regimens (D-Rd or D-VMP)"
+    },
+    "Standard of care (Rd or VMP)": {
+      "decision": "arm",
+      "evidence": "Among patients achieving MRD negativity, daratumumab-containing regimens improved PFS compared with standard of care (HR, 0.51 [95% CI, 0.28-0.92]; P < .0253; Figure 3B).",
+      "record": "article",
+      "arm": "Standard of care (Rd or VMP)"
+    }
+  },
+  "endpoints": {
+    "Sustained MRD negativity lasting >=6 months (10^-5 threshold)": {
+      "decision": "canonical",
+      "canonical": "mrd-negativity",
+      "evidence": "Sustained MRD negativity, which was evaluated in the intent-to-treat (ITT) population, was defined as the maintenance of MRD negativity in bone marrow confirmed ≥6 or ≥12 months apart."
+    },
+    "Sustained MRD negativity lasting >=12 months (10^-5 threshold)": {
+      "decision": "canonical",
+      "canonical": "mrd-negativity",
+      "evidence": "Sustained MRD negativity, which was evaluated in the intent-to-treat (ITT) population, was defined as the maintenance of MRD negativity in bone marrow confirmed ≥6 or ≥12 months apart."
+    }
+  }
+}

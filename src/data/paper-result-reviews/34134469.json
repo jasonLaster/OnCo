@@ -1,0 +1,48 @@
+{
+  "pmid": "34134469",
+  "reviewedBy": "Antigravity (pool 621)",
+  "groups": {
+    "Extended subcutaneous rituximab maintenance": {
+      "decision": "arm",
+      "drugIds": [
+        "rituximab"
+      ],
+      "evidence": "Patients with continuing response at the end of Maintenance I were randomized to prolonged maintenance with rituximab SC or to observation (Maintenance II).",
+      "record": "article",
+      "arm": "Extended subcutaneous rituximab maintenance"
+    },
+    "Observation": {
+      "decision": "arm",
+      "evidence": "Patients with continuing response at the end of Maintenance I were randomized to prolonged maintenance with rituximab SC or to observation (Maintenance II).",
+      "record": "article",
+      "arm": "Observation"
+    }
+  },
+  "endpoints": {
+    "Grade 3 or higher neutropenia during Maintenance II": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "neutropenia and pneumonia were the most frequently reported grade ≥3 adverse events in both the rituximab arm (8.7% and 5.1%, respectively) and the observation arm (5.8% and 2.9%, respectively) (Table 2)."
+    },
+    "Grade 3 or higher pneumonia during Maintenance II": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "neutropenia and pneumonia were the most frequently reported grade ≥3 adverse events in both the rituximab arm (8.7% and 5.1%, respectively) and the observation arm (5.8% and 2.9%, respectively) (Table 2)."
+    },
+    "All-cause discontinuation during Maintenance II": {
+      "decision": "canonical",
+      "canonical": "treatment-discontinuation",
+      "evidence": "23 patients (16.7%) randomized to rituximab and 27 (19.6%) randomized to observation discontinued during Maintenance II (Figure 2)."
+    },
+    "Rituximab discontinuation due to treatment-emergent adverse events during Induction": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "At least one treatment-emergent adverse event leading to rituximab discontinuation was reported in 66 patients (9.5%) during Induction, most frequently neutropenia (7 patients; 1.0%)."
+    },
+    "Rituximab discontinuation due to treatment-emergent adverse events during Maintenance I": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Rituximab discontinuation due to a treatment-emergent adverse event was reported in 28 patients (5.7%) during Maintenance I."
+    }
+  }
+}

@@ -48,8 +48,8 @@ describe("Evaluation reader", () => {
     expect(citedLines(" \r\n # Header\n\n  Highlight \n", [2, 4])).toEqual([{ n: 2, text: "Highlight" }]);
   });
   it("distinguishes exact targets from searches", () => {
-    expect(targetHref({ claimId: "a&b", sliceId: "s" })).toBe("/claims?claimId=a%26b&sliceId=s");
-    expect(targetHref({ sliceId: "s", modelId: "x" })).toBe("/slices/s?kind=decision-model&decision=x");
+    expect(targetHref({ claimId: "a&b", sliceId: "s" })).toBe("/evidence?claimId=a%26b&sliceId=s");
+    expect(targetHref({ sliceId: "s", modelId: "x" })).toBe("/evidence/decisions/s?decision=x");
     expect(targetHref(undefined)).toBeUndefined();
   });
   it("links each question and each answer independently", () => {
@@ -175,7 +175,7 @@ it("shows ranked search results, filters and only successful later opens in this
     "Opened at step 4",
     "No matches",
     "Results unavailable",
-    "/claims?claimId=a%26b",
+    "/evidence?claimId=a%26b",
   ])
     expect(html).toContain(text);
   expect(html).not.toMatch(/Opened at step [13]|claimId=m|catalog\?q=my/);
@@ -220,7 +220,7 @@ it("links draft decisions to the session and public premises to Explorer", () =>
     />,
   );
   expect(html).toContain("draft-inference · step 1");
-  expect(html).toContain("/claims?claimId=source");
+  expect(html).toContain("/evidence?claimId=source");
   expect(html).toContain("Session draft · Unreviewed");
   expect(html).toContain("Open patient questions (1)");
   expect(html).toContain("Ask · Team");

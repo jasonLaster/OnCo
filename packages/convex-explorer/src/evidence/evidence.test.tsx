@@ -193,9 +193,9 @@ describe("Evidence reader rendering", () => {
         hasMore={false}
         state={parseEvidenceParams(new URLSearchParams())}
         onUpdate={() => {}}
-        onSelect={() => {}}
       />,
     );
+    expect(html).toContain('href="/evidence?claim=breast-tnbc%2Fk522-efs"');
     expect(html).toContain("Pembrolizumab added to neoadjuvant chemotherapy");
     expect(html).toContain("Direct evidence");
     expect(html).toContain("Decision");
@@ -278,11 +278,8 @@ describe("Evidence reader rendering", () => {
         row={row}
         tab="evidence"
         full={false}
-        onClose={() => {}}
         onToggleFull={() => {}}
         onTabChange={() => {}}
-        onFilter={() => {}}
-        onOpenClaimId={() => {}}
       />,
     );
 
@@ -343,11 +340,8 @@ describe("Evidence reader rendering", () => {
         row={row}
         tab="reasoning"
         full={true}
-        onClose={() => {}}
         onToggleFull={() => {}}
         onTabChange={() => {}}
-        onFilter={() => {}}
-        onOpenClaimId={() => {}}
       />,
     );
     expect(html).toContain("Composed estimate");
@@ -446,10 +440,10 @@ describe("Evidence reader rendering", () => {
         row={decisionRow}
         sliceId="dlbcl-treatment"
         highlightClaimId="dlbcl-polarix-pfs"
-        onOpenClaim={() => {}}
-        onOpenGraph={() => {}}
       />,
     );
+    expect(html).toContain('href="/evidence?claimId=dlbcl-polarix-pfs&amp;sliceId=dlbcl-treatment"');
+    expect(html).toContain('href="/evidence/graph/dlbcl-treatment?claim=dlbcl-polarix-pfs"');
     expect(html).toContain("First-line DLBCL treatment");
     expect(html).toContain("Pola-R-CHP");
     expect(html).toContain("Arguments for (1)");
@@ -499,11 +493,10 @@ describe("Evidence reader rendering", () => {
         ]}
         indirectDecisions={[]}
         decisionsLoading={false}
-        onFocusClaim={() => {}}
-        onOpenDossier={() => {}}
-        onOpenDecision={() => {}}
       />,
     );
+    expect(flowHtml).toContain('href="/evidence?claim=breast-tnbc%2Fk522-efs"');
+    expect(flowHtml).toContain('href="/evidence/decisions/breast-tnbc?decision=tnbc-early&amp;claim=k522-efs"');
     expect(flowHtml).toContain("01 / Upstream");
     expect(flowHtml).toContain("02 / Claim");
     expect(flowHtml).toContain("03 / Downstream");

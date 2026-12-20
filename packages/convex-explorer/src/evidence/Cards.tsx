@@ -4,6 +4,7 @@ import type { ClaimRow, Fields, Json, Row } from "../api";
 import { defeaterKind, defeaterStatus, humanize, isDesignDefeater } from "../claimView";
 import { label, object, text } from "../format";
 import type { DecisionCitation, DecisionCitationRole } from "../sliceGraph";
+import { claimHref, decisionHref, entityHref, graphHref } from "./links";
 import { claimStanding, headlineFigure } from "./model";
 
 function asArray(v: Json | undefined): Json[] {
@@ -164,14 +165,10 @@ export function DecisionCard({
   row,
   sliceId,
   highlightClaimId,
-  onOpenClaim,
-  onOpenGraph,
 }: {
   row: Row;
   sliceId: string;
   highlightClaimId?: string;
-  onOpenClaim: (claimId: string, sliceId: string) => void;
-  onOpenGraph?: (claimId: string, sliceId: string) => void;
 }) {
   const model = parseDecisionModel(row);
   if (!model) return null;
@@ -253,23 +250,13 @@ export function DecisionCard({
                         <li key={arg.claim + idx} className={isHit(arg.claim) ? "is-hit" : undefined}>
                           {arg.summary && <p>{arg.summary}</p>}
                           <div className="u-claim-links">
-                            <button
-                              type="button"
-                              className="u-claim-ref"
-                              onClick={() => onOpenClaim(arg.claim, sliceId)}
-                            >
+                            <a className="u-claim-ref" href={claimHref({ claimId: arg.claim, sliceId })}>
                               {arg.claim}
                               <ArrowRight size={12} />
-                            </button>
-                            {onOpenGraph && (
-                              <button
-                                type="button"
-                                className="u-graph-ref"
-                                onClick={() => onOpenGraph(arg.claim, sliceId)}
-                              >
-                                Graph
-                              </button>
-                            )}
+                            </a>
+                            <a className="u-graph-ref" href={graphHref(sliceId, arg.claim)}>
+                              Graph
+                            </a>
                           </div>
                         </li>
                       ))}
@@ -287,23 +274,13 @@ export function DecisionCard({
                         <li key={arg.claim + idx} className={isHit(arg.claim) ? "is-hit" : undefined}>
                           {arg.summary && <p>{arg.summary}</p>}
                           <div className="u-claim-links">
-                            <button
-                              type="button"
-                              className="u-claim-ref is-rust"
-                              onClick={() => onOpenClaim(arg.claim, sliceId)}
-                            >
+                            <a className="u-claim-ref is-rust" href={claimHref({ claimId: arg.claim, sliceId })}>
                               {arg.claim}
                               <ArrowRight size={12} />
-                            </button>
-                            {onOpenGraph && (
-                              <button
-                                type="button"
-                                className="u-graph-ref"
-                                onClick={() => onOpenGraph(arg.claim, sliceId)}
-                              >
-                                Graph
-                              </button>
-                            )}
+                            </a>
+                            <a className="u-graph-ref" href={graphHref(sliceId, arg.claim)}>
+                              Graph
+                            </a>
                           </div>
                         </li>
                       ))}
@@ -319,15 +296,14 @@ export function DecisionCard({
                   <div className="u-arg-label">Open uncertainties ({opt.uncertainties.length})</div>
                   <div className="u-uncertainty-list">
                     {opt.uncertainties.map(u => (
-                      <button
+                      <a
                         key={u}
-                        type="button"
                         className={"u-claim-ref is-muted" + (isHit(u) ? " is-hit" : "")}
-                        onClick={() => onOpenClaim(u, sliceId)}
+                        href={claimHref({ claimId: u, sliceId })}
                       >
                         {u}
                         <ArrowRight size={12} />
-                      </button>
+                      </a>
                     ))}
                   </div>
                 </div>
@@ -345,14 +321,10 @@ export function UnifiedClaimCard({
   claim,
   roleTag,
   focused = false,
-  onFocusGraph,
-  onOpenDossier,
 }: {
   claim: ClaimRow;
   roleTag?: string;
   focused?: boolean;
-  onFocusGraph?: () => void;
-  onOpenDossier?: () => void;
 }) {
   const standing = claimStanding(claim);
   const figure = headlineFigure(claim);
@@ -370,16 +342,14 @@ export function UnifiedClaimCard({
       <div className="u-card-foot">
         <code>{claim.claimId}</code>
         <div className="u-card-actions">
-          {onFocusGraph && !focused && (
-            <button type="button" className="text-action" onClick={onFocusGraph}>
+          {!focused && (
+            <a className="u-link" href={graphHref(claim.sliceId, claim.claimId)}>
               Focus graph
-            </button>
+            </a>
           )}
-          {onOpenDossier && (
-            <button type="button" className="text-action" onClick={onOpenDossier}>
-              Dossier →
-            </button>
-          )}
+          <a className="u-link" href={claimHref({ claimKey: claim.key })}>
+            Dossier <ArrowRight size={13} />
+          </a>
         </div>
       </div>
     </article>
@@ -391,24 +361,18 @@ export function DecisionCitationCard({
   citation,
   sliceId,
   claimId,
-  onOpenDecision,
 }: {
   citation: DecisionCitation;
   sliceId: string;
   claimId: string;
-  onOpenDecision: (sliceId: string, decisionId: string, claimId: string) => void;
 }) {
   return (
     <article className="u-card is-decision">
       <div className="u-card-top">
         <span className="u-card-kind">Decision model</span>
-        <button
-          type="button"
-          className="text-action"
-          onClick={() => onOpenDecision(sliceId, citation.decisionId, claimId)}
-        >
-          Open decision →
-        </button>
+        <a className="u-link" href={decisionHref(sliceId, citation.decisionId, claimId)}>
+          Open decision <ArrowRight size={13} />
+        </a>
       </div>
       <h4 className="u-card-title">{citation.title}</h4>
       <ul className="u-cit-list">
@@ -433,11 +397,9 @@ export function DecisionCitationCard({
 export function UnifiedDefeaterCard({
   row,
   sliceId,
-  onOpenClaim,
 }: {
   row: Row;
   sliceId: string;
-  onOpenClaim: (claimId: string, sliceId: string) => void;
 }) {
   const b = row.body;
   if (!b) return null;
@@ -459,9 +421,9 @@ export function UnifiedDefeaterCard({
       <div className="u-card-foot" style={{ marginTop: 8 }}>
         <code>{text(b.id) || row.key}</code>
         {targetClaim && (
-          <button type="button" className="text-action" onClick={() => onOpenClaim(targetClaim, sliceId)}>
-            Target: {targetClaim} →
-          </button>
+          <a className="u-link" href={claimHref({ claimId: targetClaim, sliceId })}>
+            Target: {targetClaim} <ArrowRight size={13} />
+          </a>
         )}
       </div>
     </article>
@@ -503,8 +465,8 @@ export function UnifiedCohortCard({ row }: { row: Row }) {
       <div className="u-card-top">
         <span className="u-card-kind">Cohort{n != null ? ` · n = ${n.toLocaleString("en-US")}` : ""}</span>
         {text(b.trial) && (
-          <a href={`/entity/${encodeURIComponent(text(b.trial))}`} className="text-action">
-            Trial: {text(b.trial)} <ArrowUpRight size={12} />
+          <a href={entityHref(text(b.trial))} className="u-link">
+            Trial: {text(b.trial)} <ArrowUpRight size={13} />
           </a>
         )}
       </div>

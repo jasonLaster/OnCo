@@ -18,6 +18,7 @@ import {
   UnifiedCohortCard,
   UnifiedDefeaterCard,
 } from "./Cards";
+import { claimHref, decisionHref, entityHref, filterClaimsHref, graphHref } from "./links";
 import { claimStanding } from "./model";
 
 export type GraphSection = "graph" | "decision-model" | "claim" | "defeater" | "cohort" | "binding";
@@ -39,9 +40,6 @@ export function ArgumentFlow({
   directDecisions,
   indirectDecisions,
   decisionsLoading,
-  onFocusClaim,
-  onOpenDossier,
-  onOpenDecision,
 }: {
   slice: Slice;
   claim: ClaimRow | null;
@@ -50,9 +48,6 @@ export function ArgumentFlow({
   directDecisions: DecisionCitation[];
   indirectDecisions: IndirectDecisionCitation[];
   decisionsLoading: boolean;
-  onFocusClaim: (sliceId: string, claimId: string) => void;
-  onOpenDossier: (claimKey: string) => void;
-  onOpenDecision: (sliceId: string, decisionId: string, claimId: string) => void;
 }) {
   if (loading) {
     return (
@@ -89,8 +84,8 @@ export function ArgumentFlow({
                 <div className="u-card-top">
                   <span className="u-card-kind">Paper result</span>
                   {ev.paperId ? (
-                    <a className="text-action" href={`/entity/${encodeURIComponent(ev.paperId)}`}>
-                      {ev.pmid ? `PMID ${ev.pmid}` : "Paper"} <ArrowUpRight size={12} />
+                    <a className="u-link" href={entityHref(ev.paperId)}>
+                      {ev.pmid ? `PMID ${ev.pmid}` : "Paper"} <ArrowUpRight size={13} />
                     </a>
                   ) : (
                     ev.pmid && <span className="u-card-meta">PMID {ev.pmid}</span>
@@ -118,13 +113,9 @@ export function ArgumentFlow({
             <article key={p.id} className="u-card">
               <div className="u-card-top">
                 <span className="u-card-kind">Premise · {label(p.kind)}</span>
-                <button
-                  type="button"
-                  className="text-action"
-                  onClick={() => onFocusClaim(p.sliceId, p.id)}
-                >
-                  Focus →
-                </button>
+                <a className="u-link" href={graphHref(p.sliceId, p.id)}>
+                  Focus <ArrowRight size={13} />
+                </a>
               </div>
               <p className="u-card-stmt">{p.statement}</p>
               <div className="u-card-foot">
@@ -192,14 +183,9 @@ export function ArgumentFlow({
           )}
 
           <div className="graph-focus-actions">
-            <button
-              type="button"
-              className="article-cta"
-              onClick={() => onOpenDossier(claim.key)}
-            >
-              Open full claim dossier
-              <ArrowRight size={14} />
-            </button>
+            <a className="article-cta" href={claimHref({ claimKey: claim.key })}>
+              Open full claim dossier <ArrowRight size={14} />
+            </a>
           </div>
         </article>
       </section>
@@ -222,20 +208,15 @@ export function ArgumentFlow({
                   citation={cit}
                   sliceId={slice.id}
                   claimId={claim.claimId}
-                  onOpenDecision={onOpenDecision}
                 />
               ))}
               {fallbackDecisions.map(dec => (
                 <article key={dec.sliceId + "/" + dec.id} className="u-card is-decision">
                   <div className="u-card-top">
                     <span className="u-card-kind">Decision model</span>
-                    <button
-                      type="button"
-                      className="text-action"
-                      onClick={() => onOpenDecision(dec.sliceId, dec.id, claim.claimId)}
-                    >
-                      Open decision →
-                    </button>
+                    <a className="u-link" href={decisionHref(dec.sliceId, dec.id, claim.claimId)}>
+                      Open decision <ArrowRight size={13} />
+                    </a>
                   </div>
                   <h4 className="u-card-title">{dec.title}</h4>
                   <div className="u-card-foot">
@@ -250,27 +231,21 @@ export function ArgumentFlow({
             const indirect = indirectByClaim.get(dep.claimId);
             return (
               <div key={dep.key} className="u-stack-tight">
-                <UnifiedClaimCard
-                  claim={dep}
-                  roleTag={`Synthesis · ${label(dep.claimKind)}`}
-                  onFocusGraph={() => onFocusClaim(dep.sliceId, dep.claimId)}
-                  onOpenDossier={() => onOpenDossier(dep.key)}
-                />
+                <UnifiedClaimCard claim={dep} roleTag={`Synthesis · ${label(dep.claimKind)}`} />
                 {indirect && (
                   <div className="indirect-chain">
                     {indirect.citations.map(cit => (
-                      <button
+                      <a
                         key={cit.decisionKey}
-                        type="button"
                         className="indirect-link"
-                        onClick={() => onOpenDecision(slice.id, cit.decisionId, dep.claimId)}
+                        href={decisionHref(slice.id, cit.decisionId, dep.claimId)}
                       >
                         <span>
                           Feeds into <strong>{cit.title}</strong> ({cit.matches.length}{" "}
                           {cit.matches.length === 1 ? "option" : "options"})
                         </span>
                         <ArrowRight size={13} />
-                      </button>
+                      </a>
                     ))}
                   </div>
                 )}
@@ -298,24 +273,14 @@ export function GraphView({
   claimId,
   section,
   onSelectSlice,
-  onSelectSection,
   onFocusClaim,
-  onOpenDossier,
-  onOpenClaimById,
-  onOpenDecision,
-  onFilterSliceClaims,
 }: {
   stats: Stats;
   sliceId: string;
   claimId: string;
   section: GraphSection;
   onSelectSlice: (sliceId: string) => void;
-  onSelectSection: (section: GraphSection) => void;
   onFocusClaim: (sliceId: string, claimId: string) => void;
-  onOpenDossier: (claimKey: string) => void;
-  onOpenClaimById: (claimId: string, sliceId: string) => void;
-  onOpenDecision: (sliceId: string, decisionId: string, claimId?: string) => void;
-  onFilterSliceClaims: (sliceId: string) => void;
 }) {
   const slices = [...stats.slices].sort((a, b) => b.claims - a.claims || a.id.localeCompare(b.id));
   const slice = (sliceId ? slices.find(s => s.id === sliceId) : undefined) ?? slices[0];
@@ -385,9 +350,9 @@ export function GraphView({
                 </option>
               ))}
             </select>
-            <button type="button" className="text-action" onClick={() => onFilterSliceClaims(slice.id)}>
-              Slice claims in ledger →
-            </button>
+            <a className="u-link" href={filterClaimsHref({ sliceId: slice.id })}>
+              Slice claims in ledger <ArrowRight size={13} />
+            </a>
           </div>
         </div>
 
@@ -396,17 +361,17 @@ export function GraphView({
             {GRAPH_SECTIONS.map(sec => {
               const n = sec.countKey ? slice[sec.countKey] : undefined;
               return (
-                <button
+                <a
                   key={sec.id}
-                  type="button"
                   role="tab"
+                  className="switch-link"
                   aria-selected={section === sec.id}
-                  aria-pressed={section === sec.id}
-                  onClick={() => onSelectSection(sec.id)}
+                  aria-current={section === sec.id ? "page" : undefined}
+                  href={graphHref(slice.id, activeClaimId || undefined, sec.id)}
                 >
                   {sec.label}
                   {typeof n === "number" ? ` (${count(n)})` : ""}
-                </button>
+                </a>
               );
             })}
           </div>
@@ -448,9 +413,6 @@ export function GraphView({
             directDecisions={directDecisions}
             indirectDecisions={indirectDecisions}
             decisionsLoading={slice.decisions > 0 && decisionsQuery === undefined}
-            onFocusClaim={onFocusClaim}
-            onOpenDossier={onOpenDossier}
-            onOpenDecision={(sId, dId, cId) => onOpenDecision(sId, dId, cId)}
           />
         </>
       )}
@@ -468,8 +430,6 @@ export function GraphView({
                 row={row}
                 sliceId={slice.id}
                 highlightClaimId={claimId || undefined}
-                onOpenClaim={onOpenClaimById}
-                onOpenGraph={(cId, sId) => onFocusClaim(sId, cId)}
               />
             ))
           )}
@@ -484,16 +444,7 @@ export function GraphView({
             <div className="empty">No claims in this slice.</div>
           ) : (
             sliceClaims.map(c => (
-              <UnifiedClaimCard
-                key={c.key}
-                claim={c}
-                focused={c.claimId === activeClaimId}
-                onFocusGraph={() => {
-                  onFocusClaim(slice.id, c.claimId);
-                  onSelectSection("graph");
-                }}
-                onOpenDossier={() => onOpenDossier(c.key)}
-              />
+              <UnifiedClaimCard key={c.key} claim={c} focused={c.claimId === activeClaimId} />
             ))
           )}
         </div>
@@ -506,14 +457,7 @@ export function GraphView({
           ) : !sectionRows.length ? (
             <div className="empty">No defeaters recorded in this slice.</div>
           ) : (
-            sectionRows.map(row => (
-              <UnifiedDefeaterCard
-                key={row.key}
-                row={row}
-                sliceId={slice.id}
-                onOpenClaim={onOpenClaimById}
-              />
-            ))
+            sectionRows.map(row => <UnifiedDefeaterCard key={row.key} row={row} sliceId={slice.id} />)
           )}
         </div>
       )}

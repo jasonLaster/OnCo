@@ -1,6 +1,7 @@
 import { Fragment, useState } from "react";
 import {
   ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   BookOpen,
   ChevronDown,
@@ -46,6 +47,14 @@ import { classifyConflict, diffTokens, type DiffToken } from "../conflict";
 import { estimateParts, label, object, text } from "../format";
 import { deltaLabel, whatIfScenarios } from "../transfer";
 import { ArticleView } from "./ArticleView";
+import {
+  claimHref,
+  classicClaimHref,
+  decisionHref,
+  entityHref,
+  filterClaimsHref,
+  graphHref,
+} from "./links";
 import {
   availableTabs,
   claimDrugComparison,
@@ -209,13 +218,13 @@ function EvidenceFinding({
           {cite || item.quoteLabel || "Source passage"}
           {cite && /^https?:\/\//i.test(sourceUrl) && " · "}
           {/^https?:\/\//i.test(sourceUrl) && (
-            <a href={sourceUrl} target="_blank" rel="noreferrer">
-              Source ↗
+            <a className="u-link" href={sourceUrl} target="_blank" rel="noreferrer">
+              Source <ArrowUpRight size={13} />
             </a>
           )}
         </span>
-        <button type="button" className="text-action" onClick={() => onOpenPassage(target)}>
-          Read in article →
+        <button type="button" className="u-link" onClick={() => onOpenPassage(target)}>
+          Read in article <ArrowRight size={13} />
         </button>
       </div>
     </div>
@@ -236,8 +245,8 @@ function EvidenceFinding({
               <small>Kept source {cite ? `· ${cite}` : ""}</small>
               <blockquote>{diff ? <DiffText tokens={diff.a} /> : keptText || "Quote unavailable"}</blockquote>
               <div className="quote-foot">
-                <button type="button" className="text-action" onClick={() => onOpenPassage(target)}>
-                  Inspect passage →
+                <button type="button" className="u-link" onClick={() => onOpenPassage(target)}>
+                  Inspect passage <ArrowRight size={13} />
                 </button>
               </div>
             </div>
@@ -248,8 +257,8 @@ function EvidenceFinding({
                 </small>
                 <blockquote>{diff ? <DiffText tokens={diff.b} conflict /> : conflictText}</blockquote>
                 <div className="quote-foot">
-                  <button type="button" className="text-action" onClick={() => onOpenPassage(conflicting)}>
-                    Inspect conflicting →
+                  <button type="button" className="u-link" onClick={() => onOpenPassage(conflicting)}>
+                    Inspect conflicting <ArrowRight size={13} />
                   </button>
                 </div>
               </div>
@@ -324,9 +333,9 @@ function StudySection({
         <div>
           <h3 className="study-title">
             {first.paperId ? (
-              <a href={"/entity/" + encodeURIComponent(first.paperId)}>
+              <a href={entityHref(first.paperId)}>
                 {title}
-                {year}
+                {year} <ArrowUpRight size={13} style={{ verticalAlign: "-1px" }} />
               </a>
             ) : (
               <>
@@ -551,13 +560,7 @@ function CompositionSection({
   );
 }
 
-function ReasoningTab({
-  row,
-  onOpenClaimId,
-}: {
-  row: ClaimRow;
-  onOpenClaimId: (id: string) => void;
-}) {
+function ReasoningTab({ row }: { row: ClaimRow }) {
   const [whatIf, setWhatIf] = useState<string | null>(null);
   const assumptionNote = text(row.body?.assumption);
   const assumptions: ClaimAssumptionSummary[] = row.assumptions ?? [];
@@ -619,9 +622,9 @@ function ReasoningTab({
                     {bridges && <span>{bridges}</span>}
                     {a.failsTo && <span>{failsToLabel(a.failsTo)}</span>}
                     {a.untestedPer && (
-                      <button type="button" className="text-action" onClick={() => onOpenClaimId(a.untestedPer!)}>
-                        Untested search ({a.untestedPer}) →
-                      </button>
+                      <a className="u-link" href={claimHref({ claimId: a.untestedPer, sliceId: row.sliceId })}>
+                        Untested search ({a.untestedPer}) <ArrowRight size={13} />
+                      </a>
                     )}
                   </div>
                 </li>
@@ -639,9 +642,9 @@ function ReasoningTab({
           <ul className="premise-list">
             {row.premises.map(p => (
               <li key={p.id} className="premise-row">
-                <button type="button" onClick={() => onOpenClaimId(p.id)}>
+                <a className="premise-title" href={claimHref({ claimId: p.id, sliceId: p.sliceId })}>
                   {p.statement}
-                </button>
+                </a>
                 <div className="premise-sub">
                   <span>{label(p.kind)}</span>
                   <code>{p.id}</code>
@@ -673,8 +676,8 @@ function ReasoningTab({
                   {s.on && <span>Checked {text(s.on)}</span>}
                   {s.found !== undefined && <span>{String(s.found)} hits</span>}
                   {/^https?:\/\//i.test(text(s.url)) && (
-                    <a href={text(s.url)} target="_blank" rel="noreferrer">
-                      Open query ↗
+                    <a className="u-link" href={text(s.url)} target="_blank" rel="noreferrer">
+                      Open query <ArrowUpRight size={13} />
                     </a>
                   )}
                 </div>
@@ -692,29 +695,18 @@ function ReasoningTab({
 function ContextTab({
   row,
   facets,
-  onFilter,
-  onOpenDecision,
-  onOpenGraph,
 }: {
   row: ClaimRow;
   facets?: ClaimFacets | null;
-  onFilter: (changes: Record<string, string | undefined>) => void;
-  onOpenDecision?: (sliceId: string, decisionId: string, claimId: string) => void;
-  onOpenGraph?: (sliceId: string, claimId: string) => void;
 }) {
   const settings = mergeSettings(row.settings);
   const drugs = claimDrugComparison(row, facets);
   const strategies = strategyChips(row.strategies);
 
   const filterLink = (key: string, value: string, display: string) => (
-    <button
-      key={key + value}
-      type="button"
-      className="spec-link"
-      onClick={() => onFilter({ [key]: value, claim: undefined, claimId: undefined, offset: undefined })}
-    >
+    <a key={key + value} className="spec-link" href={filterClaimsHref({ [key]: value })}>
       {display}
-    </button>
+    </a>
   );
 
   return (
@@ -788,25 +780,11 @@ function ContextTab({
           <>
             <dt>Decision models</dt>
             <dd>
-              {row.decisions.map(d =>
-                onOpenDecision ? (
-                  <button
-                    key={d.sliceId + d.id}
-                    type="button"
-                    className="spec-link"
-                    onClick={() => onOpenDecision(d.sliceId, d.id, row.claimId)}
-                  >
-                    {d.title} →
-                  </button>
-                ) : (
-                  <a
-                    key={d.sliceId + d.id}
-                    href={`/evidence/decisions/${encodeURIComponent(d.sliceId)}?decision=${encodeURIComponent(d.id)}&claim=${encodeURIComponent(row.claimId)}`}
-                  >
-                    {d.title} →
-                  </a>
-                ),
-              )}
+              {row.decisions.map(d => (
+                <a key={d.sliceId + d.id} className="u-link" href={decisionHref(d.sliceId, d.id, row.claimId)}>
+                  {d.title} <ArrowRight size={13} />
+                </a>
+              ))}
             </dd>
           </>
         )}
@@ -818,21 +796,11 @@ function ContextTab({
       </dl>
 
       <div className="ext-links">
-        {onOpenGraph ? (
-          <button
-            type="button"
-            className="text-action"
-            onClick={() => onOpenGraph(row.sliceId, row.claimId)}
-          >
-            Trace in argument graph →
-          </button>
-        ) : (
-          <a href={`/evidence/graph/${encodeURIComponent(row.sliceId)}?claim=${encodeURIComponent(row.claimId)}`}>
-            Trace in argument graph →
-          </a>
-        )}
-        <a href={`/claims?claimKey=${encodeURIComponent(row.key)}`}>
-          Open in classic Explorer <ArrowUpRight size={14} />
+        <a className="u-link" href={graphHref(row.sliceId, row.claimId)}>
+          Trace in argument graph <ArrowRight size={13} />
+        </a>
+        <a className="u-link" href={classicClaimHref(row.key)}>
+          Open in classic Explorer <ArrowUpRight size={13} />
         </a>
       </div>
 
@@ -855,14 +823,10 @@ export interface InspectorProps {
   facets?: ClaimFacets | null;
   tab: InspectorTab;
   full: boolean;
-  position?: { index: number; total: number; onPrev?: () => void; onNext?: () => void };
-  onClose: () => void;
+  backHref?: string;
+  position?: { index: number; total: number; prevHref?: string; nextHref?: string };
   onToggleFull: () => void;
   onTabChange: (tab: InspectorTab) => void;
-  onFilter: (changes: Record<string, string | undefined>) => void;
-  onOpenClaimId: (id: string) => void;
-  onOpenDecision?: (sliceId: string, decisionId: string, claimId: string) => void;
-  onOpenGraph?: (sliceId: string, claimId: string) => void;
 }
 
 export function Inspector({
@@ -870,14 +834,10 @@ export function Inspector({
   facets,
   tab,
   full,
+  backHref = "/evidence",
   position,
-  onClose,
   onToggleFull,
   onTabChange,
-  onFilter,
-  onOpenClaimId,
-  onOpenDecision,
-  onOpenGraph,
 }: InspectorProps) {
   const standing = claimStanding(row);
   const overline = claimOverline(row, facets);
@@ -905,45 +865,41 @@ export function Inspector({
     <div className={full ? "dossier-full" : undefined}>
       <div className="dossier-bar">
         <div className="dossier-bar-left">
-          <button type="button" className="back-btn" onClick={onClose}>
+          <a className="back-btn" href={backHref}>
             <ArrowLeft size={15} />
             All claims
-          </button>
+          </a>
           {position && position.total > 1 && (
             <div className="stepper">
-              <button
-                type="button"
-                aria-label="Previous claim"
-                disabled={!position.onPrev}
-                onClick={position.onPrev}
-              >
-                <ChevronLeft size={14} />
-              </button>
+              {position.prevHref ? (
+                <a className="step-btn" aria-label="Previous claim" href={position.prevHref}>
+                  <ChevronLeft size={14} />
+                </a>
+              ) : (
+                <span className="step-btn is-disabled" aria-disabled="true">
+                  <ChevronLeft size={14} />
+                </span>
+              )}
               <span>
                 {position.index + 1} of {position.total}
               </span>
-              <button
-                type="button"
-                aria-label="Next claim"
-                disabled={!position.onNext}
-                onClick={position.onNext}
-              >
-                <ChevronRight size={14} />
-              </button>
+              {position.nextHref ? (
+                <a className="step-btn" aria-label="Next claim" href={position.nextHref}>
+                  <ChevronRight size={14} />
+                </a>
+              ) : (
+                <span className="step-btn is-disabled" aria-disabled="true">
+                  <ChevronRight size={14} />
+                </span>
+              )}
             </div>
           )}
         </div>
 
         <div className="dossier-bar-right">
-          {onOpenGraph && (
-            <button
-              type="button"
-              className="mode-btn"
-              onClick={() => onOpenGraph(row.sliceId, row.claimId)}
-            >
-              <span className="hide-mobile">Trace in </span>Graph →
-            </button>
-          )}
+          <a className="mode-btn" href={graphHref(row.sliceId, row.claimId)}>
+            <span className="hide-mobile">Trace in </span>Graph <ArrowRight size={13} />
+          </a>
           <button
             type="button"
             className="mode-btn split-toggle"
@@ -962,14 +918,7 @@ export function Inspector({
             <Fragment key={part + i}>
               {i > 0 && <span className="sep">/</span>}
               {i === 0 && row.cancer ? (
-                <button
-                  type="button"
-                  onClick={() =>
-                    onFilter({ cancer: row.cancer, claim: undefined, claimId: undefined, offset: undefined })
-                  }
-                >
-                  {part}
-                </button>
+                <a href={filterClaimsHref({ cancer: row.cancer })}>{part}</a>
               ) : (
                 <span>{part}</span>
               )}
@@ -990,22 +939,12 @@ export function Inspector({
           <div className="standing-cell">
             <small>Clinical role</small>
             {primaryDecision ? (
-              onOpenDecision ? (
-                <button
-                  type="button"
-                  className="spec-link"
-                  style={{ textAlign: "left" }}
-                  onClick={() => onOpenDecision(primaryDecision.sliceId, primaryDecision.id, row.claimId)}
-                >
-                  {primaryDecision.title} →
-                </button>
-              ) : (
-                <a
-                  href={`/evidence/decisions/${encodeURIComponent(primaryDecision.sliceId)}?decision=${encodeURIComponent(primaryDecision.id)}&claim=${encodeURIComponent(row.claimId)}`}
-                >
-                  {primaryDecision.title} →
-                </a>
-              )
+              <a
+                className="u-link"
+                href={decisionHref(primaryDecision.sliceId, primaryDecision.id, row.claimId)}
+              >
+                {primaryDecision.title} <ArrowRight size={13} />
+              </a>
             ) : (
               <strong>{standing.detail}</strong>
             )}
@@ -1071,7 +1010,7 @@ export function Inspector({
           </>
         )}
 
-        {effectiveTab === "reasoning" && <ReasoningTab row={row} onOpenClaimId={onOpenClaimId} />}
+        {effectiveTab === "reasoning" && <ReasoningTab row={row} />}
 
         {effectiveTab === "article" && activeAnn && (
           <ArticleView
@@ -1081,15 +1020,7 @@ export function Inspector({
           />
         )}
 
-        {effectiveTab === "context" && (
-          <ContextTab
-            row={row}
-            facets={facets}
-            onFilter={onFilter}
-            onOpenDecision={onOpenDecision}
-            onOpenGraph={onOpenGraph}
-          />
-        )}
+        {effectiveTab === "context" && <ContextTab row={row} facets={facets} />}
       </div>
     </div>
   );

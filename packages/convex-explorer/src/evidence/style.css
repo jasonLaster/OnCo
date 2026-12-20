@@ -310,7 +310,8 @@ footer a {
   flex-wrap: wrap;
 }
 
-.switch button {
+.switch button,
+.switch .switch-link {
   border-radius: 5px;
   padding: 6px 11px;
   color: var(--dim);
@@ -320,7 +321,9 @@ footer a {
 }
 
 .switch button[aria-pressed="true"],
-.switch button:hover {
+.switch button:hover,
+.switch .switch-link[aria-current="page"],
+.switch .switch-link:hover {
   color: var(--blue);
   background: var(--tint);
 }
@@ -350,13 +353,20 @@ footer a {
   background: var(--tint);
 }
 
-.text-action {
+.text-action,
+.u-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 13px;
   font-weight: 560;
   color: var(--blue);
+  text-decoration: none;
 }
 
-.text-action:hover {
+.text-action:hover,
+.u-link:hover {
+  color: var(--blue-hover);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -709,7 +719,8 @@ footer a {
   flex-shrink: 0;
 }
 
-.stepper button {
+.stepper button,
+.stepper .step-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -720,7 +731,13 @@ footer a {
   color: var(--ink);
 }
 
-.stepper button:hover:not(:disabled) {
+.stepper .step-btn.is-disabled {
+  opacity: 0.36;
+  pointer-events: none;
+}
+
+.stepper button:hover:not(:disabled),
+.stepper a.step-btn:hover {
   border-color: var(--blue);
   color: var(--blue);
   background: var(--tint);
@@ -2489,7 +2506,8 @@ details.fold[open] > summary svg {
     display: none;
   }
 
-  .switch button {
+  .switch button,
+  .switch .switch-link {
     white-space: nowrap;
     flex-shrink: 0;
     padding: 8px 12px;
@@ -2504,7 +2522,8 @@ details.fold[open] > summary svg {
     top: 52px;
   }
 
-  .stepper button {
+  .stepper button,
+  .stepper .step-btn {
     width: 34px;
     height: 34px;
   }

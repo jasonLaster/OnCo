@@ -1,4 +1,5 @@
 import type { InspectedRunSummary, InspectedToolStep } from "../EvalRunPage";
+import { claimHref, decisionHref } from "../evidence/links";
 export type Scenario = NonNullable<InspectedRunSummary["cases"]>[number];
 export const holdout = "e2db2134b1ef9d622e146b0a83ec334ef839d66d3c364fea9e1212f199deab30";
 export const dev = "62ce620f3567e3d07125afbb2eacc8c33535afcb28687e1627e9902b11104db1";
@@ -81,14 +82,8 @@ export function citedLines(answer: string, ids: number[]) {
 export function targetHref(t: InspectedToolStep["target"]) {
   if (!t) return;
   const { sliceId, modelId, claimId } = t;
-  if (sliceId && modelId)
-    return (
-      "/slices/" +
-      encodeURIComponent(sliceId) +
-      "?kind=decision-model&decision=" +
-      encodeURIComponent(modelId)
-    );
-  if (claimId) return "/claims?" + new URLSearchParams({ claimId, ...(sliceId ? { sliceId } : {}) });
+  if (sliceId && modelId) return decisionHref(sliceId, modelId);
+  if (claimId) return claimHref({ claimId, sliceId });
   const id = t.pmid || t.entityId || t.query;
   if (id) return "/catalog?q=" + encodeURIComponent(id);
 }

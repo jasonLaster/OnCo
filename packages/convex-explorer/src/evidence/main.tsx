@@ -12,13 +12,13 @@ import { GRAPH_SECTIONS, GraphView, type GraphSection } from "./GraphView";
 import { Inspector } from "./Inspector";
 import { FilterBar, LedgerList } from "./Ledger";
 import {
-  buildEvidencePath,
   buildEvidenceUrl,
   parseEvidenceParams,
   parseEvidencePath,
   searchArgsFromState,
   type InspectorTab,
 } from "./model";
+import { decisionHref, graphHref } from "./links";
 
 const convexUrl = import.meta.env.VITE_CONVEX_URL || "http://127.0.0.1:3210";
 const client = new ConvexReactClient(convexUrl);
@@ -189,15 +189,6 @@ function EvidenceApp() {
     go(a.pathname + a.search);
   };
 
-  const openClaimById = (cId: string, sliceId?: string) =>
-    go(buildEvidencePath("claims", "", { claimId: cId, sliceId: sliceId || undefined }));
-  const openClaimDossier = (claimKey: string) =>
-    go(buildEvidencePath("claims", "", { claim: claimKey }));
-  const openDecision = (sliceId: string, decisionId: string, claimId?: string) =>
-    go(buildEvidencePath("decisions", sliceId, { decision: decisionId || undefined, claim: claimId || undefined }));
-  const openGraph = (sliceId: string, claimId?: string) =>
-    go(buildEvidencePath("graph", sliceId, { claim: claimId || undefined }));
-
   const inspecting = Boolean(selectedRow);
   const showFullDossier = isClaims && inspecting && state.full;
   const showSplit = isClaims && inspecting && !state.full;
@@ -208,29 +199,46 @@ function EvidenceApp() {
     ? (graphSectionRaw as GraphSection)
     : "graph";
 
+  const backToLedgerHref = buildEvidenceUrl(url.searchParams, {
+    claim: undefined,
+    claimId: undefined,
+    tab: undefined,
+    mode: undefined,
+  });
+
   const inspectorNode = selectedRow && (
     <Inspector
       row={selectedRow}
       facets={facets}
       tab={state.tab}
       full={state.full}
+      backHref={backToLedgerHref}
       position={
         selectedIndex >= 0
           ? {
               index: selectedIndex,
               total: items.length,
-              onPrev: selectedIndex > 0 ? () => stepTo(selectedIndex - 1) : undefined,
-              onNext: selectedIndex < items.length - 1 ? () => stepTo(selectedIndex + 1) : undefined,
+              prevHref:
+                selectedIndex > 0
+                  ? buildEvidenceUrl(url.searchParams, {
+                      claim: items[selectedIndex - 1]!.key,
+                      claimId: undefined,
+                      tab: undefined,
+                    })
+                  : undefined,
+              nextHref:
+                selectedIndex < items.length - 1
+                  ? buildEvidenceUrl(url.searchParams, {
+                      claim: items[selectedIndex + 1]!.key,
+                      claimId: undefined,
+                      tab: undefined,
+                    })
+                  : undefined,
             }
           : undefined
       }
-      onClose={() => update({ claim: undefined, claimId: undefined, tab: undefined, mode: undefined })}
       onToggleFull={() => update({ mode: state.full ? undefined : "full" })}
       onTabChange={(nextTab: InspectorTab) => update({ tab: nextTab === "evidence" ? undefined : nextTab }, true)}
-      onFilter={changes => update(changes)}
-      onOpenClaimId={id => update({ claim: undefined, claimId: id, tab: undefined })}
-      onOpenDecision={(sId, dId, cId) => openDecision(sId, dId, cId)}
-      onOpenGraph={(sId, cId) => openGraph(sId, cId)}
     />
   );
 
@@ -270,15 +278,7 @@ function EvidenceApp() {
               sliceId={route.sliceId}
               decisionId={url.searchParams.get("decision") ?? ""}
               traceClaimId={url.searchParams.get("claim") ?? ""}
-              onSelectSlice={sId => go(buildEvidencePath("decisions", sId))}
-              onSelectDecision={(sId, dId) =>
-                go(buildEvidencePath("decisions", sId, { decision: dId, claim: url.searchParams.get("claim") || undefined }))
-              }
-              onClearTrace={() =>
-                go(buildEvidencePath("decisions", route.sliceId, { decision: url.searchParams.get("decision") || undefined }))
-              }
-              onOpenClaim={(cId, sId) => openClaimById(cId, sId)}
-              onOpenGraph={(cId, sId) => openGraph(sId, cId || undefined)}
+              onSelectSlice={sId => go(decisionHref(sId))}
             />
           )
         ) : route.view === "graph" ? (
@@ -292,20 +292,8 @@ function EvidenceApp() {
               sliceId={route.sliceId}
               claimId={url.searchParams.get("claim") ?? ""}
               section={graphSection}
-              onSelectSlice={sId => go(buildEvidencePath("graph", sId))}
-              onSelectSection={sec =>
-                go(
-                  buildEvidencePath("graph", route.sliceId, {
-                    claim: url.searchParams.get("claim") || undefined,
-                    section: sec === "graph" ? undefined : sec,
-                  }),
-                )
-              }
-              onFocusClaim={(sId, cId) => go(buildEvidencePath("graph", sId, { claim: cId }))}
-              onOpenDossier={openClaimDossier}
-              onOpenClaimById={(cId, sId) => openClaimById(cId, sId)}
-              onOpenDecision={openDecision}
-              onFilterSliceClaims={sId => go(buildEvidencePath("claims", "", { sliceId: sId }))}
+              onSelectSlice={sId => go(graphHref(sId))}
+              onFocusClaim={(sId, cId) => go(graphHref(sId, cId))}
             />
           )
         ) : showFullDossier ? (
@@ -331,10 +319,10 @@ function EvidenceApp() {
                   totalMatched={listData?.totalMatched ?? items.length}
                   hasMore={Boolean(listData?.hasMore)}
                   state={state}
+                  currentParams={url.searchParams}
                   selectedKey={selectedRow?.key}
                   compact
                   onUpdate={changes => update(changes)}
-                  onSelect={selectRow}
                 />
               </section>
               <aside className="inspector-pane" aria-label="Selected claim">
@@ -393,9 +381,9 @@ function EvidenceApp() {
               totalMatched={listData?.totalMatched ?? items.length}
               hasMore={Boolean(listData?.hasMore)}
               state={state}
+              currentParams={url.searchParams}
               selectedKey={selectedRow?.key}
               onUpdate={changes => update(changes)}
-              onSelect={selectRow}
             />
           </div>
         )}

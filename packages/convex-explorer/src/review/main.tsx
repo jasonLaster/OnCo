@@ -222,16 +222,21 @@ function App() {
     <div onClick={navigate}>
       <header>
         <nav>
-          <a href="/review" className="brand">
+          <a href="/evidence" className="brand">
             <i aria-hidden="true" />
             OnCo
           </a>
-          <a href="/review" aria-current={path === "/review" ? "page" : undefined}>
-            Report
-          </a>
-          <a href="/review/runs" aria-current={path !== "/review" ? "page" : undefined}>
-            Runs
-          </a>
+          <div className="nav-links">
+            <a href="/evidence">Claims</a>
+            <a href="/evidence/decisions">Decisions</a>
+            <a href="/evidence/graph">Graph</a>
+            <a href="/review" aria-current={path === "/review" ? "page" : undefined}>
+              Report
+            </a>
+            <a href="/review/runs" aria-current={path !== "/review" ? "page" : undefined}>
+              Runs
+            </a>
+          </div>
           <Copier key={url.href} value={url.href} title="Copy link" />
         </nav>
       </header>

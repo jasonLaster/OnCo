@@ -5,6 +5,7 @@ import { api, type Row, type Slice, type Stats } from "../api";
 import { count, text } from "../format";
 import { extractDecisionCitations } from "../sliceGraph";
 import { DecisionCard, parseDecisionModel } from "./Cards";
+import { claimHref, decisionHref, graphHref } from "./links";
 
 export interface DecisionsViewProps {
   stats: Stats;
@@ -12,10 +13,6 @@ export interface DecisionsViewProps {
   decisionId: string;
   traceClaimId: string;
   onSelectSlice: (sliceId: string) => void;
-  onSelectDecision: (sliceId: string, decisionId?: string) => void;
-  onClearTrace: () => void;
-  onOpenClaim: (claimId: string, sliceId: string) => void;
-  onOpenGraph: (claimId: string, sliceId: string) => void;
 }
 
 function matchesDecision(row: Row, sliceId: string, target: string): boolean {
@@ -36,10 +33,6 @@ export function DecisionsContent({
   decisionId,
   traceClaimId,
   onSelectSlice,
-  onSelectDecision,
-  onClearTrace,
-  onOpenClaim,
-  onOpenGraph,
 }: {
   slices: Slice[];
   activeSlice: Slice | undefined;
@@ -48,10 +41,6 @@ export function DecisionsContent({
   decisionId: string;
   traceClaimId: string;
   onSelectSlice: (sliceId: string) => void;
-  onSelectDecision: (sliceId: string, decisionId?: string) => void;
-  onClearTrace: () => void;
-  onOpenClaim: (claimId: string, sliceId: string) => void;
-  onOpenGraph: (claimId: string, sliceId: string) => void;
 }) {
   const [filter, setFilter] = useState("");
   const visibleSlices = slices.filter(s =>
@@ -59,7 +48,8 @@ export function DecisionsContent({
   );
 
   const rows = decisionRows ?? [];
-  const selectedRow = decisionId && activeSlice ? rows.find(r => matchesDecision(r, activeSlice.id, decisionId)) : undefined;
+  const selectedRow =
+    decisionId && activeSlice ? rows.find(r => matchesDecision(r, activeSlice.id, decisionId)) : undefined;
   const shownRows = selectedRow ? [selectedRow] : rows;
   const citations = traceClaimId ? extractDecisionCitations(shownRows, traceClaimId) : [];
   const totalTraceMatches = citations.reduce((n, c) => n + c.matches.length, 0);
@@ -103,11 +93,10 @@ export function DecisionsContent({
                   role="listitem"
                   className={"lrow" + (isSelected ? " is-selected" : "")}
                 >
-                  <button
-                    type="button"
+                  <a
+                    href={decisionHref(s.id)}
                     className="lrow-trigger"
                     aria-current={isSelected ? "true" : undefined}
-                    onClick={() => onSelectSlice(s.id)}
                   >
                     <div className="lrow-main">
                       <div className="lrow-overline">
@@ -121,7 +110,7 @@ export function DecisionsContent({
                         </span>
                       </div>
                     </div>
-                  </button>
+                  </a>
                 </article>
               );
             })}
@@ -159,13 +148,9 @@ export function DecisionsContent({
                   </span>
                 </div>
                 <div className="dossier-bar-right">
-                  <button
-                    type="button"
-                    className="text-action"
-                    onClick={() => onOpenGraph(traceClaimId || "", activeSlice.id)}
-                  >
+                  <a className="u-link" href={graphHref(activeSlice.id, traceClaimId || undefined)}>
                     Open slice graph <ArrowRight size={13} />
-                  </button>
+                  </a>
                 </div>
               </div>
 
@@ -179,23 +164,15 @@ export function DecisionsContent({
                     </span>
                   </div>
                   <div className="dossier-bar-right">
-                    <button
-                      type="button"
-                      className="text-action"
-                      onClick={() => onOpenClaim(traceClaimId, activeSlice.id)}
-                    >
-                      Claim dossier
-                    </button>
-                    <button
-                      type="button"
-                      className="text-action"
-                      onClick={() => onOpenGraph(traceClaimId, activeSlice.id)}
-                    >
-                      Trace in graph
-                    </button>
-                    <button type="button" className="text-action" onClick={onClearTrace}>
+                    <a className="u-link" href={claimHref({ claimId: traceClaimId, sliceId: activeSlice.id })}>
+                      Claim dossier <ArrowRight size={13} />
+                    </a>
+                    <a className="u-link" href={graphHref(activeSlice.id, traceClaimId)}>
+                      Trace in graph <ArrowRight size={13} />
+                    </a>
+                    <a className="u-link" href={decisionHref(activeSlice.id, decisionId || undefined)}>
                       Clear
-                    </button>
+                    </a>
                   </div>
                 </div>
               )}
@@ -203,25 +180,25 @@ export function DecisionsContent({
               {rows.length > 1 && (
                 <div className="dossier-tabs" style={{ position: "static", marginTop: 14 }}>
                   <div className="switch" role="group" aria-label="Decision models in this slice">
-                    <button
-                      type="button"
-                      aria-pressed={!selectedRow}
-                      onClick={() => onSelectDecision(activeSlice.id, undefined)}
+                    <a
+                      className="switch-link"
+                      aria-current={!selectedRow ? "page" : undefined}
+                      href={decisionHref(activeSlice.id, undefined, traceClaimId || undefined)}
                     >
                       All ({rows.length})
-                    </button>
+                    </a>
                     {rows.map(r => {
                       const parsed = parseDecisionModel(r);
                       if (!parsed) return null;
                       return (
-                        <button
+                        <a
                           key={r.key}
-                          type="button"
-                          aria-pressed={selectedRow?.key === r.key}
-                          onClick={() => onSelectDecision(activeSlice.id, parsed.id)}
+                          className="switch-link"
+                          aria-current={selectedRow?.key === r.key ? "page" : undefined}
+                          href={decisionHref(activeSlice.id, parsed.id, traceClaimId || undefined)}
                         >
                           {parsed.title.length > 36 ? parsed.title.slice(0, 34) + "…" : parsed.title}
-                        </button>
+                        </a>
                       );
                     })}
                   </div>
@@ -243,8 +220,6 @@ export function DecisionsContent({
                         row={row}
                         sliceId={activeSlice.id}
                         highlightClaimId={traceClaimId || undefined}
-                        onOpenClaim={onOpenClaim}
-                        onOpenGraph={onOpenGraph}
                       />
                     ))}
                   </div>
@@ -264,10 +239,6 @@ export function DecisionsView({
   decisionId,
   traceClaimId,
   onSelectSlice,
-  onSelectDecision,
-  onClearTrace,
-  onOpenClaim,
-  onOpenGraph,
 }: DecisionsViewProps) {
   const slices = [...stats.slices]
     .filter(s => s.decisions > 0)
@@ -288,10 +259,6 @@ export function DecisionsView({
       decisionId={decisionId}
       traceClaimId={traceClaimId}
       onSelectSlice={onSelectSlice}
-      onSelectDecision={onSelectDecision}
-      onClearTrace={onClearTrace}
-      onOpenClaim={onOpenClaim}
-      onOpenGraph={onOpenGraph}
     />
   );
 }

@@ -1,10 +1,11 @@
 import { useState } from "react";
 import Markdown from "react-markdown";
 import gfm from "remark-gfm";
-import { ArrowLeft, ArrowRight, Copy, Check, ChevronDown, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Copy, Check, ChevronDown } from "lucide-react";
 import type { InspectedCaseDetail, InspectedArm, InspectedToolStep } from "../EvalRunPage";
 import type { EvalInput } from "../evalData";
 import { graphLinksForCase } from "../evalGraphLinks";
+import { claimHref, decisionHref } from "../evidence/links";
 import { RecordLink } from "./Preview";
 import { visibleArms, label, citedLines, caseUrl, targetHref, type Scenario } from "./model";
 
@@ -335,13 +336,20 @@ function Trace({ answer: a, id }: { answer: InspectedArm; id: string }) {
           <p className="note">
             These links describe the case. Only the log below records which tools this answer used.
           </p>
-          <a className="record" href={links.decisionHref}>
-            {links.decisionLabel} <ArrowUpRight />
+          <a className="record" href={decisionHref(links.sliceId, links.decisionId)}>
+            {links.decisionLabel} <ArrowRight size={15} />
           </a>
           {links.claims.map((c) => (
-            <RecordLink claim sliceId={links.sliceId} id={c.id} className="record" key={c.id} href={c.href}>
+            <RecordLink
+              claim
+              sliceId={links.sliceId}
+              id={c.id}
+              className="record"
+              key={c.id}
+              href={claimHref({ claimId: c.id, sliceId: links.sliceId })}
+            >
               {c.id}
-              <ArrowUpRight />
+              <ArrowRight size={15} />
             </RecordLink>
           ))}
         </details>

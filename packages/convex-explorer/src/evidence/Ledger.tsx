@@ -6,6 +6,7 @@ import {
   EVIDENCE_PAGE_SIZE,
   FOCUS_MODES,
   activeExtraFilterCount,
+  buildEvidenceUrl,
   claimOverline,
   claimStanding,
   hasSecondaryFilters,
@@ -25,6 +26,7 @@ export interface LedgerProps {
   hasMore: boolean;
   truncated: boolean;
   state: EvidenceQueryState;
+  currentParams?: URLSearchParams;
   selectedKey?: string;
   compact?: boolean;
   onUpdate: (changes: Record<string, string | undefined>) => void;
@@ -333,11 +335,11 @@ export function LedgerList({
   totalMatched,
   hasMore,
   state,
+  currentParams,
   selectedKey,
   compact = false,
   onUpdate,
-  onSelect,
-}: Omit<LedgerProps, "stats" | "truncated">) {
+}: Omit<LedgerProps, "stats" | "truncated" | "onSelect"> & { onSelect?: (row: ClaimRow) => void }) {
   if (loading) {
     return (
       <div className="loading" role="status">
@@ -394,6 +396,11 @@ export function LedgerList({
           const figure = headlineFigure(row);
           const study = primaryStudyCaption(row);
           const isSelected = row.key === selectedKey;
+          const rowHref = buildEvidenceUrl(currentParams ?? new URLSearchParams(), {
+            claim: row.key,
+            claimId: undefined,
+            tab: undefined,
+          });
           return (
             <article
               key={row.key}
@@ -401,11 +408,10 @@ export function LedgerList({
               className={"lrow" + (isSelected ? " is-selected" : "")}
               data-claim={row.key}
             >
-              <button
-                type="button"
+              <a
+                href={rowHref}
                 className="lrow-trigger"
                 aria-current={isSelected ? "true" : undefined}
-                onClick={() => onSelect(row)}
               >
                 <div className="lrow-main">
                   <div className="lrow-overline">
@@ -430,7 +436,7 @@ export function LedgerList({
                 </div>
 
                 {!compact && <ArrowRight className="lrow-arrow" size={16} aria-hidden="true" />}
-              </button>
+              </a>
             </article>
           );
         })}

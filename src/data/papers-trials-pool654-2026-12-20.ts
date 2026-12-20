@@ -58,6 +58,8 @@ function publication(
   } satisfies Partial<PaperInput>;
 }
 
+const maiaPro = publication("33326255", "PMC8078427", "10.1200/JCO.20.01370", "maia", "NCT02252172", 2021, "secondary-analysis");
+
 export const papersPool654: PaperInput[] = [
   {
     ...publication("33199443", "PMC8355876", "10.1136/gutjnl-2020-322658", "real3", "NCT00824785", 2021, "biomarker-substudy"),
@@ -137,7 +139,8 @@ export const papersPool654: PaperInput[] = [
     ],
   },
   {
-    ...publication("33326255", "PMC8078427", "10.1200/JCO.20.01370", "maia", "NCT02252172", 2021, "secondary-analysis"),
+    ...maiaPro,
+    links: [...maiaPro.links, { label: "Correction to Figure 1C", url: "https://doi.org/10.1200/JCO-25-00558" }],
     id: "paper-perrot-maia-hrqol-jco-2021",
     name: "Health-related quality of life in transplant-ineligible newly diagnosed multiple myeloma in MAIA",
     authors: "Perrot A, Facon T, Plesner T, et al.",
@@ -146,7 +149,7 @@ export const papersPool654: PaperInput[] = [
     drugs: ["daratumumab", "lenalidomide", "dexamethasone"],
     participants: 737,
     tldr: "In the phase 3 MAIA trial, adding daratumumab to lenalidomide and dexamethasone produced greater early improvements in global health status and pain scores and higher cycle 12 EQ-5D-5L visual analog scale scores than lenalidomide and dexamethasone alone.",
-    summary: "Patient-reported outcomes (EORTC QLQ-C30 and EQ-5D-5L VAS) were assessed in all 737 randomised transplant-ineligible newly diagnosed multiple myeloma participants in MAIA (D-Rd n = 368; Rd n = 369) through cycle 12 at the 28.0-month interim analysis.",
+    summary: "MAIA randomly assigned 737 people with newly diagnosed multiple myeloma who were ineligible for transplant to D-Rd (368) or Rd (369). At a median follow-up of 28 months, the authors reported questionnaire results through cycle 12 for patients still on treatment. Completion exceeded 90% at baseline and 78% through cycle 12 in both groups.",
     findings: [
       "EORTC QLQ-C30 global health status least-squares mean change from baseline to cycle 3 was 4.5 points with D-Rd versus 1.5 points with Rd (nominal p = 0.0454), while median times to improvement (2.1 versus 3.1 months) and worsening (22.5 versus 21.1 months) did not differ significantly.",
       "EORTC QLQ-C30 pain score least-squares mean change from baseline to cycle 3 was -17.9 points with D-Rd versus -11.0 points with Rd (nominal p = 0.0007).",
@@ -156,7 +159,7 @@ export const papersPool654: PaperInput[] = [
     caveats: [
       "MAIA was open label, so participants knew their treatment assignment when completing quality-of-life questionnaires, and no adjustments were made for multiplicity (all p values are nominal).",
       "Data are reported only through cycle 12 while on treatment because of declining compliance and limited follow-up past that time point.",
-      "A published erratum exists (PMID 40138624, doi:10.1200/JCO-25-00558, May 2025) whose full text is subscription-only and could not be read; PMC XML tables are image-only so only text-verified results are extracted.",
+      "The journal corrected Figure 1C (PMID 40138624). The difference in EQ-5D-5L visual analog scale scores at cycle 3 was not statistically significant. The result reported here is for cycle 12. Only results verified in the article text are included because the tables are images.",
     ],
   },
 ];

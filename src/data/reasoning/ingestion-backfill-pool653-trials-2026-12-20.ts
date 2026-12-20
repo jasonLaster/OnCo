@@ -105,7 +105,7 @@ const additions = {
       {
         id: "p653-direct-analysed",
         n: 129,
-        description: "DIRECT phase II trial evaluable participants with HER2-negative stage II or III breast cancer receiving neoadjuvant chemotherapy",
+        description: "DIRECT phase II trial cohort after two exclusions. Questionnaire completion varied by visit and group.",
       },
       {
         id: "p653-direct-fmd",

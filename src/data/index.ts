@@ -1,3 +1,4 @@
+import { papers593, trial593 } from "./papers-pool593";
 import { papers578 } from "./papers-tnbc-pool578-2026-12";
 import { papers572 } from "./papers-tnbc-pool572-2026-12-19";
 import { companiesElicitMap } from "./companies-elicit-map";
@@ -794,6 +795,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...trialsPool516, ...papersPool516,
   ...papers572,
   ...papers578,
+  trial593, ...papers593,
   integralTrial, ...papersPool586,
   ...papersPool580,
   ...trialsPool513, ...papersPool513,

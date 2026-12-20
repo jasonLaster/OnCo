@@ -1,0 +1,1033 @@
+{
+  "30396908": [
+    {
+      "id": "p591-nkg2d-dlt",
+      "cohort": "p591-nkg2d-treated",
+      "kind": "observed-proportion",
+      "endpoint": "Dose-limiting toxicities, cytokine release syndrome, or CAR T-cell-related neurotoxicity (adverse events)",
+      "endpointType": "safety",
+      "population": "NCT02203825 phase 1 dose-escalation study: adults with acute myeloid leukaemia or relapsed/refractory multiple myeloma infused with autologous NKG2D-CAR T cells without lymphodepletion",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Within 21 days of infusion per NCI CTCAE v4.0",
+      "groups": [
+        {
+          "group": "NKG2D-CAR T cells",
+          "numerator": 0,
+          "denominator": 12
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7814996/",
+        "location": "Abstract",
+        "text": "No dose-limiting toxicities, cytokine release syndrome, or CAR T cell–related neurotoxicity was observed."
+      },
+      "context": {
+        "location": "Results, Patient Characteristics",
+        "text": "Twelve patients had autologous T cells collected, received NKG2D-CAR T cells, and were evaluable."
+      }
+    },
+    {
+      "id": "p591-nkg2d-grade3-attrib",
+      "cohort": "p591-nkg2d-treated",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher adverse events attributable to NKG2D-CAR T cells",
+      "endpointType": "safety",
+      "population": "NCT02203825 phase 1 dose-escalation study: adults with acute myeloid leukaemia or relapsed/refractory multiple myeloma infused with autologous NKG2D-CAR T cells without lymphodepletion",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "assessment": "All reported adverse events graded per NCI CTCAE v4.0",
+      "groups": [
+        {
+          "group": "NKG2D-CAR T cells",
+          "numerator": 0,
+          "denominator": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7814996/",
+        "location": "Results, Safety and Clinical Outcomes",
+        "text": "120 adverse events (AEs) were reported: 18 (15%) grade 3 and 8 (7%) grade 4 (Supplementary Table S3). Of the grade ≥3 AEs, none were attributed to the NKG2D-CAR T cells but, rather, to underlying disease progression or infection."
+      },
+      "context": {
+        "location": "Results, Patient Characteristics",
+        "text": "Twelve patients had autologous T cells collected, received NKG2D-CAR T cells, and were evaluable."
+      }
+    },
+    {
+      "id": "p591-nkg2d-os-median",
+      "cohort": "p591-nkg2d-treated",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "NCT02203825 phase 1 dose-escalation study: adults with acute myeloid leukaemia or relapsed/refractory multiple myeloma infused with autologous NKG2D-CAR T cells without lymphodepletion",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 12,
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "NKG2D-CAR T cells",
+          "median": 4.7,
+          "n": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7814996/",
+        "location": "Results, Safety and Clinical Outcomes",
+        "text": "Median overall survival (OS) was 4.7 months (range, 1.2–24.9+ months), with survival rates of 75% and 42% at 3 and 6 months, respectively."
+      },
+      "context": {
+        "location": "Materials and Methods, Statistical analysis; Results, Patient Characteristics",
+        "text": "Overall survival (OS) was defined from the time of infusion to death or censored at the last known alive date. … Twelve patients had autologous T cells collected, received NKG2D-CAR T cells, and were evaluable."
+      }
+    },
+    {
+      "id": "p591-nkg2d-os-3m",
+      "cohort": "p591-nkg2d-treated",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival at 3 months",
+      "endpointType": "clinical",
+      "population": "NCT02203825 phase 1 dose-escalation study: adults with acute myeloid leukaemia or relapsed/refractory multiple myeloma infused with autologous NKG2D-CAR T cells without lymphodepletion",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 12,
+      "landmark": {
+        "value": 3,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "NKG2D-CAR T cells",
+          "percent": 75,
+          "n": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7814996/",
+        "location": "Results, Safety and Clinical Outcomes",
+        "text": "Median overall survival (OS) was 4.7 months (range, 1.2–24.9+ months), with survival rates of 75% and 42% at 3 and 6 months, respectively."
+      },
+      "context": {
+        "location": "Materials and Methods, Statistical analysis; Results, Patient Characteristics",
+        "text": "Overall survival (OS) was defined from the time of infusion to death or censored at the last known alive date. … Twelve patients had autologous T cells collected, received NKG2D-CAR T cells, and were evaluable."
+      }
+    },
+    {
+      "id": "p591-nkg2d-os-6m",
+      "cohort": "p591-nkg2d-treated",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival at 6 months",
+      "endpointType": "clinical",
+      "population": "NCT02203825 phase 1 dose-escalation study: adults with acute myeloid leukaemia or relapsed/refractory multiple myeloma infused with autologous NKG2D-CAR T cells without lymphodepletion",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 12,
+      "landmark": {
+        "value": 6,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "NKG2D-CAR T cells",
+          "percent": 42,
+          "n": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7814996/",
+        "location": "Results, Safety and Clinical Outcomes",
+        "text": "Median overall survival (OS) was 4.7 months (range, 1.2–24.9+ months), with survival rates of 75% and 42% at 3 and 6 months, respectively."
+      },
+      "context": {
+        "location": "Materials and Methods, Statistical analysis; Results, Patient Characteristics",
+        "text": "Overall survival (OS) was defined from the time of infusion to death or censored at the last known alive date. … Twelve patients had autologous T cells collected, received NKG2D-CAR T cells, and were evaluable."
+      }
+    }
+  ],
+  "29109077": [
+    {
+      "id": "p591-cmet-grade2plus-trae",
+      "cohort": "p591-cmet-treated",
+      "kind": "observed-proportion",
+      "endpoint": "Study-drug-related adverse events greater than grade 1",
+      "endpointType": "safety",
+      "population": "NCT01837602 phase 0 study: women with metastatic c-Met-expressing breast cancer (4 triple-negative, 2 ER-positive HER2-negative) receiving a single intratumoral injection of mRNA c-Met-CAR T cells",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Safety evaluation from injection (Day -2) through Day +25 or start of standard-of-care therapy per CTCAE v4.0",
+      "groups": [
+        {
+          "group": "Intratumoral mRNA c-Met-CAR T cells",
+          "numerator": 0,
+          "denominator": 6
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5712264/",
+        "location": "Abstract",
+        "text": "mRNA c-Met-CAR T cells cell injections were well tolerated, as none of the patients had study drug–related adverse effects greater than grade 1."
+      },
+      "context": {
+        "location": "Materials and Methods, Study design",
+        "text": "Patients (n = 6) with metastatic breast cancer presenting with accessible cutaneous or lymph node metastases received a single intratumoral injection of mRNA c-Met-CAR T cells at 3 × 107 in 0.5 mL or 3 × 108 in 1.0 mL (n = 3 per cohort)."
+      }
+    },
+    {
+      "id": "p591-cmet-erythema",
+      "cohort": "p591-cmet-treated",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 1 injection-site erythema",
+      "endpointType": "safety",
+      "population": "NCT01837602 phase 0 study: women with metastatic c-Met-expressing breast cancer receiving a single intratumoral injection of mRNA c-Met-CAR T cells",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 1,
+        "maximum": 1
+      },
+      "assessment": "Safety evaluation per CTCAE v4.0",
+      "groups": [
+        {
+          "group": "Intratumoral mRNA c-Met-CAR T cells",
+          "numerator": 3,
+          "denominator": 6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5712264/",
+        "location": "Results, Phase 0 trial to test mRNA c-Met-CAR T cells",
+        "text": "Grade I erythema occurred at the intratumoral injection sites in 3 of 6 patients."
+      }
+    },
+    {
+      "id": "p591-cmet-myalgia",
+      "cohort": "p591-cmet-treated",
+      "kind": "observed-proportion",
+      "endpoint": "Mild subjective myalgia resolving within 24 hours",
+      "endpointType": "safety",
+      "population": "NCT01837602 phase 0 study: women with metastatic c-Met-expressing breast cancer receiving a single intratumoral injection of mRNA c-Met-CAR T cells",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Safety evaluation per CTCAE v4.0",
+      "groups": [
+        {
+          "group": "Intratumoral mRNA c-Met-CAR T cells",
+          "numerator": 6,
+          "denominator": 6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5712264/",
+        "location": "Results, Phase 0 trial to test mRNA c-Met-CAR T cells",
+        "text": "All 6 patients reported mild subjective myalgia, which resolved within 24 hours."
+      }
+    },
+    {
+      "id": "p591-cmet-grade3-unrelated",
+      "cohort": "p591-cmet-treated",
+      "kind": "event-count",
+      "endpoint": "Grade 3 adverse events (all deemed unrelated to study drug)",
+      "endpointType": "safety",
+      "population": "NCT01837602 phase 0 study: women with metastatic c-Met-expressing breast cancer receiving a single intratumoral injection of mRNA c-Met-CAR T cells",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Intratumoral mRNA c-Met-CAR T cells",
+          "events": 6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5712264/",
+        "location": "Results, Phase 0 trial to test mRNA c-Met-CAR T cells",
+        "text": "There were six grade 3 AE: 1) pain at skin graft donor site on right thigh of one patient which was attributed to skin graft procedure performed at the time of surgical resection of the injected tumor to provide skin coverage of the resected chest wall tumor; 2) four grade 3 AE for nausea and vomiting were reported from another patient who presented to the emergency department four times for severe nausea and vomiting between week +2 and week +4 and required hospital admission. This patient had prior radiation treatment to her known liver metastases and her symptoms were attributed to radiation enteritis. One episode of grade 2 hypotension was recorded in one patient and was attributed to dehydration from her nausea/vomiting; 3) Grade 3 anemia requiring transfusion was reported on day +1 in one patient which was attributed to blood loss from her surgical resection and skin graft procedure. All grade 3 SAE were deemed unrelated to the study drug."
+      }
+    }
+  ],
+  "36356599": [
+    {
+      "id": "p591-neotcr-pancytopenia",
+      "cohort": "p591-neotcr-treated",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 to 4 pancytopenia (expected toxicity from lymphodepletion conditioning)",
+      "endpointType": "safety",
+      "population": "NCT03970382 phase 1a trial: adults with refractory solid tumours infused with up to three CRISPR-edited autologous neoTCR T-cell products after lymphodepleting chemotherapy",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "assessment": "Safety evaluation per NCI CTCAE v5.0 during the 28-day DLT window",
+      "groups": [
+        {
+          "group": "Non-viral neoTCR T cells",
+          "numerator": 16,
+          "denominator": 16
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9768791/",
+        "location": "Toxicities, responses and patient outcomes",
+        "text": "All patients experienced grade 3–4 pancytopaenia, which is an expected toxicity owing to the lymphodepletion conditioning regimen."
+      },
+      "context": {
+        "location": "Patient enrolment and treatment delivery",
+        "text": "Twenty-eight patients underwent apheresis, and data from 16 patients who received the neoTCR transgenic T cell products produced using the v.2.0, v.2.1 or v.3.0 manufacturing process are reported here."
+      }
+    },
+    {
+      "id": "p591-neotcr-crs",
+      "cohort": "p591-neotcr-treated",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 1 cytokine release syndrome possibly attributed to neoTCR T-cell therapy",
+      "endpointType": "safety",
+      "population": "NCT03970382 phase 1a trial: adults with refractory solid tumours infused with up to three CRISPR-edited autologous neoTCR T-cell products after lymphodepleting chemotherapy",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 1,
+        "maximum": 1
+      },
+      "assessment": "ASTCT consensus criteria during the 28-day DLT window",
+      "groups": [
+        {
+          "group": "Non-viral neoTCR T cells",
+          "numerator": 1,
+          "denominator": 16
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9768791/",
+        "location": "Toxicities, responses and patient outcomes",
+        "text": "There were two events of toxicities that were possibly attributed to the neoTCR transgenic T cell therapy (Extended Data Table 3). Patient 0613 developed grade 1 cytokine release syndrome, which occurred in the setting of febrile neutropaenia."
+      },
+      "context": {
+        "location": "Patient enrolment and treatment delivery",
+        "text": "Twenty-eight patients underwent apheresis, and data from 16 patients who received the neoTCR transgenic T cell products produced using the v.2.0, v.2.1 or v.3.0 manufacturing process are reported here."
+      }
+    },
+    {
+      "id": "p591-neotcr-encephalitis",
+      "cohort": "p591-neotcr-treated",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 encephalitis possibly attributed to neoTCR T-cell therapy",
+      "endpointType": "safety",
+      "population": "NCT03970382 phase 1a trial: adults with refractory solid tumours infused with up to three CRISPR-edited autologous neoTCR T-cell products after lymphodepleting chemotherapy",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "assessment": "ASTCT consensus criteria during the 28-day DLT window",
+      "groups": [
+        {
+          "group": "Non-viral neoTCR T cells",
+          "numerator": 1,
+          "denominator": 16
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9768791/",
+        "location": "Toxicities, responses and patient outcomes",
+        "text": "Patient 1003, who had a history of treated brain metastases, developed grade 3 encephalitis, which presented as difficulty in walking, and tremulous and difficulty in writing on day 7 after infusion."
+      },
+      "context": {
+        "location": "Patient enrolment and treatment delivery",
+        "text": "Twenty-eight patients underwent apheresis, and data from 16 patients who received the neoTCR transgenic T cell products produced using the v.2.0, v.2.1 or v.3.0 manufacturing process are reported here."
+      }
+    },
+    {
+      "id": "p591-neotcr-orr",
+      "cohort": "p591-neotcr-treated",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response (complete or partial response) at day 28",
+      "endpointType": "surrogate",
+      "population": "NCT03970382 phase 1a trial: adults with refractory solid tumours infused with up to three CRISPR-edited autologous neoTCR T-cell products after lymphodepleting chemotherapy",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "Investigator assessment per RECIST v1.1 on day 28 after infusion",
+      "groups": [
+        {
+          "group": "Non-viral neoTCR T cells",
+          "numerator": 0,
+          "denominator": 16
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9768791/",
+        "location": "Toxicities, responses and patient outcomes",
+        "text": "Eleven patients had disease progression and five patients had stable disease as their best response at their first tumour assessment (day 28 after infusion; Extended Data Table 3 and Extended Data Fig. 7f)."
+      },
+      "context": {
+        "location": "Patient enrolment and treatment delivery",
+        "text": "Twenty-eight patients underwent apheresis, and data from 16 patients who received the neoTCR transgenic T cell products produced using the v.2.0, v.2.1 or v.3.0 manufacturing process are reported here."
+      }
+    },
+    {
+      "id": "p591-neotcr-sd",
+      "cohort": "p591-neotcr-treated",
+      "kind": "observed-proportion",
+      "endpoint": "Stable disease as best response at day 28",
+      "endpointType": "surrogate",
+      "population": "NCT03970382 phase 1a trial: adults with refractory solid tumours infused with up to three CRISPR-edited autologous neoTCR T-cell products after lymphodepleting chemotherapy",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "Investigator assessment per RECIST v1.1 on day 28 after infusion",
+      "groups": [
+        {
+          "group": "Non-viral neoTCR T cells",
+          "numerator": 5,
+          "denominator": 16
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9768791/",
+        "location": "Toxicities, responses and patient outcomes",
+        "text": "Eleven patients had disease progression and five patients had stable disease as their best response at their first tumour assessment (day 28 after infusion; Extended Data Table 3 and Extended Data Fig. 7f)."
+      },
+      "context": {
+        "location": "Patient enrolment and treatment delivery",
+        "text": "Twenty-eight patients underwent apheresis, and data from 16 patients who received the neoTCR transgenic T cell products produced using the v.2.0, v.2.1 or v.3.0 manufacturing process are reported here."
+      }
+    }
+  ],
+  "40864501": [
+    {
+      "id": "p591-tb01-os-hr-final",
+      "cohort": "p01-tb01-itt",
+      "supersedes": "p01-tb01-os-hr-interim",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival, final analysis",
+      "endpointType": "clinical",
+      "population": "TROPION-Breast01 intent-to-treat population: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of systemic chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 732,
+      "measure": "hazard-ratio",
+      "group": "Datopotamab deruxtecan",
+      "referenceGroup": "Investigator's choice of chemotherapy",
+      "estimate": 1.01,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.83,
+        "upper": 1.22
+      },
+      "statedSignificance": "not-significant",
+      "maturity": {
+        "final": true,
+        "note": "Final overall survival analysis; 223 events (61%) in the Dato-DXd arm and 213 events (58%) in the ICC arm"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12393668/",
+        "location": "Results: › Efficacy:",
+        "text": "At the final analysis, TB01 did not demonstrate benefit in OS (HR=1.01 [95% CI: 0.83, 1.22])."
+      },
+      "context": {
+        "location": "Results:",
+        "text": "A total of 732 patients with inoperable or metastatic HR+, HER2− BC comprised the intent-to-treat (ITT) population, with 365 in the Dato-DXd arm and 367 in the ICC arm."
+      }
+    },
+    {
+      "id": "p591-tb01-os-median-final",
+      "cohort": "p01-tb01-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Median overall survival, final analysis",
+      "endpointType": "clinical",
+      "population": "TROPION-Breast01 intent-to-treat population: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of systemic chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 732,
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "maturity": {
+        "final": true,
+        "note": "Final overall survival analysis"
+      },
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "median": 18.6,
+          "n": 365,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 17.3,
+            "upper": 20.1
+          }
+        },
+        {
+          "group": "Investigator's choice of chemotherapy",
+          "median": 18.3,
+          "n": 367,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 17.3,
+            "upper": 20.5
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12393668/",
+        "location": "Table 2, Overall Survival",
+        "text": "Median, months (95% CI) | 18.6 (17.3, 20.1) | 18.3 (17.3, 20.5)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Dato-DXd (N = 365) | ICC (N =367)"
+      },
+      "context": {
+        "location": "Results:",
+        "text": "A total of 732 patients with inoperable or metastatic HR+, HER2− BC comprised the intent-to-treat (ITT) population, with 365 in the Dato-DXd arm and 367 in the ICC arm."
+      }
+    },
+    {
+      "id": "p591-tb01-os-events-final",
+      "cohort": "p01-tb01-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Overall survival death events, final analysis",
+      "endpointType": "clinical",
+      "population": "TROPION-Breast01 intent-to-treat population: inoperable or metastatic HR-positive, HER2-negative breast cancer after endocrine therapy and one or two lines of systemic chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Final overall survival analysis",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "numerator": 223,
+          "denominator": 365
+        },
+        {
+          "group": "Investigator's choice of chemotherapy",
+          "numerator": 213,
+          "denominator": 367
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12393668/",
+        "location": "Table 2, Overall Survival",
+        "text": "Number of events (%) | 223 (61) | 213 (58)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Dato-DXd (N = 365) | ICC (N =367)"
+      }
+    },
+    {
+      "id": "p591-tb01-fda-grade34-teae",
+      "cohort": "p01-tb01-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 to 4 treatment-emergent adverse events (FDA independent safety analysis)",
+      "endpointType": "safety",
+      "population": "TROPION-Breast01 safety population (711 patients: 360 Dato-DXd, 351 ICC)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "assessment": "FDA independent all-causality safety analysis",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "percent": 33,
+          "denominator": 360
+        },
+        {
+          "group": "Investigator's choice of chemotherapy",
+          "percent": 54,
+          "denominator": 351
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12393668/",
+        "location": "Results: › Safety:",
+        "text": "The incidences of Grade 3–4 TEAEs were lower with Dato-DXd compared to ICC (33% vs. 54%), while the incidences of serious adverse events (SAEs) were similar (15% vs. 18%)."
+      },
+      "context": {
+        "location": "Results: › Safety:",
+        "text": "The FDA’s independent safety analysis was based on the 711 patients in the safety population of TB01 who received at least one dose of trial therapy, including 360 who received Dato-DXd and 351 who received ICC."
+      }
+    },
+    {
+      "id": "p591-tb01-fda-sae",
+      "cohort": "p01-tb01-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Serious adverse events (FDA independent safety analysis)",
+      "endpointType": "safety",
+      "population": "TROPION-Breast01 safety population (711 patients: 360 Dato-DXd, 351 ICC)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "FDA independent all-causality safety analysis",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "percent": 15,
+          "denominator": 360
+        },
+        {
+          "group": "Investigator's choice of chemotherapy",
+          "percent": 18,
+          "denominator": 351
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12393668/",
+        "location": "Results: › Safety:",
+        "text": "The incidences of Grade 3–4 TEAEs were lower with Dato-DXd compared to ICC (33% vs. 54%), while the incidences of serious adverse events (SAEs) were similar (15% vs. 18%)."
+      },
+      "context": {
+        "location": "Results: › Safety:",
+        "text": "The FDA’s independent safety analysis was based on the 711 patients in the safety population of TB01 who received at least one dose of trial therapy, including 360 who received Dato-DXd and 351 who received ICC."
+      }
+    },
+    {
+      "id": "p591-tb01-fda-fatal-teae",
+      "cohort": "p01-tb01-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Fatal treatment-emergent adverse events (FDA independent safety analysis)",
+      "endpointType": "safety",
+      "population": "TROPION-Breast01 safety population (711 patients: 360 Dato-DXd, 351 ICC)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "assessment": "FDA independent all-causality safety analysis",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "percent": 0.3,
+          "denominator": 360
+        },
+        {
+          "group": "Investigator's choice of chemotherapy",
+          "percent": 0.9,
+          "denominator": 351
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12393668/",
+        "location": "Table 3, Risk and Risk Management",
+        "text": "Fatal TEAEs, SAEs, and TEAEs leading to drug discontinuations were similar in patients who received Dato-DXd compared to ICC, occurring in 0.3% vs. 0.9%, 15% vs. 18%, and 3.1% vs. 2.8% of patients, respectively."
+      },
+      "context": {
+        "location": "Results: › Safety:",
+        "text": "The FDA’s independent safety analysis was based on the 711 patients in the safety population of TB01 who received at least one dose of trial therapy, including 360 who received Dato-DXd and 351 who received ICC."
+      }
+    },
+    {
+      "id": "p591-tb01-fda-discontinuation",
+      "cohort": "p01-tb01-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-emergent adverse events leading to drug discontinuation (FDA independent safety analysis)",
+      "endpointType": "safety",
+      "population": "TROPION-Breast01 safety population (711 patients: 360 Dato-DXd, 351 ICC)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "FDA independent all-causality safety analysis",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "percent": 3.1,
+          "denominator": 360
+        },
+        {
+          "group": "Investigator's choice of chemotherapy",
+          "percent": 2.8,
+          "denominator": 351
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12393668/",
+        "location": "Table 3, Risk and Risk Management",
+        "text": "Fatal TEAEs, SAEs, and TEAEs leading to drug discontinuations were similar in patients who received Dato-DXd compared to ICC, occurring in 0.3% vs. 0.9%, 15% vs. 18%, and 3.1% vs. 2.8% of patients, respectively."
+      },
+      "context": {
+        "location": "Results: › Safety:",
+        "text": "The FDA’s independent safety analysis was based on the 711 patients in the safety population of TB01 who received at least one dose of trial therapy, including 360 who received Dato-DXd and 351 who received ICC."
+      }
+    },
+    {
+      "id": "p591-tb01-fda-dose-reduction",
+      "cohort": "p01-tb01-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-emergent adverse events leading to dose reduction (FDA independent safety analysis)",
+      "endpointType": "safety",
+      "population": "TROPION-Breast01 safety population (711 patients: 360 Dato-DXd, 351 ICC)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "FDA independent all-causality safety analysis",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "percent": 23,
+          "denominator": 360
+        },
+        {
+          "group": "Investigator's choice of chemotherapy",
+          "percent": 32,
+          "denominator": 351
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12393668/",
+        "location": "Results: › Safety:",
+        "text": "TEAEs leading to dose reduction were also lower in patients who received Dato-DXd (23%) compared to ICC (32%); similarly for dosage interruptions (22% vs. 34%, respectively)."
+      },
+      "context": {
+        "location": "Results: › Safety:",
+        "text": "The FDA’s independent safety analysis was based on the 711 patients in the safety population of TB01 who received at least one dose of trial therapy, including 360 who received Dato-DXd and 351 who received ICC."
+      }
+    },
+    {
+      "id": "p591-tb01-fda-dose-interruption",
+      "cohort": "p01-tb01-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-emergent adverse events leading to dosage interruption (FDA independent safety analysis)",
+      "endpointType": "safety",
+      "population": "TROPION-Breast01 safety population (711 patients: 360 Dato-DXd, 351 ICC)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "FDA independent all-causality safety analysis",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "percent": 22,
+          "denominator": 360
+        },
+        {
+          "group": "Investigator's choice of chemotherapy",
+          "percent": 34,
+          "denominator": 351
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12393668/",
+        "location": "Results: › Safety:",
+        "text": "TEAEs leading to dose reduction were also lower in patients who received Dato-DXd (23%) compared to ICC (32%); similarly for dosage interruptions (22% vs. 34%, respectively)."
+      },
+      "context": {
+        "location": "Results: › Safety:",
+        "text": "The FDA’s independent safety analysis was based on the 711 patients in the safety population of TB01 who received at least one dose of trial therapy, including 360 who received Dato-DXd and 351 who received ICC."
+      }
+    },
+    {
+      "id": "p591-tb01-fda-ild",
+      "cohort": "p01-tb01-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Interstitial lung disease or pneumonitis (FDA independent safety analysis)",
+      "endpointType": "safety",
+      "population": "TROPION-Breast01 safety population (711 patients: 360 Dato-DXd, 351 ICC)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "FDA independent all-causality safety analysis",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "percent": 4.2,
+          "denominator": 360
+        },
+        {
+          "group": "Investigator's choice of chemotherapy",
+          "percent": 0,
+          "denominator": 351
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12393668/",
+        "location": "Results: › Safety:",
+        "text": "ILD/pneumonitis occurred in 4.2% of patients treated with Dato-DXd vs. 0% with ICC."
+      },
+      "context": {
+        "location": "Results: › Safety:",
+        "text": "The FDA’s independent safety analysis was based on the 711 patients in the safety population of TB01 who received at least one dose of trial therapy, including 360 who received Dato-DXd and 351 who received ICC."
+      }
+    },
+    {
+      "id": "p591-tb01-fda-stomatitis-all",
+      "cohort": "p01-tb01-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Stomatitis of any grade (FDA independent safety analysis)",
+      "endpointType": "safety",
+      "population": "TROPION-Breast01 safety population (711 patients: 360 Dato-DXd, 351 ICC)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "FDA independent all-causality safety analysis",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "percent": 59,
+          "denominator": 360
+        },
+        {
+          "group": "Investigator's choice of chemotherapy",
+          "percent": 17,
+          "denominator": 351
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12393668/",
+        "location": "Results: › Safety:",
+        "text": "Stomatitis occurred in 59% and 7% for all-grade and Grade 3 events, respectively, of patients who received Dato-DXd compared to 17% and 2.6% of patients who received ICC."
+      },
+      "context": {
+        "location": "Results: › Safety:",
+        "text": "The FDA’s independent safety analysis was based on the 711 patients in the safety population of TB01 who received at least one dose of trial therapy, including 360 who received Dato-DXd and 351 who received ICC."
+      }
+    },
+    {
+      "id": "p591-tb01-fda-stomatitis-grade3",
+      "cohort": "p01-tb01-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 stomatitis (FDA independent safety analysis)",
+      "endpointType": "safety",
+      "population": "TROPION-Breast01 safety population (711 patients: 360 Dato-DXd, 351 ICC)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "assessment": "FDA independent all-causality safety analysis",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "percent": 7,
+          "denominator": 360
+        },
+        {
+          "group": "Investigator's choice of chemotherapy",
+          "percent": 2.6,
+          "denominator": 351
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12393668/",
+        "location": "Results: › Safety:",
+        "text": "Stomatitis occurred in 59% and 7% for all-grade and Grade 3 events, respectively, of patients who received Dato-DXd compared to 17% and 2.6% of patients who received ICC."
+      },
+      "context": {
+        "location": "Results: › Safety:",
+        "text": "The FDA’s independent safety analysis was based on the 711 patients in the safety population of TB01 who received at least one dose of trial therapy, including 360 who received Dato-DXd and 351 who received ICC."
+      }
+    },
+    {
+      "id": "p591-tb01-fda-ocular-all",
+      "cohort": "p01-tb01-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Any ocular adverse reaction (FDA independent safety analysis)",
+      "endpointType": "safety",
+      "population": "TROPION-Breast01 safety population, datopotamab deruxtecan arm (360 patients)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "FDA independent all-causality safety analysis",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "percent": 51,
+          "denominator": 360
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12393668/",
+        "location": "Results: › Safety:",
+        "text": "A total of 51% of patients who received Dato-DXd experienced an ocular AR."
+      },
+      "context": {
+        "location": "Results: › Safety:",
+        "text": "The FDA’s independent safety analysis was based on the 711 patients in the safety population of TB01 who received at least one dose of trial therapy, including 360 who received Dato-DXd and 351 who received ICC."
+      }
+    },
+    {
+      "id": "p591-tb01-fda-ocular-grade3",
+      "cohort": "p01-tb01-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 ocular adverse reactions (FDA independent safety analysis)",
+      "endpointType": "safety",
+      "population": "TROPION-Breast01 safety population, datopotamab deruxtecan arm (360 patients)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "assessment": "FDA independent all-causality safety analysis",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "percent": 1.9,
+          "denominator": 360
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12393668/",
+        "location": "Results: › Safety:",
+        "text": "A total of 51% of patients who received Dato-DXd experienced an ocular AR. The incidence of Grade 3 events was 1.9%, and no Grade 4 events occurred."
+      },
+      "context": {
+        "location": "Results: › Safety:",
+        "text": "The FDA’s independent safety analysis was based on the 711 patients in the safety population of TB01 who received at least one dose of trial therapy, including 360 who received Dato-DXd and 351 who received ICC."
+      }
+    },
+    {
+      "id": "p591-tb01-fda-dry-eye",
+      "cohort": "p01-tb01-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Dry eye of any grade (FDA independent safety analysis)",
+      "endpointType": "safety",
+      "population": "TROPION-Breast01 safety population (711 patients: 360 Dato-DXd, 351 ICC)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "FDA independent all-causality safety analysis",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "percent": 27,
+          "denominator": 360
+        },
+        {
+          "group": "Investigator's choice of chemotherapy",
+          "percent": 13,
+          "denominator": 351
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12393668/",
+        "location": "Results: › Safety:",
+        "text": "Ocular ARs including dry eye and keratitis (includes corneal disorder, erosion, infiltrates, lesion, toxicity, injury corneal; keratitis, keratopathy, punctate keratitis, and ulcerative keratitis) occurred in more patients who received Dato-DXd compared to ICC: 27% vs. 13% and 24% vs. 10%, respectively."
+      },
+      "context": {
+        "location": "Results: › Safety:",
+        "text": "The FDA’s independent safety analysis was based on the 711 patients in the safety population of TB01 who received at least one dose of trial therapy, including 360 who received Dato-DXd and 351 who received ICC."
+      }
+    },
+    {
+      "id": "p591-tb01-fda-keratitis",
+      "cohort": "p01-tb01-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Keratitis of any grade (FDA independent safety analysis)",
+      "endpointType": "safety",
+      "population": "TROPION-Breast01 safety population (711 patients: 360 Dato-DXd, 351 ICC)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "FDA independent all-causality safety analysis",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "percent": 24,
+          "denominator": 360
+        },
+        {
+          "group": "Investigator's choice of chemotherapy",
+          "percent": 10,
+          "denominator": 351
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12393668/",
+        "location": "Results: › Safety:",
+        "text": "Ocular ARs including dry eye and keratitis (includes corneal disorder, erosion, infiltrates, lesion, toxicity, injury corneal; keratitis, keratopathy, punctate keratitis, and ulcerative keratitis) occurred in more patients who received Dato-DXd compared to ICC: 27% vs. 13% and 24% vs. 10%, respectively."
+      },
+      "context": {
+        "location": "Results: › Safety:",
+        "text": "The FDA’s independent safety analysis was based on the 711 patients in the safety population of TB01 who received at least one dose of trial therapy, including 360 who received Dato-DXd and 351 who received ICC."
+      }
+    },
+    {
+      "id": "p591-tb01-fda-neutropenia-grade34",
+      "cohort": "p01-tb01-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 to 4 neutropenia (FDA independent safety analysis)",
+      "endpointType": "safety",
+      "population": "TROPION-Breast01 safety population (711 patients: 360 Dato-DXd, 351 ICC)",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "assessment": "FDA independent all-causality safety analysis",
+      "groups": [
+        {
+          "group": "Datopotamab deruxtecan",
+          "percent": 1.6,
+          "denominator": 360
+        },
+        {
+          "group": "Investigator's choice of chemotherapy",
+          "percent": 35,
+          "denominator": 351
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12393668/",
+        "location": "Results: › Safety:",
+        "text": "Grade 3–4 neutropenia occurred in 35% of patients receiving ICC compared to 1.6% of patients receiving Dato-DXd."
+      },
+      "context": {
+        "location": "Results: › Safety:",
+        "text": "The FDA’s independent safety analysis was based on the 711 patients in the safety population of TB01 who received at least one dose of trial therapy, including 360 who received Dato-DXd and 351 who received ICC."
+      }
+    }
+  ]
+}

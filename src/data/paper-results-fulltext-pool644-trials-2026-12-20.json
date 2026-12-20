@@ -1,0 +1,4309 @@
+{
+  "35862871": [
+    {
+      "id": "35862871-pfs-median",
+      "cohort": "p644-mel",
+      "population": "COLUMBUS part one, unresectable or metastatic BRAF V600-mutant melanoma",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9916040/",
+        "location": "Results, Efficacy",
+        "text": "The median follow-up for PFS was 40.8 months. Median PFS in all arms was consistent with previously reported values (Fig 1). The median PFS was 14.9 months (95% CI, 11.0 to 20.2) with encorafenib plus binimetinib and 7.3 months (95% CI, 5.6 to 7.9) with vemurafenib (HR, 0.51; 95% CI, 0.40 to 0.67). The median PFS with encorafenib was 9.6 months (95% CI, 7.4 to 14.8; encorafenib plus binimetinib v encorafenib: HR, 0.79; 95% CI, 0.61 to 1.02; encorafenib v vemurafenib: HR, 0.68; 95% CI, 0.52 to 0.88)."
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Encorafenib plus binimetinib",
+          "n": 192,
+          "median": 14.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11,
+            "upper": 20.2
+          }
+        },
+        {
+          "group": "Vemurafenib",
+          "n": 191,
+          "median": 7.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.6,
+            "upper": 7.9
+          }
+        },
+        {
+          "group": "Encorafenib",
+          "n": 194,
+          "median": 9.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.4,
+            "upper": 14.8
+          }
+        }
+      ],
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 40.8,
+        "method": "reverse-kaplan-meier"
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "COLUMBUS part 1 randomly assigned 577 patients: 192 to encorafenib plus binimetinib, 191 to vemurafenib, and 194 to encorafenib"
+      },
+      "analysisSet": "intention-to-treat"
+    },
+    {
+      "id": "35862871-pfs-0",
+      "cohort": "p644-mel",
+      "population": "COLUMBUS part one, unresectable or metastatic BRAF V600-mutant melanoma",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9916040/",
+        "location": "Results, Efficacy",
+        "text": "The median follow-up for PFS was 40.8 months. Median PFS in all arms was consistent with previously reported values (Fig 1). The median PFS was 14.9 months (95% CI, 11.0 to 20.2) with encorafenib plus binimetinib and 7.3 months (95% CI, 5.6 to 7.9) with vemurafenib (HR, 0.51; 95% CI, 0.40 to 0.67). The median PFS with encorafenib was 9.6 months (95% CI, 7.4 to 14.8; encorafenib plus binimetinib v encorafenib: HR, 0.79; 95% CI, 0.61 to 1.02; encorafenib v vemurafenib: HR, 0.68; 95% CI, 0.52 to 0.88)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Encorafenib plus binimetinib",
+      "referenceGroup": "Vemurafenib",
+      "estimate": 0.51,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.4,
+        "upper": 0.67
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 40.8,
+        "method": "reverse-kaplan-meier"
+      },
+      "analysis": "primary",
+      "context": {
+        "location": "Results, Patients",
+        "text": "COLUMBUS part 1 randomly assigned 577 patients: 192 to encorafenib plus binimetinib, 191 to vemurafenib, and 194 to encorafenib"
+      },
+      "analysisSet": "intention-to-treat",
+      "model": {
+        "type": "cox"
+      }
+    },
+    {
+      "id": "35862871-pfs-1",
+      "cohort": "p644-mel",
+      "population": "COLUMBUS part one, unresectable or metastatic BRAF V600-mutant melanoma",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9916040/",
+        "location": "Results, Efficacy",
+        "text": "The median follow-up for PFS was 40.8 months. Median PFS in all arms was consistent with previously reported values (Fig 1). The median PFS was 14.9 months (95% CI, 11.0 to 20.2) with encorafenib plus binimetinib and 7.3 months (95% CI, 5.6 to 7.9) with vemurafenib (HR, 0.51; 95% CI, 0.40 to 0.67). The median PFS with encorafenib was 9.6 months (95% CI, 7.4 to 14.8; encorafenib plus binimetinib v encorafenib: HR, 0.79; 95% CI, 0.61 to 1.02; encorafenib v vemurafenib: HR, 0.68; 95% CI, 0.52 to 0.88)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Encorafenib plus binimetinib",
+      "referenceGroup": "Encorafenib",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.61,
+        "upper": 1.02
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 40.8,
+        "method": "reverse-kaplan-meier"
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "COLUMBUS part 1 randomly assigned 577 patients: 192 to encorafenib plus binimetinib, 191 to vemurafenib, and 194 to encorafenib"
+      },
+      "analysisSet": "intention-to-treat",
+      "model": {
+        "type": "cox"
+      }
+    },
+    {
+      "id": "35862871-pfs-2",
+      "cohort": "p644-mel",
+      "population": "COLUMBUS part one, unresectable or metastatic BRAF V600-mutant melanoma",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9916040/",
+        "location": "Results, Efficacy",
+        "text": "The median follow-up for PFS was 40.8 months. Median PFS in all arms was consistent with previously reported values (Fig 1). The median PFS was 14.9 months (95% CI, 11.0 to 20.2) with encorafenib plus binimetinib and 7.3 months (95% CI, 5.6 to 7.9) with vemurafenib (HR, 0.51; 95% CI, 0.40 to 0.67). The median PFS with encorafenib was 9.6 months (95% CI, 7.4 to 14.8; encorafenib plus binimetinib v encorafenib: HR, 0.79; 95% CI, 0.61 to 1.02; encorafenib v vemurafenib: HR, 0.68; 95% CI, 0.52 to 0.88)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Encorafenib",
+      "referenceGroup": "Vemurafenib",
+      "estimate": 0.68,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 0.88
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 40.8,
+        "method": "reverse-kaplan-meier"
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "COLUMBUS part 1 randomly assigned 577 patients: 192 to encorafenib plus binimetinib, 191 to vemurafenib, and 194 to encorafenib"
+      },
+      "analysisSet": "intention-to-treat",
+      "model": {
+        "type": "cox"
+      }
+    },
+    {
+      "id": "35862871-pfs-five",
+      "cohort": "p644-mel",
+      "population": "COLUMBUS part one, unresectable or metastatic BRAF V600-mutant melanoma",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9916040/",
+        "location": "Results, Efficacy",
+        "text": "At 5 years, the PFS rates were 23% with encorafenib plus binimetinib, 10% with vemurafenib, and 19% with encorafenib."
+      },
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Encorafenib plus binimetinib",
+          "n": 192,
+          "percent": 23
+        },
+        {
+          "group": "Vemurafenib",
+          "n": 191,
+          "percent": 10
+        },
+        {
+          "group": "Encorafenib",
+          "n": 194,
+          "percent": 19
+        }
+      ],
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 40.8,
+        "method": "reverse-kaplan-meier"
+      },
+      "context": {
+        "location": "Results",
+        "text": "COLUMBUS part 1 randomly assigned 577 patients: 192 to encorafenib plus binimetinib, 191 to vemurafenib, and 194 to encorafenib … The median follow-up for PFS was 40.8 months."
+      },
+      "analysisSet": "intention-to-treat"
+    },
+    {
+      "id": "35862871-os-median",
+      "cohort": "p644-mel",
+      "population": "COLUMBUS part one, unresectable or metastatic BRAF V600-mutant melanoma",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9916040/",
+        "location": "Results, Efficacy",
+        "text": "The median follow-up for OS was 70.4 months. Median OS for all arms was consistent with previously reported values (Fig 2). The median OS was 33.6 months (95% CI, 24.4 to 39.2) with encorafenib plus binimetinib and 16.9 months (95% CI, 14.0 to 24.5) with vemurafenib (HR, 0.64; 95% CI, 0.50 to 0.81). The median OS with encorafenib was 23.5 months (95% CI, 19.6 to 33.6; encorafenib plus binimetinib v encorafenib: HR, 0.93; 95% CI, 0.72 to 1.19; encorafenib v vemurafenib: HR, 0.71; 95% CI, 0.56 to 0.91)."
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Encorafenib plus binimetinib",
+          "n": 192,
+          "median": 33.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 24.4,
+            "upper": 39.2
+          }
+        },
+        {
+          "group": "Vemurafenib",
+          "n": 191,
+          "median": 16.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 14,
+            "upper": 24.5
+          }
+        },
+        {
+          "group": "Encorafenib",
+          "n": 194,
+          "median": 23.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 19.6,
+            "upper": 33.6
+          }
+        }
+      ],
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 70.4,
+        "method": "reverse-kaplan-meier"
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "COLUMBUS part 1 randomly assigned 577 patients: 192 to encorafenib plus binimetinib, 191 to vemurafenib, and 194 to encorafenib"
+      },
+      "analysisSet": "intention-to-treat"
+    },
+    {
+      "id": "35862871-os-0",
+      "cohort": "p644-mel",
+      "population": "COLUMBUS part one, unresectable or metastatic BRAF V600-mutant melanoma",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9916040/",
+        "location": "Results, Efficacy",
+        "text": "The median follow-up for OS was 70.4 months. Median OS for all arms was consistent with previously reported values (Fig 2). The median OS was 33.6 months (95% CI, 24.4 to 39.2) with encorafenib plus binimetinib and 16.9 months (95% CI, 14.0 to 24.5) with vemurafenib (HR, 0.64; 95% CI, 0.50 to 0.81). The median OS with encorafenib was 23.5 months (95% CI, 19.6 to 33.6; encorafenib plus binimetinib v encorafenib: HR, 0.93; 95% CI, 0.72 to 1.19; encorafenib v vemurafenib: HR, 0.71; 95% CI, 0.56 to 0.91)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Encorafenib plus binimetinib",
+      "referenceGroup": "Vemurafenib",
+      "estimate": 0.64,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 0.81
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 70.4,
+        "method": "reverse-kaplan-meier"
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "COLUMBUS part 1 randomly assigned 577 patients: 192 to encorafenib plus binimetinib, 191 to vemurafenib, and 194 to encorafenib"
+      },
+      "analysisSet": "intention-to-treat",
+      "model": {
+        "type": "cox"
+      }
+    },
+    {
+      "id": "35862871-os-1",
+      "cohort": "p644-mel",
+      "population": "COLUMBUS part one, unresectable or metastatic BRAF V600-mutant melanoma",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9916040/",
+        "location": "Results, Efficacy",
+        "text": "The median follow-up for OS was 70.4 months. Median OS for all arms was consistent with previously reported values (Fig 2). The median OS was 33.6 months (95% CI, 24.4 to 39.2) with encorafenib plus binimetinib and 16.9 months (95% CI, 14.0 to 24.5) with vemurafenib (HR, 0.64; 95% CI, 0.50 to 0.81). The median OS with encorafenib was 23.5 months (95% CI, 19.6 to 33.6; encorafenib plus binimetinib v encorafenib: HR, 0.93; 95% CI, 0.72 to 1.19; encorafenib v vemurafenib: HR, 0.71; 95% CI, 0.56 to 0.91)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Encorafenib plus binimetinib",
+      "referenceGroup": "Encorafenib",
+      "estimate": 0.93,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.72,
+        "upper": 1.19
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 70.4,
+        "method": "reverse-kaplan-meier"
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "COLUMBUS part 1 randomly assigned 577 patients: 192 to encorafenib plus binimetinib, 191 to vemurafenib, and 194 to encorafenib"
+      },
+      "analysisSet": "intention-to-treat",
+      "model": {
+        "type": "cox"
+      }
+    },
+    {
+      "id": "35862871-os-2",
+      "cohort": "p644-mel",
+      "population": "COLUMBUS part one, unresectable or metastatic BRAF V600-mutant melanoma",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9916040/",
+        "location": "Results, Efficacy",
+        "text": "The median follow-up for OS was 70.4 months. Median OS for all arms was consistent with previously reported values (Fig 2). The median OS was 33.6 months (95% CI, 24.4 to 39.2) with encorafenib plus binimetinib and 16.9 months (95% CI, 14.0 to 24.5) with vemurafenib (HR, 0.64; 95% CI, 0.50 to 0.81). The median OS with encorafenib was 23.5 months (95% CI, 19.6 to 33.6; encorafenib plus binimetinib v encorafenib: HR, 0.93; 95% CI, 0.72 to 1.19; encorafenib v vemurafenib: HR, 0.71; 95% CI, 0.56 to 0.91)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Encorafenib",
+      "referenceGroup": "Vemurafenib",
+      "estimate": 0.71,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 0.91
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 70.4,
+        "method": "reverse-kaplan-meier"
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "COLUMBUS part 1 randomly assigned 577 patients: 192 to encorafenib plus binimetinib, 191 to vemurafenib, and 194 to encorafenib"
+      },
+      "analysisSet": "intention-to-treat",
+      "model": {
+        "type": "cox"
+      }
+    },
+    {
+      "id": "35862871-os-five",
+      "cohort": "p644-mel",
+      "population": "COLUMBUS part one, unresectable or metastatic BRAF V600-mutant melanoma",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9916040/",
+        "location": "Results, Efficacy",
+        "text": "At 5 years, the OS rates were 35% with encorafenib plus binimetinib and encorafenib monotherapy and 21% with vemurafenib."
+      },
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Encorafenib plus binimetinib",
+          "n": 192,
+          "percent": 35
+        },
+        {
+          "group": "Vemurafenib",
+          "n": 191,
+          "percent": 21
+        },
+        {
+          "group": "Encorafenib",
+          "n": 194,
+          "percent": 35
+        }
+      ],
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 70.4,
+        "method": "reverse-kaplan-meier"
+      },
+      "context": {
+        "location": "Results",
+        "text": "COLUMBUS part 1 randomly assigned 577 patients: 192 to encorafenib plus binimetinib, 191 to vemurafenib, and 194 to encorafenib … The median follow-up for OS was 70.4 months."
+      },
+      "analysisSet": "intention-to-treat"
+    },
+    {
+      "id": "35862871-grade",
+      "cohort": "p644-mel",
+      "population": "COLUMBUS part one, unresectable or metastatic BRAF V600-mutant melanoma",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9916040/",
+        "location": "Results, Safety",
+        "text": "Grade 3/4 AEs occurred in 70%, 66%, and 70% of patients in the encorafenib plus binimetinib, vemurafenib, and encorafenib arms, respectively"
+      },
+      "groups": [
+        {
+          "group": "Encorafenib plus binimetinib",
+          "percent": 70
+        },
+        {
+          "group": "Vemurafenib",
+          "percent": 66
+        },
+        {
+          "group": "Encorafenib",
+          "percent": 70
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "35862871-adjust",
+      "cohort": "p644-mel",
+      "population": "COLUMBUS part one, unresectable or metastatic BRAF V600-mutant melanoma",
+      "kind": "reported-percentage",
+      "endpoint": "Dose adjustment or interruption due to adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9916040/",
+        "location": "Results, Safety",
+        "text": "AEs led to dose adjustment or interruption in 56%, 62%, and 72% of patients in the encorafenib plus binimetinib, vemurafenib, and encorafenib arms, respectively; in the encorafenib plus binimetinib arm, these AEs were gastrointestinal disorders (17%), eye disorders (12%), pyrexia (6%), decreased ejection fraction (5%), and increased gamma-glutamyl transferase (5%)"
+      },
+      "groups": [
+        {
+          "group": "Encorafenib plus binimetinib",
+          "percent": 56
+        },
+        {
+          "group": "Vemurafenib",
+          "percent": 62
+        },
+        {
+          "group": "Encorafenib",
+          "percent": 72
+        }
+      ],
+      "assessment": "During safety follow-up"
+    },
+    {
+      "id": "35862871-deaths",
+      "cohort": "p644-mel",
+      "population": "COLUMBUS part one, unresectable or metastatic BRAF V600-mutant melanoma",
+      "kind": "reported-percentage",
+      "endpoint": "On-treatment deaths",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9916040/",
+        "location": "Results, Safety",
+        "text": "There were 25 (13%), 20 (11%), and 16 (8%) on-treatment deaths in the encorafenib plus binimetinib, vemurafenib, and encorafenib arms, respectively; most were due to underlying disease"
+      },
+      "groups": [
+        {
+          "group": "Encorafenib plus binimetinib",
+          "percent": 13,
+          "numerator": 25
+        },
+        {
+          "group": "Vemurafenib",
+          "percent": 11,
+          "numerator": 20
+        },
+        {
+          "group": "Encorafenib",
+          "percent": 8,
+          "numerator": 16
+        }
+      ],
+      "assessment": "During safety follow-up"
+    },
+    {
+      "id": "35862871-stop",
+      "cohort": "p644-mel",
+      "population": "COLUMBUS part one, unresectable or metastatic BRAF V600-mutant melanoma",
+      "kind": "reported-percentage",
+      "endpoint": "Adverse events as primary reason for discontinuation",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9916040/",
+        "location": "Results, Patients",
+        "text": "Among patients treated with encorafenib plus binimetinib, 55% discontinued treatment primarily because of progressive disease; 12% discontinued primarily because of AEs."
+      },
+      "groups": [
+        {
+          "group": "Encorafenib plus binimetinib",
+          "percent": 12
+        }
+      ],
+      "assessment": "During safety follow-up"
+    },
+    {
+      "id": "35862871-complete",
+      "cohort": "p644-mel",
+      "population": "COLUMBUS part one, unresectable or metastatic BRAF V600-mutant melanoma",
+      "kind": "reported-percentage",
+      "endpoint": "Complete response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9916040/",
+        "location": "Results, Efficacy",
+        "text": "Complete responses (CRs) were achieved in 14% of patients in the encorafenib plus binimetinib arm and 8% each in the vemurafenib arm and encorafenib arm"
+      },
+      "groups": [
+        {
+          "group": "Encorafenib plus binimetinib",
+          "percent": 14,
+          "denominator": 192
+        },
+        {
+          "group": "Vemurafenib",
+          "percent": 8,
+          "denominator": 191
+        },
+        {
+          "group": "Encorafenib",
+          "percent": 8,
+          "denominator": 194
+        }
+      ],
+      "assessment": "Best response during study assessment",
+      "context": {
+        "location": "Results, Patients",
+        "text": "COLUMBUS part 1 randomly assigned 577 patients: 192 to encorafenib plus binimetinib, 191 to vemurafenib, and 194 to encorafenib"
+      }
+    },
+    {
+      "id": "35862871-later",
+      "cohort": "p644-mel",
+      "population": "COLUMBUS part one, unresectable or metastatic BRAF V600-mutant melanoma",
+      "kind": "reported-percentage",
+      "endpoint": "Subsequent systemic treatment",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9916040/",
+        "location": "Results, Subsequent Therapy",
+        "text": "After COLUMBUS study treatment, 50% of the encorafenib plus binimetinib arm, 69% of the vemurafenib arm, and 62% of the encorafenib arm received systemic treatments"
+      },
+      "groups": [
+        {
+          "group": "Encorafenib plus binimetinib",
+          "percent": 50,
+          "denominator": 192
+        },
+        {
+          "group": "Vemurafenib",
+          "percent": 69,
+          "denominator": 191
+        },
+        {
+          "group": "Encorafenib",
+          "percent": 62,
+          "denominator": 194
+        }
+      ],
+      "assessment": "Best response during study assessment",
+      "context": {
+        "location": "Results, Patients",
+        "text": "COLUMBUS part 1 randomly assigned 577 patients: 192 to encorafenib plus binimetinib, 191 to vemurafenib, and 194 to encorafenib"
+      }
+    },
+    {
+      "id": "35862871-pfs-normal-ldh",
+      "cohort": "p644-mel",
+      "population": "COLUMBUS part one, unresectable or metastatic BRAF V600-mutant melanoma",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9916040/",
+        "location": "Results, Efficacy",
+        "text": "The 5-year PFS rates were 31% for patients treated with encorafenib plus binimetinib with normal LDH and 39% for those with low tumor burden (ie, normal LDH levels and < 3 organs involved) at baseline"
+      },
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Encorafenib plus binimetinib",
+          "percent": 31
+        },
+        {
+          "group": "Vemurafenib",
+          "percent": 12
+        },
+        {
+          "group": "Encorafenib",
+          "percent": 39
+        }
+      ],
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Normal lactate dehydrogenase at baseline",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "the 5-year PFS and OS rates with vemurafenib were 10% and 21% overall and 12% and 28% in those with normal lactate dehydrogenase levels, respectively."
+      }
+    },
+    {
+      "id": "35862871-pfs-low-burden",
+      "cohort": "p644-mel",
+      "population": "COLUMBUS part one, unresectable or metastatic BRAF V600-mutant melanoma",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9916040/",
+        "location": "Results, Efficacy",
+        "text": "The 5-year PFS rates were 31% for patients treated with encorafenib plus binimetinib with normal LDH and 39% for those with low tumor burden (ie, normal LDH levels and < 3 organs involved) at baseline"
+      },
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Encorafenib plus binimetinib",
+          "percent": 39
+        }
+      ],
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Normal lactate dehydrogenase and fewer than three involved organs at baseline",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      }
+    },
+    {
+      "id": "35862871-os-normal-ldh",
+      "cohort": "p644-mel",
+      "population": "COLUMBUS part one, unresectable or metastatic BRAF V600-mutant melanoma",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9916040/",
+        "location": "Results, Efficacy",
+        "text": "The 5-year OS rates were 45% for patients treated with encorafenib plus binimetinib with normal LDH and 48% for those with low tumor burden at baseline"
+      },
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Encorafenib plus binimetinib",
+          "percent": 45
+        },
+        {
+          "group": "Vemurafenib",
+          "percent": 28
+        },
+        {
+          "group": "Encorafenib",
+          "percent": 48
+        }
+      ],
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Normal lactate dehydrogenase at baseline",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "the 5-year PFS and OS rates with vemurafenib were 10% and 21% overall and 12% and 28% in those with normal lactate dehydrogenase levels, respectively."
+      }
+    },
+    {
+      "id": "35862871-os-low-burden",
+      "cohort": "p644-mel",
+      "population": "COLUMBUS part one, unresectable or metastatic BRAF V600-mutant melanoma",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9916040/",
+        "location": "Results, Efficacy",
+        "text": "The 5-year OS rates were 45% for patients treated with encorafenib plus binimetinib with normal LDH and 48% for those with low tumor burden at baseline"
+      },
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Encorafenib plus binimetinib",
+          "percent": 48
+        }
+      ],
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Normal lactate dehydrogenase and fewer than three involved organs at baseline",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      }
+    }
+  ],
+  "35875118": [
+    {
+      "id": "35875118-orr",
+      "cohort": "p644-hl-subset",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Table 2",
+        "text": "ORR, n (%) (95% CI) | 76 (89.4) (80.8,95.0)"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 89.4,
+          "numerator": 76,
+          "denominator": 85,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 80.8,
+            "upper": 95
+          }
+        }
+      ],
+      "assessment": "Best response during study assessment",
+      "analysis": "primary",
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites (Appendix I). The FAS included 85 patients (Supplementary Figure 1) … The median duration of follow-up was 15.8 months"
+      }
+    },
+    {
+      "id": "35875118-dcr",
+      "cohort": "p644-hl-subset",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "reported-percentage",
+      "endpoint": "Disease control",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Table 2",
+        "text": "DCR, n (%) (95% CI) | 82 (96.5) (90.0,99.3)"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 96.5,
+          "numerator": 82,
+          "denominator": 85,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 90,
+            "upper": 99.3
+          }
+        }
+      ],
+      "assessment": "Best response during study assessment",
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites (Appendix I). The FAS included 85 patients (Supplementary Figure 1) … The median duration of follow-up was 15.8 months"
+      }
+    },
+    {
+      "id": "35875118-cr",
+      "cohort": "p644-hl-subset",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "reported-percentage",
+      "endpoint": "Complete response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Table 2",
+        "text": "CR, n (%) | 40 (47.1)"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 47.1,
+          "numerator": 40,
+          "denominator": 85
+        }
+      ],
+      "assessment": "Best response during study assessment",
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites (Appendix I). The FAS included 85 patients (Supplementary Figure 1) … The median duration of follow-up was 15.8 months"
+      }
+    },
+    {
+      "id": "35875118-pr",
+      "cohort": "p644-hl-subset",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "reported-percentage",
+      "endpoint": "Partial response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Table 2",
+        "text": "PR, n (%) | 36 (42.4)"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 42.4,
+          "numerator": 36,
+          "denominator": 85
+        }
+      ],
+      "assessment": "Best response during study assessment",
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites (Appendix I). The FAS included 85 patients (Supplementary Figure 1) … The median duration of follow-up was 15.8 months"
+      }
+    },
+    {
+      "id": "35875118-sd",
+      "cohort": "p644-hl-subset",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "reported-percentage",
+      "endpoint": "Stable disease",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Table 2",
+        "text": "SD, n (%) | 6 (7.1)"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 7.1,
+          "numerator": 6,
+          "denominator": 85
+        }
+      ],
+      "assessment": "Best response during study assessment",
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites (Appendix I). The FAS included 85 patients (Supplementary Figure 1) … The median duration of follow-up was 15.8 months"
+      }
+    },
+    {
+      "id": "35875118-pd",
+      "cohort": "p644-hl-subset",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "reported-percentage",
+      "endpoint": "Progressive disease",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Table 2",
+        "text": "PD, n (%) | 3 (3.5)"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 3.5,
+          "numerator": 3,
+          "denominator": 85
+        }
+      ],
+      "assessment": "Best response during study assessment",
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites (Appendix I). The FAS included 85 patients (Supplementary Figure 1) … The median duration of follow-up was 15.8 months"
+      }
+    },
+    {
+      "id": "35875118-pfs6",
+      "cohort": "p644-hl-subset",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Table 2",
+        "text": "6 | 88.2 (79.2,93.5)"
+      },
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 15.8
+      },
+      "landmark": {
+        "value": 6,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 88.2,
+          "n": 85,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 79.2,
+            "upper": 93.5
+          }
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites (Appendix I). The FAS included 85 patients (Supplementary Figure 1) … The median duration of follow-up was 15.8 months"
+      }
+    },
+    {
+      "id": "35875118-pfs9",
+      "cohort": "p644-hl-subset",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Table 2",
+        "text": "9 | 78.4 (67.9,85.8)"
+      },
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 15.8
+      },
+      "landmark": {
+        "value": 9,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 78.4,
+          "n": 85,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 67.9,
+            "upper": 85.8
+          }
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites (Appendix I). The FAS included 85 patients (Supplementary Figure 1) … The median duration of follow-up was 15.8 months"
+      }
+    },
+    {
+      "id": "35875118-pfs12",
+      "cohort": "p644-hl-subset",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Table 2",
+        "text": "12 | 72.1 (60.5,80.8)"
+      },
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 15.8
+      },
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 72.1,
+          "n": 85,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 60.5,
+            "upper": 80.8
+          }
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites (Appendix I). The FAS included 85 patients (Supplementary Figure 1) … The median duration of follow-up was 15.8 months"
+      }
+    },
+    {
+      "id": "35875118-os12",
+      "cohort": "p644-hl-subset",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Table 2",
+        "text": "12 | 100 (100, 100)"
+      },
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 15.8
+      },
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 100,
+          "n": 85,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 100,
+            "upper": 100
+          }
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites (Appendix I). The FAS included 85 patients (Supplementary Figure 1) … The median duration of follow-up was 15.8 months"
+      }
+    },
+    {
+      "id": "35875118-os18",
+      "cohort": "p644-hl-subset",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Table 2",
+        "text": "18 | 100 (100, 100)"
+      },
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 15.8
+      },
+      "landmark": {
+        "value": 18,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 100,
+          "n": 85,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 100,
+            "upper": 100
+          }
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites (Appendix I). The FAS included 85 patients (Supplementary Figure 1) … The median duration of follow-up was 15.8 months"
+      }
+    },
+    {
+      "id": "35875118-trae",
+      "cohort": "p644-hl",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Results, Safety",
+        "text": "Ninety-two (97.9%) patients experienced at least one TRAE"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 97.9,
+          "numerator": 92,
+          "denominator": 94
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites"
+      }
+    },
+    {
+      "id": "35875118-grade",
+      "cohort": "p644-hl",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Results, Safety",
+        "text": "The incidence of CTCAE grade 3 and above TRAEs was 26.6%, including reduced platelet count, hyperlipidemia, and skin rash each in 3 (3.2%) patients, and reduced neutrophil count in 2 (2.1%) patients"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 26.6,
+          "numerator": 25,
+          "denominator": 94
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Totally 97.9% (92/94) of patients experienced at least one TRAE. The rate of grade 3 and above TRAEs was 26.6% (25/94)."
+      }
+    },
+    {
+      "id": "35875118-sae",
+      "cohort": "p644-hl",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "reported-percentage",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Results, Safety",
+        "text": "Serious adverse events (SAEs) were reported in twelve (12.8%) patients"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 12.8,
+          "numerator": 12,
+          "denominator": 94
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites"
+      }
+    },
+    {
+      "id": "35875118-stop",
+      "cohort": "p644-hl",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "reported-percentage",
+      "endpoint": "Discontinuation for adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Results, Safety",
+        "text": "Penpulimab was discontinued in 5 (5.3%) patients, one due to hemophagocytic lymphohistiocytosis and the remaining four due to irAEs (see below for details)"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 5.3,
+          "numerator": 5,
+          "denominator": 94
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites"
+      }
+    },
+    {
+      "id": "35875118-immune",
+      "cohort": "p644-hl",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "reported-percentage",
+      "endpoint": "Immune-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Results, Safety",
+        "text": "Fifty-one (54.3%) patients experienced an irAE, but only 4 (4.3%) patients developed grade 3 and above irAEs (Supplementary Table 3)"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 54.3,
+          "numerator": 51,
+          "denominator": 94
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites"
+      }
+    },
+    {
+      "id": "35875118-ig",
+      "cohort": "p644-hl",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher immune-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Results, Safety",
+        "text": "Fifty-one (54.3%) patients experienced an irAE, but only 4 (4.3%) patients developed grade 3 and above irAEs (Supplementary Table 3)"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 4.3,
+          "numerator": 4,
+          "denominator": 94
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites"
+      }
+    },
+    {
+      "id": "35875118-istop",
+      "cohort": "p644-hl",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "reported-percentage",
+      "endpoint": "Discontinuation for immune-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Results, Safety",
+        "text": "Four (4.3%) patients discontinued treatment due to immune-related pneumonitis (n=2), mesangial proliferative glomerulonephritis (n=1) and IgA nephropathy (n=1)"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 4.3,
+          "numerator": 4,
+          "denominator": 94
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites"
+      }
+    },
+    {
+      "id": "35875118-pause",
+      "cohort": "p644-hl",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "reported-percentage",
+      "endpoint": "Interruption for immune-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Results, Safety",
+        "text": "Three (3.2%) patients developed severe irAEs and 8 (8.5%) patients experienced treatment-interruptions due to irAEs"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 8.5,
+          "numerator": 8,
+          "denominator": 94
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites"
+      }
+    },
+    {
+      "id": "35875118-related-2",
+      "cohort": "p644-hl",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-related Body weight gain",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Table 3",
+        "text": "Body weight gain | 28 (29.8) | 3 (3.2) | 17 (18.1) | 1 (1.1)"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 1.1,
+          "numerator": 1,
+          "denominator": 94
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites"
+      }
+    },
+    {
+      "id": "35875118-related-3",
+      "cohort": "p644-hl",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-related Fever",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Table 3",
+        "text": "Fever | 23 (24.5) | 1 (1.1) | 23 (24.5) | 1 (1.1)"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 1.1,
+          "numerator": 1,
+          "denominator": 94
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites"
+      }
+    },
+    {
+      "id": "35875118-related-6",
+      "cohort": "p644-hl",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-related Hypertriglyceridemia",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Table 3",
+        "text": "Hypertriglyceridemia | 20 (21.3) | 1 (1.1) | 18 (19.1) | 1 (1.1)"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 1.1,
+          "numerator": 1,
+          "denominator": 94
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites"
+      }
+    },
+    {
+      "id": "35875118-related-7",
+      "cohort": "p644-hl",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-related Reduced leucocyte count",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Table 3",
+        "text": "Reduced leucocyte count | 18 (19.1) | 1 (1.1) | 17 (18.1) | 1 (1.1)"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 1.1,
+          "numerator": 1,
+          "denominator": 94
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites"
+      }
+    },
+    {
+      "id": "35875118-related-8",
+      "cohort": "p644-hl",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-related Skin rash",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Table 3",
+        "text": "Skin rash | 16 (17.0) | 3 (3.2) | 15 (16.0) | 3 (3.2)"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 3.2,
+          "numerator": 3,
+          "denominator": 94
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites"
+      }
+    },
+    {
+      "id": "35875118-related-10",
+      "cohort": "p644-hl",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-related Anemia",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Table 3",
+        "text": "Anemia | 14 (14.9) | 1 (1.1) | 14 (14.9) | 1 (1.1)"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 1.1,
+          "numerator": 1,
+          "denominator": 94
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites"
+      }
+    },
+    {
+      "id": "35875118-related-12",
+      "cohort": "p644-hl",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-related Reduced neutrophil count",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Table 3",
+        "text": "Reduced neutrophil count | 13 (13.8) | 2 (2.1) | 12 (12.8) | 2 (2.1)"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 2.1,
+          "numerator": 2,
+          "denominator": 94
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites"
+      }
+    },
+    {
+      "id": "35875118-related-13",
+      "cohort": "p644-hl",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-related Hyperlipidemia",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Table 3",
+        "text": "Hyperlipidemia | 11 (11.7) | 3 (3.2) | 6 (6.4) | 3 (3.2)"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 3.2,
+          "numerator": 3,
+          "denominator": 94
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites"
+      }
+    },
+    {
+      "id": "35875118-interrupt",
+      "cohort": "p644-hl",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "reported-percentage",
+      "endpoint": "Interruption for treatment-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Results, Safety",
+        "text": "Penpulimab was interrupted in 21.3% of patients due to TRAEs, including leucopenia and hypothyroidism each in 2 (2.1%) patients"
+      },
+      "groups": [
+        {
+          "group": "Penpulimab",
+          "percent": 21.3,
+          "denominator": 94
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "context": {
+        "location": "Results",
+        "text": "Between August 13, 2018, and November 8, 2019, the trial enrolled 94 patients from 23 study sites"
+      }
+    },
+    {
+      "id": "35875118-orr-sub-0",
+      "cohort": "p644-hl-subset",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "effect-modification-claim",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Results, Efficacy Measures",
+        "text": "The subgroup analysis showed no significant difference in the ORR between any subgroups based on age (≤65 or >65 years), sex, ECOG performance status score (0 or 1), B symptoms, previous lines of therapy (<3 or ≥3), time from initial diagnosis to the first dose (<1 or ≥1 years), previous radiotherapy and prior ASCT (Figure 3)."
+      },
+      "contrast": "Response to penpulimab across patient groups",
+      "modifier": "Age",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "65 years or younger",
+        "Older than 65 years"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure 3"
+    },
+    {
+      "id": "35875118-orr-sub-1",
+      "cohort": "p644-hl-subset",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "effect-modification-claim",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Results, Efficacy Measures",
+        "text": "The subgroup analysis showed no significant difference in the ORR between any subgroups based on age (≤65 or >65 years), sex, ECOG performance status score (0 or 1), B symptoms, previous lines of therapy (<3 or ≥3), time from initial diagnosis to the first dose (<1 or ≥1 years), previous radiotherapy and prior ASCT (Figure 3)."
+      },
+      "contrast": "Response to penpulimab across patient groups",
+      "modifier": "ECOG performance status",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "0",
+        "1"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure 3"
+    },
+    {
+      "id": "35875118-orr-sub-2",
+      "cohort": "p644-hl-subset",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "effect-modification-claim",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Results, Efficacy Measures",
+        "text": "The subgroup analysis showed no significant difference in the ORR between any subgroups based on age (≤65 or >65 years), sex, ECOG performance status score (0 or 1), B symptoms, previous lines of therapy (<3 or ≥3), time from initial diagnosis to the first dose (<1 or ≥1 years), previous radiotherapy and prior ASCT (Figure 3)."
+      },
+      "contrast": "Response to penpulimab across patient groups",
+      "modifier": "Prior lines of therapy",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Fewer than 3",
+        "3 or more"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure 3"
+    },
+    {
+      "id": "35875118-orr-sub-3",
+      "cohort": "p644-hl-subset",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "effect-modification-claim",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Results, Efficacy Measures",
+        "text": "The subgroup analysis showed no significant difference in the ORR between any subgroups based on age (≤65 or >65 years), sex, ECOG performance status score (0 or 1), B symptoms, previous lines of therapy (<3 or ≥3), time from initial diagnosis to the first dose (<1 or ≥1 years), previous radiotherapy and prior ASCT (Figure 3)."
+      },
+      "contrast": "Response to penpulimab across patient groups",
+      "modifier": "Time from initial diagnosis to first dose",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Less than 1 year",
+        "At least 1 year"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure 3"
+    },
+    {
+      "id": "35875118-orr-sub-4",
+      "cohort": "p644-hl-subset",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "effect-modification-claim",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Results, Efficacy Measures",
+        "text": "The subgroup analysis showed no significant difference in the ORR between any subgroups based on age (≤65 or >65 years), sex, ECOG performance status score (0 or 1), B symptoms, previous lines of therapy (<3 or ≥3), time from initial diagnosis to the first dose (<1 or ≥1 years), previous radiotherapy and prior ASCT (Figure 3)."
+      },
+      "contrast": "Response to penpulimab across patient groups",
+      "modifier": "Previous radiotherapy",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Prior radiotherapy",
+        "No prior radiotherapy"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure 3"
+    },
+    {
+      "id": "35875118-orr-sub-5",
+      "cohort": "p644-hl-subset",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "effect-modification-claim",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Results, Efficacy Measures",
+        "text": "The subgroup analysis showed no significant difference in the ORR between any subgroups based on age (≤65 or >65 years), sex, ECOG performance status score (0 or 1), B symptoms, previous lines of therapy (<3 or ≥3), time from initial diagnosis to the first dose (<1 or ≥1 years), previous radiotherapy and prior ASCT (Figure 3)."
+      },
+      "contrast": "Response to penpulimab across patient groups",
+      "modifier": "Prior autologous stem cell transplant",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Prior transplant",
+        "No prior transplant"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure 3"
+    },
+    {
+      "id": "35875118-orr-sub-6",
+      "cohort": "p644-hl-subset",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "effect-modification-claim",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Results, Efficacy Measures",
+        "text": "The subgroup analysis showed no significant difference in the ORR between any subgroups based on age (≤65 or >65 years), sex, ECOG performance status score (0 or 1), B symptoms, previous lines of therapy (<3 or ≥3), time from initial diagnosis to the first dose (<1 or ≥1 years), previous radiotherapy and prior ASCT (Figure 3)."
+      },
+      "contrast": "Response to penpulimab across patient groups",
+      "modifier": "B symptoms",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Present",
+        "Absent"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure 3"
+    },
+    {
+      "id": "35875118-orr-sub-7",
+      "cohort": "p644-hl-subset",
+      "population": "AK105-201, adults with relapsed or refractory classical Hodgkin lymphoma",
+      "kind": "effect-modification-claim",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9301139/",
+        "location": "Results, Efficacy Measures",
+        "text": "The subgroup analysis showed no significant difference in the ORR between any subgroups based on age (≤65 or >65 years), sex, ECOG performance status score (0 or 1), B symptoms, previous lines of therapy (<3 or ≥3), time from initial diagnosis to the first dose (<1 or ≥1 years), previous radiotherapy and prior ASCT (Figure 3)."
+      },
+      "contrast": "Response to penpulimab across patient groups",
+      "modifier": "Sex",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Male",
+        "Female"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure 3"
+    }
+  ],
+  "35917453": [
+    {
+      "id": "35917453-os",
+      "cohort": "p644-aml",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Results, Overall survival",
+        "text": "After a median follow up of 9.76 months for GIL + AZA and 17.97 months for AZA, median OS was 9.82 and 8.87 months, respectively (HR, 0.916; 95% CI, 0.529-1.585; P = .753) (Figure 2A)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Gilteritinib plus azacitidine",
+      "referenceGroup": "Azacitidine",
+      "estimate": 0.916,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.529,
+        "upper": 1.585
+      },
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.753,
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "timeOrigin": "randomization",
+      "nAnalysed": 123,
+      "analysis": "primary",
+      "context": {
+        "location": "Results, Patient demographic characteristics and disposition",
+        "text": "As of August 26, 2020, a total of 123 patients were randomized to receive GIL + AZA (n = 74) and AZA (n = 49) (Figure 1); 39 (52.7%) and 31 (63.3%) deaths occurred in each arm, respectively."
+      },
+      "maturity": {
+        "final": false,
+        "note": "Interim analysis at which the trial stopped for futility."
+      }
+    },
+    {
+      "id": "35917453-os-median",
+      "cohort": "p644-aml",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Results, Overall survival",
+        "text": "After a median follow up of 9.76 months for GIL + AZA and 17.97 months for AZA, median OS was 9.82 and 8.87 months, respectively (HR, 0.916; 95% CI, 0.529-1.585; P = .753) (Figure 2A)."
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "n": 74,
+          "median": 9.82
+        },
+        {
+          "group": "Azacitidine",
+          "n": 49,
+          "median": 8.87
+        }
+      ],
+      "timeOrigin": "randomization",
+      "nAnalysed": 123,
+      "analysis": "primary",
+      "context": {
+        "location": "Results, Patient demographic characteristics and disposition",
+        "text": "As of August 26, 2020, a total of 123 patients were randomized to receive GIL + AZA (n = 74) and AZA (n = 49) (Figure 1); 39 (52.7%) and 31 (63.3%) deaths occurred in each arm, respectively."
+      },
+      "maturity": {
+        "final": false,
+        "note": "Interim analysis at which the trial stopped for futility."
+      }
+    },
+    {
+      "id": "35917453-efs",
+      "cohort": "p644-aml",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "relative-effect",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Results, Event-free survival",
+        "text": "A total of 107 events (GIL + AZA, n = 63; AZA, n = 44) occurred across the GIL + AZA and AZA arms. Median EFS (including relapse events from CR, treatment failure, and death) was 0.03 month in both arms (HR, 0.925; 95% CI, 0.592-1.444; P = .839) (Figure 4A)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Gilteritinib plus azacitidine",
+      "referenceGroup": "Azacitidine",
+      "estimate": 0.925,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.592,
+        "upper": 1.444
+      },
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.839,
+        "test": "stratified log-rank"
+      },
+      "timeOrigin": "randomization",
+      "nAnalysed": 123,
+      "analysis": "secondary",
+      "nEvents": 107,
+      "context": {
+        "location": "Results, Patient demographic characteristics and disposition",
+        "text": "As of August 26, 2020, a total of 123 patients were randomized to receive GIL + AZA (n = 74) and AZA (n = 49) (Figure 1); 39 (52.7%) and 31 (63.3%) deaths occurred in each arm, respectively."
+      }
+    },
+    {
+      "id": "35917453-efs-median",
+      "cohort": "p644-aml",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "median-time-to-event",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Results, Event-free survival",
+        "text": "A total of 107 events (GIL + AZA, n = 63; AZA, n = 44) occurred across the GIL + AZA and AZA arms. Median EFS (including relapse events from CR, treatment failure, and death) was 0.03 month in both arms (HR, 0.925; 95% CI, 0.592-1.444; P = .839) (Figure 4A)."
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "n": 74,
+          "median": 0.03
+        },
+        {
+          "group": "Azacitidine",
+          "n": 49,
+          "median": 0.03
+        }
+      ],
+      "timeOrigin": "randomization",
+      "nAnalysed": 123,
+      "analysis": "secondary",
+      "nEvents": 107,
+      "context": {
+        "location": "Results, Patient demographic characteristics and disposition",
+        "text": "As of August 26, 2020, a total of 123 patients were randomized to receive GIL + AZA (n = 74) and AZA (n = 49) (Figure 1); 39 (52.7%) and 31 (63.3%) deaths occurred in each arm, respectively."
+      }
+    },
+    {
+      "id": "35917453-efsc",
+      "cohort": "p644-aml",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "relative-effect",
+      "endpoint": "Event-free survival based on composite complete remission",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Results, Event-free survival",
+        "text": "Sensitivity analysis of EFS, defined based on composite CR (CRc) (100 events across both arms), revealed a median EFS of 4.53 months for GIL + AZA and 0.03 month for AZA (HR, 0.686; 95% CI, 0.433-1.087; P =.156) (Figure 4B)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Gilteritinib plus azacitidine",
+      "referenceGroup": "Azacitidine",
+      "estimate": 0.686,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.433,
+        "upper": 1.087
+      },
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.156,
+        "test": "stratified log-rank"
+      },
+      "timeOrigin": "randomization",
+      "nAnalysed": 123,
+      "analysis": "secondary",
+      "nEvents": 100,
+      "context": {
+        "location": "Results, Patient demographic characteristics and disposition",
+        "text": "As of August 26, 2020, a total of 123 patients were randomized to receive GIL + AZA (n = 74) and AZA (n = 49) (Figure 1); 39 (52.7%) and 31 (63.3%) deaths occurred in each arm, respectively."
+      }
+    },
+    {
+      "id": "35917453-efsc-median",
+      "cohort": "p644-aml",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "median-time-to-event",
+      "endpoint": "Event-free survival based on composite complete remission",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Results, Event-free survival",
+        "text": "Sensitivity analysis of EFS, defined based on composite CR (CRc) (100 events across both arms), revealed a median EFS of 4.53 months for GIL + AZA and 0.03 month for AZA (HR, 0.686; 95% CI, 0.433-1.087; P =.156) (Figure 4B)."
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "n": 74,
+          "median": 4.53
+        },
+        {
+          "group": "Azacitidine",
+          "n": 49,
+          "median": 0.03
+        }
+      ],
+      "timeOrigin": "randomization",
+      "nAnalysed": 123,
+      "analysis": "secondary",
+      "nEvents": 100,
+      "context": {
+        "location": "Results, Patient demographic characteristics and disposition",
+        "text": "As of August 26, 2020, a total of 123 patients were randomized to receive GIL + AZA (n = 74) and AZA (n = 49) (Figure 1); 39 (52.7%) and 31 (63.3%) deaths occurred in each arm, respectively."
+      }
+    },
+    {
+      "id": "35917453-response0",
+      "cohort": "p644-aml",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Complete remission",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 2",
+        "text": "CR | 12 (16.2) | 7 (14.3) | 2.0 (–12.5 to 16.5); .762"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 16.2,
+          "numerator": 12,
+          "denominator": 74
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 14.3,
+          "numerator": 7,
+          "denominator": 49
+        }
+      ],
+      "assessment": "Best response during study assessment",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Parameter/variable rate | GIL + AZA (n = 74) | AZA (n = 49) | Treatment difference (95% CI); P"
+      },
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.762,
+        "test": "Cochran-Mantel-Haenszel"
+      },
+      "difference": {
+        "percentagePoints": 2,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -12.5,
+          "upper": 16.5
+        }
+      }
+    },
+    {
+      "id": "35917453-response1",
+      "cohort": "p644-aml",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Complete remission with partial haematological recovery",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 2",
+        "text": "CRh | 7 (9.5) | 1 (2.0) | 7.5 (–1.9 to 17.0); .100"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 9.5,
+          "numerator": 7,
+          "denominator": 74
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 2.0,
+          "numerator": 1,
+          "denominator": 49
+        }
+      ],
+      "assessment": "Best response during study assessment",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Parameter/variable rate | GIL + AZA (n = 74) | AZA (n = 49) | Treatment difference (95% CI); P"
+      },
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.1,
+        "test": "Cochran-Mantel-Haenszel"
+      },
+      "difference": {
+        "percentagePoints": 7.5,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -1.9,
+          "upper": 17
+        }
+      }
+    },
+    {
+      "id": "35917453-response2",
+      "cohort": "p644-aml",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Complete remission with or without partial haematological recovery",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 2",
+        "text": "CR/CRh | 19 (25.7) | 8 (16.3) | 9.5 (–6.4 to 25.4); .212"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 25.7,
+          "numerator": 19,
+          "denominator": 74
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 16.3,
+          "numerator": 8,
+          "denominator": 49
+        }
+      ],
+      "assessment": "Best response during study assessment",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Parameter/variable rate | GIL + AZA (n = 74) | AZA (n = 49) | Treatment difference (95% CI); P"
+      },
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.212,
+        "test": "Cochran-Mantel-Haenszel"
+      },
+      "difference": {
+        "percentagePoints": 9.5,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -6.4,
+          "upper": 25.4
+        }
+      }
+    },
+    {
+      "id": "35917453-response3",
+      "cohort": "p644-aml",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Composite complete remission",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 2",
+        "text": "CRc ∗ | 43 (58.1) | 13 (26.5) | 31.4 (13.1 to 49.7); <.001"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 58.1,
+          "numerator": 43,
+          "denominator": 74
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 26.5,
+          "numerator": 13,
+          "denominator": 49
+        }
+      ],
+      "assessment": "Best response during study assessment",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Parameter/variable rate | GIL + AZA (n = 74) | AZA (n = 49) | Treatment difference (95% CI); P"
+      },
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "relation": "less-than",
+        "pValue": 0.001,
+        "test": "Cochran-Mantel-Haenszel"
+      },
+      "difference": {
+        "percentagePoints": 31.4,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 13.1,
+          "upper": 49.7
+        }
+      }
+    },
+    {
+      "id": "35917453-response4",
+      "cohort": "p644-aml",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Composite complete remission or partial response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 2",
+        "text": "Response (CRc + PR) | 47 (63.5) | 17 (34.7) | 28.7 (9.7 to 47.6); .002"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 63.5,
+          "numerator": 47,
+          "denominator": 74
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 34.7,
+          "numerator": 17,
+          "denominator": 49
+        }
+      ],
+      "assessment": "Best response during study assessment",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Parameter/variable rate | GIL + AZA (n = 74) | AZA (n = 49) | Treatment difference (95% CI); P"
+      },
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.002,
+        "test": "Cochran-Mantel-Haenszel"
+      },
+      "difference": {
+        "percentagePoints": 28.7,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 9.7,
+          "upper": 47.6
+        }
+      }
+    },
+    {
+      "id": "35917453-response6",
+      "cohort": "p644-aml",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Complete remission with incomplete blood count recovery",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 2",
+        "text": "CRi | 25 (33.8) | 6 (12.2) | NA"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 33.8,
+          "numerator": 25,
+          "denominator": 74
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 12.2,
+          "numerator": 6,
+          "denominator": 49
+        }
+      ],
+      "assessment": "Best response during study assessment",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Parameter/variable rate | GIL + AZA (n = 74) | AZA (n = 49) | Treatment difference (95% CI); P"
+      },
+      "analysis": "secondary"
+    },
+    {
+      "id": "35917453-response7",
+      "cohort": "p644-aml",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Partial response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 2",
+        "text": "PR | 4 (5.4) | 4 (8.2) | NA"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 5.4,
+          "numerator": 4,
+          "denominator": 74
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 8.2,
+          "numerator": 4,
+          "denominator": 49
+        }
+      ],
+      "assessment": "Best response during study assessment",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Parameter/variable rate | GIL + AZA (n = 74) | AZA (n = 49) | Treatment difference (95% CI); P"
+      },
+      "analysis": "secondary"
+    },
+    {
+      "id": "35917453-response8",
+      "cohort": "p644-aml",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Not evaluable",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 2",
+        "text": "Not evaluable | 2 (2.7) | 1 (2.0) | NA"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 2.7,
+          "numerator": 2,
+          "denominator": 74
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 2.0,
+          "numerator": 1,
+          "denominator": 49
+        }
+      ],
+      "assessment": "Best response during study assessment",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Parameter/variable rate | GIL + AZA (n = 74) | AZA (n = 49) | Treatment difference (95% CI); P"
+      },
+      "analysis": "secondary"
+    },
+    {
+      "id": "35917453-response9",
+      "cohort": "p644-aml",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "No response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 2",
+        "text": "No response | 10 (13.5) | 17 (34.7) | NA"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 13.5,
+          "numerator": 10,
+          "denominator": 74
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 34.7,
+          "numerator": 17,
+          "denominator": 49
+        }
+      ],
+      "assessment": "Best response during study assessment",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Parameter/variable rate | GIL + AZA (n = 74) | AZA (n = 49) | Treatment difference (95% CI); P"
+      },
+      "analysis": "secondary"
+    },
+    {
+      "id": "35917453-severe0",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher any adverse event",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Overall | 73 (100.0) | 70 (95.9) | 43 (91.5) | 42 (89.4)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 95.9,
+          "numerator": 70,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 89.4,
+          "numerator": 42,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "35917453-any1",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Any grade Pyrexia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Pyrexia | 35 (47.9) | 7 (9.6) | 16 (34.0) | 0"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 47.9,
+          "numerator": 35,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 34.0,
+          "numerator": 16,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      }
+    },
+    {
+      "id": "35917453-severe1",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher Pyrexia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Pyrexia | 35 (47.9) | 7 (9.6) | 16 (34.0) | 0"
+      },
+      "assessment": "During safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "numerator": 7,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "numerator": 0,
+          "denominator": 47
+        }
+      ]
+    },
+    {
+      "id": "35917453-any2",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Any grade Diarrhea",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Diarrhea | 28 (38.4) | 5 (6.8) | 8 (17.0) | 0"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 38.4,
+          "numerator": 28,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 17.0,
+          "numerator": 8,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      }
+    },
+    {
+      "id": "35917453-severe2",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher Diarrhea",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Diarrhea | 28 (38.4) | 5 (6.8) | 8 (17.0) | 0"
+      },
+      "assessment": "During safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "numerator": 5,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "numerator": 0,
+          "denominator": 47
+        }
+      ]
+    },
+    {
+      "id": "35917453-any3",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Any grade Febrile neutropenia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Febrile neutropenia | 26 (35.6) | 26 (35.6) | 10 (21.3) | 9 (19.1)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 35.6,
+          "numerator": 26,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 21.3,
+          "numerator": 10,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      }
+    },
+    {
+      "id": "35917453-severe3",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher Febrile neutropenia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Febrile neutropenia | 26 (35.6) | 26 (35.6) | 10 (21.3) | 9 (19.1)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 35.6,
+          "numerator": 26,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 19.1,
+          "numerator": 9,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "35917453-any4",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Any grade Constipation",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Constipation | 25 (34.2) | 0 | 10 (21.3) | 0"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 34.2,
+          "numerator": 25,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 21.3,
+          "numerator": 10,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      }
+    },
+    {
+      "id": "35917453-severe4",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher Constipation",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Constipation | 25 (34.2) | 0 | 10 (21.3) | 0"
+      },
+      "assessment": "During safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "numerator": 0,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "numerator": 0,
+          "denominator": 47
+        }
+      ]
+    },
+    {
+      "id": "35917453-any5",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Any grade Nausea",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Nausea | 24 (32.9) | 1 (1.4) | 10 (21.3) | 1 (2.1)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 32.9,
+          "numerator": 24,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 21.3,
+          "numerator": 10,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      }
+    },
+    {
+      "id": "35917453-severe5",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher Nausea",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Nausea | 24 (32.9) | 1 (1.4) | 10 (21.3) | 1 (2.1)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 1.4,
+          "numerator": 1,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 2.1,
+          "numerator": 1,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "35917453-any6",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Any grade Anemia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Anemia | 23 (31.5) | 18 (24.7) | 16 (34.0) | 13 (27.7)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 31.5,
+          "numerator": 23,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 34.0,
+          "numerator": 16,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      }
+    },
+    {
+      "id": "35917453-severe6",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher Anemia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Anemia | 23 (31.5) | 18 (24.7) | 16 (34.0) | 13 (27.7)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 24.7,
+          "numerator": 18,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 27.7,
+          "numerator": 13,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "35917453-any7",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Any grade Thrombocytopenia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Thrombocytopenia | 22 (30.1) | 20 (27.4) | 11 (23.4) | 9 (19.1)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 30.1,
+          "numerator": 22,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 23.4,
+          "numerator": 11,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      }
+    },
+    {
+      "id": "35917453-severe7",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher Thrombocytopenia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Thrombocytopenia | 22 (30.1) | 20 (27.4) | 11 (23.4) | 9 (19.1)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 27.4,
+          "numerator": 20,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 19.1,
+          "numerator": 9,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "35917453-any8",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Any grade Pneumonia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Pneumonia | 19 (26.0) | 15 (20.5) | 8 (17.0) | 8 (17.0)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 26.0,
+          "numerator": 19,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 17.0,
+          "numerator": 8,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      }
+    },
+    {
+      "id": "35917453-severe8",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher Pneumonia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Pneumonia | 19 (26.0) | 15 (20.5) | 8 (17.0) | 8 (17.0)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 20.5,
+          "numerator": 15,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 17.0,
+          "numerator": 8,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "35917453-any9",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Any grade Neutropenia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Neutropenia | 18 (24.7) | 16 (21.9) | 13 (27.7) | 10 (21.3)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 24.7,
+          "numerator": 18,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 27.7,
+          "numerator": 13,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      }
+    },
+    {
+      "id": "35917453-severe9",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher Neutropenia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Neutropenia | 18 (24.7) | 16 (21.9) | 13 (27.7) | 10 (21.3)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 21.9,
+          "numerator": 16,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 21.3,
+          "numerator": 10,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "35917453-any10",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Any grade Aspartate aminotransferase increased",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Aspartate aminotransferase increased | 18 (24.7) | 4 (5.5) | 3 (6.4) | 0"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 24.7,
+          "numerator": 18,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 6.4,
+          "numerator": 3,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      }
+    },
+    {
+      "id": "35917453-severe10",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher Aspartate aminotransferase increased",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Aspartate aminotransferase increased | 18 (24.7) | 4 (5.5) | 3 (6.4) | 0"
+      },
+      "assessment": "During safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "numerator": 4,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "numerator": 0,
+          "denominator": 47
+        }
+      ]
+    },
+    {
+      "id": "35917453-any11",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Any grade Vomiting",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Vomiting | 18 (24.7) | 2 (2.7) | 8 (17.0) | 0"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 24.7,
+          "numerator": 18,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 17.0,
+          "numerator": 8,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      }
+    },
+    {
+      "id": "35917453-severe11",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher Vomiting",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Vomiting | 18 (24.7) | 2 (2.7) | 8 (17.0) | 0"
+      },
+      "assessment": "During safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "numerator": 2,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "numerator": 0,
+          "denominator": 47
+        }
+      ]
+    },
+    {
+      "id": "35917453-any12",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Any grade Asthenia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Asthenia | 17 (23.3) | 5 (6.8) | 7 (14.9) | 0"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 23.3,
+          "numerator": 17,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 14.9,
+          "numerator": 7,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      }
+    },
+    {
+      "id": "35917453-severe12",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher Asthenia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Asthenia | 17 (23.3) | 5 (6.8) | 7 (14.9) | 0"
+      },
+      "assessment": "During safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "numerator": 5,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "numerator": 0,
+          "denominator": 47
+        }
+      ]
+    },
+    {
+      "id": "35917453-any13",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Any grade Edema peripheral",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Edema peripheral | 16 (21.9) | 0 | 5 (10.6) | 0"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 21.9,
+          "numerator": 16,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 10.6,
+          "numerator": 5,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      }
+    },
+    {
+      "id": "35917453-severe13",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher Edema peripheral",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Edema peripheral | 16 (21.9) | 0 | 5 (10.6) | 0"
+      },
+      "assessment": "During safety follow-up",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "numerator": 0,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "numerator": 0,
+          "denominator": 47
+        }
+      ]
+    },
+    {
+      "id": "35917453-any14",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Any grade Hypokalemia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Hypokalemia | 16 (21.9) | 6 (8.2) | 10 (21.3) | 4 (8.5)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 21.9,
+          "numerator": 16,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 21.3,
+          "numerator": 10,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      }
+    },
+    {
+      "id": "35917453-severe14",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher Hypokalemia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Hypokalemia | 16 (21.9) | 6 (8.2) | 10 (21.3) | 4 (8.5)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 8.2,
+          "numerator": 6,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 8.5,
+          "numerator": 4,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "35917453-any15",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Any grade Decreased appetite",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Decreased appetite | 15 (20.5) | 3 (4.1) | 7 (14.9) | 1 (2.1)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 20.5,
+          "numerator": 15,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 14.9,
+          "numerator": 7,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      }
+    },
+    {
+      "id": "35917453-severe15",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher Decreased appetite",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Decreased appetite | 15 (20.5) | 3 (4.1) | 7 (14.9) | 1 (2.1)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 4.1,
+          "numerator": 3,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 2.1,
+          "numerator": 1,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "35917453-any16",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Any grade Neutrophil count decreased",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Neutrophil count decreased | 14 (19.2) | 14 (19.2) | 4 (8.5) | 4 (8.5)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 19.2,
+          "numerator": 14,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 8.5,
+          "numerator": 4,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      }
+    },
+    {
+      "id": "35917453-severe16",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher Neutrophil count decreased",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Neutrophil count decreased | 14 (19.2) | 14 (19.2) | 4 (8.5) | 4 (8.5)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 19.2,
+          "numerator": 14,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 8.5,
+          "numerator": 4,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "35917453-any17",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Any grade Platelet count decreased",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Platelet count decreased | 14 (19.2) | 13 (17.8) | 9 (19.1) | 9 (19.1)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 19.2,
+          "numerator": 14,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 19.1,
+          "numerator": 9,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      }
+    },
+    {
+      "id": "35917453-severe17",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher Platelet count decreased",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Platelet count decreased | 14 (19.2) | 13 (17.8) | 9 (19.1) | 9 (19.1)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 17.8,
+          "numerator": 13,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 19.1,
+          "numerator": 9,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "35917453-any18",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Any grade Hyponatremia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Hyponatremia | 14 (19.2) | 9 (12.3) | 3 (6.4) | 1 (2.1)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 19.2,
+          "numerator": 14,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 6.4,
+          "numerator": 3,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      }
+    },
+    {
+      "id": "35917453-severe18",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher Hyponatremia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Hyponatremia | 14 (19.2) | 9 (12.3) | 3 (6.4) | 1 (2.1)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 12.3,
+          "numerator": 9,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 2.1,
+          "numerator": 1,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "35917453-any19",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Any grade Sepsis",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Sepsis | 4 (5.5) | 4 (5.5) | 5 (10.6) | 5 (10.6)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 5.5,
+          "numerator": 4,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 10.6,
+          "numerator": 5,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      }
+    },
+    {
+      "id": "35917453-severe19",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher Sepsis",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 3",
+        "text": "Sepsis | 4 (5.5) | 4 (5.5) | 5 (10.6) | 5 (10.6)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 5.5,
+          "numerator": 4,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 10.6,
+          "numerator": 5,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "35917453-all",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Any adverse event",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Results, Safety/tolerability",
+        "text": "AE rates were 100% with GIL + AZA and 95.7% with AZA; grade ≥3 AEs occurred in 95.9% and 89.4% of patients, respectively (Table 3)."
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 100
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 95.7
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "sourceConflict": {
+        "location": "Table 3",
+        "text": "Overall | 73 (100.0) | 70 (95.9) | 43 (91.5) | 42 (89.4)",
+        "note": "The azacitidine column gives a different all-grade rate from the abstract and results."
+      }
+    },
+    {
+      "id": "35917453-stop",
+      "cohort": "p644-aml",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Discontinuation due to adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Results, Patient demographic characteristics and disposition",
+        "text": "Most common reasons for discontinuation of GIL + AZA and AZA were relapse (17.6% and 24.5%), death (17.6% and 20.4%), lack of efficacy (1.4% and 24.5%), withdrawal by patient (18.9% and 2.0%), and AEs (13.5% and 6.1%)."
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 13.5,
+          "denominator": 74
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 6.1,
+          "denominator": 49
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "context": {
+        "location": "Results, Patient demographic characteristics and disposition",
+        "text": "As of August 26, 2020, a total of 123 patients were randomized to receive GIL + AZA (n = 74) and AZA (n = 49) (Figure 1); 39 (52.7%) and 31 (63.3%) deaths occurred in each arm, respectively."
+      }
+    },
+    {
+      "id": "35917453-fatal",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Fatal adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Results, Safety/tolerability",
+        "text": "AEs led to death in 19 (26.0%) patients receiving GIL + AZA and 11 (23.4%) receiving AZA"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 26,
+          "numerator": 19,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 23.4,
+          "numerator": 11,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "context": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      }
+    },
+    {
+      "id": "35917453-serious",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Results, Safety/tolerability",
+        "text": "Serious AEs (SAEs) were reported by 87.7% of patients receiving GIL + AZA and 63.8% receiving AZA (supplemental Table 6)"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 87.7,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 63.8,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "context": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      }
+    },
+    {
+      "id": "35917453-related",
+      "cohort": "p644-aml-subset",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "reported-percentage",
+      "endpoint": "Serious treatment-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Results, Safety/tolerability",
+        "text": "Treatment-related SAEs were reported in 61.6% and 25.5% of patients, respectively"
+      },
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "percent": 61.6,
+          "denominator": 73
+        },
+        {
+          "group": "Azacitidine",
+          "percent": 25.5,
+          "denominator": 47
+        }
+      ],
+      "assessment": "During safety follow-up",
+      "context": {
+        "location": "Table 3",
+        "text": "AE | GIL + AZA (n = 73) | AZA (n = 47)"
+      }
+    },
+    {
+      "id": "35917453-sub-0-median-time-to-event",
+      "cohort": "p644-aml",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy, ECOG performance status 0 to 1",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Results, Overall survival",
+        "text": "Subgroups favoring GIL + AZA vs AZA for median OS were ECOG PS 0 to 1 (13.17 months vs 11.89 months; HR, 0.811 [95% CI, 0.409-1.608]) and FLT3-ITD allelic ratio ≥0.5 (10.68 months vs 4.34 months; HR, 0.580 [95% CI, 0.285-1.182])"
+      },
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "n": 38,
+          "median": 13.17
+        },
+        {
+          "group": "Azacitidine",
+          "n": 32,
+          "median": 11.89
+        }
+      ],
+      "context": {
+        "location": "Table 1",
+        "text": "0-1 | 38 (51.4) | 32 (65.3)"
+      },
+      "subgroup": {
+        "definition": "ECOG performance status 0 to 1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      }
+    },
+    {
+      "id": "35917453-sub-0-relative-effect",
+      "cohort": "p644-aml",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy, ECOG performance status 0 to 1",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Results, Overall survival",
+        "text": "Subgroups favoring GIL + AZA vs AZA for median OS were ECOG PS 0 to 1 (13.17 months vs 11.89 months; HR, 0.811 [95% CI, 0.409-1.608]) and FLT3-ITD allelic ratio ≥0.5 (10.68 months vs 4.34 months; HR, 0.580 [95% CI, 0.285-1.182])"
+      },
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "group": "Gilteritinib plus azacitidine",
+      "referenceGroup": "Azacitidine",
+      "estimate": 0.811,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.409,
+        "upper": 1.608
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "0-1 | 38 (51.4) | 32 (65.3)"
+      },
+      "subgroup": {
+        "definition": "ECOG performance status 0 to 1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      }
+    },
+    {
+      "id": "35917453-sub-1-median-time-to-event",
+      "cohort": "p644-aml",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy, FLT3-ITD allelic ratio at least 0.5",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Results, Overall survival",
+        "text": "Subgroups favoring GIL + AZA vs AZA for median OS were ECOG PS 0 to 1 (13.17 months vs 11.89 months; HR, 0.811 [95% CI, 0.409-1.608]) and FLT3-ITD allelic ratio ≥0.5 (10.68 months vs 4.34 months; HR, 0.580 [95% CI, 0.285-1.182])"
+      },
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "n": 35,
+          "median": 10.68
+        },
+        {
+          "group": "Azacitidine",
+          "n": 24,
+          "median": 4.34
+        }
+      ],
+      "context": {
+        "location": "Table 1",
+        "text": "ITD allelic ratio ≥ 0.5 | 35 (47.3) | 24 (49.0)"
+      },
+      "subgroup": {
+        "definition": "FLT3-ITD allelic ratio at least 0.5",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      }
+    },
+    {
+      "id": "35917453-sub-1-relative-effect",
+      "cohort": "p644-aml",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy, FLT3-ITD allelic ratio at least 0.5",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Results, Overall survival",
+        "text": "Subgroups favoring GIL + AZA vs AZA for median OS were ECOG PS 0 to 1 (13.17 months vs 11.89 months; HR, 0.811 [95% CI, 0.409-1.608]) and FLT3-ITD allelic ratio ≥0.5 (10.68 months vs 4.34 months; HR, 0.580 [95% CI, 0.285-1.182])"
+      },
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "group": "Gilteritinib plus azacitidine",
+      "referenceGroup": "Azacitidine",
+      "estimate": 0.58,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.285,
+        "upper": 1.182
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "ITD allelic ratio ≥ 0.5 | 35 (47.3) | 24 (49.0)"
+      },
+      "subgroup": {
+        "definition": "FLT3-ITD allelic ratio at least 0.5",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      }
+    },
+    {
+      "id": "35917453-sub-2-median-time-to-event",
+      "cohort": "p644-aml",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy, FLT3-TKD",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Results, Overall survival",
+        "text": "AZA was favored over GIL + AZA for median OS in patients with FLT3-TKD (11.89 months vs 4.86 months; HR, 2.504 [95% CI, 0.746-8.411])"
+      },
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "n": 14,
+          "median": 4.86
+        },
+        {
+          "group": "Azacitidine",
+          "n": 7,
+          "median": 11.89
+        }
+      ],
+      "context": {
+        "location": "Table 1",
+        "text": "TKD | 14 (18.9) | 7 (14.3)"
+      },
+      "subgroup": {
+        "definition": "FLT3-TKD",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      }
+    },
+    {
+      "id": "35917453-sub-2-relative-effect",
+      "cohort": "p644-aml",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy, FLT3-TKD",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Results, Overall survival",
+        "text": "AZA was favored over GIL + AZA for median OS in patients with FLT3-TKD (11.89 months vs 4.86 months; HR, 2.504 [95% CI, 0.746-8.411])"
+      },
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "group": "Gilteritinib plus azacitidine",
+      "referenceGroup": "Azacitidine",
+      "estimate": 2.504,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.746,
+        "upper": 8.411
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "TKD | 14 (18.9) | 7 (14.3)"
+      },
+      "subgroup": {
+        "definition": "FLT3-TKD",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      }
+    },
+    {
+      "id": "35917453-dlt",
+      "cohort": "p644-aml-runin",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy, initial safety cohort",
+      "kind": "observed-proportion",
+      "endpoint": "Dose-limiting toxicity",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Results, Safety cohort",
+        "text": "Fifteen patients were enrolled and received GIL + AZA (supplemental Figure 1). One of 9 patients who received gilteritinib 80 mg/d experienced a DLT (determined related to treatment for tumor lysis syndrome); no patients receiving gilteritinib 120 mg/d (n = 6) experienced a DLT."
+      },
+      "assessment": "Initial dose assessment before the randomised comparison",
+      "groups": [
+        {
+          "group": "Gilteritinib 80 mg with azacitidine",
+          "numerator": 1,
+          "denominator": 9
+        },
+        {
+          "group": "Gilteritinib 120 mg with azacitidine",
+          "numerator": 0,
+          "denominator": 6
+        }
+      ]
+    },
+    {
+      "id": "35917453-crp",
+      "cohort": "p644-aml",
+      "population": "Wang and colleagues, newly diagnosed FLT3-mutated acute myeloid leukaemia in adults ineligible for intensive induction chemotherapy",
+      "kind": "observed-proportion",
+      "endpoint": "Complete remission with incomplete platelet recovery",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653009/",
+        "location": "Table 2",
+        "text": "CRp | 6 (8.1) | 0 | NA"
+      },
+      "assessment": "Best response during study assessment",
+      "groups": [
+        {
+          "group": "Gilteritinib plus azacitidine",
+          "numerator": 6,
+          "denominator": 74
+        },
+        {
+          "group": "Azacitidine",
+          "numerator": 0,
+          "denominator": 49
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Parameter/variable rate | GIL + AZA (n = 74) | AZA (n = 49) | Treatment difference (95% CI); P"
+      }
+    }
+  ]
+}

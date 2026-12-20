@@ -408,7 +408,6 @@
       "subgroup": {
         "definition": "High-risk features: del(17p), TP53 mutation, del(11q), and/or unmutated IGHV",
         "basis": "measured-characteristic",
-        "prespecified": true,
         "formedAt": "before-randomization",
         "containedIn": "p627-illuminate-itt"
       },
@@ -446,7 +445,7 @@
     },
     {
       "id": "35021599-pfs-ighv-unmut-hr",
-      "cohort": "p627-illuminate-itt",
+      "cohort": "p627-illuminate-ighv-unmut",
       "population": "iLLUMINATE, unmutated IGHV subgroup",
       "endpoint": "Progression-free survival in unmutated IGHV CLL",
       "endpointType": "clinical",
@@ -458,9 +457,8 @@
       "subgroup": {
         "definition": "Unmutated IGHV",
         "basis": "measured-characteristic",
-        "prespecified": true,
         "formedAt": "before-randomization",
-        "containedIn": "p627-illuminate-itt"
+        "containedIn": "p627-illuminate-highrisk"
       },
       "analysis": "exploratory",
       "analysisSet": "intention-to-treat",
@@ -491,7 +489,7 @@
     },
     {
       "id": "35021599-pfs-ighv-mut-hr",
-      "cohort": "p627-illuminate-itt",
+      "cohort": "p627-illuminate-ighv-mut",
       "population": "iLLUMINATE, mutated IGHV subgroup",
       "endpoint": "Progression-free survival in mutated IGHV CLL",
       "endpointType": "clinical",
@@ -503,7 +501,6 @@
       "subgroup": {
         "definition": "Mutated IGHV",
         "basis": "measured-characteristic",
-        "prespecified": true,
         "formedAt": "before-randomization",
         "containedIn": "p627-illuminate-itt"
       },
@@ -1430,7 +1427,7 @@
     },
     {
       "id": "35081255-os-flt3-itd-hr",
-      "cohort": "aml-admiral",
+      "cohort": "p627-admiral-flt3-itd",
       "population": "ADMIRAL, relapsed or refractory AML with FLT3-ITD mutation",
       "endpoint": "Overall survival in FLT3-ITD subgroup",
       "endpointType": "clinical",
@@ -1442,7 +1439,6 @@
       "subgroup": {
         "definition": "FLT3-ITD mutation",
         "basis": "measured-characteristic",
-        "prespecified": true,
         "formedAt": "before-randomization",
         "containedIn": "aml-admiral"
       },
@@ -1477,7 +1473,7 @@
     },
     {
       "id": "35081255-os-flt3-tkd-hr",
-      "cohort": "aml-admiral",
+      "cohort": "p627-admiral-flt3-tkd",
       "population": "ADMIRAL, relapsed or refractory AML with FLT3-TKD mutation",
       "endpoint": "Overall survival in FLT3-TKD subgroup",
       "endpointType": "clinical",
@@ -1489,7 +1485,6 @@
       "subgroup": {
         "definition": "FLT3-TKD mutation",
         "basis": "measured-characteristic",
-        "prespecified": true,
         "formedAt": "before-randomization",
         "containedIn": "aml-admiral"
       },
@@ -1525,7 +1520,7 @@
     },
     {
       "id": "35081255-os-high-ar-hr",
-      "cohort": "aml-admiral",
+      "cohort": "p629-admiral-high",
       "population": "ADMIRAL, relapsed or refractory AML with high FLT3-ITD allelic ratio (0.77 or higher)",
       "endpoint": "Overall survival in high FLT3-ITD allelic ratio subgroup",
       "endpointType": "clinical",
@@ -1537,7 +1532,6 @@
       "subgroup": {
         "definition": "High FLT3-ITD allelic ratio (0.77 or higher)",
         "basis": "measured-characteristic",
-        "prespecified": true,
         "formedAt": "before-randomization",
         "containedIn": "aml-admiral"
       },
@@ -1572,7 +1566,7 @@
     },
     {
       "id": "35081255-os-low-ar-hr",
-      "cohort": "aml-admiral",
+      "cohort": "p629-admiral-low",
       "population": "ADMIRAL, relapsed or refractory AML with low FLT3-ITD allelic ratio (below 0.77)",
       "endpoint": "Overall survival in low FLT3-ITD allelic ratio subgroup",
       "endpointType": "clinical",
@@ -1584,7 +1578,6 @@
       "subgroup": {
         "definition": "Low FLT3-ITD allelic ratio (below 0.77)",
         "basis": "measured-characteristic",
-        "prespecified": true,
         "formedAt": "before-randomization",
         "containedIn": "aml-admiral"
       },
@@ -1620,7 +1613,7 @@
     },
     {
       "id": "35081255-os-high-int-hr",
-      "cohort": "aml-admiral",
+      "cohort": "p627-admiral-high-int",
       "population": "ADMIRAL, relapsed or refractory FLT3-mutated AML preselected for high-intensity chemotherapy",
       "endpoint": "Overall survival in preselected high-intensity chemotherapy subgroup",
       "endpointType": "clinical",
@@ -1632,7 +1625,6 @@
       "subgroup": {
         "definition": "Preselected for high-intensity salvage chemotherapy",
         "basis": "measured-characteristic",
-        "prespecified": true,
         "formedAt": "before-randomization",
         "containedIn": "aml-admiral"
       },
@@ -1667,7 +1659,7 @@
     },
     {
       "id": "35081255-os-low-int-hr",
-      "cohort": "aml-admiral",
+      "cohort": "p627-admiral-low-int",
       "population": "ADMIRAL, relapsed or refractory FLT3-mutated AML preselected for low-intensity chemotherapy",
       "endpoint": "Overall survival in preselected low-intensity chemotherapy subgroup",
       "endpointType": "clinical",
@@ -1679,7 +1671,6 @@
       "subgroup": {
         "definition": "Preselected for low-intensity salvage chemotherapy",
         "basis": "measured-characteristic",
-        "prespecified": true,
         "formedAt": "before-randomization",
         "containedIn": "aml-admiral"
       },

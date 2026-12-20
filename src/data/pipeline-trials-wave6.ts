@@ -3605,7 +3605,7 @@ export const pipelineTrialsWave6: TrialInput[] = [
     setting: "Phase 1/2 Study Evaluating Genetically Modified Autologous T Cells Expressing a TCR Recognizing a Cancer/Germline Antigen as Monotherapy or in Combination With Nivolumab in Patients With Recurrent and/or Refractory Solid Tumors",
     tldr: "A phase 1/2 trial of Nivolumab in advanced solid tumours, run by Immatics US, Inc., now recruiting.",
     summary: "ACTengine® IMA203/IMA203CD8 as Monotherapy or in Combination With Nivolumab in Recurrent and/or Refractory Solid Tumors is a phase 1/2 interventional study registered as NCT03686124 by Immatics US, Inc., with 375 participants planned, started 2019-05-14 and due to reach its primary completion in 2028-12. Interventions recorded: IMA203 Product, IMA203 product- flat dose, IMA203CD8 Product, Nivolumab and IMADetect®.",
-    drugs: ["nivolumab"], cancers: ["metastatic-cancer"], companies: ["immatics"],
+    drugs: ["nivolumab", "ima203"], cancers: ["metastatic-cancer"], companies: ["immatics"],
     links: [{ label: "ClinicalTrials.gov NCT03686124", url: "https://clinicaltrials.gov/study/NCT03686124" }] },
   { id: "nct06669117", companies: ["pierre-fabre"], targets: ["met"], kind: "trial", name: "FIH Trial of VERT-002 in Patients With Locally Advanced or Metastatic Solid Tumors With MET Alterations", nct: "NCT06669117", phase: "1/2", status: "recruiting", sponsor: "Pierre Fabre Medicament", enrolled: 140, asOf, tags,
     setting: "A First-In-Human (FIH) Phase I/II Open-label, Multicentre, Dose Escalation and Expansion Trial of VERT-002 in Patients With Locally Advanced or Metastatic Solid Tumors Including Non-small Cell Lung Cancer (NSCLC) Harboring Mesenchymal-Epithelial Transition (MET) Alterations",

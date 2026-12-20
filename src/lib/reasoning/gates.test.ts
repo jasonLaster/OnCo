@@ -1132,6 +1132,7 @@ describe("statement completeness, sample-size and design ratchets", () => {
     "first-response": /\b(?:first|initial|documented|confirmed) (?:\w+ ){0,3}response\b/i,
     "first-progression": /\bfirst (?:occurrence of )?(?:disease )?progression\b/i,
     "index-ultrasound": /\bultrasound\b/i,
+    "treatment-consent": /treatment consent/i,
     "pet-after-two-cycles": /\bPET(?:[- ]?2|(?: scan)? after (?:two|2) cycles)\b/i,
     birth: /\bbirth\b/i,
     sequencing: /\bsequencing\b/i,

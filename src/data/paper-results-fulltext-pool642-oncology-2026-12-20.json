@@ -1,0 +1,1096 @@
+{
+  "35763704": [
+    {
+      "id": "35763704-pcr-itt",
+      "cohort": "p642-impassion050-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Pathologic complete response (ypT0/is ypN0) in the ITT population",
+      "endpointType": "surrogate",
+      "population": "IMpassion050 ITT population with high-risk HER2-positive early breast cancer (T2-4, N1-3, M0; N = 454)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Pathologic complete response (ypT0/is ypN0) at surgery; patients with missing pCR assessment counted as non-responders",
+      "groups": [
+        {
+          "group": "Atezolizumab plus ddAC-PacPH",
+          "numerator": 141,
+          "denominator": 226,
+          "percent": 62.4
+        },
+        {
+          "group": "Placebo plus ddAC-PacPH",
+          "numerator": 143,
+          "denominator": 228,
+          "percent": 62.7
+        }
+      ],
+      "difference": {
+        "percentagePoints": -0.33,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -9.23,
+          "upper": 8.57
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.9551,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "prespecifiedAlpha": 0.002,
+        "test": "stratified Cochran-Mantel-Haenszel"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426828/",
+        "location": "RESULTS › Efficacy",
+        "text": "pCR rates in the ITT population were 62.7% (n = 143/228) with placebo and 62.4% (n = 141/226) with atezolizumab (difference –0.33%; 95% CI, –9.23 to 8.57; P = .9551; Fig 2A)."
+      },
+      "context": {
+        "location": "METHODS › Statistical Analysis",
+        "text": "In the ITT population, the sample size enabled 82.8% power to detect an improvement from 54% to 72% at a 0.2% two-sided significance level, assuming a dropout rate of 10%. pCR treatment comparisons were made using Cochran-Mantel-Haenszel tests, stratified according to the factors used at random assignment."
+      }
+    },
+    {
+      "id": "35763704-pcr-pdl1-pos",
+      "cohort": "p642-impassion050-pdl1-pos",
+      "kind": "observed-proportion",
+      "endpoint": "Pathologic complete response (ypT0/is ypN0) in the PD-L1-positive population",
+      "endpointType": "surrogate",
+      "population": "IMpassion050 PD-L1-positive population (VENTANA SP142 IC >= 1%) with high-risk HER2-positive early breast cancer (n = 218)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "PD-L1-positive tumors (VENTANA SP142 IC >= 1%)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Pathologic complete response (ypT0/is ypN0) at surgery; patients with missing pCR assessment counted as non-responders",
+      "groups": [
+        {
+          "group": "Atezolizumab plus ddAC-PacPH",
+          "numerator": 70,
+          "denominator": 109,
+          "percent": 64.2
+        },
+        {
+          "group": "Placebo plus ddAC-PacPH",
+          "numerator": 79,
+          "denominator": 109,
+          "percent": 72.5
+        }
+      ],
+      "difference": {
+        "percentagePoints": -8.26,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -20.56,
+          "upper": 4.04
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.1846,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "prespecifiedAlpha": 0.048,
+        "test": "stratified Cochran-Mantel-Haenszel"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426828/",
+        "location": "RESULTS › Efficacy",
+        "text": "pCR rates in the PD-L1–positive population were 72.5% (n = 79/109) and 64.2% (n = 70/109) with placebo and atezolizumab, respectively (difference –8.26%; 95% CI, –20.56 to 4.04; P = .1846; Fig 2A)."
+      },
+      "context": {
+        "location": "METHODS › Statistical Analysis",
+        "text": "In the population with PD-L1–positive tumors, this enabled 80% power to detect a pCR improvement from 65% to 83% in the atezolizumab group at a 4.8% significance level (two-sided), assuming a dropout rate of 7%."
+      }
+    },
+    {
+      "id": "35763704-pcr-pdl1-neg",
+      "cohort": "p642-impassion050-pdl1-neg",
+      "kind": "observed-proportion",
+      "endpoint": "Pathologic complete response (ypT0/is ypN0) in the PD-L1-negative population",
+      "endpointType": "surrogate",
+      "population": "IMpassion050 PD-L1-negative population (VENTANA SP142 IC < 1%) with high-risk HER2-positive early breast cancer (n = 236)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "PD-L1-negative tumors (VENTANA SP142 IC < 1%)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Pathologic complete response (ypT0/is ypN0) at surgery; patients with missing pCR assessment counted as non-responders",
+      "groups": [
+        {
+          "group": "Atezolizumab plus ddAC-PacPH",
+          "numerator": 71,
+          "denominator": 117,
+          "percent": 60.7
+        },
+        {
+          "group": "Placebo plus ddAC-PacPH",
+          "numerator": 64,
+          "denominator": 119,
+          "percent": 53.8
+        }
+      ],
+      "difference": {
+        "percentagePoints": 6.9,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -5.69,
+          "upper": 19.49
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426828/",
+        "location": "RESULTS › Efficacy",
+        "text": "In patients with PD-L1–negative tumors (secondary end point), pCR rates were 53.8% (n = 64/119) with placebo and 60.7% (n = 71/117) with atezolizumab (difference 6.90%; 95% CI, –5.69 to 19.49; Fig 2A)."
+      }
+    },
+    {
+      "id": "35763704-efs-events",
+      "cohort": "p642-impassion050-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Event-free survival events",
+      "endpointType": "clinical",
+      "population": "IMpassion050 ITT population with high-risk HER2-positive early breast cancer (N = 454)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 454,
+      "nEvents": 19,
+      "assessment": "Event-free survival events (disease recurrence, investigator-assessed unequivocal progression, or death from any cause) at clinical cutoff (February 5, 2021); median EFS not estimable in either arm",
+      "groups": [
+        {
+          "group": "Atezolizumab plus ddAC-PacPH",
+          "numerator": 12,
+          "denominator": 226,
+          "percent": 5.3
+        },
+        {
+          "group": "Placebo plus ddAC-PacPH",
+          "numerator": 7,
+          "denominator": 228,
+          "percent": 3.1
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.2084,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426828/",
+        "location": "RESULTS › Efficacy",
+        "text": "Seven patients (3.1%) in the placebo group had an EFS event compared with 12 (5.3%) in the atezolizumab group (Data Supplement; P = .2084); median EFS was not estimable in either group. Overall, 13/19 (68.4%) events were disease recurrences, five were fatal AEs, and one was death due to gastric cancer."
+      },
+      "context": {
+        "location": "RESULTS › Study Population",
+        "text": "Patients were enrolled from January 2019 to August 2020; 454 patients (228 with placebo and 226 with atezolizumab; Fig 1) were randomly assigned across 73 sites in 12 countries. … Median duration of follow-up was 15.9 (placebo) and 15.7 (atezolizumab) months."
+      }
+    },
+    {
+      "id": "35763704-grade5-ae-overall",
+      "cohort": "p642-impassion050-itt",
+      "kind": "event-count",
+      "endpoint": "Grade 5 adverse events across neoadjuvant and adjuvant phases",
+      "endpointType": "safety",
+      "population": "IMpassion050 safety population across both neoadjuvant and adjuvant treatment phases",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Atezolizumab plus ddAC-PacPH",
+          "events": 5
+        },
+        {
+          "group": "Placebo plus ddAC-PacPH",
+          "events": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426828/",
+        "location": "RESULTS › Safety",
+        "text": "Therefore, across both treatment phases, five grade 5 AEs occurred in the atezolizumab group versus zero in the placebo group."
+      },
+      "context": {
+        "location": "RESULTS › Safety",
+        "text": "Grade 5 AEs were imbalanced in the neoadjuvant phase, with four in the atezolizumab group (alveolitis, septic shock, sepsis, and COVID-19) versus none in the placebo group; two of these fatal AEs (alveolitis and septic shock) were attributed by the investigator to study treatment (Table 3). … There was one grade 5 AE in the adjuvant phase (COVID-19 in the atezolizumab and PH group, not attributed by the investigator to study treatment; Tables 2 and 3)."
+      }
+    },
+    {
+      "id": "35763704-covid19-neoadjuvant",
+      "cohort": "p642-impassion050-safety-neo",
+      "kind": "observed-proportion",
+      "endpoint": "Any-grade COVID-19 infection during neoadjuvant phase",
+      "endpointType": "safety",
+      "population": "IMpassion050 neoadjuvant safety population (n = 451)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE version 5.0 during the neoadjuvant phase; grade 3-4 COVID-19 events were 0 in both groups",
+      "groups": [
+        {
+          "group": "Atezolizumab plus ddAC-PacPH",
+          "numerator": 2,
+          "denominator": 226,
+          "percent": 0.9
+        },
+        {
+          "group": "Placebo plus ddAC-PacPH",
+          "numerator": 5,
+          "denominator": 225,
+          "percent": 2.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426828/",
+        "location": "RESULTS › Safety",
+        "text": "Both fatal COVID-19 events occurred in the atezolizumab group; any-grade and grade 3-4 COVID-19 infections occurred with a similar incidence in the placebo and atezolizumab groups, in the neoadjuvant (any-grade: n = 5/225 [2.2%] v 2/226 [0.9%]; grade 3-4: 0 v 0) and adjuvant (6/215 [2.8%] v 5/216 [2.3%]; 0 v 0) phases."
+      }
+    },
+    {
+      "id": "35763704-covid19-adjuvant",
+      "cohort": "p642-impassion050-safety-adj",
+      "kind": "observed-proportion",
+      "endpoint": "Any-grade COVID-19 infection during adjuvant phase",
+      "endpointType": "safety",
+      "population": "IMpassion050 adjuvant safety population (n = 431)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE version 5.0 during the adjuvant phase; grade 3-4 COVID-19 events were 0 in both groups",
+      "groups": [
+        {
+          "group": "Atezolizumab plus ddAC-PacPH",
+          "numerator": 5,
+          "denominator": 216,
+          "percent": 2.3
+        },
+        {
+          "group": "Placebo plus ddAC-PacPH",
+          "numerator": 6,
+          "denominator": 215,
+          "percent": 2.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426828/",
+        "location": "RESULTS › Safety",
+        "text": "Both fatal COVID-19 events occurred in the atezolizumab group; any-grade and grade 3-4 COVID-19 infections occurred with a similar incidence in the placebo and atezolizumab groups, in the neoadjuvant (any-grade: n = 5/225 [2.2%] v 2/226 [0.9%]; grade 3-4: 0 v 0) and adjuvant (6/215 [2.8%] v 5/216 [2.3%]; 0 v 0) phases."
+      }
+    }
+  ],
+  "35749631": [
+    {
+      "id": "35749631-factc-toi-1y-5fu",
+      "cohort": "p642-nsabp-r04-hrqol",
+      "kind": "continuous-summary",
+      "endpoint": "FACT-C Trial Outcome Index score at 1 year postsurgery (5-FU arm)",
+      "endpointType": "patient-reported",
+      "population": "NSABP R-04 HRQOL analytic sample with stage II-III resectable rectal cancer assigned to neoadjuvant 5-FU plus radiotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "nAnalysed": 1040,
+      "measure": "FACT-C Trial Outcome Index (range 0-84; higher = better HRQOL)",
+      "timepoint": "1 year postsurgery",
+      "groups": [
+        {
+          "group": "5-FU plus radiotherapy",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 57.8,
+            "spread": {
+              "type": "sd",
+              "value": 12.8
+            }
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "Outcome | Baseline a (n = 1373) | Post‐RT a (n = 1314) | 1 y PS a (n = 1040) | Change scores over time b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9540677/",
+        "location": "TABLE 3, FACT-C TOI, 5-FU",
+        "text": "5‐FU | 59.4 a (12.7) | 50.8 a (15.0) | 57.8 a (12.8) | –8.7 d [0.7] | −1.7 [0.1] | 7.0 d [0.6]"
+      },
+      "context": {
+        "location": "TABLE 3, footnote",
+        "text": "Note: Results are least‐square means (SD) by treatment group from mixed effect models (baseline, postradiotherapy [RT], and 1‐year postsurgery [PS]) and their change scores over time with effect sizes (ES = unadjusted change score/BL [SD])."
+      }
+    },
+    {
+      "id": "35749631-factc-toi-1y-5fu-oxa",
+      "cohort": "p642-nsabp-r04-hrqol",
+      "kind": "continuous-summary",
+      "endpoint": "FACT-C Trial Outcome Index score at 1 year postsurgery (5-FU plus oxaliplatin arm)",
+      "endpointType": "patient-reported",
+      "population": "NSABP R-04 HRQOL analytic sample with stage II-III resectable rectal cancer assigned to neoadjuvant 5-FU plus oxaliplatin and radiotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "nAnalysed": 1040,
+      "measure": "FACT-C Trial Outcome Index (range 0-84; higher = better HRQOL)",
+      "timepoint": "1 year postsurgery",
+      "groups": [
+        {
+          "group": "5-FU plus oxaliplatin and radiotherapy",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 56.5,
+            "spread": {
+              "type": "sd",
+              "value": 13.1
+            }
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "Outcome | Baseline a (n = 1373) | Post‐RT a (n = 1314) | 1 y PS a (n = 1040) | Change scores over time b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9540677/",
+        "location": "TABLE 3, FACT-C TOI, 5-FU + OXA",
+        "text": "5‐FU + OXA | 58.1 a (12.1) | 47.0 b (15.1) | 56.5 a (13.1) | −11.1 d [0.9] | −1.6 [0.1] | 9.6 d [0.8]"
+      },
+      "context": {
+        "location": "TABLE 3, footnote",
+        "text": "Note: Results are least‐square means (SD) by treatment group from mixed effect models (baseline, postradiotherapy [RT], and 1‐year postsurgery [PS]) and their change scores over time with effect sizes (ES = unadjusted change score/BL [SD])."
+      }
+    },
+    {
+      "id": "35749631-factc-toi-1y-cape",
+      "cohort": "p642-nsabp-r04-hrqol",
+      "kind": "continuous-summary",
+      "endpoint": "FACT-C Trial Outcome Index score at 1 year postsurgery (capecitabine arm)",
+      "endpointType": "patient-reported",
+      "population": "NSABP R-04 HRQOL analytic sample with stage II-III resectable rectal cancer assigned to neoadjuvant capecitabine plus radiotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "nAnalysed": 1040,
+      "measure": "FACT-C Trial Outcome Index (range 0-84; higher = better HRQOL)",
+      "timepoint": "1 year postsurgery",
+      "groups": [
+        {
+          "group": "Capecitabine plus radiotherapy",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 56.8,
+            "spread": {
+              "type": "sd",
+              "value": 13.3
+            }
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "Outcome | Baseline a (n = 1373) | Post‐RT a (n = 1314) | 1 y PS a (n = 1040) | Change scores over time b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9540677/",
+        "location": "TABLE 3, FACT-C TOI, CAPE",
+        "text": "CAPE | 58.7 a (13.3) | 49.2 ac (14.8) | 56.8 a (13.3) | −9.5 d [0.7] | −1.9 d [0.1] | 7.5 d [0.6]"
+      },
+      "context": {
+        "location": "TABLE 3, footnote",
+        "text": "Note: Results are least‐square means (SD) by treatment group from mixed effect models (baseline, postradiotherapy [RT], and 1‐year postsurgery [PS]) and their change scores over time with effect sizes (ES = unadjusted change score/BL [SD])."
+      }
+    },
+    {
+      "id": "35749631-factc-toi-1y-cape-oxa",
+      "cohort": "p642-nsabp-r04-hrqol",
+      "kind": "continuous-summary",
+      "endpoint": "FACT-C Trial Outcome Index score at 1 year postsurgery (capecitabine plus oxaliplatin arm)",
+      "endpointType": "patient-reported",
+      "population": "NSABP R-04 HRQOL analytic sample with stage II-III resectable rectal cancer assigned to neoadjuvant capecitabine plus oxaliplatin and radiotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "nAnalysed": 1040,
+      "measure": "FACT-C Trial Outcome Index (range 0-84; higher = better HRQOL)",
+      "timepoint": "1 year postsurgery",
+      "groups": [
+        {
+          "group": "Capecitabine plus oxaliplatin and radiotherapy",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 58.3,
+            "spread": {
+              "type": "sd",
+              "value": 12.4
+            }
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "Outcome | Baseline a (n = 1373) | Post‐RT a (n = 1314) | 1 y PS a (n = 1040) | Change scores over time b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9540677/",
+        "location": "TABLE 3, FACT-C TOI, CAPE+OXA",
+        "text": "CAPE+OXA | 59.5 a (13.3) | 47.3 bc (14.3) | 58.3 a (12.4) | −12.2 d [0.9] | −1.1 [0.0] | 11.1 a [0.9]"
+      },
+      "context": {
+        "location": "TABLE 3, footnote",
+        "text": "Note: Results are least‐square means (SD) by treatment group from mixed effect models (baseline, postradiotherapy [RT], and 1‐year postsurgery [PS]) and their change scores over time with effect sizes (ES = unadjusted change score/BL [SD])."
+      }
+    },
+    {
+      "id": "35749631-fact-ntx13-postrt-5fu",
+      "cohort": "p642-nsabp-r04-hrqol",
+      "kind": "continuous-summary",
+      "endpoint": "FACT-NTX13 neurotoxicity score after chemoradiotherapy (5-FU arm)",
+      "endpointType": "patient-reported",
+      "population": "NSABP R-04 HRQOL analytic sample with stage II-III resectable rectal cancer assigned to neoadjuvant 5-FU plus radiotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "nAnalysed": 1314,
+      "measure": "FACT-NTX13 (range 0-52; higher = greater neurotoxicity)",
+      "timepoint": "Post-radiotherapy",
+      "groups": [
+        {
+          "group": "5-FU plus radiotherapy",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 5.6,
+            "spread": {
+              "type": "sd",
+              "value": 5.1
+            }
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "Outcome | Baseline a (n = 1373) | Post‐RT a (n = 1314) | 1 y PS a (n = 1040) | Change scores over time b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9540677/",
+        "location": "TABLE 3, FACT-NTX13, 5-FU",
+        "text": "5‐FU | 4.7 a (4.6) | 5.6 c (5.1) | 12.2 b (10.4) | 0.9 [0.2] | 7.5 d [1.7] | 6.6 d [1.4]"
+      },
+      "context": {
+        "location": "TABLE 3, footnote",
+        "text": "Note: Results are least‐square means (SD) by treatment group from mixed effect models (baseline, postradiotherapy [RT], and 1‐year postsurgery [PS]) and their change scores over time with effect sizes (ES = unadjusted change score/BL [SD])."
+      }
+    },
+    {
+      "id": "35749631-fact-ntx13-postrt-5fu-oxa",
+      "cohort": "p642-nsabp-r04-hrqol",
+      "kind": "continuous-summary",
+      "endpoint": "FACT-NTX13 neurotoxicity score after chemoradiotherapy (5-FU plus oxaliplatin arm)",
+      "endpointType": "patient-reported",
+      "population": "NSABP R-04 HRQOL analytic sample with stage II-III resectable rectal cancer assigned to neoadjuvant 5-FU plus oxaliplatin and radiotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "nAnalysed": 1314,
+      "measure": "FACT-NTX13 (range 0-52; higher = greater neurotoxicity)",
+      "timepoint": "Post-radiotherapy",
+      "groups": [
+        {
+          "group": "5-FU plus oxaliplatin and radiotherapy",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 7.6,
+            "spread": {
+              "type": "sd",
+              "value": 6.3
+            }
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "Outcome | Baseline a (n = 1373) | Post‐RT a (n = 1314) | 1 y PS a (n = 1040) | Change scores over time b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9540677/",
+        "location": "TABLE 3, FACT-NTX13, 5-FU + OXA",
+        "text": "5‐FU + OXA | 4.6 a (4.4) | 7.6 ab (6.3) | 11.1 bc (9.3) | 3.0 d [0.7] | 6.5 d [1.5] | 3.5 d [0.8]"
+      },
+      "context": {
+        "location": "TABLE 3, footnote",
+        "text": "Note: Results are least‐square means (SD) by treatment group from mixed effect models (baseline, postradiotherapy [RT], and 1‐year postsurgery [PS]) and their change scores over time with effect sizes (ES = unadjusted change score/BL [SD])."
+      }
+    },
+    {
+      "id": "35749631-fact-ntx13-postrt-cape",
+      "cohort": "p642-nsabp-r04-hrqol",
+      "kind": "continuous-summary",
+      "endpoint": "FACT-NTX13 neurotoxicity score after chemoradiotherapy (capecitabine arm)",
+      "endpointType": "patient-reported",
+      "population": "NSABP R-04 HRQOL analytic sample with stage II-III resectable rectal cancer assigned to neoadjuvant capecitabine plus radiotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "nAnalysed": 1314,
+      "measure": "FACT-NTX13 (range 0-52; higher = greater neurotoxicity)",
+      "timepoint": "Post-radiotherapy",
+      "groups": [
+        {
+          "group": "Capecitabine plus radiotherapy",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 6.7,
+            "spread": {
+              "type": "sd",
+              "value": 7.0
+            }
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "Outcome | Baseline a (n = 1373) | Post‐RT a (n = 1314) | 1 y PS a (n = 1040) | Change scores over time b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9540677/",
+        "location": "TABLE 3, FACT-NTX13, CAPE",
+        "text": "CAPE | 5.2 a (5.8) | 6.7 bc (7.0) | 13.9 a (11.5) | 1.6 d [0.3] | 8.7 d [1.5] | 7.1 d [1.2]"
+      },
+      "context": {
+        "location": "TABLE 3, footnote",
+        "text": "Note: Results are least‐square means (SD) by treatment group from mixed effect models (baseline, postradiotherapy [RT], and 1‐year postsurgery [PS]) and their change scores over time with effect sizes (ES = unadjusted change score/BL [SD])."
+      }
+    },
+    {
+      "id": "35749631-fact-ntx13-postrt-cape-oxa",
+      "cohort": "p642-nsabp-r04-hrqol",
+      "kind": "continuous-summary",
+      "endpoint": "FACT-NTX13 neurotoxicity score after chemoradiotherapy (capecitabine plus oxaliplatin arm)",
+      "endpointType": "patient-reported",
+      "population": "NSABP R-04 HRQOL analytic sample with stage II-III resectable rectal cancer assigned to neoadjuvant capecitabine plus oxaliplatin and radiotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "nAnalysed": 1314,
+      "measure": "FACT-NTX13 (range 0-52; higher = greater neurotoxicity)",
+      "timepoint": "Post-radiotherapy",
+      "groups": [
+        {
+          "group": "Capecitabine plus oxaliplatin and radiotherapy",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 8.1,
+            "spread": {
+              "type": "sd",
+              "value": 6.3
+            }
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "Outcome | Baseline a (n = 1373) | Post‐RT a (n = 1314) | 1 y PS a (n = 1040) | Change scores over time b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9540677/",
+        "location": "TABLE 3, FACT-NTX13, CAPE+OXA",
+        "text": "CAPE+OXA | 4.1 a (4.0) | 8.1 a (6.3) | 10.0 c (9.1) | 3.9 d [1.0] | 5.9 d [1.5] | 2.0 d [0.5]"
+      },
+      "context": {
+        "location": "TABLE 3, footnote",
+        "text": "Note: Results are least‐square means (SD) by treatment group from mixed effect models (baseline, postradiotherapy [RT], and 1‐year postsurgery [PS]) and their change scores over time with effect sizes (ES = unadjusted change score/BL [SD])."
+      }
+    },
+    {
+      "id": "35749631-sf36-pcs-5y-treatment",
+      "cohort": "p642-nsabp-r04-5yr",
+      "kind": "comparison-test",
+      "endpoint": "Adjusted 5-year SF-36 v2 Physical Component Summary score across treatment arms (Model 2)",
+      "endpointType": "patient-reported",
+      "population": "NSABP R-04 5-year survivorship HRQOL subsample (Model 2, n = 336)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "nAnalysed": 336,
+      "adjustment": "adjusted",
+      "groups": [
+        "5-FU",
+        "5-FU + OXA",
+        "CAPE",
+        "CAPE+OXA"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.025,
+        "relation": "equal",
+        "test": "ANOVA F-test (Model 2)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9540677/",
+        "location": "TABLE 4, Treatment, Test",
+        "text": "Test |  | F = 3.15, p = .025 | F = 2.82, p = .039 |  | F = 0.71, p = .544 | F = 0.61, p = .609"
+      },
+      "context": {
+        "location": "RESULTS › Long‐term survivorship outcomes at 5 years; TABLE 4",
+        "text": "Interestingly, in Model 2, chemotherapy treatment arm predicted differences in PCS (p = .03), with patients who received CAPE having the lowest score at the 5‐year assessment. … Model 2 F = 2.92 … n = 336"
+      }
+    },
+    {
+      "id": "35749631-sf36-mcs-5y-treatment",
+      "cohort": "p642-nsabp-r04-5yr",
+      "kind": "comparison-test",
+      "endpoint": "Adjusted 5-year SF-36 v2 Mental Component Summary score across treatment arms (Model 2)",
+      "endpointType": "patient-reported",
+      "population": "NSABP R-04 5-year survivorship HRQOL subsample (Model 2, n = 336)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "nAnalysed": 336,
+      "adjustment": "adjusted",
+      "groups": [
+        "5-FU",
+        "5-FU + OXA",
+        "CAPE",
+        "CAPE+OXA"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.544,
+        "relation": "equal",
+        "test": "ANOVA F-test (Model 2)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9540677/",
+        "location": "TABLE 4, Treatment, Test",
+        "text": "Test |  | F = 3.15, p = .025 | F = 2.82, p = .039 |  | F = 0.71, p = .544 | F = 0.61, p = .609"
+      },
+      "context": {
+        "location": "RESULTS › Long‐term survivorship outcomes at 5 years; TABLE 4",
+        "text": "Treatment regimen was not associated with MCS; however, 1‐year FACT‐C TOI scores were strongly associated with 5‐year MCS (p < .0001). … Model 2 F = 1.97 … n = 336"
+      }
+    }
+  ],
+  "35771891": [
+    {
+      "id": "35771891-hb-change-preop",
+      "cohort": "p642-fung-iron-itt",
+      "kind": "continuous-summary",
+      "endpoint": "Mean haemoglobin concentration change from baseline to before surgery",
+      "endpointType": "biomarker",
+      "population": "Adults with colorectal cancer and iron deficiency anaemia scheduled for elective curative resection (N = 40)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "measure": "Haemoglobin concentration change from baseline to before surgery",
+      "measureUnit": "g/L",
+      "timepoint": "Before surgery (median 23 days after iron infusion)",
+      "groups": [
+        {
+          "group": "Intravenous iron isomaltoside",
+          "n": 20,
+          "summary": {
+            "statistic": "mean",
+            "value": 7.8,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 3.2,
+              "upper": 12.3
+            }
+          }
+        },
+        {
+          "group": "Usual preoperative care",
+          "n": 20,
+          "summary": {
+            "statistic": "mean",
+            "value": 1.7,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -1.9,
+              "upper": 5.3
+            }
+          }
+        }
+      ],
+      "referenceGroup": "Usual preoperative care",
+      "difference": {
+        "value": 6.1,
+        "direction": "increase",
+        "comparison": "Intravenous iron isomaltoside minus usual preoperative care",
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.3,
+          "upper": 11.8
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9246107/",
+        "location": "Results",
+        "text": "The mean haemoglobin change from baseline to before surgery was higher in the iron isomaltoside group (7.8, 95% CI: 3.2 to 12.3 g.l-1) than the control group (1.7, 95% CI: -1.9 to 5.3 g.l-1) [mean difference 6.1, 95% CI: 0.3 to 11.8 g.l-1; P = 0.040; Fig 2]."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Forty patients were randomised to receive either intravenous iron isomaltoside infusion (treatment group, n = 20) or usual care (control group, n = 20) (Fig 1)."
+      }
+    },
+    {
+      "id": "35771891-ferritin-change-preop",
+      "cohort": "p642-fung-iron-itt",
+      "kind": "score-difference",
+      "endpoint": "Serum ferritin concentration change from baseline to before surgery",
+      "endpointType": "biomarker",
+      "population": "Adults with colorectal cancer and iron deficiency anaemia scheduled for elective curative resection (N = 40)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "instrument": "Serum ferritin concentration",
+      "measureUnit": "μg/L",
+      "timepoint": "Before surgery",
+      "group": "Intravenous iron isomaltoside",
+      "referenceGroup": "Usual preoperative care",
+      "difference": 296.9,
+      "direction": "higher",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 200.6,
+        "upper": 393.2
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9246107/",
+        "location": "Results",
+        "text": "The ferritin change from baseline to before surgery between groups was large in favour of the iron isomaltoside group (mean difference 296.9, 95% CI: 200.6 to 393.2 μg.l-1; P < 0.001; Fig 3]."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Forty patients were randomised to receive either intravenous iron isomaltoside infusion (treatment group, n = 20) or usual care (control group, n = 20) (Fig 1)."
+      }
+    },
+    {
+      "id": "35771891-tsat-overall-diff",
+      "cohort": "p642-fung-iron-itt",
+      "kind": "score-difference",
+      "endpoint": "Overall perioperative transferrin saturation difference",
+      "endpointType": "biomarker",
+      "population": "Adults with colorectal cancer and iron deficiency anaemia scheduled for elective curative resection (N = 40)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "instrument": "Transferrin saturation",
+      "measureUnit": "%",
+      "timepoint": "Perioperative period (baseline to hospital discharge)",
+      "group": "Intravenous iron isomaltoside",
+      "referenceGroup": "Usual preoperative care",
+      "difference": 4.8,
+      "direction": "higher",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.8,
+        "upper": 7.8
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9246107/",
+        "location": "Results",
+        "text": "There were significant perioperative changes in transferrin saturation over time between the treatment and control groups (group*time interaction P < 0.001). The overall mean difference in transferrin saturation concentration between the iron isomaltoside and control groups was 4.8% (95% CI: 1.8% to 7.8%)."
+      }
+    },
+    {
+      "id": "35771891-rbc-transfusion-perioperative",
+      "cohort": "p642-fung-iron-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Perioperative packed red blood cell transfusion",
+      "endpointType": "clinical",
+      "population": "Adults with colorectal cancer and iron deficiency anaemia scheduled for elective curative resection (N = 40)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Patients requiring packed red blood cell transfusion during the perioperative period",
+      "groups": [
+        {
+          "group": "Intravenous iron isomaltoside",
+          "numerator": 2,
+          "denominator": 20,
+          "percent": 10
+        },
+        {
+          "group": "Usual preoperative care",
+          "numerator": 6,
+          "denominator": 20,
+          "percent": 30
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.235,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9246107/",
+        "location": "Results",
+        "text": "The number of patients who needed packed red blood cells transfusions during the perioperative period was 2 (10%) in the iron isomaltoside group and 6 (30%) in the control group (p = 0.235)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Forty patients were randomised to receive either intravenous iron isomaltoside infusion (treatment group, n = 20) or usual care (control group, n = 20) (Fig 1)."
+      }
+    },
+    {
+      "id": "35771891-surgical-complications-any",
+      "cohort": "p642-fung-iron-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Any postoperative surgical complication",
+      "endpointType": "safety",
+      "population": "Adults with colorectal cancer and iron deficiency anaemia scheduled for elective curative resection (N = 40)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Postoperative surgical complications recorded in Table 2",
+      "groups": [
+        {
+          "group": "Intravenous iron isomaltoside",
+          "numerator": 11,
+          "denominator": 20,
+          "percent": 55
+        },
+        {
+          "group": "Usual preoperative care",
+          "numerator": 8,
+          "denominator": 20,
+          "percent": 40
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.342,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Iron therapy (n = 20) | Usual care (n = 20) | P value"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9246107/",
+        "location": "Table 2, Surgical complications, Any",
+        "text": "Any | 11 (55%) | 8 (40%) | 0.342"
+      }
+    },
+    {
+      "id": "35771891-qor15-median",
+      "cohort": "p642-fung-iron-itt",
+      "kind": "continuous-summary",
+      "endpoint": "Postoperative 15-item Quality of Recovery (QoR-15) score",
+      "endpointType": "patient-reported",
+      "population": "Adults with colorectal cancer and iron deficiency anaemia scheduled for elective curative resection (N = 40)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "measure": "QoR-15 score (0-150; higher = better recovery)",
+      "groups": [
+        {
+          "group": "Intravenous iron isomaltoside",
+          "n": 20,
+          "summary": {
+            "statistic": "median",
+            "value": 107,
+            "spread": {
+              "type": "iqr",
+              "lower": 100,
+              "upper": 124
+            }
+          }
+        },
+        {
+          "group": "Usual preoperative care",
+          "n": 20,
+          "summary": {
+            "statistic": "median",
+            "value": 115,
+            "spread": {
+              "type": "iqr",
+              "lower": 103,
+              "upper": 125
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.547,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Mann-Whitney U"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Iron therapy (n = 20) | Usual care (n = 20) | P value"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9246107/",
+        "location": "Table 2, Median (IQR) QoR-15 score",
+        "text": "Median (IQR) QoR-15 score (0–150) | 107 (100–124) | 115 (103–125) | 0.547"
+      }
+    },
+    {
+      "id": "35771891-poor-recovery-qor15",
+      "cohort": "p642-fung-iron-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Poor postoperative recovery (QoR-15 score < 118)",
+      "endpointType": "patient-reported",
+      "population": "Adults with colorectal cancer and iron deficiency anaemia scheduled for elective curative resection (N = 40)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "QoR-15 score below 118",
+      "groups": [
+        {
+          "group": "Intravenous iron isomaltoside",
+          "numerator": 13,
+          "denominator": 20
+        },
+        {
+          "group": "Usual preoperative care",
+          "numerator": 11,
+          "denominator": 20
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.748,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9246107/",
+        "location": "Results",
+        "text": "The proportion of poor recovery (QoR-15 <118) was similar between the treatment (13/20) and control (11/20) groups (P = 0.748)."
+      }
+    },
+    {
+      "id": "35771891-dah30",
+      "cohort": "p642-fung-iron-itt",
+      "kind": "continuous-summary",
+      "endpoint": "Days alive and at home within 30 days after surgery (DAH30)",
+      "endpointType": "clinical",
+      "population": "Adults with colorectal cancer and iron deficiency anaemia scheduled for elective curative resection (N = 40)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "measure": "Days alive and at home within 30 days of surgery (DAH30)",
+      "measureUnit": "days",
+      "groups": [
+        {
+          "group": "Intravenous iron isomaltoside",
+          "n": 20,
+          "summary": {
+            "statistic": "median",
+            "value": 20,
+            "spread": {
+              "type": "iqr",
+              "lower": 10,
+              "upper": 25
+            }
+          }
+        },
+        {
+          "group": "Usual preoperative care",
+          "n": 20,
+          "summary": {
+            "statistic": "median",
+            "value": 23,
+            "spread": {
+              "type": "iqr",
+              "lower": 20,
+              "upper": 25
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.461,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Mann-Whitney U"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Iron therapy (n = 20) | Usual care (n = 20) | P value"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9246107/",
+        "location": "Table 2, DAH30",
+        "text": "DAH30; days | 20 (10–25) | 23 (20–25) | 0.461"
+      }
+    },
+    {
+      "id": "35771891-surgical-complication-grade3",
+      "cohort": "p642-fung-iron-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 postoperative surgical complication",
+      "endpointType": "safety",
+      "population": "Adults with colorectal cancer and iron deficiency anaemia scheduled for elective curative resection (N = 40)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Grade 3 surgical complication recorded in Table 2 (aspiration pneumonia, sepsis, and ileus requiring ICU admission)",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Intravenous iron isomaltoside",
+          "numerator": 1,
+          "denominator": 20
+        },
+        {
+          "group": "Usual preoperative care",
+          "numerator": 0,
+          "denominator": 20
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Iron therapy (n = 20) | Usual care (n = 20) | P value"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9246107/",
+        "location": "Table 2, Surgical complication grade, 3",
+        "text": "3 | 1 | 0 | "
+      }
+    }
+  ]
+}

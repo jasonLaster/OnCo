@@ -1,0 +1,45 @@
+{
+  "pmid": "35763704",
+  "reviewedBy": "Antigravity (Gemini)",
+  "groups": {
+    "Atezolizumab plus ddAC-PacPH": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "atezolizumab with ddAC-PacPH",
+      "drugIds": [
+        "atezolizumab",
+        "doxorubicin",
+        "cyclophosphamide",
+        "paclitaxel",
+        "pertuzumab",
+        "trastuzumab"
+      ],
+      "evidence": "Eligible patients were randomly assigned 1:1 using a permuted-block method to receive intravenous (IV) atezolizumab or placebo, with neoadjuvant dose-dense doxorubicin and cyclophosphamide, followed by paclitaxel and PH (ddAC-PacPH; Data Supplement, online only)."
+    },
+    "Placebo plus ddAC-PacPH": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo with ddAC-PacPH",
+      "drugIds": [
+        "doxorubicin",
+        "cyclophosphamide",
+        "paclitaxel",
+        "pertuzumab",
+        "trastuzumab"
+      ],
+      "evidence": "Eligible patients were randomly assigned 1:1 using a permuted-block method to receive intravenous (IV) atezolizumab or placebo, with neoadjuvant dose-dense doxorubicin and cyclophosphamide, followed by paclitaxel and PH (ddAC-PacPH; Data Supplement, online only)."
+    }
+  },
+  "endpoints": {
+    "Any-grade COVID-19 infection during neoadjuvant phase": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Both fatal COVID-19 events occurred in the atezolizumab group; any-grade and grade 3-4 COVID-19 infections occurred with a similar incidence in the placebo and atezolizumab groups, in the neoadjuvant (any-grade: n = 5/225 [2.2%] v 2/226 [0.9%]; grade 3-4: 0 v 0) and adjuvant (6/215 [2.8%] v 5/216 [2.3%]; 0 v 0) phases."
+    },
+    "Any-grade COVID-19 infection during adjuvant phase": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Both fatal COVID-19 events occurred in the atezolizumab group; any-grade and grade 3-4 COVID-19 infections occurred with a similar incidence in the placebo and atezolizumab groups, in the neoadjuvant (any-grade: n = 5/225 [2.2%] v 2/226 [0.9%]; grade 3-4: 0 v 0) and adjuvant (6/215 [2.8%] v 5/216 [2.3%]; 0 v 0) phases."
+    }
+  }
+}

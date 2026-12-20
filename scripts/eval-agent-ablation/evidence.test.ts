@@ -744,3 +744,22 @@ test("a reversal freezes one question and isolates both held-out replies", async
     expect(missed.result).not.toContain(chart.replies[0]);
   }
 });
+
+test("disclosure retry freezes the exact prompt and excludes answered or writable sessions", async () => {
+  const { createHash } = await import("node:crypto");
+  const { undisclosed } = await import("./reversal-replay");
+  const { reversals } = await import("./reversal");
+  const { chartPrompt } = await import("./charts");
+  const answer = "My prediction\nASK Will the date change?";
+  const row = {
+    id:reversals[0].id, arm:"entities", modelIds:["gemini-4-neon-medium"],
+    question:chartPrompt(reversals[0]), result:"## Before disclosure\n\n"+answer,
+    systemHash:createHash("sha256").update(systemPrompt("entities")).digest("hex"),
+    fork:{ask:"Will the date change?",matched:false,branches:[]},
+  };
+  const data = {set:"reversal", model:"neon-medium", sessionKind:"eval", revision:"rev", results:[row]};
+  expect([...undisclosed(data,"rev").values()]).toEqual([answer]);
+  expect(() => undisclosed({...data,sessionGraph:true},"rev")).toThrow();
+  expect(() => undisclosed({...data,results:[{...row,question:"different"}]},"rev")).toThrow();
+  expect(undisclosed({...data,results:[{...row,fork:{...row.fork,matched:true}}]},"rev").size).toBe(0);
+});

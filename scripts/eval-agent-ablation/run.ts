@@ -115,7 +115,7 @@ export async function invokeAgy(dir: string, modelId: string, prompt: string, en
   };
 }
 
-async function runOne(task: Task | Decision | Chart, arm: Condition, model: string, root: string, out: string, lookups?: number, writable = false) {
+async function runOne(task: Task | Decision | Chart, arm: Condition, model: string, root: string, out: string, lookups?: number, writable = false, frozen?: string) {
   const session = writable && permission(arm) === "full-graph" ? randomUUID() : undefined;
   const key = arm + "-" + task.id;
   const cwd = join(root, "sandbox", key);
@@ -135,7 +135,12 @@ async function runOne(task: Task | Decision | Chart, arm: Condition, model: stri
   try {
     let data: z.infer<typeof response>;
     let modelIds: string[];
-    if (useAgy) {
+    if (frozen !== undefined) {
+      // The original receipt owns its tools and latency. Only measure the
+      // new branches here. Do not give the model a chance to change its ask.
+      data = { result: frozen, is_error: false, total_cost_usd: 0, usage: {}, num_turns: 0, duration_ms: 0 };
+      modelIds = [agyModelId(model)];
+    } else if (useAgy) {
       setupAgySandbox(cwd, systemPrompt(arm, lookups, !!session), arm, log, lookups, !!chart || clinicalCase(task.category), permission(arm) === "bare", session);
       const outAgy = await invokeAgy(cwd, agyModelId(model), question, env, 300_000);
       ({ modelIds, ...data } = outAgy);
@@ -230,7 +235,7 @@ async function main() {
   } });
   if (v.unlimited && v.set !== "research") throw Error("Use --unlimited only with --set research");
   const lookups = v.set === "research" && !v.unlimited ? researchLimit : undefined;
-  if (v["from-run"]) {
+  if (v["from-run"] && v.set !== "reversal") {
     if (v["session-graph"] || v.set !== "decisions" || v.case || v.limit || v.out || process.argv.slice(2).some(arg =>
       /^--(?:model|arms|concurrency)(=|$)/.test(arg))) throw Error("Use --set decisions --from-run KEY by itself");
     const report = await (await import("./decision-replay")).fromRun(v["from-run"]);
@@ -266,13 +271,25 @@ async function main() {
   const out = v.out ? resolve(v.out) : join(root, "output");
   mkdirSync(out, { recursive: true, mode: 0o700 });
   const jobs = schedule(bank.slice(0, limit), selected, studies);
+  const frozen = new Map<string, string>();
+  if (v["from-run"]) {
+    if (v["session-graph"] || v.limit || !v.case || !v.arms) throw Error("Specify the blocked reversal controls with --case and --arms");
+    const { blockedAnswers } = await import("./reversal-replay");
+    const answers = await blockedAnswers(v["from-run"]);
+    for (const {task, arm} of jobs) {
+      const name = arm + "/" + task.id;
+      const initial = answers.get(name);
+      if (!initial) throw Error("No matching undisclosed control");
+      frozen.set(name, initial);
+    }
+  }
   for (const file of ["results.json", "REPORT.md", ...jobs.map(j => j.arm + "-" + j.task.id + ".jsonl")]) {
     if (existsSync(join(out, file))) throw new Error("Output already exists. Choose a fresh --out directory.");
   }
   const { stdout: revision } = await execute("git", ["rev-parse", "HEAD"], { cwd: fileURLToPath(new URL(".", import.meta.url)) });
   const results: Awaited<ReturnType<typeof runOne>>[] = [];
   let next = 0;
-  const meta = { revision: revision.trim(), model, set: v.set, planned: jobs.length, sessionKind: "eval", sessionGraph: v["session-graph"], graphSkill: selected.includes("full-graph"),
+  const meta = { replayOf: v["from-run"], revision: revision.trim(), model, set: v.set, planned: jobs.length, sessionKind: "eval", sessionGraph: v["session-graph"], graphSkill: selected.includes("full-graph"),
     lookupLimit: lookups, citationPolicy: v.set === "reversal" || v.set === "complex" || v.set === "holdout" || v.set === "charts" ? "reference-coverage" : studies ? "source-roles" : v.set === "decisions" ? "scenario-sources" : "task-allowlist" };
   console.log("Output", out);
   if (v.set === "research") console.log("Evidence calls per answer", lookups ?? "unlimited");
@@ -281,7 +298,7 @@ async function main() {
     while (next < jobs.length) {
       const index = next++;
       const { task, arm } = jobs[index];
-      const r = results[index] = await runOne(task, arm, model, root, out, lookups, v["session-graph"]);
+      const r = results[index] = await runOne(task, arm, model, root, out, lookups, v["session-graph"], frozen.get(arm + "/" + task.id));
       console.log(arm, task.id, r.error ?? (r.grade.overallPass ? "PASS" : "FAIL"), r.toolCalls ?? 0, "calls");
       const done: Result[] = results.filter(Boolean);
       const summary = summarizeRun(done);

@@ -37,7 +37,7 @@ export const papersPool606: PaperInput[] = [
     year: 2025,
     pmid: "40229998",
     doi: "10.1002/wjs.12587",
-    trialRegistryId: "NCT03986268",
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT03986268", relation: "primary-study", statedIn: "abstract", note: "ClinicalTrials.gov lists NON_RANDOMIZED with actual enrolment 64 (completed December 2020), differing from the 227-patient 2019 to 2023 cohort in this article." }],
     tldr: "In a single-centre study of 227 women receiving chemotherapy before breast cancer surgery, weekly high-dose vitamin D3 was associated with a higher breast pathological complete response rate than no supplementation, while 5-year survival differences did not reach statistical significance.",
     summary: "Researchers in Istanbul enrolled 237 women with stage I to III breast cancer receiving neoadjuvant systemic therapy and analysed 227 who completed follow-up through surgery. Participants were allocated 1:1 in order of clinic admission to weekly oral vitamin D3 (50,000 IU) during chemotherapy (114 patients) or no supplementation (113 patients).",
     sampleFlow: [
@@ -74,7 +74,7 @@ export const papersPool606: PaperInput[] = [
     year: 2026,
     pmid: "42531804",
     doi: "10.1016/j.esmoop.2026.108334",
-    trialRegistryId: "NCT03017573",
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT03017573", relation: "parent-trial", statedIn: "methods" }],
     tldr: "In 86 women with early triple-negative breast cancer treated with chemotherapy before surgery, detecting circulating tumour DNA after neoadjuvant therapy strongly predicted distant relapse, including among patients without a pathological complete response.",
     summary: "Researchers at Institut Curie retrospectively analysed 286 plasma samples from 86 women with stage I to III triple-negative breast cancer enrolled in the prospective SCANDARE biobanking study (NCT03017573) using an ultrasensitive, whole-genome, tumour-informed circulating tumour DNA assay tracking up to 1,800 somatic variants. Most patients received standard neoadjuvant chemotherapy without immunotherapy.",
     sampleFlow: [
@@ -112,7 +112,7 @@ export const papersPool606: PaperInput[] = [
     year: 2025,
     pmid: "40116350",
     doi: "10.1158/1078-0432.CCR-24-3145",
-    trialRegistryId: "NCT02124902",
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT02124902", relation: "parent-trial", statedIn: "multiple" }],
     tldr: "In 119 women with stage II to III triple-negative breast cancer treated with neoadjuvant docetaxel and carboplatin, a tissue-free blood test detected post-surgical circulating tumour DNA with 83% sensitivity and 98.6% patient-level specificity for distant recurrence.",
     summary: "Researchers at Washington University in St. Louis evaluated a tissue-free epigenomic circulating tumour DNA assay (Guardant Reveal) on 452 quality-control-passing plasma samples from 119 women with stage II to III triple-negative breast cancer enrolled in clinical trial NCT02124902, with a median follow-up of 50 months (range 7 to 101 months).",
     sampleFlow: [

@@ -107,6 +107,7 @@ function cleanToolSteps(row) {
       typeof sz?.originalBytes === "number" && Number.isFinite(sz.originalBytes) ? sz.originalBytes : undefined;
     const stepReads = flattenIds(Array.isArray(tr?.readIds) ? tr.readIds : Array.isArray(rawReads[i]) ? rawReads[i] : typeof rawReads[i] === "string" ? [rawReads[i]] : [], 24);
     const target = cleanTarget(tr?.target);
+    if (tool === "get_claim" && target?.id && !target.claimId) target.claimId = target.id;
     steps.push({
       index: i + 1,
       tool,
@@ -157,7 +158,7 @@ function armSort(a, b) {
  * Extract a sanitized public view of an archived agent-ablation report.
  * Strips local filesystem audit paths, cost metadata, and any unallowlisted fields.
  */
-export function extractPublicRunReport(raw, caseId) {
+export function extractPublicRunReport(raw, caseId, claims = []) {
   if (!raw || typeof raw !== "object" || !Array.isArray(raw.results)) return null;
   const rows = raw.results.filter(r => r && typeof r === "object" && typeof r.id === "string" && typeof r.arm === "string");
   if (!rows.length) return null;
@@ -177,6 +178,7 @@ export function extractPublicRunReport(raw, caseId) {
   }
 
   const meta = {
+    graphSkill: raw.graphSkill === true,
     model: typeof raw.model === "string" ? raw.model : undefined,
     set: typeof raw.set === "string" ? raw.set : undefined,
     revision: typeof raw.revision === "string" ? raw.revision : undefined,
@@ -198,6 +200,11 @@ export function extractPublicRunReport(raw, caseId) {
         telemetry: cleanTelemetry(row),
       }))
       .sort(armSort);
+    for (const [id, arm, index, claimId] of claims) {
+      if (id !== caseId || !/^[a-zA-Z0-9_.:-]{1,180}$/.test(claimId)) continue;
+      const step = arms.find(a => a.arm === arm)?.telemetry.toolSteps?.find(s => s.index === index);
+      if (step?.tool === "get_claim" && !step.target) step.target = { claimId };
+    }
     return {
       ...meta,
       caseDetail: {

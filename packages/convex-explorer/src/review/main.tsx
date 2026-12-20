@@ -110,7 +110,7 @@ function Loading() {
 }
 function Study({ path, q, change }: { path: string; q: URLSearchParams; change: (url: string) => void }) {
   const report = path === "/review";
-  const metric = q.get("score");
+
   const key = report ? holdout : path.slice("/review/".length);
   const id = q.get("case") || undefined;
   const receipt = useReceipt(key);
@@ -149,6 +149,7 @@ function Study({ path, q, change }: { path: string; q: URLSearchParams; change: 
       <Reader
         cases={receipt.cases}
         item={selected.caseDetail}
+        graphSkill={receipt.graphSkill}
         input={inputs?.find((x) => x.id === id)}
         path={path}
         q={q}
@@ -173,24 +174,10 @@ function Study({ path, q, change }: { path: string; q: URLSearchParams; change: 
           )}
         </div>
       )}
-      <Matrix
-        key={key}
-        cases={receipt.cases}
-        path={path}
-        metric={metric === "answerPass" || metric === "citationPass" ? metric : "overallPass"}
-        set={(m) => change(path + (m === "overallPass" ? "" : "?score=" + m))}
-      />
-      <details className="method">
-        <summary>What the columns mean</summary>
-        <p>
-          No tools uses the model alone. Papers adds search and excerpts. Entities opens records and extracted
-          results. Graph adds connections among claims, studies and decisions. Guided uses those same tools
-          with research instructions.
-        </p>
-        <a href={report ? runUrl(key) : "/evals/runs/" + key}>
-          {report ? "Open the holdout run" : "Original run record"} <ArrowUpRight />
-        </a>
-      </details>
+      <Matrix key={key} cases={receipt.cases} path={path} graphSkill={receipt.graphSkill} />
+      <a href={report ? runUrl(key) : "/evals/runs/" + key}>
+        {report ? "Open the holdout run" : "Original run record"} <ArrowUpRight />
+      </a>
       {report && <Story />}
     </>
   );

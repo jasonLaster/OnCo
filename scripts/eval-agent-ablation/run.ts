@@ -8,7 +8,7 @@ import { parseArgs, promisify } from "node:util";
 import { z } from "zod";
 import { agyJudgeModel, agyModelId, defaultModel, isAgyModel, models, reportedModels } from "./models";
 import { listTools } from "./mcp-server";
-import { available, conditions, isEvidenceSet, permission, researchLimit, schedule, systemPrompt, toolAudit, type Condition } from "./conditions";
+import { available, conditions, selectedArms, isEvidenceSet, permission, researchLimit, schedule, systemPrompt, toolAudit, type Condition } from "./conditions";
 import { createHash } from "node:crypto";
 import { tasks, type Task } from "./tasks";
 import { clinicalCase, decisions, type Decision } from "./decisions";
@@ -215,9 +215,8 @@ async function main() {
   }
   const model = z.enum(models).parse(v.model);
   const allowed = available(v.set!);
-  const selected = v.arms === undefined ? [...allowed] : [...new Set(v.arms.split(",").map(a => z.enum(conditions).parse(a)))];
+  const selected = v.arms === undefined ? [...allowed] : selectedArms(v.arms.split(",").map(a => z.enum(conditions).parse(a)));
   const studies = isEvidenceSet(v.set);
-  if (!studies && selected.includes("guided-graph")) throw Error("Use guided-graph with --set evidence, research, briefs, transfer, plans, judgment, pathways, charts, complex or holdout");
   const bank = selectTasks(v.set!, v.case);
   const limit = z.coerce.number().int().positive().parse(v.limit ?? bank.length);
   const concurrency = z.coerce.number().int().positive().parse(v.concurrency);
@@ -231,7 +230,7 @@ async function main() {
   const { stdout: revision } = await execute("git", ["rev-parse", "HEAD"], { cwd: fileURLToPath(new URL(".", import.meta.url)) });
   const results: Awaited<ReturnType<typeof runOne>>[] = [];
   let next = 0;
-  const meta = { revision: revision.trim(), model, set: v.set, planned: jobs.length,
+  const meta = { revision: revision.trim(), model, set: v.set, planned: jobs.length, graphSkill: selected.includes("full-graph"),
     lookupLimit: lookups, citationPolicy: v.set === "complex" || v.set === "holdout" || v.set === "charts" ? "reference-coverage" : studies ? "source-roles" : v.set === "decisions" ? "scenario-sources" : "task-allowlist" };
   console.log("Output", out);
   if (v.set === "research") console.log("Evidence calls per answer", lookups ?? "unlimited");

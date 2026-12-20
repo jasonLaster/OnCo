@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { arms, graphOnly, type Arm } from "./mcp-server";
 
-// A fifth experimental condition, not a fifth tool permission level.
+// Retain the fifth key for reading old reports. New runs always include the skill in Graph.
 export const conditions = [...arms, "guided-graph"] as const;
 export type Condition = typeof conditions[number];
 export const permission = (condition: Condition): Arm => condition === "guided-graph" ? "full-graph" : condition;
@@ -10,8 +10,13 @@ export function isEvidenceSet(set: unknown) {
   return set === "complex" || set === "holdout" || set === "charts" || set === "evidence" || set === "research" || set === "briefs" || set === "transfer" || set === "plans" || set === "judgment" || set === "pathways";
 }
 
-export function available(set: string) {
-  return isEvidenceSet(set) ? conditions : arms;
+export function available(_set: string) {
+  return arms;
+}
+
+// Older command lines can specify either spelling, or both. Schedule one graph answer.
+export function selectedArms(names: Condition[]) {
+  return [...new Set(names.map(permission))];
 }
 
 // Rotate the first condition so the guided run is not always scheduled last.
@@ -29,7 +34,7 @@ export const researchLimit = 8;
 export function systemPrompt(condition: Condition, limit?: number) {
   const base = limit === undefined ? instruction : instruction +
     " You have at most " + limit + " evidence tool calls in total if tools are available. Every request counts, including parallel, empty or rejected requests. Stop earlier if the evidence is sufficient.";
-  if (condition !== "guided-graph") return base;
+  if (permission(condition) !== "full-graph") return base;
   if (!guide) {
     const file = new URL("../../.claude/skills/use-onco-graph/SKILL.md", import.meta.url);
     const body = readFileSync(file, "utf8").replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "").trim();

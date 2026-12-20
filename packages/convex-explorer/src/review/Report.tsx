@@ -5,12 +5,13 @@ import {
   holdout,
   plans,
   runUrl,
-  metrics,
+  visibleArms,
+  armInfo,
   totals,
   label,
-  type Metric,
   type Scenario,
 } from "./model";
+import { Preview } from "./Preview";
 import { Wave } from "./Wave";
 
 export function Cover() {
@@ -22,7 +23,8 @@ export function Cover() {
       </div>
       <h1>Does the graph change the answer?</h1>
       <p>
-        Neon Medium passed one of six cases with entity lookup, two with the graph and five with guidance.
+        Neon Medium passed five of six cases with the graph and its research skill. With entity lookup it
+        passed one.
       </p>
     </section>
   );
@@ -31,36 +33,29 @@ export function Cover() {
 export function Matrix({
   cases,
   path,
-  metric = "overallPass",
-  set,
+  graphSkill = false,
 }: {
   cases: Scenario[];
   path: string;
-  metric?: Metric;
-  set?: (m: Metric) => void;
+  graphSkill?: boolean;
 }) {
-  const arms = Array.from(new Set(cases.flatMap((c) => c.arms.map((a) => a.arm))));
+  const arms = Array.from(new Set(visibleArms(cases.flatMap((c) => c.arms)).map((a) => a.arm)));
   return (
     <>
       <div className="tools">
         <span>
-          {cases.length} {cases.length === 1 ? "case" : "cases"}
+          Overall · {cases.length} {cases.length === 1 ? "case" : "cases"}
         </span>
-        <div className="switch" aria-label="Scoring rule" role="group">
-          {(Object.keys(metrics) as Metric[]).map((k) => (
-            <button key={k} aria-pressed={metric === k} onClick={() => set?.(k)}>
-              {metrics[k]}
-            </button>
-          ))}
-        </div>
       </div>
       <div className="matrix" style={{ "--arms": arms.length } as React.CSSProperties}>
         <div className="mhead">
           <strong>Clinical question</strong>
           {arms.map((arm) => (
             <div key={arm}>
-              {label(arm)}
-              <b>{totals(cases, arm, metric)}</b>
+              <Preview className="column-info" content={armInfo(arm, graphSkill)[1]}>
+                {label(arm, graphSkill)}
+                <b>{totals(cases, arm)}</b>
+              </Preview>
             </div>
           ))}
         </div>
@@ -72,14 +67,14 @@ export function Matrix({
             </a>
             {arms.map((arm) => {
               const a = c.arms.find((x) => x.arm === arm);
-              const score = a?.[metric];
+              const score = a?.overallPass;
               const result = score === true ? "Pass" : score === false ? "Miss" : "Unscored";
               return a ? (
                 <a
                   className={"tile " + result}
                   href={caseUrl(path, c.id, arm)}
-                  title={label(arm) + " · " + result}
-                  aria-label={c.title + " · " + label(arm) + " · " + result}
+                  title={label(arm, graphSkill) + " · " + result}
+                  aria-label={c.title + " · " + label(arm, graphSkill) + " · " + result}
                   key={arm}
                 >
                   {score === true ? <Check size={17} /> : score === false ? <Minus size={15} /> : "?"}
@@ -94,11 +89,6 @@ export function Matrix({
         ))}
       </div>
       <p className="note">
-        {metric === "overallPass"
-          ? "Overall uses the archived verdict. On patient charts, both reasoning and source coverage must pass."
-          : metric === "answerPass"
-            ? "Reasoning counts answers that passed the verifier’s content checks."
-            : "Sources counts answers with the required identifiers. A citation alone cannot verify a claim."}{" "}
         Select a question to compare answers or a cell to read one. Unscored answers are excluded from totals.
       </p>
     </>
@@ -138,21 +128,20 @@ export function Story() {
           <h2>Finding the papers was only part of the work.</h2>
           <p>
             A carpenter wanted to know how confident he could be about skipping a transplant. With no tools,
-            the answer missed all four required references. Paper search found three. Entities and Graph both
-            found all four, yet neither answer earned credit for what the evidence changed or what to do next.
+            the answer missed all four required references. Paper search found three. Entities found all four,
+            yet its answer earned no credit for what the evidence changed or what to do next.
           </p>
           <p>
-            Guided used the same graph. The skill asks the model to reconcile the chart, follow later reports,
+            Graph used the research skill. It asks the model to reconcile the chart, follow later reports,
             look for objections and bring the limits back into the answer. It passed every check here in 32
-            calls, three fewer than Graph.
+            calls.
           </p>
-          <a href={caseUrl("/review", "mcl-transplant", "full-graph", "guided-graph")}>
+          <a href={caseUrl("/review", "mcl-transplant", "entities", "guided-graph")}>
             Compare the two transplant answers <ArrowRight />
           </a>
           <p>
-            In the pancreatic case, the referral and infusion log told different stories. The graph answer
-            earned four checks. The distinction it missed was whether a gap in trial evidence rules out an
-            option.
+            In the pancreatic case, the referral and infusion log told different stories. The Graph answer
+            earned credit for distinguishing a gap in trial evidence from proof that an option is ruled out.
           </p>
           <a href={caseUrl("/review", "pancreatic-sequence")}>
             Read the surgery case <ArrowRight />
@@ -164,9 +153,9 @@ export function Story() {
           03 <span> / </span> The limit
         </aside>
         <div>
-          <h2>One case defeated all five approaches.</h2>
+          <h2>Every approach missed the same case.</h2>
           <p>
-            In the myeloma case, even the guided answer missed the check on uncertainty. The judge credited
+            In the myeloma case, even the Graph answer missed the check on uncertainty. The judge credited
             four reasoning checks and every required source.
           </p>
           <a href={caseUrl("/review", "myeloma-bcma", "guided-graph") + "&view=Grading"}>

@@ -25,9 +25,24 @@ const cases: Scenario[] = [
 describe("Evaluation reader", () => {
   it("keeps partial runs out of denominators and distinguishes grades", () => {
     const sample = [...cases, { ...cases[0]!, id: "p", arms: [] }];
-    expect(totals(sample, "bare", "overallPass")).toBe("0/1");
-    expect(totals(sample, "bare", "answerPass")).toBe("1/1");
-    expect(totals(sample, "full-graph", "answerPass")).toBe("—");
+    expect(totals(sample, "bare")).toBe("0/1");
+
+    expect(totals(sample, "unscored")).toBe("—");
+  });
+  it("shows only the skill-enabled graph score and keeps an overall miss even when reasoning passes", () => {
+    const paired = [
+      {
+        ...cases[0]!,
+        arms: [
+          ...cases[0]!.arms,
+          { arm: "guided-graph", overallPass: false, answerPass: true, hasResult: true, hasEvidence: true },
+        ],
+      },
+    ];
+    const html = renderToStaticMarkup(<Matrix cases={paired} path="/review" />);
+    expect(html).toContain("Graph · Miss");
+    expect(html).toContain("arm=guided-graph");
+    expect(html).not.toMatch(/arm=full-graph|Reasoning|Sources|Unguided/);
   });
   it("numbers evidence the same way as chart-grader", () => {
     expect(citedLines(" \r\n # Header\n\n  Highlight \n", [2, 4])).toEqual([{ n: 2, text: "Highlight" }]);

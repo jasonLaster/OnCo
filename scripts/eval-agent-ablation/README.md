@@ -22,7 +22,7 @@ The CLI needs the restricted mode and strict MCP flags available in Claude Code 
 Open [Model comparison](https://onco.jlast.io/evals?suite=agent-ablation) to review the
 Opus runs. [Evidence, scoring and repeat plan](../../docs/evals/EVIDENCE.md) describes the
 synthetic cases, the clinical literature and limitations.
-[Complex charts](../../docs/evals/COMPLEX.md) is the default Explorer comparison. Eight open questions across seven cancers test connections between reports and patient histories. The [original six charts](../../docs/evals/JUDGMENT.md#open-patient-questions) use the same separate Opus grader.
+[Complex charts](../../docs/evals/COMPLEX.md) is the default Explorer comparison. Open questions across multiple cancers test connections between reports and patient histories. The [original six charts](../../docs/evals/JUDGMENT.md#open-patient-questions) use the same separate Opus grader.
 [Clinical judgment](../../docs/evals/JUDGMENT.md) tests which findings change the next step without requesting calculations.
 [Combined decisions](../../docs/evals/PLANS.md) asks six questions about acting under uncertainty.
 [New studies](../../docs/evals/TRANSFER.md) uses eight questions with a separate set of 18 publications.
@@ -31,44 +31,29 @@ synthetic cases, the clinical literature and limitations.
 bun run scripts/eval-agent-ablation/run.ts --model opus --set complex --concurrency 2
 bun run scripts/eval-agent-ablation/run.ts --model opus --set charts --concurrency 2
 bun run scripts/eval-agent-ablation/run.ts --model opus --set pathways --concurrency 2
-bun run scripts/eval-agent-ablation/run.ts --model opus --set pathways --arms full-graph,guided-graph --concurrency 2
+bun run scripts/eval-agent-ablation/run.ts --model opus --set pathways --arms full-graph --concurrency 2
 bun run scripts/eval-agent-ablation/run.ts --model opus --set judgment --concurrency 2
-bun run scripts/eval-agent-ablation/run.ts --model opus --set judgment --arms full-graph,guided-graph --concurrency 2
+bun run scripts/eval-agent-ablation/run.ts --model opus --set judgment --arms full-graph --concurrency 2
 bun run scripts/eval-agent-ablation/run.ts --model opus --set plans --concurrency 2
-bun run scripts/eval-agent-ablation/run.ts --model opus --set plans --arms full-graph,guided-graph --concurrency 2
+bun run scripts/eval-agent-ablation/run.ts --model opus --set plans --arms full-graph --concurrency 2
 bun run scripts/eval-agent-ablation/run.ts --model opus --set transfer --concurrency 2
-bun run scripts/eval-agent-ablation/run.ts --model opus --set transfer --arms full-graph,guided-graph --concurrency 2
+bun run scripts/eval-agent-ablation/run.ts --model opus --set transfer --arms full-graph --concurrency 2
 bun run scripts/eval-agent-ablation/run.ts --model opus --set briefs --concurrency 2
-bun run scripts/eval-agent-ablation/run.ts --model opus --set briefs --arms full-graph,guided-graph --concurrency 2
+bun run scripts/eval-agent-ablation/run.ts --model opus --set briefs --arms full-graph --concurrency 2
 bun run scripts/eval-agent-ablation/run.ts --model opus --set research --concurrency 2
 bun run scripts/eval-agent-ablation/run.ts --model opus --set research --unlimited --concurrency 2
 bun run scripts/eval-agent-ablation/run.ts --model opus --set evidence --concurrency 2
 ```
 
-- **Care pathways** uses four additional cases with complete sets of alternatives. Run all five conditions
-  once, then the graph pair twice on the same clean revision.
-- **Clinical judgment** uses the first judgment command for 70 answers. Run the paired command twice
-  at the same revision for 28 additional answers each time. Inspect all four actions before scoring sources.
-- **Combined decisions** uses the first plans command for 30 answers. Run the plans pair twice
-  on that clean revision for 12 more answers each time. Keep the same model and tools.
-- **New studies** uses the first transfer command for 40 answers. Run the transfer pair twice for
-  two independent repeats with the same graph tools and the same skill. Do this on one clean
-  revision. Each repeat adds 16 answers.
-- **Decision briefs** combine several reports with conditional decisions. Each of the ten briefs
-  mixes quantities the evidence identifies with ones that require an explicit null. The first
-  briefs command collects 50 answers. The next collects 20 in a separate graph pair. Run the pair
-  twice on the same clean revision to measure consistency across three attempts. Keep the same
-  model, dataset and grading rule. Each invocation receives a fresh output directory.
-- **Open research** asks 12 questions without study names. The server counts every query
-  toward the eight-call limit, including lookups that fail or return nothing. The unrestricted
-  version has its own run. Each complete run collects 60 answers.
-- **Named studies** supplies study names in 16 questions and collects 80 answers.
-  All five sets rotate the starting tool condition between questions.
+Each case runs once with no tools, paper search, entities and Graph. Graph includes
+the [research skill](../../.claude/skills/use-onco-graph/SKILL.md). The legacy
+`guided-graph` flag aliases `full-graph` and specifying both schedules one answer.
+Historical receipts retain their original treatment IDs and scores. Use the
+`graphSkill` report field to distinguish new Graph runs from earlier unguided runs.
 
-Only the guided condition appends the body of the [OnCo skill](../../.claude/skills/use-onco-graph/SKILL.md).
-Both graph conditions use the same full-graph server. The evaluation deliberately disables
-automatic skill discovery. It archives the hash of the actual system prompt and the source
-file for the version tested. Correct answers and study roles earn credit independent of tool use.
+The runner rotates the first arm and starts independent sessions. Repeat on a clean
+revision with the same inputs and model to measure consistency. Open research
+counts every lookup toward the eight-call cap unless run with `--unlimited`.
 
 ## Using the skill in a checkout
 
@@ -110,8 +95,7 @@ Regrades make no model calls. Tool counts and response latencies belong to the o
 | A · bare | Question only |
 | B · paper-rag | Paper titles, TLDRs and verbatim excerpts from source and context fields |
 | C · entities | Entity records and structured paper rows without argument annotations |
-| D · full-graph | C plus conflicts, evidence, claims, defeaters, cohorts, later cuts and the live decision engine |
-| E · guided-graph | D with the research skill for combined decisions, new studies, briefs, open research and named studies |
+| D · full-graph | C plus the research skill, conflicts, evidence, claims, defeaters, cohorts, later cuts and the live decision engine |
 
 Each invocation starts in its own empty directory under the run's sandbox.
 The CLI receives a shared base prompt, no built-in tools and only the selected

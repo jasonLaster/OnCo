@@ -349,3 +349,17 @@ test("public run inspector exposes sanitized prompts, outputs, and grading only 
   await call("exclude", { key: abKey, reason: "Excluded test" });
   assert.equal(await call("readRunReportMeta", { key: abKey }), null);
 });
+
+test("claim supplements only fill matching empty lookups on the correct answer", async () => {
+  const { extractPublicRunReport } = await import("../convex/lib/evalInspectFormat.js");
+  const raw = { graphSkill: true, results: [{ id: "q", arm: "full-graph",
+    toolNames: ["get_claim", "get_claim", "get_entity", "get_claim"],
+    toolTrace: [{tool:"get_claim", target:{id:"native"}}] }] };
+  const detail = extractPublicRunReport(raw, "q", [
+    ["q","full-graph",1,"wrong"], ["q","full-graph",2,"linked"], ["q","full-graph",3,"wrong"],
+    ["other","full-graph",4,"wrong"], ["q","guided-graph",4,"wrong"], ["q","full-graph",4,"/private/tmp/no"],
+  ]);
+  assert.equal(detail.graphSkill, true);
+  assert.deepEqual(detail.caseDetail.arms[0].telemetry.toolSteps.map(s=>s.target?.claimId),
+    ["native","linked",undefined,undefined]);
+});

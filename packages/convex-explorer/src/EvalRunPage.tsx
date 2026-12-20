@@ -101,6 +101,7 @@ export type InspectedCaseDetail = {
 };
 
 export type InspectedRunSummary = {
+  graphSkill?: boolean;
   model?: string;
   set?: string;
   revision?: string;

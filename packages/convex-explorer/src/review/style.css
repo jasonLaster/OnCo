@@ -297,7 +297,6 @@ h2 {
     0 0 0 3px var(--blue);
 }
 .note,
-.method,
 .prompt,
 .crumb,
 .filters,
@@ -327,16 +326,6 @@ summary svg {
 }
 details[open] > summary svg {
   transform: rotate(180deg);
-}
-.method summary:after {
-  content: "+";
-}
-.method[open] summary:after {
-  content: "−";
-}
-.method p {
-  max-width: 76ch;
-  margin: 14px 0;
 }
 .story {
   margin-top: 60px;
@@ -785,4 +774,75 @@ small {
     animation: none !important;
     transition: none !important;
   }
+}
+.column-info {
+  color: inherit;
+  text-decoration: underline dotted #a9a9b8;
+  text-underline-offset: 4px;
+  cursor: help;
+  width: 100%;
+}
+.column-info b {
+  text-decoration: none;
+}
+.column-info[aria-describedby] {
+  color: var(--blue);
+}
+.trace .preview + .preview {
+  margin-left: 10px;
+}
+.trace a:has(b) {
+  color: var(--ink);
+  text-decoration: underline dotted #9697a2;
+}
+.preview a[aria-describedby] {
+  color: var(--blue);
+  background: var(--tint);
+}
+.tip {
+  position: fixed;
+  inset: auto;
+  z-index: 20;
+  margin: 0;
+  padding: 14px 16px;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(345px, calc(100vw - 20px));
+  max-height: calc(100dvh - 16px);
+  overflow: clip;
+  border: 1px solid var(--hair);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 5px 24px #1d25401a;
+  text-align: left;
+  font:
+    400 14px/1.5 "Public Sans Variable",
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.tip strong,
+.tip span,
+.trace .tip small {
+  display: block;
+  float: none;
+}
+.tip strong,
+.tip span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+}
+.tip strong {
+  font: 550 17px/1.3 var(--serif);
+  margin-block: 6px;
+}
+.tip span {
+  -webkit-line-clamp: 3;
+  margin-bottom: 6px;
+}
+.tip small {
+  font-size: 12px;
+  color: var(--dim);
 }

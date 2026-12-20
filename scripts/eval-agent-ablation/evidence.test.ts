@@ -1,4 +1,4 @@
-import { available, conditions, permission, researchLimit, schedule, systemPrompt, toolAudit } from "./conditions";
+import { available, conditions, selectedArms, permission, researchLimit, schedule, systemPrompt, toolAudit } from "./conditions";
 import { evidence } from "./evidence";
 import { research } from "./research";
 import { briefs } from "./briefs";
@@ -80,24 +80,24 @@ function answer(t: typeof evidence[number]) {
   return fields;
 }
 
-test("the fifth condition gets exactly the same MCP boundary, user prompt and model", () => {
-  expect(available("core")).toEqual(arms);
-  expect(available("decisions")).toEqual(arms);
-  expect(available("evidence")).toEqual([...arms, "guided-graph"]);
+test("Graph always includes the skill and legacy arm names never add a duplicate", () => {
+  expect(selectedArms([...conditions])).toEqual(arms);
+  expect(selectedArms(["guided-graph", "full-graph"])).toEqual(["full-graph"]);
   expect(selectTasks("evidence")).toBe(evidence);
   const question = decisionPrompt(evidence[0]);
   const run = conditions.map(c => cliArgs(c, "opus", "calls", question));
   const baseline = run[3].indexOf("--system-prompt") + 1;
-  expect(run[4].filter((_, i) => i !== baseline)).toEqual(run[3].filter((_, i) => i !== baseline));
-  expect(run.slice(0, 4).map(r => r[baseline])).toEqual(arms.map(() => systemPrompt("bare")));
-  expect(run[4][baseline]).toContain(systemPrompt("full-graph"));
-  expect(run[4][baseline]).toContain("get_claim");
-  expect(run[4][baseline]).not.toMatch(/(?:NCT|PMID)\s*\d+|[0-9]{6}|nipple|submission|grader|olaparib/i);
+  expect(run[4]).toEqual(run[3]);
+  expect(run.slice(0, 3).map(r => r[baseline])).toEqual(arms.slice(0,3).map(() => systemPrompt("bare")));
+  expect(run[3][baseline]).toContain(systemPrompt("bare"));
+  expect(run[3][baseline]).toContain("get_claim");
+  expect(run[3][baseline]).not.toMatch(/(?:NCT|PMID)\s*\d+|[0-9]{6}|nipple|submission|grader|olaparib/i);
   expect(listTools(permission("guided-graph"))).toEqual(listTools("full-graph"));
   expect(run.every(r => r.at(-1) === question)).toBe(true);
-  const jobs = schedule(evidence, [...conditions], true);
-  expect(new Set(jobs.map(j => j.task.id + j.arm)).size).toBe(80);
-  expect(jobs.slice(0, 25).filter((_, i) => i % 5 === 0).map(j => j.arm)).toEqual(conditions);
+  const jobs = schedule(evidence, [...available("evidence")], true);
+  expect(new Set(jobs.map(j => j.task.id + j.arm)).size).toBe(64);
+  expect(jobs.slice(0, 16).filter((_, i) => i % 4 === 0).map(j => j.arm)).toEqual(arms);
+  for (const set of ["core","decisions","evidence"]) expect(available(set)).toEqual(arms);
 });
 
 test("a scientific check has no dependency on tool activity", () => {
@@ -117,7 +117,7 @@ test("version, sample detection and question independence", () => {
   const suite = byId.get("agent-ablation")!;
   expect(suite.files).toContain(".claude/skills/use-onco-graph/SKILL.md");
   expect(settings(suite, ["--set=evidence"])).toEqual({ variant: "Opus", mode: "Evidence challenge" });
-  for (const args of [["--case=margin-clock"], ["--limit", "16"], ["--arms", arms.join(",")], ["--arms=guided-graph"]]) {
+  for (const args of [["--case=margin-clock"], ["--limit", "16"], ["--arms", arms.slice(0,3).join(",")], ["--arms=guided-graph"]]) {
     expect(settings(suite, ["--set", "evidence", ...args]).mode).toBe("Evidence challenge · sample");
   }
 });
@@ -197,7 +197,7 @@ test("open research keeps the same questions and tools when the lookup limit cha
   expect(scored.cases.every(c => c.metrics.some(m => m.name === "Blocked calls" && m.value === 0))).toBe(true);
   expect(project("agent-ablation", trial).cases.every(c => !c.metrics.some(m => m.name === "Blocked calls"))).toBe(true);
   expect(selectTasks("research")).toBe(research);
-  expect(available("research")).toEqual(conditions);
+  expect(available("research")).toEqual(arms);
   expect(researchLimit).toBe(8);
   const suite = byId.get("agent-ablation")!;
   expect(settings(suite, ["--set", "research"]).mode).toBe("Open research · 8 lookups");
@@ -240,7 +240,7 @@ test("the server enforces a per-answer allowance including rejected calls across
 
 test("briefs score explicit abstention, calculated numbers and visible source IDs separately", () => {
   expect(selectTasks("briefs")).toBe(briefs);
-  expect(available("briefs")).toBe(conditions);
+  expect(available("briefs")).toBe(arms);
   expect(briefs.filter(q => q.category === "Margin brief")).toHaveLength(5);
   expect(settings(byId.get("agent-ablation")!, ["--set=briefs"]).mode).toBe("Decision briefs");
   const results = briefs.flatMap(t => conditions.map(arm => {
@@ -293,7 +293,7 @@ test("the transfer questions use new publications with the same grade and tool c
     expect(previous.has(id)).toBe(false);
     expect(systemPrompt("guided-graph")).not.toContain(id);
   }
-  expect(available("transfer")).toBe(conditions);
+  expect(available("transfer")).toBe(arms);
   expect(selectTasks("transfer")).toBe(transfer);
   expect(selectTasks("transfer", "transfer-cap")).toEqual([transfer.find(t => t.id === "transfer-cap")]);
   expect(() => selectTasks("toString")).toThrow("Choose --set");
@@ -338,7 +338,7 @@ test("the molecular-trigger prompt distinguishes the randomized study from a sin
 test("combined decisions retain independent fields and source roles for each tool set", () => {
   const suite = byId.get("agent-ablation")!;
   expect(suite.files).toContain("scripts/eval-agent-ablation/plans.ts");
-  expect(available("plans")).toBe(conditions);
+  expect(available("plans")).toBe(arms);
   expect(selectTasks("plans")).toBe(plans);
   expect(settings(suite, ["--set=plans"])).toMatchObject({ mode: "Combined decisions" });
   expect(settings(suite, ["--set=plans", "--arms=full-graph,guided-graph"])).toMatchObject({ mode: "Combined decisions · sample" });
@@ -485,7 +485,7 @@ test("confirmation, a free control mix and two feasible late application laws", 
 
 test("clinical judgment separates action changes, limits and source retrieval", () => {
   expect(selectTasks("judgment")).toBe(judgment);
-  expect(available("judgment")).toBe(conditions);
+  expect(available("judgment")).toBe(arms);
   expect(settings(byId.get("agent-ablation")!, ["--set=judgment"])).toEqual({ mode: "Clinical judgment · 14 cases", variant: "Opus" });
   const rows = judgment.map(t => {
     expect(t.figures).toEqual({});
@@ -527,7 +527,7 @@ test("the named evidence changes what can advance even with the same drug or ope
 
 test("care pathways require complete sets, including both viable alternatives and exclusions", () => {
   expect(selectTasks("pathways")).toBe(pathways);
-  expect(available("pathways")).toBe(conditions);
+  expect(available("pathways")).toBe(arms);
   const expected = [["AC", "BC", "ABC", "none"], ["BC", "ABD", "AC", "AB"],
     ["D", "AD", "BD", "none"], ["CD", "AD", "BD", "ABCD"]];
   const results = pathways.map((t, i) => {
@@ -554,14 +554,14 @@ test("chart answers see the history without the scoring guide and are graded as 
   const { chartPrompt, charts } = await import("./charts");
   const { gradeChart, judgePrompt, readJudgment } = await import("./chart-grader");
   expect(selectTasks("charts")).toBe(charts);
-  expect(available("charts")).toEqual(conditions);
+  expect(available("charts")).toEqual(arms);
   expect(settings(byId.get("agent-ablation")!, ["--set", "charts"]).mode).toBe("Patient charts");
   const { complex } = await import("./complex");
   const { holdout } = await import("./holdout");
   expect(selectTasks("complex")).toBe(complex);
   expect(selectTasks("holdout")).toBe(holdout);
-  expect(available("complex")).toEqual(conditions);
-  expect(available("holdout")).toEqual(conditions);
+  expect(available("complex")).toEqual(arms);
+  expect(available("holdout")).toEqual(arms);
   expect(settings(byId.get("agent-ablation")!, ["--set", "complex"]).mode).toBe("Complex patient charts · 16 cases");
   expect(settings(byId.get("agent-ablation")!, ["--set", "holdout"]).mode).toBe("Complex holdout charts · 7 cases");
   expect(complex).toHaveLength(16);

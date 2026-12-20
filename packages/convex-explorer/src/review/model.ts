@@ -10,16 +10,34 @@ export function caseUrl(path: string, id: string, arm?: string, compare?: string
   if (compare) q.set("compare", compare);
   return path + "?" + q;
 }
-export const metrics = { overallPass: "Overall", answerPass: "Reasoning", citationPass: "Sources" };
-export type Metric = keyof typeof metrics;
-export const label = (arm: string) =>
-  new Map([
-    ["bare", "No tools"],
-    ["paper-rag", "Papers"],
-    ["entities", "Entities"],
-    ["full-graph", "Graph"],
-    ["guided-graph", "Guided"],
-  ]).get(arm) ?? arm;
+// In old paired runs the skill-enabled answer is the Graph result.
+// Never merge arms or fill missing guided answers with an unguided score.
+export function visibleArms<T extends { arm: string }>(arms: T[], includeLegacy = false) {
+  if (includeLegacy || !arms.some((a) => a.arm === "guided-graph")) return arms;
+  return arms.filter((a) => a.arm !== "full-graph");
+}
+export function armInfo(arm: string, graphSkill = false): [string, string] {
+  switch (arm) {
+    case "bare":
+      return ["No tools", "The model answers from the question and its own knowledge."];
+    case "paper-rag":
+      return ["Papers", "The model can search papers and read excerpts."];
+    case "entities":
+      return ["Entities", "The model can look up studies, trials and extracted results in the catalog."];
+    case "full-graph":
+      return graphSkill
+        ? armInfo("guided-graph")
+        : ["Unguided", "Archived graph access without the research skill."];
+    case "guided-graph":
+      return [
+        "Graph",
+        "The model uses the research skill to follow claims, check objections and connect studies to decisions.",
+      ];
+    default:
+      return [arm, arm];
+  }
+}
+export const label = (arm: string, skill = false) => armInfo(arm, skill)[0]!;
 export const date = (at: string) =>
   new Date(at).toLocaleString("en-US", {
     month: "short",
@@ -28,9 +46,9 @@ export const date = (at: string) =>
     hour: "numeric",
     minute: "2-digit",
   });
-export function totals(cases: Scenario[], arm: string, metric: Metric) {
+export function totals(cases: Scenario[], arm: string) {
   const scores = cases
-    .flatMap((c) => c.arms.filter((a) => a.arm === arm).map((a) => a[metric]))
+    .flatMap((c) => c.arms.filter((a) => a.arm === arm).map((a) => a.overallPass))
     .filter((v) => typeof v === "boolean");
   return scores.length ? scores.filter(Boolean).length + "/" + scores.length : "—";
 }

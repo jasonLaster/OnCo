@@ -5,7 +5,8 @@ import { ArrowLeft, ArrowRight, Copy, Check, ChevronDown, ArrowUpRight } from "l
 import type { InspectedCaseDetail, InspectedArm } from "../EvalRunPage";
 import type { EvalInput } from "../evalData";
 import { graphLinksForCase } from "../evalGraphLinks";
-import { label, citedLines, caseUrl, targetHref, type Scenario } from "./model";
+import { RecordLink } from "./Preview";
+import { visibleArms, label, citedLines, caseUrl, targetHref, type Scenario } from "./model";
 
 export function Copier({ value, title }: { value: string; title: string }) {
   const [status, set] = useState("");
@@ -59,11 +60,6 @@ function Grading({ answer: a, input }: { answer: InspectedArm; input?: EvalInput
   const missed = [...g.missingCaveats, ...g.traps, ...g.missingFigures];
   return (
     <div className="grading">
-      <p>
-        Reasoning · {verdict(g.answerPass)}
-        <br />
-        Source coverage · {verdict(g.citationPass)}
-      </p>
       {a.evidence ? (
         Object.entries(a.evidence).map(([id, lines]) => {
           const quotes = citedLines(a.result, lines);
@@ -153,10 +149,10 @@ function Trace({ answer: a, id }: { answer: InspectedArm; id: string }) {
             {links.decisionLabel} <ArrowUpRight />
           </a>
           {links.claims.map((c) => (
-            <a className="record" key={c.id} href={c.href}>
+            <RecordLink claim sliceId={links.sliceId} id={c.id} className="record" key={c.id} href={c.href}>
               {c.id}
               <ArrowUpRight />
-            </a>
+            </RecordLink>
           ))}
         </details>
       )}
@@ -176,9 +172,27 @@ function Trace({ answer: a, id }: { answer: InspectedArm; id: string }) {
                 s.target?.entityId ||
                 s.target?.pmid ||
                 s.target?.query;
+              const claim = s.target?.claimId;
+              const record =
+                claim ||
+                s.target?.pmid ||
+                s.target?.entityId ||
+                (s.tool === "get_paper_results" && s.readIds.length === 1 ? s.readIds[0] : undefined);
+              const title = <b>{s.tool.replaceAll("_", " ")}</b>;
               return (
                 <li key={i}>
-                  <b>{s.tool.replaceAll("_", " ")}</b>{" "}
+                  {record ? (
+                    <RecordLink
+                      id={record}
+                      claim={!!claim}
+                      sliceId={s.target?.sliceId}
+                      href={href ?? "/catalog?q=" + encodeURIComponent(record)}
+                    >
+                      {title}
+                    </RecordLink>
+                  ) : (
+                    title
+                  )}{" "}
                   <small>
                     {s.blocked
                       ? "Blocked"
@@ -192,15 +206,19 @@ function Trace({ answer: a, id }: { answer: InspectedArm; id: string }) {
                   </small>
                   {href ? (
                     <div>
-                      <a href={href}>{name}</a>
+                      {record ? (
+                        <RecordLink id={record} claim={!!claim} sliceId={s.target?.sliceId} href={href}>
+                          {name}
+                        </RecordLink>
+                      ) : (
+                        <a href={href}>{name}</a>
+                      )}
                     </div>
                   ) : (
                     <div>{s.target?.cohortId || s.target?.resultId || s.target?.id}</div>
                   )}
                   {s.readIds.map((x) => (
-                    <a key={x} href={"/catalog?q=" + encodeURIComponent(x)}>
-                      {x}{" "}
-                    </a>
+                    <RecordLink key={x} id={x} href={"/catalog?q=" + encodeURIComponent(x)} />
                   ))}
                 </li>
               );
@@ -234,6 +252,7 @@ function Answer({ a, id, tab, input }: { a: InspectedArm; id: string; tab: strin
 }
 export function Reader({
   cases,
+  graphSkill = false,
   item,
   path,
   q,
@@ -241,6 +260,7 @@ export function Reader({
   change,
 }: {
   cases: Scenario[];
+  graphSkill?: boolean;
   item: InspectedCaseDetail;
   path: string;
   q: URLSearchParams;
@@ -259,9 +279,10 @@ export function Reader({
     if (tab !== "Answers") url += "&view=" + tab;
     change(url);
   }
-  const { id, arms } = item;
+  const { id } = item;
+  const arms = visibleArms(item.arms, q.get("arm") === "full-graph" || q.get("compare") === "full-graph");
   const first =
-    arms.find((a) => a.arm === q.get("arm")) ?? arms.find((a) => a.arm === "full-graph") ?? arms[0]!;
+    arms.find((a) => a.arm === q.get("arm")) ?? arms.find((a) => a.arm === "entities") ?? arms[0]!;
   const other =
     arms.find((a) => a !== first && a.arm === q.get("compare")) ??
     (!q.has("arm") ? [...arms].reverse().find((a) => a !== first) : undefined);
@@ -341,13 +362,13 @@ export function Reader({
                   >
                     {arms.map((x) => (
                       <option key={x.arm} disabled={x === (i ? first : other)} value={x.arm}>
-                        {label(x.arm)}
+                        {label(x.arm, graphSkill)}
                       </option>
                     ))}
                   </select>
                   {other && (
                     <button className="flip" onClick={() => select(caseUrl(path, id, other.arm, first.arm))}>
-                      {label(i ? first.arm : other.arm)} ⇄
+                      {label(i ? first.arm : other.arm, graphSkill)} ⇄
                     </button>
                   )}
                   <span>{a.telemetry.toolCalls ?? "—"} calls</span>

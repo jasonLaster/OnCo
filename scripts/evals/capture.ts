@@ -24,7 +24,7 @@ export function settings(suite: Suite, args = process.argv.slice(2)) {
     const set = arg("--set") ?? "core";
     const decisions = set === "decisions";
     if (decisions && arg("--from-run")) return { mode: "Decision scenarios · regrade" };
-    const armNames = new Set(arg("--arms")?.split(","));
+    const armNames = new Set(arg("--arms")?.split(",").map(a => a === "guided-graph" ? "full-graph" : a));
     const partial = !!(args.includes("--limit") || arg("--limit") || arg("--case") || process.env.ONCO_EVAL_SAMPLE === "1" ||
       (armNames.size && !available(set).every(arm => armNames.has(arm))));
     const name = set === "complex" ? "Complex patient charts · 16 cases" : set === "holdout" ? "Complex holdout charts · 7 cases" : set === "charts" ? "Patient charts" : set === "pathways" ? "Care pathways" : set === "judgment" ? "Clinical judgment · 14 cases" : set === "plans" ? "Combined decisions" : set === "transfer" ? "New studies" : set === "briefs" ? "Decision briefs" :

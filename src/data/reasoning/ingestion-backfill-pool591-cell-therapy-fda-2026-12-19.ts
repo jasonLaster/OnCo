@@ -134,7 +134,7 @@ const limits = {
   neotcrSafety:
     "Small single-arm dose-escalation cohort across refractory solid tumours; most consented patients did not reach infusion and all infused patients received lymphodepleting chemotherapy.",
   neotcrResponse:
-    "Small single-arm dose-escalation cohort across refractory solid tumours with response assessed at the first post-infusion scan and no objective responses observed.",
+    "This small study had no control arm. The text counts 11 progressions. Extended Data Table 3 lists a patient without a post-baseline assessment, so the progression count is uncertain.",
   tb01OsFinal:
     "Open-label trial; the FDA approval summary does not state the overall survival time origin or median follow-up duration, and the confidence interval crosses no effect.",
   tb01Safety:
@@ -241,7 +241,7 @@ const readings: readonly PoolReading<DesignKey, LimitKey>[] = [
     "neotcr",
     "objective-response",
     "neotcrResponse",
-    "In the Foy study of non-viral CRISPR-edited autologous neoTCR T cells for refractory solid tumours, 0 of 16 infused patients had an objective complete or partial response at day 28 (5 had stable disease and 11 had disease progression).",
+    "In the Foy study of non-viral CRISPR-edited autologous neoTCR T cells for refractory solid tumours, no complete or partial responses were reported among 16 infused patients at day 28. Five had stable disease.",
   ],
 
   // 40864501: Royce et al., FDA Approval Summary for Dato-DXd in HR+/HER2- mBC (TROPION-Breast01)

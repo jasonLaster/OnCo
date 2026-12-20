@@ -1,0 +1,1806 @@
+{
+  "37195667": [
+    {
+      "id": "37195667-os-itt",
+      "cohort": "p610-3jecrog-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (OS)",
+      "endpointType": "clinical",
+      "population": "3JECROG P-01 (NCT02979691), patients aged 70 years and older with inoperable stage II to IV oesophageal squamous cell carcinoma (intention-to-treat)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "group": "SIB-RT plus concurrent and consolidated oral S-1 (CRTCT)",
+      "referenceGroup": "SIB-RT alone (RT)",
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 0.96
+      },
+      "hypothesisTest": {
+        "test": "log-rank",
+        "pValue": 0.02,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "nAnalysed": 330,
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 42.9,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 38.8,
+          "upper": 47.0
+        },
+        "method": "survivors-only"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10193185/",
+        "location": "Results > Survival",
+        "text": "At the time of analysis (March 22, 2022), the median (IQR) follow-up time for the surviving patients in the ITT population was 42.9 (38.8-47.0) months in the CRTCT group and 44.4 (39.3-49.4) months in the RT group. The median (IQR) OS was 28.1 (19.7-36.6) months in the CRTCT group and 20.1 (13.8-26.5) months in the RT group. The OS rates in the CRTCT group and RT group were 72.2% vs 62.3% at 1 year, 55.7% vs 43.8% at 2 years, and 46.2% vs 33.9% at 3 years (hazard ratio [HR], 0.73; 95% CI, 0.56-0.96; log-rank P = .02; Breslow P = .03; Tarone-Ware P = .03) (Figure 2A)."
+      },
+      "context": {
+        "location": "Results > Patient Characteristics",
+        "text": "Finally, 330 patients were randomized (median [IQR] age, 75.5 [72-79] years; 220 [66.7%] male patients), with 184 patients in the CRTCT group and 146 patients in the RT group (Figure 1)."
+      }
+    },
+    {
+      "id": "37195667-os-median-itt",
+      "cohort": "p610-3jecrog-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Median overall survival (OS)",
+      "endpointType": "clinical",
+      "population": "3JECROG P-01 (NCT02979691), patients aged 70 years and older with inoperable stage II to IV oesophageal squamous cell carcinoma (intention-to-treat)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "randomization",
+      "nAnalysed": 330,
+      "groups": [
+        {
+          "group": "SIB-RT plus concurrent and consolidated oral S-1 (CRTCT)",
+          "n": 184,
+          "median": 28.1
+        },
+        {
+          "group": "SIB-RT alone (RT)",
+          "n": 146,
+          "median": 20.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10193185/",
+        "location": "Results > Survival",
+        "text": "The median (IQR) OS was 28.1 (19.7-36.6) months in the CRTCT group and 20.1 (13.8-26.5) months in the RT group."
+      },
+      "context": {
+        "location": "Results > Patient Characteristics",
+        "text": "Finally, 330 patients were randomized (median [IQR] age, 75.5 [72-79] years; 220 [66.7%] male patients), with 184 patients in the CRTCT group and 146 patients in the RT group (Figure 1)."
+      }
+    },
+    {
+      "id": "37195667-pfs-itt",
+      "cohort": "p610-3jecrog-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (PFS)",
+      "endpointType": "surrogate",
+      "population": "3JECROG P-01 (NCT02979691), patients aged 70 years and older with inoperable stage II to IV oesophageal squamous cell carcinoma (intention-to-treat)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "group": "SIB-RT plus concurrent and consolidated oral S-1 (CRTCT)",
+      "referenceGroup": "SIB-RT alone (RT)",
+      "estimate": 0.76,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.58,
+        "upper": 0.98
+      },
+      "hypothesisTest": {
+        "test": "log-rank",
+        "pValue": 0.04,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "nAnalysed": 330,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10193185/",
+        "location": "Results > Survival",
+        "text": "The median (IQR) PFS was 19.5 (12.8-26.2) months in the CRTCT group and 11.1 (6.7-15.4) months in the RT group. The PFS rates in the CRTCT group and RT group were 60.8% vs 49.3% at 1 year, 45.4% vs 37.0% at 2 years, and 37.3% vs 27.9% at 3 years (HR, 0.76; 95% CI, 0.58-0.98; log-rank P = .04; Breslow P = .03; Tarone-Ware P = .03) (Figure 2B)."
+      },
+      "context": {
+        "location": "Results > Patient Characteristics",
+        "text": "Finally, 330 patients were randomized (median [IQR] age, 75.5 [72-79] years; 220 [66.7%] male patients), with 184 patients in the CRTCT group and 146 patients in the RT group (Figure 1)."
+      }
+    },
+    {
+      "id": "37195667-lrrfs-itt",
+      "cohort": "p610-3jecrog-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Local-regional recurrence-free survival",
+      "endpointType": "surrogate",
+      "population": "3JECROG P-01 (NCT02979691), patients aged 70 years and older with inoperable stage II to IV oesophageal squamous cell carcinoma (intention-to-treat)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "group": "SIB-RT plus concurrent and consolidated oral S-1 (CRTCT)",
+      "referenceGroup": "SIB-RT alone (RT)",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.57,
+        "upper": 0.97
+      },
+      "hypothesisTest": {
+        "test": "log-rank",
+        "pValue": 0.03,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "nAnalysed": 330,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10193185/",
+        "location": "Results > Failure Pattern",
+        "text": "The local-regional recurrence–free survival rates in the CRTCT group and the RT group were 62.9% vs 54.8% at 1 year, 50.3% vs 39.7% at 2 years, and 41.3% vs 29.3% at 3 years (HR, 0.75; 95% CI, 0.57-0.97; log-rank P = .03)."
+      },
+      "context": {
+        "location": "Results > Patient Characteristics",
+        "text": "Finally, 330 patients were randomized (median [IQR] age, 75.5 [72-79] years; 220 [66.7%] male patients), with 184 patients in the CRTCT group and 146 patients in the RT group (Figure 1)."
+      }
+    },
+    {
+      "id": "37195667-dmfs-itt",
+      "cohort": "p610-3jecrog-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Distant metastasis-free survival",
+      "endpointType": "surrogate",
+      "population": "3JECROG P-01 (NCT02979691), patients aged 70 years and older with inoperable stage II to IV oesophageal squamous cell carcinoma (intention-to-treat)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "group": "SIB-RT plus concurrent and consolidated oral S-1 (CRTCT)",
+      "referenceGroup": "SIB-RT alone (RT)",
+      "estimate": 0.76,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.58,
+        "upper": 1.0
+      },
+      "hypothesisTest": {
+        "test": "log-rank",
+        "pValue": 0.5,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "nAnalysed": 330,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10193185/",
+        "location": "Results > Failure Pattern",
+        "text": "The distant metastasis–free survival rates in the CRTCT group and the RT group were 69.0% vs 54.8% at 1 year, 48.7% vs 40.3% at 2 years, and 41.2% vs 32.3% at 3 years (HR, 0.76; 95% CI, 0.58-1.00; log-rank P = .50)."
+      },
+      "context": {
+        "location": "Results > Patient Characteristics",
+        "text": "Finally, 330 patients were randomized (median [IQR] age, 75.5 [72-79] years; 220 [66.7%] male patients), with 184 patients in the CRTCT group and 146 patients in the RT group (Figure 1)."
+      },
+      "sourceConflict": {
+        "location": "Results > Failure Pattern",
+        "text": "HR, 0.76; 95% CI, 0.58-1.00; log-rank P = .50",
+        "note": "The printed log-rank P = .50 appears inconsistent with HR 0.76 (95% CI 0.58 to 1.00) and may reflect a typographical error for .05, but is preserved verbatim as printed."
+      }
+    },
+    {
+      "id": "37195667-os-weighted-itt",
+      "cohort": "p610-3jecrog-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (weighted ITT sensitivity analysis)",
+      "endpointType": "clinical",
+      "population": "3JECROG P-01 (NCT02979691), patients aged 70 years and older with inoperable stage II to IV oesophageal squamous cell carcinoma (weighted intention-to-treat sensitivity analysis)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "group": "SIB-RT plus concurrent and consolidated oral S-1 (CRTCT)",
+      "referenceGroup": "SIB-RT alone (RT)",
+      "estimate": 0.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 0.97
+      },
+      "hypothesisTest": {
+        "test": "weighted-log-rank",
+        "pValue": 0.03,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "nAnalysed": 330,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10193185/",
+        "location": "Results > Sensitivity Analysis",
+        "text": "The OS rates in the CRTCT group and the RT group were 72.4% vs 62.3% at 1 year, 55.4% vs 43.8% at 2 years, and 45.7% vs 33.9% at 3 years (HR, 0.74; 95% CI, 0.56-0.97; weighted log-rank P = .03) (Figure 2C)."
+      },
+      "context": {
+        "location": "Results > Patient Characteristics",
+        "text": "Finally, 330 patients were randomized (median [IQR] age, 75.5 [72-79] years; 220 [66.7%] male patients), with 184 patients in the CRTCT group and 146 patients in the RT group (Figure 1)."
+      }
+    },
+    {
+      "id": "37195667-ae-esophagitis-g3-5",
+      "cohort": "p610-3jecrog-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 to 5 oesophagitis",
+      "endpointType": "safety",
+      "population": "3JECROG P-01 (NCT02979691), safety analysis population (n = 318)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE v4.0 treatment-related toxic effects",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "SIB-RT plus concurrent and consolidated oral S-1 (CRTCT)",
+          "numerator": 21,
+          "denominator": 176
+        },
+        {
+          "group": "SIB-RT alone (RT)",
+          "numerator": 8,
+          "denominator": 142
+        }
+      ],
+      "hypothesisTest": {
+        "test": "chi-square",
+        "pValue": 0.05,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10193185/",
+        "location": "Supplement 2 (jamanetwopen-e2312625-s002.pdf), eTable 5 (PDF page 7)",
+        "text": "Esophagitis  8(5.6%)  21(11.9%)  3.76  0.05"
+      },
+      "context": {
+        "location": "Supplement 2 (jamanetwopen-e2312625-s002.pdf), eTable 5 header (PDF page 7)",
+        "text": "eTable 5. Incidence of Severe Adverse Events (Grade 3-5) … RT  CRT+CT … (N=142)  (N=176)"
+      }
+    },
+    {
+      "id": "37195667-ae-leukopenia-g3-5",
+      "cohort": "p610-3jecrog-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 to 5 leukopenia",
+      "endpointType": "safety",
+      "population": "3JECROG P-01 (NCT02979691), safety analysis population (n = 318)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE v4.0 treatment-related toxic effects",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "SIB-RT plus concurrent and consolidated oral S-1 (CRTCT)",
+          "numerator": 15,
+          "denominator": 176
+        },
+        {
+          "group": "SIB-RT alone (RT)",
+          "numerator": 8,
+          "denominator": 142
+        }
+      ],
+      "hypothesisTest": {
+        "test": "chi-square",
+        "pValue": 0.32,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10193185/",
+        "location": "Supplement 2 (jamanetwopen-e2312625-s002.pdf), eTable 5 (PDF page 7)",
+        "text": "Leukopenia  8(5.6%)  15(8.5%)  0.98  0.32"
+      },
+      "context": {
+        "location": "Supplement 2 (jamanetwopen-e2312625-s002.pdf), eTable 5 header (PDF page 7)",
+        "text": "eTable 5. Incidence of Severe Adverse Events (Grade 3-5) … RT  CRT+CT … (N=142)  (N=176)"
+      }
+    },
+    {
+      "id": "37195667-ae-pneumonitis-g3-5",
+      "cohort": "p610-3jecrog-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 to 5 pneumonitis",
+      "endpointType": "safety",
+      "population": "3JECROG P-01 (NCT02979691), safety analysis population (n = 318)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE v4.0 treatment-related toxic effects",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "SIB-RT plus concurrent and consolidated oral S-1 (CRTCT)",
+          "numerator": 9,
+          "denominator": 176
+        },
+        {
+          "group": "SIB-RT alone (RT)",
+          "numerator": 6,
+          "denominator": 142
+        }
+      ],
+      "hypothesisTest": {
+        "test": "chi-square",
+        "pValue": 0.71,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10193185/",
+        "location": "Supplement 2 (jamanetwopen-e2312625-s002.pdf), eTable 5 (PDF page 7)",
+        "text": "Pneumonitis  6(4.2%)  9(5.1%)  0.14  0.71"
+      },
+      "context": {
+        "location": "Supplement 2 (jamanetwopen-e2312625-s002.pdf), eTable 5 header (PDF page 7)",
+        "text": "eTable 5. Incidence of Severe Adverse Events (Grade 3-5) … RT  CRT+CT … (N=142)  (N=176)"
+      }
+    },
+    {
+      "id": "37195667-ae-grade5",
+      "cohort": "p610-3jecrog-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 5 treatment-related toxic effects",
+      "endpointType": "safety",
+      "population": "3JECROG P-01 (NCT02979691), safety analysis population (n = 318)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE v4.0 grade 5 treatment-related toxic effects",
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "groups": [
+        {
+          "group": "SIB-RT plus concurrent and consolidated oral S-1 (CRTCT)",
+          "numerator": 5,
+          "denominator": 176
+        },
+        {
+          "group": "SIB-RT alone (RT)",
+          "numerator": 5,
+          "denominator": 142
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10193185/",
+        "location": "Results > Treatment-Related Toxic Effects",
+        "text": "A total of 318 patients were enrolled in safety analysis. There was no significant difference in the incidence of toxic effects higher than grade 3. Grade 5 toxic effects occurred in 5 patients in each group, including 1 patient who experienced myelosuppression and 4 patients with pneumonitis in the RT group and 3 patients with pneumonitis and 2 patients with fever in the CRTCT group (Table 2; eTable 5 in Supplement 2)."
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "RT (n = 142) | CRTCT (n = 176)"
+      },
+      "sourceConflict": {
+        "location": "Table 2",
+        "text": "Pneumonitis | 16 (11.3) | 8 (5.6) | 3 (2.1) | 0 | 3 (2.1) | 25 (14.2) | 13 (7.4) | 5 (2.8) | 1 (0.6) | 3 (1.7)",
+        "note": "Results prose and abstract report 4 patients with grade 5 pneumonitis in the RT group (5 grade 5 events total per arm), whereas Table 2 prints 3 (2.1%) grade 5 pneumonitis events in the RT group."
+      }
+    },
+    {
+      "id": "37195667-ae-discontinuation",
+      "cohort": "p610-3jecrog-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment discontinuation attributed to adverse events (share of discontinuations)",
+      "endpointType": "safety",
+      "population": "3JECROG P-01 (NCT02979691), patients who discontinued planned treatment",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "assessment": "Causes of treatment discontinuity in Supplement 2 eTable 1",
+      "groups": [
+        {
+          "group": "SIB-RT plus concurrent and consolidated oral S-1 (CRTCT)",
+          "numerator": 24,
+          "percent": 24.5
+        },
+        {
+          "group": "SIB-RT alone (RT)",
+          "numerator": 13,
+          "percent": 39.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10193185/",
+        "location": "Supplement 2 (jamanetwopen-e2312625-s002.pdf), eTable 1 (PDF page 2)",
+        "text": "Adverse events  13 (39.4%)  24 (24.5%)"
+      },
+      "context": {
+        "location": "Supplement 2 (jamanetwopen-e2312625-s002.pdf), eTable 1 header (PDF page 2)",
+        "text": "eTable 1. Causes of Treatment Discontinuity in RT and CRTCT Groups"
+      }
+    }
+  ],
+  "37213030": [
+    {
+      "id": "37213030-os-iri",
+      "cohort": "p610-tags-iri",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (prior irinotecan subgroup)",
+      "endpointType": "clinical",
+      "population": "TAGS (NCT02500043), metastatic gastric or gastroesophageal junction cancer after at least two prior chemotherapy regimens, prior irinotecan subgroup (intention-to-treat)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Prior irinotecan or irinotecan-containing regimen",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "group": "Trifluridine/tipiracil",
+      "referenceGroup": "Placebo",
+      "estimate": 0.88,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.67,
+        "upper": 1.16
+      },
+      "nAnalysed": 281,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10374776/",
+        "location": "Results > Efficacy",
+        "text": "OS HRs for FTD/TPI versus placebo were 0.88 (95% CI, 0.67–1.16) and 0.56 (95% CI, 0.41–0.79) in the IRI and no IRI subgroups, respectively."
+      },
+      "context": {
+        "location": "Abstract > Methods",
+        "text": "irinotecan (n = 281), and no irinotecan (n = 226)."
+      }
+    },
+    {
+      "id": "37213030-os-no-iri",
+      "cohort": "p610-tags-no-iri",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (no prior irinotecan subgroup)",
+      "endpointType": "clinical",
+      "population": "TAGS (NCT02500043), metastatic gastric or gastroesophageal junction cancer after at least two prior chemotherapy regimens, no prior irinotecan subgroup (intention-to-treat)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "No prior irinotecan or irinotecan-containing regimen",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "group": "Trifluridine/tipiracil",
+      "referenceGroup": "Placebo",
+      "estimate": 0.56,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.41,
+        "upper": 0.79
+      },
+      "nAnalysed": 226,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10374776/",
+        "location": "Results > Efficacy",
+        "text": "OS HRs for FTD/TPI versus placebo were 0.88 (95% CI, 0.67–1.16) and 0.56 (95% CI, 0.41–0.79) in the IRI and no IRI subgroups, respectively."
+      },
+      "context": {
+        "location": "Abstract > Methods",
+        "text": "irinotecan (n = 281), and no irinotecan (n = 226)."
+      }
+    },
+    {
+      "id": "37213030-pfs-iri",
+      "cohort": "p610-tags-iri",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (prior irinotecan subgroup)",
+      "endpointType": "surrogate",
+      "population": "TAGS (NCT02500043), metastatic gastric or gastroesophageal junction cancer after at least two prior chemotherapy regimens, prior irinotecan subgroup (intention-to-treat)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Prior irinotecan or irinotecan-containing regimen",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "group": "Trifluridine/tipiracil",
+      "referenceGroup": "Placebo",
+      "estimate": 0.67,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 0.87
+      },
+      "nAnalysed": 281,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10374776/",
+        "location": "Results > Efficacy",
+        "text": "OS HRs for FTD/TPI versus placebo were 0.88 (95% CI, 0.67–1.16) and 0.56 (95% CI, 0.41–0.79) in the IRI and no IRI subgroups, respectively. The corresponding PFS HRs were 0.67 (95% CI, 0.52–0.87) and 0.49 (95% CI, 0.36–0.67)."
+      },
+      "context": {
+        "location": "Abstract > Methods",
+        "text": "irinotecan (n = 281), and no irinotecan (n = 226)."
+      }
+    },
+    {
+      "id": "37213030-pfs-no-iri",
+      "cohort": "p610-tags-no-iri",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (no prior irinotecan subgroup)",
+      "endpointType": "surrogate",
+      "population": "TAGS (NCT02500043), metastatic gastric or gastroesophageal junction cancer after at least two prior chemotherapy regimens, no prior irinotecan subgroup (intention-to-treat)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "No prior irinotecan or irinotecan-containing regimen",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "group": "Trifluridine/tipiracil",
+      "referenceGroup": "Placebo",
+      "estimate": 0.49,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.36,
+        "upper": 0.67
+      },
+      "nAnalysed": 226,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10374776/",
+        "location": "Results > Efficacy",
+        "text": "OS HRs for FTD/TPI versus placebo were 0.88 (95% CI, 0.67–1.16) and 0.56 (95% CI, 0.41–0.79) in the IRI and no IRI subgroups, respectively. The corresponding PFS HRs were 0.67 (95% CI, 0.52–0.87) and 0.49 (95% CI, 0.36–0.67)."
+      },
+      "context": {
+        "location": "Abstract > Methods",
+        "text": "irinotecan (n = 281), and no irinotecan (n = 226)."
+      }
+    },
+    {
+      "id": "37213030-ecog-iri",
+      "cohort": "p610-tags-iri",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Time to ECOG performance status >= 2 (prior irinotecan subgroup)",
+      "endpointType": "clinical",
+      "population": "TAGS (NCT02500043), metastatic gastric or gastroesophageal junction cancer, prior irinotecan subgroup (intention-to-treat)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Prior irinotecan or irinotecan-containing regimen",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "group": "Trifluridine/tipiracil",
+      "referenceGroup": "Placebo",
+      "estimate": 0.87,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.66,
+        "upper": 1.14
+      },
+      "nAnalysed": 281,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10374776/",
+        "location": "Results > Efficacy",
+        "text": "Accordingly, there was an apparent difference in time to ECOG ≥ 2 in the IRI and no IRI subgroups, with those who did not previously receive an IRI experiencing a benefit with FTD/TPI (Fig. 3). The corresponding HRs were 0.87 (95% CI, 0.66–1.14) and 0.52 (0.38–0.72)."
+      },
+      "context": {
+        "location": "Abstract > Methods",
+        "text": "irinotecan (n = 281), and no irinotecan (n = 226)."
+      }
+    },
+    {
+      "id": "37213030-ecog-no-iri",
+      "cohort": "p610-tags-no-iri",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Time to ECOG performance status >= 2 (no prior irinotecan subgroup)",
+      "endpointType": "clinical",
+      "population": "TAGS (NCT02500043), metastatic gastric or gastroesophageal junction cancer, no prior irinotecan subgroup (intention-to-treat)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "No prior irinotecan or irinotecan-containing regimen",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "group": "Trifluridine/tipiracil",
+      "referenceGroup": "Placebo",
+      "estimate": 0.52,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.38,
+        "upper": 0.72
+      },
+      "nAnalysed": 226,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10374776/",
+        "location": "Results > Efficacy",
+        "text": "Accordingly, there was an apparent difference in time to ECOG ≥ 2 in the IRI and no IRI subgroups, with those who did not previously receive an IRI experiencing a benefit with FTD/TPI (Fig. 3). The corresponding HRs were 0.87 (95% CI, 0.66–1.14) and 0.52 (0.38–0.72)."
+      },
+      "context": {
+        "location": "Abstract > Methods",
+        "text": "irinotecan (n = 281), and no irinotecan (n = 226)."
+      }
+    },
+    {
+      "id": "37213030-ae-g3-ram",
+      "cohort": "p610-tags-ram-at",
+      "kind": "observed-proportion",
+      "endpoint": "Grade >= 3 adverse events of any cause (prior ramucirumab subgroup)",
+      "endpointType": "safety",
+      "population": "TAGS (NCT02500043), as-treated safety population, prior ramucirumab subgroup (n = 168)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Prior ramucirumab (alone or in combination)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "analysis": "secondary",
+      "analysisSet": "as-treated",
+      "assessment": "CTCAE v4.03 adverse events from informed consent through 30 days after final dose",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Trifluridine/tipiracil",
+          "numerator": 86,
+          "denominator": 113
+        },
+        {
+          "group": "Placebo",
+          "numerator": 32,
+          "denominator": 55
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10374776/",
+        "location": "Table 3",
+        "text": "Grade ≥ 3 AE of any cause | 86 (76) | 32 (58) | 181 (82) | 65 (58) | 79 (80) | 22 (61) | 80 (76) | 29 (60) | 102 (83) | 43 (56) | 141 (77) | 52 (54) | 126 (83) | 45 (63)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "(n = 113) | (n = 55) | (n = 222) | (n = 113) | (n = 99) | (n = 36) | (n = 105) | (n = 48) | (n = 123) | (n = 77) | (n = 183) | (n = 97) | (n = 152) | (n = 71)"
+      }
+    },
+    {
+      "id": "37213030-ae-g3-no-ram",
+      "cohort": "p610-tags-no-ram-at",
+      "kind": "observed-proportion",
+      "endpoint": "Grade >= 3 adverse events of any cause (no prior ramucirumab subgroup)",
+      "endpointType": "safety",
+      "population": "TAGS (NCT02500043), as-treated safety population, no prior ramucirumab subgroup (n = 335)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "No prior ramucirumab",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "analysis": "secondary",
+      "analysisSet": "as-treated",
+      "assessment": "CTCAE v4.03 adverse events from informed consent through 30 days after final dose",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Trifluridine/tipiracil",
+          "numerator": 181,
+          "denominator": 222
+        },
+        {
+          "group": "Placebo",
+          "numerator": 65,
+          "denominator": 113
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10374776/",
+        "location": "Table 3",
+        "text": "Grade ≥ 3 AE of any cause | 86 (76) | 32 (58) | 181 (82) | 65 (58) | 79 (80) | 22 (61) | 80 (76) | 29 (60) | 102 (83) | 43 (56) | 141 (77) | 52 (54) | 126 (83) | 45 (63)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "(n = 113) | (n = 55) | (n = 222) | (n = 113) | (n = 99) | (n = 36) | (n = 105) | (n = 48) | (n = 123) | (n = 77) | (n = 183) | (n = 97) | (n = 152) | (n = 71)"
+      }
+    },
+    {
+      "id": "37213030-ae-g3-iri",
+      "cohort": "p610-tags-iri-at",
+      "kind": "observed-proportion",
+      "endpoint": "Grade >= 3 adverse events of any cause (prior irinotecan subgroup)",
+      "endpointType": "safety",
+      "population": "TAGS (NCT02500043), as-treated safety population, prior irinotecan subgroup (n = 280)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Prior irinotecan or irinotecan-containing regimen",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "as-treated",
+      "assessment": "CTCAE v4.03 adverse events from informed consent through 30 days after final dose",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Trifluridine/tipiracil",
+          "numerator": 141,
+          "denominator": 183
+        },
+        {
+          "group": "Placebo",
+          "numerator": 52,
+          "denominator": 97
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10374776/",
+        "location": "Table 3",
+        "text": "Grade ≥ 3 AE of any cause | 86 (76) | 32 (58) | 181 (82) | 65 (58) | 79 (80) | 22 (61) | 80 (76) | 29 (60) | 102 (83) | 43 (56) | 141 (77) | 52 (54) | 126 (83) | 45 (63)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "(n = 113) | (n = 55) | (n = 222) | (n = 113) | (n = 99) | (n = 36) | (n = 105) | (n = 48) | (n = 123) | (n = 77) | (n = 183) | (n = 97) | (n = 152) | (n = 71)"
+      }
+    },
+    {
+      "id": "37213030-ae-g3-no-iri",
+      "cohort": "p610-tags-no-iri-at",
+      "kind": "observed-proportion",
+      "endpoint": "Grade >= 3 adverse events of any cause (no prior irinotecan subgroup)",
+      "endpointType": "safety",
+      "population": "TAGS (NCT02500043), as-treated safety population, no prior irinotecan subgroup (n = 223)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "No prior irinotecan or irinotecan-containing regimen",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "analysis": "post-hoc",
+      "analysisSet": "as-treated",
+      "assessment": "CTCAE v4.03 adverse events from informed consent through 30 days after final dose",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Trifluridine/tipiracil",
+          "numerator": 126,
+          "denominator": 152
+        },
+        {
+          "group": "Placebo",
+          "numerator": 45,
+          "denominator": 71
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10374776/",
+        "location": "Table 3",
+        "text": "Grade ≥ 3 AE of any cause | 86 (76) | 32 (58) | 181 (82) | 65 (58) | 79 (80) | 22 (61) | 80 (76) | 29 (60) | 102 (83) | 43 (56) | 141 (77) | 52 (54) | 126 (83) | 45 (63)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "(n = 113) | (n = 55) | (n = 222) | (n = 113) | (n = 99) | (n = 36) | (n = 105) | (n = 48) | (n = 123) | (n = 77) | (n = 183) | (n = 97) | (n = 152) | (n = 71)"
+      }
+    },
+    {
+      "id": "37213030-discont-ram",
+      "cohort": "p610-tags-ram-at",
+      "kind": "observed-proportion",
+      "endpoint": "Adverse events leading to treatment discontinuation (prior ramucirumab subgroup)",
+      "endpointType": "safety",
+      "population": "TAGS (NCT02500043), as-treated safety population, prior ramucirumab subgroup (n = 168)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Prior ramucirumab (alone or in combination)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "analysis": "secondary",
+      "analysisSet": "as-treated",
+      "assessment": "Adverse events leading to treatment discontinuation from informed consent through 30 days after final dose",
+      "groups": [
+        {
+          "group": "Trifluridine/tipiracil",
+          "numerator": 8,
+          "denominator": 113
+        },
+        {
+          "group": "Placebo",
+          "numerator": 7,
+          "denominator": 55
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10374776/",
+        "location": "Table 3",
+        "text": "AEs leading to treatment discontinuation | 8 (7) | 7 (13) | 35 (16) | 21 (19) | 14 (14) | 7 (19) | 7 (7) | 6 (12) | 21 (17) | 14 (18) | 24 (13) | 11 (11) | 19 (12) | 17 (24)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "(n = 113) | (n = 55) | (n = 222) | (n = 113) | (n = 99) | (n = 36) | (n = 105) | (n = 48) | (n = 123) | (n = 77) | (n = 183) | (n = 97) | (n = 152) | (n = 71)"
+      }
+    },
+    {
+      "id": "37213030-discont-no-ram",
+      "cohort": "p610-tags-no-ram-at",
+      "kind": "observed-proportion",
+      "endpoint": "Adverse events leading to treatment discontinuation (no prior ramucirumab subgroup)",
+      "endpointType": "safety",
+      "population": "TAGS (NCT02500043), as-treated safety population, no prior ramucirumab subgroup (n = 335)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "No prior ramucirumab",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "analysis": "secondary",
+      "analysisSet": "as-treated",
+      "assessment": "Adverse events leading to treatment discontinuation from informed consent through 30 days after final dose",
+      "groups": [
+        {
+          "group": "Trifluridine/tipiracil",
+          "numerator": 35,
+          "denominator": 222
+        },
+        {
+          "group": "Placebo",
+          "numerator": 21,
+          "denominator": 113
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10374776/",
+        "location": "Table 3",
+        "text": "AEs leading to treatment discontinuation | 8 (7) | 7 (13) | 35 (16) | 21 (19) | 14 (14) | 7 (19) | 7 (7) | 6 (12) | 21 (17) | 14 (18) | 24 (13) | 11 (11) | 19 (12) | 17 (24)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "(n = 113) | (n = 55) | (n = 222) | (n = 113) | (n = 99) | (n = 36) | (n = 105) | (n = 48) | (n = 123) | (n = 77) | (n = 183) | (n = 97) | (n = 152) | (n = 71)"
+      }
+    }
+  ],
+  "37250148": [
+    {
+      "id": "37250148-pfs-irc-multivar",
+      "cohort": "p610-entinostat-fas",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "IRC-assessed progression-free survival (multivariate Cox)",
+      "endpointType": "surrogate",
+      "population": "NCT03538171, Chinese women with HR-positive, HER2-negative advanced breast cancer after at least one endocrine therapy (full analysis set)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "group": "Entinostat plus exemestane",
+      "referenceGroup": "Placebo plus exemestane",
+      "estimate": 0.76,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.58,
+        "upper": 0.98
+      },
+      "hypothesisTest": {
+        "test": "permutation",
+        "pValue": 0.046,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "reader": "central",
+      "nAnalysed": 354,
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 15.7,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.4,
+          "upper": 24.0
+        },
+        "method": "not-stated"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10213795/",
+        "location": "Results > Efficacy",
+        "text": "The data cut-off date was May 4, 2021, and the median follow-up was 15.7 (range, 0.4−24.0) months. Disease progression or death events occurred in 149 participants in the entinostat group and 88 in the placebo group. Thirty-seven participants in the entinostat group and 14 in the placebo group were still receiving the study drugs. The median IRC-assessed PFS was 6.32 (95% CI, 5.30−9.11) months in the entinostat group and 3.72 (95% CI, 1.91−5.49) months in the placebo group (HR 0.73; 95% CI, 0.56−0.95 from univariate Cox regression analysis, HR 0.76; 95% CI, 0.58−0.98 from multivariate Cox regression analysis; P = 0.046) (Fig. 2A)."
+      },
+      "context": {
+        "location": "Results > Patient characteristics",
+        "text": "From April 16, 2019, to May 13, 2020, 354 patients were enrolled and randomized to the entinostat (n = 235) and placebo (n = 119) groups."
+      }
+    },
+    {
+      "id": "37250148-pfs-irc-univar",
+      "cohort": "p610-entinostat-fas",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "IRC-assessed progression-free survival (univariate Cox)",
+      "endpointType": "surrogate",
+      "population": "NCT03538171, Chinese women with HR-positive, HER2-negative advanced breast cancer after at least one endocrine therapy (full analysis set)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "group": "Entinostat plus exemestane",
+      "referenceGroup": "Placebo plus exemestane",
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 0.95
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "reader": "central",
+      "nAnalysed": 354,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10213795/",
+        "location": "Results > Efficacy",
+        "text": "The median IRC-assessed PFS was 6.32 (95% CI, 5.30−9.11) months in the entinostat group and 3.72 (95% CI, 1.91−5.49) months in the placebo group (HR 0.73; 95% CI, 0.56−0.95 from univariate Cox regression analysis, HR 0.76; 95% CI, 0.58−0.98 from multivariate Cox regression analysis; P = 0.046) (Fig. 2A)."
+      },
+      "context": {
+        "location": "Results > Patient characteristics",
+        "text": "From April 16, 2019, to May 13, 2020, 354 patients were enrolled and randomized to the entinostat (n = 235) and placebo (n = 119) groups."
+      }
+    },
+    {
+      "id": "37250148-pfs-inv-median",
+      "cohort": "p610-entinostat-fas",
+      "kind": "median-time-to-event",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "surrogate",
+      "population": "NCT03538171, Chinese women with HR-positive, HER2-negative advanced breast cancer after at least one endocrine therapy (full analysis set)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "randomization",
+      "nAnalysed": 354,
+      "groups": [
+        {
+          "group": "Entinostat plus exemestane",
+          "n": 235,
+          "median": 5.76,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.43,
+            "upper": 9.11
+          }
+        },
+        {
+          "group": "Placebo plus exemestane",
+          "n": 119,
+          "median": 4.05,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.59,
+            "upper": 5.53
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10213795/",
+        "location": "Results > Efficacy",
+        "text": "The median investigator-assessed PFS was 5.76 (95% CI, 5.43−9.11) months in the entinostat group and 4.05 (95% CI, 3.59−5.53) months in the placebo group (Fig. 2B)."
+      },
+      "context": {
+        "location": "Results > Patient characteristics",
+        "text": "From April 16, 2019, to May 13, 2020, 354 patients were enrolled and randomized to the entinostat (n = 235) and placebo (n = 119) groups."
+      }
+    },
+    {
+      "id": "37250148-os-immature",
+      "cohort": "p610-entinostat-fas",
+      "kind": "observed-proportion",
+      "endpoint": "All-cause deaths at immature overall survival analysis",
+      "endpointType": "clinical",
+      "population": "NCT03538171, Chinese women with HR-positive, HER2-negative advanced breast cancer after at least one endocrine therapy (full analysis set)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Immature overall survival data at May 4, 2021 data cut-off (median follow-up 15.7 months)",
+      "maturity": {
+        "final": false,
+        "note": "Overall survival data were immature at the May 4, 2021 data cut-off (median follow-up 15.7 months)."
+      },
+      "groups": [
+        {
+          "group": "Entinostat plus exemestane",
+          "numerator": 71,
+          "denominator": 235
+        },
+        {
+          "group": "Placebo plus exemestane",
+          "numerator": 41,
+          "denominator": 119
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10213795/",
+        "location": "Results > Efficacy",
+        "text": "The OS data were immature at the time of analysis. Seventy-one (30.2%) deaths occurred in the entinostat group and 41 (34.5%) occurred in the placebo group (Fig. 2C)."
+      },
+      "context": {
+        "location": "Results > Patient characteristics",
+        "text": "From April 16, 2019, to May 13, 2020, 354 patients were enrolled and randomized to the entinostat (n = 235) and placebo (n = 119) groups."
+      }
+    },
+    {
+      "id": "37250148-orr-irc",
+      "cohort": "p610-entinostat-fas",
+      "kind": "observed-proportion",
+      "endpoint": "IRC-assessed objective response rate (ORR)",
+      "endpointType": "surrogate",
+      "population": "NCT03538171, Chinese women with HR-positive, HER2-negative advanced breast cancer after at least one endocrine therapy (full analysis set)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "assessment": "RECIST v1.1 best overall response (CR or PR) by independent review committee",
+      "groups": [
+        {
+          "group": "Entinostat plus exemestane",
+          "numerator": 37,
+          "denominator": 235,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.33,
+            "upper": 21.04
+          }
+        },
+        {
+          "group": "Placebo plus exemestane",
+          "numerator": 12,
+          "denominator": 119,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.32,
+            "upper": 16.95
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.192,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10213795/",
+        "location": "Table 2",
+        "text": "ORR | 37 [15.7% (11.33–21.04)] | 12 [10.1% (5.32–16.95)] | 0.192 | 41 [17.4% (12.82–22.92)] | 13 [10.9% (5.95–17.96)] | 0.119"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Entinostat (n = 235) | Placebo (n = 119) | P-value | Entinostat (n = 235) | Placebo (n = 119) | P-value"
+      }
+    },
+    {
+      "id": "37250148-orr-inv",
+      "cohort": "p610-entinostat-fas",
+      "kind": "observed-proportion",
+      "endpoint": "Investigator-assessed objective response rate (ORR)",
+      "endpointType": "surrogate",
+      "population": "NCT03538171, Chinese women with HR-positive, HER2-negative advanced breast cancer after at least one endocrine therapy (full analysis set)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "assessment": "RECIST v1.1 best overall response (CR or PR) by investigator",
+      "groups": [
+        {
+          "group": "Entinostat plus exemestane",
+          "numerator": 41,
+          "denominator": 235,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12.82,
+            "upper": 22.92
+          }
+        },
+        {
+          "group": "Placebo plus exemestane",
+          "numerator": 13,
+          "denominator": 119,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.95,
+            "upper": 17.96
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.119,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10213795/",
+        "location": "Table 2",
+        "text": "ORR | 37 [15.7% (11.33–21.04)] | 12 [10.1% (5.32–16.95)] | 0.192 | 41 [17.4% (12.82–22.92)] | 13 [10.9% (5.95–17.96)] | 0.119"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Entinostat (n = 235) | Placebo (n = 119) | P-value | Entinostat (n = 235) | Placebo (n = 119) | P-value"
+      }
+    },
+    {
+      "id": "37250148-cbr-irc",
+      "cohort": "p610-entinostat-fas",
+      "kind": "observed-proportion",
+      "endpoint": "IRC-assessed clinical benefit rate (CBR)",
+      "endpointType": "surrogate",
+      "population": "NCT03538171, Chinese women with HR-positive, HER2-negative advanced breast cancer after at least one endocrine therapy (full analysis set)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "assessment": "CR, PR, or stable disease lasting 24 weeks or longer by independent review committee",
+      "groups": [
+        {
+          "group": "Entinostat plus exemestane",
+          "numerator": 88,
+          "denominator": 235,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 31.24,
+            "upper": 43.97
+          }
+        },
+        {
+          "group": "Placebo plus exemestane",
+          "numerator": 39,
+          "denominator": 119,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 24.45,
+            "upper": 41.98
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.413,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10213795/",
+        "location": "Table 2",
+        "text": "Clinical benefit rate | 88 [37.4% (31.24–43.97)] | 39 [32.8% (24.45–41.98)] | 0.413 | 106 [45.1% (38.63–51.71)] | 38 [31.9% (23.69–41.10)] | 0.022"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Entinostat (n = 235) | Placebo (n = 119) | P-value | Entinostat (n = 235) | Placebo (n = 119) | P-value"
+      }
+    },
+    {
+      "id": "37250148-ae-grade3plus",
+      "cohort": "p610-entinostat-fas",
+      "kind": "observed-proportion",
+      "endpoint": "Grade >= 3 adverse events",
+      "endpointType": "safety",
+      "population": "NCT03538171, safety set (all 354 randomized patients received at least one dose)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE v4.03 adverse events through 30 days after last dose or before new antitumor therapy",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Entinostat plus exemestane",
+          "numerator": 154,
+          "denominator": 235
+        },
+        {
+          "group": "Placebo plus exemestane",
+          "numerator": 23,
+          "denominator": 119
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10213795/",
+        "location": "Results > Safety",
+        "text": "The incidence rate of any grade AE was 99.1% (233/235) in the entinostat group and 88.2% (105/119) in the placebo group. Grade ≥3 AEs occurred in 154 (65.5%) patients in the entinostat group and 23 (19.3%) patients in the placebo group."
+      }
+    },
+    {
+      "id": "37250148-ae-neutropenia-g3plus",
+      "cohort": "p610-entinostat-fas",
+      "kind": "observed-proportion",
+      "endpoint": "Grade >= 3 treatment-related neutropenia",
+      "endpointType": "safety",
+      "population": "NCT03538171, safety set (n = 354)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE v4.03 grade 3 or 4 treatment-related neutropenia (no grade 5 events)",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Entinostat plus exemestane",
+          "numerator": 103,
+          "denominator": 235
+        },
+        {
+          "group": "Placebo plus exemestane",
+          "numerator": 1,
+          "denominator": 119
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10213795/",
+        "location": "Results > Safety",
+        "text": "The most common grade ≥3 treatment-related hematological AEs in the entinostat group were neutropenia [103 (43.8%)], thrombocytopenia [20 (8.5%)], and leukopenia [15 (6.4%)], while the most common grade ≥3 non-hematological treatment-related AE (TRAE) was increased aspartate aminotransferase [6 (2.6%); Table 3]."
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "Neutropenia | 172 (73.2) | 24 (10.2) | 45 (19.1) | 98 (41.7) | 5 (2.1) | 0 | 4 (3.4) | 3 (2.5) | 0 | 1 (0.8) | 0 | 0"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "TRAE | Entinostat (n = 235) | Placebo (n = 119)"
+      }
+    },
+    {
+      "id": "37250148-ae-discontinuation",
+      "cohort": "p610-entinostat-fas",
+      "kind": "observed-proportion",
+      "endpoint": "Discontinuation of entinostat or placebo due to adverse events",
+      "endpointType": "safety",
+      "population": "NCT03538171, safety set (n = 354)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Discontinuation of entinostat or placebo due to adverse events",
+      "groups": [
+        {
+          "group": "Entinostat plus exemestane",
+          "numerator": 33,
+          "denominator": 235
+        },
+        {
+          "group": "Placebo plus exemestane",
+          "numerator": 6,
+          "denominator": 119
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10213795/",
+        "location": "Results > Safety",
+        "text": "Thirty-three (14.0%) participants in the entinostat group and six (5.0%) in the placebo group discontinued entinostat/placebo due to AEs [AEs (≥1%) leading to entinostat discontinuation included: neutropenia (n = 22, 9.4%), elevated γ-glutamyl transferase (n = 4, 1.7%), and anemia (n = 3, 1.3%)]."
+      },
+      "context": {
+        "location": "Results > Patient characteristics",
+        "text": "From April 16, 2019, to May 13, 2020, 354 patients were enrolled and randomized to the entinostat (n = 235) and placebo (n = 119) groups."
+      }
+    },
+    {
+      "id": "37250148-ae-grade5",
+      "cohort": "p610-entinostat-fas",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 5 adverse events",
+      "endpointType": "safety",
+      "population": "NCT03538171, safety set (n = 354)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE v4.03 grade 5 adverse events",
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "groups": [
+        {
+          "group": "Entinostat plus exemestane",
+          "numerator": 5,
+          "denominator": 235
+        },
+        {
+          "group": "Placebo plus exemestane",
+          "numerator": 1,
+          "denominator": 119
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10213795/",
+        "location": "Results > Safety",
+        "text": "Grade 5 AEs occurred in five participants in the entinostat group and one in the placebo group."
+      },
+      "context": {
+        "location": "Results > Patient characteristics",
+        "text": "From April 16, 2019, to May 13, 2020, 354 patients were enrolled and randomized to the entinostat (n = 235) and placebo (n = 119) groups."
+      }
+    }
+  ],
+  "37269192": [
+    {
+      "id": "37269192-os-deaths",
+      "cohort": "p610-walc-itt",
+      "kind": "observed-proportion",
+      "endpoint": "All-cause mortality (exploratory overall survival)",
+      "endpointType": "clinical",
+      "population": "WALC (NCT02107066), women with stage I to IV ovarian cancer randomized to 6-month aerobic exercise versus attention-control (full trial cohort, n = 144)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "assessment": "National Death Index and hospital EMR vital status from study enrollment through December 31, 2018 (median follow-up 70.4 months exercise vs 68.9 months attention-control)",
+      "timeOrigin": "registration",
+      "followUp": {
+        "statistic": "median",
+        "value": 70.4,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 9.9,
+          "upper": 105.4
+        },
+        "method": "not-stated"
+      },
+      "groups": [
+        {
+          "group": "Aerobic exercise intervention",
+          "numerator": 24,
+          "denominator": 74
+        },
+        {
+          "group": "Attention-control",
+          "numerator": 26,
+          "denominator": 70
+        }
+      ],
+      "hypothesisTest": {
+        "test": "log-rank",
+        "pValue": 0.99,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10417064/",
+        "location": "Results > Survival analysis",
+        "text": "From study enrollment through December 31, 2018, 50 (34.7%) study participants had died, 24 women (32.4%) in the exercise arm versus 26 women (37.1%) in the attention‐control arm, p = 0.91. Malignancy was the underlying cause of death for most women (80.0%). Median follow‐up time was similar in both groups (exercise group: 70.4 (range: 9.9–105.4) months versus attention‐control group: 68.9 (6.6–105.3) months). There was no difference in overall survival between those randomized to the exercise group and those randomized to the attention‐control arm (p = 0.99; Figure 2)."
+      },
+      "context": {
+        "location": "Results > Survival analysis",
+        "text": "The baseline characteristics for the full study population (n = 144) were balanced between the two study arms (exercise n = 74; attention‐control n = 70; Table 1)."
+      },
+      "sourceConflict": {
+        "location": "Results > Survival analysis",
+        "text": "24 women (32.4%) in the exercise arm versus 26 women (37.1%) in the attention‐control arm, p = 0.91.",
+        "note": "The printed p = 0.91 beside the death counts (24/74 vs 26/70) does not reproduce from a two-sided 2x2 Fisher exact (p = 0.60) or chi-square test (p = 0.55); the Kaplan-Meier log-rank test for overall survival is p = 0.99."
+      }
+    },
+    {
+      "id": "37269192-igf1-change",
+      "cohort": "p610-walc-biomarker",
+      "kind": "score-difference",
+      "endpoint": "Baseline to 6-month change in serum IGF-1",
+      "endpointType": "biomarker",
+      "population": "WALC (NCT02107066), in-person biomarker subset of women with stage I to IV ovarian cancer (n = 104)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "instrument": "Serum IGF-1 ELISA",
+      "measureUnit": "ng/mL",
+      "timepoint": "Baseline to 6 months",
+      "group": "Aerobic exercise intervention",
+      "referenceGroup": "Attention-control",
+      "difference": -14.2,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -26.1,
+        "upper": -2.3
+      },
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "nAnalysed": 104,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10417064/",
+        "location": "Table 3, IGF-1",
+        "text": "Baseline | 95.3 (69.6, 121.0) | 95.3 (69.6, 121.0) | −14.2 (−26.1, −2.3) | 0.02"
+      },
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "Biomarker | Exercise intervention a N = 53 | Attention‐control a N = 51 | Group difference (intervention vs. control) a | p value"
+      },
+      "context": {
+        "location": "Results > Blood biomarker analysis",
+        "text": "A total of 104 WALC participants who attended an in‐person clinic visit were included in our analysis of change in biomarkers (53 exercise and 51 attention‐control)."
+      }
+    },
+    {
+      "id": "37269192-leptin-change",
+      "cohort": "p610-walc-biomarker",
+      "kind": "score-difference",
+      "endpoint": "Baseline to 6-month change in serum leptin",
+      "endpointType": "biomarker",
+      "population": "WALC (NCT02107066), in-person biomarker subset of women with stage I to IV ovarian cancer (n = 104)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "instrument": "Serum leptin ELISA",
+      "measureUnit": "ng/mL",
+      "timepoint": "Baseline to 6 months",
+      "group": "Aerobic exercise intervention",
+      "referenceGroup": "Attention-control",
+      "difference": -8.9,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -16.5,
+        "upper": -1.4
+      },
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "nAnalysed": 104,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10417064/",
+        "location": "Table 3, Leptin",
+        "text": "Baseline | 15.5 (−4.1, 35.1) | 15.5 (−4.1, 35.1) | −8.9 (−16.5, −1.4) | 0.02"
+      },
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "Biomarker | Exercise intervention a N = 53 | Attention‐control a N = 51 | Group difference (intervention vs. control) a | p value"
+      },
+      "context": {
+        "location": "Results > Blood biomarker analysis",
+        "text": "A total of 104 WALC participants who attended an in‐person clinic visit were included in our analysis of change in biomarkers (53 exercise and 51 attention‐control)."
+      }
+    },
+    {
+      "id": "37269192-ca125-change",
+      "cohort": "p610-walc-biomarker",
+      "kind": "score-difference",
+      "endpoint": "Baseline to 6-month change in serum CA-125",
+      "endpointType": "biomarker",
+      "population": "WALC (NCT02107066), in-person biomarker subset of women with stage I to IV ovarian cancer (n = 104)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "instrument": "Serum CA-125 assay",
+      "measureUnit": "U/mL",
+      "timepoint": "Baseline to 6 months",
+      "group": "Aerobic exercise intervention",
+      "referenceGroup": "Attention-control",
+      "difference": 4.2,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -9.1,
+        "upper": 17.5
+      },
+      "hypothesisTest": {
+        "pValue": 0.54,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "nAnalysed": 104,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10417064/",
+        "location": "Table 3, CA125",
+        "text": "Baseline | 35.4 (−4.0, 74.8) | 35.4 (−4.0, 74.8) | 4.2 (−9.1, 17.5) | 0.54"
+      },
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "Biomarker | Exercise intervention a N = 53 | Attention‐control a N = 51 | Group difference (intervention vs. control) a | p value"
+      },
+      "context": {
+        "location": "Results > Blood biomarker analysis",
+        "text": "A total of 104 WALC participants who attended an in‐person clinic visit were included in our analysis of change in biomarkers (53 exercise and 51 attention‐control)."
+      }
+    },
+    {
+      "id": "37269192-crp-change",
+      "cohort": "p610-walc-biomarker",
+      "kind": "score-difference",
+      "endpoint": "Baseline to 6-month change in serum CRP",
+      "endpointType": "biomarker",
+      "population": "WALC (NCT02107066), in-person biomarker subset of women with stage I to IV ovarian cancer (n = 104)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "instrument": "Serum CRP assay",
+      "measureUnit": "mg/L",
+      "timepoint": "Baseline to 6 months",
+      "group": "Aerobic exercise intervention",
+      "referenceGroup": "Attention-control",
+      "difference": -0.1,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -2.9,
+        "upper": 2.7
+      },
+      "hypothesisTest": {
+        "pValue": 0.95,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "nAnalysed": 104,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10417064/",
+        "location": "Table 3, CRP",
+        "text": "Baseline | 2.3 (−3.0, 7.5) | 2.3 (−3.0, 7.5) | −0.1 (−2.9, 2.7) | 0.95"
+      },
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "Biomarker | Exercise intervention a N = 53 | Attention‐control a N = 51 | Group difference (intervention vs. control) a | p value"
+      },
+      "context": {
+        "location": "Results > Blood biomarker analysis",
+        "text": "A total of 104 WALC participants who attended an in‐person clinic visit were included in our analysis of change in biomarkers (53 exercise and 51 attention‐control)."
+      }
+    },
+    {
+      "id": "37269192-insulin-change",
+      "cohort": "p610-walc-biomarker",
+      "kind": "score-difference",
+      "endpoint": "Baseline to 6-month change in serum insulin",
+      "endpointType": "biomarker",
+      "population": "WALC (NCT02107066), in-person biomarker subset of women with stage I to IV ovarian cancer (n = 104)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "instrument": "Serum insulin assay",
+      "measureUnit": "uU/mL",
+      "timepoint": "Baseline to 6 months",
+      "group": "Aerobic exercise intervention",
+      "referenceGroup": "Attention-control",
+      "difference": -2.0,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -6.5,
+        "upper": 2.4
+      },
+      "hypothesisTest": {
+        "pValue": 0.37,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "nAnalysed": 104,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10417064/",
+        "location": "Table 3, Insulin",
+        "text": "Baseline | 14.6 (6.5, 22.8) | 14.6 (6.5, 22.8) | −2.0 (−6.5, 2.4) | 0.37"
+      },
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "Biomarker | Exercise intervention a N = 53 | Attention‐control a N = 51 | Group difference (intervention vs. control) a | p value"
+      },
+      "context": {
+        "location": "Results > Blood biomarker analysis",
+        "text": "A total of 104 WALC participants who attended an in‐person clinic visit were included in our analysis of change in biomarkers (53 exercise and 51 attention‐control)."
+      }
+    },
+    {
+      "id": "37269192-vegf-change",
+      "cohort": "p610-walc-biomarker",
+      "kind": "score-difference",
+      "endpoint": "Baseline to 6-month change in serum VEGF (exploratory)",
+      "endpointType": "biomarker",
+      "population": "WALC (NCT02107066), in-person biomarker subset of women with stage I to IV ovarian cancer (n = 104)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "instrument": "Serum VEGF assay",
+      "measureUnit": "pg/mL",
+      "timepoint": "Baseline to 6 months",
+      "group": "Aerobic exercise intervention",
+      "referenceGroup": "Attention-control",
+      "difference": 57.3,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 17.5,
+        "upper": 97.1
+      },
+      "hypothesisTest": {
+        "pValue": 0.005,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "nAnalysed": 104,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10417064/",
+        "location": "Table 3, VEGF",
+        "text": "Baseline | 287.3 (116.7458.0) | 287.3 (116.7458.0) | 57.3 (17.5, 97.1) | 0.005"
+      },
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "Biomarker | Exercise intervention a N = 53 | Attention‐control a N = 51 | Group difference (intervention vs. control) a | p value"
+      },
+      "context": {
+        "location": "Results > Blood biomarker analysis",
+        "text": "A total of 104 WALC participants who attended an in‐person clinic visit were included in our analysis of change in biomarkers (53 exercise and 51 attention‐control)."
+      }
+    },
+    {
+      "id": "37269192-leptin-recurrence-interaction",
+      "cohort": "p610-walc-biomarker",
+      "kind": "interaction-test",
+      "endpoint": "Effect modification of exercise on serum leptin change by ovarian cancer recurrence during the study",
+      "endpointType": "biomarker",
+      "population": "WALC (NCT02107066), in-person biomarker subset of women with stage I to IV ovarian cancer (n = 104)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "contrast": "Aerobic exercise intervention versus attention-control for 6-month serum leptin change",
+      "modifier": "Ovarian cancer recurrence during the 6-month study",
+      "hypothesisTest": {
+        "pValue": 0.0008,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "nAnalysed": 104,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10417064/",
+        "location": "Results > Biomarkers",
+        "text": "When stratified by recurrence of ovarian cancer during the study, in the group who did not experience a recurrence, the exercise intervention effect for serum leptin was not significant (p = 0.40). In contrast, in those who experienced a recurrence the exercise effect on leptin levels was statistically significant with an increase of 30.61 (17.30, 43.93) ng/mL in the attention‐control group compared to decline of −8.21 (−22.46, 6.03) ng/mL in the exercise group, p < 0.0001; interaction effect p = 0.0008."
+      },
+      "context": {
+        "location": "Results > Blood biomarker analysis",
+        "text": "A total of 104 WALC participants who attended an in‐person clinic visit were included in our analysis of change in biomarkers (53 exercise and 51 attention‐control)."
+      }
+    },
+    {
+      "id": "37269192-os-il6-prognostic",
+      "cohort": "p610-walc-biomarker",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival by baseline serum IL-6",
+      "endpointType": "clinical",
+      "population": "WALC (NCT02107066), in-person biomarker subset of women with stage I to IV ovarian cancer (n = 104)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "estimate": 1.33,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.08,
+        "upper": 1.64
+      },
+      "adjustment": "adjusted",
+      "perUnit": "1 pg/mL higher baseline IL-6",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 104,
+      "timeOrigin": "registration",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10417064/",
+        "location": "Results > Survival analysis",
+        "text": "In those with biomarker data available (n = 104), lower baseline IL‐6 was associated with improved survival (hazard ratio (HR): 1.33; 95% CI: 1.08–1.64) after adjusting for baseline exercise level, age, stage, recurrence prior to enrollment, and employment status."
+      }
+    },
+    {
+      "id": "37269192-os-ca125-prognostic",
+      "cohort": "p610-walc-biomarker",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival by baseline serum CA-125",
+      "endpointType": "clinical",
+      "population": "WALC (NCT02107066), in-person biomarker subset of women with stage I to IV ovarian cancer (n = 104)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "estimate": 1.001,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.001,
+        "upper": 1.003
+      },
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "adjustment": "adjusted",
+      "perUnit": "1 U/mL higher baseline CA-125",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 104,
+      "timeOrigin": "registration",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10417064/",
+        "location": "Results > Survival analysis",
+        "text": "Baseline (HR:1.001; 95% CI 1.001–1.003; p = 0.01), 6‐month (HR: 1.03; 95% CI 1.02–1.05; p < 0.0001) and change from baseline to 6‐month (HR: 1.03; 95% CI 1.01–1.05; p = 0.0002) CA‐125 were all associated with survival adjusted for age and stage at enrollment."
+      },
+      "context": {
+        "location": "Results > Blood biomarker analysis",
+        "text": "A total of 104 WALC participants who attended an in‐person clinic visit were included in our analysis of change in biomarkers (53 exercise and 51 attention‐control)."
+      }
+    }
+  ]
+}

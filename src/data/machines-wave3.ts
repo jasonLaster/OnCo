@@ -275,6 +275,7 @@ export const machineTrials3: TrialInput[] = [
     summary: "CONTRoL randomised 63 patients to cryotherapy, compression or a loose glove and sock placebo. Success at 12 weeks was 64.7 per cent with compression and 41.1 per cent with both cryotherapy and placebo. Adherence was 35.0 per cent with cryotherapy against 72.7 per cent with compression, which shapes how the result should be read.",
     result: "Success at 12 weeks: compression 64.7 per cent, cryotherapy 41.1 per cent, placebo 41.1 per cent.",
     cancers: ["breast-cancer"], drugs: ["paclitaxel"], technologies: ["frozen-gloves-compression-taxane", "limb-cryocompression-devices"],
+    keyPapers: ["paper-accordino-control-cipn-2024"],
     links: [ct("NCT03873272"), ACCORDINO] }),
   trial({ id: "duke-cryocompression-gyn", name: "Duke cryocompression trial in gynaecological cancer", aka: ["Cryocompression to Reduce Chemotherapy-induced Peripheral Neuropathy in Gynecologic Cancer"], nct: "NCT04563130", phase: "not-applicable", status: "positive", yearReported: 2023, started: "2021-01-11", startedType: "actual",
     sponsor: "Duke University", enrolled: 91, institutions: ["duke-cancer-institute"],

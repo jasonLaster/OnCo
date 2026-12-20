@@ -705,23 +705,32 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ["hn-k048-mono-cps1", "hn-k048-mono-os-cps1-2025", [
     stratum("39382718-pembro-cps20-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 20", { subgroup, analysis: exploratory }),
     stratum("39382718-pembro-cps1-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 1", { subgroup, analysis: exploratory }),
+    stratum("36264378-pembro-cps1-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 1 (2019 cut)", { subgroup, analysis: exploratory }),
   ]],
   ["hn-k048-mono-total", "hn-k048-mono-os-total-2025", [
     stratum("39382718-pembro-cps20-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 20", { subgroup, analysis: exploratory }),
     stratum("39382718-pembro-cps1-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 1", { subgroup, analysis: exploratory }),
     stratum("39382718-pembro-total-os-hr", "Japanese patients in KEYNOTE-048, total Japanese population", { subgroup, analysis: exploratory }),
+    stratum("36264378-pembro-cps1-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 1 (2019 cut)", { subgroup, analysis: exploratory }),
+    stratum("36264378-pembro-total-os-hr", "Japanese patients in KEYNOTE-048, total Japanese population (2019 cut)", { subgroup, analysis: exploratory }),
   ]],
   ["hn-k048-combo-total", "hn-k048-combo-os-total-2025", [
     stratum("39382718-pembrochemo-cps20-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 20", { subgroup, analysis: exploratory }),
     stratum("39382718-pembrochemo-cps1-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 1", { subgroup, analysis: exploratory }),
     stratum("39382718-pembrochemo-total-os-hr", "Japanese patients in KEYNOTE-048, total Japanese population", { subgroup, analysis: exploratory }),
+    stratum("36264378-pembrochemo-cps20-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 20 (2019 cut)", { subgroup, analysis: exploratory }),
+    stratum("36264378-pembrochemo-cps1-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 1 (2019 cut)", { subgroup, analysis: exploratory }),
+    stratum("36264378-pembrochemo-total-os-hr", "Japanese patients in KEYNOTE-048, total Japanese population (2019 cut)", { subgroup, analysis: exploratory }),
   ]],
   ["hn-k048-combo-cps20", "hn-k048-combo-os-cps20-2025", [
     stratum("39382718-pembrochemo-cps20-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 20", { subgroup, analysis: exploratory }),
+    stratum("36264378-pembrochemo-cps20-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 20 (2019 cut)", { subgroup, analysis: exploratory }),
   ]],
   ["hn-k048-combo-cps1", "hn-k048-combo-os-cps1-2025", [
     stratum("39382718-pembrochemo-cps20-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 20", { subgroup, analysis: exploratory }),
     stratum("39382718-pembrochemo-cps1-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 1", { subgroup, analysis: exploratory }),
+    stratum("36264378-pembrochemo-cps20-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 20 (2019 cut)", { subgroup, analysis: exploratory }),
+    stratum("36264378-pembrochemo-cps1-os-hr", "Japanese patients in KEYNOTE-048, PD-L1 CPS >= 1 (2019 cut)", { subgroup, analysis: exploratory }),
   ]],
   // Pool 559: KEYNOTE-177 post hoc Asian subgroup
   ["mcrc-kn-pfs", "mcrc-kn-pfs", [

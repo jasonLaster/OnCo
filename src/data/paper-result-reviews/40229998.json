@@ -1,0 +1,65 @@
+{
+  "pmid": "40229998",
+  "reviewedBy": "gemini-4-neon",
+  "groups": {
+    "Vitamin D supplementation": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Study group (vitamin D intake)",
+      "evidence": "Patients who consent to participate in this study and continued their follow‐up from the initiation of NST to the final surgery were randomized for the study group ‐vitamin D intake‐ (n = 114) and the control group ‐no vitamin D intake‐ (n = 113) in the order of their admission to the clinic on a 1:1 basis according to allocation described below."
+    },
+    "Control (no vitamin D)": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Control group (no vitamin D intake)",
+      "evidence": "Patients who consent to participate in this study and continued their follow‐up from the initiation of NST to the final surgery were randomized for the study group ‐vitamin D intake‐ (n = 114) and the control group ‐no vitamin D intake‐ (n = 113) in the order of their admission to the clinic on a 1:1 basis according to allocation described below."
+    },
+    "Hormone receptor-negative (HER2-enriched or triple-negative)": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "When comparing hormone‐positive and other groups (HER2‐enriched and triple‐negative), vitamin D supplementation significantly affected pCR rates in both subgroups (p = 0.016 and p = 0.004, respectively)."
+    },
+    "Hormone receptor-positive only": {
+      "decision": "characteristic",
+      "characteristic": "subtype",
+      "evidence": "Subgroups (dichotomized) (ref. = HR + only) | 2.218 | 1.111 | 4.428 | 0.024"
+    },
+    "Ki-67 >= 20%": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Ki-67",
+      "evidence": "Ki‐67 (< 20% vs. ≥ 20%) (ref. = Ki‐67 < 20%) | 3.268 | 1.033 | 10.336 | 0.044"
+    },
+    "Ki-67 < 20%": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Ki-67",
+      "evidence": "Ki‐67 (< 20% vs. ≥ 20%) (ref. = Ki‐67 < 20%) | 3.268 | 1.033 | 10.336 | 0.044"
+    }
+  },
+  "endpoints": {
+    "Breast pathological complete response": {
+      "decision": "none",
+      "note": "Breast-only pathological complete response, distinct from combined breast-plus-axilla pCR."
+    },
+    "Breast and axillary pathological complete response": {
+      "decision": "canonical",
+      "canonical": "pcr",
+      "evidence": "pCR was defined as complete disappearance of invasive carcinoma cells, including lymph nodes, regardless of the presence of ductal carcinoma in situ (DCIS)."
+    },
+    "Axillary pathological complete response": {
+      "decision": "none",
+      "note": "Axillary-only pathological complete response in initially node-positive patients."
+    },
+    "Local-regional recurrence-free survival": {
+      "decision": "canonical",
+      "canonical": "lrfs",
+      "evidence": "The 5‐year OS rate was 86.1% versus 78.4% (p = 0.06); the DFS rate was 81.6% versus 79.1 (p = 0.66); and the LRFS rate was 98% versus 91.8 (p = 0.08) for the study and control groups, respectively (Figure 1)."
+    },
+    "Post-NST hypervitaminosis D (>100 ng/mL)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Vitamin D levels were defined as deficient < 20 ng/mL, insufficient ≥ 20 – < 30 ng/mL, normal ≥ 30 – < 100 ng/mL, and hypervitaminosis ≥ 100 ng/mL according to the Institute of Medicine (IOM) guidelines [14]."
+    }
+  }
+}

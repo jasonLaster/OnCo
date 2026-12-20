@@ -220,6 +220,7 @@ import { papersPool582 } from "./papers-cohorts-pool582-2026-12-19";
 import { papersPool584, linksPool584 } from "./papers-cohorts-pool584-2026-12-19";
 import { papersPool592 } from "./papers-pool592-breast-2026-12-19";
 import { papersPool595, linksPool595 } from "./papers-biomarkers-pool595-2026-12-19";
+import { papersPool606 } from "./papers-pool606-breast-2026-12-20";
 import { papersPool585 } from "./papers-tnbc-subtypes-pool585-2026-12";
 import { papersPool577 } from "./papers-cohorts-pool577-2026-12-19";
 import { papersPool594, trialsPool594 } from "./papers-pool594-2026-12-19";
@@ -870,6 +871,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...papersPool596,
   ...papersPool584,
   ...papersPool592,
+  ...papersPool606,
   ...papersPool585,
   ...papersPool595,
   ...papersPool577,

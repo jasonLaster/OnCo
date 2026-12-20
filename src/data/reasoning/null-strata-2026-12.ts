@@ -544,6 +544,7 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ]],
   ["p197-fire-all-os-claim", "p197-fire-all-os", [
     stratum("p197-fire-right-os", "Right-sided primary", { subgroup, analysis: postHoc }),
+    stratum("33154570-pp-right-os-hr", "Right-sided primary (per-protocol final analysis)", { subgroup, analysis: postHoc }),
   ]],
 
   ["41130252-os-hr-claim", "41130252-os-hr", [
@@ -800,6 +801,12 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
     stratum("35081255-os-low-ar-hr", "Low FLT3-ITD allelic ratio", { subgroup, analysis: exploratory },
       "Exploratory subgroup in the ADMIRAL extended follow-up without multiplicity adjustment; its confidence interval crosses no difference.",
     ),
+  ]],
+  ["33154570-raswt-os-hr-claim", "33154570-raswt-os-hr", [
+    stratum("33154570-pp-right-os-hr", "Right-sided primary (per-protocol final analysis)", { subgroup, analysis: postHoc },
+      "Retrospective right-sided primary subgroup in the FIRE-3 per-protocol final analysis without multiplicity adjustment; its confidence interval crosses no effect.",
+    ),
+    stratum("p197-fire-right-os", "Right-sided primary (retrospective analysis)", { subgroup, analysis: postHoc }),
   ]],
 ];
 

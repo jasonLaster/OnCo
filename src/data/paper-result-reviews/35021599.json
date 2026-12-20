@@ -1,0 +1,48 @@
+{
+  "pmid": "35021599",
+  "reviewedBy": "Antigravity",
+  "groups": {
+    "Ibrutinib plus obinutuzumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "ibrutinib plus obinutuzumab",
+      "evidence": "Patients were randomized 1:1 to receive ibrutinib plus obinutuzumab or chlorambucil plus obinutuzumab, as stratified by geographic region (North America vs. rest of world), ECOG performance status (0-1 vs. 2), and cytogenetic status (del[17p] vs. del[11q] without del[17p] vs. others [neither del11q nor del[17p])."
+    },
+    "Chlorambucil plus obinutuzumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "chlorambucil plus obinutuzumab",
+      "evidence": "Patients were randomized 1:1 to receive ibrutinib plus obinutuzumab or chlorambucil plus obinutuzumab, as stratified by geographic region (North America vs. rest of world), ECOG performance status (0-1 vs. 2), and cytogenetic status (del[17p] vs. del[11q] without del[17p] vs. others [neither del11q nor del[17p])."
+    }
+  },
+  "endpoints": {
+    "Median progression-free survival": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "At the final analysis, with a median follow-up of 45 months, PFS remained significantly longer in the ibrutinib plus obinutuzumab arm (median not reached; 95% confidence interval [95% CI], 49 months to not estimable [NE]) than in the chlorambucil plus obinutuzumab arm (22 months; 95% CI: 18-27 months), resulting in a 75% reduction in the risk of disease progression or death with ibrutinib plus obinutuzumab (hazard ratio [HR]=0.25; 95% CI: 0.16-0.39; P<0.0001) (Figure 1)."
+    },
+    "Time to next treatment": {
+      "decision": "none"
+    },
+    "Complete response or complete response with incomplete bone marrow recovery": {
+      "decision": "canonical",
+      "canonical": "cr",
+      "evidence": "CR rates, including CRi, in the ibrutinib plus obinutuzumab arm (47 [42%]) were slightly increased relative to rates reported at the primary analysis (46 [41%]); CR/CRi rates in the chlorambucil plus obinutuzumab arm were unchanged compared to those reported at the primary analysis (n=20 [17%]; P<0.0001 for the difference between arms)."
+    },
+    "Discontinuation of ibrutinib due to adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Of patients treated with ibrutinib and obinutuzumab, 26 (23%) and 10 (9%) patients, respectively, discontinued these agents due to adverse events; notably, treatment duration in the ibrutinib plus obinutuzumab arm was longer than that in the chlorambucil plus obinutuzumab arm (median: 42 vs. 5 months)."
+    },
+    "Deaths from treatment-emergent adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "At the time of final analysis, 14 and three patients had died from treatment-emergent adverse events in the ibrutinib plus obinutuzumab and chlorambucil plus obinutuzumab arms, respectively (Online Supplementary Table S4)."
+    },
+    "Grade 3 or higher neutropenia in the ibrutinib plus obinutuzumab arm": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade ≥3 adverse events in the ibrutinib plus obinutuzumab arm were neutropenia (36%), thrombocytopenia (19%), pneumonia (9%), atrial fibrillation (6%), and febrile neutropenia (5%)."
+    }
+  }
+}

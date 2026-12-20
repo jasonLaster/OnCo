@@ -73,7 +73,7 @@ export const trialOutcomePapers = [
 export const trialOutcomeStudies = [
   {
     id: "combi-i", kind: "trial", name: "COMBI-I", nct: "NCT02967692", phase: "3", sponsor: "Novartis Pharmaceuticals", asOf,
-    cancers: ["melanoma"], drugs: ["spartalizumab", "dabrafenib", "trametinib"], keyPapers: ["paper-combi-i-os"],
+    cancers: ["melanoma"], drugs: ["spartalizumab", "dabrafenib", "trametinib"], keyPapers: ["paper-combi-i-os", "paper-combi-i-primary-jco-2022"],
     setting: "Unresectable or metastatic cutaneous melanoma with a BRAF V600 mutation",
     tldr: "Adding spartalizumab to dabrafenib and trametinib did not clearly delay worsening of advanced melanoma.",
     summary: "The randomised part of COMBI-I compared spartalizumab with placebo alongside dabrafenib and trametinib. The trial missed its primary goal for progression-free survival. The final analysis suggested a possible survival benefit, with more severe treatment-related side effects.",

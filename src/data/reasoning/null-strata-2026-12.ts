@@ -768,6 +768,22 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
       "Prespecified biomarker subgroup in CSNO2012001 with no formal interaction test reported; its hazard ratio points in the same direction as the overall survival result while its confidence interval crosses no difference.",
     ),
   ]],
+  ["aml-admiral-os", "aml-admiral-os-hr-2019", [
+    stratum("35081255-os-flt3-tkd-hr", "FLT3-TKD mutation", { analysis: exploratory },
+      "Exploratory subgroup in the 2-year ADMIRAL follow-up without multiplicity adjustment; its confidence interval crosses no difference.",
+    ),
+    stratum("35081255-os-low-ar-hr", "Low FLT3-ITD allelic ratio", { analysis: exploratory },
+      "Exploratory subgroup in the 2-year ADMIRAL follow-up without multiplicity adjustment; its confidence interval crosses no difference.",
+    ),
+  ]],
+  ["35081255-os-hr-claim", "35081255-os-hr", [
+    stratum("35081255-os-flt3-tkd-hr", "FLT3-TKD mutation", { analysis: exploratory },
+      "Exploratory subgroup in the ADMIRAL extended follow-up without multiplicity adjustment; its confidence interval crosses no difference.",
+    ),
+    stratum("35081255-os-low-ar-hr", "Low FLT3-ITD allelic ratio", { analysis: exploratory },
+      "Exploratory subgroup in the ADMIRAL extended follow-up without multiplicity adjustment; its confidence interval crosses no difference.",
+    ),
+  ]],
 ];
 
 /** Run on source slices after the last pool. A restored Convex edition already includes these lines. */

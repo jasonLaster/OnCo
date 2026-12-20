@@ -1,0 +1,38 @@
+{
+  "pmid": "37290035",
+  "reviewedBy": "gemini-4-neon",
+  "groups": {
+    "Next-generation hormonal agent (abiraterone acetate or enzalutamide)": {
+      "decision": "arm",
+      "record": "keylynk-010",
+      "arm": "Next-generation hormonal agent (abiraterone acetate plus prednisone or enzalutamide)",
+      "evidence": "Participants were randomly assigned (2:1) to pembrolizumab plus olaparib or NHA (abiraterone or enzalutamide)."
+    }
+  },
+  "endpoints": {
+    "Median radiographic progression-free survival (rPFS) by BICR at IA1": {
+      "decision": "canonical",
+      "canonical": "rpfs",
+      "evidence": "Median rPFS was 4.4 months (95% CI, 4.2 to 6.0) with pembrolizumab plus olaparib and 4.2 months (95% CI, 4.0 to 6.1) with NHA (HR, 1.02 [95% CI, 0.82 to 1.25]; P = .5544; Fig 2A)."
+    },
+    "Median overall survival (OS) at IA2": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "After 293 (55.4%) deaths in the pembrolizumab plus olaparib arm and 149 (56.4%) deaths in the NHA arm at IA2, the median OS was 15.8 months (95% CI, 14.6 to 17.0) versus 14.6 months (95% CI, 12.6 to 17.3; HR, 0.94 [95% CI, 0.77 to 1.14]; P = .2616; Fig 2B)."
+    },
+    "PSA response (>=50% decrease from baseline)": {
+      "decision": "none",
+      "note": "Prostate-specific antigen response (>=50% decrease from baseline) has no canonical endpoint id."
+    },
+    "Any-cause grade 3 to 5 adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "At least one any-grade, any-cause adverse event (AE) occurred in 516 (98.1%) and 237 (92.6%) participants in the pembrolizumab plus olaparib and NHA arms, and grade 3-5 any-cause AEs occurred in 301 (57.2%) and 101 (39.5%) participants, respectively (Table 3)."
+    },
+    "Treatment discontinuation due to any-cause adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "In the pembrolizumab plus olaparib arm, 80 (15.2%) participants discontinued treatment and 21 (4.0%) participants died due to any-cause AEs. In the NHA arm, 9 (3.5%) participants discontinued treatment and 6 (2.3%) died due to any-cause AEs."
+    }
+  }
+}

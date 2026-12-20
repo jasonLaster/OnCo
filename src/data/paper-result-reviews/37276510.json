@@ -1,0 +1,53 @@
+{
+  "pmid": "37276510",
+  "reviewedBy": "gemini-4-neon",
+  "groups": {
+    "Preselected treatment choice": {
+      "decision": "arm",
+      "record": "astral-1",
+      "arm": "Preselected treatment choice (azacitidine, decitabine, or low-dose cytarabine)",
+      "evidence": "This phase 3 study evaluated the efficacy and safety of the new hypomethylating agent guadecitabine (n = 408) vs a preselected treatment choice (TC; n = 407) of azacitidine, decitabine, or low-dose cytarabine in patients with acute myeloid leukemia unfit to receive intensive induction chemotherapy."
+    }
+  },
+  "endpoints": {
+    "Median overall survival (OS)": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "The median OS was 7.1 months for guadecitabine and 8.5 months for TC: HR 0.97 (95% CI, 0.83-1.14; stratified log-rank P = .73; Figure 2)."
+    },
+    "Median progression-free survival (PFS)": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "Progression-free survival was similar between guadecitabine and TC (median, 5.3 months [95% CI, 4.5-5.9] and 5.5 months [95% CI, 4.9-5.9], respectively)."
+    },
+    "Composite complete remission (CRc: CR + CRp and/or CRi)": {
+      "decision": "none",
+      "note": "Composite complete remission combining CR, CRp and CRi is distinct from strict cr."
+    },
+    "Any grade >=3 adverse event (regardless of causality)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Most patients in both groups reported grade ≥3 AEs, regardless of causality (92% and 88% in the guadecitabine and TC arms, respectively)."
+    },
+    "Grade >=3 febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Patients who received guadecitabine had a significantly higher incidence of febrile neutropenia, neutropenia, and pneumonia."
+    },
+    "Grade >=3 pneumonia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Patients who received guadecitabine had a significantly higher incidence of febrile neutropenia, neutropenia, and pneumonia."
+    },
+    "Grade >=3 neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Patients who received guadecitabine had a significantly higher incidence of febrile neutropenia, neutropenia, and pneumonia."
+    },
+    "Death due to adverse event (regardless of causality)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Death (due to AE) | 115 (29) | 117 (30)"
+    }
+  }
+}

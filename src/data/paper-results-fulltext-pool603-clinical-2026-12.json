@@ -1,0 +1,1420 @@
+{
+  "40613977": [
+    {
+      "id": "40613977-pcr",
+      "cohort": "p603-mezzanotte-all",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "clinical",
+      "population": "Early-stage or locally advanced TNBC treated with neoadjuvant pembrolizumab and chemotherapy across seven US academic medical centres",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "assessment": "Surgical pathology after neoadjuvant pembrolizumab and chemotherapy",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Neoadjuvant pembrolizumab plus chemotherapy",
+          "percent": 52
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12259778/",
+        "location": "Results, Response rates",
+        "text": "52% achieved a pCR, while 48% had residual disease (Table 3)."
+      },
+      "context": {
+        "location": "Results, Patient demographics",
+        "text": "Briefly, 415 patients were eligible."
+      },
+      "nAnalysed": 415
+    },
+    {
+      "id": "40613977-ae-any",
+      "cohort": "p603-mezzanotte-all",
+      "endpoint": "Any-grade adverse event",
+      "endpointType": "safety",
+      "population": "Early-stage or locally advanced TNBC treated with neoadjuvant pembrolizumab and chemotherapy across seven US academic medical centres",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE v5.0 retrospective medical record review during neoadjuvant and adjuvant treatment",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Neoadjuvant pembrolizumab plus chemotherapy",
+          "percent": 88
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12259778/",
+        "location": "Results, Adverse events (AEs) and hospitalizations",
+        "text": "In this study, 88% of patients experienced an AE, and 38% experienced a grade 3 or greater AE."
+      },
+      "context": {
+        "location": "Results, Patient demographics",
+        "text": "Briefly, 415 patients were eligible."
+      },
+      "nAnalysed": 415
+    },
+    {
+      "id": "40613977-ae-g3plus",
+      "cohort": "p603-mezzanotte-all",
+      "endpoint": "Grade 3 or greater adverse event",
+      "endpointType": "safety",
+      "population": "Early-stage or locally advanced TNBC treated with neoadjuvant pembrolizumab and chemotherapy across seven US academic medical centres",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE v5.0 retrospective medical record review during neoadjuvant and adjuvant treatment",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Neoadjuvant pembrolizumab plus chemotherapy",
+          "percent": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12259778/",
+        "location": "Results, Adverse events (AEs) and hospitalizations",
+        "text": "In this study, 88% of patients experienced an AE, and 38% experienced a grade 3 or greater AE."
+      },
+      "context": {
+        "location": "Results, Patient demographics",
+        "text": "Briefly, 415 patients were eligible."
+      },
+      "nAnalysed": 415
+    },
+    {
+      "id": "40613977-myelo-g3plus",
+      "cohort": "p603-mezzanotte-all",
+      "endpoint": "Grade 3 or greater myelosuppression",
+      "endpointType": "safety",
+      "population": "Early-stage or locally advanced TNBC treated with neoadjuvant pembrolizumab and chemotherapy across seven US academic medical centres",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE v5.0 retrospective medical record review (anemia, thrombocytopenia, or neutropenia)",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Neoadjuvant pembrolizumab plus chemotherapy",
+          "percent": 28
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12259778/",
+        "location": "Results, Adverse events (AEs) and hospitalizations",
+        "text": "The most common AE was myelosuppression, which included anemia, thrombocytopenia, or neutropenia. This also was the most common grade 3+ AE (28% of all patients)."
+      },
+      "context": {
+        "location": "Results, Patient demographics",
+        "text": "Briefly, 415 patients were eligible."
+      },
+      "nAnalysed": 415
+    },
+    {
+      "id": "40613977-irae-any",
+      "cohort": "p603-mezzanotte-all",
+      "endpoint": "Suspected immune-related or multifactorial adverse event",
+      "endpointType": "safety",
+      "population": "Early-stage or locally advanced TNBC treated with neoadjuvant pembrolizumab and chemotherapy across seven US academic medical centres",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE v5.0 retrospective medical record review during neoadjuvant and adjuvant treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Neoadjuvant pembrolizumab plus chemotherapy",
+          "numerator": 253,
+          "denominator": 415,
+          "percent": 61
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12259778/",
+        "location": "Results, Adverse events (AEs) and hospitalizations",
+        "text": "Out of the 253 patients who experienced a suspected irAE or multifactorial AE (61% of the total population), the pCR rate was similar to the overall population at 54.5%."
+      },
+      "context": {
+        "location": "Results, Patient demographics",
+        "text": "Briefly, 415 patients were eligible."
+      }
+    },
+    {
+      "id": "40613977-pembro-stop",
+      "cohort": "p603-mezzanotte-all",
+      "endpoint": "Early pembrolizumab discontinuation",
+      "endpointType": "safety",
+      "population": "Early-stage or locally advanced TNBC treated with neoadjuvant pembrolizumab and chemotherapy across seven US academic medical centres",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Retrospective medical record review of whether pembrolizumab was stopped early",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Neoadjuvant pembrolizumab plus chemotherapy",
+          "percent": 31
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12259778/",
+        "location": "Results, Treatment information",
+        "text": "31% of patients had pembrolizumab stopped early, and it was rarely re-started once stopped."
+      },
+      "context": {
+        "location": "Results, Patient demographics",
+        "text": "Briefly, 415 patients were eligible."
+      },
+      "nAnalysed": 415
+    },
+    {
+      "id": "40613977-adj-pembro-ae",
+      "cohort": "p603-mezzanotte-all",
+      "endpoint": "Omission of adjuvant pembrolizumab due to documented adverse event",
+      "endpointType": "safety",
+      "population": "Early-stage or locally advanced TNBC treated with neoadjuvant pembrolizumab and chemotherapy across seven US academic medical centres",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Retrospective medical record review of reasons for receiving no adjuvant pembrolizumab",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Neoadjuvant pembrolizumab plus chemotherapy",
+          "numerator": 67,
+          "denominator": 415,
+          "percent": 16
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12259778/",
+        "location": "Results, Treatment information",
+        "text": "A significant portion of patients (113 out of 415, or 27%) did not receive any doses of adjuvant pembrolizumab. Of these patients, 67 (16%) did not receive adjuvant pembrolizumab due to a documented adverse event, 4 (1%) did not receive adjuvant pembrolizumab due to progression of disease, and 33 (8%) did not receive adjuvant pembrolizumab due to other reasons, the majority of which were documented as patients declining to pursue adjuvant therapy."
+      }
+    },
+    {
+      "id": "40613977-hosp",
+      "cohort": "p603-mezzanotte-all",
+      "endpoint": "Hospitalization rate",
+      "endpointType": "safety",
+      "population": "Early-stage or locally advanced TNBC treated with neoadjuvant pembrolizumab and chemotherapy across seven US academic medical centres",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Inpatient or observation hospital admission during treatment (excluding urgent care or emergency department visits)",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Neoadjuvant pembrolizumab plus chemotherapy",
+          "percent": 26
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12259778/",
+        "location": "Results, Adverse events (AEs) and hospitalizations",
+        "text": "This regimen was associated with a hospitalization rate of 26% (Table 5). This included inpatient admission or observation admission and did not include urgent care or emergency department visits."
+      },
+      "context": {
+        "location": "Results, Patient demographics",
+        "text": "Briefly, 415 patients were eligible."
+      },
+      "nAnalysed": 415
+    },
+    {
+      "id": "40613977-hosp-obese",
+      "cohort": "p603-mezzanotte-all",
+      "endpoint": "Hospitalization rate by baseline BMI (obese vs normal weight)",
+      "endpointType": "safety",
+      "population": "Early-stage or locally advanced TNBC treated with neoadjuvant pembrolizumab and chemotherapy stratified by baseline BMI",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "assessment": "First hospitalization rate compared between obese (BMI >= 30 kg/m2) and normal weight (BMI 18.5-25 kg/m2) patients",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Obese (BMI >= 30 kg/m2)",
+          "percent": 32
+        },
+        {
+          "group": "Normal weight (BMI 18.5-25 kg/m2)",
+          "percent": 18.5
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.014,
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12259778/",
+        "location": "Results, Differences between groups",
+        "text": "When comparing BMI categories, however, we found a statistically significant increase in hospitalizations for obese patients when compared to patients of normal weight (32% versus 18.5%, estimated difference 0.135, 95% CI [0.027 to 0.239], p-value 0.014)."
+      }
+    },
+    {
+      "id": "40613977-ae-g3-race",
+      "cohort": "p603-mezzanotte-all",
+      "endpoint": "Grade 3 or greater adverse event rate by race (White vs Black)",
+      "endpointType": "safety",
+      "population": "Early-stage or locally advanced TNBC treated with neoadjuvant pembrolizumab and chemotherapy stratified by self-identified race",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "assessment": "CTCAE v5.0 grade 3+ AE rate compared between White and Black patients",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "White patients",
+          "percent": 44.5
+        },
+        {
+          "group": "Black patients",
+          "percent": 32.6
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.053,
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12259778/",
+        "location": "Results, Differences between groups",
+        "text": "Grade 3+ AE rates were also not significantly different although did trend towards a higher rate in White patients, with a 44.5% grade 3+ AE rate versus 32.6% in Black patients (estimated difference − 0.120, 95% CI [− 0.234 to 0.002], p = 0.053)."
+      }
+    },
+    {
+      "id": "40613977-pcr-irae",
+      "cohort": "p603-mezzanotte-all",
+      "endpoint": "Pathologic complete response by suspected irAE or multifactorial AE status",
+      "endpointType": "clinical",
+      "population": "Early-stage or locally advanced TNBC treated with neoadjuvant pembrolizumab and chemotherapy stratified by suspected irAE or multifactorial AE",
+      "groupBasis": "observed-outcome",
+      "analysis": "exploratory",
+      "assessment": "Surgical pathology pCR compared between patients with and without suspected irAE or multifactorial AE",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Suspected irAE or multifactorial AE",
+          "percent": 54.5
+        },
+        {
+          "group": "No suspected irAE or multifactorial AE",
+          "percent": 46.9
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.116,
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12259778/",
+        "location": "Results, Differences between groups",
+        "text": "Finally, patients who experienced a suspected irAE or suspected multifactorial AE did not have a statistically significant difference in pCR rate (54.5% in patients who experienced a suspected irAE versus 46.9% in patients without an irAE, estimated difference 0.076, 95% CI [− 0.021 to 0.172], p = 0.116)."
+      }
+    },
+    {
+      "id": "40613977-deaths",
+      "cohort": "p603-mezzanotte-all",
+      "endpoint": "All-cause deaths during analysis period",
+      "endpointType": "clinical",
+      "population": "Early-stage or locally advanced TNBC treated with neoadjuvant pembrolizumab and chemotherapy across seven US academic medical centres",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "nAnalysed": 415,
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "All eligible patients (16 deaths due to progressive or metastatic breast cancer)",
+          "events": 18
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12259778/",
+        "location": "Discussion",
+        "text": "It is also important to acknowledge that 18 patients in this study died during our period of analysis. Sixteen of these deaths were due to progressive/metastatic breast cancer."
+      },
+      "context": {
+        "location": "Results, Patient demographics",
+        "text": "Briefly, 415 patients were eligible."
+      }
+    }
+  ],
+  "40989697": [
+    {
+      "id": "40989697-cip-g34",
+      "cohort": "p603-wu-cip",
+      "endpoint": "Grade 3 to 4 checkpoint inhibitor pneumonitis among CIP cases",
+      "endpointType": "safety",
+      "population": "Lung cancer patients diagnosed with checkpoint inhibitor pneumonitis (84.9% NSCLC, 13.8% SCLC)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Multidisciplinary pulmonology and radiology CIP grading (Grade 3-4 severe vs Grade 1-2 mild)",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "All CIP patients",
+          "numerator": 17,
+          "denominator": 106,
+          "percent": 16.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12450690/",
+        "location": "Results, CIP occurrence",
+        "text": "Of the 106 CIP patients, 89 (84.0%) were classified as Grade 1–2 CIP. An additional 17 patients were found to have Grade 3–4 CIP, with an incidence rate of 16.0% (17/106)."
+      }
+    },
+    {
+      "id": "40989697-cip-recur",
+      "cohort": "p603-wu-rechallenge",
+      "endpoint": "Checkpoint inhibitor pneumonitis recurrence or progression after ICI rechallenge",
+      "endpointType": "safety",
+      "population": "Lung cancer patients with CIP who resumed ICI therapy after corticosteroid discontinuation",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Recurrence or progression of CIP after resuming ICI treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "ICI rechallenge group",
+          "numerator": 15,
+          "denominator": 30,
+          "percent": 50.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12450690/",
+        "location": "Results, CIP occurrence",
+        "text": "Overall, only 30 cases continued treatment with ICIs, of whom 50.0% (15/30) experienced recurrence or progression of CIP."
+      }
+    },
+    {
+      "id": "40989697-pfs-nonperm",
+      "cohort": "p603-wu-cip",
+      "endpoint": "Progression-free survival (non-permanent vs permanent ICI discontinuation)",
+      "endpointType": "clinical",
+      "population": "Lung cancer patients with CIP comparing merged non-permanent discontinuation (30 rechallenged plus 11 non-discontinuation) vs permanent discontinuation (n=65)",
+      "groupBasis": "received-treatment",
+      "analysis": "primary",
+      "nAnalysed": 106,
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Non-permanent discontinuation",
+          "median": 13.67,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.22,
+            "upper": 23.12
+          }
+        },
+        {
+          "group": "Permanent discontinuation",
+          "n": 65,
+          "median": 7.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.25,
+            "upper": 9.56
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12450690/",
+        "location": "Results, Analysis of prognostic outcomes in patients with CIP who discontinued, continued, and restarted ICI treatment",
+        "text": "The median progression-free survival (mPFS) was13.67 months (95%CI 4.22-23.12months) in the non-permanent discontinuation group and 7.90 months (95%CI 6.25-9.56months) in the permanent discontinuation group (HR17.16, P<0.001)."
+      },
+      "context": {
+        "location": "Results, Analysis of prognostic outcomes in patients with CIP who discontinued, continued, and restarted ICI treatment",
+        "text": "Among the 106 patients with CIP, 95 discontinued treatment to undergo corticosteroid therapy. Of these, 30 resumed ICI therapy, while 65 permanently discontinued therapy. Additionally, 11 patients continued ICI treatment without discontinuation or corticosteroid therapy."
+      }
+    },
+    {
+      "id": "40989697-os-nonperm",
+      "cohort": "p603-wu-cip",
+      "endpoint": "Overall survival (non-permanent vs permanent ICI discontinuation)",
+      "endpointType": "clinical",
+      "population": "Lung cancer patients with CIP comparing merged non-permanent discontinuation (30 rechallenged plus 11 non-discontinuation) vs permanent discontinuation (n=65)",
+      "groupBasis": "received-treatment",
+      "analysis": "primary",
+      "nAnalysed": 106,
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Non-permanent discontinuation",
+          "median": 33.77,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 24.4,
+            "upper": 44.14
+          }
+        },
+        {
+          "group": "Permanent discontinuation",
+          "n": 65,
+          "median": 13.23,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.07,
+            "upper": 21.4
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12450690/",
+        "location": "Results, Analysis of prognostic outcomes in patients with CIP who discontinued, continued, and restarted ICI treatment",
+        "text": "The median overall survival (mOS) of the permanent discontinuation group and the non-permanent discontinuation group were 13.23months (95%CI 5.07-21.40months) and 33.77 months (95%CI 24.40-44.14months), respectively, with a statistically significant difference between the two groups (HR=9.35, P=0.002)."
+      },
+      "context": {
+        "location": "Results, Analysis of prognostic outcomes in patients with CIP who discontinued, continued, and restarted ICI treatment",
+        "text": "Among the 106 patients with CIP, 95 discontinued treatment to undergo corticosteroid therapy. Of these, 30 resumed ICI therapy, while 65 permanently discontinued therapy. Additionally, 11 patients continued ICI treatment without discontinuation or corticosteroid therapy."
+      }
+    },
+    {
+      "id": "40989697-pfs-rechallenge",
+      "cohort": "p603-wu-cip",
+      "endpoint": "Progression-free survival (ICI rechallenge vs permanent discontinuation)",
+      "endpointType": "clinical",
+      "population": "Lung cancer patients with CIP who discontinued for corticosteroids: ICI rechallenge (n=30) vs permanent discontinuation (n=65)",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "nAnalysed": 95,
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "ICI rechallenge",
+          "n": 30,
+          "median": 13.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.85,
+            "upper": 18.15
+          }
+        },
+        {
+          "group": "Permanent discontinuation",
+          "n": 65,
+          "median": 7.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.25,
+            "upper": 9.56
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12450690/",
+        "location": "Results, Analysis of prognostic outcomes in patients with CIP who discontinued, continued, and restarted ICI treatment",
+        "text": "The median PFS (mPFS) for patients who resumed ICI treatment was 13.50 months (95% CI 8.85-18.15months), markedly greater than those who permanently discontinued therapy (mPFS of 7.90 months, 95%CI 6.25-9.56 months), while the median Progression-Free Survival (mPFS) of patients who did not discontinue medication was 19.37months (95%CI s1.28-37.46) ( Figure 3A )."
+      },
+      "context": {
+        "location": "Results, Analysis of prognostic outcomes in patients with CIP who discontinued, continued, and restarted ICI treatment",
+        "text": "Among the 106 patients with CIP, 95 discontinued treatment to undergo corticosteroid therapy. Of these, 30 resumed ICI therapy, while 65 permanently discontinued therapy. Additionally, 11 patients continued ICI treatment without discontinuation or corticosteroid therapy."
+      }
+    },
+    {
+      "id": "40989697-os-rechallenge",
+      "cohort": "p603-wu-cip",
+      "endpoint": "Overall survival (ICI rechallenge vs permanent discontinuation)",
+      "endpointType": "clinical",
+      "population": "Lung cancer patients with CIP who discontinued for corticosteroids: ICI rechallenge (n=30) vs permanent discontinuation (n=65)",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "nAnalysed": 95,
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "ICI rechallenge",
+          "n": 30,
+          "median": 33.77,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 22.8,
+            "upper": 44.73
+          }
+        },
+        {
+          "group": "Permanent discontinuation",
+          "n": 65,
+          "median": 13.23,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.07,
+            "upper": 21.4
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12450690/",
+        "location": "Results, Analysis of prognostic outcomes in patients with CIP who discontinued, continued, and restarted ICI treatment",
+        "text": "The m OS for patients who underwent ICI rechallenge was 33.77 months (95%CI 22.80-44.73 months), which is more than twice that of patients who permanently discontinued therapy (13.23 months, 95%CI 5.07-21.40 months), while the median Progression-Free Survival (mPFS) of patients who did not discontinue medication was 19.37months (95%CI 0-44.85months)( Figure 3B )."
+      },
+      "context": {
+        "location": "Results, Analysis of prognostic outcomes in patients with CIP who discontinued, continued, and restarted ICI treatment",
+        "text": "Among the 106 patients with CIP, 95 discontinued treatment to undergo corticosteroid therapy. Of these, 30 resumed ICI therapy, while 65 permanently discontinued therapy. Additionally, 11 patients continued ICI treatment without discontinuation or corticosteroid therapy."
+      }
+    },
+    {
+      "id": "40989697-pfs-recur",
+      "cohort": "p603-wu-rechallenge",
+      "endpoint": "Progression-free survival by CIP recurrence after ICI rechallenge",
+      "endpointType": "clinical",
+      "population": "Lung cancer patients who underwent ICI rechallenge (n=30), comparing recurrent CIP vs no recurrent CIP",
+      "groupBasis": "observed-outcome",
+      "analysis": "exploratory",
+      "nAnalysed": 30,
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "CIP recurrence after rechallenge",
+          "median": 14.37
+        },
+        {
+          "group": "No CIP recurrence after rechallenge",
+          "median": 10.77
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.95,
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12450690/",
+        "location": "Results, Prognostic analysis of patients with recurrent CIP after ICIs rechallenge",
+        "text": "Among the 30 patients who underwent ICI rechallenge, 50% experienced recurrence of CIP. The median progression-free survival (mPFS) was 14.37 months in the CIP recurrence group, compared with 10.77 months in the group without CIP recurrence. However, no significant difference was observed between the two groups (P=0.95)."
+      }
+    },
+    {
+      "id": "40989697-os-recur",
+      "cohort": "p603-wu-rechallenge",
+      "endpoint": "Overall survival by CIP recurrence after ICI rechallenge",
+      "endpointType": "clinical",
+      "population": "Lung cancer patients who underwent ICI rechallenge (n=30), comparing recurrent CIP vs no recurrent CIP",
+      "groupBasis": "observed-outcome",
+      "analysis": "exploratory",
+      "nAnalysed": 30,
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "CIP recurrence after rechallenge",
+          "median": 32.27
+        },
+        {
+          "group": "No CIP recurrence after rechallenge",
+          "median": 37.4
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.69,
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12450690/",
+        "location": "Results, Prognostic analysis of patients with recurrent CIP after ICIs rechallenge",
+        "text": "Similarly, no significant difference was found in overall survival (OS) between the CIP recurrence group and the non-recurrence group. The median OS was 32.27 months in the CIP recurrence group and 37.40 months in the non-recurrence group (P=0.69)."
+      },
+      "context": {
+        "location": "Results, Prognostic analysis of patients with recurrent CIP after ICIs rechallenge",
+        "text": "Among the 30 patients who underwent ICI rechallenge, 50% experienced recurrence of CIP."
+      }
+    }
+  ],
+  "41484823": [
+    {
+      "id": "41484823-lr-inc",
+      "cohort": "p603-masanam-all",
+      "endpoint": "Overall local recurrence incidence",
+      "endpointType": "clinical",
+      "population": "Stage I-III breast cancer patients undergoing breast-conserving surgery after neoadjuvant systemic therapy (MIBC vs unifocal)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "assessment": "Histologically confirmed invasive breast cancer or DCIS in the ipsilateral breast after BCS",
+      "followUp": {
+        "statistic": "median",
+        "value": 34.7,
+        "unit": "months"
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Multiple ipsilateral breast cancer (MIBC)",
+          "numerator": 1,
+          "denominator": 73,
+          "percent": 1.4
+        },
+        {
+          "group": "Unifocal breast cancer",
+          "numerator": 45,
+          "denominator": 1442,
+          "percent": 3.1
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.4,
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12982253/",
+        "location": "Table 3, Outcomes for MIBC versus unifocal breast cancer cohorts",
+        "text": "LR | 1 (1.4) | 45 (3.1) | 0.40"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Outcome | MIBC N = 73 (%) | Unifocal breast cancer N = 1442 (%) | p-Value"
+      },
+      "context": {
+        "location": "Results",
+        "text": "At median follow-up of 34.7 months (range 0.8–128 months), LR occurred in 1 (1.4%) patient in the MIBC cohort and 45 (3.1%) patients in the unifocal cohort (p = 0.40)."
+      }
+    },
+    {
+      "id": "41484823-lr-3yr",
+      "cohort": "p603-masanam-all",
+      "endpoint": "3-year Kaplan-Meier local recurrence",
+      "endpointType": "clinical",
+      "population": "Stage I-III breast cancer patients undergoing breast-conserving surgery after neoadjuvant systemic therapy (MIBC vs unifocal)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "timeOrigin": "surgery",
+      "followUp": {
+        "statistic": "median",
+        "value": 34.7,
+        "unit": "months"
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Multiple ipsilateral breast cancer (MIBC)",
+          "n": 73,
+          "percent": 1.6
+        },
+        {
+          "group": "Unifocal breast cancer",
+          "n": 1442,
+          "percent": 1.8
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.3,
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12982253/",
+        "location": "Table 3, Outcomes for MIBC versus unifocal breast cancer cohorts",
+        "text": "3-year LR | 1.6% | 1.8% | 0.30"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Outcome | MIBC N = 73 (%) | Unifocal breast cancer N = 1442 (%) | p-Value"
+      },
+      "context": {
+        "location": "Results",
+        "text": "At median follow-up of 34.7 months (range 0.8–128 months), LR occurred in 1 (1.4%) patient in the MIBC cohort and 45 (3.1%) patients in the unifocal cohort (p = 0.40)."
+      }
+    },
+    {
+      "id": "41484823-dr-inc",
+      "cohort": "p603-masanam-all",
+      "endpoint": "Overall distant recurrence incidence",
+      "endpointType": "clinical",
+      "population": "Stage I-III breast cancer patients undergoing breast-conserving surgery after neoadjuvant systemic therapy (MIBC vs unifocal)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "assessment": "Any distant recurrence after breast-conserving surgery (printed p = 0.37 omitted because 2x2 chi-square and Fisher tests on 4/73 vs 66/1442 do not reproduce it)",
+      "followUp": {
+        "statistic": "median",
+        "value": 34.7,
+        "unit": "months"
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Multiple ipsilateral breast cancer (MIBC)",
+          "numerator": 4,
+          "denominator": 73,
+          "percent": 5.5
+        },
+        {
+          "group": "Unifocal breast cancer",
+          "numerator": 66,
+          "denominator": 1442,
+          "percent": 4.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12982253/",
+        "location": "Table 3, Outcomes for MIBC versus unifocal breast cancer cohorts",
+        "text": "DR | 4 (5.5) | 66 (4.6) | 0.37"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Outcome | MIBC N = 73 (%) | Unifocal breast cancer N = 1442 (%) | p-Value"
+      },
+      "context": {
+        "location": "Results",
+        "text": "At median follow-up of 34.7 months (range 0.8–128 months), LR occurred in 1 (1.4%) patient in the MIBC cohort and 45 (3.1%) patients in the unifocal cohort (p = 0.40)."
+      }
+    },
+    {
+      "id": "41484823-dr-3yr",
+      "cohort": "p603-masanam-all",
+      "endpoint": "3-year Kaplan-Meier distant recurrence",
+      "endpointType": "clinical",
+      "population": "Stage I-III breast cancer patients undergoing breast-conserving surgery after neoadjuvant systemic therapy (MIBC vs unifocal)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "timeOrigin": "surgery",
+      "followUp": {
+        "statistic": "median",
+        "value": 34.7,
+        "unit": "months"
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Multiple ipsilateral breast cancer (MIBC)",
+          "n": 73,
+          "percent": 7.0
+        },
+        {
+          "group": "Unifocal breast cancer",
+          "n": 1442,
+          "percent": 3.2
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.97,
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12982253/",
+        "location": "Table 3, Outcomes for MIBC versus unifocal breast cancer cohorts",
+        "text": "3-year DR | 7.0% | 3.2% | 0.97"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Outcome | MIBC N = 73 (%) | Unifocal breast cancer N = 1442 (%) | p-Value"
+      },
+      "context": {
+        "location": "Results",
+        "text": "At median follow-up of 34.7 months (range 0.8–128 months), LR occurred in 1 (1.4%) patient in the MIBC cohort and 45 (3.1%) patients in the unifocal cohort (p = 0.40)."
+      }
+    },
+    {
+      "id": "41484823-bcsm-inc",
+      "cohort": "p603-masanam-all",
+      "endpoint": "Overall breast-cancer-specific mortality incidence",
+      "endpointType": "clinical",
+      "population": "Stage I-III breast cancer patients undergoing breast-conserving surgery after neoadjuvant systemic therapy (MIBC vs unifocal)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "assessment": "Breast-cancer-specific mortality after breast-conserving surgery",
+      "followUp": {
+        "statistic": "median",
+        "value": 34.7,
+        "unit": "months"
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Multiple ipsilateral breast cancer (MIBC)",
+          "numerator": 3,
+          "denominator": 73,
+          "percent": 4.1
+        },
+        {
+          "group": "Unifocal breast cancer",
+          "numerator": 38,
+          "denominator": 1442,
+          "percent": 2.6
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.45,
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12982253/",
+        "location": "Table 3, Outcomes for MIBC versus unifocal breast cancer cohorts",
+        "text": "BCSM | 3 (4.1) | 38 (2.6) | 0.45"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Outcome | MIBC N = 73 (%) | Unifocal breast cancer N = 1442 (%) | p-Value"
+      },
+      "context": {
+        "location": "Results",
+        "text": "At median follow-up of 34.7 months (range 0.8–128 months), LR occurred in 1 (1.4%) patient in the MIBC cohort and 45 (3.1%) patients in the unifocal cohort (p = 0.40)."
+      }
+    },
+    {
+      "id": "41484823-bcsm-3yr",
+      "cohort": "p603-masanam-all",
+      "endpoint": "3-year Kaplan-Meier breast-cancer-specific mortality",
+      "endpointType": "clinical",
+      "population": "Stage I-III breast cancer patients undergoing breast-conserving surgery after neoadjuvant systemic therapy (MIBC vs unifocal)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "timeOrigin": "surgery",
+      "followUp": {
+        "statistic": "median",
+        "value": 34.7,
+        "unit": "months"
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Multiple ipsilateral breast cancer (MIBC)",
+          "n": 73,
+          "percent": 5.1
+        },
+        {
+          "group": "Unifocal breast cancer",
+          "n": 1442,
+          "percent": 2.3
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.3,
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12982253/",
+        "location": "Table 3, Outcomes for MIBC versus unifocal breast cancer cohorts",
+        "text": "3-year BCSM | 5.1% | 2.3% | 0.30"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Outcome | MIBC N = 73 (%) | Unifocal breast cancer N = 1442 (%) | p-Value"
+      },
+      "context": {
+        "location": "Results",
+        "text": "At median follow-up of 34.7 months (range 0.8–128 months), LR occurred in 1 (1.4%) patient in the MIBC cohort and 45 (3.1%) patients in the unifocal cohort (p = 0.40)."
+      }
+    },
+    {
+      "id": "41484823-pcr",
+      "cohort": "p603-masanam-all",
+      "endpoint": "Breast pathologic complete response",
+      "endpointType": "clinical",
+      "population": "Stage I-III breast cancer patients undergoing breast-conserving surgery after neoadjuvant systemic therapy (MIBC vs unifocal)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "assessment": "Pathologic complete response in the breast at surgery",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Multiple ipsilateral breast cancer (MIBC)",
+          "percent": 27.4
+        },
+        {
+          "group": "Unifocal breast cancer",
+          "percent": 34.5
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.16,
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12982253/",
+        "location": "Results",
+        "text": "Pathologic complete response (pCR) in the breast occurred in 34.1% of patients overall (27.4% MIBC and 34.5% unifocal breast cancer, p = 0.16)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "From 2016 to 2023, 1515 patients received NST followed by BCS; 73 (4.8%) patients met the eligibility criteria for MIBC and 1442 (95.2%) had unifocal disease."
+      },
+      "nAnalysed": 1515
+    },
+    {
+      "id": "41484823-reexcision",
+      "cohort": "p603-masanam-all",
+      "endpoint": "Surgical re-excision rate",
+      "endpointType": "clinical",
+      "population": "Stage I-III breast cancer patients undergoing breast-conserving surgery after neoadjuvant systemic therapy (MIBC vs unifocal)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "assessment": "Proportion requiring re-excision after initial breast-conserving surgery",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Multiple ipsilateral breast cancer (MIBC)",
+          "percent": 20.6
+        },
+        {
+          "group": "Unifocal breast cancer",
+          "percent": 12.8
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.15,
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12982253/",
+        "location": "Results",
+        "text": "The re-excision rate was 20.6% in the MIBC cohort, with only 1 (1.4%) patient undergoing two re-excisions, and 12.8% in the unifocal breast cancer cohort, with 17 (1.2%) patients undergoing two re-excisions (p = 0.15)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "From 2016 to 2023, 1515 patients received NST followed by BCS; 73 (4.8%) patients met the eligibility criteria for MIBC and 1442 (95.2%) had unifocal disease."
+      },
+      "nAnalysed": 1515
+    }
+  ],
+  "39379903": [
+    {
+      "id": "39379903-relapse-overall",
+      "cohort": "p603-karayama-all",
+      "endpoint": "Immune-related pneumonitis relapse",
+      "endpointType": "safety",
+      "population": "Patients with grade 2 or higher immune-related pneumonitis treated with 6-week oral prednisolone taper (jRCT1041190029 follow-up)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Worsening or newly identified pulmonary parenchymal opacities on chest HRCT after 6-week prednisolone therapy",
+      "followUp": {
+        "statistic": "median",
+        "value": 944,
+        "unit": "days"
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "6-week oral prednisolone cohort",
+          "numerator": 22,
+          "denominator": 56,
+          "percent": 39.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11462669/",
+        "location": "Results, Patient characteristics",
+        "text": "Among 56 patients with irP included in the original analysis, 22 (39.3%) developed relapse of irP during the follow-up period from May 2019 and February 2024 (Fig. 1)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Median observation time was 944 days (range, 97–1638 days) at the data cut-off."
+      }
+    },
+    {
+      "id": "39379903-relapse-12m",
+      "cohort": "p603-karayama-all",
+      "endpoint": "12-month cumulative incidence of immune-related pneumonitis relapse",
+      "endpointType": "safety",
+      "population": "Patients with grade 2 or higher immune-related pneumonitis treated with 6-week oral prednisolone taper (jRCT1041190029 follow-up)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 944,
+        "unit": "days"
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "estimand": "cumulative-incidence",
+      "competingRisks": "Death prior to irP relapse treated as a competing risk event",
+      "groups": [
+        {
+          "group": "6-week oral prednisolone cohort",
+          "n": 56,
+          "percent": 34.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 22.5,
+            "upper": 47.3
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11462669/",
+        "location": "Results, Cumulative incidence of relapse of irP",
+        "text": "In the 22 patients who suffered irP relapse, the cumulative rate of irP relapse from the start of prednisolone therapy was 0% (95% confidence interval [CI] not estimable) at 1 month, 12.7% (95% CI 5.6–22.8%) at 2 months, 32.9% (95% CI 21.0–45.4%) at 3 months, 34.8% (95% CI 22.5–47.3%) at 6 months, 34.8% (95% CI 22.5–47.3%) at 12 months, 39.0% (95% CI 26.1–51.8%) at 18 months, and 41.1% (95% CI 27.9–53.9%) at 24 months (Fig. 1)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Among 56 patients with irP included in the original analysis, 22 (39.3%) developed relapse of irP during the follow-up period from May 2019 and February 2024 (Fig. 1). … Median observation time was 944 days (range, 97–1638 days) at the data cut-off."
+      }
+    },
+    {
+      "id": "39379903-relapse-24m",
+      "cohort": "p603-karayama-all",
+      "endpoint": "24-month cumulative incidence of immune-related pneumonitis relapse",
+      "endpointType": "safety",
+      "population": "Patients with grade 2 or higher immune-related pneumonitis treated with 6-week oral prednisolone taper (jRCT1041190029 follow-up)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 944,
+        "unit": "days"
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "estimand": "cumulative-incidence",
+      "competingRisks": "Death prior to irP relapse treated as a competing risk event",
+      "groups": [
+        {
+          "group": "6-week oral prednisolone cohort",
+          "n": 56,
+          "percent": 41.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 27.9,
+            "upper": 53.9
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11462669/",
+        "location": "Results, Cumulative incidence of relapse of irP",
+        "text": "In the 22 patients who suffered irP relapse, the cumulative rate of irP relapse from the start of prednisolone therapy was 0% (95% confidence interval [CI] not estimable) at 1 month, 12.7% (95% CI 5.6–22.8%) at 2 months, 32.9% (95% CI 21.0–45.4%) at 3 months, 34.8% (95% CI 22.5–47.3%) at 6 months, 34.8% (95% CI 22.5–47.3%) at 12 months, 39.0% (95% CI 26.1–51.8%) at 18 months, and 41.1% (95% CI 27.9–53.9%) at 24 months (Fig. 1)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Among 56 patients with irP included in the original analysis, 22 (39.3%) developed relapse of irP during the follow-up period from May 2019 and February 2024 (Fig. 1). … Median observation time was 944 days (range, 97–1638 days) at the data cut-off."
+      }
+    },
+    {
+      "id": "39379903-relapse-g3",
+      "cohort": "p603-karayama-relapse",
+      "endpoint": "Grade 3 immune-related pneumonitis relapse among relapsed patients",
+      "endpointType": "safety",
+      "population": "Patients with relapsed immune-related pneumonitis after 6-week oral prednisolone taper (n=22)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "CTCAE v5.0 severity of relapsed irP",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Relapsed irP patients",
+          "numerator": 7,
+          "denominator": 22,
+          "percent": 31.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11462669/",
+        "location": "Results, Cumulative incidence of relapse of irP",
+        "text": "The severity of irP relapse was grade 1 in n = 6 (27.3%), grade 2 in n = 9 (40.9%), and grade 3 in n = 7 (31.8%)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Among 56 patients with irP included in the original analysis, 22 (39.3%) developed relapse of irP during the follow-up period from May 2019 and February 2024 (Fig. 1)."
+      }
+    },
+    {
+      "id": "39379903-hr-op-multi",
+      "cohort": "p603-karayama-all",
+      "endpoint": "Immune-related pneumonitis relapse (multivariate Fine-Gray, organising pneumonia vs other patterns)",
+      "endpointType": "safety",
+      "population": "Patients with grade 2 or higher immune-related pneumonitis treated with 6-week oral prednisolone taper (jRCT1041190029 follow-up)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "nAnalysed": 56,
+      "nEvents": 22,
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 944,
+        "unit": "days"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Organising pneumonia (OP) pattern",
+      "referenceGroup": "Other radiographic patterns",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "fine-gray",
+        "covariates": [
+          "radiographic organising pneumonia pattern",
+          "duration to irP onset >= 100 days"
+        ]
+      },
+      "estimate": 3.17,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.37,
+        "upper": 7.32
+      },
+      "hypothesisTest": {
+        "pValue": 0.007,
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11462669/",
+        "location": "Results, Risk factors for the relapse of irP",
+        "text": "In a multivariate Fine–Gray test, the OP pattern and the duration of ≥ 100 days from the start of ICI treatment to the onset of irP were significant risk factors for irP relapse (HR = 3.17, 95% CI 1.37–7.32, p = 0.007, and HR = 2.61, 95% CI 1.01–6.74, p = 0.048, respectively; Table 2)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Among 56 patients with irP included in the original analysis, 22 (39.3%) developed relapse of irP during the follow-up period from May 2019 and February 2024 (Fig. 1). … Median observation time was 944 days (range, 97–1638 days) at the data cut-off."
+      }
+    },
+    {
+      "id": "39379903-hr-onset-multi",
+      "cohort": "p603-karayama-all",
+      "endpoint": "Immune-related pneumonitis relapse (multivariate Fine-Gray, onset >= 100 days vs < 100 days)",
+      "endpointType": "safety",
+      "population": "Patients with grade 2 or higher immune-related pneumonitis treated with 6-week oral prednisolone taper (jRCT1041190029 follow-up)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "nAnalysed": 56,
+      "nEvents": 22,
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 944,
+        "unit": "days"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Duration to irP onset >= 100 days from ICI start",
+      "referenceGroup": "Duration to irP onset < 100 days from ICI start",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "fine-gray",
+        "covariates": [
+          "radiographic organising pneumonia pattern",
+          "duration to irP onset >= 100 days"
+        ]
+      },
+      "estimate": 2.61,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.01,
+        "upper": 6.74
+      },
+      "hypothesisTest": {
+        "pValue": 0.048,
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11462669/",
+        "location": "Results, Risk factors for the relapse of irP",
+        "text": "In a multivariate Fine–Gray test, the OP pattern and the duration of ≥ 100 days from the start of ICI treatment to the onset of irP were significant risk factors for irP relapse (HR = 3.17, 95% CI 1.37–7.32, p = 0.007, and HR = 2.61, 95% CI 1.01–6.74, p = 0.048, respectively; Table 2)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Among 56 patients with irP included in the original analysis, 22 (39.3%) developed relapse of irP during the follow-up period from May 2019 and February 2024 (Fig. 1). … Median observation time was 944 days (range, 97–1638 days) at the data cut-off."
+      }
+    },
+    {
+      "id": "39379903-hr-op-uni",
+      "cohort": "p603-karayama-all",
+      "endpoint": "Immune-related pneumonitis relapse (univariate Fine-Gray, organising pneumonia vs other patterns)",
+      "endpointType": "safety",
+      "population": "Patients with grade 2 or higher immune-related pneumonitis treated with 6-week oral prednisolone taper (jRCT1041190029 follow-up)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "nAnalysed": 56,
+      "nEvents": 22,
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 944,
+        "unit": "days"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Organising pneumonia (OP) pattern",
+      "referenceGroup": "Other radiographic patterns",
+      "adjustment": "unadjusted",
+      "estimate": 3.43,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.51,
+        "upper": 7.79
+      },
+      "hypothesisTest": {
+        "pValue": 0.012,
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11462669/",
+        "location": "Results, Risk factors for the relapse of irP",
+        "text": "In a univariate Fine–Gray test, the OP pattern and a duration ≥ 100 days from the start of ICI treatment to the onset of irP were significant risk factors for irP relapse (hazard ratio [HR] = 3.43, 95% CI 1.51–7.79, p = 0.012; and HR = 2.87, 95% CI 1.10–7.52, p = 0.033, respectively), while non-use of intravenous methylprednisolone was not significant (HR = 5.67, 95% CI 0.87–36.83, p = 0.069, Table 2)."
+      },
+      "sourceConflict": {
+        "location": "Table 2, Univariate and multivariate fine–Gray test for the relapse of irP",
+        "text": "Radiographic patterns of irP, OP vs. others | 3.43 (1.51–7.79) | 0.003 | 3.17 (1.37–7.32) | 0.007",
+        "note": "Results text reports univariate Fine-Gray p = 0.012 for OP pattern, whereas Table 2 prints p = 0.003 in the univariate column (matching the Gray's test p-value)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Among 56 patients with irP included in the original analysis, 22 (39.3%) developed relapse of irP during the follow-up period from May 2019 and February 2024 (Fig. 1). … Median observation time was 944 days (range, 97–1638 days) at the data cut-off."
+      }
+    },
+    {
+      "id": "39379903-hr-mp-uni",
+      "cohort": "p603-karayama-all",
+      "endpoint": "Immune-related pneumonitis relapse (univariate Fine-Gray, prior intravenous methylprednisolone vs none)",
+      "endpointType": "safety",
+      "population": "Patients with grade 2 or higher immune-related pneumonitis treated with 6-week oral prednisolone taper (jRCT1041190029 follow-up)",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "nAnalysed": 56,
+      "nEvents": 22,
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 944,
+        "unit": "days"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Intravenous methylprednisolone before 6-week prednisolone",
+      "referenceGroup": "No intravenous methylprednisolone before 6-week prednisolone",
+      "adjustment": "unadjusted",
+      "estimate": 0.18,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.03,
+        "upper": 1.15
+      },
+      "hypothesisTest": {
+        "pValue": 0.069,
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11462669/",
+        "location": "Table 2, Univariate and multivariate fine–Gray test for the relapse of irP",
+        "text": "Intravenous methylprednisolone before 6-week prednisolone | 0.18 (0.03–1.15) | 0.069 |  | "
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Among 56 patients with irP included in the original analysis, 22 (39.3%) developed relapse of irP during the follow-up period from May 2019 and February 2024 (Fig. 1). … Median observation time was 944 days (range, 97–1638 days) at the data cut-off."
+      }
+    },
+    {
+      "id": "39379903-hr-op-g2plus",
+      "cohort": "p603-karayama-all",
+      "endpoint": "Grade 2 or higher immune-related pneumonitis relapse (univariate Fine-Gray, organising pneumonia vs other patterns)",
+      "endpointType": "safety",
+      "population": "Patients with grade 2 or higher immune-related pneumonitis treated with 6-week oral prednisolone taper (jRCT1041190029 follow-up)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "nAnalysed": 56,
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 944,
+        "unit": "days"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Organising pneumonia (OP) pattern",
+      "referenceGroup": "Other radiographic patterns",
+      "adjustment": "unadjusted",
+      "estimate": 6.26,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.19,
+        "upper": 17.89
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11462669/",
+        "location": "Supplementary Information (12890_2024_3284_MOESM1_ESM.docx, eTable 3)",
+        "text": "Radiographic patterns of irP, OP vs. others | 6.26 (2.19-17.89) | <0.001"
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Among 56 patients with irP included in the original analysis, 22 (39.3%) developed relapse of irP during the follow-up period from May 2019 and February 2024 (Fig. 1). … Median observation time was 944 days (range, 97–1638 days) at the data cut-off."
+      }
+    }
+  ]
+}

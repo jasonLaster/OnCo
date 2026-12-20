@@ -1,0 +1,55 @@
+{
+  "pmid": "40613977",
+  "reviewedBy": "Antigravity (pool 603)",
+  "groups": {
+    "Obese (BMI >= 30 kg/m2)": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Normal weight (BMI 18.5-25 kg/m2)": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "White patients": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Black patients": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    }
+  },
+  "endpoints": {
+    "Grade 3 or greater myelosuppression": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common AE was myelosuppression, which included anemia, thrombocytopenia, or neutropenia. This also was the most common grade 3+ AE (28% of all patients)."
+    },
+    "Suspected immune-related or multifactorial adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Out of the 253 patients who experienced a suspected irAE or multifactorial AE (61% of the total population), the pCR rate was similar to the overall population at 54.5%."
+    },
+    "Early pembrolizumab discontinuation": {
+      "decision": "none",
+      "note": "Early treatment discontinuation of pembrolizumab during neoadjuvant or adjuvant therapy; no matching canonical endpoint."
+    },
+    "Omission of adjuvant pembrolizumab due to documented adverse event": {
+      "decision": "none",
+      "note": "Omission of adjuvant pembrolizumab specifically attributed to a documented adverse event; no matching canonical endpoint."
+    },
+    "Hospitalization rate": {
+      "decision": "none",
+      "note": "Inpatient or observation hospital admission rate during treatment; no matching canonical endpoint."
+    },
+    "Hospitalization rate by baseline BMI (obese vs normal weight)": {
+      "decision": "none",
+      "note": "Inpatient or observation hospital admission rate stratified by BMI category; no matching canonical endpoint."
+    },
+    "All-cause deaths during analysis period": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "It is also important to acknowledge that 18 patients in this study died during our period of analysis. Sixteen of these deaths were due to progressive/metastatic breast cancer."
+    }
+  }
+}

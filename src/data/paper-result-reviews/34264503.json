@@ -1,0 +1,40 @@
+{
+  "pmid": "34264503",
+  "reviewedBy": "Codex GPT-6.3",
+  "groups": {
+    "FKB238": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "FKB238",
+      "evidence": "A total of 731 patients with advanced or recurrent non-sq-NSCLC were randomized 1:1 to either the FKB238 arm (n = 364) or the bevacizumab arm (n = 367)."
+    },
+    "Originator bevacizumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "bevacizumab",
+      "evidence": "A total of 731 patients with advanced or recurrent non-sq-NSCLC were randomized 1:1 to either the FKB238 arm (n = 364) or the bevacizumab arm (n = 367)."
+    }
+  },
+  "endpoints": {
+    "Any treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any TEAE | 341 (94.2) | 348 (95.1) | 689 (94.6)"
+    },
+    "Any treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any TEAE causally related to study treatment | 309 (85.4) | 315 (86.1) | 624 (85.7)"
+    },
+    "Fatal adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any TEAE leading to death | 30 (8.3) | 23 (6.3) | 53 (7.3)"
+    },
+    "Fatal treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any TEAE leading to death, causally related to study treatment | 4 (1.1) | 4 (1.1) | 8 (1.1)"
+    }
+  }
+}

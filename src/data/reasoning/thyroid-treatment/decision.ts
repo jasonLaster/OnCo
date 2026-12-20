@@ -45,6 +45,7 @@ export const decisions: DecisionModelInput[] = [{
         reason("select-orr", "Many more responses than placebo."),
         reason("select-older-os", "Longer survival in the prespecified older subgroup.")],
       argumentsAgainst: [reason("select-os", "No significant overall survival difference in the whole trial."),
+        { claim: "34326132-os-hr-claim", summary: "In the Chinese trial, the survival interval included both benefit and harm. Some people assigned placebo later received lenvatinib." },
         reason("select-hypertension", "Severe high blood pressure was common."),
         reason("select-proteinuria", "Severe protein loss in the urine occurred."),
         reason("select-discontinuation", "More people stopped treatment for adverse effects than on placebo."),

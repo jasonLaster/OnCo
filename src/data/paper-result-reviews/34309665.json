@@ -1,0 +1,40 @@
+{
+  "pmid": "34309665",
+  "reviewedBy": "Codex GPT-6.3",
+  "groups": {
+    "Bevacizumab four days before chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "experimental arm",
+      "evidence": "Bevacizumab (5 mg/kg) was administered on the same day as chemotherapy (standard arm) or 4 days before (experimental arm)."
+    },
+    "Same-day bevacizumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "standard arm",
+      "evidence": "Bevacizumab (5 mg/kg) was administered on the same day as chemotherapy (standard arm) or 4 days before (experimental arm)."
+    }
+  },
+  "endpoints": {
+    "Any toxic effect": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any grade | 113 (98.3) | 108 (94.7) | OR, 0.38 (0.36-2.40) | .24"
+    },
+    "Severe toxic effect": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Severe | 75 (65.2) | 65 (57.0) | OR, 0.72 (0.41-1.28) | .23"
+    },
+    "Severe diarrhoea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Patients receiving standard treatment experienced significantly more fatigue (30 [26.1%] vs 16 [14.0%]; P = .02), abdominal pain (10 [8.7%] vs 3 [2.6%]; P = .047), and diarrhea (44 [38.3%] vs 27 [23.7%]; P = .01), which was also more frequently severe (19 [16.5%] vs 6 [5.3%]; P = .006), as was nausea (8 [7.0%] vs 2 [1.8%]; P = .052)."
+    },
+    "Severe nausea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Patients receiving standard treatment experienced significantly more fatigue (30 [26.1%] vs 16 [14.0%]; P = .02), abdominal pain (10 [8.7%] vs 3 [2.6%]; P = .047), and diarrhea (44 [38.3%] vs 27 [23.7%]; P = .01), which was also more frequently severe (19 [16.5%] vs 6 [5.3%]; P = .006), as was nausea (8 [7.0%] vs 2 [1.8%]; P = .052)."
+    }
+  }
+}

@@ -468,3 +468,4 @@ import { pool639 } from "./ingestion-backfill-pool639-oncology-2026-12-20"; inge
 import { pool640 } from "./ingestion-backfill-pool640-oncology-2026-12-20"; ingestionPools.push(pool640);
 import { pool641 } from "./ingestion-backfill-pool641-oncology-2026-12-20"; ingestionPools.push(pool641);
 import { pool642 } from "./ingestion-backfill-pool642-oncology-2026-12-20"; ingestionPools.push(pool642);
+import { pool643 } from "./ingestion-backfill-pool643-oncology-2026-12-20"; ingestionPools.push(pool643);

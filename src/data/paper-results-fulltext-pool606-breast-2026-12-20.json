@@ -1,0 +1,1450 @@
+{
+  "40229998": [
+    {
+      "id": "40229998-pcr-breast",
+      "cohort": "p606-ozkurt-analysed",
+      "endpoint": "Breast pathological complete response",
+      "endpointDefinition": "Complete disappearance of invasive carcinoma cells in the breast",
+      "endpointType": "surrogate",
+      "population": "Özkurt et al. single-centre neoadjuvant breast cancer cohort (n = 227 analysed of 237 enrolled)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "assessment": "Surgical pathology after neoadjuvant systemic therapy",
+      "kind": "observed-proportion",
+      "nAnalysed": 227,
+      "groups": [
+        { "group": "Vitamin D supplementation", "numerator": 45, "denominator": 114, "percent": 39.5 },
+        { "group": "Control (no vitamin D)", "numerator": 19, "denominator": 113, "percent": 16.8 }
+      ],
+      "hypothesisTest": { "pValue": 0.001, "relation": "less-than", "sidedness": "two-sided", "test": "Pearson chi-square" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12134193/",
+        "location": "TABLE 3, Breast pCR (n = 227)",
+        "text": "pCR | 19 (16.8%) | 45 (39.5%) | < 0.001"
+      },
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "Pathologic complete response | Control group n = 113 (49.8%) | Study group n = 114 (50.2%) | p‐value"
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 237 eligible patients were prospectively enrolled. Ten patients discontinued follow‐up and 227 patients were included in the final analysis."
+      }
+    },
+    {
+      "id": "40229998-pcr-breast-axilla",
+      "cohort": "p606-ozkurt-cnpos",
+      "endpoint": "Breast and axillary pathological complete response",
+      "endpointDefinition": "Complete disappearance of invasive carcinoma cells in both breast and axilla among initially clinical node-positive patients",
+      "endpointType": "surrogate",
+      "population": "Özkurt et al. initially clinical node-positive breast cancer subgroup (n = 197)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Initially clinical node-positive (cN+)", "basis": "measured-characteristic", "formedAt": "before-randomization", "prespecified": true, "containedIn": "p606-ozkurt-analysed" },
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "assessment": "Surgical pathology after neoadjuvant systemic therapy",
+      "kind": "observed-proportion",
+      "nAnalysed": 197,
+      "groups": [
+        { "group": "Vitamin D supplementation", "numerator": 25, "denominator": 103, "percent": 24.3 },
+        { "group": "Control (no vitamin D)", "numerator": 10, "denominator": 94, "percent": 10.6 }
+      ],
+      "hypothesisTest": { "pValue": 0.012, "relation": "equal", "sidedness": "two-sided", "test": "Pearson chi-square" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12134193/",
+        "location": "TABLE 3, Breast + axilla pCR (n = 197)",
+        "text": "pCR | 10 (10.6%) | 25 (24.3%) | 0.012"
+      },
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "Pathologic complete response | Control group n = 113 (49.8%) | Study group n = 114 (50.2%) | p‐value"
+      },
+      "context": {
+        "location": "TABLE 1",
+        "text": "cN+ | 197 (86.8%) | 94 (83.2%) | 103 (90.4%)"
+      }
+    },
+    {
+      "id": "40229998-pcr-axilla",
+      "cohort": "p606-ozkurt-cnpos",
+      "endpoint": "Axillary pathological complete response",
+      "endpointDefinition": "No residual tumour in the axilla among initially clinical node-positive patients",
+      "endpointType": "surrogate",
+      "population": "Özkurt et al. initially clinical node-positive breast cancer subgroup (n = 197)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Initially clinical node-positive (cN+)", "basis": "measured-characteristic", "formedAt": "before-randomization", "prespecified": true, "containedIn": "p606-ozkurt-analysed" },
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "Surgical pathology after neoadjuvant systemic therapy",
+      "kind": "observed-proportion",
+      "nAnalysed": 197,
+      "groups": [
+        { "group": "Vitamin D supplementation", "numerator": 44, "denominator": 103, "percent": 42.7 },
+        { "group": "Control (no vitamin D)", "numerator": 29, "denominator": 94, "percent": 30.9 }
+      ],
+      "hypothesisTest": { "pValue": 0.085, "relation": "equal", "sidedness": "two-sided", "test": "Pearson chi-square" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12134193/",
+        "location": "TABLE 3, Axilla pCR (n = 197)",
+        "text": "pCR | 29 (30.9%) | 44 (42.7%) | 0.085"
+      },
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "Pathologic complete response | Control group n = 113 (49.8%) | Study group n = 114 (50.2%) | p‐value"
+      },
+      "context": {
+        "location": "TABLE 1",
+        "text": "cN+ | 197 (86.8%) | 94 (83.2%) | 103 (90.4%)"
+      }
+    },
+    {
+      "id": "40229998-pcr-or-vitd",
+      "cohort": "p606-ozkurt-analysed",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "population": "Özkurt et al. single-centre neoadjuvant breast cancer cohort (n = 227)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Vitamin D supplementation",
+      "referenceGroup": "Control (no vitamin D)",
+      "estimate": 2.329,
+      "confidenceInterval": { "lower": 1.199, "upper": 4.526, "levelPercent": 95 },
+      "hypothesisTest": { "pValue": 0.013, "relation": "equal", "sidedness": "two-sided" },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "selection": "stepwise",
+        "covariates": ["Vitamin D intake", "Hormone receptor subtype", "Clinical T stage", "AJCC 8 clinical stage", "Ki-67"]
+      },
+      "nAnalysed": 227,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12134193/",
+        "location": "TABLE 4, Multivariate analysis of factors affecting pathologic complete response",
+        "text": "Vitamin D intake (ref. = Control group) | 2.329 | 1.199 | 4.526 | 0.013"
+      },
+      "contextHeader": {
+        "location": "TABLE 4",
+        "text": " | OR | 95% CI | p‐value"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Ten patients discontinued follow‐up and 227 patients were included in the final analysis."
+      }
+    },
+    {
+      "id": "40229998-pcr-or-hr",
+      "cohort": "p606-ozkurt-analysed",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "population": "Özkurt et al. single-centre neoadjuvant breast cancer cohort (n = 227)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Hormone receptor-negative (HER2-enriched or triple-negative)",
+      "referenceGroup": "Hormone receptor-positive only",
+      "estimate": 2.218,
+      "confidenceInterval": { "lower": 1.111, "upper": 4.428, "levelPercent": 95 },
+      "hypothesisTest": { "pValue": 0.024, "relation": "equal", "sidedness": "two-sided" },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "selection": "stepwise",
+        "covariates": ["Vitamin D intake", "Hormone receptor subtype", "Clinical T stage", "AJCC 8 clinical stage", "Ki-67"]
+      },
+      "nAnalysed": 227,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12134193/",
+        "location": "TABLE 4, Multivariate analysis of factors affecting pathologic complete response",
+        "text": "Subgroups (dichotomized) (ref. = HR + only) | 2.218 | 1.111 | 4.428 | 0.024"
+      },
+      "contextHeader": {
+        "location": "TABLE 4",
+        "text": " | OR | 95% CI | p‐value"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Ten patients discontinued follow‐up and 227 patients were included in the final analysis."
+      }
+    },
+    {
+      "id": "40229998-pcr-or-ki67",
+      "cohort": "p606-ozkurt-analysed",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "population": "Özkurt et al. single-centre neoadjuvant breast cancer cohort (n = 227)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Ki-67 >= 20%",
+      "referenceGroup": "Ki-67 < 20%",
+      "estimate": 3.268,
+      "confidenceInterval": { "lower": 1.033, "upper": 10.336, "levelPercent": 95 },
+      "hypothesisTest": { "pValue": 0.044, "relation": "equal", "sidedness": "two-sided" },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "selection": "stepwise",
+        "covariates": ["Vitamin D intake", "Hormone receptor subtype", "Clinical T stage", "AJCC 8 clinical stage", "Ki-67"]
+      },
+      "nAnalysed": 227,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12134193/",
+        "location": "TABLE 4, Multivariate analysis of factors affecting pathologic complete response",
+        "text": "Ki‐67 (< 20% vs. ≥ 20%) (ref. = Ki‐67 < 20%) | 3.268 | 1.033 | 10.336 | 0.044"
+      },
+      "contextHeader": {
+        "location": "TABLE 4",
+        "text": " | OR | 95% CI | p‐value"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Ten patients discontinued follow‐up and 227 patients were included in the final analysis."
+      }
+    },
+    {
+      "id": "40229998-os-5y",
+      "cohort": "p606-ozkurt-analysed",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Özkurt et al. single-centre neoadjuvant breast cancer cohort (n = 227)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "kind": "landmark-rate",
+      "landmark": { "value": 5, "unit": "years" },
+      "estimand": "event-free",
+      "nAnalysed": 227,
+      "groups": [
+        { "group": "Vitamin D supplementation", "percent": 86.1, "n": 114 },
+        { "group": "Control (no vitamin D)", "percent": 78.4, "n": 113 }
+      ],
+      "hypothesisTest": { "pValue": 0.06, "relation": "equal", "sidedness": "two-sided", "test": "log-rank" },
+      "maturity": { "final": false, "note": "Authors state non-significance may relate to shorter median follow-up and small cohort size" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12134193/",
+        "location": "Results",
+        "text": "The 5‐year OS rate was 86.1% versus 78.4% (p = 0.06); the DFS rate was 81.6% versus 79.1 (p = 0.66); and the LRFS rate was 98% versus 91.8 (p = 0.08) for the study and control groups, respectively (Figure 1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Ten patients discontinued follow‐up and 227 patients were included in the final analysis. … There were 114 (50.2%) cases in the study group and 113 (49.8%) in the control group."
+      }
+    },
+    {
+      "id": "40229998-dfs-5y",
+      "cohort": "p606-ozkurt-analysed",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "Özkurt et al. single-centre neoadjuvant breast cancer cohort (n = 227)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "kind": "landmark-rate",
+      "landmark": { "value": 5, "unit": "years" },
+      "estimand": "event-free",
+      "nAnalysed": 227,
+      "groups": [
+        { "group": "Vitamin D supplementation", "percent": 81.6, "n": 114 },
+        { "group": "Control (no vitamin D)", "percent": 79.1, "n": 113 }
+      ],
+      "hypothesisTest": { "pValue": 0.66, "relation": "equal", "sidedness": "two-sided", "test": "log-rank" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12134193/",
+        "location": "Results",
+        "text": "The 5‐year OS rate was 86.1% versus 78.4% (p = 0.06); the DFS rate was 81.6% versus 79.1 (p = 0.66); and the LRFS rate was 98% versus 91.8 (p = 0.08) for the study and control groups, respectively (Figure 1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Ten patients discontinued follow‐up and 227 patients were included in the final analysis. … There were 114 (50.2%) cases in the study group and 113 (49.8%) in the control group."
+      }
+    },
+    {
+      "id": "40229998-lrfs-5y",
+      "cohort": "p606-ozkurt-analysed",
+      "endpoint": "Local-regional recurrence-free survival",
+      "endpointType": "clinical",
+      "population": "Özkurt et al. single-centre neoadjuvant breast cancer cohort (n = 227)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "kind": "landmark-rate",
+      "landmark": { "value": 5, "unit": "years" },
+      "estimand": "event-free",
+      "nAnalysed": 227,
+      "groups": [
+        { "group": "Vitamin D supplementation", "percent": 98, "n": 114 },
+        { "group": "Control (no vitamin D)", "percent": 91.8, "n": 113 }
+      ],
+      "hypothesisTest": { "pValue": 0.08, "relation": "equal", "sidedness": "two-sided", "test": "log-rank" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12134193/",
+        "location": "Results",
+        "text": "The 5‐year OS rate was 86.1% versus 78.4% (p = 0.06); the DFS rate was 81.6% versus 79.1 (p = 0.66); and the LRFS rate was 98% versus 91.8 (p = 0.08) for the study and control groups, respectively (Figure 1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Ten patients discontinued follow‐up and 227 patients were included in the final analysis. … There were 114 (50.2%) cases in the study group and 113 (49.8%) in the control group."
+      }
+    },
+    {
+      "id": "40229998-safety-hypervitaminosis",
+      "cohort": "p606-ozkurt-analysed",
+      "endpoint": "Post-NST hypervitaminosis D (>100 ng/mL)",
+      "endpointDefinition": "Serum 25(OH)D >= 100 ng/mL after neoadjuvant systemic therapy (IOM guidelines)",
+      "endpointType": "safety",
+      "population": "Özkurt et al. single-centre neoadjuvant breast cancer cohort with post-NST vitamin D measured (114 study, 103 control per Table 1 footnote b)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "Post-NST serum 25(OH)D laboratory assay",
+      "kind": "observed-proportion",
+      "groups": [
+        { "group": "Vitamin D supplementation", "numerator": 3, "denominator": 114, "percent": 2.6 },
+        { "group": "Control (no vitamin D)", "numerator": 0, "denominator": 103, "percent": 0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12134193/",
+        "location": "TABLE 1, Vitamin‐D group (after NST)",
+        "text": "Hypervitaminosis (> 100 ng/mL) | 9 (4.9%) | 0 | 3 (2.6%)"
+      },
+      "contextHeader": {
+        "location": "TABLE 1",
+        "text": " | Total (n = 227) | Control group n = 113 (49.8%) | Study group n = 114 (50.2%) | p‐value"
+      },
+      "context": {
+        "location": "TABLE 1 footnote b",
+        "text": "b n = 103 for the control group."
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "There were no harms or unintended effects in each group.",
+        "note": "Table 1 reports 3 (2.6%) study-group patients with post-NST hypervitaminosis (>100 ng/mL) and prints Total as 9 (4.9%) despite 0 + 3 = 3, while Results prose states there were no harms or unintended effects in each group."
+      }
+    }
+  ],
+  "42531804": [
+    {
+      "id": "42531804-baseline-ctdna",
+      "cohort": "p606-scandare-baseline",
+      "endpoint": "Pretreatment baseline ctDNA detection",
+      "endpointType": "biomarker",
+      "population": "SCANDARE stage I-III TNBC patients with baseline plasma sample (n = 84)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "Ultrasensitive tumor-informed WGS-based ctDNA assay (up to 1800 somatic variants)",
+      "kind": "observed-proportion",
+      "nAnalysed": 84,
+      "groups": [
+        { "group": "Baseline plasma evaluable", "numerator": 84, "denominator": 84, "percent": 100 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452295/",
+        "location": "Results, Pretreatment ctDNA detection and clinicopathological associations",
+        "text": "Plasma samples collected at pretreatment baseline demonstrated universal ctDNA positivity (84/84, 100%; n = 84/86 patients had baseline samples available), including those with stage I disease (Figure 1A), with 11% of baseline detections occurring <100 PPM."
+      }
+    },
+    {
+      "id": "42531804-pcr-rate",
+      "cohort": "p606-scandare-all",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "population": "SCANDARE stage I-III TNBC neoadjuvant chemotherapy cohort (n = 86)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "Surgical pathology post-neoadjuvant therapy",
+      "kind": "observed-proportion",
+      "nAnalysed": 86,
+      "groups": [
+        { "group": "Overall cohort", "numerator": 36, "denominator": 86, "percent": 41.9 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452295/",
+        "location": "Results, Patient and sample characteristics",
+        "text": "Post-NAT pCR was achieved in 36 patients (41.9%)."
+      },
+      "context": {
+        "location": "Results, Patient and sample characteristics",
+        "text": "A total of 86 patients had sufficient material for comprehensive ctDNA evaluation"
+      }
+    },
+    {
+      "id": "42531804-distant-met-rate",
+      "cohort": "p606-scandare-all",
+      "endpoint": "Distant metastasis",
+      "endpointType": "clinical",
+      "population": "SCANDARE stage I-III TNBC neoadjuvant chemotherapy cohort (n = 86)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "Clinical follow-up (median 5.1 years)",
+      "followUp": { "statistic": "median", "value": 5.1, "unit": "years" },
+      "kind": "observed-proportion",
+      "nAnalysed": 86,
+      "groups": [
+        { "group": "Overall cohort", "numerator": 15, "denominator": 86, "percent": 17.4 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452295/",
+        "location": "Results, Patient and sample characteristics",
+        "text": "After a median follow-up of 5.1 years, 15 patients (17.4%) developed distant metastases, and 19 patients (22.1%) died."
+      },
+      "context": {
+        "location": "Results, Patient and sample characteristics",
+        "text": "A total of 86 patients had sufficient material for comprehensive ctDNA evaluation"
+      }
+    },
+    {
+      "id": "42531804-drfi-postnat-ultrasens",
+      "cohort": "p606-scandare-postnat",
+      "endpoint": "Distant recurrence-free interval",
+      "endpointDefinition": "Time from surgery to first distant recurrence or death from breast cancer (STEEP 2.0)",
+      "endpointType": "clinical",
+      "population": "SCANDARE stage I-III TNBC patients with post-NAT presurgery plasma sample (n = 68; 46 ctDNA-negative vs 12 ctDNA-positive <100 PPM)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "surgery",
+      "followUp": { "statistic": "median", "value": 5.1, "unit": "years" },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Detectable ctDNA <100 PPM post-NAT presurgery",
+      "referenceGroup": "Undetectable ctDNA post-NAT presurgery",
+      "estimate": 32.1,
+      "confidenceInterval": { "lower": 3.8, "upper": 268.2, "levelPercent": 95 },
+      "hypothesisTest": { "pValue": 0.0014, "relation": "equal", "sidedness": "two-sided" },
+      "adjustment": "unadjusted",
+      "nAnalysed": 68,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452295/",
+        "location": "Results, ctDNA detection post-NAT, presurgery is a strong prognostic factor for outcomes",
+        "text": "Furthermore, patients who maintained detectable ctDNA post-NAT, presurgery, even at ultrasensitive levels (<100 PPM), demonstrated significantly worse survival outcomes than those who achieved complete ctDNA clearance post-NAT (DRFI HR 32.1, 95% CI 3.8-268.2, P = 1.4 × 10−3; Figure 3C; Supplementary Figure S3A and B, available at https://doi.org/10.1016/j.esmoop.2026.108334)."
+      },
+      "context": {
+        "location": "Supplementary Figure S1 (mmc1.pdf, PDF page 1) and Results",
+        "text": "68 patients with a … After a median follow-up of 5.1 years, 15 patients (17.4%) developed distant metastases"
+      }
+    },
+    {
+      "id": "42531804-drfi-5y-postnat",
+      "cohort": "p606-scandare-postnat",
+      "endpoint": "Distant recurrence-free interval",
+      "endpointDefinition": "Time from surgery to first distant recurrence or death from breast cancer",
+      "endpointType": "clinical",
+      "population": "SCANDARE stage I-III TNBC patients with post-NAT presurgery plasma sample (46 ctDNA-negative, 12 ctDNA-positive <100 PPM)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "surgery",
+      "followUp": { "statistic": "median", "value": 5.1, "unit": "years" },
+      "kind": "landmark-rate",
+      "landmark": { "value": 5, "unit": "years" },
+      "estimand": "event-free",
+      "groups": [
+        { "group": "Undetectable ctDNA post-NAT presurgery", "percent": 98, "n": 46 },
+        { "group": "Detectable ctDNA <100 PPM post-NAT presurgery", "percent": 50, "n": 12 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452295/",
+        "location": "Results, ctDNA detection post-NAT, presurgery is a strong prognostic factor for outcomes",
+        "text": "Among these patients, 98% of those with undetectable ctDNA post-NAT were distant relapse-free after 5 years, compared with only 50% survival in those with detectable ctDNA at levels of <100 PPM (Figure 3C)."
+      },
+      "context": {
+        "location": "Supplementary Figure S3 (mmc3.pdf, PDF page 1) and Results",
+        "text": "ctDNA- 46 … <100 PPM 12 … After a median follow-up of 5.1 years"
+      }
+    },
+    {
+      "id": "42531804-drfi-nonpcr-ctdna",
+      "cohort": "p606-scandare-nonpcr-postnat",
+      "endpoint": "Distant recurrence-free interval",
+      "endpointDefinition": "Time from surgery to first distant recurrence or death from breast cancer",
+      "endpointType": "clinical",
+      "population": "SCANDARE stage I-III TNBC non-pCR patients with post-NAT presurgery plasma sample (21 ctDNA-positive vs 18 ctDNA-negative)",
+      "groupBasis": "measured-characteristic",
+      "subgroup": { "definition": "Non-pCR (residual invasive disease at surgery)", "basis": "observed-outcome", "containedIn": "p606-scandare-postnat" },
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "surgery",
+      "followUp": { "statistic": "median", "value": 5.1, "unit": "years" },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Non-pCR, ctDNA-positive post-NAT presurgery",
+      "referenceGroup": "Non-pCR, ctDNA-negative post-NAT presurgery",
+      "estimate": 14.8,
+      "confidenceInterval": { "lower": 1.9, "upper": 114.3, "levelPercent": 95 },
+      "hypothesisTest": { "pValue": 0.0098, "relation": "equal", "sidedness": "two-sided" },
+      "adjustment": "unadjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452295/",
+        "location": "Results, ctDNA detection post-NAT, presurgery identifies patients without pCR who still have a favorable prognosis",
+        "text": "However, when non-pCR patients were stratified by ctDNA detection post-NAT, presurgery, ctDNA-negative patients had significantly improved DRFI compared with ctDNA-positive patients (Figure 3D; DRFI HR of non-pCR, ctDNA-positive 14.8, 95% CI 1.9, 114.3, P = 9.8 × 10−3)."
+      },
+      "context": {
+        "location": "Supplementary Figure S3 (mmc3.pdf, PDF page 1) and Results",
+        "text": "No pCR, ctDNA- 18 … No pCR, ctDNA+ 21 … After a median follow-up of 5.1 years"
+      }
+    },
+    {
+      "id": "42531804-drfi-mva-ctdna",
+      "cohort": "p606-scandare-postnat",
+      "endpoint": "Distant recurrence-free interval",
+      "endpointDefinition": "Time from surgery to first distant recurrence or death from breast cancer",
+      "endpointType": "clinical",
+      "population": "SCANDARE stage I-III TNBC patients with post-NAT presurgery plasma sample (n = 68)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "surgery",
+      "followUp": { "statistic": "median", "value": 5.1, "unit": "years" },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Higher post-NAT presurgery ctDNA level",
+      "referenceGroup": "Lower post-NAT presurgery ctDNA level",
+      "estimate": 2.0,
+      "confidenceInterval": { "lower": 1.4, "upper": 2.8, "levelPercent": 95 },
+      "hypothesisTest": { "pValue": 0.0000969, "relation": "equal", "sidedness": "two-sided" },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": ["stage", "grade", "pCR", "adjuvant treatment"]
+      },
+      "nAnalysed": 68,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452295/",
+        "location": "Results, ctDNA detection post-NAT, presurgery identifies patients without pCR who still have a favorable prognosis",
+        "text": "The prognostic value of ctDNA levels remained robust in multivariable analysis, maintaining statistical significance when adjusted for stage, grade, pCR, and adjuvant treatment (DRFI HR 2.0, 95% CI 1.4-2.8, P = 9.69 × 10−5; Figure 3F)."
+      },
+      "context": {
+        "location": "Supplementary Figure S1 (mmc1.pdf, PDF page 1) and Results",
+        "text": "68 patients with a … After a median follow-up of 5.1 years"
+      }
+    },
+    {
+      "id": "42531804-drfi-baseline-mva",
+      "cohort": "p606-scandare-baseline",
+      "endpoint": "Distant recurrence-free interval",
+      "endpointDefinition": "Time from surgery to first distant recurrence or death from breast cancer",
+      "endpointType": "clinical",
+      "population": "SCANDARE stage I-III TNBC patients with pretreatment baseline plasma sample (n = 84)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "surgery",
+      "followUp": { "statistic": "median", "value": 5.1, "unit": "years" },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Higher pretreatment baseline ctDNA level",
+      "referenceGroup": "Lower pretreatment baseline ctDNA level",
+      "estimate": 1.7,
+      "confidenceInterval": { "lower": 0.9, "upper": 3.1, "levelPercent": 95 },
+      "hypothesisTest": { "pValue": 0.09, "relation": "equal", "sidedness": "two-sided", "test": "Wald" },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": ["tumor stage", "grade"]
+      },
+      "nAnalysed": 84,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452295/",
+        "location": "Results, Pretreatment ctDNA detection and clinicopathological associations",
+        "text": "ctDNA levels at pretreatment baseline were not significantly associated with DRFI when adjusted for tumor stage and grade (DRFI HR 1.7, 95% CI 0.9-3.1, Wald P = 0.09; Supplementary Figure S2D, available at https://doi.org/10.1016/j.esmoop.2026.108334)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Plasma samples collected at pretreatment baseline demonstrated universal ctDNA positivity (84/84, 100%; n = 84/86 patients had baseline samples available) … After a median follow-up of 5.1 years"
+      }
+    },
+    {
+      "id": "42531804-os-postnat-ultrasens",
+      "cohort": "p606-scandare-postnat",
+      "endpoint": "Overall survival",
+      "endpointDefinition": "Time from surgery to death from any cause (STEEP 2.0)",
+      "endpointType": "clinical",
+      "population": "SCANDARE stage I-III TNBC patients with post-NAT presurgery plasma sample (12 ctDNA-positive <100 PPM vs 46 ctDNA-negative)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "surgery",
+      "followUp": { "statistic": "median", "value": 5.1, "unit": "years" },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Detectable ctDNA <100 PPM post-NAT presurgery",
+      "referenceGroup": "Undetectable ctDNA post-NAT presurgery",
+      "estimate": 9.5,
+      "confidenceInterval": { "lower": 2.6, "upper": 34.8, "levelPercent": 95 },
+      "hypothesisTest": { "pValue": 0.000622, "relation": "equal", "sidedness": "two-sided" },
+      "adjustment": "unadjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452295/",
+        "location": "Supplementary Figure S3A (mmc3.pdf, PDF page 1)",
+        "text": "HR: 9.5 [2.6, 34.8]"
+      },
+      "context": {
+        "location": "Supplementary Figure S3A (mmc3.pdf, PDF page 1) and Results",
+        "text": "P=6.22e-04 … ctDNA- 46 … <100 PPM 12 … After a median follow-up of 5.1 years"
+      }
+    },
+    {
+      "id": "42531804-dfs-postnat-ultrasens",
+      "cohort": "p606-scandare-postnat",
+      "endpoint": "Disease-free survival",
+      "endpointDefinition": "Time from surgery to disease recurrence or death (STEEP 2.0)",
+      "endpointType": "clinical",
+      "population": "SCANDARE stage I-III TNBC patients with post-NAT presurgery plasma sample (12 ctDNA-positive <100 PPM vs 46 ctDNA-negative)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "surgery",
+      "followUp": { "statistic": "median", "value": 5.1, "unit": "years" },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Detectable ctDNA <100 PPM post-NAT presurgery",
+      "referenceGroup": "Undetectable ctDNA post-NAT presurgery",
+      "estimate": 11.7,
+      "confidenceInterval": { "lower": 3.3, "upper": 40.9, "levelPercent": 95 },
+      "hypothesisTest": { "pValue": 0.000124, "relation": "equal", "sidedness": "two-sided" },
+      "adjustment": "unadjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452295/",
+        "location": "Supplementary Figure S3B (mmc3.pdf, PDF page 1)",
+        "text": "HR: 11.7 [3.3, 40.9]"
+      },
+      "context": {
+        "location": "Supplementary Figure S3B (mmc3.pdf, PDF page 1) and Results",
+        "text": "P=1.24e-04 … ctDNA- 46 … <100 PPM 12 … After a median follow-up of 5.1 years"
+      }
+    },
+    {
+      "id": "42531804-os-nonpcr-ctdna",
+      "cohort": "p606-scandare-nonpcr-postnat",
+      "endpoint": "Overall survival",
+      "endpointDefinition": "Time from surgery to death from any cause (STEEP 2.0)",
+      "endpointType": "clinical",
+      "population": "SCANDARE stage I-III TNBC non-pCR patients with post-NAT presurgery plasma sample (21 ctDNA-positive vs 18 ctDNA-negative)",
+      "groupBasis": "measured-characteristic",
+      "subgroup": { "definition": "Non-pCR (residual invasive disease at surgery)", "basis": "observed-outcome", "containedIn": "p606-scandare-postnat" },
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "surgery",
+      "followUp": { "statistic": "median", "value": 5.1, "unit": "years" },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Non-pCR, ctDNA-positive post-NAT presurgery",
+      "referenceGroup": "Non-pCR, ctDNA-negative post-NAT presurgery",
+      "estimate": 5.5,
+      "confidenceInterval": { "lower": 1.6, "upper": 19.6, "levelPercent": 95 },
+      "hypothesisTest": { "pValue": 0.00775, "relation": "equal", "sidedness": "two-sided" },
+      "adjustment": "unadjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452295/",
+        "location": "Supplementary Figure S3C (mmc3.pdf, PDF page 1)",
+        "text": "HR: 5.5 [1.6, 19.6]"
+      },
+      "context": {
+        "location": "Supplementary Figure S3C (mmc3.pdf, PDF page 1) and Results",
+        "text": "P=7.75e-03 … No pCR, ctDNA- 18 … No pCR, ctDNA+ 21 … After a median follow-up of 5.1 years"
+      }
+    },
+    {
+      "id": "42531804-dfs-nonpcr-ctdna",
+      "cohort": "p606-scandare-nonpcr-postnat",
+      "endpoint": "Disease-free survival",
+      "endpointDefinition": "Time from surgery to disease recurrence or death (STEEP 2.0)",
+      "endpointType": "clinical",
+      "population": "SCANDARE stage I-III TNBC non-pCR patients with post-NAT presurgery plasma sample (21 ctDNA-positive vs 18 ctDNA-negative)",
+      "groupBasis": "measured-characteristic",
+      "subgroup": { "definition": "Non-pCR (residual invasive disease at surgery)", "basis": "observed-outcome", "containedIn": "p606-scandare-postnat" },
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "surgery",
+      "followUp": { "statistic": "median", "value": 5.1, "unit": "years" },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Non-pCR, ctDNA-positive post-NAT presurgery",
+      "referenceGroup": "Non-pCR, ctDNA-negative post-NAT presurgery",
+      "estimate": 5.8,
+      "confidenceInterval": { "lower": 1.9, "upper": 17.7, "levelPercent": 95 },
+      "hypothesisTest": { "pValue": 0.00211, "relation": "equal", "sidedness": "two-sided" },
+      "adjustment": "unadjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452295/",
+        "location": "Supplementary Figure S3D (mmc3.pdf, PDF page 1)",
+        "text": "HR: 5.8 [1.9, 17.7]"
+      },
+      "context": {
+        "location": "Supplementary Figure S3D (mmc3.pdf, PDF page 1) and Results",
+        "text": "P=2.11e-03 … No pCR, ctDNA- 18 … No pCR, ctDNA+ 21 … After a median follow-up of 5.1 years"
+      }
+    },
+    {
+      "id": "42531804-drfi-rcb23-ctdna",
+      "cohort": "p606-scandare-rcb23-postnat",
+      "endpoint": "Distant recurrence-free interval",
+      "endpointDefinition": "Time from surgery to first distant recurrence or death from breast cancer",
+      "endpointType": "clinical",
+      "population": "SCANDARE stage I-III TNBC RCB-II/III patients with post-NAT presurgery plasma sample (20 ctDNA-positive vs 11 ctDNA-negative)",
+      "groupBasis": "measured-characteristic",
+      "subgroup": { "definition": "RCB-II/III residual disease", "basis": "observed-outcome", "containedIn": "p606-scandare-postnat" },
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "surgery",
+      "followUp": { "statistic": "median", "value": 5.1, "unit": "years" },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "RCB-II/III, ctDNA-positive post-NAT presurgery",
+      "referenceGroup": "RCB-II/III, ctDNA-negative post-NAT presurgery",
+      "estimate": 8.4,
+      "confidenceInterval": { "lower": 1.1, "upper": 65.4, "levelPercent": 95 },
+      "hypothesisTest": { "pValue": 0.04, "relation": "equal", "sidedness": "two-sided" },
+      "adjustment": "unadjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452295/",
+        "location": "Supplementary Figure S4B (mmc4.pdf, PDF page 1)",
+        "text": "HR: 8.4 [1.1, 65.4]"
+      },
+      "context": {
+        "location": "Supplementary Figure S4B (mmc4.pdf, PDF page 1) and Results",
+        "text": "P=0.04 … RCB-II/III, ctDNA- 11 … RCB-II/III, ctDNA+ 20 … After a median follow-up of 5.1 years"
+      }
+    }
+  ],
+  "40116350": [
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Guardant Reveal tissue-free epigenomic ctDNA assay (post-surgical surveillance)",
+      "referenceStandard": "Distant metastatic recurrence within 1 year of evaluable post-surgical sample (sensitivity) or no recurrence with >=1 year follow-up (specificity)",
+      "population": "NCT02124902 stage II-III TNBC post-surgical surveillance cohort (6 patients with distant recurrence within 1 year of sample; 69 recurrence-free patients with 198 samples)",
+      "measures": [
+        { "measure": "sensitivity", "percent": 83, "numerator": 5, "denominator": 6, "confidenceInterval": { "lower": 35.9, "upper": 99.6, "levelPercent": 95 } },
+        { "measure": "specificity", "percent": 98.6, "numerator": 68, "denominator": 69, "confidenceInterval": { "lower": 92.2, "upper": 100, "levelPercent": 95 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12133403/",
+        "location": "Results, Post-surgical surveillance and metastatic recurrence prediction",
+        "text": "The ctDNA surveillance sensitivity for distant recurrence was 83% (5/6, 95% confidence interval [CI] 35.9–99.6%)."
+      },
+      "context": {
+        "location": "Results, Post-surgical surveillance and metastatic recurrence prediction",
+        "text": "In the 198 samples collected among 69 patients who did not have disease recurrence, one sample was ctDNA+, resulting in a patient specificity of 98.6% (68/69, 95% CI 92.2–100%) and sample specificity of 99.5% (197/198, 95% CI 97.2–100%; Supplementary Fig. S4)."
+      }
+    },
+    {
+      "id": "40116350-baseline-ctdna",
+      "cohort": "p606-ademuyiwa-baseline",
+      "endpoint": "Baseline pre-NAT ctDNA detection",
+      "endpointType": "biomarker",
+      "population": "NCT02124902 stage II-III TNBC patients with evaluable baseline plasma sample (n = 72)",
+      "groupBasis": "single-group",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "assessment": "Guardant Reveal tissue-free epigenomic ctDNA assay",
+      "kind": "observed-proportion",
+      "nAnalysed": 72,
+      "groups": [
+        { "group": "Baseline evaluable", "numerator": 56, "denominator": 72, "percent": 78 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12133403/",
+        "location": "Results, ctDNA detection at the baseline time point",
+        "text": "A total of 72 patients had evaluable samples collected at baseline (pre-NAT) with a detection rate of 78% (56/72)."
+      }
+    },
+    {
+      "id": "40116350-c1d3-ctdna",
+      "cohort": "p606-ademuyiwa-c1d3",
+      "endpoint": "Cycle 1 day 3 on-NAT ctDNA detection",
+      "endpointType": "biomarker",
+      "population": "NCT02124902 stage II-III TNBC patients with evaluable C1D3 plasma sample (n = 83)",
+      "groupBasis": "single-group",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "assessment": "Guardant Reveal tissue-free epigenomic ctDNA assay",
+      "kind": "observed-proportion",
+      "nAnalysed": 83,
+      "groups": [
+        { "group": "C1D3 evaluable", "numerator": 65, "denominator": 83, "percent": 78 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12133403/",
+        "location": "Results, ctDNA detection and prognostic significance during neoadjuvant chemotherapy",
+        "text": "Overall, ctDNA was detected in 78% (65/83) of patients at C1D3 of NAT."
+      }
+    },
+    {
+      "id": "40116350-postnat-ctdna",
+      "cohort": "p606-ademuyiwa-postnat",
+      "endpoint": "Post-NAT presurgery ctDNA detection",
+      "endpointType": "biomarker",
+      "population": "NCT02124902 stage II-III TNBC patients with evaluable post-NAT presurgery plasma sample (n = 55)",
+      "groupBasis": "single-group",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "assessment": "Guardant Reveal tissue-free epigenomic ctDNA assay",
+      "kind": "observed-proportion",
+      "nAnalysed": 55,
+      "groups": [
+        { "group": "Post-NAT evaluable", "numerator": 2, "denominator": 55, "percent": 3.6 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12133403/",
+        "location": "Results, ctDNA detection at the post-NAT time point and ctDNA dynamics on NAT",
+        "text": "A total of 55 patients had evaluable samples at this time point, which were collected a median of 34 days (range, 8–73 days) after completion of NAT. The ctDNA detection rate at this time point was 3.6% (2/55)."
+      }
+    },
+    {
+      "id": "40116350-baseline-rfi-hr",
+      "cohort": "p606-ademuyiwa-baseline",
+      "endpoint": "Recurrence-free interval",
+      "endpointType": "clinical",
+      "population": "NCT02124902 stage II-III TNBC patients with evaluable baseline plasma sample (n = 72)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "followUp": { "statistic": "median", "value": 50, "unit": "months", "spread": { "type": "range", "lower": 7, "upper": 101 } },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Baseline ctDNA-positive",
+      "referenceGroup": "Baseline ctDNA-negative",
+      "estimate": 2.5,
+      "hypothesisTest": { "pValue": 0.38, "relation": "equal", "sidedness": "two-sided" },
+      "adjustment": "unadjusted",
+      "nAnalysed": 72,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12133403/",
+        "location": "Results, ctDNA detection and prognostic significance during neoadjuvant chemotherapy",
+        "text": "ctDNA detection at the baseline or C1D3 time point was not prognostic for recurrence-free interval (RFI; hazard ratio [HR] 2.5, p = 0.380; HR 0.68, p = 0.516, respectively; Fig. 2E)."
+      },
+      "context": {
+        "location": "Results, Patient and sample overview and ctDNA detection at the baseline time point",
+        "text": "The median duration of follow-up was 50 months (range, 7–101 months). … A total of 72 patients had evaluable samples collected at baseline (pre-NAT)"
+      }
+    },
+    {
+      "id": "40116350-c1d3-rfi-hr",
+      "cohort": "p606-ademuyiwa-c1d3",
+      "endpoint": "Recurrence-free interval",
+      "endpointType": "clinical",
+      "population": "NCT02124902 stage II-III TNBC patients with evaluable C1D3 plasma sample (n = 83)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "followUp": { "statistic": "median", "value": 50, "unit": "months", "spread": { "type": "range", "lower": 7, "upper": 101 } },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "C1D3 ctDNA-positive",
+      "referenceGroup": "C1D3 ctDNA-negative",
+      "estimate": 0.68,
+      "hypothesisTest": { "pValue": 0.516, "relation": "equal", "sidedness": "two-sided" },
+      "adjustment": "unadjusted",
+      "nAnalysed": 83,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12133403/",
+        "location": "Results, ctDNA detection and prognostic significance during neoadjuvant chemotherapy",
+        "text": "ctDNA detection at the baseline or C1D3 time point was not prognostic for recurrence-free interval (RFI; hazard ratio [HR] 2.5, p = 0.380; HR 0.68, p = 0.516, respectively; Fig. 2E)."
+      },
+      "context": {
+        "location": "Results, Patient and sample overview and ctDNA detection and prognostic significance during neoadjuvant chemotherapy",
+        "text": "The median duration of follow-up was 50 months (range, 7–101 months). … Overall, ctDNA was detected in 78% (65/83) of patients at C1D3 of NAT."
+      }
+    },
+    {
+      "id": "40116350-postnat-nonpcr-rfi-hr",
+      "cohort": "p606-ademuyiwa-postnat",
+      "endpoint": "Recurrence-free interval",
+      "endpointType": "clinical",
+      "population": "NCT02124902 stage II-III TNBC non-pCR patients with evaluable post-NAT presurgery plasma sample",
+      "groupBasis": "measured-characteristic",
+      "subgroup": { "definition": "Non-pCR (residual disease at surgery)", "basis": "observed-outcome", "containedIn": "p606-ademuyiwa-postnat" },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "followUp": { "statistic": "median", "value": 50, "unit": "months", "spread": { "type": "range", "lower": 7, "upper": 101 } },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Non-pCR, post-NAT ctDNA-positive",
+      "referenceGroup": "Non-pCR, post-NAT ctDNA-negative",
+      "estimate": 28.2,
+      "hypothesisTest": { "pValue": 0.0001, "relation": "less-than", "sidedness": "two-sided" },
+      "adjustment": "unadjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12133403/",
+        "location": "Results, ctDNA detection at the post-NAT time point and ctDNA dynamics on NAT",
+        "text": "Patients with non-pCR at the time of surgery who were ctDNA+ had a shorter RFI compared to patients with non-pCR and were ctDNA- (HR 28.2, p < 0.0001)."
+      },
+      "context": {
+        "location": "Results, Patient and sample overview",
+        "text": "The median duration of follow-up was 50 months (range, 7–101 months)."
+      }
+    },
+    {
+      "id": "40116350-postnat-nonpcr-vs-pcr-rfi-hr",
+      "cohort": "p606-ademuyiwa-postnat",
+      "endpoint": "Recurrence-free interval",
+      "endpointType": "clinical",
+      "population": "NCT02124902 stage II-III TNBC post-NAT ctDNA-negative patients (non-pCR vs pCR)",
+      "groupBasis": "observed-outcome",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "followUp": { "statistic": "median", "value": 50, "unit": "months", "spread": { "type": "range", "lower": 7, "upper": 101 } },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Non-pCR, post-NAT ctDNA-negative",
+      "referenceGroup": "pCR, post-NAT ctDNA-negative",
+      "estimate": 0.25,
+      "hypothesisTest": { "pValue": 0.17, "relation": "equal", "sidedness": "two-sided" },
+      "adjustment": "unadjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12133403/",
+        "location": "Results, ctDNA detection at the post-NAT time point and ctDNA dynamics on NAT",
+        "text": "Patients in the non-pCR/ctDNA- group had a similar RFI compared to patients in the pCR/ctDNA- group (HR 0.25, p = 0.17)."
+      },
+      "context": {
+        "location": "Results, Patient and sample overview",
+        "text": "The median duration of follow-up was 50 months (range, 7–101 months)."
+      }
+    },
+    {
+      "id": "40116350-persist-vs-clear-rfi-hr",
+      "cohort": "p606-ademuyiwa-dynamics",
+      "endpoint": "Recurrence-free interval",
+      "endpointType": "clinical",
+      "population": "NCT02124902 stage II-III TNBC patients with paired baseline and post-NAT ctDNA (2 persistently ctDNA+ vs 22 cleared ctDNA)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "followUp": { "statistic": "median", "value": 50, "unit": "months", "spread": { "type": "range", "lower": 7, "upper": 101 } },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Persistently ctDNA-positive (baseline and post-NAT)",
+      "referenceGroup": "Cleared ctDNA (baseline positive, post-NAT negative)",
+      "estimate": 45.3,
+      "hypothesisTest": { "pValue": 0.0001, "relation": "less-than", "sidedness": "two-sided" },
+      "adjustment": "unadjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12133403/",
+        "location": "Results, ctDNA detection at the post-NAT time point and ctDNA dynamics on NAT",
+        "text": "When evaluating the same categories with disease recurrence rate, 100% (2/2) of patients who were ctDNA+ had a distant recurrence compared to 5% (1/22) who cleared ctDNA (p = 0.011, Fig. 3E). Patients who were persistently ctDNA+ had a shorter RFI compared to those who cleared ctDNA (HR 45.3, p < 0.0001; Fig. 3F)."
+      },
+      "context": {
+        "location": "Results, Patient and sample overview",
+        "text": "The median duration of follow-up was 50 months (range, 7–101 months)."
+      }
+    },
+    {
+      "id": "40116350-postsurg-first-rfi-hr",
+      "cohort": "p606-ademuyiwa-postsurg",
+      "endpoint": "Recurrence-free interval",
+      "endpointType": "clinical",
+      "population": "NCT02124902 stage II-III TNBC post-surgical surveillance cohort (85 patients in Results; 79 in abstract)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "followUp": { "statistic": "median", "value": 50, "unit": "months", "spread": { "type": "range", "lower": 7, "upper": 101 } },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "ctDNA-positive at first post-surgical time point",
+      "referenceGroup": "ctDNA-negative at first post-surgical time point",
+      "estimate": 38.8,
+      "hypothesisTest": { "pValue": 0.0001, "relation": "less-than", "sidedness": "two-sided" },
+      "adjustment": "unadjusted",
+      "nAnalysed": 85,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12133403/",
+        "location": "Results, Post-surgical surveillance and metastatic recurrence prediction",
+        "text": "Patients who had detectable ctDNA at the first time point post-surgery had a shorter median RFI compared to patients who were ctDNA- at the first post-surgery time point (median RFI 10.8 months vs. not reached [NR], HR 38.8, p < 0.0001; Fig. 4B)."
+      },
+      "context": {
+        "location": "Results, Patient and sample overview and Post-surgical surveillance and metastatic recurrence prediction",
+        "text": "The median duration of follow-up was 50 months (range, 7–101 months). … The post-surgical surveillance analysis was performed on 242 unique samples obtained from 85 patients (13 with recurrence)."
+      }
+    },
+    {
+      "id": "40116350-postsurg-any-rfi-hr",
+      "cohort": "p606-ademuyiwa-postsurg",
+      "endpoint": "Recurrence-free interval",
+      "endpointType": "clinical",
+      "population": "NCT02124902 stage II-III TNBC post-surgical surveillance cohort (85 patients in Results; 79 in abstract)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "followUp": { "statistic": "median", "value": 50, "unit": "months", "spread": { "type": "range", "lower": 7, "upper": 101 } },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "ctDNA-positive at any post-surgical time point",
+      "referenceGroup": "Never ctDNA-positive during post-surgical follow-up",
+      "estimate": 37.7,
+      "hypothesisTest": { "pValue": 0.0001, "relation": "less-than", "sidedness": "two-sided" },
+      "adjustment": "unadjusted",
+      "nAnalysed": 85,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12133403/",
+        "location": "Results, Post-surgical surveillance and metastatic recurrence prediction",
+        "text": "Patients with detectable ctDNA at any point during the post-surgical period had a shorter median RFI compared to those who never had detectable ctDNA during the post-surgical period (median RFI 8.2 months vs. NR, HR 37.7, p < 0.0001; Fig. 4C)."
+      },
+      "context": {
+        "location": "Results, Patient and sample overview and Post-surgical surveillance and metastatic recurrence prediction",
+        "text": "The median duration of follow-up was 50 months (range, 7–101 months). … The post-surgical surveillance analysis was performed on 242 unique samples obtained from 85 patients (13 with recurrence)."
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "ctDNA was detected in the post-surgical setting in 8.9% (7/79) of patients",
+        "note": "Abstract gives post-surgical denominator as 79 patients, whereas Results states post-surgical surveillance analysis was performed on 242 samples from 85 patients."
+      }
+    },
+    {
+      "id": "40116350-postsurg-any-rfi-3y",
+      "cohort": "p606-ademuyiwa-postsurg",
+      "endpoint": "Recurrence-free interval",
+      "endpointType": "clinical",
+      "population": "NCT02124902 stage II-III TNBC post-surgical surveillance cohort (n = 85)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "followUp": { "statistic": "median", "value": 50, "unit": "months", "spread": { "type": "range", "lower": 7, "upper": 101 } },
+      "kind": "landmark-rate",
+      "landmark": { "value": 3, "unit": "years" },
+      "estimand": "event-free",
+      "nAnalysed": 85,
+      "groups": [
+        { "group": "ctDNA-positive at any post-surgical time point", "percent": 14.3 },
+        { "group": "Never ctDNA-positive during post-surgical follow-up", "percent": 94.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12133403/",
+        "location": "Results, Post-surgical surveillance and metastatic recurrence prediction",
+        "text": "The 3-year RFI rate was 14.3% for patients who were ctDNA+ at any point during follow-up, compared to 94.3% for those who remained ctDNA-."
+      },
+      "context": {
+        "location": "Results, Patient and sample overview and Post-surgical surveillance and metastatic recurrence prediction",
+        "text": "The median duration of follow-up was 50 months (range, 7–101 months). … The post-surgical surveillance analysis was performed on 242 unique samples obtained from 85 patients (13 with recurrence)."
+      }
+    }
+  ],
+  "41224782": [
+    {
+      "id": "41224782-pcia-overall",
+      "cohort": "p606-lee-scalp-cooling",
+      "endpoint": "Persistent chemotherapy-induced alopecia at 6 months post-chemotherapy",
+      "endpointDefinition": "Hair density or hair thickness at 6 months post-chemotherapy >2 SD below individual baseline on Folliscope 5.0",
+      "endpointType": "safety",
+      "population": "Lee et al. stage I-III breast cancer patients receiving chemotherapy with Paxman scalp cooling (n = 123)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "assessment": "Folliscope 5.0 trichoscopy at 6 months post-chemotherapy",
+      "kind": "observed-proportion",
+      "nAnalysed": 123,
+      "groups": [
+        { "group": "Scalp cooling cohort", "numerator": 15, "denominator": 123, "percent": 12 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12612218/",
+        "location": "Results, Characteristics of study participants",
+        "text": "Six months post-chemotherapy, 15 patients (12%) met the criteria for PCIA."
+      },
+      "context": {
+        "location": "Results, Characteristics of study participants",
+        "text": "A total of 123 patients who received scalp cooling during chemotherapy were included in the analysis."
+      }
+    },
+    {
+      "id": "41224782-pcia-or-tam-adj",
+      "cohort": "p606-lee-scalp-cooling",
+      "endpoint": "Persistent chemotherapy-induced alopecia at 6 months post-chemotherapy",
+      "endpointType": "safety",
+      "population": "Lee et al. stage I-III breast cancer patients receiving chemotherapy with scalp cooling (n = 123)",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Tamoxifen monotherapy",
+      "referenceGroup": "No endocrine therapy",
+      "estimate": 11.66,
+      "confidenceInterval": { "lower": 1.87, "upper": 120.2, "levelPercent": 95 },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": ["age", "chemotherapy type", "endocrine therapy type", "hair changes during chemotherapy"]
+      },
+      "nAnalysed": 123,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12612218/",
+        "location": "Table 2, Factors associated with PCIA",
+        "text": "Tamoxifen monotherapy | 8.08 (1.69–59.41) | 11.66 (1.87–120.20)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Univariable analysis Odds Ratio (95% CI) | Multivariable analysis a Odds Ratio (95% CI)"
+      },
+      "context": {
+        "location": "Results, Characteristics of study participants",
+        "text": "A total of 123 patients who received scalp cooling during chemotherapy were included in the analysis."
+      }
+    },
+    {
+      "id": "41224782-pcia-or-tamlhrh-adj",
+      "cohort": "p606-lee-scalp-cooling",
+      "endpoint": "Persistent chemotherapy-induced alopecia at 6 months post-chemotherapy",
+      "endpointType": "safety",
+      "population": "Lee et al. stage I-III breast cancer patients receiving chemotherapy with scalp cooling (n = 123)",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Tamoxifen plus LHRH agonist",
+      "referenceGroup": "No endocrine therapy",
+      "estimate": 1.99,
+      "confidenceInterval": { "lower": 0.16, "upper": 29.56, "levelPercent": 95 },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": ["age", "chemotherapy type", "endocrine therapy type", "hair changes during chemotherapy"]
+      },
+      "nAnalysed": 123,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12612218/",
+        "location": "Table 2, Factors associated with PCIA",
+        "text": "Tamoxifen + LHRH agonist | 1.25 (0.14–11.05) | 1.99 (0.16–29.56)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Univariable analysis Odds Ratio (95% CI) | Multivariable analysis a Odds Ratio (95% CI)"
+      },
+      "context": {
+        "location": "Results, Characteristics of study participants",
+        "text": "A total of 123 patients who received scalp cooling during chemotherapy were included in the analysis."
+      }
+    },
+    {
+      "id": "41224782-pcia-or-ai-adj",
+      "cohort": "p606-lee-scalp-cooling",
+      "endpoint": "Persistent chemotherapy-induced alopecia at 6 months post-chemotherapy",
+      "endpointType": "safety",
+      "population": "Lee et al. stage I-III breast cancer patients receiving chemotherapy with scalp cooling (n = 123)",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Aromatase inhibitor monotherapy",
+      "referenceGroup": "No endocrine therapy",
+      "estimate": 1.94,
+      "confidenceInterval": { "lower": 0.24, "upper": 16.41, "levelPercent": 95 },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": ["age", "chemotherapy type", "endocrine therapy type", "hair changes during chemotherapy"]
+      },
+      "nAnalysed": 123,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12612218/",
+        "location": "Table 2, Factors associated with PCIA",
+        "text": "Aromatase inhibitor monotherapy | 2.05 (0.31–16.54) | 1.94 (0.24–16.41)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Univariable analysis Odds Ratio (95% CI) | Multivariable analysis a Odds Ratio (95% CI)"
+      },
+      "context": {
+        "location": "Results, Characteristics of study participants",
+        "text": "A total of 123 patients who received scalp cooling during chemotherapy were included in the analysis."
+      }
+    },
+    {
+      "id": "41224782-pcia-or-ailhrh-adj",
+      "cohort": "p606-lee-scalp-cooling",
+      "endpoint": "Persistent chemotherapy-induced alopecia at 6 months post-chemotherapy",
+      "endpointType": "safety",
+      "population": "Lee et al. stage I-III breast cancer patients receiving chemotherapy with scalp cooling (n = 123)",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Aromatase inhibitor plus LHRH agonist",
+      "referenceGroup": "No endocrine therapy",
+      "estimate": 1.1,
+      "confidenceInterval": { "lower": 0.05, "upper": 15.44, "levelPercent": 95 },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": ["age", "chemotherapy type", "endocrine therapy type", "hair changes during chemotherapy"]
+      },
+      "nAnalysed": 123,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12612218/",
+        "location": "Table 2, Factors associated with PCIA",
+        "text": "Aromatase inhibitor + LHRH agonist | 0.79 (0.04–8.80) | 1.10 (0.05–15.44)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Univariable analysis Odds Ratio (95% CI) | Multivariable analysis a Odds Ratio (95% CI)"
+      },
+      "context": {
+        "location": "Results, Characteristics of study participants",
+        "text": "A total of 123 patients who received scalp cooling during chemotherapy were included in the analysis."
+      }
+    },
+    {
+      "id": "41224782-pcia-or-chemo-adj",
+      "cohort": "p606-lee-scalp-cooling",
+      "endpoint": "Persistent chemotherapy-induced alopecia at 6 months post-chemotherapy",
+      "endpointType": "safety",
+      "population": "Lee et al. stage I-III breast cancer patients receiving chemotherapy with scalp cooling (n = 123)",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "TC or TCH",
+      "referenceGroup": "AC, TAC or AC -> T",
+      "estimate": 0.96,
+      "confidenceInterval": { "lower": 0.24, "upper": 4.24, "levelPercent": 95 },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": ["age", "chemotherapy type", "endocrine therapy type", "hair changes during chemotherapy"]
+      },
+      "nAnalysed": 123,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12612218/",
+        "location": "Table 2, Factors associated with PCIA",
+        "text": "TC or TCH | 1.55 (0.49–5.91) | 0.96 (0.24–4.24)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Univariable analysis Odds Ratio (95% CI) | Multivariable analysis a Odds Ratio (95% CI)"
+      },
+      "context": {
+        "location": "Results, Characteristics of study participants",
+        "text": "A total of 123 patients who received scalp cooling during chemotherapy were included in the analysis."
+      },
+      "sourceConflict": {
+        "location": "Results, Factors associated with PCIA after scalp cooling",
+        "text": "receipt of AC, TAC or AC → T which is doxorubicin-containing chemotherapy (OR 1.55; 95% CI: 0.49–5.91)",
+        "note": "Table 2 lists AC, TAC or AC -> T as the reference group and TC or TCH as univariable OR 1.55 (0.49-5.91), whereas Results prose attributes OR 1.55 to doxorubicin-containing chemotherapy."
+      }
+    },
+    {
+      "id": "41224782-pcia-or-chr20p11-adj",
+      "cohort": "p606-lee-scalp-cooling",
+      "endpoint": "Persistent chemotherapy-induced alopecia at 6 months post-chemotherapy",
+      "endpointType": "safety",
+      "population": "Lee et al. stage I-III breast cancer patients receiving chemotherapy with scalp cooling (n = 123)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "chr20p11(1) variant present",
+      "referenceGroup": "chr20p11(1) variant absent",
+      "estimate": 1.84,
+      "confidenceInterval": { "lower": 0.42, "upper": 7.1, "levelPercent": 95 },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": ["age", "chemotherapy type", "endocrine therapy type", "hair changes during chemotherapy"]
+      },
+      "nAnalysed": 123,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12612218/",
+        "location": "Table 2, Factors associated with PCIA, chr20p11(1)",
+        "text": "Yes | 1.95 (0.49–6.48) | 1.84 (0.42–7.10)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Univariable analysis Odds Ratio (95% CI) | Multivariable analysis a Odds Ratio (95% CI)"
+      },
+      "context": {
+        "location": "Results, Characteristics of study participants",
+        "text": "A total of 123 patients who received scalp cooling during chemotherapy were included in the analysis."
+      }
+    },
+    {
+      "id": "41224782-pcia-or-hladqb1-adj",
+      "cohort": "p606-lee-scalp-cooling",
+      "endpoint": "Persistent chemotherapy-induced alopecia at 6 months post-chemotherapy",
+      "endpointType": "safety",
+      "population": "Lee et al. stage I-III breast cancer patients receiving chemotherapy with scalp cooling (n = 123)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "HLA-DQB1 variant present",
+      "referenceGroup": "HLA-DQB1 variant absent",
+      "estimate": 1.7,
+      "confidenceInterval": { "lower": 0.5, "upper": 6.16, "levelPercent": 95 },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": ["age", "chemotherapy type", "endocrine therapy type", "hair changes during chemotherapy"]
+      },
+      "nAnalysed": 123,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12612218/",
+        "location": "Table 2, Factors associated with PCIA, HLA-DQB1",
+        "text": "Yes | 1.45 (0.49–4.57) | 1.70 (0.50–6.16)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Univariable analysis Odds Ratio (95% CI) | Multivariable analysis a Odds Ratio (95% CI)"
+      },
+      "context": {
+        "location": "Results, Characteristics of study participants",
+        "text": "A total of 123 patients who received scalp cooling during chemotherapy were included in the analysis."
+      }
+    },
+    {
+      "id": "41224782-thickness-6m-tam",
+      "cohort": "p606-lee-scalp-cooling",
+      "endpoint": "Hair thickness change from baseline at 6 months post-chemotherapy",
+      "endpointType": "safety",
+      "population": "Lee et al. stage I-III breast cancer patients receiving chemotherapy with scalp cooling (n = 123)",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "kind": "score-difference",
+      "instrument": "Folliscope 5.0 (60x lens)",
+      "measureUnit": "µm",
+      "timepoint": "6 months after chemotherapy",
+      "group": "Tamoxifen monotherapy",
+      "referenceGroup": "No endocrine therapy",
+      "difference": -11.7,
+      "direction": "lower",
+      "confidenceInterval": { "lower": -20.6, "upper": -2.8, "levelPercent": 95 },
+      "model": {
+        "type": "longitudinal",
+        "covariates": ["age", "chemotherapy type", "hormone type", "hair changes during chemotherapy"]
+      },
+      "nAnalysed": 123,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12612218/",
+        "location": "Table 3, Hair thickness, 6 months after chemo, Difference in difference",
+        "text": "Difference in difference | 0.0 (Reference) | −11.7 (−20.6, −2.8) | −3.5 (−12.2, 5.3) | −0.9 (−9.7, 8.0) | −3.1 (−13.3, 7.1)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | None | Tamoxifen monotherapy | Tamoxifen + LHRH agonist | Aromatase inhibitor monotherapy | Aromatase Inhibitor + LHRH agonist"
+      },
+      "context": {
+        "location": "Results, Characteristics of study participants",
+        "text": "A total of 123 patients who received scalp cooling during chemotherapy were included in the analysis."
+      },
+      "sourceConflict": {
+        "location": "Results, Hair thickness and density trajectories by type of endocrine therapy",
+        "text": "the tamoxifen monotherapy group had a significantly lower hair thickness at 6 months, with an adjusted between-group difference of −11.7 µm (95% CI: −20.7 to −2.8).",
+        "note": "Table 3 prints 95% CI lower bound as -20.6, whereas Results prose prints -20.7."
+      }
+    },
+    {
+      "id": "41224782-density-6m-tam",
+      "cohort": "p606-lee-scalp-cooling",
+      "endpoint": "Hair density change from baseline at 6 months post-chemotherapy",
+      "endpointType": "safety",
+      "population": "Lee et al. stage I-III breast cancer patients receiving chemotherapy with scalp cooling (n = 123)",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "kind": "score-difference",
+      "instrument": "Folliscope 5.0 (15x lens)",
+      "measureUnit": "hairs/cm2",
+      "timepoint": "6 months after chemotherapy",
+      "group": "Tamoxifen monotherapy",
+      "referenceGroup": "No endocrine therapy",
+      "difference": 0.3,
+      "direction": "higher",
+      "confidenceInterval": { "lower": -15.5, "upper": 16, "levelPercent": 95 },
+      "model": {
+        "type": "longitudinal",
+        "covariates": ["age", "chemotherapy type", "hormone type", "hair changes during chemotherapy"]
+      },
+      "nAnalysed": 123,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12612218/",
+        "location": "Table 3, Hair density, 6 months after chemo, Difference in difference",
+        "text": "Difference in difference | 0.0 (Reference) | 0.3 (−15.5, 16.0) | 2.3 (−13.0, 17.6) | −3.1 (−18.7, 12.4) | −1.4 (−19.1, 16.4)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | None | Tamoxifen monotherapy | Tamoxifen + LHRH agonist | Aromatase inhibitor monotherapy | Aromatase Inhibitor + LHRH agonist"
+      },
+      "context": {
+        "location": "Results, Characteristics of study participants",
+        "text": "A total of 123 patients who received scalp cooling during chemotherapy were included in the analysis."
+      },
+      "sourceConflict": {
+        "location": "Results, Hair thickness and density trajectories by type of endocrine therapy",
+        "text": "including tamoxifen monotherapy (0.3 hairs/cm2; 95% CI −15.5–6.0)",
+        "note": "Table 3 prints 95% CI upper bound as 16.0, whereas Results prose misprints 6.0."
+      }
+    }
+  ]
+}

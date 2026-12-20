@@ -50,7 +50,6 @@ import { deltaLabel, whatIfScenarios } from "../transfer";
 import { ArticleView } from "./ArticleView";
 import {
   claimHref,
-  classicClaimHref,
   decisionHref,
   entityHref,
   filterClaimsHref,
@@ -805,9 +804,6 @@ function ContextTab({
         <a className="u-link" href={graphHref(row.sliceId, row.claimId)}>
           Trace in argument graph <ArrowRight size={13} />
         </a>
-        <a className="u-link" href={classicClaimHref(row.key)}>
-          Open in classic Explorer <ArrowUpRight size={13} />
-        </a>
       </div>
 
       {row.body && (
@@ -840,7 +836,7 @@ export function Inspector({
   facets,
   tab,
   full,
-  backHref = "/evidence",
+  backHref = "/claims",
   position,
   onToggleFull,
   onTabChange,

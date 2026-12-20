@@ -1,8 +1,53 @@
 {
+  "redirects": [
+    { "source": "/evidence", "destination": "/claims", "permanent": true },
+    { "source": "/evidence/decisions", "destination": "/decisions", "permanent": true },
+    { "source": "/evidence/decisions/:path*", "destination": "/decisions/:path*", "permanent": true },
+    { "source": "/evidence/graph", "destination": "/graph", "permanent": true },
+    { "source": "/evidence/graph/:path*", "destination": "/graph/:path*", "permanent": true },
+    { "source": "/evidence/entities", "destination": "/entities", "permanent": true },
+    { "source": "/evidence/entities/:path*", "destination": "/entities/:path*", "permanent": true },
+    { "source": "/review", "destination": "/evals", "permanent": true },
+    { "source": "/review/:path*", "destination": "/evals/:path*", "permanent": true },
+    { "source": "/evals/runs/:key", "destination": "/evals/:key", "permanent": true },
+    { "source": "/evals/reports", "destination": "/evals", "permanent": true },
+    { "source": "/evals/reports/:path*", "destination": "/evals", "permanent": true },
+    { "source": "/catalog", "destination": "/entities", "permanent": true },
+    { "source": "/entity/:id", "destination": "/entities/id/:id", "permanent": true },
+    { "source": "/slices", "destination": "/graph", "permanent": true },
+    { "source": "/slices/:path*", "destination": "/graph/:path*", "permanent": true },
+    { "source": "/conflicts", "destination": "/claims?focus=contested", "permanent": true }
+  ],
   "rewrites": [
-    { "source": "/review/:path*", "destination": "/review.html" },
-    { "source": "/evidence", "destination": "/api/ssr?__ssr_path=/evidence" },
-    { "source": "/evidence/:ssrpath*", "destination": "/api/ssr?__ssr_path=/evidence/:ssrpath*" },
+    {
+      "source": "/evals",
+      "has": [{ "type": "query", "key": "run" }],
+      "destination": "/api/ssr?__ssr_path=/evals"
+    },
+    {
+      "source": "/evals",
+      "has": [{ "type": "query", "key": "view", "value": "history" }],
+      "destination": "/api/ssr?__ssr_path=/evals"
+    },
+    {
+      "source": "/evals",
+      "has": [{ "type": "query", "key": "set" }],
+      "destination": "/api/ssr?__ssr_path=/evals"
+    },
+    {
+      "source": "/evals",
+      "has": [{ "type": "query", "key": "suite" }],
+      "destination": "/api/ssr?__ssr_path=/evals"
+    },
+    { "source": "/evals", "destination": "/evals.html" },
+    { "source": "/evals/:path*", "destination": "/evals.html" },
+    { "source": "/", "destination": "/api/ssr?__ssr_path=/" },
+    { "source": "/claims", "destination": "/api/ssr?__ssr_path=/claims" },
+    { "source": "/claims/:ssrpath*", "destination": "/api/ssr?__ssr_path=/claims/:ssrpath*" },
+    { "source": "/decisions", "destination": "/api/ssr?__ssr_path=/decisions" },
+    { "source": "/decisions/:ssrpath*", "destination": "/api/ssr?__ssr_path=/decisions/:ssrpath*" },
+    { "source": "/graph", "destination": "/api/ssr?__ssr_path=/graph" },
+    { "source": "/graph/:ssrpath*", "destination": "/api/ssr?__ssr_path=/graph/:ssrpath*" },
     { "source": "/entities", "destination": "/api/ssr?__ssr_path=/entities" },
     { "source": "/entities/:ssrpath*", "destination": "/api/ssr?__ssr_path=/entities/:ssrpath*" },
     {
@@ -13,9 +58,16 @@
       "source": "/reports/targets/",
       "destination": "/reports/targets.html"
     },
+    { "source": "/research", "destination": "/legacy.html" },
+    { "source": "/research/:path*", "destination": "/legacy.html" },
+    { "source": "/ops", "destination": "/legacy.html" },
+    { "source": "/ingest", "destination": "/legacy.html" },
+    { "source": "/editions", "destination": "/legacy.html" },
+    { "source": "/ask", "destination": "/legacy.html" },
+    { "source": "/design", "destination": "/legacy.html" },
     {
-      "source": "/((?!api/|review\\.html$|evidence\\.html$|assets/|favicon\\.ico|robots\\.txt|build-id\\.txt|reports/targets$|reports/targets/$|reports/targets\\.html$).*)",
-      "destination": "/index.html"
+      "source": "/((?!api/|app\\.html$|evals\\.html$|legacy\\.html$|assets/|favicon\\.ico|robots\\.txt|build-id\\.txt|reports/targets$|reports/targets/$|reports/targets\\.html$).*)",
+      "destination": "/app.html"
     }
   ],
   "headers": [

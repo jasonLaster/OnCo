@@ -8,8 +8,10 @@ export function evidencePath(
 ): string {
   const base =
     view === "claims"
-      ? "/evidence"
-      : `/evidence/${view}${sliceId ? "/" + encodeURIComponent(sliceId) : ""}`;
+      ? "/claims"
+      : view === "entities"
+        ? "/entities"
+        : `/${view}${sliceId ? "/" + encodeURIComponent(sliceId) : ""}`;
   const q = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) {
     if (v) q.set(k, v);
@@ -18,7 +20,7 @@ export function evidencePath(
   return qs ? `${base}?${qs}` : base;
 }
 
-/** Canonical URL to inspect a claim in the unified /evidence reader. */
+/** Canonical URL to inspect a claim in the unified Claims & Evidence reader. */
 export function claimHref(opts: {
   claimKey?: string;
   claimId?: string;
@@ -92,14 +94,4 @@ export function entityHref(
   }
   const qs = q.toString();
   return qs ? `${base}?${qs}` : base;
-}
-
-/** Classic Explorer legacy entity record. Always shown with an external/Explorer arrow. */
-export function classicEntityHref(entityId: string): string {
-  return "/entity/" + encodeURIComponent(entityId);
-}
-
-/** Classic Explorer legacy claim record. Always shown with an external/Explorer arrow. */
-export function classicClaimHref(claimKey: string): string {
-  return "/claims?claimKey=" + encodeURIComponent(claimKey);
 }

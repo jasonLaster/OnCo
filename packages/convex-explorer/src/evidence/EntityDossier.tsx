@@ -18,7 +18,7 @@ import {
   safeExternalHref,
   stringList,
 } from "./entityModel";
-import { classicEntityHref, decisionHref, entitiesHref, entityHref, filterClaimsHref } from "./links";
+import { decisionHref, entitiesHref, entityHref, filterClaimsHref } from "./links";
 import { useSsrFallback } from "./ssr";
 
 const EDGE_KIND_ORDER = [
@@ -1898,7 +1898,7 @@ export function EntityDossierContent({
   tabs.push({ id: "connected", label: "Connected", badge: count(connectedBadgeCount) });
 
   const effectiveTab = tabs.some(t => t.id === tab) ? tab : "overview";
-  const ledgerHref = claimsSpec ? filterClaimsHref(claimsSpec.ledgerParams) : "/evidence";
+  const ledgerHref = claimsSpec ? filterClaimsHref(claimsSpec.ledgerParams) : "/claims";
   const showClaimsBridge = Boolean(claimsSpec && (claimsLoading || claimsTotal > 0));
   const showConnectedRail = effectiveTab !== "connected";
   const showAside = showClaimsBridge || matchingSlices.length > 0 || showConnectedRail;
@@ -1938,9 +1938,6 @@ export function EntityDossierContent({
               {l.label} <ArrowUpRight size={13} />
             </a>
           ))}
-          <a href={classicEntityHref(e.entityId)} className="mode-btn hide-mobile">
-            Classic <ArrowUpRight size={13} />
-          </a>
         </div>
       </div>
 

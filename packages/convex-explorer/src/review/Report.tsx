@@ -148,14 +148,14 @@ export function Story() {
             look for objections and bring the limits back into the answer. It passed every check here in 32
             calls.
           </p>
-          <a href={caseUrl("/review", "mcl-transplant", "entities", "guided-graph")}>
+          <a href={caseUrl("/evals", "mcl-transplant", "entities", "guided-graph")}>
             Compare the two transplant answers <ArrowRight />
           </a>
           <p>
             In the pancreatic case, the referral and infusion log told different stories. The Graph answer
             earned credit for distinguishing a gap in trial evidence from proof that an option is ruled out.
           </p>
-          <a href={caseUrl("/review", "pancreatic-sequence")}>
+          <a href={caseUrl("/evals", "pancreatic-sequence")}>
             Read the surgery case <ArrowRight />
           </a>
         </div>
@@ -170,7 +170,7 @@ export function Story() {
             In the myeloma case, even the Graph answer missed the check on uncertainty. The judge credited
             four reasoning checks and every required source.
           </p>
-          <a href={caseUrl("/review", "myeloma-bcma", "guided-graph") + "&view=Grading"}>
+          <a href={caseUrl("/evals", "myeloma-bcma", "guided-graph") + "&view=Grading"}>
             Inspect the missed check <ArrowRight />
           </a>
           <p>

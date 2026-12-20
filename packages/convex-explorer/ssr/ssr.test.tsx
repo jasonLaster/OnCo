@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { ClaimRow, EntityDetail, OverviewData, Row } from "../src/api";
 import { renderEvidenceSsr } from "./render";
-import { reconstructOriginalPath } from "./vercelHandler";
+import handler, { reconstructOriginalPath } from "./vercelHandler";
 
 const TEMPLATE = `<!doctype html>
 <html lang="en">
@@ -165,10 +165,31 @@ describe("SSR handler & renderer", () => {
     expect(reconstructOriginalPath("/api/ssr?__ssr_path=/entities/trials/keynote-522&ssrpath=trials/keynote-522&tab=outcomes")).toBe(
       "/entities/trials/keynote-522?tab=outcomes",
     );
-    expect(reconstructOriginalPath("/api/ssr?__ssr_path=/evidence&cancer=breast-cancer")).toBe(
-      "/evidence?cancer=breast-cancer",
+    expect(reconstructOriginalPath("/api/ssr?__ssr_path=/claims&cancer=breast-cancer")).toBe(
+      "/claims?cancer=breast-cancer",
     );
+    expect(reconstructOriginalPath("/api/ssr?__ssr_path=/")).toBe("/");
     expect(reconstructOriginalPath("/entities/payloads")).toBe("/entities/payloads");
+  });
+
+  it("redirects legacy /evals query URLs directly with HTTP 308", async () => {
+    const headers: Record<string, string> = {};
+    const res = {
+      statusCode: 200,
+      setHeader(k: string, v: string) {
+        headers[k.toLowerCase()] = v;
+      },
+      end() {},
+    };
+    await handler(
+      {
+        url: "/api/ssr?__ssr_path=/evals&suite=agent-ablation&set=holdout&run=e2db2134b1ef9d622e146b0a83ec334ef839d66d3c364fea9e1212f199deab30",
+        headers: { host: "onco.jlast.io", "x-forwarded-proto": "https" },
+      } as never,
+      res as never,
+    );
+    expect(res.statusCode).toBe(308);
+    expect(headers.location).toBe("/evals/e2db2134b1ef9d622e146b0a83ec334ef839d66d3c364fea9e1212f199deab30");
   });
 
   it("server-renders an Entity Dossier with SEO metadata, hydration payload, and safe script escaping", async () => {
@@ -243,26 +264,38 @@ describe("SSR handler & renderer", () => {
     expect(dir.html).toContain("KEYNOTE-522");
     expect(dir.html).toContain("7,139");
 
+    const home = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+    expect(home.status).toBe(200);
+    expect(home.html).toContain("Pembrolizumab improves EFS in stage II–III TNBC.");
+    expect(home.html).toContain('href="/evals"');
+
     const claims = await renderEvidenceSsr({
-      requestUrl: "https://onco.jlast.io/evidence",
+      requestUrl: "https://onco.jlast.io/claims",
       template: TEMPLATE,
       convexUrl: "https://expert-gazelle-103.convex.cloud",
       queryFn,
     });
     expect(claims.status).toBe(200);
     expect(claims.html).toContain("Pembrolizumab improves EFS in stage II–III TNBC.");
+    expect(claims.html).toContain('rel="canonical" href="https://onco.jlast.io/claims"');
 
     const decisions = await renderEvidenceSsr({
-      requestUrl: "https://onco.jlast.io/evidence/decisions/breast-tnbc",
+      requestUrl: "https://onco.jlast.io/decisions/breast-tnbc",
       template: TEMPLATE,
       convexUrl: "https://expert-gazelle-103.convex.cloud",
       queryFn,
     });
     expect(decisions.status).toBe(200);
     expect(decisions.html).toContain("Early TNBC systemic plan");
+    expect(decisions.html).toContain('rel="canonical" href="https://onco.jlast.io/decisions/breast-tnbc"');
 
     const graph = await renderEvidenceSsr({
-      requestUrl: "https://onco.jlast.io/evidence/graph/breast-tnbc",
+      requestUrl: "https://onco.jlast.io/graph/breast-tnbc",
       template: TEMPLATE,
       convexUrl: "https://expert-gazelle-103.convex.cloud",
       queryFn,
@@ -270,6 +303,7 @@ describe("SSR handler & renderer", () => {
     expect(graph.status).toBe(200);
     expect(graph.html).toContain("01 / Upstream");
     expect(graph.html).toContain("Early TNBC systemic plan");
+    expect(graph.html).toContain('rel="canonical" href="https://onco.jlast.io/graph/breast-tnbc"');
   });
 
   it("falls back gracefully to the plain SPA template with no-store when Convex fails", async () => {

@@ -1,6 +1,6 @@
 import { Component, useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { useQuery } from "convex/react";
-import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { api, type ClaimRow } from "../api";
 import { count } from "../format";
 import { DecisionsView } from "./DecisionsView";
@@ -17,7 +17,7 @@ import {
   searchArgsFromState,
   type InspectorTab,
 } from "./model";
-import { classicEntityHref, decisionHref, graphHref } from "./links";
+import { decisionHref, graphHref } from "./links";
 import { useSsrFallback } from "./ssr";
 
 const VALID_GRAPH_SECTIONS = new Set<string>(GRAPH_SECTIONS.map(s => s.id));
@@ -66,7 +66,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode; convexUrl?: 
 
 export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
   const [url, setUrl] = useState(
-    () => new URL(initialUrl ?? (typeof location !== "undefined" ? location.href : "https://onco.jlast.io/evidence")),
+    () => new URL(initialUrl ?? (typeof location !== "undefined" ? location.href : "https://onco.jlast.io/claims")),
   );
   const route = parseEvidencePath(url.pathname);
   const state = parseEvidenceParams(url.searchParams);
@@ -178,6 +178,17 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  const isSpaPath = (pathname: string) =>
+    pathname === "/" ||
+    pathname === "/claims" ||
+    pathname.startsWith("/claims/") ||
+    pathname === "/decisions" ||
+    pathname.startsWith("/decisions/") ||
+    pathname === "/graph" ||
+    pathname.startsWith("/graph/") ||
+    pathname === "/entities" ||
+    pathname.startsWith("/entities/");
+
   const onNavClick = (e: MouseEvent) => {
     const a = (e.target as Element).closest("a");
     if (
@@ -189,7 +200,7 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
       e.shiftKey ||
       a.target ||
       a.origin !== location.origin ||
-      !(a.pathname.startsWith("/evidence") || a.pathname.startsWith("/entities"))
+      !isSpaPath(a.pathname)
     )
       return;
     e.preventDefault();
@@ -254,24 +265,24 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
     <div onClick={onNavClick}>
       <header>
         <nav className={"bar" + (wideBar ? " is-wide" : "")} aria-label="Primary">
-          <a href="/evidence" className="brand">
+          <a href="/" className="brand">
             <i aria-hidden="true" />
             OnCo
           </a>
           <div className="nav-links">
-            <a href="/evidence" aria-current={route.view === "claims" ? "page" : undefined}>
+            <a href="/claims" aria-current={route.view === "claims" ? "page" : undefined}>
               Claims
             </a>
-            <a href="/evidence/decisions" aria-current={route.view === "decisions" ? "page" : undefined}>
+            <a href="/decisions" aria-current={route.view === "decisions" ? "page" : undefined}>
               Decisions
             </a>
-            <a href="/evidence/graph" aria-current={route.view === "graph" ? "page" : undefined}>
+            <a href="/graph" aria-current={route.view === "graph" ? "page" : undefined}>
               Graph
             </a>
             <a href="/entities" aria-current={route.view === "entities" ? "page" : undefined}>
               Entities
             </a>
-            <a href="/review">Evaluations</a>
+            <a href="/evals">Evals</a>
           </div>
           <Copier value={url.href} />
         </nav>
@@ -419,21 +430,15 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
       </main>
 
       <footer>
-        OnCo · {route.view === "entities" ? "Entities" : "Evidence"}{" "}
+        OnCo ·{" "}
+        {route.view === "entities"
+          ? "Entities"
+          : route.view === "decisions"
+            ? "Decisions"
+            : route.view === "graph"
+              ? "Graph"
+              : "Claims"}{" "}
         <span>Cited clinical claims, records &amp; decisions · Research only</span>
-        <a
-          href={
-            route.view === "entities"
-              ? route.entityId
-                ? classicEntityHref(route.entityId)
-                : "/catalog"
-              : route.view === "graph" || route.view === "decisions"
-                ? "/slices"
-                : "/claims"
-          }
-        >
-          Classic Explorer <ArrowUpRight size={14} />
-        </a>
       </footer>
     </div>
   );

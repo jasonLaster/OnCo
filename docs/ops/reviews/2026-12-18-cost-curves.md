@@ -1090,3 +1090,34 @@ fixed `aiSearch` questions parsed via `google/gemini-2.5-flash` (0/5 fallbacks, 
 (`576d00ad6`, standalone evaluation reader) is 1 commit ahead of local `main` and PR 571 (`1586f8885`, 0/0); coordinator
 asked to fast-forward local `main`, PR 571 and this review delta.
 
+## Delta, 19 December 6:00 PM PT
+
+The 5 PM to 6 PM PT hour ran 48 Modal jobs ($0.59, 0 failed) and landed Codex (`gpt-6.3-astra/medium`) pools 572 to 583
+plus Wave 90p and Wave 90q audits (`53e8f830f`). Six of nine curves are ok; three regressed for a second consecutive
+hour (`Jobs over memory request`, `Mean job wall seconds`, and `Modal $ per job`).
+
+| Curve | 4 PM PT | 5 PM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.09 | 0.59 | 0.88 | ok |
+| Modal $ per job | 0.0131 | 0.0123 | 0.0072 | regressed, 2nd hour (job mix) |
+| Failed jobs $ | 0.00 | 0.00 | 0.07 | ok |
+| Failed share of Modal $ | 0.0% | 0.0% | 8.3% | ok |
+| CPU used of requested | 96.3% | 79.0% | 92.9% | ok |
+| Jobs over memory request | 28.6% | 31.3% | 15.5% | regressed, 2nd hour (15 of 48) |
+| Mean job wall seconds | 107.4 | 99.6 | 72.9 | regressed, 2nd hour (job mix) |
+| Tokens per verified result | 190,905 | 155,008 | 190,328 | ok (Astra pools 572-583) |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Typecheck job mix drives all three second-hour regressions.** Twenty of the 48 jobs were `typecheck` (mean 162.0 s,
+$0.43 of $0.59 = 72.2% of hour spend), and all 15 over-memory jobs were `typecheck` peaking at 11.0 to 11.2 GB against
+the 10.75 GiB request (0 OOMs). Switching back to Astra Medium brought `Tokens per verified result` down from 190,905
+(revised 4 PM PT) to 155,008 and cut first-gate retries to 0 of 12 pools (`modalRuns=1` on pools 572 to 583, verifying
+`b12787e1d`, was 2 of 7 on pools 556 to 562). Estimated PT-day Modal spend is $7.77 against the $8 hold and $10 cap; IQM
+is holding Pool 588+ until after midnight PT.
+
+**Biggest opportunities and status.** Routing pools to Codex saves ~38.0M uncached tokens/week (41.7% of uncached
+tokens); on Modal, `typecheck` remains the largest spend (`@typescript/native-preview`, 14 to 38 s, awaits owner under
+`fb-31e9b10077b2327be28c76ae`). `main`, `fork/main` and PR 571 are equal at `53e8f830f` (0/0), with no
+`packages/convex-explorer/` changes since live build `576d00ad6`. Next 2-hour live probe is due at 7:00 PM PT.
+
+

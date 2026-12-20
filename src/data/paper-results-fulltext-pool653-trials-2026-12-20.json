@@ -1,0 +1,2366 @@
+{
+  "33179154": [
+    {
+      "id": "33179154-fmd-adherence-c1",
+      "cohort": "p653-direct-fmd",
+      "population": "DIRECT phase II trial, patients with HER2-negative stage II/III breast cancer assigned to fasting mimicking diet with neoadjuvant chemotherapy",
+      "endpoint": "Adherence to the first cycle of fasting mimicking diet",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Oncologist or research nurse record of patient self-report at chemotherapy cycle visits",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Fasting mimicking diet",
+          "numerator": 53,
+          "denominator": 65,
+          "percent": 81.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7921018/",
+        "location": "Table 2, Adherent—first cycle: Yes",
+        "text": "Yes | 53 (81.5%) |"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | FMD (N = 65) | Regular diet (N = 64)"
+      }
+    },
+    {
+      "id": "33179154-fmd-adherence-c4",
+      "cohort": "p653-direct-fmd",
+      "population": "DIRECT phase II trial, patients with HER2-negative stage II/III breast cancer assigned to fasting mimicking diet with neoadjuvant chemotherapy",
+      "endpoint": "Adherence to at least four cycles of fasting mimicking diet",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Oncologist or research nurse record of patient self-report at chemotherapy cycle visits",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Fasting mimicking diet",
+          "numerator": 22,
+          "denominator": 65,
+          "percent": 33.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7921018/",
+        "location": "Results, Adherence to the FMD",
+        "text": "22 out of 65 patients (33.8%) used the FMD for at least four cycles, and 21.5% of the patients adhered to FMD during all cycles of chemotherapy (Table 2)."
+      }
+    },
+    {
+      "id": "33179154-qlqc30-global-end",
+      "cohort": "p653-direct-analysed",
+      "population": "DIRECT phase II trial, evaluable patients with HER2-negative stage II/III breast cancer receiving neoadjuvant chemotherapy",
+      "endpoint": "EORTC QLQ-C30 global health status score before last cycle of chemotherapy",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "continuous-summary",
+      "measure": "mean",
+      "measureUnit": "points (0-100 scale)",
+      "timepoint": "Before last cycle of chemotherapy",
+      "nAnalysed": 129,
+      "groups": [
+        {
+          "group": "Fasting mimicking diet",
+          "n": 65,
+          "summary": {
+            "statistic": "mean",
+            "value": 61.5
+          }
+        },
+        {
+          "group": "Regular diet",
+          "n": 64,
+          "summary": {
+            "statistic": "mean",
+            "value": 59.2
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.298,
+        "relation": "equal",
+        "test": "Linear mixed model, randomization main effect across all time points"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Baseline | Halfway CT | Before last cycle of CT | 6 months after surgery | Time | Randomization | Time by randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7921018/",
+        "location": "Table 4, Global Health",
+        "text": "Regular diet | 80.5 | 70.3 | 59.2 | 75.8 | <0.001 | 0.298 | 0.883"
+      },
+      "context": {
+        "location": "Table 4, Global Health and Results, Patient characteristics",
+        "text": "FMD | 79.5 | 71.2 | 61.5 | 78.7 … Of the remaining 129 patients, 65 received the FMD as an adjunct to the standard chemotherapy and 64 used their regular diet (Fig. 1)."
+      }
+    },
+    {
+      "id": "33179154-qlqc30-physical-end",
+      "cohort": "p653-direct-analysed",
+      "population": "DIRECT phase II trial, evaluable patients with HER2-negative stage II/III breast cancer receiving neoadjuvant chemotherapy",
+      "endpoint": "EORTC QLQ-C30 physical functioning score before last cycle of chemotherapy",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "continuous-summary",
+      "measure": "mean",
+      "measureUnit": "points (0-100 scale)",
+      "timepoint": "Before last cycle of chemotherapy",
+      "nAnalysed": 129,
+      "groups": [
+        {
+          "group": "Fasting mimicking diet",
+          "n": 65,
+          "summary": {
+            "statistic": "mean",
+            "value": 77.0
+          }
+        },
+        {
+          "group": "Regular diet",
+          "n": 64,
+          "summary": {
+            "statistic": "mean",
+            "value": 68.8
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.316,
+        "relation": "equal",
+        "test": "Linear mixed model, randomization main effect across all time points"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Baseline | Halfway CT | Before last cycle of CT | 6 months after surgery | Time | Randomization | Time by randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7921018/",
+        "location": "Table 4, Physical functioning",
+        "text": "Regular diet | 93.7 | 81.9 | 68.8 | 82.8 | <0.001 | 0.316 | 0.562"
+      },
+      "context": {
+        "location": "Table 4, Physical functioning and Results, Patient characteristics",
+        "text": "FMD | 96.4 | 84.0 | 77.0 | 86.2 … Of the remaining 129 patients, 65 received the FMD as an adjunct to the standard chemotherapy and 64 used their regular diet (Fig. 1)."
+      }
+    },
+    {
+      "id": "33179154-qlqc30-fatigue-end",
+      "cohort": "p653-direct-analysed",
+      "population": "DIRECT phase II trial, evaluable patients with HER2-negative stage II/III breast cancer receiving neoadjuvant chemotherapy",
+      "endpoint": "EORTC QLQ-C30 fatigue symptom score before last cycle of chemotherapy",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "continuous-summary",
+      "measure": "mean",
+      "measureUnit": "points (0-100 scale)",
+      "timepoint": "Before last cycle of chemotherapy",
+      "nAnalysed": 129,
+      "groups": [
+        {
+          "group": "Fasting mimicking diet",
+          "n": 65,
+          "summary": {
+            "statistic": "mean",
+            "value": 43.5
+          }
+        },
+        {
+          "group": "Regular diet",
+          "n": 64,
+          "summary": {
+            "statistic": "mean",
+            "value": 52.8
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.154,
+        "relation": "equal",
+        "test": "Linear mixed model, randomization main effect across all time points"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Baseline | Halfway CT | Before last cycle of CT | 6 months after surgery | Time | Randomization | Time by randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7921018/",
+        "location": "Table 4, Fatigue",
+        "text": "Regular diet | 19.0 | 39.8 | 52.8 | 31.1 | <0.001 | 0.154 | 0.393"
+      },
+      "context": {
+        "location": "Table 4, Fatigue and Results, Patient characteristics",
+        "text": "FMD | 23.0 | 39.3 | 43.5 | 28.9 … Of the remaining 129 patients, 65 received the FMD as an adjunct to the standard chemotherapy and 64 used their regular diet (Fig. 1)."
+      }
+    },
+    {
+      "id": "33179154-qlqc30-insomnia-6m",
+      "cohort": "p653-direct-analysed",
+      "population": "DIRECT phase II trial, evaluable patients with HER2-negative stage II/III breast cancer receiving neoadjuvant chemotherapy",
+      "endpoint": "EORTC QLQ-C30 insomnia symptom score at 6 months after surgery",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "continuous-summary",
+      "measure": "mean",
+      "measureUnit": "points (0-100 scale)",
+      "timepoint": "6 months after surgery",
+      "nAnalysed": 129,
+      "groups": [
+        {
+          "group": "Fasting mimicking diet",
+          "n": 65,
+          "summary": {
+            "statistic": "mean",
+            "value": 31.1
+          }
+        },
+        {
+          "group": "Regular diet",
+          "n": 64,
+          "summary": {
+            "statistic": "mean",
+            "value": 38.3
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.068,
+        "relation": "equal",
+        "test": "Linear mixed model, randomization main effect across all time points"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Baseline | Halfway CT | Before last cycle of CT | 6 months after surgery | Time | Randomization | Time by randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7921018/",
+        "location": "Table 4, Insomnia",
+        "text": "Regular diet | 26.4 | 26.9 | 37.5 | 38.3 | <0.001 | 0.068 | 0.246"
+      },
+      "context": {
+        "location": "Table 4, Insomnia and Results, Patient characteristics",
+        "text": "FMD | 32.7 | 19.4 | 39.2 | 31.1 … Of the remaining 129 patients, 65 received the FMD as an adjunct to the standard chemotherapy and 64 used their regular diet (Fig. 1)."
+      }
+    },
+    {
+      "id": "33179154-qlqbr23-sexual-enjoyment-6m",
+      "cohort": "p653-direct-analysed",
+      "population": "DIRECT phase II trial, evaluable patients with HER2-negative stage II/III breast cancer receiving neoadjuvant chemotherapy",
+      "endpoint": "EORTC QLQ-BR23 sexual enjoyment score at 6 months after surgery",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "continuous-summary",
+      "measure": "mean",
+      "measureUnit": "points (0-100 scale)",
+      "timepoint": "6 months after surgery",
+      "nAnalysed": 129,
+      "groups": [
+        {
+          "group": "Fasting mimicking diet",
+          "n": 65,
+          "summary": {
+            "statistic": "mean",
+            "value": 48.7
+          }
+        },
+        {
+          "group": "Regular diet",
+          "n": 64,
+          "summary": {
+            "statistic": "mean",
+            "value": 55.9
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal",
+        "test": "Linear mixed model, time by randomization interaction"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Baseline | Halfway CT | Before last cycle of CT | 6 months after surgery | Time | Randomization | Time by randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7921018/",
+        "location": "Table 4, Sexual enjoyment",
+        "text": "Regular diet | 58.1 | 44.4 | 43.1 | 55.9 | 0.001 | 0.554 | 0.040"
+      },
+      "context": {
+        "location": "Table 4, Sexual enjoyment and Results, Patient characteristics",
+        "text": "FMD | 56.1 | 49.5 | 42.9 | 48.7 … Of the remaining 129 patients, 65 received the FMD as an adjunct to the standard chemotherapy and 64 used their regular diet (Fig. 1)."
+      }
+    },
+    {
+      "id": "33179154-distress-6m-rate",
+      "cohort": "p653-direct-analysed",
+      "population": "DIRECT phase II trial, evaluable patients with HER2-negative stage II/III breast cancer receiving neoadjuvant chemotherapy",
+      "endpoint": "Clinically relevant distress (Distress Thermometer score ≥5) at 6-month follow-up",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Distress Thermometer self-report (0-10 scale, cut-off ≥5) at 6 months after surgery",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Fasting mimicking diet",
+          "percent": 70.7
+        },
+        {
+          "group": "Regular diet",
+          "percent": 78.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7921018/",
+        "location": "Results, Distress",
+        "text": "During treatment and at 6-month follow-up, clinically relevant distress gradually increased in both groups to 78.0% and 70.7% of control and FMD patients, respectively (Fig. 4)."
+      }
+    },
+    {
+      "id": "33179154-bipq-understanding",
+      "cohort": "p653-direct-analysed",
+      "population": "DIRECT phase II trial, evaluable patients with HER2-negative stage II/III breast cancer receiving neoadjuvant chemotherapy",
+      "endpoint": "Brief Illness Perception Questionnaire understanding of side effects score before last cycle of chemotherapy",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "continuous-summary",
+      "measure": "mean",
+      "measureUnit": "points (0-10 scale)",
+      "timepoint": "Before last cycle of chemotherapy",
+      "nAnalysed": 129,
+      "groups": [
+        {
+          "group": "Fasting mimicking diet",
+          "n": 65,
+          "summary": {
+            "statistic": "mean",
+            "value": 7.75,
+            "spread": {
+              "type": "sd",
+              "value": 1.78
+            }
+          }
+        },
+        {
+          "group": "Regular diet",
+          "n": 64,
+          "summary": {
+            "statistic": "mean",
+            "value": 6.57,
+            "spread": {
+              "type": "sd",
+              "value": 2.36
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.009,
+        "relation": "equal",
+        "test": "Linear regression model, randomization effect"
+      },
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Baseline | Before last cycle of chemotherapy | Time | Randomization | Time by randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7921018/",
+        "location": "Table 5, Understanding",
+        "text": "Regular diet | 7.08 (1.84) | 6.57 (2.36) | 0.674 | 0.009 | 0.193"
+      },
+      "context": {
+        "location": "Table 5, Understanding and Results, Patient characteristics",
+        "text": "FMD | 7.36 (1.85) | 7.75 (1.78) … Of the remaining 129 patients, 65 received the FMD as an adjunct to the standard chemotherapy and 64 used their regular diet (Fig. 1)."
+      }
+    },
+    {
+      "id": "33179154-bipq-concern",
+      "cohort": "p653-direct-analysed",
+      "population": "DIRECT phase II trial, evaluable patients with HER2-negative stage II/III breast cancer receiving neoadjuvant chemotherapy",
+      "endpoint": "Brief Illness Perception Questionnaire concern about side effects score before last cycle of chemotherapy",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "continuous-summary",
+      "measure": "mean",
+      "measureUnit": "points (0-10 scale)",
+      "timepoint": "Before last cycle of chemotherapy",
+      "nAnalysed": 129,
+      "groups": [
+        {
+          "group": "Fasting mimicking diet",
+          "n": 65,
+          "summary": {
+            "statistic": "mean",
+            "value": 4.24,
+            "spread": {
+              "type": "sd",
+              "value": 2.37
+            }
+          }
+        },
+        {
+          "group": "Regular diet",
+          "n": 64,
+          "summary": {
+            "statistic": "mean",
+            "value": 5.54,
+            "spread": {
+              "type": "sd",
+              "value": 2.39
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.033,
+        "relation": "equal",
+        "test": "Linear regression model, time by randomization interaction"
+      },
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Baseline | Before last cycle of chemotherapy | Time | Randomization | Time by randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7921018/",
+        "location": "Table 5, Concern",
+        "text": "Regular diet | 6.05 (2.03) | 5.54 (2.39) | 0.758 | 0.230 | 0.033"
+      },
+      "context": {
+        "location": "Table 5, Concern and Results, Patient characteristics",
+        "text": "FMD | 6.08 (2.56) | 4.24 (2.37) … Of the remaining 129 patients, 65 received the FMD as an adjunct to the standard chemotherapy and 64 used their regular diet (Fig. 1)."
+      }
+    }
+  ],
+  "33180670": [
+    {
+      "id": "33180670-ve-hpv1618-incident-any14",
+      "cohort": "p653-hpv-tvce-any14",
+      "population": "NCT00779766 TVC-E, young Chinese women aged 18-25 years DNA-positive to any of 14 HR-HPV types at baseline and DNA-negative to HPV-16/18",
+      "endpoint": "Vaccine efficacy against incident HPV-16/18 infection",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "modified-intention-to-treat",
+      "kind": "continuous-summary",
+      "measure": "Vaccine efficacy (conditional exact method)",
+      "measureUnit": "percent",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "mean",
+        "value": 60.2,
+        "unit": "months"
+      },
+      "difference": {
+        "value": 74.7,
+        "comparison": "AS04-adjuvanted HPV-16/18 vaccine versus aluminum hydroxide control",
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 52.2,
+          "upper": 87.5
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Conditional exact test"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "VE against |  | Group | N | n | VE %, (95% CI) | P-value"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8018349/",
+        "location": "Table 2, Incident infection with HPV-16/18 (any of 14 HR-HPV at Month 0)",
+        "text": "Incident infection with: | HPV-16/18 | AS04-HPV-16/18 v | 429 | 13 | 74.7 (52.2 to 87.5) | <0.0001"
+      },
+      "context": {
+        "location": "Table 2 and Results",
+        "text": "Control | 408 | 45 … The mean follow-up time for this cohort was 60.2 months (standard deviation 19.4)."
+      }
+    },
+    {
+      "id": "33180670-ve-hpv1618-pi6-any14",
+      "cohort": "p653-hpv-tvce-any14",
+      "population": "NCT00779766 TVC-E, young Chinese women aged 18-25 years DNA-positive to any of 14 HR-HPV types at baseline and DNA-negative to HPV-16/18",
+      "endpoint": "Vaccine efficacy against 6-month persistent HPV-16/18 infection",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "modified-intention-to-treat",
+      "kind": "continuous-summary",
+      "measure": "Vaccine efficacy (conditional exact method)",
+      "measureUnit": "percent",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "mean",
+        "value": 60.2,
+        "unit": "months"
+      },
+      "difference": {
+        "value": 100.0,
+        "comparison": "AS04-adjuvanted HPV-16/18 vaccine versus aluminum hydroxide control",
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 79.8,
+          "upper": 100.0
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Conditional exact test"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "VE against |  | Group | N | n | VE %, (95% CI) | P-value"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8018349/",
+        "location": "Table 2, 6-month persistent infection with HPV-16/18 (any of 14 HR-HPV at Month 0)",
+        "text": "6-month persistent infection with: | HPV-16/18 | AS04-HPV-16/18 v | 416 | 0 | 100 (79.8 to 100) | <0.0001"
+      },
+      "context": {
+        "location": "Table 2 and Results",
+        "text": "Control | 389 | 18 … The mean follow-up time for this cohort was 60.2 months (standard deviation 19.4)."
+      }
+    },
+    {
+      "id": "33180670-ve-hpv1618-pi12-any14",
+      "cohort": "p653-hpv-tvce-any14",
+      "population": "NCT00779766 TVC-E, young Chinese women aged 18-25 years DNA-positive to any of 14 HR-HPV types at baseline and DNA-negative to HPV-16/18",
+      "endpoint": "Vaccine efficacy against 12-month persistent HPV-16/18 infection",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "modified-intention-to-treat",
+      "kind": "continuous-summary",
+      "measure": "Vaccine efficacy (conditional exact method)",
+      "measureUnit": "percent",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "mean",
+        "value": 60.2,
+        "unit": "months"
+      },
+      "difference": {
+        "value": 100.0,
+        "comparison": "AS04-adjuvanted HPV-16/18 vaccine versus aluminum hydroxide control",
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 47.2,
+          "upper": 100.0
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.0028,
+        "relation": "equal",
+        "test": "Conditional exact test"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "VE against |  | Group | N | n | VE %, (95% CI) | P-value"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8018349/",
+        "location": "Table 2, 12-month persistent infection with HPV-16/18 (any of 14 HR-HPV at Month 0)",
+        "text": "12-month persistent infection with: | HPV-16/18 | AS04-HPV-16/18 v | 408 | 0 | 100 (47.2 to 100) | 0.0028"
+      },
+      "context": {
+        "location": "Table 2 and Results",
+        "text": "Control | 378 | 8 … The mean follow-up time for this cohort was 60.2 months (standard deviation 19.4)."
+      }
+    },
+    {
+      "id": "33180670-ve-hpv1618-incident-other12",
+      "cohort": "p653-hpv-tvce-other12",
+      "population": "NCT00779766 TVC-E, young Chinese women aged 18-25 years DNA-positive to any other 12 HR-HPV types at baseline and DNA-negative to HPV-16/18",
+      "endpoint": "Vaccine efficacy against incident HPV-16/18 infection (other 12 HR-HPV at baseline)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "modified-intention-to-treat",
+      "kind": "continuous-summary",
+      "measure": "Vaccine efficacy (conditional exact method)",
+      "measureUnit": "percent",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "mean",
+        "value": 60.2,
+        "unit": "months"
+      },
+      "difference": {
+        "value": 79.5,
+        "comparison": "AS04-adjuvanted HPV-16/18 vaccine versus aluminum hydroxide control",
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 57.2,
+          "upper": 91.3
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Conditional exact test"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "VE against |  | Group | N | n | VE %, (95% CI) | P-value"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8018349/",
+        "location": "Table 2, Incident infection with HPV-16/18 (other 12 HR-HPV at Month 0)",
+        "text": "Incident infection with: | HPV-16/18 | AS04-HPV-16/18 v | 350 | 9 | 79.5 (57.2 to 91.3) | <0.0001"
+      },
+      "context": {
+        "location": "Table 2 and Results",
+        "text": "Control | 351 | 41 … The mean follow-up time for this cohort was 60.2 months (standard deviation 19.4)."
+      }
+    },
+    {
+      "id": "33180670-ve-hpv1618-pi6-other12",
+      "cohort": "p653-hpv-tvce-other12",
+      "population": "NCT00779766 TVC-E, young Chinese women aged 18-25 years DNA-positive to any other 12 HR-HPV types at baseline and DNA-negative to HPV-16/18",
+      "endpoint": "Vaccine efficacy against 6-month persistent HPV-16/18 infection (other 12 HR-HPV at baseline)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "modified-intention-to-treat",
+      "kind": "continuous-summary",
+      "measure": "Vaccine efficacy (conditional exact method)",
+      "measureUnit": "percent",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "mean",
+        "value": 60.2,
+        "unit": "months"
+      },
+      "difference": {
+        "value": 100.0,
+        "comparison": "AS04-adjuvanted HPV-16/18 vaccine versus aluminum hydroxide control",
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 75.4,
+          "upper": 100.0
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Conditional exact test"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "VE against |  | Group | N | n | VE %, (95% CI) | P-value"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8018349/",
+        "location": "Table 2, 6-month persistent infection with HPV-16/18 (other 12 HR-HPV at Month 0)",
+        "text": "6-month persistent infection with: | HPV-16/18 | AS04-HPV-16/18 v | 338 | 0 | 100 (75.4 to 100) | <0.0001"
+      },
+      "context": {
+        "location": "Table 2 and Results",
+        "text": "Control | 333 | 16 … The mean follow-up time for this cohort was 60.2 months (standard deviation 19.4)."
+      }
+    },
+    {
+      "id": "33180670-ve-hpv1618-incident-one1618",
+      "cohort": "p653-hpv-tvce-1618pos",
+      "population": "NCT00779766 TVC-E, young Chinese women aged 18-25 years DNA-positive to one vaccine type (HPV-16 or HPV-18) and DNA-negative to the other at baseline",
+      "endpoint": "Vaccine efficacy against incident infection with the other HPV-16/18 vaccine type",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "modified-intention-to-treat",
+      "kind": "continuous-summary",
+      "measure": "Vaccine efficacy (conditional exact method)",
+      "measureUnit": "percent",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "mean",
+        "value": 60.2,
+        "unit": "months"
+      },
+      "difference": {
+        "value": 66.8,
+        "comparison": "AS04-adjuvanted HPV-16/18 vaccine versus aluminum hydroxide control",
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -18.9,
+          "upper": 92.5
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.0921,
+        "relation": "equal",
+        "test": "Conditional exact test"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "VE against |  | Group | N | n | VE %, (95% CI) | P-value"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8018349/",
+        "location": "Table 2, Incident infection with HPV-16/18 (DNA-positive to HPV-16/18 at Month 0)",
+        "text": "Incident infection with c : | HPV-16/18 | AS04-HPV-16/18 v | 121 | 4 | 66.8 (−18.9 to 92.5) | 0.0921"
+      },
+      "context": {
+        "location": "Table 2 and Results",
+        "text": "Control | 102 | 9 … The mean follow-up time for this cohort was 60.2 months (standard deviation 19.4)."
+      }
+    },
+    {
+      "id": "33180670-ve-hpv313345-incident-any14",
+      "cohort": "p653-hpv-tvce-any14",
+      "population": "NCT00779766 TVC-E, young Chinese women aged 18-25 years DNA-positive to any of 14 HR-HPV types at baseline and DNA-negative to considered HPV-31/33/45 type",
+      "endpoint": "Cross-protective vaccine efficacy against incident HPV-31/33/45 infection",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "modified-intention-to-treat",
+      "kind": "continuous-summary",
+      "measure": "Vaccine efficacy (conditional exact method)",
+      "measureUnit": "percent",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "mean",
+        "value": 60.2,
+        "unit": "months"
+      },
+      "difference": {
+        "value": 55.5,
+        "comparison": "AS04-adjuvanted HPV-16/18 vaccine versus aluminum hydroxide control",
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 30.3,
+          "upper": 72.1
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.0006,
+        "relation": "equal",
+        "test": "Conditional exact test"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "VE against |  | Group | N | n | VE %, (95% CI) | P-value"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8018349/",
+        "location": "Table 3, Incident infection with HPV-31/33/45 (any of 14 HR-HPV at Month 0)",
+        "text": "Incident infection with: | HPV-31/33/45 | AS04-HPV-16/18 v | 433 | 31 | 55.5 (30.3 to 72.1) | 0.0006"
+      },
+      "context": {
+        "location": "Table 3 and Results",
+        "text": "Control | 415 | 61 … The mean follow-up time for this cohort was 60.2 months (standard deviation 19.4)."
+      }
+    },
+    {
+      "id": "33180670-ve-hpv313345-pi6-any14",
+      "cohort": "p653-hpv-tvce-any14",
+      "population": "NCT00779766 TVC-E, young Chinese women aged 18-25 years DNA-positive to any of 14 HR-HPV types at baseline and DNA-negative to considered HPV-31/33/45 type",
+      "endpoint": "Cross-protective vaccine efficacy against 6-month persistent HPV-31/33/45 infection",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "modified-intention-to-treat",
+      "kind": "continuous-summary",
+      "measure": "Vaccine efficacy (conditional exact method)",
+      "measureUnit": "percent",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "mean",
+        "value": 60.2,
+        "unit": "months"
+      },
+      "difference": {
+        "value": 24.3,
+        "comparison": "AS04-adjuvanted HPV-16/18 vaccine versus aluminum hydroxide control",
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -45.3,
+          "upper": 61.0
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.4316,
+        "relation": "equal",
+        "test": "Conditional exact test"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "VE against |  | Group | N | n | VE %, (95% CI) | P-value"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8018349/",
+        "location": "Table 3, 6-month persistent infection with HPV-31/33/45 (any of 14 HR-HPV at Month 0)",
+        "text": "6-month persistent infection with: | HPV-31/33/45 | AS04-HPV-16/18 v | 420 | 19 | 24.3 (−45.3 to 61.0) | 0.4316"
+      },
+      "context": {
+        "location": "Table 3 and Results",
+        "text": "Control | 396 | 23 … The mean follow-up time for this cohort was 60.2 months (standard deviation 19.4)."
+      }
+    },
+    {
+      "id": "33180670-ve-hpv313345-incident-1618pos",
+      "cohort": "p653-hpv-tvce-1618pos",
+      "population": "NCT00779766 TVC-E, young Chinese women aged 18-25 years DNA-positive to HPV-16/18 at baseline and DNA-negative to considered HPV-31/33/45 type",
+      "endpoint": "Cross-protective vaccine efficacy against incident HPV-31/33/45 infection (HPV-16/18 DNA-positive at baseline)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "modified-intention-to-treat",
+      "kind": "continuous-summary",
+      "measure": "Vaccine efficacy (conditional exact method)",
+      "measureUnit": "percent",
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "mean",
+        "value": 60.2,
+        "unit": "months"
+      },
+      "difference": {
+        "value": 71.0,
+        "comparison": "AS04-adjuvanted HPV-16/18 vaccine versus aluminum hydroxide control",
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 27.3,
+          "upper": 89.8
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.0099,
+        "relation": "equal",
+        "test": "Conditional exact test"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "VE against |  | Group | N | n | VE %, (95% CI) | P-value"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8018349/",
+        "location": "Table 3, Incident infection with HPV-31/33/45 (DNA-positive to HPV-16/18 at Month 0)",
+        "text": "Incident infection with: | HPV-31/33/45 | AS04-HPV-16/18 v | 125 | 7 | 71.0 (27.3 to 89.8) | 0.0099"
+      },
+      "context": {
+        "location": "Table 3 and Results",
+        "text": "Control | 109 | 18 … The mean follow-up time for this cohort was 60.2 months (standard deviation 19.4)."
+      }
+    },
+    {
+      "id": "33180670-cin2plus-events",
+      "cohort": "p653-hpv-tvce-any14",
+      "population": "NCT00779766 TVC-E, young Chinese women aged 18-25 years DNA-positive to any of 14 HR-HPV types at baseline",
+      "endpoint": "HPV-16/18-associated CIN2+ histological lesions in subjects DNA-negative to the corresponding HPV type at baseline",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysis": "post-hoc",
+      "analysisSet": "modified-intention-to-treat",
+      "kind": "event-count",
+      "nAnalysed": 871,
+      "groups": [
+        {
+          "group": "All baseline HR-HPV DNA-positive participants (both arms combined)",
+          "events": 5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8018349/",
+        "location": "Results, HPV-16/18 associated CIN2± in women with HR-HPV infections at baseline",
+        "text": "In all 871 subjects DNA-positive to any 14 HR-HPV types at baseline, irrespective of serostatus, only five CIN2+ cases associated with HPV-16 and/or −18 (all five cases were associated with HPV-16) were reported in subjects DNA-negative to the corresponding HPV type at baseline."
+      }
+    }
+  ],
+  "33188713": [
+    {
+      "id": "33188713-os-neh-unadj-hr",
+      "cohort": "p653-reach-all-prog",
+      "population": "REACH and REACH-2 combined, patients with advanced hepatocellular carcinoma and at least one radiological progression pattern in the second-line setting",
+      "endpoint": "Overall survival (unadjusted, new extrahepatic lesion vs no new extrahepatic lesion)",
+      "endpointType": "clinical",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "New extrahepatic lesion",
+      "referenceGroup": "No new extrahepatic lesion",
+      "estimate": 1.45,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.16,
+        "upper": 1.82
+      },
+      "adjustment": "unadjusted",
+      "timeOrigin": "randomization",
+      "nAnalysed": 625,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7898500/",
+        "location": "Results, Overall survival",
+        "text": "In an unadjusted Kaplan‐Meier analysis, development of new extrahepatic lesions was significantly associated with poorer OS compared to patients who did not develop new extrahepatic lesions (5.3 months vs 8.6 months; stratified HR 1.45, 95% CI 1.16‐1.82; Figure 2)."
+      },
+      "context": {
+        "location": "Results, Baseline characteristics",
+        "text": "This exploratory analysis included 625 randomized patients with advanced HCC who had ≥1 radiological progression pattern on ramucirumab or placebo within the second‐line setting (Figure 1)."
+      }
+    },
+    {
+      "id": "33188713-os-neh-unadj-median",
+      "cohort": "p653-reach-all-prog",
+      "population": "REACH and REACH-2 combined, patients with advanced hepatocellular carcinoma and at least one radiological progression pattern in the second-line setting",
+      "endpoint": "Overall survival (new extrahepatic lesion vs no new extrahepatic lesion, combined arms)",
+      "endpointType": "clinical",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "randomization",
+      "nAnalysed": 625,
+      "groups": [
+        {
+          "group": "New extrahepatic lesion",
+          "median": 5.3
+        },
+        {
+          "group": "No new extrahepatic lesion",
+          "median": 8.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7898500/",
+        "location": "Results, Overall survival",
+        "text": "In an unadjusted Kaplan‐Meier analysis, development of new extrahepatic lesions was significantly associated with poorer OS compared to patients who did not develop new extrahepatic lesions (5.3 months vs 8.6 months; stratified HR 1.45, 95% CI 1.16‐1.82; Figure 2)."
+      },
+      "context": {
+        "location": "Results, Baseline characteristics",
+        "text": "This exploratory analysis included 625 randomized patients with advanced HCC who had ≥1 radiological progression pattern on ramucirumab or placebo within the second‐line setting (Figure 1)."
+      }
+    },
+    {
+      "id": "33188713-os-neh-adj-pooled",
+      "cohort": "p653-reach-pooled-prog",
+      "population": "Pooled REACH (AFP ≥400 ng/mL) and REACH-2, patients with advanced hepatocellular carcinoma and at least one radiological progression pattern",
+      "endpoint": "Overall survival (multivariate Cox, new extrahepatic lesion vs no new extrahepatic lesion)",
+      "endpointType": "clinical",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "New extrahepatic lesion",
+      "referenceGroup": "No new extrahepatic lesion",
+      "estimate": 1.89,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.27,
+        "upper": 2.83
+      },
+      "hypothesisTest": {
+        "pValue": 0.0019,
+        "relation": "equal"
+      },
+      "adjustment": "adjusted",
+      "timeOrigin": "randomization",
+      "nAnalysed": 398,
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "HR (95% CI) P‐value | REACH N = 414 | REACH‐2 N = 211 | Pooled (≥400 ng/mL) N = 398"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7898500/",
+        "location": "TABLE 3, New extrahepatic lesion Yes vs no",
+        "text": "New extrahepatic lesion Yes vs no | 1.84 (1.24‐2.73) 0.0026 | 1.94 (1.05‐3.60) 0.0353 | 1.89 (1.27‐2.83) 0.0019"
+      }
+    },
+    {
+      "id": "33188713-os-neh-adj-reach",
+      "cohort": "p653-reach-prog",
+      "population": "REACH, patients with advanced hepatocellular carcinoma (all AFP) and at least one radiological progression pattern",
+      "endpoint": "Overall survival (multivariate Cox, new extrahepatic lesion vs no new extrahepatic lesion)",
+      "endpointType": "clinical",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "New extrahepatic lesion",
+      "referenceGroup": "No new extrahepatic lesion",
+      "estimate": 1.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.24,
+        "upper": 2.73
+      },
+      "hypothesisTest": {
+        "pValue": 0.0026,
+        "relation": "equal"
+      },
+      "adjustment": "adjusted",
+      "timeOrigin": "randomization",
+      "nAnalysed": 414,
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "HR (95% CI) P‐value | REACH N = 414 | REACH‐2 N = 211 | Pooled (≥400 ng/mL) N = 398"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7898500/",
+        "location": "TABLE 3, New extrahepatic lesion Yes vs no",
+        "text": "New extrahepatic lesion Yes vs no | 1.84 (1.24‐2.73) 0.0026 | 1.94 (1.05‐3.60) 0.0353 | 1.89 (1.27‐2.83) 0.0019"
+      }
+    },
+    {
+      "id": "33188713-os-neh-adj-reach2",
+      "cohort": "p653-reach2-prog",
+      "population": "REACH-2, patients with advanced hepatocellular carcinoma (AFP ≥400 ng/mL) and at least one radiological progression pattern",
+      "endpoint": "Overall survival (multivariate Cox, new extrahepatic lesion vs no new extrahepatic lesion)",
+      "endpointType": "clinical",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "New extrahepatic lesion",
+      "referenceGroup": "No new extrahepatic lesion",
+      "estimate": 1.94,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.05,
+        "upper": 3.6
+      },
+      "hypothesisTest": {
+        "pValue": 0.0353,
+        "relation": "equal"
+      },
+      "adjustment": "adjusted",
+      "timeOrigin": "randomization",
+      "nAnalysed": 211,
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "HR (95% CI) P‐value | REACH N = 414 | REACH‐2 N = 211 | Pooled (≥400 ng/mL) N = 398"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7898500/",
+        "location": "TABLE 3, New extrahepatic lesion Yes vs no",
+        "text": "New extrahepatic lesion Yes vs no | 1.84 (1.24‐2.73) 0.0026 | 1.94 (1.05‐3.60) 0.0353 | 1.89 (1.27‐2.83) 0.0019"
+      }
+    },
+    {
+      "id": "33188713-os-ram-adj-pooled",
+      "cohort": "p653-reach-pooled-prog",
+      "population": "Pooled REACH (AFP ≥400 ng/mL) and REACH-2, patients with advanced hepatocellular carcinoma and at least one radiological progression pattern",
+      "endpoint": "Overall survival (multivariate Cox, ramucirumab vs placebo adjusted for progression patterns and baseline factors)",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ramucirumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.56,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.38,
+        "upper": 0.83
+      },
+      "hypothesisTest": {
+        "pValue": 0.0038,
+        "relation": "equal"
+      },
+      "adjustment": "adjusted",
+      "timeOrigin": "randomization",
+      "nAnalysed": 398,
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "HR (95% CI) P‐value | REACH N = 414 | REACH‐2 N = 211 | Pooled (≥400 ng/mL) N = 398"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7898500/",
+        "location": "TABLE 3, Treatment RAM vs PL",
+        "text": "Treatment RAM vs PL | 0.63 (0.44‐0.90) 0.0102 | 0.76 (0.41‐1.44) 0.4035 | 0.56 (0.38‐0.83) 0.0038"
+      }
+    },
+    {
+      "id": "33188713-os-ram-neh-yes-hr",
+      "cohort": "p653-reach-pooled-prog",
+      "population": "Pooled REACH (AFP ≥400 ng/mL) and REACH-2, subgroup of patients developing a new extrahepatic lesion",
+      "endpoint": "Overall survival (ramucirumab vs placebo in patients with new extrahepatic lesion)",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "prespecified": false,
+        "definition": "Radiological progression pattern: New extrahepatic lesion",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ramucirumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.56,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.39,
+        "upper": 0.8
+      },
+      "hypothesisTest": {
+        "pValue": 0.0013,
+        "relation": "equal"
+      },
+      "timeOrigin": "randomization",
+      "nAnalysed": 157,
+      "nEvents": 135,
+      "contextHeader": {
+        "location": "TABLE 4",
+        "text": "Progression during REACH and REACH‐2 | n | Events | Median OS months | HR (95% CI) P‐value"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7898500/",
+        "location": "TABLE 4, New extrahepatic lesion: Yes",
+        "text": "Yes | 157 | 135 | 7.6 | 4.3 | 0.56 (0.39‐0.80) 0.0013"
+      }
+    },
+    {
+      "id": "33188713-os-ram-neh-yes-median",
+      "cohort": "p653-reach-pooled-prog",
+      "population": "Pooled REACH (AFP ≥400 ng/mL) and REACH-2, subgroup of patients developing a new extrahepatic lesion",
+      "endpoint": "Overall survival (ramucirumab vs placebo in patients with new extrahepatic lesion)",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "prespecified": false,
+        "definition": "Radiological progression pattern: New extrahepatic lesion",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "randomization",
+      "nAnalysed": 157,
+      "nEvents": 135,
+      "groups": [
+        {
+          "group": "Ramucirumab",
+          "median": 7.6
+        },
+        {
+          "group": "Placebo",
+          "median": 4.3
+        }
+      ],
+      "contextHeader": {
+        "location": "TABLE 4",
+        "text": "Progression during REACH and REACH‐2 | n | Events | Median OS months | HR (95% CI) P‐value"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7898500/",
+        "location": "TABLE 4, New extrahepatic lesion: Yes",
+        "text": "Yes | 157 | 135 | 7.6 | 4.3 | 0.56 (0.39‐0.80) 0.0013"
+      }
+    },
+    {
+      "id": "33188713-os-ram-nih-yes-hr",
+      "cohort": "p653-reach-pooled-prog",
+      "population": "Pooled REACH (AFP ≥400 ng/mL) and REACH-2, subgroup of patients developing a new intrahepatic lesion",
+      "endpoint": "Overall survival (ramucirumab vs placebo in patients with new intrahepatic lesion)",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "prespecified": false,
+        "definition": "Radiological progression pattern: New intrahepatic lesion",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ramucirumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.43,
+        "upper": 1.15
+      },
+      "hypothesisTest": {
+        "pValue": 0.1579,
+        "relation": "equal"
+      },
+      "timeOrigin": "randomization",
+      "nAnalysed": 94,
+      "nEvents": 72,
+      "contextHeader": {
+        "location": "TABLE 4",
+        "text": "Progression during REACH and REACH‐2 | n | Events | Median OS months | HR (95% CI) P‐value"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7898500/",
+        "location": "TABLE 4, New intrahepatic lesion: Yes",
+        "text": "Yes | 94 | 72 | 11.1 | 4.7 | 0.70 (0.43‐1.15) 0.1579"
+      }
+    },
+    {
+      "id": "33188713-os-ram-ehg-yes-hr",
+      "cohort": "p653-reach-pooled-prog",
+      "population": "Pooled REACH (AFP ≥400 ng/mL) and REACH-2, subgroup of patients with extrahepatic tumour growth",
+      "endpoint": "Overall survival (ramucirumab vs placebo in patients with extrahepatic growth)",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "prespecified": false,
+        "definition": "Radiological progression pattern: Extrahepatic growth",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ramucirumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.43,
+        "upper": 0.88
+      },
+      "hypothesisTest": {
+        "pValue": 0.0076,
+        "relation": "equal"
+      },
+      "timeOrigin": "randomization",
+      "nAnalysed": 157,
+      "nEvents": 132,
+      "contextHeader": {
+        "location": "TABLE 4",
+        "text": "Progression during REACH and REACH‐2 | n | Events | Median OS months | HR (95% CI) P‐value"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7898500/",
+        "location": "TABLE 4, Extrahepatic growth: Yes",
+        "text": "Yes | 157 | 132 | 9.1 | 5.4 | 0.62 (0.43‐0.88) 0.0076"
+      }
+    },
+    {
+      "id": "33188713-os-ram-ihg-yes-hr",
+      "cohort": "p653-reach-pooled-prog",
+      "population": "Pooled REACH (AFP ≥400 ng/mL) and REACH-2, subgroup of patients with intrahepatic tumour growth",
+      "endpoint": "Overall survival (ramucirumab vs placebo in patients with intrahepatic growth)",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "prespecified": false,
+        "definition": "Radiological progression pattern: Intrahepatic growth",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ramucirumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.68,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.48,
+        "upper": 0.97
+      },
+      "hypothesisTest": {
+        "pValue": 0.0347,
+        "relation": "equal"
+      },
+      "timeOrigin": "randomization",
+      "nAnalysed": 149,
+      "nEvents": 127,
+      "contextHeader": {
+        "location": "TABLE 4",
+        "text": "Progression during REACH and REACH‐2 | n | Events | Median OS months | HR (95% CI) P‐value"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7898500/",
+        "location": "TABLE 4, Intrahepatic growth: Yes",
+        "text": "Yes | 149 | 127 | 8.0 | 5.2 | 0.68 (0.48‐0.97) 0.0347"
+      }
+    },
+    {
+      "id": "33188713-pps-neh-adj-pooled",
+      "cohort": "p653-reach-pooled-pps",
+      "population": "Pooled REACH (AFP ≥400 ng/mL) and REACH-2, patients with post-progression follow-up",
+      "endpoint": "Post-progression survival (multivariate Cox, new extrahepatic lesion vs no new extrahepatic lesion)",
+      "endpointType": "clinical",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "New extrahepatic lesion",
+      "referenceGroup": "No new extrahepatic lesion",
+      "estimate": 1.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.12,
+        "upper": 2.74
+      },
+      "hypothesisTest": {
+        "pValue": 0.0135,
+        "relation": "equal"
+      },
+      "adjustment": "adjusted",
+      "timeOrigin": "first-progression",
+      "nAnalysed": 386,
+      "contextHeader": {
+        "location": "TABLE 5",
+        "text": "HR (95% CI) P‐value | REACH N = 398 a | REACH‐2 N = 205 † | Pooled (≥400 ng/mL) N = 386 a"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7898500/",
+        "location": "TABLE 5, New extrahepatic lesion Yes vs no",
+        "text": "New extrahepatic lesion Yes vs no | 2.33 (1.51‐3.60) 0.0001 | 1.49 (0.72‐3.08) 0.2784 | 1.75 (1.12‐2.74) 0.0135"
+      }
+    },
+    {
+      "id": "33188713-pps-neh-adj-reach",
+      "cohort": "p653-reach-pps",
+      "population": "REACH, patients with advanced hepatocellular carcinoma (all AFP) and post-progression follow-up",
+      "endpoint": "Post-progression survival (multivariate Cox, new extrahepatic lesion vs no new extrahepatic lesion)",
+      "endpointType": "clinical",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "New extrahepatic lesion",
+      "referenceGroup": "No new extrahepatic lesion",
+      "estimate": 2.33,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.51,
+        "upper": 3.6
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "equal"
+      },
+      "adjustment": "adjusted",
+      "timeOrigin": "first-progression",
+      "nAnalysed": 398,
+      "contextHeader": {
+        "location": "TABLE 5",
+        "text": "HR (95% CI) P‐value | REACH N = 398 a | REACH‐2 N = 205 † | Pooled (≥400 ng/mL) N = 386 a"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7898500/",
+        "location": "TABLE 5, New extrahepatic lesion Yes vs no",
+        "text": "New extrahepatic lesion Yes vs no | 2.33 (1.51‐3.60) 0.0001 | 1.49 (0.72‐3.08) 0.2784 | 1.75 (1.12‐2.74) 0.0135"
+      }
+    },
+    {
+      "id": "33188713-pps-neh-adj-reach2",
+      "cohort": "p653-reach2-pps",
+      "population": "REACH-2, patients with advanced hepatocellular carcinoma (AFP ≥400 ng/mL) and post-progression follow-up",
+      "endpoint": "Post-progression survival (multivariate Cox, new extrahepatic lesion vs no new extrahepatic lesion)",
+      "endpointType": "clinical",
+      "groupBasis": "observed-outcome",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "New extrahepatic lesion",
+      "referenceGroup": "No new extrahepatic lesion",
+      "estimate": 1.49,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.72,
+        "upper": 3.08
+      },
+      "hypothesisTest": {
+        "pValue": 0.2784,
+        "relation": "equal"
+      },
+      "adjustment": "adjusted",
+      "timeOrigin": "first-progression",
+      "nAnalysed": 205,
+      "contextHeader": {
+        "location": "TABLE 5",
+        "text": "HR (95% CI) P‐value | REACH N = 398 a | REACH‐2 N = 205 † | Pooled (≥400 ng/mL) N = 386 a"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7898500/",
+        "location": "TABLE 5, New extrahepatic lesion Yes vs no",
+        "text": "New extrahepatic lesion Yes vs no | 2.33 (1.51‐3.60) 0.0001 | 1.49 (0.72‐3.08) 0.2784 | 1.75 (1.12‐2.74) 0.0135"
+      }
+    }
+  ],
+  "33197226": [
+    {
+      "id": "33197226-os-itt-hr",
+      "cohort": "p653-jg100-itt",
+      "population": "JAVELIN Gastric 100, all randomly assigned patients with HER2-negative locally advanced or metastatic gastric or gastroesophageal junction cancer without progression after 12 weeks of first-line induction chemotherapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Avelumab maintenance",
+      "referenceGroup": "Continued chemotherapy",
+      "estimate": 0.91,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.74,
+        "upper": 1.11
+      },
+      "hypothesisTest": {
+        "pValue": 0.1779,
+        "relation": "equal",
+        "test": "Stratified log-rank test",
+        "sidedness": "one-sided"
+      },
+      "timeOrigin": "randomization",
+      "nAnalysed": 499,
+      "followUp": {
+        "statistic": "median",
+        "value": 24.1,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078426/",
+        "location": "Results, Efficacy",
+        "text": "In all randomly assigned patients, median OS (measured from random assignment [ie, after 12 weeks of induction chemotherapy]) was 10.4 months (95% CI, 9.1 to 12.0 months) in the avelumab arm and 10.9 months (95% CI, 9.6 to 12.4 months) in the chemotherapy arm (HR, 0.91; 95% CI, 0.74 to 1.11; one-sided P = .1779); 24-month OS rates were 22.1% (95% CI, 16.8 to 28.0) versus 15.5% (95% CI, 10.8 to 20.9), respectively."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "Subsequently, 499 patients with disease control were randomly assigned to avelumab maintenance (n = 249) or continued chemotherapy (n = 250) … median follow-up for OS was 24.1 and 24.0 months, respectively (minimum, 18 months in both arms)."
+      }
+    },
+    {
+      "id": "33197226-os-itt-median",
+      "cohort": "p653-jg100-itt",
+      "population": "JAVELIN Gastric 100, all randomly assigned patients with HER2-negative locally advanced or metastatic gastric or gastroesophageal junction cancer without progression after 12 weeks of first-line induction chemotherapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "randomization",
+      "nAnalysed": 499,
+      "followUp": {
+        "statistic": "median",
+        "value": 24.1,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Avelumab maintenance",
+          "median": 10.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.1,
+            "upper": 12.0
+          },
+          "n": 249
+        },
+        {
+          "group": "Continued chemotherapy",
+          "median": 10.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.6,
+            "upper": 12.4
+          },
+          "n": 250
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078426/",
+        "location": "Results, Efficacy",
+        "text": "In all randomly assigned patients, median OS (measured from random assignment [ie, after 12 weeks of induction chemotherapy]) was 10.4 months (95% CI, 9.1 to 12.0 months) in the avelumab arm and 10.9 months (95% CI, 9.6 to 12.4 months) in the chemotherapy arm (HR, 0.91; 95% CI, 0.74 to 1.11; one-sided P = .1779); 24-month OS rates were 22.1% (95% CI, 16.8 to 28.0) versus 15.5% (95% CI, 10.8 to 20.9), respectively."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "Subsequently, 499 patients with disease control were randomly assigned to avelumab maintenance (n = 249) or continued chemotherapy (n = 250) … median follow-up for OS was 24.1 and 24.0 months, respectively (minimum, 18 months in both arms)."
+      }
+    },
+    {
+      "id": "33197226-os-itt-24m",
+      "cohort": "p653-jg100-itt",
+      "population": "JAVELIN Gastric 100, all randomly assigned patients with HER2-negative locally advanced or metastatic gastric or gastroesophageal junction cancer without progression after 12 weeks of first-line induction chemotherapy",
+      "endpoint": "Overall survival at 24 months",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "timeOrigin": "randomization",
+      "nAnalysed": 499,
+      "followUp": {
+        "statistic": "median",
+        "value": 24.1,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Avelumab maintenance",
+          "percent": 22.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 16.8,
+            "upper": 28.0
+          },
+          "n": 249
+        },
+        {
+          "group": "Continued chemotherapy",
+          "percent": 15.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 10.8,
+            "upper": 20.9
+          },
+          "n": 250
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078426/",
+        "location": "Results, Efficacy",
+        "text": "In all randomly assigned patients, median OS (measured from random assignment [ie, after 12 weeks of induction chemotherapy]) was 10.4 months (95% CI, 9.1 to 12.0 months) in the avelumab arm and 10.9 months (95% CI, 9.6 to 12.4 months) in the chemotherapy arm (HR, 0.91; 95% CI, 0.74 to 1.11; one-sided P = .1779); 24-month OS rates were 22.1% (95% CI, 16.8 to 28.0) versus 15.5% (95% CI, 10.8 to 20.9), respectively."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "Subsequently, 499 patients with disease control were randomly assigned to avelumab maintenance (n = 249) or continued chemotherapy (n = 250) … median follow-up for OS was 24.1 and 24.0 months, respectively (minimum, 18 months in both arms)."
+      }
+    },
+    {
+      "id": "33197226-os-pdl1-7310-hr",
+      "cohort": "p653-jg100-pdl1-7310",
+      "population": "JAVELIN Gastric 100, prespecified PD-L1-positive population (≥1% of tumor cells, 73-10 assay)",
+      "endpoint": "Overall survival (PD-L1-positive ≥1% tumor cells, 73-10 assay)",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Avelumab maintenance",
+      "referenceGroup": "Continued chemotherapy",
+      "estimate": 1.13,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.57,
+        "upper": 2.23
+      },
+      "hypothesisTest": {
+        "pValue": 0.6352,
+        "relation": "equal",
+        "test": "Stratified log-rank test",
+        "sidedness": "one-sided"
+      },
+      "timeOrigin": "randomization",
+      "nAnalysed": 54,
+      "followUp": {
+        "statistic": "median",
+        "value": 24.1,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078426/",
+        "location": "Results, Efficacy",
+        "text": "In the prespecified PD-L1–positive population (≥ 1% of tumor cells; 73-10 assay; 54 [12.3%] of 438 evaluable patients), median OS was 16.2 months (95% CI, 8.2 months to not reached [NR]) in the avelumab arm and 17.7 months (95% CI, 9.6 months to NR) in the chemotherapy arm (HR, 1.13; 95% CI, 0.57 to 2.23; one-sided P = .6352)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "Subsequently, 499 patients with disease control were randomly assigned to avelumab maintenance (n = 249) or continued chemotherapy (n = 250), including 30 and 24 patients, respectively, with PD-L1–positive tumors based on a prespecified definition (expression in ≥ 1% of tumor cells; 73-10 assay). … median follow-up for OS was 24.1 and 24.0 months, respectively (minimum, 18 months in both arms)."
+      }
+    },
+    {
+      "id": "33197226-os-pdl1-7310-median",
+      "cohort": "p653-jg100-pdl1-7310",
+      "population": "JAVELIN Gastric 100, prespecified PD-L1-positive population (≥1% of tumor cells, 73-10 assay)",
+      "endpoint": "Overall survival (PD-L1-positive ≥1% tumor cells, 73-10 assay)",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "randomization",
+      "nAnalysed": 54,
+      "followUp": {
+        "statistic": "median",
+        "value": 24.1,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Avelumab maintenance",
+          "median": 16.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.2,
+            "upper": "not-reached"
+          },
+          "n": 30
+        },
+        {
+          "group": "Continued chemotherapy",
+          "median": 17.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.6,
+            "upper": "not-reached"
+          },
+          "n": 24
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078426/",
+        "location": "Results, Efficacy",
+        "text": "In the prespecified PD-L1–positive population (≥ 1% of tumor cells; 73-10 assay; 54 [12.3%] of 438 evaluable patients), median OS was 16.2 months (95% CI, 8.2 months to not reached [NR]) in the avelumab arm and 17.7 months (95% CI, 9.6 months to NR) in the chemotherapy arm (HR, 1.13; 95% CI, 0.57 to 2.23; one-sided P = .6352)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "Subsequently, 499 patients with disease control were randomly assigned to avelumab maintenance (n = 249) or continued chemotherapy (n = 250), including 30 and 24 patients, respectively, with PD-L1–positive tumors based on a prespecified definition (expression in ≥ 1% of tumor cells; 73-10 assay). … median follow-up for OS was 24.1 and 24.0 months, respectively (minimum, 18 months in both arms)."
+      }
+    },
+    {
+      "id": "33197226-os-cps1-hr",
+      "cohort": "p653-jg100-cps1",
+      "population": "JAVELIN Gastric 100, exploratory PD-L1-positive subset (CPS ≥1, 22C3 assay)",
+      "endpoint": "Overall survival (PD-L1 CPS ≥1, 22C3 assay)",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "prespecified": false,
+        "definition": "PD-L1 CPS (22C3 assay): CPS ≥1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Avelumab maintenance",
+      "referenceGroup": "Continued chemotherapy",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.49,
+        "upper": 1.05
+      },
+      "adjustment": "unadjusted",
+      "timeOrigin": "randomization",
+      "nAnalysed": 137,
+      "followUp": {
+        "statistic": "median",
+        "value": 24.1,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078426/",
+        "location": "Results, Efficacy",
+        "text": "In an exploratory analysis performed in the subset of evaluable patients with PD-L1–positive tumors, defined as CPS ≥ 1 using the 22C3 assay (137 [64.3%] of 213 evaluable patients), median OS was 14.9 months (95% CI, 8.7 to 17.3 months) with avelumab and 11.6 months (95% CI, 8.4 to 12.6 months) with chemotherapy (unstratified HR, 0.72; 95% CI, 0.49 to 1.05; Fig 2C)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "median follow-up for OS was 24.1 and 24.0 months, respectively (minimum, 18 months in both arms)."
+      }
+    },
+    {
+      "id": "33197226-os-cps1-median",
+      "cohort": "p653-jg100-cps1",
+      "population": "JAVELIN Gastric 100, exploratory PD-L1-positive subset (CPS ≥1, 22C3 assay)",
+      "endpoint": "Overall survival (PD-L1 CPS ≥1, 22C3 assay)",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "prespecified": false,
+        "definition": "PD-L1 CPS (22C3 assay): CPS ≥1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "randomization",
+      "nAnalysed": 137,
+      "followUp": {
+        "statistic": "median",
+        "value": 24.1,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Avelumab maintenance",
+          "median": 14.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.7,
+            "upper": 17.3
+          }
+        },
+        {
+          "group": "Continued chemotherapy",
+          "median": 11.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.4,
+            "upper": 12.6
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078426/",
+        "location": "Results, Efficacy",
+        "text": "In an exploratory analysis performed in the subset of evaluable patients with PD-L1–positive tumors, defined as CPS ≥ 1 using the 22C3 assay (137 [64.3%] of 213 evaluable patients), median OS was 14.9 months (95% CI, 8.7 to 17.3 months) with avelumab and 11.6 months (95% CI, 8.4 to 12.6 months) with chemotherapy (unstratified HR, 0.72; 95% CI, 0.49 to 1.05; Fig 2C)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "median follow-up for OS was 24.1 and 24.0 months, respectively (minimum, 18 months in both arms)."
+      }
+    },
+    {
+      "id": "33197226-os-asian-hr",
+      "cohort": "p653-jg100-itt",
+      "population": "JAVELIN Gastric 100, prespecified subgroup of Asian patients",
+      "endpoint": "Overall survival (Asian subgroup)",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "subgroup": {
+        "prespecified": true,
+        "definition": "Region: Asian patients",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Avelumab maintenance",
+      "referenceGroup": "Continued chemotherapy",
+      "estimate": 0.9,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.59,
+        "upper": 1.36
+      },
+      "timeOrigin": "randomization",
+      "nAnalysed": 114,
+      "followUp": {
+        "statistic": "median",
+        "value": 24.1,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078426/",
+        "location": "Results, Efficacy",
+        "text": "OS trends were similar in most Protocol-specified subgroups (Fig 3), including Asian patients (n = 114; HR, 0.90; 95% CI, 0.59 to 1.36; Appendix Fig A1A, online only); however, an OS difference was seen in two prespecified populations: patients with no metastatic sites after induction chemotherapy (n = 114; HR, 0.52; 95% CI, 0.28 to 0.98) and the small subset with MSI-high tumors (n = 13; HR, 0.27; 95% CI, 0.06 to 1.25)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "median follow-up for OS was 24.1 and 24.0 months, respectively (minimum, 18 months in both arms)."
+      }
+    },
+    {
+      "id": "33197226-os-nomet-hr",
+      "cohort": "p653-jg100-itt",
+      "population": "JAVELIN Gastric 100, prespecified subgroup of patients with no metastatic sites after induction chemotherapy",
+      "endpoint": "Overall survival (no metastatic sites after induction chemotherapy)",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "subgroup": {
+        "prespecified": true,
+        "definition": "Metastatic sites after induction: No metastatic sites",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Avelumab maintenance",
+      "referenceGroup": "Continued chemotherapy",
+      "estimate": 0.52,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.28,
+        "upper": 0.98
+      },
+      "timeOrigin": "randomization",
+      "nAnalysed": 114,
+      "followUp": {
+        "statistic": "median",
+        "value": 24.1,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078426/",
+        "location": "Results, Efficacy",
+        "text": "OS trends were similar in most Protocol-specified subgroups (Fig 3), including Asian patients (n = 114; HR, 0.90; 95% CI, 0.59 to 1.36; Appendix Fig A1A, online only); however, an OS difference was seen in two prespecified populations: patients with no metastatic sites after induction chemotherapy (n = 114; HR, 0.52; 95% CI, 0.28 to 0.98) and the small subset with MSI-high tumors (n = 13; HR, 0.27; 95% CI, 0.06 to 1.25)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "median follow-up for OS was 24.1 and 24.0 months, respectively (minimum, 18 months in both arms)."
+      }
+    },
+    {
+      "id": "33197226-os-msih-hr",
+      "cohort": "p653-jg100-itt",
+      "population": "JAVELIN Gastric 100, prespecified subgroup of patients with MSI-high tumors",
+      "endpoint": "Overall survival (MSI-high subgroup)",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "subgroup": {
+        "prespecified": true,
+        "definition": "Microsatellite instability status: MSI-high",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Avelumab maintenance",
+      "referenceGroup": "Continued chemotherapy",
+      "estimate": 0.27,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.06,
+        "upper": 1.25
+      },
+      "timeOrigin": "randomization",
+      "nAnalysed": 13,
+      "followUp": {
+        "statistic": "median",
+        "value": 24.1,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078426/",
+        "location": "Results, Efficacy",
+        "text": "OS trends were similar in most Protocol-specified subgroups (Fig 3), including Asian patients (n = 114; HR, 0.90; 95% CI, 0.59 to 1.36; Appendix Fig A1A, online only); however, an OS difference was seen in two prespecified populations: patients with no metastatic sites after induction chemotherapy (n = 114; HR, 0.52; 95% CI, 0.28 to 0.98) and the small subset with MSI-high tumors (n = 13; HR, 0.27; 95% CI, 0.06 to 1.25)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "median follow-up for OS was 24.1 and 24.0 months, respectively (minimum, 18 months in both arms)."
+      }
+    },
+    {
+      "id": "33197226-pfs-itt-hr",
+      "cohort": "p653-jg100-itt",
+      "population": "JAVELIN Gastric 100, all randomly assigned patients",
+      "endpoint": "Progression-free survival (investigator assessed per RECIST v1.1)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Avelumab maintenance",
+      "referenceGroup": "Continued chemotherapy",
+      "estimate": 1.04,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.85,
+        "upper": 1.28
+      },
+      "timeOrigin": "randomization",
+      "nAnalysed": 499,
+      "followUp": {
+        "statistic": "median",
+        "value": 24.1,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078426/",
+        "location": "Results, Efficacy",
+        "text": "In all randomly assigned patients, median PFS (after random assignment) was 3.2 months (95% CI, 2.8 to 4.1 months) in the avelumab arm and 4.4 months (95% CI, 4.0 to 5.5 months) in the chemotherapy arm (HR, 1.04; 95% CI, 0.85 to 1.28; Appendix Fig A2A, online only)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "Subsequently, 499 patients with disease control were randomly assigned to avelumab maintenance (n = 249) or continued chemotherapy (n = 250) … median follow-up for OS was 24.1 and 24.0 months, respectively (minimum, 18 months in both arms)."
+      }
+    },
+    {
+      "id": "33197226-pfs-itt-median",
+      "cohort": "p653-jg100-itt",
+      "population": "JAVELIN Gastric 100, all randomly assigned patients",
+      "endpoint": "Progression-free survival (investigator assessed per RECIST v1.1)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "randomization",
+      "nAnalysed": 499,
+      "followUp": {
+        "statistic": "median",
+        "value": 24.1,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Avelumab maintenance",
+          "median": 3.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.8,
+            "upper": 4.1
+          },
+          "n": 249
+        },
+        {
+          "group": "Continued chemotherapy",
+          "median": 4.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.0,
+            "upper": 5.5
+          },
+          "n": 250
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078426/",
+        "location": "Results, Efficacy",
+        "text": "In all randomly assigned patients, median PFS (after random assignment) was 3.2 months (95% CI, 2.8 to 4.1 months) in the avelumab arm and 4.4 months (95% CI, 4.0 to 5.5 months) in the chemotherapy arm (HR, 1.04; 95% CI, 0.85 to 1.28; Appendix Fig A2A, online only)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "Subsequently, 499 patients with disease control were randomly assigned to avelumab maintenance (n = 249) or continued chemotherapy (n = 250) … median follow-up for OS was 24.1 and 24.0 months, respectively (minimum, 18 months in both arms)."
+      }
+    },
+    {
+      "id": "33197226-pfs-pdl1-7310-hr",
+      "cohort": "p653-jg100-pdl1-7310",
+      "population": "JAVELIN Gastric 100, prespecified PD-L1-positive population (≥1% of tumor cells, 73-10 assay)",
+      "endpoint": "Progression-free survival (PD-L1-positive ≥1% tumor cells, 73-10 assay)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Avelumab maintenance",
+      "referenceGroup": "Continued chemotherapy",
+      "estimate": 1.04,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 2.02
+      },
+      "timeOrigin": "randomization",
+      "nAnalysed": 54,
+      "followUp": {
+        "statistic": "median",
+        "value": 24.1,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078426/",
+        "location": "Results, Efficacy",
+        "text": "In the prespecified PD-L1–positive population (≥ 1% of tumor cells; 73-10 assay), median PFS was 4.1 months (95% CI, 1.6 to 16.0 months) in the avelumab arm and 9.7 months (95% CI, 2.8 to 12.5 months) in the chemotherapy arm (HR, 1.04; 95% CI, 0.53 to 2.02; Appendix Fig A2B)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment and Results, Efficacy",
+        "text": "54 [12.3%] of 438 evaluable patients … median follow-up for OS was 24.1 and 24.0 months, respectively (minimum, 18 months in both arms)."
+      }
+    },
+    {
+      "id": "33197226-pfs-cps1-hr",
+      "cohort": "p653-jg100-cps1",
+      "population": "JAVELIN Gastric 100, exploratory PD-L1-positive subset (CPS ≥1, 22C3 assay)",
+      "endpoint": "Progression-free survival (PD-L1 CPS ≥1, 22C3 assay)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "prespecified": false,
+        "definition": "PD-L1 CPS (22C3 assay): CPS ≥1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Avelumab maintenance",
+      "referenceGroup": "Continued chemotherapy",
+      "estimate": 0.87,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 1.27
+      },
+      "adjustment": "unadjusted",
+      "timeOrigin": "randomization",
+      "nAnalysed": 137,
+      "followUp": {
+        "statistic": "median",
+        "value": 24.1,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078426/",
+        "location": "Results, Efficacy",
+        "text": "In the exploratory subset with PD-L1–positive tumors, defined as CPS ≥ 1 (22C3 assay), median PFS was 4.3 months (95% CI, 2.9 to 6.8 months) in the avelumab arm and 5.1 months (95% CI, 4.2 to 7.0 months) in the chemotherapy arm (unstratified HR, 0.87; 95% CI, 0.60 to 1.27; Appendix Fig A2C)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment and Results, Efficacy",
+        "text": "137 [64.3%] of 213 evaluable patients … median follow-up for OS was 24.1 and 24.0 months, respectively (minimum, 18 months in both arms)."
+      }
+    },
+    {
+      "id": "33197226-orr-itt",
+      "cohort": "p653-jg100-itt",
+      "population": "JAVELIN Gastric 100, all randomly assigned patients (additional or deepening responses after random assignment)",
+      "endpoint": "Objective response rate during maintenance phase (investigator assessed per RECIST v1.1)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Investigator-assessed confirmed CR or PR per RECIST v1.1 after random assignment",
+      "kind": "reported-percentage",
+      "nAnalysed": 499,
+      "groups": [
+        {
+          "group": "Avelumab maintenance",
+          "percent": 13.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.3,
+            "upper": 18.1
+          },
+          "denominator": 249
+        },
+        {
+          "group": "Continued chemotherapy",
+          "percent": 14.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 10.3,
+            "upper": 19.4
+          },
+          "denominator": 250
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078426/",
+        "location": "Results, Efficacy",
+        "text": "The ORR, representing additional or deepening tumor responses after random assignment in patients who had achieved PR or stable disease with induction chemotherapy, was 13.3% (95% CI, 9.3 to 18.1) in the avelumab arm and 14.4% (95% CI, 10.3 to 19.4) in the chemotherapy arm (Appendix Table A3, online only)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "Subsequently, 499 patients with disease control were randomly assigned to avelumab maintenance (n = 249) or continued chemotherapy (n = 250)"
+      }
+    },
+    {
+      "id": "33197226-ae-grade3plus",
+      "cohort": "p653-jg100-safety",
+      "population": "JAVELIN Gastric 100 safety population, patients who received at least one dose of assigned maintenance therapy",
+      "endpoint": "Grade ≥3 adverse events of any causality during maintenance phase",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety monitoring during maintenance phase in treated patients",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Avelumab maintenance",
+          "numerator": 132,
+          "denominator": 243,
+          "percent": 54.3
+        },
+        {
+          "group": "Continued chemotherapy",
+          "numerator": 128,
+          "denominator": 238,
+          "percent": 53.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078426/",
+        "location": "Results, Safety",
+        "text": "During the maintenance phase, AEs of any causality occurred in 223 (91.8%) of 243 avelumab-treated patients and in 214 (89.9%) of 238 patients treated in the chemotherapy arm, including grade ≥ 3 AEs in 132 (54.3%) and 128 patients (53.8%), respectively (Appendix Table A4, online only)."
+      }
+    },
+    {
+      "id": "33197226-trae-any",
+      "cohort": "p653-jg100-safety",
+      "population": "JAVELIN Gastric 100 safety population, patients who received at least one dose of assigned maintenance therapy",
+      "endpoint": "Treatment-related adverse events of any grade during maintenance phase",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety monitoring during maintenance phase in treated patients",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Avelumab maintenance",
+          "numerator": 149,
+          "denominator": 243,
+          "percent": 61.3
+        },
+        {
+          "group": "Continued chemotherapy",
+          "numerator": 184,
+          "denominator": 238,
+          "percent": 77.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078426/",
+        "location": "Results, Safety",
+        "text": "In the avelumab and chemotherapy arms, treatment-related AEs (TRAEs) of any grade occurred in 149 (61.3%) versus 184 patients (77.3%), including grade ≥ 3 TRAEs in 31 (12.8%) and 78 patients (32.8%), respectively."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "During the maintenance phase, AEs of any causality occurred in 223 (91.8%) of 243 avelumab-treated patients and in 214 (89.9%) of 238 patients treated in the chemotherapy arm"
+      }
+    },
+    {
+      "id": "33197226-trae-grade3plus",
+      "cohort": "p653-jg100-safety",
+      "population": "JAVELIN Gastric 100 safety population, patients who received at least one dose of assigned maintenance therapy",
+      "endpoint": "Grade ≥3 treatment-related adverse events during maintenance phase",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety monitoring during maintenance phase in treated patients",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Avelumab maintenance",
+          "numerator": 31,
+          "denominator": 243,
+          "percent": 12.8
+        },
+        {
+          "group": "Continued chemotherapy",
+          "numerator": 78,
+          "denominator": 238,
+          "percent": 32.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078426/",
+        "location": "Results, Safety",
+        "text": "In the avelumab and chemotherapy arms, treatment-related AEs (TRAEs) of any grade occurred in 149 (61.3%) versus 184 patients (77.3%), including grade ≥ 3 TRAEs in 31 (12.8%) and 78 patients (32.8%), respectively."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "During the maintenance phase, AEs of any causality occurred in 223 (91.8%) of 243 avelumab-treated patients and in 214 (89.9%) of 238 patients treated in the chemotherapy arm"
+      }
+    },
+    {
+      "id": "33197226-trae-serious",
+      "cohort": "p653-jg100-safety",
+      "population": "JAVELIN Gastric 100 safety population, patients who received at least one dose of assigned maintenance therapy",
+      "endpoint": "Serious treatment-related adverse events during maintenance phase",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety monitoring during maintenance phase in treated patients",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Avelumab maintenance",
+          "numerator": 19,
+          "denominator": 243,
+          "percent": 7.8
+        },
+        {
+          "group": "Continued chemotherapy",
+          "numerator": 23,
+          "denominator": 238,
+          "percent": 9.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078426/",
+        "location": "Results, Safety",
+        "text": "In the avelumab and chemotherapy arms, serious TRAEs occurred in 19 (7.8%) versus 23 (9.7%) patients, and TRAEs led to permanent discontinuation in 25 (10.3%) versus 65 (27.3%) patients, respectively."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "During the maintenance phase, AEs of any causality occurred in 223 (91.8%) of 243 avelumab-treated patients and in 214 (89.9%) of 238 patients treated in the chemotherapy arm"
+      }
+    },
+    {
+      "id": "33197226-trae-discontinuation",
+      "cohort": "p653-jg100-safety",
+      "population": "JAVELIN Gastric 100 safety population, patients who received at least one dose of assigned maintenance therapy",
+      "endpoint": "Permanent treatment discontinuation due to treatment-related adverse events during maintenance phase",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety monitoring during maintenance phase in treated patients",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Avelumab maintenance",
+          "numerator": 25,
+          "denominator": 243,
+          "percent": 10.3
+        },
+        {
+          "group": "Continued chemotherapy",
+          "numerator": 65,
+          "denominator": 238,
+          "percent": 27.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078426/",
+        "location": "Results, Safety",
+        "text": "In the avelumab and chemotherapy arms, serious TRAEs occurred in 19 (7.8%) versus 23 (9.7%) patients, and TRAEs led to permanent discontinuation in 25 (10.3%) versus 65 (27.3%) patients, respectively."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "During the maintenance phase, AEs of any causality occurred in 223 (91.8%) of 243 avelumab-treated patients and in 214 (89.9%) of 238 patients treated in the chemotherapy arm"
+      }
+    },
+    {
+      "id": "33197226-irae-grade3plus",
+      "cohort": "p653-jg100-safety",
+      "population": "JAVELIN Gastric 100 safety population, patients treated with avelumab maintenance",
+      "endpoint": "Grade ≥3 immune-related adverse events during avelumab maintenance",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety monitoring during maintenance phase in avelumab-treated patients",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Avelumab maintenance",
+          "numerator": 8,
+          "denominator": 243,
+          "percent": 3.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078426/",
+        "location": "Results, Safety",
+        "text": "In the avelumab arm, 32 patients (13.2%) had an immune-related AE, including grade ≥ 3 events in eight patients (3.3%)."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "During the maintenance phase, AEs of any causality occurred in 223 (91.8%) of 243 avelumab-treated patients and in 214 (89.9%) of 238 patients treated in the chemotherapy arm"
+      }
+    }
+  ]
+}

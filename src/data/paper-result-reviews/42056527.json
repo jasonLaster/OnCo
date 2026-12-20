@@ -1,0 +1,43 @@
+{
+  "pmid": "42056527",
+  "reviewedBy": "Antigravity (pool 589)",
+  "groups": {
+    "Intratumoural ipilimumab plus intravenous nivolumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Intratumoural ipilimumab (0.3 mg/kg) plus intravenous nivolumab (1 mg/kg)",
+      "evidence": "Sixty-one patients were enrolled across 4 clinical sites and randomized in a 2:1 ratio to the IT arm (n = 40) or the IV arm (n = 21) (Methods, Extended Data Fig. 1c and Extended Data Table 1).",
+      "drugIds": [
+        "ipilimumab",
+        "nivolumab"
+      ]
+    },
+    "Intravenous ipilimumab plus intravenous nivolumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Intravenous ipilimumab (3 mg/kg) plus intravenous nivolumab (1 mg/kg)",
+      "evidence": "Sixty-one patients were enrolled across 4 clinical sites and randomized in a 2:1 ratio to the IT arm (n = 40) or the IV arm (n = 21) (Methods, Extended Data Fig. 1c and Extended Data Table 1).",
+      "drugIds": [
+        "ipilimumab",
+        "nivolumab"
+      ]
+    }
+  },
+  "endpoints": {
+    "Cumulative incidence of grade 3 or 4 treatment-related adverse events over entire follow-up": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Over the entire follow-up, the cumulative incidence of grade 3 or 4 treatment-related adverse events was 32.5% in the IT arm and 66.6% in the IV arm, reaching a plateau beyond 12 months (Fig. 1b,c)."
+    },
+    "Best objective response rate on evaluable injected lesions (RECIST v1.1)": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "In the IT arm, the BORR on evaluable injected lesions was 65.7%, including complete responses in 11 out of 35 patients (31.4%) and partial responses in 12 out of 35 patients (34.3%)."
+    },
+    "Best objective response rate in IV internal control arm (RECIST v1.1)": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "In the IV arm, the BORR was 62%, including complete responses in 19% of patients and partial responses in 43% of patients (Fig. 2h)."
+    }
+  }
+}

@@ -12,7 +12,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "co-primary",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "reader": "local",
       "nAnalysed": 1301,
       "nEvents": 664,
@@ -56,7 +56,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "co-primary",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "reader": "local",
       "nAnalysed": 1301,
       "nEvents": 664,
@@ -105,7 +105,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "co-primary",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "reader": "local",
       "nAnalysed": 784,
       "nEvents": 366,
@@ -126,6 +126,7 @@
         "testType": "superiority"
       },
       "subgroup": {
+        "prespecified": true,
         "definition": "PD-L1-positive immune cells >= 1% by VENTANA SP142",
         "basis": "measured-characteristic",
         "containedIn": "IMagyn050 intention-to-treat population"
@@ -154,7 +155,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "co-primary",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "reader": "local",
       "nAnalysed": 784,
       "nEvents": 366,
@@ -179,6 +180,7 @@
         }
       ],
       "subgroup": {
+        "prespecified": true,
         "definition": "PD-L1-positive immune cells >= 1% by VENTANA SP142",
         "basis": "measured-characteristic",
         "containedIn": "IMagyn050 intention-to-treat population"
@@ -210,7 +212,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "interim",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "nAnalysed": 1301,
       "nEvents": 219,
       "groups": [
@@ -262,7 +264,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "interim",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "nAnalysed": 784,
       "nEvents": 116,
       "groups": [
@@ -406,7 +408,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "exploratory",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "reader": "local",
       "group": "Atezolizumab plus bevacizumab plus chemotherapy",
       "referenceGroup": "Placebo plus bevacizumab plus chemotherapy",
@@ -441,7 +443,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "exploratory",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "reader": "local",
       "group": "Atezolizumab plus bevacizumab plus chemotherapy",
       "referenceGroup": "Placebo plus bevacizumab plus chemotherapy",
@@ -476,7 +478,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "post-hoc",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "reader": "local",
       "nAnalysed": 993,
       "group": "Atezolizumab plus bevacizumab plus chemotherapy",
@@ -488,6 +490,7 @@
         "upper": 1.2
       },
       "subgroup": {
+        "prespecified": false,
         "definition": "High-grade serous histology",
         "basis": "measured-characteristic",
         "containedIn": "IMagyn050 intention-to-treat population"
@@ -511,7 +514,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "exploratory",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "reader": "local",
       "nAnalysed": 260,
       "group": "Atezolizumab plus bevacizumab plus chemotherapy",
@@ -546,7 +549,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "exploratory",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "reader": "local",
       "group": "Atezolizumab plus bevacizumab plus chemotherapy",
       "referenceGroup": "Placebo plus bevacizumab plus chemotherapy",
@@ -719,7 +722,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "post-hoc",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "reader": "central",
       "nAnalysed": 108,
       "followUp": {
@@ -736,6 +739,7 @@
         "upper": 1.003
       },
       "subgroup": {
+        "prespecified": false,
         "definition": "Sarcomatoid components and/or features on pathology report",
         "basis": "measured-characteristic",
         "containedIn": "JAVELIN Renal 101 trial population"
@@ -764,7 +768,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "post-hoc",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "reader": "central",
       "nAnalysed": 108,
       "followUp": {
@@ -795,6 +799,7 @@
         }
       ],
       "subgroup": {
+        "prespecified": false,
         "definition": "Sarcomatoid components and/or features on pathology report",
         "basis": "measured-characteristic",
         "containedIn": "JAVELIN Renal 101 trial population"
@@ -822,7 +827,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "post-hoc",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "nAnalysed": 108,
       "followUp": {
         "statistic": "minimum",
@@ -838,6 +843,7 @@
         "upper": 1.722
       },
       "subgroup": {
+        "prespecified": false,
         "definition": "Sarcomatoid components and/or features on pathology report",
         "basis": "measured-characteristic",
         "containedIn": "JAVELIN Renal 101 trial population"
@@ -869,7 +875,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "post-hoc",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "nAnalysed": 108,
       "followUp": {
         "statistic": "minimum",
@@ -899,6 +905,7 @@
         }
       ],
       "subgroup": {
+        "prespecified": false,
         "definition": "Sarcomatoid components and/or features on pathology report",
         "basis": "measured-characteristic",
         "containedIn": "JAVELIN Renal 101 trial population"
@@ -937,6 +944,7 @@
         "upper": 8.236
       },
       "subgroup": {
+        "prespecified": false,
         "definition": "Sarcomatoid components and/or features on pathology report",
         "basis": "measured-characteristic",
         "containedIn": "JAVELIN Renal 101 trial population"
@@ -991,6 +999,7 @@
         }
       ],
       "subgroup": {
+        "prespecified": false,
         "definition": "Sarcomatoid components and/or features on pathology report",
         "basis": "measured-characteristic",
         "containedIn": "JAVELIN Renal 101 trial population"
@@ -1038,6 +1047,7 @@
         }
       ],
       "subgroup": {
+        "prespecified": false,
         "definition": "Sarcomatoid components and/or features on pathology report",
         "basis": "measured-characteristic",
         "containedIn": "JAVELIN Renal 101 trial population"
@@ -1078,6 +1088,7 @@
         "upper": 3.9
       },
       "subgroup": {
+        "prespecified": false,
         "definition": "Sarcomatoid components and/or features on pathology report",
         "basis": "measured-characteristic",
         "containedIn": "JAVELIN Renal 101 trial population"
@@ -1130,6 +1141,7 @@
         }
       ],
       "subgroup": {
+        "prespecified": false,
         "definition": "Sarcomatoid components and/or features on pathology report",
         "basis": "measured-characteristic",
         "containedIn": "JAVELIN Renal 101 trial population"

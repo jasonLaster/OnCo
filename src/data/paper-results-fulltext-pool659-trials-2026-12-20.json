@@ -8,7 +8,7 @@
       "endpointType": "clinical",
       "population": "Asian intent-to-treat subgroup of COLUMBA (relapsed or refractory multiple myeloma; DARA SC n = 30, DARA IV n = 37)",
       "groupBasis": "assigned-treatment",
-      "analysis": "exploratory",
+      "analysis": "post-hoc",
       "analysisSet": "intention-to-treat",
       "assessment": "Overall best confirmed response (partial response or better) per IMWG criteria in the Asian ITT subgroup",
       "groups": [
@@ -26,6 +26,7 @@
         }
       ],
       "subgroup": {
+        "prespecified": false,
         "definition": "Asian patients (Japanese, Taiwanese, and Korean)",
         "basis": "measured-characteristic",
         "containedIn": "COLUMBA global ITT population (N = 522)"
@@ -50,7 +51,7 @@
       "endpointType": "clinical",
       "population": "Asian intent-to-treat subgroup of COLUMBA (DARA SC n = 30 vs DARA IV n = 37)",
       "groupBasis": "assigned-treatment",
-      "analysis": "exploratory",
+      "analysis": "post-hoc",
       "analysisSet": "intention-to-treat",
       "group": "Subcutaneous daratumumab",
       "referenceGroup": "Intravenous daratumumab",
@@ -62,6 +63,7 @@
         "upper": 2.46
       },
       "subgroup": {
+        "prespecified": false,
         "definition": "Asian patients",
         "basis": "measured-characteristic",
         "containedIn": "COLUMBA global ITT population (N = 522)"
@@ -85,7 +87,7 @@
       "endpointType": "clinical",
       "population": "Asian intent-to-treat subgroup of COLUMBA (DARA SC n = 30, DARA IV n = 37)",
       "groupBasis": "assigned-treatment",
-      "analysis": "exploratory",
+      "analysis": "post-hoc",
       "analysisSet": "intention-to-treat",
       "assessment": "Confirmed complete response or stringent complete response in the Asian ITT subgroup",
       "groups": [
@@ -103,6 +105,7 @@
         }
       ],
       "subgroup": {
+        "prespecified": false,
         "definition": "Asian patients",
         "basis": "measured-characteristic",
         "containedIn": "COLUMBA global ITT population (N = 522)"
@@ -127,7 +130,7 @@
       "endpointType": "clinical",
       "population": "Asian intent-to-treat subgroup of COLUMBA (DARA SC n = 30 vs DARA IV n = 37)",
       "groupBasis": "assigned-treatment",
-      "analysis": "exploratory",
+      "analysis": "post-hoc",
       "analysisSet": "intention-to-treat",
       "group": "Subcutaneous daratumumab",
       "referenceGroup": "Intravenous daratumumab",
@@ -151,6 +154,7 @@
         "method": "not-stated"
       },
       "subgroup": {
+        "prespecified": false,
         "definition": "Asian patients",
         "basis": "measured-characteristic",
         "containedIn": "COLUMBA global ITT population (N = 522)"
@@ -178,7 +182,7 @@
       "endpointType": "clinical",
       "population": "Asian intent-to-treat subgroup of COLUMBA (DARA SC n = 30, DARA IV n = 37)",
       "groupBasis": "assigned-treatment",
-      "analysis": "exploratory",
+      "analysis": "post-hoc",
       "analysisSet": "intention-to-treat",
       "unit": "months",
       "timeOrigin": "not-stated",
@@ -206,6 +210,7 @@
         }
       ],
       "subgroup": {
+        "prespecified": false,
         "definition": "Asian patients",
         "basis": "measured-characteristic",
         "containedIn": "COLUMBA global ITT population (N = 522)"
@@ -230,7 +235,7 @@
       "endpointType": "clinical",
       "population": "Japanese-only intent-to-treat subgroup of COLUMBA (DARA SC n = 18 vs DARA IV n = 24)",
       "groupBasis": "assigned-treatment",
-      "analysis": "exploratory",
+      "analysis": "post-hoc",
       "analysisSet": "intention-to-treat",
       "group": "Subcutaneous daratumumab",
       "referenceGroup": "Intravenous daratumumab",
@@ -254,6 +259,7 @@
         "method": "not-stated"
       },
       "subgroup": {
+        "prespecified": false,
         "definition": "Japanese patients",
         "basis": "measured-characteristic",
         "containedIn": "Asian ITT subgroup of COLUMBA (n = 67)"
@@ -281,7 +287,7 @@
       "endpointType": "safety",
       "population": "Asian safety subgroup of COLUMBA (DARA SC n = 30, DARA IV n = 37)",
       "groupBasis": "received-treatment",
-      "analysis": "exploratory",
+      "analysis": "post-hoc",
       "analysisSet": "safety",
       "assessment": "Any grade 3 or 4 treatment-emergent adverse event in the Asian safety subgroup",
       "groups": [
@@ -299,6 +305,7 @@
         }
       ],
       "subgroup": {
+        "prespecified": false,
         "definition": "Asian patients",
         "basis": "measured-characteristic",
         "containedIn": "COLUMBA global safety population (N = 518)"
@@ -322,7 +329,7 @@
       "endpointType": "safety",
       "population": "Asian safety subgroup of COLUMBA (DARA SC n = 30, DARA IV n = 37)",
       "groupBasis": "received-treatment",
-      "analysis": "exploratory",
+      "analysis": "post-hoc",
       "analysisSet": "safety",
       "assessment": "Grade 3 or 4 treatment-emergent neutropenia in the Asian safety subgroup",
       "groups": [
@@ -340,6 +347,7 @@
         }
       ],
       "subgroup": {
+        "prespecified": false,
         "definition": "Asian patients",
         "basis": "measured-characteristic",
         "containedIn": "COLUMBA global safety population (N = 518)"
@@ -364,7 +372,7 @@
       "endpointType": "safety",
       "population": "Asian safety subgroup of COLUMBA (DARA SC n = 30 vs DARA IV n = 37)",
       "groupBasis": "received-treatment",
-      "analysis": "exploratory",
+      "analysis": "post-hoc",
       "analysisSet": "safety",
       "group": "Subcutaneous daratumumab",
       "referenceGroup": "Intravenous daratumumab",
@@ -376,6 +384,7 @@
         "upper": 2.03
       },
       "subgroup": {
+        "prespecified": false,
         "definition": "Asian patients",
         "basis": "measured-characteristic",
         "containedIn": "COLUMBA global safety population (N = 518)"
@@ -403,7 +412,7 @@
       "endpointType": "safety",
       "population": "Asian safety subgroup of COLUMBA (DARA SC n = 30, DARA IV n = 37)",
       "groupBasis": "received-treatment",
-      "analysis": "exploratory",
+      "analysis": "post-hoc",
       "analysisSet": "safety",
       "assessment": "Treatment discontinuation due to treatment-emergent adverse events in the Asian safety subgroup",
       "groups": [
@@ -421,6 +430,7 @@
         }
       ],
       "subgroup": {
+        "prespecified": false,
         "definition": "Asian patients",
         "basis": "measured-characteristic",
         "containedIn": "COLUMBA global safety population (N = 518)"
@@ -657,7 +667,7 @@
         "upper": 0.97
       },
       "adjustment": "adjusted",
-      "timeOrigin": "start-of-treatment",
+      "timeOrigin": "not-stated",
       "context": {
         "location": "Abstract",
         "text": "The modified ITT population (n=199) comprised 102 patients in the usual care group and 97 patients in the EBRT group."
@@ -1012,7 +1022,7 @@
         "value": 2,
         "unit": "years"
       },
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "followUp": {
         "statistic": "median",
         "value": 27.1,

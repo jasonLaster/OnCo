@@ -174,7 +174,7 @@ const rules: PoolRules = {
     if (r.id.startsWith("p662-tmm2-pfs-hr") || r.id === "p662-tmm2-os-hr" || r.id === "p662-ml-pfs-basal") {
       a.imprecise = "Confidence interval crosses no effect.";
     }
-    if (r.subgroup) {
+    if (r.subgroup && r.subgroup.prespecified !== true) {
       a.subgroup = r.subgroup.definition;
     }
     if (r.analysis === "exploratory" || r.analysis === "post-hoc" || r.id.startsWith("p662-ml-")) {

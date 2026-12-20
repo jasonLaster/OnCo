@@ -278,7 +278,7 @@ const rules: PoolRules = {
           ? "Post hoc analysis without multiplicity adjustment."
           : "Exploratory analysis without multiplicity adjustment.";
     }
-    if ("subgroup" in r && r.subgroup) {
+    if ("subgroup" in r && r.subgroup && r.subgroup.prespecified !== true) {
       notes.subgroup = "Subgroup analysis.";
     }
     return notes;

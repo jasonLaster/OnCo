@@ -30,13 +30,13 @@ export const papersPool659: PaperInput[] = [
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7960612/",
       },
     ],
-    tldr: "In an exploratory Asian subgroup of COLUMBA, subcutaneous and intravenous daratumumab showed comparable response rates and trough drug concentrations, with higher grade 3 or 4 neutropenia under the skin.",
+    tldr: "In a post hoc analysis of 67 Asian participants in COLUMBA, response rates were 66.7% with subcutaneous daratumumab and 43.2% with intravenous daratumumab. The confidence interval for the relative risk included no difference.",
     summary:
-      "This exploratory subgroup report examined Asian participants and the nested Japanese cohort from the phase 3 COLUMBA trial of subcutaneous versus intravenous daratumumab in heavily pretreated relapsed or refractory multiple myeloma. Response rates and drug exposure were broadly consistent with the global trial, while infusion-related reactions were numerically lower and grade 3 or 4 neutropenia was numerically higher with subcutaneous dosing.",
+      "This post hoc subgroup report examined Asian participants and the nested Japanese cohort from the phase 3 COLUMBA trial of subcutaneous versus intravenous daratumumab in heavily pretreated relapsed or refractory multiple myeloma. Response rates and drug exposure were broadly consistent with the global trial, while infusion-related reactions were numerically lower and grade 3 or 4 neutropenia was numerically higher with subcutaneous dosing.",
     whatItMeans:
       "Subcutaneous daratumumab appeared consistent with the global COLUMBA findings in Asian patients with lower body weight, though subgroup sample sizes were small and confidence intervals were wide.",
     caveats: [
-      "Exploratory subgroup analysis of a small subset of COLUMBA without formal alpha-controlled hypothesis testing; confidence intervals for progression-free survival and infusion-related reactions cross no effect.",
+      "The authors analysed this small subgroup after the fact without formal control for multiple testing. Confidence intervals for progression-free survival and infusion-related reactions cross no effect.",
       "This extraction covers the main article. Supplementary tables and figures are outside its scope.",
     ],
     analysisTiming: {

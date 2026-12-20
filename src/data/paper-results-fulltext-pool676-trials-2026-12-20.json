@@ -1,0 +1,2504 @@
+{
+  "34650034": [
+    {
+      "id": "34650034-orr",
+      "cohort": "p676-nct03513666-all",
+      "population": "Previously EGFR-TKI-treated patients with advanced EGFR-mutant, T790M-negative NSCLC (n=40)",
+      "endpoint": "Confirmed objective response rate",
+      "endpointType": "surrogate",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "groupBasis": "single-group",
+      "assessment": "Local investigator assessment per RECIST v1.1 every 6 weeks, data cutoff October 22, 2020",
+      "nAnalysed": 40,
+      "groups": [
+        {
+          "group": "Toripalimab plus carboplatin and pemetrexed",
+          "percent": 50.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 33.8,
+            "upper": 66.2
+          }
+        }
+      ],
+      "context": {
+        "location": "Results › Patient population",
+        "text": "From April 2018 to March 2019, 40 patients were enrolled (Fig. 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517012/",
+        "location": "Results › Efficacy",
+        "text": "The overall confirmed objective-response rate (ORR) was 50.0% (95%CI 33.8–66.2), and the disease control rate (DCR) was 87.5% (95%CI 73.2–95.8)."
+      }
+    },
+    {
+      "id": "34650034-dcr",
+      "cohort": "p676-nct03513666-all",
+      "population": "Previously EGFR-TKI-treated patients with advanced EGFR-mutant, T790M-negative NSCLC (n=40)",
+      "endpoint": "Disease control rate",
+      "endpointType": "surrogate",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groupBasis": "single-group",
+      "assessment": "Local investigator assessment per RECIST v1.1 every 6 weeks, data cutoff October 22, 2020",
+      "nAnalysed": 40,
+      "groups": [
+        {
+          "group": "Toripalimab plus carboplatin and pemetrexed",
+          "percent": 87.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 73.2,
+            "upper": 95.8
+          }
+        }
+      ],
+      "context": {
+        "location": "Results › Patient population",
+        "text": "From April 2018 to March 2019, 40 patients were enrolled (Fig. 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517012/",
+        "location": "Results › Efficacy",
+        "text": "The overall confirmed objective-response rate (ORR) was 50.0% (95%CI 33.8–66.2), and the disease control rate (DCR) was 87.5% (95%CI 73.2–95.8)."
+      }
+    },
+    {
+      "id": "34650034-pfs-median",
+      "cohort": "p676-nct03513666-all",
+      "population": "Previously EGFR-TKI-treated patients with advanced EGFR-mutant, T790M-negative NSCLC (n=40)",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 40,
+      "followUp": {
+        "statistic": "median",
+        "value": 10.5,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Toripalimab plus carboplatin and pemetrexed",
+          "n": 40,
+          "median": 7.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.8,
+            "upper": 8.4
+          }
+        }
+      ],
+      "context": {
+        "location": "Results › Patient population and Efficacy",
+        "text": "From April 2018 to March 2019, 40 patients were enrolled (Fig. 1). … As of October 22, 2020, the median follow-up time was 10.5 months."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517012/",
+        "location": "Results › Efficacy",
+        "text": "The median duration of response (DOR) was 7.0 months (Fig. 2a), median PFS was 7.0 months (95%CI 4.8–8.4), and median overall survival (OS) was 23.5 (95% CI 18.0 to NR months) (Fig. 2c, d)."
+      }
+    },
+    {
+      "id": "34650034-os-median",
+      "cohort": "p676-nct03513666-all",
+      "population": "Previously EGFR-TKI-treated patients with advanced EGFR-mutant, T790M-negative NSCLC (n=40)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 40,
+      "nEvents": 18,
+      "followUp": {
+        "statistic": "median",
+        "value": 10.5,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Toripalimab plus carboplatin and pemetrexed",
+          "n": 40,
+          "median": 23.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 18.0,
+            "upper": "not-reached"
+          }
+        }
+      ],
+      "context": {
+        "location": "Results › Patient population and Efficacy",
+        "text": "From April 2018 to March 2019, 40 patients were enrolled (Fig. 1). … As of October 22, 2020, the median follow-up time was 10.5 months. In total, 18 (45.0%) patients died, 22 (55.0%) discontinued treatment due to disease progression (PD), 3 (7.5%) discontinued due to adverse effects, and 2 (5.0%) patients remained on study."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517012/",
+        "location": "Results › Efficacy",
+        "text": "The median duration of response (DOR) was 7.0 months (Fig. 2a), median PFS was 7.0 months (95%CI 4.8–8.4), and median overall survival (OS) was 23.5 (95% CI 18.0 to NR months) (Fig. 2c, d)."
+      }
+    },
+    {
+      "id": "34650034-trae-any",
+      "cohort": "p676-nct03513666-all",
+      "population": "Previously EGFR-TKI-treated patients with advanced EGFR-mutant, T790M-negative NSCLC (n=40)",
+      "endpoint": "Treatment-related adverse events, any grade",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "assessment": "Monitored throughout treatment and for 60 days after discontinuation per CTCAE v4.03",
+      "groups": [
+        {
+          "group": "Toripalimab plus carboplatin and pemetrexed",
+          "numerator": 39,
+          "denominator": 40,
+          "percent": 97.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517012/",
+        "location": "Results › Safety",
+        "text": "As data cutoff, 39 out of 40 (97.5%) of patients experienced treatment-related adverse events (TRAE, Table 2)."
+      }
+    },
+    {
+      "id": "34650034-trae-g3plus",
+      "cohort": "p676-nct03513666-all",
+      "population": "Previously EGFR-TKI-treated patients with advanced EGFR-mutant, T790M-negative NSCLC (n=40)",
+      "endpoint": "Treatment-related adverse events, grade 3 or higher",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "assessment": "Monitored throughout treatment and for 60 days after discontinuation per CTCAE v4.03",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Toripalimab plus carboplatin and pemetrexed",
+          "numerator": 26,
+          "denominator": 40,
+          "percent": 65.0
+        }
+      ],
+      "context": {
+        "location": "Results › Safety",
+        "text": "As data cutoff, 39 out of 40 (97.5%) of patients experienced treatment-related adverse events (TRAE, Table 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517012/",
+        "location": "Results › Safety",
+        "text": "Grade 3 and above TRAE occurred in 26 patients (65.0%), including 16 (40.0%) neutropenia, 9 (22.5%) leukopenia, 4 (10%) thrombocytopenia, 2 (5%) of each anemia, pneumonia, and abnormal hepatic function, and 1 (2.5%) of each upper respiratory-tract infection, decreased appetite, maculo-papular rash, bone marrow suppression, febrile neutropenia, interstitial lung disease, and thoracic hemorrhage."
+      }
+    },
+    {
+      "id": "34650034-irae-g3plus",
+      "cohort": "p676-nct03513666-all",
+      "population": "Previously EGFR-TKI-treated patients with advanced EGFR-mutant, T790M-negative NSCLC (n=40)",
+      "endpoint": "Immune-related adverse events, grade 3 or higher",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "assessment": "Monitored throughout treatment and for 60 days after discontinuation per CTCAE v4.03",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Toripalimab plus carboplatin and pemetrexed",
+          "numerator": 2,
+          "denominator": 40,
+          "percent": 5.0
+        }
+      ],
+      "context": {
+        "location": "Results › Safety",
+        "text": "As data cutoff, 39 out of 40 (97.5%) of patients experienced treatment-related adverse events (TRAE, Table 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517012/",
+        "location": "Results › Safety",
+        "text": "Grade 3 and above irAEs only occurred in 2 patients (5.0%), including 1 (2.5%) skin toxicity and 1 (2.5%) pneumonitis (Table 2)."
+      }
+    },
+    {
+      "id": "34650034-trae-discont",
+      "cohort": "p676-nct03513666-all",
+      "population": "Previously EGFR-TKI-treated patients with advanced EGFR-mutant, T790M-negative NSCLC (n=40)",
+      "endpoint": "Permanent toripalimab discontinuation due to treatment-related adverse events",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "assessment": "Safety summary as of October 22, 2020 data cutoff",
+      "groups": [
+        {
+          "group": "Toripalimab plus carboplatin and pemetrexed",
+          "numerator": 4,
+          "denominator": 40,
+          "percent": 10
+        }
+      ],
+      "context": {
+        "location": "Results › Safety",
+        "text": "As data cutoff, 39 out of 40 (97.5%) of patients experienced treatment-related adverse events (TRAE, Table 2)."
+      },
+      "sourceConflict": {
+        "location": "Results › Efficacy",
+        "text": "3 (7.5%) discontinued due to adverse effects",
+        "note": "Efficacy disposition reports 3 of 40 (7.5%) discontinued study treatment due to adverse effects, whereas Safety reports 4 of 40 (10%) permanently discontinued toripalimab due to TRAE."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517012/",
+        "location": "Results › Safety",
+        "text": "Permanent treatment discontinuation of toripalimab due to TRAE occurred in 4 (10%) patients, while 15 (37.5%) patients had toripalimab delayed due to TRAE."
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "Previously EGFR-TKI-treated patients with advanced EGFR-mutant, T790M-negative NSCLC (n=40)",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "gradingSystem": "CTCAE v4.03",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Toripalimab plus carboplatin and pemetrexed",
+          "denominator": 40
+        }
+      ],
+      "events": [
+        {
+          "term": "Any treatment-related adverse event",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Toripalimab plus carboplatin and pemetrexed",
+              "n": 39,
+              "percent": 97.5
+            }
+          ]
+        },
+        {
+          "term": "Any treatment-related adverse event",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Toripalimab plus carboplatin and pemetrexed",
+              "n": 26,
+              "percent": 65.0
+            }
+          ]
+        },
+        {
+          "term": "Leukopenia",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Toripalimab plus carboplatin and pemetrexed",
+              "n": 33,
+              "percent": 82.5
+            }
+          ]
+        },
+        {
+          "term": "Leukopenia",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Toripalimab plus carboplatin and pemetrexed",
+              "n": 9,
+              "percent": 22.5
+            }
+          ]
+        },
+        {
+          "term": "Neutropenia",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Toripalimab plus carboplatin and pemetrexed",
+              "n": 28,
+              "percent": 70.0
+            }
+          ]
+        },
+        {
+          "term": "Neutropenia",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Toripalimab plus carboplatin and pemetrexed",
+              "n": 16,
+              "percent": 40.0
+            }
+          ]
+        },
+        {
+          "term": "Anemia",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Toripalimab plus carboplatin and pemetrexed",
+              "n": 27,
+              "percent": 67.5
+            }
+          ]
+        },
+        {
+          "term": "Anemia",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Toripalimab plus carboplatin and pemetrexed",
+              "n": 2,
+              "percent": 5.0
+            }
+          ]
+        },
+        {
+          "term": "Aspartate aminotransferase increased",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Toripalimab plus carboplatin and pemetrexed",
+              "n": 21,
+              "percent": 52.5
+            }
+          ]
+        },
+        {
+          "term": "Aspartate aminotransferase increased",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Toripalimab plus carboplatin and pemetrexed",
+              "n": 2,
+              "percent": 5.0
+            }
+          ]
+        },
+        {
+          "term": "Alanine aminotransferase increased",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Toripalimab plus carboplatin and pemetrexed",
+              "n": 20,
+              "percent": 50.0
+            }
+          ]
+        },
+        {
+          "term": "Alanine aminotransferase increased",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Toripalimab plus carboplatin and pemetrexed",
+              "n": 2,
+              "percent": 5.0
+            }
+          ]
+        },
+        {
+          "term": "Thrombocytopenia",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Toripalimab plus carboplatin and pemetrexed",
+              "n": 19,
+              "percent": 47.5
+            }
+          ]
+        },
+        {
+          "term": "Thrombocytopenia",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Toripalimab plus carboplatin and pemetrexed",
+              "n": 4,
+              "percent": 10.0
+            }
+          ]
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE parameter | CTCAE all incidence (%) | Grade 3–5 incidence (%)"
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "As data cutoff, 39 out of 40 (97.5%) of patients experienced treatment-related adverse events (TRAE, Table 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517012/",
+        "location": "Table 2",
+        "text": "Number of patients with at least one TRAE 39 (97.5) 26 (65.0) Leukopenia 33 (82.5) 9 (22.5) Neutropenia 28 (70.0) 16 (40.0) Anemia 27 (67.5) 2 (5.0) Aspartate aminotransferase increased 21 (52.5) 2 (5.0) Alanine aminotransferase increased 20 (50.0) 2 (5.0) Nausea 19 (47.5) 0 (0.0) Thrombocytopenia 19 (47.5) 4 (10.0)"
+      }
+    },
+    {
+      "id": "34650034-orr-egfr-subgroups",
+      "cohort": "p676-nct03513666-all",
+      "population": "Previously EGFR-TKI-treated advanced EGFR-mutant NSCLC by baseline EGFR mutation (L858R n=17, 19DEL n=23)",
+      "endpoint": "Objective response rate by EGFR mutation subtype",
+      "endpointType": "surrogate",
+      "kind": "reported-percentage",
+      "analysis": "exploratory",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Local investigator assessment per RECIST v1.1",
+      "groups": [
+        {
+          "group": "EGFR L858R",
+          "percent": 58.8
+        },
+        {
+          "group": "EGFR 19DEL",
+          "percent": 43.5
+        }
+      ],
+      "context": {
+        "location": "Results › Patient population",
+        "text": "Twenty-three (57.5%) patients had EGFR Exon 19 deletion (EGFR 19DEL) and 17 (42.5%) patients harbored Exon 21 L858R mutation (EGFR L858R)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517012/",
+        "location": "Results › Efficacy",
+        "text": "Subgroup analysis showed that the ORR was 58.8% in patients with EGFR L858R and 43.5% in patients with EGFR 19DEL (Supplementary Table S1)."
+      }
+    },
+    {
+      "id": "34650034-pfs-egfr-subgroups",
+      "cohort": "p676-nct03513666-all",
+      "population": "Previously EGFR-TKI-treated advanced EGFR-mutant NSCLC by baseline EGFR mutation (L858R n=17, 19DEL n=23)",
+      "endpoint": "Progression-free survival by EGFR mutation subtype",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "analysis": "exploratory",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "followUp": {
+        "statistic": "median",
+        "value": 10.5,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "EGFR L858R",
+          "n": 17,
+          "median": 7.6
+        },
+        {
+          "group": "EGFR 19DEL",
+          "n": 23,
+          "median": 5.4
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.639,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Results › Patient population and Efficacy",
+        "text": "Twenty-three (57.5%) patients had EGFR Exon 19 deletion (EGFR 19DEL) and 17 (42.5%) patients harbored Exon 21 L858R mutation (EGFR L858R). … As of October 22, 2020, the median follow-up time was 10.5 months."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517012/",
+        "location": "Results › Efficacy",
+        "text": "Patients with EGFR L858R had numerically longer median PFS (7.6 versus 5.4 months, P = 0.639) and OS (23.5 versus 18.0 months, P = 0.164) than patients with EGFR 19DEL (Supplementary Fig. S1a and S1b)."
+      }
+    },
+    {
+      "id": "34650034-os-egfr-subgroups",
+      "cohort": "p676-nct03513666-all",
+      "population": "Previously EGFR-TKI-treated advanced EGFR-mutant NSCLC by baseline EGFR mutation (L858R n=17, 19DEL n=23)",
+      "endpoint": "Overall survival by EGFR mutation subtype",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "analysis": "exploratory",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "followUp": {
+        "statistic": "median",
+        "value": 10.5,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "EGFR L858R",
+          "n": 17,
+          "median": 23.5
+        },
+        {
+          "group": "EGFR 19DEL",
+          "n": 23,
+          "median": 18.0
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.164,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Results › Patient population and Efficacy",
+        "text": "Twenty-three (57.5%) patients had EGFR Exon 19 deletion (EGFR 19DEL) and 17 (42.5%) patients harbored Exon 21 L858R mutation (EGFR L858R). … As of October 22, 2020, the median follow-up time was 10.5 months."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517012/",
+        "location": "Results › Efficacy",
+        "text": "Patients with EGFR L858R had numerically longer median PFS (7.6 versus 5.4 months, P = 0.639) and OS (23.5 versus 18.0 months, P = 0.164) than patients with EGFR 19DEL (Supplementary Fig. S1a and S1b)."
+      }
+    },
+    {
+      "id": "34650034-orr-pdl1",
+      "cohort": "p676-nct03513666-all",
+      "population": "Previously EGFR-TKI-treated advanced EGFR-mutant NSCLC by PD-L1 expression (JS311 IHC, n=40)",
+      "endpoint": "Objective response rate by PD-L1 expression",
+      "endpointType": "surrogate",
+      "kind": "reported-percentage",
+      "analysis": "exploratory",
+      "groupBasis": "measured-characteristic",
+      "biomarker": "PD-L1 (JS311 IHC, >=1% positive)",
+      "assessment": "Local investigator assessment per RECIST v1.1",
+      "groups": [
+        {
+          "group": "PD-L1 positive (>=1%)",
+          "percent": 61.9
+        },
+        {
+          "group": "PD-L1 negative (<1%)",
+          "percent": 36.8
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.204,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Negative | 19 (47.5) … Positive | 21 (52.5)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517012/",
+        "location": "Results › Predictive role of PD-L1 expression, TMB, and CD8+TIL density",
+        "text": "Patients of positive PD-L1 expression had numerically higher ORR (61.9% versus 36.8%, P = 0.204; Supplementary Table S1), longer median PFS (7.6 versus 5.8 months, P = 0.424; Supplementary Fig. S2a), and OS (NR versus 21.0, P = 0.052; Supplementary Fig. S2b) than negative PD-L1 expression."
+      }
+    },
+    {
+      "id": "34650034-pfs-pdl1",
+      "cohort": "p676-nct03513666-all",
+      "population": "Previously EGFR-TKI-treated advanced EGFR-mutant NSCLC by PD-L1 expression (JS311 IHC, n=40)",
+      "endpoint": "Progression-free survival by PD-L1 expression",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "analysis": "exploratory",
+      "groupBasis": "measured-characteristic",
+      "biomarker": "PD-L1 (JS311 IHC, >=1% positive)",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "followUp": {
+        "statistic": "median",
+        "value": 10.5,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "PD-L1 positive (>=1%)",
+          "n": 21,
+          "median": 7.6
+        },
+        {
+          "group": "PD-L1 negative (<1%)",
+          "n": 19,
+          "median": 5.8
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.424,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Table 1 and Results › Efficacy",
+        "text": "Negative | 19 (47.5) … Positive | 21 (52.5) … As of October 22, 2020, the median follow-up time was 10.5 months."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517012/",
+        "location": "Results › Predictive role of PD-L1 expression, TMB, and CD8+TIL density",
+        "text": "Patients of positive PD-L1 expression had numerically higher ORR (61.9% versus 36.8%, P = 0.204; Supplementary Table S1), longer median PFS (7.6 versus 5.8 months, P = 0.424; Supplementary Fig. S2a), and OS (NR versus 21.0, P = 0.052; Supplementary Fig. S2b) than negative PD-L1 expression."
+      }
+    },
+    {
+      "id": "34650034-pfs-tmb",
+      "cohort": "p676-nct03513666-wes",
+      "population": "Previously EGFR-TKI-treated advanced EGFR-mutant NSCLC with TMB determined (n=34)",
+      "endpoint": "Progression-free survival by tumour mutational burden",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "analysis": "exploratory",
+      "groupBasis": "measured-characteristic",
+      "biomarker": "TMB (>median vs <=median)",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 34,
+      "followUp": {
+        "statistic": "median",
+        "value": 10.5,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "High TMB (>median)",
+          "median": 7.1
+        },
+        {
+          "group": "Low TMB (<=median)",
+          "median": 5.1
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.422,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Results › Efficacy and Predictive role",
+        "text": "As of October 22, 2020, the median follow-up time was 10.5 months. … TMB was determined in 34 patients."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517012/",
+        "location": "Results › Predictive role of PD-L1 expression, TMB, and CD8+TIL density",
+        "text": "Patients with high TMB (>median) had analogous ORR (57.1% versus 50.0%, P = 0.738), PFS (median 7.1 versus 5.1 months, P = 0.422; Supplementary Fig. S2e), and OS (median 23.5 versus 23.5 months, P = 0.541; Supplementary Fig. S2f) to those with low TMB (≤median)."
+      }
+    },
+    {
+      "id": "34650034-pfs-dspp-tp53",
+      "cohort": "p676-nct03513666-wes",
+      "population": "Previously EGFR-TKI-treated advanced EGFR-mutant NSCLC with whole-exome sequencing (n=34)",
+      "endpoint": "Progression-free survival by DSPP and TP53 double mutation",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "analysis": "exploratory",
+      "groupBasis": "measured-characteristic",
+      "biomarker": "DSPP and TP53 double mutation",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 34,
+      "followUp": {
+        "statistic": "median",
+        "value": 10.5,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "DSPP and TP53 double mutation",
+          "median": 9.3
+        },
+        {
+          "group": "Wild type",
+          "median": 4.9
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.008,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Results › Efficacy and Whole-exome sequencing",
+        "text": "As of October 22, 2020, the median follow-up time was 10.5 months. … Whole-exome sequencing (WES) was performed on both tumor biopsies and paired blood cells in 34 patients."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517012/",
+        "location": "Results › Whole-exome sequencing",
+        "text": "The double mutations of DSPP and TP53 (DT) were the most effective combination after screening, which were associated with significantly longer median PFS than wild type (9.3 versus 4.9 months, P = 0.008; Fig. 3c)."
+      }
+    },
+    {
+      "id": "34650034-orr-cns-liver",
+      "cohort": "p676-nct03513666-all",
+      "population": "Previously EGFR-TKI-treated advanced EGFR-mutant NSCLC with baseline CNS (n=6) or liver (n=3) metastases",
+      "endpoint": "Objective response in CNS and liver metastasis subgroups",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "analysis": "exploratory",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Local investigator assessment per RECIST v1.1",
+      "groups": [
+        {
+          "group": "CNS metastasis (partial response)",
+          "numerator": 4,
+          "denominator": 6,
+          "percent": 66.7
+        },
+        {
+          "group": "Liver metastasis (objective response)",
+          "numerator": 0,
+          "denominator": 3,
+          "percent": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517012/",
+        "location": "Results › Efficacy",
+        "text": "In addition, three patients with liver metastasis had no objective response, whereas four out of six (66.7%) patients with CNS metastasis had partial response."
+      }
+    }
+  ],
+  "34653210": [
+    {
+      "id": "34653210-humoral-immunodeficiency",
+      "cohort": "p676-nct03730129-enrolled",
+      "population": "Enrolled adults with CLL and baseline serum IgG >= 400 mg/dL (n=15)",
+      "endpoint": "Prevalence of humoral immunodeficiency (suboptimal vaccine response)",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "groupBasis": "single-group",
+      "assessment": "Pre- and post-vaccination IgG titers to Td and PPV23 28+/-7 days after vaccination",
+      "groups": [
+        {
+          "group": "Enrolled CLL cohort",
+          "numerator": 14,
+          "denominator": 15,
+          "percent": 93.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8519417/",
+        "location": "Results",
+        "text": "Of the 15 patients in the cohort, 14 (93.3%) met criteria for humoral immunodeficiency due to poor vaccine responses to peptides and/or polysaccharides, and were offered therapy with SCIG."
+      }
+    },
+    {
+      "id": "34653210-vaccine-tetanus",
+      "cohort": "p676-nct03730129-enrolled",
+      "population": "Enrolled adults with CLL and baseline serum IgG >= 400 mg/dL (n=15)",
+      "endpoint": "Normal vaccine response to tetanus",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "analysis": "secondary",
+      "groupBasis": "single-group",
+      "assessment": "2-fold increase into protective range (0.1 IU/mL) 28+/-7 days after Td vaccination",
+      "groups": [
+        {
+          "group": "Enrolled CLL cohort",
+          "numerator": 6,
+          "denominator": 15,
+          "percent": 40
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8519417/",
+        "location": "Results",
+        "text": "Six of the 15 (40%) patients responded to vaccination with tetanus."
+      }
+    },
+    {
+      "id": "34653210-vaccine-diphtheria",
+      "cohort": "p676-nct03730129-enrolled",
+      "population": "Enrolled adults with CLL and baseline serum IgG >= 400 mg/dL (n=15)",
+      "endpoint": "Normal vaccine response to diphtheria",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "analysis": "secondary",
+      "groupBasis": "single-group",
+      "assessment": "2-fold increase into protective range (0.1 IU/mL) 28+/-7 days after Td vaccination",
+      "groups": [
+        {
+          "group": "Enrolled CLL cohort",
+          "numerator": 6,
+          "denominator": 15,
+          "percent": 40
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8519417/",
+        "location": "Results",
+        "text": "Six of the 15 (40%) patients responded to vaccination with diphtheria."
+      }
+    },
+    {
+      "id": "34653210-vaccine-ppv23",
+      "cohort": "p676-nct03730129-enrolled",
+      "population": "Enrolled adults with CLL and baseline serum IgG >= 400 mg/dL (n=15)",
+      "endpoint": "Normal vaccine response to PPV23",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "analysis": "secondary",
+      "groupBasis": "single-group",
+      "assessment": "Protective response in 70% of serotypes 28+/-7 days after PPV23 vaccination",
+      "groups": [
+        {
+          "group": "Enrolled CLL cohort",
+          "numerator": 5,
+          "denominator": 15,
+          "percent": 33
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8519417/",
+        "location": "Results",
+        "text": "Five of the 15 (33%) patients responded to vaccination with PPV23."
+      }
+    },
+    {
+      "id": "34653210-igg-trajectory",
+      "cohort": "p676-nct03730129-completers",
+      "population": "Patients with CLL and humoral immunodeficiency who completed 24 weeks of SCIG (n=9)",
+      "endpoint": "Serum IgG concentration across SCIG therapy and 3 months after discontinuation",
+      "endpointType": "biomarker",
+      "kind": "continuous-summary",
+      "analysis": "primary",
+      "analysisSet": "per-protocol",
+      "groupBasis": "repeated-measurement",
+      "measure": "Serum IgG",
+      "measureUnit": "mg/dL",
+      "nAnalysed": 9,
+      "groups": [
+        {
+          "group": "Baseline",
+          "n": 9,
+          "summary": {
+            "statistic": "median",
+            "value": 670,
+            "spread": {
+              "type": "iqr",
+              "lower": 565,
+              "upper": 819
+            }
+          }
+        },
+        {
+          "group": "Week 4 of SCIG",
+          "n": 9,
+          "summary": {
+            "statistic": "median",
+            "value": 838,
+            "spread": {
+              "type": "iqr",
+              "lower": 749,
+              "upper": 1038
+            }
+          }
+        },
+        {
+          "group": "Week 12 of SCIG",
+          "n": 9,
+          "summary": {
+            "statistic": "median",
+            "value": 1001,
+            "spread": {
+              "type": "iqr",
+              "lower": 922,
+              "upper": 1173
+            }
+          }
+        },
+        {
+          "group": "Week 24 of SCIG",
+          "n": 9,
+          "summary": {
+            "statistic": "median",
+            "value": 1054,
+            "spread": {
+              "type": "iqr",
+              "lower": 1040,
+              "upper": 1166
+            }
+          }
+        },
+        {
+          "group": "3 months after discontinuation",
+          "n": 9,
+          "summary": {
+            "statistic": "median",
+            "value": 701,
+            "spread": {
+              "type": "iqr",
+              "lower": 635,
+              "upper": 823
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8519417/",
+        "location": "Results",
+        "text": "In the 9 patients who completed 24 weeks of IgR, the median baseline IgG of 670 mg/dL [IQR: 565 to 819] increased to 838 mg/dL [IQR: 749 to 1038] after 4 weeks (95% CI: 154–291), 1001 mg/dL [IQR: 922 to 1173] after 12 weeks (95% CI: 319–432), and 1054 mg/dL [IQR: 1040 to 1166] after 24 weeks (95% CI: 271–540) (Fig 2). Three months after discontinuation of IgR, IgG = 701 mg/dL [IQR: 635 to 823], which was similar to baseline (95% CI: 21–88)."
+      }
+    },
+    {
+      "id": "34653210-pneumococcal-serotypes",
+      "cohort": "p676-nct03730129-completers",
+      "population": "Patients with CLL and humoral immunodeficiency who completed 24 weeks of SCIG (n=9)",
+      "endpoint": "Number of protective Streptococcus pneumoniae serotypes (>1.3 mcg/mL)",
+      "endpointType": "biomarker",
+      "kind": "continuous-summary",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "groupBasis": "repeated-measurement",
+      "measure": "Protective S. pneumoniae serotypes",
+      "measureUnit": "serotypes",
+      "nAnalysed": 9,
+      "groups": [
+        {
+          "group": "Baseline",
+          "n": 9,
+          "summary": {
+            "statistic": "median",
+            "value": 8,
+            "spread": {
+              "type": "iqr",
+              "lower": 4,
+              "upper": 9
+            }
+          }
+        },
+        {
+          "group": "Week 4 of SCIG",
+          "n": 9,
+          "summary": {
+            "statistic": "median",
+            "value": 13,
+            "spread": {
+              "type": "iqr",
+              "lower": 9,
+              "upper": 15
+            }
+          }
+        },
+        {
+          "group": "Week 12 of SCIG",
+          "n": 9,
+          "summary": {
+            "statistic": "median",
+            "value": 12,
+            "spread": {
+              "type": "iqr",
+              "lower": 11,
+              "upper": 16
+            }
+          }
+        },
+        {
+          "group": "Week 24 of SCIG",
+          "n": 9,
+          "summary": {
+            "statistic": "median",
+            "value": 17,
+            "spread": {
+              "type": "iqr",
+              "lower": 17,
+              "upper": 19
+            }
+          }
+        },
+        {
+          "group": "3 months after discontinuation",
+          "n": 9,
+          "summary": {
+            "statistic": "median",
+            "value": 7,
+            "spread": {
+              "type": "iqr",
+              "lower": 5,
+              "upper": 10
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "In the 9 patients who completed 24 weeks of IgR"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8519417/",
+        "location": "Results",
+        "text": "For streptococcus pneumoniae, the median number of serotypes in the protective range (> 1.3 mcg/ml) at baseline was 8 [IQR: 4 to 9] and increased to 13 [IQR: 9 to 15] after 4 weeks (95% CI: 2.59–6.29), 12 [IQR: 11 to 16] after 12 weeks (95% CI: 4.37–8.73), and 17 [IQR: 17 to 19] after 24 weeks (95% CI: 6.93–13.72) (Fig 3). Three months after discontinuation of IgR, protective serotypes for streptococcus pneumoniae = 7 [IQR: 5 to 10], which was similar to baseline (95% CI: 0.39–2.94)."
+      }
+    },
+    {
+      "id": "34653210-nni-counts",
+      "cohort": "p676-nct03730129-completers",
+      "population": "Patients with CLL and humoral immunodeficiency who completed 24 weeks of SCIG (n=9)",
+      "endpoint": "Non-neutropenic infections requiring antibiotics before, during, and after SCIG",
+      "endpointType": "clinical",
+      "kind": "event-count",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "groupBasis": "repeated-measurement",
+      "nAnalysed": 9,
+      "groups": [
+        {
+          "group": "6 months prior to SCIG",
+          "events": 14
+        },
+        {
+          "group": "During 6 months of SCIG",
+          "events": 5
+        },
+        {
+          "group": "3 months following SCIG",
+          "events": 7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8519417/",
+        "location": "Results",
+        "text": "The 9 patients who completed 24 weeks of IgR experienced 14 NNI in the 6 months prior to IgR (one requiring inpatient hospitalization), and this decreased to 5 NNI during 6 months of therapy with IgR, with no hospitalizations (Fig 4). Additionally, within the 3 months following IgR, these patients experienced 7 NNI."
+      }
+    },
+    {
+      "id": "34653210-scig-discont-fatigue",
+      "cohort": "p676-nct03730129-treated",
+      "population": "Patients with CLL and humoral immunodeficiency who started SCIG (n=10)",
+      "endpoint": "Early discontinuation of SCIG due to fatigue",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "assessment": "Tracked during 24-week SCIG treatment period",
+      "groups": [
+        {
+          "group": "SCIG (Hizentra)",
+          "numerator": 1,
+          "denominator": 10
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8519417/",
+        "location": "Results",
+        "text": "A total of 10 agreed to pursue therapy, with 9 completing 24 weeks of therapy. One patient discontinued IgR early due to reported fatigue (Table 3)."
+      }
+    }
+  ],
+  "34687398": [
+    {
+      "id": "34687398-dlt",
+      "cohort": "p676-javelin-dlbcl-dlt",
+      "population": "JAVELIN DLBCL phase Ib DLT-evaluable patients with R/R DLBCL (arm A n=7, arm B n=5, arm C n=10)",
+      "endpoint": "Dose-limiting toxicities",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "groupBasis": "single-group",
+      "assessment": "Graded per NCI CTCAE v4.03 during the DLT evaluation period",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "groups": [
+        {
+          "group": "Arm A: Avelumab + utomilumab + rituximab",
+          "numerator": 1,
+          "denominator": 7,
+          "percent": 14.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613117/",
+        "location": "Results › Dose-Limiting Toxicities",
+        "text": "Seven patients in the avelumab/utomilumab/rituximab treatment arm (arm A), five in the avelumab/utomilumab/azacitidine treatment arm (arm B), and ten in the avelumab/bendamustine/rituximab treatment arm (arm C) were evaluable for DLT assessment. One (14.3%) of the seven patients in arm A experienced two grade 3 DLTs (herpes zoster and ophthalmic herpes zoster). Administration of avelumab and utomilumab was interrupted, and rituximab was discontinued. Both events resolved and were assessed by the investigator as related to rituximab. No DLTs were reported in arm B or C."
+      }
+    },
+    {
+      "id": "34687398-orr",
+      "cohort": "p676-javelin-dlbcl-itt",
+      "population": "JAVELIN DLBCL phase Ib randomized patients with R/R DLBCL (n=29: arm A n=9, arm B n=9, arm C n=11)",
+      "endpoint": "Confirmed objective response rate",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "assessment": "Investigator assessment per Lugano Response Classification (Cheson et al.) criteria, data cutoff 2 December 2019",
+      "groups": [
+        {
+          "group": "Arm A: Avelumab + utomilumab + rituximab",
+          "numerator": 1,
+          "denominator": 9,
+          "percent": 11.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3,
+            "upper": 48.2
+          }
+        },
+        {
+          "group": "Arm B: Avelumab + utomilumab + azacitidine",
+          "numerator": 0,
+          "denominator": 9,
+          "percent": 0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0,
+            "upper": 33.6
+          }
+        },
+        {
+          "group": "Arm C: Avelumab + bendamustine + rituximab",
+          "numerator": 3,
+          "denominator": 11,
+          "percent": 27.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.0,
+            "upper": 61.0
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Objective response | Treatment arm A a (n = 9) | Treatment arm B b (n = 9) | Treatment arm C c (n = 11)"
+      },
+      "context": {
+        "location": "Table 4",
+        "text": "CR | 0 | 0 | 3 (27.3) … PR | 1 (11.1) | 0 | 0"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613117/",
+        "location": "Table 4",
+        "text": "ORR, % (95% CI) | 11.1 (0.3–48.2) | 0 (0–33.6) | 27.3 (6.0–61.0)"
+      }
+    },
+    {
+      "id": "34687398-cr",
+      "cohort": "p676-javelin-dlbcl-itt",
+      "population": "JAVELIN DLBCL phase Ib randomized patients with R/R DLBCL (n=29: arm A n=9, arm B n=9, arm C n=11)",
+      "endpoint": "Confirmed complete response",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "assessment": "Investigator assessment per Lugano Response Classification (Cheson et al.) criteria, data cutoff 2 December 2019",
+      "groups": [
+        {
+          "group": "Arm A: Avelumab + utomilumab + rituximab",
+          "numerator": 0,
+          "denominator": 9
+        },
+        {
+          "group": "Arm B: Avelumab + utomilumab + azacitidine",
+          "numerator": 0,
+          "denominator": 9
+        },
+        {
+          "group": "Arm C: Avelumab + bendamustine + rituximab",
+          "numerator": 3,
+          "denominator": 11,
+          "percent": 27.3
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Objective response | Treatment arm A a (n = 9) | Treatment arm B b (n = 9) | Treatment arm C c (n = 11)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613117/",
+        "location": "Table 4",
+        "text": "CR | 0 | 0 | 3 (27.3)"
+      }
+    },
+    {
+      "id": "34687398-dcr",
+      "cohort": "p676-javelin-dlbcl-itt",
+      "population": "JAVELIN DLBCL phase Ib randomized patients with R/R DLBCL (n=29: arm A n=9, arm B n=9, arm C n=11)",
+      "endpoint": "Disease control rate (CR + PR + SD)",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "assessment": "Investigator assessment per Lugano Response Classification (Cheson et al.) criteria, data cutoff 2 December 2019",
+      "groups": [
+        {
+          "group": "Arm A: Avelumab + utomilumab + rituximab",
+          "numerator": 2,
+          "denominator": 9,
+          "percent": 22.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.8,
+            "upper": 60.0
+          }
+        },
+        {
+          "group": "Arm B: Avelumab + utomilumab + azacitidine",
+          "numerator": 0,
+          "denominator": 9,
+          "percent": 0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0,
+            "upper": 33.6
+          }
+        },
+        {
+          "group": "Arm C: Avelumab + bendamustine + rituximab",
+          "numerator": 4,
+          "denominator": 11,
+          "percent": 36.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 10.9,
+            "upper": 69.2
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Objective response | Treatment arm A a (n = 9) | Treatment arm B b (n = 9) | Treatment arm C c (n = 11)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613117/",
+        "location": "Results › Efficacy",
+        "text": "DC (CR + PR + SD) was observed in two patients (DCR 22.2%; 95% CI 2.8–60.0) in arm A, no patients in arm B (DCR 0%; 95% CI 0–33.6), and four patients (DCR 36.4%; 95% CI 10.9–69.2) in arm C."
+      }
+    },
+    {
+      "id": "34687398-pfs-median",
+      "cohort": "p676-javelin-dlbcl-itt",
+      "population": "JAVELIN DLBCL phase Ib randomized patients with R/R DLBCL (n=29: arm A n=9, arm B n=9, arm C n=11)",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Arm A: Avelumab + utomilumab + rituximab",
+          "n": 9,
+          "median": 1.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.6,
+            "upper": 3.5
+          }
+        },
+        {
+          "group": "Arm B: Avelumab + utomilumab + azacitidine",
+          "n": 9,
+          "median": 1.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3,
+            "upper": 1.8
+          }
+        },
+        {
+          "group": "Arm C: Avelumab + bendamustine + rituximab",
+          "n": 11,
+          "median": 2.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.3,
+            "upper": "not-estimable"
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Objective response | Treatment arm A a (n = 9) | Treatment arm B b (n = 9) | Treatment arm C c (n = 11)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613117/",
+        "location": "Results › Efficacy",
+        "text": "Median PFS was 1.8 months (95% CI 0.6–3.5) in arm A, 1.5 months (95% CI 0.3–1.8) in arm B, and 2.7 months (95% CI 1.3 to not evaluable [NE]) in arm C."
+      }
+    },
+    {
+      "id": "34687398-os-median",
+      "cohort": "p676-javelin-dlbcl-itt",
+      "population": "JAVELIN DLBCL phase Ib randomized patients with R/R DLBCL (n=29: arm A n=9, arm B n=9, arm C n=11)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Arm A: Avelumab + utomilumab + rituximab",
+          "n": 9,
+          "median": 14.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.9,
+            "upper": "not-estimable"
+          }
+        },
+        {
+          "group": "Arm B: Avelumab + utomilumab + azacitidine",
+          "n": 9,
+          "median": 4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3,
+            "upper": 11.3
+          }
+        },
+        {
+          "group": "Arm C: Avelumab + bendamustine + rituximab",
+          "n": 11,
+          "median": 5.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.3,
+            "upper": "not-estimable"
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Objective response | Treatment arm A a (n = 9) | Treatment arm B b (n = 9) | Treatment arm C c (n = 11)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613117/",
+        "location": "Results › Efficacy",
+        "text": "Median OS was 14.8 months (95% CI 0.9–NE) in arm A, 4 months (95% CI 0.3–11.3) in arm B, and 5.2 months (95% CI 1.3–NE) in arm C."
+      }
+    },
+    {
+      "id": "34687398-trae-any",
+      "cohort": "p676-javelin-dlbcl-safety",
+      "population": "JAVELIN DLBCL phase Ib safety population with R/R DLBCL (n=28: arm A n=8, arm B n=9, arm C n=11)",
+      "endpoint": "Treatment-related adverse events, any grade",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During the on-treatment period per NCI CTCAE v4.03",
+      "groups": [
+        {
+          "group": "Arm A: Avelumab + utomilumab + rituximab",
+          "numerator": 4,
+          "denominator": 8,
+          "percent": 50.0
+        },
+        {
+          "group": "Arm B: Avelumab + utomilumab + azacitidine",
+          "numerator": 5,
+          "denominator": 9,
+          "percent": 55.6
+        },
+        {
+          "group": "Arm C: Avelumab + bendamustine + rituximab",
+          "numerator": 10,
+          "denominator": 11,
+          "percent": 90.9
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Treatment-related adverse event | Treatment arm A a (n = 8) | Treatment arm B b (n = 9) | Treatment arm C c (n = 11)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613117/",
+        "location": "Table 3",
+        "text": "Patients with events | 4 (50.0) | 2 (25.0) | 5 (55.6) | 1 (11.1) | 10 (90.9) | 8 (72.7)"
+      }
+    },
+    {
+      "id": "34687398-trae-g3plus",
+      "cohort": "p676-javelin-dlbcl-safety",
+      "population": "JAVELIN DLBCL phase Ib safety population with R/R DLBCL (n=28: arm A n=8, arm B n=9, arm C n=11)",
+      "endpoint": "Treatment-related adverse events, grade 3 or higher",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During the on-treatment period per NCI CTCAE v4.03",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Arm A: Avelumab + utomilumab + rituximab",
+          "numerator": 2,
+          "denominator": 8,
+          "percent": 25.0
+        },
+        {
+          "group": "Arm B: Avelumab + utomilumab + azacitidine",
+          "numerator": 1,
+          "denominator": 9,
+          "percent": 11.1
+        },
+        {
+          "group": "Arm C: Avelumab + bendamustine + rituximab",
+          "numerator": 8,
+          "denominator": 11,
+          "percent": 72.7
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Treatment-related adverse event | Treatment arm A a (n = 8) | Treatment arm B b (n = 9) | Treatment arm C c (n = 11)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613117/",
+        "location": "Table 3",
+        "text": "Patients with events | 4 (50.0) | 2 (25.0) | 5 (55.6) | 1 (11.1) | 10 (90.9) | 8 (72.7)"
+      },
+      "context": {
+        "location": "Table 3, footnote",
+        "text": "Any grade in ≥ 30% of patients or grade ≥ 3 in ≥ 15% of patients"
+      }
+    },
+    {
+      "id": "34687398-ae-discont",
+      "cohort": "p676-javelin-dlbcl-itt",
+      "population": "JAVELIN DLBCL phase Ib randomized patients with R/R DLBCL (n=29: arm A n=9, arm B n=9, arm C n=11)",
+      "endpoint": "Study drug discontinuation due to adverse event",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "assessment": "Patient disposition at end of treatment as of 2 December 2019",
+      "groups": [
+        {
+          "group": "Arm A (rituximab)",
+          "numerator": 1,
+          "denominator": 9,
+          "percent": 11.1
+        },
+        {
+          "group": "Arm B (all study drugs)",
+          "numerator": 0,
+          "denominator": 9
+        },
+        {
+          "group": "Arm C (avelumab)",
+          "numerator": 1,
+          "denominator": 11,
+          "percent": 9.1
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Reason for discontinuation | Treatment arm A (n = 9) | Treatment arm B (n = 9) | Treatment arm C (n = 11)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613117/",
+        "location": "Table 1",
+        "text": "Adverse event | 0 | 1 (11.1) | 0 | 0 | 0 | 0 | 1 (9.1) | 0 | 0"
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "JAVELIN DLBCL phase Ib safety population with R/R DLBCL (n=28: arm A n=8, arm B n=9, arm C n=11)",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "gradingSystem": "CTCAE v4.03",
+      "attribution": "treatment-related",
+      "groups": [
+        {
+          "group": "Arm A: Avelumab + utomilumab + rituximab",
+          "denominator": 8
+        },
+        {
+          "group": "Arm B: Avelumab + utomilumab + azacitidine",
+          "denominator": 9
+        },
+        {
+          "group": "Arm C: Avelumab + bendamustine + rituximab",
+          "denominator": 11
+        }
+      ],
+      "events": [
+        {
+          "term": "Neutropenia",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Arm A: Avelumab + utomilumab + rituximab",
+              "n": 1,
+              "percent": 12.5
+            },
+            {
+              "group": "Arm B: Avelumab + utomilumab + azacitidine",
+              "n": 1,
+              "percent": 11.1
+            },
+            {
+              "group": "Arm C: Avelumab + bendamustine + rituximab",
+              "n": 5,
+              "percent": 45.5
+            }
+          ]
+        },
+        {
+          "term": "Neutropenia",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Arm A: Avelumab + utomilumab + rituximab",
+              "n": 1,
+              "percent": 12.5
+            },
+            {
+              "group": "Arm B: Avelumab + utomilumab + azacitidine",
+              "n": 1,
+              "percent": 11.1
+            },
+            {
+              "group": "Arm C: Avelumab + bendamustine + rituximab",
+              "n": 3,
+              "percent": 27.3
+            }
+          ]
+        },
+        {
+          "term": "Decreased lymphocyte count",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Arm A: Avelumab + utomilumab + rituximab",
+              "n": 0
+            },
+            {
+              "group": "Arm B: Avelumab + utomilumab + azacitidine",
+              "n": 0
+            },
+            {
+              "group": "Arm C: Avelumab + bendamustine + rituximab",
+              "n": 3,
+              "percent": 27.3
+            }
+          ]
+        },
+        {
+          "term": "Thrombocytopenia",
+          "adverseEventGrade": {
+            "minimum": 3,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Arm A: Avelumab + utomilumab + rituximab",
+              "n": 0
+            },
+            {
+              "group": "Arm B: Avelumab + utomilumab + azacitidine",
+              "n": 0
+            },
+            {
+              "group": "Arm C: Avelumab + bendamustine + rituximab",
+              "n": 2,
+              "percent": 18.2
+            }
+          ]
+        },
+        {
+          "term": "Chills",
+          "adverseEventGrade": {
+            "minimum": 1,
+            "maximum": 5
+          },
+          "counts": [
+            {
+              "group": "Arm A: Avelumab + utomilumab + rituximab",
+              "n": 3,
+              "percent": 37.5
+            },
+            {
+              "group": "Arm B: Avelumab + utomilumab + azacitidine",
+              "n": 1,
+              "percent": 11.1
+            },
+            {
+              "group": "Arm C: Avelumab + bendamustine + rituximab",
+              "n": 1,
+              "percent": 9.1
+            }
+          ]
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Treatment-related adverse event | Treatment arm A a (n = 8) | Treatment arm B b (n = 9) | Treatment arm C c (n = 11)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613117/",
+        "location": "Table 3",
+        "text": "Neutropenia 1 (12.5) 1 (12.5) 1 (11.1) 1 (11.1) 5 (45.5) 3 (27.3) Decreased lymphocyte count 0 0 0 0 3 (27.3) 3 (27.3) Thrombocytopenia 0 0 0 0 3 (27.3) 2 (18.2) Chills 3 (37.5) 0 1 (11.1) 0 1 (9.1) 0"
+      }
+    }
+  ],
+  "34702260": [
+    {
+      "id": "34702260-retrieved-lns",
+      "cohort": "p676-fuges019-pp",
+      "population": "FUGES-019 per-protocol patients with potentially resectable gastric cancer (n=259: SMA n=130, SSA n=129)",
+      "endpoint": "Total number of retrieved lymph nodes",
+      "endpointType": "surrogate",
+      "kind": "continuous-summary",
+      "analysis": "primary",
+      "analysisSet": "per-protocol",
+      "groupBasis": "assigned-treatment",
+      "measure": "Retrieved lymph nodes per patient",
+      "measureUnit": "lymph nodes",
+      "groups": [
+        {
+          "group": "Submucosal ICG (SMA)",
+          "n": 130,
+          "summary": {
+            "statistic": "mean",
+            "value": 49.8,
+            "spread": {
+              "type": "sd",
+              "value": 14.6
+            }
+          }
+        },
+        {
+          "group": "Subserosal ICG (SSA)",
+          "n": 129,
+          "summary": {
+            "statistic": "mean",
+            "value": 49.2,
+            "spread": {
+              "type": "sd",
+              "value": 14.0
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.713,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "SMA (n = 130) | SSA (n = 129)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549272/",
+        "location": "Table 2",
+        "text": "Total retrieved LNs | 49.8 (14.6) | 49.2 (14.0) | 0.713"
+      }
+    },
+    {
+      "id": "34702260-lns-ge30",
+      "cohort": "p676-fuges019-pp",
+      "population": "FUGES-019 per-protocol patients with potentially resectable gastric cancer (n=259: SMA n=130, SSA n=129)",
+      "endpoint": "Patients with at least 30 lymph nodes retrieved",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "groupBasis": "assigned-treatment",
+      "assessment": "Pathological lymph node count after laparoscopic D2 gastrectomy",
+      "groups": [
+        {
+          "group": "Submucosal ICG (SMA)",
+          "numerator": 127,
+          "denominator": 130,
+          "percent": 97.7
+        },
+        {
+          "group": "Subserosal ICG (SSA)",
+          "numerator": 126,
+          "denominator": 129,
+          "percent": 97.7
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.992,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "SMA (n = 130) | SSA (n = 129)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549272/",
+        "location": "Results › Lymph node dissection",
+        "text": "At least 16 LNs were retrieved for all patients in both groups, and a total of ≥ 30 LNs were retrieved from 127 (97.7%) patients in the SMA group and 126 (97.7%) patients in the SSA group (P = 0.992)."
+      }
+    },
+    {
+      "id": "34702260-d2-retrieved-lns",
+      "cohort": "p676-fuges019-pp",
+      "population": "FUGES-019 per-protocol patients with potentially resectable gastric cancer (n=259: SMA n=130, SSA n=129)",
+      "endpoint": "Lymph nodes retrieved confined to D2 lymphadenectomy",
+      "endpointType": "surrogate",
+      "kind": "continuous-summary",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "groupBasis": "assigned-treatment",
+      "measure": "D2-confined retrieved lymph nodes per patient",
+      "measureUnit": "lymph nodes",
+      "groups": [
+        {
+          "group": "Submucosal ICG (SMA)",
+          "n": 130,
+          "summary": {
+            "statistic": "mean",
+            "value": 49.1,
+            "spread": {
+              "type": "sd",
+              "value": 14.1
+            }
+          }
+        },
+        {
+          "group": "Subserosal ICG (SSA)",
+          "n": 129,
+          "summary": {
+            "statistic": "mean",
+            "value": 48.1,
+            "spread": {
+              "type": "sd",
+              "value": 13.2
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.555,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "SMA (n = 130) | SSA (n = 129)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549272/",
+        "location": "Table 2",
+        "text": "LN confined to D2 lymphadenectomy | 49.1 (14.1) | 48.1 (13.2) | 0.555"
+      }
+    },
+    {
+      "id": "34702260-lns-distal",
+      "cohort": "p676-fuges019-pp",
+      "population": "FUGES-019 per-protocol patients undergoing distal gastrectomy",
+      "endpoint": "Total retrieved lymph nodes in distal gastrectomy subgroup",
+      "endpointType": "surrogate",
+      "kind": "continuous-summary",
+      "analysis": "exploratory",
+      "analysisSet": "per-protocol",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Distal gastrectomy",
+        "basis": "measured-characteristic",
+        "containedIn": "FUGES-019 per-protocol patients (n=259)"
+      },
+      "measure": "Retrieved lymph nodes per patient",
+      "measureUnit": "lymph nodes",
+      "groups": [
+        {
+          "group": "Submucosal ICG (SMA)",
+          "summary": {
+            "statistic": "mean",
+            "value": 49.1,
+            "spread": {
+              "type": "sd",
+              "value": 13.2
+            }
+          }
+        },
+        {
+          "group": "Subserosal ICG (SSA)",
+          "summary": {
+            "statistic": "mean",
+            "value": 47.2,
+            "spread": {
+              "type": "sd",
+              "value": 12.6
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.392,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549272/",
+        "location": "Table 2",
+        "text": "Distal gastrectomy | 49.1 (13.2) | 47.2 (12.6) | 0.392"
+      }
+    },
+    {
+      "id": "34702260-lns-total",
+      "cohort": "p676-fuges019-pp",
+      "population": "FUGES-019 per-protocol patients undergoing total gastrectomy",
+      "endpoint": "Total retrieved lymph nodes in total gastrectomy subgroup",
+      "endpointType": "surrogate",
+      "kind": "continuous-summary",
+      "analysis": "exploratory",
+      "analysisSet": "per-protocol",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Total gastrectomy",
+        "basis": "measured-characteristic",
+        "containedIn": "FUGES-019 per-protocol patients (n=259)"
+      },
+      "measure": "Retrieved lymph nodes per patient",
+      "measureUnit": "lymph nodes",
+      "groups": [
+        {
+          "group": "Submucosal ICG (SMA)",
+          "summary": {
+            "statistic": "mean",
+            "value": 50.6,
+            "spread": {
+              "type": "sd",
+              "value": 16.1
+            }
+          }
+        },
+        {
+          "group": "Subserosal ICG (SSA)",
+          "summary": {
+            "statistic": "mean",
+            "value": 51.1,
+            "spread": {
+              "type": "sd",
+              "value": 15.0
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.859,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549272/",
+        "location": "Table 2",
+        "text": "Total gastrectomy | 50.6 (16.1) | 51.1 (15.0) | 0.859"
+      }
+    },
+    {
+      "id": "34702260-ln-noncompliance",
+      "cohort": "p676-fuges019-pp",
+      "population": "FUGES-019 per-protocol patients with potentially resectable gastric cancer (n=259: SMA n=130, SSA n=129)",
+      "endpoint": "Lymph node noncompliance rate (>1 intended D2 station without retrieved LNs)",
+      "endpointType": "surrogate",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "groupBasis": "assigned-treatment",
+      "assessment": "Absence of lymph nodes from more than 1 intended D2 station",
+      "groups": [
+        {
+          "group": "Submucosal ICG (SMA)",
+          "percent": 32.3
+        },
+        {
+          "group": "Subserosal ICG (SSA)",
+          "percent": 33.3
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.86,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Results › Baseline characteristics",
+        "text": "After exclusion, 130 patients in the SMA group and 129 patients in the SSA group were included in the per-protocol analysis (Fig. 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549272/",
+        "location": "Results › Lymph node noncompliance",
+        "text": "The LN noncompliance rate was comparable between the SMA and SSA groups (32.3% vs. 33.3%; P = 0.860)."
+      }
+    },
+    {
+      "id": "34702260-major-ln-noncompliance",
+      "cohort": "p676-fuges019-pp",
+      "population": "FUGES-019 per-protocol patients with potentially resectable gastric cancer (n=259: SMA n=130, SSA n=129)",
+      "endpoint": "Major lymph node noncompliance rate (>2 intended D2 stations not removed)",
+      "endpointType": "surrogate",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "groupBasis": "assigned-treatment",
+      "assessment": "More than 2 intended D2 stations not removed",
+      "groups": [
+        {
+          "group": "Submucosal ICG (SMA)",
+          "percent": 13.8
+        },
+        {
+          "group": "Subserosal ICG (SSA)",
+          "percent": 17.8
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.38,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Results › Baseline characteristics",
+        "text": "After exclusion, 130 patients in the SMA group and 129 patients in the SSA group were included in the per-protocol analysis (Fig. 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549272/",
+        "location": "Results › Lymph node noncompliance",
+        "text": "In addition, there was no significant difference in the major LN noncompliance rate between the SMA and SSA groups (13.8% vs. 17.8%; P = 0.380; Additional file 2: Table S6)."
+      }
+    },
+    {
+      "id": "34702260-metastatic-ln-sensitivity",
+      "cohort": "p676-fuges019-pp",
+      "population": "Metastatic lymph nodes resected in FUGES-019 per-protocol patients (SMA 535 LNs, SSA 490 LNs)",
+      "endpoint": "Sensitivity for detecting metastatic lymph nodes using fluorescent lymph nodes",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "analysisUnit": "lesions",
+      "groupBasis": "assigned-treatment",
+      "assessment": "Pathological confirmation of metastasis in fluorescent vs all metastatic lymph nodes",
+      "groups": [
+        {
+          "group": "Submucosal ICG (SMA)",
+          "numerator": 333,
+          "denominator": 535,
+          "percent": 62.2
+        },
+        {
+          "group": "Subserosal ICG (SSA)",
+          "numerator": 284,
+          "denominator": 490,
+          "percent": 58.0
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.161,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549272/",
+        "location": "Results › Lymph node metastasis",
+        "text": "The sensitivity for the detection of metastatic LNs using fluorescent LNs in the SMA and SSA groups was 62.2% (333/535) and 58.0% (284/490), respectively (P = 0.161; Additional file 2: Table S8)."
+      }
+    },
+    {
+      "id": "34702260-postop-complications",
+      "cohort": "p676-fuges019-pp",
+      "population": "FUGES-019 per-protocol patients with potentially resectable gastric cancer (n=259: SMA n=130, SSA n=129)",
+      "endpoint": "Postoperative complications within 30 days",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "groupBasis": "assigned-treatment",
+      "assessment": "Morbidity within 30 days after surgery graded per Clavien-Dindo classification",
+      "groups": [
+        {
+          "group": "Submucosal ICG (SMA)",
+          "numerator": 23,
+          "denominator": 130,
+          "percent": 17.7
+        },
+        {
+          "group": "Subserosal ICG (SSA)",
+          "numerator": 21,
+          "denominator": 129,
+          "percent": 16.3
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.762,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "SMA (n = 130) | SSA (n = 129)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549272/",
+        "location": "Table 3",
+        "text": "Postoperative complication | 23 (17.7) | 21 (16.3) | 0.762"
+      }
+    },
+    {
+      "id": "34702260-postop-mortality",
+      "cohort": "p676-fuges019-pp",
+      "population": "FUGES-019 per-protocol patients with potentially resectable gastric cancer (n=259: SMA n=130, SSA n=129)",
+      "endpoint": "Postoperative mortality within 30 days",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "groupBasis": "assigned-treatment",
+      "assessment": "Mortality within 30 days after surgery",
+      "groups": [
+        {
+          "group": "Submucosal ICG (SMA)",
+          "numerator": 0,
+          "denominator": 130,
+          "percent": 0.0
+        },
+        {
+          "group": "Subserosal ICG (SSA)",
+          "numerator": 0,
+          "denominator": 129,
+          "percent": 0.0
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "SMA (n = 130) | SSA (n = 129)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549272/",
+        "location": "Table 3",
+        "text": "Mortality | 0 (0.0) | 0 (0.0) | -"
+      }
+    },
+    {
+      "id": "34702260-operative-time",
+      "cohort": "p676-fuges019-pp",
+      "population": "FUGES-019 per-protocol patients with potentially resectable gastric cancer (n=259: SMA n=130, SSA n=129)",
+      "endpoint": "Surgical time",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "groupBasis": "assigned-treatment",
+      "measure": "Operative time",
+      "measureUnit": "minutes",
+      "groups": [
+        {
+          "group": "Submucosal ICG (SMA)",
+          "n": 130,
+          "summary": {
+            "statistic": "mean",
+            "value": 197.5,
+            "spread": {
+              "type": "sd",
+              "value": 43.7
+            }
+          }
+        },
+        {
+          "group": "Subserosal ICG (SSA)",
+          "n": 129,
+          "summary": {
+            "statistic": "mean",
+            "value": 207.1,
+            "spread": {
+              "type": "sd",
+              "value": 52.1
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.112,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "SMA (n = 130) | SSA (n = 129)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549272/",
+        "location": "Table 3",
+        "text": "Surgical time (minutes) | 197.5 (43.7) | 207.1 (52.1) | 0.112"
+      }
+    },
+    {
+      "id": "34702260-blood-loss",
+      "cohort": "p676-fuges019-pp",
+      "population": "FUGES-019 per-protocol patients with potentially resectable gastric cancer (n=259: SMA n=130, SSA n=129)",
+      "endpoint": "Estimated blood loss",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "groupBasis": "assigned-treatment",
+      "measure": "Estimated blood loss",
+      "measureUnit": "mL",
+      "groups": [
+        {
+          "group": "Submucosal ICG (SMA)",
+          "n": 130,
+          "summary": {
+            "statistic": "mean",
+            "value": 51.1,
+            "spread": {
+              "type": "sd",
+              "value": 46.2
+            }
+          }
+        },
+        {
+          "group": "Subserosal ICG (SSA)",
+          "n": 129,
+          "summary": {
+            "statistic": "mean",
+            "value": 52.4,
+            "spread": {
+              "type": "sd",
+              "value": 59.7
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.243,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "SMA (n = 130) | SSA (n = 129)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549272/",
+        "location": "Table 3",
+        "text": "Estimated blood loss (mL) | 51.1 (46.2) | 52.4 (59.7) | 0.243"
+      }
+    },
+    {
+      "id": "34702260-hospital-stay",
+      "cohort": "p676-fuges019-pp",
+      "population": "FUGES-019 per-protocol patients with potentially resectable gastric cancer (n=259: SMA n=130, SSA n=129)",
+      "endpoint": "Postoperative hospital stay",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "groupBasis": "assigned-treatment",
+      "measure": "Length of postoperative hospital stay",
+      "measureUnit": "days",
+      "groups": [
+        {
+          "group": "Submucosal ICG (SMA)",
+          "n": 130,
+          "summary": {
+            "statistic": "mean",
+            "value": 8.3,
+            "spread": {
+              "type": "sd",
+              "value": 5.0
+            }
+          }
+        },
+        {
+          "group": "Subserosal ICG (SSA)",
+          "n": 129,
+          "summary": {
+            "statistic": "mean",
+            "value": 8.2,
+            "spread": {
+              "type": "sd",
+              "value": 5.6
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.956,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "SMA (n = 130) | SSA (n = 129)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549272/",
+        "location": "Table 3",
+        "text": "Postoperative hospital stays (days) | 8.3 (5.0) | 8.2 (5.6) | 0.956"
+      }
+    },
+    {
+      "id": "34702260-fluorescence-cost",
+      "cohort": "p676-fuges019-pp",
+      "population": "FUGES-019 per-protocol patients with potentially resectable gastric cancer (n=259: SMA n=130, SSA n=129)",
+      "endpoint": "Fluorescence-related cost per case",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "groupBasis": "assigned-treatment",
+      "measure": "Mean fluorescence-related cost",
+      "measureUnit": "USD",
+      "groups": [
+        {
+          "group": "Submucosal ICG (SMA)",
+          "n": 130,
+          "summary": {
+            "statistic": "mean",
+            "value": 335.3
+          }
+        },
+        {
+          "group": "Subserosal ICG (SSA)",
+          "n": 129,
+          "summary": {
+            "statistic": "mean",
+            "value": 182.4
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Results › Baseline characteristics",
+        "text": "After exclusion, 130 patients in the SMA group and 129 patients in the SSA group were included in the per-protocol analysis (Fig. 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549272/",
+        "location": "Results › Cost-effectiveness and burden evaluation",
+        "text": "Regarding the fluorescence-related cost, the SMA costs $153 more per case than SSA ($335.3 vs. $182.4; P < 0.001)."
+      }
+    },
+    {
+      "id": "34702260-total-cost",
+      "cohort": "p676-fuges019-pp",
+      "population": "FUGES-019 per-protocol patients with potentially resectable gastric cancer (n=259: SMA n=130, SSA n=129)",
+      "endpoint": "Total cost during hospitalization",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "groupBasis": "assigned-treatment",
+      "measure": "Mean total hospitalization cost",
+      "measureUnit": "USD",
+      "groups": [
+        {
+          "group": "Submucosal ICG (SMA)",
+          "n": 130,
+          "summary": {
+            "statistic": "mean",
+            "value": 9860.3,
+            "spread": {
+              "type": "sd",
+              "value": 970.0
+            }
+          }
+        },
+        {
+          "group": "Subserosal ICG (SSA)",
+          "n": 129,
+          "summary": {
+            "statistic": "mean",
+            "value": 9640.6,
+            "spread": {
+              "type": "sd",
+              "value": 1276.2
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.76,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Results › Baseline characteristics",
+        "text": "After exclusion, 130 patients in the SMA group and 129 patients in the SSA group were included in the per-protocol analysis (Fig. 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549272/",
+        "location": "Results › Cost-effectiveness and burden evaluation",
+        "text": "The mean (SD) total cost during hospitalization was $9860.3 ($970.0) and $9640.6 ($1276.2) in the SMA and SSA groups, respectively, without a significant difference (P = .76; Additional file 2: Table S11)."
+      }
+    },
+    {
+      "id": "34702260-satisfaction-overall",
+      "cohort": "p676-fuges019-pp",
+      "population": "FUGES-019 per-protocol patients with potentially resectable gastric cancer (n=259: SMA n=130, SSA n=129)",
+      "endpoint": "Overall inpatient satisfaction score (modified EORTC IN-PATSAT14)",
+      "endpointType": "patient-reported",
+      "kind": "continuous-summary",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "groupBasis": "assigned-treatment",
+      "measure": "Modified EORTC IN-PATSAT14 overall general satisfaction score (0 to 100 scale)",
+      "measureUnit": "points",
+      "groups": [
+        {
+          "group": "Submucosal ICG (SMA)",
+          "n": 130,
+          "summary": {
+            "statistic": "mean",
+            "value": 70.5
+          }
+        },
+        {
+          "group": "Subserosal ICG (SSA)",
+          "n": 129,
+          "summary": {
+            "statistic": "mean",
+            "value": 76.1
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.048,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Results › Baseline characteristics",
+        "text": "After exclusion, 130 patients in the SMA group and 129 patients in the SSA group were included in the per-protocol analysis (Fig. 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8549272/",
+        "location": "Results › Cost-effectiveness and burden evaluation",
+        "text": "The results of in-patient satisfaction showed lower overall general satisfaction scores in the SMA group than in the SSA group (70.5 vs. 76.1; P = 0.048; Additional file 2: Table S12)."
+      }
+    }
+  ]
+}

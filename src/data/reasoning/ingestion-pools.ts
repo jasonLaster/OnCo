@@ -414,3 +414,4 @@ import { pool585 } from "./ingestion-backfill-pool585-tnbc-2026-12"; ingestionPo
 import { pool586 } from "./ingestion-backfill-pool586-breast-2026-12"; ingestionPools.push(pool586);
 import { pool587 } from "./ingestion-backfill-pool587-rcc-2026-12-19"; ingestionPools.push(pool587);
 import { pool588 } from "./ingestion-backfill-pool588-breast-2026-12-20"; ingestionPools.push(pool588);
+import { pool589 } from "./ingestion-backfill-pool589-tnbc-melanoma-2026-12"; ingestionPools.push(pool589);

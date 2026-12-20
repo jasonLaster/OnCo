@@ -544,6 +544,10 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ]],
   ["p197-fire-all-os-claim", "p197-fire-all-os", [
     stratum("p197-fire-right-os", "Right-sided primary", { subgroup, analysis: postHoc }),
+    stratum("35637412-ge65-all-os-hr", "Age ≥65 years", { subgroup, analysis: postHoc }, "Post hoc age subgroup in FIRE-3 RAS wild-type; the confidence interval crosses no difference and no interaction test is reported."),
+    stratum("35637412-lt65-right-os-hr", "Right-sided primary tumour, age <65 years", { subgroup, analysis: postHoc }, "Post hoc age and sidedness subgroup in FIRE-3 RAS wild-type; the confidence interval crosses no difference."),
+    stratum("35637412-ge65-left-os-hr", "Left-sided primary tumour, age ≥65 years", { subgroup, analysis: postHoc }, "Post hoc age and sidedness subgroup in FIRE-3 RAS wild-type; the confidence interval crosses no difference."),
+    stratum("35637412-ge65-right-os-hr", "Right-sided primary tumour, age ≥65 years", { subgroup, analysis: postHoc }, "Post hoc age and sidedness subgroup in FIRE-3 RAS wild-type; the confidence interval crosses no difference."),
   ]],
 
   ["41130252-os-hr-claim", "41130252-os-hr", [
@@ -800,6 +804,9 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
     stratum("35081255-os-low-ar-hr", "Low FLT3-ITD allelic ratio", { subgroup, analysis: exploratory },
       "Exploratory subgroup in the ADMIRAL extended follow-up without multiplicity adjustment; its confidence interval crosses no difference.",
     ),
+  ]],
+  ["p197-fire-left-os-claim", "p197-fire-left-os", [
+    stratum("35637412-ge65-left-os-hr", "Left-sided primary tumour, age ≥65 years", { subgroup, analysis: postHoc }, "Post hoc age subgroup within left-sided FIRE-3 RAS wild-type; the confidence interval crosses no difference and no interaction test is reported."),
   ]],
 ];
 

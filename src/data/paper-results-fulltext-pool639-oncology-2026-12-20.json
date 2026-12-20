@@ -1,0 +1,1869 @@
+{
+  "35596182": [
+    {
+      "id": "35596182-ghs-polo-vs-mpc-ref",
+      "cohort": "p639-polo-hrqol-baseline",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 global health status/QoL score difference (POLO baseline vs mPC reference)",
+      "endpointType": "patient-reported",
+      "population": "POLO trial patients with germline BRCA-mutated metastatic pancreatic cancer before maintenance therapy (n = 147) versus newly derived treatment-naïve metastatic pancreatic cancer reference cohort (n = 629)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points (0 to 100 scale)",
+      "timepoint": "Baseline before maintenance therapy (POLO) vs before first-line treatment (mPC reference)",
+      "group": "Baseline POLO scores",
+      "referenceGroup": "Newly derived mPC reference values",
+      "groupSizes": [
+        { "group": "Baseline POLO scores", "n": 147 },
+        { "group": "Newly derived mPC reference values", "n": 629 }
+      ],
+      "difference": 17.6,
+      "direction": "higher",
+      "minimalImportantDifference": 10,
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "EORTC QLQ-C30 Scale | Newly derived mPC reference values | Baseline POLO scores (n = 147) | General population norm data 1 | Difference 2 (POLO vs. mPC reference values) | Difference 2 (mPC reference values vs norm data) | Difference 2 (POLO vs. general population norm data)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9123808/",
+        "location": "Table 2, Global health status/QoL",
+        "text": "Global health status/QoL | 629 | 54.3 | 71.9 | 66.1 | 17.6 | −11.8 | 5.8"
+      },
+      "context": {
+        "location": "Table 2 footnote 2",
+        "text": "2Clinically meaningful difference:10 points [14]"
+      },
+      "sourceConflict": {
+        "location": "Results › Comparison of POLO EORTC QLQ-C30 baseline scores with EORTC QLQ-C30 reference values for mPC",
+        "text": "Global health status/QoL was reported 17 points higher by POLO patients than in the mPC reference values.",
+        "note": "Table 2 reports a difference of 17.6 points (71.9 minus 54.3), whereas the Results text rounds/truncates this to 17 points."
+      }
+    },
+    {
+      "id": "35596182-ghs-polo-vs-norm",
+      "cohort": "p639-polo-hrqol-baseline",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 global health status/QoL score difference (POLO baseline vs European general population norm)",
+      "endpointType": "patient-reported",
+      "population": "POLO trial patients with germline BRCA-mutated metastatic pancreatic cancer before maintenance therapy (n = 147) versus European general population norm data (n = 11,343)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points (0 to 100 scale)",
+      "timepoint": "Baseline before maintenance therapy (POLO) vs general population norm",
+      "group": "Baseline POLO scores",
+      "referenceGroup": "General population norm data",
+      "groupSizes": [
+        { "group": "Baseline POLO scores", "n": 147 },
+        { "group": "General population norm data", "n": 11343 }
+      ],
+      "difference": 5.8,
+      "direction": "higher",
+      "minimalImportantDifference": 10,
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "EORTC QLQ-C30 Scale | Newly derived mPC reference values | Baseline POLO scores (n = 147) | General population norm data 1 | Difference 2 (POLO vs. mPC reference values) | Difference 2 (mPC reference values vs norm data) | Difference 2 (POLO vs. general population norm data)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9123808/",
+        "location": "Table 2, Global health status/QoL",
+        "text": "Global health status/QoL | 629 | 54.3 | 71.9 | 66.1 | 17.6 | −11.8 | 5.8"
+      },
+      "context": {
+        "location": "Table 2 footnotes 1 and 2",
+        "text": "1The “EORTC QLQ-C30 Norm” is based on n = 11,343 persons from the general population of 11 European countries [16]…2Clinically meaningful difference:10 points [14]"
+      }
+    },
+    {
+      "id": "35596182-pf-polo-vs-mpc-ref",
+      "cohort": "p639-polo-hrqol-baseline",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 physical functioning score difference (POLO baseline vs mPC reference)",
+      "endpointType": "patient-reported",
+      "population": "POLO trial baseline cohort (n = 147) versus newly derived treatment-naïve mPC reference cohort (n = 639)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points (0 to 100 scale)",
+      "group": "Baseline POLO scores",
+      "referenceGroup": "Newly derived mPC reference values",
+      "groupSizes": [
+        { "group": "Baseline POLO scores", "n": 147 },
+        { "group": "Newly derived mPC reference values", "n": 639 }
+      ],
+      "difference": 5.8,
+      "direction": "higher",
+      "minimalImportantDifference": 10,
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "EORTC QLQ-C30 Scale | Newly derived mPC reference values | Baseline POLO scores (n = 147) | General population norm data 1 | Difference 2 (POLO vs. mPC reference values) | Difference 2 (mPC reference values vs norm data) | Difference 2 (POLO vs. general population norm data)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9123808/",
+        "location": "Table 2, Physical functioning",
+        "text": "Physical functioning | 639 | 78.2 | 83.9 | 85.1 | 5.8 | −6.9 | −1.2"
+      },
+      "context": {
+        "location": "Table 2 footnote 2",
+        "text": "2Clinically meaningful difference:10 points [14]"
+      }
+    },
+    {
+      "id": "35596182-rf-polo-vs-mpc-ref",
+      "cohort": "p639-polo-hrqol-baseline",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 role functioning score difference (POLO baseline vs mPC reference)",
+      "endpointType": "patient-reported",
+      "population": "POLO trial baseline cohort (n = 147) versus newly derived treatment-naïve mPC reference cohort (n = 473)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points (0 to 100 scale)",
+      "group": "Baseline POLO scores",
+      "referenceGroup": "Newly derived mPC reference values",
+      "groupSizes": [
+        { "group": "Baseline POLO scores", "n": 147 },
+        { "group": "Newly derived mPC reference values", "n": 473 }
+      ],
+      "difference": 15.6,
+      "direction": "higher",
+      "minimalImportantDifference": 10,
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "EORTC QLQ-C30 Scale | Newly derived mPC reference values | Baseline POLO scores (n = 147) | General population norm data 1 | Difference 2 (POLO vs. mPC reference values) | Difference 2 (mPC reference values vs norm data) | Difference 2 (POLO vs. general population norm data)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9123808/",
+        "location": "Table 2, Role functioning",
+        "text": "Role functioning | 473 | 62.5 | 78.1 | 84.3 | 15.6 | −21.8 | −6.2"
+      },
+      "context": {
+        "location": "Table 2 footnote 2",
+        "text": "2Clinically meaningful difference:10 points [14]"
+      }
+    },
+    {
+      "id": "35596182-ef-polo-vs-mpc-ref",
+      "cohort": "p639-polo-hrqol-baseline",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 emotional functioning score difference (POLO baseline vs mPC reference)",
+      "endpointType": "patient-reported",
+      "population": "POLO trial baseline cohort (n = 147) versus newly derived treatment-naïve mPC reference cohort (n = 638)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points (0 to 100 scale)",
+      "group": "Baseline POLO scores",
+      "referenceGroup": "Newly derived mPC reference values",
+      "groupSizes": [
+        { "group": "Baseline POLO scores", "n": 147 },
+        { "group": "Newly derived mPC reference values", "n": 638 }
+      ],
+      "difference": 15.5,
+      "direction": "higher",
+      "minimalImportantDifference": 10,
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "EORTC QLQ-C30 Scale | Newly derived mPC reference values | Baseline POLO scores (n = 147) | General population norm data 1 | Difference 2 (POLO vs. mPC reference values) | Difference 2 (mPC reference values vs norm data) | Difference 2 (POLO vs. general population norm data)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9123808/",
+        "location": "Table 2, Emotional functioning",
+        "text": "Emotional functioning | 638 | 65.9 | 81.4 | 74.2 | 15.5 | −8.3 | 7.2"
+      },
+      "context": {
+        "location": "Table 2 footnote 2",
+        "text": "2Clinically meaningful difference:10 points [14]"
+      }
+    },
+    {
+      "id": "35596182-cf-polo-vs-mpc-ref",
+      "cohort": "p639-polo-hrqol-baseline",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 cognitive functioning score difference (POLO baseline vs mPC reference)",
+      "endpointType": "patient-reported",
+      "population": "POLO trial baseline cohort (n = 147) versus newly derived treatment-naïve mPC reference cohort (n = 473)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points (0 to 100 scale)",
+      "group": "Baseline POLO scores",
+      "referenceGroup": "Newly derived mPC reference values",
+      "groupSizes": [
+        { "group": "Baseline POLO scores", "n": 147 },
+        { "group": "Newly derived mPC reference values", "n": 473 }
+      ],
+      "difference": 4.0,
+      "direction": "higher",
+      "minimalImportantDifference": 10,
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "EORTC QLQ-C30 Scale | Newly derived mPC reference values | Baseline POLO scores (n = 147) | General population norm data 1 | Difference 2 (POLO vs. mPC reference values) | Difference 2 (mPC reference values vs norm data) | Difference 2 (POLO vs. general population norm data)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9123808/",
+        "location": "Table 2, Cognitive functioning",
+        "text": "Cognitive functioning | 473 | 81.5 | 85.5 | 84.8 | 4.0 | −3.3 | 0.7"
+      },
+      "context": {
+        "location": "Table 2 footnote 2",
+        "text": "2Clinically meaningful difference:10 points [14]"
+      }
+    },
+    {
+      "id": "35596182-sf-polo-vs-mpc-ref",
+      "cohort": "p639-polo-hrqol-baseline",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 social functioning score difference (POLO baseline vs mPC reference)",
+      "endpointType": "patient-reported",
+      "population": "POLO trial baseline cohort (n = 147) versus newly derived treatment-naïve mPC reference cohort (n = 469)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points (0 to 100 scale)",
+      "group": "Baseline POLO scores",
+      "referenceGroup": "Newly derived mPC reference values",
+      "groupSizes": [
+        { "group": "Baseline POLO scores", "n": 147 },
+        { "group": "Newly derived mPC reference values", "n": 469 }
+      ],
+      "difference": 6.6,
+      "direction": "higher",
+      "minimalImportantDifference": 10,
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "EORTC QLQ-C30 Scale | Newly derived mPC reference values | Baseline POLO scores (n = 147) | General population norm data 1 | Difference 2 (POLO vs. mPC reference values) | Difference 2 (mPC reference values vs norm data) | Difference 2 (POLO vs. general population norm data)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9123808/",
+        "location": "Table 2, Social functioning",
+        "text": "Social functioning | 469 | 70.2 | 76.8 | 86.2 | 6.6 | −16.0 | −9.4"
+      },
+      "context": {
+        "location": "Table 2 footnote 2",
+        "text": "2Clinically meaningful difference:10 points [14]"
+      }
+    },
+    {
+      "id": "35596182-fatigue-polo-vs-mpc-ref",
+      "cohort": "p639-polo-hrqol-baseline",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 fatigue symptom score difference (POLO baseline vs mPC reference)",
+      "endpointType": "patient-reported",
+      "population": "POLO trial baseline cohort (n = 147) versus newly derived treatment-naïve mPC reference cohort (n = 639)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points (0 to 100 scale)",
+      "group": "Baseline POLO scores",
+      "referenceGroup": "Newly derived mPC reference values",
+      "groupSizes": [
+        { "group": "Baseline POLO scores", "n": 147 },
+        { "group": "Newly derived mPC reference values", "n": 639 }
+      ],
+      "difference": -16.5,
+      "direction": "lower",
+      "minimalImportantDifference": 10,
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "EORTC QLQ-C30 Scale | Newly derived mPC reference values | Baseline POLO scores (n = 147) | General population norm data 1 | Difference 2 (POLO vs. mPC reference values) | Difference 2 (mPC reference values vs norm data) | Difference 2 (POLO vs. general population norm data)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9123808/",
+        "location": "Table 2, Fatigue",
+        "text": "Fatigue | 639 | 46.0 | 29.5 | 29.5 | −16.5 | 16.5 | −0.0"
+      },
+      "context": {
+        "location": "Table 2 footnote 2",
+        "text": "2Clinically meaningful difference:10 points [14]"
+      }
+    },
+    {
+      "id": "35596182-pain-polo-vs-mpc-ref",
+      "cohort": "p639-polo-hrqol-baseline",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 pain symptom score difference (POLO baseline vs mPC reference)",
+      "endpointType": "patient-reported",
+      "population": "POLO trial baseline cohort (n = 147) versus newly derived treatment-naïve mPC reference cohort (n = 639)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points (0 to 100 scale)",
+      "group": "Baseline POLO scores",
+      "referenceGroup": "Newly derived mPC reference values",
+      "groupSizes": [
+        { "group": "Baseline POLO scores", "n": 147 },
+        { "group": "Newly derived mPC reference values", "n": 639 }
+      ],
+      "difference": -25.3,
+      "direction": "lower",
+      "minimalImportantDifference": 10,
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "EORTC QLQ-C30 Scale | Newly derived mPC reference values | Baseline POLO scores (n = 147) | General population norm data 1 | Difference 2 (POLO vs. mPC reference values) | Difference 2 (mPC reference values vs norm data) | Difference 2 (POLO vs. general population norm data)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9123808/",
+        "location": "Table 2, Pain",
+        "text": "Pain | 639 | 41.9 | 16.6 | 23.5 | − 25.3 | 18.4 | −7.0"
+      },
+      "context": {
+        "location": "Table 2 footnote 2",
+        "text": "2Clinically meaningful difference:10 points [14]"
+      }
+    },
+    {
+      "id": "35596182-insomnia-polo-vs-mpc-ref",
+      "cohort": "p639-polo-hrqol-baseline",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 insomnia symptom score difference (POLO baseline vs mPC reference)",
+      "endpointType": "patient-reported",
+      "population": "POLO trial baseline cohort (n = 147) versus newly derived treatment-naïve mPC reference cohort (n = 476)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points (0 to 100 scale)",
+      "group": "Baseline POLO scores",
+      "referenceGroup": "Newly derived mPC reference values",
+      "groupSizes": [
+        { "group": "Baseline POLO scores", "n": 147 },
+        { "group": "Newly derived mPC reference values", "n": 476 }
+      ],
+      "difference": -18.5,
+      "direction": "lower",
+      "minimalImportantDifference": 10,
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "EORTC QLQ-C30 Scale | Newly derived mPC reference values | Baseline POLO scores (n = 147) | General population norm data 1 | Difference 2 (POLO vs. mPC reference values) | Difference 2 (mPC reference values vs norm data) | Difference 2 (POLO vs. general population norm data)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9123808/",
+        "location": "Table 2, Insomnia",
+        "text": "Insomnia | 476 | 41.6 | 23.1 | 26.6 | −18.5 | 15.0 | −3.5"
+      },
+      "context": {
+        "location": "Table 2 footnote 2",
+        "text": "2Clinically meaningful difference:10 points [14]"
+      }
+    },
+    {
+      "id": "35596182-appetite-polo-vs-mpc-ref",
+      "cohort": "p639-polo-hrqol-baseline",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 appetite loss symptom score difference (POLO baseline vs mPC reference)",
+      "endpointType": "patient-reported",
+      "population": "POLO trial baseline cohort (n = 147) versus newly derived treatment-naïve mPC reference cohort (n = 476)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points (0 to 100 scale)",
+      "group": "Baseline POLO scores",
+      "referenceGroup": "Newly derived mPC reference values",
+      "groupSizes": [
+        { "group": "Baseline POLO scores", "n": 147 },
+        { "group": "Newly derived mPC reference values", "n": 476 }
+      ],
+      "difference": -29.9,
+      "direction": "lower",
+      "minimalImportantDifference": 10,
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "EORTC QLQ-C30 Scale | Newly derived mPC reference values | Baseline POLO scores (n = 147) | General population norm data 1 | Difference 2 (POLO vs. mPC reference values) | Difference 2 (mPC reference values vs norm data) | Difference 2 (POLO vs. general population norm data)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9123808/",
+        "location": "Table 2, Appetite loss",
+        "text": "Appetite loss | 476 | 44.6 | 14.7 | 10.0 | −29.9 | 34.6 | 4.7"
+      },
+      "context": {
+        "location": "Table 2 footnote 2",
+        "text": "2Clinically meaningful difference:10 points [14]"
+      }
+    },
+    {
+      "id": "35596182-constipation-polo-vs-mpc-ref",
+      "cohort": "p639-polo-hrqol-baseline",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 constipation symptom score difference (POLO baseline vs mPC reference)",
+      "endpointType": "patient-reported",
+      "population": "POLO trial baseline cohort (n = 147) versus newly derived treatment-naïve mPC reference cohort (n = 473)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points (0 to 100 scale)",
+      "group": "Baseline POLO scores",
+      "referenceGroup": "Newly derived mPC reference values",
+      "groupSizes": [
+        { "group": "Baseline POLO scores", "n": 147 },
+        { "group": "Newly derived mPC reference values", "n": 473 }
+      ],
+      "difference": -19.3,
+      "direction": "lower",
+      "minimalImportantDifference": 10,
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "EORTC QLQ-C30 Scale | Newly derived mPC reference values | Baseline POLO scores (n = 147) | General population norm data 1 | Difference 2 (POLO vs. mPC reference values) | Difference 2 (mPC reference values vs norm data) | Difference 2 (POLO vs. general population norm data)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9123808/",
+        "location": "Table 2, Constipation",
+        "text": "Constipation | 473 | 32.7 | 13.4 | 12.5 | −19.3 | 20.2 | 0.9"
+      },
+      "context": {
+        "location": "Table 2 footnote 2",
+        "text": "2Clinically meaningful difference:10 points [14]"
+      }
+    },
+    {
+      "id": "35596182-nausea-polo-vs-mpc-ref",
+      "cohort": "p639-polo-hrqol-baseline",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 nausea and vomiting symptom score difference (POLO baseline vs mPC reference)",
+      "endpointType": "patient-reported",
+      "population": "POLO trial baseline cohort (n = 147) versus newly derived treatment-naïve mPC reference cohort (n = 476)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points (0 to 100 scale)",
+      "group": "Baseline POLO scores",
+      "referenceGroup": "Newly derived mPC reference values",
+      "groupSizes": [
+        { "group": "Baseline POLO scores", "n": 147 },
+        { "group": "Newly derived mPC reference values", "n": 476 }
+      ],
+      "difference": -7.9,
+      "direction": "lower",
+      "minimalImportantDifference": 10,
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "EORTC QLQ-C30 Scale | Newly derived mPC reference values | Baseline POLO scores (n = 147) | General population norm data 1 | Difference 2 (POLO vs. mPC reference values) | Difference 2 (mPC reference values vs norm data) | Difference 2 (POLO vs. general population norm data)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9123808/",
+        "location": "Table 2, Nausea and vomiting",
+        "text": "Nausea and vomiting | 476 | 16.2 | 8.3 | 5.9 | −7.9 | 10.3 | 2.4"
+      },
+      "context": {
+        "location": "Table 2 footnote 2",
+        "text": "2Clinically meaningful difference:10 points [14]"
+      }
+    },
+    {
+      "id": "35596182-dyspnea-polo-vs-mpc-ref",
+      "cohort": "p639-polo-hrqol-baseline",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 dyspnea symptom score difference (POLO baseline vs mPC reference)",
+      "endpointType": "patient-reported",
+      "population": "POLO trial baseline cohort (n = 147) versus newly derived treatment-naïve mPC reference cohort (n = 475)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points (0 to 100 scale)",
+      "group": "Baseline POLO scores",
+      "referenceGroup": "Newly derived mPC reference values",
+      "groupSizes": [
+        { "group": "Baseline POLO scores", "n": 147 },
+        { "group": "Newly derived mPC reference values", "n": 475 }
+      ],
+      "difference": -9.4,
+      "direction": "lower",
+      "minimalImportantDifference": 10,
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "EORTC QLQ-C30 Scale | Newly derived mPC reference values | Baseline POLO scores (n = 147) | General population norm data 1 | Difference 2 (POLO vs. mPC reference values) | Difference 2 (mPC reference values vs norm data) | Difference 2 (POLO vs. general population norm data)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9123808/",
+        "location": "Table 2, Dyspnea",
+        "text": "Dyspnea | 475 | 19.4 | 10.0 | 15.9 | −9.4 | 3.5 | −5.9"
+      },
+      "context": {
+        "location": "Table 2 footnote 2",
+        "text": "2Clinically meaningful difference:10 points [14]"
+      }
+    },
+    {
+      "id": "35596182-diarrhea-polo-vs-mpc-ref",
+      "cohort": "p639-polo-hrqol-baseline",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 diarrhea symptom score difference (POLO baseline vs mPC reference)",
+      "endpointType": "patient-reported",
+      "population": "POLO trial baseline cohort (n = 147) versus newly derived treatment-naïve mPC reference cohort (n = 469)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points (0 to 100 scale)",
+      "group": "Baseline POLO scores",
+      "referenceGroup": "Newly derived mPC reference values",
+      "groupSizes": [
+        { "group": "Baseline POLO scores", "n": 147 },
+        { "group": "Newly derived mPC reference values", "n": 469 }
+      ],
+      "difference": 2.0,
+      "direction": "higher",
+      "minimalImportantDifference": 10,
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "EORTC QLQ-C30 Scale | Newly derived mPC reference values | Baseline POLO scores (n = 147) | General population norm data 1 | Difference 2 (POLO vs. mPC reference values) | Difference 2 (mPC reference values vs norm data) | Difference 2 (POLO vs. general population norm data)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9123808/",
+        "location": "Table 2, Diarrhea",
+        "text": "Diarrhea | 469 | 13.5 | 15.5 | 9.5 | 2.0 | 4.0 | 6.0"
+      },
+      "context": {
+        "location": "Table 2 footnote 2",
+        "text": "2Clinically meaningful difference:10 points [14]"
+      }
+    },
+    {
+      "id": "35596182-financial-polo-vs-mpc-ref",
+      "cohort": "p639-polo-hrqol-baseline",
+      "kind": "score-difference",
+      "endpoint": "EORTC QLQ-C30 financial difficulties score difference (POLO baseline vs mPC reference)",
+      "endpointType": "patient-reported",
+      "population": "POLO trial baseline cohort (n = 147) versus newly derived treatment-naïve mPC reference cohort (n = 466)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "instrument": "EORTC QLQ-C30",
+      "measureUnit": "points (0 to 100 scale)",
+      "group": "Baseline POLO scores",
+      "referenceGroup": "Newly derived mPC reference values",
+      "groupSizes": [
+        { "group": "Baseline POLO scores", "n": 147 },
+        { "group": "Newly derived mPC reference values", "n": 466 }
+      ],
+      "difference": 3.6,
+      "direction": "higher",
+      "minimalImportantDifference": 10,
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "EORTC QLQ-C30 Scale | Newly derived mPC reference values | Baseline POLO scores (n = 147) | General population norm data 1 | Difference 2 (POLO vs. mPC reference values) | Difference 2 (mPC reference values vs norm data) | Difference 2 (POLO vs. general population norm data)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9123808/",
+        "location": "Table 2, Financial difficulties",
+        "text": "Financial difficulties | 466 | 15.7 | 19.3 | 10.6 | 3.6 | 5.1 | 8.7"
+      },
+      "context": {
+        "location": "Table 2 footnote 2",
+        "text": "2Clinically meaningful difference:10 points [14]"
+      }
+    }
+  ],
+  "35600361": [
+    {
+      "id": "35600361-2y-late-toxicity",
+      "cohort": "p639-kosima-2y-tox",
+      "kind": "landmark-rate",
+      "endpoint": "2-year cumulative composite late toxicity (grade III fibrosis, grade I telangiectasia, and/or grade II hyperpigmentation)",
+      "endpointType": "safety",
+      "population": "KOSIMA trial patients aged 60 years or older with pTis-pT3, pN0-pN1a, M0 unilateral breast cancer after breast-conserving surgery evaluable at 2 years (82 R-HF, 105 L-NF)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "post-treatment",
+      "landmark": { "value": 2, "unit": "years" },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Hypofractionated IMRT (arm R-HF, 40.05 Gy in 15 fractions)",
+          "percent": 6.1,
+          "n": 82,
+          "confidenceInterval": { "levelPercent": 95, "lower": 1.3, "upper": 11.7 }
+        },
+        {
+          "group": "Normofractionated IMRT (arm L-NF, 50 Gy in 25 fractions)",
+          "percent": 13.3,
+          "n": 105,
+          "confidenceInterval": { "levelPercent": 95, "lower": 7, "upper": 20.2 }
+        }
+      ],
+      "difference": {
+        "percentagePoints": -7.2,
+        "confidenceBound": { "levelPercent": 95, "direction": "upper", "value": -0.26 }
+      },
+      "hypothesisTest": {
+        "testType": "non-inferiority",
+        "margin": 15,
+        "marginScale": "percentage-points",
+        "sidedness": "one-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9117716/",
+        "location": "Results › Toxicity and Clinical Outcomes",
+        "text": "The percentage of patients with grade III fibrosis, grade I telangiectasia, and/or grade II hyperpigmentation after 2 years was 6.1% (95% CI 1.3 to 11.7, n = 5 of 82 patients) in arm R-HF and 13.3% (95% CI 7 to 20.2, n = 14 of 105 patients) in arm L-NF. The absolute difference was -7.2% (one-sided 95% CI ∞ to -0.26) favoring arm R-HF."
+      },
+      "context": {
+        "location": "Methods › Statistical Design and Analysis",
+        "text": "The sample size estimated for this non-inferiority trial, 226 patients, was calculated to exclude a difference between the percentages of patients with toxicity in L-NF and R-HF arms of more than 15% (one-sided 95% confidence interval [CI] ∞ to 15%), with a power of 80%."
+      }
+    },
+    {
+      "id": "35600361-5y-lrfs",
+      "cohort": "p639-kosima-analysed",
+      "kind": "landmark-rate",
+      "endpoint": "5-year local recurrence-free survival",
+      "endpointType": "clinical",
+      "population": "KOSIMA trial patients suitable for analysis (100 R-HF, 117 L-NF)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "landmark": { "value": 5, "unit": "years" },
+      "estimand": "event-free",
+      "nEvents": 5,
+      "followUp": {
+        "statistic": "median",
+        "value": 4.93,
+        "unit": "years",
+        "spread": { "type": "range", "lower": 0.57, "upper": 8.65 },
+        "method": "not-stated"
+      },
+      "groups": [
+        { "group": "Hypofractionated IMRT (arm R-HF)", "percent": 91.8, "n": 100 },
+        { "group": "Normofractionated IMRT (arm L-NF)", "percent": 96.5, "n": 117 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9117716/",
+        "location": "Results › Toxicity and Clinical Outcomes",
+        "text": "The 5-year LRFS was 91.8% and 96.5% for Arms R-HF and L-NF (n=5), respectively."
+      },
+      "context": {
+        "location": "Results › Patient Features",
+        "text": "Median follow-up was 4.93 (0.57–8.65) years for arm R-HF and 5.02 (0.65–8.72) years for arm L-NF (p=0.236)…Nine (R-HF: 7, L-NF: 2) withdrew consent prior to treatment, yielding 100 and 117 patients suitable for analysis in each respective group."
+      }
+    },
+    {
+      "id": "35600361-lrfs-logrank",
+      "cohort": "p639-kosima-analysed",
+      "kind": "comparison-test",
+      "endpoint": "Local recurrence-free survival (log-rank comparison)",
+      "endpointType": "clinical",
+      "population": "KOSIMA trial patients suitable for analysis (100 R-HF, 117 L-NF)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "nEvents": 5,
+      "groups": ["Hypofractionated IMRT (arm R-HF)", "Normofractionated IMRT (arm L-NF)"],
+      "referenceGroup": "Normofractionated IMRT (arm L-NF)",
+      "groupSizes": [
+        { "group": "Hypofractionated IMRT (arm R-HF)", "n": 100 },
+        { "group": "Normofractionated IMRT (arm L-NF)", "n": 117 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.173,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9117716/",
+        "location": "Results › Toxicity and Clinical Outcomes",
+        "text": "The 5-year LRFS was 91.8% and 96.5% for Arms R-HF and L-NF (n=5), respectively. No statistically significant difference was seen (p=0.173, Figure 2 )."
+      },
+      "context": {
+        "location": "Methods › Statistical Design and Analysis; Results › Patient Features",
+        "text": "LRFS and OS differences between both arms were assessed through the log-rank test. A two-tailed p value of less than 0.05 was considered indicative of statistical significance.…Nine (R-HF: 7, L-NF: 2) withdrew consent prior to treatment, yielding 100 and 117 patients suitable for analysis in each respective group."
+      }
+    },
+    {
+      "id": "35600361-5y-os",
+      "cohort": "p639-kosima-analysed",
+      "kind": "landmark-rate",
+      "endpoint": "Estimated 5-year overall survival",
+      "endpointType": "clinical",
+      "population": "KOSIMA trial patients suitable for analysis (100 R-HF, 117 L-NF)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "landmark": { "value": 5, "unit": "years" },
+      "estimand": "event-free",
+      "followUp": {
+        "statistic": "median",
+        "value": 4.93,
+        "unit": "years",
+        "spread": { "type": "range", "lower": 0.57, "upper": 8.65 },
+        "method": "not-stated"
+      },
+      "groups": [
+        { "group": "Hypofractionated IMRT (arm R-HF)", "percent": 95.0, "n": 100 },
+        { "group": "Normofractionated IMRT (arm L-NF)", "percent": 97.9, "n": 117 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9117716/",
+        "location": "Results › Toxicity and Clinical Outcomes",
+        "text": "The estimated 5-year OS was 95.0% in arm R-HF and 97.9% in arm L-NF (p=0.263, Figure 3 )."
+      },
+      "context": {
+        "location": "Results › Patient Features",
+        "text": "Median follow-up was 4.93 (0.57–8.65) years for arm R-HF and 5.02 (0.65–8.72) years for arm L-NF (p=0.236)…Nine (R-HF: 7, L-NF: 2) withdrew consent prior to treatment, yielding 100 and 117 patients suitable for analysis in each respective group."
+      }
+    },
+    {
+      "id": "35600361-os-logrank",
+      "cohort": "p639-kosima-analysed",
+      "kind": "comparison-test",
+      "endpoint": "Overall survival (log-rank comparison)",
+      "endpointType": "clinical",
+      "population": "KOSIMA trial patients suitable for analysis (100 R-HF, 117 L-NF)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "not-stated",
+      "groups": ["Hypofractionated IMRT (arm R-HF)", "Normofractionated IMRT (arm L-NF)"],
+      "referenceGroup": "Normofractionated IMRT (arm L-NF)",
+      "groupSizes": [
+        { "group": "Hypofractionated IMRT (arm R-HF)", "n": 100 },
+        { "group": "Normofractionated IMRT (arm L-NF)", "n": 117 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.263,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9117716/",
+        "location": "Results › Toxicity and Clinical Outcomes",
+        "text": "The estimated 5-year OS was 95.0% in arm R-HF and 97.9% in arm L-NF (p=0.263, Figure 3 )."
+      },
+      "context": {
+        "location": "Methods › Statistical Design and Analysis; Results › Patient Features",
+        "text": "LRFS and OS differences between both arms were assessed through the log-rank test. A two-tailed p value of less than 0.05 was considered indicative of statistical significance.…Nine (R-HF: 7, L-NF: 2) withdrew consent prior to treatment, yielding 100 and 117 patients suitable for analysis in each respective group."
+      }
+    },
+    {
+      "id": "35600361-2y-grade3-fibrosis",
+      "cohort": "p639-kosima-2y-tox",
+      "kind": "reported-percentage",
+      "endpoint": "Grade III fibrosis at 2-year control",
+      "endpointType": "safety",
+      "population": "KOSIMA trial patients evaluable at 2-year control (arm R-HF vs arm L-NF)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "LENT-SOMA physician-based assessment at 2-year follow-up",
+      "adverseEventGrade": { "minimum": 3 },
+      "hypothesisTest": { "pValue": 0.077, "relation": "equal", "sidedness": "two-sided" },
+      "groups": [
+        { "group": "Hypofractionated IMRT (arm R-HF)", "percent": 1.2 },
+        { "group": "Normofractionated IMRT (arm L-NF)", "percent": 1 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9117716/",
+        "location": "Results › Toxicity and Clinical Outcomes",
+        "text": "Additionally, grade III fibrosis and breast pain were recorded in 1.2% and 1% (p=0.077) and in 3.7% and 0% (p=0.227) at 2-year control in each arm, respectively."
+      }
+    },
+    {
+      "id": "35600361-2y-grade3-breast-pain",
+      "cohort": "p639-kosima-2y-tox",
+      "kind": "reported-percentage",
+      "endpoint": "Grade III breast pain at 2-year control",
+      "endpointType": "safety",
+      "population": "KOSIMA trial patients evaluable at 2-year control (arm R-HF vs arm L-NF)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "LENT-SOMA physician-based assessment at 2-year follow-up",
+      "adverseEventGrade": { "minimum": 3 },
+      "hypothesisTest": { "pValue": 0.227, "relation": "equal", "sidedness": "two-sided" },
+      "groups": [
+        { "group": "Hypofractionated IMRT (arm R-HF)", "percent": 3.7 },
+        { "group": "Normofractionated IMRT (arm L-NF)", "percent": 0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9117716/",
+        "location": "Results › Toxicity and Clinical Outcomes",
+        "text": "Additionally, grade III fibrosis and breast pain were recorded in 1.2% and 1% (p=0.077) and in 3.7% and 0% (p=0.227) at 2-year control in each arm, respectively."
+      }
+    },
+    {
+      "id": "35600361-wk6-grade2-pneumonitis",
+      "cohort": "p639-kosima-analysed",
+      "kind": "reported-percentage",
+      "endpoint": "Grade II pneumonitis at 6th post-treatment week",
+      "endpointType": "safety",
+      "population": "KOSIMA trial patients suitable for analysis (arm R-HF vs arm L-NF)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "CTCAE version 3.0 physician-based assessment at 6th post-treatment week",
+      "adverseEventGrade": { "minimum": 2, "maximum": 2 },
+      "hypothesisTest": { "pValue": 0.044, "relation": "equal", "sidedness": "two-sided" },
+      "groups": [
+        { "group": "Hypofractionated IMRT (arm R-HF)", "percent": 4 },
+        { "group": "Normofractionated IMRT (arm L-NF)", "percent": 0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9117716/",
+        "location": "Results › Toxicity and Clinical Outcomes",
+        "text": "Significant toxicity differences, according to time point and grading for both arms were 3% and 10% GII hyperpigmentation at 1st week (p=0.017), 3% and 11.1% GI telangiectasia at 6th week (p=0.023), 34% and 19.7% G0 dermatitis at 1st week (p=0.034), and 4% and 0% GII pneumonitis at 6th week (p=0.044), respectively."
+      }
+    }
+  ],
+  "35637412": [
+    {
+      "id": "35637412-age-os-hr-overall",
+      "cohort": "p639-fire3-ras-wt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival by age (≥65 vs <65 years) in RAS wild-type mCRC",
+      "endpointType": "clinical",
+      "population": "FIRE-3 final RAS wild-type metastatic colorectal cancer population (n = 400; 199 aged ≥65 years, 201 aged <65 years)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 400,
+      "group": "Age ≥65 years",
+      "referenceGroup": "Age <65 years",
+      "estimate": 1.29,
+      "model": { "type": "cox" },
+      "adjustment": "unadjusted",
+      "hypothesisTest": { "pValue": 0.02, "relation": "equal", "sidedness": "two-sided" },
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9427779/",
+        "location": "Abstract › Results",
+        "text": "Overall, older patients with RAS WT tumours had a significantly shorter OS when compared to younger patients (25.9 months vs 29.3 months, HR 1.29; P = 0.02)."
+      },
+      "context": {
+        "location": "Results › Prognostic impact of age in the RAS wild-type population",
+        "text": "In the overall study population (n = 400), patients with final RAS wild-type tumours aged ≥65 years had a significantly shorter median OS, when compared to younger patients (25.9 months vs 29.3 months, P = 0.02, Table 2)."
+      }
+    },
+    {
+      "id": "35637412-age-os-hr-cetuximab",
+      "cohort": "p639-fire3-ras-wt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival by age (≥65 vs <65 years) in FOLFIRI plus cetuximab arm",
+      "endpointType": "clinical",
+      "population": "FIRE-3 final RAS wild-type patients treated with FOLFIRI plus cetuximab (n = 199; 99 aged ≥65 years, 100 aged <65 years)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 199,
+      "group": "Age ≥65 years (FOLFIRI + cetuximab)",
+      "referenceGroup": "Age <65 years (FOLFIRI + cetuximab)",
+      "estimate": 1.51,
+      "confidenceInterval": { "levelPercent": 95, "lower": 1.10, "upper": 2.06 },
+      "model": { "type": "cox" },
+      "adjustment": "unadjusted",
+      "hypothesisTest": { "pValue": 0.009, "relation": "equal", "sidedness": "two-sided" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9427779/",
+        "location": "Results › Prognostic impact of age in the RAS wild-type population",
+        "text": "In particular, older patients had a markedly shorter survival in the cetuximab arm (27.1 months vs 33.1 months, HR 1.51; 95% CI, 1.10–2.06; P = 0.009)."
+      },
+      "context": {
+        "location": "Results › Study populations and baseline characteristics",
+        "text": "Among 400 patients with final RAS wild-type mCRC, 199 were treated with FOLFIRI plus cetuximab and 201 with FOLFIRI plus bevacizumab."
+      }
+    },
+    {
+      "id": "35637412-age-os-hr-bevacizumab",
+      "cohort": "p639-fire3-ras-wt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival by age (≥65 vs <65 years) in FOLFIRI plus bevacizumab arm",
+      "endpointType": "clinical",
+      "population": "FIRE-3 final RAS wild-type patients treated with FOLFIRI plus bevacizumab (n = 201; 100 aged ≥65 years, 101 aged <65 years)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 201,
+      "group": "Age ≥65 years (FOLFIRI + bevacizumab)",
+      "referenceGroup": "Age <65 years (FOLFIRI + bevacizumab)",
+      "estimate": 1.1,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.82, "upper": 1.47 },
+      "model": { "type": "cox" },
+      "adjustment": "unadjusted",
+      "hypothesisTest": { "pValue": 0.53, "relation": "equal", "sidedness": "two-sided" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9427779/",
+        "location": "Results › Prognostic impact of age in the RAS wild-type population",
+        "text": "In contrast, no age-related effect was observed in the bevacizumab arm (26.0 months vs 25.6 months, HR 1.1; 95% CI, 0.82–1.47; P = 0.53, Table 2)."
+      },
+      "context": {
+        "location": "Results › Study populations and baseline characteristics",
+        "text": "Among 400 patients with final RAS wild-type mCRC, 199 were treated with FOLFIRI plus cetuximab and 201 with FOLFIRI plus bevacizumab."
+      }
+    },
+    {
+      "id": "35637412-lt65-all-os-hr",
+      "cohort": "p639-fire3-ras-wt-lt65",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (FOLFIRI plus cetuximab vs FOLFIRI plus bevacizumab, age <65 years)",
+      "endpointType": "clinical",
+      "population": "FIRE-3 final RAS wild-type mCRC patients aged <65 years (n = 201)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Age <65 years", "basis": "measured-characteristic", "prespecified": false, "formedAt": "before-randomization", "containedIn": "p639-fire3-ras-wt" },
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 201,
+      "group": "FOLFIRI + cetuximab",
+      "referenceGroup": "FOLFIRI + bevacizumab",
+      "estimate": 0.67,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.5, "upper": 0.91 },
+      "model": { "type": "cox" },
+      "adjustment": "unadjusted",
+      "hypothesisTest": { "pValue": 0.012, "relation": "equal", "sidedness": "two-sided", "test": "log-rank" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9427779/",
+        "location": "Table 2, OS, Patients <65 years",
+        "text": "Patients <65 years | 201 | 33.1 (26.9–39.2) | 25.6 (19.1–32.2) | 0.012 | 0.67 (0.5–0.91) | 36 | 21.9 (14.6–29.2) | 16.4 (8.3–24.7) | 0.31 | 0.68 (0.32–1.44) | 164 | 38.2 (30.9–45.4) | 28.2 (22.7–33.7) | 0.006 | 0.62 (0.44–0.88)"
+      },
+      "context": {
+        "location": "Results › Impact of age on treatment efficacy of cetuximab and bevacizumab in left- and right-sided primary tumours",
+        "text": "Considering all tumour localisations together, the comparison of OS by treatment arm clearly demonstrated that FOLFIRI plus cetuximab was markedly superior to FOLFIRI plus bevacizumab in patients aged ≤65 years (OS 33.1 months vs 25.6 months; HR 0.67; 95% CI, 0.5–0.91; P = 0.012, Fig. 1a)."
+      }
+    },
+    {
+      "id": "35637412-ge65-all-os-hr",
+      "cohort": "p639-fire3-ras-wt-ge65",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (FOLFIRI plus cetuximab vs FOLFIRI plus bevacizumab, age ≥65 years)",
+      "endpointType": "clinical",
+      "population": "FIRE-3 final RAS wild-type mCRC patients aged ≥65 years (n = 199)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Age ≥65 years", "basis": "measured-characteristic", "prespecified": false, "formedAt": "before-randomization", "containedIn": "p639-fire3-ras-wt" },
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 199,
+      "group": "FOLFIRI + cetuximab",
+      "referenceGroup": "FOLFIRI + bevacizumab",
+      "estimate": 0.89,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.66, "upper": 1.2 },
+      "model": { "type": "cox" },
+      "adjustment": "unadjusted",
+      "hypothesisTest": { "pValue": 0.46, "relation": "equal", "sidedness": "two-sided", "test": "log-rank" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9427779/",
+        "location": "Table 2, OS, Patients ≥65 years",
+        "text": "Patients ≥65 years | 199 | 27.1 (18.9–35.3) | 26.0 (23.0–28.7) | 0.46 | 0.89 (0.66–1.2) | 54 | 16.6 (11.6–20.5) | 23.6 (19.3–27.9) | 0.87 | 1.1 (0.6–1.87) | 144 | 33.2 (21.3–45.1) | 27.5 (24.0-31-0) | 0.38 | 0.86 (0.60–1.2)"
+      },
+      "context": {
+        "location": "Results › Impact of age on treatment efficacy of cetuximab and bevacizumab in left- and right-sided primary tumours",
+        "text": "Within the older patients, no significant difference in efficacy between cetuximab- and bevacizumab-treated patients could be observed (27.1 vs. 26.0 months; HR 0.89; 95% CI, 0.66–1.2; P = 0.46, Table 2)."
+      }
+    },
+    {
+      "id": "35637412-lt65-left-os-hr",
+      "cohort": "p639-fire3-ras-wt-left-lt65",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (FOLFIRI plus cetuximab vs FOLFIRI plus bevacizumab, left-sided, age <65 years)",
+      "endpointType": "clinical",
+      "population": "FIRE-3 final RAS wild-type mCRC patients with left-sided primary tumours aged <65 years (n = 164)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Left-sided primary tumour, age <65 years", "basis": "measured-characteristic", "prespecified": false, "formedAt": "before-randomization", "containedIn": "p639-fire3-ras-wt-lt65" },
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 164,
+      "group": "FOLFIRI + cetuximab",
+      "referenceGroup": "FOLFIRI + bevacizumab",
+      "estimate": 0.62,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.44, "upper": 0.88 },
+      "model": { "type": "cox" },
+      "adjustment": "unadjusted",
+      "hypothesisTest": { "pValue": 0.006, "relation": "equal", "sidedness": "two-sided", "test": "log-rank" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9427779/",
+        "location": "Table 2, OS, Patients <65 years (left-sided)",
+        "text": "Patients <65 years | 201 | 33.1 (26.9–39.2) | 25.6 (19.1–32.2) | 0.012 | 0.67 (0.5–0.91) | 36 | 21.9 (14.6–29.2) | 16.4 (8.3–24.7) | 0.31 | 0.68 (0.32–1.44) | 164 | 38.2 (30.9–45.4) | 28.2 (22.7–33.7) | 0.006 | 0.62 (0.44–0.88)"
+      },
+      "context": {
+        "location": "Results › Impact of age on treatment efficacy of cetuximab and bevacizumab in left- and right-sided primary tumours",
+        "text": "In the left-sided, RAS wild-type, colorectal cancer population <65 years, OS was significantly longer in cetuximab- compared to bevacizumab-treated patients (38.2 months vs. 28.2 months; HR 0.62, 95% CI 0.44–0.88; P = 0.006, Fig. 1)."
+      }
+    },
+    {
+      "id": "35637412-lt65-right-os-hr",
+      "cohort": "p639-fire3-ras-wt-right-lt65",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (FOLFIRI plus cetuximab vs FOLFIRI plus bevacizumab, right-sided, age <65 years)",
+      "endpointType": "clinical",
+      "population": "FIRE-3 final RAS wild-type mCRC patients with right-sided primary tumours aged <65 years (n = 36)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Right-sided primary tumour, age <65 years", "basis": "measured-characteristic", "prespecified": false, "formedAt": "before-randomization", "containedIn": "p639-fire3-ras-wt-lt65" },
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 36,
+      "group": "FOLFIRI + cetuximab",
+      "referenceGroup": "FOLFIRI + bevacizumab",
+      "estimate": 0.68,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.32, "upper": 1.44 },
+      "model": { "type": "cox" },
+      "adjustment": "unadjusted",
+      "hypothesisTest": { "pValue": 0.31, "relation": "equal", "sidedness": "two-sided", "test": "log-rank" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9427779/",
+        "location": "Table 2, OS, Patients <65 years (right-sided)",
+        "text": "Patients <65 years | 201 | 33.1 (26.9–39.2) | 25.6 (19.1–32.2) | 0.012 | 0.67 (0.5–0.91) | 36 | 21.9 (14.6–29.2) | 16.4 (8.3–24.7) | 0.31 | 0.68 (0.32–1.44) | 164 | 38.2 (30.9–45.4) | 28.2 (22.7–33.7) | 0.006 | 0.62 (0.44–0.88)"
+      },
+      "context": {
+        "location": "Results › Impact of age on treatment efficacy of cetuximab and bevacizumab in left- and right-sided primary tumours",
+        "text": "The median OS outcomes in older patients contrast those in younger patients (OS 21.9 months versus 16.4 months, HR 0.68; 95% CI, 0.32–1.44; P = 0.31, Table 2)."
+      },
+      "sourceConflict": {
+        "location": "Abstract › Results",
+        "text": "In patients with right-sided primary tumours, older patients did not appear to benefit from cetuximab in contrast to younger patients (≥65 years: 16.6 months vs 23.6 months, HR 1.1; P = 0.87; <65 years: 21.9 months vs 16.4 months HR 1.5; P = 0.31).",
+        "note": "Abstract prints HR 1.5 (the reciprocal of 0.68) for <65 years right-sided tumours despite median OS 21.9 vs 16.4 months favouring cetuximab, whereas Results text and Table 2 report HR 0.68 (95% CI 0.32–1.44)."
+      }
+    },
+    {
+      "id": "35637412-ge65-left-os-hr",
+      "cohort": "p639-fire3-ras-wt-left-ge65",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (FOLFIRI plus cetuximab vs FOLFIRI plus bevacizumab, left-sided, age ≥65 years)",
+      "endpointType": "clinical",
+      "population": "FIRE-3 final RAS wild-type mCRC patients with left-sided primary tumours aged ≥65 years (n = 144)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Left-sided primary tumour, age ≥65 years", "basis": "measured-characteristic", "prespecified": false, "formedAt": "before-randomization", "containedIn": "p639-fire3-ras-wt-ge65" },
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 144,
+      "group": "FOLFIRI + cetuximab",
+      "referenceGroup": "FOLFIRI + bevacizumab",
+      "estimate": 0.86,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.60, "upper": 1.2 },
+      "model": { "type": "cox" },
+      "adjustment": "unadjusted",
+      "hypothesisTest": { "pValue": 0.38, "relation": "equal", "sidedness": "two-sided", "test": "log-rank" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9427779/",
+        "location": "Table 2, OS, Patients ≥65 years (left-sided)",
+        "text": "Patients ≥65 years | 199 | 27.1 (18.9–35.3) | 26.0 (23.0–28.7) | 0.46 | 0.89 (0.66–1.2) | 54 | 16.6 (11.6–20.5) | 23.6 (19.3–27.9) | 0.87 | 1.1 (0.6–1.87) | 144 | 33.2 (21.3–45.1) | 27.5 (24.0-31-0) | 0.38 | 0.86 (0.60–1.2)"
+      },
+      "context": {
+        "location": "Results › Impact of age on treatment efficacy of cetuximab and bevacizumab in left- and right-sided primary tumours",
+        "text": "For patients older than 65 years with left-sided CRC, the increase of median OS in cetuximab- compared to bevacizumab-treated patients was just numerically evident (33.2 vs 27.5 months, HR 0.86; 95% CI, 0.6–1.2; P = 0.38, Table 2)"
+      }
+    },
+    {
+      "id": "35637412-ge65-right-os-hr",
+      "cohort": "p639-fire3-ras-wt-right-ge65",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (FOLFIRI plus cetuximab vs FOLFIRI plus bevacizumab, right-sided, age ≥65 years)",
+      "endpointType": "clinical",
+      "population": "FIRE-3 final RAS wild-type mCRC patients with right-sided primary tumours aged ≥65 years (n = 54)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Right-sided primary tumour, age ≥65 years", "basis": "measured-characteristic", "prespecified": false, "formedAt": "before-randomization", "containedIn": "p639-fire3-ras-wt-ge65" },
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 54,
+      "group": "FOLFIRI + cetuximab",
+      "referenceGroup": "FOLFIRI + bevacizumab",
+      "estimate": 1.1,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.6, "upper": 1.87 },
+      "model": { "type": "cox" },
+      "adjustment": "unadjusted",
+      "hypothesisTest": { "pValue": 0.87, "relation": "equal", "sidedness": "two-sided", "test": "log-rank" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9427779/",
+        "location": "Table 2, OS, Patients ≥65 years (right-sided)",
+        "text": "Patients ≥65 years | 199 | 27.1 (18.9–35.3) | 26.0 (23.0–28.7) | 0.46 | 0.89 (0.66–1.2) | 54 | 16.6 (11.6–20.5) | 23.6 (19.3–27.9) | 0.87 | 1.1 (0.6–1.87) | 144 | 33.2 (21.3–45.1) | 27.5 (24.0-31-0) | 0.38 | 0.86 (0.60–1.2)"
+      },
+      "context": {
+        "location": "Results › Impact of age on treatment efficacy of cetuximab and bevacizumab in left- and right-sided primary tumours",
+        "text": "Importantly, older patients with right-sided primaries did not appear to benefit from cetuximab as compared to bevacizumab with regard to median OS (16.6 months vs 23.6 months, HR 1.1; 95% CI, 0.6–1.87; P = 0.87, Fig. 1b, Table 2)."
+      }
+    },
+    {
+      "id": "35637412-lt65-all-pfs-hr",
+      "cohort": "p639-fire3-ras-wt-lt65",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (FOLFIRI plus cetuximab vs FOLFIRI plus bevacizumab, age <65 years)",
+      "endpointType": "surrogate",
+      "population": "FIRE-3 final RAS wild-type mCRC patients aged <65 years (n = 201)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Age <65 years", "basis": "measured-characteristic", "prespecified": false, "formedAt": "before-randomization", "containedIn": "p639-fire3-ras-wt" },
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 201,
+      "group": "FOLFIRI + cetuximab",
+      "referenceGroup": "FOLFIRI + bevacizumab",
+      "estimate": 0.9,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.67, "upper": 1.2 },
+      "model": { "type": "cox" },
+      "adjustment": "unadjusted",
+      "hypothesisTest": { "pValue": 0.46, "relation": "equal", "sidedness": "two-sided", "test": "log-rank" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9427779/",
+        "location": "Table 2, PFS, Patients <65 years",
+        "text": "Patients <65 years | 201 | 11.1 (9.3–13) | 10.2 (8.7–11.7) | 0.46 | 0.9 (0.67–1.2) | 36 | 7.2 (3.5–11) | 7.2 (4.3–10.0) | 0.19 | 1.6 (0.78–3.32) | 164 | 12 (9.5–14.6) | 10.3 (8.8–11.9) | 0.3 | 0.85 (0.62–1.16)"
+      }
+    },
+    {
+      "id": "35637412-ge65-all-pfs-hr",
+      "cohort": "p639-fire3-ras-wt-ge65",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (FOLFIRI plus cetuximab vs FOLFIRI plus bevacizumab, age ≥65 years)",
+      "endpointType": "surrogate",
+      "population": "FIRE-3 final RAS wild-type mCRC patients aged ≥65 years (n = 199)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Age ≥65 years", "basis": "measured-characteristic", "prespecified": false, "formedAt": "before-randomization", "containedIn": "p639-fire3-ras-wt" },
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 199,
+      "group": "FOLFIRI + cetuximab",
+      "referenceGroup": "FOLFIRI + bevacizumab",
+      "estimate": 1.03,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.7, "upper": 1.4 },
+      "model": { "type": "cox" },
+      "adjustment": "unadjusted",
+      "hypothesisTest": { "pValue": 0.82, "relation": "equal", "sidedness": "two-sided", "test": "log-rank" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9427779/",
+        "location": "Table 2, PFS, Patients ≥65 years",
+        "text": "Patients ≥65 years | 199 | 9.9 (8.4–11.4) | 11.0 (9.6–12.6) | 0.82 | 1.03 (0.7–1.4) | 54 | 8.0 (6.1–9.8) | 9.3 (6.6–12.1) | 0.44 | 1.2 (0.71–2.17) | 144 | 10.4 (9.4–11.4) | 11.1 (9.6–12.6) | 0.94 | 0.99 (0.70–1.4)"
+      }
+    },
+    {
+      "id": "35637412-lt65-left-pfs-hr",
+      "cohort": "p639-fire3-ras-wt-left-lt65",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (FOLFIRI plus cetuximab vs FOLFIRI plus bevacizumab, left-sided, age <65 years)",
+      "endpointType": "surrogate",
+      "population": "FIRE-3 final RAS wild-type mCRC patients with left-sided primary tumours aged <65 years (n = 164)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Left-sided primary tumour, age <65 years", "basis": "measured-characteristic", "prespecified": false, "formedAt": "before-randomization", "containedIn": "p639-fire3-ras-wt-lt65" },
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 164,
+      "group": "FOLFIRI + cetuximab",
+      "referenceGroup": "FOLFIRI + bevacizumab",
+      "estimate": 0.85,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.62, "upper": 1.16 },
+      "model": { "type": "cox" },
+      "adjustment": "unadjusted",
+      "hypothesisTest": { "pValue": 0.3, "relation": "equal", "sidedness": "two-sided", "test": "log-rank" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9427779/",
+        "location": "Table 2, PFS, Patients <65 years (left-sided)",
+        "text": "Patients <65 years | 201 | 11.1 (9.3–13) | 10.2 (8.7–11.7) | 0.46 | 0.9 (0.67–1.2) | 36 | 7.2 (3.5–11) | 7.2 (4.3–10.0) | 0.19 | 1.6 (0.78–3.32) | 164 | 12 (9.5–14.6) | 10.3 (8.8–11.9) | 0.3 | 0.85 (0.62–1.16)"
+      }
+    },
+    {
+      "id": "35637412-lt65-right-pfs-hr",
+      "cohort": "p639-fire3-ras-wt-right-lt65",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (FOLFIRI plus cetuximab vs FOLFIRI plus bevacizumab, right-sided, age <65 years)",
+      "endpointType": "surrogate",
+      "population": "FIRE-3 final RAS wild-type mCRC patients with right-sided primary tumours aged <65 years (n = 36)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Right-sided primary tumour, age <65 years", "basis": "measured-characteristic", "prespecified": false, "formedAt": "before-randomization", "containedIn": "p639-fire3-ras-wt-lt65" },
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 36,
+      "group": "FOLFIRI + cetuximab",
+      "referenceGroup": "FOLFIRI + bevacizumab",
+      "estimate": 1.6,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.78, "upper": 3.32 },
+      "model": { "type": "cox" },
+      "adjustment": "unadjusted",
+      "hypothesisTest": { "pValue": 0.19, "relation": "equal", "sidedness": "two-sided", "test": "log-rank" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9427779/",
+        "location": "Table 2, PFS, Patients <65 years (right-sided)",
+        "text": "Patients <65 years | 201 | 11.1 (9.3–13) | 10.2 (8.7–11.7) | 0.46 | 0.9 (0.67–1.2) | 36 | 7.2 (3.5–11) | 7.2 (4.3–10.0) | 0.19 | 1.6 (0.78–3.32) | 164 | 12 (9.5–14.6) | 10.3 (8.8–11.9) | 0.3 | 0.85 (0.62–1.16)"
+      }
+    },
+    {
+      "id": "35637412-ge65-left-pfs-hr",
+      "cohort": "p639-fire3-ras-wt-left-ge65",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (FOLFIRI plus cetuximab vs FOLFIRI plus bevacizumab, left-sided, age ≥65 years)",
+      "endpointType": "surrogate",
+      "population": "FIRE-3 final RAS wild-type mCRC patients with left-sided primary tumours aged ≥65 years (n = 144)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Left-sided primary tumour, age ≥65 years", "basis": "measured-characteristic", "prespecified": false, "formedAt": "before-randomization", "containedIn": "p639-fire3-ras-wt-ge65" },
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 144,
+      "group": "FOLFIRI + cetuximab",
+      "referenceGroup": "FOLFIRI + bevacizumab",
+      "estimate": 0.99,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.70, "upper": 1.4 },
+      "model": { "type": "cox" },
+      "adjustment": "unadjusted",
+      "hypothesisTest": { "pValue": 0.94, "relation": "equal", "sidedness": "two-sided", "test": "log-rank" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9427779/",
+        "location": "Table 2, PFS, Patients ≥65 years (left-sided)",
+        "text": "Patients ≥65 years | 199 | 9.9 (8.4–11.4) | 11.0 (9.6–12.6) | 0.82 | 1.03 (0.7–1.4) | 54 | 8.0 (6.1–9.8) | 9.3 (6.6–12.1) | 0.44 | 1.2 (0.71–2.17) | 144 | 10.4 (9.4–11.4) | 11.1 (9.6–12.6) | 0.94 | 0.99 (0.70–1.4)"
+      }
+    },
+    {
+      "id": "35637412-ge65-right-pfs-hr",
+      "cohort": "p639-fire3-ras-wt-right-ge65",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (FOLFIRI plus cetuximab vs FOLFIRI plus bevacizumab, right-sided, age ≥65 years)",
+      "endpointType": "surrogate",
+      "population": "FIRE-3 final RAS wild-type mCRC patients with right-sided primary tumours aged ≥65 years (n = 54)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Right-sided primary tumour, age ≥65 years", "basis": "measured-characteristic", "prespecified": false, "formedAt": "before-randomization", "containedIn": "p639-fire3-ras-wt-ge65" },
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 54,
+      "group": "FOLFIRI + cetuximab",
+      "referenceGroup": "FOLFIRI + bevacizumab",
+      "estimate": 1.2,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.71, "upper": 2.17 },
+      "model": { "type": "cox" },
+      "adjustment": "unadjusted",
+      "hypothesisTest": { "pValue": 0.44, "relation": "equal", "sidedness": "two-sided", "test": "log-rank" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9427779/",
+        "location": "Table 2, PFS, Patients ≥65 years (right-sided)",
+        "text": "Patients ≥65 years | 199 | 9.9 (8.4–11.4) | 11.0 (9.6–12.6) | 0.82 | 1.03 (0.7–1.4) | 54 | 8.0 (6.1–9.8) | 9.3 (6.6–12.1) | 0.44 | 1.2 (0.71–2.17) | 144 | 10.4 (9.4–11.4) | 11.1 (9.6–12.6) | 0.94 | 0.99 (0.70–1.4)"
+      }
+    },
+    {
+      "id": "35637412-lt65-all-orr",
+      "cohort": "p639-fire3-ras-wt-lt65",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate (age <65 years, all RAS wild-type)",
+      "endpointType": "surrogate",
+      "population": "FIRE-3 response-evaluable final RAS wild-type mCRC patients aged <65 years (n = 181: 84 FOLFIRI + cetuximab, 97 FOLFIRI + bevacizumab)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Age <65 years", "basis": "measured-characteristic", "prespecified": false, "formedAt": "before-randomization", "containedIn": "p639-fire3-ras-wt" },
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "assessment": "Investigator-assessed RECIST version 1.0.5",
+      "hypothesisTest": { "pValue": 0.076, "relation": "equal", "sidedness": "two-sided", "test": "Fisher exact" },
+      "groups": [
+        { "group": "FOLFIRI + cetuximab", "denominator": 84, "percent": 76.2 },
+        { "group": "FOLFIRI + bevacizumab", "denominator": 97, "percent": 62.9 }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "ORR | n | RAS WT | n | RAS WT right-sided | n | RAS WT left-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9427779/",
+        "location": "Table 2, ORR, Patients <65 years",
+        "text": "Patients <65 years | 181 | n = 84 ORR 76.2% | n = 97 ORR 62.9% | 0.076 | 32 | n = 11 ORR 63.6% | n = 21 ORR 52.4% | 0.71 | 149 | n = 73 ORR 78.1 % | n = 76 ORR 65.8 % | 0.11"
+      }
+    },
+    {
+      "id": "35637412-ge65-all-orr",
+      "cohort": "p639-fire3-ras-wt-ge65",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate (age ≥65 years, all RAS wild-type)",
+      "endpointType": "surrogate",
+      "population": "FIRE-3 response-evaluable final RAS wild-type mCRC patients aged ≥65 years (n = 172: 86 FOLFIRI + cetuximab, 86 FOLFIRI + bevacizumab)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Age ≥65 years", "basis": "measured-characteristic", "prespecified": false, "formedAt": "before-randomization", "containedIn": "p639-fire3-ras-wt" },
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "assessment": "Investigator-assessed RECIST version 1.0.5",
+      "hypothesisTest": { "pValue": 0.13, "relation": "equal", "sidedness": "two-sided", "test": "Fisher exact" },
+      "groups": [
+        { "group": "FOLFIRI + cetuximab", "denominator": 86, "percent": 77.9 },
+        { "group": "FOLFIRI + bevacizumab", "denominator": 86, "percent": 66.3 }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "ORR | n | RAS WT | n | RAS WT right-sided | n | RAS WT left-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9427779/",
+        "location": "Table 2, ORR, Patients ≥65 years",
+        "text": "Patients ≥65 years | 172 | n = 86 ORR 77.9% | n = 86 ORR 66.3% | 0.13 | 45 | n = 19 ORR 68.4% | n = 26 57.7% | 0.54 | 127 | n = 67 ORR 80.6% | n = 60 ORR 70.0 % | 0.22"
+      }
+    },
+    {
+      "id": "35637412-lt65-left-orr",
+      "cohort": "p639-fire3-ras-wt-left-lt65",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate (left-sided, age <65 years)",
+      "endpointType": "surrogate",
+      "population": "FIRE-3 response-evaluable final RAS wild-type mCRC patients with left-sided primary tumours aged <65 years (n = 149: 73 FOLFIRI + cetuximab, 76 FOLFIRI + bevacizumab)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Left-sided primary tumour, age <65 years", "basis": "measured-characteristic", "prespecified": false, "formedAt": "before-randomization", "containedIn": "p639-fire3-ras-wt-lt65" },
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "assessment": "Investigator-assessed RECIST version 1.0.5",
+      "hypothesisTest": { "pValue": 0.11, "relation": "equal", "sidedness": "two-sided", "test": "Fisher exact" },
+      "groups": [
+        { "group": "FOLFIRI + cetuximab", "denominator": 73, "percent": 78.1 },
+        { "group": "FOLFIRI + bevacizumab", "denominator": 76, "percent": 65.8 }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "ORR | n | RAS WT | n | RAS WT right-sided | n | RAS WT left-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9427779/",
+        "location": "Table 2, ORR, Patients <65 years (left-sided)",
+        "text": "Patients <65 years | 181 | n = 84 ORR 76.2% | n = 97 ORR 62.9% | 0.076 | 32 | n = 11 ORR 63.6% | n = 21 ORR 52.4% | 0.71 | 149 | n = 73 ORR 78.1 % | n = 76 ORR 65.8 % | 0.11"
+      }
+    },
+    {
+      "id": "35637412-ge65-left-orr",
+      "cohort": "p639-fire3-ras-wt-left-ge65",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate (left-sided, age ≥65 years)",
+      "endpointType": "surrogate",
+      "population": "FIRE-3 response-evaluable final RAS wild-type mCRC patients with left-sided primary tumours aged ≥65 years (n = 127: 67 FOLFIRI + cetuximab, 60 FOLFIRI + bevacizumab)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Left-sided primary tumour, age ≥65 years", "basis": "measured-characteristic", "prespecified": false, "formedAt": "before-randomization", "containedIn": "p639-fire3-ras-wt-ge65" },
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "assessment": "Investigator-assessed RECIST version 1.0.5",
+      "hypothesisTest": { "pValue": 0.22, "relation": "equal", "sidedness": "two-sided", "test": "Fisher exact" },
+      "groups": [
+        { "group": "FOLFIRI + cetuximab", "denominator": 67, "percent": 80.6 },
+        { "group": "FOLFIRI + bevacizumab", "denominator": 60, "percent": 70.0 }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "ORR | n | RAS WT | n | RAS WT right-sided | n | RAS WT left-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9427779/",
+        "location": "Table 2, ORR, Patients ≥65 years (left-sided)",
+        "text": "Patients ≥65 years | 172 | n = 86 ORR 77.9% | n = 86 ORR 66.3% | 0.13 | 45 | n = 19 ORR 68.4% | n = 26 57.7% | 0.54 | 127 | n = 67 ORR 80.6% | n = 60 ORR 70.0 % | 0.22"
+      }
+    },
+    {
+      "id": "35637412-lt65-right-orr",
+      "cohort": "p639-fire3-ras-wt-right-lt65",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate (right-sided, age <65 years)",
+      "endpointType": "surrogate",
+      "population": "FIRE-3 response-evaluable final RAS wild-type mCRC patients with right-sided primary tumours aged <65 years (n = 32: 11 FOLFIRI + cetuximab, 21 FOLFIRI + bevacizumab)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Right-sided primary tumour, age <65 years", "basis": "measured-characteristic", "prespecified": false, "formedAt": "before-randomization", "containedIn": "p639-fire3-ras-wt-lt65" },
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "assessment": "Investigator-assessed RECIST version 1.0.5",
+      "hypothesisTest": { "pValue": 0.71, "relation": "equal", "sidedness": "two-sided", "test": "Fisher exact" },
+      "groups": [
+        { "group": "FOLFIRI + cetuximab", "denominator": 11, "percent": 63.6 },
+        { "group": "FOLFIRI + bevacizumab", "denominator": 21, "percent": 52.4 }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "ORR | n | RAS WT | n | RAS WT right-sided | n | RAS WT left-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9427779/",
+        "location": "Table 2, ORR, Patients <65 years (right-sided)",
+        "text": "Patients <65 years | 181 | n = 84 ORR 76.2% | n = 97 ORR 62.9% | 0.076 | 32 | n = 11 ORR 63.6% | n = 21 ORR 52.4% | 0.71 | 149 | n = 73 ORR 78.1 % | n = 76 ORR 65.8 % | 0.11"
+      }
+    },
+    {
+      "id": "35637412-ge65-right-orr",
+      "cohort": "p639-fire3-ras-wt-right-ge65",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate (right-sided, age ≥65 years)",
+      "endpointType": "surrogate",
+      "population": "FIRE-3 response-evaluable final RAS wild-type mCRC patients with right-sided primary tumours aged ≥65 years (n = 45: 19 FOLFIRI + cetuximab, 26 FOLFIRI + bevacizumab)",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Right-sided primary tumour, age ≥65 years", "basis": "measured-characteristic", "prespecified": false, "formedAt": "before-randomization", "containedIn": "p639-fire3-ras-wt-ge65" },
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "assessment": "Investigator-assessed RECIST version 1.0.5",
+      "hypothesisTest": { "pValue": 0.54, "relation": "equal", "sidedness": "two-sided", "test": "Fisher exact" },
+      "groups": [
+        { "group": "FOLFIRI + cetuximab", "denominator": 19, "percent": 68.4 },
+        { "group": "FOLFIRI + bevacizumab", "denominator": 26, "percent": 57.7 }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "ORR | n | RAS WT | n | RAS WT right-sided | n | RAS WT left-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9427779/",
+        "location": "Table 2, ORR, Patients ≥65 years (right-sided)",
+        "text": "Patients ≥65 years | 172 | n = 86 ORR 77.9% | n = 86 ORR 66.3% | 0.13 | 45 | n = 19 ORR 68.4% | n = 26 57.7% | 0.54 | 127 | n = 67 ORR 80.6% | n = 60 ORR 70.0 % | 0.22"
+      }
+    },
+    {
+      "id": "35637412-secondary-resection-cetuximab-age",
+      "cohort": "p639-fire3-ras-wt",
+      "kind": "reported-percentage",
+      "endpoint": "Secondary resection rate by age in FOLFIRI plus cetuximab arm",
+      "endpointType": "clinical",
+      "population": "FIRE-3 final RAS wild-type mCRC patients treated with FOLFIRI plus cetuximab (99 aged ≥65 years, 100 aged <65 years)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "assessment": "Secondary resection rate during follow-up",
+      "hypothesisTest": { "pValue": 0.02, "relation": "equal", "sidedness": "two-sided" },
+      "groups": [
+        { "group": "Age ≥65 years (FOLFIRI + cetuximab)", "numerator": 13, "denominator": 99, "percent": 13.1 },
+        { "group": "Age <65 years (FOLFIRI + cetuximab)", "numerator": 26, "denominator": 100, "percent": 26 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9427779/",
+        "location": "Results › Potential drivers accounting for differences in efficacy",
+        "text": "Mainly in the FOLFIRI + cetuximab arm, older patients underwent less likely resection (13.1% vs. 26%; P = 0.02, Table 3)."
+      },
+      "context": {
+        "location": "Table 3, Secondary resection rate",
+        "text": "n | 100 | 101 | 99 | 100… | 26 (26) | 25 (24.8) | 13 (13.1) | 22 (22)"
+      }
+    }
+  ],
+  "35641198": [
+    {
+      "id": "35641198-marital-dsw-dfs",
+      "cohort": "p639-calgb89803-marital",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Disease-free survival (divorced/separated/widowed vs married)",
+      "endpointType": "clinical",
+      "population": "CALGB 89803 stage III colon cancer patients with marital status data (n = 1,082; 221 divorced/separated/widowed, 793 married)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "analysis": "primary",
+      "timeOrigin": "registration",
+      "nAnalysed": 1082,
+      "nEvents": 434,
+      "followUp": { "statistic": "median", "value": 7.6, "unit": "years", "method": "not-stated" },
+      "group": "Divorced/separated/widowed",
+      "referenceGroup": "Married",
+      "estimate": 1.44,
+      "confidenceInterval": { "levelPercent": 95, "lower": 1.14, "upper": 1.81 },
+      "model": { "type": "cox", "name": "Multivariable adjusted Model 3 (including household income)" },
+      "adjustment": "adjusted",
+      "hypothesisTest": { "pValue": 0.002, "relation": "equal", "sidedness": "two-sided" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9177101/",
+        "location": "Results › Association Between Marital Status and Cancer Recurrence or Mortality",
+        "text": "In multivariable Cox regression analyses (Table 2), divorced/separated/widowed patients experienced worse adjusted hazard ratios (HRs) of 1.44 (95% CI, 1.14-1.81; P = .002) for DFS, 1.35 (95% CI, 1.05-1.73; P=.02) for RFS, and 1.40 (95% CI, 1.08-1.82; P =.01) for OS, when compared with married subjects."
+      },
+      "context": {
+        "location": "Patients and Methods › Study Population; Results › Association Between Marital Status and Cancer Recurrence or Mortality",
+        "text": "Fig. 1 describes the derivation of the final sample sizes of 1082 and 1069 patients included in this study for marital status and living arrangement analyses, respectively.…Over a median follow-up of 7.6 years, there were 434, 388, and 348 events for DFS, RFS, and OS analyses, respectively."
+      }
+    },
+    {
+      "id": "35641198-marital-dsw-rfs",
+      "cohort": "p639-calgb89803-marital",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Recurrence-free survival (divorced/separated/widowed vs married)",
+      "endpointType": "clinical",
+      "population": "CALGB 89803 stage III colon cancer patients with marital status data (n = 1,082; 221 divorced/separated/widowed, 793 married)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "analysis": "secondary",
+      "timeOrigin": "registration",
+      "nAnalysed": 1082,
+      "nEvents": 388,
+      "followUp": { "statistic": "median", "value": 7.6, "unit": "years", "method": "not-stated" },
+      "group": "Divorced/separated/widowed",
+      "referenceGroup": "Married",
+      "estimate": 1.35,
+      "confidenceInterval": { "levelPercent": 95, "lower": 1.05, "upper": 1.73 },
+      "model": { "type": "cox", "name": "Multivariable adjusted Model 3 (including household income)" },
+      "adjustment": "adjusted",
+      "hypothesisTest": { "pValue": 0.02, "relation": "equal", "sidedness": "two-sided" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9177101/",
+        "location": "Results › Association Between Marital Status and Cancer Recurrence or Mortality",
+        "text": "In multivariable Cox regression analyses (Table 2), divorced/separated/widowed patients experienced worse adjusted hazard ratios (HRs) of 1.44 (95% CI, 1.14-1.81; P = .002) for DFS, 1.35 (95% CI, 1.05-1.73; P=.02) for RFS, and 1.40 (95% CI, 1.08-1.82; P =.01) for OS, when compared with married subjects."
+      },
+      "context": {
+        "location": "Patients and Methods › Study Population; Results › Association Between Marital Status and Cancer Recurrence or Mortality",
+        "text": "Fig. 1 describes the derivation of the final sample sizes of 1082 and 1069 patients included in this study for marital status and living arrangement analyses, respectively.…Over a median follow-up of 7.6 years, there were 434, 388, and 348 events for DFS, RFS, and OS analyses, respectively."
+      }
+    },
+    {
+      "id": "35641198-marital-dsw-os",
+      "cohort": "p639-calgb89803-marital",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (divorced/separated/widowed vs married)",
+      "endpointType": "clinical",
+      "population": "CALGB 89803 stage III colon cancer patients with marital status data (n = 1,082; 221 divorced/separated/widowed, 793 married)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "analysis": "secondary",
+      "timeOrigin": "registration",
+      "nAnalysed": 1082,
+      "nEvents": 348,
+      "followUp": { "statistic": "median", "value": 7.6, "unit": "years", "method": "not-stated" },
+      "group": "Divorced/separated/widowed",
+      "referenceGroup": "Married",
+      "estimate": 1.40,
+      "confidenceInterval": { "levelPercent": 95, "lower": 1.08, "upper": 1.82 },
+      "model": { "type": "cox", "name": "Multivariable adjusted Model 3 (including household income)" },
+      "adjustment": "adjusted",
+      "hypothesisTest": { "pValue": 0.01, "relation": "equal", "sidedness": "two-sided" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9177101/",
+        "location": "Results › Association Between Marital Status and Cancer Recurrence or Mortality",
+        "text": "In multivariable Cox regression analyses (Table 2), divorced/separated/widowed patients experienced worse adjusted hazard ratios (HRs) of 1.44 (95% CI, 1.14-1.81; P = .002) for DFS, 1.35 (95% CI, 1.05-1.73; P=.02) for RFS, and 1.40 (95% CI, 1.08-1.82; P =.01) for OS, when compared with married subjects."
+      },
+      "context": {
+        "location": "Patients and Methods › Study Population; Results › Association Between Marital Status and Cancer Recurrence or Mortality",
+        "text": "Fig. 1 describes the derivation of the final sample sizes of 1082 and 1069 patients included in this study for marital status and living arrangement analyses, respectively.…Over a median follow-up of 7.6 years, there were 434, 388, and 348 events for DFS, RFS, and OS analyses, respectively."
+      }
+    },
+    {
+      "id": "35641198-marital-never-dfs",
+      "cohort": "p639-calgb89803-marital",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Disease-free survival (never-married vs married)",
+      "endpointType": "clinical",
+      "population": "CALGB 89803 stage III colon cancer patients with marital status data (n = 1,082; 68 never-married, 793 married)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "analysis": "primary",
+      "timeOrigin": "registration",
+      "nAnalysed": 1082,
+      "nEvents": 434,
+      "followUp": { "statistic": "median", "value": 7.6, "unit": "years", "method": "not-stated" },
+      "group": "Never-married",
+      "referenceGroup": "Married",
+      "estimate": 1.00,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.66, "upper": 1.53 },
+      "model": { "type": "cox", "name": "Multivariable adjusted Model 3 (including household income)" },
+      "adjustment": "adjusted",
+      "hypothesisTest": { "pValue": 0.99, "relation": "equal", "sidedness": "two-sided" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9177101/",
+        "location": "Results › Association Between Marital Status and Cancer Recurrence or Mortality",
+        "text": "Never-married patients experienced similar survival rates relative to those married with a DFS of 1.00 (95% CI, 0.66-1.53; P = .99), RFS of 0.88 (95% CI, 0.55-1.40; P =.59), and OS of 1.22 (95% CI, 0.78-1.91; P =.39)."
+      },
+      "context": {
+        "location": "Patients and Methods › Study Population; Results › Association Between Marital Status and Cancer Recurrence or Mortality",
+        "text": "Fig. 1 describes the derivation of the final sample sizes of 1082 and 1069 patients included in this study for marital status and living arrangement analyses, respectively.…Over a median follow-up of 7.6 years, there were 434, 388, and 348 events for DFS, RFS, and OS analyses, respectively."
+      }
+    },
+    {
+      "id": "35641198-marital-never-rfs",
+      "cohort": "p639-calgb89803-marital",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Recurrence-free survival (never-married vs married)",
+      "endpointType": "clinical",
+      "population": "CALGB 89803 stage III colon cancer patients with marital status data (n = 1,082; 68 never-married, 793 married)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "analysis": "secondary",
+      "timeOrigin": "registration",
+      "nAnalysed": 1082,
+      "nEvents": 388,
+      "followUp": { "statistic": "median", "value": 7.6, "unit": "years", "method": "not-stated" },
+      "group": "Never-married",
+      "referenceGroup": "Married",
+      "estimate": 0.88,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.55, "upper": 1.40 },
+      "model": { "type": "cox", "name": "Multivariable adjusted Model 3 (including household income)" },
+      "adjustment": "adjusted",
+      "hypothesisTest": { "pValue": 0.59, "relation": "equal", "sidedness": "two-sided" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9177101/",
+        "location": "Results › Association Between Marital Status and Cancer Recurrence or Mortality",
+        "text": "Never-married patients experienced similar survival rates relative to those married with a DFS of 1.00 (95% CI, 0.66-1.53; P = .99), RFS of 0.88 (95% CI, 0.55-1.40; P =.59), and OS of 1.22 (95% CI, 0.78-1.91; P =.39)."
+      },
+      "context": {
+        "location": "Patients and Methods › Study Population; Results › Association Between Marital Status and Cancer Recurrence or Mortality",
+        "text": "Fig. 1 describes the derivation of the final sample sizes of 1082 and 1069 patients included in this study for marital status and living arrangement analyses, respectively.…Over a median follow-up of 7.6 years, there were 434, 388, and 348 events for DFS, RFS, and OS analyses, respectively."
+      }
+    },
+    {
+      "id": "35641198-marital-never-os",
+      "cohort": "p639-calgb89803-marital",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (never-married vs married)",
+      "endpointType": "clinical",
+      "population": "CALGB 89803 stage III colon cancer patients with marital status data (n = 1,082; 68 never-married, 793 married)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "analysis": "secondary",
+      "timeOrigin": "registration",
+      "nAnalysed": 1082,
+      "nEvents": 348,
+      "followUp": { "statistic": "median", "value": 7.6, "unit": "years", "method": "not-stated" },
+      "group": "Never-married",
+      "referenceGroup": "Married",
+      "estimate": 1.22,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.78, "upper": 1.91 },
+      "model": { "type": "cox", "name": "Multivariable adjusted Model 3 (including household income)" },
+      "adjustment": "adjusted",
+      "hypothesisTest": { "pValue": 0.39, "relation": "equal", "sidedness": "two-sided" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9177101/",
+        "location": "Results › Association Between Marital Status and Cancer Recurrence or Mortality",
+        "text": "Never-married patients experienced similar survival rates relative to those married with a DFS of 1.00 (95% CI, 0.66-1.53; P = .99), RFS of 0.88 (95% CI, 0.55-1.40; P =.59), and OS of 1.22 (95% CI, 0.78-1.91; P =.39)."
+      },
+      "context": {
+        "location": "Patients and Methods › Study Population; Results › Association Between Marital Status and Cancer Recurrence or Mortality",
+        "text": "Fig. 1 describes the derivation of the final sample sizes of 1082 and 1069 patients included in this study for marital status and living arrangement analyses, respectively.…Over a median follow-up of 7.6 years, there were 434, 388, and 348 events for DFS, RFS, and OS analyses, respectively."
+      }
+    },
+    {
+      "id": "35641198-living-family-dfs",
+      "cohort": "p639-calgb89803-living",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Disease-free survival (living with other family vs with spouse/partner)",
+      "endpointType": "clinical",
+      "population": "CALGB 89803 stage III colon cancer patients with living arrangement data (n = 1,069; 81 with other family, 817 with spouse/partner)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "analysis": "primary",
+      "timeOrigin": "registration",
+      "nAnalysed": 1069,
+      "nEvents": 427,
+      "followUp": { "statistic": "median", "value": 7.6, "unit": "years", "method": "not-stated" },
+      "group": "Living with other family",
+      "referenceGroup": "Living with spouse/partner",
+      "estimate": 1.47,
+      "confidenceInterval": { "levelPercent": 95, "lower": 1.02, "upper": 2.11 },
+      "model": { "type": "cox", "name": "Multivariable adjusted Model 3 (including household income)" },
+      "adjustment": "adjusted",
+      "hypothesisTest": { "pValue": 0.04, "relation": "equal", "sidedness": "two-sided" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9177101/",
+        "location": "Results › Impact of Living Arrangement on Cancer Recurrence or Mortality",
+        "text": "The fully adjusted HRs for patients living with other family were 1.47 (95% CI, 1.02-2.11; P = .04) for DFS, 1.34 (95% CI, 0.91-1.98; P =.14) for RFS, and 1.50 (95% CI, 1.00-2.25; P =.05) for OS, when compared with patients living with a spouse/partner."
+      },
+      "context": {
+        "location": "Results › Impact of Living Arrangement on Cancer Recurrence or Mortality",
+        "text": "In the cohort of 1069 participants with living arrangement data, there were 427, 384, and 341 events for DFS, RFS, and OS analyses, respectively.…Over a median follow-up of 7.6 years, there were 434, 388, and 348 events for DFS, RFS, and OS analyses, respectively."
+      }
+    },
+    {
+      "id": "35641198-living-family-rfs",
+      "cohort": "p639-calgb89803-living",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Recurrence-free survival (living with other family vs with spouse/partner)",
+      "endpointType": "clinical",
+      "population": "CALGB 89803 stage III colon cancer patients with living arrangement data (n = 1,069; 81 with other family, 817 with spouse/partner)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "analysis": "secondary",
+      "timeOrigin": "registration",
+      "nAnalysed": 1069,
+      "nEvents": 384,
+      "followUp": { "statistic": "median", "value": 7.6, "unit": "years", "method": "not-stated" },
+      "group": "Living with other family",
+      "referenceGroup": "Living with spouse/partner",
+      "estimate": 1.34,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.91, "upper": 1.98 },
+      "model": { "type": "cox", "name": "Multivariable adjusted Model 3 (including household income)" },
+      "adjustment": "adjusted",
+      "hypothesisTest": { "pValue": 0.14, "relation": "equal", "sidedness": "two-sided" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9177101/",
+        "location": "Results › Impact of Living Arrangement on Cancer Recurrence or Mortality",
+        "text": "The fully adjusted HRs for patients living with other family were 1.47 (95% CI, 1.02-2.11; P = .04) for DFS, 1.34 (95% CI, 0.91-1.98; P =.14) for RFS, and 1.50 (95% CI, 1.00-2.25; P =.05) for OS, when compared with patients living with a spouse/partner."
+      },
+      "context": {
+        "location": "Results › Impact of Living Arrangement on Cancer Recurrence or Mortality",
+        "text": "In the cohort of 1069 participants with living arrangement data, there were 427, 384, and 341 events for DFS, RFS, and OS analyses, respectively.…Over a median follow-up of 7.6 years, there were 434, 388, and 348 events for DFS, RFS, and OS analyses, respectively."
+      }
+    },
+    {
+      "id": "35641198-living-family-os",
+      "cohort": "p639-calgb89803-living",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (living with other family vs with spouse/partner)",
+      "endpointType": "clinical",
+      "population": "CALGB 89803 stage III colon cancer patients with living arrangement data (n = 1,069; 81 with other family, 817 with spouse/partner)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "analysis": "secondary",
+      "timeOrigin": "registration",
+      "nAnalysed": 1069,
+      "nEvents": 341,
+      "followUp": { "statistic": "median", "value": 7.6, "unit": "years", "method": "not-stated" },
+      "group": "Living with other family",
+      "referenceGroup": "Living with spouse/partner",
+      "estimate": 1.50,
+      "confidenceInterval": { "levelPercent": 95, "lower": 1.00, "upper": 2.25 },
+      "model": { "type": "cox", "name": "Multivariable adjusted Model 3 (including household income)" },
+      "adjustment": "adjusted",
+      "hypothesisTest": { "pValue": 0.05, "relation": "equal", "sidedness": "two-sided" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9177101/",
+        "location": "Results › Impact of Living Arrangement on Cancer Recurrence or Mortality",
+        "text": "The fully adjusted HRs for patients living with other family were 1.47 (95% CI, 1.02-2.11; P = .04) for DFS, 1.34 (95% CI, 0.91-1.98; P =.14) for RFS, and 1.50 (95% CI, 1.00-2.25; P =.05) for OS, when compared with patients living with a spouse/partner."
+      },
+      "context": {
+        "location": "Results › Impact of Living Arrangement on Cancer Recurrence or Mortality",
+        "text": "In the cohort of 1069 participants with living arrangement data, there were 427, 384, and 341 events for DFS, RFS, and OS analyses, respectively.…Over a median follow-up of 7.6 years, there were 434, 388, and 348 events for DFS, RFS, and OS analyses, respectively."
+      }
+    },
+    {
+      "id": "35641198-living-alone-dfs",
+      "cohort": "p639-calgb89803-living",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Disease-free survival (living alone vs with spouse/partner)",
+      "endpointType": "clinical",
+      "population": "CALGB 89803 stage III colon cancer patients with living arrangement data (n = 1,069; 171 alone, 817 with spouse/partner)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "analysis": "primary",
+      "timeOrigin": "registration",
+      "nAnalysed": 1069,
+      "nEvents": 427,
+      "followUp": { "statistic": "median", "value": 7.6, "unit": "years", "method": "not-stated" },
+      "group": "Living alone",
+      "referenceGroup": "Living with spouse/partner",
+      "estimate": 1.24,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.96, "upper": 1.61 },
+      "model": { "type": "cox", "name": "Multivariable adjusted Model 3 (including household income)" },
+      "adjustment": "adjusted",
+      "hypothesisTest": { "pValue": 0.11, "relation": "equal", "sidedness": "two-sided" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9177101/",
+        "location": "Results › Impact of Living Arrangement on Cancer Recurrence or Mortality",
+        "text": "Patients living alone experienced non-significant worse survival relative to those living with a spouse/partner with a DFS of 1.24 (95%CI, 0.96-1.61; P =.11), RFS of 1.14 (95%CI, 0.86-1.51; P =.35), and OS of 1.30 (95% CI, 0.98-1.73; P =.07)."
+      },
+      "context": {
+        "location": "Results › Impact of Living Arrangement on Cancer Recurrence or Mortality",
+        "text": "In the cohort of 1069 participants with living arrangement data, there were 427, 384, and 341 events for DFS, RFS, and OS analyses, respectively.…Over a median follow-up of 7.6 years, there were 434, 388, and 348 events for DFS, RFS, and OS analyses, respectively."
+      }
+    },
+    {
+      "id": "35641198-living-alone-rfs",
+      "cohort": "p639-calgb89803-living",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Recurrence-free survival (living alone vs with spouse/partner)",
+      "endpointType": "clinical",
+      "population": "CALGB 89803 stage III colon cancer patients with living arrangement data (n = 1,069; 171 alone, 817 with spouse/partner)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "analysis": "secondary",
+      "timeOrigin": "registration",
+      "nAnalysed": 1069,
+      "nEvents": 384,
+      "followUp": { "statistic": "median", "value": 7.6, "unit": "years", "method": "not-stated" },
+      "group": "Living alone",
+      "referenceGroup": "Living with spouse/partner",
+      "estimate": 1.14,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.86, "upper": 1.51 },
+      "model": { "type": "cox", "name": "Multivariable adjusted Model 3 (including household income)" },
+      "adjustment": "adjusted",
+      "hypothesisTest": { "pValue": 0.35, "relation": "equal", "sidedness": "two-sided" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9177101/",
+        "location": "Results › Impact of Living Arrangement on Cancer Recurrence or Mortality",
+        "text": "Patients living alone experienced non-significant worse survival relative to those living with a spouse/partner with a DFS of 1.24 (95%CI, 0.96-1.61; P =.11), RFS of 1.14 (95%CI, 0.86-1.51; P =.35), and OS of 1.30 (95% CI, 0.98-1.73; P =.07)."
+      },
+      "context": {
+        "location": "Results › Impact of Living Arrangement on Cancer Recurrence or Mortality",
+        "text": "In the cohort of 1069 participants with living arrangement data, there were 427, 384, and 341 events for DFS, RFS, and OS analyses, respectively.…Over a median follow-up of 7.6 years, there were 434, 388, and 348 events for DFS, RFS, and OS analyses, respectively."
+      }
+    },
+    {
+      "id": "35641198-living-alone-os",
+      "cohort": "p639-calgb89803-living",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (living alone vs with spouse/partner)",
+      "endpointType": "clinical",
+      "population": "CALGB 89803 stage III colon cancer patients with living arrangement data (n = 1,069; 171 alone, 817 with spouse/partner)",
+      "groupBasis": "measured-characteristic",
+      "groupAscertainment": "self-reported",
+      "analysis": "secondary",
+      "timeOrigin": "registration",
+      "nAnalysed": 1069,
+      "nEvents": 341,
+      "followUp": { "statistic": "median", "value": 7.6, "unit": "years", "method": "not-stated" },
+      "group": "Living alone",
+      "referenceGroup": "Living with spouse/partner",
+      "estimate": 1.30,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.98, "upper": 1.73 },
+      "model": { "type": "cox", "name": "Multivariable adjusted Model 3 (including household income)" },
+      "adjustment": "adjusted",
+      "hypothesisTest": { "pValue": 0.07, "relation": "equal", "sidedness": "two-sided" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9177101/",
+        "location": "Results › Impact of Living Arrangement on Cancer Recurrence or Mortality",
+        "text": "Patients living alone experienced non-significant worse survival relative to those living with a spouse/partner with a DFS of 1.24 (95%CI, 0.96-1.61; P =.11), RFS of 1.14 (95%CI, 0.86-1.51; P =.35), and OS of 1.30 (95% CI, 0.98-1.73; P =.07)."
+      },
+      "context": {
+        "location": "Results › Impact of Living Arrangement on Cancer Recurrence or Mortality",
+        "text": "In the cohort of 1069 participants with living arrangement data, there were 427, 384, and 341 events for DFS, RFS, and OS analyses, respectively.…Over a median follow-up of 7.6 years, there were 434, 388, and 348 events for DFS, RFS, and OS analyses, respectively."
+      }
+    }
+  ]
+}

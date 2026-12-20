@@ -4,6 +4,7 @@ import { papers600 } from "./papers-breast-pool600-2026-12-19";
 import { papers608 } from "./papers-pool608-breast-2026-12-20";
 import { papers572 } from "./papers-tnbc-pool572-2026-12-19";
 import { papers597 } from "./papers-clinical-oa-pool597-2026-12-20";
+import { papers639 } from "./papers-pool639-2026-12-20";
 import { companiesElicitMap } from "./companies-elicit-map";
 import { SubjectArticleSchema, type Paper, type SubjectArticle } from "@/lib/schema";
 import subjectEvidence from "./article-subject-evidence.json";
@@ -860,6 +861,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...papers608,
   ...papers572,
   ...papers597,
+  ...papers639,
   ...papers578,
   trial593, ...papers593,
   ...papers600,

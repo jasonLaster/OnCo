@@ -583,16 +583,20 @@ footer a {
 }
 
 .ledger-rail .filters {
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
 }
 
 .ledger-rail .search-wrap {
-  flex: 1 1 180px;
+  min-width: 0;
+  width: 100%;
 }
 
 .ledger-rail .filters select {
-  flex: 0 1 145px;
-  max-width: none;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
 }
 
 .ledger.is-compact .lrow-trigger {
@@ -741,8 +745,8 @@ footer a {
 }
 
 .dossier-statement {
-  font: 500 clamp(24px, 2.7vw, 33px)/1.22 var(--serif);
-  letter-spacing: -0.028em;
+  font: 500 clamp(22px, 2.25vw, 28px)/1.28 var(--serif);
+  letter-spacing: -0.022em;
   color: var(--ink);
   text-wrap: pretty;
   max-width: 780px;

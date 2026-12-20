@@ -61,11 +61,11 @@ const designs = {
 
 const limits = {
   im150Secondary:
-    "IMbrave150 was open-label and required pre-treatment endoscopy for oesophageal varices; this reports updated secondary objective response outcomes.",
+    "IMbrave150 was open-label and required pre-treatment endoscopy for oesophageal varices; this post hoc analysis reports updated objective response rates.",
   im150ExploratoryCr:
-    "IMbrave150 was open-label, and this complete-response comparison is an exploratory analysis without formal alpha control.",
+    "IMbrave150 was open-label, and this complete-response comparison comes from a post hoc analysis without formal alpha control.",
   im150SubgroupOr:
-    "IMbrave150 was open-label, and this baseline liver lesion size subgroup odds ratio is an exploratory analysis without formal alpha control or a reported interaction test.",
+    "IMbrave150 was open-label, and this baseline liver lesion size subgroup odds ratio comes from a post hoc analysis without formal alpha control or a reported interaction test.",
   prostatePrimaryOs:
     "NCT00116142 missed its primary overall survival endpoint, used short-course hormone therapy in both arms, and showed non-proportional survival curves that merged over longer follow-up.",
   prostateSecondaryRtCancer:

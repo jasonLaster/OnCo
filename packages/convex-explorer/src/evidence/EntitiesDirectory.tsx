@@ -17,8 +17,46 @@ import {
   type EntitiesQueryState,
 } from "./entityModel";
 import { entitiesHref, entityHref, filterClaimsHref } from "./links";
+import { useSsrFallback } from "./ssr";
 
-const DIRECTORY_PAGE_SIZE = 40;
+export const DIRECTORY_PAGE_SIZE = 40;
+
+export function entityDirectoryQueryArgs(activeKind: string, state: EntitiesQueryState) {
+  const isPayloads = activeKind === "payloads";
+  const hasSearch = Boolean(state.q.trim());
+  const effectiveKind = isPayloads ? "payloads" : activeKind || (hasSearch ? "" : "trial");
+  const defaultSort: Sort =
+    effectiveKind === "paper" || effectiveKind === "trial" ? "results" : "name";
+  const activeSort: Sort = state.sort ?? defaultSort;
+
+  if (isPayloads) {
+    return {
+      isPayloads: true as const,
+      effectiveKind,
+      activeSort,
+      payloadArgs: { entityIds: PAYLOAD_FAMILY_TERMS.map(p => p.termId), kind: "term", limit: 30 },
+      listArgs: "skip" as const,
+    };
+  }
+  return {
+    isPayloads: false as const,
+    effectiveKind,
+    activeSort,
+    payloadArgs: "skip" as const,
+    listArgs: {
+      q: state.q.trim() || undefined,
+      kind: effectiveKind || undefined,
+      hasFullText: state.fullText ? true : undefined,
+      onlyConflicts: state.conflicts ? true : undefined,
+      phase: effectiveKind === "trial" && state.phase ? state.phase : undefined,
+      paperType: effectiveKind === "paper" && state.paperType ? state.paperType : undefined,
+      status: state.status || undefined,
+      sort: hasSearch && !state.sort ? undefined : activeSort,
+      cursor: !hasSearch && state.cursor ? state.cursor : undefined,
+      limit: DIRECTORY_PAGE_SIZE,
+    },
+  };
+}
 
 function entityOverline(e: Entity, showKind: boolean): string[] {
   const parts: string[] = [];
@@ -243,37 +281,17 @@ export interface EntitiesDirectoryProps {
 export function EntitiesDirectory({ stats, activeKind, state, onNavigate }: EntitiesDirectoryProps) {
   const [cursorTrail, setCursorTrail] = useState<string[]>([]);
   const countMap = new Map((stats?.entityCounts ?? []).map(c => [c.kind, c.count]));
-  const isPayloads = activeKind === "payloads";
   const hasSearch = Boolean(state.q.trim());
-  const effectiveKind = isPayloads ? "payloads" : activeKind || (hasSearch ? "" : "trial");
-
-  const defaultSort: Sort =
-    effectiveKind === "paper" || effectiveKind === "trial" ? "results" : "name";
-  const activeSort: Sort = state.sort ?? defaultSort;
-
-  const payloadTermIds = PAYLOAD_FAMILY_TERMS.map(p => p.termId);
-  const payloadData = useQuery(
-    api.searchEntities,
-    isPayloads ? { entityIds: payloadTermIds, kind: "term", limit: 30 } : "skip",
+  const { isPayloads, effectiveKind, activeSort, payloadArgs, listArgs } = entityDirectoryQueryArgs(
+    activeKind,
+    state,
   );
 
-  const listData = useQuery(
-    api.searchEntities,
-    isPayloads
-      ? "skip"
-      : {
-          q: state.q.trim() || undefined,
-          kind: effectiveKind || undefined,
-          hasFullText: state.fullText ? true : undefined,
-          onlyConflicts: state.conflicts ? true : undefined,
-          phase: effectiveKind === "trial" && state.phase ? state.phase : undefined,
-          paperType: effectiveKind === "paper" && state.paperType ? state.paperType : undefined,
-          status: state.status || undefined,
-          sort: hasSearch && !state.sort ? undefined : activeSort,
-          cursor: !hasSearch && state.cursor ? state.cursor : undefined,
-          limit: DIRECTORY_PAGE_SIZE,
-        },
-  );
+  const livePayloadData = useQuery(api.searchEntities, payloadArgs);
+  const payloadData = useSsrFallback(livePayloadData, "searchEntities", payloadArgs);
+
+  const liveListData = useQuery(api.searchEntities, listArgs);
+  const listData = useSsrFallback(liveListData, "searchEntities", listArgs);
 
   const items = listData?.items ?? [];
   const activeMeta = effectiveKind && !isPayloads ? kindMeta(effectiveKind) : undefined;

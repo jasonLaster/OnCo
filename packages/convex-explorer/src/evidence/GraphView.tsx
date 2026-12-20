@@ -19,6 +19,7 @@ import {
   UnifiedDefeaterCard,
 } from "./Cards";
 import { claimHref, decisionHref, entityHref, filterClaimsHref, graphHref } from "./links";
+import { useSsrFallback } from "./ssr";
 import { claimStanding } from "./model";
 
 export type GraphSection = "graph" | "decision-model" | "claim" | "defeater" | "cohort" | "binding";
@@ -285,40 +286,41 @@ export function GraphView({
   const slices = [...stats.slices].sort((a, b) => b.claims - a.claims || a.id.localeCompare(b.id));
   const slice = (sliceId ? slices.find(s => s.id === sliceId) : undefined) ?? slices[0];
 
-  const sliceClaimsData = useQuery(
-    api.searchClaims,
-    slice ? { sliceId: slice.id, sort: "priority", limit: 60 } : "skip",
-  );
+  const sliceClaimsArgs = slice ? { sliceId: slice.id, sort: "priority" as const, limit: 60 } : ("skip" as const);
+  const liveSliceClaims = useQuery(api.searchClaims, sliceClaimsArgs);
+  const sliceClaimsData = useSsrFallback(liveSliceClaims, "searchClaims", sliceClaimsArgs);
   const sliceClaims = sliceClaimsData?.items ?? [];
 
   const activeClaimId = claimId || sliceClaims[0]?.claimId || "";
   const inSliceList = activeClaimId ? sliceClaims.find(c => c.claimId === activeClaimId) : undefined;
-  const focusedDirect = useQuery(
-    api.searchClaims,
+  const focusedDirectArgs =
     slice && activeClaimId && sliceClaimsData && !inSliceList
       ? { sliceId: slice.id, claimId: activeClaimId, limit: 1 }
-      : "skip",
-  );
+      : ("skip" as const);
+  const liveFocusedDirect = useQuery(api.searchClaims, focusedDirectArgs);
+  const focusedDirect = useSsrFallback(liveFocusedDirect, "searchClaims", focusedDirectArgs);
   const focusedClaim: ClaimRow | null = inSliceList ?? focusedDirect?.items?.[0] ?? null;
 
-  const downstreamQuery = useQuery(
-    api.searchClaims,
+  const downstreamArgs =
     slice && section === "graph" && activeClaimId
       ? { sliceId: slice.id, q: activeClaimId, limit: 50 }
-      : "skip",
-  );
-  const decisionsQuery = useQuery(
-    api.getSlice,
+      : ("skip" as const);
+  const liveDownstream = useQuery(api.searchClaims, downstreamArgs);
+  const downstreamQuery = useSsrFallback(liveDownstream, "searchClaims", downstreamArgs);
+
+  const decisionsArgs =
     slice && (section === "graph" || section === "decision-model") && slice.decisions > 0
       ? { sliceId: slice.id, kind: "decision-model", limit: 150 }
-      : "skip",
-  );
-  const sectionQuery = useQuery(
-    api.getSlice,
+      : ("skip" as const);
+  const liveDecisions = useQuery(api.getSlice, decisionsArgs);
+  const decisionsQuery = useSsrFallback(liveDecisions, "getSlice", decisionsArgs);
+
+  const sectionArgs =
     slice && (section === "defeater" || section === "cohort" || section === "binding")
       ? { sliceId: slice.id, kind: section, limit: 150 }
-      : "skip",
-  );
+      : ("skip" as const);
+  const liveSection = useQuery(api.getSlice, sectionArgs);
+  const sectionQuery = useSsrFallback(liveSection, "getSlice", sectionArgs);
 
   if (!slice) return <div className="shell empty">No clinical slices available.</div>;
 

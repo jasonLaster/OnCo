@@ -9,6 +9,7 @@ import { DiffText, SafetyTableBlock } from "./Inspector";
 import { ArticleView } from "./ArticleView";
 import type { Annotation } from "../annotations";
 import { safeExternalHref } from "./entityModel";
+import { useSsrFallback } from "./ssr";
 
 function PaperResultEditorialCard({
   row,
@@ -143,10 +144,9 @@ export function EntityPaperResultsSection({
   const [onlyConflicts, setOnlyConflicts] = useState(false);
 
   const activePmid = selectedPmid || (data.entity.kind === "paper" ? data.entity.pmid ?? "" : "");
-  const livePaper = useQuery(
-    api.getPaperResults,
-    activePmid ? { pmid: activePmid, onlyConflicts, limit: 300 } : "skip",
-  );
+  const paperArgs = activePmid ? { pmid: activePmid, onlyConflicts, limit: 300 } : ("skip" as const);
+  const livePaperQuery = useQuery(api.getPaperResults, paperArgs);
+  const livePaper = useSsrFallback(livePaperQuery, "getPaperResults", paperArgs);
 
   const rows: HeadRow[] | undefined = activePmid ? livePaper?.rows : data.paperResults;
   const term = q.trim().toLowerCase();

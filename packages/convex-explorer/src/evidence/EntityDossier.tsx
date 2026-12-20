@@ -19,6 +19,7 @@ import {
   stringList,
 } from "./entityModel";
 import { classicEntityHref, decisionHref, entitiesHref, entityHref, filterClaimsHref } from "./links";
+import { useSsrFallback } from "./ssr";
 
 const EDGE_KIND_ORDER = [
   "trial",
@@ -2181,7 +2182,9 @@ export function EntityDossier({
   selectedPmid: string;
   onNavigate: (dest: string, replace?: boolean) => void;
 }) {
-  const data = useQuery(api.getEntity, { entityId });
+  const entityArgs = { entityId };
+  const liveData = useQuery(api.getEntity, entityArgs);
+  const data = useSsrFallback(liveData, "getEntity", entityArgs);
 
   // Normalize `/entities/id/:id` or mismatched kind slugs to canonical `/entities/:kind/:id`
   useEffect(() => {
@@ -2198,7 +2201,11 @@ export function EntityDossier({
   const claimsSpec = data
     ? claimFilterForEntity(data.entity, data.payload, data.linkedPmids, stats?.claimFacets)
     : null;
-  const claimsData = useQuery(api.searchClaims, claimsSpec ? claimsSpec.queryArgs : "skip");
+  const claimsArgs = claimsSpec
+    ? { ...claimsSpec.queryArgs, limit: tab === "claims" ? claimsSpec.queryArgs.limit ?? 40 : 1 }
+    : ("skip" as const);
+  const liveClaimsData = useQuery(api.searchClaims, claimsArgs);
+  const claimsData = useSsrFallback(liveClaimsData, "searchClaims", claimsArgs);
 
   useEffect(() => {
     if (data?.entity) {

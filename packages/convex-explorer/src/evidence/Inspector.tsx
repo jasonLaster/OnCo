@@ -941,12 +941,12 @@ export function Inspector({
               className="mode-btn"
               onClick={() => onOpenGraph(row.sliceId, row.claimId)}
             >
-              Trace in graph →
+              <span className="hide-mobile">Trace in </span>Graph →
             </button>
           )}
           <button
             type="button"
-            className="mode-btn"
+            className="mode-btn split-toggle"
             onClick={onToggleFull}
             title={full ? "Show ledger alongside" : "Expand to full page"}
           >

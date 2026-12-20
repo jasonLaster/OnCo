@@ -134,9 +134,26 @@ export function DecisionsContent({
             <div className="empty">No decision models available.</div>
           ) : (
             <>
+              <div className="mobile-slice-picker">
+                <label>
+                  <span className="kicker">Clinical slice ({count(slices.length)})</span>
+                  <select
+                    aria-label="Choose clinical slice"
+                    value={activeSlice.id}
+                    onChange={e => onSelectSlice(e.target.value)}
+                  >
+                    {slices.map(s => (
+                      <option key={s.id} value={s.id}>
+                        {s.title} ({s.decisions} {s.decisions === 1 ? "decision" : "decisions"})
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+
               <div className="dossier-bar">
                 <div className="dossier-bar-left">
-                  <strong style={{ fontWeight: 620 }}>{activeSlice.title}</strong>
+                  <strong className="dossier-bar-title">{activeSlice.title}</strong>
                   <span className="count-readout">
                     {activeSlice.decisions} {activeSlice.decisions === 1 ? "decision" : "decisions"}
                   </span>

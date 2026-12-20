@@ -1187,5 +1187,42 @@ dollars); `@typescript/native-preview` (14 to 38 s) still awaits the owner (`fb-
 already returns `b654f3a13` (HTTP 200). Coordinator asked to fast-forward local `main` and PR 571 to `b654f3a13` and
 land this review delta. Next 2-hour full live probe is due at 9:00 PM PT.
 
+## Delta, 19 December 9:00 PM PT
+
+The 8 PM to 9 PM PT hour ran 9 Modal jobs ($0.11, 4 failed = $0.06), all from `t3/audit-mm-bcma-choice` (`093890840`).
+Three of nine curves are ok, one is insufficient (no new ledger merges in the hour), three regressed for a fifth
+consecutive hour (`Jobs over memory request`, `Mean job wall seconds`, and `Modal $ per job`), and two regressed for a
+first hour (`Failed jobs $` and `Failed share of Modal $`).
+
+| Curve | 7 PM PT | 8 PM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.12 | 0.11 | 0.58 | ok |
+| Modal $ per job | 0.0197 | 0.0121 | 0.0081 | regressed, 5th hour (job mix) |
+| Failed jobs $ | 0.00 | 0.06 | 0.03 | regressed, 1st hour (dev retries) |
+| Failed share of Modal $ | 0.0% | 53.5% | 4.2% | regressed, 1st hour (dev retries) |
+| CPU used of requested | 96.5% | 143.5% | 95.1% | ok |
+| Jobs over memory request | 100.0% | 33.3% | 16.2% | regressed, 5th hour (3 of 9) |
+| Mean job wall seconds | 148.2 | 105.0 | 78.5 | regressed, 5th hour (job mix) |
+| Tokens per verified result | — | — | 190,905 | insufficient (no merges) |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Single-branch test retries and job mix explain all five regressions.** All 9 jobs ran on `t3/audit-mm-bcma-choice`:
+four exited non-zero (`lint` $0.0165, two `mm` vitest runs $0.0190 and $0.0227 before passing on the third run, and
+`explorer` $0.0002), and all three over-memory jobs were `mm` vitest runs peaking at 7.5 to 7.7 GB on a 4 GiB request
+(0 OOMs). Estimated PT-day Modal spend is $8.05 across 1,085 jobs (138 `typecheck` jobs = $3.58, 44.5% of day spend),
+crossing the $8 hold (under the $10 cap); no Modal-heavy work will be launched until midnight PT.
+
+**Biggest opportunities.** Routing pools to Codex after the Monday 21 December 9:00 PM PT reset saves ~38.0M uncached
+tokens/week (41.7% of uncached tokens). On Modal, `typecheck` remains the largest single spend (44.5% of 19 December
+dollars); `@typescript/native-preview` (14 to 38 s) still awaits the owner (`fb-31e9b10077b2327be28c76ae`).
+
+**Live probe (9:00 PM PT) and branch drift.** `onco.jlast.io` (`/` and `/ops`) returned HTTP 200; `/build-id.txt`
+returned `b654f3a13` (HTTP 200, ancestor of `main` `765477415`, 0 Explorer changes on `main`). Hosted Convex `overview`,
+`searchClaims` (`pembrolizumab`, 165 KB) and `searchEntities` (`breast`, 17 KB) succeeded, and all five fixed `aiSearch`
+questions parsed via `google/gemini-2.5-flash` (0/5 fallbacks, 3.17 to 7.93 s; HPV no wrong endpoint; ctDNA ok).
+`fork/main` (`093890840`, `t3/audit-mm-bcma-choice`, 13 files including `packages/convex-explorer/src/evalGraphLinks.ts`)
+is 1 commit ahead of local `main` and PR 571 (`765477415`, 0 behind); coordinator asked to fast-forward local `main` and
+PR 571, redeploy Explorer for `evalGraphLinks.ts`, and land this review delta. Next 2-hour live probe is due at 11:00 PM PT.
+
 
 

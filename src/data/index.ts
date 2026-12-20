@@ -217,6 +217,7 @@ import { papersPool584, linksPool584 } from "./papers-cohorts-pool584-2026-12-19
 import { papersPool585 } from "./papers-tnbc-subtypes-pool585-2026-12";
 import { papersPool577 } from "./papers-cohorts-pool577-2026-12-19";
 import { papersPool581, trialsPool581 } from "./papers-ablation-pool581-2026-12-19";
+import { trialsPool587, papersPool587 } from "./papers-neovax-rcc-2026-12-19";
 import { papersPool583, trialsPool583 } from "./papers-trials-pool583-2026-12-19";
 import { papersWave82Pool457 } from "./papers-wave82-pool457";
 import { wave11BreastBackfillKeyPapers, wave11BreastBackfillPapers } from "./wave11-breast-backfill-papers";
@@ -851,6 +852,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...papersPool585,
   ...papersPool577,
   ...papersPool581, ...trialsPool581,
+  ...trialsPool587, ...papersPool587,
   ...trialsPool583, ...papersPool583,
   ...papersWave82Pool457,
   ...trialsPool502, ...papersPool502,

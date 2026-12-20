@@ -1,0 +1,36 @@
+{
+  "pmid": "35771891",
+  "reviewedBy": "Antigravity (Gemini)",
+  "groups": {
+    "Intravenous iron isomaltoside": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "intravenous iron isomaltoside infusion",
+      "evidence": "Forty patients were randomised to receive either intravenous iron isomaltoside infusion (treatment group, n = 20) or usual care (control group, n = 20) (Fig 1)."
+    },
+    "Usual preoperative care": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "usual care",
+      "evidence": "Forty patients were randomised to receive either intravenous iron isomaltoside infusion (treatment group, n = 20) or usual care (control group, n = 20) (Fig 1)."
+    }
+  },
+  "endpoints": {
+    "Perioperative packed red blood cell transfusion": {
+      "decision": "none"
+    },
+    "Any postoperative surgical complication": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any | 11 (55%) | 8 (40%) | 0.342"
+    },
+    "Grade 3 postoperative surgical complication": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "3 | 1 | 0 | "
+    },
+    "Days alive and at home within 30 days after surgery (DAH30)": {
+      "decision": "none"
+    }
+  }
+}

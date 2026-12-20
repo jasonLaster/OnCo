@@ -48,7 +48,9 @@ describe("Explorer build id", () => {
     try {
       const outDir = await buildPackage();
       expect(readFileSync(join(outDir, "build-id.txt"), "utf8")).toBe(`${SHA}\n`);
-      expect(existsSync(join(outDir, "index.html"))).toBe(true);
+      expect(existsSync(join(outDir, "app.html"))).toBe(true);
+      expect(existsSync(join(outDir, "evals.html"))).toBe(true);
+      expect(existsSync(join(outDir, "index.html"))).toBe(false);
       const report = "reports/targets.html";
       expect(readFileSync(join(outDir, report), "utf8")).toBe(readFileSync(join(root, "public", report), "utf8"));
     } finally {
@@ -71,7 +73,7 @@ describe("Explorer build id", () => {
       rewrites: { source: string; destination: string }[];
       headers: { source: string; headers: { key: string; value: string }[] }[];
     };
-    const spa = vercel.rewrites.find(r => r.destination === "/index.html")!;
+    const spa = vercel.rewrites.find(r => r.destination === "/app.html")!;
     const matches = (path: string) => new RegExp(`^${spa.source}$`).test(path);
     expect(matches("/build-id.txt")).toBe(false);
     expect(matches("/unknown-route")).toBe(true);
@@ -110,6 +112,6 @@ describe("Explorer public reports", () => {
     expect(matches("/evals")[0]?.destination).toBe("/evals.html");
     expect(matches("/research")[0]?.destination).toBe("/legacy.html");
     expect(matches("/ask")[0]?.destination).toBe("/legacy.html");
-    expect(matches("/reports/targets-other").map(r => r.destination)).toEqual(["/index.html"]);
+    expect(matches("/reports/targets-other").map(r => r.destination)).toEqual(["/app.html"]);
   });
 });

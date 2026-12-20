@@ -18,14 +18,14 @@ const LEGACY_REDIRECTS: [RegExp, (m: RegExpMatchArray) => string][] = [
 
 export default defineConfig({
   base: "/",
-  build: { rollupOptions: { input: ["index.html", "evals.html", "legacy.html"] } },
+  build: { rollupOptions: { input: ["app.html", "evals.html", "legacy.html"] } },
   plugins: [
     react(),
     buildIdPlugin(),
     {
       name: "unified-editorial-reader",
       configureServer(server) {
-        const indexHtmlPath = resolve(import.meta.dirname, "index.html");
+        const indexHtmlPath = resolve(import.meta.dirname, "app.html");
         server.middlewares.use(async (req, res, next) => {
           const url = req.url ?? "/";
           const parsed = new URL(url, "http://127.0.0.1");
@@ -88,7 +88,7 @@ export default defineConfig({
                 /* Fall back to client-rendered dev shell if SSR fails. */
               }
             }
-            req.url = "/index.html";
+            req.url = "/app.html";
           }
           next();
         });

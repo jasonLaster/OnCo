@@ -774,13 +774,15 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ["41611341-os-hr-claim", "41611341-os-hr", [
     stratum(
       "37641544-os-pdl1-low-hr",
-      "Prespecified PD-L1 below 1% or indeterminate subgroup in the earlier TASUKI-52 overall survival cut; its unstratified hazard ratio points in the same direction as the overall result while its confidence interval crosses no effect and no interaction test was reported.",
-      { analysis: "Exploratory unstratified subgroup hazard ratio from the earlier TASUKI-52 overall survival cut without formal interaction testing." },
+      "PD-L1 below 1% or indeterminate",
+      { subgroup, analysis: "Exploratory unstratified subgroup hazard ratio from the earlier TASUKI-52 overall survival cut without formal interaction testing." },
+      "Unstratified subgroup hazard ratio in the earlier TASUKI-52 overall survival cut; its point estimate points in the same direction as the overall result while its confidence interval crosses no effect and no interaction test was reported.",
     ),
     stratum(
       "37641544-os-pdl1-high-hr",
-      "Prespecified PD-L1 50% or higher subgroup in the earlier TASUKI-52 overall survival cut; its unstratified hazard ratio points in the same direction as the overall result while its confidence interval crosses no effect and no interaction test was reported.",
-      { analysis: "Exploratory unstratified subgroup hazard ratio from the earlier TASUKI-52 overall survival cut without formal interaction testing." },
+      "PD-L1 50% or higher",
+      { subgroup, analysis: "Exploratory unstratified subgroup hazard ratio from the earlier TASUKI-52 overall survival cut without formal interaction testing." },
+      "Unstratified subgroup hazard ratio in the earlier TASUKI-52 overall survival cut; its point estimate points in the same direction as the overall result while its confidence interval crosses no effect and no interaction test was reported.",
     ),
   ]],
   ["aml-admiral-os", "aml-admiral-os-hr-2019", [

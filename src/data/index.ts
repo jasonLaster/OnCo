@@ -96,6 +96,7 @@ import { papersWave76Pool438 } from "./papers-wave76-pool438";
 import { papersWave77Pool439 } from "./papers-wave77-pool439";
 import { papersWave77Pool440, trialsWave77Pool440 } from "./papers-wave77-pool440";
 import { breast579 } from "./papers-pool579-breast-2026-12-19";
+import { papersPool588 } from "./papers-pool588-breast-2026-12-20";
 import { icon8, icon8AndIspyPapers } from "./papers-icon8-ispy2-2026-12";
 import { papersWave78Pool443 } from "./papers-wave78-pool443";
 import { papersWave77Pool441 } from "./papers-wave77-pool441";
@@ -740,6 +741,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...papersWave77Pool439, ...trialsWave77Pool440, ...papersWave77Pool440, ...papersWave77Pool441, ...papersWave78Pool442,
   icon8, ...icon8AndIspyPapers,
   ...breast579,
+  ...papersPool588,
   ...papersWave78Pool443, ...papersWave78Pool444,
   ...papersWave79Pool445, ...papersWave79Pool446, ...papersWave79Pool447,
   ...papersWave80Pool450,

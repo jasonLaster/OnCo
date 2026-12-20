@@ -1,0 +1,80 @@
+{
+  "pmid": "39277672",
+  "reviewedBy": "Antigravity (Gemini)",
+  "endpoints": {
+    "Modelled pathological complete response after Block A": {
+      "decision": "canonical",
+      "canonical": "pcr",
+      "evidence": "The Block A combination of Dato-DXd and durvalumab graduated only in the HER2−Immune+ subtype, with an estimated pCR rate of 65% (CI: 47%–83%) and P(>Th)>0.99 probability of being superior to the pCR rate threshold of 40% (Figure 2 and Supplementary Table 1)."
+    },
+    "Observed pathological complete response after Block A": {
+      "decision": "canonical",
+      "canonical": "pcr",
+      "evidence": "There were 20 pCRs observed in HER-Immune+ participants of 47 receiving Block A treatment."
+    },
+    "Modelled pathological complete response across Blocks A through C": {
+      "decision": "canonical",
+      "canonical": "pcr",
+      "evidence": "Modelled pCR rates for treatment strategies are estimated using a Bayesian model informed by the timing of pCR assessment and pCR status."
+    },
+    "Observed pathological complete response across Blocks A through C": {
+      "decision": "canonical",
+      "canonical": "pcr",
+      "evidence": "Participants with the Immune+ subtype had the highest pCR rate, with 37 of 47 patients (79%) reaching pCR."
+    },
+    "Grade 3 stomatitis during Block A": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Notably, five patients experienced grade 3 stomatitis (4.7%) and one was diagnosed with persistent grade 4 stomatitis (1.0%), with the majority of these events persisting at the time of surgery."
+    },
+    "Persistent grade 4 stomatitis during Block A": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Notably, five patients experienced grade 3 stomatitis (4.7%) and one was diagnosed with persistent grade 4 stomatitis (1.0%), with the majority of these events persisting at the time of surgery."
+    },
+    "Discontinuation of Dato-DXd due to adverse events during Block A": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "During Block A, 2 patients (1.9%) discontinued Dato-DXd and 5 patients (4.7%) discontinued durvalumab due to due adverse events (Supplementary Table 5)."
+    },
+    "Discontinuation of durvalumab due to adverse events during Block A": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "During Block A, 2 patients (1.9%) discontinued Dato-DXd and 5 patients (4.7%) discontinued durvalumab due to due adverse events (Supplementary Table 5)."
+    },
+    "Grade 3 neutropenia across the entire treatment strategy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Across the entire treatment strategy, additional adverse events emerged during Blocks B and C, shown in bold, including neuropathy (45.2% grade 1 and 7.5% grade 2), hot flushes (28.3% grade 1), neutropenia (1.9% grade 1, 6.6% grade 2, 18.9% grade 3, and 0.9% grade 4), insomnia (20.8% grade 1 and 5.7% grade 2), and anaemia (14.1% grade 1, 4.7% grade 2, and 4.7% grade 3)."
+    },
+    "Grade 4 neutropenia across the entire treatment strategy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Across the entire treatment strategy, additional adverse events emerged during Blocks B and C, shown in bold, including neuropathy (45.2% grade 1 and 7.5% grade 2), hot flushes (28.3% grade 1), neutropenia (1.9% grade 1, 6.6% grade 2, 18.9% grade 3, and 0.9% grade 4), insomnia (20.8% grade 1 and 5.7% grade 2), and anaemia (14.1% grade 1, 4.7% grade 2, and 4.7% grade 3)."
+    },
+    "Adjudicated adrenal insufficiency across the entire treatment strategy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "A total of 12 adrenal insufficiency events were reported. After adjudication by two endocrinologists, 6 were determined to meet criteria for Adrenal insufficiency."
+    },
+    "Pneumonitis across the entire treatment strategy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "There were 3 cases of pneumonitis."
+    }
+  },
+  "groups": {
+    "Dato-DXd plus durvalumab strategy (DD/TCPe/ACPe)": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Dato-DXd and durvalumab Block A arm (DD/TCPe/ACPe strategy)",
+      "evidence": "Between September 2022 and August 2023,108 patients were randomised to I-SPY2.2’s Dato-DXd and durvalumab Block A arm."
+    },
+    "I-SPY2 dynamic control": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "dynamic control",
+      "evidence": "As a comparator to assess the relative efficacy of the sequences of treatments making up the subtype-specific treatment strategies, we constructed a series of subtype-specific dynamic controls modeled from data of patients in I-SPY2."
+    }
+  }
+}

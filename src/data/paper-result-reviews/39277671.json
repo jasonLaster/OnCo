@@ -1,0 +1,71 @@
+{
+  "pmid": "39277671",
+  "reviewedBy": "Antigravity (Gemini)",
+  "endpoints": {
+    "Observed pathological complete response across complete treatment strategy": {
+      "decision": "canonical",
+      "canonical": "pcr",
+      "evidence": "A total of 37 pCRs (38.1%) were observed in the arm over the complete treatment strategy, of which 18 occurred after Block A (48.7%), 13 after Block B (35.1%), and 6 after Block C (16.2%),(Supplementary Figure 1.)."
+    },
+    "Modelled pathological complete response across Blocks A through C": {
+      "decision": "canonical",
+      "canonical": "pcr",
+      "evidence": "In this analysis, the pCR rate of the treatment strategy is estimated using a Bayesian model informed by the timing of pCR assessment and pCR status."
+    },
+    "Observed pathological complete response across Blocks A through C": {
+      "decision": "canonical",
+      "canonical": "pcr",
+      "evidence": "The highest pCR rate was seen in the HER2-Immune+ subtype, where 27 of 46 patients (59%) achieved pCR."
+    },
+    "Grade 3 nausea during Block A": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Notably, there were 3 cases of grade 3 nausea (3%), 2 cases of grade 3 fatigue (2%), 2 cases of grade 3 stomatitis (2%) and 1 case of grade 3 rash (1%). No grade 4 or 5 events were noted in Block A."
+    },
+    "Grade 3 stomatitis during Block A": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Notably, there were 3 cases of grade 3 nausea (3%), 2 cases of grade 3 fatigue (2%), 2 cases of grade 3 stomatitis (2%) and 1 case of grade 3 rash (1%). No grade 4 or 5 events were noted in Block A."
+    },
+    "Discontinuation of Dato-DXd due to adverse events during Block A": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "In Block A, no patients discontinued Dato-DXd due to adverse events, although adverse events led to holds in 6 patients (5.8%), and 9 patients (8.7%) underwent Dato-DXd dose modifications due to adverse events (Supplementary Table 4)."
+    },
+    "Grade 3 neutropenia across the entire treatment strategy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Additional adverse events emerged during Blocks B (in bold on the list of adverse events on the y axis) and C, including neuropathy (48%, 38% grade 1, 8% grade 2, 1% grade 3, 1% grade 4), and neutropenia (22%, 5% grade 1, 5% grade 2, 11% grade 3, and 2% grade 4)."
+    },
+    "Grade 4 neutropenia across the entire treatment strategy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Additional adverse events emerged during Blocks B (in bold on the list of adverse events on the y axis) and C, including neuropathy (48%, 38% grade 1, 8% grade 2, 1% grade 3, 1% grade 4), and neutropenia (22%, 5% grade 1, 5% grade 2, 11% grade 3, and 2% grade 4)."
+    },
+    "Adrenal insufficiency across the entire treatment strategy": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Adrenal insufficiency was seen in 4 patients, with onset in 3 patients during Block B, and 1 patient during block C."
+    }
+  },
+  "groups": {
+    "Dato-DXd strategy (D/TCPe/ACPe)": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Dato-DXd Block A arm (D/TCPe/ACPe strategy)",
+      "evidence": "Of the 358 participants randomised to the trial, 103 were randomised to receive Dato-DXd in the first treatment block of I-SPY2.2 (Block A)."
+    },
+    "Dato-DXd strategy (D/T/AC)": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Dato-DXd Block A arm (D/T/AC strategy)",
+      "evidence": "This created the following sequences of treatment administered by RPS subtype: D/T/AC in HR+HER2-Immune-DRD−; D/TCPe/ACPe in HR-HER2-Immune-DRD−; D/TCPe/ACPe in HER-2Immune+; D/TCPe/ACPe and D/TC/ACPe in HER2-Immune-DRD+."
+    },
+    "I-SPY2 dynamic control": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "dynamic control",
+      "evidence": "Modelled rates (solid lines in Figure 4) are compared against subtype-specific ‘dynamic controls’ constructed from I-SPY 2 data."
+    }
+  }
+}

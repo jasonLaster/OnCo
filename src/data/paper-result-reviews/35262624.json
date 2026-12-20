@@ -1,0 +1,35 @@
+{
+  "pmid": "35262624",
+  "reviewedBy": "gemini-4-neon",
+  "groups": {
+    "HIPEC": {
+      "decision": "arm",
+      "record": "lim-ovarian-hipec",
+      "arm": "Cytoreductive surgery plus intraoperative cisplatin HIPEC (75 mg/m2, 41.5 °C, 90 min)",
+      "evidence": "Of the 184 Korean women who underwent randomization, 92 were randomized to the HIPEC group (median age, 52.0 years; IQR, 46.0-59.5 years) and 92 to the control group (median age, 53.5 years; IQR, 47.5-61.0 years)."
+    },
+    "Control": {
+      "decision": "arm",
+      "record": "lim-ovarian-hipec",
+      "arm": "Cytoreductive surgery without HIPEC",
+      "evidence": "Of the 184 Korean women who underwent randomization, 92 were randomized to the HIPEC group (median age, 52.0 years; IQR, 46.0-59.5 years) and 92 to the control group (median age, 53.5 years; IQR, 47.5-61.0 years)."
+    }
+  },
+  "endpoints": {
+    "Grade 3 or 4 electrolyte disturbance": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Electrolyte disturbance (74 [80.4%] vs 41 [44.6%]; P < .001) was prevalent as a grade 3 or 4 adverse event in the HIPEC group."
+    },
+    "Any-grade acute kidney injury": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "With regard to any-grade adverse events, increased prothrombin time (75 [81.5%] vs 60 [65.2%]; P = .01) and acute kidney injury (19 [20.7%] vs 6 [6.5%]; P = .005) were prevalent in the HIPEC group compared with the control group."
+    },
+    "Grade 3 or 4 fistula, perforation, or leakage of bowel": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "At least 1 adverse event of any grade occurred in all study participants after randomization until 6 weeks after the last chemotherapy (Table 2)."
+    }
+  }
+}

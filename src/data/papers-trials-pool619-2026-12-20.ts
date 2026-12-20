@@ -55,12 +55,32 @@ export const trialsPool619: TrialInput[] = [
     setting: "Nonmetastatic unfavorable-risk prostate cancer (clinical stage T1b to T4N0M0): six months of androgen deprivation therapy and external-beam radiation therapy with or without ten cycles of docetaxel",
     tldr: "This phase 3 trial randomly assigned 350 men with nonmetastatic unfavorable-risk prostate cancer to hormone suppression and radiotherapy with or without docetaxel. A secondary analysis identified baseline clinical factors linked to early biochemical recurrence.",
     summary: "DFCI 05-043 enrolled 350 men with nonmetastatic unfavorable-risk prostate cancer across academic and community centres in the United States, Australia, and New Zealand between September 2005 and January 2015. Participants were randomly assigned 1:1 to six months of androgen deprivation therapy plus 73.7 Gy radiotherapy alone or with ten cycles of docetaxel. The 2023 JAMA Network Open secondary analysis evaluated baseline clinical predictors of time to prostate-specific antigen failure across the 350-patient cohort.",
-    cancers: ["prostate"],
+    cancers: ["prostate", "prostate-high-risk", "prostate-intermediate-risk"],
     drugs: ["docetaxel"],
-    keyPapers: ["paper-sayan-dfci-05-043-psa-failure-jama-netw-open-2023"],
+    yearReported: 2021,
+    result: "Primary endpoint overall survival was negative: 89 deaths (44 versus 45), hazard ratio 0.99 (95% CI 0.65 to 1.51; P = 0.98), ten-year OS 72% versus 74%.",
+    keyPapers: [
+      "paper-sayan-dfci-05-043-psa-failure-jama-netw-open-2023",
+      "paper-damico-adt-rt-docetaxel-prostate-2021",
+    ],
     links: [
       { label: "ClinicalTrials.gov NCT00116142", url: "https://clinicaltrials.gov/study/NCT00116142" },
+      { label: "Primary overall survival report (J Clin Oncol 2021)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8425842/" },
       { label: "Secondary PSA failure analysis, JAMA Network Open", url: "https://doi.org/10.1001/jamanetworkopen.2023.36390" },
+    ],
+    arms: [
+      {
+        name: "ADT + RT + docetaxel",
+        role: "experimental",
+        description: "Six months of androgen deprivation therapy plus external beam radiotherapy (73.7 Gy) plus 10 cycles of docetaxel (three cycles at 60 mg/m2 every 3 weeks before RT and seven weekly cycles at 20 mg/m2 during RT).",
+        n: 175,
+      },
+      {
+        name: "ADT + RT",
+        role: "active-comparator",
+        description: "Six months of androgen deprivation therapy plus external beam radiotherapy (73.7 Gy).",
+        n: 175,
+      },
     ],
   },
 ];

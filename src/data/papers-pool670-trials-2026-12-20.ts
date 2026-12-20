@@ -1,4 +1,4 @@
-import type { PaperInput, TrialInput } from "@/lib/schema";
+import type { PaperInput } from "@/lib/schema";
 
 export const papersPool670: PaperInput[] = [
   {
@@ -87,7 +87,7 @@ export const papersPool670: PaperInput[] = [
     ],
     cancers: ["prostate", "prostate-high-risk", "prostate-intermediate-risk"],
     drugs: ["docetaxel"],
-    trials: ["nct00116142"],
+    trials: ["dfci-05-043"],
     links: [
       { label: "Full text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8425842/" },
       { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/34197181/" },
@@ -201,47 +201,6 @@ export const papersPool670: PaperInput[] = [
       { stage: "Caravaggio analysis set", n: 1155 },
       { stage: "Incidental VTE stratum", n: 230 },
       { stage: "Symptomatic VTE stratum", n: 925 }
-    ]
-  }
-];
-
-export const trialsPool670: TrialInput[] = [
-  {
-    kind: "trial",
-    id: "nct00116142",
-    asOf: "2026-12-20",
-    name: "NCT00116142 (ADT + RT with or without docetaxel in unfavourable-risk prostate cancer)",
-    nct: "NCT00116142",
-    phase: "3",
-    status: "negative",
-    yearReported: 2021,
-    sponsor: "Dana-Farber Cancer Institute",
-    enrolled: 350,
-    enrolledBasis: "randomised",
-    setting: "Nonmetastatic T1c to T4N0M0 unfavourable-risk prostate cancer: 6 months ADT + RT with or without 10 cycles of docetaxel",
-    tldr: "Adding docetaxel to six months of hormone therapy and radiotherapy did not improve overall survival in 350 men with nonmetastatic unfavourable-risk prostate cancer after a median 10.2 years of follow-up.",
-    summary: "NCT00116142 was a multicentre phase 3 randomised controlled trial sponsored by Dana-Farber Cancer Institute that assigned 350 men with nonmetastatic unfavourable-risk prostate cancer 1:1 to six months of androgen deprivation therapy and external beam radiotherapy with or without ten cycles of docetaxel. At a median follow-up of 10.2 years, overall survival did not differ significantly between arms (hazard ratio 0.99, P = 0.98; ten-year survival 72% versus 74%), though fewer radiation-induced second cancers occurred in the docetaxel arm (1 versus 8 events).",
-    result: "Primary endpoint overall survival was negative: 89 deaths (44 versus 45), hazard ratio 0.99 (95% CI 0.65 to 1.51; P = 0.98), ten-year OS 72% versus 74%.",
-    keyPapers: ["paper-damico-adt-rt-docetaxel-prostate-2021"],
-    cancers: ["prostate", "prostate-high-risk", "prostate-intermediate-risk"],
-    drugs: ["docetaxel"],
-    links: [
-      { label: "ClinicalTrials.gov (NCT00116142)", url: "https://clinicaltrials.gov/study/NCT00116142" },
-      { label: "Full text (J Clin Oncol 2021)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8425842/" }
-    ],
-    arms: [
-      {
-        name: "ADT + RT + docetaxel",
-        role: "experimental",
-        description: "Six months of androgen deprivation therapy plus external beam radiotherapy (73.7 Gy) plus 10 cycles of docetaxel (three cycles at 60 mg/m2 every 3 weeks before RT and seven weekly cycles at 20 mg/m2 during RT).",
-        n: 175
-      },
-      {
-        name: "ADT + RT",
-        role: "active-comparator",
-        description: "Six months of androgen deprivation therapy plus external beam radiotherapy (73.7 Gy).",
-        n: 175
-      }
     ]
   }
 ];

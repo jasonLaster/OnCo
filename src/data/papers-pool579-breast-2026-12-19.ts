@@ -157,6 +157,10 @@ export const breast579: (TrialInput | PaperInput)[] = [
       {
         "label": "PubMed",
         "url": "https://pubmed.ncbi.nlm.nih.gov/41115255/"
+      },
+      {
+        "label": "Editorial by Yadav and Miller",
+        "url": "https://doi.org/10.1200/JCO-25-02336"
       }
     ]
   },
@@ -310,6 +314,14 @@ export const breast579: (TrialInput | PaperInput)[] = [
       {
         "label": "PubMed",
         "url": "https://pubmed.ncbi.nlm.nih.gov/41449148/"
+      },
+      {
+        "label": "Comment by Rizk and colleagues",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42180933/"
+      },
+      {
+        "label": "Comment by Noguchi and colleagues",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42299279/"
       },
       {
         "label": "ClinicalTrials.gov",

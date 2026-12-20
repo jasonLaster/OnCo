@@ -240,7 +240,7 @@ const designs = {
 export const pool576 = definePool({
   pool: 576, results: batch, additions, designs,
   rules: {
-    kind: r => r.endpointType === "safety" ? "safety" : "rate",
+    kind: () => "rate",
     inference: () => "single-arm",
     uncontrolled: { when: () => true, note: "Without a control group, the study cannot isolate the effect of treatment." },
   },
@@ -340,7 +340,7 @@ export const pool576 = definePool({
       "In the study by Wang and colleagues for heavily pretreated metastatic colorectal cancer, among 6 patients treated with CAR-NK cells with or without checkpoint blockade after lymphodepletion, 5 had cytokine release syndrome."],
     ["41117996-nk-leuk", "nk", "adverse-event",
       "The small expansion pooled two treatment cohorts. The investigators attributed blood count changes to preparatory chemotherapy. Subsequent care varied.",
-      "In the study by Wang and colleagues for heavily pretreated metastatic colorectal cancer, among 6 patients treated with CAR-NK cells with or without checkpoint blockade after lymphodepletion, 4 had grade 3 or 4 leukopenia."],
+      "In the study by Wang and colleagues for heavily pretreated metastatic colorectal cancer, among 6 patients treated with CAR-NK cells with or without checkpoint blockade after lymphodepletion, 4 had grade 3 or 4 leucopenia."],
     ["41117996-nk-lymph", "nk", "adverse-event",
       "The small expansion pooled two treatment cohorts. The investigators attributed blood count changes to preparatory chemotherapy. Subsequent care varied.",
       "In the study by Wang and colleagues for heavily pretreated metastatic colorectal cancer, among 6 patients treated with CAR-NK cells with or without checkpoint blockade after lymphodepletion, 6 had grade 3 or 4 lymphopenia."],

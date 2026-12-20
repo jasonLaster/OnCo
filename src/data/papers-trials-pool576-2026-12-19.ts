@@ -236,6 +236,14 @@ export const papersPool576: PaperInput[] = [
         "url": "https://pubmed.ncbi.nlm.nih.gov/41176543/"
       },
       {
+        "label": "Comment by Smith and colleagues",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42871468/"
+      },
+      {
+        "label": "Comment by Yamasaki and colleagues",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42871856/"
+      },
+      {
         "label": "Journal",
         "url": "https://doi.org/10.1038/s43018-025-01058-2"
       }

@@ -156,7 +156,7 @@ export const pool672 = definePool({
       }
       if (r.id.startsWith("34378365-")) {
         const notes: Record<string, string> = {};
-        if (r.subgroup) {
+        if (r.subgroup && r.subgroup.prespecified !== true) {
           notes.subgroup = "Small regional subgroup from PAOLA-1 not powered for formal hypothesis testing";
         }
         if (r.analysis === "exploratory") {
@@ -267,28 +267,28 @@ export const pool672 = definePool({
       "meteorCabo",
       "overall-survival",
       "This was a retrospective exploratory multivariable biomarker model without multiplicity adjustment.",
-      "In METEOR, in a multi-biomarker multivariable model among 304 cabozantinib-treated patients with advanced clear-cell renal cell carcinoma, high versus low baseline plasma HGF had an overall survival hazard ratio of 2.17 (95% CI 1.41 to 3.35; P < 0.001).",
+      "In METEOR, in a multi-biomarker multivariable model among cabozantinib-treated patients with advanced clear-cell renal cell carcinoma, high versus low baseline plasma HGF had an overall survival hazard ratio of 2.17 (95% CI 1.41 to 3.35; P < 0.001).",
     ],
     [
       "34364385-os-mv-gas6-cabo",
       "meteorCabo",
       "overall-survival",
       "This was a retrospective exploratory multivariable biomarker model without multiplicity adjustment.",
-      "In METEOR, in a multi-biomarker multivariable model among 304 cabozantinib-treated patients with advanced clear-cell renal cell carcinoma, high versus low baseline plasma GAS6 had an overall survival hazard ratio of 1.62 (95% CI 1.08 to 2.42; P = 0.02).",
+      "In METEOR, in a multi-biomarker multivariable model among cabozantinib-treated patients with advanced clear-cell renal cell carcinoma, high versus low baseline plasma GAS6 had an overall survival hazard ratio of 1.62 (95% CI 1.08 to 2.42; P = 0.02).",
     ],
     [
       "34364385-os-mv-vegf-cabo",
       "meteorCabo",
       "overall-survival",
       "This was a retrospective exploratory multivariable biomarker model without multiplicity adjustment.",
-      "In METEOR, in a multi-biomarker multivariable model among 304 cabozantinib-treated patients with advanced clear-cell renal cell carcinoma, high versus low baseline plasma VEGF had an overall survival hazard ratio of 1.62 (95% CI 1.04 to 2.53; P = 0.03).",
+      "In METEOR, in a multi-biomarker multivariable model among cabozantinib-treated patients with advanced clear-cell renal cell carcinoma, high versus low baseline plasma VEGF had an overall survival hazard ratio of 1.62 (95% CI 1.04 to 2.53; P = 0.03).",
     ],
     [
       "34378365-pfs-inv-hr",
       "paolaJp",
       "progression-free-survival",
       "The Japan subset was small, was not powered for formal hypothesis testing, and the confidence interval reaches no effect.",
-      "In the PAOLA-1 Japan subset of 24 patients with newly diagnosed advanced ovarian cancer, the hazard ratio for investigator-assessed progression-free survival with maintenance olaparib plus bevacizumab versus placebo plus bevacizumab was 0.34 (95% CI 0.11 to 1.00; 16 events).",
+      "In the prespecified PAOLA-1 Japan subset of 24 patients with newly diagnosed advanced ovarian cancer, the hazard ratio for investigator-assessed progression-free survival with maintenance olaparib plus bevacizumab versus placebo plus bevacizumab was 0.34 (95% CI 0.11 to 1.00; 16 events).",
     ],
     [
       "34378365-pfs-bicr-hr",

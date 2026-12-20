@@ -188,7 +188,7 @@ export const pool674 = definePool({
     inference: (r) => {
       if (r.groupBasis === "single-group") return "rate-description";
       if (r.endpointType === "safety") return "rate-description";
-      if (r.subgroup || r.analysis === "exploratory") return "randomized-subgroup";
+      if (r.subgroup) return "randomized-subgroup";
       return "randomized-comparison";
     },
     applicability: (r) => {
@@ -555,7 +555,7 @@ export const pool674 = definePool({
       "alcanza",
       "objective-response",
       "alcanzaFinal",
-      "In the ALCANZA final analysis for previously treated CD30-positive cutaneous T-cell lymphoma (median follow-up 45.9 months), objective response occurred in 65.6% (42 of 64) with brentuximab vedotin versus 20.3% (13 of 64) with physician's choice (P < 0.001).",
+      "In an exploratory analysis of overall response, which was not prespecified in ALCANZA, patients with previously treated CD30-positive cutaneous T-cell lymphoma had a median follow-up of 45.9 months. Objective response occurred in 65.6% (42 of 64) with brentuximab vedotin versus 20.3% (13 of 64) with physician's choice (P < 0.001).",
     ],
     [
       "34507350-cr-itt",

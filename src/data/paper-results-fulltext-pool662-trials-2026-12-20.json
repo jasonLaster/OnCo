@@ -1,0 +1,1982 @@
+{
+  "33763699": [
+    {
+      "id": "p662-tmm2-pfs-hr",
+      "cohort": "p662-tmm2-itt",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival by independent review committee",
+      "endpointType": "clinical",
+      "population": "TOURMALINE-MM2 intention-to-treat population: transplant-ineligible newly diagnosed multiple myeloma (ixazomib-Rd n = 351 vs placebo-Rd n = 354)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.83,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.676,
+        "upper": 1.018
+      },
+      "group": "Ixazomib plus lenalidomide and dexamethasone",
+      "referenceGroup": "Placebo plus lenalidomide and dexamethasone",
+      "nAnalysed": 705,
+      "followUp": {
+        "statistic": "median",
+        "value": 53.3,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.073,
+        "test": "stratified log-rank test",
+        "sidedness": "two-sided"
+      },
+      "endpointDefinition": "Time from randomization to first documentation of disease progression or death of any cause, assessed by a blinded independent review committee. Primary endpoint tested at two-sided alpha = 0.04; median follow-up 53.3 months (ixazomib-Rd) and 55.8 months (placebo-Rd); 169 vs 209 PFS events.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8462404/",
+        "location": "Results › Efficacy",
+        "text": "Median follow-up for PFS was 53.3 and 55.8 months in the ixazomib-Rd and placebo-Rd arms, respectively. With 169 and 209 independent review committee–assessed PFS events in the ixazomib-Rd and placebo-Rd arms, respectively (supplemental Table 2), median PFS was 35.3 vs 21.8 months (HR, 0.830; 95% CI, 0.676-1.018; P = .073) (Figure 2A)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "Between May 17, 2013 and December 29, 2015, 705 patients from 157 sites in 8 countries in Europe, North America, and Asia-Pacific were enrolled (Figure 1), 351 patients were assigned to ixazomib-Rd, and 354 patients were assigned to placebo-Rd."
+      }
+    },
+    {
+      "id": "p662-tmm2-pfs-med",
+      "cohort": "p662-tmm2-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Median progression-free survival by independent review committee",
+      "endpointType": "clinical",
+      "population": "TOURMALINE-MM2 intention-to-treat population: transplant-ineligible newly diagnosed multiple myeloma (ixazomib-Rd n = 351 vs placebo-Rd n = 354)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "timeOrigin": "randomization",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "followUp": {
+        "statistic": "median",
+        "value": 53.3,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Ixazomib plus lenalidomide and dexamethasone",
+          "median": 35.3,
+          "n": 351
+        },
+        {
+          "group": "Placebo plus lenalidomide and dexamethasone",
+          "median": 21.8,
+          "n": 354
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8462404/",
+        "location": "Results › Efficacy",
+        "text": "Median follow-up for PFS was 53.3 and 55.8 months in the ixazomib-Rd and placebo-Rd arms, respectively. With 169 and 209 independent review committee–assessed PFS events in the ixazomib-Rd and placebo-Rd arms, respectively (supplemental Table 2), median PFS was 35.3 vs 21.8 months (HR, 0.830; 95% CI, 0.676-1.018; P = .073) (Figure 2A)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "Between May 17, 2013 and December 29, 2015, 705 patients from 157 sites in 8 countries in Europe, North America, and Asia-Pacific were enrolled (Figure 1), 351 patients were assigned to ixazomib-Rd, and 354 patients were assigned to placebo-Rd."
+      }
+    },
+    {
+      "id": "p662-tmm2-os-hr",
+      "cohort": "p662-tmm2-itt",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "TOURMALINE-MM2 intention-to-treat population: transplant-ineligible newly diagnosed multiple myeloma (ixazomib-Rd n = 351 vs placebo-Rd n = 354)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.998,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.79,
+        "upper": 1.261
+      },
+      "group": "Ixazomib plus lenalidomide and dexamethasone",
+      "referenceGroup": "Placebo plus lenalidomide and dexamethasone",
+      "nAnalysed": 705,
+      "nEvents": 284,
+      "followUp": {
+        "statistic": "median",
+        "value": 58,
+        "unit": "months"
+      },
+      "endpointDefinition": "Prespecified key secondary endpoint (formal testing not performed after primary PFS missed significance). Median OS not reached in either arm; 136 deaths in ixazomib-Rd and 148 in placebo-Rd.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8462404/",
+        "location": "Results › Efficacy",
+        "text": "Median OS was not reached in either arm (HR, 0.998; 95% CI, 0.790-1.261) after a median follow-up of ∼58 months, and with 284 patients having died, 136 and 148 patients in the ixazomib-Rd and placebo-Rd arms, respectively (Figure 3)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "Between May 17, 2013 and December 29, 2015, 705 patients from 157 sites in 8 countries in Europe, North America, and Asia-Pacific were enrolled (Figure 1), 351 patients were assigned to ixazomib-Rd, and 354 patients were assigned to placebo-Rd."
+      }
+    },
+    {
+      "id": "p662-tmm2-cr",
+      "cohort": "p662-tmm2-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response including stringent complete response",
+      "endpointType": "clinical",
+      "population": "TOURMALINE-MM2 intention-to-treat population (ixazomib-Rd n = 351 vs placebo-Rd n = 354)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Confirmed best response per IMWG criteria",
+      "groups": [
+        {
+          "group": "Ixazomib plus lenalidomide and dexamethasone",
+          "numerator": 90,
+          "denominator": 351,
+          "percent": 25.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 21.2,
+            "upper": 30.5
+          }
+        },
+        {
+          "group": "Placebo plus lenalidomide and dexamethasone",
+          "numerator": 50,
+          "denominator": 354,
+          "percent": 14.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 10.7,
+            "upper": 18.2
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "test": "stratified Cochran-Mantel-Haenszel chi-square test",
+        "sidedness": "two-sided",
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8462404/",
+        "location": "Table 2.",
+        "text": "CR including sCR | 90 (25.6) (21.2-30.5) | 50 (14.1) (10.7-18.2) | 2.10 (1.43-3.09) | <.001"
+      },
+      "contextHeader": {
+        "location": "Table 2.",
+        "text": " | Ixazomib-Rd (N = 351), n (%) (exact 95% CI) | Placebo-Rd (N = 354), n (%) (exact 95% CI) | OR (95% CI) | P"
+      }
+    },
+    {
+      "id": "p662-tmm2-vgpr",
+      "cohort": "p662-tmm2-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Very good partial response or better",
+      "endpointType": "clinical",
+      "population": "TOURMALINE-MM2 intention-to-treat population (ixazomib-Rd n = 351 vs placebo-Rd n = 354)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Confirmed best response (CR + VGPR including sCR) per IMWG criteria",
+      "groups": [
+        {
+          "group": "Ixazomib plus lenalidomide and dexamethasone",
+          "numerator": 221,
+          "denominator": 351,
+          "percent": 63,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 57.7,
+            "upper": 68
+          }
+        },
+        {
+          "group": "Placebo plus lenalidomide and dexamethasone",
+          "numerator": 169,
+          "denominator": 354,
+          "percent": 47.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 42.4,
+            "upper": 53.1
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "test": "stratified Cochran-Mantel-Haenszel chi-square test",
+        "sidedness": "two-sided",
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8462404/",
+        "location": "Table 2.",
+        "text": "CR + VGPR (including sCR) | 221 (63.0) (57.7-68.0) | 169 (47.7) (42.4-53.1) | 1.87 (1.38-2.53) | <.001"
+      },
+      "contextHeader": {
+        "location": "Table 2.",
+        "text": " | Ixazomib-Rd (N = 351), n (%) (exact 95% CI) | Placebo-Rd (N = 354), n (%) (exact 95% CI) | OR (95% CI) | P"
+      }
+    },
+    {
+      "id": "p662-tmm2-orr",
+      "cohort": "p662-tmm2-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Overall response rate",
+      "endpointType": "clinical",
+      "population": "TOURMALINE-MM2 intention-to-treat population (ixazomib-Rd n = 351 vs placebo-Rd n = 354)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Confirmed best response (CR + PR + VGPR including sCR) per IMWG criteria",
+      "groups": [
+        {
+          "group": "Ixazomib plus lenalidomide and dexamethasone",
+          "numerator": 288,
+          "denominator": 351,
+          "percent": 82.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 77.6,
+            "upper": 85.9
+          }
+        },
+        {
+          "group": "Placebo plus lenalidomide and dexamethasone",
+          "numerator": 282,
+          "denominator": 354,
+          "percent": 79.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 75.1,
+            "upper": 83.7
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.436,
+        "test": "stratified Cochran-Mantel-Haenszel chi-square test",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8462404/",
+        "location": "Table 2.",
+        "text": "ORR (CR + PR + VGPR [including sCR]) | 288 (82.1) (77.6-85.9) | 282 (79.7) (75.1-83.7) | 1.16 (0.79-1.70) | .436"
+      },
+      "contextHeader": {
+        "location": "Table 2.",
+        "text": " | Ixazomib-Rd (N = 351), n (%) (exact 95% CI) | Placebo-Rd (N = 354), n (%) (exact 95% CI) | OR (95% CI) | P"
+      }
+    },
+    {
+      "id": "p662-tmm2-dor",
+      "cohort": "p662-tmm2-resp",
+      "kind": "median-time-to-event",
+      "endpoint": "Duration of response",
+      "endpointType": "clinical",
+      "population": "TOURMALINE-MM2 evaluable responding patients (ixazomib-Rd n = 287 vs placebo-Rd n = 281)",
+      "analysisUnit": "patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "first-response",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Ixazomib plus lenalidomide and dexamethasone",
+          "median": 50.6,
+          "n": 287,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 39.98,
+            "upper": "not-estimable"
+          }
+        },
+        {
+          "group": "Placebo plus lenalidomide and dexamethasone",
+          "median": 37.5,
+          "n": 281,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 25.69,
+            "upper": 50.27
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8462404/",
+        "location": "Results › Efficacy",
+        "text": "Among 287 and 281 evaluable responding patients in the ixazomib-Rd and placebo-Rd arms, 112 (39.0%) and 141 (50.2%) had relapsed/progressed or died at data cutoff; median duration of response was 50.6 (95% CI, 39.98-not estimable) vs 37.5 (95% CI, 25.69-50.27) months."
+      }
+    },
+    {
+      "id": "p662-tmm2-mrd-itt",
+      "cohort": "p662-tmm2-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Minimal residual disease negativity rate in the ITT population",
+      "endpointType": "surrogate",
+      "population": "TOURMALINE-MM2 intention-to-treat population (ixazomib-Rd n = 351 vs placebo-Rd n = 354)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Flow cytometry at 10^-5 sensitivity (bone marrow aspirates taken from 28.8% vs 17.5% of ITT patients)",
+      "groups": [
+        {
+          "group": "Ixazomib plus lenalidomide and dexamethasone",
+          "percent": 15.1,
+          "denominator": 351
+        },
+        {
+          "group": "Placebo plus lenalidomide and dexamethasone",
+          "percent": 6.8,
+          "denominator": 354
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8462404/",
+        "location": "Results › Efficacy",
+        "text": "Bone marrow aspirates were taken from 28.8% and 17.5% of patients in the ixazomib-Rd and placebo-Rd arms, respectively, for MRD evaluation. Of these patients, 52.5% and 38.7% were MRD-negative by flow cytometry (Table 2), corresponding to overall MRD-negative rates in the ITT population of 15.1% and 6.8%, respectively."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "Between May 17, 2013 and December 29, 2015, 705 patients from 157 sites in 8 countries in Europe, North America, and Asia-Pacific were enrolled (Figure 1), 351 patients were assigned to ixazomib-Rd, and 354 patients were assigned to placebo-Rd."
+      }
+    },
+    {
+      "id": "p662-tmm2-ttp",
+      "cohort": "p662-tmm2-itt",
+      "kind": "relative-effect",
+      "endpoint": "Time to progression",
+      "endpointType": "clinical",
+      "population": "TOURMALINE-MM2 intention-to-treat population (ixazomib-Rd n = 351 vs placebo-Rd n = 354)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.738,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.589,
+        "upper": 0.925
+      },
+      "group": "Ixazomib plus lenalidomide and dexamethasone",
+      "referenceGroup": "Placebo plus lenalidomide and dexamethasone",
+      "nAnalysed": 705,
+      "hypothesisTest": {
+        "pValue": 0.008,
+        "test": "stratified log-rank test",
+        "sidedness": "two-sided"
+      },
+      "endpointDefinition": "Median TTP 45.8 vs 26.8 months; non-inferential secondary endpoint (not type I error protected).",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8462404/",
+        "location": "Results › Efficacy",
+        "text": "The median TTP was 45.8 vs 26.8 months (HR, 0.738; 95% CI, 0.589-0.925; P = .008) with ixazomib-Rd vs placebo-Rd (supplemental Figure 2)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "Between May 17, 2013 and December 29, 2015, 705 patients from 157 sites in 8 countries in Europe, North America, and Asia-Pacific were enrolled (Figure 1), 351 patients were assigned to ixazomib-Rd, and 354 patients were assigned to placebo-Rd."
+      }
+    },
+    {
+      "id": "p662-tmm2-pfs2",
+      "cohort": "p662-tmm2-itt",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival 2",
+      "endpointType": "clinical",
+      "population": "TOURMALINE-MM2 intention-to-treat population (ixazomib-Rd n = 351 vs placebo-Rd n = 354)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.859,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.684,
+        "upper": 1.078
+      },
+      "group": "Ixazomib plus lenalidomide and dexamethasone",
+      "referenceGroup": "Placebo plus lenalidomide and dexamethasone",
+      "nAnalysed": 705,
+      "hypothesisTest": {
+        "pValue": 0.189,
+        "test": "stratified log-rank test",
+        "sidedness": "two-sided"
+      },
+      "endpointDefinition": "Time from randomization to second disease progression on subsequent line of anticancer therapy or death of any cause; median PFS2 63.2 vs 52.2 months.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8462404/",
+        "location": "Results › Efficacy",
+        "text": "Median PFS2 was 63.2 vs 52.2 months (HR, 0.859; 95% CI, 0.684-1.078; P = .189) (supplemental Figure 3)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "Between May 17, 2013 and December 29, 2015, 705 patients from 157 sites in 8 countries in Europe, North America, and Asia-Pacific were enrolled (Figure 1), 351 patients were assigned to ixazomib-Rd, and 354 patients were assigned to placebo-Rd."
+      }
+    },
+    {
+      "id": "p662-tmm2-pain",
+      "cohort": "p662-tmm2-pain",
+      "kind": "observed-proportion",
+      "endpoint": "Pain response rate",
+      "endpointType": "patient-reported",
+      "population": "TOURMALINE-MM2 patients with BPI-SF worst pain score >= 4 at baseline (ixazomib-Rd n = 190 vs placebo-Rd n = 195)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "At least 30% reduction from baseline in BPI-SF worst pain score over the last 24 hours without increased analgesic use for 2 consecutive measurements >= 28 days apart",
+      "groups": [
+        {
+          "group": "Ixazomib plus lenalidomide and dexamethasone",
+          "numerator": 96,
+          "denominator": 190,
+          "percent": 50.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 43.2,
+            "upper": 57.8
+          }
+        },
+        {
+          "group": "Placebo plus lenalidomide and dexamethasone",
+          "numerator": 100,
+          "denominator": 195,
+          "percent": 51.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 44,
+            "upper": 58.5
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.92,
+        "test": "stratified Cochran-Mantel-Haenszel chi-square test",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8462404/",
+        "location": "Table 2.",
+        "text": "Pain response, † n/N (%) | 96/190 (50.5) (43.2-57.8) | 100/195 (51.3) (44.0-58.5) | 0.98 (0.66-1.46) | .920"
+      },
+      "contextHeader": {
+        "location": "Table 2.",
+        "text": " | Ixazomib-Rd (N = 351), n (%) (exact 95% CI) | Placebo-Rd (N = 354), n (%) (exact 95% CI) | OR (95% CI) | P"
+      }
+    },
+    {
+      "id": "p662-tmm2-pfs-hrcyto",
+      "cohort": "p662-tmm2-itt",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival in expanded high-risk cytogenetics subgroup",
+      "endpointType": "clinical",
+      "population": "TOURMALINE-MM2 prespecified subgroup with expanded high-risk cytogenetics (del(17p), t(4;14), t(14;16), or amp(1q21))",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.506,
+        "upper": 0.941
+      },
+      "group": "Ixazomib plus lenalidomide and dexamethasone",
+      "referenceGroup": "Placebo plus lenalidomide and dexamethasone",
+      "subgroup": {
+        "definition": "Expanded high-risk cytogenetics: del(17p), t(4;14), t(14;16), or amp(1q21)",
+        "basis": "measured-characteristic",
+        "containedIn": "TOURMALINE-MM2 intention-to-treat population"
+      },
+      "hypothesisTest": {
+        "pValue": 0.019,
+        "test": "stratified log-rank test",
+        "sidedness": "two-sided"
+      },
+      "missingData": "Subgroup arm sample sizes and event counts are not printed in the main text (38.2% vs 41.2% had expanded high-risk cytogenetics at baseline). Tested in parallel across 3 subgroups at total alpha = 0.01 using Hochberg multiplicity correction; P = 0.019 did not meet the threshold.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8462404/",
+        "location": "Results › Efficacy",
+        "text": "In the 3 prespecified subgroups for which the study was designed for statistical testing in parallel, median PFS was 23.8 vs 18.0 months (HR, 0.690; 95% CI, 0.506-0.941; P = .019) in patients with expanded high-risk cytogenetics, 41.4 vs 26.2 months (HR, 0.799; 95% CI, 0.608-1.049; P = .106) in patients aged <75 years, and 31.8 vs 30.8 months (HR, 0.992; 95% CI, 0.754-1.305; P = .955) in patients with CrCl > 60 mL/min (supplemental Figure 1)."
+      }
+    },
+    {
+      "id": "p662-tmm2-pfs-age75",
+      "cohort": "p662-tmm2-itt",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival in patients aged under 75 years",
+      "endpointType": "clinical",
+      "population": "TOURMALINE-MM2 prespecified subgroup aged <75 years",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.799,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.608,
+        "upper": 1.049
+      },
+      "group": "Ixazomib plus lenalidomide and dexamethasone",
+      "referenceGroup": "Placebo plus lenalidomide and dexamethasone",
+      "subgroup": {
+        "definition": "Age <75 years",
+        "basis": "measured-characteristic",
+        "containedIn": "TOURMALINE-MM2 intention-to-treat population"
+      },
+      "hypothesisTest": {
+        "pValue": 0.106,
+        "test": "stratified log-rank test",
+        "sidedness": "two-sided"
+      },
+      "missingData": "Subgroup arm sample sizes and event counts are not printed in the main text.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8462404/",
+        "location": "Results › Efficacy",
+        "text": "In the 3 prespecified subgroups for which the study was designed for statistical testing in parallel, median PFS was 23.8 vs 18.0 months (HR, 0.690; 95% CI, 0.506-0.941; P = .019) in patients with expanded high-risk cytogenetics, 41.4 vs 26.2 months (HR, 0.799; 95% CI, 0.608-1.049; P = .106) in patients aged <75 years, and 31.8 vs 30.8 months (HR, 0.992; 95% CI, 0.754-1.305; P = .955) in patients with CrCl > 60 mL/min (supplemental Figure 1)."
+      }
+    },
+    {
+      "id": "p662-tmm2-pfs-crcl60",
+      "cohort": "p662-tmm2-itt",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival in patients with creatinine clearance >60 mL/min",
+      "endpointType": "clinical",
+      "population": "TOURMALINE-MM2 prespecified subgroup with baseline CrCl >60 mL/min",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.992,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.754,
+        "upper": 1.305
+      },
+      "group": "Ixazomib plus lenalidomide and dexamethasone",
+      "referenceGroup": "Placebo plus lenalidomide and dexamethasone",
+      "subgroup": {
+        "definition": "Baseline creatinine clearance >60 mL/min",
+        "basis": "measured-characteristic",
+        "containedIn": "TOURMALINE-MM2 intention-to-treat population"
+      },
+      "hypothesisTest": {
+        "pValue": 0.955,
+        "test": "stratified log-rank test",
+        "sidedness": "two-sided"
+      },
+      "missingData": "Subgroup arm sample sizes and event counts are not printed in the main text.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8462404/",
+        "location": "Results › Efficacy",
+        "text": "In the 3 prespecified subgroups for which the study was designed for statistical testing in parallel, median PFS was 23.8 vs 18.0 months (HR, 0.690; 95% CI, 0.506-0.941; P = .019) in patients with expanded high-risk cytogenetics, 41.4 vs 26.2 months (HR, 0.799; 95% CI, 0.608-1.049; P = .106) in patients aged <75 years, and 31.8 vs 30.8 months (HR, 0.992; 95% CI, 0.754-1.305; P = .955) in patients with CrCl > 60 mL/min (supplemental Figure 1)."
+      }
+    },
+    {
+      "id": "p662-tmm2-ae-g3",
+      "cohort": "p662-tmm2-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any grade >= 3 treatment-emergent adverse event",
+      "endpointType": "safety",
+      "population": "TOURMALINE-MM2 safety population (ixazomib-Rd n = 354 vs placebo-Rd n = 349)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent adverse events across study treatment",
+      "groups": [
+        {
+          "group": "Ixazomib plus lenalidomide and dexamethasone",
+          "numerator": 312,
+          "denominator": 354,
+          "percent": 88.1
+        },
+        {
+          "group": "Placebo plus lenalidomide and dexamethasone",
+          "numerator": 284,
+          "denominator": 349,
+          "percent": 81.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8462404/",
+        "location": "Table 3.",
+        "text": "Any grade ≥3 TEAE, n (%) | 312 (88.1) | 284 (81.4)"
+      },
+      "contextHeader": {
+        "location": "Table 3.",
+        "text": " | Ixazomib-Rd (N = 354) | Placebo-Rd (N = 349)"
+      }
+    },
+    {
+      "id": "p662-tmm2-ae-sae",
+      "cohort": "p662-tmm2-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any serious treatment-emergent adverse event",
+      "endpointType": "safety",
+      "population": "TOURMALINE-MM2 safety population (ixazomib-Rd n = 354 vs placebo-Rd n = 349)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Serious treatment-emergent adverse events across study treatment",
+      "groups": [
+        {
+          "group": "Ixazomib plus lenalidomide and dexamethasone",
+          "numerator": 233,
+          "denominator": 354,
+          "percent": 65.8
+        },
+        {
+          "group": "Placebo plus lenalidomide and dexamethasone",
+          "numerator": 218,
+          "denominator": 349,
+          "percent": 62.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8462404/",
+        "location": "Table 3.",
+        "text": "Any serious TEAE, n (%) | 233 (65.8) | 218 (62.5)"
+      },
+      "contextHeader": {
+        "location": "Table 3.",
+        "text": " | Ixazomib-Rd (N = 354) | Placebo-Rd (N = 349)"
+      }
+    },
+    {
+      "id": "p662-tmm2-ae-disc-full",
+      "cohort": "p662-tmm2-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-emergent adverse event resulting in discontinuation of the full study drug regimen",
+      "endpointType": "safety",
+      "population": "TOURMALINE-MM2 safety population (ixazomib-Rd n = 354 vs placebo-Rd n = 349)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "TEAEs resulting in discontinuation of the full study drug regimen",
+      "groups": [
+        {
+          "group": "Ixazomib plus lenalidomide and dexamethasone",
+          "numerator": 124,
+          "denominator": 354,
+          "percent": 35
+        },
+        {
+          "group": "Placebo plus lenalidomide and dexamethasone",
+          "numerator": 94,
+          "denominator": 349,
+          "percent": 26.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8462404/",
+        "location": "Table 3.",
+        "text": "TEAE resulting in dose discontinuation of the full study drug regimen, n (%) | 124 (35.0) | 94 (26.9)"
+      },
+      "contextHeader": {
+        "location": "Table 3.",
+        "text": " | Ixazomib-Rd (N = 354) | Placebo-Rd (N = 349)"
+      }
+    },
+    {
+      "id": "p662-tmm2-ae-disc-any",
+      "cohort": "p662-tmm2-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-emergent adverse event resulting in discontinuation of at least 1 agent",
+      "endpointType": "safety",
+      "population": "TOURMALINE-MM2 safety population (ixazomib-Rd n = 354 vs placebo-Rd n = 349)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "TEAEs resulting in discontinuation of >= 1 of the 3 agents in the study drug regimen",
+      "groups": [
+        {
+          "group": "Ixazomib plus lenalidomide and dexamethasone",
+          "numerator": 160,
+          "denominator": 354,
+          "percent": 45.2
+        },
+        {
+          "group": "Placebo plus lenalidomide and dexamethasone",
+          "numerator": 108,
+          "denominator": 349,
+          "percent": 30.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8462404/",
+        "location": "Table 3.",
+        "text": "TEAE resulting in discontinuation of ≥1 of the 3 agents in the study drug regimen, n (%) | 160 (45.2) | 108 (30.9)"
+      },
+      "contextHeader": {
+        "location": "Table 3.",
+        "text": " | Ixazomib-Rd (N = 354) | Placebo-Rd (N = 349)"
+      }
+    },
+    {
+      "id": "p662-tmm2-ae-death",
+      "cohort": "p662-tmm2-safety",
+      "kind": "observed-proportion",
+      "endpoint": "On-study deaths",
+      "endpointType": "safety",
+      "population": "TOURMALINE-MM2 safety population (ixazomib-Rd n = 354 vs placebo-Rd n = 349)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "On-study deaths (5 of 27 vs 4 of 22 considered treatment-related)",
+      "groups": [
+        {
+          "group": "Ixazomib plus lenalidomide and dexamethasone",
+          "numerator": 27,
+          "denominator": 354,
+          "percent": 7.6
+        },
+        {
+          "group": "Placebo plus lenalidomide and dexamethasone",
+          "numerator": 22,
+          "denominator": 349,
+          "percent": 6.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8462404/",
+        "location": "Table 3.",
+        "text": "On-study deaths, n (%) | 27 (7.6) | 22 (6.3)"
+      },
+      "contextHeader": {
+        "location": "Table 3.",
+        "text": " | Ixazomib-Rd (N = 354) | Placebo-Rd (N = 349)"
+      }
+    }
+  ],
+  "33769862": [
+    {
+      "id": "p662-ml-pfs-her2e",
+      "cohort": "p662-ml-pam50",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival in PAM50 HER2-enriched subtype",
+      "endpointType": "clinical",
+      "population": "Pooled MONALEESA-2, -3, and -7 PAM50 biomarker cohort, HER2-enriched subtype (n = 147)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "reader": "local",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.39,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.25,
+        "upper": 0.6
+      },
+      "group": "Ribociclib plus endocrine therapy",
+      "referenceGroup": "Placebo plus endocrine therapy",
+      "nAnalysed": 147,
+      "subgroup": {
+        "definition": "PAM50 HER2-enriched intrinsic subtype",
+        "basis": "measured-characteristic",
+        "containedIn": "Pooled MONALEESA-2, -3, and -7 PAM50 biomarker cohort (N = 1,160)"
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "test": "multivariable Cox proportional hazards regression (descriptive, unadjusted)",
+        "sidedness": "two-sided",
+        "relation": "less-than"
+      },
+      "endpointDefinition": "Multivariable Cox model adjusted for clinical-pathologic variables; absolute median PFS difference 10.9 months. PAM50-by-treatment interaction P = 0.045.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8196091/",
+        "location": "RESULTS › Treatment Benefit Based on Intrinsic Subtype",
+        "text": "Patients with HER2E (HR, 0.39; 95% CI, 0.25 to 0.60; P < .001), LumB (HR, 0.52; 95% CI, 0.38 to 0.72; P < .001), LumA (HR, 0.63; 95% CI, 0.49 to 0.83; P < .001), and normal-like (HR, 0.47; 95% CI, 0.30 to 0.72; P < .001) subtypes all derived substantial benefit from RIB (Fig 3; Table 2)."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "Subtype distribution was LumA, 46.7% (n = 542); LumB, 24.0% (n = 278); normal-like, 14.0% (n = 163); HER2E, 12.7% (n = 147); and basal-like, 2.6% (n = 30; Fig 1A)."
+      }
+    },
+    {
+      "id": "p662-ml-pfs-lumb",
+      "cohort": "p662-ml-pam50",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival in PAM50 luminal B subtype",
+      "endpointType": "clinical",
+      "population": "Pooled MONALEESA-2, -3, and -7 PAM50 biomarker cohort, luminal B subtype (n = 278)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "reader": "local",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.52,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.38,
+        "upper": 0.72
+      },
+      "group": "Ribociclib plus endocrine therapy",
+      "referenceGroup": "Placebo plus endocrine therapy",
+      "nAnalysed": 278,
+      "subgroup": {
+        "definition": "PAM50 luminal B intrinsic subtype",
+        "basis": "measured-characteristic",
+        "containedIn": "Pooled MONALEESA-2, -3, and -7 PAM50 biomarker cohort (N = 1,160)"
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "test": "multivariable Cox proportional hazards regression (descriptive, unadjusted)",
+        "sidedness": "two-sided",
+        "relation": "less-than"
+      },
+      "endpointDefinition": "Multivariable Cox model adjusted for clinical-pathologic variables; absolute median PFS difference 9.4 months. PAM50-by-treatment interaction P = 0.045.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8196091/",
+        "location": "RESULTS › Treatment Benefit Based on Intrinsic Subtype",
+        "text": "Patients with HER2E (HR, 0.39; 95% CI, 0.25 to 0.60; P < .001), LumB (HR, 0.52; 95% CI, 0.38 to 0.72; P < .001), LumA (HR, 0.63; 95% CI, 0.49 to 0.83; P < .001), and normal-like (HR, 0.47; 95% CI, 0.30 to 0.72; P < .001) subtypes all derived substantial benefit from RIB (Fig 3; Table 2)."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "Subtype distribution was LumA, 46.7% (n = 542); LumB, 24.0% (n = 278); normal-like, 14.0% (n = 163); HER2E, 12.7% (n = 147); and basal-like, 2.6% (n = 30; Fig 1A)."
+      }
+    },
+    {
+      "id": "p662-ml-pfs-luma",
+      "cohort": "p662-ml-pam50",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival in PAM50 luminal A subtype",
+      "endpointType": "clinical",
+      "population": "Pooled MONALEESA-2, -3, and -7 PAM50 biomarker cohort, luminal A subtype (n = 542)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "reader": "local",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.63,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.49,
+        "upper": 0.83
+      },
+      "group": "Ribociclib plus endocrine therapy",
+      "referenceGroup": "Placebo plus endocrine therapy",
+      "nAnalysed": 542,
+      "subgroup": {
+        "definition": "PAM50 luminal A intrinsic subtype",
+        "basis": "measured-characteristic",
+        "containedIn": "Pooled MONALEESA-2, -3, and -7 PAM50 biomarker cohort (N = 1,160)"
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "test": "multivariable Cox proportional hazards regression (descriptive, unadjusted)",
+        "sidedness": "two-sided",
+        "relation": "less-than"
+      },
+      "endpointDefinition": "Multivariable Cox model adjusted for clinical-pathologic variables; absolute median PFS difference 10.1 months. PAM50-by-treatment interaction P = 0.045.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8196091/",
+        "location": "RESULTS › Treatment Benefit Based on Intrinsic Subtype",
+        "text": "Patients with HER2E (HR, 0.39; 95% CI, 0.25 to 0.60; P < .001), LumB (HR, 0.52; 95% CI, 0.38 to 0.72; P < .001), LumA (HR, 0.63; 95% CI, 0.49 to 0.83; P < .001), and normal-like (HR, 0.47; 95% CI, 0.30 to 0.72; P < .001) subtypes all derived substantial benefit from RIB (Fig 3; Table 2)."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "Subtype distribution was LumA, 46.7% (n = 542); LumB, 24.0% (n = 278); normal-like, 14.0% (n = 163); HER2E, 12.7% (n = 147); and basal-like, 2.6% (n = 30; Fig 1A)."
+      }
+    },
+    {
+      "id": "p662-ml-pfs-normal",
+      "cohort": "p662-ml-pam50",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival in PAM50 normal-like subtype",
+      "endpointType": "clinical",
+      "population": "Pooled MONALEESA-2, -3, and -7 PAM50 biomarker cohort, normal-like subtype (n = 163)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "reader": "local",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.47,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.3,
+        "upper": 0.72
+      },
+      "group": "Ribociclib plus endocrine therapy",
+      "referenceGroup": "Placebo plus endocrine therapy",
+      "nAnalysed": 163,
+      "subgroup": {
+        "definition": "PAM50 normal-like intrinsic subtype",
+        "basis": "measured-characteristic",
+        "containedIn": "Pooled MONALEESA-2, -3, and -7 PAM50 biomarker cohort (N = 1,160)"
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "test": "multivariable Cox proportional hazards regression (descriptive, unadjusted)",
+        "sidedness": "two-sided",
+        "relation": "less-than"
+      },
+      "endpointDefinition": "Multivariable Cox model adjusted for clinical-pathologic variables; absolute median PFS difference 11.2 months. PAM50-by-treatment interaction P = 0.045.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8196091/",
+        "location": "RESULTS › Treatment Benefit Based on Intrinsic Subtype",
+        "text": "Patients with HER2E (HR, 0.39; 95% CI, 0.25 to 0.60; P < .001), LumB (HR, 0.52; 95% CI, 0.38 to 0.72; P < .001), LumA (HR, 0.63; 95% CI, 0.49 to 0.83; P < .001), and normal-like (HR, 0.47; 95% CI, 0.30 to 0.72; P < .001) subtypes all derived substantial benefit from RIB (Fig 3; Table 2)."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "Subtype distribution was LumA, 46.7% (n = 542); LumB, 24.0% (n = 278); normal-like, 14.0% (n = 163); HER2E, 12.7% (n = 147); and basal-like, 2.6% (n = 30; Fig 1A)."
+      }
+    },
+    {
+      "id": "p662-ml-pfs-basal",
+      "cohort": "p662-ml-pam50",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival in PAM50 basal-like subtype",
+      "endpointType": "clinical",
+      "population": "Pooled MONALEESA-2, -3, and -7 PAM50 biomarker cohort, basal-like subtype (n = 30)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "reader": "local",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 1.15,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.46,
+        "upper": 2.83
+      },
+      "group": "Ribociclib plus endocrine therapy",
+      "referenceGroup": "Placebo plus endocrine therapy",
+      "nAnalysed": 30,
+      "subgroup": {
+        "definition": "PAM50 basal-like intrinsic subtype",
+        "basis": "measured-characteristic",
+        "containedIn": "Pooled MONALEESA-2, -3, and -7 PAM50 biomarker cohort (N = 1,160)"
+      },
+      "hypothesisTest": {
+        "pValue": 0.77,
+        "test": "multivariable Cox proportional hazards regression (descriptive, unadjusted)",
+        "sidedness": "two-sided"
+      },
+      "endpointDefinition": "Multivariable Cox model adjusted for clinical-pathologic variables. PAM50-by-treatment interaction P = 0.045.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8196091/",
+        "location": "RESULTS › Treatment Benefit Based on Intrinsic Subtype",
+        "text": "Patients with the basal-like subtype (n = 30) did not derive benefit from RIB (HR, 1.15; 95% CI, 0.46 to 2.83; P = .77). The interaction test between PAM50 and treatment arm was statistically significant (P = .045)."
+      }
+    },
+    {
+      "id": "p662-ml-orr-her2e",
+      "cohort": "p662-ml-pam50",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate in PAM50 HER2-enriched subtype",
+      "endpointType": "clinical",
+      "population": "Pooled MONALEESA-2, -3, and -7 PAM50 biomarker cohort, HER2-enriched subtype",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "assessment": "Objective response rate across pooled MONALEESA trials",
+      "subgroup": {
+        "definition": "PAM50 HER2-enriched intrinsic subtype",
+        "basis": "measured-characteristic",
+        "containedIn": "Pooled MONALEESA-2, -3, and -7 PAM50 biomarker cohort (N = 1,160)"
+      },
+      "groups": [
+        {
+          "group": "Ribociclib plus endocrine therapy",
+          "percent": 40
+        },
+        {
+          "group": "Placebo plus endocrine therapy",
+          "percent": 9.6
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "test": "chi-square or Fisher exact test (descriptive, unadjusted)",
+        "sidedness": "two-sided",
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8196091/",
+        "location": "RESULTS › ORR Based on Intrinsic Subtype",
+        "text": "The HER2E and LumB subtypes demonstrated a significant increase in ORR with RIB treatment, whereas the other subtypes did not (HER2E: RIB, 40.0%; PBO, 9.6%; P < .001; LumB: RIB, 51.9%; PBO, 29.8%; P < .001; Data Supplement)."
+      }
+    },
+    {
+      "id": "p662-ml-orr-lumb",
+      "cohort": "p662-ml-pam50",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate in PAM50 luminal B subtype",
+      "endpointType": "clinical",
+      "population": "Pooled MONALEESA-2, -3, and -7 PAM50 biomarker cohort, luminal B subtype",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "assessment": "Objective response rate across pooled MONALEESA trials",
+      "subgroup": {
+        "definition": "PAM50 luminal B intrinsic subtype",
+        "basis": "measured-characteristic",
+        "containedIn": "Pooled MONALEESA-2, -3, and -7 PAM50 biomarker cohort (N = 1,160)"
+      },
+      "groups": [
+        {
+          "group": "Ribociclib plus endocrine therapy",
+          "percent": 51.9
+        },
+        {
+          "group": "Placebo plus endocrine therapy",
+          "percent": 29.8
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "test": "chi-square or Fisher exact test (descriptive, unadjusted)",
+        "sidedness": "two-sided",
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8196091/",
+        "location": "RESULTS › ORR Based on Intrinsic Subtype",
+        "text": "The HER2E and LumB subtypes demonstrated a significant increase in ORR with RIB treatment, whereas the other subtypes did not (HER2E: RIB, 40.0%; PBO, 9.6%; P < .001; LumB: RIB, 51.9%; PBO, 29.8%; P < .001; Data Supplement)."
+      }
+    }
+  ],
+  "33788415": [
+    {
+      "id": "p662-imscin-pk-ctrough",
+      "cohort": "p662-imscin-pk",
+      "kind": "continuous-summary",
+      "endpoint": "Cycle 1 serum trough concentration (Ctrough) geometric mean",
+      "endpointType": "biomarker",
+      "population": "IMscin001 Part 1 noncompartmental PK-evaluable population: platinum-pretreated, CIT-naive advanced or metastatic NSCLC (N = 57)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "measure": "Cycle 1 Ctrough geometric mean",
+      "measureUnit": "ug/mL",
+      "timepoint": "Cycle 1 trough",
+      "groups": [
+        {
+          "group": "Cohort 1: SC atezolizumab 1800 mg thigh once",
+          "n": 13,
+          "summary": {
+            "statistic": "geometric-mean",
+            "value": 121
+          }
+        },
+        {
+          "group": "Cohort 2: SC atezolizumab 1200 mg thigh q2w",
+          "n": 14,
+          "summary": {
+            "statistic": "geometric-mean",
+            "value": 83.2
+          }
+        },
+        {
+          "group": "Cohort 3: SC atezolizumab 1800 mg abdomen q3w",
+          "n": 30,
+          "summary": {
+            "statistic": "geometric-mean",
+            "value": 97.3
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8518371/",
+        "location": "Table 2",
+        "text": "Ctrough GM, μg/mL (%CV) | 121 (42.8) | 83.2 (43.1) | 97.3 (43.0)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Cycle 1 PK Parameters | Cohort 1 Atezolizumab SC 1800 mg (thigh) (n = 13) | Cohort 2 Atezolizumab SC 1200 mg (thigh) (n = 14) | Cohort 3 Atezolizumab SC 1800 mg (abdomen) (n = 30)"
+      }
+    },
+    {
+      "id": "p662-imscin-ae-g34-all",
+      "cohort": "p662-imscin-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or 4 adverse events across all cohorts",
+      "endpointType": "safety",
+      "population": "IMscin001 Part 1 safety-evaluable population: platinum-pretreated, CIT-naive advanced or metastatic NSCLC (N = 67; SC cycles 1-3 followed by IV atezolizumab)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3/4 adverse events per NCI-CTCAE v5.0 across SC and subsequent IV dosing",
+      "groups": [
+        {
+          "group": "Subcutaneous followed by intravenous atezolizumab (all cohorts)",
+          "numerator": 14,
+          "denominator": 67,
+          "percent": 20.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8518371/",
+        "location": "Results › Safety",
+        "text": "Overall, 57 patients (85.1%) had ≥1 AE, including 14 (20.9%) who experienced grade 3/4 and 4 (6.0%) who experienced grade 5 (fatal) events."
+      },
+      "context": {
+        "location": "Results › Study Population and Demographics",
+        "text": "A total of 67 patients (intent‐to‐treat population) was enrolled in part 1: 13 patients in cohort 1, 15 in cohort 2, and 39 in cohort 3 (Figure 1). All patients were evaluable for safety (safety‐evaluable population)."
+      }
+    },
+    {
+      "id": "p662-imscin-trae-g34-all",
+      "cohort": "p662-imscin-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-related grade 3 or 4 adverse events across all cohorts",
+      "endpointType": "safety",
+      "population": "IMscin001 Part 1 safety-evaluable population: platinum-pretreated, CIT-naive advanced or metastatic NSCLC (N = 67; SC cycles 1-3 followed by IV atezolizumab)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-related grade 3/4 adverse events per NCI-CTCAE v5.0 across SC and subsequent IV dosing",
+      "groups": [
+        {
+          "group": "Subcutaneous followed by intravenous atezolizumab (all cohorts)",
+          "numerator": 8,
+          "denominator": 67,
+          "percent": 11.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8518371/",
+        "location": "Results › Safety",
+        "text": "Forty‐four patients (65.7%) experienced ≥1 treatment‐related AE, of which 8 (11.9%) were grade 3/4. No grade 5 treatment‐related AEs were reported."
+      },
+      "context": {
+        "location": "Results › Study Population and Demographics",
+        "text": "A total of 67 patients (intent‐to‐treat population) was enrolled in part 1: 13 patients in cohort 1, 15 in cohort 2, and 39 in cohort 3 (Figure 1). All patients were evaluable for safety (safety‐evaluable population)."
+      }
+    },
+    {
+      "id": "p662-imscin-ae-g5-all",
+      "cohort": "p662-imscin-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 5 adverse events across all cohorts",
+      "endpointType": "safety",
+      "population": "IMscin001 Part 1 safety-evaluable population: platinum-pretreated, CIT-naive advanced or metastatic NSCLC (N = 67; SC cycles 1-3 followed by IV atezolizumab)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "All-cause grade 5 (fatal) adverse events per NCI-CTCAE v5.0; none were considered treatment-related",
+      "groups": [
+        {
+          "group": "Subcutaneous followed by intravenous atezolizumab (all cohorts)",
+          "numerator": 4,
+          "denominator": 67,
+          "percent": 6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8518371/",
+        "location": "Results › Safety",
+        "text": "Overall, 57 patients (85.1%) had ≥1 AE, including 14 (20.9%) who experienced grade 3/4 and 4 (6.0%) who experienced grade 5 (fatal) events."
+      },
+      "context": {
+        "location": "Results › Study Population and Demographics",
+        "text": "A total of 67 patients (intent‐to‐treat population) was enrolled in part 1: 13 patients in cohort 1, 15 in cohort 2, and 39 in cohort 3 (Figure 1). All patients were evaluable for safety (safety‐evaluable population)."
+      }
+    },
+    {
+      "id": "p662-imscin-ae-disc",
+      "cohort": "p662-imscin-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Adverse events leading to discontinuation of atezolizumab",
+      "endpointType": "safety",
+      "population": "IMscin001 Part 1 safety-evaluable population by dosing cohort (Cohort 1 n = 13, Cohort 2 n = 15, Cohort 3 n = 39)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Adverse events leading to discontinuation of atezolizumab across SC and subsequent IV dosing",
+      "groups": [
+        {
+          "group": "Cohort 1: SC atezolizumab 1800 mg thigh once",
+          "numerator": 0,
+          "denominator": 13,
+          "percent": 0
+        },
+        {
+          "group": "Cohort 2: SC atezolizumab 1200 mg thigh q2w",
+          "numerator": 1,
+          "denominator": 15,
+          "percent": 6.7
+        },
+        {
+          "group": "Cohort 3: SC atezolizumab 1800 mg abdomen then thigh q3w",
+          "numerator": 2,
+          "denominator": 39,
+          "percent": 5.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8518371/",
+        "location": "Table 4",
+        "text": "AE leading to discontinuation of atezolizumab | 0 | 1 (6.7) | 2 (5.1)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": " | Cohort 1 Atezolizumab SC 1800 mg (thigh) (n = 13) | Cohort 2 Atezolizumab SC 1200 mg (thigh) (n = 15) | Cohort 3 Atezolizumab SC 1800 mg (abdomen, then thigh) (n = 39)"
+      }
+    }
+  ],
+  "33792623": [
+    {
+      "id": "p662-r307-pfs-ac",
+      "cohort": "p662-r307-itt",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival by independent review committee (Arm A vs Arm C)",
+      "endpointType": "clinical",
+      "population": "RATIONALE 307 intention-to-treat population: untreated stage IIIB or IV squamous NSCLC (Arm A n = 120 vs Arm C n = 121)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.524,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 0.742
+      },
+      "group": "Tislelizumab plus paclitaxel and carboplatin (Arm A)",
+      "referenceGroup": "Paclitaxel and carboplatin alone (Arm C)",
+      "followUp": {
+        "statistic": "median",
+        "value": 8.6,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "test": "stratified log-rank test",
+        "sidedness": "one-sided",
+        "relation": "less-than"
+      },
+      "endpointDefinition": "IRC-assessed PFS; sequential primary testing (Arm A vs C then Arm B vs C) with one-sided efficacy boundary P = 0.01.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8017481/",
+        "location": "Results",
+        "text": "The median IRC-assessed PFS for arms A, B, and C was 7.6 months (95% CI, 6.0-9.8), 7.6 months (95% CI, 5.8–11.0), and 5.5 months (95% CI, 4.2-5.7), respectively. Stratified HRs were 0.524 (95% CI, 0.370-0.742; P < .001) between arms A and C and 0.478 (95% CI, 0.336-0.679; P < .001) between arms B and C."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between July 30, 2018, and June 13, 2019, 360 patients who met eligibility criteria were randomized into arm A (120 [33.3%]), arm B (119 [33.1%]), or arm C (121 [33.6%]) (Figure 1). Five patients (B, 1; C, 4) were randomized but did not receive study treatment; these patients were included in the ITT population but not the safety analysis set. The median study follow-up time was 8.6 months (95% CI, 8.1-9.0 months)."
+      }
+    },
+    {
+      "id": "p662-r307-pfs-bc",
+      "cohort": "p662-r307-itt",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival by independent review committee (Arm B vs Arm C)",
+      "endpointType": "clinical",
+      "population": "RATIONALE 307 intention-to-treat population: untreated stage IIIB or IV squamous NSCLC (Arm B n = 119 vs Arm C n = 121)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.478,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.336,
+        "upper": 0.679
+      },
+      "group": "Tislelizumab plus nab-paclitaxel and carboplatin (Arm B)",
+      "referenceGroup": "Paclitaxel and carboplatin alone (Arm C)",
+      "followUp": {
+        "statistic": "median",
+        "value": 8.6,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "test": "stratified log-rank test",
+        "sidedness": "one-sided",
+        "relation": "less-than"
+      },
+      "endpointDefinition": "IRC-assessed PFS; sequential primary testing (Arm A vs C then Arm B vs C) with one-sided efficacy boundary P = 0.01.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8017481/",
+        "location": "Results",
+        "text": "The median IRC-assessed PFS for arms A, B, and C was 7.6 months (95% CI, 6.0-9.8), 7.6 months (95% CI, 5.8–11.0), and 5.5 months (95% CI, 4.2-5.7), respectively. Stratified HRs were 0.524 (95% CI, 0.370-0.742; P < .001) between arms A and C and 0.478 (95% CI, 0.336-0.679; P < .001) between arms B and C."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between July 30, 2018, and June 13, 2019, 360 patients who met eligibility criteria were randomized into arm A (120 [33.3%]), arm B (119 [33.1%]), or arm C (121 [33.6%]) (Figure 1). Five patients (B, 1; C, 4) were randomized but did not receive study treatment; these patients were included in the ITT population but not the safety analysis set. The median study follow-up time was 8.6 months (95% CI, 8.1-9.0 months)."
+      }
+    },
+    {
+      "id": "p662-r307-pfs-med",
+      "cohort": "p662-r307-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Median progression-free survival by independent review committee",
+      "endpointType": "clinical",
+      "population": "RATIONALE 307 intention-to-treat population: untreated stage IIIB or IV squamous NSCLC (Arm A n = 120, Arm B n = 119, Arm C n = 121)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "timeOrigin": "randomization",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "followUp": {
+        "statistic": "median",
+        "value": 8.6,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Tislelizumab plus paclitaxel and carboplatin (Arm A)",
+          "median": 7.6,
+          "n": 120,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6,
+            "upper": 9.8
+          }
+        },
+        {
+          "group": "Tislelizumab plus nab-paclitaxel and carboplatin (Arm B)",
+          "median": 7.6,
+          "n": 119,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.8,
+            "upper": 11
+          }
+        },
+        {
+          "group": "Paclitaxel and carboplatin alone (Arm C)",
+          "median": 5.5,
+          "n": 121,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.2,
+            "upper": 5.7
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8017481/",
+        "location": "Results",
+        "text": "The median IRC-assessed PFS for arms A, B, and C was 7.6 months (95% CI, 6.0-9.8), 7.6 months (95% CI, 5.8–11.0), and 5.5 months (95% CI, 4.2-5.7), respectively."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between July 30, 2018, and June 13, 2019, 360 patients who met eligibility criteria were randomized into arm A (120 [33.3%]), arm B (119 [33.1%]), or arm C (121 [33.6%]) (Figure 1). Five patients (B, 1; C, 4) were randomized but did not receive study treatment; these patients were included in the ITT population but not the safety analysis set. The median study follow-up time was 8.6 months (95% CI, 8.1-9.0 months)."
+      }
+    },
+    {
+      "id": "p662-r307-pfs-9m",
+      "cohort": "p662-r307-itt",
+      "kind": "landmark-rate",
+      "endpoint": "9-month progression-free survival rate by independent review committee",
+      "endpointType": "clinical",
+      "population": "RATIONALE 307 intention-to-treat population: untreated stage IIIB or IV squamous NSCLC (Arm A n = 120, Arm B n = 119, Arm C n = 121)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "timeOrigin": "randomization",
+      "estimand": "event-free",
+      "landmark": {
+        "value": 9,
+        "unit": "months"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 8.6,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Tislelizumab plus paclitaxel and carboplatin (Arm A)",
+          "n": 120,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 30.9,
+            "upper": 52.1
+          },
+          "percent": 41.7
+        },
+        {
+          "group": "Tislelizumab plus nab-paclitaxel and carboplatin (Arm B)",
+          "n": 119,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 36.5,
+            "upper": 57.2
+          },
+          "percent": 47.2
+        },
+        {
+          "group": "Paclitaxel and carboplatin alone (Arm C)",
+          "n": 121,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.8,
+            "upper": 26.9
+          },
+          "percent": 17.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8017481/",
+        "location": "Results",
+        "text": "The 9-month PFS rate was 41.7% (95% CI, 30.9-52.1) and 47.2% (95% CI, 36.5-57.2) for arms A and B vs 17.5% (95% CI, 9.8-26.9) for chemotherapy."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between July 30, 2018, and June 13, 2019, 360 patients who met eligibility criteria were randomized into arm A (120 [33.3%]), arm B (119 [33.1%]), or arm C (121 [33.6%]) (Figure 1). Five patients (B, 1; C, 4) were randomized but did not receive study treatment; these patients were included in the ITT population but not the safety analysis set. The median study follow-up time was 8.6 months (95% CI, 8.1-9.0 months)."
+      }
+    },
+    {
+      "id": "p662-r307-pfs-3b-ac",
+      "cohort": "p662-r307-itt",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival in stage IIIB squamous NSCLC (Arm A vs Arm C)",
+      "endpointType": "clinical",
+      "population": "RATIONALE 307 stage IIIB squamous NSCLC subgroup",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.402,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.215,
+        "upper": 0.75
+      },
+      "group": "Tislelizumab plus paclitaxel and carboplatin (Arm A)",
+      "referenceGroup": "Paclitaxel and carboplatin alone (Arm C)",
+      "subgroup": {
+        "definition": "Stage IIIB squamous NSCLC",
+        "basis": "measured-characteristic",
+        "containedIn": "RATIONALE 307 intention-to-treat population"
+      },
+      "missingData": "Subgroup arm sample sizes and event counts are reported in Supplement 1 eTable 3 rather than the main text.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8017481/",
+        "location": "Results",
+        "text": "In patients with stage IIIB disease, the median PFS estimates were 9.8 (arm A), 11.0 (arm B), and 5.6 months (arm C); the risk of disease progression and death was reduced in both arms that contained tislelizumab compared with chemotherapy (arm A vs C: HR, 0.402; 95% CI, 0.215-0.750; arm B vs C: HR, 0.372; 95% CI, 0.202-0.686) (eTable 3 in Supplement 1)."
+      }
+    },
+    {
+      "id": "p662-r307-pfs-3b-bc",
+      "cohort": "p662-r307-itt",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival in stage IIIB squamous NSCLC (Arm B vs Arm C)",
+      "endpointType": "clinical",
+      "population": "RATIONALE 307 stage IIIB squamous NSCLC subgroup",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.372,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.202,
+        "upper": 0.686
+      },
+      "group": "Tislelizumab plus nab-paclitaxel and carboplatin (Arm B)",
+      "referenceGroup": "Paclitaxel and carboplatin alone (Arm C)",
+      "subgroup": {
+        "definition": "Stage IIIB squamous NSCLC",
+        "basis": "measured-characteristic",
+        "containedIn": "RATIONALE 307 intention-to-treat population"
+      },
+      "missingData": "Subgroup arm sample sizes and event counts are reported in Supplement 1 eTable 3 rather than the main text.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8017481/",
+        "location": "Results",
+        "text": "In patients with stage IIIB disease, the median PFS estimates were 9.8 (arm A), 11.0 (arm B), and 5.6 months (arm C); the risk of disease progression and death was reduced in both arms that contained tislelizumab compared with chemotherapy (arm A vs C: HR, 0.402; 95% CI, 0.215-0.750; arm B vs C: HR, 0.372; 95% CI, 0.202-0.686) (eTable 3 in Supplement 1)."
+      }
+    },
+    {
+      "id": "p662-r307-pfs-4-ac",
+      "cohort": "p662-r307-itt",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival in stage IV squamous NSCLC (Arm A vs Arm C)",
+      "endpointType": "clinical",
+      "population": "RATIONALE 307 stage IV squamous NSCLC subgroup",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.376,
+        "upper": 0.862
+      },
+      "group": "Tislelizumab plus paclitaxel and carboplatin (Arm A)",
+      "referenceGroup": "Paclitaxel and carboplatin alone (Arm C)",
+      "subgroup": {
+        "definition": "Stage IV squamous NSCLC",
+        "basis": "measured-characteristic",
+        "containedIn": "RATIONALE 307 intention-to-treat population"
+      },
+      "missingData": "Subgroup arm sample sizes and event counts are reported in Supplement 1 eTable 3 rather than the main text.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8017481/",
+        "location": "Results",
+        "text": "A similar trend was identified in patients with stage IV disease (arm A vs C: 7.6 vs 5.2 months; HR, 0.570; 95% CI, 0.376-0.862; arm B vs C: 7.4 vs 5.2 months; HR, 0.537; 95% CI, 0.350-0.824) (eTable 3 in Supplement 1)."
+      }
+    },
+    {
+      "id": "p662-r307-pfs-4-bc",
+      "cohort": "p662-r307-itt",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival in stage IV squamous NSCLC (Arm B vs Arm C)",
+      "endpointType": "clinical",
+      "population": "RATIONALE 307 stage IV squamous NSCLC subgroup",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "timeOrigin": "randomization",
+      "measure": "hazard-ratio",
+      "estimate": 0.537,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.35,
+        "upper": 0.824
+      },
+      "group": "Tislelizumab plus nab-paclitaxel and carboplatin (Arm B)",
+      "referenceGroup": "Paclitaxel and carboplatin alone (Arm C)",
+      "subgroup": {
+        "definition": "Stage IV squamous NSCLC",
+        "basis": "measured-characteristic",
+        "containedIn": "RATIONALE 307 intention-to-treat population"
+      },
+      "missingData": "Subgroup arm sample sizes and event counts are reported in Supplement 1 eTable 3 rather than the main text.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8017481/",
+        "location": "Results",
+        "text": "A similar trend was identified in patients with stage IV disease (arm A vs C: 7.6 vs 5.2 months; HR, 0.570; 95% CI, 0.376-0.862; arm B vs C: 7.4 vs 5.2 months; HR, 0.537; 95% CI, 0.350-0.824) (eTable 3 in Supplement 1)."
+      }
+    },
+    {
+      "id": "p662-r307-orr",
+      "cohort": "p662-r307-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed objective response rate by independent review committee",
+      "endpointType": "clinical",
+      "population": "RATIONALE 307 intention-to-treat population: untreated stage IIIB or IV squamous NSCLC (Arm A n = 120, Arm B n = 119, Arm C n = 121)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "assessment": "Best confirmed IRC-assessed overall response per RECIST v1.1",
+      "groups": [
+        {
+          "group": "Tislelizumab plus paclitaxel and carboplatin (Arm A)",
+          "percent": 73,
+          "denominator": 120,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 63.6,
+            "upper": 80.3
+          }
+        },
+        {
+          "group": "Tislelizumab plus nab-paclitaxel and carboplatin (Arm B)",
+          "percent": 75,
+          "denominator": 119,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 66,
+            "upper": 82.3
+          }
+        },
+        {
+          "group": "Paclitaxel and carboplatin alone (Arm C)",
+          "percent": 50,
+          "denominator": 121,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 40.4,
+            "upper": 58.8
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8017481/",
+        "location": "Table 2.",
+        "text": "ORR, % (95% CI) | 73 (63.6-80.3) | 75 (66.0-82.3) | 50 (40.4-58.8)"
+      },
+      "contextHeader": {
+        "location": "Table 2.",
+        "text": "Arm A: tislelizumab + PC (n = 120) | Arm B: tislelizumab + nab-PC (n = 119) | Arm C: PC (n = 121)"
+      }
+    },
+    {
+      "id": "p662-r307-dor",
+      "cohort": "p662-r307-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Duration of response by independent review committee",
+      "endpointType": "clinical",
+      "population": "RATIONALE 307 confirmed responders by IRC",
+      "analysisUnit": "patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "reader": "central",
+      "timeOrigin": "first-response",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Tislelizumab plus paclitaxel and carboplatin (Arm A)",
+          "median": 8.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5,
+            "upper": "not-estimable"
+          }
+        },
+        {
+          "group": "Tislelizumab plus nab-paclitaxel and carboplatin (Arm B)",
+          "median": 8.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.3,
+            "upper": "not-estimable"
+          }
+        },
+        {
+          "group": "Paclitaxel and carboplatin alone (Arm C)",
+          "median": 4.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.8,
+            "upper": 4.9
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8017481/",
+        "location": "Results",
+        "text": "The median IRC-assessed DoR was longer with tislelizumab combination therapy (arm A: 8.2 months; 95% CI, 5.0-not estimable; arm B: 8.6 months; 95% CI, 6.3-not estimable) vs chemotherapy (arm C: 4.2 months; 95% CI, 2.8-4.9)."
+      }
+    },
+    {
+      "id": "p662-r307-trae-g3",
+      "cohort": "p662-r307-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade >= 3 treatment-related adverse events",
+      "endpointType": "safety",
+      "population": "RATIONALE 307 safety analysis set (Arm A n = 120, Arm B n = 118, Arm C n = 117)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade >= 3 treatment-related adverse events per NCI-CTCAE v5.0",
+      "groups": [
+        {
+          "group": "Tislelizumab plus paclitaxel and carboplatin (Arm A)",
+          "numerator": 103,
+          "denominator": 120,
+          "percent": 85.8
+        },
+        {
+          "group": "Tislelizumab plus nab-paclitaxel and carboplatin (Arm B)",
+          "numerator": 99,
+          "denominator": 118,
+          "percent": 83.9
+        },
+        {
+          "group": "Paclitaxel and carboplatin alone (Arm C)",
+          "numerator": 94,
+          "denominator": 117,
+          "percent": 80.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8017481/",
+        "location": "Results",
+        "text": "Grade 3 or higher TRAEs occurred in 296 patients (103 [85.8%; A]; 99 [83.9%; B]; 94 [80.3%; C]); grade 3 or higher TRAEs were mostly hematologic in nature and consistent with known chemotherapy AEs.18"
+      },
+      "contextHeader": {
+        "location": "Table 3.",
+        "text": "Tislelizumab + paclitaxel + carboplatin (n = 120) | Tislelizumab + nab-paclitaxel + carboplatin (n = 118) | Paclitaxel + carboplatin (n = 117)"
+      }
+    },
+    {
+      "id": "p662-r307-sae",
+      "cohort": "p662-r307-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Serious treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "RATIONALE 307 safety analysis set (Arm A n = 120, Arm B n = 118, Arm C n = 117)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Serious treatment-emergent adverse events per NCI-CTCAE v5.0",
+      "groups": [
+        {
+          "group": "Tislelizumab plus paclitaxel and carboplatin (Arm A)",
+          "numerator": 44,
+          "denominator": 120,
+          "percent": 36.7
+        },
+        {
+          "group": "Tislelizumab plus nab-paclitaxel and carboplatin (Arm B)",
+          "numerator": 45,
+          "denominator": 118,
+          "percent": 38.1
+        },
+        {
+          "group": "Paclitaxel and carboplatin alone (Arm C)",
+          "numerator": 29,
+          "denominator": 117,
+          "percent": 24.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8017481/",
+        "location": "Results",
+        "text": "Serious TEAEs were reported in 118 patients (44 [36.7%; A]; 45 [38.1%; B]; 29 [24.8%; C])."
+      },
+      "contextHeader": {
+        "location": "Table 3.",
+        "text": "Tislelizumab + paclitaxel + carboplatin (n = 120) | Tislelizumab + nab-paclitaxel + carboplatin (n = 118) | Paclitaxel + carboplatin (n = 117)"
+      }
+    },
+    {
+      "id": "p662-r307-ae-disc",
+      "cohort": "p662-r307-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Discontinuation of any treatment component due to treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "RATIONALE 307 safety analysis set (Arm A n = 120, Arm B n = 118, Arm C n = 117)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "TEAEs leading to discontinuation of any treatment component",
+      "groups": [
+        {
+          "group": "Tislelizumab plus paclitaxel and carboplatin (Arm A)",
+          "numerator": 15,
+          "denominator": 120,
+          "percent": 12.5
+        },
+        {
+          "group": "Tislelizumab plus nab-paclitaxel and carboplatin (Arm B)",
+          "numerator": 35,
+          "denominator": 118,
+          "percent": 29.7
+        },
+        {
+          "group": "Paclitaxel and carboplatin alone (Arm C)",
+          "numerator": 18,
+          "denominator": 117,
+          "percent": 15.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8017481/",
+        "location": "Results",
+        "text": "Discontinuation of any treatment component because of TEAEs was reported in 15 (12.5%; A), 35 (29.7%; B), and 18 patients (15.4%; C); TEAEs leading to permanent discontinuation of tislelizumab were similar between arms A (12 [10.0%]) and B (12 [10.2%])."
+      },
+      "contextHeader": {
+        "location": "Table 3.",
+        "text": "Tislelizumab + paclitaxel + carboplatin (n = 120) | Tislelizumab + nab-paclitaxel + carboplatin (n = 118) | Paclitaxel + carboplatin (n = 117)"
+      }
+    },
+    {
+      "id": "p662-r307-ae-death",
+      "cohort": "p662-r307-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-emergent adverse events leading to death",
+      "endpointType": "safety",
+      "population": "RATIONALE 307 safety analysis set (Arm A n = 120, Arm B n = 118, Arm C n = 117)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "All-cause TEAEs leading to death (6 treatment-related: 1 in Arm A, 2 in Arm B, 3 in Arm C)",
+      "groups": [
+        {
+          "group": "Tislelizumab plus paclitaxel and carboplatin (Arm A)",
+          "numerator": 4,
+          "denominator": 120,
+          "percent": 3.3
+        },
+        {
+          "group": "Tislelizumab plus nab-paclitaxel and carboplatin (Arm B)",
+          "numerator": 5,
+          "denominator": 118,
+          "percent": 4.2
+        },
+        {
+          "group": "Paclitaxel and carboplatin alone (Arm C)",
+          "numerator": 5,
+          "denominator": 117,
+          "percent": 4.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8017481/",
+        "location": "Results",
+        "text": "Treatment-emergent AEs leading to death were similar across all 3 arms (4 [3.3%; A]; 5 [4.2%; B]; 5 [4.3%; C])."
+      },
+      "contextHeader": {
+        "location": "Table 3.",
+        "text": "Tislelizumab + paclitaxel + carboplatin (n = 120) | Tislelizumab + nab-paclitaxel + carboplatin (n = 118) | Paclitaxel + carboplatin (n = 117)"
+      }
+    },
+    {
+      "id": "p662-r307-ae-neut",
+      "cohort": "p662-r307-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade >= 3 decreased neutrophil levels",
+      "endpointType": "safety",
+      "population": "RATIONALE 307 safety analysis set (Arm A n = 120, Arm B n = 118, Arm C n = 117)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade >= 3 decreased neutrophil levels per NCI-CTCAE v5.0",
+      "groups": [
+        {
+          "group": "Tislelizumab plus paclitaxel and carboplatin (Arm A)",
+          "numerator": 62,
+          "denominator": 120,
+          "percent": 51.7
+        },
+        {
+          "group": "Tislelizumab plus nab-paclitaxel and carboplatin (Arm B)",
+          "numerator": 54,
+          "denominator": 118,
+          "percent": 45.8
+        },
+        {
+          "group": "Paclitaxel and carboplatin alone (Arm C)",
+          "numerator": 53,
+          "denominator": 117,
+          "percent": 45.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8017481/",
+        "location": "Table 3.",
+        "text": "Decreased neutrophil levels | 76 (63.3) | 62 (51.7) | 72 (61.0) | 54 (45.8) | 68 (58.1) | 53 (45.3)"
+      },
+      "contextHeader": {
+        "location": "Table 3.",
+        "text": "Tislelizumab + paclitaxel + carboplatin (n = 120) | Tislelizumab + nab-paclitaxel + carboplatin (n = 118) | Paclitaxel + carboplatin (n = 117)"
+      }
+    }
+  ]
+}

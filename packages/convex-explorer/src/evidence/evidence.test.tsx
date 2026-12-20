@@ -4,7 +4,7 @@ import type { Article, ClaimRow, EntityDetail, Row, Slice } from "../api";
 import { annotation } from "../annotations";
 import { DecisionCard, UnifiedBindingCard, UnifiedCohortCard, parseDecisionModel } from "./Cards";
 import { EntityDirectoryRow, PayloadsLensView } from "./EntitiesDirectory";
-import { EntityDossierContent } from "./EntityDossier";
+import { EntityDossierContent, dedupeEdgesById } from "./EntityDossier";
 import { claimFilterForEntity, kindFromSlug, kindSlug, matchPayloadFamily, prevalenceMidpoint } from "./entityModel";
 import { ArgumentFlow } from "./GraphView";
 import { LedgerList } from "./Ledger";
@@ -798,5 +798,250 @@ describe("Evidence reader rendering", () => {
     );
     expect(instHtml).toContain("Newsweek #1");
     expect(instHtml).toContain("MSK-IMPACT / OncoKB");
+  });
+
+  it("matches live cancer facets before aliases, deduplicates edges, hides empty claims links, and renders ADC/access/regulatory/sources", () => {
+    const noop = () => {};
+    const liveFacets = {
+      cancers: [
+        { value: "breast-cancer", label: "Breast cancer", count: 5744 },
+        { value: "nsclc", label: "NSCLC", count: 3102 },
+        { value: "prostate", label: "Prostate", count: 2150 },
+        { value: "colorectal", label: "Colorectal", count: 1592 },
+        { value: "multiple-myeloma", label: "Multiple myeloma", count: 868 },
+      ],
+      subtypes: [],
+      settings: [],
+      stages: [],
+      rcb: [],
+      drugs: [],
+      targets: [],
+      payloads: [],
+      endpoints: [],
+      claimKinds: [],
+      signals: [],
+    };
+    for (const slug of ["nsclc", "prostate", "colorectal", "multiple-myeloma"]) {
+      const spec = claimFilterForEntity(
+        {
+          entityId: slug,
+          kind: "cancer",
+          name: slug,
+          tldr: "",
+          hasFullText: false,
+          resultCount: 0,
+          conflictCount: 0,
+          edgeCount: 0,
+          tags: [],
+        },
+        {},
+        [],
+        liveFacets,
+      );
+      expect(spec?.queryArgs).toMatchObject({ cancer: slug });
+    }
+
+    // Deduplicate connected edges preferring specific relation over generic referenced-by
+    const deduped = dedupeEdgesById([
+      { toId: "carboplatin", toKind: "drug", toName: "Carboplatin", direction: "in", relation: "referenced-by" },
+      { toId: "carboplatin", toKind: "drug", toName: "Carboplatin", direction: "out", relation: "drugs" },
+    ]);
+    expect(deduped).toHaveLength(1);
+    expect(deduped[0]?.relation).toBe("drugs");
+
+    // Drug dossier with real ConjugateComposition, mechanismSteps, dosing.source, regulatoryClaims, access, and curated links
+    const adcDetail: EntityDetail = {
+      entity: {
+        entityId: "trastuzumab-emtansine",
+        kind: "drug",
+        name: "Trastuzumab emtansine (T-DM1)",
+        tldr: "HER2-directed ADC carrying the DM1 tubulin inhibitor.",
+        status: "approved",
+        hasFullText: false,
+        resultCount: 0,
+        conflictCount: 0,
+        edgeCount: 2,
+        tags: [],
+      },
+      payload: {
+        id: "trastuzumab-emtansine",
+        kind: "drug",
+        modality: "ADC",
+        mechanismSteps: ["Binds HER2 on the cell surface", "Releases Lys-MCC-DM1 after lysosomal degradation"],
+        conjugateComposition: {
+          deliveryTargetIds: ["her2"],
+          payloads: [
+            {
+              id: "dm1",
+              chemical: { name: "DM1 (emtansine)", entityId: "dm1" },
+              cargoKind: "small-molecule",
+              mechanism: "Inhibits microtubule polymerisation at the maytansine site.",
+              classIds: ["maytansinoids"],
+              molecularTargets: [{ name: "Beta-tubulin" }],
+              attachedSpecies: "MCC-DM1 linked via lysine",
+              releasedSpecies: [{ chemical: { name: "Lys-MCC-DM1" }, context: "Primary intracellular catabolite" }],
+              loadingObservations: [
+                {
+                  value: "3.5",
+                  unit: "payload-molecules/antibody",
+                  scope: "Mean DAR in commercial product",
+                  method: "UV/Vis",
+                  sources: [{ label: "FDA label", url: "https://www.accessdata.fda.gov/example" }],
+                },
+              ],
+            },
+          ],
+          note: "Non-cleavable thioether linker limits bystander diffusion.",
+        },
+        dosing: {
+          route: "IV infusion",
+          schedule: "3.6 mg/kg every 21 days",
+          source: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=example",
+        },
+        approvals: [{ region: "US", year: "2013", indication: "HER2-positive metastatic breast cancer" }],
+        regulatoryClaims: [
+          {
+            subject: { name: "Kadcyla", type: "product" },
+            claimType: "marketing-authorization",
+            authority: "FDA",
+            jurisdiction: "US",
+            scope: "Adjuvant HER2+ early breast cancer with residual disease",
+            statement: "Approved on KATHERINE invasive DFS.",
+            intendedUse: { diseaseIds: ["breast-her2-positive"], specimen: "HER2 IHC 3+ or ISH+" },
+            effectiveOn: "2019-05-03",
+            checkedOn: "2026-04-01",
+            sources: [{ label: "FDA approval", url: "https://www.fda.gov/example" }],
+          },
+        ],
+        access: [
+          {
+            country: "US",
+            reimbursement: "Covered under Medicare Part B and commercial plans",
+            listPrice: "~$13,000/cycle",
+            assistance: "https://www.genentech-access.com/",
+          },
+        ],
+        links: [{ label: "DailyMed prescribing information", url: "https://dailymed.nlm.nih.gov/example" }],
+      },
+      edgesByKind: {
+        drug: [
+          { toId: "carboplatin", toKind: "drug", toName: "Carboplatin", direction: "in", relation: "referenced-by" },
+          { toId: "carboplatin", toKind: "drug", toName: "Carboplatin", direction: "out", relation: "drugs" },
+        ],
+      },
+      totalEdgesLoaded: 2,
+      linkedPmids: [],
+      paperResults: [],
+    };
+    const adcOverviewHtml = renderToStaticMarkup(
+      <EntityDossierContent
+        data={adcDetail}
+        stats={null}
+        tab="overview"
+        selectedPmid=""
+        claims={[]}
+        claimsTotal={0}
+        claimsLoading={false}
+        claimsSpec={{ queryArgs: { drug: "trastuzumab-emtansine" }, ledgerParams: { drug: "trastuzumab-emtansine" }, label: "Claims citing this drug" }}
+        onTabChange={noop}
+        onSelectPmid={noop}
+      />,
+    );
+    expect(adcOverviewHtml).toContain("Binds HER2 on the cell surface");
+    expect(adcOverviewHtml).toContain("Lys-MCC-DM1");
+    expect(adcOverviewHtml).toContain("3.5 payload molecules/antibody");
+    expect(adcOverviewHtml).toContain("US prescribing information (DailyMed)");
+    expect(adcOverviewHtml).toContain("DailyMed prescribing information");
+    expect(adcOverviewHtml).toContain("Cost &amp; access");
+    expect(adcOverviewHtml).toContain("0 claims");
+    expect(adcOverviewHtml).not.toContain("Claims citing this drug");
+    expect(adcOverviewHtml.match(/Carboplatin/g)?.length).toBe(1);
+
+    const adcAccessHtml = renderToStaticMarkup(
+      <EntityDossierContent
+        data={adcDetail}
+        stats={null}
+        tab="access"
+        selectedPmid=""
+        claims={[]}
+        claimsTotal={0}
+        claimsLoading={false}
+        claimsSpec={null}
+        onTabChange={noop}
+        onSelectPmid={noop}
+      />,
+    );
+    expect(adcAccessHtml).toContain("United States");
+    expect(adcAccessHtml).toContain("genentech-access.com");
+
+    const adcRegHtml = renderToStaticMarkup(
+      <EntityDossierContent
+        data={adcDetail}
+        stats={null}
+        tab="regulatory"
+        selectedPmid=""
+        claims={[]}
+        claimsTotal={0}
+        claimsLoading={false}
+        claimsSpec={null}
+        onTabChange={noop}
+        onSelectPmid={noop}
+      />,
+    );
+    expect(adcRegHtml).toContain("Scoped regulatory claims");
+    expect(adcRegHtml).toContain("Approved on KATHERINE invasive DFS.");
+
+    // Connected tab omits duplicate ConnectedGraphList in the right rail
+    const adcConnectedHtml = renderToStaticMarkup(
+      <EntityDossierContent
+        data={adcDetail}
+        stats={null}
+        tab="connected"
+        selectedPmid=""
+        claims={[]}
+        claimsTotal={0}
+        claimsLoading={false}
+        claimsSpec={null}
+        onTabChange={noop}
+        onSelectPmid={noop}
+      />,
+    );
+    expect(adcConnectedHtml.match(/Connected graph \(1\)/g)?.length).toBe(1);
+    expect(adcConnectedHtml).not.toContain("entity-rail");
+
+    // Paper changedPractice chip
+    const paperHtml = renderToStaticMarkup(
+      <EntityDossierContent
+        data={{
+          entity: {
+            entityId: "keynote-522-2024",
+            kind: "paper",
+            name: "KEYNOTE-522 OS paper",
+            tldr: "OS improvement in early TNBC.",
+            pmid: "39282906",
+            hasFullText: true,
+            resultCount: 0,
+            conflictCount: 0,
+            edgeCount: 0,
+            tags: [],
+          },
+          payload: { id: "keynote-522-2024", kind: "paper", changedPractice: true },
+          edgesByKind: {},
+          totalEdgesLoaded: 0,
+          linkedPmids: [],
+          paperResults: [],
+        }}
+        stats={null}
+        tab="overview"
+        selectedPmid=""
+        claims={[]}
+        claimsTotal={0}
+        claimsLoading={false}
+        claimsSpec={null}
+        onTabChange={noop}
+        onSelectPmid={noop}
+      />,
+    );
+    expect(paperHtml).toContain("Changed practice");
   });
 });

@@ -190,7 +190,7 @@ export function matchPayloadFamily(raw?: string): { familyId: string; termId: st
   return null;
 }
 
-/** Map a cancer entity ID to the structured `searchClaims` filter args & `/evidence` params. */
+/** Explicit subtype/alias overrides for cancer records whose claims live under a parent cancer + subtype facet. */
 const CANCER_SUBTYPE_CLAIMS_MAP: Record<string, { cancer: string; subtype?: string }> = {
   tnbc: { cancer: "breast-cancer", subtype: "triple-negative" },
   "triple-negative-breast-cancer": { cancer: "breast-cancer", subtype: "triple-negative" },
@@ -198,18 +198,6 @@ const CANCER_SUBTYPE_CLAIMS_MAP: Record<string, { cancer: string; subtype?: stri
   "breast-her2-positive": { cancer: "breast-cancer", subtype: "her2-positive" },
   "her2-low-metastatic-breast-cancer": { cancer: "breast-cancer" },
   breast: { cancer: "breast-cancer" },
-  nsclc: { cancer: "lung-cancer" },
-  sclc: { cancer: "lung-cancer" },
-  colorectal: { cancer: "colorectal-cancer" },
-  prostate: { cancer: "prostate-cancer" },
-  ovarian: { cancer: "ovarian-cancer" },
-  pancreatic: { cancer: "pancreatic-cancer" },
-  gastric: { cancer: "gastric-cancer" },
-  urothelial: { cancer: "bladder-cancer" },
-  melanoma: { cancer: "melanoma" },
-  rcc: { cancer: "kidney-cancer" },
-  hcc: { cancer: "liver-cancer" },
-  "multiple-myeloma": { cancer: "multiple-myeloma" },
 };
 
 export function claimFilterForEntity(
@@ -261,6 +249,15 @@ export function claimFilterForEntity(
     };
   }
   if (entity.kind === "cancer") {
+    const facetIds = new Set((facets?.cancers ?? []).map(c => c.value));
+    // Prefer an exact live facet match first (e.g. nsclc, prostate, colorectal, dlbcl, cll, multiple-myeloma).
+    if (facetIds.has(entity.entityId)) {
+      return {
+        queryArgs: { cancer: entity.entityId, limit: 40 },
+        ledgerParams: { cancer: entity.entityId },
+        label: "Claims for this cancer",
+      };
+    }
     const mapped = CANCER_SUBTYPE_CLAIMS_MAP[entity.entityId];
     if (mapped) {
       return {
@@ -270,16 +267,13 @@ export function claimFilterForEntity(
       };
     }
     const parent = text(payload.parent);
-    const facetIds = new Set((facets?.cancers ?? []).map(c => c.value));
-    const candidate = facetIds.has(entity.entityId)
-      ? entity.entityId
-      : facetIds.has(`${entity.entityId}-cancer`)
-        ? `${entity.entityId}-cancer`
-        : parent && facetIds.has(parent)
-          ? parent
-          : parent && facetIds.has(`${parent}-cancer`)
-            ? `${parent}-cancer`
-            : "";
+    const candidate = facetIds.has(`${entity.entityId}-cancer`)
+      ? `${entity.entityId}-cancer`
+      : parent && facetIds.has(parent)
+        ? parent
+        : parent && facetIds.has(`${parent}-cancer`)
+          ? `${parent}-cancer`
+          : "";
     if (candidate) {
       return {
         queryArgs: { cancer: candidate, limit: 40 },

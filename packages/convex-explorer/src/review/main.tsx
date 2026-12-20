@@ -96,7 +96,9 @@ function Archive() {
       ) : null}
       <p className="note">
         Completed model comparisons with an archived report.{" "}
-        <a href="/evals?view=history">All suites and interrupted runs ↗</a>
+        <a href="/evals?view=history">
+          All suites and interrupted runs <ArrowUpRight size={13} />
+        </a>
       </p>
     </>
   );
@@ -141,7 +143,9 @@ function Study({ path, q, change }: { path: string; q: URLSearchParams; change: 
       <div className="intro">
         <h1>{id ? "Case unavailable" : "No public answers available"}</h1>
         <a href={id ? path : "/review/runs"}>Back to {id ? "summary" : "runs"}</a> ·{" "}
-        <a href={"/evals/runs/" + encodeURIComponent(key)}>Original record ↗</a>
+        <a href={"/evals/runs/" + encodeURIComponent(key)}>
+          Original record <ArrowUpRight size={13} />
+        </a>
       </div>
     );
   if (id && selected?.caseDetail)
@@ -169,14 +173,22 @@ function Study({ path, q, change }: { path: string; q: URLSearchParams; change: 
           </p>
           {[holdout, dev].includes(key) && (
             <a href="/review">
-              Read report 01 <ArrowUpRight />
+              Read report 01 <ArrowRight />
             </a>
           )}
         </div>
       )}
       <Matrix key={key} cases={receipt.cases} path={path} graphSkill={receipt.graphSkill} />
       <a href={report ? runUrl(key) : "/evals/runs/" + key}>
-        {report ? "Open the holdout run" : "Original run record"} <ArrowUpRight />
+        {report ? (
+          <>
+            Open the holdout run <ArrowRight />
+          </>
+        ) : (
+          <>
+            Original run record <ArrowUpRight />
+          </>
+        )}
       </a>
       {report && <Story />}
     </>
@@ -231,17 +243,26 @@ function App() {
             <a href="/evidence/decisions">Decisions</a>
             <a href="/evidence/graph">Graph</a>
             <a href="/entities">Entities</a>
-            <a href="/review" aria-current={path === "/review" ? "page" : undefined}>
-              Report
-            </a>
-            <a href="/review/runs" aria-current={path !== "/review" ? "page" : undefined}>
-              Runs
+            <a href="/review" aria-current="page">
+              Evaluations
             </a>
           </div>
           <Copier key={url.href} value={url.href} title="Copy link" />
         </nav>
       </header>
       <main tabIndex={-1}>
+        {!id && (
+          <div className="review-subbar">
+            <div className="switch" role="navigation" aria-label="Evaluations views">
+              <a href="/review" className="switch-link" aria-current={path === "/review" ? "page" : undefined}>
+                Report
+              </a>
+              <a href="/review/runs" className="switch-link" aria-current={path !== "/review" ? "page" : undefined}>
+                Runs
+              </a>
+            </div>
+          </div>
+        )}
         {path === "/review/runs" ? (
           <Archive />
         ) : (
@@ -251,7 +272,7 @@ function App() {
       <footer>
         OnCo · Evaluations <span>Synthetic cases · Research only</span>
         <a href="/evals">
-          Explorer <ArrowUpRight />
+          Classic Explorer <ArrowUpRight size={14} />
         </a>
       </footer>
     </div>

@@ -2789,6 +2789,83 @@ details.fold[open] > summary svg {
   align-items: start;
 }
 
+.entity-layout.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.standing-muted {
+  font-size: 13.5px;
+  color: var(--dim);
+}
+
+.entity-steps {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #2c2e35;
+}
+
+.entity-compact-list {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.entity-inline-sources {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: 8px;
+  font-size: 12.5px;
+}
+
+.entity-sources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 18px 24px;
+}
+
+.entity-source-group {
+  min-width: 0;
+}
+
+.entity-source-host {
+  font-size: 11px;
+  font-weight: 660;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 6px;
+}
+
+.entity-source-host small {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.entity-source-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.entity-source-list a {
+  overflow-wrap: anywhere;
+}
+
 .entity-main {
   min-width: 0;
   animation: appear 0.14s ease-out;

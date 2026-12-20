@@ -35,8 +35,28 @@ const EDGE_KIND_ORDER = [
   "term",
 ];
 
+function edgeSpecificityRank(edge: Edge): number {
+  const isGeneric = !edge.relation || edge.relation === "referenced-by";
+  if (!isGeneric && edge.direction === "out") return 3;
+  if (!isGeneric) return 2;
+  if (edge.direction === "out") return 1;
+  return 0;
+}
+
+export function dedupeEdgesById(edges: Edge[]): Edge[] {
+  const byId = new Map<string, Edge>();
+  for (const edge of edges) {
+    const prev = byId.get(edge.toId);
+    if (!prev || edgeSpecificityRank(edge) > edgeSpecificityRank(prev)) {
+      byId.set(edge.toId, edge);
+    }
+  }
+  return [...byId.values()];
+}
+
 function orderedEdgeGroups(edgesByKind: Record<string, Edge[]>): [string, Edge[]][] {
   return Object.entries(edgesByKind)
+    .map(([kind, list]) => [kind, dedupeEdgesById(list)] as [string, Edge[]])
     .filter(([, list]) => list.length > 0)
     .sort(([a], [b]) => {
       const ia = EDGE_KIND_ORDER.indexOf(a);
@@ -46,6 +66,184 @@ function orderedEdgeGroups(edgesByKind: Record<string, Edge[]>): [string, Edge[]
       if (ib >= 0) return 1;
       return a.localeCompare(b);
     });
+}
+
+const SOURCE_ORG: Record<string, string> = {
+  "doi.org": "Papers & guidelines (DOI)",
+  "pubmed.ncbi.nlm.nih.gov": "PubMed",
+  "ncbi.nlm.nih.gov": "NCBI",
+  "clinicaltrials.gov": "ClinicalTrials.gov",
+  "cancerresearchuk.org": "Cancer Research UK",
+  "macmillan.org.uk": "Macmillan Cancer Support",
+  "nice.org.uk": "NICE",
+  "nhs.uk": "NHS",
+  "cancer.gov": "National Cancer Institute",
+  "seer.cancer.gov": "SEER",
+  "gco.iarc.who.int": "IARC Global Cancer Observatory",
+  "who.int": "World Health Organization",
+  "fda.gov": "US FDA",
+  "accessdata.fda.gov": "US FDA",
+  "ema.europa.eu": "European Medicines Agency",
+  "dailymed.nlm.nih.gov": "DailyMed",
+  "esmo.org": "ESMO",
+  "asco.org": "ASCO",
+  "nccn.org": "NCCN",
+  "scottishmedicines.org.uk": "Scottish Medicines Consortium",
+  "en.wikipedia.org": "Wikipedia",
+};
+
+function sourceHostKey(url: string): string {
+  try {
+    const h = new URL(url).hostname.toLowerCase().replace(/^www\./, "");
+    if (SOURCE_ORG[h]) return h;
+    const parts = h.split(".");
+    const twoPart = /^(co|org|ac|gov|net|com)\.[a-z]{2}$/.test(parts.slice(-2).join("."));
+    return parts.slice(twoPart ? -3 : -2).join(".");
+  } catch {
+    return url;
+  }
+}
+
+function CuratedSourcesBlock({ links, wikipedia }: { links: Fields[]; wikipedia?: string }) {
+  const seen = new Set<string>();
+  const valid: { label: string; url: string }[] = [];
+  for (const item of links) {
+    const url = safeExternalHref(text(item.url));
+    if (!url || url === wikipedia || seen.has(url)) continue;
+    seen.add(url);
+    valid.push({ label: text(item.label) || externalUrlLabel(url), url });
+  }
+  if (!valid.length) return null;
+
+  const byHost = new Map<string, { label: string; url: string }[]>();
+  for (const item of valid) {
+    const host = sourceHostKey(item.url);
+    const list = byHost.get(host);
+    if (list) list.push(item);
+    else byHost.set(host, [item]);
+  }
+  const groups = [...byHost.entries()]
+    .map(([host, items]) => ({ host, name: SOURCE_ORG[host] ?? host, items }))
+    .sort(
+      (a, b) =>
+        (a.host === "doi.org" ? 1 : b.host === "doi.org" ? -1 : 0) ||
+        b.items.length - a.items.length ||
+        a.name.localeCompare(b.name),
+    );
+
+  const body = (
+    <div className="entity-sources-grid">
+      {groups.map(g => (
+        <div key={g.host} className="entity-source-group">
+          <div className="entity-source-host">
+            {g.name} <small>· {count(g.items.length)}</small>
+          </div>
+          <ul className="entity-source-list">
+            {g.items.map(l => (
+              <li key={l.url}>
+                <a href={l.url} target="_blank" rel="noreferrer" className="u-link">
+                  {l.label} <ArrowUpRight size={12} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+
+  return (
+    <section className="section-block" data-curated-sources>
+      <div className="section-label">Sources ({count(valid.length)})</div>
+      {valid.length > 18 ? (
+        <details className="fold" style={{ marginTop: 0 }}>
+          <summary>
+            Show all {count(valid.length)} curated sources across {count(groups.length)} publishers{" "}
+            <ChevronDown size={14} />
+          </summary>
+          <div className="fold-body">{body}</div>
+        </details>
+      ) : (
+        body
+      )}
+    </section>
+  );
+}
+
+const CARGO_KIND_LABEL: Record<string, string> = {
+  "small-molecule": "Small-molecule drug",
+  protein: "Protein",
+  oligonucleotide: "Oligonucleotide",
+  radionuclide: "Radioactive atom",
+  other: "Other cargo",
+};
+
+const REG_CLAIM_TYPE_LABEL: Record<string, string> = {
+  "laboratory-certification": "Laboratory certification",
+  "development-designation": "Development designation",
+  "marketing-authorization": "Approved for sale",
+  clearance: "Cleared",
+  "emergency-authorization": "Emergency authorisation",
+  "conformity-mark": "Conformity mark",
+  "registration-listing": "Registered",
+  "laboratory-developed": "Laboratory-developed test",
+  "research-use": "Research use only",
+  withdrawal: "Withdrawn",
+  other: "Other",
+};
+
+const REG_SUBJECT_TYPE_LABEL: Record<string, string> = {
+  laboratory: "Laboratory",
+  product: "Test product",
+  "test-system": "Test system",
+};
+
+const ACCESS_COUNTRY_LABEL: Record<string, string> = {
+  US: "United States",
+  UK: "United Kingdom",
+  EU: "European Union",
+  JP: "Japan",
+  CN: "China",
+  DE: "Germany",
+  FR: "France",
+  CA: "Canada",
+  AU: "Australia",
+  KR: "South Korea",
+};
+
+function ObservationSourcesRow({
+  sources,
+  checkedOn,
+  sourceDate,
+  sourceVersion,
+}: {
+  sources: Fields[];
+  checkedOn?: string;
+  sourceDate?: string;
+  sourceVersion?: string;
+}) {
+  const validLinks = sources
+    .map(s => ({ label: text(s.label), href: safeExternalHref(text(s.url)) }))
+    .filter((s): s is { label: string; href: string } => Boolean(s.href));
+  if (!validLinks.length && !checkedOn) return null;
+  return (
+    <div className="u-card-foot">
+      <div className="entity-source-links">
+        {validLinks.map((s, idx) => (
+          <a key={idx} href={s.href} target="_blank" rel="noreferrer" className="u-link">
+            {s.label || externalUrlLabel(s.href)} <ArrowUpRight size={12} />
+          </a>
+        ))}
+      </div>
+      {checkedOn && (
+        <span className="u-card-meta">
+          Checked {checkedOn}
+          {sourceDate ? ` · dated ${sourceDate}` : ""}
+          {sourceVersion ? ` · ${sourceVersion}` : ""}
+        </span>
+      )}
+    </div>
+  );
 }
 
 function SummaryProse({ value }: { value: string }) {
@@ -499,10 +697,16 @@ function TrialOutcomesTab({ outcomes }: { outcomes: Fields[] }) {
 function DrugOverview({ data }: { data: EntityDetail }) {
   const p = data.payload;
   const dosing = object(p.dosing);
+  const dosingSource = safeExternalHref(text(dosing.source));
+  const mechanismSteps = stringList(p.mechanismSteps);
   const comp = object(p.conjugateComposition);
-  const rawPayload = text(p.payload) || text(object(comp.payload).name);
-  const rawLinker = text(p.linker) || text(object(comp.linker).name);
-  const payloadMatch = matchPayloadFamily(rawPayload);
+  const deliveryTargetIds = stringList(comp.deliveryTargetIds);
+  const compPayloads = objectList(comp.payloads);
+  const rawPayload = text(p.payload);
+  const rawLinker = text(p.linker);
+  const primaryCompChem = text(object(compPayloads[0]?.chemical).name);
+  const payloadMatch = matchPayloadFamily(rawPayload || primaryCompChem);
+  const hasConjugate = compPayloads.length > 0 || deliveryTargetIds.length > 0 || Boolean(rawPayload || rawLinker);
 
   return (
     <>
@@ -518,30 +722,214 @@ function DrugOverview({ data }: { data: EntityDetail }) {
         />
       </section>
 
-      {(rawPayload || rawLinker || Object.keys(comp).length > 0) && (
+      {mechanismSteps.length > 0 && (
         <section className="section-block">
+          <div className="section-label">How it works ({mechanismSteps.length} steps)</div>
+          <ol className="entity-steps">
+            {mechanismSteps.map((step, idx) => (
+              <li key={idx}>{step}</li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {hasConjugate && (
+        <section className="section-block" data-conjugate-composition>
           <div className="section-label">Conjugate &amp; payload architecture</div>
-          <div className="estimate-box">
-            <div className="estimate-kicker">Antibody-drug conjugate composition</div>
-            <div className="estimate-val">
-              {[rawPayload && `Payload: ${rawPayload}`, rawLinker && `Linker: ${rawLinker}`]
-                .filter(Boolean)
-                .join(" · ") || "Conjugate details"}
+          {compPayloads.length > 0 ? (
+            <div className="u-stack">
+              {deliveryTargetIds.length > 0 && (
+                <div className="estimate-box">
+                  <div className="estimate-kicker">Delivery target</div>
+                  <div className="entity-ref-row" style={{ marginTop: 6 }}>
+                    {deliveryTargetIds.map(tid => (
+                      <a key={tid} href={entityHref(tid, "target")} className="entity-mini-pill">
+                        {label(tid)}
+                      </a>
+                    ))}
+                    {rawLinker && <span className="u-card-meta">Linker: {rawLinker}</span>}
+                  </div>
+                </div>
+              )}
+
+              {compPayloads.map((cp, idx) => {
+                const chem = object(cp.chemical);
+                const chemName = text(chem.name);
+                const chemEntityId = text(chem.entityId);
+                const cargoKind = text(cp.cargoKind);
+                const classIds = stringList(cp.classIds);
+                const molTargets = objectList(cp.molecularTargets);
+                const attached = text(cp.attachedSpecies);
+                const released = objectList(cp.releasedSpecies);
+                const loadings = objectList(cp.loadingObservations);
+                const cpMatch = matchPayloadFamily(chemName || chemEntityId);
+                const cpSources = objectList(cp.sources);
+
+                return (
+                  <article key={text(cp.id) || idx} className="u-card">
+                    <div className="u-card-top">
+                      <span className="u-card-kind">
+                        {CARGO_KIND_LABEL[cargoKind] ?? (cargoKind ? label(cargoKind) : "Payload")}
+                      </span>
+                      {cpMatch && (
+                        <a href={filterClaimsHref({ payload: cpMatch.familyId })} className="u-link">
+                          Claims for {cpMatch.label} <ArrowRight size={12} />
+                        </a>
+                      )}
+                    </div>
+                    <h4 className="u-card-title">
+                      {chemEntityId ? (
+                        <a href={entityHref(chemEntityId, "term")} className="u-link">
+                          {chemName || label(chemEntityId)}
+                        </a>
+                      ) : cpMatch ? (
+                        <a href={entityHref(cpMatch.termId, "term")} className="u-link">
+                          {chemName || cpMatch.label}
+                        </a>
+                      ) : (
+                        chemName || "Conjugated payload"
+                      )}
+                    </h4>
+                    {text(cp.mechanism) && <p className="entity-prose-sm">{text(cp.mechanism)}</p>}
+
+                    <div style={{ marginTop: 10 }}>
+                      <SpecGrid
+                        pairs={[
+                          [
+                            "Payload class",
+                            classIds.length > 0 ? (
+                              <div className="entity-ref-row">
+                                {classIds.map(cid => (
+                                  <a key={cid} href={entityHref(cid, "term")} className="entity-mini-pill">
+                                    {label(cid)}
+                                  </a>
+                                ))}
+                              </div>
+                            ) : (
+                              ""
+                            ),
+                          ],
+                          [
+                            "Intracellular target",
+                            molTargets.length > 0 ? (
+                              <div className="entity-ref-row">
+                                {molTargets.map((mt, mi) => {
+                                  const mtId = text(mt.entityId);
+                                  const mtName = text(mt.name) || label(mtId);
+                                  return mtId ? (
+                                    <a key={mi} href={entityHref(mtId)} className="entity-mini-pill">
+                                      {mtName}
+                                    </a>
+                                  ) : (
+                                    <span key={mi} className="entity-tag-pill">
+                                      {mtName}
+                                    </span>
+                                  );
+                                })}
+                              </div>
+                            ) : (
+                              ""
+                            ),
+                          ],
+                          ["Attached species", attached],
+                          [
+                            "Released species",
+                            released.length > 0 ? (
+                              <ul className="entity-compact-list">
+                                {released.map((rs, ri) => (
+                                  <li key={ri}>
+                                    <strong>{text(object(rs.chemical).name)}</strong>
+                                    {text(rs.context) ? `: ${text(rs.context)}` : ""}
+                                  </li>
+                                ))}
+                              </ul>
+                            ) : (
+                              ""
+                            ),
+                          ],
+                          [
+                            "Drug-to-antibody ratio",
+                            loadings.length > 0 ? (
+                              <ul className="entity-compact-list">
+                                {loadings.map((lo, li) => {
+                                  const unitText =
+                                    text(lo.unit) === "payload-molecules/antibody"
+                                      ? "payload molecules/antibody"
+                                      : text(lo.unit) === "radionuclide-atoms/antibody"
+                                        ? "radionuclide atoms/antibody"
+                                        : text(lo.unit);
+                                  const loSources = objectList(lo.sources);
+                                  return (
+                                    <li key={li}>
+                                      <strong>
+                                        {text(lo.value)}
+                                        {unitText ? ` ${unitText}` : ""}
+                                      </strong>
+                                      {text(lo.scope) ? ` · ${text(lo.scope)}` : ""}
+                                      {text(lo.method) ? ` (Method: ${text(lo.method)})` : ""}
+                                      {text(lo.distributionNote) ? ` — ${text(lo.distributionNote)}` : ""}
+                                      {loSources.length > 0 && (
+                                        <span className="entity-inline-sources">
+                                          {loSources.map((s, si) => {
+                                            const href = safeExternalHref(text(s.url));
+                                            return href ? (
+                                              <a key={si} href={href} target="_blank" rel="noreferrer" className="u-link">
+                                                {text(s.label) || externalUrlLabel(href)} <ArrowUpRight size={11} />
+                                              </a>
+                                            ) : null;
+                                          })}
+                                        </span>
+                                      )}
+                                    </li>
+                                  );
+                                })}
+                              </ul>
+                            ) : (
+                              ""
+                            ),
+                          ],
+                        ]}
+                      />
+                    </div>
+                    {text(cp.note) && <p className="entity-sub-note" style={{ marginTop: 8 }}>{text(cp.note)}</p>}
+                    <ObservationSourcesRow
+                      sources={cpSources}
+                      checkedOn={text(cp.checkedOn)}
+                      sourceDate={text(cp.sourceDate)}
+                      sourceVersion={text(cp.sourceVersion)}
+                    />
+                  </article>
+                );
+              })}
+
+              {text(comp.note) && <p className="note" style={{ marginTop: 0 }}>{text(comp.note)}</p>}
+              <ObservationSourcesRow
+                sources={objectList(comp.sources)}
+                checkedOn={text(comp.checkedOn)}
+                sourceDate={text(comp.sourceDate)}
+                sourceVersion={text(comp.sourceVersion)}
+              />
             </div>
-            {text(object(comp.loading).statement) && (
-              <div className="estimate-sub">{text(object(comp.loading).statement)}</div>
-            )}
-            {payloadMatch && (
-              <div className="subgroup-strip">
-                <a href={entityHref(payloadMatch.termId, "term")} className="u-link">
-                  Payload chemistry ({payloadMatch.label}) <ArrowRight size={13} />
-                </a>
-                <a href={filterClaimsHref({ payload: payloadMatch.familyId })} className="u-link">
-                  Claims for {payloadMatch.label} <ArrowRight size={13} />
-                </a>
+          ) : (
+            <div className="estimate-box">
+              <div className="estimate-kicker">Antibody-drug conjugate composition</div>
+              <div className="estimate-val">
+                {[rawPayload && `Payload: ${rawPayload}`, rawLinker && `Linker: ${rawLinker}`]
+                  .filter(Boolean)
+                  .join(" · ") || "Conjugate details"}
               </div>
-            )}
-          </div>
+              {payloadMatch && (
+                <div className="subgroup-strip">
+                  <a href={entityHref(payloadMatch.termId, "term")} className="u-link">
+                    Payload chemistry ({payloadMatch.label}) <ArrowRight size={13} />
+                  </a>
+                  <a href={filterClaimsHref({ payload: payloadMatch.familyId })} className="u-link">
+                    Claims for {payloadMatch.label} <ArrowRight size={13} />
+                  </a>
+                </div>
+              )}
+            </div>
+          )}
         </section>
       )}
 
@@ -556,6 +944,18 @@ function DrugOverview({ data }: { data: EntityDetail }) {
               ["Monitoring", text(dosing.monitoring)],
             ]}
           />
+          {dosingSource && (
+            <p className="note">
+              Source:{" "}
+              <a href={dosingSource} target="_blank" rel="noreferrer" className="u-link">
+                {dosingSource.includes("dailymed")
+                  ? "US prescribing information (DailyMed)"
+                  : externalUrlLabel(dosingSource)}{" "}
+                <ArrowUpRight size={12} />
+              </a>
+              . Doses are for orientation; the current label governs.
+            </p>
+          )}
         </section>
       )}
 
@@ -572,7 +972,8 @@ function DrugOverview({ data }: { data: EntityDetail }) {
 function DrugRegulatoryTab({ payload }: { payload: Fields }) {
   const approvals = objectList(payload.approvals);
   const events = objectList(payload.regulatoryEvents);
-  if (!approvals.length && !events.length) {
+  const regClaims = objectList(payload.regulatoryClaims);
+  if (!approvals.length && !events.length && !regClaims.length) {
     return <div className="empty">No regulatory approvals or milestones recorded.</div>;
   }
   return (
@@ -606,6 +1007,86 @@ function DrugRegulatoryTab({ payload }: { payload: Fields }) {
         </section>
       )}
 
+      {regClaims.length > 0 && (
+        <section className="section-block" data-regulatory-claims>
+          <div className="section-label">Scoped regulatory claims ({regClaims.length})</div>
+          <div className="u-stack">
+            {regClaims.map((rc, i) => {
+              const subject = object(rc.subject);
+              const claimType = text(rc.claimType);
+              const subjectType = text(subject.type);
+              const intended = object(rc.intendedUse);
+              const diseaseIds = stringList(intended.diseaseIds);
+              const therapyIds = stringList(intended.therapyIds);
+              return (
+                <article key={i} className="u-card">
+                  <div className="u-card-top">
+                    <span className="u-card-kind">
+                      {[REG_SUBJECT_TYPE_LABEL[subjectType] ?? label(subjectType), text(rc.authority), text(rc.jurisdiction)]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </span>
+                    {claimType && (
+                      <span className="u-role-tag is-supported">
+                        {REG_CLAIM_TYPE_LABEL[claimType] ?? label(claimType)}
+                      </span>
+                    )}
+                  </div>
+                  <h4 className="u-card-title">{text(subject.name)}</h4>
+                  {text(rc.scope) && <p className="entity-prose-sm">{text(rc.scope)}</p>}
+                  {text(rc.statement) && <p className="u-card-stmt" style={{ marginTop: 6 }}>{text(rc.statement)}</p>}
+                  <div style={{ marginTop: 10 }}>
+                    <SpecGrid
+                      pairs={[
+                        [
+                          "Cancer",
+                          diseaseIds.length > 0 ? (
+                            <div className="entity-ref-row">
+                              {diseaseIds.map(id => (
+                                <a key={id} href={entityHref(id, "cancer")} className="entity-mini-pill">
+                                  {label(id)}
+                                </a>
+                              ))}
+                            </div>
+                          ) : (
+                            ""
+                          ),
+                        ],
+                        [
+                          "Paired therapy",
+                          therapyIds.length > 0 ? (
+                            <div className="entity-ref-row">
+                              {therapyIds.map(id => (
+                                <a key={id} href={entityHref(id, "drug")} className="entity-mini-pill">
+                                  {label(id)}
+                                </a>
+                              ))}
+                            </div>
+                          ) : (
+                            ""
+                          ),
+                        ],
+                        ["Sample tested", text(intended.specimen)],
+                        ["Decision rule", text(intended.decisionRule)],
+                        ["Setting", text(intended.setting)],
+                        ["In force from", text(rc.effectiveOn)],
+                        ["Ended", text(rc.endedOn)],
+                      ]}
+                    />
+                  </div>
+                  <ObservationSourcesRow
+                    sources={objectList(rc.sources)}
+                    checkedOn={text(rc.checkedOn)}
+                    sourceDate={text(rc.sourceDate)}
+                    sourceVersion={text(rc.sourceVersion)}
+                  />
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       {events.length > 0 && (
         <section className="section-block">
           <div className="section-label">Regulatory timeline ({events.length})</div>
@@ -632,6 +1113,69 @@ function DrugRegulatoryTab({ payload }: { payload: Fields }) {
         </section>
       )}
     </>
+  );
+}
+
+function DrugAccessTab({ payload }: { payload: Fields }) {
+  const access = objectList(payload.access);
+  if (!access.length) return <div className="empty">No cost or access records available.</div>;
+  return (
+    <section className="section-block" data-drug-access>
+      <div className="section-label">Cost &amp; access ({access.length} jurisdictions)</div>
+      <div className="safety-scroll">
+        <table className="safety-table">
+          <thead>
+            <tr>
+              <th scope="col">Country</th>
+              <th scope="col">Reimbursement</th>
+              <th scope="col">List price</th>
+              <th scope="col">Assistance &amp; source</th>
+            </tr>
+          </thead>
+          <tbody>
+            {access.map((a, i) => {
+              const countryCode = text(a.country);
+              const assistanceHref = safeExternalHref(text(a.assistance));
+              const sourceHref = safeExternalHref(text(a.source));
+              return (
+                <tr key={i}>
+                  <td>
+                    <strong>{ACCESS_COUNTRY_LABEL[countryCode] ?? countryCode}</strong>
+                    {a.generic === true && (
+                      <span className="u-role-tag is-supported" style={{ marginLeft: 6 }}>
+                        Generic
+                      </span>
+                    )}
+                  </td>
+                  <td>{text(a.reimbursement) || "—"}</td>
+                  <td>{text(a.listPrice) || <span className="standing-muted">Not disclosed</span>}</td>
+                  <td>
+                    <div className="entity-source-links">
+                      {assistanceHref ? (
+                        <a href={assistanceHref} target="_blank" rel="noreferrer" className="u-link">
+                          {assistanceHref.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}{" "}
+                          <ArrowUpRight size={12} />
+                        </a>
+                      ) : null}
+                      {sourceHref && sourceHref !== assistanceHref ? (
+                        <a href={sourceHref} target="_blank" rel="noreferrer" className="u-link">
+                          Source <ArrowUpRight size={12} />
+                        </a>
+                      ) : null}
+                      {!assistanceHref && !sourceHref && "—"}
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="note">
+        List prices are manufacturer or public-payer figures where disclosed; net prices after rebates are usually
+        lower. Reimbursement changes; verify with the payer.
+      </p>
+    </section>
   );
 }
 
@@ -666,8 +1210,8 @@ function DrugSafetyTab({ payload }: { payload: Fields }) {
                     {href && (
                       <>
                         {text(t.note) ? " · " : ""}
-                        <a href={href} target="_blank" rel="noreferrer">
-                          Source ↗
+                        <a href={href} target="_blank" rel="noreferrer" className="u-link">
+                          Source <ArrowUpRight size={12} />
                         </a>
                       </>
                     )}
@@ -785,8 +1329,8 @@ function TargetOverview({ data }: { data: EntityDetail }) {
                     <div className="prevalence-sub">
                       <span>{[text(row.measure), text(row.note)].filter(Boolean).join(" · ")}</span>
                       {sourceHref && (
-                        <a href={sourceHref} target="_blank" rel="noreferrer">
-                          {externalUrlLabel(sourceHref)} ↗
+                        <a href={sourceHref} target="_blank" rel="noreferrer" className="u-link">
+                          {externalUrlLabel(sourceHref)} <ArrowUpRight size={12} />
                         </a>
                       )}
                     </div>
@@ -1119,7 +1663,9 @@ function ConnectedGraphList({
 }) {
   const [filter, setFilter] = useState("");
   const q = filter.trim().toLowerCase();
-  const groups = orderedEdgeGroups(edgesByKind)
+  const dedupedGroups = orderedEdgeGroups(edgesByKind);
+  const uniqueLoaded = dedupedGroups.reduce((sum, [, list]) => sum + list.length, 0);
+  const groups = dedupedGroups
     .map(([kind, list]) => ({
       kind,
       edges: q
@@ -1131,10 +1677,10 @@ function ConnectedGraphList({
   return (
     <div className="connected-panel">
       <div className="section-label">
-        Connected graph ({count(totalEdgesLoaded)}
+        Connected graph ({count(uniqueLoaded)}
         {totalEdgeCount > totalEdgesLoaded ? ` of ${count(totalEdgeCount)}` : ""})
       </div>
-      {totalEdgesLoaded > 8 && (
+      {uniqueLoaded > 8 && (
         <label className="search-wrap" style={{ marginBottom: 12 }}>
           <Search size={14} aria-hidden="true" />
           <input
@@ -1287,8 +1833,14 @@ export function EntityDossierContent({
   const outcomes = e.kind === "trial" ? objectList(p.outcomes) : [];
   const approvals = e.kind === "drug" ? objectList(p.approvals) : [];
   const regEvents = e.kind === "drug" ? objectList(p.regulatoryEvents) : [];
+  const regClaims = e.kind === "drug" ? objectList(p.regulatoryClaims) : [];
   const toxicity = e.kind === "drug" ? objectList(p.toxicity) : [];
+  const access = e.kind === "drug" ? objectList(p.access) : [];
   const soc = e.kind === "cancer" ? objectList(p.standardOfCare) : [];
+  const curatedLinks = objectList(p.links);
+  const changedPractice = e.kind === "paper" && p.changedPractice === true;
+  const dedupedConnectedCount = orderedEdgeGroups(data.edgesByKind).reduce((sum, [, list]) => sum + list.length, 0);
+  const connectedBadgeCount = Math.max(dedupedConnectedCount, e.edgeCount > data.totalEdgesLoaded ? e.edgeCount : dedupedConnectedCount);
   const hasPaperResults = e.kind === "paper" || e.kind === "trial";
   const canReadSource = e.kind === "paper" && Boolean(e.pmid || text(object(p.reading).pmcid));
 
@@ -1319,11 +1871,18 @@ export function EntityDossierContent({
   if (canReadSource) {
     tabs.push({ id: "source", label: "Source text", badge: "PMC" });
   }
-  if (e.kind === "drug" && (approvals.length > 0 || regEvents.length > 0)) {
-    tabs.push({ id: "regulatory", label: "Regulatory", badge: count(approvals.length || regEvents.length) });
+  if (e.kind === "drug" && (approvals.length > 0 || regEvents.length > 0 || regClaims.length > 0)) {
+    tabs.push({
+      id: "regulatory",
+      label: "Regulatory",
+      badge: count(approvals.length + regClaims.length || regEvents.length),
+    });
   }
   if (e.kind === "drug" && toxicity.length > 0) {
     tabs.push({ id: "safety", label: "Safety", badge: count(toxicity.length) });
+  }
+  if (e.kind === "drug" && access.length > 0) {
+    tabs.push({ id: "access", label: "Cost & access", badge: count(access.length) });
   }
   if (e.kind === "cancer" && soc.length > 0) {
     tabs.push({ id: "soc", label: "Standard of care", badge: count(soc.length) });
@@ -1335,10 +1894,13 @@ export function EntityDossierContent({
       badge: claimsLoading ? undefined : count(claimsTotal),
     });
   }
-  tabs.push({ id: "connected", label: "Connected", badge: count(e.edgeCount) });
+  tabs.push({ id: "connected", label: "Connected", badge: count(connectedBadgeCount) });
 
   const effectiveTab = tabs.some(t => t.id === tab) ? tab : "overview";
   const ledgerHref = claimsSpec ? filterClaimsHref(claimsSpec.ledgerParams) : "/evidence";
+  const showClaimsBridge = Boolean(claimsSpec && (claimsLoading || claimsTotal > 0));
+  const showConnectedRail = effectiveTab !== "connected";
+  const showAside = showClaimsBridge || matchingSlices.length > 0 || showConnectedRail;
 
   const kickerParts = [
     kindLabel(e.kind),
@@ -1389,6 +1951,7 @@ export function EntityDossierContent({
               <span>{part}</span>
             </Fragment>
           ))}
+          {changedPractice && <span className="u-role-tag is-supported">Changed practice</span>}
         </div>
 
         <h1 className="entity-title">{e.name}</h1>
@@ -1443,10 +2006,15 @@ export function EntityDossierContent({
                 {primaryTargetEdge.toName} <ArrowRight size={13} />
               </a>
             ) : claimsSpec ? (
-              <a href={ledgerHref} className="u-link">
-                {claimsLoading ? "Checking…" : `${count(claimsTotal)} structured claims`}{" "}
-                <ArrowRight size={13} />
-              </a>
+              claimsLoading ? (
+                <span className="standing-muted">Checking…</span>
+              ) : claimsTotal > 0 ? (
+                <a href={ledgerHref} className="u-link">
+                  {count(claimsTotal)} structured {claimsTotal === 1 ? "claim" : "claims"} <ArrowRight size={13} />
+                </a>
+              ) : (
+                <span className="standing-muted">0 claims</span>
+              )
             ) : (
               <strong>{count(e.edgeCount)} edges</strong>
             )}
@@ -1481,7 +2049,7 @@ export function EntityDossierContent({
         </div>
       </div>
 
-      <div className="entity-layout">
+      <div className={"entity-layout" + (showAside ? "" : " is-single")}>
         <div className="entity-main" key={`${e.entityId}:${effectiveTab}`}>
           {effectiveTab === "overview" && (
             <>
@@ -1500,6 +2068,8 @@ export function EntityDossierContent({
               ) : (
                 <GenericEntityOverview data={data} />
               )}
+
+              <CuratedSourcesBlock links={curatedLinks} wikipedia={safeExternalHref(text(p.wikipedia)) ?? undefined} />
 
               <details className="fold" style={{ marginTop: 22 }}>
                 <summary>
@@ -1531,6 +2101,8 @@ export function EntityDossierContent({
 
           {effectiveTab === "safety" && <DrugSafetyTab payload={p} />}
 
+          {effectiveTab === "access" && <DrugAccessTab payload={p} />}
+
           {effectiveTab === "soc" && <CancerStandardOfCareTab payload={p} />}
 
           {effectiveTab === "claims" && (
@@ -1552,41 +2124,43 @@ export function EntityDossierContent({
           )}
         </div>
 
-        <aside className="entity-rail" aria-label="Related evidence and connections">
-          {claimsSpec && (
-            <div className="entity-bridge-card">
-              <a href={ledgerHref} className="u-link">
-                {claimsSpec.label} <ArrowRight size={13} />
-              </a>
-              <p>
-                {claimsLoading
-                  ? "Checking structured claims…"
-                  : claimsTotal > 0
-                    ? `${count(claimsTotal)} structured ${claimsTotal === 1 ? "claim" : "claims"} in the editorial ledger.`
-                    : "Search this topic across all structured claims and decisions."}
-              </p>
-            </div>
-          )}
+        {showAside && (
+          <aside className="entity-rail" aria-label="Related evidence and connections">
+            {showClaimsBridge && claimsSpec && (
+              <div className="entity-bridge-card">
+                <a href={ledgerHref} className="u-link">
+                  {claimsSpec.label} <ArrowRight size={13} />
+                </a>
+                <p>
+                  {claimsLoading
+                    ? "Checking structured claims…"
+                    : `${count(claimsTotal)} structured ${claimsTotal === 1 ? "claim" : "claims"} in the editorial ledger.`}
+                </p>
+              </div>
+            )}
 
-          {matchingSlices.length > 0 && (
-            <div className="entity-bridge-card">
-              <a href={decisionHref(matchingSlices[0]!.id)} className="u-link">
-                Clinical decision models <ArrowRight size={13} />
-              </a>
-              <p>
-                {matchingSlices.length} decision {matchingSlices.length === 1 ? "slice" : "slices"} mapped to this
-                cancer.
-              </p>
-            </div>
-          )}
+            {matchingSlices.length > 0 && (
+              <div className="entity-bridge-card">
+                <a href={decisionHref(matchingSlices[0]!.id)} className="u-link">
+                  Clinical decision models <ArrowRight size={13} />
+                </a>
+                <p>
+                  {matchingSlices.length} decision {matchingSlices.length === 1 ? "slice" : "slices"} mapped to this
+                  cancer.
+                </p>
+              </div>
+            )}
 
-          <ConnectedGraphList
-            edgesByKind={data.edgesByKind}
-            totalEdgesLoaded={data.totalEdgesLoaded}
-            totalEdgeCount={e.edgeCount}
-            compact
-          />
-        </aside>
+            {showConnectedRail && (
+              <ConnectedGraphList
+                edgesByKind={data.edgesByKind}
+                totalEdgesLoaded={data.totalEdgesLoaded}
+                totalEdgeCount={e.edgeCount}
+                compact
+              />
+            )}
+          </aside>
+        )}
       </div>
     </div>
   );

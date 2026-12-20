@@ -7,7 +7,7 @@ import type { EvalInput } from "../evalData";
 import { graphLinksForCase } from "../evalGraphLinks";
 import { claimHref, decisionHref } from "../evidence/links";
 import { RecordLink } from "./Preview";
-import { visibleArms, label, citedLines, caseUrl, targetHref, type Scenario } from "./model";
+import { visibleArms, label, citedLines, caseUrl, entityRecordHref, targetHref, type Scenario } from "./model";
 
 export function Copier({ value, title }: { value: string; title: string }) {
   const [status, set] = useState("");
@@ -126,7 +126,7 @@ function Grading({ answer: a, input }: { answer: InspectedArm; input?: EvalInput
         <p>
           Reference set ·{" "}
           {input.records.map((r) => (
-            <a key={r} href={"/catalog?q=" + encodeURIComponent(r.replace(/^PMID /, ""))}>
+            <a key={r} href={entityRecordHref(r)}>
               {r}{" "}
             </a>
           ))}
@@ -409,7 +409,7 @@ function Trace({ answer: a, id }: { answer: InspectedArm; id: string }) {
                       id={record}
                       claim={!!claim}
                       sliceId={s.target?.sliceId}
-                      href={href ?? "/catalog?q=" + encodeURIComponent(record)}
+                      href={href ?? entityRecordHref(record)}
                     >
                       {title}
                     </RecordLink>
@@ -441,7 +441,7 @@ function Trace({ answer: a, id }: { answer: InspectedArm; id: string }) {
                     <div>{s.target?.cohortId || s.target?.resultId || s.target?.id || s.target?.modelId}</div>
                   )}
                   {s.readIds.map((x) => (
-                    <RecordLink key={x} id={x} href={"/catalog?q=" + encodeURIComponent(x)} />
+                    <RecordLink key={x} id={x} href={entityRecordHref(x)} />
                   ))}
                 </li>
               );

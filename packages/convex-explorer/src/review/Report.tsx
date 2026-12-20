@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Minus, ArrowUpRight } from "lucide-react";
+import { ArrowRight, Check, Minus } from "lucide-react";
 import {
   caseUrl,
   dev,
@@ -128,7 +128,7 @@ export function Story() {
             on the evidence.
           </p>
           <a href={runUrl(dev)}>
-            Explore the 14 development cases <ArrowUpRight />
+            Explore the 14 development cases <ArrowRight />
           </a>
         </div>
       </section>
@@ -189,7 +189,7 @@ export function Story() {
           ].map(([id, name]) => (
             <a className="record" href={runUrl(id!)} key={id}>
               {name}
-              <ArrowUpRight />
+              <ArrowRight />
             </a>
           ))}
         </div>

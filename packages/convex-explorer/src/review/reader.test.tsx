@@ -47,9 +47,12 @@ describe("Evaluation reader", () => {
   it("numbers evidence the same way as chart-grader", () => {
     expect(citedLines(" \r\n # Header\n\n  Highlight \n", [2, 4])).toEqual([{ n: 2, text: "Highlight" }]);
   });
-  it("distinguishes exact targets from searches", () => {
+  it("distinguishes exact targets from searches and routes entities/PMIDs to /entities", () => {
     expect(targetHref({ claimId: "a&b", sliceId: "s" })).toBe("/evidence?claimId=a%26b&sliceId=s");
     expect(targetHref({ sliceId: "s", modelId: "x" })).toBe("/evidence/decisions/s?decision=x");
+    expect(targetHref({ pmid: "39282906" })).toBe("/entities/papers/39282906");
+    expect(targetHref({ entityId: "keynote-522" })).toBe("/entities/id/keynote-522");
+    expect(targetHref({ query: "tnbc" })).toBe("/entities?q=tnbc");
     expect(targetHref(undefined)).toBeUndefined();
   });
   it("links each question and each answer independently", () => {
@@ -178,7 +181,66 @@ it("shows ranked search results, filters and only successful later opens in this
     "/evidence?claimId=a%26b",
   ])
     expect(html).toContain(text);
-  expect(html).not.toMatch(/Opened at step [13]|claimId=m|catalog\?q=my/);
+  expect(html).not.toMatch(/Opened at step [13]|claimId=m|catalog\?q=my|entities\?q=my/);
+});
+
+it("routes reference set PMIDs and readIds to /entities instead of Classic /catalog", () => {
+  const item = {
+    ...cases[0]!,
+    arms: [
+      {
+        arm: "entities",
+        modelIds: [],
+        isError: false,
+        result: "Summary",
+        telemetry: {
+          toolNames: ["get_paper_results"],
+          readIds: ["39282906", "keynote-522"],
+          toolSteps: [
+            {
+              index: 1,
+              tool: "get_paper_results",
+              target: { pmid: "39282906" },
+              readIds: ["39282906", "keynote-522"],
+            },
+          ],
+        },
+        grade: {
+          missingCaveats: [],
+          traps: [],
+          missingFigures: [],
+          missingReferences: [],
+          invalidCitations: [],
+        },
+      },
+    ],
+  };
+  const gradingHtml = renderToStaticMarkup(
+    <Reader
+      cases={cases}
+      item={item}
+      input={{ id: "q", title: "Question?", group: "Test", records: ["PMID 39282906", "keynote-522"] }}
+      path="/review"
+      q={new URLSearchParams("view=Grading")}
+      change={() => {}}
+    />,
+  );
+  expect(gradingHtml).toContain('href="/entities/papers/39282906"');
+  expect(gradingHtml).toContain('href="/entities/id/keynote-522"');
+  expect(gradingHtml).not.toContain("/catalog?q=");
+
+  const toolsHtml = renderToStaticMarkup(
+    <Reader
+      cases={cases}
+      item={item}
+      path="/review"
+      q={new URLSearchParams("view=Tools")}
+      change={() => {}}
+    />,
+  );
+  expect(toolsHtml).toContain('href="/entities/papers/39282906"');
+  expect(toolsHtml).toContain('href="/entities/id/keynote-522"');
+  expect(toolsHtml).not.toContain("/catalog?q=");
 });
 
 it("links draft decisions to the session and public premises to Explorer", () => {

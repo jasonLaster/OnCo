@@ -888,4 +888,89 @@ describe("Explorer claim facets and read model", () => {
     expect(byPmids.items.map((i: { key: string }) => i.key)).toEqual(["breast-tnbc/a", "breast-tnbc/b"]);
     expect(byPmids.totalMatched).toBe(2);
   });
+
+  test("searchClaims streams large cancers without collect() and scopes search_claims to effectiveCancer", async () => {
+    const base = build({});
+    const rows = Array.from({ length: 60 }, (_, i) => ({
+      ...base,
+      claimKey: `breast-tnbc/c-${i}`,
+      claimId: `c-${i}`,
+      cancer: "breast-cancer",
+      subtypes: i % 2 === 0 ? ["triple-negative"] : ["hr-positive-her2-negative"],
+      drugs: i === 5 ? ["pembrolizumab"] : ["carboplatin"],
+      priorityScore: 1000 - i,
+      searchText: i === 5 ? "pembrolizumab triple negative" : "carboplatin breast",
+    }));
+    let yielded = 0;
+    let collectCalled = false;
+    const searchCancers: string[] = [];
+
+    const db = {
+      query: (table: string) => ({
+        withIndex: (_indexName: string, apply?: (idx: unknown) => void) => {
+          const idx = { eq: () => idx, lt: () => idx, lte: () => idx };
+          apply?.(idx);
+          return {
+            unique: () =>
+              table === "explorerStats"
+                ? {
+                    claimFacetsJson: JSON.stringify({ cancers: [{ value: "breast-cancer", count: 5744 }] }),
+                    claimCheckpointsJson: JSON.stringify({
+                      singleCancer: { subtype: { "triple-negative": "breast-cancer" } },
+                      facetCounts: { subtype: { "triple-negative": 1900 }, drug: { pembrolizumab: 120 } },
+                    }),
+                  }
+                : null,
+            order: () => ({
+              collect: () => {
+                collectCalled = true;
+                throw new Error("unbounded collect() must not be called for large cancer");
+              },
+              take: (n: number) => rows.slice(0, n),
+              async *[Symbol.asyncIterator]() {
+                for (const r of rows) {
+                  yielded++;
+                  yield r;
+                }
+              },
+            }),
+          };
+        },
+        withSearchIndex: (_name: string, apply: (builder: unknown) => void) => {
+          const filters: Record<string, string> = {};
+          const builder = {
+            search: () => builder,
+            eq: (key: string, value: string) => {
+              filters[key] = value;
+              return builder;
+            },
+          };
+          apply(builder);
+          searchCancers.push(filters.cancer ?? "");
+          return {
+            take: () => rows.filter(r => (!filters.cancer || r.cancer === filters.cancer) && r.drugs.includes("pembrolizumab")),
+          };
+        },
+      }),
+    };
+
+    const pageAll = await searchClaims._handler({ db }, { cancer: "breast-cancer", limit: 10 });
+    expect(collectCalled).toBe(false);
+    expect(yielded).toBeLessThanOrEqual(12);
+    expect(pageAll.items).toHaveLength(10);
+    expect(pageAll.totalMatched).toBe(5744);
+    expect(pageAll.hasMore).toBe(true);
+
+    yielded = 0;
+    const pageTnbc = await searchClaims._handler({ db }, { cancer: "breast-cancer", subtype: "triple-negative", limit: 5 });
+    expect(collectCalled).toBe(false);
+    expect(yielded).toBeLessThanOrEqual(15);
+    expect(pageTnbc.items).toHaveLength(5);
+    expect(pageTnbc.totalMatched).toBe(1900);
+    expect(pageTnbc.hasMore).toBe(true);
+
+    const pageDrug = await searchClaims._handler({ db }, { cancer: "breast-cancer", drug: "pembrolizumab", limit: 10 });
+    expect(searchCancers).toEqual(["breast-cancer"]);
+    expect(pageDrug.items.map((i: { key: string }) => i.key)).toEqual(["breast-tnbc/c-5"]);
+  });
 });

@@ -1,0 +1,2408 @@
+{
+  "34158360": [
+    {
+      "id": "34158360-os-median",
+      "cohort": "p669-cobrim-itt",
+      "population": "coBRIM, previously untreated unresectable stage IIIC or stage IV BRAF V600 mutation-positive melanoma, ITT population",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 495,
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 5,
+        "unit": "years",
+        "method": "all-patients"
+      },
+      "groups": [
+        {
+          "group": "Cobimetinib plus vemurafenib",
+          "n": 247,
+          "median": 22.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 20.3,
+            "upper": 28.8
+          }
+        },
+        {
+          "group": "Placebo plus vemurafenib",
+          "n": 248,
+          "median": 17.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 15.0,
+            "upper": 19.8
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401485/",
+        "location": "Results › Overall survival",
+        "text": "At the time of data cutoff, 157/247 patients (64%) in the cobimetinib plus vemurafenib arm and 167/248 patients (67%) in the placebo plus vemurafenib arm had died. Median OS was 22.5 months (95% CI, 20.3–28.8) with cobimetinib plus vemurafenib and 17.4 months (95% CI, 15.0–19.8) with placebo plus vemurafenib (Fig. 1A)."
+      },
+      "context": {
+        "location": "Results; Patients and Methods › Statistical analysis",
+        "text": "A total of 495 eligible patients were enrolled and randomized to receive either cobimetinib plus vemurafenib (n = 247) or placebo plus vemurafenib (n = 248). … The study was terminated by the sponsor because all patients had at least 5 years of follow-up from the time of randomization, with a final data cutoff date of July 21, 2019."
+      }
+    },
+    {
+      "id": "34158360-os-5yr",
+      "cohort": "p669-cobrim-itt",
+      "population": "coBRIM, previously untreated unresectable stage IIIC or stage IV BRAF V600 mutation-positive melanoma, ITT population",
+      "kind": "landmark-rate",
+      "endpoint": "5-year overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 495,
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 5,
+        "unit": "years",
+        "method": "all-patients"
+      },
+      "groups": [
+        {
+          "group": "Cobimetinib plus vemurafenib",
+          "n": 247,
+          "percent": 31,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 25,
+            "upper": 37
+          }
+        },
+        {
+          "group": "Placebo plus vemurafenib",
+          "n": 248,
+          "percent": 26,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 20,
+            "upper": 32
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401485/",
+        "location": "Results › Overall survival",
+        "text": "Landmark OS rates with cobimetinib plus vemurafenib versus placebo plus vemurafenib were 38% (95% CI, 32–45) versus 31% (95% CI, 25–37) at 3 years, 34% (95% CI, 28–40) versus 29% (95% CI, 23–35) at 4 years, and 31% (95% CI, 25–37) versus 26% (95% CI, 20–32) at 5 years."
+      },
+      "context": {
+        "location": "Results; Patients and Methods › Statistical analysis",
+        "text": "A total of 495 eligible patients were enrolled and randomized to receive either cobimetinib plus vemurafenib (n = 247) or placebo plus vemurafenib (n = 248). … The study was terminated by the sponsor because all patients had at least 5 years of follow-up from the time of randomization, with a final data cutoff date of July 21, 2019."
+      }
+    },
+    {
+      "id": "34158360-os-3yr",
+      "cohort": "p669-cobrim-itt",
+      "population": "coBRIM, previously untreated unresectable stage IIIC or stage IV BRAF V600 mutation-positive melanoma, ITT population",
+      "kind": "landmark-rate",
+      "endpoint": "3-year overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 495,
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 5,
+        "unit": "years",
+        "method": "all-patients"
+      },
+      "groups": [
+        {
+          "group": "Cobimetinib plus vemurafenib",
+          "n": 247,
+          "percent": 38,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 32,
+            "upper": 45
+          }
+        },
+        {
+          "group": "Placebo plus vemurafenib",
+          "n": 248,
+          "percent": 31,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 25,
+            "upper": 37
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401485/",
+        "location": "Results › Overall survival",
+        "text": "Landmark OS rates with cobimetinib plus vemurafenib versus placebo plus vemurafenib were 38% (95% CI, 32–45) versus 31% (95% CI, 25–37) at 3 years, 34% (95% CI, 28–40) versus 29% (95% CI, 23–35) at 4 years, and 31% (95% CI, 25–37) versus 26% (95% CI, 20–32) at 5 years."
+      },
+      "context": {
+        "location": "Results; Patients and Methods › Statistical analysis",
+        "text": "A total of 495 eligible patients were enrolled and randomized to receive either cobimetinib plus vemurafenib (n = 247) or placebo plus vemurafenib (n = 248). … The study was terminated by the sponsor because all patients had at least 5 years of follow-up from the time of randomization, with a final data cutoff date of July 21, 2019."
+      }
+    },
+    {
+      "id": "34158360-pfs-median",
+      "cohort": "p669-cobrim-itt",
+      "population": "coBRIM, previously untreated unresectable stage IIIC or stage IV BRAF V600 mutation-positive melanoma, ITT population",
+      "kind": "median-time-to-event",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "nAnalysed": 495,
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 5,
+        "unit": "years",
+        "method": "all-patients"
+      },
+      "groups": [
+        {
+          "group": "Cobimetinib plus vemurafenib",
+          "n": 247,
+          "median": 12.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.5,
+            "upper": 14.8
+          }
+        },
+        {
+          "group": "Placebo plus vemurafenib",
+          "n": 248,
+          "median": 7.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.6,
+            "upper": 7.5
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401485/",
+        "location": "Results › Progression-free survival",
+        "text": "At data cutoff, 195/247 patients (79%) in the cobimetinib plus vemurafenib arm and 207/248 patients (83%) in the placebo plus vemurafenib arm had PFS events (disease progression per investigator assessment or death). Median PFS was 12.6 months (95% CI, 9.5–14.8) with cobimetinib plus vemurafenib and 7.2 months (95% CI, 5.6–7.5) with placebo plus vemurafenib (Fig. 3A)."
+      },
+      "context": {
+        "location": "Results; Patients and Methods › Statistical analysis",
+        "text": "A total of 495 eligible patients were enrolled and randomized to receive either cobimetinib plus vemurafenib (n = 247) or placebo plus vemurafenib (n = 248). … The study was terminated by the sponsor because all patients had at least 5 years of follow-up from the time of randomization, with a final data cutoff date of July 21, 2019."
+      }
+    },
+    {
+      "id": "34158360-pfs-5yr",
+      "cohort": "p669-cobrim-itt",
+      "population": "coBRIM, previously untreated unresectable stage IIIC or stage IV BRAF V600 mutation-positive melanoma, ITT population",
+      "kind": "landmark-rate",
+      "endpoint": "5-year investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "nAnalysed": 495,
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "followUp": {
+        "statistic": "minimum",
+        "value": 5,
+        "unit": "years",
+        "method": "all-patients"
+      },
+      "groups": [
+        {
+          "group": "Cobimetinib plus vemurafenib",
+          "n": 247,
+          "percent": 14,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9,
+            "upper": 19
+          }
+        },
+        {
+          "group": "Placebo plus vemurafenib",
+          "n": 248,
+          "percent": 10,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6,
+            "upper": 14
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401485/",
+        "location": "Results › Progression-free survival",
+        "text": "Landmark PFS rates with cobimetinib plus vemurafenib compared with placebo plus vemurafenib were 23% (95% CI, 17–28) versus 13% (95% CI, 9–18) at 3 years, 17% (95% CI, 12–22) versus 12% (95% CI, 8–16) at 4 years, and 14% (95% CI, 9–19) versus 10% (95% CI, 6–14) at 5 years."
+      },
+      "context": {
+        "location": "Results; Patients and Methods › Statistical analysis",
+        "text": "A total of 495 eligible patients were enrolled and randomized to receive either cobimetinib plus vemurafenib (n = 247) or placebo plus vemurafenib (n = 248). … The study was terminated by the sponsor because all patients had at least 5 years of follow-up from the time of randomization, with a final data cutoff date of July 21, 2019."
+      }
+    },
+    {
+      "id": "34158360-orr",
+      "cohort": "p669-cobrim-itt",
+      "population": "coBRIM, previously untreated unresectable stage IIIC or stage IV BRAF V600 mutation-positive melanoma, ITT population",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed objective response rate",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Confirmed best overall response per RECIST v1.1",
+      "nAnalysed": 495,
+      "groups": [
+        {
+          "group": "Cobimetinib plus vemurafenib",
+          "numerator": 172,
+          "denominator": 247,
+          "percent": 70
+        },
+        {
+          "group": "Placebo plus vemurafenib",
+          "numerator": 123,
+          "denominator": 248,
+          "percent": 50
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401485/",
+        "location": "Results › Best overall response",
+        "text": "In the cobimetinib plus vemurafenib arm, a best overall response of confirmed objective response was achieved in 172/247 patients (70%), with complete response in 52 patients (21%) and partial response in 120 patients (49%; Supplementary Table S3). In the placebo plus vemurafenib arm, 123/248 patients (50%) achieved confirmed objective response, with complete response in 32 patients (13%) and partial response in 91 (37%; Supplementary Table S3)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 495 eligible patients were enrolled and randomized to receive either cobimetinib plus vemurafenib (n = 247) or placebo plus vemurafenib (n = 248)."
+      }
+    },
+    {
+      "id": "34158360-cr",
+      "cohort": "p669-cobrim-itt",
+      "population": "coBRIM, previously untreated unresectable stage IIIC or stage IV BRAF V600 mutation-positive melanoma, ITT population",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed complete response rate",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Confirmed complete response per RECIST v1.1",
+      "nAnalysed": 495,
+      "groups": [
+        {
+          "group": "Cobimetinib plus vemurafenib",
+          "numerator": 52,
+          "denominator": 247,
+          "percent": 21
+        },
+        {
+          "group": "Placebo plus vemurafenib",
+          "numerator": 32,
+          "denominator": 248,
+          "percent": 13
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401485/",
+        "location": "Results › Best overall response",
+        "text": "In the cobimetinib plus vemurafenib arm, a best overall response of confirmed objective response was achieved in 172/247 patients (70%), with complete response in 52 patients (21%) and partial response in 120 patients (49%; Supplementary Table S3). In the placebo plus vemurafenib arm, 123/248 patients (50%) achieved confirmed objective response, with complete response in 32 patients (13%) and partial response in 91 (37%; Supplementary Table S3)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 495 eligible patients were enrolled and randomized to receive either cobimetinib plus vemurafenib (n = 247) or placebo plus vemurafenib (n = 248)."
+      }
+    },
+    {
+      "id": "34158360-dor-median",
+      "cohort": "p669-cobrim-itt",
+      "population": "coBRIM, patients with confirmed objective response",
+      "kind": "median-time-to-event",
+      "endpoint": "Duration of response",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "timeOrigin": "first-response",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Cobimetinib plus vemurafenib",
+          "n": 172,
+          "median": 14.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12.9,
+            "upper": 19.3
+          }
+        },
+        {
+          "group": "Placebo plus vemurafenib",
+          "n": 123,
+          "median": 9.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.5,
+            "upper": 12.9
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401485/",
+        "location": "Results › Best overall response",
+        "text": "The median duration of response was 14.7 months (95% CI, 12.9–19.3) in the cobimetinib plus vemurafenib arm and 9.2 months (95% CI, 7.5–12.9) in the placebo plus vemurafenib arm."
+      },
+      "context": {
+        "location": "Results › Best overall response",
+        "text": "In the cobimetinib plus vemurafenib arm, a best overall response of confirmed objective response was achieved in 172/247 patients (70%) … In the placebo plus vemurafenib arm, 123/248 patients (50%) achieved confirmed objective response"
+      }
+    },
+    {
+      "id": "34158360-os-ldh-cobi",
+      "cohort": "p669-cobrim-cobi-arm",
+      "population": "coBRIM, cobimetinib plus vemurafenib arm, by baseline lactate dehydrogenase level",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival by baseline LDH",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 247,
+      "groups": [
+        {
+          "group": "Normal baseline LDH",
+          "median": 38.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 28.0,
+            "upper": "not-estimable"
+          }
+        },
+        {
+          "group": "Elevated baseline LDH",
+          "median": 14.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.3,
+            "upper": 18.6
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401485/",
+        "location": "Results › Overall survival",
+        "text": "Among patients treated with cobimetinib plus vemurafenib, median OS was 38.5 months [95% CI, 28.0 months to not estimable (NE)] for patients with normal baseline LDH level versus 14.8 months (95% CI, 11.3–18.6 months) for patients with elevated baseline LDH level; 5-year landmark OS rates were 43% and 16%, respectively (Fig. 1C)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 495 eligible patients were enrolled and randomized to receive either cobimetinib plus vemurafenib (n = 247) or placebo plus vemurafenib (n = 248)."
+      }
+    },
+    {
+      "id": "34158360-pfs-ldh-cobi",
+      "cohort": "p669-cobrim-cobi-arm",
+      "population": "coBRIM, cobimetinib plus vemurafenib arm, by baseline lactate dehydrogenase level",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival by baseline LDH",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 247,
+      "groups": [
+        {
+          "group": "Normal baseline LDH",
+          "median": 15.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12.9,
+            "upper": 22.0
+          }
+        },
+        {
+          "group": "Elevated baseline LDH",
+          "median": 8.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.3,
+            "upper": 10.0
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401485/",
+        "location": "Results › Progression-free survival",
+        "text": "Among patients treated with cobimetinib plus vemurafenib, median PFS was longer for patients with normal LDH level at baseline (15.0 months; 95% CI, 12.9–22.0) compared with those with elevated baseline LDH level (8.6 months; 95% CI, 7.3–10.0; Fig. 3B)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 495 eligible patients were enrolled and randomized to receive either cobimetinib plus vemurafenib (n = 247) or placebo plus vemurafenib (n = 248)."
+      }
+    },
+    {
+      "id": "34158360-safety-grade3",
+      "cohort": "p669-cobrim-safety",
+      "population": "coBRIM, safety population (patients receiving at least one dose of study treatment)",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent adverse events of grade 3 or higher regardless of attribution",
+      "groups": [
+        {
+          "group": "Cobimetinib plus vemurafenib",
+          "numerator": 194,
+          "denominator": 248,
+          "percent": 78
+        },
+        {
+          "group": "Placebo plus vemurafenib",
+          "numerator": 155,
+          "denominator": 245,
+          "percent": 63
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401485/",
+        "location": "Results › Safety",
+        "text": "Grade ≥3 AEs occurred in 194/248 patients (78%) in the cobimetinib plus vemurafenib arm and 155/245 patients (63%) in the placebo plus vemurafenib arm."
+      }
+    },
+    {
+      "id": "34158360-safety-sae",
+      "cohort": "p669-cobrim-safety",
+      "population": "coBRIM, safety population (patients receiving at least one dose of study treatment)",
+      "kind": "reported-percentage",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent serious adverse events",
+      "groups": [
+        {
+          "group": "Cobimetinib plus vemurafenib",
+          "numerator": 105,
+          "denominator": 248,
+          "percent": 42
+        },
+        {
+          "group": "Placebo plus vemurafenib",
+          "numerator": 71,
+          "denominator": 245,
+          "percent": 29
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401485/",
+        "location": "Results › Safety",
+        "text": "Serious AEs occurred in 105/248 patients (42%) with cobimetinib plus vemurafenib and 71/245 patients (29%) with placebo plus vemurafenib."
+      }
+    },
+    {
+      "id": "34158360-safety-grade5",
+      "cohort": "p669-cobrim-safety",
+      "population": "coBRIM, safety population (patients receiving at least one dose of study treatment)",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 5 adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Fatal (grade 5) treatment-emergent adverse events",
+      "groups": [
+        {
+          "group": "Cobimetinib plus vemurafenib",
+          "numerator": 6,
+          "denominator": 248,
+          "percent": 2
+        },
+        {
+          "group": "Placebo plus vemurafenib",
+          "numerator": 5,
+          "denominator": 245,
+          "percent": 2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401485/",
+        "location": "Results › Safety",
+        "text": "Grade 5 AEs occurred in 6/248 patients (2%) in the cobimetinib plus vemurafenib arm [cardiac arrest, pneumonia, death (unknown), coma, Clostridium difficile colitis, and myocardial infarction] and 5/245 patients (2%) in the placebo plus vemurafenib arm [cardiac failure, pulmonary embolism, atelectasis, death (unknown), and hemorrhagic stroke]."
+      }
+    },
+    {
+      "id": "34158360-safety-discont",
+      "cohort": "p669-cobrim-safety",
+      "population": "coBRIM, safety population (patients receiving at least one dose of study treatment)",
+      "kind": "reported-percentage",
+      "endpoint": "Adverse events leading to discontinuation of any study drug",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Adverse events leading to discontinuation of any study drug",
+      "groups": [
+        {
+          "group": "Cobimetinib plus vemurafenib",
+          "numerator": 67,
+          "denominator": 248,
+          "percent": 27
+        },
+        {
+          "group": "Placebo plus vemurafenib",
+          "numerator": 30,
+          "denominator": 245,
+          "percent": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401485/",
+        "location": "Results › Safety",
+        "text": "AEs leading to discontinuation of any study drug occurred in 67/248 patients (27%) in the cobimetinib plus vemurafenib arm and 30/245 patients (12%) in the placebo plus vemurafenib arm."
+      }
+    }
+  ],
+  "34160577": [
+    {
+      "id": "34160577-os-hr",
+      "cohort": "p669-neocrtec-itt",
+      "population": "NEOCRTEC5010, locally advanced thoracic esophageal squamous cell carcinoma (stage T1-4N1M0 or T4N0M0), ITT population",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "group": "Neoadjuvant chemoradiotherapy plus surgery",
+      "referenceGroup": "Surgery alone",
+      "estimate": 0.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.57,
+        "upper": 0.97
+      },
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "log-rank"
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "hazards": "proportional",
+      "nAnalysed": 451,
+      "nEvents": 224,
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 53.5,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 18.2,
+          "upper": 87.4
+        },
+        "method": "survivors-only"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8223138/",
+        "location": "Results › Survival",
+        "text": "In total, 100 of 224 deaths (44.6%) occurred in the NCRT group, and 124 of 227 deaths (54.6%) occurred in the surgery group. Overall survival was significantly improved among patients in the NCRT group compared with those in the surgery group (HR, 0.74; 95% CI, 0.57-0.97; P = .03) (Figure 2)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 451 patients (mean [SD] age, 56.5 [7.0] years; 367 men [81.4%]) were randomized to the NCRT (n = 224) and surgery (n = 227) groups and were eligible for the intention-to-treat analysis. By December 31, 2019, 224 deaths had occurred. The median follow-up was 53.5 months (interquartile range, 18.2-87.4 months)."
+      }
+    },
+    {
+      "id": "34160577-os-mv-hr",
+      "cohort": "p669-neocrtec-itt",
+      "population": "NEOCRTEC5010, locally advanced thoracic esophageal squamous cell carcinoma, ITT population, multivariable Cox analysis",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (multivariable)",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "group": "Neoadjuvant chemoradiotherapy plus surgery",
+      "referenceGroup": "Surgery alone",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 0.91
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 451,
+      "nEvents": 224,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8223138/",
+        "location": "Table 2",
+        "text": "All patients | 100/224 (44.6) | 124/227 (54.6) | 0.74 (0.57-0.97) | NA | 0.69 (0.53-0.91) | NA"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "NCRT group | Surgery group | HR (95% CI) | P value for interaction | HR (95% CI) | P value for interaction"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 451 patients (mean [SD] age, 56.5 [7.0] years; 367 men [81.4%]) were randomized to the NCRT (n = 224) and surgery (n = 227) groups and were eligible for the intention-to-treat analysis. By December 31, 2019, 224 deaths had occurred."
+      }
+    },
+    {
+      "id": "34160577-os-5yr",
+      "cohort": "p669-neocrtec-itt",
+      "population": "NEOCRTEC5010, locally advanced thoracic esophageal squamous cell carcinoma, ITT population",
+      "kind": "landmark-rate",
+      "endpoint": "5-year overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 451,
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 53.5,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 18.2,
+          "upper": 87.4
+        },
+        "method": "survivors-only"
+      },
+      "groups": [
+        {
+          "group": "Neoadjuvant chemoradiotherapy plus surgery",
+          "n": 224,
+          "percent": 59.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 52.9,
+            "upper": 66.1
+          }
+        },
+        {
+          "group": "Surgery alone",
+          "n": 227,
+          "percent": 49.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 42.3,
+            "upper": 55.6
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8223138/",
+        "location": "Results › Survival",
+        "text": "Overall survival rates at 3 and 5 years were 65.8% (95% CI, 59.1%-71.7%) and 59.9% (95% CI, 52.9%-66.1%) in the NCRT group compared with 57.8% (95% CI, 51.0%-64.0%) and 49.1% (95% CI, 42.3%-55.6%) in the surgery group, with HRs of 0.77 (95% CI, 0.57-1.04; P = .09) at 3 years and 0.73 (95% CI, 0.55-0.97; P = .03) at 5 years."
+      },
+      "context": {
+        "location": "Abstract; Results › Events During Follow-up",
+        "text": "A total of 451 patients (mean [SD] age, 56.5 [7.0] years; 367 men [81.4%]) were randomized to the NCRT (n = 224) and surgery (n = 227) groups and were eligible for the intention-to-treat analysis. … By December 31, 2019, the median follow-up time of all surviving patients was 53.5 months (range, 0.9-149.2 months; IQR, 18.2-87.4 months)."
+      }
+    },
+    {
+      "id": "34160577-os-nnt-5yr",
+      "cohort": "p669-neocrtec-itt",
+      "population": "NEOCRTEC5010, locally advanced thoracic esophageal squamous cell carcinoma, ITT population",
+      "kind": "number-needed",
+      "action": "treat",
+      "endpoint": "Number needed to treat for 5-year overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "group": "Neoadjuvant chemoradiotherapy plus surgery",
+      "referenceGroup": "Surgery alone",
+      "estimate": 9.3,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 5.0,
+        "upper": 73.2
+      },
+      "horizon": {
+        "value": 5,
+        "unit": "years"
+      },
+      "nAnalysed": 451,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8223138/",
+        "location": "Results › Survival",
+        "text": "The absolute OS benefit at 5 years was 10.8%, and the number needed to treat was 9.3 (95% CI, 5.0-73.2)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 451 patients (mean [SD] age, 56.5 [7.0] years; 367 men [81.4%]) were randomized to the NCRT (n = 224) and surgery (n = 227) groups and were eligible for the intention-to-treat analysis."
+      }
+    },
+    {
+      "id": "34160577-dfs-hr",
+      "cohort": "p669-neocrtec-r0",
+      "population": "NEOCRTEC5010, locally advanced thoracic esophageal squamous cell carcinoma patients with R0 resection",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "group": "Neoadjuvant chemoradiotherapy plus surgery",
+      "referenceGroup": "Surgery alone",
+      "estimate": 0.60,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.45,
+        "upper": 0.80
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "log-rank"
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 389,
+      "timeOrigin": "surgery",
+      "followUp": {
+        "statistic": "median",
+        "value": 53.5,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 18.2,
+          "upper": 87.4
+        },
+        "method": "survivors-only"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8223138/",
+        "location": "Results › Survival",
+        "text": "Of 389 R0 resections, 77 of 182 relapses (42.3%) occurred in the NCRT group, and 123 of 207 relapses (59.4%) occurred in the surgery group. The NCRT group also experienced significantly improved DFS compared with the surgery group (HR, 0.60; 95% CI, 0.45-0.80; P < .001) (Figure 3)."
+      },
+      "context": {
+        "location": "Methods › Study Design and End Points; Results › Events During Follow-up",
+        "text": "The secondary end point was DFS, which was defined as the time from the date of R0 resection to the date of recurrence or death. … By December 31, 2019, the median follow-up time of all surviving patients was 53.5 months (range, 0.9-149.2 months; IQR, 18.2-87.4 months)."
+      }
+    },
+    {
+      "id": "34160577-dfs-5yr",
+      "cohort": "p669-neocrtec-r0",
+      "population": "NEOCRTEC5010, locally advanced thoracic esophageal squamous cell carcinoma patients with R0 resection",
+      "kind": "landmark-rate",
+      "endpoint": "5-year disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "nAnalysed": 389,
+      "timeOrigin": "surgery",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 53.5,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 18.2,
+          "upper": 87.4
+        },
+        "method": "survivors-only"
+      },
+      "groups": [
+        {
+          "group": "Neoadjuvant chemoradiotherapy plus surgery",
+          "n": 182,
+          "percent": 63.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 56.0,
+            "upper": 70.2
+          }
+        },
+        {
+          "group": "Surgery alone",
+          "n": 207,
+          "percent": 43.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 36.0,
+            "upper": 49.7
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8223138/",
+        "location": "Results › Survival",
+        "text": "The DFS rates at 3 and 5 years were 68.9% (95% CI, 61.5%-75.1%) and 63.6% (95% CI, 56.0%-70.2%) in the NCRT group compared with 50.3% (95% CI, 43.2%-57.0%) and 43.0% (95% CI, 36.0%-49.7%) in the surgery group, with HRs of 0.55 (95% CI, 0.40-0.77; P < .001) at 3 years and 0.55 (95% CI, 0.40-0.74; P < .001) at 5 years."
+      },
+      "context": {
+        "location": "Results › Survival; Results › Events During Follow-up",
+        "text": "Of 389 R0 resections, 77 of 182 relapses (42.3%) occurred in the NCRT group, and 123 of 207 relapses (59.4%) occurred in the surgery group. … By December 31, 2019, the median follow-up time of all surviving patients was 53.5 months (range, 0.9-149.2 months; IQR, 18.2-87.4 months)."
+      }
+    },
+    {
+      "id": "34160577-lrr-r0",
+      "cohort": "p669-neocrtec-r0",
+      "population": "NEOCRTEC5010, patients with R0 resection",
+      "kind": "reported-percentage",
+      "endpoint": "Locoregional recurrence at first recurrence confirmation",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "assessment": "Locoregional recurrence at first recurrence confirmation after R0 resection",
+      "nAnalysed": 389,
+      "groups": [
+        {
+          "group": "Neoadjuvant chemoradiotherapy plus surgery",
+          "numerator": 25,
+          "denominator": 182,
+          "percent": 13.7
+        },
+        {
+          "group": "Surgery alone",
+          "numerator": 45,
+          "denominator": 207,
+          "percent": 21.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8223138/",
+        "location": "Results › Recurrence",
+        "text": "Of 182 patients with R0 resection in the NCRT group, 25 patients (13.7%) experienced LRR, 46 patients (25.3%) experienced DR, and 8 patients (4.4%) experienced concurrent LRR and DR at the first time of recurrence confirmation. Of 207 patients with R0 resection in the surgery group, 45 patients (21.7%) experienced LRR, 74 patients (35.7%) experienced DR, and 17 patients (8.2%) experienced concurrent LRR and DR."
+      },
+      "context": {
+        "location": "Results › Survival",
+        "text": "Of 389 R0 resections, 77 of 182 relapses (42.3%) occurred in the NCRT group, and 123 of 207 relapses (59.4%) occurred in the surgery group."
+      }
+    },
+    {
+      "id": "34160577-dr-r0",
+      "cohort": "p669-neocrtec-r0",
+      "population": "NEOCRTEC5010, patients with R0 resection",
+      "kind": "reported-percentage",
+      "endpoint": "Distant recurrence at first recurrence confirmation",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "assessment": "Distant recurrence at first recurrence confirmation after R0 resection",
+      "nAnalysed": 389,
+      "groups": [
+        {
+          "group": "Neoadjuvant chemoradiotherapy plus surgery",
+          "numerator": 46,
+          "denominator": 182,
+          "percent": 25.3
+        },
+        {
+          "group": "Surgery alone",
+          "numerator": 74,
+          "denominator": 207,
+          "percent": 35.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8223138/",
+        "location": "Results › Recurrence",
+        "text": "Of 182 patients with R0 resection in the NCRT group, 25 patients (13.7%) experienced LRR, 46 patients (25.3%) experienced DR, and 8 patients (4.4%) experienced concurrent LRR and DR at the first time of recurrence confirmation. Of 207 patients with R0 resection in the surgery group, 45 patients (21.7%) experienced LRR, 74 patients (35.7%) experienced DR, and 17 patients (8.2%) experienced concurrent LRR and DR."
+      },
+      "context": {
+        "location": "Results › Survival",
+        "text": "Of 389 R0 resections, 77 of 182 relapses (42.3%) occurred in the NCRT group, and 123 of 207 relapses (59.4%) occurred in the surgery group."
+      }
+    },
+    {
+      "id": "34160577-os-int-age",
+      "cohort": "p669-neocrtec-itt",
+      "population": "NEOCRTEC5010, ITT population, overall survival subgroup interaction by age (≤60 vs >60 years)",
+      "kind": "interaction-test",
+      "endpoint": "Overall survival interaction by age",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "contrast": "Neoadjuvant chemoradiotherapy plus surgery versus surgery alone",
+      "modifier": "Age (≤60 vs >60 years)",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "hypothesisTest": {
+        "pValue": 0.51,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "nAnalysed": 451,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8223138/",
+        "location": "Table 2",
+        "text": "≤60 | 70/165 (42.4) | 84/154 (54.5) | 0.71 (0.52-0.98) | .51 | 0.65 (0.47-0.90) | .52"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "NCRT group | Surgery group | HR (95% CI) | P value for interaction | HR (95% CI) | P value for interaction"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 451 patients (mean [SD] age, 56.5 [7.0] years; 367 men [81.4%]) were randomized to the NCRT (n = 224) and surgery (n = 227) groups and were eligible for the intention-to-treat analysis."
+      }
+    },
+    {
+      "id": "34160577-os-int-sex",
+      "cohort": "p669-neocrtec-itt",
+      "population": "NEOCRTEC5010, ITT population, overall survival subgroup interaction by sex",
+      "kind": "interaction-test",
+      "endpoint": "Overall survival interaction by sex",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "contrast": "Neoadjuvant chemoradiotherapy plus surgery versus surgery alone",
+      "modifier": "Sex (male vs female)",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "hypothesisTest": {
+        "pValue": 0.21,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "nAnalysed": 451,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8223138/",
+        "location": "Table 2",
+        "text": "Male | 89/190 (46.8) | 98/177 (55.4) | 0.79 (0.59-1.05) | .21 | 0.75 (0.56-1.00) | .27"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "NCRT group | Surgery group | HR (95% CI) | P value for interaction | HR (95% CI) | P value for interaction"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 451 patients (mean [SD] age, 56.5 [7.0] years; 367 men [81.4%]) were randomized to the NCRT (n = 224) and surgery (n = 227) groups and were eligible for the intention-to-treat analysis."
+      }
+    },
+    {
+      "id": "34160577-safety-heme-g34",
+      "cohort": "p669-neocrtec-ncrt-safety",
+      "population": "NEOCRTEC5010, neoadjuvant chemoradiotherapy safety population",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 hematologic toxic effects",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or 4 hematologic adverse events associated with chemoradiotherapy (CTCAE v3.0)",
+      "nAnalysed": 223,
+      "groups": [
+        {
+          "group": "Neoadjuvant chemoradiotherapy",
+          "numerator": 121,
+          "denominator": 223,
+          "percent": 54.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8223138/",
+        "location": "Results › Patients and Treatment",
+        "text": "Grade 3 or 4 adverse events comprised both hematologic toxic effects, which were observed in 121 of 223 patients (54.3%), and nonhematologic toxic effects, which were observed in 16 of 223 patients (7.2%)"
+      }
+    },
+    {
+      "id": "34160577-safety-nonheme-g34",
+      "cohort": "p669-neocrtec-ncrt-safety",
+      "population": "NEOCRTEC5010, neoadjuvant chemoradiotherapy safety population",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 nonhematologic toxic effects",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or 4 nonhematologic adverse events associated with chemoradiotherapy (CTCAE v3.0)",
+      "nAnalysed": 223,
+      "groups": [
+        {
+          "group": "Neoadjuvant chemoradiotherapy",
+          "numerator": 16,
+          "denominator": 223,
+          "percent": 7.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8223138/",
+        "location": "Results › Patients and Treatment",
+        "text": "Grade 3 or 4 adverse events comprised both hematologic toxic effects, which were observed in 121 of 223 patients (54.3%), and nonhematologic toxic effects, which were observed in 16 of 223 patients (7.2%)"
+      }
+    },
+    {
+      "id": "34160577-safety-tr-death",
+      "cohort": "p669-neocrtec-itt",
+      "population": "NEOCRTEC5010, ITT population",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-associated deaths",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Deaths attributed to treatment during follow-up",
+      "nAnalysed": 451,
+      "groups": [
+        {
+          "group": "Neoadjuvant chemoradiotherapy plus surgery",
+          "numerator": 4,
+          "denominator": 224
+        },
+        {
+          "group": "Surgery alone",
+          "numerator": 1,
+          "denominator": 227
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8223138/",
+        "location": "Results › Events During Follow-up",
+        "text": "Five deaths (2.2%) were treatment-associated; 4 of those deaths occurred in the NCRT group (1 patient died during receipt of NCRT, 2 died during the interval between chemoradiotherapy and surgery, and 1 died postoperatively), and 1 occurred in the surgery group."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 451 patients (mean [SD] age, 56.5 [7.0] years; 367 men [81.4%]) were randomized to the NCRT (n = 224) and surgery (n = 227) groups and were eligible for the intention-to-treat analysis."
+      }
+    }
+  ],
+  "34165501": [
+    {
+      "id": "34165501-dfs-mitt-hr",
+      "cohort": "p669-portc-mitt",
+      "population": "PORT-C, resected pIIIA-N2 NSCLC after complete resection and 4 cycles of adjuvant platinum-based chemotherapy, mITT population",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Disease-free survival (unadjusted mITT)",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "modified-intention-to-treat",
+      "group": "Postoperative radiotherapy",
+      "referenceGroup": "Observation",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.65,
+        "upper": 1.09
+      },
+      "hypothesisTest": {
+        "pValue": 0.2,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "log-rank"
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 364,
+      "nEvents": 230,
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 46.0,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 41.9,
+          "upper": 51.4
+        },
+        "method": "not-stated"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8227450/",
+        "location": "Results › Outcomes",
+        "text": "There was no significant difference in DFS between the 2 arms in the unadjusted analysis (hazard ratio [HR], 0.84; 95% CI, 0.65-1.09; 2-sided log-rank P = .20; Figure 2A, Table 2)."
+      },
+      "context": {
+        "location": "Results › Participants; Results › Outcomes",
+        "text": "A total of 364 patients were deemed eligible and constituted the mITT population, including 184 patients in the PORT arm and 180 patients in the observation arm (Figure 1 and eAppendix 1 in Supplement 2). … At the time of this analysis, 230 DFS events were reported, and the median follow-up time was 46.0 (95% CI, 41.9-51.4) months."
+      }
+    },
+    {
+      "id": "34165501-dfs-mitt-median",
+      "cohort": "p669-portc-mitt",
+      "population": "PORT-C, resected pIIIA-N2 NSCLC after complete resection and adjuvant chemotherapy, mITT population",
+      "kind": "median-time-to-event",
+      "endpoint": "Disease-free survival (mITT)",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "modified-intention-to-treat",
+      "nAnalysed": 364,
+      "nEvents": 230,
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "followUp": {
+        "statistic": "median",
+        "value": 46.0,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 41.9,
+          "upper": 51.4
+        },
+        "method": "not-stated"
+      },
+      "groups": [
+        {
+          "group": "Postoperative radiotherapy",
+          "n": 184,
+          "median": 22.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 14.8,
+            "upper": 29.3
+          }
+        },
+        {
+          "group": "Observation",
+          "n": 180,
+          "median": 18.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 14.3,
+            "upper": 23.0
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8227450/",
+        "location": "Results › Outcomes",
+        "text": "At the time of this analysis, 230 DFS events were reported, and the median follow-up time was 46.0 (95% CI, 41.9-51.4) months. For mITT analysis, the median DFS for patients in the PORT arm and observation arm was 22.1 (95% CI, 14.8-29.3) months and 18.6 (95% CI, 14.3-23.0) months, respectively."
+      },
+      "context": {
+        "location": "Results › Participants",
+        "text": "A total of 364 patients were deemed eligible and constituted the mITT population, including 184 patients in the PORT arm and 180 patients in the observation arm (Figure 1 and eAppendix 1 in Supplement 2)."
+      }
+    },
+    {
+      "id": "34165501-dfs-mitt-3yr",
+      "cohort": "p669-portc-mitt",
+      "population": "PORT-C, resected pIIIA-N2 NSCLC after complete resection and adjuvant chemotherapy, mITT population",
+      "kind": "landmark-rate",
+      "endpoint": "3-year disease-free survival (mITT)",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "modified-intention-to-treat",
+      "nAnalysed": 364,
+      "nEvents": 230,
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 46.0,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 41.9,
+          "upper": 51.4
+        },
+        "method": "not-stated"
+      },
+      "groups": [
+        {
+          "group": "Postoperative radiotherapy",
+          "n": 184,
+          "percent": 40.5
+        },
+        {
+          "group": "Observation",
+          "n": 180,
+          "percent": 32.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8227450/",
+        "location": "Results › Outcomes",
+        "text": "The 3-year DFS was 40.5% and 32.7%, respectively."
+      },
+      "context": {
+        "location": "Results › Participants; Results › Outcomes",
+        "text": "A total of 364 patients were deemed eligible and constituted the mITT population, including 184 patients in the PORT arm and 180 patients in the observation arm (Figure 1 and eAppendix 1 in Supplement 2). … At the time of this analysis, 230 DFS events were reported, and the median follow-up time was 46.0 (95% CI, 41.9-51.4) months."
+      }
+    },
+    {
+      "id": "34165501-dfs-mitt-strat-hr",
+      "cohort": "p669-portc-mitt",
+      "population": "PORT-C, resected pIIIA-N2 NSCLC, mITT population, exploratory stratified analysis by detected and positive lymph nodes",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Disease-free survival (stratified by detected and positive lymph nodes)",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "modified-intention-to-treat",
+      "group": "Postoperative radiotherapy",
+      "referenceGroup": "Observation",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.58,
+        "upper": 0.98
+      },
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "stratified log-rank"
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 364,
+      "nEvents": 230,
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 46.0,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 41.9,
+          "upper": 51.4
+        },
+        "method": "not-stated"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8227450/",
+        "location": "Results › Outcomes",
+        "text": "However, in a preplanned yet exploratory analysis, the DFS significantly differed after stratification according to the number of DLNs and PLNs (HR, 0.75; 95% CI, 0.58-0.98; 2-sided log-rank P = .04)."
+      },
+      "context": {
+        "location": "Results › Participants; Results › Outcomes",
+        "text": "A total of 364 patients were deemed eligible and constituted the mITT population, including 184 patients in the PORT arm and 180 patients in the observation arm (Figure 1 and eAppendix 1 in Supplement 2). … At the time of this analysis, 230 DFS events were reported, and the median follow-up time was 46.0 (95% CI, 41.9-51.4) months."
+      }
+    },
+    {
+      "id": "34165501-os-mitt-hr",
+      "cohort": "p669-portc-mitt",
+      "population": "PORT-C, resected pIIIA-N2 NSCLC after complete resection and adjuvant chemotherapy, mITT population",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (unadjusted mITT)",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "group": "Postoperative radiotherapy",
+      "referenceGroup": "Observation",
+      "estimate": 1.02,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.68,
+        "upper": 1.52
+      },
+      "hypothesisTest": {
+        "pValue": 0.93,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "log-rank"
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 364,
+      "nEvents": 97,
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 46.0,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 41.9,
+          "upper": 51.4
+        },
+        "method": "not-stated"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8227450/",
+        "location": "Results › Outcomes",
+        "text": "A total of 97 deaths were reported. The median OS was not reached in the PORT arm and 81.5 (95% CI, 61.6-101.4) months in the observation arm. The 3-year OS rates were 78.3% and 82.8%, respectively (unadjusted HR, 1.02; 95% CI, 0.68-1.52; 2-sided log-rank P = .93; stratified HR, 0.92; 95% CI, 0.61-1.39; 2-sided log-rank P = .70; Figure 2B, Table 2)."
+      },
+      "context": {
+        "location": "Results › Participants; Results › Outcomes",
+        "text": "A total of 364 patients were deemed eligible and constituted the mITT population, including 184 patients in the PORT arm and 180 patients in the observation arm (Figure 1 and eAppendix 1 in Supplement 2). … At the time of this analysis, 230 DFS events were reported, and the median follow-up time was 46.0 (95% CI, 41.9-51.4) months."
+      }
+    },
+    {
+      "id": "34165501-os-mitt-3yr",
+      "cohort": "p669-portc-mitt",
+      "population": "PORT-C, resected pIIIA-N2 NSCLC after complete resection and adjuvant chemotherapy, mITT population",
+      "kind": "landmark-rate",
+      "endpoint": "3-year overall survival (mITT)",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "nAnalysed": 364,
+      "nEvents": 97,
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 46.0,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 41.9,
+          "upper": 51.4
+        },
+        "method": "not-stated"
+      },
+      "groups": [
+        {
+          "group": "Postoperative radiotherapy",
+          "n": 184,
+          "percent": 78.3
+        },
+        {
+          "group": "Observation",
+          "n": 180,
+          "percent": 82.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8227450/",
+        "location": "Results › Outcomes",
+        "text": "A total of 97 deaths were reported. The median OS was not reached in the PORT arm and 81.5 (95% CI, 61.6-101.4) months in the observation arm. The 3-year OS rates were 78.3% and 82.8%, respectively (unadjusted HR, 1.02; 95% CI, 0.68-1.52; 2-sided log-rank P = .93; stratified HR, 0.92; 95% CI, 0.61-1.39; 2-sided log-rank P = .70; Figure 2B, Table 2)."
+      },
+      "context": {
+        "location": "Results › Participants; Results › Outcomes",
+        "text": "A total of 364 patients were deemed eligible and constituted the mITT population, including 184 patients in the PORT arm and 180 patients in the observation arm (Figure 1 and eAppendix 1 in Supplement 2). … At the time of this analysis, 230 DFS events were reported, and the median follow-up time was 46.0 (95% CI, 41.9-51.4) months."
+      }
+    },
+    {
+      "id": "34165501-lrfs-mitt-hr",
+      "cohort": "p669-portc-mitt",
+      "population": "PORT-C, resected pIIIA-N2 NSCLC after complete resection and adjuvant chemotherapy, mITT population",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Locoregional recurrence-free survival (mITT)",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "group": "Postoperative radiotherapy",
+      "referenceGroup": "Observation",
+      "estimate": 0.71,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.51,
+        "upper": 0.97
+      },
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "log-rank"
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 364,
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 46.0,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 41.9,
+          "upper": 51.4
+        },
+        "method": "not-stated"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8227450/",
+        "location": "Results › Outcomes",
+        "text": "The 3-year LRFS rates were 66.5% and 59.7%, respectively, with a significant difference between the 2 groups (HR, 0.71; 95% CI, 0.51-0.97; 2-sided P = .03; Table 2)."
+      },
+      "context": {
+        "location": "Results › Participants; Results › Outcomes",
+        "text": "A total of 364 patients were deemed eligible and constituted the mITT population, including 184 patients in the PORT arm and 180 patients in the observation arm (Figure 1 and eAppendix 1 in Supplement 2). … At the time of this analysis, 230 DFS events were reported, and the median follow-up time was 46.0 (95% CI, 41.9-51.4) months."
+      }
+    },
+    {
+      "id": "34165501-dmfs-mitt-hr",
+      "cohort": "p669-portc-mitt",
+      "population": "PORT-C, resected pIIIA-N2 NSCLC after complete resection and adjuvant chemotherapy, mITT population",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Distant metastasis-free survival (mITT)",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "group": "Postoperative radiotherapy",
+      "referenceGroup": "Observation",
+      "estimate": 0.94,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.72,
+        "upper": 1.22
+      },
+      "hypothesisTest": {
+        "pValue": 0.62,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "log-rank"
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 364,
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 46.0,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 41.9,
+          "upper": 51.4
+        },
+        "method": "not-stated"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8227450/",
+        "location": "Results › Outcomes",
+        "text": "The 3-year DMFS rates were 42.0% and 38.2%, respectively (HR, 0.94; 95% CI, 0.72-1.22; 2-sided P = .62; Table 2)."
+      },
+      "context": {
+        "location": "Results › Participants; Results › Outcomes",
+        "text": "A total of 364 patients were deemed eligible and constituted the mITT population, including 184 patients in the PORT arm and 180 patients in the observation arm (Figure 1 and eAppendix 1 in Supplement 2). … At the time of this analysis, 230 DFS events were reported, and the median follow-up time was 46.0 (95% CI, 41.9-51.4) months."
+      }
+    },
+    {
+      "id": "34165501-lr-only-hr",
+      "cohort": "p669-portc-mitt",
+      "population": "PORT-C, resected pIIIA-N2 NSCLC, mITT population",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Local recurrence only (competing risk)",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "group": "Postoperative radiotherapy",
+      "referenceGroup": "Observation",
+      "estimate": 0.55,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.31,
+        "upper": 0.97
+      },
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Gray test"
+      },
+      "model": {
+        "type": "fine-gray"
+      },
+      "nAnalysed": 364,
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 46.0,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 41.9,
+          "upper": 51.4
+        },
+        "method": "not-stated"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8227450/",
+        "location": "Results › Outcomes",
+        "text": "The 3-year LR only (eg, not including concurrent LR and DM) rates were 9.5% and 18.3% in the 2 arms, respectively (Fine-Gray HR, 0.55; 95% CI, 0.31-0.97; Gray test P = .04; Figure 3)."
+      },
+      "context": {
+        "location": "Results › Participants; Results › Outcomes",
+        "text": "A total of 364 patients were deemed eligible and constituted the mITT population, including 184 patients in the PORT arm and 180 patients in the observation arm (Figure 1 and eAppendix 1 in Supplement 2). … At the time of this analysis, 230 DFS events were reported, and the median follow-up time was 46.0 (95% CI, 41.9-51.4) months."
+      }
+    },
+    {
+      "id": "34165501-dfs-pp-hr",
+      "cohort": "p669-portc-pp",
+      "population": "PORT-C, resected pIIIA-N2 NSCLC, per-protocol population",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Disease-free survival (per-protocol)",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "group": "Postoperative radiotherapy",
+      "referenceGroup": "Observation",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.57,
+        "upper": 1.0
+      },
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "log-rank"
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 310,
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 46.0,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 41.9,
+          "upper": 51.4
+        },
+        "method": "not-stated"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8227450/",
+        "location": "Results › Outcomes",
+        "text": "As a key sensitivity analysis, the PP population consisted of 310 patients, including 140 and 170 patients in the PORT and observation arms, respectively. PORT significantly improved the DFS (3-year: 42.8% vs 30.6%; HR, 0.75; 95% CI, 0.57-1.00; 2-sided P = .05; Figure 2C, Table 2) and LRFS (3-year: 71.9% vs 58.4%; HR, 0.56; 95% CI, 0.39-0.80; 2-sided P = .002, Table 2), but not OS (3-year: 82.6% vs 83.1%; HR, 0.83; 95% CI, 0.53-1.30; P = .41; Figure 2D, Table 2) or DMFS (3-year: 43.6% vs 36.4%; HR, 0.85; 95% CI, 0.63-1.14; P = .28; Table 2)."
+      },
+      "context": {
+        "location": "Results › Outcomes",
+        "text": "At the time of this analysis, 230 DFS events were reported, and the median follow-up time was 46.0 (95% CI, 41.9-51.4) months."
+      }
+    },
+    {
+      "id": "34165501-os-pp-hr",
+      "cohort": "p669-portc-pp",
+      "population": "PORT-C, resected pIIIA-N2 NSCLC, per-protocol population",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (per-protocol)",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "group": "Postoperative radiotherapy",
+      "referenceGroup": "Observation",
+      "estimate": 0.83,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 1.3
+      },
+      "hypothesisTest": {
+        "pValue": 0.41,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "log-rank"
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 310,
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 46.0,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 41.9,
+          "upper": 51.4
+        },
+        "method": "not-stated"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8227450/",
+        "location": "Results › Outcomes",
+        "text": "As a key sensitivity analysis, the PP population consisted of 310 patients, including 140 and 170 patients in the PORT and observation arms, respectively. PORT significantly improved the DFS (3-year: 42.8% vs 30.6%; HR, 0.75; 95% CI, 0.57-1.00; 2-sided P = .05; Figure 2C, Table 2) and LRFS (3-year: 71.9% vs 58.4%; HR, 0.56; 95% CI, 0.39-0.80; 2-sided P = .002, Table 2), but not OS (3-year: 82.6% vs 83.1%; HR, 0.83; 95% CI, 0.53-1.30; P = .41; Figure 2D, Table 2) or DMFS (3-year: 43.6% vs 36.4%; HR, 0.85; 95% CI, 0.63-1.14; P = .28; Table 2)."
+      },
+      "context": {
+        "location": "Results › Outcomes",
+        "text": "At the time of this analysis, 230 DFS events were reported, and the median follow-up time was 46.0 (95% CI, 41.9-51.4) months."
+      }
+    },
+    {
+      "id": "34165501-safety-pneumonitis-g3",
+      "cohort": "p669-portc-at",
+      "population": "PORT-C, eligible patients who received postoperative radiotherapy (as-treated safety population)",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 radiation pneumonitis",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "as-treated",
+      "assessment": "Grade 3 radiation pneumonitis among eligible patients who received PORT (CTCAE v3.0)",
+      "groups": [
+        {
+          "group": "Postoperative radiotherapy (as-treated)",
+          "numerator": 1,
+          "percent": 0.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8227450/",
+        "location": "Results › Toxic Effects and Cause of Death",
+        "text": "No radiotherapy-related grade 4 or 5 AEs were observed. Grade 2 or lower radiation esophagitis and radiation pneumonitis were observed in 55 (36.6%; grade 1: 27.3%, and grade 2: 9.3%) and 20 (13.3%; grade 1: 8%, and grade 2: 5.3%) patients, respectively. Only 1 patient (0.7%) had grade 3 radiation pneumonitis. No grade 3 radiation esophagitis was observed."
+      }
+    }
+  ],
+  "34184418": [
+    {
+      "id": "34184418-orr-primary-rr",
+      "cohort": "p669-ly01008-fas",
+      "population": "LY01008 phase III trial, Chinese patients with unresectable, metastatic, or recurrent non-squamous NSCLC, full analysis set",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "IRRC-assessed objective response rate ratio (equivalence)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "reader": "central",
+      "group": "LY01008 plus paclitaxel and carboplatin",
+      "referenceGroup": "Avastin plus paclitaxel and carboplatin",
+      "estimate": 0.91,
+      "confidenceInterval": {
+        "levelPercent": 90,
+        "lower": 0.8,
+        "upper": 1.04
+      },
+      "adjustment": "adjusted",
+      "nAnalysed": 589,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8441057/",
+        "location": "RESULTS › Primary endpoint",
+        "text": "As of the primary endpoint cut‐off date on September 25th, 2019, a total of 142 (48.5%) and 157 (53.0%) in the LY01008 and Avastin groups achieved an objective response (all PR), respectively. The stratified ORR ratio (LY01008 to Avastin) was 0.91, with a 90% CI of 0.80 to 1.04, and was within the prespecified equivalence margin of 0.75 to 1.33 (Table 2)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "As of September 25th, 2019 for primary endpoint analysis, 589 patients received ORR evaluation"
+      }
+    },
+    {
+      "id": "34184418-orr-primary-rate",
+      "cohort": "p669-ly01008-fas",
+      "population": "LY01008 phase III trial, unresectable, metastatic, or recurrent non-squamous NSCLC, full analysis set",
+      "kind": "reported-percentage",
+      "endpoint": "IRRC-assessed objective response rate",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "reader": "central",
+      "assessment": "Best overall response per RECIST v1.1 confirmed by independent radiological review committees",
+      "nAnalysed": 589,
+      "groups": [
+        {
+          "group": "LY01008 plus paclitaxel and carboplatin",
+          "numerator": 142,
+          "denominator": 293,
+          "percent": 48.5
+        },
+        {
+          "group": "Avastin plus paclitaxel and carboplatin",
+          "numerator": 157,
+          "denominator": 296,
+          "percent": 53.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8441057/",
+        "location": "TABLE 2",
+        "text": "Objective response rate | 142 (48.5) | 157 (53.0) | 0.91 (0.80, 1.04)"
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": " | LY01008 group (n [%]) | Avastin group (n [%]) | ORR risk Ratio (90% CI)"
+      },
+      "context": {
+        "location": "TABLE 1",
+        "text": "Characteristic | Total (N = 589) | LY01008 group (n = 293) | Avastin group (n = 296)"
+      }
+    },
+    {
+      "id": "34184418-orr-secondary-rr",
+      "cohort": "p669-ly01008-fas",
+      "population": "LY01008 phase III trial, unresectable, metastatic, or recurrent non-squamous NSCLC, full analysis set",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Investigator-assessed objective response rate ratio (May 2020 cutoff)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "reader": "local",
+      "group": "LY01008 plus paclitaxel and carboplatin",
+      "referenceGroup": "Avastin plus paclitaxel and carboplatin",
+      "estimate": 0.95,
+      "confidenceInterval": {
+        "levelPercent": 90,
+        "lower": 0.85,
+        "upper": 1.07
+      },
+      "nAnalysed": 589,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8441057/",
+        "location": "RESULTS › Secondary efficacy endpoints",
+        "text": "Up to May 15th, 2020, renewed efficacy results were reviewed by the investigators (Table 2), and observed that the ORR was 56.0% in the LY01008 group and 58.8% in the Avastin group in the FAS. ORR ratio was 0.95 (90% CI = 0.85‐1.07)."
+      },
+      "context": {
+        "location": "TABLE 1",
+        "text": "Characteristic | Total (N = 589) | LY01008 group (n = 293) | Avastin group (n = 296)"
+      }
+    },
+    {
+      "id": "34184418-dcr-primary-rr",
+      "cohort": "p669-ly01008-fas",
+      "population": "LY01008 phase III trial, unresectable, metastatic, or recurrent non-squamous NSCLC, full analysis set",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "IRRC-assessed disease control rate ratio",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "reader": "central",
+      "group": "LY01008 plus paclitaxel and carboplatin",
+      "referenceGroup": "Avastin plus paclitaxel and carboplatin",
+      "estimate": 1.0,
+      "confidenceInterval": {
+        "levelPercent": 90,
+        "lower": 0.98,
+        "upper": 1.02
+      },
+      "nAnalysed": 589,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8441057/",
+        "location": "TABLE 2",
+        "text": "Disease control rate | 285 (97.3) | 286 (96.6) | 1.00 (0.98, 1.02)"
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": " | LY01008 group (n [%]) | Avastin group (n [%]) | ORR risk Ratio (90% CI)"
+      },
+      "context": {
+        "location": "TABLE 1",
+        "text": "Characteristic | Total (N = 589) | LY01008 group (n = 293) | Avastin group (n = 296)"
+      }
+    },
+    {
+      "id": "34184418-pfs-median",
+      "cohort": "p669-ly01008-fas",
+      "population": "LY01008 phase III trial, unresectable, metastatic, or recurrent non-squamous NSCLC, full analysis set",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "nAnalysed": 589,
+      "nEvents": 416,
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "followUp": {
+        "statistic": "median",
+        "value": 13.6,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.8,
+          "upper": 28.4
+        },
+        "method": "not-stated"
+      },
+      "hypothesisTest": {
+        "pValue": 0.812,
+        "relation": "equal"
+      },
+      "groups": [
+        {
+          "group": "LY01008 plus paclitaxel and carboplatin",
+          "n": 293,
+          "median": 7.16,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.87,
+            "upper": 8.28
+          }
+        },
+        {
+          "group": "Avastin plus paclitaxel and carboplatin",
+          "n": 296,
+          "median": 7.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.74,
+            "upper": 8.21
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8441057/",
+        "location": "RESULTS › Secondary efficacy endpoints",
+        "text": "In the FAS, the median follow‐up time was 13.6 (range 0.8‐28.4) months, and 338 patients achieved PR while 416 patients developed disease progression. The median DoR was 5.62 (95% CI = 4.96‐6.87) and 5.72 (95% CI = 4.86‐7.06) months for the LY01008 group and the Avastin group (P = 0.508), respectively. The median PFS was 7.16 (95% CI = 6.87‐8.28) and 7.10 (95% CI = 6.74‐8.21) months for the LY01008 group and the Avastin group, respectively (P = 0.812)."
+      },
+      "context": {
+        "location": "TABLE 1",
+        "text": "Characteristic | Total (N = 589) | LY01008 group (n = 293) | Avastin group (n = 296)"
+      }
+    },
+    {
+      "id": "34184418-os-median",
+      "cohort": "p669-ly01008-fas",
+      "population": "LY01008 phase III trial, unresectable, metastatic, or recurrent non-squamous NSCLC, full analysis set",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "nAnalysed": 589,
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "followUp": {
+        "statistic": "median",
+        "value": 13.6,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.8,
+          "upper": 28.4
+        },
+        "method": "not-stated"
+      },
+      "hypothesisTest": {
+        "pValue": 0.479,
+        "relation": "equal"
+      },
+      "groups": [
+        {
+          "group": "LY01008 plus paclitaxel and carboplatin",
+          "n": 293,
+          "median": 24.38,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 23.85,
+            "upper": "not-estimable"
+          }
+        },
+        {
+          "group": "Avastin plus paclitaxel and carboplatin",
+          "n": 296,
+          "median": 22.97,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 20.37,
+            "upper": "not-estimable"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8441057/",
+        "location": "RESULTS › Secondary efficacy endpoints",
+        "text": "As of May 15th, 2020, 79 and 91 patients of the FAS in the LY01008 group (27.0%) and the Avastin group (30.7%) died, respectively. The median OS was 24.38 (95% CI = 23.85‐not reached) months and 22.97 (95% CI = 20.37‐not reached) months for the LY01008 group and the Avastin group, respectively (P = 0.479)."
+      },
+      "context": {
+        "location": "TABLE 1; RESULTS › Secondary efficacy endpoints",
+        "text": "Characteristic | Total (N = 589) | LY01008 group (n = 293) | Avastin group (n = 296) … In the FAS, the median follow‐up time was 13.6 (range 0.8‐28.4) months"
+      }
+    },
+    {
+      "id": "34184418-os-1yr",
+      "cohort": "p669-ly01008-fas",
+      "population": "LY01008 phase III trial, unresectable, metastatic, or recurrent non-squamous NSCLC, full analysis set",
+      "kind": "landmark-rate",
+      "endpoint": "1-year overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "nAnalysed": 589,
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 13.6,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.8,
+          "upper": 28.4
+        },
+        "method": "not-stated"
+      },
+      "groups": [
+        {
+          "group": "LY01008 plus paclitaxel and carboplatin",
+          "n": 293,
+          "percent": 79.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 74.6,
+            "upper": 84.5
+          }
+        },
+        {
+          "group": "Avastin plus paclitaxel and carboplatin",
+          "n": 296,
+          "percent": 78.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 73.2,
+            "upper": 83.4
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8441057/",
+        "location": "RESULTS › Secondary efficacy endpoints",
+        "text": "The 1‐year OS rate was 79.4% (95% CI = 74.6%‐84.5%) in the LY01008 group and 78.1% (95% CI = 73.2%‐83.4%) in the Avastin group (Figure 3C)."
+      },
+      "context": {
+        "location": "TABLE 1; RESULTS › Secondary efficacy endpoints",
+        "text": "Characteristic | Total (N = 589) | LY01008 group (n = 293) | Avastin group (n = 296) … In the FAS, the median follow‐up time was 13.6 (range 0.8‐28.4) months"
+      }
+    },
+    {
+      "id": "34184418-dor-median",
+      "cohort": "p669-ly01008-fas",
+      "population": "LY01008 phase III trial, responding patients in the full analysis set",
+      "kind": "median-time-to-event",
+      "endpoint": "Duration of response",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "nAnalysed": 338,
+      "timeOrigin": "first-response",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "followUp": {
+        "statistic": "median",
+        "value": 13.6,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 0.8,
+          "upper": 28.4
+        },
+        "method": "not-stated"
+      },
+      "hypothesisTest": {
+        "pValue": 0.508,
+        "relation": "equal"
+      },
+      "groups": [
+        {
+          "group": "LY01008 plus paclitaxel and carboplatin",
+          "median": 5.62,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.96,
+            "upper": 6.87
+          }
+        },
+        {
+          "group": "Avastin plus paclitaxel and carboplatin",
+          "median": 5.72,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.86,
+            "upper": 7.06
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8441057/",
+        "location": "RESULTS › Secondary efficacy endpoints",
+        "text": "In the FAS, the median follow‐up time was 13.6 (range 0.8‐28.4) months, and 338 patients achieved PR while 416 patients developed disease progression. The median DoR was 5.62 (95% CI = 4.96‐6.87) and 5.72 (95% CI = 4.86‐7.06) months for the LY01008 group and the Avastin group (P = 0.508), respectively."
+      }
+    },
+    {
+      "id": "34184418-orr-sub-egfr-mut",
+      "cohort": "p669-ly01008-fas",
+      "population": "LY01008 phase III trial, EGFR-mutated subgroup in the full analysis set",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Objective response rate ratio in EGFR-mutated subgroup",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "group": "LY01008 plus paclitaxel and carboplatin",
+      "referenceGroup": "Avastin plus paclitaxel and carboplatin",
+      "estimate": 1.04,
+      "confidenceInterval": {
+        "levelPercent": 90,
+        "lower": 0.88,
+        "upper": 1.22
+      },
+      "nAnalysed": 246,
+      "subgroup": {
+        "definition": "EGFR-mutated non-squamous NSCLC",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p669-ly01008-fas"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8441057/",
+        "location": "RESULTS › Subgroup analysis",
+        "text": "ORR ratio for the LY01008 group to the Avastin group was 1.04 (90% CI = 0.88‐1.22) and 0.88 (90% CI = 0.75‐1.03) in the EGFR mutated subgroup and the wild‐type subgroup, respectively."
+      },
+      "context": {
+        "location": "TABLE 1",
+        "text": "Mutated | 246 (41.8) | 123 (42.0) | 123 (41.6)"
+      }
+    },
+    {
+      "id": "34184418-orr-sub-egfr-wt",
+      "cohort": "p669-ly01008-fas",
+      "population": "LY01008 phase III trial, EGFR wild-type subgroup in the full analysis set",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Objective response rate ratio in EGFR wild-type subgroup",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "group": "LY01008 plus paclitaxel and carboplatin",
+      "referenceGroup": "Avastin plus paclitaxel and carboplatin",
+      "estimate": 0.88,
+      "confidenceInterval": {
+        "levelPercent": 90,
+        "lower": 0.75,
+        "upper": 1.03
+      },
+      "nAnalysed": 343,
+      "subgroup": {
+        "definition": "EGFR wild-type non-squamous NSCLC",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p669-ly01008-fas"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8441057/",
+        "location": "RESULTS › Subgroup analysis",
+        "text": "ORR ratio for the LY01008 group to the Avastin group was 1.04 (90% CI = 0.88‐1.22) and 0.88 (90% CI = 0.75‐1.03) in the EGFR mutated subgroup and the wild‐type subgroup, respectively."
+      },
+      "context": {
+        "location": "TABLE 1",
+        "text": "Wild type | 343 (58.2) | 170 (58.0) | 173 (58.4)"
+      }
+    },
+    {
+      "id": "34184418-safety-grade3",
+      "cohort": "p669-ly01008-safety",
+      "population": "LY01008 phase III trial, safety set (September 25, 2019 cutoff)",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-emergent adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent adverse events of grade 3 or higher (CTCAE v4.03)",
+      "groups": [
+        {
+          "group": "LY01008 plus paclitaxel and carboplatin",
+          "numerator": 253,
+          "denominator": 323,
+          "percent": 78.3
+        },
+        {
+          "group": "Avastin plus paclitaxel and carboplatin",
+          "numerator": 268,
+          "denominator": 325,
+          "percent": 82.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8441057/",
+        "location": "TABLE 3",
+        "text": "Grade ≥3 TEAE | 253 (78.3) | 268 (82.5)"
+      },
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "TEAE category | LY01008 group (n = 323) (n [%]) | Avastin group (n = 325) (n [%])"
+      }
+    },
+    {
+      "id": "34184418-safety-drug-grade3",
+      "cohort": "p669-ly01008-safety",
+      "population": "LY01008 phase III trial, safety set (September 25, 2019 cutoff)",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher study drug-related treatment-emergent adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Study drug-related treatment-emergent adverse events of grade 3 or higher (CTCAE v4.03)",
+      "groups": [
+        {
+          "group": "LY01008 plus paclitaxel and carboplatin",
+          "numerator": 122,
+          "denominator": 323,
+          "percent": 37.8
+        },
+        {
+          "group": "Avastin plus paclitaxel and carboplatin",
+          "numerator": 136,
+          "denominator": 325,
+          "percent": 41.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8441057/",
+        "location": "TABLE 3",
+        "text": "Study drug‐related TEAE, grade ≥3 | 122 (37.8) | 136 (41.8)"
+      },
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "TEAE category | LY01008 group (n = 323) (n [%]) | Avastin group (n = 325) (n [%])"
+      }
+    },
+    {
+      "id": "34184418-safety-sae",
+      "cohort": "p669-ly01008-safety",
+      "population": "LY01008 phase III trial, safety set (September 25, 2019 cutoff)",
+      "kind": "reported-percentage",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent serious adverse events",
+      "groups": [
+        {
+          "group": "LY01008 plus paclitaxel and carboplatin",
+          "numerator": 126,
+          "denominator": 323,
+          "percent": 39.0
+        },
+        {
+          "group": "Avastin plus paclitaxel and carboplatin",
+          "numerator": 125,
+          "denominator": 325,
+          "percent": 38.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8441057/",
+        "location": "TABLE 3",
+        "text": "SAE | 126 (39.0) | 125 (38.5)"
+      },
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "TEAE category | LY01008 group (n = 323) (n [%]) | Avastin group (n = 325) (n [%])"
+      }
+    },
+    {
+      "id": "34184418-safety-discont",
+      "cohort": "p669-ly01008-safety",
+      "population": "LY01008 phase III trial, safety set (September 25, 2019 cutoff)",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-emergent adverse events leading to permanent discontinuation",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent adverse events leading to permanent discontinuation",
+      "groups": [
+        {
+          "group": "LY01008 plus paclitaxel and carboplatin",
+          "numerator": 45,
+          "denominator": 323,
+          "percent": 13.9
+        },
+        {
+          "group": "Avastin plus paclitaxel and carboplatin",
+          "numerator": 46,
+          "denominator": 325,
+          "percent": 14.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8441057/",
+        "location": "TABLE 3",
+        "text": "TEAE leading to permanent discontinuation | 45 (13.9) | 46 (14.2)"
+      },
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "TEAE category | LY01008 group (n = 323) (n [%]) | Avastin group (n = 325) (n [%])"
+      }
+    },
+    {
+      "id": "34184418-safety-death",
+      "cohort": "p669-ly01008-safety",
+      "population": "LY01008 phase III trial, safety set (September 25, 2019 cutoff)",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-emergent adverse events leading to death",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Fatal treatment-emergent adverse events",
+      "groups": [
+        {
+          "group": "LY01008 plus paclitaxel and carboplatin",
+          "numerator": 15,
+          "denominator": 323,
+          "percent": 4.6
+        },
+        {
+          "group": "Avastin plus paclitaxel and carboplatin",
+          "numerator": 13,
+          "denominator": 325,
+          "percent": 4.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8441057/",
+        "location": "TABLE 3",
+        "text": "TEAE leading to death | 15 (4.6) | 13 (4.0)"
+      },
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "TEAE category | LY01008 group (n = 323) (n [%]) | Avastin group (n = 325) (n [%])"
+      }
+    }
+  ]
+}

@@ -1342,3 +1342,39 @@ live probe is due at 1:38 PM PT.
 
 
 
+
+## Delta, 20 December 12:00 PM PT
+
+The 11:00 AM to 12:00 PM PT hour ran 35 Modal jobs ($0.3266 est, 3 failed) across Wave 90 pools 624–629, Audit W90w,
+and the local worker-guard branch. Two curves regressed (1st hour in a row: `Failed jobs $` at $0.0292 and `Failed share`
+at 8.9% against 0.0% medians), while six were **ok** and `Tokens per verified result` had no pool merges landed on `main`
+during the hour. `Mean job wall seconds` rose for two runs in a row (86.0 -> 90.6 -> 94.3 s) due to job mix (`typecheck`
+n=8 med 150.9 s and `gates` n=5 med 167.7 s = 13/35 jobs), staying under the 102.3 s active-hour median.
+
+| Curve | 10 AM PT | 11 AM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.51 | 0.33 | 0.20 | ok |
+| Modal $ per job | 0.0116 | 0.0093 | 0.0122 | ok |
+| Failed jobs $ | 0.00 | 0.03 | 0.00 | regressed (1st hr; 3 of 35) |
+| Failed share of Modal $ | 0.0% | 8.9% | 0.0% | regressed (1st hr) |
+| CPU used of requested | 74.9% | 100.0% | 87.7% | ok |
+| Jobs over memory request | 34.1% | 37.1% | 33.7% | ok (within 25% margin) |
+| Mean job wall seconds | 90.6 | 94.3 | 102.3 | ok (rising 2 runs; job mix) |
+| Tokens per verified result | 167,965 | — | 179,435 | insufficient (no merges in hr) |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Failures, memory, and Audit W90w.** All 6 pool gate runs (pools 624–629) exited 0; the 3 failed jobs were one-off
+branch checks on `t3/audit-w90w` (`tests` $0.0143, `corpus` $0.0015) and `t3/oom-global-worker-guard` (`lint` $0.0134).
+Thirteen of 35 jobs exceeded requested memory (7 `typecheck` at 11.0–11.2 GB vs 10.75 GiB, 5 `gates` at 6.1–6.6 GB vs
+4 GiB, 1 `tests` at 7.0 GB vs 4 GiB; 0 OOMs). Audit W90w (pools 616–618, 620–622; 23 papers, 292 results, `b211cc75b`)
+caught and fixed 1 P1 (PIVOT response cohort 783 -> 543) and 3 P2s, with 5/23 unreadable-source notes resolved from
+original images (8-audit post-precheck cumulative 18/191 = 9.4% vs 11/24 = 45.8% baseline). Estimated Sunday 20 December
+PT spend is $1.36 across 126 jobs (`typecheck` 41 jobs = $0.83 = 61.2%), well under the $8 hold and $10 cap.
+
+**Biggest opportunities.** Routing pools to Codex after the Monday 21 December 9:00 PM PT reset saves ~38.0M uncached
+tokens/week (41.7% of uncached tokens). On Modal, `typecheck` remains the largest single spend (61.2% of Sunday 20
+December dollars); `@typescript/native-preview` (14 to 38 s) still awaits the owner (`fb-31e9b10077b2327be28c76ae`).
+
+**Branch drift and live probe.** `fork/main` (`adf18cf5c`, global macOS max-workers guard, 12 tooling/test files, 0
+Explorer files) is 1 commit ahead of local `main` and PR 571 (`4c27a48c2`, 0 behind). Coordinator asked to fast-forward
+local `main` and PR 571 to `adf18cf5c` and land this review delta. Next 2-hour live probe is due at 1:38 PM PT.

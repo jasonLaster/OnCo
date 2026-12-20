@@ -813,6 +813,11 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ["p197-fire-left-os-claim", "p197-fire-left-os", [
     stratum("35637412-ge65-left-os-hr", "Left-sided primary tumour, age ≥65 years", { subgroup, analysis: postHoc }, "Post hoc age subgroup within left-sided FIRE-3 RAS wild-type; the confidence interval crosses no difference and no interaction test is reported."),
   ]],
+  ["36008722-os-hr-claim", "36008722-os-hr", [
+    stratum("36008722-os-nonsquamous-hr", "Non-squamous histology", { analysis: exploratory },
+      "Exploratory non-squamous histology subgroup in EMPOWER-Lung-3 with shorter follow-up; its confidence interval crosses no effect.",
+    ),
+  ]],
 ];
 
 /** Run on source slices after the last pool. A restored Convex edition already includes these lines. */

@@ -1,0 +1,1845 @@
+{
+  "36008722": [
+    {
+      "id": "36008722-os-hr",
+      "cohort": "p646-empower-lung3-itt",
+      "population": "EMPOWER-Lung 3 intention-to-treat population with stage III or IV non-small-cell lung cancer without EGFR, ALK or ROS1 aberrations",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.71,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.53, "upper": 0.93 },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 466,
+      "nEvents": 214,
+      "maturity": { "eventsObserved": 214, "final": false, "note": "Stopped early at second interim analysis per IDMC recommendation and designated primary analysis" },
+      "hypothesisTest": { "pValue": 0.014, "relation": "equal", "sidedness": "two-sided", "prespecifiedAlpha": 0.05, "test": "stratified log-rank test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806/",
+        "location": "Results › OS",
+        "text": "With 214 deaths, the primary endpoint, median OS with cemiplimab plus chemotherapy, was 21.9 months (95% CI, 15.5–not evaluable (NE)) versus 13.0 months (95% CI, 11.9–16.1) with placebo plus chemotherapy (HR = 0.71; 95% CI, 0.53–0.93; P = 0.014; Fig. 2a)."
+      },
+      "context": {
+        "location": "Results › Patient characteristics",
+        "text": "Between 17 June 2019 and 30 September 2020, 466 patients were enrolled and randomly assigned 2:1 to cemiplimab plus chemotherapy (n = 312) and placebo plus chemotherapy (n = 154) treatment arms (Fig. 1). … The median duration of follow-up was 16.3 months (interquartile range (IQR), 13.9–19.1) in the cemiplimab plus chemotherapy arm and 16.7 months (IQR, 14.2–19.0) in the placebo plus chemotherapy arm."
+      }
+    },
+    {
+      "id": "36008722-os-median",
+      "cohort": "p646-empower-lung3-itt",
+      "population": "EMPOWER-Lung 3 intention-to-treat population with stage III or IV non-small-cell lung cancer without EGFR, ALK or ROS1 aberrations",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 466,
+      "nEvents": 214,
+      "maturity": { "eventsObserved": 214, "final": false, "note": "Stopped early at second interim analysis per IDMC recommendation" },
+      "groups": [
+        { "group": "Cemiplimab plus chemotherapy", "n": 312, "median": 21.9, "confidenceInterval": { "levelPercent": 95, "lower": 15.5, "upper": "not-reached" } },
+        { "group": "Placebo plus chemotherapy", "n": 154, "median": 13.0, "confidenceInterval": { "levelPercent": 95, "lower": 11.9, "upper": 16.1 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806/",
+        "location": "Results › OS",
+        "text": "With 214 deaths, the primary endpoint, median OS with cemiplimab plus chemotherapy, was 21.9 months (95% CI, 15.5–not evaluable (NE)) versus 13.0 months (95% CI, 11.9–16.1) with placebo plus chemotherapy (HR = 0.71; 95% CI, 0.53–0.93; P = 0.014; Fig. 2a)."
+      },
+      "context": {
+        "location": "Results › Patient characteristics",
+        "text": "Between 17 June 2019 and 30 September 2020, 466 patients were enrolled and randomly assigned 2:1 to cemiplimab plus chemotherapy (n = 312) and placebo plus chemotherapy (n = 154) treatment arms (Fig. 1). … The median duration of follow-up was 16.3 months (interquartile range (IQR), 13.9–19.1) in the cemiplimab plus chemotherapy arm and 16.7 months (IQR, 14.2–19.0) in the placebo plus chemotherapy arm."
+      }
+    },
+    {
+      "id": "36008722-os-12m",
+      "cohort": "p646-empower-lung3-itt",
+      "population": "EMPOWER-Lung 3 intention-to-treat population with stage III or IV non-small-cell lung cancer without EGFR, ALK or ROS1 aberrations",
+      "endpoint": "Overall survival at 12 months",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "estimand": "event-free",
+      "landmark": { "value": 12, "unit": "months" },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 466,
+      "groups": [
+        { "group": "Cemiplimab plus chemotherapy", "n": 312, "percent": 65.7, "confidenceInterval": { "levelPercent": 95, "lower": 59.9, "upper": 70.9 } },
+        { "group": "Placebo plus chemotherapy", "n": 154, "percent": 56.1, "confidenceInterval": { "levelPercent": 95, "lower": 47.5, "upper": 63.8 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806/",
+        "location": "Results › OS",
+        "text": "In the cemiplimab plus chemotherapy arm, the secondary endpoint of estimated proportion of patients who were alive at 12 months was 65.7% (95% CI, 59.9–70.9) versus 56.1% (95% CI, 47.5–63.8) in the placebo plus chemotherapy arm."
+      },
+      "context": {
+        "location": "Results › Patient characteristics",
+        "text": "Between 17 June 2019 and 30 September 2020, 466 patients were enrolled and randomly assigned 2:1 to cemiplimab plus chemotherapy (n = 312) and placebo plus chemotherapy (n = 154) treatment arms (Fig. 1)."
+      }
+    },
+    {
+      "id": "36008722-os-squamous-hr",
+      "cohort": "p646-empower-lung3-squamous",
+      "population": "EMPOWER-Lung 3 subgroup with squamous non-small-cell lung cancer",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Squamous histology", "basis": "measured-characteristic", "prespecified": true, "formedAt": "before-randomization", "containedIn": "p646-empower-lung3-itt" },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.56,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.37, "upper": 0.84 },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 200,
+      "followUp": { "statistic": "median", "value": 18.2, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806/",
+        "location": "Results › OS",
+        "text": "In the squamous histology subgroup, median OS was 21.9 months (95% CI, 15.6–NE) with cemiplimab plus chemotherapy versus 13.8 months (95% CI, 9.3–18.0) in the placebo arm (HR = 0.56; 95% CI, 0.37–0.84)."
+      },
+      "context": {
+        "location": "Results › OS",
+        "text": "42.9% (n = 200) of patients had squamous histology … follow-up was shorter in the non-squamous subset (14.7 months; IQR, 12.5–17.9) versus the squamous subset (18.2 months; IQR, 15.9–20.2)."
+      }
+    },
+    {
+      "id": "36008722-os-squamous-median",
+      "cohort": "p646-empower-lung3-squamous",
+      "population": "EMPOWER-Lung 3 subgroup with squamous non-small-cell lung cancer",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Squamous histology", "basis": "measured-characteristic", "prespecified": true, "formedAt": "before-randomization", "containedIn": "p646-empower-lung3-itt" },
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 200,
+      "followUp": { "statistic": "median", "value": 18.2, "unit": "months" },
+      "groups": [
+        { "group": "Cemiplimab plus chemotherapy", "median": 21.9, "confidenceInterval": { "levelPercent": 95, "lower": 15.6, "upper": "not-reached" } },
+        { "group": "Placebo plus chemotherapy", "median": 13.8, "confidenceInterval": { "levelPercent": 95, "lower": 9.3, "upper": 18.0 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806/",
+        "location": "Results › OS",
+        "text": "In the squamous histology subgroup, median OS was 21.9 months (95% CI, 15.6–NE) with cemiplimab plus chemotherapy versus 13.8 months (95% CI, 9.3–18.0) in the placebo arm (HR = 0.56; 95% CI, 0.37–0.84)."
+      },
+      "context": {
+        "location": "Results › OS",
+        "text": "42.9% (n = 200) of patients had squamous histology … follow-up was shorter in the non-squamous subset (14.7 months; IQR, 12.5–17.9) versus the squamous subset (18.2 months; IQR, 15.9–20.2)."
+      }
+    },
+    {
+      "id": "36008722-os-nonsquamous-hr",
+      "cohort": "p646-empower-lung3-nonsquamous",
+      "population": "EMPOWER-Lung 3 subgroup with non-squamous non-small-cell lung cancer",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Non-squamous histology", "basis": "measured-characteristic", "prespecified": true, "formedAt": "before-randomization", "containedIn": "p646-empower-lung3-itt" },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.79,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.54, "upper": 1.14 },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 266,
+      "followUp": { "statistic": "median", "value": 14.7, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806/",
+        "location": "Results › OS",
+        "text": "In the non-squamous histology subgroup, median OS was 15.8 months (95% CI, 13.7–NE) with cemiplimab arm versus 13.0 months (95% CI, 10.0–NE) with placebo plus chemotherapy (HR = 0.79; 95% CI, 0.54–1.14)."
+      },
+      "context": {
+        "location": "Abstract; Results › OS",
+        "text": "In total, 57.1% (266/466 patients) had non-squamous NSCLC … follow-up was shorter in the non-squamous subset (14.7 months; IQR, 12.5–17.9) versus the squamous subset (18.2 months; IQR, 15.9–20.2)."
+      }
+    },
+    {
+      "id": "36008722-os-nonsquamous-median",
+      "cohort": "p646-empower-lung3-nonsquamous",
+      "population": "EMPOWER-Lung 3 subgroup with non-squamous non-small-cell lung cancer",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Non-squamous histology", "basis": "measured-characteristic", "prespecified": true, "formedAt": "before-randomization", "containedIn": "p646-empower-lung3-itt" },
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 266,
+      "followUp": { "statistic": "median", "value": 14.7, "unit": "months" },
+      "groups": [
+        { "group": "Cemiplimab plus chemotherapy", "median": 15.8, "confidenceInterval": { "levelPercent": 95, "lower": 13.7, "upper": "not-reached" } },
+        { "group": "Placebo plus chemotherapy", "median": 13.0, "confidenceInterval": { "levelPercent": 95, "lower": 10.0, "upper": "not-reached" } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806/",
+        "location": "Results › OS",
+        "text": "In the non-squamous histology subgroup, median OS was 15.8 months (95% CI, 13.7–NE) with cemiplimab arm versus 13.0 months (95% CI, 10.0–NE) with placebo plus chemotherapy (HR = 0.79; 95% CI, 0.54–1.14)."
+      },
+      "context": {
+        "location": "Abstract; Results › OS",
+        "text": "In total, 57.1% (266/466 patients) had non-squamous NSCLC … follow-up was shorter in the non-squamous subset (14.7 months; IQR, 12.5–17.9) versus the squamous subset (18.2 months; IQR, 15.9–20.2)."
+      }
+    },
+    {
+      "id": "36008722-pfs-hr",
+      "cohort": "p646-empower-lung3-itt",
+      "population": "EMPOWER-Lung 3 intention-to-treat population with stage III or IV non-small-cell lung cancer without EGFR, ALK or ROS1 aberrations",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.56,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.44, "upper": 0.70 },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "nAnalysed": 466,
+      "nEvents": 326,
+      "hypothesisTest": { "pValue": 0.0001, "relation": "less-than", "sidedness": "two-sided", "test": "stratified log-rank test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806/",
+        "location": "Results › PFS",
+        "text": "With 326 events of progressive disease or death, the key secondary endpoint of median PFS with cemiplimab plus chemotherapy was 8.2 months (95% CI, 6.4–9.3) versus 5.0 months (95% CI, 4.3–6.2) for the placebo plus chemotherapy arm (HR = 0.56; 95% CI, 0.44–0.70; P < 0.0001)."
+      },
+      "context": {
+        "location": "Results › Patient characteristics",
+        "text": "Between 17 June 2019 and 30 September 2020, 466 patients were enrolled and randomly assigned 2:1 to cemiplimab plus chemotherapy (n = 312) and placebo plus chemotherapy (n = 154) treatment arms (Fig. 1)."
+      }
+    },
+    {
+      "id": "36008722-pfs-median",
+      "cohort": "p646-empower-lung3-itt",
+      "population": "EMPOWER-Lung 3 intention-to-treat population with stage III or IV non-small-cell lung cancer without EGFR, ALK or ROS1 aberrations",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "nAnalysed": 466,
+      "nEvents": 326,
+      "groups": [
+        { "group": "Cemiplimab plus chemotherapy", "n": 312, "median": 8.2, "confidenceInterval": { "levelPercent": 95, "lower": 6.4, "upper": 9.3 } },
+        { "group": "Placebo plus chemotherapy", "n": 154, "median": 5.0, "confidenceInterval": { "levelPercent": 95, "lower": 4.3, "upper": 6.2 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806/",
+        "location": "Results › PFS",
+        "text": "With 326 events of progressive disease or death, the key secondary endpoint of median PFS with cemiplimab plus chemotherapy was 8.2 months (95% CI, 6.4–9.3) versus 5.0 months (95% CI, 4.3–6.2) for the placebo plus chemotherapy arm (HR = 0.56; 95% CI, 0.44–0.70; P < 0.0001)."
+      },
+      "context": {
+        "location": "Results › Patient characteristics",
+        "text": "Between 17 June 2019 and 30 September 2020, 466 patients were enrolled and randomly assigned 2:1 to cemiplimab plus chemotherapy (n = 312) and placebo plus chemotherapy (n = 154) treatment arms (Fig. 1)."
+      }
+    },
+    {
+      "id": "36008722-pfs-12m",
+      "cohort": "p646-empower-lung3-itt",
+      "population": "EMPOWER-Lung 3 intention-to-treat population with stage III or IV non-small-cell lung cancer without EGFR, ALK or ROS1 aberrations",
+      "endpoint": "Progression-free survival at 12 months",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "estimand": "event-free",
+      "landmark": { "value": 12, "unit": "months" },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "nAnalysed": 466,
+      "groups": [
+        { "group": "Cemiplimab plus chemotherapy", "n": 312, "percent": 38.1, "confidenceInterval": { "levelPercent": 95, "lower": 32.4, "upper": 43.8 } },
+        { "group": "Placebo plus chemotherapy", "n": 154, "percent": 16.4, "confidenceInterval": { "levelPercent": 95, "lower": 10.5, "upper": 23.4 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806/",
+        "location": "Results › PFS",
+        "text": "The estimated proportion of patients receiving cemiplimab plus chemotherapy who were alive and had no disease progression at 12 months was 38.1% (95% CI, 32.4–43.8) versus 16.4% (95% CI, 10.5–23.4) for the placebo plus chemotherapy arm (Fig. 2c)."
+      },
+      "context": {
+        "location": "Results › Patient characteristics",
+        "text": "Between 17 June 2019 and 30 September 2020, 466 patients were enrolled and randomly assigned 2:1 to cemiplimab plus chemotherapy (n = 312) and placebo plus chemotherapy (n = 154) treatment arms (Fig. 1)."
+      }
+    },
+    {
+      "id": "36008722-orr",
+      "cohort": "p646-empower-lung3-itt",
+      "population": "EMPOWER-Lung 3 intention-to-treat population with stage III or IV non-small-cell lung cancer without EGFR, ALK or ROS1 aberrations",
+      "endpoint": "Objective response rate",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "assessment": "Confirmed complete or partial response per RECIST 1.1 by blinded independent review committee",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Response | Cemiplimab\u2009+\u2009chemotherapy (n\u2009=\u2009312) | Placebo\u2009+\u2009chemotherapy (n\u2009=\u2009154)"
+      },
+      "groups": [
+        { "group": "Cemiplimab plus chemotherapy", "numerator": 135, "denominator": 312, "confidenceInterval": { "levelPercent": 95, "lower": 37.7, "upper": 49.0 } },
+        { "group": "Placebo plus chemotherapy", "numerator": 35, "denominator": 154, "confidenceInterval": { "levelPercent": 95, "lower": 16.4, "upper": 30.2 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806/",
+        "location": "Table 2",
+        "text": "Patients, n | 135 | 35"
+      },
+      "context": {
+        "location": "Results › Tumor response",
+        "text": "The key secondary endpoint of ORR per independent central review was 43.3% (95% CI, 37.7–49.0) with cemiplimab plus chemotherapy treatment, with complete response (CR) observed in 2.6% of patients (8/312) and partial response (PR) observed in 40.7% of patients (127/312) (Table 2 and Extended Data Fig. 1a). With placebo plus chemotherapy treatment, the ORR was 22.7% (95% CI, 16.4–30.2), and all responses were PR (Table 2 and Extended Data Fig. 1b)."
+      }
+    },
+    {
+      "id": "36008722-orr-or",
+      "cohort": "p646-empower-lung3-itt",
+      "population": "EMPOWER-Lung 3 intention-to-treat population with stage III or IV non-small-cell lung cancer without EGFR, ALK or ROS1 aberrations",
+      "endpoint": "Objective response rate",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Cemiplimab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 2.68,
+      "confidenceInterval": { "levelPercent": 95, "lower": 1.72, "upper": 4.19 },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "nAnalysed": 466,
+      "hypothesisTest": { "pValue": 0.0001, "relation": "less-than", "sidedness": "two-sided", "test": "Cochran-Mantel-Haenszel test" },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Response | Cemiplimab\u2009+\u2009chemotherapy (n\u2009=\u2009312) | Placebo\u2009+\u2009chemotherapy (n\u2009=\u2009154)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806/",
+        "location": "Table 2",
+        "text": "Odds ratio (95% CI) | 2.68 (1.72–4.19); P\u2009<\u20090.0001"
+      },
+      "context": {
+        "location": "Results › Patient characteristics",
+        "text": "Between 17 June 2019 and 30 September 2020, 466 patients were enrolled and randomly assigned 2:1 to cemiplimab plus chemotherapy (n = 312) and placebo plus chemotherapy (n = 154) treatment arms (Fig. 1)."
+      }
+    },
+    {
+      "id": "36008722-cr",
+      "cohort": "p646-empower-lung3-itt",
+      "population": "EMPOWER-Lung 3 intention-to-treat population with stage III or IV non-small-cell lung cancer without EGFR, ALK or ROS1 aberrations",
+      "endpoint": "Complete response rate",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "assessment": "Confirmed complete response per RECIST 1.1 by blinded independent review committee",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Response | Cemiplimab\u2009+\u2009chemotherapy (n\u2009=\u2009312) | Placebo\u2009+\u2009chemotherapy (n\u2009=\u2009154)"
+      },
+      "groups": [
+        { "group": "Cemiplimab plus chemotherapy", "numerator": 8, "denominator": 312 },
+        { "group": "Placebo plus chemotherapy", "numerator": 0, "denominator": 154 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806/",
+        "location": "Table 2",
+        "text": "Complete response | 8 (2.6) | 0"
+      }
+    },
+    {
+      "id": "36008722-dor",
+      "cohort": "p646-empower-lung3-responders",
+      "population": "EMPOWER-Lung 3 patients with confirmed objective response",
+      "endpoint": "Duration of response",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "analysis": "secondary",
+      "timeOrigin": "first-response",
+      "reader": "central",
+      "groups": [
+        { "group": "Cemiplimab plus chemotherapy", "n": 135, "median": 15.6, "confidenceInterval": { "levelPercent": 95, "lower": 12.4, "upper": "not-reached" } },
+        { "group": "Placebo plus chemotherapy", "n": 35, "median": 7.3, "confidenceInterval": { "levelPercent": 95, "lower": 4.3, "upper": 12.6 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806/",
+        "location": "Results › Tumor response",
+        "text": "The median duration of response (DOR) with cemiplimab plus chemotherapy was 15.6 months (95% CI, 12.4–NE) versus 7.3 months (95% CI, 4.3–12.6) for the placebo plus chemotherapy arm (Fig. 3a)."
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Patients, n | 135 | 35"
+      }
+    },
+    {
+      "id": "36008722-qol-change",
+      "cohort": "p646-empower-lung3-itt",
+      "population": "EMPOWER-Lung 3 intention-to-treat population with stage III or IV non-small-cell lung cancer without EGFR, ALK or ROS1 aberrations",
+      "endpoint": "Overall change from baseline in EORTC QLQ-C30 global health status/quality of life",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "kind": "score-difference",
+      "instrument": "EORTC QLQ-C30 GHS/QoL",
+      "group": "Cemiplimab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "difference": 0.61,
+      "confidenceInterval": { "levelPercent": 95, "lower": -2.23, "upper": 3.45 },
+      "analysis": "secondary",
+      "hypothesisTest": { "pValue": 0.673, "relation": "equal", "sidedness": "two-sided" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806/",
+        "location": "Results › Patient-reported outcomes",
+        "text": "The overall difference between treatment groups was not significant (0.61; 95% CI, –2.23 to 3.45; P = 0.673)."
+      },
+      "context": {
+        "location": "Results › Patient-reported outcomes",
+        "text": "A significant improvement in the secondary endpoints of overall change from baseline in global health status (GHS)/quality of life (QoL) on the European Organization for Research and Treatment of Cancer Quality of Life-Core 30 (EORTC QLQ-C30) questionnaire was observed in the cemiplimab plus chemotherapy arm (least squares mean change: 1.69; 95% CI, 0.20–3.19) compared to a non-significant overall change in the placebo plus chemotherapy arm (1.08; 95% CI, –1.34 to 3.51)."
+      }
+    },
+    {
+      "id": "36008722-qol-ttd",
+      "cohort": "p646-empower-lung3-itt",
+      "population": "EMPOWER-Lung 3 intention-to-treat population with stage III or IV non-small-cell lung cancer without EGFR, ALK or ROS1 aberrations",
+      "endpoint": "Time to definitive clinically meaningful deterioration in EORTC QLQ-C30 global health status/quality of life",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.78,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.51, "upper": 1.19 },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "nAnalysed": 466,
+      "hypothesisTest": { "pValue": 0.248, "relation": "equal", "sidedness": "two-sided", "test": "stratified log-rank test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806/",
+        "location": "Results › Patient-reported outcomes",
+        "text": "Compared to placebo plus chemotherapy, cemiplimab plus chemotherapy treatment resulted in a trend toward a delay in the onset of definitive clinically meaningful deterioration according to the GHS/QoL scale (HR = 0.78; 95% CI, 0.51–1.19; P = 0.248) (Extended Data Fig. 2a)."
+      },
+      "context": {
+        "location": "Results › Patient characteristics",
+        "text": "Between 17 June 2019 and 30 September 2020, 466 patients were enrolled and randomly assigned 2:1 to cemiplimab plus chemotherapy (n = 312) and placebo plus chemotherapy (n = 154) treatment arms (Fig. 1)."
+      }
+    },
+    {
+      "id": "36008722-pain-change",
+      "cohort": "p646-empower-lung3-itt",
+      "population": "EMPOWER-Lung 3 intention-to-treat population with stage III or IV non-small-cell lung cancer without EGFR, ALK or ROS1 aberrations",
+      "endpoint": "Overall change from baseline in EORTC QLQ-C30 pain symptoms",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "kind": "score-difference",
+      "instrument": "EORTC QLQ-C30 pain symptoms",
+      "group": "Cemiplimab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "difference": -4.98,
+      "confidenceInterval": { "levelPercent": 95, "lower": -8.36, "upper": -1.60 },
+      "analysis": "secondary",
+      "hypothesisTest": { "pValue": 0.004, "relation": "equal", "sidedness": "two-sided" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806/",
+        "location": "Results › Patient-reported outcomes",
+        "text": "Significant overall difference between treatment groups favored the cemiplimab plus chemotherapy arm (–4.98; 95% CI, –8.36 to –1.60; P = 0.004)."
+      },
+      "context": {
+        "location": "Results › Patient-reported outcomes",
+        "text": "There was also a significant overall improvement from baseline in pain symptoms (EORTC QLQ-C30) with cemiplimab plus chemotherapy (–4.52; 95% CI, –6.32 to –2.73) compared to a non-significant overall change with placebo plus chemotherapy (0.46; 95% CI, –2.42 to 3.34)."
+      }
+    },
+    {
+      "id": "36008722-pain-ttd",
+      "cohort": "p646-empower-lung3-itt",
+      "population": "EMPOWER-Lung 3 intention-to-treat population with stage III or IV non-small-cell lung cancer without EGFR, ALK or ROS1 aberrations",
+      "endpoint": "Time to definitive clinically meaningful deterioration in EORTC QLQ-C30 pain symptoms",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Cemiplimab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.39,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.26, "upper": 0.60 },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "nAnalysed": 466,
+      "hypothesisTest": { "pValue": 0.0001, "relation": "less-than", "sidedness": "two-sided", "test": "stratified log-rank test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806/",
+        "location": "Results › Patient-reported outcomes",
+        "text": "Compared to placebo plus chemotherapy, cemiplimab plus chemotherapy treatment resulted in a significant delay in the onset of definitive clinically meaningful deterioration according to pain symptoms scale (HR = 0.39; 95% CI, 0.26–0.60; P < 0.0001) (Extended Data Fig. 2b)."
+      },
+      "context": {
+        "location": "Results › Patient characteristics",
+        "text": "Between 17 June 2019 and 30 September 2020, 466 patients were enrolled and randomly assigned 2:1 to cemiplimab plus chemotherapy (n = 312) and placebo plus chemotherapy (n = 154) treatment arms (Fig. 1)."
+      }
+    },
+    {
+      "id": "36008722-teae-g3",
+      "cohort": "p646-empower-lung3-safety",
+      "population": "EMPOWER-Lung 3 safety population receiving at least one dose of study treatment",
+      "endpoint": "Grade 3 or higher treatment-emergent adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "assessment": "Safety follow-up in all treated patients, CTCAE v4.03",
+      "analysisSet": "safety",
+      "adverseEventGrade": { "minimum": 3 },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Cemiplimab\u2009+\u2009chemotherapy (n\u2009=\u2009312) | Placebo\u2009+\u2009chemotherapy (n\u2009=\u2009153)"
+      },
+      "groups": [
+        { "group": "Cemiplimab plus chemotherapy", "numerator": 136, "denominator": 312 },
+        { "group": "Placebo plus chemotherapy", "numerator": 48, "denominator": 153 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806/",
+        "location": "Table 3",
+        "text": "Any | 299 (95.8) | 136 (43.6) | 144 (94.1) | 48 (31.4)"
+      }
+    },
+    {
+      "id": "36008722-teae-disc",
+      "cohort": "p646-empower-lung3-safety",
+      "population": "EMPOWER-Lung 3 safety population receiving at least one dose of study treatment",
+      "endpoint": "Treatment-emergent adverse events leading to discontinuation",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "assessment": "Safety follow-up in all treated patients, CTCAE v4.03",
+      "analysisSet": "safety",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Cemiplimab\u2009+\u2009chemotherapy (n\u2009=\u2009312) | Placebo\u2009+\u2009chemotherapy (n\u2009=\u2009153)"
+      },
+      "groups": [
+        { "group": "Cemiplimab plus chemotherapy", "numerator": 16, "denominator": 312 },
+        { "group": "Placebo plus chemotherapy", "numerator": 4, "denominator": 153 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806/",
+        "location": "Table 3",
+        "text": "Led to discontinuation | 16 (5.1) | 13 (4.2) | 4 (2.6) | 4 (2.6)"
+      }
+    },
+    {
+      "id": "36008722-teae-death",
+      "cohort": "p646-empower-lung3-safety",
+      "population": "EMPOWER-Lung 3 safety population receiving at least one dose of study treatment",
+      "endpoint": "Treatment-emergent adverse events leading to death",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "assessment": "Safety follow-up in all treated patients, CTCAE v4.03",
+      "analysisSet": "safety",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Cemiplimab\u2009+\u2009chemotherapy (n\u2009=\u2009312) | Placebo\u2009+\u2009chemotherapy (n\u2009=\u2009153)"
+      },
+      "groups": [
+        { "group": "Cemiplimab plus chemotherapy", "numerator": 19, "denominator": 312 },
+        { "group": "Placebo plus chemotherapy", "numerator": 12, "denominator": 153 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806/",
+        "location": "Table 3",
+        "text": "Led to death | 19 (6.1) | 19 (6.1) | 12 (7.8) | 12 (7.8)"
+      }
+    },
+    {
+      "id": "36008722-teae-anemia-g3",
+      "cohort": "p646-empower-lung3-safety",
+      "population": "EMPOWER-Lung 3 safety population receiving at least one dose of study treatment",
+      "endpoint": "Grade 3 or higher anemia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "assessment": "Safety follow-up in all treated patients, CTCAE v4.03",
+      "analysisSet": "safety",
+      "adverseEventGrade": { "minimum": 3 },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Cemiplimab\u2009+\u2009chemotherapy (n\u2009=\u2009312) | Placebo\u2009+\u2009chemotherapy (n\u2009=\u2009153)"
+      },
+      "groups": [
+        { "group": "Cemiplimab plus chemotherapy", "numerator": 31, "denominator": 312 },
+        { "group": "Placebo plus chemotherapy", "numerator": 10, "denominator": 153 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806/",
+        "location": "Table 3",
+        "text": "Anemia | 136 (43.6) | 31 (9.9) | 61 (39.9) | 10 (6.5)"
+      }
+    },
+    {
+      "id": "36008722-teae-neutropenia-g3",
+      "cohort": "p646-empower-lung3-safety",
+      "population": "EMPOWER-Lung 3 safety population receiving at least one dose of study treatment",
+      "endpoint": "Grade 3 or higher neutropenia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "assessment": "Safety follow-up in all treated patients, CTCAE v4.03",
+      "analysisSet": "safety",
+      "adverseEventGrade": { "minimum": 3 },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Cemiplimab\u2009+\u2009chemotherapy (n\u2009=\u2009312) | Placebo\u2009+\u2009chemotherapy (n\u2009=\u2009153)"
+      },
+      "groups": [
+        { "group": "Cemiplimab plus chemotherapy", "numerator": 18, "denominator": 312 },
+        { "group": "Placebo plus chemotherapy", "numerator": 9, "denominator": 153 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806/",
+        "location": "Table 3",
+        "text": "Neutropenia | 48 (15.4) | 18 (5.8) | 19 (12.4) | 9 (5.9)"
+      }
+    },
+    {
+      "id": "36008722-irae-g3",
+      "cohort": "p646-empower-lung3-safety",
+      "population": "EMPOWER-Lung 3 cemiplimab plus chemotherapy safety population",
+      "endpoint": "Grade 3 or higher sponsor-identified immune-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Safety follow-up in cemiplimab plus chemotherapy arm, CTCAE v4.03",
+      "analysisSet": "safety",
+      "adverseEventGrade": { "minimum": 3 },
+      "groups": [
+        { "group": "Cemiplimab plus chemotherapy", "percent": 2.9, "denominator": 312 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9671806/",
+        "location": "Results › Safety",
+        "text": "Sponsor-identified immune-related adverse events (irAEs) occurred in 18.9% of patients treated with cemiplimab plus chemotherapy, with grade ≥3 irAEs occurring in 2.9% of patients (Supplementary Table 5)."
+      },
+      "context": {
+        "location": "Results › Patient characteristics",
+        "text": "Between 17 June 2019 and 30 September 2020, 466 patients were enrolled and randomly assigned 2:1 to cemiplimab plus chemotherapy (n = 312) and placebo plus chemotherapy (n = 154) treatment arms (Fig. 1). All patients who received cemiplimab plus chemotherapy and 153 patients (99.4%) in the placebo plus chemotherapy arm received at least one dose of study treatment."
+      }
+    }
+  ],
+  "36050712": [
+    {
+      "id": "36050712-ebv-dnaemia-3y",
+      "cohort": "p646-sorafenib-aml-itt",
+      "population": "Patients with FLT3-ITD acute myeloid leukemia undergoing first allogeneic hematopoietic stem cell transplantation in NCT02474290",
+      "endpoint": "3-year cumulative incidence of EBV-DNAemia",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "estimand": "cumulative-incidence",
+      "landmark": { "value": 3, "unit": "years" },
+      "competingRisks": "Death without EBV-DNAemia and relapse requiring further therapy",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "post-treatment",
+      "nAnalysed": 202,
+      "followUp": { "statistic": "median", "value": 36.8, "unit": "months" },
+      "groups": [
+        { "group": "Sorafenib maintenance", "n": 100, "percent": 24.0, "confidenceInterval": { "levelPercent": 95, "lower": 16.1, "upper": 32.8 } },
+        { "group": "Non-maintenance control", "n": 102, "percent": 24.5, "confidenceInterval": { "levelPercent": 95, "lower": 16.6, "upper": 33.2 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436457/",
+        "location": "Results › EBV-DNAemia and EBV-associated diseases",
+        "text": "The 3-year cumulative incidence of EBV-DNAemia was 24.0% (16.1–32.8%) and 24.5% (16.6–33.2%) in the two groups, respectively (HR=0.930, 95% CI: 0.531–1.629, P=0.937) (Fig. 2A)."
+      },
+      "context": {
+        "location": "Results › Study population",
+        "text": "A total of 202 patients with FLT3-ITD AML (sorafenib, n=100; control, n=102) were recruited from June 20, 2015, to July 21, 2018. … The median follow-up was 36.8 (range, 2.5–67.1) months post-transplantation."
+      }
+    },
+    {
+      "id": "36050712-ebv-dnaemia-hr",
+      "cohort": "p646-sorafenib-aml-itt",
+      "population": "Patients with FLT3-ITD acute myeloid leukemia undergoing first allogeneic hematopoietic stem cell transplantation in NCT02474290",
+      "endpoint": "EBV-DNAemia within 3 years post-transplantation",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Sorafenib maintenance",
+      "referenceGroup": "Non-maintenance control",
+      "estimate": 0.930,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.531, "upper": 1.629 },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "post-treatment",
+      "nAnalysed": 202,
+      "followUp": { "statistic": "median", "value": 36.8, "unit": "months" },
+      "hypothesisTest": { "pValue": 0.937, "relation": "equal", "sidedness": "two-sided" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436457/",
+        "location": "Results › EBV-DNAemia and EBV-associated diseases",
+        "text": "The 3-year cumulative incidence of EBV-DNAemia was 24.0% (16.1–32.8%) and 24.5% (16.6–33.2%) in the two groups, respectively (HR=0.930, 95% CI: 0.531–1.629, P=0.937) (Fig. 2A)."
+      },
+      "context": {
+        "location": "Results › Study population",
+        "text": "A total of 202 patients with FLT3-ITD AML (sorafenib, n=100; control, n=102) were recruited from June 20, 2015, to July 21, 2018. … The median follow-up was 36.8 (range, 2.5–67.1) months post-transplantation."
+      }
+    },
+    {
+      "id": "36050712-ebv-disease-3y",
+      "cohort": "p646-sorafenib-aml-itt",
+      "population": "Patients with FLT3-ITD acute myeloid leukemia undergoing first allogeneic hematopoietic stem cell transplantation in NCT02474290",
+      "endpoint": "3-year cumulative incidence of EBV-associated diseases",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "estimand": "cumulative-incidence",
+      "landmark": { "value": 3, "unit": "years" },
+      "competingRisks": "Death without EBV-associated diseases and relapse requiring further therapy",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "post-treatment",
+      "nAnalysed": 202,
+      "followUp": { "statistic": "median", "value": 36.8, "unit": "months" },
+      "groups": [
+        { "group": "Sorafenib maintenance", "n": 100, "percent": 5.0, "confidenceInterval": { "levelPercent": 95, "lower": 1.8, "upper": 10.6 } },
+        { "group": "Non-maintenance control", "n": 102, "percent": 5.9, "confidenceInterval": { "levelPercent": 95, "lower": 2.4, "upper": 11.6 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436457/",
+        "location": "Results › EBV-DNAemia and EBV-associated diseases",
+        "text": "The 3-year cumulative incidence of EBV-associated diseases was 5.0% (1.8–10.6%) and 5.9% (2.4–11.6%) in the two groups, respectively (HR=0.745, 95% CI: 0.227–2.448, P=0.771) (Fig. 2B)."
+      },
+      "context": {
+        "location": "Results › Study population",
+        "text": "A total of 202 patients with FLT3-ITD AML (sorafenib, n=100; control, n=102) were recruited from June 20, 2015, to July 21, 2018. … The median follow-up was 36.8 (range, 2.5–67.1) months post-transplantation."
+      }
+    },
+    {
+      "id": "36050712-ebv-disease-hr",
+      "cohort": "p646-sorafenib-aml-itt",
+      "population": "Patients with FLT3-ITD acute myeloid leukemia undergoing first allogeneic hematopoietic stem cell transplantation in NCT02474290",
+      "endpoint": "EBV-associated diseases within 3 years post-transplantation",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Sorafenib maintenance",
+      "referenceGroup": "Non-maintenance control",
+      "estimate": 0.745,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.227, "upper": 2.448 },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "post-treatment",
+      "nAnalysed": 202,
+      "followUp": { "statistic": "median", "value": 36.8, "unit": "months" },
+      "hypothesisTest": { "pValue": 0.771, "relation": "equal", "sidedness": "two-sided" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436457/",
+        "location": "Results › EBV-DNAemia and EBV-associated diseases",
+        "text": "The 3-year cumulative incidence of EBV-associated diseases was 5.0% (1.8–10.6%) and 5.9% (2.4–11.6%) in the two groups, respectively (HR=0.745, 95% CI: 0.227–2.448, P=0.771) (Fig. 2B)."
+      },
+      "context": {
+        "location": "Results › Study population",
+        "text": "A total of 202 patients with FLT3-ITD AML (sorafenib, n=100; control, n=102) were recruited from June 20, 2015, to July 21, 2018. … The median follow-up was 36.8 (range, 2.5–67.1) months post-transplantation."
+      }
+    },
+    {
+      "id": "36050712-cmv-dnaemia-3y",
+      "cohort": "p646-sorafenib-aml-itt",
+      "population": "Patients with FLT3-ITD acute myeloid leukemia undergoing first allogeneic hematopoietic stem cell transplantation in NCT02474290",
+      "endpoint": "3-year cumulative incidence of CMV-DNAemia",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "estimand": "cumulative-incidence",
+      "landmark": { "value": 3, "unit": "years" },
+      "competingRisks": "Death without CMV-DNAemia and relapse requiring further therapy",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "post-treatment",
+      "nAnalysed": 202,
+      "followUp": { "statistic": "median", "value": 36.8, "unit": "months" },
+      "groups": [
+        { "group": "Sorafenib maintenance", "n": 100, "percent": 56.0, "confidenceInterval": { "levelPercent": 95, "lower": 45.6, "upper": 65.1 } },
+        { "group": "Non-maintenance control", "n": 102, "percent": 52.9, "confidenceInterval": { "levelPercent": 95, "lower": 42.7, "upper": 62.1 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436457/",
+        "location": "Results › CMV-DNAemia and CMV-associated diseases",
+        "text": "The 3-year cumulative incidence of CMV-DNAemia was 56.0% (45.6–65.1%) and 52.9% (42.7–62.1%) in the two groups, respectively (HR=0.991, 95% CI: 0.682–1.441, P=0.997) (Fig. 2C)."
+      },
+      "context": {
+        "location": "Results › Study population",
+        "text": "A total of 202 patients with FLT3-ITD AML (sorafenib, n=100; control, n=102) were recruited from June 20, 2015, to July 21, 2018. … The median follow-up was 36.8 (range, 2.5–67.1) months post-transplantation."
+      }
+    },
+    {
+      "id": "36050712-cmv-dnaemia-hr",
+      "cohort": "p646-sorafenib-aml-itt",
+      "population": "Patients with FLT3-ITD acute myeloid leukemia undergoing first allogeneic hematopoietic stem cell transplantation in NCT02474290",
+      "endpoint": "CMV-DNAemia within 3 years post-transplantation",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Sorafenib maintenance",
+      "referenceGroup": "Non-maintenance control",
+      "estimate": 0.991,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.682, "upper": 1.441 },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "post-treatment",
+      "nAnalysed": 202,
+      "followUp": { "statistic": "median", "value": 36.8, "unit": "months" },
+      "hypothesisTest": { "pValue": 0.997, "relation": "equal", "sidedness": "two-sided" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436457/",
+        "location": "Results › CMV-DNAemia and CMV-associated diseases",
+        "text": "The 3-year cumulative incidence of CMV-DNAemia was 56.0% (45.6–65.1%) and 52.9% (42.7–62.1%) in the two groups, respectively (HR=0.991, 95% CI: 0.682–1.441, P=0.997) (Fig. 2C)."
+      },
+      "context": {
+        "location": "Results › Study population",
+        "text": "A total of 202 patients with FLT3-ITD AML (sorafenib, n=100; control, n=102) were recruited from June 20, 2015, to July 21, 2018. … The median follow-up was 36.8 (range, 2.5–67.1) months post-transplantation."
+      }
+    },
+    {
+      "id": "36050712-cmv-disease-3y",
+      "cohort": "p646-sorafenib-aml-itt",
+      "population": "Patients with FLT3-ITD acute myeloid leukemia undergoing first allogeneic hematopoietic stem cell transplantation in NCT02474290",
+      "endpoint": "3-year cumulative incidence of CMV-associated diseases",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "estimand": "cumulative-incidence",
+      "landmark": { "value": 3, "unit": "years" },
+      "competingRisks": "Death without CMV-associated diseases and relapse requiring further therapy",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "post-treatment",
+      "nAnalysed": 202,
+      "followUp": { "statistic": "median", "value": 36.8, "unit": "months" },
+      "groups": [
+        { "group": "Sorafenib maintenance", "n": 100, "percent": 8.0, "confidenceInterval": { "levelPercent": 95, "lower": 3.7, "upper": 14.4 } },
+        { "group": "Non-maintenance control", "n": 102, "percent": 8.8, "confidenceInterval": { "levelPercent": 95, "lower": 4.3, "upper": 15.3 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436457/",
+        "location": "Results › CMV-DNAemia and CMV-associated diseases",
+        "text": "The 3-year cumulative incidence of CMV-associated diseases was 8.0% (3.7–14.4%) and 8.8% (4.3–15.3%) in the two groups, respectively (HR=0.830, 95% CI: 0.320–2.155, P=0.826) (Fig. 2D)."
+      },
+      "context": {
+        "location": "Results › Study population",
+        "text": "A total of 202 patients with FLT3-ITD AML (sorafenib, n=100; control, n=102) were recruited from June 20, 2015, to July 21, 2018. … The median follow-up was 36.8 (range, 2.5–67.1) months post-transplantation."
+      }
+    },
+    {
+      "id": "36050712-cmv-disease-hr",
+      "cohort": "p646-sorafenib-aml-itt",
+      "population": "Patients with FLT3-ITD acute myeloid leukemia undergoing first allogeneic hematopoietic stem cell transplantation in NCT02474290",
+      "endpoint": "CMV-associated diseases within 3 years post-transplantation",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Sorafenib maintenance",
+      "referenceGroup": "Non-maintenance control",
+      "estimate": 0.830,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.320, "upper": 2.155 },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "post-treatment",
+      "nAnalysed": 202,
+      "followUp": { "statistic": "median", "value": 36.8, "unit": "months" },
+      "hypothesisTest": { "pValue": 0.826, "relation": "equal", "sidedness": "two-sided" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436457/",
+        "location": "Results › CMV-DNAemia and CMV-associated diseases",
+        "text": "The 3-year cumulative incidence of CMV-associated diseases was 8.0% (3.7–14.4%) and 8.8% (4.3–15.3%) in the two groups, respectively (HR=0.830, 95% CI: 0.320–2.155, P=0.826) (Fig. 2D)."
+      },
+      "context": {
+        "location": "Results › Study population",
+        "text": "A total of 202 patients with FLT3-ITD AML (sorafenib, n=100; control, n=102) were recruited from June 20, 2015, to July 21, 2018. … The median follow-up was 36.8 (range, 2.5–67.1) months post-transplantation."
+      }
+    },
+    {
+      "id": "36050712-relapse-3y",
+      "cohort": "p646-sorafenib-aml-itt",
+      "population": "Patients with FLT3-ITD acute myeloid leukemia undergoing first allogeneic hematopoietic stem cell transplantation in NCT02474290",
+      "endpoint": "3-year cumulative incidence of relapse",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "estimand": "cumulative-incidence",
+      "landmark": { "value": 3, "unit": "years" },
+      "competingRisks": "Non-relapse mortality",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "post-treatment",
+      "nAnalysed": 202,
+      "followUp": { "statistic": "median", "value": 36.8, "unit": "months" },
+      "groups": [
+        { "group": "Sorafenib maintenance", "n": 100, "percent": 13.0, "confidenceInterval": { "levelPercent": 95, "lower": 7.3, "upper": 20.4 } },
+        { "group": "Non-maintenance control", "n": 102, "percent": 34.8, "confidenceInterval": { "levelPercent": 95, "lower": 25.5, "upper": 44.2 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436457/",
+        "location": "Results › Transplant outcomes",
+        "text": "The 3-year cumulative incidence of relapse was 13.0% (95% CI: 7.3–20.4%) and 34.8% (25.5–44.2%) in the sorafenib and control groups, respectively (HR=0.306, 95% CI: 0.162–0.579, P<0.001) (Fig. 3A)."
+      },
+      "context": {
+        "location": "Results › Study population",
+        "text": "A total of 202 patients with FLT3-ITD AML (sorafenib, n=100; control, n=102) were recruited from June 20, 2015, to July 21, 2018. … The median follow-up was 36.8 (range, 2.5–67.1) months post-transplantation."
+      }
+    },
+    {
+      "id": "36050712-relapse-hr",
+      "cohort": "p646-sorafenib-aml-itt",
+      "population": "Patients with FLT3-ITD acute myeloid leukemia undergoing first allogeneic hematopoietic stem cell transplantation in NCT02474290",
+      "endpoint": "Relapse within 3 years post-transplantation",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Sorafenib maintenance",
+      "referenceGroup": "Non-maintenance control",
+      "estimate": 0.306,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.162, "upper": 0.579 },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "post-treatment",
+      "nAnalysed": 202,
+      "followUp": { "statistic": "median", "value": 36.8, "unit": "months" },
+      "hypothesisTest": { "pValue": 0.001, "relation": "less-than", "sidedness": "two-sided" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436457/",
+        "location": "Results › Transplant outcomes",
+        "text": "The 3-year cumulative incidence of relapse was 13.0% (95% CI: 7.3–20.4%) and 34.8% (25.5–44.2%) in the sorafenib and control groups, respectively (HR=0.306, 95% CI: 0.162–0.579, P<0.001) (Fig. 3A)."
+      },
+      "context": {
+        "location": "Results › Study population",
+        "text": "A total of 202 patients with FLT3-ITD AML (sorafenib, n=100; control, n=102) were recruited from June 20, 2015, to July 21, 2018. … The median follow-up was 36.8 (range, 2.5–67.1) months post-transplantation."
+      }
+    },
+    {
+      "id": "36050712-nrm-3y",
+      "cohort": "p646-sorafenib-aml-itt",
+      "population": "Patients with FLT3-ITD acute myeloid leukemia undergoing first allogeneic hematopoietic stem cell transplantation in NCT02474290",
+      "endpoint": "3-year non-relapse mortality",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "estimand": "cumulative-incidence",
+      "landmark": { "value": 3, "unit": "years" },
+      "competingRisks": "Relapse",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "post-treatment",
+      "nAnalysed": 202,
+      "followUp": { "statistic": "median", "value": 36.8, "unit": "months" },
+      "groups": [
+        { "group": "Sorafenib maintenance", "n": 100, "percent": 11.1, "confidenceInterval": { "levelPercent": 95, "lower": 5.9, "upper": 18.3 } },
+        { "group": "Non-maintenance control", "n": 102, "percent": 12.7, "confidenceInterval": { "levelPercent": 95, "lower": 7.1, "upper": 20.0 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436457/",
+        "location": "Results › Transplant outcomes",
+        "text": "The 3-year NRM was 11.1% (95% CI: 5.9–18.3%) and 12.7% (7.1–20.0%) in the two groups (HR=0.689, 95% CI: 0.308–1.540, P=0.656) (Fig. 3B)."
+      },
+      "context": {
+        "location": "Results › Study population",
+        "text": "A total of 202 patients with FLT3-ITD AML (sorafenib, n=100; control, n=102) were recruited from June 20, 2015, to July 21, 2018. … The median follow-up was 36.8 (range, 2.5–67.1) months post-transplantation."
+      }
+    },
+    {
+      "id": "36050712-nrm-hr",
+      "cohort": "p646-sorafenib-aml-itt",
+      "population": "Patients with FLT3-ITD acute myeloid leukemia undergoing first allogeneic hematopoietic stem cell transplantation in NCT02474290",
+      "endpoint": "Non-relapse mortality within 3 years post-transplantation",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Sorafenib maintenance",
+      "referenceGroup": "Non-maintenance control",
+      "estimate": 0.689,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.308, "upper": 1.540 },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "post-treatment",
+      "nAnalysed": 202,
+      "followUp": { "statistic": "median", "value": 36.8, "unit": "months" },
+      "hypothesisTest": { "pValue": 0.656, "relation": "equal", "sidedness": "two-sided" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436457/",
+        "location": "Results › Transplant outcomes",
+        "text": "The 3-year NRM was 11.1% (95% CI: 5.9–18.3%) and 12.7% (7.1–20.0%) in the two groups (HR=0.689, 95% CI: 0.308–1.540, P=0.656) (Fig. 3B)."
+      },
+      "context": {
+        "location": "Results › Study population",
+        "text": "A total of 202 patients with FLT3-ITD AML (sorafenib, n=100; control, n=102) were recruited from June 20, 2015, to July 21, 2018. … The median follow-up was 36.8 (range, 2.5–67.1) months post-transplantation."
+      }
+    },
+    {
+      "id": "36050712-os-3y",
+      "cohort": "p646-sorafenib-aml-itt",
+      "population": "Patients with FLT3-ITD acute myeloid leukemia undergoing first allogeneic hematopoietic stem cell transplantation in NCT02474290",
+      "endpoint": "3-year overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "estimand": "event-free",
+      "landmark": { "value": 3, "unit": "years" },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "post-treatment",
+      "nAnalysed": 202,
+      "nEvents": 60,
+      "followUp": { "statistic": "median", "value": 36.8, "unit": "months" },
+      "groups": [
+        { "group": "Sorafenib maintenance", "n": 100, "percent": 79.0, "confidenceInterval": { "levelPercent": 95, "lower": 69.6, "upper": 85.8 } },
+        { "group": "Non-maintenance control", "n": 102, "percent": 61.4, "confidenceInterval": { "levelPercent": 95, "lower": 51.1, "upper": 70.1 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436457/",
+        "location": "Results › Transplant outcomes",
+        "text": "The 3-year OS was 79.0% (95% CI: 69.6–85.8%) and 61.4% (51.1–70.1%; HR=0.481, 95% CI: 0.283–0.818, P=0.005), LFS was 75.9% (95% CI: 66.2–83.1%) and 52.5% (42.2–61.7%; HR=0.410, 95% CI: 0.251–0.670, P<0.001), and GRFS was 65.8% (95% CI: 55.6–74.3%) and 46.6% (36.6–56.0%; HR=0.531, 95% CI: 0.345–0.816, P=0.003), respectively, in the sorafenib and control groups (Fig. 3C–E)."
+      },
+      "context": {
+        "location": "Results › Transplant outcomes",
+        "text": "A total of 202 patients with FLT3-ITD AML (sorafenib, n=100; control, n=102) were recruited from June 20, 2015, to July 21, 2018. … The median follow-up was 36.8 (range, 2.5–67.1) months post-transplantation. … At the date of statistical analysis, 142 patients survived and 60 died, of whom 21 were in the sorafenib group and 39 were in the control group."
+      }
+    },
+    {
+      "id": "36050712-os-hr",
+      "cohort": "p646-sorafenib-aml-itt",
+      "population": "Patients with FLT3-ITD acute myeloid leukemia undergoing first allogeneic hematopoietic stem cell transplantation in NCT02474290",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Sorafenib maintenance",
+      "referenceGroup": "Non-maintenance control",
+      "estimate": 0.481,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.283, "upper": 0.818 },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "post-treatment",
+      "nAnalysed": 202,
+      "nEvents": 60,
+      "followUp": { "statistic": "median", "value": 36.8, "unit": "months" },
+      "hypothesisTest": { "pValue": 0.005, "relation": "equal", "sidedness": "two-sided", "test": "log-rank test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436457/",
+        "location": "Results › Transplant outcomes",
+        "text": "The 3-year OS was 79.0% (95% CI: 69.6–85.8%) and 61.4% (51.1–70.1%; HR=0.481, 95% CI: 0.283–0.818, P=0.005), LFS was 75.9% (95% CI: 66.2–83.1%) and 52.5% (42.2–61.7%; HR=0.410, 95% CI: 0.251–0.670, P<0.001), and GRFS was 65.8% (95% CI: 55.6–74.3%) and 46.6% (36.6–56.0%; HR=0.531, 95% CI: 0.345–0.816, P=0.003), respectively, in the sorafenib and control groups (Fig. 3C–E)."
+      },
+      "context": {
+        "location": "Results › Transplant outcomes",
+        "text": "A total of 202 patients with FLT3-ITD AML (sorafenib, n=100; control, n=102) were recruited from June 20, 2015, to July 21, 2018. … The median follow-up was 36.8 (range, 2.5–67.1) months post-transplantation. … At the date of statistical analysis, 142 patients survived and 60 died, of whom 21 were in the sorafenib group and 39 were in the control group."
+      }
+    },
+    {
+      "id": "36050712-lfs-3y",
+      "cohort": "p646-sorafenib-aml-itt",
+      "population": "Patients with FLT3-ITD acute myeloid leukemia undergoing first allogeneic hematopoietic stem cell transplantation in NCT02474290",
+      "endpoint": "3-year leukemia-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "estimand": "event-free",
+      "landmark": { "value": 3, "unit": "years" },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "post-treatment",
+      "nAnalysed": 202,
+      "followUp": { "statistic": "median", "value": 36.8, "unit": "months" },
+      "groups": [
+        { "group": "Sorafenib maintenance", "n": 100, "percent": 75.9, "confidenceInterval": { "levelPercent": 95, "lower": 66.2, "upper": 83.1 } },
+        { "group": "Non-maintenance control", "n": 102, "percent": 52.5, "confidenceInterval": { "levelPercent": 95, "lower": 42.2, "upper": 61.7 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436457/",
+        "location": "Results › Transplant outcomes",
+        "text": "The 3-year OS was 79.0% (95% CI: 69.6–85.8%) and 61.4% (51.1–70.1%; HR=0.481, 95% CI: 0.283–0.818, P=0.005), LFS was 75.9% (95% CI: 66.2–83.1%) and 52.5% (42.2–61.7%; HR=0.410, 95% CI: 0.251–0.670, P<0.001), and GRFS was 65.8% (95% CI: 55.6–74.3%) and 46.6% (36.6–56.0%; HR=0.531, 95% CI: 0.345–0.816, P=0.003), respectively, in the sorafenib and control groups (Fig. 3C–E)."
+      },
+      "context": {
+        "location": "Results › Study population",
+        "text": "A total of 202 patients with FLT3-ITD AML (sorafenib, n=100; control, n=102) were recruited from June 20, 2015, to July 21, 2018. … The median follow-up was 36.8 (range, 2.5–67.1) months post-transplantation."
+      }
+    },
+    {
+      "id": "36050712-lfs-hr",
+      "cohort": "p646-sorafenib-aml-itt",
+      "population": "Patients with FLT3-ITD acute myeloid leukemia undergoing first allogeneic hematopoietic stem cell transplantation in NCT02474290",
+      "endpoint": "Leukemia-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Sorafenib maintenance",
+      "referenceGroup": "Non-maintenance control",
+      "estimate": 0.410,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.251, "upper": 0.670 },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "post-treatment",
+      "nAnalysed": 202,
+      "followUp": { "statistic": "median", "value": 36.8, "unit": "months" },
+      "hypothesisTest": { "pValue": 0.001, "relation": "less-than", "sidedness": "two-sided", "test": "log-rank test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436457/",
+        "location": "Results › Transplant outcomes",
+        "text": "The 3-year OS was 79.0% (95% CI: 69.6–85.8%) and 61.4% (51.1–70.1%; HR=0.481, 95% CI: 0.283–0.818, P=0.005), LFS was 75.9% (95% CI: 66.2–83.1%) and 52.5% (42.2–61.7%; HR=0.410, 95% CI: 0.251–0.670, P<0.001), and GRFS was 65.8% (95% CI: 55.6–74.3%) and 46.6% (36.6–56.0%; HR=0.531, 95% CI: 0.345–0.816, P=0.003), respectively, in the sorafenib and control groups (Fig. 3C–E)."
+      },
+      "context": {
+        "location": "Results › Study population",
+        "text": "A total of 202 patients with FLT3-ITD AML (sorafenib, n=100; control, n=102) were recruited from June 20, 2015, to July 21, 2018. … The median follow-up was 36.8 (range, 2.5–67.1) months post-transplantation."
+      }
+    },
+    {
+      "id": "36050712-grfs-3y",
+      "cohort": "p646-sorafenib-aml-itt",
+      "population": "Patients with FLT3-ITD acute myeloid leukemia undergoing first allogeneic hematopoietic stem cell transplantation in NCT02474290",
+      "endpoint": "3-year GVHD-free/relapse-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "estimand": "event-free",
+      "landmark": { "value": 3, "unit": "years" },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "post-treatment",
+      "nAnalysed": 202,
+      "followUp": { "statistic": "median", "value": 36.8, "unit": "months" },
+      "groups": [
+        { "group": "Sorafenib maintenance", "n": 100, "percent": 65.8, "confidenceInterval": { "levelPercent": 95, "lower": 55.6, "upper": 74.3 } },
+        { "group": "Non-maintenance control", "n": 102, "percent": 46.6, "confidenceInterval": { "levelPercent": 95, "lower": 36.6, "upper": 56.0 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436457/",
+        "location": "Results › Transplant outcomes",
+        "text": "The 3-year OS was 79.0% (95% CI: 69.6–85.8%) and 61.4% (51.1–70.1%; HR=0.481, 95% CI: 0.283–0.818, P=0.005), LFS was 75.9% (95% CI: 66.2–83.1%) and 52.5% (42.2–61.7%; HR=0.410, 95% CI: 0.251–0.670, P<0.001), and GRFS was 65.8% (95% CI: 55.6–74.3%) and 46.6% (36.6–56.0%; HR=0.531, 95% CI: 0.345–0.816, P=0.003), respectively, in the sorafenib and control groups (Fig. 3C–E)."
+      },
+      "context": {
+        "location": "Results › Study population",
+        "text": "A total of 202 patients with FLT3-ITD AML (sorafenib, n=100; control, n=102) were recruited from June 20, 2015, to July 21, 2018. … The median follow-up was 36.8 (range, 2.5–67.1) months post-transplantation."
+      }
+    },
+    {
+      "id": "36050712-grfs-hr",
+      "cohort": "p646-sorafenib-aml-itt",
+      "population": "Patients with FLT3-ITD acute myeloid leukemia undergoing first allogeneic hematopoietic stem cell transplantation in NCT02474290",
+      "endpoint": "GVHD-free/relapse-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Sorafenib maintenance",
+      "referenceGroup": "Non-maintenance control",
+      "estimate": 0.531,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.345, "upper": 0.816 },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "post-treatment",
+      "nAnalysed": 202,
+      "followUp": { "statistic": "median", "value": 36.8, "unit": "months" },
+      "hypothesisTest": { "pValue": 0.003, "relation": "equal", "sidedness": "two-sided", "test": "log-rank test" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436457/",
+        "location": "Results › Transplant outcomes",
+        "text": "The 3-year OS was 79.0% (95% CI: 69.6–85.8%) and 61.4% (51.1–70.1%; HR=0.481, 95% CI: 0.283–0.818, P=0.005), LFS was 75.9% (95% CI: 66.2–83.1%) and 52.5% (42.2–61.7%; HR=0.410, 95% CI: 0.251–0.670, P<0.001), and GRFS was 65.8% (95% CI: 55.6–74.3%) and 46.6% (36.6–56.0%; HR=0.531, 95% CI: 0.345–0.816, P=0.003), respectively, in the sorafenib and control groups (Fig. 3C–E)."
+      },
+      "context": {
+        "location": "Results › Study population",
+        "text": "A total of 202 patients with FLT3-ITD AML (sorafenib, n=100; control, n=102) were recruited from June 20, 2015, to July 21, 2018. … The median follow-up was 36.8 (range, 2.5–67.1) months post-transplantation."
+      }
+    },
+    {
+      "id": "36050712-sorafenib-disc",
+      "cohort": "p646-sorafenib-aml-arm",
+      "population": "Patients assigned to sorafenib maintenance post-transplantation in NCT02474290",
+      "endpoint": "Sorafenib discontinuation due to adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Treatment tolerance during post-transplantation sorafenib maintenance",
+      "groups": [
+        { "group": "Sorafenib maintenance", "numerator": 5, "denominator": 100 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436457/",
+        "location": "Results › Study population",
+        "text": "With a median of 18 days after sorafenib initiation, 59 of 100 patients required dose modifications due to adverse events, including 42 dose reductions, 12 dose interruptions, and 5 discontinuations."
+      }
+    },
+    {
+      "id": "36050712-sorafenib-mod",
+      "cohort": "p646-sorafenib-aml-arm",
+      "population": "Patients assigned to sorafenib maintenance post-transplantation in NCT02474290",
+      "endpoint": "Sorafenib dose modifications due to adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Treatment tolerance during post-transplantation sorafenib maintenance",
+      "groups": [
+        { "group": "Sorafenib maintenance", "numerator": 59, "denominator": 100 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436457/",
+        "location": "Results › Study population",
+        "text": "With a median of 18 days after sorafenib initiation, 59 of 100 patients required dose modifications due to adverse events, including 42 dose reductions, 12 dose interruptions, and 5 discontinuations."
+      }
+    }
+  ],
+  "36074703": [
+    {
+      "id": "36074703-sln-id-rate",
+      "cohort": "p646-ultracars-itt",
+      "population": "ultraCars patients with early breast cancer undergoing sentinel lymph node biopsy",
+      "endpoint": "Sentinel lymph node identification rate",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "assessment": "Intraoperative detection of at least one sentinel lymph node",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | UC group (n = 163) | GC group (n = 167) | P*"
+      },
+      "groups": [
+        { "group": "Ultrasound-assisted CNS mapping", "numerator": 154, "denominator": 163, "confidenceInterval": { "levelPercent": 95, "lower": 90.9, "upper": 98.0 } },
+        { "group": "Dual-tracer CNS plus ICG mapping", "numerator": 160, "denominator": 167, "confidenceInterval": { "levelPercent": 95, "lower": 92.7, "upper": 98.9 } }
+      ],
+      "difference": {
+        "percentagePoints": -1.3,
+        "confidenceInterval": { "levelPercent": 95, "lower": -5.9, "upper": 3.3 }
+      },
+      "hypothesisTest": {
+        "pValue": 0.024,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "prespecifiedAlpha": 0.05,
+        "testType": "non-inferiority",
+        "margin": 6,
+        "marginScale": "percentage-points"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10364740/",
+        "location": "Table 2",
+        "text": "SLN identification rate | 154 of 163 (94.5; 90.9, 98.0) | 160 of 167 (95.8; 92.7, 98.9) | 0.024"
+      },
+      "context": {
+        "location": "Methods › Statistical analysis; Results",
+        "text": "A non-inferiority (1-sided) hypothesis was adopted, which assumed an SLN identification rate of 96 per cent for each group and a non-inferiority margin (Δ) of 6 per cent to secure an identification rate above 90 per cent (1-sided test significance level (α) = 0.05)12. … In the primary endpoint analysis, the SLN identification rate was 94.5 (95 per cent c.i. 90.9 to 98.0) per cent in the UC group and 95.8 (92.7 to 98.9) per cent in the GC group. There thus was a difference of –1.3 (–5.9 to 3.3) per cent, which was lower than the prespecified non-inferiority margin of 6 per cent (Pnon–inferiority = 0.024)."
+      }
+    },
+    {
+      "id": "36074703-metastasis-rate",
+      "cohort": "p646-ultracars-identified",
+      "population": "ultraCars patients with at least one sentinel lymph node identified",
+      "endpoint": "Sentinel lymph node metastasis rate",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "assessment": "At least one metastatic sentinel lymph node among patients with identified sentinel lymph nodes",
+      "analysis": "secondary",
+      "hypothesisTest": { "pValue": 0.222, "relation": "equal", "sidedness": "two-sided" },
+      "groups": [
+        { "group": "Ultrasound-assisted CNS mapping", "numerator": 47, "denominator": 154, "confidenceInterval": { "levelPercent": 95, "lower": 23.2, "upper": 37.9 } },
+        { "group": "Dual-tracer CNS plus ICG mapping", "numerator": 39, "denominator": 160, "confidenceInterval": { "levelPercent": 95, "lower": 17.1, "upper": 31.1 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10364740/",
+        "location": "Table 2",
+        "text": "Metastasis rate | 47 of 154 (30.5; 23.2, 37.9) | 39 of 160 (24.4; 17.1, 31.1) | 0.222"
+      }
+    },
+    {
+      "id": "36074703-sln-count",
+      "cohort": "p646-ultracars-itt",
+      "population": "ultraCars patients with early breast cancer undergoing sentinel lymph node biopsy",
+      "endpoint": "Number of sentinel lymph nodes harvested",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "continuous-summary",
+      "measure": "median",
+      "measureUnit": "nodes",
+      "analysis": "secondary",
+      "hypothesisTest": { "pValue": 0.181, "relation": "equal", "sidedness": "two-sided" },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | UC group (n = 163) | GC group (n = 167) | P*"
+      },
+      "groups": [
+        { "group": "Ultrasound-assisted CNS mapping", "n": 163, "summary": { "statistic": "median", "value": 3, "spread": { "type": "range", "lower": 1, "upper": 7 } } },
+        { "group": "Dual-tracer CNS plus ICG mapping", "n": 167, "summary": { "statistic": "median", "value": 3, "spread": { "type": "range", "lower": 1, "upper": 8 } } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10364740/",
+        "location": "Table 2",
+        "text": "No. of SLNs, median (range) | 3 (1–7) | 3 (1–8) | 0.181†"
+      }
+    },
+    {
+      "id": "36074703-surgery-duration",
+      "cohort": "p646-ultracars-identified",
+      "population": "ultraCars patients with at least one sentinel lymph node identified",
+      "endpoint": "Duration of sentinel lymph node biopsy surgery",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "continuous-summary",
+      "measure": "mean",
+      "measureUnit": "minutes",
+      "analysis": "secondary",
+      "hypothesisTest": { "pValue": 0.316, "relation": "equal", "sidedness": "two-sided", "test": "t test" },
+      "groups": [
+        { "group": "Ultrasound-assisted CNS mapping", "summary": { "statistic": "mean", "value": 7.53, "spread": { "type": "sd", "value": 2.77 } } },
+        { "group": "Dual-tracer CNS plus ICG mapping", "summary": { "statistic": "mean", "value": 7.63, "spread": { "type": "sd", "value": 3.27 } } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10364740/",
+        "location": "Table 2",
+        "text": "Duration of surgery (min), mean(s.d.) | 7.53 (2.77) | 7.63 (3.27) | 0.316†"
+      }
+    },
+    {
+      "id": "36074703-nact-sln-id-rate",
+      "cohort": "p646-ultracars-nact",
+      "population": "ultraCars subgroup who underwent neoadjuvant chemotherapy",
+      "endpoint": "Sentinel lymph node identification rate",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Neoadjuvant chemotherapy", "basis": "measured-characteristic", "prespecified": false, "formedAt": "before-randomization", "containedIn": "p646-ultracars-itt" },
+      "kind": "observed-proportion",
+      "assessment": "Intraoperative detection of at least one sentinel lymph node after neoadjuvant chemotherapy",
+      "analysis": "exploratory",
+      "hypothesisTest": { "pValue": 1.0, "relation": "equal", "sidedness": "two-sided" },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | UC group (n = 36) | GC group (n = 43) | P†"
+      },
+      "groups": [
+        { "group": "Ultrasound-assisted CNS mapping", "numerator": 33, "denominator": 36, "confidenceInterval": { "levelPercent": 95, "lower": 82.2, "upper": 100 } },
+        { "group": "Dual-tracer CNS plus ICG mapping", "numerator": 39, "denominator": 43, "confidenceInterval": { "levelPercent": 95, "lower": 81.7, "upper": 99.7 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10364740/",
+        "location": "Table 3",
+        "text": "SLN identification rate | 33 of 36 (91.7; 82.2, 100) | 39 of 43 (90.7; 81.7, 99.7) | 1.000"
+      }
+    },
+    {
+      "id": "36074703-nact-metastasis-rate",
+      "cohort": "p646-ultracars-nact",
+      "population": "ultraCars neoadjuvant chemotherapy subgroup with identified sentinel lymph nodes",
+      "endpoint": "Sentinel lymph node metastasis rate",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Neoadjuvant chemotherapy", "basis": "measured-characteristic", "prespecified": false, "formedAt": "before-randomization", "containedIn": "p646-ultracars-itt" },
+      "kind": "observed-proportion",
+      "assessment": "At least one metastatic sentinel lymph node among neoadjuvant chemotherapy patients with identified sentinel lymph nodes",
+      "analysis": "exploratory",
+      "hypothesisTest": { "pValue": 0.733, "relation": "equal", "sidedness": "two-sided" },
+      "groups": [
+        { "group": "Ultrasound-assisted CNS mapping", "numerator": 14, "denominator": 33, "confidenceInterval": { "levelPercent": 95, "lower": 24.6, "upper": 60.2 } },
+        { "group": "Dual-tracer CNS plus ICG mapping", "numerator": 15, "denominator": 39, "confidenceInterval": { "levelPercent": 95, "lower": 22.5, "upper": 54.4 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10364740/",
+        "location": "Table 3",
+        "text": "Metastasis rate | 14 of 33 (42.4; 24.6, 60.2) | 15 of 39 (38.5; 22.5, 54.4) | 0.733"
+      }
+    }
+  ],
+  "36084395": [
+    {
+      "id": "36084395-aepi-any",
+      "cohort": "p646-kamilla-safety",
+      "population": "KAMILLA treated safety population with HER2-positive locally advanced or metastatic breast cancer",
+      "endpoint": "Adverse events of primary interest (any qualifying event)",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "kind": "observed-proportion",
+      "assessment": "Ongoing safety assessment during T-DM1 therapy, CTCAE v4.0",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "System organ class preferred term | Cohort 1 (n = 2002) | Cohort 2 (n = 181) | Total (N = 2183)"
+      },
+      "groups": [
+        { "group": "Cohort 1 (Global)", "numerator": 462, "denominator": 2002, "confidenceInterval": { "levelPercent": 95, "lower": 21.2, "upper": 25.0 } },
+        { "group": "Cohort 2 (Asia)", "numerator": 93, "denominator": 181, "confidenceInterval": { "levelPercent": 95, "lower": 43.9, "upper": 58.9 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9588895/",
+        "location": "Table 2",
+        "text": "No. of patients with ≥1 qualifying event | 462 (23.1) | 21.2-25.0 | 93 (51.4) | 43.9-58.9 | 555 (25.4) | 23.6-27.3"
+      }
+    },
+    {
+      "id": "36084395-aepi-thrombocytopenia-g3",
+      "cohort": "p646-kamilla-safety",
+      "population": "KAMILLA treated safety population with HER2-positive locally advanced or metastatic breast cancer",
+      "endpoint": "Grade 3 or higher thrombocytopenia",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "kind": "observed-proportion",
+      "assessment": "Ongoing safety assessment during T-DM1 therapy, CTCAE v4.0",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "adverseEventGrade": { "minimum": 3 },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "System organ class preferred term | Cohort 1 (n = 2002) | Cohort 2 (n = 181) | Total (N = 2183)"
+      },
+      "groups": [
+        { "group": "Cohort 1 (Global)", "numerator": 74, "denominator": 2002, "confidenceInterval": { "levelPercent": 95, "lower": 2.9, "upper": 4.6 } },
+        { "group": "Cohort 2 (Asia)", "numerator": 66, "denominator": 181, "confidenceInterval": { "levelPercent": 95, "lower": 29.5, "upper": 43.9 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9588895/",
+        "location": "Table 2",
+        "text": "No. of patients with ≥1 event | 74 (3.7) | 2.9-4.6 | 66 (36.5) | 29.5-43.9 | 140 (6.4) | 5.4-7.5"
+      }
+    },
+    {
+      "id": "36084395-aepi-hepatic-g3",
+      "cohort": "p646-kamilla-safety",
+      "population": "KAMILLA treated safety population with HER2-positive locally advanced or metastatic breast cancer",
+      "endpoint": "Grade 3 or higher hepatic events",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "kind": "observed-proportion",
+      "assessment": "Ongoing safety assessment during T-DM1 therapy, CTCAE v4.0",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "adverseEventGrade": { "minimum": 3 },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "System organ class preferred term | Cohort 1 (n = 2002) | Cohort 2 (n = 181) | Total (N = 2183)"
+      },
+      "groups": [
+        { "group": "Cohort 1 (Global)", "numerator": 139, "denominator": 2002, "confidenceInterval": { "levelPercent": 95, "lower": 5.9, "upper": 8.1 } },
+        { "group": "Cohort 2 (Asia)", "numerator": 22, "denominator": 181, "confidenceInterval": { "levelPercent": 95, "lower": 7.8, "upper": 17.8 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9588895/",
+        "location": "Table 2",
+        "text": "No. of patients with ≥1 event | 139 (6.9) | 5.9-8.1 | 22 (12.2) | 7.8-17.8 | 161 (7.4) | 6.3-8.6"
+      }
+    },
+    {
+      "id": "36084395-aepi-allergic-g3",
+      "cohort": "p646-kamilla-safety",
+      "population": "KAMILLA treated safety population with HER2-positive locally advanced or metastatic breast cancer",
+      "endpoint": "Grade 3 or higher allergic reactions",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "kind": "observed-proportion",
+      "assessment": "Ongoing safety assessment during T-DM1 therapy, CTCAE v4.0",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "adverseEventGrade": { "minimum": 3 },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "System organ class preferred term | Cohort 1 (n = 2002) | Cohort 2 (n = 181) | Total (N = 2183)"
+      },
+      "groups": [
+        { "group": "Cohort 1 (Global)", "numerator": 46, "denominator": 2002, "confidenceInterval": { "levelPercent": 95, "lower": 1.7, "upper": 3.1 } },
+        { "group": "Cohort 2 (Asia)", "numerator": 2, "denominator": 181, "confidenceInterval": { "levelPercent": 95, "lower": 0.1, "upper": 3.9 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9588895/",
+        "location": "Table 2",
+        "text": "No. of patients with ≥1 event | 46 (2.3) | 1.7-3.1 | 2 (1.1) | 0.1-3.9 | 48 (2.2) | 1.6-2.9"
+      }
+    },
+    {
+      "id": "36084395-aepi-hemorrhage-g3",
+      "cohort": "p646-kamilla-safety",
+      "population": "KAMILLA treated safety population with HER2-positive locally advanced or metastatic breast cancer",
+      "endpoint": "Grade 3 or higher hemorrhage",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "kind": "observed-proportion",
+      "assessment": "Ongoing safety assessment during T-DM1 therapy, CTCAE v4.0",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "adverseEventGrade": { "minimum": 3 },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "System organ class preferred term | Cohort 1 (n = 2002) | Cohort 2 (n = 181) | Total (N = 2183)"
+      },
+      "groups": [
+        { "group": "Cohort 1 (Global)", "numerator": 46, "denominator": 2002, "confidenceInterval": { "levelPercent": 95, "lower": 1.7, "upper": 3.1 } },
+        { "group": "Cohort 2 (Asia)", "numerator": 3, "denominator": 181, "confidenceInterval": { "levelPercent": 95, "lower": 0.3, "upper": 4.8 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9588895/",
+        "location": "Table 2",
+        "text": "No. of patients with ≥1 event | 46 (2.3) | 1.7-3.1 | 3 (1.7) | 0.3-4.8 | 49 (2.2) | 1.7-3.0"
+      }
+    },
+    {
+      "id": "36084395-aepi-pneumonitis-any",
+      "cohort": "p646-kamilla-safety",
+      "population": "KAMILLA treated safety population with HER2-positive locally advanced or metastatic breast cancer",
+      "endpoint": "All-grade pneumonitis",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "kind": "observed-proportion",
+      "assessment": "Ongoing safety assessment during T-DM1 therapy, CTCAE v4.0",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "System organ class preferred term | Cohort 1 (n = 2002) | Cohort 2 (n = 181) | Total (N = 2183)"
+      },
+      "groups": [
+        { "group": "Cohort 1 (Global)", "numerator": 21, "denominator": 2002, "confidenceInterval": { "levelPercent": 95, "lower": 0.7, "upper": 1.6 } },
+        { "group": "Cohort 2 (Asia)", "numerator": 4, "denominator": 181, "confidenceInterval": { "levelPercent": 95, "lower": 0.6, "upper": 5.6 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9588895/",
+        "location": "Table 2",
+        "text": "No. of patients with ≥1 event a | 21 (1.0) | 0.7-1.6 | 4 (2.2) | 0.6-5.6 | 25 (1.1) | 0.7-1.7"
+      }
+    },
+    {
+      "id": "36084395-trae-g3",
+      "cohort": "p646-kamilla-safety",
+      "population": "KAMILLA treated safety population with HER2-positive locally advanced or metastatic breast cancer",
+      "endpoint": "Grade 3 or higher adverse events related to trastuzumab emtansine",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "kind": "observed-proportion",
+      "assessment": "Ongoing safety assessment during T-DM1 therapy, CTCAE v4.0",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "adverseEventGrade": { "minimum": 3 },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "System organ class preferred term | Cohort 1 (n = 2002) | Cohort 2 (n = 181) | Total (N = 2183)"
+      },
+      "groups": [
+        { "group": "Cohort 1 (Global)", "numerator": 368, "denominator": 2002, "confidenceInterval": { "levelPercent": 95, "lower": 16.7, "upper": 20.1 } },
+        { "group": "Cohort 2 (Asia)", "numerator": 88, "denominator": 181, "confidenceInterval": { "levelPercent": 95, "lower": 41.1, "upper": 56.1 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9588895/",
+        "location": "Table 2",
+        "text": "No. of patients with ≥1 event | 368 (18.4) | 16.7-20.1 | 88 (48.6) | 41.1-56.1 | 456 (20.9) | 19.2-22.7"
+      }
+    },
+    {
+      "id": "36084395-ae-disc",
+      "cohort": "p646-kamilla-safety",
+      "population": "KAMILLA treated safety population with HER2-positive locally advanced or metastatic breast cancer",
+      "endpoint": "Adverse events leading to treatment discontinuation (with details available)",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "kind": "observed-proportion",
+      "assessment": "Ongoing safety assessment during T-DM1 therapy",
+      "analysisSet": "safety",
+      "groups": [
+        { "group": "Cohort 1 (Global)", "numerator": 237, "denominator": 2002 },
+        { "group": "Cohort 2 (Asia)", "numerator": 20, "denominator": 181 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9588895/",
+        "location": "Results › Safety",
+        "text": "Of 237 (11.8%) of patients in cohort 1 and 20 patients (11.0%) in cohort 2 with details available for AEs leading to treatment discontinuation, decreased platelet count/thrombocytopenia (cohort 1, 2.2%; cohort 2, 2.8%) and increased blood bilirubin (cohort 1, 1.2%; cohort 2, 1.7%) occurred in >0.5% of patients in each cohort."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "By database lock (31 January 2017 for cohort 1 and 31 July 2019 for cohort 2), 2002 and 181 patients in each cohort, respectively, received one or more study dose and were included in the safety population (Figure 1)."
+      }
+    },
+    {
+      "id": "36084395-ae-death",
+      "cohort": "p646-kamilla-safety",
+      "population": "KAMILLA treated safety population with HER2-positive locally advanced or metastatic breast cancer",
+      "endpoint": "Deaths due to adverse events",
+      "endpointType": "safety",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "assessment": "Deaths attributed to adverse events up to database lock",
+      "analysisSet": "safety",
+      "groups": [
+        { "group": "Cohort 1 (Global)", "percent": 2.2, "denominator": 2002 },
+        { "group": "Cohort 2 (Asia)", "percent": 1.7, "denominator": 181 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9588895/",
+        "location": "Results › Patients",
+        "text": "deaths due to AEs occurred in 2.2% of patients in cohort 1 and 1.7% of patients in cohort 2."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "By database lock (31 January 2017 for cohort 1 and 31 July 2019 for cohort 2), 2002 and 181 patients in each cohort, respectively, received one or more study dose and were included in the safety population (Figure 1)."
+      }
+    },
+    {
+      "id": "36084395-pfs-c1",
+      "cohort": "p646-kamilla-c1-itt",
+      "population": "KAMILLA Cohort 1 (Global) intention-to-treat population with HER2-positive locally advanced or metastatic breast cancer",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 2003,
+      "nEvents": 1730,
+      "followUp": { "statistic": "median", "value": 20.6, "unit": "months" },
+      "groups": [
+        { "group": "Trastuzumab emtansine (Cohort 1, Global)", "n": 2003, "median": 6.8, "confidenceInterval": { "levelPercent": 95, "lower": 5.8, "upper": 7.6 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9588895/",
+        "location": "Results › Efficacy",
+        "text": "By the data cut-off, median PFS was 6.8 months (95% CI 5.8-7.6 months) in cohort 1 and 5.7 months (95% CI 5.5-7.0 months) in cohort 2 (Figure 2). In cohorts 1 and 2, respectively, 1730 patients (86.4%) and 147 patients (80.8%) had a PFS event; 273 patients (13.6%) in cohort 1 and 35 patients (19.2%) in cohort 2 were censored."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "A total of 2003 patients were enrolled in cohort 1 between November 12, 2012, and September 29, 2014, and 182 patients were enrolled in cohort 2 between 14 December 2014 and 17 May 2017. … Median follow-up duration was 20.6 months (range 0-89 months) for cohort 1 and 15.1 months (range 1-57 months) for cohort 2 as of the respective database locks."
+      }
+    },
+    {
+      "id": "36084395-pfs-c2",
+      "cohort": "p646-kamilla-c2-itt",
+      "population": "KAMILLA Cohort 2 (Asia) intention-to-treat population with HER2-positive locally advanced or metastatic breast cancer",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 182,
+      "nEvents": 147,
+      "followUp": { "statistic": "median", "value": 15.1, "unit": "months" },
+      "groups": [
+        { "group": "Trastuzumab emtansine (Cohort 2, Asia)", "n": 182, "median": 5.7, "confidenceInterval": { "levelPercent": 95, "lower": 5.5, "upper": 7.0 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9588895/",
+        "location": "Results › Efficacy",
+        "text": "By the data cut-off, median PFS was 6.8 months (95% CI 5.8-7.6 months) in cohort 1 and 5.7 months (95% CI 5.5-7.0 months) in cohort 2 (Figure 2). In cohorts 1 and 2, respectively, 1730 patients (86.4%) and 147 patients (80.8%) had a PFS event; 273 patients (13.6%) in cohort 1 and 35 patients (19.2%) in cohort 2 were censored."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "A total of 2003 patients were enrolled in cohort 1 between November 12, 2012, and September 29, 2014, and 182 patients were enrolled in cohort 2 between 14 December 2014 and 17 May 2017. … Median follow-up duration was 20.6 months (range 0-89 months) for cohort 1 and 15.1 months (range 1-57 months) for cohort 2 as of the respective database locks."
+      }
+    },
+    {
+      "id": "36084395-os-c1",
+      "cohort": "p646-kamilla-c1-itt",
+      "population": "KAMILLA Cohort 1 (Global) intention-to-treat population with HER2-positive locally advanced or metastatic breast cancer",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 2003,
+      "nEvents": 1072,
+      "followUp": { "statistic": "median", "value": 20.6, "unit": "months" },
+      "groups": [
+        { "group": "Trastuzumab emtansine (Cohort 1, Global)", "n": 2003, "median": 27.2, "confidenceInterval": { "levelPercent": 95, "lower": 25.5, "upper": 28.7 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9588895/",
+        "location": "Results › Efficacy",
+        "text": "In the OS analysis, 1072 patients (53.5%) in cohort 1 and 77 patients (42.3%) in cohort 2 had died. Median OS was 27.2 months (95% CI 25.5-28.7 months) in cohort 1 and 29.5 months (95% CI 21.1 months to non-estimable) in cohort 2; 931 patients (46.5%) in cohort 1 and 105 patients (57.7%) in cohort 2 were censored (Figure 3)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "A total of 2003 patients were enrolled in cohort 1 between November 12, 2012, and September 29, 2014, and 182 patients were enrolled in cohort 2 between 14 December 2014 and 17 May 2017. … Median follow-up duration was 20.6 months (range 0-89 months) for cohort 1 and 15.1 months (range 1-57 months) for cohort 2 as of the respective database locks."
+      }
+    },
+    {
+      "id": "36084395-os-c2",
+      "cohort": "p646-kamilla-c2-itt",
+      "population": "KAMILLA Cohort 2 (Asia) intention-to-treat population with HER2-positive locally advanced or metastatic breast cancer",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 182,
+      "nEvents": 77,
+      "followUp": { "statistic": "median", "value": 15.1, "unit": "months" },
+      "groups": [
+        { "group": "Trastuzumab emtansine (Cohort 2, Asia)", "n": 182, "median": 29.5, "confidenceInterval": { "levelPercent": 95, "lower": 21.1, "upper": "not-reached" } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9588895/",
+        "location": "Results › Efficacy",
+        "text": "In the OS analysis, 1072 patients (53.5%) in cohort 1 and 77 patients (42.3%) in cohort 2 had died. Median OS was 27.2 months (95% CI 25.5-28.7 months) in cohort 1 and 29.5 months (95% CI 21.1 months to non-estimable) in cohort 2; 931 patients (46.5%) in cohort 1 and 105 patients (57.7%) in cohort 2 were censored (Figure 3)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "A total of 2003 patients were enrolled in cohort 1 between November 12, 2012, and September 29, 2014, and 182 patients were enrolled in cohort 2 between 14 December 2014 and 17 May 2017. … Median follow-up duration was 20.6 months (range 0-89 months) for cohort 1 and 15.1 months (range 1-57 months) for cohort 2 as of the respective database locks."
+      }
+    },
+    {
+      "id": "36084395-orr-c1",
+      "cohort": "p646-kamilla-c1-measurable",
+      "population": "KAMILLA Cohort 1 (Global) patients with measurable disease at baseline",
+      "endpoint": "Overall response rate",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Complete or partial response among patients with measurable disease at baseline",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groups": [
+        { "group": "Trastuzumab emtansine (Cohort 1, Global)", "percent": 29.3, "denominator": 1613, "confidenceInterval": { "levelPercent": 95, "lower": 27.1, "upper": 31.6 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9588895/",
+        "location": "Results › Efficacy",
+        "text": "Among 1613 patients in cohort 1 with measurable disease at baseline, the overall response rate was 29.3% (95% CI 27.1% to 31.6%), with 73 (15.4%) and 400 (84.6%) patients, respectively, achieving a complete or partial response."
+      }
+    },
+    {
+      "id": "36084395-orr-c2",
+      "cohort": "p646-kamilla-c2-measurable",
+      "population": "KAMILLA Cohort 2 (Asia) patients with measurable disease at baseline",
+      "endpoint": "Overall response rate",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Complete or partial response among patients with measurable disease at baseline",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groups": [
+        { "group": "Trastuzumab emtansine (Cohort 2, Asia)", "percent": 29.6, "denominator": 169, "confidenceInterval": { "levelPercent": 95, "lower": 22.8, "upper": 37.1 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9588895/",
+        "location": "Results › Efficacy",
+        "text": "In cohort 2, among 169 patients with measurable disease at baseline, the overall response rate was 29.6% (95% CI 22.8% to 37.1%), with five (10.0%) and 45 (90.0%) patients, respectively, achieving a complete or partial response."
+      }
+    }
+  ]
+}

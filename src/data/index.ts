@@ -677,6 +677,7 @@ import { papersPool610, trialsPool610 } from "./papers-trials-pool610-2026-12-20
 import { papersPool611, trialsPool611 } from "./papers-trials-pool611-2026-12-20";
 import { papersPool624 } from "./papers-pool624-2026-12-20";
 import { papersPool625, trialsPool625 } from "./papers-trials-pool625-2026-12-20";
+import { papersPool637, trialsPool637 } from "./papers-pool637-2026-12-20";
 import { papersPool629, trialsPool629 } from "./papers-pool629-2026-12-20";
 import { papersSocWave } from "./papers-soc-wave";
 import { modelTechnologies } from "./models-wave";
@@ -778,6 +779,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...trialsPool611, ...papersPool611,
   ...papersPool624,
   ...trialsPool625, ...papersPool625,
+  ...trialsPool637, ...papersPool637,
   ...trialsPool629, ...papersPool629,
   ...papersSubtypesWave,
   ...radiationPapersWave5,
@@ -1355,6 +1357,9 @@ const RECORDS: EntityInput[] = RAW_INPUTS_DEDUPED.map((base) => {
     // Arms read from the registry for trials whose record held none a paper's groups could name (./trial-registry-arms.ts).
     if (TRIAL_REGISTRY_ARMS[t.id]) t = { ...t, arms: withRegistryArms(t.id, t.arms) };
     // Key papers found for trials by scripts/fetch-trial-papers.ts (wave 1), kept in one file rather than edited into every trial file.
+    if (["aphinity", "ascent", "echelon-2"].includes(t.id)) {
+      t = { ...t, keyPapers: [...(t.keyPapers ?? []), ...papersPool637.filter(p => p.trials?.includes(t.id)).map(p => p.id)] };
+    }
     if (t.id === "idea-collaboration") t = { ...t, keyPapers: [...(t.keyPapers ?? []), ...wave11cPapers.filter(p => p.trials?.includes(t.id)).map(p => p.id)] };
     if (t.id === "penelope-b" || t.id === "nct05079230") {
       t = { ...t, keyPapers: [...(t.keyPapers ?? []), ...papersPool513.filter(p => p.trials?.includes(t.id)).map(p => p.id)] };

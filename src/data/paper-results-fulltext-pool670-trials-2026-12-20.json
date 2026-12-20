@@ -1,0 +1,1413 @@
+{
+  "34189869": [
+    {
+      "id": "34189869-orr-recist-itt",
+      "cohort": "p670-im150-recist-itt",
+      "population": "IMbrave150, unresectable hepatocellular carcinoma, ITT population with measurable disease at baseline per BICR RECIST 1.1",
+      "endpoint": "Objective response rate per BICR RECIST 1.1",
+      "endpointType": "surrogate",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "reader": "central",
+      "assessment": "Blinded independent central review per RECIST 1.1 at the August 31, 2020 clinical cutoff",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab + bevacizumab",
+          "denominator": 326,
+          "percent": 30,
+          "confidenceInterval": { "levelPercent": 95, "lower": 25, "upper": 35 }
+        },
+        {
+          "group": "Sorafenib",
+          "denominator": 159,
+          "percent": 11,
+          "confidenceInterval": { "levelPercent": 95, "lower": 7, "upper": 17 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8366100/",
+        "location": "RESULTS",
+        "text": "At the time of the clinical cutoff date for the updated analysis (August 31, 2020), the ORR was 30% (95% CI: 25%–35%) with ATEZO/BEV and 11% (95% CI: 7%–17%) with SOR per BICR RECIST 1.1, and 35% (95% CI: 30%–41%) and 14% (95% CI: 9%–20%), respectively, per mRECIST."
+      },
+      "contextHeader": {
+        "location": "TABLE 1",
+        "text": "ATEZO/BEV (n = 326) | SOR (n = 159) | ATEZO/BEV (n = 325) | SOR (n = 158) | ATEZO/BEV (n = 95) | SOR (n = 56) | ATEZO/BEV (n = 88) | SOR (n = 48)"
+      }
+    },
+    {
+      "id": "34189869-orr-mrecist-itt",
+      "cohort": "p670-im150-mrecist-itt",
+      "population": "IMbrave150, unresectable hepatocellular carcinoma, ITT population with measurable disease at baseline per BICR mRECIST",
+      "endpoint": "Objective response rate per BICR mRECIST",
+      "endpointType": "surrogate",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "reader": "central",
+      "assessment": "Blinded independent central review per HCC-modified RECIST at the August 31, 2020 clinical cutoff",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Atezolizumab + bevacizumab",
+          "denominator": 325,
+          "percent": 35,
+          "confidenceInterval": { "levelPercent": 95, "lower": 30, "upper": 41 }
+        },
+        {
+          "group": "Sorafenib",
+          "denominator": 158,
+          "percent": 14,
+          "confidenceInterval": { "levelPercent": 95, "lower": 9, "upper": 20 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8366100/",
+        "location": "RESULTS",
+        "text": "At the time of the clinical cutoff date for the updated analysis (August 31, 2020), the ORR was 30% (95% CI: 25%–35%) with ATEZO/BEV and 11% (95% CI: 7%–17%) with SOR per BICR RECIST 1.1, and 35% (95% CI: 30%–41%) and 14% (95% CI: 9%–20%), respectively, per mRECIST."
+      },
+      "contextHeader": {
+        "location": "TABLE 1",
+        "text": "ATEZO/BEV (n = 326) | SOR (n = 159) | ATEZO/BEV (n = 325) | SOR (n = 158) | ATEZO/BEV (n = 95) | SOR (n = 56) | ATEZO/BEV (n = 88) | SOR (n = 48)"
+      }
+    },
+    {
+      "id": "34189869-cr-recist-itt",
+      "cohort": "p670-im150-recist-itt",
+      "population": "IMbrave150, unresectable hepatocellular carcinoma, ITT population with measurable disease at baseline per BICR RECIST 1.1",
+      "endpoint": "Complete response rate per BICR RECIST 1.1",
+      "endpointType": "surrogate",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "reader": "central",
+      "assessment": "Confirmed complete response by blinded independent central review per RECIST 1.1",
+      "kind": "reported-percentage",
+      "groups": [
+        { "group": "Atezolizumab + bevacizumab", "numerator": 25, "denominator": 326, "percent": 8 },
+        { "group": "Sorafenib", "numerator": 1, "denominator": 159, "percent": 0.6 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8366100/",
+        "location": "RESULTS › Complete responders › Overall analysis",
+        "text": "By RECIST 1.1, 25 patients (8%) in the ATEZO/BEV arm achieved a CR; 1 patient (0.6%) achieved a CR in the SOR arm."
+      },
+      "contextHeader": {
+        "location": "TABLE 1",
+        "text": "ATEZO/BEV (n = 326) | SOR (n = 159) | ATEZO/BEV (n = 325) | SOR (n = 158) | ATEZO/BEV (n = 95) | SOR (n = 56) | ATEZO/BEV (n = 88) | SOR (n = 48)"
+      }
+    },
+    {
+      "id": "34189869-cr-mrecist-itt",
+      "cohort": "p670-im150-mrecist-itt",
+      "population": "IMbrave150, unresectable hepatocellular carcinoma, ITT population with measurable disease at baseline per BICR mRECIST",
+      "endpoint": "Complete response rate per BICR mRECIST",
+      "endpointType": "surrogate",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "reader": "central",
+      "assessment": "Confirmed complete response by blinded independent central review per HCC-modified RECIST",
+      "kind": "reported-percentage",
+      "groups": [
+        { "group": "Atezolizumab + bevacizumab", "numerator": 39, "denominator": 325, "percent": 12 },
+        { "group": "Sorafenib", "numerator": 4, "denominator": 158, "percent": 3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8366100/",
+        "location": "RESULTS › Complete responders › Overall analysis",
+        "text": "By mRECIST, 39 patients (12%) receiving ATEZO/BEV and 4 patients (3%) receiving SOR achieved a CR."
+      },
+      "contextHeader": {
+        "location": "TABLE 1",
+        "text": "ATEZO/BEV (n = 326) | SOR (n = 159) | ATEZO/BEV (n = 325) | SOR (n = 158) | ATEZO/BEV (n = 95) | SOR (n = 56) | ATEZO/BEV (n = 88) | SOR (n = 48)"
+      }
+    },
+    {
+      "id": "34189869-orr-lesion-3to5-recist",
+      "cohort": "p670-im150-recist-itt",
+      "population": "IMbrave150, unresectable hepatocellular carcinoma, baseline largest target liver lesion >=3 to <5 cm per RECIST 1.1",
+      "endpoint": "Objective response odds ratio in largest target liver lesion >=3 to <5 cm per RECIST 1.1",
+      "endpointType": "surrogate",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "reader": "central",
+      "subgroup": {
+        "definition": "Largest target liver lesion at baseline >=3 to <5 cm",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p670-im150-recist-itt"
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Atezolizumab + bevacizumab",
+      "referenceGroup": "Sorafenib",
+      "estimate": 7.1,
+      "confidenceInterval": { "levelPercent": 95, "lower": 1.5, "upper": 33.3 },
+      "model": { "type": "logistic" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8366100/",
+        "location": "RESULTS › Objective response rate › Analysis by largest target liver lesion at baseline",
+        "text": "Response in patients with largest target liver lesions ≥3 to <5, ≥5 to <7, or ≥7 cm favored ATEZO/BEV by both RECIST 1.1 (OR, 7.1 [95% CI: 1.5–33.3]; OR, 3.3 [95% CI: 0.4–29.1]; and OR, 4.7 [95% CI: 1.3–16.7], respectively) and mRECIST (OR, 5.2 [95% CI: 1.4–19.2]; OR, 6.7 [95% CI: 0.8–56.5]; OR, 3.9 [95% CI: 1.3–12.0], respectively)."
+      },
+      "context": {
+        "location": "TABLE 4",
+        "text": "≥3 to <5 cm | 55 (20) b | 25 (18) c | 60 (22) b | 30 (22) c | 4 (25) d | 0 e | 6 (20) f | 1 (33) g"
+      }
+    },
+    {
+      "id": "34189869-orr-lesion-5to7-recist",
+      "cohort": "p670-im150-recist-itt",
+      "population": "IMbrave150, unresectable hepatocellular carcinoma, baseline largest target liver lesion >=5 to <7 cm per RECIST 1.1",
+      "endpoint": "Objective response odds ratio in largest target liver lesion >=5 to <7 cm per RECIST 1.1",
+      "endpointType": "surrogate",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "reader": "central",
+      "subgroup": {
+        "definition": "Largest target liver lesion at baseline >=5 to <7 cm",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p670-im150-recist-itt"
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Atezolizumab + bevacizumab",
+      "referenceGroup": "Sorafenib",
+      "estimate": 3.3,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.4, "upper": 29.1 },
+      "model": { "type": "logistic" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8366100/",
+        "location": "RESULTS › Objective response rate › Analysis by largest target liver lesion at baseline",
+        "text": "Response in patients with largest target liver lesions ≥3 to <5, ≥5 to <7, or ≥7 cm favored ATEZO/BEV by both RECIST 1.1 (OR, 7.1 [95% CI: 1.5–33.3]; OR, 3.3 [95% CI: 0.4–29.1]; and OR, 4.7 [95% CI: 1.3–16.7], respectively) and mRECIST (OR, 5.2 [95% CI: 1.4–19.2]; OR, 6.7 [95% CI: 0.8–56.5]; OR, 3.9 [95% CI: 1.3–12.0], respectively)."
+      },
+      "context": {
+        "location": "TABLE 4",
+        "text": "≥5 to <7 cm | 41 (15) b | 20 (15) c | 42 (15) b | 20 (15) c | 0 | 0 e | 1 (3) f | 0"
+      }
+    },
+    {
+      "id": "34189869-orr-lesion-ge7-recist",
+      "cohort": "p670-im150-recist-itt",
+      "population": "IMbrave150, unresectable hepatocellular carcinoma, baseline largest target liver lesion >=7 cm per RECIST 1.1",
+      "endpoint": "Objective response odds ratio in largest target liver lesion >=7 cm per RECIST 1.1",
+      "endpointType": "surrogate",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "reader": "central",
+      "subgroup": {
+        "definition": "Largest target liver lesion at baseline >=7 cm",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p670-im150-recist-itt"
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Atezolizumab + bevacizumab",
+      "referenceGroup": "Sorafenib",
+      "estimate": 4.7,
+      "confidenceInterval": { "levelPercent": 95, "lower": 1.3, "upper": 16.7 },
+      "model": { "type": "logistic" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8366100/",
+        "location": "RESULTS › Objective response rate › Analysis by largest target liver lesion at baseline",
+        "text": "Response in patients with largest target liver lesions ≥3 to <5, ≥5 to <7, or ≥7 cm favored ATEZO/BEV by both RECIST 1.1 (OR, 7.1 [95% CI: 1.5–33.3]; OR, 3.3 [95% CI: 0.4–29.1]; and OR, 4.7 [95% CI: 1.3–16.7], respectively) and mRECIST (OR, 5.2 [95% CI: 1.4–19.2]; OR, 6.7 [95% CI: 0.8–56.5]; OR, 3.9 [95% CI: 1.3–12.0], respectively)."
+      },
+      "context": {
+        "location": "TABLE 4",
+        "text": "≥7 cm | 95 (35) b | 56 (41) c | 88 (32) b | 48 (35) c | 0 | 0 e | 7 (23) f | 0"
+      }
+    },
+    {
+      "id": "34189869-orr-lesion-lt3-mrecist",
+      "cohort": "p670-im150-mrecist-itt",
+      "population": "IMbrave150, unresectable hepatocellular carcinoma, baseline largest target liver lesion <3 cm per mRECIST",
+      "endpoint": "Objective response odds ratio in largest target liver lesion <3 cm per mRECIST",
+      "endpointType": "surrogate",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "reader": "central",
+      "subgroup": {
+        "definition": "Largest target liver lesion at baseline <3 cm",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p670-im150-mrecist-itt"
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Atezolizumab + bevacizumab",
+      "referenceGroup": "Sorafenib",
+      "estimate": 1.8,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.8, "upper": 4.0 },
+      "model": { "type": "logistic" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8366100/",
+        "location": "RESULTS › Objective response rate › Analysis by largest target liver lesion at baseline",
+        "text": "In patients who had lesions <3 cm, response also favored ATEZO/BEV per mRECIST (OR, 1.8 [95% CI: 0.8–4.0])."
+      },
+      "context": {
+        "location": "TABLE 4",
+        "text": "<3 cm | 84 (31) b | 37 (27) c | 84 (31) b | 39 (29) c | 12 (75) d | 0 e | 16 (53) f | 2 (67) g"
+      }
+    },
+    {
+      "id": "34189869-orr-lesion-ge7-mrecist",
+      "cohort": "p670-im150-mrecist-itt",
+      "population": "IMbrave150, unresectable hepatocellular carcinoma, baseline largest target liver lesion >=7 cm per mRECIST",
+      "endpoint": "Objective response odds ratio in largest target liver lesion >=7 cm per mRECIST",
+      "endpointType": "surrogate",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "reader": "central",
+      "subgroup": {
+        "definition": "Largest target liver lesion at baseline >=7 cm",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p670-im150-mrecist-itt"
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Atezolizumab + bevacizumab",
+      "referenceGroup": "Sorafenib",
+      "estimate": 3.9,
+      "confidenceInterval": { "levelPercent": 95, "lower": 1.3, "upper": 12.0 },
+      "model": { "type": "logistic" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8366100/",
+        "location": "RESULTS › Objective response rate › Analysis by largest target liver lesion at baseline",
+        "text": "Response in patients with largest target liver lesions ≥3 to <5, ≥5 to <7, or ≥7 cm favored ATEZO/BEV by both RECIST 1.1 (OR, 7.1 [95% CI: 1.5–33.3]; OR, 3.3 [95% CI: 0.4–29.1]; and OR, 4.7 [95% CI: 1.3–16.7], respectively) and mRECIST (OR, 5.2 [95% CI: 1.4–19.2]; OR, 6.7 [95% CI: 0.8–56.5]; OR, 3.9 [95% CI: 1.3–12.0], respectively)."
+      },
+      "context": {
+        "location": "TABLE 4",
+        "text": "≥7 cm | 95 (35) b | 56 (41) c | 88 (32) b | 48 (35) c | 0 | 0 e | 7 (23) f | 0"
+      }
+    },
+    {
+      "id": "34189869-dpr-sld-recist",
+      "cohort": "p670-im150-recist-itt",
+      "population": "IMbrave150, unresectable hepatocellular carcinoma, ITT patients with post-baseline SLD assessment per RECIST 1.1",
+      "endpoint": "Minimum percentage sum of longest diameter change per RECIST 1.1",
+      "endpointType": "surrogate",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "assigned-treatment",
+      "reader": "central",
+      "kind": "continuous-summary",
+      "measure": "Minimum percentage SLD change from baseline",
+      "measureUnit": "%",
+      "groups": [
+        { "group": "Atezolizumab + bevacizumab", "n": 312, "summary": { "statistic": "mean", "value": -27.3, "spread": { "type": "sd", "value": 38.8 } } },
+        { "group": "Sorafenib", "n": 140, "summary": { "statistic": "mean", "value": -6.1, "spread": { "type": "sd", "value": 29.4 } } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8366100/",
+        "location": "TABLE 1",
+        "text": "Mean (SD) | –27.3 (38.8) | –6.1 (29.4) | –38.1 (42.2) | –14.2 (36.7) | –17.5 (29.3) | –4.5 (22.0) | –27.9 (36.2) | –8.24 (28.0)"
+      },
+      "contextHeader": {
+        "location": "TABLE 1",
+        "text": "ATEZO/BEV (n = 326) | SOR (n = 159) | ATEZO/BEV (n = 325) | SOR (n = 158) | ATEZO/BEV (n = 95) | SOR (n = 56) | ATEZO/BEV (n = 88) | SOR (n = 48)"
+      },
+      "context": {
+        "location": "TABLE 1",
+        "text": "n | 312 | 140 | 310 | 140 | 89 | 50 | 81 | 44"
+      }
+    },
+    {
+      "id": "34189869-dpr-sld-mrecist",
+      "cohort": "p670-im150-mrecist-itt",
+      "population": "IMbrave150, unresectable hepatocellular carcinoma, ITT patients with post-baseline SLD assessment per mRECIST",
+      "endpoint": "Minimum percentage sum of longest diameter change per mRECIST",
+      "endpointType": "surrogate",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "assigned-treatment",
+      "reader": "central",
+      "kind": "continuous-summary",
+      "measure": "Minimum percentage SLD change from baseline",
+      "measureUnit": "%",
+      "groups": [
+        { "group": "Atezolizumab + bevacizumab", "n": 310, "summary": { "statistic": "mean", "value": -38.1, "spread": { "type": "sd", "value": 42.2 } } },
+        { "group": "Sorafenib", "n": 140, "summary": { "statistic": "mean", "value": -14.2, "spread": { "type": "sd", "value": 36.7 } } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8366100/",
+        "location": "TABLE 1",
+        "text": "Mean (SD) | –27.3 (38.8) | –6.1 (29.4) | –38.1 (42.2) | –14.2 (36.7) | –17.5 (29.3) | –4.5 (22.0) | –27.9 (36.2) | –8.24 (28.0)"
+      },
+      "contextHeader": {
+        "location": "TABLE 1",
+        "text": "ATEZO/BEV (n = 326) | SOR (n = 159) | ATEZO/BEV (n = 325) | SOR (n = 158) | ATEZO/BEV (n = 95) | SOR (n = 56) | ATEZO/BEV (n = 88) | SOR (n = 48)"
+      },
+      "context": {
+        "location": "TABLE 1",
+        "text": "n | 312 | 140 | 310 | 140 | 89 | 50 | 81 | 44"
+      }
+    },
+    {
+      "id": "34189869-dor-6m-cr-recist",
+      "cohort": "p670-im150-recist-cr",
+      "population": "IMbrave150, unresectable hepatocellular carcinoma, patients achieving complete response per BICR RECIST 1.1",
+      "endpoint": "6-month event-free duration of response among complete responders per RECIST 1.1",
+      "endpointType": "surrogate",
+      "analysis": "exploratory",
+      "groupBasis": "assigned-treatment",
+      "reader": "central",
+      "subgroup": {
+        "definition": "Patients achieving a confirmed complete response per BICR RECIST 1.1",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "p670-im150-recist-itt"
+      },
+      "kind": "landmark-rate",
+      "landmark": { "value": 6, "unit": "months" },
+      "estimand": "event-free",
+      "timeOrigin": "first-response",
+      "groups": [
+        {
+          "group": "Atezolizumab + bevacizumab",
+          "n": 25,
+          "percent": 96,
+          "confidenceInterval": { "levelPercent": 95, "lower": 88, "upper": 100 }
+        },
+        {
+          "group": "Sorafenib",
+          "n": 1,
+          "percent": 100,
+          "confidenceInterval": { "levelPercent": 95, "lower": 100, "upper": 100 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8366100/",
+        "location": "TABLE 2",
+        "text": "Event‐free rate (95% CI), % | 96 (88–100) | 100 (100–100) | 97 (92–100) | 100 (100–100)"
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": "ATEZO/BEV (n = 25) | SOR (n = 1) | ATEZO/BEV (n = 39) | SOR (n = 4)"
+      },
+      "context": {
+        "location": "MATERIALS AND METHODS › Study design",
+        "text": "DoR was defined as the time from first documented CR or PR to disease progression or death."
+      }
+    },
+    {
+      "id": "34189869-dor-6m-cr-mrecist",
+      "cohort": "p670-im150-mrecist-cr",
+      "population": "IMbrave150, unresectable hepatocellular carcinoma, patients achieving complete response per BICR mRECIST",
+      "endpoint": "6-month event-free duration of response among complete responders per mRECIST",
+      "endpointType": "surrogate",
+      "analysis": "exploratory",
+      "groupBasis": "assigned-treatment",
+      "reader": "central",
+      "subgroup": {
+        "definition": "Patients achieving a confirmed complete response per BICR mRECIST",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "p670-im150-mrecist-itt"
+      },
+      "kind": "landmark-rate",
+      "landmark": { "value": 6, "unit": "months" },
+      "estimand": "event-free",
+      "timeOrigin": "first-response",
+      "groups": [
+        {
+          "group": "Atezolizumab + bevacizumab",
+          "n": 39,
+          "percent": 97,
+          "confidenceInterval": { "levelPercent": 95, "lower": 92, "upper": 100 }
+        },
+        {
+          "group": "Sorafenib",
+          "n": 4,
+          "percent": 100,
+          "confidenceInterval": { "levelPercent": 95, "lower": 100, "upper": 100 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8366100/",
+        "location": "TABLE 2",
+        "text": "Event‐free rate (95% CI), % | 96 (88–100) | 100 (100–100) | 97 (92–100) | 100 (100–100)"
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": "ATEZO/BEV (n = 25) | SOR (n = 1) | ATEZO/BEV (n = 39) | SOR (n = 4)"
+      },
+      "context": {
+        "location": "MATERIALS AND METHODS › Study design",
+        "text": "DoR was defined as the time from first documented CR or PR to disease progression or death."
+      }
+    }
+  ],
+  "34197181": [
+    {
+      "id": "34197181-os-hr",
+      "cohort": "p670-nct00116142-itt",
+      "population": "NCT00116142, nonmetastatic T1c-4N0M0 unfavorable-risk prostate cancer, ITT population",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "ADT + RT + docetaxel",
+      "referenceGroup": "ADT + RT",
+      "estimate": 0.99,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.65, "upper": 1.51 },
+      "hypothesisTest": { "pValue": 0.98, "relation": "equal", "sidedness": "two-sided", "test": "stratified log-rank" },
+      "model": { "type": "cox" },
+      "nAnalysed": 350,
+      "nEvents": 89,
+      "followUp": { "statistic": "median", "value": 10.2, "unit": "years", "spread": { "type": "iqr", "lower": 8.0, "upper": 11.4 } },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8425842/",
+        "location": "RESULTS › Clinical Outcome Measures › Prespecified end points.",
+        "text": "The primary end point of OS was analyzed after 89 deaths were observed (44 in the ADT + RT + docetaxel arm and 45 in the ADT + RT arm), 42 (47.19%) of which were from PC (22 in the ADT + RT + docetaxel arm and 20 in the ADT + RT arm). Similar to a previous RCT,6 the OS curves initially diverged favoring the docetaxel arm, but then merged with further follow-up resulting in an HR (95% CI) comparing ADT + RT + docetaxel with ADT + RT of 0.99 (0.65 to 1.51) and P = .98 with 10-year estimates (95% CI) of survival of 72% (63 to 79) and 74% (66 to 80), respectively, as shown in Figure 2A."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "The intention-to-treat population included 350 men, 175 in both randomized treatment arms. … The median follow-up was 10.2 years (interquartile range: 8.00-11.40 years)."
+      }
+    },
+    {
+      "id": "34197181-os-10yr",
+      "cohort": "p670-nct00116142-itt",
+      "population": "NCT00116142, nonmetastatic T1c-4N0M0 unfavorable-risk prostate cancer, ITT population",
+      "endpoint": "10-year overall survival",
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "landmark-rate",
+      "landmark": { "value": 10, "unit": "years" },
+      "estimand": "event-free",
+      "nAnalysed": 350,
+      "nEvents": 89,
+      "followUp": { "statistic": "median", "value": 10.2, "unit": "years", "spread": { "type": "iqr", "lower": 8.0, "upper": 11.4 } },
+      "groups": [
+        {
+          "group": "ADT + RT + docetaxel",
+          "n": 175,
+          "percent": 72,
+          "confidenceInterval": { "levelPercent": 95, "lower": 63, "upper": 79 }
+        },
+        {
+          "group": "ADT + RT",
+          "n": 175,
+          "percent": 74,
+          "confidenceInterval": { "levelPercent": 95, "lower": 66, "upper": 80 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8425842/",
+        "location": "RESULTS › Clinical Outcome Measures › Prespecified end points.",
+        "text": "The primary end point of OS was analyzed after 89 deaths were observed (44 in the ADT + RT + docetaxel arm and 45 in the ADT + RT arm), 42 (47.19%) of which were from PC (22 in the ADT + RT + docetaxel arm and 20 in the ADT + RT arm). Similar to a previous RCT,6 the OS curves initially diverged favoring the docetaxel arm, but then merged with further follow-up resulting in an HR (95% CI) comparing ADT + RT + docetaxel with ADT + RT of 0.99 (0.65 to 1.51) and P = .98 with 10-year estimates (95% CI) of survival of 72% (63 to 79) and 74% (66 to 80), respectively, as shown in Figure 2A."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "The intention-to-treat population included 350 men, 175 in both randomized treatment arms. … The median follow-up was 10.2 years (interquartile range: 8.00-11.40 years)."
+      }
+    },
+    {
+      "id": "34197181-os-rmst-10yr",
+      "cohort": "p670-nct00116142-itt",
+      "population": "NCT00116142, nonmetastatic T1c-4N0M0 unfavorable-risk prostate cancer, ITT population",
+      "endpoint": "10-year restricted mean overall survival time",
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "restricted-mean-time",
+      "restriction": { "value": 10, "unit": "years" },
+      "meanUnit": "years",
+      "nAnalysed": 350,
+      "followUp": { "statistic": "median", "value": 10.2, "unit": "years", "spread": { "type": "iqr", "lower": 8.0, "upper": 11.4 } },
+      "hypothesisTest": { "pValue": 0.22, "relation": "equal", "sidedness": "two-sided" },
+      "groups": [
+        { "group": "ADT + RT + docetaxel", "n": 175, "mean": 9.11 },
+        { "group": "ADT + RT", "n": 175, "mean": 8.82 }
+      ],
+      "difference": {
+        "value": 0.29,
+        "confidenceInterval": { "levelPercent": 95, "lower": -0.19, "upper": 0.76 }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8425842/",
+        "location": "RESULTS › Clinical Outcome Measures › Prespecified end points.",
+        "text": "Given the evidence of nonproportionality, we evaluated RMST. The observed difference in RMST over 10 years was 0.29 (95% CI, –0.19 to 0.76) year (P = .22): 9.11 years in the ADT + RT + docetaxel arm and 8.82 years in the ADT + RT arm."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "The intention-to-treat population included 350 men, 175 in both randomized treatment arms. … The median follow-up was 10.2 years (interquartile range: 8.00-11.40 years)."
+      }
+    },
+    {
+      "id": "34197181-rt-second-cancer-hr",
+      "cohort": "p670-nct00116142-itt",
+      "population": "NCT00116142, nonmetastatic T1c-4N0M0 unfavorable-risk prostate cancer, ITT population",
+      "endpoint": "Radiation-induced second cancer incidence",
+      "endpointType": "safety",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "ADT + RT + docetaxel",
+      "referenceGroup": "ADT + RT",
+      "estimate": 0.13,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.02, "upper": 0.97 },
+      "hypothesisTest": { "pValue": 0.046, "relation": "equal", "sidedness": "two-sided" },
+      "adjustment": "adjusted",
+      "model": { "type": "fine-gray" },
+      "nAnalysed": 350,
+      "followUp": { "statistic": "median", "value": 10.2, "unit": "years", "spread": { "type": "iqr", "lower": 8.0, "upper": 11.4 } },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8425842/",
+        "location": "RESULTS › Clinical Outcome Measures › Prespecified end points.",
+        "text": "Among men randomly assigned to receive docetaxel, significantly less RT-induced cancers and related deaths (1 v 8 [4 were fatal]; age-adjusted HR, 0.13 [95% CI, 0.02 to 0.97]; P = .046) were observed as shown in Figure 2B."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "The intention-to-treat population included 350 men, 175 in both randomized treatment arms. … The median follow-up was 10.2 years (interquartile range: 8.00-11.40 years)."
+      }
+    },
+    {
+      "id": "34197181-rt-second-cancer-10yr",
+      "cohort": "p670-nct00116142-itt",
+      "population": "NCT00116142, nonmetastatic T1c-4N0M0 unfavorable-risk prostate cancer, ITT population",
+      "endpoint": "10-year cumulative incidence of radiation-induced second cancers",
+      "endpointType": "safety",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "landmark-rate",
+      "landmark": { "value": 10, "unit": "years" },
+      "estimand": "cumulative-incidence",
+      "nAnalysed": 350,
+      "followUp": { "statistic": "median", "value": 10.2, "unit": "years", "spread": { "type": "iqr", "lower": 8.0, "upper": 11.4 } },
+      "groups": [
+        {
+          "group": "ADT + RT + docetaxel",
+          "n": 175,
+          "percent": 0.61,
+          "confidenceInterval": { "levelPercent": 95, "lower": 0.06, "upper": 3.09 }
+        },
+        {
+          "group": "ADT + RT",
+          "n": 175,
+          "percent": 4.9,
+          "confidenceInterval": { "levelPercent": 95, "lower": 2.13, "upper": 9.4 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8425842/",
+        "location": "RESULTS › Clinical Outcome Measures › Prespecified end points.",
+        "text": "Among men randomly assigned to receive docetaxel, significantly less RT-induced cancers and related deaths (1 v 8 [4 were fatal]; age-adjusted HR, 0.13 [95% CI, 0.02 to 0.97]; P = .046) were observed as shown in Figure 2B. Ten-year cumulative incidence estimates (95% CI) were 0.61% (0.06 to 3.09) versus 4.90% (2.13 to 9.40), respectively, and the observed difference of 4.29% was significant with a 95% CI that excluded 0.00 (0.51 to 8.07)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "The intention-to-treat population included 350 men, 175 in both randomized treatment arms. … The median follow-up was 10.2 years (interquartile range: 8.00-11.40 years)."
+      }
+    },
+    {
+      "id": "34197181-other-second-cancer-hr",
+      "cohort": "p670-nct00116142-itt",
+      "population": "NCT00116142, nonmetastatic T1c-4N0M0 unfavorable-risk prostate cancer, ITT population",
+      "endpoint": "Cumulative incidence of all other second cancers",
+      "endpointType": "safety",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "ADT + RT + docetaxel",
+      "referenceGroup": "ADT + RT",
+      "estimate": 0.89,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.5, "upper": 1.6 },
+      "hypothesisTest": { "pValue": 0.7, "relation": "equal", "sidedness": "two-sided" },
+      "model": { "type": "fine-gray" },
+      "nAnalysed": 350,
+      "followUp": { "statistic": "median", "value": 10.2, "unit": "years", "spread": { "type": "iqr", "lower": 8.0, "upper": 11.4 } },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8425842/",
+        "location": "RESULTS › Clinical Outcome Measures › Prespecified end points.",
+        "text": "Figure 2C illustrates no significant difference in the cumulative incidence of all other second cancers (HR, 0.89 [95% CI, 0.50 to 1.60]; P = .70), with 21 in the ADT + RT + docetaxel arm and 24 in the ADT + RT arm."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "The intention-to-treat population included 350 men, 175 in both randomized treatment arms. … The median follow-up was 10.2 years (interquartile range: 8.00-11.40 years)."
+      }
+    },
+    {
+      "id": "34197181-pcsm-psa-lt4",
+      "cohort": "p670-nct00116142-psa-lt4",
+      "population": "NCT00116142, nonmetastatic unfavorable-risk prostate cancer, exploratory subgroup with baseline PSA < 4 ng/mL",
+      "endpoint": "Prostate cancer-specific mortality in baseline PSA < 4 ng/mL subgroup",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Baseline PSA < 4 ng/mL",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p670-nct00116142-itt"
+      },
+      "assessment": "Centrally reviewed prostate cancer-specific deaths over median 10.2 years follow-up",
+      "kind": "reported-percentage",
+      "followUp": { "statistic": "median", "value": 10.2, "unit": "years", "spread": { "type": "iqr", "lower": 8.0, "upper": 11.4 } },
+      "groups": [
+        { "group": "ADT + RT + docetaxel", "numerator": 0, "denominator": 13, "percent": 0 },
+        { "group": "ADT + RT", "numerator": 4, "denominator": 14, "percent": 28.57 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8425842/",
+        "location": "RESULTS › Exploratory Analysis",
+        "text": "As shown in Table 2, for men with a PSA < 4 ng/mL versus 4-20 ng/mL, the treatment effect of adding docetaxel to ADT + RT on OS differed (HR, 0.33, 1.40; Pinteraction = .09 and aHR, 0.27, 1.51; Pinteraction < .05, respectively) because of a lower PCSM in the docetaxel arm (0 of 13 [0.00%] v 4 of 14 [28.57%]) among men with PSA < 4 ng/mL (Table 3)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "The median follow-up was 10.2 years (interquartile range: 8.00-11.40 years)."
+      }
+    },
+    {
+      "id": "34197181-pcsm-psa-gt20",
+      "cohort": "p670-nct00116142-psa-gt20",
+      "population": "NCT00116142, nonmetastatic unfavorable-risk prostate cancer, exploratory subgroup with baseline PSA > 20 ng/mL",
+      "endpoint": "Prostate cancer-specific mortality in baseline PSA > 20 ng/mL subgroup",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Baseline PSA > 20 ng/mL",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p670-nct00116142-itt"
+      },
+      "assessment": "Centrally reviewed prostate cancer-specific deaths over median 10.2 years follow-up",
+      "kind": "reported-percentage",
+      "followUp": { "statistic": "median", "value": 10.2, "unit": "years", "spread": { "type": "iqr", "lower": 8.0, "upper": 11.4 } },
+      "groups": [
+        { "group": "ADT + RT + docetaxel", "numerator": 10, "denominator": 49, "percent": 20.41 },
+        { "group": "ADT + RT", "numerator": 8, "denominator": 45, "percent": 17.78 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8425842/",
+        "location": "RESULTS › Exploratory Analysis",
+        "text": "Among men with a PSA > 20 ng/mL versus 4-20 ng/mL, the treatment effect of adding docetaxel to ADT + RT on OS also differed (HR, 0.62, 1.40; Pinteraction = .08 and aHR, 0.60, 1.51; Pinteraction < .05 respectively). However, this difference could not be explained by a decrease in PCSM (Table 3) given that this rate was higher in the docetaxel arm ([10 of 49] 20.41% v [8 of 45] 17.78%)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "The median follow-up was 10.2 years (interquartile range: 8.00-11.40 years)."
+      }
+    },
+    {
+      "id": "34197181-ae-discontinuation",
+      "cohort": "p670-nct00116142-safety",
+      "population": "NCT00116142, nonmetastatic unfavorable-risk prostate cancer, protocol-treated safety population",
+      "endpoint": "Treatment discontinuation because of toxicity",
+      "endpointType": "safety",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "assessment": "Discontinuation of protocol treatment due to toxicity among treated patients",
+      "kind": "reported-percentage",
+      "nAnalysed": 345,
+      "groups": [
+        { "group": "ADT + RT + docetaxel", "numerator": 7, "denominator": 171, "percent": 4.09 },
+        { "group": "ADT + RT", "numerator": 8, "denominator": 174, "percent": 4.6 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8425842/",
+        "location": "RESULTS › Safety",
+        "text": "Both acute and late adverse events were analyzed in the 345 men who underwent protocol treatment (171 in the ADT + RT + docetaxel arm and 174 in the ADT + RT arm). Discontinuation of treatment because of toxicity occurred in 7 (4.09%) men in the ADT + RT + docetaxel arm and 8 (4.60%) men in the ADT + RT arm."
+      }
+    },
+    {
+      "id": "34197181-ae-acute-grade4",
+      "cohort": "p670-nct00116142-safety",
+      "population": "NCT00116142, nonmetastatic unfavorable-risk prostate cancer, protocol-treated safety population",
+      "endpoint": "Acute grade 4 adverse events",
+      "endpointType": "safety",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "assessment": "Acute adverse events graded per NCI CTCAE version 3.0",
+      "kind": "reported-percentage",
+      "nAnalysed": 345,
+      "groups": [
+        { "group": "ADT + RT + docetaxel", "denominator": 171, "percent": 8.77 },
+        { "group": "ADT + RT", "denominator": 174, "percent": 1.72 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8425842/",
+        "location": "RESULTS › Safety",
+        "text": "Adverse acute events were reported by 26.90% of men randomly assigned to ADT + RT + docetaxel versus 10.34% in the ADT + RT arm. Most were grade 2 or 3 (18.13% in the ADT + RT + docetaxel arm and 8.05% in the ADT + RT arm). These respective estimates for grade 4 adverse events were 8.77% and 1.72%."
+      },
+      "context": {
+        "location": "RESULTS › Safety",
+        "text": "Both acute and late adverse events were analyzed in the 345 men who underwent protocol treatment (171 in the ADT + RT + docetaxel arm and 174 in the ADT + RT arm)."
+      }
+    },
+    {
+      "id": "34197181-ae-late-grade3-4",
+      "cohort": "p670-nct00116142-safety",
+      "population": "NCT00116142, nonmetastatic unfavorable-risk prostate cancer, protocol-treated safety population",
+      "endpoint": "Late grade 3 or 4 adverse events",
+      "endpointType": "safety",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "assessment": "Late adverse events graded per NCI CTCAE version 3.0",
+      "kind": "reported-percentage",
+      "nAnalysed": 345,
+      "groups": [
+        { "group": "ADT + RT + docetaxel", "denominator": 171, "percent": 14.62 },
+        { "group": "ADT + RT", "denominator": 174, "percent": 10.34 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8425842/",
+        "location": "RESULTS › Safety",
+        "text": "Adverse late events were reported by 81.87% of men in the ADT + RT + docetaxel arm and 73.56% in the ADT + RT arm. Most were grade 1 or 2 (67.25% in the ADT + RT + docetaxel arm and 63.22% in the ADT + RT arm). These respective estimates for grade 3 or 4 adverse events were 14.62% and 10.34%."
+      },
+      "context": {
+        "location": "RESULTS › Safety",
+        "text": "Both acute and late adverse events were analyzed in the 345 men who underwent protocol treatment (171 in the ADT + RT + docetaxel arm and 174 in the ADT + RT arm)."
+      }
+    }
+  ],
+  "34256819": [
+    {
+      "id": "34256819-qtwist-itt",
+      "cohort": "aml-cpx-351",
+      "population": "CPX-351 Study 301, older adults aged 60 to 75 years with newly diagnosed high-risk or secondary AML, ITT population",
+      "endpoint": "Quality-adjusted time without symptoms of disease or toxicity (Q-TWiST) over 5-year follow-up",
+      "endpointType": "patient-reported",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "kind": "continuous-summary",
+      "measure": "Mean Q-TWiST duration (base case utilities: TWiST 1.0, TOX 0.5, REL 0.5)",
+      "measureUnit": "days",
+      "nAnalysed": 309,
+      "groups": [
+        { "group": "CPX-351", "n": 153, "summary": { "statistic": "mean", "value": 468, "spread": { "type": "sd", "value": 623 } } },
+        { "group": "7 + 3", "n": 156, "summary": { "statistic": "mean", "value": 271, "spread": { "type": "sd", "value": 449 } } }
+      ],
+      "referenceGroup": "7 + 3",
+      "difference": {
+        "value": 197,
+        "comparison": "CPX-351 minus 7 + 3",
+        "confidenceInterval": { "levelPercent": 95, "lower": 76, "upper": 319 }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8276472/",
+        "location": "Table 2",
+        "text": "Q-TWiST | 468 (623) | 271 (449) | 197 (76, 319)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "CPX-351 (n = 153) | 7 + 3 (n = 156)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 309 patients were randomized to CPX-351 (n = 153) or 7 + 3 (n = 156) and constituted the intent-to-treat population. … The resulting means difference (95% CI) for Q-TWiST gain was 197 days (76, 319) for CPX-351 versus 7 + 3, resulting in a relative Q-TWiST gain of 53.6%."
+      }
+    },
+    {
+      "id": "34256819-twist-itt",
+      "cohort": "aml-cpx-351",
+      "population": "CPX-351 Study 301, older adults aged 60 to 75 years with newly diagnosed high-risk or secondary AML, ITT population",
+      "endpoint": "Time in remission without relapse or grade 3 or 4 adverse events (TWiST) over 5-year follow-up",
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "kind": "continuous-summary",
+      "measure": "Mean TWiST health-state duration",
+      "measureUnit": "days",
+      "nAnalysed": 309,
+      "groups": [
+        { "group": "CPX-351", "n": 153, "summary": { "statistic": "mean", "value": 356, "spread": { "type": "sd", "value": 635 } } },
+        { "group": "7 + 3", "n": 156, "summary": { "statistic": "mean", "value": 174, "spread": { "type": "sd", "value": 451 } } }
+      ],
+      "referenceGroup": "7 + 3",
+      "difference": {
+        "value": 183,
+        "comparison": "CPX-351 minus 7 + 3",
+        "confidenceInterval": { "levelPercent": 95, "lower": 60, "upper": 306 }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8276472/",
+        "location": "Table 2",
+        "text": "TWiST | 356 (635) | 174 (451) | 183 (60, 306)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "CPX-351 (n = 153) | 7 + 3 (n = 156)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 309 patients were randomized to CPX-351 (n = 153) or 7 + 3 (n = 156) and constituted the intent-to-treat population."
+      }
+    },
+    {
+      "id": "34256819-tox-itt",
+      "cohort": "aml-cpx-351",
+      "population": "CPX-351 Study 301, older adults aged 60 to 75 years with newly diagnosed high-risk or secondary AML, ITT population",
+      "endpoint": "Time with any grade 3 or 4 adverse events or prior to remission (TOX) over 5-year follow-up",
+      "endpointType": "safety",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "kind": "continuous-summary",
+      "measure": "Mean TOX health-state duration",
+      "measureUnit": "days",
+      "nAnalysed": 309,
+      "groups": [
+        { "group": "CPX-351", "n": 153, "summary": { "statistic": "mean", "value": 192, "spread": { "type": "sd", "value": 356 } } },
+        { "group": "7 + 3", "n": 156, "summary": { "statistic": "mean", "value": 185, "spread": { "type": "sd", "value": 273 } } }
+      ],
+      "referenceGroup": "7 + 3",
+      "difference": {
+        "value": 7,
+        "comparison": "CPX-351 minus 7 + 3",
+        "confidenceInterval": { "levelPercent": 95, "lower": -63, "upper": 78 }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8276472/",
+        "location": "Table 2",
+        "text": "TOX | 192 (356) | 185 (273) | 7 (− 63, 78)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "CPX-351 (n = 153) | 7 + 3 (n = 156)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 309 patients were randomized to CPX-351 (n = 153) or 7 + 3 (n = 156) and constituted the intent-to-treat population."
+      }
+    },
+    {
+      "id": "34256819-rel-itt",
+      "cohort": "aml-cpx-351",
+      "population": "CPX-351 Study 301, older adults aged 60 to 75 years with newly diagnosed high-risk or secondary AML, ITT population",
+      "endpoint": "Time after relapse (REL) over 5-year follow-up",
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "kind": "continuous-summary",
+      "measure": "Mean REL health-state duration",
+      "measureUnit": "days",
+      "nAnalysed": 309,
+      "groups": [
+        { "group": "CPX-351", "n": 153, "summary": { "statistic": "mean", "value": 31, "spread": { "type": "sd", "value": 96 } } },
+        { "group": "7 + 3", "n": 156, "summary": { "statistic": "mean", "value": 9, "spread": { "type": "sd", "value": 34.5 } } }
+      ],
+      "referenceGroup": "7 + 3",
+      "difference": {
+        "value": 22,
+        "comparison": "CPX-351 minus 7 + 3",
+        "confidenceInterval": { "levelPercent": 95, "lower": 5, "upper": 38 }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8276472/",
+        "location": "Table 2",
+        "text": "REL | 31 (96) | 9 (34.5) | 22 (5, 38)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "CPX-351 (n = 153) | 7 + 3 (n = 156)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 309 patients were randomized to CPX-351 (n = 153) or 7 + 3 (n = 156) and constituted the intent-to-treat population."
+      }
+    },
+    {
+      "id": "34256819-qtwist-cr-cri",
+      "cohort": "p670-cpx351-cr-cri",
+      "population": "CPX-351 Study 301, older adults with newly diagnosed high-risk or secondary AML who achieved CR or CRi",
+      "endpoint": "Quality-adjusted time without symptoms of disease or toxicity (Q-TWiST) among patients achieving CR or CRi",
+      "endpointType": "patient-reported",
+      "analysis": "post-hoc",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Patients who achieved complete remission (CR) or CR with incomplete neutrophil or platelet recovery (CRi)",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "aml-cpx-351"
+      },
+      "kind": "continuous-summary",
+      "measure": "Mean Q-TWiST duration (base case utilities: TWiST 1.0, TOX 0.5, REL 0.5)",
+      "measureUnit": "days",
+      "groups": [
+        { "group": "CPX-351", "n": 73, "summary": { "statistic": "mean", "value": 820, "spread": { "type": "sd", "value": 721 } } },
+        { "group": "7 + 3", "n": 52, "summary": { "statistic": "mean", "value": 572, "spread": { "type": "sd", "value": 650 } } }
+      ],
+      "referenceGroup": "7 + 3",
+      "difference": {
+        "value": 248,
+        "comparison": "CPX-351 minus 7 + 3",
+        "confidenceInterval": { "levelPercent": 95, "lower": -1, "upper": 496 }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8276472/",
+        "location": "Table 3",
+        "text": "Q-TWiST | 820 (721) | 572 (650) | 248 (− 1, 496)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "CPX-351 (n = 73) | 7 + 3 (n = 52)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "The resulting means difference (95% CI) for Q-TWiST gain was 248 days (− 1, 496) for CPX-351 versus 7 + 3, and the relative Q-TWiST gain was 39.8%."
+      }
+    },
+    {
+      "id": "34256819-relapse-after-cr-cri",
+      "cohort": "p670-cpx351-cr-cri",
+      "population": "CPX-351 Study 301, older adults with newly diagnosed high-risk or secondary AML who achieved CR or CRi",
+      "endpoint": "Subsequent relapse among patients achieving CR or CRi",
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Patients who achieved complete remission (CR) or CR with incomplete neutrophil or platelet recovery (CRi)",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization",
+        "containedIn": "aml-cpx-351"
+      },
+      "assessment": "Relapse during 5-year follow-up among patients achieving CR or CRi",
+      "kind": "reported-percentage",
+      "groups": [
+        { "group": "CPX-351", "numerator": 22, "denominator": 73, "percent": 30 },
+        { "group": "7 + 3", "numerator": 15, "denominator": 52, "percent": 29 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8276472/",
+        "location": "Results",
+        "text": "A total of 73 (48%) and 52 (33%) patients achieved CR or CRi in the CPX-351 and 7 + 3 arms, respectively. Of these patients, 22/73 (30%) in the CPX-351 arm and 15/52 (29%) in the 7 + 3 arm subsequently relapsed in the study, with a median time from relapse to death or last contact of 5.49 versus 3.29 months, respectively."
+      }
+    }
+  ],
+  "34260816": [
+    {
+      "id": "34260816-recurrent-vte-hr",
+      "cohort": "p670-caravaggio-incidental-set",
+      "population": "Caravaggio, patients with cancer-associated VTE randomized to apixaban or dalteparin",
+      "endpoint": "Recurrent venous thromboembolism, incidental versus symptomatic index VTE",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Incidental VTE",
+      "referenceGroup": "Symptomatic VTE",
+      "estimate": 0.57,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.29, "upper": 1.1 },
+      "model": { "type": "fine-gray" },
+      "nAnalysed": 1155,
+      "followUp": { "statistic": "maximum", "value": 6, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9290511/",
+        "location": "TABLE 2",
+        "text": "Recurrent VTE a , n (%) | 10 (4.3) | 68 (7.4) | 0.57 (0.29, 1.10) | 0.60 (0.30, 1.19)"
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": " | Incidental VTE N = 230 | Symptomatic VTE N = 925 | HR b (95% CI) | Adjusted HR c (95% CI)"
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "A total of 1155 cancer patients were included in the analysis. … During the 6‐month study period, 10 patients with incidental VTE experienced a recurrent VTE, three (1.3%) as DVT and seven (3.0%) as PE."
+      }
+    },
+    {
+      "id": "34260816-recurrent-vte-adj-hr",
+      "cohort": "p670-caravaggio-incidental-set",
+      "population": "Caravaggio, patients with cancer-associated VTE randomized to apixaban or dalteparin",
+      "endpoint": "Recurrent venous thromboembolism, multivariable-adjusted incidental versus symptomatic index VTE",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Incidental VTE",
+      "referenceGroup": "Symptomatic VTE",
+      "estimate": 0.6,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.3, "upper": 1.19 },
+      "adjustment": "adjusted",
+      "model": { "type": "fine-gray" },
+      "nAnalysed": 1155,
+      "followUp": { "statistic": "maximum", "value": 6, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9290511/",
+        "location": "TABLE 2",
+        "text": "Recurrent VTE a , n (%) | 10 (4.3) | 68 (7.4) | 0.57 (0.29, 1.10) | 0.60 (0.30, 1.19)"
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": " | Incidental VTE N = 230 | Symptomatic VTE N = 925 | HR b (95% CI) | Adjusted HR c (95% CI)"
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "A total of 1155 cancer patients were included in the analysis. … During the 6‐month study period, 10 patients with incidental VTE experienced a recurrent VTE, three (1.3%) as DVT and seven (3.0%) as PE."
+      }
+    },
+    {
+      "id": "34260816-major-bleeding-hr",
+      "cohort": "p670-caravaggio-incidental-set",
+      "population": "Caravaggio, patients with cancer-associated VTE randomized to apixaban or dalteparin",
+      "endpoint": "Major bleeding, incidental versus symptomatic index VTE",
+      "endpointType": "safety",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Incidental VTE",
+      "referenceGroup": "Symptomatic VTE",
+      "estimate": 1.43,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.74, "upper": 2.77 },
+      "model": { "type": "fine-gray" },
+      "nAnalysed": 1155,
+      "followUp": { "statistic": "maximum", "value": 6, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9290511/",
+        "location": "TABLE 2",
+        "text": "Major bleedings, n (%) | 12 (5.2) | 33 (3.6) | 1.43 (0.74, 2.77) | 1.31 (0.65, 2.61)"
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": " | Incidental VTE N = 230 | Symptomatic VTE N = 925 | HR b (95% CI) | Adjusted HR c (95% CI)"
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "A total of 1155 cancer patients were included in the analysis. … During the 6‐month study period"
+      }
+    },
+    {
+      "id": "34260816-major-bleeding-adj-hr",
+      "cohort": "p670-caravaggio-incidental-set",
+      "population": "Caravaggio, patients with cancer-associated VTE randomized to apixaban or dalteparin",
+      "endpoint": "Major bleeding, multivariable-adjusted incidental versus symptomatic index VTE",
+      "endpointType": "safety",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Incidental VTE",
+      "referenceGroup": "Symptomatic VTE",
+      "estimate": 1.31,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.65, "upper": 2.61 },
+      "adjustment": "adjusted",
+      "model": { "type": "fine-gray" },
+      "nAnalysed": 1155,
+      "followUp": { "statistic": "maximum", "value": 6, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9290511/",
+        "location": "TABLE 2",
+        "text": "Major bleedings, n (%) | 12 (5.2) | 33 (3.6) | 1.43 (0.74, 2.77) | 1.31 (0.65, 2.61)"
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": " | Incidental VTE N = 230 | Symptomatic VTE N = 925 | HR b (95% CI) | Adjusted HR c (95% CI)"
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "A total of 1155 cancer patients were included in the analysis. … During the 6‐month study period"
+      }
+    },
+    {
+      "id": "34260816-crnmb-hr",
+      "cohort": "p670-caravaggio-incidental-set",
+      "population": "Caravaggio, patients with cancer-associated VTE randomized to apixaban or dalteparin",
+      "endpoint": "Clinically relevant non-major bleeding, incidental versus symptomatic index VTE",
+      "endpointType": "safety",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Incidental VTE",
+      "referenceGroup": "Symptomatic VTE",
+      "estimate": 0.56,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.3, "upper": 1.05 },
+      "model": { "type": "fine-gray" },
+      "nAnalysed": 1155,
+      "followUp": { "statistic": "maximum", "value": 6, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9290511/",
+        "location": "TABLE 2",
+        "text": "CRNMB a , n (%) | 11 (4.8) | 76 (8.2) | 0.56 (0.30, 1.05) | 0.54 (0.28, 1.03)"
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": " | Incidental VTE N = 230 | Symptomatic VTE N = 925 | HR b (95% CI) | Adjusted HR c (95% CI)"
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "A total of 1155 cancer patients were included in the analysis. … During the 6‐month study period"
+      }
+    },
+    {
+      "id": "34260816-all-cause-death-hr",
+      "cohort": "p670-caravaggio-incidental-set",
+      "population": "Caravaggio, patients with cancer-associated VTE randomized to apixaban or dalteparin",
+      "endpoint": "All-cause mortality, incidental versus symptomatic index VTE",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Incidental VTE",
+      "referenceGroup": "Symptomatic VTE",
+      "estimate": 1.05,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.79, "upper": 1.39 },
+      "model": { "type": "cox" },
+      "nAnalysed": 1155,
+      "followUp": { "statistic": "maximum", "value": 6, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9290511/",
+        "location": "TABLE 2",
+        "text": "Death for any cause, n (%) | 61 (26.5) | 227 (24.5) | 1.05 (0.79–1.39) | 0.97 (0.72–1.30)"
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": " | Incidental VTE N = 230 | Symptomatic VTE N = 925 | HR b (95% CI) | Adjusted HR c (95% CI)"
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "A total of 1155 cancer patients were included in the analysis. … During the 6‐month study period"
+      }
+    },
+    {
+      "id": "34260816-vte-apix-vs-dalt-incidental",
+      "cohort": "p670-caravaggio-incidental",
+      "population": "Caravaggio, cancer patients with incidental VTE randomized to apixaban or dalteparin",
+      "endpoint": "Recurrent VTE with apixaban versus dalteparin in incidental VTE",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Incidental VTE at randomization",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p670-caravaggio-incidental-set"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Apixaban",
+      "referenceGroup": "Dalteparin",
+      "estimate": 0.41,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.11, "upper": 1.56 },
+      "model": { "type": "fine-gray" },
+      "nAnalysed": 230,
+      "nEvents": 10,
+      "followUp": { "statistic": "maximum", "value": 6, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9290511/",
+        "location": "RESULTS › Subgroup analyses",
+        "text": "When comparing apixaban to dalteparin, the HR for recurrence in patients with symptomatic and incidental VTE was 0.73 (95% CI 0.45–1.19) and 0.41 (95% CI 0.11–1.56; P for interaction .42), and the HR for major bleeding in patients with symptomatic and incidental VTE was 0.93 (95% CI 0.47–1.83) and 0.96 (95% CI 0.31–2.96; P for interaction .96), respectively."
+      },
+      "context": {
+        "location": "RESULTS › Study outcomes",
+        "text": "During the 6‐month study period, 10 patients with incidental VTE experienced a recurrent VTE, three (1.3%) as DVT and seven (3.0%) as PE."
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": " | Incidental VTE N = 230 | Symptomatic VTE N = 925 | HR b (95% CI) | Adjusted HR c (95% CI)"
+      }
+    },
+    {
+      "id": "34260816-vte-apix-vs-dalt-symptomatic",
+      "cohort": "p670-caravaggio-symptomatic",
+      "population": "Caravaggio, cancer patients with symptomatic VTE randomized to apixaban or dalteparin",
+      "endpoint": "Recurrent VTE with apixaban versus dalteparin in symptomatic VTE",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Symptomatic VTE at randomization",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p670-caravaggio-incidental-set"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Apixaban",
+      "referenceGroup": "Dalteparin",
+      "estimate": 0.73,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.45, "upper": 1.19 },
+      "model": { "type": "fine-gray" },
+      "nAnalysed": 925,
+      "nEvents": 68,
+      "followUp": { "statistic": "maximum", "value": 6, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9290511/",
+        "location": "RESULTS › Subgroup analyses",
+        "text": "When comparing apixaban to dalteparin, the HR for recurrence in patients with symptomatic and incidental VTE was 0.73 (95% CI 0.45–1.19) and 0.41 (95% CI 0.11–1.56; P for interaction .42), and the HR for major bleeding in patients with symptomatic and incidental VTE was 0.93 (95% CI 0.47–1.83) and 0.96 (95% CI 0.31–2.96; P for interaction .96), respectively."
+      },
+      "context": {
+        "location": "RESULTS › Study outcomes",
+        "text": "During the 6‐month study period, 10 patients with incidental VTE experienced a recurrent VTE … Recurrent VTE occurred in 68 patients with symptomatic VTE, of whom 44 (4.8%) had PE (Table 2)."
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": " | Incidental VTE N = 230 | Symptomatic VTE N = 925 | HR b (95% CI) | Adjusted HR c (95% CI)"
+      }
+    },
+    {
+      "id": "34260816-bleed-apix-vs-dalt-incidental",
+      "cohort": "p670-caravaggio-incidental",
+      "population": "Caravaggio, cancer patients with incidental VTE randomized to apixaban or dalteparin",
+      "endpoint": "Major bleeding with apixaban versus dalteparin in incidental VTE",
+      "endpointType": "safety",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Incidental VTE at randomization",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p670-caravaggio-incidental-set"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Apixaban",
+      "referenceGroup": "Dalteparin",
+      "estimate": 0.96,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.31, "upper": 2.96 },
+      "model": { "type": "fine-gray" },
+      "nAnalysed": 230,
+      "nEvents": 12,
+      "followUp": { "statistic": "maximum", "value": 6, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9290511/",
+        "location": "RESULTS › Subgroup analyses",
+        "text": "When comparing apixaban to dalteparin, the HR for recurrence in patients with symptomatic and incidental VTE was 0.73 (95% CI 0.45–1.19) and 0.41 (95% CI 0.11–1.56; P for interaction .42), and the HR for major bleeding in patients with symptomatic and incidental VTE was 0.93 (95% CI 0.47–1.83) and 0.96 (95% CI 0.31–2.96; P for interaction .96), respectively."
+      },
+      "context": {
+        "location": "RESULTS › Study outcomes",
+        "text": "During the 6‐month study period … Major bleeding occurred in 12 patients (5.2%) with incidental VTE and in 33 patients (3.6%) with symptomatic VTE (HR 1.43, 95% CI 0.74–2.77, adjusted HR 1.31, 95% CI 0.65–2.61)."
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": " | Incidental VTE N = 230 | Symptomatic VTE N = 925 | HR b (95% CI) | Adjusted HR c (95% CI)"
+      }
+    },
+    {
+      "id": "34260816-bleed-apix-vs-dalt-symptomatic",
+      "cohort": "p670-caravaggio-symptomatic",
+      "population": "Caravaggio, cancer patients with symptomatic VTE randomized to apixaban or dalteparin",
+      "endpoint": "Major bleeding with apixaban versus dalteparin in symptomatic VTE",
+      "endpointType": "safety",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Symptomatic VTE at randomization",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p670-caravaggio-incidental-set"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Apixaban",
+      "referenceGroup": "Dalteparin",
+      "estimate": 0.93,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.47, "upper": 1.83 },
+      "model": { "type": "fine-gray" },
+      "nAnalysed": 925,
+      "nEvents": 33,
+      "followUp": { "statistic": "maximum", "value": 6, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9290511/",
+        "location": "RESULTS › Subgroup analyses",
+        "text": "When comparing apixaban to dalteparin, the HR for recurrence in patients with symptomatic and incidental VTE was 0.73 (95% CI 0.45–1.19) and 0.41 (95% CI 0.11–1.56; P for interaction .42), and the HR for major bleeding in patients with symptomatic and incidental VTE was 0.93 (95% CI 0.47–1.83) and 0.96 (95% CI 0.31–2.96; P for interaction .96), respectively."
+      },
+      "context": {
+        "location": "RESULTS › Study outcomes",
+        "text": "During the 6‐month study period … Major bleeding occurred in 12 patients (5.2%) with incidental VTE and in 33 patients (3.6%) with symptomatic VTE (HR 1.43, 95% CI 0.74–2.77, adjusted HR 1.31, 95% CI 0.65–2.61)."
+      },
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": " | Incidental VTE N = 230 | Symptomatic VTE N = 925 | HR b (95% CI) | Adjusted HR c (95% CI)"
+      }
+    }
+  ]
+}

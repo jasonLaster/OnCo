@@ -1,0 +1,39 @@
+{
+  "pmid": "34256819",
+  "reviewedBy": "Antigravity (pool 670)",
+  "groups": {
+    "CPX-351": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "CPX-351",
+      "drugIds": ["cpx-351"],
+      "evidence": "Briefly, patients aged 60 to 75 years with newly diagnosed high-risk or secondary AML were randomized 1:1 between December 20, 2012 and November 11, 2014 to receive induction therapy with CPX-351 or 7 + 3 chemotherapy."
+    },
+    "7 + 3": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "7 + 3",
+      "drugIds": ["cytarabine", "daunorubicin"],
+      "evidence": "Briefly, patients aged 60 to 75 years with newly diagnosed high-risk or secondary AML were randomized 1:1 between December 20, 2012 and November 11, 2014 to receive induction therapy with CPX-351 or 7 + 3 chemotherapy."
+    }
+  },
+  "endpoints": {
+    "Time in remission without relapse or grade 3 or 4 adverse events (TWiST) over 5-year follow-up": {
+      "decision": "none",
+      "note": "Partitioned Q-TWiST health-state duration (TWiST) is not in the canonical endpoint list."
+    },
+    "Time with any grade 3 or 4 adverse events or prior to remission (TOX) over 5-year follow-up": {
+      "decision": "none",
+      "note": "Partitioned Q-TWiST health-state duration (TOX) is not in the canonical endpoint list."
+    },
+    "Time after relapse (REL) over 5-year follow-up": {
+      "decision": "none",
+      "note": "Partitioned Q-TWiST health-state duration (REL) is not in the canonical endpoint list."
+    },
+    "Subsequent relapse among patients achieving CR or CRi": {
+      "decision": "canonical",
+      "canonical": "recurrence",
+      "evidence": "Of these patients, 22/73 (30%) in the CPX-351 arm and 15/52 (29%) in the 7 + 3 arm subsequently relapsed in the study, with a median time from relapse to death or last contact of 5.49 versus 3.29 months, respectively."
+    }
+  }
+}

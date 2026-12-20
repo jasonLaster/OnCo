@@ -194,6 +194,13 @@ const additions = {
         n: 783,
       },
       {
+        id: "p616-pivot-orr",
+        trial: "nct03635983",
+        description: "PIVOT-IO-001 response analysis at six months or more of follow-up (Table 2)",
+        n: 543,
+        containedIn: "p616-pivot-itt",
+      },
+      {
         id: "p616-pivot-safety",
         trial: "nct03635983",
         description: "PIVOT-IO-001 safety population: patients who received at least one dose of study treatment",
@@ -255,7 +262,7 @@ const limits = {
   brightSafety: "Safety was summarised descriptively in treated patients without formal hypothesis testing between arms.",
   tasukiInterim: "This earlier follow-up cut updated overall survival only (not progression-free survival or safety), enrolled East Asian sites only, and did not state the exact survival time origin in this article.",
   tasukiSubgroup: "Subgroup hazard ratios by tumour PD-L1 expression were unstratified and exploratory without a reported interaction test, in East Asian sites only.",
-  pivotPrimary: "PIVOT-IO-001 was open-label and missed all three primary endpoints; the objective response population denominators were omitted from the PubMed Central XML tables.",
+  pivotPrimary: "PIVOT-IO-001 was open-label and missed all three primary endpoints. The response analysis included only patients with at least six months of follow-up.",
   pivotTimed: "PIVOT-IO-001 was open-label, missed all three primary endpoints, deferred exact survival time-origin definitions to the online protocol, and stopped further overall survival follow-up after the first interim cut.",
   pivotSafety: "PIVOT-IO-001 was open-label and summarised safety descriptively in patients who received at least one dose of study treatment.",
   ml3Exploratory: "This extended follow-up update of MONALEESA-3 was exploratory with no formal hypothesis testing or multiplicity adjustment.",

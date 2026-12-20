@@ -405,3 +405,4 @@ import { pool576 } from "./ingestion-backfill-pool576-immunotherapy-2026-12-19";
 import { pool577 } from "./ingestion-backfill-pool577-cohorts-2026-12-19"; ingestionPools.push(pool577);
 import { pool578 } from "./ingestion-backfill-pool578-tnbc-2026-12"; ingestionPools.push(pool578);
 import { pool579 } from "./ingestion-backfill-pool579-breast-2026-12-19"; ingestionPools.push(pool579);
+import { pool580 } from "./ingestion-backfill-pool580-breast-2026-12"; ingestionPools.push(pool580);

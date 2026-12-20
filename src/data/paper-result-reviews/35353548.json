@@ -1,0 +1,25 @@
+{
+  "pmid": "35353548",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Stromal TILs at least 75%": {
+      "decision": "characteristic",
+      "characteristic": "biomarker"
+    },
+    "Stromal TILs below 30%": {
+      "decision": "characteristic",
+      "characteristic": "biomarker"
+    }
+  },
+  "endpoints": {
+    "Distant metastasis or death": {
+      "decision": "canonical",
+      "canonical": "dmfs",
+      "evidence": "The secondary end point was distant metastasis-free survival (DMFS), analyzed with a competing risk model."
+    },
+    "Second primary malignancy": {
+      "decision": "none",
+      "note": "Separate competing event in the analysis of distant metastasis or death."
+    }
+  }
+}

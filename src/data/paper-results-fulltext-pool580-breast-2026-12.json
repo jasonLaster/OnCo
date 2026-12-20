@@ -1,0 +1,985 @@
+{
+  "38691816": [
+    {
+      "id": "38691816-any-rfs",
+      "context": {"location": "Results", "text": "leaving 156 patients for ctDNA testing … The median follow-up was 77 months … 30 of the 34 relapsed patients"},
+      "cohort": "p580-eblis",
+      "population": "EBLIS participants with primary breast cancer after surgery",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "surgery",
+      "followUp": {
+        "statistic": "median",
+        "value": 77,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161241/",
+        "location": "Results",
+        "text": "HR, 52.98 [95% CI, 18.32 to 153.20]; P < .0001"
+      },
+      "nAnalysed": 156,
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 52.98,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 18.32,
+        "upper": 153.2
+      },
+      "analysis": "primary",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "ctDNA detected in any postoperative sample",
+      "referenceGroup": "No ctDNA detected in any postoperative sample",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "nEvents": 34,
+      "endpointDefinition": "First radiologically verified local or distant recurrence after surgery"
+    },
+    {
+      "id": "38691816-any-os",
+      "context": {"location": "Results", "text": "leaving 156 patients for ctDNA testing … The median follow-up was 77 months … 30 of the 34 relapsed patients"},
+      "cohort": "p580-eblis",
+      "population": "EBLIS participants with primary breast cancer after surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "surgery",
+      "followUp": {
+        "statistic": "median",
+        "value": 77,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161241/",
+        "location": "Results",
+        "text": "HR, 53.69 [95% CI, 7.01 to 411.49]; P < .0001"
+      },
+      "nAnalysed": 156,
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 53.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 7.01,
+        "upper": 411.49
+      },
+      "analysis": "secondary",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "ctDNA detected in any postoperative sample",
+      "referenceGroup": "No ctDNA detected in any postoperative sample",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "38691816-first-rfs",
+      "context": {"location": "Results", "text": "leaving 156 patients for ctDNA testing … The median follow-up was 77 months … 30 of the 34 relapsed patients"},
+      "cohort": "p580-eblis",
+      "population": "EBLIS participants with primary breast cancer after surgery",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "surgery",
+      "followUp": {
+        "statistic": "median",
+        "value": 77,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161241/",
+        "location": "Results",
+        "text": "HR, 30.15 [95% CI, 13.76 to 66.05]; P < .0001"
+      },
+      "nAnalysed": 156,
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 30.15,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 13.76,
+        "upper": 66.05
+      },
+      "analysis": "primary",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "ctDNA detected in the first postoperative sample",
+      "referenceGroup": "No ctDNA detected in the first postoperative sample",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "nEvents": 34,
+      "endpointDefinition": "First radiologically verified local or distant recurrence after surgery"
+    },
+    {
+      "id": "38691816-first-os",
+      "context": {"location": "Results", "text": "leaving 156 patients for ctDNA testing … The median follow-up was 77 months … 30 of the 34 relapsed patients"},
+      "cohort": "p580-eblis",
+      "population": "EBLIS participants with primary breast cancer after surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "surgery",
+      "followUp": {
+        "statistic": "median",
+        "value": 77,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161241/",
+        "location": "Results",
+        "text": "HR, 19.32 [95% CI, 6.66 to 56.01]; P < .0001"
+      },
+      "nAnalysed": 156,
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 19.32,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 6.66,
+        "upper": 56.01
+      },
+      "analysis": "secondary",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "group": "ctDNA detected in the first postoperative sample",
+      "referenceGroup": "No ctDNA detected in the first postoperative sample",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "38691816-detected",
+      "cohort": "p580-eblis-relapse",
+      "population": "EBLIS participants with primary breast cancer after surgery who relapsed",
+      "endpoint": "ctDNA detection before clinical relapse",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "surgery",
+      "followUp": {
+        "statistic": "median",
+        "value": 77,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11161241/",
+        "location": "Table 2",
+        "text": "Relapses detected, No. (%) | 18 (81.8) | 3 (100) | 7 (100) | 2 (100) | 30 (88.2)"
+      },
+      "nAnalysed": 34,
+      "kind": "observed-proportion",
+      "assessment": "Serial postoperative blood sampling before clinical relapse",
+      "context": {
+        "location": "Results",
+        "text": "Patients who relapsed, No. (%) | 22 (24.4) | 3 (8.6) | 7 (30.4) | 2 (25) | 34 (21.8) … The median follow-up was 77 months"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "HR+/HER2– (90) | HR+/HER2+ (35) | TNBC (23) | HER2+ (8) | All Subjects (156)"
+      },
+      "groups": [
+        {
+          "group": "HR positive, HER2 negative",
+          "numerator": 18,
+          "denominator": 22,
+          "percent": 81.8
+        },
+        {
+          "group": "HR positive, HER2 positive",
+          "numerator": 3,
+          "denominator": 3,
+          "percent": 100
+        },
+        {
+          "group": "Triple-negative",
+          "numerator": 7,
+          "denominator": 7,
+          "percent": 100
+        },
+        {
+          "group": "HER2 positive only",
+          "numerator": 2,
+          "denominator": 2,
+          "percent": 100
+        }
+      ]
+    }
+  ],
+  "40118933": [
+    {
+      "id": "40118933-3a",
+      "context": {"location": "Results", "text": "median follow-up at 24.2 months … 122 baseline (pre-NAC) samples"},
+      "cohort": "p580-li-baseline",
+      "population": "Li and colleagues, stage II or III triple-negative breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "diagnosis",
+      "followUp": {
+        "statistic": "median",
+        "value": 24.2,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11928511/",
+        "location": "Results",
+        "text": "Fig. 3A, p = 0.21, HR = 3.39, 95% CI: 0.44–26.3"
+      },
+      "nAnalysed": 122,
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 3.39,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.44,
+        "upper": 26.3
+      },
+      "group": "Detectable baseline ctDNA",
+      "referenceGroup": "Undetectable baseline ctDNA",
+      "hypothesisTest": {
+        "pValue": 0.21,
+        "relation": "equal"
+      },
+      "endpointDefinition": "Local, regional or distant recurrence or cancer-specific death from diagnosis"
+    },
+    {
+      "id": "40118933-3c",
+      "context": {"location": "Results", "text": "median follow-up at 24.2 months … 113 post-NAC (pre-surgery) samples"},
+      "cohort": "p580-li-preop",
+      "population": "Li and colleagues, stage II or III triple-negative breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "diagnosis",
+      "followUp": {
+        "statistic": "median",
+        "value": 24.2,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11928511/",
+        "location": "Results",
+        "text": "Fig. 3C, p = 0.002, HR = 4.34, 95% CI: 1.51–12.44"
+      },
+      "nAnalysed": 113,
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 4.34,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.51,
+        "upper": 12.44
+      },
+      "group": "Detectable ctDNA after chemotherapy before surgery",
+      "referenceGroup": "Undetectable ctDNA after chemotherapy before surgery",
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "endpointDefinition": "Local, regional or distant recurrence or cancer-specific death from diagnosis"
+    },
+    {
+      "id": "40118933-3d",
+      "context": {"location": "Results", "text": "median follow-up at 24.2 months … 113 post-NAC (pre-surgery) samples"},
+      "cohort": "p580-li-preop",
+      "population": "Li and colleagues, stage II or III triple-negative breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Distant relapse-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "diagnosis",
+      "followUp": {
+        "statistic": "median",
+        "value": 24.2,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11928511/",
+        "location": "Results",
+        "text": "Fig. 3D, p < 0.001, HR = 6.18, 95% CI: 1.95–19.58"
+      },
+      "nAnalysed": 113,
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 6.18,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.95,
+        "upper": 19.58
+      },
+      "group": "Detectable ctDNA after chemotherapy before surgery",
+      "referenceGroup": "Undetectable ctDNA after chemotherapy before surgery",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "endpointDefinition": "Distant recurrence or cancer-specific death from diagnosis"
+    },
+    {
+      "id": "40118933-3e",
+      "context": {"location": "Results", "text": "median follow-up at 24.2 months … 118 post-surgery samples"},
+      "cohort": "p580-li-postop",
+      "population": "Li and colleagues, stage II or III triple-negative breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "diagnosis",
+      "followUp": {
+        "statistic": "median",
+        "value": 24.2,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11928511/",
+        "location": "Results",
+        "text": "Fig. 3E, p = 0.002, HR = 4.63, 95% CI: 1.60–13.38"
+      },
+      "nAnalysed": 118,
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 4.63,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.6,
+        "upper": 13.38
+      },
+      "group": "Detectable ctDNA after surgery",
+      "referenceGroup": "Undetectable ctDNA after surgery",
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "endpointDefinition": "Local, regional or distant recurrence or cancer-specific death from diagnosis"
+    },
+    {
+      "id": "40118933-3f",
+      "context": {"location": "Results", "text": "median follow-up at 24.2 months … 118 post-surgery samples"},
+      "cohort": "p580-li-postop",
+      "population": "Li and colleagues, stage II or III triple-negative breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Distant relapse-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "diagnosis",
+      "followUp": {
+        "statistic": "median",
+        "value": 24.2,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11928511/",
+        "location": "Results",
+        "text": "Fig. 3F, p < 0.001, HR = 6.25, 95% CI: 2.01–19.42"
+      },
+      "nAnalysed": 118,
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 6.25,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.01,
+        "upper": 19.42
+      },
+      "group": "Detectable ctDNA after surgery",
+      "referenceGroup": "Undetectable ctDNA after surgery",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "endpointDefinition": "Distant recurrence or cancer-specific death from diagnosis"
+    },
+    {
+      "id": "40118933-4b",
+      "context": {"location": "Results", "text": "median follow-up at 24.2 months … 122 baseline (pre-NAC) samples … defined as MVAF higher than 1.1%, 53/122, 43.4% … defined as MVAF lower than 1.1%, 69/122, 56.6%"},
+      "cohort": "p580-li-baseline",
+      "population": "Li and colleagues, stage II or III triple-negative breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "diagnosis",
+      "followUp": {
+        "statistic": "median",
+        "value": 24.2,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11928511/",
+        "location": "Results",
+        "text": "Fig. 4B, p = 0.014, HR = 4.49, 95% CI = 1.21–16.60"
+      },
+      "nAnalysed": 122,
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 4.49,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.21,
+        "upper": 16.6
+      },
+      "group": "Baseline maximum variant allele frequency above 1.1%",
+      "referenceGroup": "Baseline maximum variant allele frequency below 1.1%",
+      "hypothesisTest": {
+        "pValue": 0.014,
+        "relation": "equal"
+      },
+      "endpointDefinition": "Local, regional or distant recurrence or cancer-specific death from diagnosis"
+    },
+    {
+      "id": "40118933-4c",
+      "context": {"location": "Results", "text": "median follow-up at 24.2 months … 122 baseline (pre-NAC) samples … defined as MVAF higher than 1.1%, 53/122, 43.4% … defined as MVAF lower than 1.1%, 69/122, 56.6%"},
+      "cohort": "p580-li-baseline",
+      "population": "Li and colleagues, stage II or III triple-negative breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Distant relapse-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "diagnosis",
+      "followUp": {
+        "statistic": "median",
+        "value": 24.2,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11928511/",
+        "location": "Results",
+        "text": "Fig. 4C, p = 0.002, HR = 13.02, 95% CI = 1.65–102.8"
+      },
+      "nAnalysed": 122,
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 13.02,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.65,
+        "upper": 102.8
+      },
+      "group": "Baseline maximum variant allele frequency above 1.1%",
+      "referenceGroup": "Baseline maximum variant allele frequency below 1.1%",
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "endpointDefinition": "Distant recurrence or cancer-specific death from diagnosis"
+    },
+    {
+      "id": "40118933-4e",
+      "context": {"location": "Results", "text": "median follow-up at 24.2 months … high systemic tumor burden (63/119, 52.9%)"},
+      "cohort": "p580-li-burden",
+      "population": "Li and colleagues, stage II or III triple-negative breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "diagnosis",
+      "followUp": {
+        "statistic": "median",
+        "value": 24.2,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11928511/",
+        "location": "Results",
+        "text": "Fig. 4E, p = 0.029, HR = 3.76, 95% CI = 1.05–13.49"
+      },
+      "nAnalysed": 119,
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 3.76,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.05,
+        "upper": 13.49
+      },
+      "group": "High systemic tumour burden",
+      "referenceGroup": "Low systemic tumour burden",
+      "hypothesisTest": {
+        "pValue": 0.029,
+        "relation": "equal"
+      },
+      "endpointDefinition": "Local, regional or distant recurrence or cancer-specific death from diagnosis"
+    },
+    {
+      "id": "40118933-4f",
+      "context": {"location": "Results", "text": "median follow-up at 24.2 months … high systemic tumor burden (63/119, 52.9%)"},
+      "cohort": "p580-li-burden",
+      "population": "Li and colleagues, stage II or III triple-negative breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Distant relapse-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "diagnosis",
+      "followUp": {
+        "statistic": "median",
+        "value": 24.2,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11928511/",
+        "location": "Results",
+        "text": "Fig. 4F, p = 0.004, HR = 11.05, 95% CI = 1.43–85.63"
+      },
+      "nAnalysed": 119,
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 11.05,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.43,
+        "upper": 85.63
+      },
+      "group": "High systemic tumour burden",
+      "referenceGroup": "Low systemic tumour burden",
+      "hypothesisTest": {
+        "pValue": 0.004,
+        "relation": "equal"
+      },
+      "endpointDefinition": "Distant recurrence or cancer-specific death from diagnosis"
+    },
+    {
+      "id": "40118933-5a",
+      "context": {"location": "Results", "text": "median follow-up at 24.2 months … 82 of 130 patients had longitudinal MRD results"},
+      "cohort": "p580-li-serial",
+      "population": "Li and colleagues, stage II or III triple-negative breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "diagnosis",
+      "followUp": {
+        "statistic": "median",
+        "value": 24.2,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11928511/",
+        "location": "Results",
+        "text": "Fig. 5A, p = 0.002, HR = 7.70, 95% CI = 1.71–34.83"
+      },
+      "nAnalysed": 82,
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 7.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.71,
+        "upper": 34.83
+      },
+      "group": "Positive longitudinal molecular residual disease",
+      "referenceGroup": "Negative longitudinal molecular residual disease",
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "endpointDefinition": "Local, regional or distant recurrence or cancer-specific death from diagnosis"
+    },
+    {
+      "id": "40118933-s4",
+      "context": {"location": "Results", "text": "median follow-up at 24.2 months … high systemic tumor burden (63/119, 52.9%)"},
+      "cohort": "p580-li-burden",
+      "population": "Li and colleagues, stage II or III triple-negative breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Distant relapse-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "diagnosis",
+      "followUp": {
+        "statistic": "median",
+        "value": 24.2,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11928511/",
+        "location": "Supplementary Table 4, 41467_2025_57988_MOESM1_ESM.pdf PDF page 9",
+        "text": "high  11.04  1.42-85.50  0.022  11.51  1.48-89.22  0.019"
+      },
+      "nAnalysed": 119,
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 11.51,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.48,
+        "upper": 89.22
+      },
+      "group": "High systemic tumour burden",
+      "referenceGroup": "Low systemic tumour burden",
+      "hypothesisTest": {
+        "pValue": 0.019,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "endpointDefinition": "Distant recurrence or cancer-specific death from diagnosis",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Pathologic response"
+        ]
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "systemic tumor burden remained independently prognostic in a multivariate Cox model (p = 0.022, Table S4)",
+        "note": "The prose gives the univariate P value. The adjusted column reports 0.019."
+      }
+    },
+    {
+      "id": "40118933-s5",
+      "context": {"location": "Results", "text": "median follow-up at 24.2 months … 82 of 130 patients had longitudinal MRD results"},
+      "cohort": "p580-li-serial",
+      "population": "Li and colleagues, stage II or III triple-negative breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "diagnosis",
+      "followUp": {
+        "statistic": "median",
+        "value": 24.2,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11928511/",
+        "location": "Supplementary Table 5, 41467_2025_57988_MOESM1_ESM.pdf PDF page 10",
+        "text": "positive  7.69  1.70-34.74  0.008  7.99  1.73-36.85  0.008"
+      },
+      "nAnalysed": 82,
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 7.99,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.73,
+        "upper": 36.85
+      },
+      "group": "Positive longitudinal molecular residual disease",
+      "referenceGroup": "Negative longitudinal molecular residual disease",
+      "hypothesisTest": {
+        "pValue": 0.008,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "endpointDefinition": "Local, regional or distant recurrence or cancer-specific death from diagnosis",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Pathologic response",
+          "Clinical tumour size",
+          "Clinical nodal status"
+        ]
+      }
+    },
+    {
+      "id": "40118933-baseline-null",
+      "context": {"location": "Results", "text": "median follow-up at 24.2 months … none of the patients with negative baseline ctDNA had distant metastasis"},
+      "cohort": "p580-li-baseline",
+      "population": "Li and colleagues, stage II or III triple-negative breast cancer treated with neoadjuvant chemotherapy and surgery",
+      "endpoint": "Distant metastasis",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "diagnosis",
+      "followUp": {
+        "statistic": "median",
+        "value": 24.2,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11928511/",
+        "location": "Results",
+        "text": "none of the patients with negative baseline ctDNA had distant metastasis"
+      },
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Undetectable baseline ctDNA",
+          "events": 0
+        }
+      ]
+    }
+  ],
+  "35353548": [
+    {
+      "id": "35353548-os-crude",
+      "context": {"location": "Results", "text": "During a median follow-up of 15 years, 107 patients developed distant metastases or death, and 78 patients a second primary malignancy as the first event."},
+      "cohort": "p580-paradigm-model",
+      "population": "PARADIGM, women younger than 40 with node-negative triple-negative breast cancer who received no systemic therapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "diagnosis",
+      "followUp": {
+        "statistic": "median",
+        "value": 15,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9287283/",
+        "location": "Results",
+        "text": "HR, 0.82; 95% CI, 0.77 to 0.88"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.77,
+        "upper": 0.88
+      },
+      "perUnit": "10 percentage points more stromal tumour-infiltrating lymphocytes",
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "cox"
+      },
+      "analysis": "primary"
+    },
+    {
+      "id": "35353548-os-adjusted",
+      "context": {"location": "Results", "text": "During a median follow-up of 15 years, 107 patients developed distant metastases or death, and 78 patients a second primary malignancy as the first event."},
+      "cohort": "p580-paradigm-model",
+      "population": "PARADIGM, women younger than 40 with node-negative triple-negative breast cancer who received no systemic therapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "diagnosis",
+      "followUp": {
+        "statistic": "median",
+        "value": 15,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9287283/",
+        "location": "Results",
+        "text": "adjusted HR, 0.81; 95% CI, 0.76 to 0.87"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.81,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.76,
+        "upper": 0.87
+      },
+      "perUnit": "10 percentage points more stromal tumour-infiltrating lymphocytes",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "T stage",
+          "Tumour grade",
+          "Histologic subtype",
+          "Lymphovascular invasion",
+          "Local treatment"
+        ]
+      },
+      "analysis": "primary"
+    },
+    {
+      "id": "35353548-dm",
+      "context": {"location": "Results", "text": "During a median follow-up of 15 years, 107 patients developed distant metastases or death, and 78 patients a second primary malignancy as the first event."},
+      "cohort": "p580-paradigm-model",
+      "population": "PARADIGM, women younger than 40 with node-negative triple-negative breast cancer who received no systemic therapy",
+      "endpoint": "Distant metastasis or death",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 15,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9287283/",
+        "location": "Results",
+        "text": "sHR, 0.74; 95% CI, 0.69 to 0.81"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.69,
+        "upper": 0.81
+      },
+      "perUnit": "10 percentage points more stromal tumour-infiltrating lymphocytes",
+      "adjustment": "adjusted",
+      "nEvents": 107,
+      "model": {
+        "type": "fine-gray",
+        "covariates": [
+          "T stage",
+          "Tumour grade",
+          "Histologic subtype",
+          "Lymphovascular invasion",
+          "Local treatment"
+        ]
+      },
+      "endpointDefinition": "Distant metastasis or death in a competing risk model (subdistribution hazard)"
+    },
+    {
+      "id": "35353548-second",
+      "context": {"location": "Results", "text": "During a median follow-up of 15 years, 107 patients developed distant metastases or death, and 78 patients a second primary malignancy as the first event."},
+      "cohort": "p580-paradigm-model",
+      "population": "PARADIGM, women younger than 40 with node-negative triple-negative breast cancer who received no systemic therapy",
+      "endpoint": "Second primary malignancy",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 15,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9287283/",
+        "location": "Results",
+        "text": "sHR, 1.08; 95% CI, 1.01 to 1.15"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 1.08,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.01,
+        "upper": 1.15
+      },
+      "perUnit": "10 percentage points more stromal tumour-infiltrating lymphocytes",
+      "adjustment": "adjusted",
+      "nEvents": 78,
+      "model": {
+        "type": "fine-gray",
+        "covariates": [
+          "T stage",
+          "Tumour grade",
+          "Histologic subtype",
+          "Lymphovascular invasion",
+          "Local treatment"
+        ]
+      },
+      "endpointDefinition": "Second primary malignancy in a competing risk model (subdistribution hazard)"
+    },
+    {
+      "id": "35353548-dm-10y",
+      "context": {"location": "Results", "text": "During a median follow-up of 15 years, 107 patients developed distant metastases or death, and 78 patients a second primary malignancy as the first event."},
+      "cohort": "p580-paradigm-model",
+      "population": "PARADIGM, women younger than 40 with node-negative triple-negative breast cancer who received no systemic therapy",
+      "endpoint": "Distant metastasis or death",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 15,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9287283/",
+        "location": "Results",
+        "text": "At 10 years, patients with high sTILs had lower cumulative incidence of distant metastasis or death (2.1%; 95% CI, 0 to 5.0) compared with patients with low sTILs (37.0%; 95% CI, 30.7 to 43.3"
+      },
+      "kind": "landmark-rate",
+      "estimand": "cumulative-incidence",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Stromal TILs at least 75%",
+          "percent": 2.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.0,
+            "upper": 5.0
+          }
+        },
+        {
+          "group": "Stromal TILs below 30%",
+          "percent": 37,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 30.7,
+            "upper": 43.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "35353548-second-10y",
+      "context": {"location": "Results", "text": "During a median follow-up of 15 years, 107 patients developed distant metastases or death, and 78 patients a second primary malignancy as the first event."},
+      "cohort": "p580-paradigm-model",
+      "population": "PARADIGM, women younger than 40 with node-negative triple-negative breast cancer who received no systemic therapy",
+      "endpoint": "Second primary malignancy",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "followUp": {
+        "statistic": "median",
+        "value": 15,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9287283/",
+        "location": "Results",
+        "text": "The 10-year cumulative incidence of second primary malignancy for patients with high sTILs was 16.0% (95% CI, 8.5 to 23.4), compared with 9.7% (95% CI, 5.8 to 13.6) for patients with low sTILs"
+      },
+      "kind": "landmark-rate",
+      "estimand": "cumulative-incidence",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Stromal TILs at least 75%",
+          "percent": 16,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.5,
+            "upper": 23.4
+          }
+        },
+        {
+          "group": "Stromal TILs below 30%",
+          "percent": 9.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.8,
+            "upper": 13.6
+          }
+        }
+      ]
+    }
+  ]
+}

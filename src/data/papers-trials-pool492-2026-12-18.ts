@@ -24,7 +24,7 @@ export const trialsPool492: TrialInput[] = [
     tldr: "Adding metformin to usual care after surgery did not improve survival free of invasive disease.",
     summary: "The trial compared metformin with an identical placebo alongside standard breast cancer care. The primary endpoint counted local, regional and distant recurrences, new primary cancers and deaths. A later analysis asked whether body size or blood tests could identify people more likely to benefit.",
     result: "The trial found no improvement in invasive disease-free survival by hormone receptor status. A possible benefit in HER2-positive disease was exploratory.",
-    cancers: ["breast-cancer"], keyPapers: ["paper-goodwin-jama", ma, "paper-ma-32-ca15-3-2026"],
+    cancers: ["breast-cancer"], keyPapers: ["paper-goodwin-jama", ma, "paper-ma-32-ca15-3-2026", "paper-ma-32-new-cancers"],
     links: [registry("NCT01101438"), { label: "Secondary analysis and trial background", url: "https://doi.org/10.1093/jncics/pkag045" }],
   },
 ];

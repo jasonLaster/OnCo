@@ -1,0 +1,64 @@
+{
+  "pmid": "34148205",
+  "reviewedBy": "Antigravity (Gemini)",
+  "groups": {
+    "CT-P6": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "CT-P6",
+      "drugIds": [
+        "trastuzumab",
+        "docetaxel",
+        "fluorouracil",
+        "epirubicin",
+        "cyclophosphamide"
+      ],
+      "evidence": "Patients received neoadjuvant treatment with eight 3-week cycles of CT-P6 (Herzuma®; Celltrion, Inc., Incheon, Republic of Korea) or trastuzumab"
+    },
+    "Trastuzumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Trastuzumab",
+      "drugIds": [
+        "trastuzumab",
+        "docetaxel",
+        "fluorouracil",
+        "epirubicin",
+        "cyclophosphamide"
+      ],
+      "evidence": "Patients received neoadjuvant treatment with eight 3-week cycles of CT-P6 (Herzuma®; Celltrion, Inc., Incheon, Republic of Korea) or trastuzumab"
+    }
+  },
+  "endpoints": {
+    "Study drug-related treatment-emergent serious adverse event (overall study)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Similar proportions of patients experienced study drug-related TESAEs in each group (CT-P6: 6 [2.2%]; trastuzumab: 9 [3.2%])."
+    },
+    "Cardiac disorders (overall study)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Overall, cardiac disorders were reported by 32 (11.8%) and 39 (14.0%) patients in the CT-P6 and trastuzumab groups, respectively (Table 1)."
+    },
+    "Study drug-related cardiac disorders (overall study)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Study drug-related cardiac disorders were experienced by 22 (8.1%) and 24 (8.6%) patients, correspondingly."
+    },
+    "Significant left ventricular ejection fraction decrease (overall study)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Similar proportions of patients experienced significant LVEF decrease, defined as an absolute LVEF of < 50% with a decrease from baseline of ≥ 10 percentage points, in each treatment group (CT-P6: 9 [3.3%]; trastuzumab: 7 [2.5%])."
+    },
+    "Cardiac disorders during post-treatment follow-up": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "During the follow-up period, 3 (1.1%) patients in each group experienced cardiac disorders (Table 4)."
+    },
+    "Deaths related to treatment-emergent adverse events (overall study)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Four deaths related to TEAEs occurred during the overall study, as previously reported"
+    }
+  }
+}

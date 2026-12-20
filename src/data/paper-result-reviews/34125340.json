@@ -1,0 +1,53 @@
+{
+  "pmid": "34125340",
+  "reviewedBy": "Antigravity (Gemini)",
+  "groups": {
+    "Trastuzumab-dkst plus taxane": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Trastuzumab-dkst plus taxane",
+      "drugIds": [
+        "trastuzumab",
+        "docetaxel",
+        "paclitaxel"
+      ],
+      "evidence": "Patients were randomized 1:1 to receive trastuzumab-dkst or trastuzumab plus taxane followed by continued monotherapy until disease progression."
+    },
+    "Trastuzumab plus taxane": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Trastuzumab plus taxane",
+      "drugIds": [
+        "trastuzumab",
+        "docetaxel",
+        "paclitaxel"
+      ],
+      "evidence": "Patients were randomized 1:1 to receive trastuzumab-dkst or trastuzumab plus taxane followed by continued monotherapy until disease progression."
+    },
+    "Trastuzumab-dkst": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Trastuzumab-dkst monotherapy",
+      "drugIds": [
+        "trastuzumab"
+      ],
+      "evidence": "After combination therapy, 343 patients entered the monotherapy phase for safety analysis (trastuzumab-dkst, N = 179; trastuzumab, N = 164)."
+    },
+    "Trastuzumab": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Trastuzumab monotherapy",
+      "drugIds": [
+        "trastuzumab"
+      ],
+      "evidence": "After combination therapy, 343 patients entered the monotherapy phase for safety analysis (trastuzumab-dkst, N = 179; trastuzumab, N = 164)."
+    }
+  },
+  "endpoints": {
+    "Post-baseline left ventricular ejection fraction below 50%": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Few patients in each treatment group had observed LVEF values of < 50% at least once post-baseline (trastuzumab-dkst, 4.5% [n = 11]; trastuzumab, 3.3% [n = 8])."
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "pmid": "34326132",
+  "reviewedBy": "Codex GPT-6.3",
+  "groups": {
+    "Lenvatinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "lenvatinib",
+      "evidence": "Of the 151 patients enrolled in several study centers across China, 103 were randomly assigned to receive lenvatinib and 48 to receive placebo (Table 1)."
+    },
+    "Placebo": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo",
+      "evidence": "Of the 151 patients enrolled in several study centers across China, 103 were randomly assigned to receive lenvatinib and 48 to receive placebo (Table 1)."
+    }
+  },
+  "endpoints": {
+    "Any treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any TEAEs | 103 (100) | 47 (97.9)"
+    },
+    "Fatal adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Fatal TEAEs | 10 (9.7) | 3 (6.3)"
+    },
+    "Hypertension of grade 3 or 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypertension | 84 (81.6) | 64 (62.1) | 10 (20.8) | 4 (8.3)"
+    },
+    "Proteinuria of grade 3 or 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Proteinuria | 83 (80.6) | 24 (23.3) | 4 (8.3) | 0"
+    },
+    "Palmar–plantar erythrodysesthesia of grade 3 or 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "PPES | 60 (58.3) | 10 (9.7) | 2 (4.2) | 0"
+    }
+  }
+}

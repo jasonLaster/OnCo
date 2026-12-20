@@ -1,0 +1,61 @@
+{
+  "pmid": "37801315",
+  "reviewedBy": "Antigravity",
+  "groups": {
+    "High-risk category (age <70 years, PSA >=10 ng/mL, and Gleason score 8 to 10)": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "The high-risk category was defined as being younger than 70 years, having a PSA of 10 ng/mL or higher, and having a Gleason score of 8 to 10."
+    },
+    "Low-risk category": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "The high-risk category was defined as being younger than 70 years, having a PSA of 10 ng/mL or higher, and having a Gleason score of 8 to 10. Otherwise, it was defined as low risk."
+    },
+    "High-risk category (age <70 years, PSA >=10 ng/mL, Gleason 8 to 10)": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "The high-risk category was defined as being younger than 70 years, having a PSA of 10 ng/mL or higher, and having a Gleason score of 8 to 10."
+    },
+    "Baseline PSA 10 to 20 ng/mL": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "PSA (categorically defined as less than 4 ng/mL vs 4 to less than 10 ng/mL vs 10 to 20 ng/mL vs more than 20 ng/mL)"
+    },
+    "Reference PSA category (4 to <10 ng/mL per Methods and Supplement eTable 2; misprinted as 10-20 in Table 2)": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "PSA (categorically defined as less than 4 ng/mL vs 4 to less than 10 ng/mL vs 10 to 20 ng/mL vs more than 20 ng/mL)"
+    },
+    "Baseline PSA >20 ng/mL": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "PSA (categorically defined as less than 4 ng/mL vs 4 to less than 10 ng/mL vs 10 to 20 ng/mL vs more than 20 ng/mL)"
+    },
+    "Biopsy Gleason score 8 to 10": {
+      "decision": "characteristic",
+      "characteristic": "histology",
+      "evidence": "biopsy Gleason score (categorically defined as 8 to 10 vs 7 vs 6 or less)"
+    },
+    "Biopsy Gleason score 6 or 3+4": {
+      "decision": "characteristic",
+      "characteristic": "histology",
+      "evidence": "biopsy Gleason score (categorically defined as 8 to 10 vs 7 vs 6 or less)"
+    },
+    "Older age": {
+      "decision": "characteristic",
+      "characteristic": "age",
+      "evidence": "Age was included in the model as a continuous variable; parameter and hazard ratios of age are shown in per 5-year increment."
+    }
+  },
+  "endpoints": {
+    "Time to PSA failure": {
+      "decision": "none",
+      "note": "Competing-risks time to biochemical PSA failure (PSA nadir plus 2 ng/mL or salvage therapy initiation) with non-prostate cancer death as a competing event."
+    },
+    "Cumulative incidence of PSA failure": {
+      "decision": "none",
+      "note": "Competing-risks cumulative incidence of biochemical PSA failure (PSA nadir plus 2 ng/mL or salvage therapy initiation)."
+    }
+  }
+}

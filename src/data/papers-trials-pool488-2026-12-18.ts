@@ -30,7 +30,7 @@ export const trialsPool488: TrialInput[] = [
       hr: 0.44, ci: [0.36, 0.53], source: "https://doi.org/10.1136/bmj-2025-087259",
     }],
     drugs: ["pyrotinib", "trastuzumab", "docetaxel"], cancers: ["breast-her2-positive"],
-    keyPapers: ["paper-ma-phila-long-term"], links: [trialLink("NCT03863223"), { label: "PHILA follow-up, BMJ", url: "https://doi.org/10.1136/bmj-2025-087259" }],
+    keyPapers: ["paper-ma-phila-long-term", "paper-ma-phila-primary-bmj-2023"], links: [trialLink("NCT03863223"), { label: "PHILA follow-up, BMJ", url: "https://doi.org/10.1136/bmj-2025-087259" }],
   },
   {
     kind: "trial", asOf, id: "abc-03", name: "ABC-03", nct: "NCT00939848", phase: "2/3",

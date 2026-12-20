@@ -87,7 +87,7 @@ export const trialsPool554: TrialInput[] = [
     result: "In the secondary quality of life analysis, time to deterioration favoured tislelizumab over sorafenib for global health status/quality of life (HR 0.68, 95% CI 0.49 to 0.94), physical functioning (HR 0.45, 95% CI 0.32 to 0.63), and fatigue (HR 0.47, 95% CI 0.36 to 0.61), while hepatocellular carcinoma pain showed no clear difference (HR 0.78, 95% CI 0.56 to 1.09).",
     cancers: ["hcc"],
     drugs: ["tislelizumab", "sorafenib"],
-    keyPapers: ["paper-finn-rationale-301-hrqol-liver-cancer-2024"],
+    keyPapers: ["paper-qin-rationale-301-jama-oncol-2023", "paper-finn-rationale-301-hrqol-liver-cancer-2024"],
     links: rationale301Sources.links,
   },
   {

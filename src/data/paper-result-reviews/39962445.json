@@ -1,0 +1,63 @@
+{
+  "pmid": "39962445",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Usual care": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "usual care only",
+      "evidence": "A total of 216 patients were enrolled during the study period; 109 and 107 patients were randomly assigned to receive usual care only and urea cream with usual care, respectively."
+    },
+    "Urea cream plus usual care": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "urea cream with usual care",
+      "evidence": "A total of 216 patients were enrolled during the study period; 109 and 107 patients were randomly assigned to receive usual care only and urea cream with usual care, respectively."
+    }
+  },
+  "endpoints": {
+    "Patient-reported hand-foot syndrome, any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Any grade | 70 (62.8) | 60 (56.1) | 0.36"
+    },
+    "Patient-reported hand-foot syndrome, grade 2 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "≥grade 2 | 64 (58.7) | 59 (55.1) | 0.35"
+    },
+    "Patient-reported hand-foot syndrome, grade 3 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "≥grade 3 | 51 (46.8) | 43 (40.2) | 0.2"
+    },
+    "Physician-assessed hand-foot syndrome, any grade": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Any grade | 49 (45) | 38 (35.5) | 0.17"
+    },
+    "Physician-assessed hand-foot syndrome, grade 2 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "≥grade 2 | 37 (33.9) | 31 (29) | 0.46"
+    },
+    "Physician-assessed hand-foot syndrome, grade 3 or higher": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "≥grade 3 | 16 (14.7) | 10 (9.3) | 0.3"
+    },
+    "Capecitabine dose reduction or delay for hand-foot syndrome": {
+      "decision": "none"
+    },
+    "Capecitabine discontinuation for hand-foot syndrome": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "HFS | 3 (2.8) | 3 (2.9)"
+    },
+    "Capecitabine discontinuation for other adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Other AEs | 21 (19.8) | 9 (8.7)"
+    }
+  }
+}

@@ -1,0 +1,1733 @@
+{
+  "33637020": [
+    {
+      "id": "33637020-pfs-ecog0-vs-1",
+      "cohort": "p660-select-ecog01",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "SELECT lenvatinib arm patients with baseline ECOG PS 0 (n = 144) vs baseline ECOG PS 1 (n = 104)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "adjustment": "unadjusted",
+      "group": "Baseline ECOG PS 0",
+      "referenceGroup": "Baseline ECOG PS 1",
+      "estimate": 0.52,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.35, "upper": 0.77 },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal",
+        "test": "unstratified log-rank test (nominal)"
+      },
+      "model": { "type": "cox" },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8377516/",
+        "location": "Results, Efficacy, Subgroup analysis by baseline ECOG PS (0 or 1) in patients in the lenvatinib arm",
+        "text": "Among patients randomly assigned to lenvatinib, PFS was prolonged for those with a baseline ECOG PS of 0 compared with patients with a baseline ECOG PS of 1 (HR 0.52 [CI 0.35–0.77]; p = 0.001) (Fig. 1A)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Of the 261 patients in the lenvatinib arm, 144 (55.2%) had a baseline ECOG PS of 0 and 104 (39.8%) had a baseline ECOG PS of 1."
+      }
+    },
+    {
+      "id": "33637020-os-ecog0-vs-1",
+      "cohort": "p660-select-ecog01",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "SELECT lenvatinib arm patients with baseline ECOG PS 0 (n = 144) vs baseline ECOG PS 1 (n = 104)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "adjustment": "unadjusted",
+      "group": "Baseline ECOG PS 0",
+      "referenceGroup": "Baseline ECOG PS 1",
+      "estimate": 0.42,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.26, "upper": 0.69 },
+      "hypothesisTest": {
+        "pValue": 0.0004,
+        "relation": "equal",
+        "test": "unstratified log-rank test (nominal)"
+      },
+      "model": { "type": "cox" },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8377516/",
+        "location": "Results, Efficacy, Subgroup analysis by baseline ECOG PS (0 or 1) in patients in the lenvatinib arm",
+        "text": "Similar results for the ECOG PS 0 and 1 groups were also observed for OS (HR 0.42 [CI 0.26–0.69]; p = 0.0004) (Fig. 1B)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Of the 261 patients in the lenvatinib arm, 144 (55.2%) had a baseline ECOG PS of 0 and 104 (39.8%) had a baseline ECOG PS of 1."
+      }
+    },
+    {
+      "id": "33637020-orr-ecog0-vs-1-or",
+      "cohort": "p660-select-ecog01",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Objective response rate",
+      "endpointType": "surrogate",
+      "population": "SELECT lenvatinib arm patients with baseline ECOG PS 0 (n = 144) vs baseline ECOG PS 1 (n = 104)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "adjustment": "unadjusted",
+      "group": "Baseline ECOG PS 0",
+      "referenceGroup": "Baseline ECOG PS 1",
+      "estimate": 3.51,
+      "confidenceInterval": { "levelPercent": 95, "lower": 2.02, "upper": 6.1 },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Chi-square test (nominal)"
+      },
+      "reader": "central",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8377516/",
+        "location": "Results, Efficacy, Subgroup analysis by baseline ECOG PS (0 or 1) in patients in the lenvatinib arm",
+        "text": "The ORR in patients with an ECOG PS of 0 was 78.5% [CI 71.8–85.2] versus 51.0% [CI 41.4–60.6] in patients with an ECOG PS of 1 (OR 3.51 [CI 2.02–6.10]; p < 0.0001)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Of the 261 patients in the lenvatinib arm, 144 (55.2%) had a baseline ECOG PS of 0 and 104 (39.8%) had a baseline ECOG PS of 1."
+      }
+    },
+    {
+      "id": "33637020-orr-ecog-rates",
+      "cohort": "p660-select-ecog01",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response rate",
+      "endpointType": "surrogate",
+      "population": "SELECT lenvatinib arm patients with baseline ECOG PS 0 (n = 144) vs baseline ECOG PS 1 (n = 104)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "reader": "central",
+      "assessment": "Independent imaging review using RECIST v1.1",
+      "groups": [
+        {
+          "group": "Baseline ECOG PS 0",
+          "numerator": 113,
+          "denominator": 144,
+          "percent": 78.5,
+          "confidenceInterval": { "levelPercent": 95, "lower": 71.8, "upper": 85.2 }
+        },
+        {
+          "group": "Baseline ECOG PS 1",
+          "numerator": 53,
+          "denominator": 104,
+          "percent": 51.0,
+          "confidenceInterval": { "levelPercent": 95, "lower": 41.4, "upper": 60.6 }
+        }
+      ],
+      "difference": {
+        "percentagePoints": 27.5,
+        "confidenceInterval": { "levelPercent": 95, "lower": 15.8, "upper": 39.2 }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8377516/",
+        "location": "Table 2.",
+        "text": "Objective response rate, n (%) | 113 (78.5) | 53 (51.0)"
+      },
+      "contextHeader": {
+        "location": "Table 2.",
+        "text": "Parameter | ECOG PS 0 (n = 144) | ECOG PS 1 (n = 104)"
+      },
+      "context": {
+        "location": "Table 2.",
+        "text": "[CI] | [71.8–85.2] | [41.4–60.6] … Difference, % [CI] | 27.5 [15.8–39.2]"
+      }
+    },
+    {
+      "id": "33637020-cr-ecog-rates",
+      "cohort": "p660-select-ecog01",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response rate",
+      "endpointType": "surrogate",
+      "population": "SELECT lenvatinib arm patients with baseline ECOG PS 0 (n = 144) vs baseline ECOG PS 1 (n = 104)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "reader": "central",
+      "assessment": "Independent imaging review using RECIST v1.1",
+      "groups": [
+        { "group": "Baseline ECOG PS 0", "numerator": 3, "denominator": 144, "percent": 2.1 },
+        { "group": "Baseline ECOG PS 1", "numerator": 1, "denominator": 104, "percent": 1.0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8377516/",
+        "location": "Table 2.",
+        "text": "Complete response | 3 (2.1) | 1 (1.0)"
+      },
+      "contextHeader": {
+        "location": "Table 2.",
+        "text": "Parameter | ECOG PS 0 (n = 144) | ECOG PS 1 (n = 104)"
+      }
+    },
+    {
+      "id": "33637020-pfs-nlr-le3-vs-gt3",
+      "cohort": "p660-select-lenvatinib",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "SELECT lenvatinib arm patients with baseline NLR ≤3 (n = 121) vs baseline NLR >3 (n = 140)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "adjustment": "unadjusted",
+      "group": "Baseline NLR ≤3",
+      "referenceGroup": "Baseline NLR >3",
+      "estimate": 0.43,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.29, "upper": 0.65 },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "unstratified log-rank test (nominal)"
+      },
+      "model": { "type": "cox" },
+      "nAnalysed": 261,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8377516/",
+        "location": "Results, Efficacy, Subgroup analysis by baseline NLR in patients in the lenvatinib arm",
+        "text": "PFS was prolonged in patients with an NLR ≤3 versus patients with an NLR >3 (HR 0.43 [CI 0.29–0.65]; p < 0.0001) (Fig. 3A)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Of the 261 patients in the lenvatinib arm, 144 (55.2%) had a baseline ECOG PS of 0 and 104 (39.8%) had a baseline ECOG PS of 1. … A baseline NLR ≤3 was recorded for 121 (46.4%) patients, and 140 (53.6%) patients had a baseline NLR >3; the median baseline NLR for patients randomly assigned to receive lenvatinib was 3.1 (range: 0.7–36.3)."
+      }
+    },
+    {
+      "id": "33637020-os-nlr-le3-vs-gt3",
+      "cohort": "p660-select-lenvatinib",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "SELECT lenvatinib arm patients with baseline NLR ≤3 (n = 121) vs baseline NLR >3 (n = 140)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "adjustment": "unadjusted",
+      "group": "Baseline NLR ≤3",
+      "referenceGroup": "Baseline NLR >3",
+      "estimate": 0.48,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.29, "upper": 0.78 },
+      "hypothesisTest": {
+        "pValue": 0.0029,
+        "relation": "equal",
+        "test": "unstratified log-rank test (nominal)"
+      },
+      "model": { "type": "cox" },
+      "nAnalysed": 261,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8377516/",
+        "location": "Results, Efficacy, Subgroup analysis by baseline NLR in patients in the lenvatinib arm",
+        "text": "Patients with an NLR ≤3 also had improved OS compared with patients with an NLR >3 (HR 0.48 [CI 0.29–0.78]; p = 0.0029) (Fig. 3B)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Of the 261 patients in the lenvatinib arm, 144 (55.2%) had a baseline ECOG PS of 0 and 104 (39.8%) had a baseline ECOG PS of 1. … A baseline NLR ≤3 was recorded for 121 (46.4%) patients, and 140 (53.6%) patients had a baseline NLR >3; the median baseline NLR for patients randomly assigned to receive lenvatinib was 3.1 (range: 0.7–36.3)."
+      }
+    },
+    {
+      "id": "33637020-orr-nlr-or",
+      "cohort": "p660-select-lenvatinib",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Objective response rate",
+      "endpointType": "surrogate",
+      "population": "SELECT lenvatinib arm patients with baseline NLR ≤3 (n = 121) vs baseline NLR >3 (n = 140)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "adjustment": "unadjusted",
+      "group": "Baseline NLR ≤3",
+      "referenceGroup": "Baseline NLR >3",
+      "estimate": 1.57,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.94, "upper": 2.64 },
+      "hypothesisTest": {
+        "pValue": 0.08,
+        "relation": "equal",
+        "test": "Chi-square test (nominal)"
+      },
+      "nAnalysed": 261,
+      "reader": "central",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8377516/",
+        "location": "Results, Efficacy, Subgroup analysis by baseline NLR in patients in the lenvatinib arm",
+        "text": "ORR was 70.2% [CI 62.1–78.4] for patients with an NLR ≤3 and 60.0% [CI 51.9–68.1] for patients with an NLR >3 (OR 1.57 [CI 0.94–2.64]; p = 0.08)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Of the 261 patients in the lenvatinib arm, 144 (55.2%) had a baseline ECOG PS of 0 and 104 (39.8%) had a baseline ECOG PS of 1. … A baseline NLR ≤3 was recorded for 121 (46.4%) patients, and 140 (53.6%) patients had a baseline NLR >3; the median baseline NLR for patients randomly assigned to receive lenvatinib was 3.1 (range: 0.7–36.3)."
+      }
+    },
+    {
+      "id": "33637020-orr-nlr-rates",
+      "cohort": "p660-select-lenvatinib",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate",
+      "endpointType": "surrogate",
+      "population": "SELECT lenvatinib arm patients with baseline NLR ≤3 (n = 121) vs baseline NLR >3 (n = 140)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "reader": "central",
+      "assessment": "Independent imaging review using RECIST v1.1",
+      "groups": [
+        {
+          "group": "Baseline NLR ≤3",
+          "percent": 70.2,
+          "denominator": 121,
+          "confidenceInterval": { "levelPercent": 95, "lower": 62.1, "upper": 78.4 }
+        },
+        {
+          "group": "Baseline NLR >3",
+          "percent": 60.0,
+          "denominator": 140,
+          "confidenceInterval": { "levelPercent": 95, "lower": 51.9, "upper": 68.1 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8377516/",
+        "location": "Results, Efficacy, Subgroup analysis by baseline NLR in patients in the lenvatinib arm",
+        "text": "ORR was 70.2% [CI 62.1–78.4] for patients with an NLR ≤3 and 60.0% [CI 51.9–68.1] for patients with an NLR >3 (OR 1.57 [CI 0.94–2.64]; p = 0.08)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Of the 261 patients in the lenvatinib arm, 144 (55.2%) had a baseline ECOG PS of 0 and 104 (39.8%) had a baseline ECOG PS of 1. … A baseline NLR ≤3 was recorded for 121 (46.4%) patients, and 140 (53.6%) patients had a baseline NLR >3; the median baseline NLR for patients randomly assigned to receive lenvatinib was 3.1 (range: 0.7–36.3)."
+      }
+    },
+    {
+      "id": "33637020-mv-pfs-ecog",
+      "cohort": "p660-select-ecog01",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "SELECT lenvatinib arm patients with baseline ECOG PS 0 or 1 and nonmissing baseline NLR",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "adjustment": "adjusted",
+      "group": "Baseline ECOG PS 0",
+      "referenceGroup": "Baseline ECOG PS 1",
+      "estimate": 0.55,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.36, "upper": 0.82 },
+      "hypothesisTest": {
+        "pValue": 0.0032,
+        "relation": "equal",
+        "test": "multivariable unstratified Cox model (nominal)"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": ["Baseline ECOG PS (0 vs 1)", "Baseline NLR", "Sums of target lesion diameters at baseline", "Age"]
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8377516/",
+        "location": "Table 3., Progression-free survival",
+        "text": "ECOG PS (0 vs. 1) | 0.0032 | 0.55 [0.36–0.82]"
+      },
+      "contextHeader": {
+        "location": "Table 3.",
+        "text": "Baseline efficacy endpoints | p-value | Hazard ratio [CI]"
+      }
+    },
+    {
+      "id": "33637020-mv-pfs-nlr",
+      "cohort": "p660-select-ecog01",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "SELECT lenvatinib arm patients with baseline ECOG PS 0 or 1 and nonmissing baseline NLR",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "adjustment": "adjusted",
+      "perUnit": "1-unit increase in baseline NLR",
+      "estimate": 1.08,
+      "confidenceInterval": { "levelPercent": 95, "lower": 1.03, "upper": 1.12 },
+      "hypothesisTest": {
+        "pValue": 0.0009,
+        "relation": "equal",
+        "test": "multivariable unstratified Cox model (nominal)"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": ["Baseline ECOG PS (0 vs 1)", "Baseline NLR", "Sums of target lesion diameters at baseline", "Age"]
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8377516/",
+        "location": "Table 3., Progression-free survival",
+        "text": "NLR | 0.0009 | 1.08 [1.03–1.12]"
+      },
+      "contextHeader": {
+        "location": "Table 3.",
+        "text": "Baseline efficacy endpoints | p-value | Hazard ratio [CI]"
+      }
+    },
+    {
+      "id": "33637020-mv-os-ecog",
+      "cohort": "p660-select-ecog01",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "SELECT lenvatinib arm patients with baseline ECOG PS 0 or 1 and nonmissing baseline NLR",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "adjustment": "adjusted",
+      "group": "Baseline ECOG PS 0",
+      "referenceGroup": "Baseline ECOG PS 1",
+      "estimate": 0.43,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.26, "upper": 0.72 },
+      "hypothesisTest": {
+        "pValue": 0.0012,
+        "relation": "equal",
+        "test": "multivariable unstratified Cox model (nominal)"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": ["Baseline ECOG PS (0 vs 1)", "Baseline NLR", "Sums of target lesion diameters at baseline", "Age"]
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8377516/",
+        "location": "Table 3., Overall survival",
+        "text": "ECOG PS (0 vs. 1) | 0.0012 | 0.43 [0.26–0.72]"
+      },
+      "contextHeader": {
+        "location": "Table 3.",
+        "text": "Baseline efficacy endpoints | p-value | Hazard ratio [CI]"
+      }
+    },
+    {
+      "id": "33637020-mv-os-nlr",
+      "cohort": "p660-select-ecog01",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "SELECT lenvatinib arm patients with baseline ECOG PS 0 or 1 and nonmissing baseline NLR",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "adjustment": "adjusted",
+      "perUnit": "1-unit increase in baseline NLR",
+      "estimate": 1.07,
+      "confidenceInterval": { "levelPercent": 95, "lower": 1.02, "upper": 1.14 },
+      "hypothesisTest": {
+        "pValue": 0.0128,
+        "relation": "equal",
+        "test": "multivariable unstratified Cox model (nominal)"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": ["Baseline ECOG PS (0 vs 1)", "Baseline NLR", "Sums of target lesion diameters at baseline", "Age"]
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8377516/",
+        "location": "Table 3., Overall survival",
+        "text": "NLR | 0.0128 | 1.07 [1.02–1.14]"
+      },
+      "contextHeader": {
+        "location": "Table 3.",
+        "text": "Baseline efficacy endpoints | p-value | Hazard ratio [CI]"
+      }
+    },
+    {
+      "id": "33637020-safety-trae-g3plus",
+      "cohort": "p660-select-ecog01",
+      "kind": "reported-percentage",
+      "endpoint": "Grade ≥3 treatment-related adverse events",
+      "endpointType": "safety",
+      "population": "SELECT lenvatinib arm patients with baseline ECOG PS 0 (n = 144) vs baseline ECOG PS 1 (n = 104)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "assessment": "NCI-CTCAE v4.0 treatment-related adverse events",
+      "adverseEventGrade": { "minimum": 3 },
+      "groups": [
+        { "group": "Baseline ECOG PS 0", "percent": 77.8, "denominator": 144 },
+        { "group": "Baseline ECOG PS 1", "percent": 72.1, "denominator": 104 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8377516/",
+        "location": "Results, Safety",
+        "text": "Percentages of patients who experienced treatment-related AEs of grade ≥3 were also similar between the ECOG PS groups (ECOG PS 0, 77.8%; ECOG PS 1, 72.1%)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Of the 261 patients in the lenvatinib arm, 144 (55.2%) had a baseline ECOG PS of 0 and 104 (39.8%) had a baseline ECOG PS of 1."
+      }
+    },
+    {
+      "id": "33637020-safety-serious-teae",
+      "cohort": "p660-select-ecog01",
+      "kind": "reported-percentage",
+      "endpoint": "Serious treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "SELECT lenvatinib arm patients with baseline ECOG PS 0 (n = 144) vs baseline ECOG PS 1 (n = 104)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "assessment": "NCI-CTCAE v4.0 serious treatment-emergent adverse events",
+      "groups": [
+        { "group": "Baseline ECOG PS 0", "percent": 41.0, "denominator": 144 },
+        { "group": "Baseline ECOG PS 1", "percent": 60.6, "denominator": 104 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8377516/",
+        "location": "Results, Safety",
+        "text": "Patients with an ECOG PS of 0 had fewer serious TEAEs (41.0%) than did patients with an ECOG PS of 1 (60.6%)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Of the 261 patients in the lenvatinib arm, 144 (55.2%) had a baseline ECOG PS of 0 and 104 (39.8%) had a baseline ECOG PS of 1."
+      }
+    },
+    {
+      "id": "33637020-safety-teae-discont",
+      "cohort": "p660-select-ecog01",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-emergent adverse events leading to lenvatinib discontinuation",
+      "endpointType": "safety",
+      "population": "SELECT lenvatinib arm patients with baseline ECOG PS 0 (n = 144) vs baseline ECOG PS 1 (n = 104)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "post-hoc",
+      "assessment": "Treatment-emergent adverse events leading to lenvatinib discontinuation",
+      "groups": [
+        { "group": "Baseline ECOG PS 0", "percent": 11.1, "denominator": 144 },
+        { "group": "Baseline ECOG PS 1", "percent": 19.2, "denominator": 104 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8377516/",
+        "location": "Results, Safety",
+        "text": "TEAEs led to lenvatinib discontinuation in 11.1% of patients with an ECOG PS of 0 and in 19.2% of patients with an ECOG PS of 1; 73.6% of patients with an ECOG PS of 0 experienced a TEAE resulting in lenvatinib dose reduction, and 59.6% of patients with an ECOG PS of 1 had a TEAE resulting in dose reduction."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Of the 261 patients in the lenvatinib arm, 144 (55.2%) had a baseline ECOG PS of 0 and 104 (39.8%) had a baseline ECOG PS of 1."
+      }
+    }
+  ],
+  "33656542": [
+    {
+      "id": "33656542-pf-mitt-rates",
+      "cohort": "p660-cosmos-dp-mitt",
+      "kind": "observed-proportion",
+      "endpoint": "Grade B/C postoperative pancreatic fistula",
+      "endpointType": "safety",
+      "population": "COSMOS-DP modified intention-to-treat primary endpoint analysis set (combined division n = 154, separate division n = 155)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "modified-intention-to-treat",
+      "assessment": "International Study Group of Postoperative Pancreatic Fistula grade B/C within 6 months after distal pancreatectomy",
+      "groups": [
+        {
+          "group": "Combined division of splenic vein",
+          "numerator": 44,
+          "denominator": 154,
+          "percent": 28.6,
+          "confidenceInterval": { "levelPercent": 95, "lower": 21.6, "upper": 36.4 }
+        },
+        {
+          "group": "Separate division of splenic vein",
+          "numerator": 42,
+          "denominator": 155,
+          "percent": 27.1,
+          "confidenceInterval": { "levelPercent": 95, "lower": 20.3, "upper": 34.8 }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.047,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "prespecifiedAlpha": 0.05,
+        "test": "Farrington and Manning noninferiority test",
+        "testType": "non-inferiority",
+        "margin": 0.09,
+        "marginScale": "risk-difference"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7931136/",
+        "location": "Table 3., Modified ITT set",
+        "text": "Separate division | 155 | 42 | 27.1 (20.3 to 34.8) | −0.014 (−0.114 to 0.085) | 1.108 (0.847 to 1.225) a | .047 b"
+      },
+      "contextHeader": {
+        "location": "Table 3.",
+        "text": "Primary end point | No. | Pancreatic fistula | Difference of proportions (95% CI) | Adjusted odds ratio (95% CI) | P value"
+      },
+      "context": {
+        "location": "Results, Primary End Point; Table 3., Modified ITT set",
+        "text": "Thus, the Farrington and Manning test (noninferiority margin = 0.09) demonstrated the noninferiority of combined division of the splenic vein against separate division regarding the incidence of grade B/C PF. … Combined division | 154 | 44 | 28.6 (21.6 to 36.4)"
+      }
+    },
+    {
+      "id": "33656542-pf-mitt-or",
+      "cohort": "p660-cosmos-dp-mitt",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Grade B/C postoperative pancreatic fistula",
+      "endpointType": "safety",
+      "population": "COSMOS-DP modified intention-to-treat primary endpoint analysis set (combined division n = 154 vs separate division n = 155)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "modified-intention-to-treat",
+      "adjustment": "adjusted",
+      "group": "Combined division of splenic vein",
+      "referenceGroup": "Separate division of splenic vein",
+      "estimate": 1.108,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.847, "upper": 1.225 },
+      "model": {
+        "type": "logistic",
+        "covariates": ["Surgical approach (open vs laparoscopic)", "Thickness of pancreatic parenchyma (>=15 mm vs <15 mm)"]
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7931136/",
+        "location": "Results, Primary End Point",
+        "text": "In the modified intent-to-treat set, the proportion of grade B/C PF in the separate division group was 27.1% (42 of 155), whereas that in the combined division group was 28.6% (44 of 154) (adjusted odds ratio, 1.108; 95% CI, 0.847-1.225; P = .047)."
+      }
+    },
+    {
+      "id": "33656542-pf-pp-rates",
+      "cohort": "p660-cosmos-dp-pp",
+      "kind": "observed-proportion",
+      "endpoint": "Grade B/C postoperative pancreatic fistula",
+      "endpointType": "safety",
+      "population": "COSMOS-DP per-protocol set (combined division n = 133, separate division n = 146)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "assessment": "International Study Group of Postoperative Pancreatic Fistula grade B/C within 6 months after distal pancreatectomy",
+      "groups": [
+        {
+          "group": "Combined division of splenic vein",
+          "numerator": 36,
+          "denominator": 133,
+          "percent": 27.1,
+          "confidenceInterval": { "levelPercent": 95, "lower": 19.7, "upper": 35.5 }
+        },
+        {
+          "group": "Separate division of splenic vein",
+          "numerator": 40,
+          "denominator": 146,
+          "percent": 27.4,
+          "confidenceInterval": { "levelPercent": 95, "lower": 20.3, "upper": 35.4 }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "prespecifiedAlpha": 0.05,
+        "test": "Farrington and Manning noninferiority test",
+        "testType": "non-inferiority",
+        "margin": 0.09,
+        "marginScale": "risk-difference"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7931136/",
+        "location": "Table 3., Per-protocol set",
+        "text": "Separate division | 146 | 40 | 27.4 (20.3 to 35.4) | 0.003 (−0.102 to 0.107) | 1.003 (0.827 to 1.217) a | .03 b"
+      },
+      "contextHeader": {
+        "location": "Table 3.",
+        "text": "Primary end point | No. | Pancreatic fistula | Difference of proportions (95% CI) | Adjusted odds ratio (95% CI) | P value"
+      },
+      "context": {
+        "location": "Results, Primary End Point; Table 3., Per-protocol set",
+        "text": "Thus, the Farrington and Manning test (noninferiority margin = 0.09) demonstrated the noninferiority of combined division of the splenic vein against separate division regarding the incidence of grade B/C PF. … Combined division | 133 | 36 | 27.1 (19.7 to 35.5)"
+      }
+    },
+    {
+      "id": "33656542-hemorrhage-mitt",
+      "cohort": "p660-cosmos-dp-mitt",
+      "kind": "observed-proportion",
+      "endpoint": "Postoperative intra-abdominal hemorrhage",
+      "endpointType": "safety",
+      "population": "COSMOS-DP modified intention-to-treat set (combined division n = 154, separate division n = 155)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "assessment": "International Study Group of Pancreatic Surgeons postoperative intra-abdominal hemorrhage within 6 months",
+      "groups": [
+        { "group": "Combined division of splenic vein", "numerator": 2, "denominator": 154, "percent": 1.3 },
+        { "group": "Separate division of splenic vein", "numerator": 2, "denominator": 155, "percent": 1.3 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.99,
+        "relation": "greater-than",
+        "sidedness": "two-sided",
+        "test": "Fisher exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7931136/",
+        "location": "Table 4., Intra-abdominal hemorrhage",
+        "text": "All | 2 (1.3) | 2 (1.3) | 1.01 (0.07-14.05) c | >.99 d"
+      },
+      "contextHeader": {
+        "location": "Table 4.",
+        "text": "Separate division (n = 155) | Combined division (n = 154)"
+      }
+    },
+    {
+      "id": "33656542-hemorrhage-mitt-or",
+      "cohort": "p660-cosmos-dp-mitt",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Postoperative intra-abdominal hemorrhage",
+      "endpointType": "safety",
+      "population": "COSMOS-DP modified intention-to-treat set (combined division n = 154 vs separate division n = 155)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "adjustment": "unadjusted",
+      "group": "Combined division of splenic vein",
+      "referenceGroup": "Separate division of splenic vein",
+      "estimate": 1.01,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.07, "upper": 14.05 },
+      "hypothesisTest": {
+        "pValue": 0.99,
+        "relation": "greater-than",
+        "sidedness": "two-sided",
+        "test": "Fisher exact test"
+      },
+      "nEvents": 4,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7931136/",
+        "location": "Table 4., Intra-abdominal hemorrhage",
+        "text": "All | 2 (1.3) | 2 (1.3) | 1.01 (0.07-14.05) c | >.99 d"
+      },
+      "contextHeader": {
+        "location": "Table 4.",
+        "text": "Separate division (n = 155) | Combined division (n = 154)"
+      }
+    },
+    {
+      "id": "33656542-complications-mitt",
+      "cohort": "p660-cosmos-dp-mitt",
+      "kind": "reported-percentage",
+      "endpoint": "Postoperative complications",
+      "endpointType": "safety",
+      "population": "COSMOS-DP modified intention-to-treat set (combined division n = 154, separate division n = 155 header; 107/68.6% implies 156)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "assessment": "All postoperative complications within 6 months per Clavien-Dindo classification",
+      "groups": [
+        { "group": "Combined division of splenic vein", "numerator": 101, "denominator": 154, "percent": 65.6 },
+        { "group": "Separate division of splenic vein", "numerator": 107, "percent": 68.6 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.63,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7931136/",
+        "location": "Table 4.",
+        "text": "Complications | 107 (68.6) | 101 (65.6) | 0.87 (0.53-1.44) | .63 d"
+      },
+      "contextHeader": {
+        "location": "Table 4.",
+        "text": "Separate division (n = 155) | Combined division (n = 154)"
+      }
+    },
+    {
+      "id": "33656542-mortality-mitt",
+      "cohort": "p660-cosmos-dp-mitt",
+      "kind": "observed-proportion",
+      "endpoint": "Postoperative mortality",
+      "endpointType": "safety",
+      "population": "COSMOS-DP modified intention-to-treat set (combined division n = 154, separate division n = 155)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "assessment": "Postoperative mortality within 6 months after distal pancreatectomy",
+      "groups": [
+        { "group": "Combined division of splenic vein", "numerator": 0, "denominator": 154 },
+        { "group": "Separate division of splenic vein", "numerator": 0, "denominator": 155 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7931136/",
+        "location": "Table 4.",
+        "text": "Mortality | 0 | 0 | NA | NA"
+      },
+      "contextHeader": {
+        "location": "Table 4.",
+        "text": "Separate division (n = 155) | Combined division (n = 154)"
+      }
+    },
+    {
+      "id": "33656542-intraop-ae-mitt",
+      "cohort": "p660-cosmos-dp-mitt",
+      "kind": "observed-proportion",
+      "endpoint": "Intraoperative adverse events",
+      "endpointType": "safety",
+      "population": "COSMOS-DP modified intention-to-treat set (combined division n = 154, separate division n = 155)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "assessment": "All intraoperative adverse events in the modified intention-to-treat set",
+      "groups": [
+        { "group": "Combined division of splenic vein", "numerator": 6, "denominator": 154, "percent": 3.9 },
+        { "group": "Separate division of splenic vein", "numerator": 4, "denominator": 155, "percent": 2.6 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.54,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7931136/",
+        "location": "Results, Additional Analysis",
+        "text": "The incidence of all adverse events in the combined division group was 3.9% (6 of 154) and that in the separate division group was 2.6% (4 of 155) (odds ratio, 0.65; 95% CI, 0.13-2.82; P = .54)."
+      }
+    },
+    {
+      "id": "33656542-svt-1mo-mitt",
+      "cohort": "p660-cosmos-dp-mitt",
+      "kind": "reported-percentage",
+      "endpoint": "Postoperative splenic vein thrombosis at 1 month",
+      "endpointType": "safety",
+      "population": "COSMOS-DP modified intention-to-treat set with 1-month imaging",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "assessment": "Splenic vein thrombosis at 1 month after surgery",
+      "groups": [
+        { "group": "Combined division of splenic vein", "numerator": 13, "percent": 9.2 },
+        { "group": "Separate division of splenic vein", "numerator": 8, "percent": 5.6 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.27,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7931136/",
+        "location": "Table 4., Splenic vein thrombosis",
+        "text": "1 mo After surgery | 8 (5.6) | 13 (9.2) | 1.70 (0.63-4.89) | .27 d"
+      },
+      "contextHeader": {
+        "location": "Table 4.",
+        "text": "Separate division (n = 155) | Combined division (n = 154)"
+      }
+    },
+    {
+      "id": "33656542-pancreatic-injury-mitt",
+      "cohort": "p660-cosmos-dp-mitt",
+      "kind": "reported-percentage",
+      "endpoint": "Intraoperative pancreatic injury",
+      "endpointType": "safety",
+      "population": "COSMOS-DP modified intention-to-treat set",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "assessment": "Pancreatic crush injury or laceration requiring repair or reresection",
+      "groups": [
+        { "group": "Combined division of splenic vein", "numerator": 9, "percent": 5.9 },
+        { "group": "Separate division of splenic vein", "numerator": 3, "percent": 2.0 }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.14,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7931136/",
+        "location": "Table 4., Incidence of pancreatic injury",
+        "text": "All | 3 (2.0) | 9 (5.9) | 3.09 (0.75-18.12) c | .14 d"
+      },
+      "contextHeader": {
+        "location": "Table 4.",
+        "text": "Separate division (n = 155) | Combined division (n = 154)"
+      }
+    }
+  ],
+  "33677615": [
+    {
+      "kind": "pharmacokinetics",
+      "agent": "mitomycin",
+      "parameter": "cmax",
+      "measure": "Maximum plasma concentration (Cmax) after first UGN-101 instillation",
+      "population": "OLYMPUS pharmacokinetic substudy participants with low-grade upper tract urothelial carcinoma (n = 6)",
+      "specimen": "K2EDTA human plasma",
+      "dose": "Up to 15 mL (60 mg mitomycin) UGN-101 reverse thermal gel instilled via retrograde ureteral catheter",
+      "n": 6,
+      "summary": {
+        "statistic": "mean",
+        "value": 6.24,
+        "spread": { "type": "sd", "value": 4.11 }
+      },
+      "range": { "lower": 2.43, "upper": 12.8 },
+      "unit": "ng/mL",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8110485/",
+        "location": "Table 2",
+        "text": "Mean (SD) | 6.24 (4.11) | 1.79 (1.89) | 20.30 (19.69) | 0.65 (0.28) | 1.27 (0.63) | 13.89 (6.84)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Participant | Cmax (ng/mL) | Tmax (h) | AUC(0–6) (ng h/mL) | λz (h − 1) | t½ (h) | AUCinf (ng h/mL)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Mean Cmax was 6.24 ng/mL (range 2.43–12.80 ng/mL), and mean Tmax was 1.79 h (range 0.50–5.17 h) after instillation."
+      }
+    },
+    {
+      "kind": "pharmacokinetics",
+      "agent": "mitomycin",
+      "parameter": "tmax",
+      "measure": "Time to maximum plasma concentration (Tmax) after first UGN-101 instillation",
+      "population": "OLYMPUS pharmacokinetic substudy participants with low-grade upper tract urothelial carcinoma (n = 6)",
+      "specimen": "K2EDTA human plasma",
+      "dose": "Up to 15 mL (60 mg mitomycin) UGN-101 reverse thermal gel instilled via retrograde ureteral catheter",
+      "n": 6,
+      "summary": {
+        "statistic": "mean",
+        "value": 1.79,
+        "spread": { "type": "sd", "value": 1.89 }
+      },
+      "range": { "lower": 0.5, "upper": 5.17 },
+      "unit": "h",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8110485/",
+        "location": "Table 2",
+        "text": "Mean (SD) | 6.24 (4.11) | 1.79 (1.89) | 20.30 (19.69) | 0.65 (0.28) | 1.27 (0.63) | 13.89 (6.84)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Participant | Cmax (ng/mL) | Tmax (h) | AUC(0–6) (ng h/mL) | λz (h − 1) | t½ (h) | AUCinf (ng h/mL)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Mean Cmax was 6.24 ng/mL (range 2.43–12.80 ng/mL), and mean Tmax was 1.79 h (range 0.50–5.17 h) after instillation."
+      }
+    },
+    {
+      "kind": "pharmacokinetics",
+      "agent": "mitomycin",
+      "parameter": "auc",
+      "measure": "Area under the plasma concentration-time curve from 0 to 6 h (AUC(0-6))",
+      "population": "OLYMPUS pharmacokinetic substudy participants with low-grade upper tract urothelial carcinoma (n = 6)",
+      "specimen": "K2EDTA human plasma",
+      "dose": "Up to 15 mL (60 mg mitomycin) UGN-101 reverse thermal gel instilled via retrograde ureteral catheter",
+      "n": 6,
+      "summary": {
+        "statistic": "mean",
+        "value": 20.3,
+        "spread": { "type": "sd", "value": 19.69 }
+      },
+      "range": { "lower": 5.64, "upper": 58.76 },
+      "unit": "ng h/mL",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8110485/",
+        "location": "Table 2",
+        "text": "Mean (SD) | 6.24 (4.11) | 1.79 (1.89) | 20.30 (19.69) | 0.65 (0.28) | 1.27 (0.63) | 13.89 (6.84)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Participant | Cmax (ng/mL) | Tmax (h) | AUC(0–6) (ng h/mL) | λz (h − 1) | t½ (h) | AUCinf (ng h/mL)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "The mean total systemic exposure to mitomycin up to 6 h post-instillation, AUC(0–6), was 20.30 ng h/mL (range 5.64–58.76 ng h/mL)."
+      }
+    },
+    {
+      "kind": "pharmacokinetics",
+      "agent": "mitomycin",
+      "parameter": "half-life",
+      "measure": "Apparent terminal half-life (t1/2) after first UGN-101 instillation",
+      "population": "OLYMPUS pharmacokinetic substudy participants with evaluable terminal log-linear phase (n = 5 of 6)",
+      "specimen": "K2EDTA human plasma",
+      "dose": "Up to 15 mL (60 mg mitomycin) UGN-101 reverse thermal gel instilled via retrograde ureteral catheter",
+      "summary": {
+        "statistic": "mean",
+        "value": 1.27,
+        "spread": { "type": "sd", "value": 0.63 }
+      },
+      "unit": "h",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8110485/",
+        "location": "Table 2",
+        "text": "Mean (SD) | 6.24 (4.11) | 1.79 (1.89) | 20.30 (19.69) | 0.65 (0.28) | 1.27 (0.63) | 13.89 (6.84)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Participant | Cmax (ng/mL) | Tmax (h) | AUC(0–6) (ng h/mL) | λz (h − 1) | t½ (h) | AUCinf (ng h/mL)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "Participant 6 did not exhibit a terminal log-linear phase in the concentration–time data; therefore, no values for λz, t½, or AUCinf are reported"
+      }
+    },
+    {
+      "kind": "pharmacokinetics",
+      "agent": "mitomycin",
+      "parameter": "auc",
+      "measure": "Area under the plasma concentration-time curve extrapolated to infinity (AUCinf)",
+      "population": "OLYMPUS pharmacokinetic substudy participants with evaluable terminal log-linear phase (n = 5 of 6)",
+      "specimen": "K2EDTA human plasma",
+      "dose": "Up to 15 mL (60 mg mitomycin) UGN-101 reverse thermal gel instilled via retrograde ureteral catheter",
+      "summary": {
+        "statistic": "mean",
+        "value": 13.89,
+        "spread": { "type": "sd", "value": 6.84 }
+      },
+      "unit": "ng h/mL",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8110485/",
+        "location": "Table 2",
+        "text": "Mean (SD) | 6.24 (4.11) | 1.79 (1.89) | 20.30 (19.69) | 0.65 (0.28) | 1.27 (0.63) | 13.89 (6.84)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Participant | Cmax (ng/mL) | Tmax (h) | AUC(0–6) (ng h/mL) | λz (h − 1) | t½ (h) | AUCinf (ng h/mL)"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "Participant 6 did not exhibit a terminal log-linear phase in the concentration–time data; therefore, no values for λz, t½, or AUCinf are reported"
+      }
+    },
+    {
+      "id": "33677615-safety-ureteral-stenosis",
+      "cohort": "p660-olympus-pk",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-related ureteral stenosis",
+      "endpointType": "safety",
+      "population": "OLYMPUS pharmacokinetic substudy participants with low-grade upper tract urothelial carcinoma (n = 6)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "assessment": "MedDRA v19.1 treatment-related ureteral stenosis across repeated UGN-101 instillations",
+      "groups": [
+        { "group": "UGN-101 mitomycin gel", "numerator": 2, "denominator": 6 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8110485/",
+        "location": "Results",
+        "text": "Two patients experienced ureteral stenosis that was considered related to the study drug. In one patient (participant 5), stenosis occurred after 14 instillations of UGN-101, and was considered mild in severity. In the other (participant 6), moderate stenosis occurred after 6 instillations of UGN-101, and recurred after 8 and 10 instillations, leading to hospitalization."
+      },
+      "context": {
+        "location": "Results",
+        "text": "This pharmacokinetic substudy was conducted between April 6, 2017 and March 15, 2018, during which time the six participants enrolled in the study, received their first instillations of UGN-101, and had their blood samples collected, prepared, and shipped to the central laboratory where pharmacokinetic analyses were performed."
+      }
+    },
+    {
+      "id": "33677615-safety-mild-leukopenia",
+      "cohort": "p660-olympus-pk",
+      "kind": "observed-proportion",
+      "endpoint": "Mild leukopenia after UGN-101 instillations",
+      "endpointType": "safety",
+      "population": "OLYMPUS pharmacokinetic substudy participants with low-grade upper tract urothelial carcinoma (n = 6)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "assessment": "MedDRA v19.1 mild leukopenia after 3 instillations of UGN-101",
+      "groups": [
+        { "group": "UGN-101 mitomycin gel", "numerator": 1, "denominator": 6 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8110485/",
+        "location": "Results",
+        "text": "Mild leukopenia (observed as a lymphocyte count equaling 20% of leukocytes) was reported in 1 patient (participant 2) after 3 instillations of UGN-101 (7 days after most recent exposure) but was not considered clinically significant and resolved within one week."
+      },
+      "context": {
+        "location": "Results",
+        "text": "This pharmacokinetic substudy was conducted between April 6, 2017 and March 15, 2018, during which time the six participants enrolled in the study, received their first instillations of UGN-101, and had their blood samples collected, prepared, and shipped to the central laboratory where pharmacokinetic analyses were performed."
+      }
+    }
+  ],
+  "33683917": [
+    {
+      "id": "33683917-orr-itt",
+      "cohort": "p660-unity-nhl-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Overall response rate",
+      "endpointType": "surrogate",
+      "population": "UNITY-NHL umbralisib monotherapy ITT population (MZL n = 69, FL n = 117, SLL n = 22; total N = 208)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "assessment": "Independent review committee Lugano classification complete or partial response",
+      "followUp": { "statistic": "median", "value": 27.7, "unit": "months" },
+      "groups": [
+        { "group": "Umbralisib 800 mg once daily (ITT)", "percent": 47.1, "denominator": 208 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148421/",
+        "location": "RESULTS, Efficacy",
+        "text": "With a median follow-up of 27.7 months (MZL, 27.8 months [range, 22.4-36.1]; FL, 27.5 months [20.9-37.1]; SLL, 29.3 months [22.0-33.8]), the ORR was 47.1% for the ITT population, based on IRC assessment."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "From May 2017 through September 2018, a total of 208 patients with relapsed iNHL were enrolled and treated (MZL [N = 69], FL [N = 117], and SLL [N = 22])."
+      }
+    },
+    {
+      "id": "33683917-orr-mzl",
+      "cohort": "p660-unity-nhl-mzl",
+      "kind": "reported-percentage",
+      "endpoint": "Overall response rate",
+      "endpointType": "surrogate",
+      "population": "UNITY-NHL relapsed or refractory marginal zone lymphoma cohort (N = 69)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "assessment": "Independent review committee Lugano classification complete or partial response",
+      "followUp": { "statistic": "median", "value": 27.8, "unit": "months" },
+      "groups": [
+        {
+          "group": "Umbralisib 800 mg once daily (MZL)",
+          "percent": 49.3,
+          "denominator": 69,
+          "confidenceInterval": { "levelPercent": 95, "lower": 37.0, "upper": 61.6 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148421/",
+        "location": "RESULTS, Efficacy",
+        "text": "With a median follow-up of 27.7 months (MZL, 27.8 months [range, 22.4-36.1]; FL, 27.5 months [20.9-37.1]; SLL, 29.3 months [22.0-33.8]), the ORR was 47.1% for the ITT population, based on IRC assessment. For patients with MZL, FL, and SLL, respectively, ORRs were 49.3% (95% CI, 37.0 to 61.6), 45.3% (95% CI, 36.1 to 54.8), and 50.0% (95% CI, 28.2 to 71.8) (Table 3)."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "From May 2017 through September 2018, a total of 208 patients with relapsed iNHL were enrolled and treated (MZL [N = 69], FL [N = 117], and SLL [N = 22])."
+      }
+    },
+    {
+      "id": "33683917-orr-fl",
+      "cohort": "p660-unity-nhl-fl",
+      "kind": "reported-percentage",
+      "endpoint": "Overall response rate",
+      "endpointType": "surrogate",
+      "population": "UNITY-NHL relapsed or refractory follicular lymphoma cohort (N = 117)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "assessment": "Independent review committee Lugano classification complete or partial response",
+      "followUp": { "statistic": "median", "value": 27.5, "unit": "months" },
+      "groups": [
+        {
+          "group": "Umbralisib 800 mg once daily (FL)",
+          "percent": 45.3,
+          "denominator": 117,
+          "confidenceInterval": { "levelPercent": 95, "lower": 36.1, "upper": 54.8 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148421/",
+        "location": "RESULTS, Efficacy",
+        "text": "With a median follow-up of 27.7 months (MZL, 27.8 months [range, 22.4-36.1]; FL, 27.5 months [20.9-37.1]; SLL, 29.3 months [22.0-33.8]), the ORR was 47.1% for the ITT population, based on IRC assessment. For patients with MZL, FL, and SLL, respectively, ORRs were 49.3% (95% CI, 37.0 to 61.6), 45.3% (95% CI, 36.1 to 54.8), and 50.0% (95% CI, 28.2 to 71.8) (Table 3)."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "From May 2017 through September 2018, a total of 208 patients with relapsed iNHL were enrolled and treated (MZL [N = 69], FL [N = 117], and SLL [N = 22])."
+      }
+    },
+    {
+      "id": "33683917-orr-sll",
+      "cohort": "p660-unity-nhl-sll",
+      "kind": "reported-percentage",
+      "endpoint": "Overall response rate",
+      "endpointType": "surrogate",
+      "population": "UNITY-NHL relapsed or refractory small lymphocytic lymphoma cohort (N = 22)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "assessment": "Independent review committee Lugano classification complete or partial response",
+      "followUp": { "statistic": "median", "value": 29.3, "unit": "months" },
+      "groups": [
+        {
+          "group": "Umbralisib 800 mg once daily (SLL)",
+          "percent": 50.0,
+          "denominator": 22,
+          "confidenceInterval": { "levelPercent": 95, "lower": 28.2, "upper": 71.8 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148421/",
+        "location": "RESULTS, Efficacy",
+        "text": "With a median follow-up of 27.7 months (MZL, 27.8 months [range, 22.4-36.1]; FL, 27.5 months [20.9-37.1]; SLL, 29.3 months [22.0-33.8]), the ORR was 47.1% for the ITT population, based on IRC assessment. For patients with MZL, FL, and SLL, respectively, ORRs were 49.3% (95% CI, 37.0 to 61.6), 45.3% (95% CI, 36.1 to 54.8), and 50.0% (95% CI, 28.2 to 71.8) (Table 3)."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "From May 2017 through September 2018, a total of 208 patients with relapsed iNHL were enrolled and treated (MZL [N = 69], FL [N = 117], and SLL [N = 22])."
+      }
+    },
+    {
+      "id": "33683917-cr-mzl",
+      "cohort": "p660-unity-nhl-mzl",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response rate",
+      "endpointType": "surrogate",
+      "population": "UNITY-NHL relapsed or refractory marginal zone lymphoma cohort (N = 69)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "assessment": "Independent review committee Lugano classification complete response",
+      "groups": [
+        { "group": "Umbralisib 800 mg once daily (MZL)", "numerator": 11, "denominator": 69, "percent": 15.9 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148421/",
+        "location": "RESULTS, Efficacy",
+        "text": "CR was seen in 11 (15.9%), 6 (5.1%), and 1 (4.5%) patient with MZL, FL, and SLL, respectively."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "From May 2017 through September 2018, a total of 208 patients with relapsed iNHL were enrolled and treated (MZL [N = 69], FL [N = 117], and SLL [N = 22])."
+      }
+    },
+    {
+      "id": "33683917-cr-fl",
+      "cohort": "p660-unity-nhl-fl",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response rate",
+      "endpointType": "surrogate",
+      "population": "UNITY-NHL relapsed or refractory follicular lymphoma cohort (N = 117)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "assessment": "Independent review committee Lugano classification complete response",
+      "groups": [
+        { "group": "Umbralisib 800 mg once daily (FL)", "numerator": 6, "denominator": 117, "percent": 5.1 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148421/",
+        "location": "RESULTS, Efficacy",
+        "text": "CR was seen in 11 (15.9%), 6 (5.1%), and 1 (4.5%) patient with MZL, FL, and SLL, respectively."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "From May 2017 through September 2018, a total of 208 patients with relapsed iNHL were enrolled and treated (MZL [N = 69], FL [N = 117], and SLL [N = 22])."
+      }
+    },
+    {
+      "id": "33683917-cr-sll",
+      "cohort": "p660-unity-nhl-sll",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response rate",
+      "endpointType": "surrogate",
+      "population": "UNITY-NHL relapsed or refractory small lymphocytic lymphoma cohort (N = 22)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "assessment": "Independent review committee Lugano classification complete response",
+      "groups": [
+        { "group": "Umbralisib 800 mg once daily (SLL)", "numerator": 1, "denominator": 22, "percent": 4.5 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148421/",
+        "location": "RESULTS, Efficacy",
+        "text": "CR was seen in 11 (15.9%), 6 (5.1%), and 1 (4.5%) patient with MZL, FL, and SLL, respectively."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "From May 2017 through September 2018, a total of 208 patients with relapsed iNHL were enrolled and treated (MZL [N = 69], FL [N = 117], and SLL [N = 22])."
+      }
+    },
+    {
+      "id": "33683917-pfs-median-mzl",
+      "cohort": "p660-unity-nhl-mzl",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "UNITY-NHL relapsed or refractory marginal zone lymphoma cohort (N = 69)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "registration",
+      "followUp": { "statistic": "median", "value": 27.8, "unit": "months" },
+      "groups": [
+        {
+          "group": "Umbralisib 800 mg once daily (MZL)",
+          "n": 69,
+          "median": "not-reached",
+          "confidenceInterval": { "levelPercent": 95, "lower": 12.1, "upper": "not-estimable" }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148421/",
+        "location": "RESULTS, Efficacy",
+        "text": "The median PFS was not reached for patients with MZL (95% CI, 12.1 to not estimable) and was 10.6 months (95% CI, 7.2 to 13.7) for patients with FL and 20.9 months (95% CI, 7.4 to 24.1) for patients with SLL (Fig 2)."
+      },
+      "context": {
+        "location": "RESULTS and Efficacy",
+        "text": "From May 2017 through September 2018, a total of 208 patients with relapsed iNHL were enrolled and treated (MZL [N = 69], FL [N = 117], and SLL [N = 22]). … With a median follow-up of 27.7 months (MZL, 27.8 months [range, 22.4-36.1]; FL, 27.5 months [20.9-37.1]; SLL, 29.3 months [22.0-33.8]), the ORR was 47.1% for the ITT population, based on IRC assessment."
+      }
+    },
+    {
+      "id": "33683917-pfs-median-fl",
+      "cohort": "p660-unity-nhl-fl",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "UNITY-NHL relapsed or refractory follicular lymphoma cohort (N = 117)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "registration",
+      "followUp": { "statistic": "median", "value": 27.5, "unit": "months" },
+      "groups": [
+        {
+          "group": "Umbralisib 800 mg once daily (FL)",
+          "n": 117,
+          "median": 10.6,
+          "confidenceInterval": { "levelPercent": 95, "lower": 7.2, "upper": 13.7 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148421/",
+        "location": "RESULTS, Efficacy",
+        "text": "The median PFS was not reached for patients with MZL (95% CI, 12.1 to not estimable) and was 10.6 months (95% CI, 7.2 to 13.7) for patients with FL and 20.9 months (95% CI, 7.4 to 24.1) for patients with SLL (Fig 2)."
+      },
+      "context": {
+        "location": "RESULTS and Efficacy",
+        "text": "From May 2017 through September 2018, a total of 208 patients with relapsed iNHL were enrolled and treated (MZL [N = 69], FL [N = 117], and SLL [N = 22]). … With a median follow-up of 27.7 months (MZL, 27.8 months [range, 22.4-36.1]; FL, 27.5 months [20.9-37.1]; SLL, 29.3 months [22.0-33.8]), the ORR was 47.1% for the ITT population, based on IRC assessment."
+      }
+    },
+    {
+      "id": "33683917-pfs-median-sll",
+      "cohort": "p660-unity-nhl-sll",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "UNITY-NHL relapsed or refractory small lymphocytic lymphoma cohort (N = 22)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "registration",
+      "followUp": { "statistic": "median", "value": 29.3, "unit": "months" },
+      "groups": [
+        {
+          "group": "Umbralisib 800 mg once daily (SLL)",
+          "n": 22,
+          "median": 20.9,
+          "confidenceInterval": { "levelPercent": 95, "lower": 7.4, "upper": 24.1 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148421/",
+        "location": "RESULTS, Efficacy",
+        "text": "The median PFS was not reached for patients with MZL (95% CI, 12.1 to not estimable) and was 10.6 months (95% CI, 7.2 to 13.7) for patients with FL and 20.9 months (95% CI, 7.4 to 24.1) for patients with SLL (Fig 2)."
+      },
+      "context": {
+        "location": "RESULTS and Efficacy",
+        "text": "From May 2017 through September 2018, a total of 208 patients with relapsed iNHL were enrolled and treated (MZL [N = 69], FL [N = 117], and SLL [N = 22]). … With a median follow-up of 27.7 months (MZL, 27.8 months [range, 22.4-36.1]; FL, 27.5 months [20.9-37.1]; SLL, 29.3 months [22.0-33.8]), the ORR was 47.1% for the ITT population, based on IRC assessment."
+      }
+    },
+    {
+      "id": "33683917-pfs-2y-mzl",
+      "cohort": "p660-unity-nhl-mzl",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "UNITY-NHL relapsed or refractory marginal zone lymphoma cohort (N = 69)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "landmark": { "value": 2, "unit": "years" },
+      "timeOrigin": "registration",
+      "followUp": { "statistic": "median", "value": 27.8, "unit": "months" },
+      "groups": [
+        { "group": "Umbralisib 800 mg once daily (MZL)", "percent": 50.5, "n": 69 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148421/",
+        "location": "RESULTS, Efficacy",
+        "text": "At 2 years, 50.5%, 18.1%, and 31.3% of patients with MZL, FL, and SLL remained progression free, respectively (Data Supplement)."
+      },
+      "context": {
+        "location": "RESULTS and Efficacy",
+        "text": "From May 2017 through September 2018, a total of 208 patients with relapsed iNHL were enrolled and treated (MZL [N = 69], FL [N = 117], and SLL [N = 22]). … With a median follow-up of 27.7 months (MZL, 27.8 months [range, 22.4-36.1]; FL, 27.5 months [20.9-37.1]; SLL, 29.3 months [22.0-33.8]), the ORR was 47.1% for the ITT population, based on IRC assessment."
+      }
+    },
+    {
+      "id": "33683917-pfs-2y-fl",
+      "cohort": "p660-unity-nhl-fl",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "UNITY-NHL relapsed or refractory follicular lymphoma cohort (N = 117)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "landmark": { "value": 2, "unit": "years" },
+      "timeOrigin": "registration",
+      "followUp": { "statistic": "median", "value": 27.5, "unit": "months" },
+      "groups": [
+        { "group": "Umbralisib 800 mg once daily (FL)", "percent": 18.1, "n": 117 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148421/",
+        "location": "RESULTS, Efficacy",
+        "text": "At 2 years, 50.5%, 18.1%, and 31.3% of patients with MZL, FL, and SLL remained progression free, respectively (Data Supplement)."
+      },
+      "context": {
+        "location": "RESULTS and Efficacy",
+        "text": "From May 2017 through September 2018, a total of 208 patients with relapsed iNHL were enrolled and treated (MZL [N = 69], FL [N = 117], and SLL [N = 22]). … With a median follow-up of 27.7 months (MZL, 27.8 months [range, 22.4-36.1]; FL, 27.5 months [20.9-37.1]; SLL, 29.3 months [22.0-33.8]), the ORR was 47.1% for the ITT population, based on IRC assessment."
+      }
+    },
+    {
+      "id": "33683917-pfs-2y-sll",
+      "cohort": "p660-unity-nhl-sll",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "UNITY-NHL relapsed or refractory small lymphocytic lymphoma cohort (N = 22)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "landmark": { "value": 2, "unit": "years" },
+      "timeOrigin": "registration",
+      "followUp": { "statistic": "median", "value": 29.3, "unit": "months" },
+      "groups": [
+        { "group": "Umbralisib 800 mg once daily (SLL)", "percent": 31.3, "n": 22 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148421/",
+        "location": "RESULTS, Efficacy",
+        "text": "At 2 years, 50.5%, 18.1%, and 31.3% of patients with MZL, FL, and SLL remained progression free, respectively (Data Supplement)."
+      },
+      "context": {
+        "location": "RESULTS and Efficacy",
+        "text": "From May 2017 through September 2018, a total of 208 patients with relapsed iNHL were enrolled and treated (MZL [N = 69], FL [N = 117], and SLL [N = 22]). … With a median follow-up of 27.7 months (MZL, 27.8 months [range, 22.4-36.1]; FL, 27.5 months [20.9-37.1]; SLL, 29.3 months [22.0-33.8]), the ORR was 47.1% for the ITT population, based on IRC assessment."
+      }
+    },
+    {
+      "id": "33683917-safety-any-teae",
+      "cohort": "p660-unity-nhl-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Any-grade treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "UNITY-NHL umbralisib monotherapy ITT/safety population (N = 208)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "NCI-CTCAE v4.0 treatment-emergent adverse events",
+      "followUp": { "statistic": "median", "value": 21.4, "unit": "months" },
+      "groups": [
+        { "group": "Umbralisib 800 mg once daily", "numerator": 207, "denominator": 208, "percent": 99.5 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148421/",
+        "location": "RESULTS, Safety",
+        "text": "Overall, 207 of 208 patients (99.5%) experienced TEAEs, of which 53.4% had ≥ 1 grade ≥ 3 event."
+      },
+      "context": {
+        "location": "RESULTS, Safety",
+        "text": "Safety data were collected through January 1, 2020, corresponding to a median follow-up of 21.4 months (range, 14.6-30.8)."
+      }
+    },
+    {
+      "id": "33683917-safety-g3plus-teae",
+      "cohort": "p660-unity-nhl-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Grade ≥3 treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "UNITY-NHL umbralisib monotherapy ITT/safety population (N = 208)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "NCI-CTCAE v4.0 grade 3 or higher treatment-emergent adverse events",
+      "adverseEventGrade": { "minimum": 3 },
+      "followUp": { "statistic": "median", "value": 21.4, "unit": "months" },
+      "groups": [
+        { "group": "Umbralisib 800 mg once daily", "percent": 53.4, "denominator": 208 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148421/",
+        "location": "RESULTS, Safety",
+        "text": "Overall, 207 of 208 patients (99.5%) experienced TEAEs, of which 53.4% had ≥ 1 grade ≥ 3 event."
+      },
+      "context": {
+        "location": "RESULTS, Safety",
+        "text": "Safety data were collected through January 1, 2020, corresponding to a median follow-up of 21.4 months (range, 14.6-30.8)."
+      }
+    },
+    {
+      "id": "33683917-safety-serious-teae",
+      "cohort": "p660-unity-nhl-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Serious treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "UNITY-NHL umbralisib monotherapy ITT/safety population (N = 208)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "NCI-CTCAE v4.0 serious treatment-emergent adverse events",
+      "followUp": { "statistic": "median", "value": 21.4, "unit": "months" },
+      "groups": [
+        { "group": "Umbralisib 800 mg once daily", "numerator": 63, "denominator": 208, "percent": 30.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148421/",
+        "location": "RESULTS, Safety",
+        "text": "Overall, serious TEAEs were reported in 63 patients (30.3%), with grade ≥ 3 serious TEAEs reported in 54 patients (26.0%)."
+      },
+      "context": {
+        "location": "RESULTS and Safety",
+        "text": "From May 2017 through September 2018, a total of 208 patients with relapsed iNHL were enrolled and treated (MZL [N = 69], FL [N = 117], and SLL [N = 22]). … Safety data were collected through January 1, 2020, corresponding to a median follow-up of 21.4 months (range, 14.6-30.8)."
+      }
+    },
+    {
+      "id": "33683917-safety-discont-teae",
+      "cohort": "p660-unity-nhl-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-emergent adverse events leading to umbralisib discontinuation",
+      "endpointType": "safety",
+      "population": "UNITY-NHL umbralisib monotherapy ITT/safety population (N = 208)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent adverse events leading to umbralisib discontinuation",
+      "followUp": { "statistic": "median", "value": 21.4, "unit": "months" },
+      "groups": [
+        { "group": "Umbralisib 800 mg once daily", "numerator": 32, "denominator": 208, "percent": 15.4 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148421/",
+        "location": "RESULTS, Safety",
+        "text": "TEAEs led to umbralisib discontinuation in 32 patients (15.4%); 31 of these (14.9%) discontinued because of a treatment-related AE."
+      },
+      "context": {
+        "location": "RESULTS and Safety",
+        "text": "From May 2017 through September 2018, a total of 208 patients with relapsed iNHL were enrolled and treated (MZL [N = 69], FL [N = 117], and SLL [N = 22]). … Safety data were collected through January 1, 2020, corresponding to a median follow-up of 21.4 months (range, 14.6-30.8)."
+      }
+    },
+    {
+      "id": "33683917-safety-discont-trae",
+      "cohort": "p660-unity-nhl-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-related adverse events leading to umbralisib discontinuation",
+      "endpointType": "safety",
+      "population": "UNITY-NHL umbralisib monotherapy ITT/safety population (N = 208)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-related adverse events leading to umbralisib discontinuation",
+      "followUp": { "statistic": "median", "value": 21.4, "unit": "months" },
+      "groups": [
+        { "group": "Umbralisib 800 mg once daily", "numerator": 31, "denominator": 208, "percent": 14.9 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148421/",
+        "location": "RESULTS, Safety",
+        "text": "TEAEs led to umbralisib discontinuation in 32 patients (15.4%); 31 of these (14.9%) discontinued because of a treatment-related AE."
+      },
+      "context": {
+        "location": "RESULTS and Safety",
+        "text": "From May 2017 through September 2018, a total of 208 patients with relapsed iNHL were enrolled and treated (MZL [N = 69], FL [N = 117], and SLL [N = 22]). … Safety data were collected through January 1, 2020, corresponding to a median follow-up of 21.4 months (range, 14.6-30.8)."
+      }
+    },
+    {
+      "id": "33683917-safety-g3plus-neutropenia",
+      "cohort": "p660-unity-nhl-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Grade ≥3 neutropenia",
+      "endpointType": "safety",
+      "population": "UNITY-NHL umbralisib monotherapy ITT/safety population (N = 208)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "NCI-CTCAE v4.0 grade 3 or higher neutropenia",
+      "adverseEventGrade": { "minimum": 3 },
+      "followUp": { "statistic": "median", "value": 21.4, "unit": "months" },
+      "groups": [
+        { "group": "Umbralisib 800 mg once daily", "percent": 11.5, "denominator": 208 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148421/",
+        "location": "RESULTS, Safety",
+        "text": "The only grade ≥ 3 AEs that occurred in ≥ 10% of patients were neutropenia (11.5%) and diarrhea (10.1%; all grade 3)."
+      },
+      "context": {
+        "location": "RESULTS and Safety",
+        "text": "From May 2017 through September 2018, a total of 208 patients with relapsed iNHL were enrolled and treated (MZL [N = 69], FL [N = 117], and SLL [N = 22]). … Safety data were collected through January 1, 2020, corresponding to a median follow-up of 21.4 months (range, 14.6-30.8)."
+      }
+    },
+    {
+      "id": "33683917-safety-g3plus-diarrhea",
+      "cohort": "p660-unity-nhl-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 diarrhea",
+      "endpointType": "safety",
+      "population": "UNITY-NHL umbralisib monotherapy ITT/safety population (N = 208)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "NCI-CTCAE v4.0 grade 3 diarrhea",
+      "adverseEventGrade": { "minimum": 3, "maximum": 3 },
+      "followUp": { "statistic": "median", "value": 21.4, "unit": "months" },
+      "groups": [
+        { "group": "Umbralisib 800 mg once daily", "percent": 10.1, "denominator": 208 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148421/",
+        "location": "RESULTS, Safety",
+        "text": "The only grade ≥ 3 AEs that occurred in ≥ 10% of patients were neutropenia (11.5%) and diarrhea (10.1%; all grade 3)."
+      },
+      "context": {
+        "location": "RESULTS and Safety",
+        "text": "From May 2017 through September 2018, a total of 208 patients with relapsed iNHL were enrolled and treated (MZL [N = 69], FL [N = 117], and SLL [N = 22]). … Safety data were collected through January 1, 2020, corresponding to a median follow-up of 21.4 months (range, 14.6-30.8)."
+      }
+    },
+    {
+      "id": "33683917-safety-g3plus-alt",
+      "cohort": "p660-unity-nhl-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Grade ≥3 ALT elevation",
+      "endpointType": "safety",
+      "population": "UNITY-NHL umbralisib monotherapy ITT/safety population (N = 208)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "NCI-CTCAE v4.0 grade 3 or higher ALT elevation",
+      "adverseEventGrade": { "minimum": 3 },
+      "followUp": { "statistic": "median", "value": 21.4, "unit": "months" },
+      "groups": [
+        { "group": "Umbralisib 800 mg once daily", "percent": 6.7, "denominator": 208 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148421/",
+        "location": "RESULTS, Safety",
+        "text": "Elevated levels of ALT and AST were observed in 20.2% (grade ≥ 3 in 6.7%) and 18.8% (grade ≥ 3 in 7.2%) of patients, respectively."
+      },
+      "context": {
+        "location": "RESULTS and Safety",
+        "text": "From May 2017 through September 2018, a total of 208 patients with relapsed iNHL were enrolled and treated (MZL [N = 69], FL [N = 117], and SLL [N = 22]). … Safety data were collected through January 1, 2020, corresponding to a median follow-up of 21.4 months (range, 14.6-30.8)."
+      }
+    },
+    {
+      "id": "33683917-safety-g3plus-ast",
+      "cohort": "p660-unity-nhl-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Grade ≥3 AST elevation",
+      "endpointType": "safety",
+      "population": "UNITY-NHL umbralisib monotherapy ITT/safety population (N = 208)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "NCI-CTCAE v4.0 grade 3 or higher AST elevation",
+      "adverseEventGrade": { "minimum": 3 },
+      "followUp": { "statistic": "median", "value": 21.4, "unit": "months" },
+      "groups": [
+        { "group": "Umbralisib 800 mg once daily", "percent": 7.2, "denominator": 208 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148421/",
+        "location": "RESULTS, Safety",
+        "text": "Elevated levels of ALT and AST were observed in 20.2% (grade ≥ 3 in 6.7%) and 18.8% (grade ≥ 3 in 7.2%) of patients, respectively."
+      },
+      "context": {
+        "location": "RESULTS and Safety",
+        "text": "From May 2017 through September 2018, a total of 208 patients with relapsed iNHL were enrolled and treated (MZL [N = 69], FL [N = 117], and SLL [N = 22]). … Safety data were collected through January 1, 2020, corresponding to a median follow-up of 21.4 months (range, 14.6-30.8)."
+      }
+    },
+    {
+      "id": "33683917-safety-dose-reduction",
+      "cohort": "p660-unity-nhl-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-emergent adverse events leading to dose reduction",
+      "endpointType": "safety",
+      "population": "UNITY-NHL umbralisib monotherapy ITT/safety population (N = 208)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent adverse events leading to umbralisib dose reduction",
+      "followUp": { "statistic": "median", "value": 21.4, "unit": "months" },
+      "groups": [
+        { "group": "Umbralisib 800 mg once daily", "numerator": 24, "denominator": 208, "percent": 11.5 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148421/",
+        "location": "RESULTS, Safety",
+        "text": "TEAEs leading to dose reductions occurred in 24 (11.5%) patients; an umbralisib-related TEAE led to a dose reduction in 9.6% of patients."
+      },
+      "context": {
+        "location": "RESULTS and Safety",
+        "text": "From May 2017 through September 2018, a total of 208 patients with relapsed iNHL were enrolled and treated (MZL [N = 69], FL [N = 117], and SLL [N = 22]). … Safety data were collected through January 1, 2020, corresponding to a median follow-up of 21.4 months (range, 14.6-30.8)."
+      }
+    }
+  ]
+}

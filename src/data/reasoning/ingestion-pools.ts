@@ -397,3 +397,4 @@ import { poolPembroVaccine202612 } from "./ingestion-backfill-pembro-vaccine-202
 import { pool569 } from "./ingestion-backfill-pool569-trials-2026-12-19"; ingestionPools.push(pool569);
 import { pool570 } from "./ingestion-backfill-pool570-trials-2026-12-19"; ingestionPools.push(pool570);
 import { pool571 } from "./ingestion-backfill-pool571-trials-2026-12-19"; ingestionPools.push(pool571);
+import { pool574 } from "./ingestion-backfill-pool574-icon8-ispy2-2026-12"; ingestionPools.push(pool574);

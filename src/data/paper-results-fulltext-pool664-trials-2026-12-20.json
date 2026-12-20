@@ -1,0 +1,2188 @@
+{
+  "33891472": [
+    {
+      "id": "33891472-pfs-itt-hr",
+      "cohort": "p664-imagyn050-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival by investigator assessment (ITT)",
+      "endpointType": "clinical",
+      "population": "IMagyn050 intention-to-treat population: newly diagnosed FIGO stage III or IV ovarian, fallopian tube, or primary peritoneal cancer (atezolizumab n = 651 vs placebo n = 650, both with bevacizumab, paclitaxel, and carboplatin)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "local",
+      "nAnalysed": 1301,
+      "nEvents": 664,
+      "group": "Atezolizumab plus bevacizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus bevacizumab plus chemotherapy",
+      "estimate": 0.92,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.79,
+        "upper": 1.07
+      },
+      "hypothesisTest": {
+        "pValue": 0.28,
+        "relation": "equal",
+        "prespecifiedAlpha": 0.002,
+        "sidedness": "two-sided",
+        "test": "stratified log-rank",
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189598/",
+        "location": "RESULTS",
+        "text": "The primary PFS analysis was performed after 664 PFS events had been recorded in the ITT population (323 [50%] atezolizumab-treated patients and 341 [52%] placebo-treated patients). The median PFS was 19.5 months (95% CI, 18.1 to 20.8) with atezolizumab versus 18.4 months (95% CI, 17.2 to 19.8) with placebo. The HR for PFS in the ITT population was 0.92 (95% CI, 0.79 to 1.07, stratified log-rank P = .28), which did not reach statistical significance (Fig 2A)."
+      },
+      "context": {
+        "location": "METHODS › Statistical Analysis; RESULTS",
+        "text": "PFS was tested in parallel in the PD-L1–positive and ITT populations (two-sided P = .002); … Between March 8, 2017, and March 26, 2019, 1,301 patients were enrolled and randomly assigned: 651 to atezolizumab plus bevacizumab plus chemotherapy and 650 to placebo plus bevacizumab plus chemotherapy; of these, 784 (60%) had PD-L1–positive tumors. … At the data cutoff for the primary analysis (March 30, 2020), the median duration of follow-up was 19.9 months (interquartile range [IQR], 15.1-23.6 months) in the atezolizumab group and 19.8 months (IQR, 15.4-23.5 months) in the placebo group."
+      }
+    },
+    {
+      "id": "33891472-pfs-itt-median",
+      "cohort": "p664-imagyn050-itt",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "endpoint": "Progression-free survival by investigator assessment (ITT)",
+      "endpointType": "clinical",
+      "population": "IMagyn050 intention-to-treat population: newly diagnosed FIGO stage III or IV ovarian, fallopian tube, or primary peritoneal cancer",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "local",
+      "nAnalysed": 1301,
+      "nEvents": 664,
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab plus chemotherapy",
+          "n": 651,
+          "median": 19.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 18.1,
+            "upper": 20.8
+          }
+        },
+        {
+          "group": "Placebo plus bevacizumab plus chemotherapy",
+          "n": 650,
+          "median": 18.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 17.2,
+            "upper": 19.8
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189598/",
+        "location": "RESULTS",
+        "text": "The primary PFS analysis was performed after 664 PFS events had been recorded in the ITT population (323 [50%] atezolizumab-treated patients and 341 [52%] placebo-treated patients). The median PFS was 19.5 months (95% CI, 18.1 to 20.8) with atezolizumab versus 18.4 months (95% CI, 17.2 to 19.8) with placebo."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "Between March 8, 2017, and March 26, 2019, 1,301 patients were enrolled and randomly assigned: 651 to atezolizumab plus bevacizumab plus chemotherapy and 650 to placebo plus bevacizumab plus chemotherapy; of these, 784 (60%) had PD-L1–positive tumors."
+      }
+    },
+    {
+      "id": "33891472-pfs-pdl1-hr",
+      "cohort": "p664-imagyn050-pdl1",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival by investigator assessment (PD-L1-positive IC >= 1%)",
+      "endpointType": "clinical",
+      "population": "IMagyn050 PD-L1-positive population (VENTANA SP142 IC >= 1%, n = 784)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "local",
+      "nAnalysed": 784,
+      "nEvents": 366,
+      "group": "Atezolizumab plus bevacizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus bevacizumab plus chemotherapy",
+      "estimate": 0.8,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.65,
+        "upper": 0.99
+      },
+      "hypothesisTest": {
+        "pValue": 0.038,
+        "relation": "equal",
+        "prespecifiedAlpha": 0.002,
+        "sidedness": "two-sided",
+        "test": "stratified log-rank",
+        "testType": "superiority"
+      },
+      "subgroup": {
+        "definition": "PD-L1-positive immune cells >= 1% by VENTANA SP142",
+        "basis": "measured-characteristic",
+        "containedIn": "IMagyn050 intention-to-treat population"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189598/",
+        "location": "RESULTS",
+        "text": "In the PD-L1–positive population, a total of 366 patients had PFS events (167 [43%] atezolizumab-treated and 199 [51%] placebo-treated patients). The median PFS was 20.8 months (95% CI, 19.1 to 24.2) with atezolizumab versus 18.5 months (95% CI, 16.6 to 21.4) with placebo. The HR for PFS in the PD-L1–positive population was 0.80 (95% CI, 0.65 to 0.99; stratified log-rank P = .038), which did not reach statistical significance (Fig 2B)."
+      },
+      "context": {
+        "location": "METHODS › Statistical Analysis; RESULTS",
+        "text": "PFS was tested in parallel in the PD-L1–positive and ITT populations (two-sided P = .002); … Between March 8, 2017, and March 26, 2019, 1,301 patients were enrolled and randomly assigned: 651 to atezolizumab plus bevacizumab plus chemotherapy and 650 to placebo plus bevacizumab plus chemotherapy; of these, 784 (60%) had PD-L1–positive tumors. … In the PD-L1–positive population, the median duration of follow-up was 19.6 months (IQR, 15.1-23.2 months) versus 19.4 months (IQR, 15.4-23.4 months), respectively."
+      }
+    },
+    {
+      "id": "33891472-pfs-pdl1-median",
+      "cohort": "p664-imagyn050-pdl1",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "endpoint": "Progression-free survival by investigator assessment (PD-L1-positive IC >= 1%)",
+      "endpointType": "clinical",
+      "population": "IMagyn050 PD-L1-positive population (VENTANA SP142 IC >= 1%, n = 784)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "local",
+      "nAnalysed": 784,
+      "nEvents": 366,
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab plus chemotherapy",
+          "median": 20.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 19.1,
+            "upper": 24.2
+          }
+        },
+        {
+          "group": "Placebo plus bevacizumab plus chemotherapy",
+          "median": 18.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 16.6,
+            "upper": 21.4
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "PD-L1-positive immune cells >= 1% by VENTANA SP142",
+        "basis": "measured-characteristic",
+        "containedIn": "IMagyn050 intention-to-treat population"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189598/",
+        "location": "RESULTS",
+        "text": "In the PD-L1–positive population, a total of 366 patients had PFS events (167 [43%] atezolizumab-treated and 199 [51%] placebo-treated patients). The median PFS was 20.8 months (95% CI, 19.1 to 24.2) with atezolizumab versus 18.5 months (95% CI, 16.6 to 21.4) with placebo."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "Between March 8, 2017, and March 26, 2019, 1,301 patients were enrolled and randomly assigned: 651 to atezolizumab plus bevacizumab plus chemotherapy and 650 to placebo plus bevacizumab plus chemotherapy; of these, 784 (60%) had PD-L1–positive tumors."
+      }
+    },
+    {
+      "id": "33891472-os-itt-2y",
+      "cohort": "p664-imagyn050-itt",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "endpoint": "Overall survival at 2 years (interim, ITT)",
+      "endpointType": "clinical",
+      "population": "IMagyn050 intention-to-treat population (n = 1,301; immature interim analysis with 219 deaths, 17%)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 1301,
+      "nEvents": 219,
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab plus chemotherapy",
+          "n": 651,
+          "percent": 81,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 77,
+            "upper": 84
+          }
+        },
+        {
+          "group": "Placebo plus bevacizumab plus chemotherapy",
+          "n": 650,
+          "percent": 79,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 75,
+            "upper": 83
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189598/",
+        "location": "RESULTS",
+        "text": "The OS results were immature at the data cutoff for the primary PFS analysis. Deaths had been recorded in 219 patients (17%) in the ITT population and 116 (15%) in the PD-L1–positive population (Figs 2C and 2D). Two-year OS rates were 81% (95% CI, 77 to 84) in atezolizumab-treated patients and 79% (95% CI, 75 to 83) in placebo-treated patients in the ITT population."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "Between March 8, 2017, and March 26, 2019, 1,301 patients were enrolled and randomly assigned: 651 to atezolizumab plus bevacizumab plus chemotherapy and 650 to placebo plus bevacizumab plus chemotherapy; of these, 784 (60%) had PD-L1–positive tumors."
+      }
+    },
+    {
+      "id": "33891472-os-pdl1-2y",
+      "cohort": "p664-imagyn050-pdl1",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "endpoint": "Overall survival at 2 years (interim, PD-L1-positive IC >= 1%)",
+      "endpointType": "clinical",
+      "population": "IMagyn050 PD-L1-positive population (n = 784; immature interim analysis with 116 deaths, 15%)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 784,
+      "nEvents": 116,
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab plus chemotherapy",
+          "percent": 82,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 77,
+            "upper": 87
+          }
+        },
+        {
+          "group": "Placebo plus bevacizumab plus chemotherapy",
+          "percent": 83,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 78,
+            "upper": 87
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "PD-L1-positive immune cells >= 1% by VENTANA SP142",
+        "basis": "measured-characteristic",
+        "containedIn": "IMagyn050 intention-to-treat population"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189598/",
+        "location": "RESULTS",
+        "text": "Deaths had been recorded in 219 patients (17%) in the ITT population and 116 (15%) in the PD-L1–positive population (Figs 2C and 2D). Two-year OS rates were 81% (95% CI, 77 to 84) in atezolizumab-treated patients and 79% (95% CI, 75 to 83) in placebo-treated patients in the ITT population. In the PD-L1–positive population, 2-year OS rates were 82% (95% CI, 77 to 87) with atezolizumab versus 83% (95% CI, 78 to 87) with placebo."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "Between March 8, 2017, and March 26, 2019, 1,301 patients were enrolled and randomly assigned: 651 to atezolizumab plus bevacizumab plus chemotherapy and 650 to placebo plus bevacizumab plus chemotherapy; of these, 784 (60%) had PD-L1–positive tumors."
+      }
+    },
+    {
+      "id": "33891472-orr-itt",
+      "cohort": "p664-imagyn050-resp-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response rate (ITT response-evaluable)",
+      "endpointType": "surrogate",
+      "population": "IMagyn050 response-evaluable ITT patients with measurable residual disease after primary surgery (atezolizumab n = 251 vs placebo n = 239)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "Confirmed complete or partial response per RECIST v1.1 by investigator",
+      "reader": "local",
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab plus chemotherapy",
+          "numerator": 233,
+          "denominator": 251,
+          "percent": 93,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 89,
+            "upper": 96
+          }
+        },
+        {
+          "group": "Placebo plus bevacizumab plus chemotherapy",
+          "numerator": 212,
+          "denominator": 239,
+          "percent": 89,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 84,
+            "upper": 92
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189598/",
+        "location": "RESULTS",
+        "text": "In the ITT population, objective responses were achieved in 233 of 251 response-evaluable patients in the atezolizumab group (93%; 95% CI, 89 to 96) versus 212 of 239 in the placebo group (89%; 95% CI, 84 to 92)."
+      }
+    },
+    {
+      "id": "33891472-orr-pdl1",
+      "cohort": "p664-imagyn050-resp-pdl1",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response rate (PD-L1-positive response-evaluable)",
+      "endpointType": "surrogate",
+      "population": "IMagyn050 response-evaluable PD-L1-positive patients (atezolizumab n = 169 vs placebo n = 158)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "Confirmed complete or partial response per RECIST v1.1 by investigator",
+      "reader": "local",
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab plus chemotherapy",
+          "numerator": 156,
+          "denominator": 169,
+          "percent": 92,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 87,
+            "upper": 96
+          }
+        },
+        {
+          "group": "Placebo plus bevacizumab plus chemotherapy",
+          "numerator": 142,
+          "denominator": 158,
+          "percent": 90,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 84,
+            "upper": 94
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "PD-L1-positive immune cells >= 1% by VENTANA SP142",
+        "basis": "measured-characteristic",
+        "containedIn": "IMagyn050 response-evaluable ITT patients"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189598/",
+        "location": "RESULTS",
+        "text": "In the PD-L1–positive population, objective responses were achieved in 156 of 169 (92%; 95% CI, 87 to 96) and 142 of 158 (90%; 95% CI, 84 to 94) patients, respectively."
+      }
+    },
+    {
+      "id": "33891472-pfs-stage3-hr",
+      "cohort": "p664-imagyn050-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (FIGO stage III subgroup)",
+      "endpointType": "clinical",
+      "population": "IMagyn050 exploratory subgroup: FIGO stage III ovarian, fallopian tube, or primary peritoneal cancer",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "local",
+      "group": "Atezolizumab plus bevacizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus bevacizumab plus chemotherapy",
+      "estimate": 0.8,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.67,
+        "upper": 0.97
+      },
+      "subgroup": {
+        "definition": "FIGO stage III disease",
+        "basis": "measured-characteristic",
+        "containedIn": "IMagyn050 intention-to-treat population"
+      },
+      "missingData": "Subgroup sample size and event count are not printed in the RESULTS text (shown only in Fig 3 image).",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189598/",
+        "location": "RESULTS",
+        "text": "Exploratory subgroup analyses of PFS showed generally consistent effects irrespective of baseline characteristics, with the possible exception of FIGO stage (HR, 0.80 [95% CI, 0.67 to 0.97] in patients with stage III disease and 1.24 [95% CI, 0.95 to 1.63] in those with stage IV disease) (Fig 3)."
+      }
+    },
+    {
+      "id": "33891472-pfs-stage4-hr",
+      "cohort": "p664-imagyn050-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (FIGO stage IV subgroup)",
+      "endpointType": "clinical",
+      "population": "IMagyn050 exploratory subgroup: FIGO stage IV ovarian, fallopian tube, or primary peritoneal cancer",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "local",
+      "group": "Atezolizumab plus bevacizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus bevacizumab plus chemotherapy",
+      "estimate": 1.24,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.95,
+        "upper": 1.63
+      },
+      "subgroup": {
+        "definition": "FIGO stage IV disease",
+        "basis": "measured-characteristic",
+        "containedIn": "IMagyn050 intention-to-treat population"
+      },
+      "missingData": "Subgroup sample size and event count are not printed in the RESULTS text (shown only in Fig 3 image).",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189598/",
+        "location": "RESULTS",
+        "text": "Exploratory subgroup analyses of PFS showed generally consistent effects irrespective of baseline characteristics, with the possible exception of FIGO stage (HR, 0.80 [95% CI, 0.67 to 0.97] in patients with stage III disease and 1.24 [95% CI, 0.95 to 1.63] in those with stage IV disease) (Fig 3)."
+      }
+    },
+    {
+      "id": "33891472-pfs-hgs-hr",
+      "cohort": "p664-imagyn050-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (high-grade serous histology subgroup)",
+      "endpointType": "clinical",
+      "population": "IMagyn050 post hoc subgroup: high-grade serous histology (n = 993 of 1,301)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "local",
+      "nAnalysed": 993,
+      "group": "Atezolizumab plus bevacizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus bevacizumab plus chemotherapy",
+      "estimate": 1.01,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.84,
+        "upper": 1.2
+      },
+      "subgroup": {
+        "definition": "High-grade serous histology",
+        "basis": "measured-characteristic",
+        "containedIn": "IMagyn050 intention-to-treat population"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189598/",
+        "location": "RESULTS",
+        "text": "In post hoc subgroup analyses according to histologic subtype, the PFS HR was 1.01 (95% CI, 0.84 to 1.20) in patients with high-grade serous histology, representing 76% (993 of 1,301) of the study population."
+      }
+    },
+    {
+      "id": "33891472-pfs-pdl1-ic5-hr",
+      "cohort": "p664-imagyn050-pdl1-ic5",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (PD-L1 IC >= 5% exploratory subgroup)",
+      "endpointType": "clinical",
+      "population": "IMagyn050 exploratory subgroup: PD-L1 immune cell expression >= 5% (atezolizumab n = 119 vs placebo n = 141; total n = 260)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "local",
+      "nAnalysed": 260,
+      "group": "Atezolizumab plus bevacizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus bevacizumab plus chemotherapy",
+      "estimate": 0.64,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.43,
+        "upper": 0.96
+      },
+      "subgroup": {
+        "definition": "PD-L1 expression on >= 5% of immune cells",
+        "basis": "measured-characteristic",
+        "containedIn": "IMagyn050 PD-L1-positive population"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189598/",
+        "location": "RESULTS",
+        "text": "Additional prespecified exploratory analyses exploring the effect of atezolizumab on PFS in 260 patients (20%) with PD-L1 expression on ≥ 5% of ICs suggested a potential benefit from atezolizumab in this subgroup. The median PFS was not reached in the atezolizumab group after events in 39 of 119 patients (33%) and was 20.2 months (95% CI, 17.1 to 21.9) after events in 66 of 141 patients (47%) in the placebo group (Fig 4). The PFS HR in this subgroup was 0.64 (95% CI, 0.43 to 0.96)."
+      }
+    },
+    {
+      "id": "33891472-pfs-pdl1-tc1-hr",
+      "cohort": "p664-imagyn050-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (PD-L1 TC >= 1% exploratory subgroup)",
+      "endpointType": "clinical",
+      "population": "IMagyn050 exploratory subgroup: PD-L1 expression on >= 1% of tumor cells (6% of ITT population)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "local",
+      "group": "Atezolizumab plus bevacizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus bevacizumab plus chemotherapy",
+      "estimate": 0.41,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.19,
+        "upper": 0.9
+      },
+      "subgroup": {
+        "definition": "PD-L1 expression on >= 1% of tumor cells",
+        "basis": "measured-characteristic",
+        "containedIn": "IMagyn050 intention-to-treat population"
+      },
+      "missingData": "Exact subgroup sample size and event counts are not printed in the RESULTS text (shown only in Fig 4 image).",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189598/",
+        "location": "RESULTS",
+        "text": "A small subgroup of patients displayed PD-L1 expression on ≥ 1% of TCs, representing 6% of the ITT population. The median PFS in the PD-L1 TC ≥ 1% subgroup was not reached in atezolizumab-treated patients and was 15.0 months (95% CI, 13.1 to 20.8 months) in placebo-treated patients (HR, 0.41 [95% CI, 0.19 to 0.90]; Fig 4)."
+      }
+    },
+    {
+      "id": "33891472-ae-g34",
+      "cohort": "p664-imagyn050-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 adverse events",
+      "endpointType": "safety",
+      "population": "IMagyn050 safety-evaluable population (n = 1,286)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or 4 adverse events per NCI-CTCAE v4.0",
+      "nAnalysed": 1286,
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab plus chemotherapy",
+          "percent": 79
+        },
+        {
+          "group": "Placebo plus bevacizumab plus chemotherapy",
+          "percent": 73
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189598/",
+        "location": "RESULTS",
+        "text": "The incidence of grade 3 or 4 AEs was numerically higher with atezolizumab than placebo (79% v 73%, respectively)."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "Overall, 1,286 patients received at least one dose of study treatment (Fig 1)."
+      }
+    },
+    {
+      "id": "33891472-ae-fatal",
+      "cohort": "p664-imagyn050-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Fatal adverse events",
+      "endpointType": "safety",
+      "population": "IMagyn050 safety-evaluable population (n = 1,286)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Adverse events with fatal outcome per NCI-CTCAE v4.0",
+      "nAnalysed": 1286,
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab plus chemotherapy",
+          "percent": 1
+        },
+        {
+          "group": "Placebo plus bevacizumab plus chemotherapy",
+          "percent": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189598/",
+        "location": "RESULTS",
+        "text": "AEs with fatal outcome occurred in 1% of patients in both groups."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "Overall, 1,286 patients received at least one dose of study treatment (Fig 1)."
+      }
+    },
+    {
+      "id": "33891472-ae-disc",
+      "cohort": "p664-imagyn050-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Adverse events leading to discontinuation of any treatment",
+      "endpointType": "safety",
+      "population": "IMagyn050 safety-evaluable population (n = 1,286)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Adverse events leading to discontinuation of any study treatment",
+      "nAnalysed": 1286,
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab plus chemotherapy",
+          "percent": 26
+        },
+        {
+          "group": "Placebo plus bevacizumab plus chemotherapy",
+          "percent": 22
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189598/",
+        "location": "RESULTS",
+        "text": "AEs led to discontinuation of any treatment in 26% of atezolizumab-treated patients and 22% of placebo-treated patients."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "Overall, 1,286 patients received at least one dose of study treatment (Fig 1)."
+      }
+    },
+    {
+      "id": "33891472-ae-neutropenia-g34",
+      "cohort": "p664-imagyn050-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 neutropenia",
+      "endpointType": "safety",
+      "population": "IMagyn050 safety-evaluable population (n = 1,286)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or 4 neutropenia per NCI-CTCAE v4.0",
+      "nAnalysed": 1286,
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab plus chemotherapy",
+          "percent": 21
+        },
+        {
+          "group": "Placebo plus bevacizumab plus chemotherapy",
+          "percent": 21
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8189598/",
+        "location": "Abstract",
+        "text": "The most common grade 3 or 4 adverse events were neutropenia (21% with atezolizumab v 21% with placebo), hypertension (18% v 20%, respectively), and anemia (12% v 12%)."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "Overall, 1,286 patients received at least one dose of study treatment (Fig 1)."
+      }
+    }
+  ],
+  "33901870": [
+    {
+      "id": "33901870-pfs-hr",
+      "cohort": "p664-jav-srcc",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival by BICR (sarcomatoid RCC subgroup)",
+      "endpointType": "clinical",
+      "population": "JAVELIN Renal 101 post hoc sarcomatoid RCC subgroup (avelumab plus axitinib n = 47 vs sunitinib n = 61; total n = 108)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "nAnalysed": 108,
+      "followUp": {
+        "statistic": "minimum",
+        "value": 6,
+        "unit": "months"
+      },
+      "group": "Avelumab plus axitinib",
+      "referenceGroup": "Sunitinib",
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.325,
+        "upper": 1.003
+      },
+      "subgroup": {
+        "definition": "Sarcomatoid components and/or features on pathology report",
+        "basis": "measured-characteristic",
+        "containedIn": "JAVELIN Renal 101 trial population"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8099757/",
+        "location": "Results › Antitumor activity",
+        "text": "Patients with sRCC had improved PFS in the avelumab plus axitinib arm compared with the sunitinib arm [stratified HR, 0.57 (95% CI, 0.325-1.003); Figure 1A]. Median PFS was 7.0 months (95% CI, 5.3-13.8 months) versus 4.0 months (95% CI, 2.7-5.7 months), respectively."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "Of 886 patients with advanced RCC enrolled in JAVELIN Renal 101 and randomized between 29 March 2016 and 19 December 2017, 108 (12.2%) had sarcomatoid components and/or features noted in their pathology report (47 patients in the avelumab plus axitinib arm and 61 in the sunitinib arm; Supplementary Figure S1, available at https://doi.org/10.1016/j.esmoop.2021.100101). … As of 20 June 2018 (data cut-off), the minimum follow-up from randomization was 6 months."
+      }
+    },
+    {
+      "id": "33901870-pfs-median",
+      "cohort": "p664-jav-srcc",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "endpoint": "Progression-free survival by BICR (sarcomatoid RCC subgroup)",
+      "endpointType": "clinical",
+      "population": "JAVELIN Renal 101 post hoc sarcomatoid RCC subgroup (n = 108)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "nAnalysed": 108,
+      "followUp": {
+        "statistic": "minimum",
+        "value": 6,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Avelumab plus axitinib",
+          "n": 47,
+          "median": 7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.3,
+            "upper": 13.8
+          }
+        },
+        {
+          "group": "Sunitinib",
+          "n": 61,
+          "median": 4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.7,
+            "upper": 5.7
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Sarcomatoid components and/or features on pathology report",
+        "basis": "measured-characteristic",
+        "containedIn": "JAVELIN Renal 101 trial population"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8099757/",
+        "location": "Results › Antitumor activity",
+        "text": "Median PFS was 7.0 months (95% CI, 5.3-13.8 months) versus 4.0 months (95% CI, 2.7-5.7 months), respectively."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "Of 886 patients with advanced RCC enrolled in JAVELIN Renal 101 and randomized between 29 March 2016 and 19 December 2017, 108 (12.2%) had sarcomatoid components and/or features noted in their pathology report (47 patients in the avelumab plus axitinib arm and 61 in the sunitinib arm; Supplementary Figure S1, available at https://doi.org/10.1016/j.esmoop.2021.100101). … As of 20 June 2018 (data cut-off), the minimum follow-up from randomization was 6 months."
+      }
+    },
+    {
+      "id": "33901870-os-hr",
+      "cohort": "p664-jav-srcc",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (interim, sarcomatoid RCC subgroup)",
+      "endpointType": "clinical",
+      "population": "JAVELIN Renal 101 post hoc sarcomatoid RCC subgroup (n = 108; immature OS with 11 vs 20 deaths)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 108,
+      "followUp": {
+        "statistic": "minimum",
+        "value": 6,
+        "unit": "months"
+      },
+      "group": "Avelumab plus axitinib",
+      "referenceGroup": "Sunitinib",
+      "estimate": 0.78,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.356,
+        "upper": 1.722
+      },
+      "subgroup": {
+        "definition": "Sarcomatoid components and/or features on pathology report",
+        "basis": "measured-characteristic",
+        "containedIn": "JAVELIN Renal 101 trial population"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8099757/",
+        "location": "Results › Antitumor activity",
+        "text": "Within the sarcomatoid subgroup, deaths from any cause occurred in 11 patients (23.4%) in the combination arm and 20 (32.8%) in the sunitinib arm. Although OS data were still immature, the stratified HR was 0.78 (95% CI, 0.356-1.722)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "Of 886 patients with advanced RCC enrolled in JAVELIN Renal 101 and randomized between 29 March 2016 and 19 December 2017, 108 (12.2%) had sarcomatoid components and/or features noted in their pathology report (47 patients in the avelumab plus axitinib arm and 61 in the sunitinib arm; Supplementary Figure S1, available at https://doi.org/10.1016/j.esmoop.2021.100101). … As of 20 June 2018 (data cut-off), the minimum follow-up from randomization was 6 months."
+      }
+    },
+    {
+      "id": "33901870-os-12m",
+      "cohort": "p664-jav-srcc",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "endpoint": "Overall survival at 12 months (sarcomatoid RCC subgroup)",
+      "endpointType": "clinical",
+      "population": "JAVELIN Renal 101 post hoc sarcomatoid RCC subgroup (n = 108)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 108,
+      "followUp": {
+        "statistic": "minimum",
+        "value": 6,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Avelumab plus axitinib",
+          "n": 47,
+          "percent": 83,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 67.3,
+            "upper": 91.6
+          }
+        },
+        {
+          "group": "Sunitinib",
+          "n": 61,
+          "percent": 67,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 51.9,
+            "upper": 78.3
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Sarcomatoid components and/or features on pathology report",
+        "basis": "measured-characteristic",
+        "containedIn": "JAVELIN Renal 101 trial population"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8099757/",
+        "location": "Results › Antitumor activity",
+        "text": "Within the sarcomatoid subgroup, deaths from any cause occurred in 11 patients (23.4%) in the combination arm and 20 (32.8%) in the sunitinib arm. Although OS data were still immature, the stratified HR was 0.78 (95% CI, 0.356-1.722). The 12-month OS rate was 83.0% (95% CI, 67.3% to 91.6%) in the combination arm and 67.0% (95% CI, 51.9% to 78.3%) in the sunitinib arm."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "Of 886 patients with advanced RCC enrolled in JAVELIN Renal 101 and randomized between 29 March 2016 and 19 December 2017, 108 (12.2%) had sarcomatoid components and/or features noted in their pathology report (47 patients in the avelumab plus axitinib arm and 61 in the sunitinib arm; Supplementary Figure S1, available at https://doi.org/10.1016/j.esmoop.2021.100101). … As of 20 June 2018 (data cut-off), the minimum follow-up from randomization was 6 months."
+      }
+    },
+    {
+      "id": "33901870-orr-or",
+      "cohort": "p664-jav-srcc",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Confirmed objective response rate odds ratio by BICR (sarcomatoid RCC subgroup)",
+      "endpointType": "surrogate",
+      "population": "JAVELIN Renal 101 post hoc sarcomatoid RCC subgroup (n = 108)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "nAnalysed": 108,
+      "group": "Avelumab plus axitinib",
+      "referenceGroup": "Sunitinib",
+      "estimate": 3.249,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.3,
+        "upper": 8.236
+      },
+      "subgroup": {
+        "definition": "Sarcomatoid components and/or features on pathology report",
+        "basis": "measured-characteristic",
+        "containedIn": "JAVELIN Renal 101 trial population"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8099757/",
+        "location": "Table 2",
+        "text": "Odds ratio (95% CI) | 3.249 (1.300-8.236) | —"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Avelumab + axitinib (N = 47) | Sunitinib (N = 61)"
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "Of 886 patients with advanced RCC enrolled in JAVELIN Renal 101 and randomized between 29 March 2016 and 19 December 2017, 108 (12.2%) had sarcomatoid components and/or features noted in their pathology report (47 patients in the avelumab plus axitinib arm and 61 in the sunitinib arm; Supplementary Figure S1, available at https://doi.org/10.1016/j.esmoop.2021.100101)."
+      }
+    },
+    {
+      "id": "33901870-orr",
+      "cohort": "p664-jav-srcc",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed objective response rate by BICR (sarcomatoid RCC subgroup)",
+      "endpointType": "surrogate",
+      "population": "JAVELIN Renal 101 post hoc sarcomatoid RCC subgroup (n = 108)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Confirmed objective response per RECIST v1.1 by BICR",
+      "reader": "central",
+      "nAnalysed": 108,
+      "groups": [
+        {
+          "group": "Avelumab plus axitinib",
+          "percent": 46.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 32.1,
+            "upper": 61.9
+          }
+        },
+        {
+          "group": "Sunitinib",
+          "percent": 21.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.9,
+            "upper": 33.7
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Sarcomatoid components and/or features on pathology report",
+        "basis": "measured-characteristic",
+        "containedIn": "JAVELIN Renal 101 trial population"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8099757/",
+        "location": "Table 2",
+        "text": "Confirmed ORR, % (95% CI) | 46.8 (32.1-61.9) | 21.3 (11.9-33.7)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Avelumab + axitinib (N = 47) | Sunitinib (N = 61)"
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "Of 886 patients with advanced RCC enrolled in JAVELIN Renal 101 and randomized between 29 March 2016 and 19 December 2017, 108 (12.2%) had sarcomatoid components and/or features noted in their pathology report (47 patients in the avelumab plus axitinib arm and 61 in the sunitinib arm; Supplementary Figure S1, available at https://doi.org/10.1016/j.esmoop.2021.100101)."
+      }
+    },
+    {
+      "id": "33901870-cr",
+      "cohort": "p664-jav-srcc",
+      "kind": "observed-proportion",
+      "endpoint": "Confirmed complete response by BICR (sarcomatoid RCC subgroup)",
+      "endpointType": "surrogate",
+      "population": "JAVELIN Renal 101 post hoc sarcomatoid RCC subgroup (n = 108)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Confirmed complete response per RECIST v1.1 by BICR",
+      "reader": "central",
+      "groups": [
+        {
+          "group": "Avelumab plus axitinib",
+          "numerator": 2,
+          "denominator": 47,
+          "percent": 4.3
+        },
+        {
+          "group": "Sunitinib",
+          "numerator": 0,
+          "denominator": 61,
+          "percent": 0
+        }
+      ],
+      "subgroup": {
+        "definition": "Sarcomatoid components and/or features on pathology report",
+        "basis": "measured-characteristic",
+        "containedIn": "JAVELIN Renal 101 trial population"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8099757/",
+        "location": "Table 2",
+        "text": "Complete response | 2 (4.3) | 0"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Avelumab + axitinib (N = 47) | Sunitinib (N = 61)"
+      }
+    },
+    {
+      "id": "33901870-dor-diff",
+      "cohort": "p664-jav-srcc",
+      "kind": "score-difference",
+      "instrument": "Restricted mean duration of response by BICR",
+      "measureUnit": "months",
+      "endpoint": "Difference in mean duration of response (sarcomatoid RCC subgroup)",
+      "endpointType": "surrogate",
+      "population": "JAVELIN Renal 101 post hoc sarcomatoid RCC subgroup (n = 108)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "nAnalysed": 108,
+      "group": "Avelumab plus axitinib",
+      "referenceGroup": "Sunitinib",
+      "difference": 2.4,
+      "direction": "higher",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.9,
+        "upper": 3.9
+      },
+      "subgroup": {
+        "definition": "Sarcomatoid components and/or features on pathology report",
+        "basis": "measured-characteristic",
+        "containedIn": "JAVELIN Renal 101 trial population"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8099757/",
+        "location": "Table 2",
+        "text": "Difference in mean duration of response versus sunitinib (95% CI), months | 2.4 (0.9-3.9) | —"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Avelumab + axitinib (N = 47) | Sunitinib (N = 61)"
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "Of 886 patients with advanced RCC enrolled in JAVELIN Renal 101 and randomized between 29 March 2016 and 19 December 2017, 108 (12.2%) had sarcomatoid components and/or features noted in their pathology report (47 patients in the avelumab plus axitinib arm and 61 in the sunitinib arm; Supplementary Figure S1, available at https://doi.org/10.1016/j.esmoop.2021.100101)."
+      }
+    },
+    {
+      "id": "33901870-ae-disc",
+      "cohort": "p664-jav-srcc",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment discontinuation due to adverse event (sarcomatoid RCC subgroup)",
+      "endpointType": "safety",
+      "population": "JAVELIN Renal 101 post hoc sarcomatoid RCC subgroup (avelumab plus axitinib n = 47 vs sunitinib n = 61)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Discontinuation of study drug due to adverse event",
+      "groups": [
+        {
+          "group": "Avelumab (in combination arm)",
+          "numerator": 8,
+          "denominator": 47,
+          "percent": 17
+        },
+        {
+          "group": "Axitinib (in combination arm)",
+          "numerator": 6,
+          "denominator": 47,
+          "percent": 12.8
+        },
+        {
+          "group": "Sunitinib",
+          "numerator": 3,
+          "denominator": 61,
+          "percent": 4.9
+        }
+      ],
+      "subgroup": {
+        "definition": "Sarcomatoid components and/or features on pathology report",
+        "basis": "measured-characteristic",
+        "containedIn": "JAVELIN Renal 101 trial population"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8099757/",
+        "location": "Results › Patients",
+        "text": "In this subgroup, the most common reasons for treatment discontinuation were progressive disease [avelumab, n = 18 (38.3%); axitinib, n = 19 (40.4%); sunitinib, n = 40 (65.6%)] and adverse event [n = 8 (17.0%), n = 6 (12.8%), n = 3 (4.9%), respectively]."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "Of 886 patients with advanced RCC enrolled in JAVELIN Renal 101 and randomized between 29 March 2016 and 19 December 2017, 108 (12.2%) had sarcomatoid components and/or features noted in their pathology report (47 patients in the avelumab plus axitinib arm and 61 in the sunitinib arm; Supplementary Figure S1, available at https://doi.org/10.1016/j.esmoop.2021.100101)."
+      }
+    }
+  ],
+  "33914256": [
+    {
+      "id": "33914256-orr-rr",
+      "cohort": "p664-stella-itt",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Objective response rate risk ratio at Week 18 by IRC",
+      "endpointDefinition": "Cochran-Mantel-Haenszel risk ratio equivalence tested against predefined similarity margin 0.73 to 1.36 (90% CI FDA, 95% CI PMDA).",
+      "endpointType": "surrogate",
+      "population": "STELLA intention-to-treat population: first-line stage IIIB/IV non-squamous NSCLC (MB02 n = 315 vs EU-bevacizumab n = 312, both with paclitaxel and carboplatin)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "nAnalysed": 627,
+      "group": "MB02 plus paclitaxel and carboplatin",
+      "referenceGroup": "EU-bevacizumab plus paclitaxel and carboplatin",
+      "estimate": 0.91,
+      "confidenceInterval": {
+        "levelPercent": 90,
+        "lower": 0.78,
+        "upper": 1.06
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8295170/",
+        "location": "Results › Efficacy",
+        "text": "An RR of 0.910 (90% CI 0.780 to 1.060; 95% CI 0.758 to 1.092) was entirely contained within the boundaries of the predefined similarity margin (0.73–1.36)."
+      },
+      "context": {
+        "location": "Results › Subjects and Exposure",
+        "text": "Between January 23, 2018 and March 5, 2019, 804 subjects were screened and 627 were randomized in a 1:1 ratio (ITT population; MB02: 315 subjects; EU-bevacizumab: 312 subjects)."
+      }
+    },
+    {
+      "id": "33914256-orr",
+      "cohort": "p664-stella-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response rate at Week 18 by IRC",
+      "endpointType": "surrogate",
+      "population": "STELLA intention-to-treat population: first-line stage IIIB/IV non-squamous NSCLC (n = 627)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Complete or partial response per RECIST v1.1 at Week 18 by IRC (missing classified as non-responder)",
+      "reader": "central",
+      "groups": [
+        {
+          "group": "MB02 plus paclitaxel and carboplatin",
+          "numerator": 127,
+          "denominator": 315,
+          "percent": 40.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 34.9,
+            "upper": 46
+          }
+        },
+        {
+          "group": "EU-bevacizumab plus paclitaxel and carboplatin",
+          "numerator": 139,
+          "denominator": 312,
+          "percent": 44.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 39,
+            "upper": 50.3
+          }
+        }
+      ],
+      "difference": {
+        "percentagePoints": -4.02,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -11.76,
+          "upper": 3.71
+        }
+      },
+      "endpointDefinition": "Cochran-Mantel-Haenszel risk difference equivalence tested against predefined similarity margin -12% to 12% (95% CI EMA/PMDA).",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8295170/",
+        "location": "Table 2",
+        "text": "Responder, n (%) | 127 (40.3) | 139 (44.6) | 266 (42.4)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | MB02, N = 315 | EU-bevacizumab, N = 312 | Total, N = 627"
+      },
+      "context": {
+        "location": "Results › Efficacy",
+        "text": "At Week 18, ORR, as assessed by the IRC (ITT population), was comparable for subjects receiving MB02 (ORR 40.3%; 95% CI 34.9 to 46.0) or EU-bevacizumab (ORR 44.6%; 95% CI 39.0 to 50.3) in combination with carboplatin and paclitaxel. … For RD, the point estimate for the difference between treatments of −4.02 (90% CI −10.51 to 2.47; 95% CI −11.76 to 3.71) was also entirely contained within the predefined similarity margin of ±12% (Table 2)."
+      }
+    },
+    {
+      "id": "33914256-borr-rr",
+      "cohort": "p664-stella-itt",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Best overall response rate risk ratio up to Week 18 by IRC",
+      "endpointType": "surrogate",
+      "population": "STELLA intention-to-treat population: first-line stage IIIB/IV non-squamous NSCLC (n = 627)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "nAnalysed": 627,
+      "group": "MB02 plus paclitaxel and carboplatin",
+      "referenceGroup": "EU-bevacizumab plus paclitaxel and carboplatin",
+      "estimate": 0.926,
+      "confidenceInterval": {
+        "levelPercent": 90,
+        "lower": 0.818,
+        "upper": 1.049
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8295170/",
+        "location": "Results › Efficacy",
+        "text": "Similar efficacy between MB02 and EU-bevacizumab was supported by the ad-hoc analyses of BORR at Week 18 based on IRC assessments in the ITT population (RR 0.926; 90% CI 0.818 to 1.049; RD −4.04%; 95% CI −11.86 to 3.78) (Table 2)."
+      },
+      "context": {
+        "location": "Results › Subjects and Exposure",
+        "text": "Between January 23, 2018 and March 5, 2019, 804 subjects were screened and 627 were randomized in a 1:1 ratio (ITT population; MB02: 315 subjects; EU-bevacizumab: 312 subjects)."
+      }
+    },
+    {
+      "id": "33914256-pfs-hr",
+      "cohort": "p664-stella-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival by investigator assessment",
+      "endpointType": "clinical",
+      "population": "STELLA intention-to-treat population: first-line stage IIIB/IV non-squamous NSCLC (n = 627)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "local",
+      "nAnalysed": 627,
+      "group": "MB02 plus paclitaxel and carboplatin",
+      "referenceGroup": "EU-bevacizumab plus paclitaxel and carboplatin",
+      "estimate": 1.187,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.98,
+        "upper": 1.44
+      },
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8295170/",
+        "location": "Results › Efficacy",
+        "text": "No significant difference was observed in subjects treated with MB02 or EU-bevacizumab in median PFS (36.00 weeks [95% CI 33.00 to 36.43] vs 37.29 weeks [95% CI 36.14 to 45.14], respectively; HR 1.187; 95% CI 0.98 to 1.44); median OS (not achieved in both treatment arms) (HR 1.108; 95% CI 0.83 to 1.49) at the end of study; median duration of OR (30.29 vs 37.14 weeks, respectively [HR 1.195; 95% CI 0.92 to 1.56]); and median time to OR (12.43 vs 12.29 weeks, respectively; HR 0.949; 95% CI 0.768 to 1.172) (Fig. 2a–2d)."
+      },
+      "context": {
+        "location": "Results › Subjects and Exposure",
+        "text": "Between January 23, 2018 and March 5, 2019, 804 subjects were screened and 627 were randomized in a 1:1 ratio (ITT population; MB02: 315 subjects; EU-bevacizumab: 312 subjects)."
+      }
+    },
+    {
+      "id": "33914256-pfs-median",
+      "cohort": "p664-stella-itt",
+      "kind": "median-time-to-event",
+      "unit": "weeks",
+      "estimator": "kaplan-meier",
+      "endpoint": "Progression-free survival by investigator assessment",
+      "endpointType": "clinical",
+      "population": "STELLA intention-to-treat population: first-line stage IIIB/IV non-squamous NSCLC (n = 627)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "reader": "local",
+      "nAnalysed": 627,
+      "groups": [
+        {
+          "group": "MB02 plus paclitaxel and carboplatin",
+          "n": 315,
+          "median": 36,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 33,
+            "upper": 36.43
+          }
+        },
+        {
+          "group": "EU-bevacizumab plus paclitaxel and carboplatin",
+          "n": 312,
+          "median": 37.29,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 36.14,
+            "upper": 45.14
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8295170/",
+        "location": "Results › Efficacy",
+        "text": "No significant difference was observed in subjects treated with MB02 or EU-bevacizumab in median PFS (36.00 weeks [95% CI 33.00 to 36.43] vs 37.29 weeks [95% CI 36.14 to 45.14], respectively; HR 1.187; 95% CI 0.98 to 1.44)"
+      },
+      "context": {
+        "location": "Results › Subjects and Exposure",
+        "text": "Between January 23, 2018 and March 5, 2019, 804 subjects were screened and 627 were randomized in a 1:1 ratio (ITT population; MB02: 315 subjects; EU-bevacizumab: 312 subjects)."
+      }
+    },
+    {
+      "id": "33914256-os-hr",
+      "cohort": "p664-stella-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival at end of study (Week 52)",
+      "endpointType": "clinical",
+      "population": "STELLA intention-to-treat population: first-line stage IIIB/IV non-squamous NSCLC (n = 627; median OS not reached in either arm)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 627,
+      "group": "MB02 plus paclitaxel and carboplatin",
+      "referenceGroup": "EU-bevacizumab plus paclitaxel and carboplatin",
+      "estimate": 1.108,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.83,
+        "upper": 1.49
+      },
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8295170/",
+        "location": "Results › Efficacy",
+        "text": "median OS (not achieved in both treatment arms) (HR 1.108; 95% CI 0.83 to 1.49) at the end of study"
+      },
+      "context": {
+        "location": "Results › Subjects and Exposure",
+        "text": "Between January 23, 2018 and March 5, 2019, 804 subjects were screened and 627 were randomized in a 1:1 ratio (ITT population; MB02: 315 subjects; EU-bevacizumab: 312 subjects)."
+      }
+    },
+    {
+      "id": "33914256-ae-g34",
+      "cohort": "p664-stella-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or 4 treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "STELLA safety population (MB02 n = 311 vs EU-bevacizumab n = 310)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or 4 treatment-emergent adverse events per NCI-CTCAE",
+      "groups": [
+        {
+          "group": "MB02 plus paclitaxel and carboplatin",
+          "numerator": 131,
+          "denominator": 311,
+          "percent": 42.1
+        },
+        {
+          "group": "EU-bevacizumab plus paclitaxel and carboplatin",
+          "numerator": 125,
+          "denominator": 310,
+          "percent": 40.3
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.65,
+        "relation": "equal",
+        "test": "Chi-Squared Test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8295170/",
+        "location": "Table 3",
+        "text": "Grade 3 or 4 TEAE | 131 (42.1) [271] | 125 (40.3) [269] | 0.65"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | MB02 (N = 311) | EU-bevacizumab (N = 310) | p value"
+      }
+    },
+    {
+      "id": "33914256-ae-g34-tr",
+      "cohort": "p664-stella-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or 4 treatment-related treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "STELLA safety population (MB02 n = 311 vs EU-bevacizumab n = 310)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or 4 treatment-related TEAEs per NCI-CTCAE",
+      "groups": [
+        {
+          "group": "MB02 plus paclitaxel and carboplatin",
+          "numerator": 98,
+          "denominator": 311,
+          "percent": 31.5
+        },
+        {
+          "group": "EU-bevacizumab plus paclitaxel and carboplatin",
+          "numerator": 91,
+          "denominator": 310,
+          "percent": 29.4
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.56,
+        "relation": "equal",
+        "test": "Chi-Squared Test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8295170/",
+        "location": "Table 3",
+        "text": "Grade 3 or 4 treatment-related TEAE | 98 (31.5) [187] | 91 (29.4) [190] | 0.56"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | MB02 (N = 311) | EU-bevacizumab (N = 310) | p value"
+      }
+    },
+    {
+      "id": "33914256-ae-serious",
+      "cohort": "p664-stella-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Serious treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "STELLA safety population (MB02 n = 311 vs EU-bevacizumab n = 310)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Any serious treatment-emergent adverse event",
+      "groups": [
+        {
+          "group": "MB02 plus paclitaxel and carboplatin",
+          "numerator": 58,
+          "denominator": 311,
+          "percent": 18.6
+        },
+        {
+          "group": "EU-bevacizumab plus paclitaxel and carboplatin",
+          "numerator": 54,
+          "denominator": 310,
+          "percent": 17.4
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.69,
+        "relation": "equal",
+        "test": "Chi-Squared Test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8295170/",
+        "location": "Table 3",
+        "text": "Any serious TEAE | 58 (18.6) [88] | 54 (17.4) [86] | 0.69"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | MB02 (N = 311) | EU-bevacizumab (N = 310) | p value"
+      }
+    },
+    {
+      "id": "33914256-ae-fatal",
+      "cohort": "p664-stella-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Fatal treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "STELLA safety population (MB02 n = 311 vs EU-bevacizumab n = 310)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Any fatal treatment-emergent adverse event",
+      "groups": [
+        {
+          "group": "MB02 plus paclitaxel and carboplatin",
+          "numerator": 23,
+          "denominator": 311,
+          "percent": 7.4
+        },
+        {
+          "group": "EU-bevacizumab plus paclitaxel and carboplatin",
+          "numerator": 24,
+          "denominator": 310,
+          "percent": 7.7
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.87,
+        "relation": "equal",
+        "test": "Chi-Squared Test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8295170/",
+        "location": "Table 3",
+        "text": "Any fatal TEAE | 23 (7.4) [23] | 24 (7.7) [24] | 0.87"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | MB02 (N = 311) | EU-bevacizumab (N = 310) | p value"
+      }
+    },
+    {
+      "id": "33914256-ae-disc",
+      "cohort": "p664-stella-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-emergent adverse events leading to discontinuation",
+      "endpointType": "safety",
+      "population": "STELLA safety population (MB02 n = 311 vs EU-bevacizumab n = 310)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Any treatment-emergent adverse event leading to discontinuation",
+      "groups": [
+        {
+          "group": "MB02 plus paclitaxel and carboplatin",
+          "numerator": 72,
+          "denominator": 311,
+          "percent": 23.2
+        },
+        {
+          "group": "EU-bevacizumab plus paclitaxel and carboplatin",
+          "numerator": 63,
+          "denominator": 310,
+          "percent": 20.3
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.39,
+        "relation": "equal",
+        "test": "Chi-Squared Test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8295170/",
+        "location": "Table 3",
+        "text": "Any TEAE leading to discontinuation | 72 (23.2) [116] | 63 (20.3) [79] | 0.39"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | MB02 (N = 311) | EU-bevacizumab (N = 310) | p value"
+      }
+    },
+    {
+      "id": "33914256-ae-disc-tr",
+      "cohort": "p664-stella-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-related TEAEs leading to discontinuation",
+      "endpointType": "safety",
+      "population": "STELLA safety population (MB02 n = 311 vs EU-bevacizumab n = 310)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-related TEAEs leading to discontinuation",
+      "groups": [
+        {
+          "group": "MB02 plus paclitaxel and carboplatin",
+          "numerator": 42,
+          "denominator": 311,
+          "percent": 13.5
+        },
+        {
+          "group": "EU-bevacizumab plus paclitaxel and carboplatin",
+          "numerator": 33,
+          "denominator": 310,
+          "percent": 10.6
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.27,
+        "relation": "equal",
+        "test": "Chi-Squared Test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8295170/",
+        "location": "Table 3",
+        "text": "Treatment-related TEAEs leading to discontinuation a | 42 (13.5) [54] | 33 (10.6) [42] | 0.27"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | MB02 (N = 311) | EU-bevacizumab (N = 310) | p value"
+      }
+    }
+  ],
+  "33967195": [
+    {
+      "id": "33967195-orr-irc",
+      "cohort": "p664-benda-inhl",
+      "kind": "observed-proportion",
+      "endpoint": "Overall response rate by IRC",
+      "endpointType": "surrogate",
+      "population": "Chinese adults with relapsed indolent B-cell NHL treated with bendamustine (n = 102)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Complete or partial response per modified International Workshop Response Criteria by IRC",
+      "reader": "central",
+      "groups": [
+        {
+          "group": "Bendamustine 120 mg/m2",
+          "numerator": 74,
+          "denominator": 102,
+          "percent": 73,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 63,
+            "upper": 81
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "exact binomial test against null rate of 50%"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8183773/",
+        "location": "Table 2",
+        "text": "ORR | 74 (73) | 80 (78)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Parameters | IRC assessment | Investigator assessment"
+      },
+      "context": {
+        "location": "Results › Efficacy › Overall response rate",
+        "text": "Of the 102 patients who received ≥1 dose of bendamustine, the primary endpoint of the study was met with an ORR of 73% (95% CI: 63%–81%) assessed by IRC, which was significantly greater than the null rate of 50% (P < 0.0001)."
+      }
+    },
+    {
+      "id": "33967195-orr-inv",
+      "cohort": "p664-benda-inhl",
+      "kind": "observed-proportion",
+      "endpoint": "Overall response rate by investigator assessment",
+      "endpointType": "surrogate",
+      "population": "Chinese adults with relapsed indolent B-cell NHL treated with bendamustine (n = 102)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Complete or partial response per modified International Workshop Response Criteria by investigator",
+      "reader": "local",
+      "groups": [
+        {
+          "group": "Bendamustine 120 mg/m2",
+          "numerator": 80,
+          "denominator": 102,
+          "percent": 78,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 69,
+            "upper": 86
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "exact binomial test against null rate of 50%"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8183773/",
+        "location": "Table 2",
+        "text": "ORR | 74 (73) | 80 (78)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Parameters | IRC assessment | Investigator assessment"
+      },
+      "context": {
+        "location": "Results › Efficacy › Overall response rate; Table 2",
+        "text": "Of the 102 patients who received ≥1 dose of bendamustine, the primary endpoint of the study was met with an ORR of 73% (95% CI: 63%–81%) assessed by IRC, which was significantly greater than the null rate of 50% (P < 0.0001). … 95% confidence interval ∗ | 63–81 | 69–86 … Two-sided P value † | <0.0001 | <0.0001"
+      }
+    },
+    {
+      "id": "33967195-cr-irc",
+      "cohort": "p664-benda-inhl",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response rate by IRC",
+      "endpointType": "surrogate",
+      "population": "Chinese adults with relapsed indolent B-cell NHL treated with bendamustine (n = 102)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Complete response per modified International Workshop Response Criteria by IRC",
+      "reader": "central",
+      "groups": [
+        {
+          "group": "Bendamustine 120 mg/m2",
+          "numerator": 19,
+          "denominator": 102,
+          "percent": 19
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8183773/",
+        "location": "Table 2",
+        "text": "CR | 19 (19) | 31 (30)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Parameters | IRC assessment | Investigator assessment"
+      },
+      "context": {
+        "location": "Results › Efficacy › Overall response rate",
+        "text": "Of the 102 patients who received ≥1 dose of bendamustine, the primary endpoint of the study was met with an ORR of 73% (95% CI: 63%–81%) assessed by IRC, which was significantly greater than the null rate of 50% (P < 0.0001)."
+      }
+    },
+    {
+      "id": "33967195-pfs-irc",
+      "cohort": "p664-benda-inhl",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "endpoint": "Progression-free survival by IRC",
+      "endpointType": "clinical",
+      "population": "Chinese adults with relapsed indolent B-cell NHL treated with bendamustine (n = 102)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "reader": "central",
+      "nAnalysed": 102,
+      "followUp": {
+        "statistic": "median",
+        "value": 29.5,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 28.6,
+          "upper": 30.1
+        }
+      },
+      "groups": [
+        {
+          "group": "Bendamustine 120 mg/m2",
+          "n": 102,
+          "median": 18.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12.3,
+            "upper": "not-estimable"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8183773/",
+        "location": "Results › Efficacy › DoR and PFS",
+        "text": "With the additional follow-up period, the median PFS was 18.6 months (95% CI: 12.3–not reached) by IRC assessment and 15.3 months (95% CI: 11.3–19.4) by investigator assessment."
+      },
+      "context": {
+        "location": "Results › Patient characteristics; Results › Efficacy › DoR and PFS",
+        "text": "A total of 102 patients with documented relapsed, indolent B-cell NHL were enrolled in the study between August 6th, 2012, and June 18th, 2015, and received at least one dose of bendamustine; these patients comprised the primary analysis set [Figure 1]. … The median follow-up time was 29.5 months (95% CI: 28.6–30.1) by investigator assessment."
+      }
+    },
+    {
+      "id": "33967195-pfs-inv",
+      "cohort": "p664-benda-inhl",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "endpoint": "Progression-free survival by investigator assessment",
+      "endpointType": "clinical",
+      "population": "Chinese adults with relapsed indolent B-cell NHL treated with bendamustine (n = 102)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "reader": "local",
+      "nAnalysed": 102,
+      "followUp": {
+        "statistic": "median",
+        "value": 29.5,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 28.6,
+          "upper": 30.1
+        }
+      },
+      "groups": [
+        {
+          "group": "Bendamustine 120 mg/m2",
+          "n": 102,
+          "median": 15.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.3,
+            "upper": 19.4
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8183773/",
+        "location": "Results › Efficacy › DoR and PFS",
+        "text": "With the additional follow-up period, the median PFS was 18.6 months (95% CI: 12.3–not reached) by IRC assessment and 15.3 months (95% CI: 11.3–19.4) by investigator assessment."
+      },
+      "context": {
+        "location": "Results › Patient characteristics; Results › Efficacy › DoR and PFS",
+        "text": "A total of 102 patients with documented relapsed, indolent B-cell NHL were enrolled in the study between August 6th, 2012, and June 18th, 2015, and received at least one dose of bendamustine; these patients comprised the primary analysis set [Figure 1]. … The median follow-up time was 29.5 months (95% CI: 28.6–30.1) by investigator assessment."
+      }
+    },
+    {
+      "id": "33967195-dor-irc",
+      "cohort": "p664-benda-inhl-resp",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "endpoint": "Duration of response by IRC",
+      "endpointType": "surrogate",
+      "population": "Chinese adults with relapsed indolent B-cell NHL achieving IRC objective response (n = 74)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "timeOrigin": "first-response",
+      "reader": "central",
+      "nAnalysed": 74,
+      "followUp": {
+        "statistic": "median",
+        "value": 29.5,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 28.6,
+          "upper": 30.1
+        }
+      },
+      "groups": [
+        {
+          "group": "Bendamustine 120 mg/m2",
+          "n": 74,
+          "median": 16.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.3,
+            "upper": "not-estimable"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8183773/",
+        "location": "Results › Efficacy › DoR and PFS",
+        "text": "With the additional follow-up period, the median DoRs were 16.2 months (95% CI: 9.3–not reached) by IRC assessment and 13.4 months (95% CI: 8.8–22.0) by investigator assessment."
+      },
+      "context": {
+        "location": "Results › Efficacy › DoR and PFS; Table 2",
+        "text": "The median follow-up time was 29.5 months (95% CI: 28.6–30.1) by investigator assessment. … ORR | 74 (73) | 80 (78)"
+      }
+    },
+    {
+      "id": "33967195-orr-fl",
+      "cohort": "p664-benda-inhl-fl",
+      "kind": "reported-percentage",
+      "endpoint": "Overall response rate by IRC (follicular lymphoma subgroup)",
+      "endpointType": "surrogate",
+      "population": "Chinese adults with relapsed follicular lymphoma treated with bendamustine (n = 60)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Complete or partial response per modified International Workshop Response Criteria by IRC",
+      "reader": "central",
+      "nAnalysed": 60,
+      "groups": [
+        {
+          "group": "Bendamustine 120 mg/m2",
+          "percent": 72
+        }
+      ],
+      "subgroup": {
+        "definition": "Follicular lymphoma subtype",
+        "basis": "measured-characteristic",
+        "containedIn": "Chinese adults with relapsed indolent B-cell NHL treated with bendamustine"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8183773/",
+        "location": "Results › Efficacy › DoR and PFS",
+        "text": "Subtypes were grouped together with the marginal zone (N = 17), follicular (N = 60), and small lymphocytic (N = 24), and ORRs were 94%, 72%, and 58% respectively in these subgroups."
+      }
+    },
+    {
+      "id": "33967195-orr-mzl",
+      "cohort": "p664-benda-inhl-mzl",
+      "kind": "reported-percentage",
+      "endpoint": "Overall response rate by IRC (marginal zone lymphoma subgroup)",
+      "endpointType": "surrogate",
+      "population": "Chinese adults with relapsed marginal zone lymphoma treated with bendamustine (n = 17)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Complete or partial response per modified International Workshop Response Criteria by IRC",
+      "reader": "central",
+      "nAnalysed": 17,
+      "groups": [
+        {
+          "group": "Bendamustine 120 mg/m2",
+          "percent": 94
+        }
+      ],
+      "subgroup": {
+        "definition": "Marginal zone lymphoma subtype",
+        "basis": "measured-characteristic",
+        "containedIn": "Chinese adults with relapsed indolent B-cell NHL treated with bendamustine"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8183773/",
+        "location": "Results › Efficacy › DoR and PFS",
+        "text": "Subtypes were grouped together with the marginal zone (N = 17), follicular (N = 60), and small lymphocytic (N = 24), and ORRs were 94%, 72%, and 58% respectively in these subgroups."
+      }
+    },
+    {
+      "id": "33967195-orr-sll",
+      "cohort": "p664-benda-inhl-sll",
+      "kind": "reported-percentage",
+      "endpoint": "Overall response rate by IRC (small lymphocytic lymphoma subgroup)",
+      "endpointType": "surrogate",
+      "population": "Chinese adults with relapsed small lymphocytic lymphoma treated with bendamustine (n = 24)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Complete or partial response per modified International Workshop Response Criteria by IRC",
+      "reader": "central",
+      "nAnalysed": 24,
+      "groups": [
+        {
+          "group": "Bendamustine 120 mg/m2",
+          "percent": 58
+        }
+      ],
+      "subgroup": {
+        "definition": "Small lymphocytic lymphoma subtype",
+        "basis": "measured-characteristic",
+        "containedIn": "Chinese adults with relapsed indolent B-cell NHL treated with bendamustine"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8183773/",
+        "location": "Results › Efficacy › DoR and PFS",
+        "text": "Subtypes were grouped together with the marginal zone (N = 17), follicular (N = 60), and small lymphocytic (N = 24), and ORRs were 94%, 72%, and 58% respectively in these subgroups."
+      }
+    },
+    {
+      "id": "33967195-orr-alkylator-refractory",
+      "cohort": "p664-benda-inhl",
+      "kind": "reported-percentage",
+      "endpoint": "Overall response rate by IRC (alkylator-refractory subgroup)",
+      "endpointType": "surrogate",
+      "population": "Chinese adults with relapsed indolent B-cell NHL refractory to last alkylator therapy (n = 31)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Complete or partial response per modified International Workshop Response Criteria by IRC",
+      "reader": "central",
+      "nAnalysed": 31,
+      "groups": [
+        {
+          "group": "Bendamustine 120 mg/m2",
+          "percent": 68,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 49,
+            "upper": 83
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Refractory to last alkylator therapy",
+        "basis": "measured-characteristic",
+        "containedIn": "Chinese adults with relapsed indolent B-cell NHL treated with bendamustine"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8183773/",
+        "location": "Table 3",
+        "text": "Refractory | 31 | 68 (49–83) | 21 | NR (11.9–NR) | 31 | NR (18.2–NR)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Baseline characteristics | n | % (95% CI) | n | Median, months (95% CI) | n | Median, months (95% CI)"
+      }
+    },
+    {
+      "id": "33967195-ae-neutropenia-g34",
+      "cohort": "p664-benda-inhl",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 neutropenia (laboratory abnormality)",
+      "endpointType": "safety",
+      "population": "Chinese adults with relapsed indolent B-cell NHL treated with bendamustine (n = 102)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or 4 neutropenia laboratory values per NCI-CTCAE v4.0",
+      "nAnalysed": 102,
+      "groups": [
+        {
+          "group": "Bendamustine 120 mg/m2",
+          "percent": 76
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8183773/",
+        "location": "Results › Safety",
+        "text": "Laboratory values revealed Grade 3/4 neutropenia in 76% of patients over the course of the study and led to recombinant human granulocyte colony-stimulating factor (rhG-CSF) administration in 69 (68%) patients."
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "Of the 102 patients, 101 (>99%) reported ≥1 AE."
+      }
+    },
+    {
+      "id": "33967195-ae-sae",
+      "cohort": "p664-benda-inhl",
+      "kind": "observed-proportion",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "population": "Chinese adults with relapsed indolent B-cell NHL treated with bendamustine (n = 102)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "One or more serious adverse events",
+      "groups": [
+        {
+          "group": "Bendamustine 120 mg/m2",
+          "numerator": 29,
+          "denominator": 102,
+          "percent": 28
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8183773/",
+        "location": "Results › Safety",
+        "text": "One or more SAEs were reported in 29 (28%) patients and five (5%) patients died during the study."
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "Of the 102 patients, 101 (>99%) reported ≥1 AE."
+      }
+    },
+    {
+      "id": "33967195-ae-fatal",
+      "cohort": "p664-benda-inhl",
+      "kind": "observed-proportion",
+      "endpoint": "Deaths during study",
+      "endpointType": "safety",
+      "population": "Chinese adults with relapsed indolent B-cell NHL treated with bendamustine (n = 102)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Deaths during the study (four considered treatment-related)",
+      "groups": [
+        {
+          "group": "Bendamustine 120 mg/m2",
+          "numerator": 5,
+          "denominator": 102,
+          "percent": 5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8183773/",
+        "location": "Results › Safety",
+        "text": "One or more SAEs were reported in 29 (28%) patients and five (5%) patients died during the study."
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "Of the 102 patients, 101 (>99%) reported ≥1 AE."
+      }
+    },
+    {
+      "id": "33967195-ae-disc",
+      "cohort": "p664-benda-inhl",
+      "kind": "observed-proportion",
+      "endpoint": "Adverse events leading to study drug withdrawal",
+      "endpointType": "safety",
+      "population": "Chinese adults with relapsed indolent B-cell NHL treated with bendamustine (n = 102)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Adverse events leading to study drug withdrawal",
+      "groups": [
+        {
+          "group": "Bendamustine 120 mg/m2",
+          "numerator": 25,
+          "denominator": 102,
+          "percent": 25
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8183773/",
+        "location": "Results › Safety",
+        "text": "Twenty-five (25%) patients had AEs that led to study drug withdrawal; hematologic AEs accounted for 14 of these withdrawals."
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "Of the 102 patients, 101 (>99%) reported ≥1 AE."
+      }
+    }
+  ]
+}

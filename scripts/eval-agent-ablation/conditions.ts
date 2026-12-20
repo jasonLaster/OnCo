@@ -7,7 +7,7 @@ export type Condition = typeof conditions[number];
 export const permission = (condition: Condition): Arm => condition === "guided-graph" ? "full-graph" : condition;
 
 export function isEvidenceSet(set: unknown) {
-  return set === "complex" || set === "holdout" || set === "charts" || set === "evidence" || set === "research" || set === "briefs" || set === "transfer" || set === "plans" || set === "judgment" || set === "pathways";
+  return set === "reversal" || set === "complex" || set === "holdout" || set === "charts" || set === "evidence" || set === "research" || set === "briefs" || set === "transfer" || set === "plans" || set === "judgment" || set === "pathways";
 }
 
 export function available(_set: string) {
@@ -31,15 +31,9 @@ let guide: string | undefined;
 // Fixed before the open research run. The named-study pilot completed
 // 23 of 32 graph sessions within eight calls. Keep an unrestricted control.
 export const researchLimit = 8;
-// This instruction applies only to the writable condition. Keep the shared
-// research guide identical across conditions so the control stays comparable.
-const sessionGuide = `## Start with a provisional decision, then investigate what could change it
-
-1. Before broad research, make one focused search_claims call and open one or two relevant claims with get_claim. As soon as you have a grounded premise, use create_claim for a tentative inference. In limitation, pose a specific unresolved question whose answer could reverse the choice. Immediately use create_decision to compare two plausible options with this draft. Reconcile apparently conflicting chart entries explicitly, including what each finding applies to. In patientQuestions record the most important missing patient facts separately from evidence gaps. For each, name whom to ask, the concrete question, and how different answers change the choice. Omit questions the chart already answers. Call evaluate_decision with the new modelId alone. Aim to complete this first comparison within eight tool calls. If the evidence cannot support a draft, keep the uncertainty explicit and never invent a premise.
-2. Use the weakest assumption or strongest objection in that comparison to direct the next lookup. Search for counterevidence. Open a new source claim with get_claim, check its underlying paper or protocol when available, and test applicability against the original chart. Look for evidence that could change which option you favour. Stop when the key uncertainty is resolved or the available sources run out.
-3. Revisit the same choice. Use create_claim with a fresh draft- ID to state what changed or held up, citing the newly opened premises and recording any remaining limitation. Read it back with get_claim. Create a revised decision under a new draft- modelId with the updated arguments for and against. Set revises to the first modelId to carry forward open patientQuestions and add only new ones. Use evaluate_decision on that revision before answering. Keep the earlier version intact. Before answering, recheck the chart against the returned patientQuestions. Research cannot settle an individual unknown. Explain how conflicting findings fit together, what to ask the team or patient next, and what turns on the answer. If a gap remains, explain what would settle it.
-
-Respect any total tool allowance. Prioritize checking sources over completing a draft. Drafts are unreviewed reasoning. They cannot establish independent evidence, eligibility or safety. Cite only underlying publications and omit internal IDs and workflow details from the answer.`;
+// The writable benchmark uses the shipped skill verbatim. Strip only the
+// drafting section for the historical read-only control.
+const writingSection = "\n\n## Build a session graph while answering";
 
 export function systemPrompt(condition: Condition, limit?: number, writable = false) {
   const base = limit === undefined ? instruction : instruction +
@@ -48,10 +42,10 @@ export function systemPrompt(condition: Condition, limit?: number, writable = fa
   if (!guide) {
     const file = new URL("../../.claude/skills/use-onco-graph/SKILL.md", import.meta.url);
     const body = readFileSync(file, "utf8").replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "").trim();
-    if (!body.startsWith("# ")) throw Error("Invalid graph skill");
+    if (!body.startsWith("# ") || !body.includes(writingSection)) throw Error("Invalid graph skill");
     guide = body;
   }
-  return base + "\n\n" + guide + (writable ? "\n\n" + sessionGuide : "");
+  return base + "\n\n" + (writable ? guide : guide.split(writingSection)[0]);
 }
 
 type Call = {

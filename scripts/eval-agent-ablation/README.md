@@ -57,7 +57,7 @@ counts every lookup toward the eight-call cap unless run with `--unlimited`.
 
 ## Using the skill in a checkout
 
-For interactive research, a local MCP client can start the same read-only server.
+For interactive research, the local Graph server automatically starts a private user session.
 From the repository root in Claude Code, register it under a separate name so it can
 coexist with the public package.
 
@@ -145,3 +145,57 @@ have no delta. CLI errors count as failures and set a nonzero exit status.
 A failed answer alone leaves the exit status zero. Regex grading can miss
 paraphrases or accept misleading wording. Review the actual answers before
 drawing conclusions. A one-question run tests plumbing only.
+
+
+The skill builds provisional claims and decisions, tests objections, then revises
+the comparison. For an unresolved choice it prioritizes one missing patient fact
+and predicts how the answer changes the plan. Simple lookups need no invented
+choice. Add `--read-only` to the server command to disable all writes.
+
+### Private user sessions
+
+A new stdio process owns a new user session. Use a separate process per conversation.
+A server shared by multiple chats cannot distinguish them. On the first successful
+write it creates a private snapshot under `~/.onco/graph-sessions`. Only successful
+drafts, their links and session metadata are retained. Drafts can include sensitive
+text. Keep inputs public or synthetic and do not share snapshots. The personal
+inbox is local to this computer. It has no automatic expiry.
+
+```sh
+bun run scripts/eval-agent-ablation/user-sessions.ts list
+bun run scripts/eval-agent-ablation/user-sessions.ts show <id>
+```
+
+To continue, add `--resume <id>` to the server command for that conversation.
+The new process forks the saved graph and leaves the original intact. Reopen source
+claims for any new inference. If the current checkout no longer contains a premise,
+review the saved draft against the changed sources. A session can hold 100 drafts.
+Remove its UUID-named JSON file to forget it. Forks have independent copies.
+
+For editorial review, follow the final decision back to its premises. Check for
+duplicate records, confirm each underlying publication and retain objections.
+Extract only reviewed, reusable reasoning through the normal content workflow.
+Never publish the session itself or its patient questions. No assistant tool can
+enumerate other sessions, choose a storage path or promote a draft.
+
+### Disposable eval sessions
+
+The runner passes `--session-kind eval` in both model clients. Only
+`--session-graph` adds an isolated writable graph for each answer. The graph
+disappears with the server. The local audit and synthetic Convex receipt remain
+available for reproducibility. Eval sessions never populate the user inbox.
+Use a fresh output directory for every run.
+
+```sh
+bun run scripts/eval-agent-ablation/run.ts --set reversal --model neon-medium --arms entities,full-graph
+bun run scripts/eval-agent-ablation/run.ts --set reversal --model neon-medium --arms full-graph --session-graph
+```
+
+The two matched synthetic charts test whether the model chooses a single
+decision-changing question. A tool-free Neon High router checks just the final
+ASK line against the prewritten target. A missed question receives no disclosure
+and cannot pass. On a match, two independent, tool-free Neon Medium processes see
+the same chart and frozen initial answer plus one different team update apiece.
+A fresh Neon High grader checks the prediction, both responses and evidence
+limits. The pilot measures conditional decisions under stated team preferences.
+It does not estimate real-world probabilities, safety thresholds or clinical utility.

@@ -287,7 +287,13 @@ who to ask, what to check and how the answer could change the decision. Use
 are carried forward by `evaluate_decision`. A paper lookup cannot resolve them.
 The judge receives neither the questions nor the trace.
 
-Each writable answer gets a fresh random session key. Only its MCP process owns the
+The benchmark sets `--session-kind eval` even for controls. Writable runs load
+the same drafting instructions as the interactive skill. Read-only controls
+omit the drafting section. The [decision reversal pilot](../../scripts/eval-agent-ablation/README.md#disposable-eval-sessions)
+keeps the original answer and each disclosed branch together in one case.
+User sessions have a separate local review inbox and never become eval receipts.
+
+Each writable eval answer gets a fresh random session key. Only its MCP process owns the
 derived graph. Reconnecting requires the same key and local audit. The model cannot
 supply a key. At most 12 draft claims and decisions can be added per answer. Existing
 claims must be opened before use as premises. Drafts have no primary evidence and

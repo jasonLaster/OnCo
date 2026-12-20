@@ -18,6 +18,7 @@ import { briefs } from "./briefs";
 import { transfer } from "./transfer";
 import { pathways } from "./pathways";
 import { complex } from "./complex";
+import { forkAnswer, reversals, type Reversal } from "./reversal";
 import { holdout } from "./holdout";
 import { charts, chartPrompt, type Chart } from "./charts";
 import { gradeChart, judgePrompt, judgeSystem, readJudgment } from "./chart-grader";
@@ -33,7 +34,7 @@ export function cliArgs(condition: Condition, model: string, log: string, questi
   const arm = permission(condition);
   if (session && arm !== "full-graph") throw Error("Session writes require Graph");
   const mcpServers = arm === "bare" ? {} : {
-    onco: { command: process.execPath, args: ["run", server, "--arm", arm, "--log", log, ...(session ? ["--session", session] : []), ...(protocols ? ["--protocols"] : []), ...(lookups ? ["--lookups", String(lookups)] : [])] },
+    onco: { command: process.execPath, args: ["run", server, "--session-kind", "eval", "--arm", arm, "--log", log, ...(session ? ["--session", session] : []), ...(protocols ? ["--protocols"] : []), ...(lookups ? ["--lookups", String(lookups)] : [])] },
   };
   return ["-p", "--model", model, "--tools", "", "--strict-mcp-config", "--mcp-config",
     JSON.stringify({ mcpServers }), "--allowedTools", "mcp__onco__*", "--no-session-persistence",
@@ -47,8 +48,8 @@ const response = z.object({
 });
 
 export function selectTasks(set: string, only?: string): (Task | Decision | Chart)[] {
-  const banks = { core: tasks, decisions, evidence, research, briefs, transfer, plans, judgment, pathways, charts, complex, holdout };
-  if (!Object.hasOwn(banks, set)) throw Error("Choose --set core, decisions, evidence, research, briefs, transfer, plans, judgment, pathways, charts, complex or holdout");
+  const banks = { reversal: reversals, core: tasks, decisions, evidence, research, briefs, transfer, plans, judgment, pathways, charts, complex, holdout };
+  if (!Object.hasOwn(banks, set)) throw Error("Choose --set reversal, core, decisions, evidence, research, briefs, transfer, plans, judgment, pathways, charts, complex or holdout");
   const bank = banks[set as keyof typeof banks];
   if (only === undefined) return bank;
   const ids = new Set(only.split(",").map(s => s.trim()).filter(Boolean));
@@ -91,7 +92,7 @@ function setupAgySandbox(dir: string, system: string, arm: Condition, log: strin
       mcpServers: {
         onco: {
           command: process.execPath,
-          args: ["run", server, "--arm", level, "--log", log, ...(session ? ["--session", session] : []), ...(protocols ? ["--protocols"] : []), ...(lookups ? ["--lookups", String(lookups)] : [])],
+          args: ["run", server, "--session-kind", "eval", "--arm", level, "--log", log, ...(session ? ["--session", session] : []), ...(protocols ? ["--protocols"] : []), ...(lookups ? ["--lookups", String(lookups)] : [])],
         },
       },
     }));
@@ -155,7 +156,24 @@ async function runOne(task: Task | Decision | Chart, arm: Condition, model: stri
     const seen = new Set(calls.readIds?.flat());
     const rolesInReads = "references" in task && task.references && calls.readIds ?
       Object.values(task.references).filter(r => seen.has(r.id)).length : undefined;
-    const completed = { ...base, modelIds, ...calls, rolesInReads, ...data, audit: calls.toolCalls ? log : null };
+    let fork: Awaited<ReturnType<typeof forkAnswer>> | undefined;
+    if (chart && "replies" in chart) {
+      try {
+        fork = await forkAnswer(chart as Reversal, data.result, async (phase, system, prompt, judge) => {
+          const dir = join(root, phase, key);
+          setupAgySandbox(dir, system, "bare", "", undefined, false, true);
+          return invokeAgy(dir, judge ? agyJudgeModel : agyModelId(model), prompt, env, 150_000);
+        });
+        data.result = fork.result;
+        for (const branch of fork.branches) {
+          data.duration_ms += branch.duration_ms;
+          data.num_turns += branch.num_turns;
+        }
+      } catch {
+        return { ...base, modelIds, ...calls, ...data, error: "Reversal routing or branch failed", grade: gradeChart(chart, data.result) };
+      }
+    }
+    const completed = { ...base, modelIds, fork, ...calls, rolesInReads, ...data, audit: calls.toolCalls ? log : null };
     if (!chart) return { ...completed, error: undefined, grade: grade(data.result) };
     // Use a fresh tool-free process with no transcript, condition or lookup history.
     const attempts = [];
@@ -183,6 +201,11 @@ async function runOne(task: Task | Decision | Chart, arm: Condition, model: stri
         }
         attempts.push({ ...judge, models: judgeModels });
         const evidence = readJudgment(chart, data.result, judge.result);
+        if (fork && !fork.matched) {
+          evidence.pivot = [];
+          evidence.first = [];
+          evidence.second = [];
+        }
         return { ...completed, attempts, evidence, error: undefined, grade: gradeChart(chart, data.result, evidence) };
       } catch {
         if (attempts.length === attempt) attempts.push({ error: "Judge invocation failed" });
@@ -216,6 +239,7 @@ async function main() {
     return;
   }
   const model = z.enum(models).parse(v.model);
+  if (v.set === "reversal" && model !== "neon-medium") throw Error("Reversal pilot uses --model neon-medium");
   const allowed = available(v.set!);
   const selected = v.arms === undefined ? [...allowed] : selectedArms(v.arms.split(",").map(a => z.enum(conditions).parse(a)));
   if (v["session-graph"] && ((model !== "opus" && model !== "neon-medium") || !selected.includes("full-graph"))) {
@@ -235,8 +259,8 @@ async function main() {
   const { stdout: revision } = await execute("git", ["rev-parse", "HEAD"], { cwd: fileURLToPath(new URL(".", import.meta.url)) });
   const results: Awaited<ReturnType<typeof runOne>>[] = [];
   let next = 0;
-  const meta = { revision: revision.trim(), model, set: v.set, planned: jobs.length, sessionGraph: v["session-graph"], graphSkill: selected.includes("full-graph"),
-    lookupLimit: lookups, citationPolicy: v.set === "complex" || v.set === "holdout" || v.set === "charts" ? "reference-coverage" : studies ? "source-roles" : v.set === "decisions" ? "scenario-sources" : "task-allowlist" };
+  const meta = { revision: revision.trim(), model, set: v.set, planned: jobs.length, sessionKind: "eval", sessionGraph: v["session-graph"], graphSkill: selected.includes("full-graph"),
+    lookupLimit: lookups, citationPolicy: v.set === "reversal" || v.set === "complex" || v.set === "holdout" || v.set === "charts" ? "reference-coverage" : studies ? "source-roles" : v.set === "decisions" ? "scenario-sources" : "task-allowlist" };
   console.log("Output", out);
   if (v.set === "research") console.log("Evidence calls per answer", lookups ?? "unlimited");
   if (runKey) console.error("Eval receipt", runKey);

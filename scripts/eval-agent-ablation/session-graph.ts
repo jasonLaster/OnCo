@@ -25,12 +25,14 @@ export const decisionInput = z.strictObject({
 export type Draft = z.infer<typeof claimInput> | z.infer<typeof decisionInput>;
 export class DraftError extends Error {}
 
-// One capability per answer, selected by the runner, never by a tool argument.
-// Only the process-local derived graph is writable. Its journal is the existing
-// answer audit. Reconnection replays this key's successful events in order.
+// The launcher chooses the lifetime. Only the user launcher can supply a
+// private store. Eval journals are receipts and cannot enter that store.
+export type SessionPolicy = { kind: "eval" } | { kind: "user"; save: (draft: Draft) => void };
 export class GraphSession {
   private opened = new Set<string>();
   private created = new Set<string>();
+  // A resumed conversation can already contain a full eval's worth of drafts.
+  // Bound retained user snapshots separately from disposable eval budgets.
   // Patient-specific unknowns are neither claims nor evidence. Literature
   // lookups cannot close them. Each revision retains its parent's questions.
   private questions = new Map<string, readonly PatientQuestion[]>();
@@ -39,12 +41,14 @@ export class GraphSession {
 
   graph: ArgumentGraph;
   models: DecisionModel[];
-  constructor(readonly key: string, base: ArgumentGraph, models: DecisionModel[]) {
+  constructor(readonly key: string, base: ArgumentGraph, models: DecisionModel[],
+    readonly policy: SessionPolicy = { kind: "eval" }) {
     this.graph = base;
     this.models = models.slice();
   }
 
   restore(events: { sessionKey?: string; tool: string; args: unknown; found: boolean; isError: boolean }[]) {
+    if (this.policy.kind !== "eval") throw new DraftError("Only eval sessions replay eval logs.");
     for (const e of events) {
       if (e.sessionKey !== this.key || !e.found || e.isError) continue;
       if (e.tool === "get_claim") this.open((e.args as {id:string}).id.trim());
@@ -65,7 +69,8 @@ export class GraphSession {
   }
 
   create(tool: string, args: unknown) {
-    if (this.created.size >= 12) throw new DraftError("Session limit reached (12 drafts).");
+    if (this.policy.kind === "eval" && this.created.size >= 12) throw new DraftError("Session limit reached (12 drafts).");
+    if (this.policy.kind === "user" && this.created.size >= 100) throw new DraftError("Start a new conversation after 100 drafts.");
     const g = this.graph;
     const draft = tool === "create_claim" ? claimInput.parse(args) : decisionInput.parse(args);
     const id = "id" in draft ? draft.id : draft.modelId;
@@ -75,8 +80,10 @@ export class GraphSession {
       // A synthesis has premises and an explicit assumption, never primary evidence.
       const claim = ClaimSchema.parse({ id, kind: "translation", statement: draft.statement,
         situation: { cancer: sources[0].situation.cancer }, premises: [...new Set(draft.premises)], assumption: draft.limitation });
-      this.graph = g.derive({ claims: [...g.claims.values(), claim], bindings: [...g.bindings.values()],
+      const next = g.derive({ claims: [...g.claims.values(), claim], bindings: [...g.bindings.values()],
         cohorts: [...g.cohorts.values()], defeaters: g.defeaters, consumers: g.consumers, inputs: g.inputs });
+      if (this.policy.kind === "user") this.policy.save(draft);
+      this.graph = next;
     } else {
       if (new Set(draft.options.map(o => o.id)).size !== draft.options.length) throw new DraftError("Give each option a unique ID.");
       const ids = draft.options.flatMap(o => [...o.supports, ...o.opposes]);
@@ -95,10 +102,12 @@ export class GraphSession {
       for (const q of draft.patientQuestions ?? []) {
         if (!questions.has(q.question)) questions.set(q.question, q);
       }
-      this.models.push(DecisionModelSchema.parse({ id, title: draft.title, situation, options }));
+      const next = DecisionModelSchema.parse({ id, title: draft.title, situation, options });
+      if (this.policy.kind === "user") this.policy.save(draft);
+      this.models.push(next);
       this.questions.set(id, [...questions.values()]);
     }
     this.created.add(id);
-    return { id, status: "Unreviewed session draft", next: tool === "create_claim" ? "get_claim" : "evaluate_decision" };
+    return { id, sessionKind: this.policy.kind, status: "Unreviewed session draft", next: tool === "create_claim" ? "get_claim" : "evaluate_decision" };
   }
 }

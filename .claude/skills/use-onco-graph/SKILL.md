@@ -1,6 +1,6 @@
 ---
 name: use-onco-graph
-description: Trace oncology evidence with OnCo graph tools when a question depends on a population, subgroup, comparator, updated result, trial design, evidence gap or clinical decision model.
+description: Build and revise a session graph while answering oncology questions with OnCo tools when a question depends on a population, subgroup, comparator, updated result, trial design, evidence gap or clinical decision model.
 ---
 
 # Trace the evidence behind a decision
@@ -42,3 +42,13 @@ For each decisive candidate route, compare the actual order of interventions and
 - Align time origins and units against reported methods (a visit or dose count alone does not fix elapsed calendar time). Keep reported contrasts separate from differences of rounded values; reverse interval endpoints when reversing group order.
 - Draw separate branches for access, timing and treatment; apply each branch's denominator and nonlinear transformation before averaging; substitute thresholds back into the comparison. Check for overlapping events, subgroups and shared controls, constructing feasible bounds at both extremes when only marginals are given.
 - Verify every requested field against its calculation and own source. Keep observed unknowns separate from specified hypothetical calculations, preserve precision until the end, and check that explanation, numbers and decision agree.
+
+## Build a session graph while answering
+
+Do this automatically when the OnCo tools include `create_claim` and `create_decision`. Keep the session private. Use only public or synthetic details and omit identifiers. Save reusable evidence reasoning in the claim and put case-specific unknowns in the decision. If writes are unavailable or the user wants read-only research, reason through the same trade-offs without writing or claiming to have saved anything.
+
+1. Start early. Make one focused search, open one or two relevant source claims with `get_claim`, then use `create_claim` for a tentative inference with their IDs as premises. State the strongest unresolved challenge in `limitation`. For a real choice use `create_decision` to compare plausible options and call `evaluate_decision` with its modelId alone. Aim for the first comparison within eight calls. Link each option to at least one opened argument for or against, and link the draft. Do not invent a premise, a competing option or a decision for a simple lookup.
+2. Identify the single missing patient fact most likely to change the preferred course. Reconcile conflicting chart findings and check what each applies to before choosing. Discard facts already answered. Prefer a realistic fork with different next steps over a dramatic but implausible possibility. In `patientQuestions` record one concrete question, whom to ask in `ask`, and the consequences of two plausible answers in `impact`. State the provisional preference and what would reverse it before seeing an answer. Avoid bundled questions. If no single answer would change the choice, explain what remains stable. A study cannot supply an individual fact.
+3. Seek counterevidence. Use the weakest assumption to direct the next lookup. Open a new source claim, verify its underlying report when available, and test applicability. Once the decisive evidence is in hand, stop. Use `create_claim` with a fresh draft- ID for a changed or better-grounded inference and read it back with `get_claim`. Keep each statement and limitation under 600 characters.
+4. Create a revised decision using a fresh draft- modelId, set `revises` to the previous modelId, and call `evaluate_decision` again. Recheck inherited questions against the chart. If the priority changes, add only the new pivotal question. When a fact arrives, revisit the dependent options and say what changed or held up. Respect any tool limit and prefer checking sources over completing drafts.
+5. Answer the person directly. Explain which finding governs, the best-supported course, what could change it and the single most useful question to ask next. For timing decisions compare actual schedules for the alternatives and any replanning, before assuming a delay. Never pretend to have contacted anyone. Drafts cannot establish eligibility, safety or independent evidence. Cite underlying sources and omit internal IDs from the answer.

@@ -103,6 +103,8 @@ test("Graph always includes the skill and legacy arm names never add a duplicate
 test("early decision drafting stays confined to writable Graph sessions", () => {
   const control = systemPrompt("full-graph");
   const writable = systemPrompt("full-graph", undefined, true);
+  const skill = readFileSync(new URL("../../.claude/skills/use-onco-graph/SKILL.md", import.meta.url), "utf8");
+  expect(writable.endsWith(skill.slice(skill.indexOf("# Trace")).trim())).toBe(true);
   expect(writable.startsWith(control + "\n\n")).toBe(true);
   expect(control).not.toContain("create_decision");
   expect(control).not.toContain("patientQuestions");
@@ -661,6 +663,26 @@ test("graph writes are opt-in, answer-scoped, bounded, and never count as eviden
   expect(session.patientQuestions(decision.modelId)).toEqual([question]);
   expect(fresh.graph.claims.has(claim.id)).toBe(false);
   expect(base.claims.size).toBe(1);
+  const { inbox, userSession, readSession } = await import("./user-sessions");
+  const dir = mkdtempSync(join(tmpdir(), "onco-inbox-"));
+  try {
+    const user = userSession(base, [], undefined, dir);
+    expect(() => user.restore(events)).toThrow(/eval/);
+    expect(inbox(dir)).toEqual([]);
+    user.open("source");
+    user.create("create_claim", claim);
+    user.create("create_decision", decision);
+    expect(readSession(user.key, dir).drafts).toEqual([claim, decision]);
+    const other = userSession(base, [], undefined, dir);
+    expect(other.has(claim.id)).toBe(false);
+    const child = userSession(base, [], user.key, dir);
+    expect(child.patientQuestions(decision.modelId)).toEqual([question]);
+    child.create("create_decision", revision);
+    expect(inbox(dir)).toHaveLength(2);
+    expect(readSession(child.key, dir).parent).toBe(user.key);
+    expect(readSession(user.key, dir).drafts).toHaveLength(2);
+    expect(() => readSession("../eval", dir)).toThrow();
+  } finally { rmSync(dir, { recursive: true, force: true }); }
   const audit = toolAudit("full-graph",[...events,{...events[0],draftRead:true}]);
   expect(audit.graphReads).toBe(1);
   expect(JSON.stringify(audit)).not.toContain("sessionKey");
@@ -675,4 +697,50 @@ test("chart references count Markdown-formatted IDs without joining distinct num
   expect(citations("NCT: `04434040`")).toEqual(["NCT04434040"]);
   expect(citations("PMID `27528``719`")).not.toContain("27528719");
   expect(citations("Year `2026` or bare `27528719`")).toEqual([]);
+});
+
+test("the checkout defaults to a private graph and the benchmark can never opt into it", async () => {
+  const { launchPolicy } = await import("./user-sessions");
+  const key = crypto.randomUUID();
+  expect(launchPolicy("full-graph", {})).toMatchObject({kind:"user"});
+  expect(launchPolicy("full-graph", {"read-only":true}).kind).toBe("readonly");
+  expect(launchPolicy("entities", {}).kind).toBe("readonly");
+  expect(launchPolicy("full-graph", {log:"old"}).kind).toBe("readonly");
+  expect(launchPolicy("full-graph", {"session-kind":"eval",session:key})).toEqual({kind:"eval",key});
+  expect(() => launchPolicy("full-graph", {"session-kind":"eval", resume:key})).toThrow();
+  expect(() => launchPolicy("full-graph", {"session-kind":"user", log:"eval"})).toThrow();
+  expect(() => launchPolicy("full-graph", {"session-kind":"user", session:key})).toThrow();
+  const args = cliArgs("full-graph","opus","log","question");
+  const server = JSON.parse(args[args.indexOf("--mcp-config")+1]).mcpServers.onco.args;
+  expect(server[server.indexOf("--session-kind")+1]).toBe("eval");
+});
+
+test("a reversal freezes one question and isolates both held-out replies", async () => {
+  const { reversals, forkAnswer, selectedQuestion } = await import("./reversal");
+  const { chartPrompt } = await import("./charts");
+  expect(selectTasks("reversal")).toHaveLength(2);
+  expect(selectedQuestion("ASK one\nASK two")).toBe("");
+  for (const chart of reversals) {
+    const prompts: string[] = [];
+    const initial = "Forecast.\n**ASK:** Which fact?";
+    const result = await forkAnswer(chart,initial,async (label,system,prompt,judge) => {
+      prompts.push(prompt);
+      return { result:judge?'{"pivot":[1]}':label, duration_ms:1, modelIds:["test"],num_turns:1 };
+    });
+    expect(result.ask).toBe("Which fact?");
+    expect(result.branches).toHaveLength(2);
+    for (const [i, reply] of chart.replies.entries()) {
+      expect(chartPrompt(chart)).not.toContain(reply);
+      expect(prompts[0]).not.toContain(reply);
+      expect(prompts[1+i]).toContain(reply);
+      expect(prompts[2-i]).not.toContain(reply);
+      expect(JSON.parse(prompts[1+i]).initial).toBe(initial);
+    }
+    const missed = await forkAnswer(chart,initial,async (label) => {
+      expect(label).toBe("route");
+      return {result:'{"pivot":[]}',duration_ms:1,modelIds:["test"],num_turns:1};
+    });
+    expect(missed.branches).toHaveLength(0);
+    expect(missed.result).not.toContain(chart.replies[0]);
+  }
 });

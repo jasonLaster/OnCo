@@ -18,7 +18,7 @@ export const papersPool598: PaperInput[] = [
     cancers: ["metastatic-cancer", "breast-cancer", "melanoma"],
     drugs: ["pembrolizumab"],
     participants: 16,
-    registration: { registry: "ClinicalTrials.gov", id: "NCT03435952" },
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT03435952", relation: "primary-study", url: "https://clinicaltrials.gov/study/NCT03435952" }],
     reading: {
       version: "published",
       source: "PubMed Central",
@@ -70,7 +70,7 @@ export const papersPool598: PaperInput[] = [
     cancers: ["tnbc", "breast-cancer"],
     drugs: ["gedatolisib", "talazoparib"],
     participants: 33,
-    registration: { registry: "ClinicalTrials.gov", id: "NCT03911973" },
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT03911973", relation: "primary-study", url: "https://clinicaltrials.gov/study/NCT03911973" }],
     reading: {
       version: "published",
       source: "PubMed Central",
@@ -131,7 +131,7 @@ export const papersPool598: PaperInput[] = [
     drugs: ["paclitaxel", "avelumab"],
     technologies: ["oncolytic-virus"],
     participants: 48,
-    registration: { registry: "ClinicalTrials.gov", id: "NCT04215146" },
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT04215146", relation: "primary-study", url: "https://clinicaltrials.gov/study/NCT04215146" }],
     reading: {
       version: "published",
       source: "PubMed Central",
@@ -198,7 +198,7 @@ export const papersPool598: PaperInput[] = [
     targets: ["prame"],
     trials: ["nct03686124"],
     participants: 41,
-    registration: { registry: "ClinicalTrials.gov", id: "NCT03686124" },
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT03686124", relation: "primary-study", url: "https://clinicaltrials.gov/study/NCT03686124" }],
     reading: {
       version: "published",
       source: "PubMed Central",

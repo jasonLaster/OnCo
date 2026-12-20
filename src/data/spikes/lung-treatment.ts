@@ -332,6 +332,7 @@ const lungTrialSupplements: SpikeSupplement[] = [
     trials: ["alina", "keynote-091", "nct02486718", "ialt", "lace-pooled-analysis"] },
 
   { id: "nct01774721", aka: ["ARCHER 1050"], yearReported: 2017,
+    keyPapers: ["paper-archer-1050-updated-os-2021"],
     result: "Median progression-free survival by masked independent review 14.7 against 9.2 months for dacomitinib over gefitinib (hazard ratio 0.59, 95 percent confidence interval 0.47 to 0.74).",
     notes: ["ARCHER 1050 enrolled 452 adults with newly diagnosed advanced non-small-cell lung cancer and a single EGFR mutation (exon 19 deletion or L858R) at 71 centres in seven countries or special administrative regions between May 2013 and March 2015, and randomised them 1:1 to dacomitinib 45 mg daily or gefitinib 250 mg daily in 28-day cycles until progression. Median progression-free survival by masked independent review was 14.7 months (95 percent confidence interval 11.1 to 16.6) against 9.2 months (9.1 to 11.0), hazard ratio 0.59 (0.47 to 0.74). The trial excluded patients with brain metastases, which is the main reason dacomitinib did not displace osimertinib (Lancet Oncology 2017). NICE TA595 (14 August 2019) recommends dacomitinib for untreated EGFR mutation-positive disease in England."],
     links: [doi("ARCHER 1050 (Lancet Oncology 2017)", "10.1016/S1470-2045(17)30608-3"), { label: "NICE TA595: dacomitinib for untreated EGFR mutation-positive non-small-cell lung cancer", url: "https://www.nice.org.uk/guidance/ta595" }],

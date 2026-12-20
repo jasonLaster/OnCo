@@ -409,3 +409,4 @@ import { pool580 } from "./ingestion-backfill-pool580-breast-2026-12"; ingestion
 import { pool581 } from "./ingestion-backfill-pool581-ablation-2026-12-19"; ingestionPools.push(pool581);
 import { pool582 } from "./ingestion-backfill-pool582-cohorts-2026-12-19"; ingestionPools.push(pool582);
 import { pool583 } from "./ingestion-backfill-pool583-diet-2026-12-19"; ingestionPools.push(pool583);
+import { pool586 } from "./ingestion-backfill-pool586-breast-2026-12"; ingestionPools.push(pool586);

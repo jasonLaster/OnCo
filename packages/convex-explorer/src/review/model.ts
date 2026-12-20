@@ -39,7 +39,23 @@ export function citedLines(answer: string, ids: number[]) {
     .split(/\r?\n/)
     .map((x) => x.trim())
     .filter(Boolean);
-  return ids.map((n) => ({ n, text: lines[n - 1] })).filter((x) => x.text);
+  // The judge often cites a single GFM table row. Restore its column names
+  // for context without including any uncited data rows or renumbering evidence.
+  const divider = /^\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)+\|?$/;
+  return ids.flatMap((n) => {
+    const text = lines[n - 1];
+    if (!text) return [];
+    if (text.includes("|")) {
+      for (let i = n - 2; i > 0 && lines[i]?.includes("|"); i--) {
+        if (divider.test(lines[i]!) && lines[i - 1]?.includes("|")) {
+          // Keep words separated when the safe renderer drops inline HTML.
+          const row = text.replace(/<br\s*\/?>/gi, " ");
+          return [{ n, text: [lines[i - 1], lines[i], row].join("\n") }];
+        }
+      }
+    }
+    return [{ n, text }];
+  });
 }
 export function targetHref(t: InspectedToolStep["target"]) {
   if (!t) return;

@@ -64,4 +64,53 @@ describe("Evaluation reader", () => {
     expect(html).toContain("<strong>Strong</strong>");
     expect(html).not.toMatch(/<script|<img/);
   });
+  it("formats only credited lines with their original numbers and table headers", () => {
+    const result = [
+      "## Review",
+      "",
+      "- **Finding** with *limits* and `code`",
+      "| Trial | Detail |",
+      "|---|---|",
+      "| Not cited | Other |",
+      "| **Study**<br>update | [Source](https://example.org) |",
+      "![remote](https://example.org/image) <script>bad()</script>",
+    ].join("\n");
+    const item = {
+      ...cases[0]!,
+      arms: [
+        {
+          arm: "bare",
+          modelIds: [],
+          isError: false,
+          telemetry: { toolNames: [], readIds: [] },
+          result,
+          grade: {
+            missingCaveats: ["next"],
+            traps: [],
+            missingFigures: [],
+            missingReferences: [],
+            invalidCitations: [],
+          },
+          evidence: { history: [1, 2, 6, 7], next: [] },
+        },
+      ],
+    };
+    const html = renderToStaticMarkup(
+      <Reader
+        cases={cases}
+        item={item}
+        path="/review"
+        q={new URLSearchParams("view=Grading")}
+        change={() => {}}
+      />,
+    );
+    expect(html).toContain("<h2>Review</h2>");
+    expect(html).toContain("<li><strong>Finding</strong> with <em>limits</em> and <code>code</code></li>");
+    expect(html).toContain("<b>L6</b>");
+    expect(html).toContain("<th>Trial</th>");
+    expect(html).toContain("<td><strong>Study</strong> update</td>");
+    expect(html).toContain('href="https://example.org"');
+    expect(html).toContain("No lines credited by the judge.");
+    expect(html).not.toMatch(/<script|<img|Not cited|<b>L5<\/b>/);
+  });
 });

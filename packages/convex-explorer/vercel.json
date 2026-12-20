@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/review/:path*", "destination": "/review.html" },
+    { "source": "/evidence/:path*", "destination": "/evidence.html" },
     {
       "source": "/reports/targets",
       "destination": "/reports/targets.html"
@@ -10,7 +11,7 @@
       "destination": "/reports/targets.html"
     },
     {
-      "source": "/((?!review\\.html$|assets/|favicon\\.ico|robots\\.txt|build-id\\.txt|reports/targets$|reports/targets/$|reports/targets\\.html$).*)",
+      "source": "/((?!review\\.html$|evidence\\.html$|assets/|favicon\\.ico|robots\\.txt|build-id\\.txt|reports/targets$|reports/targets/$|reports/targets\\.html$).*)",
       "destination": "/index.html"
     }
   ],

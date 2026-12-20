@@ -1,0 +1,30 @@
+{
+  "pmid": "33544337",
+  "reviewedBy": "gemini-4-neon",
+  "endpoints": {
+    "CNS progression regardless of baseline CNS metastasis status": {
+      "decision": "none",
+      "note": "CNS-specific progression has no dedicated canonical endpoint."
+    },
+    "Time to first subsequent anticancer therapy or death": {
+      "decision": "canonical",
+      "canonical": "tfst",
+      "evidence": "TFST/TSST was defined as the time from the date of randomization to the earliest start date of first/second subsequent anticancer therapy following study drug discontinuation, or death."
+    },
+    "Any serious adverse event (any cause)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "SAEs were reported in 25 patients (35%) in the osimertinib group and 12 patients (19%) in the comparator EGFR TKI group (Table 5 in the ESM)."
+    },
+    "Any fatal adverse event (any cause)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any fatal AE | 7 (10) | 3 (5) a"
+    },
+    "Interstitial lung disease and pneumonitis (grouped term)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "AEs of interstitial lung disease (ILD) and pneumonitis (grouped term) were reported in two patients (3%) in each group."
+    }
+  }
+}

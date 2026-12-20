@@ -1,0 +1,1739 @@
+{
+  "33544337": [
+    {
+      "id": "33544337-pfs-hr",
+      "cohort": "p658-flaura-china-fas",
+      "population": "FLAURA China full analysis set: Chinese adults with previously untreated EGFR-mutated (Ex19del or L858R) locally advanced or metastatic NSCLC",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Osimertinib",
+      "referenceGroup": "Comparator EGFR TKI (gefitinib)",
+      "estimate": 0.56,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 0.85
+      },
+      "hypothesisTest": {
+        "pValue": 0.007,
+        "relation": "equal"
+      },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "nAnalysed": 136,
+      "maturity": {
+        "note": "67% PFS maturity"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7935816/",
+        "location": "Results › Progression-Free Survival",
+        "text": "Investigator-assessed PFS was longer in the osimertinib group than in the comparator EGFR TKI group (HR 0.56; 95% CI 0.37–0.85; P = 0.007), with median PFS extended by 8 months: 17.8 (95% CI 13.6–20.7) versus 9.8 months (95% CI 8.3–13.8) (Table 2)."
+      },
+      "context": {
+        "location": "Results › Patient Demographics and Characteristics; Results › Progression-Free Survival",
+        "text": "Overall, 136 Chinese patients were randomized, including 19 Chinese patients who were part of the global study and an additional 117 Chinese patients enrolled under the same protocol after the global recruitment; 71 patients received osimertinib and 65 patients received comparator EGFR TKI (gefitinib) … At the DCO for the primary endpoint PFS (10 January 2018), RECIST-defined disease progression or death had occurred in 40 (56%) and 51 (78%) patients in the osimertinib and comparator EGFR TKI groups, respectively, resulting in an overall 67% PFS maturity (Table 2)."
+      }
+    },
+    {
+      "id": "33544337-pfs-median",
+      "cohort": "p658-flaura-china-fas",
+      "population": "FLAURA China full analysis set: Chinese adults with previously untreated EGFR-mutated (Ex19del or L858R) locally advanced or metastatic NSCLC",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Osimertinib (n = 71) | Comparator EGFR TKI (n = 65)"
+      },
+      "groups": [
+        {
+          "group": "Osimertinib",
+          "n": 71,
+          "median": 17.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 13.6,
+            "upper": 20.7
+          }
+        },
+        {
+          "group": "Comparator EGFR TKI (gefitinib)",
+          "n": 65,
+          "median": 9.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.3,
+            "upper": 13.8
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7935816/",
+        "location": "Table 2",
+        "text": "PFS (months) | 17.8 (13.6–20.7) | 9.8 (8.3–13.8)"
+      },
+      "context": {
+        "location": "Results › Progression-Free Survival",
+        "text": "The median follow-up for PFS was 16.7 months in the osimertinib group and 9.8 months in the comparator EGFR TKI group."
+      }
+    },
+    {
+      "id": "33544337-pfs-18m",
+      "cohort": "p658-flaura-china-fas",
+      "population": "FLAURA China full analysis set: Chinese adults with previously untreated EGFR-mutated (Ex19del or L858R) locally advanced or metastatic NSCLC",
+      "endpoint": "Investigator-assessed progression-free survival at 18 months",
+      "endpointType": "surrogate",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 18,
+        "unit": "months"
+      },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Osimertinib (n = 71) | Comparator EGFR TKI (n = 65)"
+      },
+      "groups": [
+        {
+          "group": "Osimertinib",
+          "n": 71,
+          "percent": 46.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 34.8,
+            "upper": 58.1
+          }
+        },
+        {
+          "group": "Comparator EGFR TKI (gefitinib)",
+          "n": 65,
+          "percent": 25.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 15.9,
+            "upper": 36.9
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7935816/",
+        "location": "Table 2",
+        "text": "At 18 months | 46.9 (34.8–58.1) | 25.8 (15.9–36.9)"
+      }
+    },
+    {
+      "id": "33544337-os-hr",
+      "cohort": "p658-flaura-china-fas",
+      "population": "FLAURA China full analysis set: Chinese adults with previously untreated EGFR-mutated (Ex19del or L858R) locally advanced or metastatic NSCLC",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Osimertinib",
+      "referenceGroup": "Comparator EGFR TKI (gefitinib)",
+      "estimate": 0.85,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 1.29
+      },
+      "hypothesisTest": {
+        "pValue": 0.442,
+        "relation": "equal"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "nAnalysed": 136,
+      "maturity": {
+        "final": true,
+        "note": "65% OS maturity"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7935816/",
+        "location": "Results › Overall Survival",
+        "text": "The HR for OS was 0.85 (95% CI 0.56–1.29; nominal P=0.442), with median OS extended by 7.4 months in the osimertinib group compared with comparator EGFR TKI group: 33.1 months (95% CI 26.0–35.9) versus 25.7 months (95% CI 19.6–32.8) (Table 2)."
+      },
+      "context": {
+        "location": "Results › Patient Demographics and Characteristics; Results › Overall Survival",
+        "text": "Overall, 136 Chinese patients were randomized … The median follow-up for OS was 31.0 months in the osimertinib group and 24.9 months in the comparator EGFR TKI group. At DCO for the final OS analysis (25 June 2019), 45 (63%) and 44 (68%) patients had died in the osimertinib and comparator EGFR TKI groups, respectively, resulting in an overall 65% OS maturity."
+      }
+    },
+    {
+      "id": "33544337-os-median",
+      "cohort": "p658-flaura-china-fas",
+      "population": "FLAURA China full analysis set: Chinese adults with previously untreated EGFR-mutated (Ex19del or L858R) locally advanced or metastatic NSCLC",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Osimertinib (n = 71) | Comparator EGFR TKI (n = 65)"
+      },
+      "groups": [
+        {
+          "group": "Osimertinib",
+          "n": 71,
+          "median": 33.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 26.0,
+            "upper": 35.9
+          }
+        },
+        {
+          "group": "Comparator EGFR TKI (gefitinib)",
+          "n": 65,
+          "median": 25.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 19.6,
+            "upper": 32.8
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7935816/",
+        "location": "Table 2",
+        "text": "OS, months | 33.1 (26.0–35.9) | 25.7 (19.6–32.8)"
+      },
+      "context": {
+        "location": "Results › Overall Survival",
+        "text": "The median follow-up for OS was 31.0 months in the osimertinib group and 24.9 months in the comparator EGFR TKI group."
+      }
+    },
+    {
+      "id": "33544337-os-36m",
+      "cohort": "p658-flaura-china-fas",
+      "population": "FLAURA China full analysis set: Chinese adults with previously untreated EGFR-mutated (Ex19del or L858R) locally advanced or metastatic NSCLC",
+      "endpoint": "Overall survival at 36 months",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 36,
+        "unit": "months"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Osimertinib (n = 71) | Comparator EGFR TKI (n = 65)"
+      },
+      "groups": [
+        {
+          "group": "Osimertinib",
+          "n": 71,
+          "percent": 38.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 27.3,
+            "upper": 49.8
+          }
+        },
+        {
+          "group": "Comparator EGFR TKI (gefitinib)",
+          "n": 65,
+          "percent": 32.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 21.3,
+            "upper": 44.3
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7935816/",
+        "location": "Table 2",
+        "text": "At 36 months | 38.6 (27.3–49.8) | 32.6 (21.3–44.3)"
+      }
+    },
+    {
+      "id": "33544337-cns-progression",
+      "cohort": "p658-flaura-china-fas",
+      "population": "FLAURA China full analysis set: Chinese adults with previously untreated EGFR-mutated (Ex19del or L858R) locally advanced or metastatic NSCLC",
+      "endpoint": "CNS progression regardless of baseline CNS metastasis status",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "assessment": "Investigator-assessed RECIST v1.1 CNS progression at primary PFS data cutoff",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Osimertinib",
+          "numerator": 2,
+          "denominator": 71
+        },
+        {
+          "group": "Comparator EGFR TKI (gefitinib)",
+          "numerator": 13,
+          "denominator": 65
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7935816/",
+        "location": "Results › Progression-Free Survival",
+        "text": "Regardless of the status of known or treated CNS metastases at study entry, CNS progression was observed in two patients (3%) in the osimertinib group and 13 patients (20%) in the comparator EGFR TKI group."
+      },
+      "context": {
+        "location": "Results › Patient Demographics and Characteristics",
+        "text": "Overall, 136 Chinese patients were randomized … 71 patients received osimertinib and 65 patients received comparator EGFR TKI (gefitinib)"
+      }
+    },
+    {
+      "id": "33544337-tfst-hr",
+      "cohort": "p658-flaura-china-fas",
+      "population": "FLAURA China full analysis set: Chinese adults with previously untreated EGFR-mutated (Ex19del or L858R) locally advanced or metastatic NSCLC",
+      "endpoint": "Time to first subsequent anticancer therapy or death",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Osimertinib",
+      "referenceGroup": "Comparator EGFR TKI (gefitinib)",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.42,
+        "upper": 0.92
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "nAnalysed": 136,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7935816/",
+        "location": "Results › Subsequent Anticancer Therapies",
+        "text": "The median (95% CI) TFST was 21.4 months (18.8–27.4) and 15.8 months (11.9–20.0) in the osimertinib and comparator EGFR TKI groups, respectively (HR 0.62; 95% CI 0.42–0.92) (Fig. 3a in the ESM)."
+      },
+      "context": {
+        "location": "Results › Patient Demographics and Characteristics",
+        "text": "Overall, 136 Chinese patients were randomized … 71 patients received osimertinib and 65 patients received comparator EGFR TKI (gefitinib)"
+      }
+    },
+    {
+      "id": "33544337-ae-grade3",
+      "cohort": "p658-flaura-china-fas",
+      "population": "FLAURA China safety analysis set: all 136 randomized patients received at least one dose of study drug",
+      "endpoint": "Any adverse event of grade 3 or higher (any cause)",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "assessment": "NCI CTCAE v4.0 adverse events at OS data cutoff (25 June 2019)",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "received-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Adverse events | Osimertinib (n = 71) | Comparator EGFR TKI (n = 65)"
+      },
+      "groups": [
+        {
+          "group": "Osimertinib",
+          "numerator": 38,
+          "denominator": 71
+        },
+        {
+          "group": "Comparator EGFR TKI (gefitinib)",
+          "numerator": 18,
+          "denominator": 65
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7935816/",
+        "location": "Table 3",
+        "text": "Any AE grade 3 or higher | 38 (54) | 18 (28)"
+      }
+    },
+    {
+      "id": "33544337-ae-grade3-related",
+      "cohort": "p658-flaura-china-fas",
+      "population": "FLAURA China safety analysis set: all 136 randomized patients received at least one dose of study drug",
+      "endpoint": "Any adverse event of grade 3 or higher possibly causally related to treatment",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "assessment": "Investigator-assessed treatment-related NCI CTCAE v4.0 adverse events at OS data cutoff (25 June 2019)",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "received-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Adverse events | Osimertinib (n = 71) | Comparator EGFR TKI (n = 65)"
+      },
+      "groups": [
+        {
+          "group": "Osimertinib",
+          "numerator": 18,
+          "denominator": 71
+        },
+        {
+          "group": "Comparator EGFR TKI (gefitinib)",
+          "numerator": 10,
+          "denominator": 65
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7935816/",
+        "location": "Table 3",
+        "text": "Any AE grade ≥ 3 | 18 (25) | 10 (15)"
+      }
+    },
+    {
+      "id": "33544337-ae-sae",
+      "cohort": "p658-flaura-china-fas",
+      "population": "FLAURA China safety analysis set: all 136 randomized patients received at least one dose of study drug",
+      "endpoint": "Any serious adverse event (any cause)",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "assessment": "Serious adverse events at OS data cutoff (25 June 2019)",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "received-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Adverse events | Osimertinib (n = 71) | Comparator EGFR TKI (n = 65)"
+      },
+      "groups": [
+        {
+          "group": "Osimertinib",
+          "numerator": 25,
+          "denominator": 71
+        },
+        {
+          "group": "Comparator EGFR TKI (gefitinib)",
+          "numerator": 12,
+          "denominator": 65
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7935816/",
+        "location": "Table 3",
+        "text": "Any serious AE | 25 (35) | 12 (19)"
+      }
+    },
+    {
+      "id": "33544337-ae-fatal",
+      "cohort": "p658-flaura-china-fas",
+      "population": "FLAURA China safety analysis set: all 136 randomized patients received at least one dose of study drug",
+      "endpoint": "Any fatal adverse event (any cause)",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "assessment": "Fatal adverse events during treatment and 28-day follow-up at OS data cutoff (25 June 2019)",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "received-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Adverse events | Osimertinib (n = 71) | Comparator EGFR TKI (n = 65)"
+      },
+      "groups": [
+        {
+          "group": "Osimertinib",
+          "numerator": 7,
+          "denominator": 71
+        },
+        {
+          "group": "Comparator EGFR TKI (gefitinib)",
+          "numerator": 3,
+          "denominator": 65
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7935816/",
+        "location": "Table 3",
+        "text": "Any fatal AE | 7 (10) | 3 (5) a"
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "In addition, in the comparator EGFR TKI group, one death occurred after the 28-day follow-up period (lung infection)."
+      }
+    },
+    {
+      "id": "33544337-ae-discontinuation",
+      "cohort": "p658-flaura-china-fas",
+      "population": "FLAURA China safety analysis set: all 136 randomized patients received at least one dose of study drug",
+      "endpoint": "Any adverse event leading to discontinuation of treatment (any cause)",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "assessment": "All-cause adverse events leading to treatment discontinuation at OS data cutoff (25 June 2019)",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "received-treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Adverse events | Osimertinib (n = 71) | Comparator EGFR TKI (n = 65)"
+      },
+      "groups": [
+        {
+          "group": "Osimertinib",
+          "numerator": 9,
+          "denominator": 71
+        },
+        {
+          "group": "Comparator EGFR TKI (gefitinib)",
+          "numerator": 4,
+          "denominator": 65
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7935816/",
+        "location": "Table 3",
+        "text": "Any AE leading to discontinuation of treatment | 9 (13) | 4 (6)"
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "The proportion of AEs leading to discontinuation was higher in the osimertinib group (n = 9; 13%) than in the comparator EGFR TKI group (n = 4; 6%) (Table 6 in the ESM), largely driven by greater reporting of disease-related fatal events that were also reported as AEs leading to discontinuation (n = 5) in the osimertinib arm."
+      }
+    },
+    {
+      "id": "33544337-ae-ild",
+      "cohort": "p658-flaura-china-fas",
+      "population": "FLAURA China safety analysis set: all 136 randomized patients received at least one dose of study drug",
+      "endpoint": "Interstitial lung disease and pneumonitis (grouped term)",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "assessment": "Grouped ILD and pneumonitis adverse events at OS data cutoff (25 June 2019)",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Osimertinib",
+          "numerator": 2,
+          "denominator": 71
+        },
+        {
+          "group": "Comparator EGFR TKI (gefitinib)",
+          "numerator": 2,
+          "denominator": 65
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7935816/",
+        "location": "Results › Safety",
+        "text": "AEs of interstitial lung disease (ILD) and pneumonitis (grouped term) were reported in two patients (3%) in each group. These events comprised one serious AE (SAE) of ILD and one AE of pneumonitis, both grade 3, in the osimertinib group, and one SAE of ILD, which was fatal, and one AE of pneumonitis (grade unknown) in the comparator EGFR TKI group."
+      },
+      "context": {
+        "location": "Results › Patient Demographics and Characteristics",
+        "text": "Overall, 136 Chinese patients were randomized … 71 patients received osimertinib and 65 patients received comparator EGFR TKI (gefitinib)"
+      }
+    }
+  ],
+  "33555926": [
+    {
+      "id": "33555926-os-hr",
+      "cohort": "p658-sequoia-itt",
+      "population": "SEQUOIA ITT population: adults with metastatic pancreatic ductal adenocarcinoma progressing after first-line gemcitabine-containing therapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pegilodecakin plus FOLFOX",
+      "referenceGroup": "FOLFOX",
+      "estimate": 1.05,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.86,
+        "upper": 1.27
+      },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "nAnalysed": 567,
+      "nEvents": 431,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078437/",
+        "location": "RESULTS › Efficacy",
+        "text": "In ITT population, 431 OS events occurred (220 on PEG + FOLFOX and 211 on FOLFOX). The median follow-up was 15.0 months in the PEG + FOLFOX group and 14.5 months in the FOLFOX group. Median OS was similar between PEG + FOLFOX (5.8 months) and FOLFOX (6.3 months) with HR = 1.05 (95% CI, 0.86 to 1.27), and the estimated OS rate at 1-year per Kaplan-Meier analysis was 14.7% in the PEG + FOLFOX group and 19.1% in the FOLFOX group (Fig 2A)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between March 1, 2017, and September 9, 2019, 567 patients were randomly assigned PEG + FOLFOX (n = 283) or FOLFOX (n = 284)."
+      }
+    },
+    {
+      "id": "33555926-os-median",
+      "cohort": "p658-sequoia-itt",
+      "population": "SEQUOIA ITT population: adults with metastatic pancreatic ductal adenocarcinoma progressing after first-line gemcitabine-containing therapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "nAnalysed": 567,
+      "nEvents": 431,
+      "groups": [
+        {
+          "group": "Pegilodecakin plus FOLFOX",
+          "n": 283,
+          "median": 5.8
+        },
+        {
+          "group": "FOLFOX",
+          "n": 284,
+          "median": 6.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078437/",
+        "location": "RESULTS › Efficacy",
+        "text": "In ITT population, 431 OS events occurred (220 on PEG + FOLFOX and 211 on FOLFOX). The median follow-up was 15.0 months in the PEG + FOLFOX group and 14.5 months in the FOLFOX group. Median OS was similar between PEG + FOLFOX (5.8 months) and FOLFOX (6.3 months) with HR = 1.05 (95% CI, 0.86 to 1.27), and the estimated OS rate at 1-year per Kaplan-Meier analysis was 14.7% in the PEG + FOLFOX group and 19.1% in the FOLFOX group (Fig 2A)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between March 1, 2017, and September 9, 2019, 567 patients were randomly assigned PEG + FOLFOX (n = 283) or FOLFOX (n = 284)."
+      }
+    },
+    {
+      "id": "33555926-os-1y",
+      "cohort": "p658-sequoia-itt",
+      "population": "SEQUOIA ITT population: adults with metastatic pancreatic ductal adenocarcinoma progressing after first-line gemcitabine-containing therapy",
+      "endpoint": "Overall survival at 1 year",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "nAnalysed": 567,
+      "groups": [
+        {
+          "group": "Pegilodecakin plus FOLFOX",
+          "n": 283,
+          "percent": 14.7
+        },
+        {
+          "group": "FOLFOX",
+          "n": 284,
+          "percent": 19.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078437/",
+        "location": "RESULTS › Efficacy",
+        "text": "Median OS was similar between PEG + FOLFOX (5.8 months) and FOLFOX (6.3 months) with HR = 1.05 (95% CI, 0.86 to 1.27), and the estimated OS rate at 1-year per Kaplan-Meier analysis was 14.7% in the PEG + FOLFOX group and 19.1% in the FOLFOX group (Fig 2A)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between March 1, 2017, and September 9, 2019, 567 patients were randomly assigned PEG + FOLFOX (n = 283) or FOLFOX (n = 284)."
+      }
+    },
+    {
+      "id": "33555926-pfs-hr",
+      "cohort": "p658-sequoia-itt",
+      "population": "SEQUOIA ITT population: adults with metastatic pancreatic ductal adenocarcinoma progressing after first-line gemcitabine-containing therapy",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pegilodecakin plus FOLFOX",
+      "referenceGroup": "FOLFOX",
+      "estimate": 0.98,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.81,
+        "upper": 1.19
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "nAnalysed": 567,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078437/",
+        "location": "RESULTS › Efficacy",
+        "text": "PFS by investigator revealed no meaningful difference between treatment arms. The median PFS was 2.1 months in both arms (HR = 0.98; 95% CI, 0.81 to 1.19; Fig 2B)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between March 1, 2017, and September 9, 2019, 567 patients were randomly assigned PEG + FOLFOX (n = 283) or FOLFOX (n = 284)."
+      }
+    },
+    {
+      "id": "33555926-pfs-median",
+      "cohort": "p658-sequoia-itt",
+      "population": "SEQUOIA ITT population: adults with metastatic pancreatic ductal adenocarcinoma progressing after first-line gemcitabine-containing therapy",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "nAnalysed": 567,
+      "groups": [
+        {
+          "group": "Pegilodecakin plus FOLFOX",
+          "n": 283,
+          "median": 2.1
+        },
+        {
+          "group": "FOLFOX",
+          "n": 284,
+          "median": 2.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078437/",
+        "location": "RESULTS › Efficacy",
+        "text": "PFS by investigator revealed no meaningful difference between treatment arms. The median PFS was 2.1 months in both arms (HR = 0.98; 95% CI, 0.81 to 1.19; Fig 2B)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Between March 1, 2017, and September 9, 2019, 567 patients were randomly assigned PEG + FOLFOX (n = 283) or FOLFOX (n = 284)."
+      }
+    },
+    {
+      "id": "33555926-orr",
+      "cohort": "p658-sequoia-itt",
+      "population": "SEQUOIA ITT population: adults with metastatic pancreatic ductal adenocarcinoma progressing after first-line gemcitabine-containing therapy",
+      "endpoint": "Objective response rate",
+      "endpointType": "surrogate",
+      "kind": "reported-percentage",
+      "assessment": "Investigator-assessed objective response by RECIST v1.1",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Pegilodecakin plus FOLFOX",
+          "percent": 4.6
+        },
+        {
+          "group": "FOLFOX",
+          "percent": 5.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078437/",
+        "location": "RESULTS › Efficacy",
+        "text": "The overall response rate (ORR) was 4.6% compared with 5.6% of PEG + FOLFOX and FOLFOX arms, respectively. No CRs were observed in either treatment arm."
+      }
+    },
+    {
+      "id": "33555926-ae-grade3-overall",
+      "cohort": "p658-sequoia-safety",
+      "population": "SEQUOIA safety population: all patients who received any amount of study drug across both arms",
+      "endpoint": "Treatment-emergent adverse events of grade 3 or higher (both arms combined)",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "assessment": "NCI CTCAE v4.03 treatment-emergent adverse events in the safety population",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All treated patients (PEG + FOLFOX and FOLFOX combined)",
+          "numerator": 394,
+          "denominator": 529
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078437/",
+        "location": "RESULTS › Safety",
+        "text": "TEAEs grade ≥ 3 occurred in 74.5% (394 of 529) of patients."
+      }
+    },
+    {
+      "id": "33555926-ae-grade3-thrombocytopenia",
+      "cohort": "p658-sequoia-safety",
+      "population": "SEQUOIA safety population: patients who received at least one dose of study treatment",
+      "endpoint": "Grade 3 or higher thrombocytopenia",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "assessment": "NCI CTCAE v4.03 treatment-emergent adverse events in the safety population",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Pegilodecakin plus FOLFOX",
+          "percent": 25.2
+        },
+        {
+          "group": "FOLFOX",
+          "percent": 3.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078437/",
+        "location": "RESULTS › Safety",
+        "text": "Grade ≥ 3 AEs 5% or higher on PEG + FOLFOX compared with FOLFOX were thrombocytopenia (25.2% v 3.6%), anemia (16.2% v 4.0%), neutropenia (29.5% v 22.7%), and fatigue (17.6% v 10.8%; Table 3)."
+      }
+    },
+    {
+      "id": "33555926-ae-grade3-anemia",
+      "cohort": "p658-sequoia-safety",
+      "population": "SEQUOIA safety population: patients who received at least one dose of study treatment",
+      "endpoint": "Grade 3 or higher anemia",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "assessment": "NCI CTCAE v4.03 treatment-emergent adverse events in the safety population",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Pegilodecakin plus FOLFOX",
+          "percent": 16.2
+        },
+        {
+          "group": "FOLFOX",
+          "percent": 4.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078437/",
+        "location": "RESULTS › Safety",
+        "text": "Grade ≥ 3 AEs 5% or higher on PEG + FOLFOX compared with FOLFOX were thrombocytopenia (25.2% v 3.6%), anemia (16.2% v 4.0%), neutropenia (29.5% v 22.7%), and fatigue (17.6% v 10.8%; Table 3)."
+      }
+    },
+    {
+      "id": "33555926-ae-grade3-neutropenia",
+      "cohort": "p658-sequoia-safety",
+      "population": "SEQUOIA safety population: patients who received at least one dose of study treatment",
+      "endpoint": "Grade 3 or higher neutropenia",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "assessment": "NCI CTCAE v4.03 treatment-emergent adverse events in the safety population",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Pegilodecakin plus FOLFOX",
+          "percent": 29.5
+        },
+        {
+          "group": "FOLFOX",
+          "percent": 22.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078437/",
+        "location": "RESULTS › Safety",
+        "text": "Grade ≥ 3 AEs 5% or higher on PEG + FOLFOX compared with FOLFOX were thrombocytopenia (25.2% v 3.6%), anemia (16.2% v 4.0%), neutropenia (29.5% v 22.7%), and fatigue (17.6% v 10.8%; Table 3)."
+      }
+    },
+    {
+      "id": "33555926-ae-grade3-fatigue",
+      "cohort": "p658-sequoia-safety",
+      "population": "SEQUOIA safety population: patients who received at least one dose of study treatment",
+      "endpoint": "Grade 3 or higher fatigue",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "assessment": "NCI CTCAE v4.03 treatment-emergent adverse events in the safety population",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Pegilodecakin plus FOLFOX",
+          "percent": 17.6
+        },
+        {
+          "group": "FOLFOX",
+          "percent": 10.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078437/",
+        "location": "RESULTS › Safety",
+        "text": "Grade ≥ 3 AEs 5% or higher on PEG + FOLFOX compared with FOLFOX were thrombocytopenia (25.2% v 3.6%), anemia (16.2% v 4.0%), neutropenia (29.5% v 22.7%), and fatigue (17.6% v 10.8%; Table 3)."
+      }
+    },
+    {
+      "id": "33555926-ae-sae",
+      "cohort": "p658-sequoia-safety",
+      "population": "SEQUOIA safety population: patients who received at least one dose of study treatment",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "assessment": "Serious adverse events in the safety population",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Pegilodecakin plus FOLFOX",
+          "percent": 43.2
+        },
+        {
+          "group": "FOLFOX",
+          "percent": 36.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078437/",
+        "location": "RESULTS › Safety",
+        "text": "Incidence of serious adverse events (SAEs) was numerically higher on PEG + FOLFOX versus FOLFOX (43.2% v 36.7%), with most frequent SAEs in PEG + FOLFOX compared with FOLFOX of pyrexia (4.7% v 2.8%), abdominal pain (4.3% v 2.0%), sepsis (3.6% v 1.6%), and vomiting (2.5% v 2.0%)."
+      }
+    },
+    {
+      "id": "33555926-ae-fatal",
+      "cohort": "p658-sequoia-safety",
+      "population": "SEQUOIA safety population: patients who received at least one dose of study treatment",
+      "endpoint": "Deaths because of an adverse event",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "assessment": "Adverse events with fatal outcome in the safety population",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Pegilodecakin plus FOLFOX",
+          "percent": 6.8
+        },
+        {
+          "group": "FOLFOX",
+          "percent": 2.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078437/",
+        "location": "RESULTS › Safety",
+        "text": "Overall incidence of deaths because of an AE was low but increased in PEG + FOLFOX (6.8%) compared with FOLFOX (2.4%). There were 2 deaths because of AE (sepsis) on PEG + FOLFOX, which were deemed related to study treatment."
+      }
+    },
+    {
+      "id": "33555926-ae-discontinuation",
+      "cohort": "p658-sequoia-itt",
+      "population": "SEQUOIA randomized patients",
+      "endpoint": "Adverse events resulting in discontinuation of all study treatment",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "assessment": "Treatment disposition at final OS data cutoff (September 9, 2019)",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Pegilodecakin plus FOLFOX",
+          "percent": 3.9
+        },
+        {
+          "group": "FOLFOX",
+          "percent": 4.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078437/",
+        "location": "RESULTS › Patient Disposition",
+        "text": "AEs (3.9% v 4.6%) and deaths (2.1% v 0.7%) resulting in discontinuation of all treatment were low and similar between PEG + FOLFOX and FOLFOX treatment arms (Fig 1)."
+      }
+    }
+  ],
+  "33570548": [
+    {
+      "id": "33570548-mva-dm",
+      "cohort": "p658-rtog9601-gc-mva",
+      "population": "NRG/RTOG 9601 ancillary analytic cohort passing Decipher 22-gene genomic classifier microarray QC (excluding 1 patient with missing Gleason score)",
+      "endpoint": "Distant metastasis",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "perUnit": "0.1-unit increase in GC score",
+      "estimate": 1.17,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.05,
+        "upper": 1.32
+      },
+      "hypothesisTest": {
+        "pValue": 0.006,
+        "relation": "equal"
+      },
+      "adjustment": "adjusted",
+      "analysis": "primary",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 13,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7879385/",
+        "location": "Results › Association of 22-Gene GC With Oncologic Outcomes",
+        "text": "In the MVAs, continuous GC was independently associated with DM (HR, 1.17; 95% CI, 1.05-1.32; P = .006), PCSM (HR, 1.39; 95% CI, 1.20-1.63; P < .001), and OS (HR, 1.17; 95% CI, 1.06-1.29; P = .002) (Table 2)."
+      },
+      "context": {
+        "location": "Results; Table 2 footnote a",
+        "text": "Genomic classifier scores were generated from 486 of 760 randomized patients with a median follow-up of 13 years; samples from a total of 352 men … passed microarray QC and comprised the final cohort for analysis. … One patient was dropped from the analyses owing to missing Gleason information. … Hazard ratios of GC were per 0.1 unit increased."
+      }
+    },
+    {
+      "id": "33570548-mva-pcsm",
+      "cohort": "p658-rtog9601-gc-mva",
+      "population": "NRG/RTOG 9601 ancillary analytic cohort passing Decipher 22-gene genomic classifier microarray QC (excluding 1 patient with missing Gleason score)",
+      "endpoint": "Prostate cancer-specific mortality",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "perUnit": "0.1-unit increase in GC score",
+      "estimate": 1.39,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.20,
+        "upper": 1.63
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "adjustment": "adjusted",
+      "analysis": "secondary",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 13,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7879385/",
+        "location": "Results › Association of 22-Gene GC With Oncologic Outcomes",
+        "text": "In the MVAs, continuous GC was independently associated with DM (HR, 1.17; 95% CI, 1.05-1.32; P = .006), PCSM (HR, 1.39; 95% CI, 1.20-1.63; P < .001), and OS (HR, 1.17; 95% CI, 1.06-1.29; P = .002) (Table 2)."
+      },
+      "context": {
+        "location": "Results; Table 2 footnote a",
+        "text": "Genomic classifier scores were generated from 486 of 760 randomized patients with a median follow-up of 13 years; samples from a total of 352 men … passed microarray QC and comprised the final cohort for analysis. … One patient was dropped from the analyses owing to missing Gleason information. … Hazard ratios of GC were per 0.1 unit increased."
+      }
+    },
+    {
+      "id": "33570548-mva-os",
+      "cohort": "p658-rtog9601-gc-mva",
+      "population": "NRG/RTOG 9601 ancillary analytic cohort passing Decipher 22-gene genomic classifier microarray QC (excluding 1 patient with missing Gleason score)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "perUnit": "0.1-unit increase in GC score",
+      "estimate": 1.17,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.06,
+        "upper": 1.29
+      },
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "adjustment": "adjusted",
+      "analysis": "secondary",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 13,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7879385/",
+        "location": "Results › Association of 22-Gene GC With Oncologic Outcomes",
+        "text": "In the MVAs, continuous GC was independently associated with DM (HR, 1.17; 95% CI, 1.05-1.32; P = .006), PCSM (HR, 1.39; 95% CI, 1.20-1.63; P < .001), and OS (HR, 1.17; 95% CI, 1.06-1.29; P = .002) (Table 2)."
+      },
+      "context": {
+        "location": "Results; Table 2 footnote a",
+        "text": "Genomic classifier scores were generated from 486 of 760 randomized patients with a median follow-up of 13 years; samples from a total of 352 men … passed microarray QC and comprised the final cohort for analysis. … One patient was dropped from the analyses owing to missing Gleason information. … Hazard ratios of GC were per 0.1 unit increased."
+      }
+    },
+    {
+      "id": "33570548-uva-dm",
+      "cohort": "p658-rtog9601-gc-qc",
+      "population": "NRG/RTOG 9601 ancillary analytic cohort passing Decipher 22-gene genomic classifier microarray QC (n = 352)",
+      "endpoint": "Distant metastasis (univariable)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "perUnit": "0.1-unit increase in GC score",
+      "estimate": 1.26,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.12,
+        "upper": 1.41
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "adjustment": "unadjusted",
+      "analysis": "primary",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "randomization",
+      "nAnalysed": 352,
+      "followUp": {
+        "statistic": "median",
+        "value": 13,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7879385/",
+        "location": "Results › Association of 22-Gene GC With Oncologic Outcomes",
+        "text": "In univariable analyses, GC as a continuous variable (per 0.1 unit) was significantly associated with the primary end point, DM (HR, 1.26; 95% CI, 1.12-1.41; P < .001), and the secondary end points, PCSM (HR, 1.51; 95% CI, 1.30-1.77; P < .001) and OS (HR, 1.21; 95% CI, 1.10-1.33; P < .001) (eTable 2 in Supplement 2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Genomic classifier scores were generated from 486 of 760 randomized patients with a median follow-up of 13 years; samples from a total of 352 men … passed microarray QC and comprised the final cohort for analysis."
+      }
+    },
+    {
+      "id": "33570548-uva-pcsm",
+      "cohort": "p658-rtog9601-gc-qc",
+      "population": "NRG/RTOG 9601 ancillary analytic cohort passing Decipher 22-gene genomic classifier microarray QC (n = 352)",
+      "endpoint": "Prostate cancer-specific mortality (univariable)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "perUnit": "0.1-unit increase in GC score",
+      "estimate": 1.51,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.30,
+        "upper": 1.77
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "adjustment": "unadjusted",
+      "analysis": "secondary",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "randomization",
+      "nAnalysed": 352,
+      "followUp": {
+        "statistic": "median",
+        "value": 13,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7879385/",
+        "location": "Results › Association of 22-Gene GC With Oncologic Outcomes",
+        "text": "In univariable analyses, GC as a continuous variable (per 0.1 unit) was significantly associated with the primary end point, DM (HR, 1.26; 95% CI, 1.12-1.41; P < .001), and the secondary end points, PCSM (HR, 1.51; 95% CI, 1.30-1.77; P < .001) and OS (HR, 1.21; 95% CI, 1.10-1.33; P < .001) (eTable 2 in Supplement 2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Genomic classifier scores were generated from 486 of 760 randomized patients with a median follow-up of 13 years; samples from a total of 352 men … passed microarray QC and comprised the final cohort for analysis."
+      }
+    },
+    {
+      "id": "33570548-uva-os",
+      "cohort": "p658-rtog9601-gc-qc",
+      "population": "NRG/RTOG 9601 ancillary analytic cohort passing Decipher 22-gene genomic classifier microarray QC (n = 352)",
+      "endpoint": "Overall survival (univariable)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "perUnit": "0.1-unit increase in GC score",
+      "estimate": 1.21,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.10,
+        "upper": 1.33
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "adjustment": "unadjusted",
+      "analysis": "secondary",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "randomization",
+      "nAnalysed": 352,
+      "followUp": {
+        "statistic": "median",
+        "value": 13,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7879385/",
+        "location": "Results › Association of 22-Gene GC With Oncologic Outcomes",
+        "text": "In univariable analyses, GC as a continuous variable (per 0.1 unit) was significantly associated with the primary end point, DM (HR, 1.26; 95% CI, 1.12-1.41; P < .001), and the secondary end points, PCSM (HR, 1.51; 95% CI, 1.30-1.77; P < .001) and OS (HR, 1.21; 95% CI, 1.10-1.33; P < .001) (eTable 2 in Supplement 2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Genomic classifier scores were generated from 486 of 760 randomized patients with a median follow-up of 13 years; samples from a total of 352 men … passed microarray QC and comprised the final cohort for analysis."
+      }
+    },
+    {
+      "id": "33570548-mva-tx-dm",
+      "cohort": "p658-rtog9601-gc-mva",
+      "population": "NRG/RTOG 9601 ancillary analytic cohort passing Decipher 22-gene genomic classifier microarray QC (excluding 1 patient with missing Gleason score)",
+      "endpoint": "Distant metastasis (bicalutamide plus salvage radiotherapy versus placebo plus salvage radiotherapy, adjusted)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Bicalutamide plus salvage radiotherapy",
+      "referenceGroup": "Placebo plus salvage radiotherapy",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.39,
+        "upper": 0.97
+      },
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal"
+      },
+      "adjustment": "adjusted",
+      "analysis": "secondary",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 13,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7879385/",
+        "location": "Table 2.",
+        "text": "Treatment vs placebo | 0.62 (0.39-0.97) | .04 b | 0.53 (0.30-0.92) | .02 b | 0.82 (0.57-1.19) | .29"
+      },
+      "context": {
+        "location": "Results; Table 2 footnote a",
+        "text": "Genomic classifier scores were generated from 486 of 760 randomized patients with a median follow-up of 13 years; samples from a total of 352 men … passed microarray QC and comprised the final cohort for analysis. … One patient was dropped from the analyses owing to missing Gleason information."
+      }
+    },
+    {
+      "id": "33570548-mva-tx-pcsm",
+      "cohort": "p658-rtog9601-gc-mva",
+      "population": "NRG/RTOG 9601 ancillary analytic cohort passing Decipher 22-gene genomic classifier microarray QC (excluding 1 patient with missing Gleason score)",
+      "endpoint": "Prostate cancer-specific mortality (bicalutamide plus salvage radiotherapy versus placebo plus salvage radiotherapy, adjusted)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Bicalutamide plus salvage radiotherapy",
+      "referenceGroup": "Placebo plus salvage radiotherapy",
+      "estimate": 0.53,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.30,
+        "upper": 0.92
+      },
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal"
+      },
+      "adjustment": "adjusted",
+      "analysis": "secondary",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 13,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7879385/",
+        "location": "Table 2.",
+        "text": "Treatment vs placebo | 0.62 (0.39-0.97) | .04 b | 0.53 (0.30-0.92) | .02 b | 0.82 (0.57-1.19) | .29"
+      },
+      "context": {
+        "location": "Results; Table 2 footnote a",
+        "text": "Genomic classifier scores were generated from 486 of 760 randomized patients with a median follow-up of 13 years; samples from a total of 352 men … passed microarray QC and comprised the final cohort for analysis. … One patient was dropped from the analyses owing to missing Gleason information."
+      }
+    },
+    {
+      "id": "33570548-mva-tx-os",
+      "cohort": "p658-rtog9601-gc-mva",
+      "population": "NRG/RTOG 9601 ancillary analytic cohort passing Decipher 22-gene genomic classifier microarray QC (excluding 1 patient with missing Gleason score)",
+      "endpoint": "Overall survival (bicalutamide plus salvage radiotherapy versus placebo plus salvage radiotherapy, adjusted)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Bicalutamide plus salvage radiotherapy",
+      "referenceGroup": "Placebo plus salvage radiotherapy",
+      "estimate": 0.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.57,
+        "upper": 1.19
+      },
+      "hypothesisTest": {
+        "pValue": 0.29,
+        "relation": "equal"
+      },
+      "adjustment": "adjusted",
+      "analysis": "secondary",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 13,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7879385/",
+        "location": "Table 2.",
+        "text": "Treatment vs placebo | 0.62 (0.39-0.97) | .04 b | 0.53 (0.30-0.92) | .02 b | 0.82 (0.57-1.19) | .29"
+      },
+      "context": {
+        "location": "Results; Table 2 footnote a",
+        "text": "Genomic classifier scores were generated from 486 of 760 randomized patients with a median follow-up of 13 years; samples from a total of 352 men … passed microarray QC and comprised the final cohort for analysis. … One patient was dropped from the analyses owing to missing Gleason information."
+      }
+    },
+    {
+      "id": "33570548-interaction-dm",
+      "cohort": "p658-rtog9601-gc-qc",
+      "population": "NRG/RTOG 9601 ancillary analytic cohort passing Decipher 22-gene genomic classifier microarray QC (n = 352)",
+      "endpoint": "Distant metastasis (GC score by hormone therapy interaction)",
+      "endpointType": "clinical",
+      "kind": "interaction-test",
+      "contrast": "Bicalutamide plus salvage radiotherapy versus placebo plus salvage radiotherapy",
+      "modifier": "22-gene genomic classifier score",
+      "hypothesisTest": {
+        "pValue": 0.80,
+        "relation": "equal"
+      },
+      "adjustment": "unadjusted",
+      "analysis": "secondary",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "randomization",
+      "nAnalysed": 352,
+      "followUp": {
+        "statistic": "median",
+        "value": 13,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7879385/",
+        "location": "Results › Association of 22-Gene GC With Oncologic Outcomes",
+        "text": "There was not a statistically significant interaction between GC score and hormone treatment effect for DM (HR, 1.03; 95% CI, 0.82-1.30; P = .80), PCSM (HR, 1.13; 95% CI, 0.81-1.57; P = .46), or OS (HR, 0.97; 95% CI, 0.80-1.17; P = .76) (eTable 3 in Supplement 2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Genomic classifier scores were generated from 486 of 760 randomized patients with a median follow-up of 13 years; samples from a total of 352 men … passed microarray QC and comprised the final cohort for analysis."
+      }
+    },
+    {
+      "id": "33570548-interaction-pcsm",
+      "cohort": "p658-rtog9601-gc-qc",
+      "population": "NRG/RTOG 9601 ancillary analytic cohort passing Decipher 22-gene genomic classifier microarray QC (n = 352)",
+      "endpoint": "Prostate cancer-specific mortality (GC score by hormone therapy interaction)",
+      "endpointType": "clinical",
+      "kind": "interaction-test",
+      "contrast": "Bicalutamide plus salvage radiotherapy versus placebo plus salvage radiotherapy",
+      "modifier": "22-gene genomic classifier score",
+      "hypothesisTest": {
+        "pValue": 0.46,
+        "relation": "equal"
+      },
+      "adjustment": "unadjusted",
+      "analysis": "secondary",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "randomization",
+      "nAnalysed": 352,
+      "followUp": {
+        "statistic": "median",
+        "value": 13,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7879385/",
+        "location": "Results › Association of 22-Gene GC With Oncologic Outcomes",
+        "text": "There was not a statistically significant interaction between GC score and hormone treatment effect for DM (HR, 1.03; 95% CI, 0.82-1.30; P = .80), PCSM (HR, 1.13; 95% CI, 0.81-1.57; P = .46), or OS (HR, 0.97; 95% CI, 0.80-1.17; P = .76) (eTable 3 in Supplement 2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Genomic classifier scores were generated from 486 of 760 randomized patients with a median follow-up of 13 years; samples from a total of 352 men … passed microarray QC and comprised the final cohort for analysis."
+      }
+    },
+    {
+      "id": "33570548-interaction-os",
+      "cohort": "p658-rtog9601-gc-qc",
+      "population": "NRG/RTOG 9601 ancillary analytic cohort passing Decipher 22-gene genomic classifier microarray QC (n = 352)",
+      "endpoint": "Overall survival (GC score by hormone therapy interaction)",
+      "endpointType": "clinical",
+      "kind": "interaction-test",
+      "contrast": "Bicalutamide plus salvage radiotherapy versus placebo plus salvage radiotherapy",
+      "modifier": "22-gene genomic classifier score",
+      "hypothesisTest": {
+        "pValue": 0.76,
+        "relation": "equal"
+      },
+      "adjustment": "unadjusted",
+      "analysis": "secondary",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "randomization",
+      "nAnalysed": 352,
+      "followUp": {
+        "statistic": "median",
+        "value": 13,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7879385/",
+        "location": "Results › Association of 22-Gene GC With Oncologic Outcomes",
+        "text": "There was not a statistically significant interaction between GC score and hormone treatment effect for DM (HR, 1.03; 95% CI, 0.82-1.30; P = .80), PCSM (HR, 1.13; 95% CI, 0.81-1.57; P = .46), or OS (HR, 0.97; 95% CI, 0.80-1.17; P = .76) (eTable 3 in Supplement 2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Genomic classifier scores were generated from 486 of 760 randomized patients with a median follow-up of 13 years; samples from a total of 352 men … passed microarray QC and comprised the final cohort for analysis."
+      }
+    },
+    {
+      "id": "33570548-cat-dm",
+      "cohort": "p658-rtog9601-gc-qc",
+      "population": "NRG/RTOG 9601 ancillary analytic cohort passing Decipher 22-gene genomic classifier microarray QC (n = 352)",
+      "endpoint": "Distant metastasis cumulative incidence by GC risk group",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "assessment": "Cumulative incidence across GC risk groups (Gray test)",
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal"
+      },
+      "analysis": "primary",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "randomization",
+      "nAnalysed": 352,
+      "followUp": {
+        "statistic": "median",
+        "value": 13,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "GC high risk (>0.60)",
+          "denominator": 72,
+          "percent": 15.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.9,
+            "upper": 23.7
+          }
+        },
+        {
+          "group": "GC intermediate risk (0.45-0.60)",
+          "denominator": 132,
+          "percent": 8.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.7,
+            "upper": 13.6
+          }
+        },
+        {
+          "group": "GC low risk (<0.45)",
+          "denominator": 148,
+          "percent": 6.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.2,
+            "upper": 10.1
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7879385/",
+        "location": "Results › Association of 22-Gene GC With Oncologic Outcomes",
+        "text": "The GC categorical risk groups also significantly stratified the risk of DM (event rate: high, 15.3% [95% CI, 6.9%-23.7%]; intermediate, 8.7% [95% CI, 3.7%-13.6%]; low, 6.2% [95% CI, 2.2%-10.1%]; P = .003), PCSM (event rate: high, 9.8% [95% CI, 2.9%-16.8%]; intermediate, 2.4% [95% CI, 0.0%-5.0%]; low, 0.7% [95% CI, 0.0%-2.0%]; P < .001), and OS (event rate: high, 83.2% [95% CI, 74.4%-91.9%]; intermediate, 90.6% [95% CI, 85.5%-95.7%]; low, 94.5% [95% CI, 90.7%-98.2%]; P = .013) (Figure 1 and eFigure 3 in Supplement 2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Genomic classifier scores were generated from 486 of 760 randomized patients with a median follow-up of 13 years; samples from a total of 352 men … passed microarray QC and comprised the final cohort for analysis. … The final cohort consisted of 148 of 352 GC low (42%), 132 of 352 GC intermediate (38%), and 72 of 352 GC high risk (20%)."
+      }
+    },
+    {
+      "id": "33570548-cat-pcsm",
+      "cohort": "p658-rtog9601-gc-qc",
+      "population": "NRG/RTOG 9601 ancillary analytic cohort passing Decipher 22-gene genomic classifier microarray QC (n = 352)",
+      "endpoint": "Prostate cancer-specific mortality cumulative incidence by GC risk group",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "assessment": "Cumulative incidence across GC risk groups (Gray test)",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "analysis": "secondary",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "randomization",
+      "nAnalysed": 352,
+      "followUp": {
+        "statistic": "median",
+        "value": 13,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "GC high risk (>0.60)",
+          "denominator": 72,
+          "percent": 9.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.9,
+            "upper": 16.8
+          }
+        },
+        {
+          "group": "GC intermediate risk (0.45-0.60)",
+          "denominator": 132,
+          "percent": 2.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.0,
+            "upper": 5.0
+          }
+        },
+        {
+          "group": "GC low risk (<0.45)",
+          "denominator": 148,
+          "percent": 0.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.0,
+            "upper": 2.0
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7879385/",
+        "location": "Results › Association of 22-Gene GC With Oncologic Outcomes",
+        "text": "The GC categorical risk groups also significantly stratified the risk of DM (event rate: high, 15.3% [95% CI, 6.9%-23.7%]; intermediate, 8.7% [95% CI, 3.7%-13.6%]; low, 6.2% [95% CI, 2.2%-10.1%]; P = .003), PCSM (event rate: high, 9.8% [95% CI, 2.9%-16.8%]; intermediate, 2.4% [95% CI, 0.0%-5.0%]; low, 0.7% [95% CI, 0.0%-2.0%]; P < .001), and OS (event rate: high, 83.2% [95% CI, 74.4%-91.9%]; intermediate, 90.6% [95% CI, 85.5%-95.7%]; low, 94.5% [95% CI, 90.7%-98.2%]; P = .013) (Figure 1 and eFigure 3 in Supplement 2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Genomic classifier scores were generated from 486 of 760 randomized patients with a median follow-up of 13 years; samples from a total of 352 men … passed microarray QC and comprised the final cohort for analysis. … The final cohort consisted of 148 of 352 GC low (42%), 132 of 352 GC intermediate (38%), and 72 of 352 GC high risk (20%)."
+      }
+    },
+    {
+      "id": "33570548-cat-os",
+      "cohort": "p658-rtog9601-gc-qc",
+      "population": "NRG/RTOG 9601 ancillary analytic cohort passing Decipher 22-gene genomic classifier microarray QC (n = 352)",
+      "endpoint": "Overall survival rate by GC risk group",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "assessment": "Kaplan-Meier overall survival across GC risk groups (log-rank test)",
+      "hypothesisTest": {
+        "pValue": 0.013,
+        "relation": "equal"
+      },
+      "analysis": "secondary",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "randomization",
+      "nAnalysed": 352,
+      "followUp": {
+        "statistic": "median",
+        "value": 13,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "GC high risk (>0.60)",
+          "denominator": 72,
+          "percent": 83.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 74.4,
+            "upper": 91.9
+          }
+        },
+        {
+          "group": "GC intermediate risk (0.45-0.60)",
+          "denominator": 132,
+          "percent": 90.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 85.5,
+            "upper": 95.7
+          }
+        },
+        {
+          "group": "GC low risk (<0.45)",
+          "denominator": 148,
+          "percent": 94.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 90.7,
+            "upper": 98.2
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7879385/",
+        "location": "Results › Association of 22-Gene GC With Oncologic Outcomes",
+        "text": "The GC categorical risk groups also significantly stratified the risk of DM (event rate: high, 15.3% [95% CI, 6.9%-23.7%]; intermediate, 8.7% [95% CI, 3.7%-13.6%]; low, 6.2% [95% CI, 2.2%-10.1%]; P = .003), PCSM (event rate: high, 9.8% [95% CI, 2.9%-16.8%]; intermediate, 2.4% [95% CI, 0.0%-5.0%]; low, 0.7% [95% CI, 0.0%-2.0%]; P < .001), and OS (event rate: high, 83.2% [95% CI, 74.4%-91.9%]; intermediate, 90.6% [95% CI, 85.5%-95.7%]; low, 94.5% [95% CI, 90.7%-98.2%]; P = .013) (Figure 1 and eFigure 3 in Supplement 2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Genomic classifier scores were generated from 486 of 760 randomized patients with a median follow-up of 13 years; samples from a total of 352 men … passed microarray QC and comprised the final cohort for analysis. … The final cohort consisted of 148 of 352 GC low (42%), 132 of 352 GC intermediate (38%), and 72 of 352 GC high risk (20%)."
+      }
+    },
+    {
+      "id": "33570548-mfs-exp",
+      "cohort": "p658-rtog9601-gc-qc",
+      "population": "NRG/RTOG 9601 ancillary analytic cohort, bicalutamide plus salvage radiotherapy arm (n = 176)",
+      "endpoint": "Metastasis-free survival (bicalutamide plus salvage radiotherapy arm)",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "perUnit": "0.1-unit increase in GC score",
+      "estimate": 1.17,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.04,
+        "upper": 1.33
+      },
+      "hypothesisTest": {
+        "pValue": 0.008,
+        "relation": "equal"
+      },
+      "analysis": "exploratory",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "randomization",
+      "nAnalysed": 176,
+      "followUp": {
+        "statistic": "median",
+        "value": 13,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7879385/",
+        "location": "Results › Exploratory and Sensitivity Analysis",
+        "text": "The GC score was prognostic also across other end points, including second biochemical recurrence (treatment arm: HR, 1.24; 95% CI, 1.10-1.39; P < .001), distant progression-free survival (treatment arm: HR, 1.19; 95% CI, 1.08-1.31; P < .001), and metastasis-free survival (treatment arm: HR, 1.17; 95% CI, 1.04-1.33; P = .008) (eFigure 4 in Supplement 2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Genomic classifier scores were generated from 486 of 760 randomized patients with a median follow-up of 13 years … The 2 arms of the final cohort were balanced for all patient, clinical, and pathologic characteristics (176 patients in each arm) (Table 1)"
+      }
+    },
+    {
+      "id": "33570548-early-srt-dm",
+      "cohort": "p658-rtog9601-gc-early-srt",
+      "population": "NRG/RTOG 9601 ancillary early salvage radiotherapy subset with trial-entry PSA below 0.7 ng/mL (n = 175)",
+      "endpoint": "Distant metastasis in early salvage radiotherapy subset (entry PSA <0.7 ng/mL)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "perUnit": "0.1-unit increase in GC score",
+      "estimate": 1.31,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.11,
+        "upper": 1.56
+      },
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "analysis": "exploratory",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "randomization",
+      "nAnalysed": 175,
+      "followUp": {
+        "statistic": "median",
+        "value": 13,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7879385/",
+        "location": "Results › Exploratory and Sensitivity Analysis",
+        "text": "entry PSA level (<0.7 ng/mL, HR, 1.31; 95% CI, 1.11-1.56; P = .002; ≥0.7 ng/mL, HR, 1.20; 95% CI, 1.03-1.40; P = .02)"
+      },
+      "context": {
+        "location": "Results; Table 1.",
+        "text": "Genomic classifier scores were generated from 486 of 760 randomized patients with a median follow-up of 13 years … <0.7 ng/mL | 87 (49.4) | 88 (50.0) | 175 (49.7)"
+      }
+    }
+  ]
+}

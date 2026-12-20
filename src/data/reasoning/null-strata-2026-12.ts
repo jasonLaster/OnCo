@@ -553,6 +553,7 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
     stratum("35637412-lt65-right-os-hr", "Right-sided primary tumour, age <65 years", { subgroup, analysis: postHoc }, "Post hoc age and sidedness subgroup in FIRE-3 RAS wild-type; the confidence interval crosses no difference."),
     stratum("35637412-ge65-left-os-hr", "Left-sided primary tumour, age ≥65 years", { subgroup, analysis: postHoc }, "Post hoc age and sidedness subgroup in FIRE-3 RAS wild-type; the confidence interval crosses no difference."),
     stratum("35637412-ge65-right-os-hr", "Right-sided primary tumour, age ≥65 years", { subgroup, analysis: postHoc }, "Post hoc age and sidedness subgroup in FIRE-3 RAS wild-type; the confidence interval crosses no difference."),
+    stratum("33154570-pp-right-os-hr", "Right-sided primary (per-protocol final analysis)", { subgroup, analysis: postHoc }),
   ]],
 
   ["41130252-os-hr-claim", "41130252-os-hr", [
@@ -826,6 +827,12 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
     stratum("36008722-os-nonsquamous-hr", "Non-squamous histology", { analysis: exploratory },
       "Exploratory non-squamous histology subgroup in EMPOWER-Lung-3 with shorter follow-up; its confidence interval crosses no effect.",
     ),
+  ]],
+  ["33154570-raswt-os-hr-claim", "33154570-raswt-os-hr", [
+    stratum("33154570-pp-right-os-hr", "Right-sided primary (per-protocol final analysis)", { subgroup, analysis: postHoc },
+      "Retrospective right-sided primary subgroup in the FIRE-3 per-protocol final analysis without multiplicity adjustment; its confidence interval crosses no effect.",
+    ),
+    stratum("p197-fire-right-os", "Right-sided primary (retrospective analysis)", { subgroup, analysis: postHoc }),
   ]],
 ];
 

@@ -1,0 +1,2011 @@
+{
+  "32856209": [
+    {
+      "id": "32856209-qlqc30-sleep-d7",
+      "cohort": "p652-jakobsen-qlqc30",
+      "population": "Patients with advanced cancer using opioids for pain ≥ 4 (NRS 0–10) in the Corticosteroid for Cancer Pain Trial with evaluable QLQ-C30 sleep scores",
+      "endpoint": "EORTC QLQ-C30 sleep score at day 7",
+      "endpointDefinition": "EORTC QLQ-C30 single sleep item transformed linearly to a 0–100 scale, where a higher score represents more sleeping trouble",
+      "endpointType": "patient-reported",
+      "kind": "continuous-summary",
+      "measure": "EORTC QLQ-C30 sleep score",
+      "measureUnit": "points (0–100)",
+      "timepoint": "Day 7",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "hypothesisTest": {
+        "pValue": 0.173,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "ANCOVA adjusted for baseline sleep score"
+      },
+      "groups": [
+        {
+          "group": "Methylprednisolone 16 mg twice daily",
+          "n": 23,
+          "summary": {
+            "statistic": "mean",
+            "value": 20.3,
+            "spread": { "type": "sd", "value": 32.9 }
+          }
+        },
+        {
+          "group": "Placebo",
+          "n": 22,
+          "summary": {
+            "statistic": "mean",
+            "value": 28.8,
+            "spread": { "type": "sd", "value": 33.0 }
+          }
+        }
+      ],
+      "context": {
+        "location": "Results › Patient-reported sleep",
+        "text": "The mean QLQ-C30 sleep score at baseline was 29.0 (SD 36.7) in the methylprednisolone group (n = 23) and 24.2 (SD 27.6) in the placebo group (n = 22). At day 7, after controlling for pre-intervention scores on sleep, there were neither any clinical nor any statistically significant differences in the QLQ-C30 sleep score with methylprednisolone compared with placebo (ANCOVA, F = 1.92, p = 0.173) (Table 2; Fig. 2)."
+      },
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7892512/",
+        "location": "Abstract, Results",
+        "text": "At day 7, there was no difference between the groups on QLQ-C30 sleep score (methylprednisolone 20.3 (SD 32.9); placebo 28.8 (SD 33.0), p = 0.173)."
+      }
+    },
+    {
+      "id": "32856209-qlqc30-sleep-change",
+      "cohort": "p652-jakobsen-qlqc30",
+      "population": "Patients with advanced cancer using opioids for pain ≥ 4 (NRS 0–10) in the Corticosteroid for Cancer Pain Trial with evaluable QLQ-C30 sleep scores",
+      "endpoint": "Mean change in EORTC QLQ-C30 sleep score from baseline to day 7",
+      "endpointType": "patient-reported",
+      "kind": "continuous-summary",
+      "measure": "Change in EORTC QLQ-C30 sleep score (day 7 minus baseline)",
+      "measureUnit": "points",
+      "timepoint": "Baseline to Day 7",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "hypothesisTest": {
+        "pValue": 0.173,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "ANCOVA adjusted for baseline sleep score"
+      },
+      "groups": [
+        {
+          "group": "Methylprednisolone 16 mg twice daily",
+          "n": 23,
+          "summary": {
+            "statistic": "mean",
+            "value": -8.7,
+            "spread": { "type": "sd", "value": 25.1 }
+          }
+        },
+        {
+          "group": "Placebo",
+          "n": 22,
+          "summary": {
+            "statistic": "mean",
+            "value": 4.6,
+            "spread": { "type": "sd", "value": 34.6 }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7892512/",
+        "location": "Results › Patient-reported sleep",
+        "text": "The mean QLQ-C30 sleep score at baseline was 29.0 (SD 36.7) in the methylprednisolone group (n = 23) and 24.2 (SD 27.6) in the placebo group (n = 22). At day 7, after controlling for pre-intervention scores on sleep, there were neither any clinical nor any statistically significant differences in the QLQ-C30 sleep score with methylprednisolone compared with placebo (ANCOVA, F = 1.92, p = 0.173) (Table 2; Fig. 2). The mean change in the QLQ-C30 sleep score was − 8.7 (SD 25.1) in the methylprednisolone group and 4.6 (SD 34.6) in the placebo group."
+      }
+    },
+    {
+      "id": "32856209-psqi-global-d7",
+      "cohort": "p652-jakobsen-psqi",
+      "population": "Patients with advanced cancer using opioids for pain ≥ 4 (NRS 0–10) in the Corticosteroid for Cancer Pain Trial with evaluable PSQI scores",
+      "endpoint": "PSQI global score at day 7",
+      "endpointDefinition": "Pittsburgh Sleep Quality Index global score (0–21), where a higher score denotes more sleep problems",
+      "endpointType": "patient-reported",
+      "kind": "continuous-summary",
+      "measure": "PSQI global score",
+      "measureUnit": "points (0–21)",
+      "timepoint": "Day 7",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "hypothesisTest": {
+        "pValue": 0.809,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "ANCOVA adjusted for baseline PSQI score"
+      },
+      "groups": [
+        {
+          "group": "Methylprednisolone 16 mg twice daily",
+          "n": 25,
+          "summary": {
+            "statistic": "mean",
+            "value": 8.52,
+            "spread": { "type": "sd", "value": 5.02 }
+          }
+        },
+        {
+          "group": "Placebo",
+          "n": 22,
+          "summary": {
+            "statistic": "mean",
+            "value": 8.05,
+            "spread": { "type": "sd", "value": 3.66 }
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Variable | Baseline Mean (SD) | Day 7 Mean (SD) | Mean change D0 to D7 (SD) | p value a"
+      },
+      "context": {
+        "location": "Results › Patient-reported sleep; Table 2",
+        "text": "At baseline, the mean PSQI global score was 8.2 (SD 4.3) and 7.6 (SD 3.7) in the methylprednisolone (n = 25) and placebo (n = 22) groups, respectively. … Placebo | 7.64 (3.67) | 8.05 (3.66) | 0.41 (1.68) |"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7892512/",
+        "location": "Table 2, PSQI, global score",
+        "text": "Methylprednisolone | 8.24 (4.25) | 8.52 (5.02) | 0.28 (2.01) | 0.809"
+      }
+    },
+    {
+      "id": "32856209-psqi-latency-d7",
+      "cohort": "p652-jakobsen-psqi",
+      "population": "Patients with advanced cancer using opioids for pain ≥ 4 (NRS 0–10) in the Corticosteroid for Cancer Pain Trial with evaluable PSQI scores",
+      "endpoint": "Patient-reported sleep onset latency at day 7",
+      "endpointType": "patient-reported",
+      "kind": "continuous-summary",
+      "measure": "Sleep onset latency",
+      "measureUnit": "minutes",
+      "timepoint": "Day 7",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "hypothesisTest": {
+        "pValue": 0.118,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "ANCOVA adjusted for baseline sleep onset latency"
+      },
+      "groups": [
+        {
+          "group": "Methylprednisolone 16 mg twice daily",
+          "n": 25,
+          "summary": {
+            "statistic": "mean",
+            "value": 22.5,
+            "spread": { "type": "sd", "value": 17.6 }
+          }
+        },
+        {
+          "group": "Placebo",
+          "n": 22,
+          "summary": {
+            "statistic": "mean",
+            "value": 32.6,
+            "spread": { "type": "sd", "value": 36.4 }
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Variable | Baseline Mean (SD) | Day 7 Mean (SD) | Mean change D0 to D7 (SD) | p value a"
+      },
+      "context": {
+        "location": "Results › Patient-reported sleep; Table 2",
+        "text": "At baseline, the mean PSQI global score was 8.2 (SD 4.3) and 7.6 (SD 3.7) in the methylprednisolone (n = 25) and placebo (n = 22) groups, respectively. … Placebo | 30.3 (39.1) | 32.6 (36.4) | 3.5 (11.6) |"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7892512/",
+        "location": "Table 2, Sleep onset latency, min",
+        "text": "Methylprednisolone | 23.7 (18.8) | 22.5 (17.6) | −\u20091.1 (13.6) | 0.118"
+      }
+    },
+    {
+      "id": "32856209-psqi-baseline-poor-sleepers",
+      "cohort": "p652-jakobsen-psqi",
+      "population": "Patients with advanced cancer using opioids for pain ≥ 4 (NRS 0–10) in the Corticosteroid for Cancer Pain Trial with evaluable PSQI scores",
+      "endpoint": "Baseline poor sleepers (PSQI global score > 5)",
+      "endpointType": "patient-reported",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "assessment": "Baseline Pittsburgh Sleep Quality Index questionnaire before study treatment",
+      "groups": [
+        {
+          "group": "Methylprednisolone 16 mg twice daily",
+          "numerator": 18,
+          "denominator": 25
+        },
+        {
+          "group": "Placebo",
+          "numerator": 15,
+          "denominator": 22
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7892512/",
+        "location": "Results › Patient-reported sleep",
+        "text": "At baseline, 18 of 25 (72%) of the patients in the methylprednisolone group and 15 of 22 (68%) in the placebo group were categorized as poor sleepers (PSQI global score > 5)."
+      }
+    }
+  ],
+  "33052757": [
+    {
+      "id": "33052757-os-hr",
+      "cohort": "p652-artscan3-itt",
+      "population": "ARTSCAN III intention-to-treat population with previously untreated locoregionally advanced (stage III–IV) HNSCC receiving definitive radiotherapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Radiotherapy plus cetuximab",
+      "referenceGroup": "Radiotherapy plus cisplatin",
+      "estimate": 1.63,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.93, "upper": 2.86 },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.086,
+        "relation": "equal",
+        "test": "Adjusted Cox proportional hazards regression"
+      },
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 291,
+      "followUp": { "statistic": "median", "value": 38, "unit": "months" },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Seven patients were excluded before start of treatment, leaving 291 patients for the ITT analysis: 145 and 146 patients in the RT plus cisplatin and the RT plus cetuximab arms, respectively (Fig 1). … At the time of analysis, median follow-up was 38 months (interquartile range [IQR], 28-53 months) in the cisplatin group and 39 months (IQR, 30-54 months) in the cetuximab group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771720/",
+        "location": "RESULTS › Treatment Outcome",
+        "text": "During the follow-up, 20 deaths occurred in the RT plus cisplatin group and 32 in the RT plus cetuximab group. Overall survival at 3 years was 88% (95% CI, 83% to 94%) and 78% (95% CI, 71% to 85%), respectively (log-rank P = .075; adjusted hazard ratio [HR], 1.63; 95% CI, 0.93 to 2.86; P = .086; Fig 2)."
+      }
+    },
+    {
+      "id": "33052757-os-3y",
+      "cohort": "p652-artscan3-itt",
+      "population": "ARTSCAN III intention-to-treat population with previously untreated locoregionally advanced (stage III–IV) HNSCC receiving definitive radiotherapy",
+      "endpoint": "Overall survival at 3 years",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "landmark": { "value": 3, "unit": "years" },
+      "estimand": "event-free",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 291,
+      "followUp": { "statistic": "median", "value": 38, "unit": "months" },
+      "hypothesisTest": {
+        "pValue": 0.075,
+        "relation": "equal",
+        "test": "log-rank test"
+      },
+      "groups": [
+        {
+          "group": "Radiotherapy plus cisplatin",
+          "n": 145,
+          "percent": 88,
+          "confidenceInterval": { "levelPercent": 95, "lower": 83, "upper": 94 }
+        },
+        {
+          "group": "Radiotherapy plus cetuximab",
+          "n": 146,
+          "percent": 78,
+          "confidenceInterval": { "levelPercent": 95, "lower": 71, "upper": 85 }
+        }
+      ],
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Seven patients were excluded before start of treatment, leaving 291 patients for the ITT analysis: 145 and 146 patients in the RT plus cisplatin and the RT plus cetuximab arms, respectively (Fig 1). … At the time of analysis, median follow-up was 38 months (interquartile range [IQR], 28-53 months) in the cisplatin group and 39 months (IQR, 30-54 months) in the cetuximab group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771720/",
+        "location": "RESULTS › Treatment Outcome",
+        "text": "During the follow-up, 20 deaths occurred in the RT plus cisplatin group and 32 in the RT plus cetuximab group. Overall survival at 3 years was 88% (95% CI, 83% to 94%) and 78% (95% CI, 71% to 85%), respectively (log-rank P = .075; adjusted hazard ratio [HR], 1.63; 95% CI, 0.93 to 2.86; P = .086; Fig 2)."
+      }
+    },
+    {
+      "id": "33052757-lrf-hr",
+      "cohort": "p652-artscan3-itt",
+      "population": "ARTSCAN III intention-to-treat population with previously untreated locoregionally advanced (stage III–IV) HNSCC receiving definitive radiotherapy",
+      "endpoint": "Locoregional failure (cause-specific hazard ratio)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Radiotherapy plus cetuximab",
+      "referenceGroup": "Radiotherapy plus cisplatin",
+      "estimate": 2.49,
+      "confidenceInterval": { "levelPercent": 95, "lower": 1.33, "upper": 4.66 },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.0045,
+        "relation": "equal",
+        "test": "Adjusted cause-specific Cox regression"
+      },
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 291,
+      "followUp": { "statistic": "median", "value": 38, "unit": "months" },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Seven patients were excluded before start of treatment, leaving 291 patients for the ITT analysis: 145 and 146 patients in the RT plus cisplatin and the RT plus cetuximab arms, respectively (Fig 1). … At the time of analysis, median follow-up was 38 months (interquartile range [IQR], 28-53 months) in the cisplatin group and 39 months (IQR, 30-54 months) in the cetuximab group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771720/",
+        "location": "RESULTS › Treatment Outcome",
+        "text": "The cumulative incidence of locoregional failures at 3 years was more than twice as high in the cetuximab group: 23% (95% CI, 16% to 31%) compared with 9% (95% CI, 4% to 14%) in the cisplatin group (Gray’s test, P = .0036; adjusted cause-specific HR, 2.49; 95% CI, 1.33 to 4.66; P = .0045; Fig 3A)."
+      }
+    },
+    {
+      "id": "33052757-lrf-3y",
+      "cohort": "p652-artscan3-itt",
+      "population": "ARTSCAN III intention-to-treat population with previously untreated locoregionally advanced (stage III–IV) HNSCC receiving definitive radiotherapy",
+      "endpoint": "Cumulative incidence of locoregional failure at 3 years",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "landmark": { "value": 3, "unit": "years" },
+      "estimand": "cumulative-incidence",
+      "competingRisks": "Distant metastases and death",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 291,
+      "followUp": { "statistic": "median", "value": 38, "unit": "months" },
+      "hypothesisTest": {
+        "pValue": 0.0036,
+        "relation": "equal",
+        "test": "Gray's test"
+      },
+      "groups": [
+        {
+          "group": "Radiotherapy plus cetuximab",
+          "n": 146,
+          "percent": 23,
+          "confidenceInterval": { "levelPercent": 95, "lower": 16, "upper": 31 }
+        },
+        {
+          "group": "Radiotherapy plus cisplatin",
+          "n": 145,
+          "percent": 9,
+          "confidenceInterval": { "levelPercent": 95, "lower": 4, "upper": 14 }
+        }
+      ],
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Seven patients were excluded before start of treatment, leaving 291 patients for the ITT analysis: 145 and 146 patients in the RT plus cisplatin and the RT plus cetuximab arms, respectively (Fig 1). … At the time of analysis, median follow-up was 38 months (interquartile range [IQR], 28-53 months) in the cisplatin group and 39 months (IQR, 30-54 months) in the cetuximab group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771720/",
+        "location": "RESULTS › Treatment Outcome",
+        "text": "The cumulative incidence of locoregional failures at 3 years was more than twice as high in the cetuximab group: 23% (95% CI, 16% to 31%) compared with 9% (95% CI, 4% to 14%) in the cisplatin group (Gray’s test, P = .0036; adjusted cause-specific HR, 2.49; 95% CI, 1.33 to 4.66; P = .0045; Fig 3A)."
+      }
+    },
+    {
+      "id": "33052757-df-hr",
+      "cohort": "p652-artscan3-itt",
+      "population": "ARTSCAN III intention-to-treat population with previously untreated locoregionally advanced (stage III–IV) HNSCC receiving definitive radiotherapy",
+      "endpoint": "Distant failure (cause-specific hazard ratio)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Radiotherapy plus cetuximab",
+      "referenceGroup": "Radiotherapy plus cisplatin",
+      "estimate": 1.45,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.63, "upper": 3.32 },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.39,
+        "relation": "equal",
+        "test": "Adjusted cause-specific Cox regression"
+      },
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 291,
+      "followUp": { "statistic": "median", "value": 38, "unit": "months" },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Seven patients were excluded before start of treatment, leaving 291 patients for the ITT analysis: 145 and 146 patients in the RT plus cisplatin and the RT plus cetuximab arms, respectively (Fig 1). … At the time of analysis, median follow-up was 38 months (interquartile range [IQR], 28-53 months) in the cisplatin group and 39 months (IQR, 30-54 months) in the cetuximab group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771720/",
+        "location": "RESULTS › Treatment Outcome",
+        "text": "Distant failures had occurred in 6% (95% CI, 2% to 9%) and 9% (95% CI, 4% to 13%) at 3 years in the cisplatin and cetuximab groups, respectively (Gray’s test P = .52; adjusted cause-specific HR, 1.45; 95% CI, 0.63 to 3.32; P = .39; Fig 3B)."
+      }
+    },
+    {
+      "id": "33052757-df-3y",
+      "cohort": "p652-artscan3-itt",
+      "population": "ARTSCAN III intention-to-treat population with previously untreated locoregionally advanced (stage III–IV) HNSCC receiving definitive radiotherapy",
+      "endpoint": "Cumulative incidence of distant failure at 3 years",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "landmark": { "value": 3, "unit": "years" },
+      "estimand": "cumulative-incidence",
+      "competingRisks": "Locoregional progression and death",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 291,
+      "followUp": { "statistic": "median", "value": 38, "unit": "months" },
+      "hypothesisTest": {
+        "pValue": 0.52,
+        "relation": "equal",
+        "test": "Gray's test"
+      },
+      "groups": [
+        {
+          "group": "Radiotherapy plus cisplatin",
+          "n": 145,
+          "percent": 6,
+          "confidenceInterval": { "levelPercent": 95, "lower": 2, "upper": 9 }
+        },
+        {
+          "group": "Radiotherapy plus cetuximab",
+          "n": 146,
+          "percent": 9,
+          "confidenceInterval": { "levelPercent": 95, "lower": 4, "upper": 13 }
+        }
+      ],
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Seven patients were excluded before start of treatment, leaving 291 patients for the ITT analysis: 145 and 146 patients in the RT plus cisplatin and the RT plus cetuximab arms, respectively (Fig 1). … At the time of analysis, median follow-up was 38 months (interquartile range [IQR], 28-53 months) in the cisplatin group and 39 months (IQR, 30-54 months) in the cetuximab group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771720/",
+        "location": "RESULTS › Treatment Outcome",
+        "text": "Distant failures had occurred in 6% (95% CI, 2% to 9%) and 9% (95% CI, 4% to 13%) at 3 years in the cisplatin and cetuximab groups, respectively (Gray’s test P = .52; adjusted cause-specific HR, 1.45; 95% CI, 0.63 to 3.32; P = .39; Fig 3B)."
+      }
+    },
+    {
+      "id": "33052757-efs-hr",
+      "cohort": "p652-artscan3-itt",
+      "population": "ARTSCAN III intention-to-treat population with previously untreated locoregionally advanced (stage III–IV) HNSCC receiving definitive radiotherapy",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Radiotherapy plus cetuximab",
+      "referenceGroup": "Radiotherapy plus cisplatin",
+      "estimate": 1.99,
+      "confidenceInterval": { "levelPercent": 95, "lower": 1.23, "upper": 3.22 },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.0053,
+        "relation": "equal",
+        "test": "Adjusted Cox proportional hazards regression"
+      },
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 291,
+      "followUp": { "statistic": "median", "value": 38, "unit": "months" },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Seven patients were excluded before start of treatment, leaving 291 patients for the ITT analysis: 145 and 146 patients in the RT plus cisplatin and the RT plus cetuximab arms, respectively (Fig 1). … At the time of analysis, median follow-up was 38 months (interquartile range [IQR], 28-53 months) in the cisplatin group and 39 months (IQR, 30-54 months) in the cetuximab group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771720/",
+        "location": "RESULTS › Treatment Outcome",
+        "text": "Event-free survival at 3 years was 85% (95% CI, 79% to 91%) in the RT plus cisplatin group versus 67% (95% CI, 59% to 76%) in the RT plus cetuximab group, (log-rank P = .0054; adjusted HR, 1.99; 95% CI, 1.23 to 3.22; P = .0053)."
+      }
+    },
+    {
+      "id": "33052757-efs-3y",
+      "cohort": "p652-artscan3-itt",
+      "population": "ARTSCAN III intention-to-treat population with previously untreated locoregionally advanced (stage III–IV) HNSCC receiving definitive radiotherapy",
+      "endpoint": "Event-free survival at 3 years",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "landmark": { "value": 3, "unit": "years" },
+      "estimand": "event-free",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 291,
+      "followUp": { "statistic": "median", "value": 38, "unit": "months" },
+      "hypothesisTest": {
+        "pValue": 0.0054,
+        "relation": "equal",
+        "test": "log-rank test"
+      },
+      "groups": [
+        {
+          "group": "Radiotherapy plus cisplatin",
+          "n": 145,
+          "percent": 85,
+          "confidenceInterval": { "levelPercent": 95, "lower": 79, "upper": 91 }
+        },
+        {
+          "group": "Radiotherapy plus cetuximab",
+          "n": 146,
+          "percent": 67,
+          "confidenceInterval": { "levelPercent": 95, "lower": 59, "upper": 76 }
+        }
+      ],
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Seven patients were excluded before start of treatment, leaving 291 patients for the ITT analysis: 145 and 146 patients in the RT plus cisplatin and the RT plus cetuximab arms, respectively (Fig 1). … At the time of analysis, median follow-up was 38 months (interquartile range [IQR], 28-53 months) in the cisplatin group and 39 months (IQR, 30-54 months) in the cetuximab group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771720/",
+        "location": "RESULTS › Treatment Outcome",
+        "text": "Event-free survival at 3 years was 85% (95% CI, 79% to 91%) in the RT plus cisplatin group versus 67% (95% CI, 59% to 76%) in the RT plus cetuximab group, (log-rank P = .0054; adjusted HR, 1.99; 95% CI, 1.23 to 3.22; P = .0053)."
+      }
+    },
+    {
+      "id": "33052757-dose-esc-lc",
+      "cohort": "p652-artscan3-t3t4",
+      "population": "ARTSCAN III patients with T3–T4 locoregionally advanced HNSCC undergoing second randomization to dose-escalated versus standard-dose radiotherapy",
+      "endpoint": "Local control (dose-escalated versus standard-dose radiotherapy)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Dose-escalated radiotherapy (73.1 Gy)",
+      "referenceGroup": "Standard-dose radiotherapy (68.0 Gy)",
+      "estimate": 0.77,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.35, "upper": 1.67 },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.50,
+        "relation": "equal",
+        "test": "Cox regression stratified by cisplatin/cetuximab group"
+      },
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "median", "value": 38, "unit": "months" },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "At the time of analysis, median follow-up was 38 months (interquartile range [IQR], 28-53 months) in the cisplatin group and 39 months (IQR, 30-54 months) in the cetuximab group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771720/",
+        "location": "RESULTS › Treatment Outcome",
+        "text": "There was no significant difference in local control between patients who received dose escalation to 73.1 Gy to the primary tumor compared with patients treated with standard radiation dose 68.0 Gy (HR stratified by cisplatin/cetuximab group, 0.77; 95% CI, 0.35 to 1.67; P = .50; Fig 3C)."
+      }
+    },
+    {
+      "id": "33052757-os-p16pos",
+      "cohort": "p652-artscan3-p16pos",
+      "population": "ARTSCAN III patients with p16-positive oropharyngeal squamous cell carcinoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Radiotherapy plus cetuximab",
+      "referenceGroup": "Radiotherapy plus cisplatin",
+      "estimate": 5.70,
+      "confidenceInterval": { "levelPercent": 95, "lower": 1.67, "upper": 19.5 },
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "subgroup": {
+        "definition": "p16-positive oropharyngeal cancer",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "randomization",
+      "nAnalysed": 221,
+      "followUp": { "statistic": "median", "value": 38, "unit": "months" },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Eighty-five percent of the patients had oropharyngeal cancer, of whom 221 patients (89%) were p16 positive. At the time of analysis, median follow-up was 38 months (interquartile range [IQR], 28-53 months) in the cisplatin group and 39 months (IQR, 30-54 months) in the cetuximab group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771720/",
+        "location": "RESULTS › Treatment Outcome",
+        "text": "HR for the end point OS was 5.70 (95% CI, 1.67 to 19.5; P for interaction = .03) for patients with p16-positive oropharyngeal cancer treated with RT plus cetuximab versus cisplatin."
+      }
+    },
+    {
+      "id": "33052757-os-p16neg",
+      "cohort": "p652-artscan3-p16neg",
+      "population": "ARTSCAN III patients with p16-negative oropharyngeal squamous cell carcinoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Radiotherapy plus cetuximab",
+      "referenceGroup": "Radiotherapy plus cisplatin",
+      "estimate": 1.03,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.36, "upper": 3.00 },
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "subgroup": {
+        "definition": "p16-negative oropharyngeal cancer",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "median", "value": 38, "unit": "months" },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "At the time of analysis, median follow-up was 38 months (interquartile range [IQR], 28-53 months) in the cisplatin group and 39 months (IQR, 30-54 months) in the cetuximab group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771720/",
+        "location": "RESULTS › Treatment Outcome",
+        "text": "The corresponding figure for patients with p16-negative oropharyngeal cancer was 1.03 (95% CI, 0.36 to 3.00), and for patients with nonoropharyngeal cancer it was 1.02 (95% CI, 0.41 to 2.58; Data Supplement)."
+      }
+    },
+    {
+      "id": "33052757-os-nonoroph",
+      "cohort": "p652-artscan3-nonoroph",
+      "population": "ARTSCAN III patients with nonoropharyngeal locoregionally advanced HNSCC",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Radiotherapy plus cetuximab",
+      "referenceGroup": "Radiotherapy plus cisplatin",
+      "estimate": 1.02,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.41, "upper": 2.58 },
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "subgroup": {
+        "definition": "nonoropharyngeal cancer",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "median", "value": 38, "unit": "months" },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "At the time of analysis, median follow-up was 38 months (interquartile range [IQR], 28-53 months) in the cisplatin group and 39 months (IQR, 30-54 months) in the cetuximab group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771720/",
+        "location": "RESULTS › Treatment Outcome",
+        "text": "The corresponding figure for patients with p16-negative oropharyngeal cancer was 1.03 (95% CI, 0.36 to 3.00), and for patients with nonoropharyngeal cancer it was 1.02 (95% CI, 0.41 to 2.58; Data Supplement)."
+      }
+    },
+    {
+      "id": "33052757-os-p16-interaction",
+      "cohort": "p652-artscan3-itt",
+      "population": "ARTSCAN III intention-to-treat population with previously untreated locoregionally advanced (stage III–IV) HNSCC receiving definitive radiotherapy",
+      "endpoint": "Overall survival interaction by p16 and primary site subgroup",
+      "endpointType": "clinical",
+      "kind": "interaction-test",
+      "contrast": "Radiotherapy plus cetuximab versus radiotherapy plus cisplatin",
+      "modifier": "p16 status and tumour site (p16-positive oropharyngeal, p16-negative oropharyngeal, nonoropharyngeal)",
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "test": "Interaction test"
+      },
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 291,
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Seven patients were excluded before start of treatment, leaving 291 patients for the ITT analysis: 145 and 146 patients in the RT plus cisplatin and the RT plus cetuximab arms, respectively (Fig 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771720/",
+        "location": "RESULTS › Treatment Outcome",
+        "text": "HR for the end point OS was 5.70 (95% CI, 1.67 to 19.5; P for interaction = .03) for patients with p16-positive oropharyngeal cancer treated with RT plus cetuximab versus cisplatin."
+      }
+    },
+    {
+      "id": "33052757-early-deaths",
+      "cohort": "p652-artscan3-itt",
+      "population": "ARTSCAN III intention-to-treat population with previously untreated locoregionally advanced (stage III–IV) HNSCC receiving definitive radiotherapy",
+      "endpoint": "Early deaths within 30 days after finished treatment",
+      "endpointType": "safety",
+      "kind": "event-count",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groups": [
+        { "group": "Radiotherapy plus cisplatin", "events": 2 },
+        { "group": "Radiotherapy plus cetuximab", "events": 1 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771720/",
+        "location": "RESULTS › Toxicity",
+        "text": "There were two early deaths (within 30 days after finished treatment) in the cisplatin group and one in the cetuximab group."
+      }
+    },
+    {
+      "id": "33052757-cisplatin-dose-reduction",
+      "cohort": "p652-artscan3-cisplatin-treated",
+      "population": "ARTSCAN III patients treated in the radiotherapy plus cisplatin arm",
+      "endpoint": "Cisplatin dose reduction",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment compliance and dose reductions during 7-week chemoradiotherapy",
+      "groups": [
+        {
+          "group": "Radiotherapy plus cisplatin",
+          "numerator": 63,
+          "denominator": 144
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7771720/",
+        "location": "RESULTS › Treatment Compliance",
+        "text": "In the RT plus cisplatin group, dose reduction was performed in 63 of 144 patients (44%)."
+      }
+    }
+  ],
+  "33128132": [
+    {
+      "id": "33128132-tn-ratio-itt",
+      "cohort": "p652-sim-itt",
+      "population": "SIM trial intention-to-treat evaluable patients with unresectable, chemorefractory, liver-dominant mCRC treated with holmium-166 radioembolization",
+      "endpoint": "Tumor to non-tumor (T/N) activity concentration ratio",
+      "endpointType": "surrogate",
+      "kind": "continuous-summary",
+      "measure": "Tumor to non-tumor (T/N) activity concentration ratio",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 19,
+      "difference": {
+        "value": -0.4,
+        "comparison": "Anti-reflux catheter minus standard microcatheter (difference in median)",
+        "confidenceInterval": { "levelPercent": 95, "lower": -1.22, "upper": 1.29 }
+      },
+      "hypothesisTest": {
+        "pValue": 0.92,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "groups": [
+        {
+          "group": "Surefire anti-reflux catheter",
+          "n": 19,
+          "summary": {
+            "statistic": "median",
+            "value": 3.2,
+            "spread": { "type": "range", "lower": 0.9, "upper": 8.7 }
+          }
+        },
+        {
+          "group": "Standard microcatheter",
+          "n": 19,
+          "summary": {
+            "statistic": "median",
+            "value": 3.6,
+            "spread": { "type": "range", "lower": 0.8, "upper": 13.3 }
+          }
+        }
+      ],
+      "context": {
+        "location": "Results › Treatment",
+        "text": "The ITT analyses were performed on 19/21 evaluable patients, including the two patients in whom catheter allocation was switched (i.e., the volume that was intended to be treated with the anti-reflux catheter was counted as volume treated with the anti-reflux catheter and vice versa)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8113291/",
+        "location": "Results › Treatment",
+        "text": "The median T/N activity concentration ratio with the use of the anti-reflux catheter was 3.2 (range 0.9–8.7) versus 3.6 with a standard microcatheter (range 0.8–13.3) (difference in median − 0.4, 95%CI − 1.22–1.29, p = 0.92) (Fig. 4)."
+      }
+    },
+    {
+      "id": "33128132-tn-ratio-pp",
+      "cohort": "p652-sim-pp",
+      "population": "SIM trial per-protocol patients with unresectable, chemorefractory, liver-dominant mCRC treated with holmium-166 radioembolization",
+      "endpoint": "Tumor to non-tumor (T/N) activity concentration ratio (per-protocol)",
+      "endpointType": "surrogate",
+      "kind": "continuous-summary",
+      "measure": "Tumor to non-tumor (T/N) activity concentration ratio",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "nAnalysed": 17,
+      "hypothesisTest": {
+        "pValue": 0.82,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "groups": [
+        {
+          "group": "Surefire anti-reflux catheter",
+          "n": 17,
+          "summary": {
+            "statistic": "median",
+            "value": 3.2,
+            "spread": { "type": "range", "lower": 0.9, "upper": 8.7 }
+          }
+        },
+        {
+          "group": "Standard microcatheter",
+          "n": 17,
+          "summary": {
+            "statistic": "median",
+            "value": 3.6,
+            "spread": { "type": "range", "lower": 0.8, "upper": 13.3 }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8113291/",
+        "location": "Results › Treatment",
+        "text": "The per-protocol analyses were performed in 17 patients. Median T/N activity concentration ratio with the anti-reflux catheter was 3.2 (range 0.9–8.7); with the standard microcatheter 3.6 (range 0.8–13.3) (p = 0.82, 95%CI − 1.19–1.24)."
+      }
+    },
+    {
+      "id": "33128132-tn-ratio-rha",
+      "cohort": "p652-sim-rha",
+      "population": "SIM trial per-protocol patients in whom the anti-reflux catheter was deployed in the right hepatic artery",
+      "endpoint": "Tumor to non-tumor (T/N) activity concentration ratio (right hepatic artery subgroup)",
+      "endpointType": "surrogate",
+      "kind": "continuous-summary",
+      "measure": "Tumor to non-tumor (T/N) activity concentration ratio",
+      "groupBasis": "received-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "per-protocol",
+      "subgroup": {
+        "definition": "Anti-reflux catheter deployed in the right hepatic artery",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "nAnalysed": 12,
+      "difference": {
+        "value": 0.2,
+        "comparison": "Anti-reflux catheter minus standard microcatheter (difference in median)",
+        "confidenceInterval": { "levelPercent": 95, "lower": -1.11, "upper": 2.32 }
+      },
+      "hypothesisTest": {
+        "pValue": 0.42,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "groups": [
+        {
+          "group": "Surefire anti-reflux catheter",
+          "n": 12,
+          "summary": {
+            "statistic": "median",
+            "value": 4.0,
+            "spread": { "type": "range", "lower": 0.9, "upper": 8.7 }
+          }
+        },
+        {
+          "group": "Standard microcatheter",
+          "n": 12,
+          "summary": {
+            "statistic": "median",
+            "value": 3.8,
+            "spread": { "type": "range", "lower": 0.8, "upper": 9.0 }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8113291/",
+        "location": "Results › Exploratory sub-analysis of the impact of anti-reflux catheter on the right hepatic artery only",
+        "text": "The anti-reflux catheter was deployed in the right hepatic artery in twelve patients (per protocol analysis). The median T/N activity concentration ratio with the anti-reflux catheter was 4.0 (range 0.9–8.7) versus 3.8 with the standard microcatheter (range 0.8–9.0) (difference in median + 0.2, 95%CI − 1.11–2.32, p = 0.42)."
+      }
+    },
+    {
+      "id": "33128132-infusion-efficiency-itt",
+      "cohort": "p652-sim-itt",
+      "population": "SIM trial intention-to-treat evaluable patients with unresectable, chemorefractory, liver-dominant mCRC treated with holmium-166 radioembolization",
+      "endpoint": "Infusion efficiency (residual activity percentage)",
+      "endpointType": "surrogate",
+      "kind": "continuous-summary",
+      "measure": "Residual activity",
+      "measureUnit": "%",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 19,
+      "difference": {
+        "value": -0.01,
+        "comparison": "Anti-reflux catheter minus standard microcatheter (difference in median)",
+        "confidenceInterval": { "levelPercent": 95, "lower": -0.05, "upper": 0.03 }
+      },
+      "hypothesisTest": {
+        "pValue": 0.93,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "groups": [
+        {
+          "group": "Surefire anti-reflux catheter",
+          "n": 19,
+          "summary": {
+            "statistic": "median",
+            "value": 0.03,
+            "spread": { "type": "range", "lower": 0.001, "upper": 0.37 }
+          }
+        },
+        {
+          "group": "Standard microcatheter",
+          "n": 19,
+          "summary": {
+            "statistic": "median",
+            "value": 0.04,
+            "spread": { "type": "range", "lower": 0.006, "upper": 0.17 }
+          }
+        }
+      ],
+      "context": {
+        "location": "Results › Treatment",
+        "text": "The ITT analyses were performed on 19/21 evaluable patients, including the two patients in whom catheter allocation was switched (i.e., the volume that was intended to be treated with the anti-reflux catheter was counted as volume treated with the anti-reflux catheter and vice versa)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8113291/",
+        "location": "Results › Treatment",
+        "text": "There was no difference in infusion efficiency between the use of the anti-reflux catheter (median residual activity 0.03%, range 0.001–0.37) and the standard microcatheter (median residual activity 0.04%, range 0.006–0.17) (difference in median − 0.01%, 95%CI − 0.05–0.03, p = 0.93) (Fig. 4d)."
+      }
+    },
+    {
+      "id": "33128132-metabolic-response-or",
+      "cohort": "p652-sim-itt",
+      "population": "SIM trial patients with unresectable, chemorefractory, liver-dominant mCRC treated with holmium-166 radioembolization",
+      "endpoint": "Metabolic response (complete or partial response) at 3-month FDG PET/CT",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Surefire anti-reflux catheter",
+      "referenceGroup": "Standard microcatheter",
+      "estimate": 0.75,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.25, "upper": 2.25 },
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8113291/",
+        "location": "Results › Treatment",
+        "text": "The odds ratio for metabolic response (complete or partial response) with the use of the anti-reflux catheter was 0.75 (95%CI 0.25–2.25)."
+      }
+    },
+    {
+      "id": "33128132-os-median",
+      "cohort": "p652-sim-treated",
+      "population": "SIM trial treated patients with unresectable, chemorefractory, liver-dominant mCRC receiving holmium-166 radioembolization",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "as-treated",
+      "nAnalysed": 21,
+      "groups": [
+        {
+          "group": "Holmium-166 radioembolization (within-patient randomized catheters)",
+          "n": 21,
+          "median": 7.8,
+          "confidenceInterval": { "levelPercent": 95, "lower": 6.4, "upper": 12.9 }
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Twenty-one patients received 166Ho-radioembolization using the anti-reflux catheter (Table 1, Fig. 3)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8113291/",
+        "location": "Results › Safety",
+        "text": "Median overall survival was 7.8 months (95%CI 6.4–12.9)."
+      }
+    },
+    {
+      "id": "33128132-grade3-lab-tox",
+      "cohort": "p652-sim-treated",
+      "population": "SIM trial treated patients with unresectable, chemorefractory, liver-dominant mCRC receiving holmium-166 radioembolization",
+      "endpoint": "Grade 3 or higher laboratory toxicity",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety follow-up after holmium-166 radioembolization",
+      "adverseEventGrade": { "minimum": 3 },
+      "groups": [
+        {
+          "group": "Holmium-166 radioembolization",
+          "numerator": 3,
+          "denominator": 21,
+          "percent": 14
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Twenty-one patients received 166Ho-radioembolization using the anti-reflux catheter (Table 1, Fig. 3)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8113291/",
+        "location": "Results › Safety",
+        "text": "Grade ≥ 3 laboratory toxicity was present in three patients (14%), and four patients (19%) experienced grade ≥ 3 clinical toxicity."
+      }
+    },
+    {
+      "id": "33128132-grade3-clin-tox",
+      "cohort": "p652-sim-treated",
+      "population": "SIM trial treated patients with unresectable, chemorefractory, liver-dominant mCRC receiving holmium-166 radioembolization",
+      "endpoint": "Grade 3 or higher clinical toxicity",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety follow-up after holmium-166 radioembolization",
+      "adverseEventGrade": { "minimum": 3 },
+      "groups": [
+        {
+          "group": "Holmium-166 radioembolization",
+          "numerator": 4,
+          "denominator": 21,
+          "percent": 19
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Twenty-one patients received 166Ho-radioembolization using the anti-reflux catheter (Table 1, Fig. 3)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8113291/",
+        "location": "Results › Safety",
+        "text": "Grade ≥ 3 laboratory toxicity was present in three patients (14%), and four patients (19%) experienced grade ≥ 3 clinical toxicity."
+      }
+    },
+    {
+      "id": "33128132-early-deaths-3m",
+      "cohort": "p652-sim-treated",
+      "population": "SIM trial treated patients with unresectable, chemorefractory, liver-dominant mCRC receiving holmium-166 radioembolization",
+      "endpoint": "Deaths within 3 months after treatment (including radioembolization-induced liver disease)",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Mortality within 3 months after holmium-166 radioembolization (1 disease progression, 1 radioembolization-induced liver disease)",
+      "groups": [
+        {
+          "group": "Holmium-166 radioembolization",
+          "numerator": 2,
+          "denominator": 21
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Twenty-one patients received 166Ho-radioembolization using the anti-reflux catheter (Table 1, Fig. 3)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8113291/",
+        "location": "Results › Safety",
+        "text": "Two deaths occurred within 3 months after treatment: one patient died of disease progression (5%), the other of radioembolization-induced liver disease (5%) (Table S2."
+      }
+    },
+    {
+      "id": "33128132-device-spasm",
+      "cohort": "p652-sim-treated",
+      "population": "SIM trial treated patients with unresectable, chemorefractory, liver-dominant mCRC receiving holmium-166 radioembolization",
+      "endpoint": "Adverse device effect: arterial vasospasm",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Intraprocedural adverse device effects during catheter administration",
+      "groups": [
+        { "group": "Surefire anti-reflux catheter", "numerator": 6, "denominator": 21 },
+        { "group": "Standard microcatheter", "numerator": 1, "denominator": 21 }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Standard microcatheter | Anti-reflux catheter | Anti-reflux catheter–Surefire Infusion System (1st generation) | Anti-reflux catheter–Surefire Precision Infusion System (2nd generation)"
+      },
+      "sourceConflict": {
+        "location": "Table 3, Spasm",
+        "text": "Spasm | 1/21 | 5/21 | 5/16 | 1/5",
+        "note": "Results text reports vasospasm in 6 of 21 treated patients (29%) with the anti-reflux catheter (5/16 first generation plus 1/5 second generation), whereas Table 3 prints 5/21 in the combined Anti-reflux catheter column despite printing 5/16 and 1/5 in the two generation columns."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8113291/",
+        "location": "Results",
+        "text": "In six of 21 treated patients (29%), vasospasm occurred during the use of the anti-reflux catheter, both with the initial version (5/16 patients) and with the newer Surefire Precision system® (1/5 patients)."
+      }
+    },
+    {
+      "id": "33128132-device-inability-reach",
+      "cohort": "p652-sim-treated",
+      "population": "SIM trial treated patients with unresectable, chemorefractory, liver-dominant mCRC receiving holmium-166 radioembolization",
+      "endpoint": "Adverse device effect: inability to reach desired injection position",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Intraprocedural adverse device effects during catheter administration",
+      "groups": [
+        { "group": "Surefire anti-reflux catheter", "numerator": 5, "denominator": 21 },
+        { "group": "Standard microcatheter", "numerator": 0, "denominator": 21 }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Standard microcatheter | Anti-reflux catheter | Anti-reflux catheter–Surefire Infusion System (1st generation) | Anti-reflux catheter–Surefire Precision Infusion System (2nd generation)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8113291/",
+        "location": "Table 3, Inability to reach the desired injection position",
+        "text": "Inability to reach the desired injection position | 0/21 | 5/21 (LHA n\u2009=\u20094) | 5/16 | 0/5"
+      }
+    }
+  ],
+  "33154570": [
+    {
+      "id": "33154570-pp-orr",
+      "cohort": "p652-fire3-pp",
+      "population": "FIRE-3 RAS wild-type per-protocol population (received ≥3 cycles and had ≥1 post-baseline scan) with first-line mCRC",
+      "endpoint": "Objective response rate (per-protocol)",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "per-protocol",
+      "assessment": "Investigator-assessed objective response (RECIST) among per-protocol patients",
+      "hypothesisTest": {
+        "pValue": 0.014,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher's exact test"
+      },
+      "groups": [
+        {
+          "group": "FOLFIRI plus cetuximab",
+          "numerator": 130,
+          "denominator": 169,
+          "confidenceInterval": { "levelPercent": 95, "lower": 70, "upper": 83 }
+        },
+        {
+          "group": "FOLFIRI plus bevacizumab",
+          "numerator": 118,
+          "denominator": 183,
+          "confidenceInterval": { "levelPercent": 95, "lower": 57, "upper": 71 }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | FOLFIRI plus cetuximab (N\u2009=\u2009169) | FOLFIRI plus bevacizumab (N\u2009=\u2009183) | OR/HR (95% CI) | P value"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7851157/",
+        "location": "Table 1, All patients, ORR",
+        "text": "ORR, n (%) [95% CI] | 130 (77) [70–83] | 118 (65) [57–71] | 1.84 b (1.15–2.93) | 0.014"
+      }
+    },
+    {
+      "id": "33154570-pp-orr-or",
+      "cohort": "p652-fire3-pp",
+      "population": "FIRE-3 RAS wild-type per-protocol population (received ≥3 cycles and had ≥1 post-baseline scan) with first-line mCRC",
+      "endpoint": "Objective response rate (per-protocol, odds ratio)",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "FOLFIRI plus cetuximab",
+      "referenceGroup": "FOLFIRI plus bevacizumab",
+      "estimate": 1.84,
+      "confidenceInterval": { "levelPercent": 95, "lower": 1.15, "upper": 2.93 },
+      "hypothesisTest": {
+        "pValue": 0.014,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher's exact test"
+      },
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "per-protocol",
+      "nAnalysed": 352,
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | FOLFIRI plus cetuximab (N\u2009=\u2009169) | FOLFIRI plus bevacizumab (N\u2009=\u2009183) | OR/HR (95% CI) | P value"
+      },
+      "context": {
+        "location": "Results › Disposition of the RAS wild-type and per-protocol populations",
+        "text": "The remaining 352 (88%) patients constituted the per-protocol population, including 169 who received FOLFIRI plus cetuximab and 183 who received FOLFIRI plus bevacizumab."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7851157/",
+        "location": "Table 1, All patients, ORR",
+        "text": "ORR, n (%) [95% CI] | 130 (77) [70–83] | 118 (65) [57–71] | 1.84 b (1.15–2.93) | 0.014"
+      }
+    },
+    {
+      "id": "33154570-pp-pfs-hr",
+      "cohort": "p652-fire3-pp",
+      "population": "FIRE-3 RAS wild-type per-protocol population (received ≥3 cycles and had ≥1 post-baseline scan) with first-line mCRC",
+      "endpoint": "Progression-free survival (per-protocol)",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "FOLFIRI plus cetuximab",
+      "referenceGroup": "FOLFIRI plus bevacizumab",
+      "estimate": 0.99,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.81, "upper": 1.24 },
+      "hypothesisTest": {
+        "pValue": 1.0,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "log-rank test"
+      },
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 352,
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | FOLFIRI plus cetuximab (N\u2009=\u2009169) | FOLFIRI plus bevacizumab (N\u2009=\u2009183) | OR/HR (95% CI) | P value"
+      },
+      "context": {
+        "location": "Results › Disposition of the RAS wild-type and per-protocol populations",
+        "text": "The remaining 352 (88%) patients constituted the per-protocol population, including 169 who received FOLFIRI plus cetuximab and 183 who received FOLFIRI plus bevacizumab."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7851157/",
+        "location": "Table 1, All patients, Median PFS",
+        "text": "Median PFS, months (95% CI) | 10 (10–12) | 11 (10–12) | 0.99 c (0.81–1.24) | 1.00"
+      }
+    },
+    {
+      "id": "33154570-pp-pfs-median",
+      "cohort": "p652-fire3-pp",
+      "population": "FIRE-3 RAS wild-type per-protocol population (received ≥3 cycles and had ≥1 post-baseline scan) with first-line mCRC",
+      "endpoint": "Progression-free survival (per-protocol)",
+      "endpointType": "surrogate",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "not-stated",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "nAnalysed": 352,
+      "groups": [
+        {
+          "group": "FOLFIRI plus cetuximab",
+          "n": 169,
+          "median": 10,
+          "confidenceInterval": { "levelPercent": 95, "lower": 10, "upper": 12 }
+        },
+        {
+          "group": "FOLFIRI plus bevacizumab",
+          "n": 183,
+          "median": 11,
+          "confidenceInterval": { "levelPercent": 95, "lower": 10, "upper": 12 }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | FOLFIRI plus cetuximab (N\u2009=\u2009169) | FOLFIRI plus bevacizumab (N\u2009=\u2009183) | OR/HR (95% CI) | P value"
+      },
+      "context": {
+        "location": "Results › Disposition of the RAS wild-type and per-protocol populations",
+        "text": "The remaining 352 (88%) patients constituted the per-protocol population, including 169 who received FOLFIRI plus cetuximab and 183 who received FOLFIRI plus bevacizumab."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7851157/",
+        "location": "Table 1, All patients, Median PFS",
+        "text": "Median PFS, months (95% CI) | 10 (10–12) | 11 (10–12) | 0.99 c (0.81–1.24) | 1.00"
+      }
+    },
+    {
+      "id": "33154570-pp-os-hr",
+      "cohort": "p652-fire3-pp",
+      "population": "FIRE-3 RAS wild-type per-protocol population (received ≥3 cycles and had ≥1 post-baseline scan) with first-line mCRC",
+      "endpoint": "Overall survival (per-protocol)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "FOLFIRI plus cetuximab",
+      "referenceGroup": "FOLFIRI plus bevacizumab",
+      "estimate": 0.75,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.59, "upper": 0.94 },
+      "hypothesisTest": {
+        "pValue": 0.011,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "log-rank test"
+      },
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 352,
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | FOLFIRI plus cetuximab (N\u2009=\u2009169) | FOLFIRI plus bevacizumab (N\u2009=\u2009183) | OR/HR (95% CI) | P value"
+      },
+      "context": {
+        "location": "Results › Disposition of the RAS wild-type and per-protocol populations",
+        "text": "The remaining 352 (88%) patients constituted the per-protocol population, including 169 who received FOLFIRI plus cetuximab and 183 who received FOLFIRI plus bevacizumab."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7851157/",
+        "location": "Table 1, All patients, Median OS",
+        "text": "Median OS, months (95% CI) | 33 (26–38) | 26 (24–29) | 0.75 c (0.59–0.94) | 0.011"
+      }
+    },
+    {
+      "id": "33154570-pp-os-median",
+      "cohort": "p652-fire3-pp",
+      "population": "FIRE-3 RAS wild-type per-protocol population (received ≥3 cycles and had ≥1 post-baseline scan) with first-line mCRC",
+      "endpoint": "Overall survival (per-protocol)",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "not-stated",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "per-protocol",
+      "nAnalysed": 352,
+      "groups": [
+        {
+          "group": "FOLFIRI plus cetuximab",
+          "n": 169,
+          "median": 33,
+          "confidenceInterval": { "levelPercent": 95, "lower": 26, "upper": 38 }
+        },
+        {
+          "group": "FOLFIRI plus bevacizumab",
+          "n": 183,
+          "median": 26,
+          "confidenceInterval": { "levelPercent": 95, "lower": 24, "upper": 29 }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 1",
+        "text": " | FOLFIRI plus cetuximab (N\u2009=\u2009169) | FOLFIRI plus bevacizumab (N\u2009=\u2009183) | OR/HR (95% CI) | P value"
+      },
+      "context": {
+        "location": "Results › Disposition of the RAS wild-type and per-protocol populations",
+        "text": "The remaining 352 (88%) patients constituted the per-protocol population, including 169 who received FOLFIRI plus cetuximab and 183 who received FOLFIRI plus bevacizumab."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7851157/",
+        "location": "Table 1, All patients, Median OS",
+        "text": "Median OS, months (95% CI) | 33 (26–38) | 26 (24–29) | 0.75 c (0.59–0.94) | 0.011"
+      }
+    },
+    {
+      "id": "33154570-pp-left-orr",
+      "cohort": "p652-fire3-pp-left",
+      "population": "FIRE-3 RAS wild-type per-protocol population with left-sided primary mCRC",
+      "endpoint": "Objective response rate (per-protocol, left-sided primary)",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "per-protocol",
+      "assessment": "Investigator-assessed objective response (RECIST) among per-protocol patients with left-sided primary tumours",
+      "subgroup": {
+        "definition": "left-sided primary tumour",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "hypothesisTest": {
+        "pValue": 0.041,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher's exact test"
+      },
+      "groups": [
+        {
+          "group": "FOLFIRI plus cetuximab",
+          "numerator": 108,
+          "denominator": 137,
+          "confidenceInterval": { "levelPercent": 95, "lower": 71, "upper": 85 }
+        },
+        {
+          "group": "FOLFIRI plus bevacizumab",
+          "numerator": 92,
+          "denominator": 136,
+          "confidenceInterval": { "levelPercent": 95, "lower": 59, "upper": 75 }
+        }
+      ],
+      "context": {
+        "location": "Table 1, Left-sided primary tumours",
+        "text": "Left-sided primary tumours | (N\u2009=\u2009137) | (N\u2009=\u2009136) |  |"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7851157/",
+        "location": "Table 1, Left-sided primary tumours, ORR",
+        "text": "ORR, n (%) [95% CI] | 108 (79) (71–85) | 92 (68) (59–75) | 1.78 b (1.03–3.07) | 0.041"
+      }
+    },
+    {
+      "id": "33154570-pp-left-pfs-hr",
+      "cohort": "p652-fire3-pp-left",
+      "population": "FIRE-3 RAS wild-type per-protocol population with left-sided primary mCRC",
+      "endpoint": "Progression-free survival (per-protocol, left-sided primary)",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "FOLFIRI plus cetuximab",
+      "referenceGroup": "FOLFIRI plus bevacizumab",
+      "estimate": 0.97,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.76, "upper": 1.24 },
+      "hypothesisTest": {
+        "pValue": 0.79,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "log-rank test"
+      },
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "per-protocol",
+      "subgroup": {
+        "definition": "left-sided primary tumour",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Table 1, Left-sided primary tumours",
+        "text": "Left-sided primary tumours | (N\u2009=\u2009137) | (N\u2009=\u2009136) |  |"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7851157/",
+        "location": "Table 1, Left-sided primary tumours, Median PFS",
+        "text": "Median PFS, months (95% CI) | 11 (10–12) | 11 (10–13) | 0.97 c (0.76–1.24) | 0.79"
+      }
+    },
+    {
+      "id": "33154570-pp-left-os-hr",
+      "cohort": "p652-fire3-pp-left",
+      "population": "FIRE-3 RAS wild-type per-protocol population with left-sided primary mCRC",
+      "endpoint": "Overall survival (per-protocol, left-sided primary)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "FOLFIRI plus cetuximab",
+      "referenceGroup": "FOLFIRI plus bevacizumab",
+      "estimate": 0.71,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.55, "upper": 0.92 },
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "log-rank test"
+      },
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "per-protocol",
+      "subgroup": {
+        "definition": "left-sided primary tumour",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Table 1, Left-sided primary tumours",
+        "text": "Left-sided primary tumours | (N\u2009=\u2009137) | (N\u2009=\u2009136) |  |"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7851157/",
+        "location": "Table 1, Left-sided primary tumours, Median OS",
+        "text": "Median OS, months (95% CI) | 38 (31–43) | 28 (25–32) | 0.71 c (0.55–0.92) | 0.01"
+      }
+    },
+    {
+      "id": "33154570-pp-right-orr",
+      "cohort": "p652-fire3-pp-right",
+      "population": "FIRE-3 RAS wild-type per-protocol population with right-sided primary mCRC",
+      "endpoint": "Objective response rate (per-protocol, right-sided primary)",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "per-protocol",
+      "assessment": "Investigator-assessed objective response (RECIST) among per-protocol patients with right-sided primary tumours",
+      "subgroup": {
+        "definition": "right-sided primary tumour",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "hypothesisTest": {
+        "pValue": 0.47,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher's exact test"
+      },
+      "groups": [
+        {
+          "group": "FOLFIRI plus cetuximab",
+          "numerator": 20,
+          "denominator": 30,
+          "confidenceInterval": { "levelPercent": 95, "lower": 47, "upper": 83 }
+        },
+        {
+          "group": "FOLFIRI plus bevacizumab",
+          "numerator": 25,
+          "denominator": 45,
+          "confidenceInterval": { "levelPercent": 95, "lower": 40, "upper": 70 }
+        }
+      ],
+      "context": {
+        "location": "Table 1, Right-sided primary tumours",
+        "text": "Right-sided primary tumours | (N\u2009=\u200930) | (N\u2009=\u200945) |  |"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7851157/",
+        "location": "Table 1, Right-sided primary tumours, ORR",
+        "text": "ORR, n (%) [95% CI] | 20 (67) (47–83) | 25 (56) (40–70) | 1.60 b (0.61–4.18) | 0.47"
+      }
+    },
+    {
+      "id": "33154570-pp-right-pfs-hr",
+      "cohort": "p652-fire3-pp-right",
+      "population": "FIRE-3 RAS wild-type per-protocol population with right-sided primary mCRC",
+      "endpoint": "Progression-free survival (per-protocol, right-sided primary)",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "FOLFIRI plus cetuximab",
+      "referenceGroup": "FOLFIRI plus bevacizumab",
+      "estimate": 1.56,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.97, "upper": 2.52 },
+      "hypothesisTest": {
+        "pValue": 0.06,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "log-rank test"
+      },
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "per-protocol",
+      "subgroup": {
+        "definition": "right-sided primary tumour",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Table 1, Right-sided primary tumours",
+        "text": "Right-sided primary tumours | (N\u2009=\u200930) | (N\u2009=\u200945) |  |"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7851157/",
+        "location": "Table 1, Right-sided primary tumours, Median PFS",
+        "text": "Median PFS, months (95% CI) | 7 (6–9) | 9 (7–12) | 1.56 c (0.97–2.52) | 0.06"
+      }
+    },
+    {
+      "id": "33154570-pp-right-os-hr",
+      "cohort": "p652-fire3-pp-right",
+      "population": "FIRE-3 RAS wild-type per-protocol population with right-sided primary mCRC",
+      "endpoint": "Overall survival (per-protocol, right-sided primary)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "FOLFIRI plus cetuximab",
+      "referenceGroup": "FOLFIRI plus bevacizumab",
+      "estimate": 1.14,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.71, "upper": 1.84 },
+      "hypothesisTest": {
+        "pValue": 0.60,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "log-rank test"
+      },
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "per-protocol",
+      "subgroup": {
+        "definition": "right-sided primary tumour",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Table 1, Right-sided primary tumours",
+        "text": "Right-sided primary tumours | (N\u2009=\u200930) | (N\u2009=\u200945) |  |"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7851157/",
+        "location": "Table 1, Right-sided primary tumours, Median OS",
+        "text": "Median OS, months (95% CI) | 19 (12–25) | 23 (19–24) | 1.14 c (0.71–1.84) | 0.60"
+      }
+    },
+    {
+      "id": "33154570-raswt-os-hr",
+      "cohort": "p652-fire3-raswt",
+      "population": "FIRE-3 extended RAS wild-type population with first-line mCRC (final survival analysis)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "FOLFIRI plus cetuximab",
+      "referenceGroup": "FOLFIRI plus bevacizumab",
+      "estimate": 0.76,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.62, "upper": 0.94 },
+      "hypothesisTest": {
+        "pValue": 0.012,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "log-rank test"
+      },
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 400,
+      "followUp": { "statistic": "median", "value": 71, "unit": "months" },
+      "context": {
+        "location": "Results › Disposition of the RAS wild-type and per-protocol populations",
+        "text": "Of 400 patients in the RAS wild-type population, 48 were not evaluable for response … The proportion of patients excluded from the per-protocol analysis was higher in the cetuximab group (30/199, 15%) compared with the bevacizumab group (18/201, 9%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7851157/",
+        "location": "Results › Efficacy in the RAS wild-type population",
+        "text": "The median follow-up in the overall RAS wild-type population was 71 months (95% CI, 66–77) and 76 months (95% CI, 66 to not reached) in the cetuximab and bevacizumab groups, respectively. At the time of analysis, 82% of patients in the FOLFIRI plus cetuximab arm and 90% of patients in the FOLFIRI plus bevacizumab arm had died. OS was significantly better in the cetuximab group vs the bevacizumab group (P = 0.012), with estimated 3-year and 5-year survival rates of 43 vs 33% and 18 vs 9%, respectively (Fig. 1). Median OS was 31 months (95% CI, 25–36) in the cetuximab group and 26 months (95% CI, 23–29) in the bevacizumab group (hazard ratio [HR] 0.76, 95% CI, 0.62–0.94) (Supplementary Table S4)."
+      }
+    },
+    {
+      "id": "33154570-raswt-os-median",
+      "cohort": "p652-fire3-raswt",
+      "population": "FIRE-3 extended RAS wild-type population with first-line mCRC (final survival analysis)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "not-stated",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 400,
+      "followUp": { "statistic": "median", "value": 71, "unit": "months" },
+      "groups": [
+        {
+          "group": "FOLFIRI plus cetuximab",
+          "n": 199,
+          "median": 31,
+          "confidenceInterval": { "levelPercent": 95, "lower": 25, "upper": 36 }
+        },
+        {
+          "group": "FOLFIRI plus bevacizumab",
+          "n": 201,
+          "median": 26,
+          "confidenceInterval": { "levelPercent": 95, "lower": 23, "upper": 29 }
+        }
+      ],
+      "context": {
+        "location": "Results › Disposition of the RAS wild-type and per-protocol populations",
+        "text": "Of 400 patients in the RAS wild-type population, 48 were not evaluable for response … The proportion of patients excluded from the per-protocol analysis was higher in the cetuximab group (30/199, 15%) compared with the bevacizumab group (18/201, 9%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7851157/",
+        "location": "Results › Efficacy in the RAS wild-type population",
+        "text": "The median follow-up in the overall RAS wild-type population was 71 months (95% CI, 66–77) and 76 months (95% CI, 66 to not reached) in the cetuximab and bevacizumab groups, respectively. At the time of analysis, 82% of patients in the FOLFIRI plus cetuximab arm and 90% of patients in the FOLFIRI plus bevacizumab arm had died. OS was significantly better in the cetuximab group vs the bevacizumab group (P = 0.012), with estimated 3-year and 5-year survival rates of 43 vs 33% and 18 vs 9%, respectively (Fig. 1). Median OS was 31 months (95% CI, 25–36) in the cetuximab group and 26 months (95% CI, 23–29) in the bevacizumab group (hazard ratio [HR] 0.76, 95% CI, 0.62–0.94) (Supplementary Table S4)."
+      }
+    },
+    {
+      "id": "33154570-raswt-left-os-hr",
+      "cohort": "p652-fire3-raswt-left",
+      "population": "FIRE-3 extended RAS wild-type population with left-sided primary mCRC (final survival analysis)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "FOLFIRI plus cetuximab",
+      "referenceGroup": "FOLFIRI plus bevacizumab",
+      "estimate": 0.70,
+      "hypothesisTest": {
+        "pValue": 0.004,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "log-rank test"
+      },
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "subgroup": {
+        "definition": "left-sided primary tumour",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "not-stated",
+      "nAnalysed": 307,
+      "followUp": { "statistic": "median", "value": 71, "unit": "months" },
+      "context": {
+        "location": "Results › Efficacy in the RAS wild-type population",
+        "text": "The median follow-up in the overall RAS wild-type population was 71 months (95% CI, 66–77) and 76 months (95% CI, 66 to not reached) in the cetuximab and bevacizumab groups, respectively."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7851157/",
+        "location": "Results › Efficacy in the RAS wild-type population",
+        "text": "This survival benefit was limited to patients with left-sided primary tumours (n = 307, HR 0.70, P = 0.004), with no significant difference between groups in patients with right-sided primary tumours (n = 88, HR 1.27, P = 0.29) (Supplementary Table S4 and Supplementary Fig. S2)."
+      }
+    },
+    {
+      "id": "33154570-raswt-right-os-hr",
+      "cohort": "p652-fire3-raswt-right",
+      "population": "FIRE-3 extended RAS wild-type population with right-sided primary mCRC (final survival analysis)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "FOLFIRI plus cetuximab",
+      "referenceGroup": "FOLFIRI plus bevacizumab",
+      "estimate": 1.27,
+      "hypothesisTest": {
+        "pValue": 0.29,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "log-rank test"
+      },
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "subgroup": {
+        "definition": "right-sided primary tumour",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "not-stated",
+      "nAnalysed": 88,
+      "followUp": { "statistic": "median", "value": 71, "unit": "months" },
+      "context": {
+        "location": "Results › Efficacy in the RAS wild-type population",
+        "text": "The median follow-up in the overall RAS wild-type population was 71 months (95% CI, 66–77) and 76 months (95% CI, 66 to not reached) in the cetuximab and bevacizumab groups, respectively."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7851157/",
+        "location": "Results › Efficacy in the RAS wild-type population",
+        "text": "This survival benefit was limited to patients with left-sided primary tumours (n = 307, HR 0.70, P = 0.004), with no significant difference between groups in patients with right-sided primary tumours (n = 88, HR 1.27, P = 0.29) (Supplementary Table S4 and Supplementary Fig. S2)."
+      }
+    },
+    {
+      "id": "33154570-itt-os-hr",
+      "cohort": "p652-fire3-itt",
+      "population": "FIRE-3 intention-to-treat population with KRAS exon 2 wild-type mCRC (final analysis)",
+      "endpoint": "Overall survival (KRAS exon 2 wild-type ITT)",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "FOLFIRI plus cetuximab",
+      "referenceGroup": "FOLFIRI plus bevacizumab",
+      "estimate": 0.84,
+      "hypothesisTest": {
+        "pValue": 0.051,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "log-rank test"
+      },
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 593,
+      "followUp": { "statistic": "median", "value": 70, "unit": "months" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7851157/",
+        "location": "Results › Intention-to-treat population: final results",
+        "text": "The median follow-up duration in the ITT population of 593 patients with KRAS exon 2 wild-type disease was 70–71 months in both groups. Median OS was 28 months (95% CI, 24–32) in the FOLFIRI plus cetuximab arm and 26 months (95% CI, 23–28) in the FOLFIRI plus bevacizumab arm (HR 0.84, P = 0.051), with a 5-year survival rate of 16 vs 9%."
+      }
+    },
+    {
+      "id": "33154570-itt-pfs-hr",
+      "cohort": "p652-fire3-itt",
+      "population": "FIRE-3 intention-to-treat population with KRAS exon 2 wild-type mCRC (final analysis)",
+      "endpoint": "Progression-free survival (KRAS exon 2 wild-type ITT)",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "FOLFIRI plus cetuximab",
+      "referenceGroup": "FOLFIRI plus bevacizumab",
+      "estimate": 1.06,
+      "hypothesisTest": {
+        "pValue": 0.46,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "log-rank test"
+      },
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 593,
+      "followUp": { "statistic": "median", "value": 70, "unit": "months" },
+      "context": {
+        "location": "Results › Intention-to-treat population: final results",
+        "text": "The median follow-up duration in the ITT population of 593 patients with KRAS exon 2 wild-type disease was 70–71 months in both groups."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7851157/",
+        "location": "Results › Intention-to-treat population: final results",
+        "text": "However, median PFS was similar in both groups (10.1 vs 10.5 months; HR 1.06; P = 0.46)."
+      }
+    },
+    {
+      "id": "33154570-itt-orr-or",
+      "cohort": "p652-fire3-itt",
+      "population": "FIRE-3 intention-to-treat population with KRAS exon 2 wild-type mCRC (final analysis)",
+      "endpoint": "Centrally reviewed objective response rate (KRAS exon 2 wild-type ITT, odds ratio)",
+      "endpointType": "surrogate",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "FOLFIRI plus cetuximab",
+      "referenceGroup": "FOLFIRI plus bevacizumab",
+      "estimate": 1.62,
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher's exact test"
+      },
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "nAnalysed": 593,
+      "context": {
+        "location": "Results › Intention-to-treat population: final results",
+        "text": "The median follow-up duration in the ITT population of 593 patients with KRAS exon 2 wild-type disease was 70–71 months in both groups."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7851157/",
+        "location": "Results › Intention-to-treat population: final results",
+        "text": "The centrally reviewed response rate was significantly higher in the cetuximab arm (ORR 67%; 95% CI, 60–73%) compared with the bevacizumab arm (ORR 55%; 95% CI, 49–61%), with an odds ratio of 1.62 (P = 0.01)."
+      }
+    },
+    {
+      "id": "33154570-raswt-trae-grade3",
+      "cohort": "p652-fire3-raswt",
+      "population": "FIRE-3 extended RAS wild-type safety population (n = 400)",
+      "endpoint": "Grade 3 or higher treatment-related adverse events",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety analysis in all 400 patients with RAS wild-type tumours",
+      "adverseEventGrade": { "minimum": 3 },
+      "groups": [
+        { "group": "FOLFIRI plus cetuximab", "numerator": 127, "denominator": 199, "percent": 64 },
+        { "group": "FOLFIRI plus bevacizumab", "numerator": 103, "denominator": 201, "percent": 51 }
+      ],
+      "context": {
+        "location": "Results › Disposition of the RAS wild-type and per-protocol populations",
+        "text": "The proportion of patients excluded from the per-protocol analysis was higher in the cetuximab group (30/199, 15%) compared with the bevacizumab group (18/201, 9%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7851157/",
+        "location": "Results › Safety and tolerability",
+        "text": "The safety population for this analysis consisted of all 400 patients with RAS wild-type tumours. Treatment-related adverse events occurred in all but two patients; these were grade 3 or higher in 127 (64%) of FOLFIRI plus cetuximab and 103 (51%) of FOLFIRI plus bevacizumab recipients."
+      }
+    },
+    {
+      "id": "33154570-raswt-trae-discont",
+      "cohort": "p652-fire3-raswt",
+      "population": "FIRE-3 extended RAS wild-type safety population (n = 400)",
+      "endpoint": "Treatment discontinuation due to treatment-related adverse events",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Withdrawal due to treatment-related adverse events in the RAS wild-type safety population",
+      "groups": [
+        { "group": "FOLFIRI plus cetuximab", "denominator": 199, "percent": 15 },
+        { "group": "FOLFIRI plus bevacizumab", "denominator": 201, "percent": 8 }
+      ],
+      "context": {
+        "location": "Results › Disposition of the RAS wild-type and per-protocol populations",
+        "text": "The proportion of patients excluded from the per-protocol analysis was higher in the cetuximab group (30/199, 15%) compared with the bevacizumab group (18/201, 9%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7851157/",
+        "location": "Results › Safety and tolerability",
+        "text": "Overall, 46 (12%) of patients were withdrawn due to treatment-related adverse events (15% in the cetuximab arm and 8% in the bevacizumab arm)."
+      }
+    },
+    {
+      "id": "33154570-raswt-trae-deaths",
+      "cohort": "p652-fire3-raswt",
+      "population": "FIRE-3 extended RAS wild-type safety population (n = 400)",
+      "endpoint": "Treatment-related deaths (FOLFIRI plus bevacizumab; none in cetuximab arm)",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Deaths associated with serious adverse events considered treatment-related in the RAS wild-type safety population (no adverse-event deaths in cetuximab arm)",
+      "groups": [
+        { "group": "FOLFIRI plus bevacizumab", "numerator": 3, "denominator": 201, "percent": 1.5 }
+      ],
+      "context": {
+        "location": "Results › Disposition of the RAS wild-type and per-protocol populations",
+        "text": "The proportion of patients excluded from the per-protocol analysis was higher in the cetuximab group (30/199, 15%) compared with the bevacizumab group (18/201, 9%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7851157/",
+        "location": "Results › Safety and tolerability",
+        "text": "Five deaths associated with SAEs were recorded in the FOLFIRI plus bevacizumab group, including three deaths (1.5%) that were considered treatment-related. There were no deaths from adverse events in the cetuximab group."
+      }
+    }
+  ]
+}

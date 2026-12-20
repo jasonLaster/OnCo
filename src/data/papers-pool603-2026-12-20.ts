@@ -17,7 +17,7 @@ export const papersPool603: PaperInput[] = [
       "Hospitalisation was more frequent among obese patients than normal-weight patients (32% versus 18.5%, P = 0.014), whereas adverse event, pathological complete response, and hospitalisation rates did not differ significantly between White and Black patients."
     ],
     caveats: [
-      "This retrospective chart review has no control arm, may under-report outside hospitalisations or late immune-related toxicities, and excluded patients without surgical pathology. Dose reductions and treatment delays were not collected, and follow-up was incomplete for adjuvant pembrolizumab. Tables 1 to 5 in the PMC XML are image-only without structured cells, so results were extracted from the full-text prose."
+      "This retrospective chart review has no control arm, may under-report outside hospitalisations or late immune-related toxicities, and excluded patients without surgical pathology. Dose reductions and treatment delays were not collected, and follow-up was incomplete for adjuvant pembrolizumab. Tables 2 to 5 confirm that 129 of 415 patients stopped pembrolizumab early, 214 had a pathological complete response, 365 had an adverse event, 159 had a grade 3 or higher event and 107 were hospitalised."
     ],
     whatItMeans: "In routine academic practice, early stopping of pembrolizumab and hospitalisations during neoadjuvant chemoimmunotherapy for triple-negative breast cancer are common, especially in patients with obesity.",
     cancers: ["tnbc"],

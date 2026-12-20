@@ -401,3 +401,4 @@ import { pool572 } from "./ingestion-backfill-pool572-tnbc-2026-12-19"; ingestio
 import { pool573 } from "./ingestion-backfill-pool573-breast-2026-12-19"; ingestionPools.push(pool573);
 import { pool574 } from "./ingestion-backfill-pool574-icon8-ispy2-2026-12"; ingestionPools.push(pool574);
 import { pool575 } from "./ingestion-backfill-pool575-breast-2026-12-19"; ingestionPools.push(pool575);
+import { pool576 } from "./ingestion-backfill-pool576-immunotherapy-2026-12-19"; ingestionPools.push(pool576);

@@ -180,3 +180,46 @@ it("shows ranked search results, filters and only successful later opens in this
     expect(html).toContain(text);
   expect(html).not.toMatch(/Opened at step [13]|claimId=m|catalog\?q=my/);
 });
+
+it("links draft decisions to the session and public premises to Explorer", () => {
+  const toolSteps = [
+    {
+      tool: "create_claim",
+      draft: { id: "draft-inference", statement: "Inference", limitation: "Unknown", premises: ["source"] },
+    },
+    {
+      tool: "create_decision",
+      draft: {
+        id: "draft-model",
+        title: "Choice",
+        options: [{ label: "Consider", supports: ["draft-inference"], opposes: ["other"] }],
+      },
+    },
+    { tool: "get_claim", target: { id: "draft-inference" }, draftRead: true },
+  ].map((s, i) => ({ ...s, index: i + 1, readIds: [] }));
+  const item = {
+    ...cases[0]!,
+    arms: [
+      {
+        arm: "full-graph",
+        modelIds: [],
+        isError: false,
+        result: "",
+        telemetry: { toolNames: [], readIds: [], toolSteps },
+      },
+    ],
+  };
+  const html = renderToStaticMarkup(
+    <Reader
+      cases={cases}
+      item={item}
+      path="/review"
+      q={new URLSearchParams("view=Tools")}
+      change={() => {}}
+    />,
+  );
+  expect(html).toContain("draft-inference · step 1");
+  expect(html).toContain("/claims?claimId=source");
+  expect(html).toContain("Session draft · Unreviewed");
+  expect(html).not.toContain("claimId=draft-");
+});

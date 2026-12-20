@@ -110,10 +110,15 @@ function begin(suite: Suite, options: { mode?: string; variant?: string }) {
   // same file and key. A complete report remains a measurement even when the gate failed.
   function finish(exit?: number) {
     if (finished) return;
-    const score = report === undefined ? empty() : project(suite.id, report);
+    // An invocation failure before any answer (e.g. quota exhaustion) is
+    // infrastructure telemetry, not a clinical miss. Keep the original report.
+    const rows = obj(report).results;
+    const failed = report === undefined || (suite.id === "agent-ablation" && Array.isArray(rows) &&
+      rows.length > 0 && rows.every(row => obj(row).error && !obj(row).result));
+    const score = failed ? empty() : project(suite.id, report);
     if (gate !== undefined) score.gate = gate;
     if (custom) score.cases = [];
-    const result = bundle({ ...base, status: report === undefined ? "error" : "complete",
+    const result = bundle({ ...base, status: failed ? "error" : "complete",
       exit, durationMs: Date.now() - Date.parse(at) }, score, suite.restricted || custom ? score : report, input);
     writeReceipt(dir, result);
     finished = true;

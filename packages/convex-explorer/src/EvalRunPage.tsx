@@ -72,6 +72,10 @@ export type InspectedToolStep = {
   target?: InspectedToolTarget;
   matches?: { id: string; kind: string; statement: string }[];
   replayed?: boolean;
+  draftRead?: boolean;
+  draft?:
+    | { id: string; statement: string; limitation: string; premises: string[] }
+    | { id: string; title: string; options: { label: string; supports: string[]; opposes: string[] }[] };
 };
 
 export type InspectedArm = {

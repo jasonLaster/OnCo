@@ -132,6 +132,83 @@ function Grading({ answer: a, input }: { answer: InspectedArm; input?: EvalInput
     </div>
   );
 }
+function StepLink({ arm, index, label }: { arm: string; index: number; label: string }) {
+  return (
+    <button
+      onClick={() => {
+        const row = document.getElementById(arm + "-step-" + index);
+        row?.focus({ preventScroll: true });
+        row?.scrollIntoView({ block: "center" });
+      }}
+    >
+      {label}
+    </button>
+  );
+}
+
+function DraftRecord({
+  step,
+  steps,
+  arm,
+}: {
+  step: InspectedToolStep;
+  steps: InspectedToolStep[];
+  arm: string;
+}) {
+  const ref = (id: string) => {
+    const source = steps.find((s) => s.draft?.id === id);
+    return source ? (
+      <StepLink arm={arm} index={source.index} label={id + " · step " + source.index} />
+    ) : (
+      <RecordLink claim id={id} href={targetHref({ claimId: id })!} />
+    );
+  };
+  const links = (title: string, ids: string[]) =>
+    ids.length > 0 && (
+      <div className="draft-refs">
+        <b>{title}</b>
+        {ids.map((id) => (
+          <span key={id}>{ref(id)}</span>
+        ))}
+      </div>
+    );
+  const d = step.draft;
+  if (!d) {
+    const id = step.target?.modelId || step.target?.id;
+    return (
+      <>
+        <b>{step.tool.replaceAll("_", " ")}</b> · Session draft<div>{id && ref(id)}</div>
+      </>
+    );
+  }
+  return (
+    <div className="draft-record">
+      <div className="hit-kind">Session draft · Unreviewed</div>
+      <b>{step.tool.replaceAll("_", " ")}</b> · {d.id}
+      {"statement" in d ? (
+        <>
+          <p>{d.statement}</p>
+          <p>
+            <b>Limitation</b> · {d.limitation}
+          </p>
+          {links("Based on", d.premises)}
+        </>
+      ) : (
+        <>
+          <p>{d.title}</p>
+          {d.options.map((option, i) => (
+            <div className="draft-option" key={i}>
+              <b>{option.label}</b>
+              {links("For", option.supports)}
+              {links("Against", option.opposes)}
+            </div>
+          ))}
+        </>
+      )}
+    </div>
+  );
+}
+
 function ClaimSearch({
   step,
   steps,
@@ -205,18 +282,10 @@ function ClaimSearch({
               <div className="hit-kind">
                 {kind}
                 {opened && (
-                  <button
-                    onClick={() => {
-                      const row = document.getElementById(arm + "-step-" + opened.index);
-                      row?.focus({ preventScroll: true });
-                      row?.scrollIntoView({ block: "center" });
-                    }}
-                  >
-                    Opened at step {opened.index} ↓
-                  </button>
+                  <StepLink arm={arm} index={opened.index} label={"Opened at step " + opened.index + " ↓"} />
                 )}
               </div>
-              {kind === "model" || kind === "cohort" ? (
+              {kind === "model" || kind === "cohort" || steps.some((s) => s.draft?.id === id) ? (
                 <b>{id}</b>
               ) : (
                 <RecordLink claim id={id} href={targetHref({ claimId: id })!} />
@@ -232,6 +301,7 @@ function ClaimSearch({
 
 function Trace({ answer: a, id }: { answer: InspectedArm; id: string }) {
   const t = a.telemetry;
+  const drafts = t.toolSteps?.filter((s) => s.draft);
   const links = graphLinksForCase(id);
   return (
     <div>
@@ -261,8 +331,27 @@ function Trace({ answer: a, id }: { answer: InspectedArm; id: string }) {
           {!t.toolSteps.some((s) => s.target) && (
             <p className="note">This run predates exact tool targets. Links show recorded identifiers.</p>
           )}
+          {!!drafts?.length && (
+            <div className="draft-index">
+              <b>Session drafts</b>
+              {drafts.map((s) => (
+                <StepLink
+                  key={s.index}
+                  arm={a.arm}
+                  index={s.index}
+                  label={(s.tool === "create_claim" ? "Claim" : "Decision") + " · step " + s.index + " ↓"}
+                />
+              ))}
+            </div>
+          )}
           <ol className="trace">
             {t.toolSteps.map((s, i, steps) => {
+              if (s.draft || s.draftRead)
+                return (
+                  <li key={i} id={a.arm + "-step-" + s.index} tabIndex={-1}>
+                    <DraftRecord step={s} steps={steps} arm={a.arm} />
+                  </li>
+                );
               if (s.tool === "search_claims")
                 return (
                   <li key={i}>
@@ -319,7 +408,7 @@ function Trace({ answer: a, id }: { answer: InspectedArm; id: string }) {
                       )}
                     </div>
                   ) : (
-                    <div>{s.target?.cohortId || s.target?.resultId || s.target?.id}</div>
+                    <div>{s.target?.cohortId || s.target?.resultId || s.target?.id || s.target?.modelId}</div>
                   )}
                   {s.readIds.map((x) => (
                     <RecordLink key={x} id={x} href={"/catalog?q=" + encodeURIComponent(x)} />

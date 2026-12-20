@@ -906,3 +906,35 @@ small {
 .claim-search p {
   margin-top: 4px;
 }
+
+.draft-record {
+  padding: 12px 15px;
+  border-left: 2px solid var(--blue);
+  background: var(--tint);
+}
+.draft-record p,
+.draft-option {
+  margin-top: 8px;
+}
+.draft-index,
+.draft-refs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 13px;
+  margin-top: 6px;
+}
+.draft-index {
+  margin-top: 18px;
+}
+.draft-refs b {
+  color: var(--dim);
+  font-weight: 500;
+}
+.draft-refs > span,
+.trace button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+}

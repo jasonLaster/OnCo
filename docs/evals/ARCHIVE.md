@@ -262,3 +262,23 @@ To add a suite, register the entry and its source files, attach the structured r
 where the command has computed it, add its score projection and test the actual report shape. Opt in
 to question-level display only after checking the fields. Keep fixture-only invocations out of product
 history. Register the new catalogue and verify a real run from start to detail before relying on it.
+
+### Session graph pilot
+
+Run the same synthetic chart twice on a clean revision. Both runs use the graph skill
+and a separate tool-free judge (Neon High for Neon Medium, Opus for Opus). Only the second adds a drafting instruction and
+the two write tools. A single pair checks the workflow and cannot establish an advantage.
+
+```sh
+bun run scripts/eval-agent-ablation/run.ts --set complex --case residual-forecast --model neon-medium --arms full-graph
+bun run scripts/eval-agent-ablation/run.ts --set complex --case residual-forecast --model neon-medium --arms full-graph --session-graph
+```
+
+Each writable answer gets a fresh random session key. Only its MCP process owns the
+derived graph. Reconnecting requires the same key and local audit. The model cannot
+supply a key. At most 12 draft claims and decisions can be added per answer. Existing
+claims must be opened before use as premises. Drafts have no primary evidence and
+their comparisons cover arguments only. Writes and draft reads earn no evidence
+credit. Check **Tools → Session drafts** for the inference, limitation, linked options
+and later reads. The synthetic run archive retains these steps for review without
+the key. No draft enters the shared graph, the judge's tools or another run.

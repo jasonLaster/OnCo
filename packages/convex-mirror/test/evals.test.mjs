@@ -387,3 +387,26 @@ test("search details are bounded, scoped to the step and distinguish replay from
   assert.ok(steps.slice(3).every(s => !s.matches));
   assert.ok(!JSON.stringify(extractPublicRunReport(raw)).includes("matches"));
 });
+
+test("session drafts appear only in synthetic Graph traces and never expose a session key", async () => {
+  const { extractPublicRunReport } = await import("../convex/lib/evalInspectFormat.js");
+  const data = { id: "draft-a", statement: "Inference", limitation: "Unknown", premises: ["source"] };
+  const options = [{ label: "A", supports: ["draft-a"], opposes: [] }, { label: "B", supports: [], opposes: ["source"] }];
+  const toolTrace = [
+    { tool:"create_claim", found:true, draft: { ...data, sessionKey: "private" } },
+    { tool:"create_decision", found:true, draft: {modelId:"draft-model", title:"Choice", options} },
+    { tool:"get_claim", found:true, draftRead:true, target:{id:"draft-a"} },
+    { tool:"create_claim", found:true, draft: {...data, statement:"/Users/private"} },
+  ];
+  const raw = { sessionGraph: true, results:["full-graph","entities"].map(arm => ({arm,id:"q",toolTrace})) };
+  const detail = extractPublicRunReport(raw,"q");
+  const steps = detail.caseDetail.arms.find(a => a.arm === "full-graph").telemetry.toolSteps;
+  assert.deepEqual(steps[0].draft, data);
+  assert.deepEqual(steps[1].draft.options, options);
+  assert.equal(steps[2].target.claimId, undefined);
+  assert.equal(steps[2].draftRead, true);
+  assert.equal(steps[3].draft, undefined);
+  assert.equal(detail.caseDetail.arms[0].telemetry.toolSteps[0].draft, undefined);
+  assert.doesNotMatch(JSON.stringify(detail), /sessionKey|private/);
+  assert.doesNotMatch(JSON.stringify(extractPublicRunReport({...raw, sessionGraph:false},"q")), /"draft":/);
+});

@@ -70,19 +70,19 @@ const agyDenySettings = JSON.stringify({
   },
 });
 
-function toolCatalogNote(arm: Condition) {
+function toolCatalogNote(arm: Condition, writable: boolean) {
   const level = permission(arm);
   if (level === "bare") return "";
-  const tools = listTools(level);
+  const tools = listTools(level, writable);
   return "\n\n## Available OnCo MCP Tools (ServerName: `onco_onco`)\n\nCall these tools via `call_mcp_tool` with `ServerName: \"onco_onco\"`, `ToolName`, and `Arguments`:\n" +
     tools.map(t => `- \`${t.name}\`: ${t.description} Schema: ${JSON.stringify(t.inputSchema)}`).join("\n");
 }
 
-function setupAgySandbox(dir: string, system: string, arm: Condition, log: string, lookups?: number, protocols = false, excludeDefaults = false) {
+function setupAgySandbox(dir: string, system: string, arm: Condition, log: string, lookups?: number, protocols = false, excludeDefaults = false, session?: string) {
   mkdirSync(join(dir, ".git"), { recursive: true, mode: 0o700 });
   mkdirSync(join(dir, ".agents", "agents", "eval-arm"), { recursive: true, mode: 0o700 });
   writeFileSync(join(dir, ".agents", "agents", "eval-arm", "agent.md"),
-    `---\nname: eval-arm\ndescription: Isolated oncology benchmark agent.\nexcludeDefaultComponents: ${excludeDefaults}\nmainAgent: true\nsubagent: false\ntools: []\n---\n\n${system}${excludeDefaults ? "" : toolCatalogNote(arm)}\n`);
+    `---\nname: eval-arm\ndescription: Isolated oncology benchmark agent.\nexcludeDefaultComponents: ${excludeDefaults}\nmainAgent: true\nsubagent: false\ntools: []\n---\n\n${system}${excludeDefaults ? "" : toolCatalogNote(arm, !!session)}\n`);
   const level = permission(arm);
   if (level !== "bare" && !excludeDefaults) {
     mkdirSync(join(dir, ".agents", "plugins", "onco"), { recursive: true, mode: 0o700 });
@@ -91,7 +91,7 @@ function setupAgySandbox(dir: string, system: string, arm: Condition, log: strin
       mcpServers: {
         onco: {
           command: process.execPath,
-          args: ["run", server, "--arm", level, "--log", log, ...(protocols ? ["--protocols"] : []), ...(lookups ? ["--lookups", String(lookups)] : [])],
+          args: ["run", server, "--arm", level, "--log", log, ...(session ? ["--session", session] : []), ...(protocols ? ["--protocols"] : []), ...(lookups ? ["--lookups", String(lookups)] : [])],
         },
       },
     }));
@@ -135,7 +135,7 @@ async function runOne(task: Task | Decision | Chart, arm: Condition, model: stri
     let data: z.infer<typeof response>;
     let modelIds: string[];
     if (useAgy) {
-      setupAgySandbox(cwd, systemPrompt(arm, lookups), arm, log, lookups, !!chart || clinicalCase(task.category), permission(arm) === "bare");
+      setupAgySandbox(cwd, systemPrompt(arm, lookups, !!session), arm, log, lookups, !!chart || clinicalCase(task.category), permission(arm) === "bare", session);
       const outAgy = await invokeAgy(cwd, agyModelId(model), question, env, 300_000);
       ({ modelIds, ...data } = outAgy);
     } else {
@@ -218,8 +218,8 @@ async function main() {
   const model = z.enum(models).parse(v.model);
   const allowed = available(v.set!);
   const selected = v.arms === undefined ? [...allowed] : selectedArms(v.arms.split(",").map(a => z.enum(conditions).parse(a)));
-  if (v["session-graph"] && (model !== "opus" || !selected.includes("full-graph"))) {
-    throw Error("--session-graph requires Opus and the Graph arm");
+  if (v["session-graph"] && ((model !== "opus" && model !== "neon-medium") || !selected.includes("full-graph"))) {
+    throw Error("--session-graph requires Opus or Neon Medium and the Graph arm");
   }
   const studies = isEvidenceSet(v.set);
   const bank = selectTasks(v.set!, v.case);

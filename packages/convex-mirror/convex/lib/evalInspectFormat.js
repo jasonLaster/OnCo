@@ -95,7 +95,22 @@ function cleanGrade(grade) {
   };
 }
 
-function cleanToolSteps(row) {
+function cleanDraft(tool, d) {
+  const id = s => isSafeString(s) && /^[a-z0-9-]{1,180}$/.test(s);
+  const ids = list => Array.isArray(list) && list.length <= 6 && list.every(id);
+  const text = s => isSafeString(s) && s.length <= 600;
+  if (tool === "create_claim" && id(d?.id) && text(d.statement) && text(d.limitation) && ids(d.premises)) {
+    return { id: d.id, statement: d.statement, limitation: d.limitation, premises: d.premises };
+  }
+  if (tool === "create_decision" && id(d?.modelId) && text(d.title) && Array.isArray(d.options) &&
+    d.options.length >= 2 && d.options.length <= 5 && d.options.every(o =>
+      text(o?.label) && ids(o.supports) && ids(o.opposes))) {
+    return { id: d.modelId, title: d.title,
+      options: d.options.map(({ label, supports, opposes }) => ({ label, supports, opposes })) };
+  }
+}
+
+function cleanToolSteps(row, sessionGraph) {
   const names = cleanStringArray(row.toolNames, 120);
   const rawTrace = Array.isArray(row.toolTrace) ? row.toolTrace : [];
   const rawReads = Array.isArray(row.readIds) ? row.readIds : [];
@@ -117,7 +132,9 @@ function cleanToolSteps(row) {
       typeof sz?.originalBytes === "number" && Number.isFinite(sz.originalBytes) ? sz.originalBytes : undefined;
     const stepReads = flattenIds(Array.isArray(tr?.readIds) ? tr.readIds : Array.isArray(rawReads[i]) ? rawReads[i] : typeof rawReads[i] === "string" ? [rawReads[i]] : [], 24);
     const target = cleanTarget(tr?.target, tool === "search_claims");
-    if (tool === "get_claim" && target?.id && !target.claimId) target.claimId = target.id;
+    const draft = sessionGraph && tr?.found && !tr.isError && !tr.blocked && cleanDraft(tool, tr.draft);
+    const draftRead = sessionGraph && tr?.draftRead === true;
+    if (tool === "get_claim" && !draftRead && target?.id && !target.claimId) target.claimId = target.id;
     steps.push({
       index: i + 1,
       tool,
@@ -128,15 +145,17 @@ function cleanToolSteps(row) {
       ...(typeof tr?.isError === "boolean" ? { isError: tr.isError } : {}),
       ...(tr?.blocked === true ? { blocked: true } : {}),
       ...(target ? { target } : {}),
+      ...(draft ? { draft } : {}),
+      ...(draftRead ? { draftRead: true } : {}),
       ...(tool === "search_claims" && !tr?.isError && !tr?.blocked ? cleanMatches(tr?.matches) : {}),
     });
   }
   return steps;
 }
 
-function cleanTelemetry(row) {
+function cleanTelemetry(row, sessionGraph) {
   const num = k => (typeof row[k] === "number" && Number.isFinite(row[k]) ? row[k] : undefined);
-  const toolSteps = cleanToolSteps(row);
+  const toolSteps = cleanToolSteps(row, sessionGraph);
   const readIds = flattenIds(
     [
       ...(Array.isArray(row.readIds) ? row.readIds : []),
@@ -208,7 +227,7 @@ export function extractPublicRunReport(raw, caseId, claims = []) {
         result: cleanString(row.result, 120000),
         grade: cleanGrade(row.grade),
         evidence: cleanEvidence(row.evidence),
-        telemetry: cleanTelemetry(row),
+        telemetry: cleanTelemetry(row, raw.sessionGraph === true && row.arm === "full-graph"),
       }))
       .sort(armSort);
     for (const [id, arm, index, entry] of claims) {

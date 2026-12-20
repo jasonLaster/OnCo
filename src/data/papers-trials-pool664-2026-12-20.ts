@@ -42,6 +42,7 @@ export const papersPool664: PaperInput[] = [
     caveats: [
       "Both co-primary progression-free survival endpoints missed their prespecified two-sided alpha of 0.002; overall survival results were immature at 17% deaths in the intention-to-treat population.",
       "Subgroup estimates (FIGO stage, high-grade serous histology, PD-L1 IC >= 5%, and PD-L1 TC >= 1%) were exploratory or post hoc without multiplicity adjustment.",
+      "For the subgroup with PD-L1 staining on at least 5% of immune cells, Methods calls the analysis post hoc and Results calls it prespecified. The finding remains exploratory.",
       "Tables 1 to 3 and Appendix Table A1 are not machine-readable in the PMC JATS XML; extracted figures come from the verbatim RESULTS text and abstract, so subgroup sizes shown only in Figures 3 and 4 are not structured.",
       "An erratum (PMID 34265225, DOI 10.1200/JCO.21.01441) corrected only the third author's affiliation; no efficacy or safety results were changed.",
     ],

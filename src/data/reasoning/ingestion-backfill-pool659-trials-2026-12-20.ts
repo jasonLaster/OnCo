@@ -98,11 +98,11 @@ export const pool659 = definePool({
   },
   limits: {
     columbaSubgroup:
-      "Exploratory subgroup analysis of Asian participants in COLUMBA without formal alpha-controlled testing; small subgroup sizes produce wide intervals.",
+      "Post hoc subgroup analysis of Asian participants in COLUMBA without formal alpha-controlled testing; small subgroup sizes produce wide intervals.",
     columbaPfs:
-      "Exploratory subgroup analysis of COLUMBA without formal alpha-controlled testing; the progression-free survival interval crosses no effect and time origin is not stated in this subgroup report.",
+      "Post hoc subgroup analysis of COLUMBA without formal alpha-controlled testing; the progression-free survival interval crosses no effect and time origin is not stated in this subgroup report.",
     columbaSafety:
-      "Exploratory subgroup safety analysis in Asian participants of COLUMBA; small arm sizes produce wide intervals and baseline cytopenias were imbalanced.",
+      "Post hoc subgroup safety analysis in Asian participants of COLUMBA; small arm sizes produce wide intervals and baseline cytopenias were imbalanced.",
     rocsSecondary:
       "The ROCS trial missed its primary endpoint of dysphagia deterioration or death; this secondary overall survival interval crosses no effect.",
     rocsSafety:

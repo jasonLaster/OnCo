@@ -99,7 +99,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "secondary",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "measure": "hazard-ratio",
       "estimate": 0.998,
       "confidenceInterval": {
@@ -297,7 +297,7 @@
       "groupBasis": "observed-outcome",
       "analysis": "secondary",
       "analysisSet": "evaluable",
-      "timeOrigin": "first-response",
+      "timeOrigin": "not-stated",
       "estimator": "kaplan-meier",
       "unit": "months",
       "groups": [
@@ -375,7 +375,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "secondary",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "measure": "hazard-ratio",
       "estimate": 0.738,
       "confidenceInterval": {
@@ -517,6 +517,7 @@
       "group": "Ixazomib plus lenalidomide and dexamethasone",
       "referenceGroup": "Placebo plus lenalidomide and dexamethasone",
       "subgroup": {
+        "prespecified": true,
         "definition": "Expanded high-risk cytogenetics: del(17p), t(4;14), t(14;16), or amp(1q21)",
         "basis": "measured-characteristic",
         "containedIn": "TOURMALINE-MM2 intention-to-treat population"
@@ -557,6 +558,7 @@
       "group": "Ixazomib plus lenalidomide and dexamethasone",
       "referenceGroup": "Placebo plus lenalidomide and dexamethasone",
       "subgroup": {
+        "prespecified": true,
         "definition": "Age <75 years",
         "basis": "measured-characteristic",
         "containedIn": "TOURMALINE-MM2 intention-to-treat population"
@@ -597,6 +599,7 @@
       "group": "Ixazomib plus lenalidomide and dexamethasone",
       "referenceGroup": "Placebo plus lenalidomide and dexamethasone",
       "subgroup": {
+        "prespecified": true,
         "definition": "Baseline creatinine clearance >60 mL/min",
         "basis": "measured-characteristic",
         "containedIn": "TOURMALINE-MM2 intention-to-treat population"
@@ -813,7 +816,7 @@
       "analysis": "exploratory",
       "analysisSet": "evaluable",
       "reader": "local",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "measure": "hazard-ratio",
       "estimate": 0.39,
       "confidenceInterval": {
@@ -859,7 +862,7 @@
       "analysis": "exploratory",
       "analysisSet": "evaluable",
       "reader": "local",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "measure": "hazard-ratio",
       "estimate": 0.52,
       "confidenceInterval": {
@@ -905,7 +908,7 @@
       "analysis": "exploratory",
       "analysisSet": "evaluable",
       "reader": "local",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "measure": "hazard-ratio",
       "estimate": 0.63,
       "confidenceInterval": {
@@ -951,7 +954,7 @@
       "analysis": "exploratory",
       "analysisSet": "evaluable",
       "reader": "local",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "measure": "hazard-ratio",
       "estimate": 0.47,
       "confidenceInterval": {
@@ -997,7 +1000,7 @@
       "analysis": "exploratory",
       "analysisSet": "evaluable",
       "reader": "local",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "measure": "hazard-ratio",
       "estimate": 1.15,
       "confidenceInterval": {
@@ -1309,7 +1312,7 @@
       "analysis": "primary",
       "analysisSet": "intention-to-treat",
       "reader": "central",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "measure": "hazard-ratio",
       "estimate": 0.524,
       "confidenceInterval": {
@@ -1354,7 +1357,7 @@
       "analysis": "primary",
       "analysisSet": "intention-to-treat",
       "reader": "central",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "measure": "hazard-ratio",
       "estimate": 0.478,
       "confidenceInterval": {
@@ -1399,7 +1402,7 @@
       "analysis": "primary",
       "analysisSet": "intention-to-treat",
       "reader": "central",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "estimator": "kaplan-meier",
       "unit": "months",
       "followUp": {
@@ -1462,7 +1465,7 @@
       "analysis": "secondary",
       "analysisSet": "intention-to-treat",
       "reader": "central",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "estimand": "event-free",
       "landmark": {
         "value": 9,
@@ -1528,7 +1531,7 @@
       "analysis": "secondary",
       "analysisSet": "intention-to-treat",
       "reader": "central",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "measure": "hazard-ratio",
       "estimate": 0.402,
       "confidenceInterval": {
@@ -1563,7 +1566,7 @@
       "analysis": "secondary",
       "analysisSet": "intention-to-treat",
       "reader": "central",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "measure": "hazard-ratio",
       "estimate": 0.372,
       "confidenceInterval": {
@@ -1598,7 +1601,7 @@
       "analysis": "secondary",
       "analysisSet": "intention-to-treat",
       "reader": "central",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "measure": "hazard-ratio",
       "estimate": 0.57,
       "confidenceInterval": {
@@ -1633,7 +1636,7 @@
       "analysis": "secondary",
       "analysisSet": "intention-to-treat",
       "reader": "central",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "measure": "hazard-ratio",
       "estimate": 0.537,
       "confidenceInterval": {
@@ -1724,7 +1727,7 @@
       "analysis": "secondary",
       "analysisSet": "evaluable",
       "reader": "central",
-      "timeOrigin": "first-response",
+      "timeOrigin": "not-stated",
       "estimator": "kaplan-meier",
       "unit": "months",
       "groups": [

@@ -1,0 +1,2150 @@
+{
+  "33822134": [
+    {
+      "id": "33822134-menses-itt",
+      "cohort": "p663-yu-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Menstrual resumption at 12 months after chemotherapy",
+      "endpointType": "clinical",
+      "endpointDefinition": "At least 2 consecutive menstruations or at least 1 menstruation with a confirmed premenopausal level of follicle-stimulating hormone and estradiol at 12 months after the last dose of adjuvant chemotherapy; patients with no results were treated as nonresumed.",
+      "population": "Young women aged 18 to 40 years with operable ER-positive, HER2-negative breast cancer in NCT01026116 (intention-to-treat population)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "12 months after the last dose of adjuvant chemotherapy",
+      "groups": [
+        {
+          "group": "EP-wP",
+          "numerator": 164,
+          "denominator": 260,
+          "percent": 63.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 57.2,
+            "upper": 68.9
+          }
+        },
+        {
+          "group": "EC-wP",
+          "numerator": 126,
+          "denominator": 261,
+          "percent": 48.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 42.2,
+            "upper": 54.3
+          }
+        }
+      ],
+      "difference": {
+        "percentagePoints": 14.8,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 6.4,
+          "upper": 23.2
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "stratified Miettinen and Nurminen method",
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8486325/",
+        "location": "Table 2.",
+        "text": "Intention-to-treat analysis | 126/261 | 48.3 (42.2 to 54.3) | 164/260 | 63.1 (57.2 to 68.9) | 14.8 (6.4 to 23.2) | <.001 d"
+      },
+      "contextHeader": {
+        "location": "Table 2.",
+        "text": "Outcomes | EC-wP | EP-wP | Estimated difference a , % (95% CI) | P b"
+      }
+    },
+    {
+      "id": "33822134-menses-or",
+      "cohort": "p663-yu-itt",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Menstrual resumption at 12 months after chemotherapy",
+      "endpointType": "clinical",
+      "population": "Young women aged 18 to 40 years with operable ER-positive, HER2-negative breast cancer in NCT01026116 (intention-to-treat population)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 521,
+      "group": "EP-wP",
+      "referenceGroup": "EC-wP",
+      "adjustment": "adjusted",
+      "estimate": 1.83,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.29,
+        "upper": 2.6
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8486325/",
+        "location": "Results",
+        "text": "For the primary endpoint of menstrual resumption at 12 months after chemotherapy, the rates were 48.3% (95% CI = 42.2% to 54.3%) for the EC-wP group and 63.1% (95% CI = 57.2% to 68.9%) for the EP-wP group, and the absolute difference was 14.8% (95% CI = 6.37% to 23.2%, P < .001; Table 2) with an estimated odds ratio of 1.83 (95% CI = 1.29 to 2.60)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "From January 2011 to December 2016, 521 patients (median age = 34 years, interquartile range = 31-38 years) with ER-positive and HER2-negative breast cancer were enrolled, with 261 in the EC-wP group and 260 in the EP-wP group."
+      }
+    },
+    {
+      "id": "33822134-menses-competing-or",
+      "cohort": "p663-yu-itt",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Menstrual resumption at 12 months after chemotherapy (competing-risk adjusted)",
+      "endpointType": "clinical",
+      "population": "Young women aged 18 to 40 years with operable ER-positive, HER2-negative breast cancer in NCT01026116 (intention-to-treat population)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 521,
+      "group": "EP-wP",
+      "referenceGroup": "EC-wP",
+      "adjustment": "adjusted",
+      "estimate": 1.55,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.23,
+        "upper": 1.95
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Fine-Gray competing risk regression model"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8486325/",
+        "location": "Results",
+        "text": "When accounting for DFS events by competing risk, the adjusted odds ratio was 1.55 (95% CI = 1.23 to 1.95, P < .001)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "From January 2011 to December 2016, 521 patients (median age = 34 years, interquartile range = 31-38 years) with ER-positive and HER2-negative breast cancer were enrolled, with 261 in the EC-wP group and 260 in the EP-wP group."
+      }
+    },
+    {
+      "id": "33822134-menses-sens",
+      "cohort": "p663-yu-menses-sens",
+      "kind": "observed-proportion",
+      "endpoint": "Menstrual resumption at 12 months after chemotherapy (sensitivity analysis)",
+      "endpointType": "clinical",
+      "population": "Young women with known menstrual resumption status at 12 months in NCT01026116 (sensitivity population, n = 470)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "12 months after the last dose of adjuvant chemotherapy, excluding unknown cases",
+      "groups": [
+        {
+          "group": "EP-wP",
+          "numerator": 164,
+          "denominator": 237,
+          "percent": 69.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 63.3,
+            "upper": 75.1
+          }
+        },
+        {
+          "group": "EC-wP",
+          "numerator": 126,
+          "denominator": 233,
+          "percent": 54.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 47.7,
+            "upper": 60.5
+          }
+        }
+      ],
+      "difference": {
+        "percentagePoints": 15.1,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 6.4,
+          "upper": 23.8
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "stratified Mantel-Haenszel test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8486325/",
+        "location": "Table 2.",
+        "text": "Sensitivity analysis | 126/233 | 54.1 (47.7 to 60.5) | 164/237 | 69.2 (63.3 to 75.1) | 15.1 (6.4 to 23.8) | <.001 e"
+      },
+      "contextHeader": {
+        "location": "Table 2.",
+        "text": "Outcomes | EC-wP | EP-wP | Estimated difference a , % (95% CI) | P b"
+      }
+    },
+    {
+      "id": "33822134-dfs-5y",
+      "cohort": "p663-yu-itt",
+      "kind": "landmark-rate",
+      "endpoint": "5-year disease-free survival",
+      "endpointType": "clinical",
+      "endpointDefinition": "Time from random assignment to breast cancer recurrence, second primary breast and other cancers, and death from any cause.",
+      "population": "Young women aged 18 to 40 years with operable ER-positive, HER2-negative breast cancer in NCT01026116 (intention-to-treat population)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "nAnalysed": 521,
+      "nEvents": 92,
+      "followUp": {
+        "statistic": "median",
+        "value": 62,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 45,
+          "upper": 82
+        },
+        "method": "not-stated"
+      },
+      "groups": [
+        {
+          "group": "EP-wP",
+          "n": 260,
+          "percent": 84.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 79.3,
+            "upper": 88.8
+          }
+        },
+        {
+          "group": "EC-wP",
+          "n": 261,
+          "percent": 78.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 72.2,
+            "upper": 83.3
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8486325/",
+        "location": "Results",
+        "text": "Regarding the other primary endpoint of DFS, at a median follow-up of 62 months (interquartile range = 45-82 months), 92 DFS events were observed in the intention-to-treat population, including 53 (20.3%) in the EC-wP group and 39 (15.0%) in the EP-wP group (Table 3). The 5-year DFS rate was 78.3% (95% CI = 72.2% to 83.3%) in the EC-wP group and 84.7% (95% CI = 79.3% to 88.8%) in the EP-wP group (stratified log-rank P = .07) (Figure 2, A), with a stratified hazard ratio of 0.68 (95% CI = 0.45 to 1.04)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "From January 2011 to December 2016, 521 patients (median age = 34 years, interquartile range = 31-38 years) with ER-positive and HER2-negative breast cancer were enrolled, with 261 in the EC-wP group and 260 in the EP-wP group."
+      }
+    },
+    {
+      "id": "33822134-dfs-logrank",
+      "cohort": "p663-yu-itt",
+      "kind": "comparison-test",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "Young women aged 18 to 40 years with operable ER-positive, HER2-negative breast cancer in NCT01026116 (intention-to-treat population)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 521,
+      "nEvents": 92,
+      "followUp": {
+        "statistic": "median",
+        "value": 62,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 45,
+          "upper": 82
+        },
+        "method": "not-stated"
+      },
+      "groups": ["EP-wP", "EC-wP"],
+      "referenceGroup": "EC-wP",
+      "hypothesisTest": {
+        "pValue": 0.07,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "stratified log-rank test",
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8486325/",
+        "location": "Results",
+        "text": "Regarding the other primary endpoint of DFS, at a median follow-up of 62 months (interquartile range = 45-82 months), 92 DFS events were observed in the intention-to-treat population, including 53 (20.3%) in the EC-wP group and 39 (15.0%) in the EP-wP group (Table 3). The 5-year DFS rate was 78.3% (95% CI = 72.2% to 83.3%) in the EC-wP group and 84.7% (95% CI = 79.3% to 88.8%) in the EP-wP group (stratified log-rank P = .07) (Figure 2, A), with a stratified hazard ratio of 0.68 (95% CI = 0.45 to 1.04)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "From January 2011 to December 2016, 521 patients (median age = 34 years, interquartile range = 31-38 years) with ER-positive and HER2-negative breast cancer were enrolled, with 261 in the EC-wP group and 260 in the EP-wP group."
+      }
+    },
+    {
+      "id": "33822134-dfs-hr",
+      "cohort": "p663-yu-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "Young women aged 18 to 40 years with operable ER-positive, HER2-negative breast cancer in NCT01026116 (intention-to-treat population)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 521,
+      "nEvents": 92,
+      "followUp": {
+        "statistic": "median",
+        "value": 62,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 45,
+          "upper": 82
+        },
+        "method": "not-stated"
+      },
+      "group": "EP-wP",
+      "referenceGroup": "EC-wP",
+      "adjustment": "adjusted",
+      "estimate": 0.68,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.45,
+        "upper": 1.04
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8486325/",
+        "location": "Results",
+        "text": "Regarding the other primary endpoint of DFS, at a median follow-up of 62 months (interquartile range = 45-82 months), 92 DFS events were observed in the intention-to-treat population, including 53 (20.3%) in the EC-wP group and 39 (15.0%) in the EP-wP group (Table 3). The 5-year DFS rate was 78.3% (95% CI = 72.2% to 83.3%) in the EC-wP group and 84.7% (95% CI = 79.3% to 88.8%) in the EP-wP group (stratified log-rank P = .07) (Figure 2, A), with a stratified hazard ratio of 0.68 (95% CI = 0.45 to 1.04)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "From January 2011 to December 2016, 521 patients (median age = 34 years, interquartile range = 31-38 years) with ER-positive and HER2-negative breast cancer were enrolled, with 261 in the EC-wP group and 260 in the EP-wP group."
+      }
+    },
+    {
+      "id": "33822134-ddfs-hr",
+      "cohort": "p663-yu-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Distant disease-free survival",
+      "endpointType": "clinical",
+      "population": "Young women aged 18 to 40 years with operable ER-positive, HER2-negative breast cancer in NCT01026116 (intention-to-treat population)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 521,
+      "followUp": {
+        "statistic": "median",
+        "value": 62,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 45,
+          "upper": 82
+        },
+        "method": "not-stated"
+      },
+      "group": "EP-wP",
+      "referenceGroup": "EC-wP",
+      "adjustment": "adjusted",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 1.06
+      },
+      "hypothesisTest": {
+        "pValue": 0.11,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8486325/",
+        "location": "Results",
+        "text": "No statistically significant differences in distant DFS (HR = 0.62, 95% CI = 0.37 to 1.06, P = .11) or overall survival (HR = 0.81, 95% CI = 0.38 to 1.69, P = .54) were observed (Figure 2, B and C)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "From January 2011 to December 2016, 521 patients (median age = 34 years, interquartile range = 31-38 years) with ER-positive and HER2-negative breast cancer were enrolled, with 261 in the EC-wP group and 260 in the EP-wP group. … Regarding the other primary endpoint of DFS, at a median follow-up of 62 months (interquartile range = 45-82 months), 92 DFS events were observed in the intention-to-treat population, including 53 (20.3%) in the EC-wP group and 39 (15.0%) in the EP-wP group (Table 3)."
+      }
+    },
+    {
+      "id": "33822134-os-hr",
+      "cohort": "p663-yu-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Young women aged 18 to 40 years with operable ER-positive, HER2-negative breast cancer in NCT01026116 (intention-to-treat population)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 521,
+      "followUp": {
+        "statistic": "median",
+        "value": 62,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 45,
+          "upper": 82
+        },
+        "method": "not-stated"
+      },
+      "group": "EP-wP",
+      "referenceGroup": "EC-wP",
+      "adjustment": "adjusted",
+      "estimate": 0.81,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.38,
+        "upper": 1.69
+      },
+      "hypothesisTest": {
+        "pValue": 0.54,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8486325/",
+        "location": "Results",
+        "text": "No statistically significant differences in distant DFS (HR = 0.62, 95% CI = 0.37 to 1.06, P = .11) or overall survival (HR = 0.81, 95% CI = 0.38 to 1.69, P = .54) were observed (Figure 2, B and C)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "From January 2011 to December 2016, 521 patients (median age = 34 years, interquartile range = 31-38 years) with ER-positive and HER2-negative breast cancer were enrolled, with 261 in the EC-wP group and 260 in the EP-wP group. … Regarding the other primary endpoint of DFS, at a median follow-up of 62 months (interquartile range = 45-82 months), 92 DFS events were observed in the intention-to-treat population, including 53 (20.3%) in the EC-wP group and 39 (15.0%) in the EP-wP group (Table 3)."
+      }
+    },
+    {
+      "id": "33822134-pregnancy-achieved",
+      "cohort": "p663-yu-pregnancy",
+      "kind": "observed-proportion",
+      "endpoint": "Achieved pregnancy within 48 months",
+      "endpointType": "patient-reported",
+      "population": "Young women in NCT01026116 who completed the post hoc telephone pregnancy survey (n = 228)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "assessment": "Post hoc patient-reported telephone survey within 48 months",
+      "groups": [
+        {
+          "group": "EP-wP",
+          "numerator": 11,
+          "denominator": 115,
+          "percent": 9.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.2,
+            "upper": 14.9
+          }
+        },
+        {
+          "group": "EC-wP",
+          "numerator": 3,
+          "denominator": 113,
+          "percent": 2.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0,
+            "upper": 5.6
+          }
+        }
+      ],
+      "difference": {
+        "percentagePoints": 6.9,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.7,
+          "upper": 13
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "chi-square test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8486325/",
+        "location": "Table 2.",
+        "text": "Achieved pregnancy within 48-month | 3/113 | 2.7 (0 to 5.6) | 11/115 | 9.6 (4.2 to 14.9) | 6.9 (0.7 to 13.0) | .03"
+      },
+      "contextHeader": {
+        "location": "Table 2.",
+        "text": "Outcomes | EC-wP | EP-wP | Estimated difference a , % (95% CI) | P b"
+      }
+    },
+    {
+      "id": "33822134-ae-neutropenia-g34",
+      "cohort": "p663-yu-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 to 4 treatment-related neutropenia",
+      "endpointType": "safety",
+      "population": "Safety population receiving at least 1 cycle of adjuvant chemotherapy in NCT01026116 (EC-wP n = 259, EP-wP n = 257)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 to 4 treatment-related adverse events per NCI-CTC v4.0",
+      "groups": [
+        {
+          "group": "EP-wP",
+          "numerator": 203,
+          "denominator": 257,
+          "percent": 79
+        },
+        {
+          "group": "EC-wP",
+          "numerator": 195,
+          "denominator": 259,
+          "percent": 75.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8486325/",
+        "location": "Table 4.",
+        "text": "Neutropenia | 195 (75.3) | 203 (79.0)"
+      },
+      "contextHeader": {
+        "location": "Table 4.",
+        "text": "Adverse events | EC-wP a (n\u2009=\u2009259) | EP-wP a (n\u2009=\u2009257)"
+      }
+    },
+    {
+      "id": "33822134-ae-neuropathy-g34",
+      "cohort": "p663-yu-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 to 4 treatment-related neuropathy and paresthesia",
+      "endpointType": "safety",
+      "population": "Safety population receiving at least 1 cycle of adjuvant chemotherapy in NCT01026116 (EC-wP n = 259, EP-wP n = 257)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 to 4 treatment-related adverse events per NCI-CTC v4.0",
+      "groups": [
+        {
+          "group": "EP-wP",
+          "numerator": 25,
+          "denominator": 257,
+          "percent": 9.7
+        },
+        {
+          "group": "EC-wP",
+          "numerator": 12,
+          "denominator": 259,
+          "percent": 4.6
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "chi-square test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8486325/",
+        "location": "Table 4.",
+        "text": "Neuropathy and paresthesia b | 12 (4.6) | 25 (9.7)"
+      },
+      "contextHeader": {
+        "location": "Table 4.",
+        "text": "Adverse events | EC-wP a (n\u2009=\u2009259) | EP-wP a (n\u2009=\u2009257)"
+      },
+      "context": {
+        "location": "Table 4 footnote b",
+        "text": "2-sided P = .02 by \u03c72 test."
+      }
+    },
+    {
+      "id": "33822134-ae-vomiting-g34",
+      "cohort": "p663-yu-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 to 4 treatment-related vomiting",
+      "endpointType": "safety",
+      "population": "Safety population receiving at least 1 cycle of adjuvant chemotherapy in NCT01026116 (EC-wP n = 259, EP-wP n = 257)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 to 4 treatment-related adverse events per NCI-CTC v4.0",
+      "groups": [
+        {
+          "group": "EP-wP",
+          "numerator": 8,
+          "denominator": 257,
+          "percent": 3.1
+        },
+        {
+          "group": "EC-wP",
+          "numerator": 19,
+          "denominator": 259,
+          "percent": 7.3
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "chi-square test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8486325/",
+        "location": "Table 4.",
+        "text": "Vomiting c | 19 (7.3) | 8 (3.1)"
+      },
+      "contextHeader": {
+        "location": "Table 4.",
+        "text": "Adverse events | EC-wP a (n\u2009=\u2009259) | EP-wP a (n\u2009=\u2009257)"
+      },
+      "context": {
+        "location": "Table 4 footnote c",
+        "text": "2-sided P = .03 by \u03c72 test."
+      }
+    }
+  ],
+  "33822328": [
+    {
+      "id": "33822328-os-km-primary",
+      "cohort": "p663-trojan-maic",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival (weighted Kaplan-Meier, primary MAIC)",
+      "endpointType": "clinical",
+      "population": "Second-line hepatocellular carcinoma after prior sorafenib with baseline AFP >= 400 ng/mL (matching-adjusted CELESTIAL cabozantinib ESS = 63 vs REACH-2 ramucirumab N = 197)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Cabozantinib (matching-adjusted CELESTIAL)",
+          "n": 63,
+          "median": 10.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.5,
+            "upper": 17.3
+          }
+        },
+        {
+          "group": "Ramucirumab (REACH-2)",
+          "n": 197,
+          "median": 8.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.3,
+            "upper": 10.8
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.104,
+        "relation": "equal",
+        "test": "log-rank test"
+      },
+      "missingData": "Unanchored cross-trial MAIC; median follow-up and event counts for the weighted subgroups are not reported.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8107171/",
+        "location": "Results \u203a Survival Outcomes \u203a KM-Derived Estimates",
+        "text": "There was no significant difference in the OS estimates (median [95% CI]) derived from the weighted KM analysis for the matching-adjusted cabozantinib population (10.6 [9.5, 17.3] months) and for the ramucirumab population (8.7 [7.3, 10.8] months) (p = 0.104, log-rank test) (Table 3; Fig. 1a)."
+      },
+      "context": {
+        "location": "Results \u203a Patient Characteristics",
+        "text": "In total, 292 REACH-2 patients were included in the analysis, of whom 197 received ramucirumab and 95 received placebo. … Following baseline weighting and adjustments, the effective sample sizes (ESSs) from CELESTIAL were 63 patients allocated to cabozantinib and 44 to placebo (Table 1)."
+      }
+    },
+    {
+      "id": "33822328-pfs-km-primary",
+      "cohort": "p663-trojan-maic",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival (weighted Kaplan-Meier, primary MAIC)",
+      "endpointType": "clinical",
+      "population": "Second-line hepatocellular carcinoma after prior sorafenib with baseline AFP >= 400 ng/mL (matching-adjusted CELESTIAL cabozantinib ESS = 63 vs REACH-2 ramucirumab N = 197)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Cabozantinib (matching-adjusted CELESTIAL)",
+          "n": 63,
+          "median": 5.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.6,
+            "upper": 7.4
+          }
+        },
+        {
+          "group": "Ramucirumab (REACH-2)",
+          "n": 197,
+          "median": 2.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.7,
+            "upper": 4.1
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.016,
+        "relation": "equal",
+        "test": "log-rank test"
+      },
+      "missingData": "Unanchored cross-trial MAIC; median follow-up and event counts for the weighted subgroups are not reported.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8107171/",
+        "location": "Results \u203a Survival Outcomes \u203a KM-Derived Estimates",
+        "text": "Median (95% CI) PFS estimates, however, were significantly longer for the matching-adjusted cabozantinib population than for the ramucirumab population: 5.5 (4.6, 7.4) months versus 2.8 (2.7, 4.1) months (p = 0.016, log-rank test) (Table 3; Fig. 1b)."
+      },
+      "context": {
+        "location": "Results \u203a Patient Characteristics",
+        "text": "In total, 292 REACH-2 patients were included in the analysis, of whom 197 received ramucirumab and 95 received placebo. … Following baseline weighting and adjustments, the effective sample sizes (ESSs) from CELESTIAL were 63 patients allocated to cabozantinib and 44 to placebo (Table 1)."
+      }
+    },
+    {
+      "id": "33822328-pfs-param-primary",
+      "cohort": "p663-trojan-maic",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival (parametric log-logistic model, primary MAIC)",
+      "endpointType": "clinical",
+      "population": "Second-line hepatocellular carcinoma after prior sorafenib with baseline AFP >= 400 ng/mL (matching-adjusted CELESTIAL cabozantinib ESS = 63 vs REACH-2 ramucirumab N = 197)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Cabozantinib (matching-adjusted CELESTIAL)",
+          "n": 63,
+          "median": 5.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.1,
+            "upper": 6.4
+          }
+        },
+        {
+          "group": "Ramucirumab (REACH-2)",
+          "n": 197,
+          "median": 3.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.8,
+            "upper": 3.6
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8107171/",
+        "location": "Results \u203a Survival Outcomes \u203a Parametric Modeling Estimates",
+        "text": "For PFS, the log-logistic model was selected as the best-fit model, generating median (95% CI) PFS estimates of 5.2 (4.1, 6.4) months for the matching-adjusted cabozantinib population versus 3.2 (2.8, 3.6) months for the ramucirumab population (Tables 3 and S4)."
+      },
+      "context": {
+        "location": "Results \u203a Patient Characteristics",
+        "text": "In total, 292 REACH-2 patients were included in the analysis, of whom 197 received ramucirumab and 95 received placebo. … Following baseline weighting and adjustments, the effective sample sizes (ESSs) from CELESTIAL were 63 patients allocated to cabozantinib and 44 to placebo (Table 1)."
+      }
+    },
+    {
+      "id": "33822328-os-placebo",
+      "cohort": "p663-trojan-maic-placebo",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival (negative control placebo comparison)",
+      "endpointType": "clinical",
+      "population": "Second-line hepatocellular carcinoma placebo arms with baseline AFP >= 400 ng/mL (matching-adjusted CELESTIAL placebo ESS = 44 vs REACH-2 placebo N = 95)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Placebo (matching-adjusted CELESTIAL)",
+          "n": 44,
+          "median": 5.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.8,
+            "upper": 8.2
+          }
+        },
+        {
+          "group": "Placebo (REACH-2)",
+          "n": 95,
+          "median": 7.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.8,
+            "upper": 9.4
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8107171/",
+        "location": "Results \u203a Survival Outcomes \u203a Negative Control Estimates",
+        "text": "Estimated median (95%) OS was 5.3 (4.8\u20138.2) months for the matched-adjusted CELESTIAL placebo population, and 7.4 (5.8\u20139.4) months for the REACH-2 placebo population."
+      },
+      "context": {
+        "location": "Results \u203a Patient Characteristics",
+        "text": "In total, 292 REACH-2 patients were included in the analysis, of whom 197 received ramucirumab and 95 received placebo. … Following baseline weighting and adjustments, the effective sample sizes (ESSs) from CELESTIAL were 63 patients allocated to cabozantinib and 44 to placebo (Table 1)."
+      }
+    },
+    {
+      "id": "33822328-pfs-placebo",
+      "cohort": "p663-trojan-maic-placebo",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival (negative control placebo comparison)",
+      "endpointType": "clinical",
+      "population": "Second-line hepatocellular carcinoma placebo arms with baseline AFP >= 400 ng/mL (matching-adjusted CELESTIAL placebo ESS = 44 vs REACH-2 placebo N = 95)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Placebo (matching-adjusted CELESTIAL)",
+          "n": 44,
+          "median": 1.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.8,
+            "upper": 2.1
+          }
+        },
+        {
+          "group": "Placebo (REACH-2)",
+          "n": 95,
+          "median": 1.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.4,
+            "upper": 2.6
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8107171/",
+        "location": "Results \u203a Survival Outcomes \u203a Negative Control Estimates",
+        "text": "For PFS, median (95% CI) estimates were 1.9 (1.8\u20132.1) months for the matching-adjusted CELESTIAL placebo population and 1.6 (1.4\u20132.6) months for the REACH-2 placebo population (Table S5)."
+      },
+      "context": {
+        "location": "Results \u203a Patient Characteristics",
+        "text": "In total, 292 REACH-2 patients were included in the analysis, of whom 197 received ramucirumab and 95 received placebo. … Following baseline weighting and adjustments, the effective sample sizes (ESSs) from CELESTIAL were 63 patients allocated to cabozantinib and 44 to placebo (Table 1)."
+      }
+    },
+    {
+      "id": "33822328-ae-disc-logor",
+      "cohort": "p663-trojan-maic",
+      "kind": "continuous-summary",
+      "measure": "Matched-adjusted log odds ratio (cabozantinib vs ramucirumab)",
+      "endpoint": "Treatment discontinuation due to any treatment-related adverse event (log odds ratio)",
+      "endpointType": "safety",
+      "population": "Second-line hepatocellular carcinoma after prior sorafenib with baseline AFP >= 400 ng/mL (matching-adjusted CELESTIAL vs REACH-2)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Cabozantinib vs ramucirumab (matched-adjusted)",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 1.16,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": -0.89,
+              "upper": 3.2
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.2709,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8107171/",
+        "location": "Table 4",
+        "text": "Any TRAE | 0.40 (\u22121.57, 2.36) | 0.7509 | 1.16 (\u22120.89, 3.20) | 0.2709"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "TRAE | Unmatched analysis | Matched-adjusted analysis"
+      }
+    },
+    {
+      "id": "33822328-ae-htn-g34-logor",
+      "cohort": "p663-trojan-maic",
+      "kind": "continuous-summary",
+      "measure": "Matched-adjusted log odds ratio (cabozantinib vs ramucirumab)",
+      "endpoint": "Grade 3 or 4 treatment-related hypertension (log odds ratio)",
+      "endpointType": "safety",
+      "population": "Second-line hepatocellular carcinoma after prior sorafenib with baseline AFP >= 400 ng/mL (matching-adjusted CELESTIAL vs REACH-2)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Cabozantinib vs ramucirumab (matched-adjusted)",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 16.92,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 15.2,
+              "upper": 18.65
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8107171/",
+        "location": "Table 4",
+        "text": "Hypertension | 16.34 (14.73, 17.94) | <\u20090.0010 | 16.92 (15.20, 18.65) | <\u20090.0010"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "TRAE | Unmatched analysis | Matched-adjusted analysis"
+      }
+    },
+    {
+      "id": "33822328-ae-ast-g34-logor",
+      "cohort": "p663-trojan-maic",
+      "kind": "continuous-summary",
+      "measure": "Matched-adjusted unanchored log odds ratio (cabozantinib vs ramucirumab)",
+      "endpoint": "Grade 3 or 4 treatment-related increased AST (unanchored log odds ratio)",
+      "endpointType": "safety",
+      "population": "Second-line hepatocellular carcinoma after prior sorafenib with baseline AFP >= 400 ng/mL (matching-adjusted CELESTIAL vs REACH-2)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Cabozantinib vs ramucirumab (matched-adjusted, unanchored)",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 1.79,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.47,
+              "upper": 3.11
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0078,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8107171/",
+        "location": "Table 4",
+        "text": "Increased AST a | 2.28 (1.02, 3.55) | 0.0004 | 1.79 (0.47, 3.11) | 0.0078"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "TRAE | Unmatched analysis | Matched-adjusted analysis"
+      }
+    },
+    {
+      "id": "33822328-ae-fatigue-g34-logor",
+      "cohort": "p663-trojan-maic",
+      "kind": "continuous-summary",
+      "measure": "Matched-adjusted unanchored log odds ratio (cabozantinib vs ramucirumab)",
+      "endpoint": "Grade 3 or 4 treatment-related fatigue (unanchored log odds ratio)",
+      "endpointType": "safety",
+      "population": "Second-line hepatocellular carcinoma after prior sorafenib with baseline AFP >= 400 ng/mL (matching-adjusted CELESTIAL vs REACH-2)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Cabozantinib vs ramucirumab (matched-adjusted, unanchored)",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 2.72,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 1.23,
+              "upper": 4.22
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0004,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8107171/",
+        "location": "Table 4",
+        "text": "Fatigue a | 2.24 (0.70, 3.77) | 0.0044 | 2.72 (1.23, 4.22) | 0.0004"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "TRAE | Unmatched analysis | Matched-adjusted analysis"
+      }
+    }
+  ],
+  "33826080": [
+    {
+      "id": "33826080-orr24",
+      "cohort": "p663-hlx-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Overall response rate up to week 24 (ORR24)",
+      "endpointType": "surrogate",
+      "endpointDefinition": "Best response of complete response or partial response from first assessment up to week 24 by blinded central imaging review per RECIST v1.1.",
+      "population": "Previously untreated recurrent or metastatic HER2-positive breast cancer in HLX02-BC01 (intention-to-treat set, primary 2021 cut)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "assessment": "Up to week 24 by blinded central imaging review per RECIST v1.1",
+      "groups": [
+        {
+          "group": "HLX02 plus docetaxel",
+          "numerator": 231,
+          "denominator": 324,
+          "percent": 71.3
+        },
+        {
+          "group": "EU-trastuzumab plus docetaxel",
+          "numerator": 232,
+          "denominator": 325,
+          "percent": 71.4
+        }
+      ],
+      "difference": {
+        "percentagePoints": -0.1,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -7,
+          "upper": 6.9
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8084805/",
+        "location": "Table 2",
+        "text": "ORR24 b | 231 (71.3) | 232 (71.4) | \u2212 0.1 (\u2212 7 to 6.9) | 0.1 (\u2212 6.9 to 7.0)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Response | HLX02 (n = 324) | EU-trastuzumab (n = 325) | Difference % (95% CI) | Stratified difference % (95% CI) a"
+      },
+      "context": {
+        "location": "Results \u203a Efficacy Results",
+        "text": "Both 95% CIs of intergroup differences fell completely in the predefined equivalence margins of \u00b1 13.5%."
+      }
+    },
+    {
+      "id": "33826080-cr24",
+      "cohort": "p663-hlx-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response up to week 24",
+      "endpointType": "surrogate",
+      "population": "Previously untreated recurrent or metastatic HER2-positive breast cancer in HLX02-BC01 (intention-to-treat set, primary 2021 cut)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "central",
+      "assessment": "Up to week 24 by blinded central imaging review per RECIST v1.1",
+      "groups": [
+        {
+          "group": "HLX02 plus docetaxel",
+          "numerator": 17,
+          "denominator": 324,
+          "percent": 5.2
+        },
+        {
+          "group": "EU-trastuzumab plus docetaxel",
+          "numerator": 12,
+          "denominator": 325,
+          "percent": 3.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8084805/",
+        "location": "Table 2",
+        "text": "Complete response | 17 (5.2) | 12 (3.7) |  | "
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Response | HLX02 (n = 324) | EU-trastuzumab (n = 325) | Difference % (95% CI) | Stratified difference % (95% CI) a"
+      }
+    },
+    {
+      "id": "33826080-dcr24",
+      "cohort": "p663-hlx-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Week 24 disease control rate",
+      "endpointType": "surrogate",
+      "population": "Previously untreated recurrent or metastatic HER2-positive breast cancer in HLX02-BC01 (intention-to-treat set, primary 2021 cut)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "assessment": "Week 24 disease control rate (CR, PR, or SD >= 12 weeks) by investigator",
+      "groups": [
+        {
+          "group": "HLX02 plus docetaxel",
+          "numerator": 274,
+          "denominator": 324,
+          "percent": 84.6
+        },
+        {
+          "group": "EU-trastuzumab plus docetaxel",
+          "numerator": 285,
+          "denominator": 325,
+          "percent": 87.7
+        }
+      ],
+      "difference": {
+        "percentagePoints": -3.1,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -8.4,
+          "upper": 2.2
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8084805/",
+        "location": "Table 2",
+        "text": "Week 24 DCR c | 274 (84.6) | 285 (87.7) | \u2212 3.1 (\u2212 8.4 to 2.2) | \u2212 3.3 (\u2212 8.6 to 2.1)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Response | HLX02 (n = 324) | EU-trastuzumab (n = 325) | Difference % (95% CI) | Stratified difference % (95% CI) a"
+      }
+    },
+    {
+      "id": "33826080-cbr24",
+      "cohort": "p663-hlx-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Week 24 clinical benefit rate",
+      "endpointType": "surrogate",
+      "population": "Previously untreated recurrent or metastatic HER2-positive breast cancer in HLX02-BC01 (intention-to-treat set, primary 2021 cut)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "assessment": "Week 24 clinical benefit rate (CR, PR, or SD >= 24 weeks) by investigator",
+      "groups": [
+        {
+          "group": "HLX02 plus docetaxel",
+          "numerator": 263,
+          "denominator": 324,
+          "percent": 81.2
+        },
+        {
+          "group": "EU-trastuzumab plus docetaxel",
+          "numerator": 263,
+          "denominator": 325,
+          "percent": 80.9
+        }
+      ],
+      "difference": {
+        "percentagePoints": 0.2,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -5.8,
+          "upper": 6.3
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8084805/",
+        "location": "Table 2",
+        "text": "Week 24 CBR c | 263 (81.2) | 263 (80.9) | 0.2 (\u2212 5.8 to 6.3) | 0.3 (\u2212 5.8 to 6.3)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Response | HLX02 (n = 324) | EU-trastuzumab (n = 325) | Difference % (95% CI) | Stratified difference % (95% CI) a"
+      }
+    },
+    {
+      "id": "33826080-pfs-median",
+      "cohort": "p663-hlx-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival (primary 2021 cut)",
+      "endpointType": "clinical",
+      "population": "Previously untreated recurrent or metastatic HER2-positive breast cancer in HLX02-BC01 (intention-to-treat set, primary 2021 cut)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "HLX02 plus docetaxel",
+          "n": 324,
+          "median": 11.7
+        },
+        {
+          "group": "EU-trastuzumab plus docetaxel",
+          "n": 325,
+          "median": 10.6
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.086,
+        "relation": "equal"
+      },
+      "missingData": "95% CIs for medians and event counts are not printed in the main text; PFS was followed up to 12 months in the primary report.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8084805/",
+        "location": "Results \u203a Efficacy Results",
+        "text": "The median DoR (10.6 vs. 10.2 months; HR 0.79; p = 0.103) and median PFS (11.7 and 10.6 months; HR 0.83; p = 0.086) were comparable between the HLX02 and EU-trastuzumab groups (Fig. 2a, b)."
+      },
+      "context": {
+        "location": "Results \u203a Patient Disposition",
+        "text": "Between 11 November 2016 and 10 July 2019, a total of 1046 patients were screened, of whom 649 were randomized to receive HLX02 (n = 324) or EU-trastuzumab (n = 325) and included in the ITT set (Fig. 1)."
+      }
+    },
+    {
+      "id": "33826080-pfs-hr",
+      "cohort": "p663-hlx-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (primary 2021 cut)",
+      "endpointType": "clinical",
+      "population": "Previously untreated recurrent or metastatic HER2-positive breast cancer in HLX02-BC01 (intention-to-treat set, primary 2021 cut)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 649,
+      "group": "HLX02 plus docetaxel",
+      "referenceGroup": "EU-trastuzumab plus docetaxel",
+      "adjustment": "adjusted",
+      "estimate": 0.83,
+      "hypothesisTest": {
+        "pValue": 0.086,
+        "relation": "equal"
+      },
+      "missingData": "95% CI for the PFS hazard ratio is not printed in the main text.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8084805/",
+        "location": "Results \u203a Efficacy Results",
+        "text": "The median DoR (10.6 vs. 10.2 months; HR 0.79; p = 0.103) and median PFS (11.7 and 10.6 months; HR 0.83; p = 0.086) were comparable between the HLX02 and EU-trastuzumab groups (Fig. 2a, b)."
+      },
+      "context": {
+        "location": "Results \u203a Patient Disposition",
+        "text": "Between 11 November 2016 and 10 July 2019, a total of 1046 patients were screened, of whom 649 were randomized to receive HLX02 (n = 324) or EU-trastuzumab (n = 325) and included in the ITT set (Fig. 1)."
+      }
+    },
+    {
+      "id": "33826080-os-median",
+      "cohort": "p663-hlx-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival (primary 2021 cut)",
+      "endpointType": "clinical",
+      "population": "Previously untreated recurrent or metastatic HER2-positive breast cancer in HLX02-BC01 (intention-to-treat set, primary 2021 cut)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "HLX02 plus docetaxel",
+          "n": 324,
+          "median": "not-reached"
+        },
+        {
+          "group": "EU-trastuzumab plus docetaxel",
+          "n": 325,
+          "median": 28.5
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.388,
+        "relation": "equal"
+      },
+      "missingData": "Overall survival was immature at the primary 2021 cut (median follow-up 457.0 vs 455.0 days); 95% CIs and event counts are not printed in the main text.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8084805/",
+        "location": "Results \u203a Efficacy Results",
+        "text": "Median OS was not reached in the HLX02 group and was 28.5 months in the EU-trastuzumab group (Fig. 2c, HR 0.85; p = 0.388)."
+      },
+      "context": {
+        "location": "Results \u203a Patient Disposition",
+        "text": "Between 11 November 2016 and 10 July 2019, a total of 1046 patients were screened, of whom 649 were randomized to receive HLX02 (n = 324) or EU-trastuzumab (n = 325) and included in the ITT set (Fig. 1)."
+      }
+    },
+    {
+      "id": "33826080-os-hr",
+      "cohort": "p663-hlx-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (primary 2021 cut)",
+      "endpointType": "clinical",
+      "population": "Previously untreated recurrent or metastatic HER2-positive breast cancer in HLX02-BC01 (intention-to-treat set, primary 2021 cut)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 649,
+      "group": "HLX02 plus docetaxel",
+      "referenceGroup": "EU-trastuzumab plus docetaxel",
+      "adjustment": "adjusted",
+      "estimate": 0.85,
+      "hypothesisTest": {
+        "pValue": 0.388,
+        "relation": "equal"
+      },
+      "missingData": "Overall survival was immature at the primary 2021 cut; 95% CI is not printed in the main text.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8084805/",
+        "location": "Results \u203a Efficacy Results",
+        "text": "Median OS was not reached in the HLX02 group and was 28.5 months in the EU-trastuzumab group (Fig. 2c, HR 0.85; p = 0.388)."
+      },
+      "context": {
+        "location": "Results \u203a Patient Disposition",
+        "text": "Between 11 November 2016 and 10 July 2019, a total of 1046 patients were screened, of whom 649 were randomized to receive HLX02 (n = 324) or EU-trastuzumab (n = 325) and included in the ITT set (Fig. 1)."
+      }
+    },
+    {
+      "id": "33826080-dor-median",
+      "cohort": "p663-hlx-responders",
+      "kind": "median-time-to-event",
+      "endpoint": "Duration of response (primary 2021 cut)",
+      "endpointType": "surrogate",
+      "population": "Objective responders in HLX02-BC01 (primary 2021 cut)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "HLX02 plus docetaxel",
+          "median": 10.6
+        },
+        {
+          "group": "EU-trastuzumab plus docetaxel",
+          "median": 10.2
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.103,
+        "relation": "equal"
+      },
+      "missingData": "Responder subgroup sizes and 95% CIs are not printed in the main text.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8084805/",
+        "location": "Results \u203a Efficacy Results",
+        "text": "The median DoR (10.6 vs. 10.2 months; HR 0.79; p = 0.103) and median PFS (11.7 and 10.6 months; HR 0.83; p = 0.086) were comparable between the HLX02 and EU-trastuzumab groups (Fig. 2a, b)."
+      }
+    },
+    {
+      "id": "33826080-teae-g3plus",
+      "cohort": "p663-hlx-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "Safety set in HLX02-BC01 (HLX02 n = 324, EU-trastuzumab n = 325, primary 2021 cut)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "TEAEs from first dose through 30 days after last dose per NCI-CTCAE v4.03",
+      "groups": [
+        {
+          "group": "HLX02 plus docetaxel",
+          "denominator": 324,
+          "percent": 85.8
+        },
+        {
+          "group": "EU-trastuzumab plus docetaxel",
+          "denominator": 325,
+          "percent": 86.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8084805/",
+        "location": "Results \u203a Safety Results",
+        "text": "Grade 3 or higher TEAEs (85.8 vs. 86.4%) and serious TEAEs (23.8 vs. 24.9%) were reported in a similar proportion of patients in the HLX02 and EU-trastuzumab treatment groups."
+      },
+      "context": {
+        "location": "Results \u203a Patient Disposition",
+        "text": "Between 11 November 2016 and 10 July 2019, a total of 1046 patients were screened, of whom 649 were randomized to receive HLX02 (n = 324) or EU-trastuzumab (n = 325) and included in the ITT set (Fig. 1)."
+      }
+    },
+    {
+      "id": "33826080-teae-serious",
+      "cohort": "p663-hlx-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Serious treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "Safety set in HLX02-BC01 (HLX02 n = 324, EU-trastuzumab n = 325, primary 2021 cut)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Serious TEAEs from first dose through 30 days after last dose",
+      "groups": [
+        {
+          "group": "HLX02 plus docetaxel",
+          "numerator": 77,
+          "denominator": 324,
+          "percent": 23.8
+        },
+        {
+          "group": "EU-trastuzumab plus docetaxel",
+          "numerator": 81,
+          "denominator": 325,
+          "percent": 24.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8084805/",
+        "location": "Table 3",
+        "text": "Serious TEAEs | 77 (23.8) | 81 (24.9)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Safety data | HLX02 (n = 324) | EU-trastuzumab (n = 325)"
+      }
+    },
+    {
+      "id": "33826080-teae-withdrawal",
+      "cohort": "p663-hlx-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-emergent adverse events leading to drug withdrawal",
+      "endpointType": "safety",
+      "population": "Safety set in HLX02-BC01 (HLX02 n = 324, EU-trastuzumab n = 325, primary 2021 cut)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "TEAEs leading to study drug withdrawal",
+      "groups": [
+        {
+          "group": "HLX02 plus docetaxel",
+          "numerator": 10,
+          "denominator": 324,
+          "percent": 3.1
+        },
+        {
+          "group": "EU-trastuzumab plus docetaxel",
+          "numerator": 11,
+          "denominator": 325,
+          "percent": 3.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8084805/",
+        "location": "Table 3",
+        "text": "TEAEs leading to drug withdrawal | 10 (3.1) | 11 (3.4)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Safety data | HLX02 (n = 324) | EU-trastuzumab (n = 325)"
+      }
+    },
+    {
+      "id": "33826080-teae-deaths",
+      "cohort": "p663-hlx-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Deaths due to treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "Safety set in HLX02-BC01 (HLX02 n = 324, EU-trastuzumab n = 325, primary 2021 cut)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 5 TEAEs",
+      "groups": [
+        {
+          "group": "HLX02 plus docetaxel",
+          "numerator": 3,
+          "denominator": 324,
+          "percent": 0.9
+        },
+        {
+          "group": "EU-trastuzumab plus docetaxel",
+          "numerator": 6,
+          "denominator": 325,
+          "percent": 1.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8084805/",
+        "location": "Table 3",
+        "text": "Deaths | 3 (0.9) | 6 (1.8)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Safety data | HLX02 (n = 324) | EU-trastuzumab (n = 325)"
+      }
+    },
+    {
+      "id": "33826080-lvef-shift",
+      "cohort": "p663-hlx-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Left ventricular ejection fraction shift from normal to abnormal",
+      "endpointType": "safety",
+      "population": "Safety set in HLX02-BC01 (HLX02 n = 324, EU-trastuzumab n = 325, primary 2021 cut)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "LVEF monitored every 3 cycles up to 12 months",
+      "groups": [
+        {
+          "group": "HLX02 plus docetaxel",
+          "numerator": 17,
+          "denominator": 324,
+          "percent": 5.3
+        },
+        {
+          "group": "EU-trastuzumab plus docetaxel",
+          "numerator": 20,
+          "denominator": 325,
+          "percent": 6.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8084805/",
+        "location": "Results \u203a Safety Results",
+        "text": "LVEF shifts from normal to abnormal were observed in 17 (5.3%) patients in the HLX02 treatment group and in 20 (6.2%) patients in the EU-trastuzumab group."
+      },
+      "context": {
+        "location": "Results \u203a Patient Disposition",
+        "text": "Between 11 November 2016 and 10 July 2019, a total of 1046 patients were screened, of whom 649 were randomized to receive HLX02 (n = 324) or EU-trastuzumab (n = 325) and included in the ITT set (Fig. 1)."
+      }
+    },
+    {
+      "id": "33826080-ada-overall",
+      "cohort": "p663-hlx-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Overall antidrug antibody and neutralizing antidrug antibody positivity during study",
+      "endpointType": "safety",
+      "population": "Safety set in HLX02-BC01 (HLX02 n = 324, EU-trastuzumab n = 325, primary 2021 cut)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Central laboratory ADA and NADA assays during study",
+      "groups": [
+        {
+          "group": "HLX02 plus docetaxel",
+          "numerator": 2,
+          "denominator": 324,
+          "percent": 0.6
+        },
+        {
+          "group": "EU-trastuzumab plus docetaxel",
+          "numerator": 2,
+          "denominator": 325,
+          "percent": 0.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8084805/",
+        "location": "Results \u203a Pharmacokinetic and Immunogenicity Results",
+        "text": "Four (0.6%) patients (two patients in each treatment group) were considered overall ADA and NADA positive during the study (Tables 7 and 8 in the ESM)."
+      },
+      "context": {
+        "location": "Results \u203a Patient Disposition",
+        "text": "Between 11 November 2016 and 10 July 2019, a total of 1046 patients were screened, of whom 649 were randomized to receive HLX02 (n = 324) or EU-trastuzumab (n = 325) and included in the ITT set (Fig. 1)."
+      }
+    }
+  ],
+  "33835174": [
+    {
+      "id": "33835174-cr-overall",
+      "cohort": "p663-wang-mitt",
+      "kind": "observed-proportion",
+      "endpoint": "Complete antiemetic response in the overall phase (0 to 120 hours)",
+      "endpointType": "clinical",
+      "endpointDefinition": "No emesis episodes and no rescue medication use during the overall phase (0 to 120 hours) of the first chemotherapy cycle.",
+      "population": "Young women aged 18 to 50 years with gastrointestinal cancer and little or no alcohol use receiving FOLFOX or FOLFIRI in NCT03674294 (modified intention-to-treat population)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "modified-intention-to-treat",
+      "assessment": "0 to 120 hours of first chemotherapy cycle via patient diary",
+      "groups": [
+        {
+          "group": "Aprepitant plus palonosetron and dexamethasone",
+          "numerator": 107,
+          "denominator": 123,
+          "percent": 87
+        },
+        {
+          "group": "Placebo plus palonosetron and dexamethasone",
+          "numerator": 80,
+          "denominator": 120,
+          "percent": 66.7
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "chi-square or Fisher exact test",
+        "testType": "superiority"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8035650/",
+        "location": "Results \u203a Efficacy",
+        "text": "Assessing the primary efficacy end point in the modified intention-to-treat population, 107 of 123 patients (87.0%) in the aprepitant group and 80 of 120 patients (66.7%) in the placebo group achieved the CR in the overall phase (P < .001)."
+      }
+    },
+    {
+      "id": "33835174-cr-acute",
+      "cohort": "p663-wang-mitt",
+      "kind": "observed-proportion",
+      "endpoint": "Complete antiemetic response in the acute phase",
+      "endpointType": "clinical",
+      "population": "Young women aged 18 to 50 years with gastrointestinal cancer receiving FOLFOX or FOLFIRI in NCT03674294 (modified intention-to-treat population)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "assessment": "Acute phase of first chemotherapy cycle",
+      "groups": [
+        {
+          "group": "Aprepitant plus palonosetron and dexamethasone",
+          "numerator": 114,
+          "denominator": 123,
+          "percent": 92.7
+        },
+        {
+          "group": "Placebo plus palonosetron and dexamethasone",
+          "numerator": 91,
+          "denominator": 120,
+          "percent": 75.8
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8035650/",
+        "location": "Results \u203a Efficacy",
+        "text": "The CR rates were 114 (92.7%) vs 91 (75.8%) in the acute phase (P < .001) and 109 (88.6%) vs 84 (70.0%) in the delayed phase (P < .001) (Figure 2A)."
+      },
+      "context": {
+        "location": "Results \u203a Efficacy",
+        "text": "Assessing the primary efficacy end point in the modified intention-to-treat population, 107 of 123 patients (87.0%) in the aprepitant group and 80 of 120 patients (66.7%) in the placebo group achieved the CR in the overall phase (P < .001)."
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "The CR rate was significantly higher in the aprepitant group vs the control group overall (107 [87.0%] vs 80 [66.7%]; P\u2009<\u2009.001) and in the acute (114 [92.7%] vs 91 [75.8%]; P\u2009=\u2009.001) and delayed (109 [88.6%] vs 84 [70.0%]; P\u2009=\u2009.001) phases of the trial.",
+        "note": "Abstract prints P = .001 for acute-phase CR whereas Results text prints P < .001."
+      }
+    },
+    {
+      "id": "33835174-cr-delayed",
+      "cohort": "p663-wang-mitt",
+      "kind": "observed-proportion",
+      "endpoint": "Complete antiemetic response in the delayed phase",
+      "endpointType": "clinical",
+      "population": "Young women aged 18 to 50 years with gastrointestinal cancer receiving FOLFOX or FOLFIRI in NCT03674294 (modified intention-to-treat population)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "assessment": "Delayed phase of first chemotherapy cycle",
+      "groups": [
+        {
+          "group": "Aprepitant plus palonosetron and dexamethasone",
+          "numerator": 109,
+          "denominator": 123,
+          "percent": 88.6
+        },
+        {
+          "group": "Placebo plus palonosetron and dexamethasone",
+          "numerator": 84,
+          "denominator": 120,
+          "percent": 70
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8035650/",
+        "location": "Results \u203a Efficacy",
+        "text": "The CR rates were 114 (92.7%) vs 91 (75.8%) in the acute phase (P < .001) and 109 (88.6%) vs 84 (70.0%) in the delayed phase (P < .001) (Figure 2A)."
+      },
+      "context": {
+        "location": "Results \u203a Efficacy",
+        "text": "Assessing the primary efficacy end point in the modified intention-to-treat population, 107 of 123 patients (87.0%) in the aprepitant group and 80 of 120 patients (66.7%) in the placebo group achieved the CR in the overall phase (P < .001)."
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "The CR rate was significantly higher in the aprepitant group vs the control group overall (107 [87.0%] vs 80 [66.7%]; P\u2009<\u2009.001) and in the acute (114 [92.7%] vs 91 [75.8%]; P\u2009=\u2009.001) and delayed (109 [88.6%] vs 84 [70.0%]; P\u2009=\u2009.001) phases of the trial.",
+        "note": "Abstract prints P = .001 for delayed-phase CR whereas Results text prints P < .001."
+      }
+    },
+    {
+      "id": "33835174-cr-folfox",
+      "cohort": "p663-wang-folfox",
+      "kind": "observed-proportion",
+      "endpoint": "Complete antiemetic response in the overall phase (FOLFOX subgroup)",
+      "endpointType": "clinical",
+      "population": "Young women with gastrointestinal cancer receiving FOLFOX chemotherapy in NCT03674294 (n = 193)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "assessment": "0 to 120 hours of first FOLFOX cycle",
+      "subgroup": {
+        "definition": "FOLFOX chemotherapy regimen",
+        "basis": "measured-characteristic",
+        "containedIn": "Young women aged 18 to 50 years with gastrointestinal cancer and little or no alcohol use receiving FOLFOX or FOLFIRI in NCT03674294 (modified intention-to-treat population)"
+      },
+      "groups": [
+        {
+          "group": "Aprepitant plus palonosetron and dexamethasone",
+          "numerator": 88,
+          "denominator": 98,
+          "percent": 89.8
+        },
+        {
+          "group": "Placebo plus palonosetron and dexamethasone",
+          "numerator": 63,
+          "denominator": 95,
+          "percent": 66.3
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8035650/",
+        "location": "Results \u203a Efficacy",
+        "text": "In addition, in the 193 patients who received FOLFOX chemotherapy, the CR rate in the overall phase was significantly higher in the aprepitant vs placebo group (88 [89.8%] vs 63 [66.3%]; P < .001); in the 50 patients who received FOLFIRI chemotherapy, the CR rate in the overall phase was numerically, but not significantly, higher (19 [76.0%] vs 17 [68.0%]; P = .53) (eFigure in Supplement 2)."
+      },
+      "context": {
+        "location": "Table 1.",
+        "text": "FOLFOX | 98 (79.7) | 95 (79.2)"
+      }
+    },
+    {
+      "id": "33835174-cr-folfiri",
+      "cohort": "p663-wang-folfiri",
+      "kind": "observed-proportion",
+      "endpoint": "Complete antiemetic response in the overall phase (FOLFIRI subgroup)",
+      "endpointType": "clinical",
+      "population": "Young women with gastrointestinal cancer receiving FOLFIRI chemotherapy in NCT03674294 (n = 50)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "assessment": "0 to 120 hours of first FOLFIRI cycle",
+      "subgroup": {
+        "definition": "FOLFIRI chemotherapy regimen",
+        "basis": "measured-characteristic",
+        "containedIn": "Young women aged 18 to 50 years with gastrointestinal cancer and little or no alcohol use receiving FOLFOX or FOLFIRI in NCT03674294 (modified intention-to-treat population)"
+      },
+      "groups": [
+        {
+          "group": "Aprepitant plus palonosetron and dexamethasone",
+          "numerator": 19,
+          "denominator": 25,
+          "percent": 76
+        },
+        {
+          "group": "Placebo plus palonosetron and dexamethasone",
+          "numerator": 17,
+          "denominator": 25,
+          "percent": 68
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.53,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8035650/",
+        "location": "Results \u203a Efficacy",
+        "text": "In addition, in the 193 patients who received FOLFOX chemotherapy, the CR rate in the overall phase was significantly higher in the aprepitant vs placebo group (88 [89.8%] vs 63 [66.3%]; P < .001); in the 50 patients who received FOLFIRI chemotherapy, the CR rate in the overall phase was numerically, but not significantly, higher (19 [76.0%] vs 17 [68.0%]; P = .53) (eFigure in Supplement 2)."
+      },
+      "context": {
+        "location": "Table 1.",
+        "text": "FOLFIRI | 25 (20.3) | 25 (20.8)"
+      }
+    },
+    {
+      "id": "33835174-no-vomiting-overall",
+      "cohort": "p663-wang-mitt",
+      "kind": "observed-proportion",
+      "endpoint": "No vomiting in the overall phase",
+      "endpointType": "clinical",
+      "population": "Young women aged 18 to 50 years with gastrointestinal cancer receiving FOLFOX or FOLFIRI in NCT03674294 (modified intention-to-treat population)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "assessment": "0 to 120 hours of first chemotherapy cycle",
+      "groups": [
+        {
+          "group": "Aprepitant plus palonosetron and dexamethasone",
+          "numerator": 108,
+          "denominator": 123,
+          "percent": 87.8
+        },
+        {
+          "group": "Placebo plus palonosetron and dexamethasone",
+          "numerator": 80,
+          "denominator": 120,
+          "percent": 66.7
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8035650/",
+        "location": "Results \u203a Efficacy",
+        "text": "The no-vomiting rate was significantly higher in the aprepitant group than in the placebo group (acute phase: 120 [97.6%] vs 107 [89.2%]; P = .008; delayed phase: 109 [88.6%] vs 84 [70.0%]; P < .001; and overall phase: 108 [87.8%] vs 80 [66.7%]; P < .001) (Figure 2B)."
+      },
+      "context": {
+        "location": "Results \u203a Efficacy",
+        "text": "Assessing the primary efficacy end point in the modified intention-to-treat population, 107 of 123 patients (87.0%) in the aprepitant group and 80 of 120 patients (66.7%) in the placebo group achieved the CR in the overall phase (P < .001)."
+      }
+    },
+    {
+      "id": "33835174-no-nausea-overall",
+      "cohort": "p663-wang-mitt",
+      "kind": "observed-proportion",
+      "endpoint": "No nausea in the overall phase",
+      "endpointType": "patient-reported",
+      "population": "Young women aged 18 to 50 years with gastrointestinal cancer receiving FOLFOX or FOLFIRI in NCT03674294 (modified intention-to-treat population)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "assessment": "0 to 120 hours of first chemotherapy cycle via visual analog scale",
+      "groups": [
+        {
+          "group": "Aprepitant plus palonosetron and dexamethasone",
+          "numerator": 81,
+          "denominator": 123,
+          "percent": 65.9
+        },
+        {
+          "group": "Placebo plus palonosetron and dexamethasone",
+          "numerator": 59,
+          "denominator": 120,
+          "percent": 49.2
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8035650/",
+        "location": "Table 2.",
+        "text": "No nausea, overall phase | 81 (65.9) | 59 (49.2) | .01"
+      },
+      "contextHeader": {
+        "location": "Table 2.",
+        "text": "Aprepitant group (n\u2009=\u2009123) | Placebo group (n\u2009=\u2009120)"
+      },
+      "sourceConflict": {
+        "location": "Results \u203a Efficacy",
+        "text": "The proportion of patients with no nausea or significant nausea in the overall phase was higher in the aprepitant vs placebo group (no nausea: 81 [65.9%] vs 59 [49.2%]; P = .008 [16.7\u2013percentage point difference]; significant nausea: 121 [98.4%] vs 111 [92.5%]; P = .03 [5.9\u2013percentage point difference]).",
+        "note": "Table 2 prints P = .01 for no nausea in the overall phase whereas Results text prints P = .008."
+      }
+    },
+    {
+      "id": "33835174-flie-total",
+      "cohort": "p663-wang-mitt",
+      "kind": "observed-proportion",
+      "endpoint": "FLIE total score >= 108 (no impact on daily life)",
+      "endpointType": "patient-reported",
+      "population": "Young women aged 18 to 50 years with gastrointestinal cancer receiving FOLFOX or FOLFIRI in NCT03674294 (modified intention-to-treat population)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "assessment": "Functional Life Index-Emesis questionnaire on day 6 covering days 1 to 5",
+      "groups": [
+        {
+          "group": "Aprepitant plus palonosetron and dexamethasone",
+          "numerator": 107,
+          "denominator": 123,
+          "percent": 87
+        },
+        {
+          "group": "Placebo plus palonosetron and dexamethasone",
+          "numerator": 80,
+          "denominator": 120,
+          "percent": 66.7
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8035650/",
+        "location": "Table 2.",
+        "text": "FLIE total scores, \u2265108 | 107 (87.0) | 80 (66.7) | <.001"
+      },
+      "contextHeader": {
+        "location": "Table 2.",
+        "text": "Aprepitant group (n\u2009=\u2009123) | Placebo group (n\u2009=\u2009120)"
+      }
+    },
+    {
+      "id": "33835174-cr-or-multi",
+      "cohort": "p663-wang-mitt",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "Complete antiemetic response in the overall phase (multivariable logistic regression)",
+      "endpointType": "clinical",
+      "population": "Young women aged 18 to 50 years with gastrointestinal cancer receiving FOLFOX or FOLFIRI in NCT03674294 (modified intention-to-treat population)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "modified-intention-to-treat",
+      "nAnalysed": 243,
+      "group": "Aprepitant plus palonosetron and dexamethasone",
+      "referenceGroup": "Placebo plus palonosetron and dexamethasone",
+      "adjustment": "adjusted",
+      "estimate": 3.42,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.77,
+        "upper": 6.61
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8035650/",
+        "location": "Results \u203a Risk Factors for CR",
+        "text": "The multivariable analysis indicated that only aprepitant use was a significant risk factor (odds ratio, 3.42; 95% CI, 1.77-6.61; P < .001)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "A total of 248 women from 4 clinical centers in China entered this study, and 243 patients (aprepitant regimen, 125 patients [51.4%]; placebo regimen, 118 patients [48.5%]) were evaluable for efficacy and safety; mean (SD) age of the total population was 40.1 (7.3) years."
+      }
+    },
+    {
+      "id": "33835174-ae-any",
+      "cohort": "p663-wang-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Any adverse event",
+      "endpointType": "safety",
+      "population": "Safety population (as-treated) in NCT03674294 (aprepitant n = 125, placebo n = 118)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Any adverse event during first chemotherapy cycle",
+      "groups": [
+        {
+          "group": "Aprepitant plus palonosetron and dexamethasone",
+          "numerator": 100,
+          "denominator": 125,
+          "percent": 80
+        },
+        {
+          "group": "Placebo plus palonosetron and dexamethasone",
+          "numerator": 96,
+          "denominator": 118,
+          "percent": 81.3
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.79,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8035650/",
+        "location": "Abstract",
+        "text": "The incidence of adverse events was similar between the 2 groups (100 [80.0%] vs 96 [81.3%]; P\u2009=\u2009.79), and no grade 3 or 4 aprepitant treatment-related adverse events were observed."
+      },
+      "context": {
+        "location": "Results \u203a Baseline Characteristics",
+        "text": "A total of 125 patients received an aprepitant regimen and 118 patients received a placebo regimen; this was considered the safety population and used to analyze safety and tolerability."
+      }
+    },
+    {
+      "id": "33835174-ae-g34",
+      "cohort": "p663-wang-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or 4 adverse events",
+      "endpointType": "safety",
+      "population": "Safety population (as-treated) in NCT03674294 (aprepitant n = 125, placebo n = 118)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 or 4 adverse events during first chemotherapy cycle",
+      "groups": [
+        {
+          "group": "Aprepitant plus palonosetron and dexamethasone",
+          "numerator": 25,
+          "denominator": 125,
+          "percent": 20
+        },
+        {
+          "group": "Placebo plus palonosetron and dexamethasone",
+          "numerator": 15,
+          "denominator": 118,
+          "percent": 12.7
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.13,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8035650/",
+        "location": "Results \u203a Safety and Tolerability",
+        "text": "A grade 3 or 4 adverse event was reported in 25 of 125 patients (20.0%) in the aprepitant group and 15 of 118 patients (12.7%) in the placebo group (P = .13)."
+      }
+    },
+    {
+      "id": "33835174-ae-diarrhea-g3",
+      "cohort": "p663-wang-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 diarrhea",
+      "endpointType": "safety",
+      "population": "Safety population (as-treated) in NCT03674294 (aprepitant n = 125, placebo n = 118)",
+      "analysisUnit": "patients",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Grade 3 diarrhea during first chemotherapy cycle",
+      "groups": [
+        {
+          "group": "Aprepitant plus palonosetron and dexamethasone",
+          "numerator": 3,
+          "denominator": 125,
+          "percent": 2.4
+        },
+        {
+          "group": "Placebo plus palonosetron and dexamethasone",
+          "numerator": 1,
+          "denominator": 118,
+          "percent": 0.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8035650/",
+        "location": "Results \u203a Safety and Tolerability",
+        "text": "Except for the hematologic and biochemical blood indexes, 3 patients (2.4%) in the aprepitant group and 1 patient (0.8%) in the placebo group had grade 3 diarrhea."
+      },
+      "context": {
+        "location": "Results \u203a Baseline Characteristics",
+        "text": "A total of 125 patients received an aprepitant regimen and 118 patients received a placebo regimen; this was considered the safety population and used to analyze safety and tolerability."
+      }
+    }
+  ]
+}

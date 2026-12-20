@@ -1,0 +1,35 @@
+{
+  "pmid": "37653397",
+  "reviewedBy": "Antigravity (Gemini)",
+  "groups": {
+    "Ribociclib plus fulvestrant": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "ribociclib + fulvestrant",
+      "drugIds": [
+        "ribociclib",
+        "fulvestrant"
+      ],
+      "evidence": "Overall, 726 postmenopausal women were randomly assigned between June 18, 2015, and June 10, 2016: 484 to the ribociclib arm and 242 to the placebo arm."
+    },
+    "Placebo plus fulvestrant": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo + fulvestrant",
+      "drugIds": [
+        "fulvestrant"
+      ],
+      "evidence": "Overall, 726 postmenopausal women were randomly assigned between June 18, 2015, and June 10, 2016: 484 to the ribociclib arm and 242 to the placebo arm."
+    }
+  },
+  "endpoints": {
+    "Chemotherapy-free survival": {
+      "decision": "none"
+    },
+    "Grade 3 or 4 neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common grade 3/4 AE observed in the first-line patients (de novo or late relapse) was neutropenia (60.3% vs. 1.6% for ribociclib vs. placebo), with AEs of special interest being generally comparable to those previously reported for the overall trial population (Additional file 1: Table S2)."
+    }
+  }
+}

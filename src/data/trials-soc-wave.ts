@@ -83,7 +83,7 @@ export const trialsSocWave: TrialInput[] = [
       { endpoint: "Overall survival", primary: true, unit: "months", arms: [{ name: "Oral azacitidine + best supportive care", n: 238, value: 24.7, note: "95% CI 18.7 to 30.5; median follow-up 41.2 months" }, { name: "Placebo + best supportive care", n: 234, value: 14.8, note: "95% CI 11.7 to 17.6" }], hr: 0.69, ci: [0.55, 0.86], p: "0.0009", source: doi("10.1056/nejmoa2004444") },
       { endpoint: "Relapse-free survival (registry, August 2024 cut-off)", unit: "months", arms: [{ name: "Oral azacitidine + best supportive care", value: 10.2 }, { name: "Placebo + best supportive care", value: 4.8 }], hr: 0.65, ci: [0.52, 0.80], p: "<0.0001", source: results("NCT01757535") },
     ],
-    drugs: ["azacitidine"], cancers: ["aml", "aml-older-unfit", "leukaemia"], companies: ["bms"], keyPapers: ["paper-quazar-aml-001-wei-nejm-2020"], links: [ct("NCT01757535")] }),
+    drugs: ["azacitidine"], cancers: ["aml", "aml-older-unfit", "leukaemia"], companies: ["bms"], keyPapers: ["paper-quazar-aml-001-wei-nejm-2020", "paper-dohner-quazar-aml-mutations-2022"], links: [ct("NCT01757535")] }),
 
   t({ id: "morpho", name: "MORPHO", aka: ["BMT CTN 1506", "2215-CL-0304"], nct: "NCT02997202", phase: "3", status: "mixed", yearReported: 2024, sponsor: "Astellas Pharma Global Development, Inc.", enrolled: 356,
     technologies: ["kinase-inhibitors", "allogeneic-hsct", "mrd-testing"],

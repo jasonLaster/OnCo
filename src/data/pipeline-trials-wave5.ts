@@ -1094,6 +1094,7 @@ export const pipelineTrialsWave5: TrialInput[] = [
     tldr: "A phase 1/2 trial of Selpercatinib in non-small-cell lung cancer, run by Eli Lilly and Company, active and no longer recruiting.",
     summary: "A Study of Selpercatinib (LOXO-292) in Participants With Advanced Solid Tumors, RET Fusion-Positive Solid Tumors, and Medullary Thyroid Cancer (LIBRETTO-001) is a phase 1/2 interventional study registered as NCT03157128 by Eli Lilly and Company, with 857 participants enrolled, started 2017-05-02 and reached its primary completion in 2025-02-14. Interventions recorded: LOXO-292. Conditions listed: Non-Small Cell Lung Cancer, Medullary Thyroid Cancer, Colon Cancer, Any Solid Tumor. No results are recorded here; the registry entry is the source.",
     drugs: ["selpercatinib"], cancers: ["nsclc", "thyroid", "ret-fusion-nsclc", "medullary-thyroid-cancer"], companies: ["eli-lilly"], 
+    keyPapers: ["paper-rolfo-libretto-external-controls-2022"],
     links: [{ label: "ClinicalTrials.gov NCT03157128", url: "https://clinicaltrials.gov/study/NCT03157128" }] },
   { id: "nct06480565", kind: "trial", name: "A Phase 1 Trial of ADI-270 in ccRCC", nct: "NCT06480565", phase: "1", status: "active", sponsor: "Adicet Therapeutics", enrolled: 10, asOf, tags,
     setting: "A Phase 1 Trial of ADI-270 (Engineered γδ Chimeric Receptor [CAR] Vδ1 T Cells Targeting CD70) in Adults With Relapsed or Refractory (R/R) Clear Cell Renal Cell Carcinoma (ccRCC)",

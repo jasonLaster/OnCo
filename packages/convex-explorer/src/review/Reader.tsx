@@ -138,7 +138,7 @@ function StepLink({ arm, index, label }: { arm: string; index: number; label: st
       onClick={() => {
         const row = document.getElementById(arm + "-step-" + index);
         row?.focus({ preventScroll: true });
-        row?.scrollIntoView({ block: "center" });
+        row?.scrollIntoView({ block: "start" });
       }}
     >
       {label}

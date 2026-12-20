@@ -847,6 +847,9 @@ small {
   color: var(--dim);
 }
 
+.trace > li[id] {
+  scroll-margin-top: 136px;
+}
 .trace > li:focus {
   background: var(--tint);
 }

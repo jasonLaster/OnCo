@@ -7,7 +7,7 @@ const W = (s: string) => `https://en.wikipedia.org/wiki/${s}`;
 
 export const cancers: CancerInput[] = [
   // ======================= TNBC — the spike =======================
-  c({keyPapers: ["paper-de-jong-paradigm-stils", "paper-li-dynamic-ctdna-tnbc", "bae-stromal-lymphocytes-tnbc", "paper-malorni-tnbc-prognosis", "paper-future-super-lancet-oncology-2024", "paper-zhang-tnbc-border-ecosystems-science-2026", "paper-connors-tnbc-breast-conservation", "paper-maunu-tnbc-helsinki", "paper-landry-tnbc-carboplatin-schedules", "paper-dieci-tnbc-weekly-carboplatin"],
+  c({keyPapers: ["santonja-tnbc-subtype-response", "masuda-tnbc-seven-subtypes", "masuda-tnbc-paired-subtypes", "paper-de-jong-paradigm-stils", "paper-li-dynamic-ctdna-tnbc", "bae-stromal-lymphocytes-tnbc", "paper-malorni-tnbc-prognosis", "paper-future-super-lancet-oncology-2024", "paper-zhang-tnbc-border-ecosystems-science-2026", "paper-connors-tnbc-breast-conservation", "paper-maunu-tnbc-helsinki", "paper-landry-tnbc-carboplatin-schedules", "paper-dieci-tnbc-weekly-carboplatin"],
 asOf: "2026-11-09",
 
     id: "tnbc", name: "Triple-negative breast cancer (TNBC)", group: "breast", wikipedia: W("Triple-negative_breast_cancer"),

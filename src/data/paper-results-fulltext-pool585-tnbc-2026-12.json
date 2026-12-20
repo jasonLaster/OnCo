@@ -1,0 +1,844 @@
+{
+  "29899867": [
+    {
+      "id": "29899867-all",
+      "cohort": "p585-santonja",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Santonja, triple-negative breast cancer treated with neoadjuvant anthracyclines or taxanes or both, with or without carboplatin",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5995183/",
+        "location": "Table 1",
+        "text": "Yes | 46 (36.8%)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Patients’ clinicopathological characteristics in the global population (N=125) are shown in Table 1. Patients were mainly pre-menopausal (56%), with positive lymph nodes (59%), high histological grade (63% had grade 3) and high proliferation (median Ki-67 index of 65%, range 5-100%). Close to a third of the patients (27%) received carboplatin in the global population, being this percentage substantially higher in patients from the GEICAM/2006-03 clinical trial (56%). The pCR rate in the global population was 37% although it was unevenly distributed across Lehmann subtypes."
+      },
+      "kind": "reported-percentage",
+      "assessment": "At surgery after neoadjuvant chemotherapy",
+      "groups": [
+        {
+          "group": "All patients",
+          "numerator": 46,
+          "denominator": 125,
+          "percent": 36.8
+        }
+      ]
+    },
+    {
+      "id": "29899867-subtypes",
+      "cohort": "p585-typed",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Santonja, triple-negative breast cancer treated with neoadjuvant anthracyclines or taxanes or both, with or without carboplatin",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5995183/",
+        "location": "Table 2",
+        "text": "Yes | 8 (47.1%) | 7 (46.7%) | 9 (40.9%) | 3 (33.3%) | 10 (40%) | 2 (14.3%) | 7 (41.2%) |  |"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Characteristics | BL1(N=17) | BL2(N=15) | M(N=22) | MSL(N=9) | IM(N=25) | LAR(N=14) | UNS(N=17) | p all subtypes | p excluding MSL"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "No | 9 (52.9%) | 8 (53.3%) | 13 (59.1%) | 6 (66.7%) | 15 (60%) | 12 (85.7%) | 10 (58.8%) | 0.5714 | 0.4539"
+      },
+      "analysis": "primary",
+      "kind": "reported-percentage",
+      "assessment": "At surgery after neoadjuvant chemotherapy",
+      "groups": [
+        {
+          "group": "BL1",
+          "numerator": 8,
+          "denominator": 17,
+          "percent": 47.1
+        },
+        {
+          "group": "BL2",
+          "numerator": 7,
+          "denominator": 15,
+          "percent": 46.7
+        },
+        {
+          "group": "M",
+          "numerator": 9,
+          "denominator": 22,
+          "percent": 40.9
+        },
+        {
+          "group": "MSL",
+          "numerator": 3,
+          "denominator": 9,
+          "percent": 33.3
+        },
+        {
+          "group": "IM",
+          "numerator": 10,
+          "denominator": 25,
+          "percent": 40
+        },
+        {
+          "group": "LAR",
+          "numerator": 2,
+          "denominator": 14,
+          "percent": 14.3
+        },
+        {
+          "group": "UNS",
+          "numerator": 7,
+          "denominator": 17,
+          "percent": 41.2
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.5714
+      }
+    },
+    {
+      "id": "29899867-exclude-msl",
+      "cohort": "p585-typed",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Santonja, triple-negative breast cancer treated with neoadjuvant anthracyclines or taxanes or both, with or without carboplatin",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5995183/",
+        "location": "Table 2",
+        "text": "No | 9 (52.9%) | 8 (53.3%) | 13 (59.1%) | 6 (66.7%) | 15 (60%) | 12 (85.7%) | 10 (58.8%) | 0.5714 | 0.4539"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Characteristics | BL1(N=17) | BL2(N=15) | M(N=22) | MSL(N=9) | IM(N=25) | LAR(N=14) | UNS(N=17) | p all subtypes | p excluding MSL"
+      },
+      "kind": "comparison-test",
+      "groups": [
+        "BL1",
+        "BL2",
+        "M",
+        "IM",
+        "LAR",
+        "UNS"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.4539
+      }
+    },
+    {
+      "id": "29899867-lar",
+      "cohort": "p585-typed",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Santonja, triple-negative breast cancer treated with neoadjuvant anthracyclines or taxanes or both, with or without carboplatin",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5995183/",
+        "location": "Results",
+        "text": "We found no statistically significant association between Lehmann subtypes and pCR to overall neoadjuvant treatment (p=0.571) in spite of the wide range of pCR observed (from 47.1% in BL1 to 14.3% in LAR). LAR patients were the most chemoresistant (14.3% of pCR in LAR vs. 41.9% in the remaining subtypes combined, p=0.077) and when excluding MSL samples, this difference in response appeared to be more pronounced (14.3% of pCR in LAR patients vs. 42.7% in the remaining groups except MSL, p=0.046)."
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Characteristics | BL1(N=17) | BL2(N=15) | M(N=22) | MSL(N=9) | IM(N=25) | LAR(N=14) | UNS(N=17) | p all subtypes | p excluding MSL"
+      },
+      "kind": "reported-percentage",
+      "assessment": "At surgery after neoadjuvant chemotherapy",
+      "groups": [
+        {
+          "group": "LAR",
+          "percent": 14.3,
+          "denominator": 14
+        },
+        {
+          "group": "Other subtypes",
+          "percent": 41.9
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.077
+      }
+    },
+    {
+      "id": "29899867-lar-no-msl",
+      "cohort": "p585-typed",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Santonja, triple-negative breast cancer treated with neoadjuvant anthracyclines or taxanes or both, with or without carboplatin",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5995183/",
+        "location": "Results",
+        "text": "We found no statistically significant association between Lehmann subtypes and pCR to overall neoadjuvant treatment (p=0.571) in spite of the wide range of pCR observed (from 47.1% in BL1 to 14.3% in LAR). LAR patients were the most chemoresistant (14.3% of pCR in LAR vs. 41.9% in the remaining subtypes combined, p=0.077) and when excluding MSL samples, this difference in response appeared to be more pronounced (14.3% of pCR in LAR patients vs. 42.7% in the remaining groups except MSL, p=0.046)."
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Characteristics | BL1(N=17) | BL2(N=15) | M(N=22) | MSL(N=9) | IM(N=25) | LAR(N=14) | UNS(N=17) | p all subtypes | p excluding MSL"
+      },
+      "kind": "reported-percentage",
+      "assessment": "At surgery after neoadjuvant chemotherapy",
+      "groups": [
+        {
+          "group": "LAR",
+          "percent": 14.3,
+          "denominator": 14
+        },
+        {
+          "group": "Other subtypes excluding MSL",
+          "percent": 42.7
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.046
+      },
+      "sourceConflict": {
+        "text": "14.3% vs 42.7%, p=0.045 when excluding mesenchymal stem-like (MSL) samples",
+        "location": "Abstract",
+        "note": "The abstract differs in the final digit. Fisher’s exact test using Table 2 counts agrees with Results."
+      }
+    },
+    {
+      "id": "29899867-regimen",
+      "cohort": "p585-santonja",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Santonja, triple-negative breast cancer treated with neoadjuvant anthracyclines or taxanes or both, with or without carboplatin",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5995183/",
+        "location": "Results",
+        "text": "We found no differences in pCR rates in the global population (without subtyping) when comparing patients treated with and without carboplatin (40.9% vs. 32.3% of pCR, respectively; p=0.521)."
+      },
+      "sourceConflict": {
+        "text": "A+T+Cb | 34 (27.2%)",
+        "location": "Table 1",
+        "note": "The reported percentages do not reconcile with the treatment totals in Table 1. Do not infer counts or a treatment effect."
+      },
+      "kind": "reported-percentage",
+      "assessment": "At surgery after neoadjuvant chemotherapy",
+      "groups": [
+        {
+          "group": "With carboplatin",
+          "percent": 40.9
+        },
+        {
+          "group": "Without carboplatin",
+          "percent": 32.3
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.521
+      }
+    },
+    {
+      "id": "29899867-standard",
+      "cohort": "p585-typed",
+      "endpoint": "Pathologic complete response without carboplatin",
+      "endpointType": "surrogate",
+      "population": "Santonja, triple-negative breast cancer treated with neoadjuvant anthracyclines or taxanes or both, with or without carboplatin",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5995183/",
+        "location": "Results",
+        "text": "When analyzing the pCR response to the different treatments received by Lehmann subtype, we did not observe a difference in pCR rates to standard chemotherapy (sequential anthracyclines and/or taxanes) by Lehmann subtypes (p=0.556). When comparing the pCR rates in patients treated with carboplatin in each of the Lehmann subtypes, we observed that patients with BL1 tumors were the most benefited of the addition of carboplatin (80% of pCR in BL1 patients vs. 23% of pCR in the remaining groups, p=0.027)."
+      },
+      "kind": "comparison-test",
+      "groups": [
+        "BL1",
+        "BL2",
+        "M",
+        "MSL",
+        "IM",
+        "LAR",
+        "UNS"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.556
+      }
+    },
+    {
+      "id": "29899867-platinum",
+      "cohort": "p585-typed",
+      "endpoint": "Pathologic complete response with carboplatin",
+      "endpointType": "surrogate",
+      "population": "Santonja, triple-negative breast cancer treated with neoadjuvant anthracyclines or taxanes or both, with or without carboplatin",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5995183/",
+        "location": "Results",
+        "text": "When analyzing the pCR response to the different treatments received by Lehmann subtype, we did not observe a difference in pCR rates to standard chemotherapy (sequential anthracyclines and/or taxanes) by Lehmann subtypes (p=0.556). When comparing the pCR rates in patients treated with carboplatin in each of the Lehmann subtypes, we observed that patients with BL1 tumors were the most benefited of the addition of carboplatin (80% of pCR in BL1 patients vs. 23% of pCR in the remaining groups, p=0.027)."
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "A+T+Cb | 5 (29.4%) | 3 (20%) | 4 (18.2%) | 2 (22.2%) | 8 (32%) | 4 (28.6%) | 5 (29.4%) | 0.9447 | 0.8916"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Characteristics | BL1(N=17) | BL2(N=15) | M(N=22) | MSL(N=9) | IM(N=25) | LAR(N=14) | UNS(N=17) | p all subtypes | p excluding MSL"
+      },
+      "kind": "reported-percentage",
+      "assessment": "At surgery after neoadjuvant chemotherapy",
+      "groups": [
+        {
+          "group": "BL1",
+          "percent": 80,
+          "denominator": 5
+        },
+        {
+          "group": "Other subtypes",
+          "percent": 23
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.027
+      }
+    }
+  ],
+  "23948975": [
+    {
+      "id": "23948975-all",
+      "cohort": "p585-mdacc",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Masuda, MD Anderson triple-negative breast cancer after neoadjuvant chemotherapy",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3813597/",
+        "location": "Results",
+        "text": "The pCR rate for all patients was 28% (37/130). BL1 had the highest pCR rate (52%), and BL2 and LAR had the lowest pCR rates (0 and 10%, respectively). The Fisher exact test indicated a significant association between TNBC subtype and pCR status (P=0.04379) (Table 3). TNBC subtype was an independent predictor of pCR status (P=0.022) by a likelihood ratio test (based on logistic regression models with and without TNBC subtype as the variant)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "At surgery after neoadjuvant chemotherapy",
+      "groups": [
+        {
+          "group": "All patients",
+          "numerator": 37,
+          "denominator": 130,
+          "percent": 28
+        }
+      ]
+    },
+    {
+      "id": "23948975-bl1",
+      "cohort": "p585-mdacc",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Masuda, MD Anderson triple-negative breast cancer after neoadjuvant chemotherapy",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3813597/",
+        "location": "Table 3",
+        "text": "BL1 | 11 | 10 | 0.52 | 0.31–0.73 | P=0.043"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 130 patients with evaluable pathological response after neoadjuvant chemotherapy, 16 patients received an anthracycline regimen alone, 3 patients received a taxane regimen alone, and 111 patients received both anthracycline and taxane regimens. We classified patients into subtypes as follows: BL1, 21 patients; BL2, 8 patients; M, 26 patients; IM, 27 patients; MSL, 13 patients; LAR, 20 patients; and UNS, 15 patients. There was no statistically significant difference in treatment regimens between subtypes (P=0.651)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "At surgery after neoadjuvant chemotherapy",
+      "groups": [
+        {
+          "group": "BL1",
+          "numerator": 11,
+          "denominator": 21
+        }
+      ]
+    },
+    {
+      "id": "23948975-bl2",
+      "cohort": "p585-mdacc",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Masuda, MD Anderson triple-negative breast cancer after neoadjuvant chemotherapy",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3813597/",
+        "location": "Table 3",
+        "text": "BL2 | 0 | 8 | 0.00 | 0.00–0.00"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 130 patients with evaluable pathological response after neoadjuvant chemotherapy, 16 patients received an anthracycline regimen alone, 3 patients received a taxane regimen alone, and 111 patients received both anthracycline and taxane regimens. We classified patients into subtypes as follows: BL1, 21 patients; BL2, 8 patients; M, 26 patients; IM, 27 patients; MSL, 13 patients; LAR, 20 patients; and UNS, 15 patients. There was no statistically significant difference in treatment regimens between subtypes (P=0.651)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "At surgery after neoadjuvant chemotherapy",
+      "groups": [
+        {
+          "group": "BL2",
+          "numerator": 0,
+          "denominator": 8
+        }
+      ],
+      "sourceConflict": {
+        "text": "BL2 | 0 | 8 | 0.00 | 0.00–0.00",
+        "location": "Table 3",
+        "note": "The printed interval has zero width despite a small sample. The observed count does not establish a zero underlying probability."
+      }
+    },
+    {
+      "id": "23948975-m",
+      "cohort": "p585-mdacc",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Masuda, MD Anderson triple-negative breast cancer after neoadjuvant chemotherapy",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3813597/",
+        "location": "Table 3",
+        "text": "M | 8 | 18 | 0.31 | 0.13–0.48"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 130 patients with evaluable pathological response after neoadjuvant chemotherapy, 16 patients received an anthracycline regimen alone, 3 patients received a taxane regimen alone, and 111 patients received both anthracycline and taxane regimens. We classified patients into subtypes as follows: BL1, 21 patients; BL2, 8 patients; M, 26 patients; IM, 27 patients; MSL, 13 patients; LAR, 20 patients; and UNS, 15 patients. There was no statistically significant difference in treatment regimens between subtypes (P=0.651)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "At surgery after neoadjuvant chemotherapy",
+      "groups": [
+        {
+          "group": "M",
+          "numerator": 8,
+          "denominator": 26
+        }
+      ]
+    },
+    {
+      "id": "23948975-im",
+      "cohort": "p585-mdacc",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Masuda, MD Anderson triple-negative breast cancer after neoadjuvant chemotherapy",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3813597/",
+        "location": "Table 3",
+        "text": "IM | 8 | 19 | 0.30 | 0.12–0.46"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 130 patients with evaluable pathological response after neoadjuvant chemotherapy, 16 patients received an anthracycline regimen alone, 3 patients received a taxane regimen alone, and 111 patients received both anthracycline and taxane regimens. We classified patients into subtypes as follows: BL1, 21 patients; BL2, 8 patients; M, 26 patients; IM, 27 patients; MSL, 13 patients; LAR, 20 patients; and UNS, 15 patients. There was no statistically significant difference in treatment regimens between subtypes (P=0.651)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "At surgery after neoadjuvant chemotherapy",
+      "groups": [
+        {
+          "group": "IM",
+          "numerator": 8,
+          "denominator": 27
+        }
+      ]
+    },
+    {
+      "id": "23948975-msl",
+      "cohort": "p585-mdacc",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Masuda, MD Anderson triple-negative breast cancer after neoadjuvant chemotherapy",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3813597/",
+        "location": "Table 3",
+        "text": "MSL | 3 | 10 | 0.23 | 0.0001–0.45"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 130 patients with evaluable pathological response after neoadjuvant chemotherapy, 16 patients received an anthracycline regimen alone, 3 patients received a taxane regimen alone, and 111 patients received both anthracycline and taxane regimens. We classified patients into subtypes as follows: BL1, 21 patients; BL2, 8 patients; M, 26 patients; IM, 27 patients; MSL, 13 patients; LAR, 20 patients; and UNS, 15 patients. There was no statistically significant difference in treatment regimens between subtypes (P=0.651)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "At surgery after neoadjuvant chemotherapy",
+      "groups": [
+        {
+          "group": "MSL",
+          "numerator": 3,
+          "denominator": 13
+        }
+      ]
+    },
+    {
+      "id": "23948975-lar",
+      "cohort": "p585-mdacc",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Masuda, MD Anderson triple-negative breast cancer after neoadjuvant chemotherapy",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3813597/",
+        "location": "Table 3",
+        "text": "LAR | 2 | 18 | 0.10 | 0.03–0.23"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 130 patients with evaluable pathological response after neoadjuvant chemotherapy, 16 patients received an anthracycline regimen alone, 3 patients received a taxane regimen alone, and 111 patients received both anthracycline and taxane regimens. We classified patients into subtypes as follows: BL1, 21 patients; BL2, 8 patients; M, 26 patients; IM, 27 patients; MSL, 13 patients; LAR, 20 patients; and UNS, 15 patients. There was no statistically significant difference in treatment regimens between subtypes (P=0.651)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "At surgery after neoadjuvant chemotherapy",
+      "groups": [
+        {
+          "group": "LAR",
+          "numerator": 2,
+          "denominator": 20
+        }
+      ]
+    },
+    {
+      "id": "23948975-uns",
+      "cohort": "p585-mdacc",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Masuda, MD Anderson triple-negative breast cancer after neoadjuvant chemotherapy",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3813597/",
+        "location": "Table 3",
+        "text": "UNS | 5 | 10 | 0.33 | 0.09–0.57"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 130 patients with evaluable pathological response after neoadjuvant chemotherapy, 16 patients received an anthracycline regimen alone, 3 patients received a taxane regimen alone, and 111 patients received both anthracycline and taxane regimens. We classified patients into subtypes as follows: BL1, 21 patients; BL2, 8 patients; M, 26 patients; IM, 27 patients; MSL, 13 patients; LAR, 20 patients; and UNS, 15 patients. There was no statistically significant difference in treatment regimens between subtypes (P=0.651)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "At surgery after neoadjuvant chemotherapy",
+      "groups": [
+        {
+          "group": "UNS",
+          "numerator": 5,
+          "denominator": 15
+        }
+      ]
+    },
+    {
+      "id": "23948975-fisher",
+      "cohort": "p585-mdacc",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Masuda, MD Anderson triple-negative breast cancer after neoadjuvant chemotherapy",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3813597/",
+        "location": "Results",
+        "text": "The pCR rate for all patients was 28% (37/130). BL1 had the highest pCR rate (52%), and BL2 and LAR had the lowest pCR rates (0 and 10%, respectively). The Fisher exact test indicated a significant association between TNBC subtype and pCR status (P=0.04379) (Table 3). TNBC subtype was an independent predictor of pCR status (P=0.022) by a likelihood ratio test (based on logistic regression models with and without TNBC subtype as the variant)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 130 patients with evaluable pathological response after neoadjuvant chemotherapy, 16 patients received an anthracycline regimen alone, 3 patients received a taxane regimen alone, and 111 patients received both anthracycline and taxane regimens. We classified patients into subtypes as follows: BL1, 21 patients; BL2, 8 patients; M, 26 patients; IM, 27 patients; MSL, 13 patients; LAR, 20 patients; and UNS, 15 patients. There was no statistically significant difference in treatment regimens between subtypes (P=0.651)."
+      },
+      "analysis": "primary",
+      "adjustment": "unadjusted",
+      "kind": "comparison-test",
+      "groups": [
+        "BL1",
+        "BL2",
+        "M",
+        "IM",
+        "MSL",
+        "LAR",
+        "UNS"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.04379
+      },
+      "nAnalysed": 130,
+      "endpointDefinition": "Fisher exact test across all subtype groups"
+    },
+    {
+      "id": "23948975-adjusted",
+      "cohort": "p585-mdacc",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Masuda, MD Anderson triple-negative breast cancer after neoadjuvant chemotherapy",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3813597/",
+        "location": "Results",
+        "text": "The pCR rate for all patients was 28% (37/130). BL1 had the highest pCR rate (52%), and BL2 and LAR had the lowest pCR rates (0 and 10%, respectively). The Fisher exact test indicated a significant association between TNBC subtype and pCR status (P=0.04379) (Table 3). TNBC subtype was an independent predictor of pCR status (P=0.022) by a likelihood ratio test (based on logistic regression models with and without TNBC subtype as the variant)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 130 patients with evaluable pathological response after neoadjuvant chemotherapy, 16 patients received an anthracycline regimen alone, 3 patients received a taxane regimen alone, and 111 patients received both anthracycline and taxane regimens. We classified patients into subtypes as follows: BL1, 21 patients; BL2, 8 patients; M, 26 patients; IM, 27 patients; MSL, 13 patients; LAR, 20 patients; and UNS, 15 patients. There was no statistically significant difference in treatment regimens between subtypes (P=0.651)."
+      },
+      "analysis": "primary",
+      "adjustment": "adjusted",
+      "kind": "comparison-test",
+      "groups": [
+        "BL1",
+        "BL2",
+        "M",
+        "IM",
+        "MSL",
+        "LAR",
+        "UNS"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.022
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "endpointDefinition": "Likelihood ratio test adding subtype to age, clinical stage, nuclear grade and treatment type"
+    },
+    {
+      "id": "23948975-os",
+      "cohort": "p585-survival",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Masuda, triple-negative breast cancer survival analysis excluding patients with a history of other cancers",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3813597/",
+        "location": "Results",
+        "text": "We excluded 8 patients from the survival analysis because of their history of other types of cancer. The Cox models showed no significant association between TNBC subtype and OS (P= 0.287) or DMFS (P= 0.371). The Kaplan-Meier plots for each subtype with respect to OS and DMFS are shown in Figures 1A and 1B, respectively. Owing to the limited sample size, the median survival rates were not available for all TNBC subtypes. However, despite its lower pCR rate, LAR had the best OS rate; M had the worst."
+      },
+      "timeOrigin": "diagnosis",
+      "model": {
+        "type": "cox"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 68.1,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Materials and Methods",
+        "text": "The median follow-up from diagnosis to death was 68.1 months (range 5.1–147.5)."
+      },
+      "kind": "comparison-test",
+      "groups": [
+        "BL1",
+        "BL2",
+        "M",
+        "IM",
+        "MSL",
+        "LAR",
+        "UNS"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.287
+      }
+    },
+    {
+      "id": "23948975-dmfs",
+      "cohort": "p585-survival",
+      "endpoint": "Distant metastasis-free survival",
+      "endpointType": "clinical",
+      "population": "Masuda, triple-negative breast cancer survival analysis excluding patients with a history of other cancers",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3813597/",
+        "location": "Results",
+        "text": "We excluded 8 patients from the survival analysis because of their history of other types of cancer. The Cox models showed no significant association between TNBC subtype and OS (P= 0.287) or DMFS (P= 0.371). The Kaplan-Meier plots for each subtype with respect to OS and DMFS are shown in Figures 1A and 1B, respectively. Owing to the limited sample size, the median survival rates were not available for all TNBC subtypes. However, despite its lower pCR rate, LAR had the best OS rate; M had the worst."
+      },
+      "timeOrigin": "diagnosis",
+      "model": {
+        "type": "cox"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 68.1,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Materials and Methods",
+        "text": "The median follow-up from diagnosis to death was 68.1 months (range 5.1–147.5)."
+      },
+      "kind": "comparison-test",
+      "groups": [
+        "BL1",
+        "BL2",
+        "M",
+        "IM",
+        "MSL",
+        "LAR",
+        "UNS"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.371
+      }
+    }
+  ],
+  "35294223": [
+    {
+      "id": "35294223-change",
+      "cohort": "p585-paired",
+      "endpoint": "Molecular subtype change",
+      "endpointType": "biomarker",
+      "population": "Pan-Pacific Consortium, residual triple-negative breast cancer with paired specimens",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8939918/",
+        "location": "Results",
+        "text": "Of the 64 patients, 36 (56%) showed a change in the TNBC subtype after NST, and the distribution of TNBC subtypes changed (Fig 3). The most frequent change was from BL1, which was the dominant subtype before NST, to M, which was the dominant subtype after NST. By contrast, no tumors changed from M to BL1 subtypes. After NST, 14% (9 of 64) of patients were classified as the BL1 subtype (v 45% before NST) and 31% (20 of 64) were classified as M (v 16% before NST)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Paired tumour samples before chemotherapy and at surgery",
+      "groups": [
+        {
+          "group": "Matched pairs",
+          "numerator": 36,
+          "denominator": 64,
+          "percent": 56
+        }
+      ]
+    },
+    {
+      "id": "35294223-bl1",
+      "cohort": "p585-paired",
+      "endpoint": "Change from BL1 to mesenchymal subtype",
+      "endpointType": "biomarker",
+      "population": "Pan-Pacific Consortium, residual triple-negative breast cancer with paired specimens",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8939918/",
+        "location": "Results",
+        "text": "Figure 3 shows the distribution of post-NST subtypes for each pre-NST subtype. Among the 29 tumors that were of BL1 subtype before NST, 31% (9 of 29) did not change subtype after NST and 38% (11 of 29) converted to M subtype. Among the five tumors that were of BL2 subtype before NST, two tumors did not change subtype after NST, two tumors converted to LAR subtype, and one tumor converted to M subtype. Among the 10 tumors that were of M subtype before NST, six tumors did not change subtype after NST, one tumor converted to BL2, one tumor converted to LAR, and the other two tumors were classified as UNS. Among the 12 tumors that were of LAR subtype before NST, 59% (7 of 12) did not change subtype after NST and 33% (4 of 12) converted to BL2."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Paired tumour samples before chemotherapy and at surgery",
+      "groups": [
+        {
+          "group": "Initially BL1",
+          "numerator": 11,
+          "denominator": 29,
+          "percent": 38
+        }
+      ]
+    },
+    {
+      "id": "35294223-lar",
+      "cohort": "p585-paired",
+      "endpoint": "Change from LAR to BL2 subtype",
+      "endpointType": "biomarker",
+      "population": "Pan-Pacific Consortium, residual triple-negative breast cancer with paired specimens",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8939918/",
+        "location": "Results",
+        "text": "Figure 3 shows the distribution of post-NST subtypes for each pre-NST subtype. Among the 29 tumors that were of BL1 subtype before NST, 31% (9 of 29) did not change subtype after NST and 38% (11 of 29) converted to M subtype. Among the five tumors that were of BL2 subtype before NST, two tumors did not change subtype after NST, two tumors converted to LAR subtype, and one tumor converted to M subtype. Among the 10 tumors that were of M subtype before NST, six tumors did not change subtype after NST, one tumor converted to BL2, one tumor converted to LAR, and the other two tumors were classified as UNS. Among the 12 tumors that were of LAR subtype before NST, 59% (7 of 12) did not change subtype after NST and 33% (4 of 12) converted to BL2."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Paired tumour samples before chemotherapy and at surgery",
+      "groups": [
+        {
+          "group": "Initially LAR",
+          "numerator": 4,
+          "denominator": 12,
+          "percent": 33
+        }
+      ]
+    },
+    {
+      "id": "35294223-im",
+      "cohort": "p585-paired",
+      "endpoint": "Immunomodulatory signature positivity",
+      "endpointType": "biomarker",
+      "population": "Pan-Pacific Consortium, residual triple-negative breast cancer with paired specimens",
+      "groupBasis": "repeated-measurement",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8939918/",
+        "location": "Results",
+        "text": "Pre-NST IM signature positivity strongly correlated with the BL1 subtype; 86% of IM signature–positive samples belonged to the BL1 group (Data Supplement). Fourteen (22%) patients had a positive IM signature in their pre-NST samples, and eight (12.5%) had a positive IM signature in their post-NST samples. Nine patients converted to IM-negative status, and three patients acquired IM-positive status after NST (Data Supplement)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the 64 patients, 36 (56%) showed a change in the TNBC subtype after NST, and the distribution of TNBC subtypes changed (Fig 3). The most frequent change was from BL1, which was the dominant subtype before NST, to M, which was the dominant subtype after NST. By contrast, no tumors changed from M to BL1 subtypes. After NST, 14% (9 of 64) of patients were classified as the BL1 subtype (v 45% before NST) and 31% (20 of 64) were classified as M (v 16% before NST)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Paired tumour samples before chemotherapy and at surgery",
+      "groups": [
+        {
+          "group": "Before chemotherapy",
+          "percent": 22
+        },
+        {
+          "group": "After chemotherapy",
+          "percent": 12.5
+        }
+      ]
+    },
+    {
+      "id": "35294223-emt",
+      "cohort": "p585-paired",
+      "endpoint": "Higher epithelial-to-mesenchymal transition score after chemotherapy",
+      "endpointType": "biomarker",
+      "population": "Pan-Pacific Consortium, residual triple-negative breast cancer with paired specimens",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8939918/",
+        "location": "Results",
+        "text": "An increased EMT score after NST was seen in 78% (28 of 36) of patients whose subtype changed, compared with only 39% (11 of 28) of patients whose subtype did not change (P = .00225; Table 2). Among the patients with a subtype change from BL1 to M, 82% (9 of 11) of patients had increased EMT scores and one patient had a decreased EMT score (Data Supplement)."
+      },
+      "sourceConflict": {
+        "text": "P = .002254",
+        "location": "Abstract",
+        "note": "Table 2 and Results give a slightly different precision. Fisher’s exact test on the printed counts rounds to the Results value."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Paired tumour samples before chemotherapy and at surgery",
+      "groups": [
+        {
+          "group": "Subtype changed",
+          "numerator": 28,
+          "denominator": 36,
+          "percent": 78
+        },
+        {
+          "group": "Subtype unchanged",
+          "numerator": 11,
+          "denominator": 28,
+          "percent": 39
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.00225
+      }
+    },
+    {
+      "id": "35294223-emt-bl1",
+      "cohort": "p585-paired",
+      "endpoint": "Higher epithelial-to-mesenchymal transition score after chemotherapy",
+      "endpointType": "biomarker",
+      "population": "Pan-Pacific Consortium, residual triple-negative breast cancer with paired specimens",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8939918/",
+        "location": "Results",
+        "text": "An increased EMT score after NST was seen in 78% (28 of 36) of patients whose subtype changed, compared with only 39% (11 of 28) of patients whose subtype did not change (P = .00225; Table 2). Among the patients with a subtype change from BL1 to M, 82% (9 of 11) of patients had increased EMT scores and one patient had a decreased EMT score (Data Supplement)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Paired tumour samples before chemotherapy and at surgery",
+      "groups": [
+        {
+          "group": "BL1 to mesenchymal",
+          "numerator": 9,
+          "denominator": 11,
+          "percent": 82
+        }
+      ]
+    }
+  ]
+}

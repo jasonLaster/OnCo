@@ -242,16 +242,18 @@ function EvidenceApp() {
             <i aria-hidden="true" />
             OnCo
           </a>
-          <a href="/evidence" aria-current={route.view === "claims" ? "page" : undefined}>
-            Claims
-          </a>
-          <a href="/evidence/decisions" aria-current={route.view === "decisions" ? "page" : undefined}>
-            Decisions
-          </a>
-          <a href="/evidence/graph" aria-current={route.view === "graph" ? "page" : undefined}>
-            Graph
-          </a>
-          <a href="/review">Evaluations</a>
+          <div className="nav-links">
+            <a href="/evidence" aria-current={route.view === "claims" ? "page" : undefined}>
+              Claims
+            </a>
+            <a href="/evidence/decisions" aria-current={route.view === "decisions" ? "page" : undefined}>
+              Decisions
+            </a>
+            <a href="/evidence/graph" aria-current={route.view === "graph" ? "page" : undefined}>
+              Graph
+            </a>
+            <a href="/review">Evaluations</a>
+          </div>
           <Copier value={url.href} />
         </nav>
       </header>

@@ -116,6 +116,13 @@ footer {
   font-weight: 560;
 }
 
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-width: 0;
+}
+
 .bar a {
   color: inherit;
 }
@@ -656,6 +663,14 @@ footer a {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
+}
+
+.dossier-bar-title {
+  font-weight: 620;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .dossier-bar-right {
@@ -676,6 +691,8 @@ footer a {
   gap: 6px;
   color: var(--blue);
   font-weight: 560;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .back-btn:hover {
@@ -688,6 +705,8 @@ footer a {
   gap: 6px;
   color: var(--dim);
   font-size: 13px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .stepper button {
@@ -1659,9 +1678,31 @@ details.fold[open] > summary svg {
 
 .u-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
   gap: 16px;
   align-items: start;
+}
+
+.mobile-slice-picker {
+  display: none;
+}
+
+.mobile-slice-picker label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mobile-slice-picker select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #b8b9c2;
+  border-radius: 6px;
+  padding: 10px 11px;
+  font-size: 15px;
+  background: #ffffff;
+  color: var(--ink);
 }
 
 .u-card {
@@ -2148,8 +2189,13 @@ details.fold[open] > summary svg {
   flex-wrap: wrap;
 }
 
+.graph-header-top > div {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .graph-header h1 {
-  font: 520 clamp(28px, 3.2vw, 40px)/1.12 var(--serif);
+  font: 520 clamp(26px, 3.2vw, 40px)/1.12 var(--serif);
   letter-spacing: -0.032em;
   margin-top: 8px;
 }
@@ -2159,6 +2205,8 @@ details.fold[open] > summary svg {
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .graph-picker select,
@@ -2169,6 +2217,7 @@ details.fold[open] > summary svg {
   font-size: 13.5px;
   background: #ffffff;
   color: var(--ink);
+  min-width: 0;
   max-width: 100%;
 }
 
@@ -2187,11 +2236,13 @@ details.fold[open] > summary svg {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--dim);
+  min-width: 0;
 }
 
 .claim-strip select {
-  flex: 1;
-  min-width: 240px;
+  flex: 1 1 220px;
+  min-width: 0;
+  width: 100%;
   font-family: var(--sans);
   text-transform: none;
   letter-spacing: 0;
@@ -2291,16 +2342,16 @@ details.fold[open] > summary svg {
     display: block;
   }
 
-  .workspace.is-decisions .ledger-rail {
-    display: block;
-    border-right: 0;
-    border-bottom: 1px solid var(--hair);
-    padding: 16px 0 20px;
-    width: min(92%, 1120px);
-    margin: auto;
+  .ledger-rail {
+    display: none;
   }
 
-  .ledger-rail {
+  .mobile-slice-picker {
+    display: block;
+    padding: 16px 0 8px;
+  }
+
+  .split-toggle {
     display: none;
   }
 
@@ -2320,24 +2371,39 @@ details.fold[open] > summary svg {
 }
 
 @media (max-width: 760px) {
+  .workspace-wrap,
+  .bar,
+  .bar.is-wide,
+  .shell,
+  .dossier-full,
+  .inspector-pane,
+  footer {
+    width: 92%;
+  }
+
   .u-arg-columns {
     grid-template-columns: 1fr;
   }
 
-  .bar {
-    height: 56px;
-    gap: 16px;
-    font-size: 13px;
+  .hide-mobile {
+    display: none;
   }
 
-  .bar [aria-current="page"] {
-    line-height: 56px;
+  .bar {
+    height: auto;
+    flex-wrap: wrap;
+    row-gap: 0;
+    column-gap: 12px;
+    padding-top: 10px;
+    font-size: 13.5px;
   }
 
   .brand {
     font-size: 22px;
-    padding-right: 14px;
+    border-right: 0;
+    padding-right: 0;
     gap: 7px;
+    height: 36px;
   }
 
   .brand i {
@@ -2348,13 +2414,141 @@ details.fold[open] > summary svg {
       0 5px var(--blue);
   }
 
+  .copy-btn {
+    padding: 6px 8px;
+    font-size: 12.5px;
+  }
+
+  .nav-links {
+    order: 3;
+    flex: 1 0 100%;
+    gap: 18px;
+    border-top: 1px solid var(--hair-soft);
+    margin-top: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-links a {
+    white-space: nowrap;
+    line-height: 42px;
+  }
+
+  .bar [aria-current="page"] {
+    line-height: 42px;
+  }
+
+  .intro {
+    padding: 24px 0 16px;
+  }
+
+  .intro p {
+    font-size: 16px;
+  }
+
   .filters {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .filters select {
-    max-width: none;
+  .search-wrap,
+  .filters select,
+  .extra-filters select,
+  .graph-picker,
+  .graph-picker select,
+  .claim-strip select {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .search-wrap input,
+  .filters select,
+  .extra-filters select,
+  .graph-picker select,
+  .claim-strip select,
+  .mobile-slice-picker select {
+    font-size: 16px;
+  }
+
+  .tools .switch,
+  .dossier-tabs .switch {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+
+  .tools .switch::-webkit-scrollbar,
+  .dossier-tabs .switch::-webkit-scrollbar {
+    display: none;
+  }
+
+  .switch button {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 8px 12px;
+  }
+
+  .dossier-bar {
+    gap: 8px;
+    padding: 12px 0;
+  }
+
+  .dossier-tabs {
+    top: 52px;
+  }
+
+  .stepper button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .u-option {
+    padding: 14px 15px;
+  }
+
+  .u-claim-ref {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    white-space: normal;
+  }
+
+  .trace-strip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .graph-header {
+    padding: 20px 0 14px;
+  }
+
+  .graph-header-top {
+    gap: 12px;
+  }
+
+  .claim-strip label {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .claim-strip select {
+    flex: 0 0 auto;
+  }
+
+  .workspace.is-decisions .dossier-bar-title {
+    display: none;
+  }
+
+  .dossier-bar .count-readout {
+    white-space: nowrap;
   }
 
   .lhead {

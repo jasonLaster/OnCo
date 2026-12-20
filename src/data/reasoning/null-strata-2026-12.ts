@@ -801,6 +801,11 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
       "Exploratory subgroup in the ADMIRAL extended follow-up without multiplicity adjustment; its confidence interval crosses no difference.",
     ),
   ]],
+  ["36008722-os-hr-claim", "36008722-os-hr", [
+    stratum("36008722-os-nonsquamous-hr", "Non-squamous histology", { analysis: exploratory },
+      "Exploratory non-squamous histology subgroup in EMPOWER-Lung-3 with shorter follow-up; its confidence interval crosses no effect.",
+    ),
+  ]],
 ];
 
 /** Run on source slices after the last pool. A restored Convex edition already includes these lines. */

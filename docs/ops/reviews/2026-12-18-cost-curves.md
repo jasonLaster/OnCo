@@ -1417,3 +1417,46 @@ the largest Modal opportunity (`fb-31e9b10077b2327be28c76ae`, awaiting owner).
 returned HTTP 200 at `cecf674e8` (ancestor of `804e20d3a` with 0 `packages/convex-explorer/` changes since). Next full
 2-hour live probe is due at 1:38 PM PT.
 
+## Delta, 20 December 2:00 PM PT
+
+The 1:00 PM to 2:00 PM PT hour ran 246 Modal jobs ($1.5714 est, 56 failed) across Wave 90 pools 646–658 and Audit W90y.
+Two curves remained regressed for the **3rd hour in a row** (`Failed jobs $` at $0.4632 and `Failed share` at 29.5%,
+both down from 12:00 PM PT's $1.0105 / 39.9%), while six curves were **ok** (`Jobs over memory request` fell to 13.8%,
+`Mean job wall seconds` fell to 77.8 s, `Modal $ per job` fell to $0.0064) and `Tokens per verified result` was
+insufficient (no ledger `run` timestamps in the 1:00 PM PT hour; pools 632 and 637–641 recorded between 12:32 and
+12:57 PM PT and landed at `c667a362d`).
+
+| Curve | 12 PM PT | 1 PM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 2.54 | 1.57 | 0.30 | ok (`$ per job` down) |
+| Modal $ per job | 0.0069 | 0.0064 | 0.0119 | ok |
+| Failed jobs $ | 1.01 | 0.46 | 0.01 | regressed (3rd hr, falling; 56 of 246) |
+| Failed share of Modal $ | 39.9% | 29.5% | 3.0% | regressed (3rd hr, falling) |
+| CPU used of requested | 105.5% | 91.9% | 96.4% | ok |
+| Jobs over memory request | 24.1% | 13.8% | 33.7% | ok |
+| Mean job wall seconds | 78.7 | 77.8 | 97.0 | ok |
+| Tokens per verified result | 95,849 | — | 175,692 | insufficient (0 runs in hr) |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Two-step gate fix verified (closed `fb-76a32dca`).** All seven pools launched under the restored two-step gate order
+(pools 650–656) ran Step 1 to exit 0 first and passed Step 2 (`typecheck` + `gates`) on the first try with **0 wasted
+Step 2 jobs** (down from 9 failed `typecheck` + 34 failed `gates` = $0.6648 in 12:00 PM PT). The only failed Step 2
+jobs in 1:00 PM PT were three pre-fix pools (`pool-646`, `pool-647`, `pool-648`: $0.0498 total). Of the $0.4632 failed
+spend, **61.7% ($0.2860)** came from a single one-off mistake: `pool-651` accidentally ran unscoped full-corpus
+`eval.ts` twice (23 min exit 1, then 40 min timeout exit 137) before running the 67 s scoped pool eval. Excluding
+`pool-651`'s unscoped eval runs, failed spend was $0.1772 (14.4%, mostly $0.002–$0.004 Step 1 checks).
+
+**Ledger, budget pace, and biggest opportunities.** All six newly merged pools (`632`, `637–641` at `c667a362d`) carry
+full `assign`/`run`/`merge`, `usage`, and strict `verification` blocks (367 checked results, 469/469 spans matched).
+Estimated Sunday 20 December PT spend is **$5.47** across 742 jobs (`typecheck` 99 jobs = $2.01 = 36.7%), under the $8
+hold / $10 cap (~$2.53 headroom to hold). Routing pools to Codex after the Monday 21 December 9:00 PM PT reset remains
+the largest token opportunity (~38.0M uncached tokens/week, 41.7% share); `@typescript/native-preview` (14 to 38 s)
+remains the largest Modal opportunity (`fb-31e9b10077b2327be28c76ae`, awaiting owner).
+
+**Branches and 2-hour live probe.** Local `main`, `fork/main`, and PR 571 are aligned at `c667a362d` (0/0). Full 2-hour
+live probe green at 2:01 PM PT: `onco.jlast.io/`, `/ops`, and `/build-id.txt` HTTP 200 at `cecf674e8` (ancestor of
+`c667a362d`, 0 `packages/convex-explorer/` changes since); hosted Convex `overview` (94.3 KB), `searchClaims`
+(`pembrolizumab`, 160.9 KB), and `searchEntities` (`breast`, 16.5 KB) all 200; five fixed `aiSearch` questions 5/5
+`ai-gateway` (`google/gemini-2.5-flash`, 2.16–5.89 s, 0/5 fallbacks; HPV no wrong endpoint; ctDNA ok). Next 2-hour live
+probe is due at 4:00 PM PT.
+

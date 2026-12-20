@@ -1,0 +1,1556 @@
+{
+  "41502924": [
+    {
+      "id": "p41502924-pcr",
+      "endpoint": "Pathological complete response (ypT0/Tis ypN0)",
+      "endpointType": "clinical",
+      "population": "Wang and colleagues studied early triple-negative breast cancer at eight centres in China",
+      "cohort": "p41502924",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12768863/",
+        "location": "Results",
+        "text": "Among the 62 efficacy-evaluable patients, 35 patients achieved pCR, meeting the primary endpoint and rendering a pCR rate (ypT0/Tis ypN0) of 56% (95% CI, 43%–69%) (Supplementary Table S1)"
+      },
+      "assessment": "Local pathology at definitive surgery",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "All treated patients",
+          "numerator": 35,
+          "denominator": 62,
+          "percent": 56,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 43,
+            "upper": 69
+          }
+        }
+      ]
+    },
+    {
+      "id": "p41502924-strict",
+      "endpoint": "Pathological complete response (ypT0 ypN0)",
+      "endpointType": "clinical",
+      "population": "Wang and colleagues studied early triple-negative breast cancer at eight centres in China",
+      "cohort": "p41502924",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12768863/",
+        "location": "Results",
+        "text": "Additionally, 27/62 patients achieved pCR based on an alternative definition (ypT0 ypN0), corresponding to a rate of 44% (95% CI, 31%–57%)"
+      },
+      "assessment": "Local pathology at definitive surgery",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "All treated patients",
+          "numerator": 27,
+          "denominator": 62,
+          "percent": 44,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 31,
+            "upper": 57
+          }
+        }
+      ]
+    },
+    {
+      "id": "p41502924-orr",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "population": "Wang and colleagues studied early triple-negative breast cancer at eight centres in China",
+      "cohort": "p41502924",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12768863/",
+        "location": "Results",
+        "text": "The ORR for the neoadjuvant treatment was 77% (48/62; 95% CI, 65%–87%), with a CR achieved in 24% (15/62) of cases"
+      },
+      "assessment": "End of neoadjuvant treatment",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "All treated patients",
+          "numerator": 48,
+          "denominator": 62,
+          "percent": 77,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 65,
+            "upper": 87
+          }
+        }
+      ]
+    },
+    {
+      "id": "p41502924-efs",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "population": "Wang and colleagues studied early triple-negative breast cancer at eight centres in China",
+      "cohort": "p41502924",
+      "groupBasis": "single-group",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12768863/",
+        "location": "Results",
+        "text": "As of the data cutoff date, 11 cases of recurrence and 7 deaths were observed, resulting in a 3-year EFS rate of 82.2% (95% CI, 70.2%–89.7%) and a 3-year OS rate was 87.7% (95% CI, 75.6%–94.0%) (Fig. 3)."
+      },
+      "timeOrigin": "start-of-treatment",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "nAnalysed": 62,
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 30.2,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results",
+        "text": "As of the data cutoff date on September 6, 2024, the median follow-up time was 30.2 months (IQR, 23.8–37.6). All 62 patients who received neoadjuvant treatment underwent surgery"
+      },
+      "groups": [
+        {
+          "group": "All treated patients",
+          "percent": 82.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 70.2,
+            "upper": 89.7
+          }
+        }
+      ]
+    },
+    {
+      "id": "p41502924-os",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Wang and colleagues studied early triple-negative breast cancer at eight centres in China",
+      "cohort": "p41502924",
+      "groupBasis": "single-group",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12768863/",
+        "location": "Results",
+        "text": "As of the data cutoff date, 11 cases of recurrence and 7 deaths were observed, resulting in a 3-year EFS rate of 82.2% (95% CI, 70.2%–89.7%) and a 3-year OS rate was 87.7% (95% CI, 75.6%–94.0%) (Fig. 3)."
+      },
+      "timeOrigin": "start-of-treatment",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "nAnalysed": 62,
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 30.2,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results",
+        "text": "As of the data cutoff date on September 6, 2024, the median follow-up time was 30.2 months (IQR, 23.8–37.6). All 62 patients who received neoadjuvant treatment underwent surgery"
+      },
+      "groups": [
+        {
+          "group": "All treated patients",
+          "percent": 87.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 75.6,
+            "upper": 94
+          }
+        }
+      ],
+      "nEvents": 7
+    },
+    {
+      "id": "p41502924-trae",
+      "endpoint": "Grade 3 or higher treatment-related adverse events",
+      "endpointType": "safety",
+      "population": "Wang and colleagues studied early triple-negative breast cancer at eight centres in China",
+      "cohort": "p41502924",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12768863/",
+        "location": "Results",
+        "text": "As shown in Table 2, treatment-emergent AEs (TEAEs) and treatment-related AEs (TRAEs) were observed in all 62 patients, with 39 (63%) experiencing grade ≥3 TRAEs. Immune-related AEs (irAEs) were reported in 23 (37%) patients, including 3 (5%) cases of grade ≥3 irAEs."
+      },
+      "assessment": "Across the preoperative and postoperative study periods",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "All treated patients",
+          "numerator": 39,
+          "denominator": 62,
+          "percent": 63
+        }
+      ],
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "The incidence rates of grade ≥3 treatment-related adverse events (TRAEs) and grade ≥3 immune-related adverse events (irAEs) were 53% (33/62) and 5% (3/62), respectively.",
+        "note": "Results and Table 2 agree with one another but exceed the abstract count."
+      }
+    },
+    {
+      "id": "p41502924-irae",
+      "endpoint": "Grade 3 or higher immune-related adverse events",
+      "endpointType": "safety",
+      "population": "Wang and colleagues studied early triple-negative breast cancer at eight centres in China",
+      "cohort": "p41502924",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12768863/",
+        "location": "Results",
+        "text": "As shown in Table 2, treatment-emergent AEs (TEAEs) and treatment-related AEs (TRAEs) were observed in all 62 patients, with 39 (63%) experiencing grade ≥3 TRAEs. Immune-related AEs (irAEs) were reported in 23 (37%) patients, including 3 (5%) cases of grade ≥3 irAEs."
+      },
+      "assessment": "Across the preoperative and postoperative study periods",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "All treated patients",
+          "numerator": 3,
+          "denominator": 62,
+          "percent": 5
+        }
+      ]
+    },
+    {
+      "id": "p41502924-response-efs",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "population": "Wang and colleagues studied early triple-negative breast cancer at eight centres in China",
+      "cohort": "p41502924",
+      "groupBasis": "observed-outcome",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12768863/",
+        "location": "Results",
+        "text": "Subgroup analysis indicated a favorable 3-year EFS rate of 94.3% (95% CI, 79.0%–98.5%) among patients who achieved pCR, compared to 66.2% (95% CI, 45.0%–80.8%) among those who did not achieve pCR (Supplementary Figure S3). Additionally, patients who achieved pCR had a 3-year OS rate of 97.1% (95% CI, 81.4%–99.6%), compared to 75.4% (95% CI, 52.8%–88.3%) for the non-pCR patients (Supplementary Figure S4)."
+      },
+      "timeOrigin": "start-of-treatment",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "nAnalysed": 62,
+      "followUp": {
+        "statistic": "median",
+        "value": 30.2,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results",
+        "text": "As of the data cutoff date on September 6, 2024, the median follow-up time was 30.2 months (IQR, 23.8–37.6). All 62 patients who received neoadjuvant treatment underwent surgery"
+      },
+      "groups": [
+        {
+          "group": "Pathological complete response",
+          "percent": 94.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 79,
+            "upper": 98.5
+          }
+        },
+        {
+          "group": "Residual disease",
+          "percent": 66.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 45,
+            "upper": 80.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "p41502924-response-os",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Wang and colleagues studied early triple-negative breast cancer at eight centres in China",
+      "cohort": "p41502924",
+      "groupBasis": "observed-outcome",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12768863/",
+        "location": "Results",
+        "text": "Subgroup analysis indicated a favorable 3-year EFS rate of 94.3% (95% CI, 79.0%–98.5%) among patients who achieved pCR, compared to 66.2% (95% CI, 45.0%–80.8%) among those who did not achieve pCR (Supplementary Figure S3). Additionally, patients who achieved pCR had a 3-year OS rate of 97.1% (95% CI, 81.4%–99.6%), compared to 75.4% (95% CI, 52.8%–88.3%) for the non-pCR patients (Supplementary Figure S4)."
+      },
+      "timeOrigin": "start-of-treatment",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "nAnalysed": 62,
+      "followUp": {
+        "statistic": "median",
+        "value": 30.2,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results",
+        "text": "As of the data cutoff date on September 6, 2024, the median follow-up time was 30.2 months (IQR, 23.8–37.6). All 62 patients who received neoadjuvant treatment underwent surgery"
+      },
+      "groups": [
+        {
+          "group": "Pathological complete response",
+          "percent": 97.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 81.4,
+            "upper": 99.6
+          }
+        },
+        {
+          "group": "Residual disease",
+          "percent": 75.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 52.8,
+            "upper": 88.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "p41502924-n3",
+      "endpoint": "Pathological complete response (ypT0/Tis ypN0)",
+      "endpointType": "clinical",
+      "population": "cTRIO with N3 disease",
+      "cohort": "p41502924-nodal",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12768863/",
+        "location": "Results",
+        "text": "Notably, patients with N3 status exhibited a pCR rate of 33% (3/9) (Fig. 2)."
+      },
+      "assessment": "Among 149",
+      "subgroup": {
+        "definition": "N3 disease",
+        "basis": "measured-characteristic"
+      },
+      "groups": [
+        {
+          "group": "All treated patients",
+          "numerator": 3,
+          "denominator": 9,
+          "percent": 33
+        }
+      ]
+    }
+  ],
+  "41259056": [
+    {
+      "id": "p41259056-pcr",
+      "endpoint": "Pathological complete response at surgery",
+      "endpointType": "clinical",
+      "population": "Satterfield and colleagues reviewed stage II or III triple-negative or hormone receptor-low breast cancer at one centre",
+      "cohort": "p41259056",
+      "groupBasis": "received-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12640116/",
+        "location": "Table 2",
+        "text": "Pathological CR at surgery | 24 (47.1) | 29 (70.7) | 53 (57.6) | 0.03"
+      },
+      "assessment": "Surgical pathology allowing residual in situ disease",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Outcome | Weekly regimen (n = 51) | Three-week regimen (n = 41) | Overall (n = 92) | P-value"
+      },
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Weekly carboplatin",
+          "numerator": 24,
+          "denominator": 51,
+          "percent": 47.1
+        },
+        {
+          "group": "Three-weekly carboplatin",
+          "numerator": 29,
+          "denominator": 41,
+          "percent": 70.7
+        }
+      ],
+      "hypothesisTest": {
+        "test": "Fisher’s exact test",
+        "pValue": 0.03
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "Patients in the every three-week carboplatin group were more likely to achieve a pCR at time of definitive surgery compared to those in the weekly group (70.7% vs. 47.1%, P = 0.003).",
+        "note": "The two-sided Fisher test reproduces Table 2 after rounding. The abstract percentage for the three-week schedule also disagrees with the counts."
+      }
+    },
+    {
+      "id": "p41259056-neut",
+      "endpoint": "Grade 3 or 4 neutropenia during carboplatin, paclitaxel and pembrolizumab",
+      "endpointType": "safety",
+      "population": "Satterfield and colleagues reviewed stage II or III triple-negative or hormone receptor-low breast cancer at one centre",
+      "cohort": "p41259056",
+      "groupBasis": "received-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12640116/",
+        "location": "Table 5",
+        "text": "Any grade 3/4 neutropenia during carboplatin and paclitaxel with pembrolizumab | 21 (41.2) | 20 (48.8) | 41 (44.6) | 0.53"
+      },
+      "assessment": "During neoadjuvant therapy",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Toxicities | Weekly regimen (n = 51) | Q21 day regimen (n = 41) | Overall (n = 92) | P-value"
+      },
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Weekly carboplatin",
+          "numerator": 21,
+          "denominator": 51,
+          "percent": 41.2
+        },
+        {
+          "group": "Three-weekly carboplatin",
+          "numerator": 20,
+          "denominator": 41,
+          "percent": 48.8
+        }
+      ],
+      "hypothesisTest": {
+        "test": "Fisher’s exact test",
+        "pValue": 0.53
+      }
+    },
+    {
+      "id": "p41259056-ac",
+      "endpoint": "Grade 3 or 4 neutropenia during doxorubicin and cyclophosphamide",
+      "endpointType": "safety",
+      "population": "Satterfield and colleagues reviewed stage II or III triple-negative or hormone receptor-low breast cancer at one centre",
+      "cohort": "p41259056",
+      "groupBasis": "received-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12640116/",
+        "location": "Table 5",
+        "text": "Any grade 3/4 neutropenia during AC | 14 (27.5) | 8 (19.5) | 22 (23.9) | 0.46"
+      },
+      "assessment": "During neoadjuvant therapy",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Toxicities | Weekly regimen (n = 51) | Q21 day regimen (n = 41) | Overall (n = 92) | P-value"
+      },
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Weekly carboplatin",
+          "numerator": 14,
+          "denominator": 51,
+          "percent": 27.5
+        },
+        {
+          "group": "Three-weekly carboplatin",
+          "numerator": 8,
+          "denominator": 41,
+          "percent": 19.5
+        }
+      ],
+      "hypothesisTest": {
+        "test": "Fisher’s exact test",
+        "pValue": 0.46
+      }
+    },
+    {
+      "id": "p41259056-hsr",
+      "endpoint": "Infusion hypersensitivity reaction",
+      "endpointType": "safety",
+      "population": "Satterfield and colleagues reviewed stage II or III triple-negative or hormone receptor-low breast cancer at one centre",
+      "cohort": "p41259056",
+      "groupBasis": "received-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12640116/",
+        "location": "Table 5",
+        "text": "HSR at any time | 10 (19.6) | 2 (4.9) | 12 (13.0) | 0.06"
+      },
+      "assessment": "During neoadjuvant therapy",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Toxicities | Weekly regimen (n = 51) | Q21 day regimen (n = 41) | Overall (n = 92) | P-value"
+      },
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Weekly carboplatin",
+          "numerator": 10,
+          "denominator": 51,
+          "percent": 19.6
+        },
+        {
+          "group": "Three-weekly carboplatin",
+          "numerator": 2,
+          "denominator": 41,
+          "percent": 4.9
+        }
+      ],
+      "hypothesisTest": {
+        "test": "Fisher’s exact test",
+        "pValue": 0.06
+      }
+    },
+    {
+      "id": "p41259056-chemo",
+      "endpoint": "Delay longer than a week due to carboplatin or paclitaxel toxicity",
+      "endpointType": "safety",
+      "population": "Satterfield and colleagues reviewed stage II or III triple-negative or hormone receptor-low breast cancer at one centre",
+      "cohort": "p41259056",
+      "groupBasis": "received-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12640116/",
+        "location": "Table 4",
+        "text": "Delay >7d due to toxicity from carboplatin or paclitaxel | 12 (23.5) | 10 (24.4) | 22 (23.9) | 0.99"
+      },
+      "assessment": "During neoadjuvant therapy",
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Outcome | Weekly regimen (n = 51) | Q21 day regimen (n = 41) | Overall (n = 92) | P-value"
+      },
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Weekly carboplatin",
+          "numerator": 12,
+          "denominator": 51,
+          "percent": 23.5
+        },
+        {
+          "group": "Three-weekly carboplatin",
+          "numerator": 10,
+          "denominator": 41,
+          "percent": 24.4
+        }
+      ],
+      "sourceConflict": {
+        "location": "Table 4",
+        "text": "Delay >7d due to toxicity from carboplatin or paclitaxel | 12 (23.5) | 10 (24.4) | 22 (23.9) | 0.99",
+        "note": "The two-sided Fisher test gives unity for these counts. The printed P value is omitted from the structured test."
+      }
+    },
+    {
+      "id": "p41259056-immune",
+      "endpoint": "Delay longer than a week due to pembrolizumab toxicity",
+      "endpointType": "safety",
+      "population": "Satterfield and colleagues reviewed stage II or III triple-negative or hormone receptor-low breast cancer at one centre",
+      "cohort": "p41259056",
+      "groupBasis": "received-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12640116/",
+        "location": "Table 4",
+        "text": "Delay >7d due to toxicity from pembrolizumab | 12 (23.5) | 6 (14.6) | 18 (19.6) | 0.31"
+      },
+      "assessment": "During neoadjuvant therapy",
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Outcome | Weekly regimen (n = 51) | Q21 day regimen (n = 41) | Overall (n = 92) | P-value"
+      },
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Weekly carboplatin",
+          "numerator": 12,
+          "denominator": 51,
+          "percent": 23.5
+        },
+        {
+          "group": "Three-weekly carboplatin",
+          "numerator": 6,
+          "denominator": 41,
+          "percent": 14.6
+        }
+      ],
+      "hypothesisTest": {
+        "test": "Fisher’s exact test",
+        "pValue": 0.31
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "Although any delay of greater than 7 days due to chemotherapy toxicities were similar between groups, numerically more patients in the weekly carboplatin group experienced treatment delays due to immunotherapy-related toxicities than every three-week carboplatin group (23.5% vs. 14.6%, P = 0.99).",
+        "note": "The counts reproduce the table P value, not the prose."
+      }
+    },
+    {
+      "id": "p41259056-dose",
+      "endpoint": "Carboplatin or paclitaxel dose reduction due to toxicity",
+      "endpointType": "safety",
+      "population": "Satterfield and colleagues reviewed stage II or III triple-negative or hormone receptor-low breast cancer at one centre",
+      "cohort": "p41259056",
+      "groupBasis": "received-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12640116/",
+        "location": "Table 4",
+        "text": "Dose reduction of carboplatin or paclitaxel due to toxicity | 18 (35.3) | 11 (26.8) | 29 (31.5) | 0.50"
+      },
+      "assessment": "During neoadjuvant therapy",
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Outcome | Weekly regimen (n = 51) | Q21 day regimen (n = 41) | Overall (n = 92) | P-value"
+      },
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Weekly carboplatin",
+          "numerator": 18,
+          "denominator": 51,
+          "percent": 35.3
+        },
+        {
+          "group": "Three-weekly carboplatin",
+          "numerator": 11,
+          "denominator": 41,
+          "percent": 26.8
+        }
+      ],
+      "hypothesisTest": {
+        "test": "Fisher’s exact test",
+        "pValue": 0.5
+      }
+    },
+    {
+      "id": "p41259056-adjusted",
+      "endpoint": "Pathological complete response at surgery",
+      "endpointType": "clinical",
+      "population": "Satterfield and colleagues reviewed stage II or III triple-negative or hormone receptor-low breast cancer at one centre",
+      "cohort": "p41259056",
+      "groupBasis": "received-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12640116/",
+        "location": "Table 3",
+        "text": "Three-week | 4.59 (1.50-14.04)"
+      },
+      "measure": "odds-ratio",
+      "group": "Three-weekly carboplatin",
+      "referenceGroup": "Weekly carboplatin",
+      "estimate": 4.59,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.5,
+        "upper": 14.04
+      },
+      "adjustment": "adjusted",
+      "context": {
+        "location": "Results",
+        "text": "In a multivariable mixed effects model counting for repeated measures, the regimen showed a significant association with pCR rate, and the association remained significant after adjusting for age group, grade, stage, and tumor size (unadjusted: P = 0.02; adjusted for age, grade, tumor size, clinical stage: P = 0.008)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.008
+      }
+    }
+  ],
+  "41203648": [
+    {
+      "id": "p41203648-orr",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "population": "Ni and colleagues reviewed four centres treating hormone receptor-negative, HER2-low metastatic breast cancer",
+      "cohort": "p41203648",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12594972/",
+        "location": "Results",
+        "text": "In the overall population, 23 (35.9%) patients achieved PR, 25 (39.1%) had SD, and 16 (25%) experienced PD, resulting an ORR of 35.9% and a DCR of 75% (Table 2)."
+      },
+      "assessment": "Retrospective RECIST assessment of best response",
+      "context": {
+        "location": "Results",
+        "text": "Between May 2022 and May 2025, a total of 64 patients were included in this study."
+      },
+      "groups": [
+        {
+          "group": "All treated patients",
+          "numerator": 23,
+          "denominator": 64,
+          "percent": 35.9
+        }
+      ]
+    },
+    {
+      "id": "p41203648-dcr",
+      "endpoint": "Disease control",
+      "endpointType": "clinical",
+      "population": "Ni and colleagues reviewed four centres treating hormone receptor-negative, HER2-low metastatic breast cancer",
+      "cohort": "p41203648",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12594972/",
+        "location": "Results",
+        "text": "In the overall population, 23 (35.9%) patients achieved PR, 25 (39.1%) had SD, and 16 (25%) experienced PD, resulting an ORR of 35.9% and a DCR of 75% (Table 2)."
+      },
+      "assessment": "Best response",
+      "context": {
+        "location": "Results",
+        "text": "Between May 2022 and May 2025, a total of 64 patients were included in this study."
+      },
+      "groups": [
+        {
+          "group": "All treated patients",
+          "denominator": 64,
+          "percent": 75
+        }
+      ]
+    },
+    {
+      "id": "p41203648-ae",
+      "endpoint": "Grade 3 or 4 adverse events",
+      "endpointType": "safety",
+      "population": "Ni and colleagues reviewed four centres treating hormone receptor-negative, HER2-low metastatic breast cancer",
+      "cohort": "p41203648",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12594972/",
+        "location": "Results",
+        "text": "Among the 64 patients, 93.8% experienced at least one AE, and grade 3/4 AEs occurred in 14.1%."
+      },
+      "assessment": "During treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "All treated patients",
+          "denominator": 64,
+          "percent": 14.1
+        }
+      ]
+    },
+    {
+      "id": "p41203648-stop",
+      "endpoint": "Treatment discontinuation due to grade 3 or 4 adverse events",
+      "endpointType": "safety",
+      "population": "Ni and colleagues reviewed four centres treating hormone receptor-negative, HER2-low metastatic breast cancer",
+      "cohort": "p41203648",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12594972/",
+        "location": "Results",
+        "text": "Treatment was discontinued in 53 (82.8%) patients, primarily due to disease progression (n = 50), followed by grade 3/4 AEs (n = 2), and loss to follow-up (n = 1)"
+      },
+      "assessment": "Through follow-up",
+      "context": {
+        "location": "Results",
+        "text": "Between May 2022 and May 2025, a total of 64 patients were included in this study."
+      },
+      "groups": [
+        {
+          "group": "All treated patients",
+          "numerator": 2,
+          "denominator": 64
+        }
+      ]
+    },
+    {
+      "id": "p41203648-ild",
+      "endpoint": "Drug-related interstitial lung disease",
+      "endpointType": "safety",
+      "population": "Ni and colleagues reviewed four centres treating hormone receptor-negative, HER2-low metastatic breast cancer",
+      "cohort": "p41203648",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12594972/",
+        "location": "Results",
+        "text": "Drug-related interstitial lung disease (ILD) occurred in three patients (4.7%), including one case of grade 3 ILD that required hospitalization for steroid treatment."
+      },
+      "assessment": "During treatment",
+      "context": {
+        "location": "Results",
+        "text": "Between May 2022 and May 2025, a total of 64 patients were included in this study."
+      },
+      "groups": [
+        {
+          "group": "All treated patients",
+          "denominator": 64,
+          "percent": 4.7
+        }
+      ]
+    },
+    {
+      "id": "p41203648-all-pfs",
+      "endpoint": "Real-world progression-free survival",
+      "endpointType": "clinical",
+      "population": "Ni and colleagues reviewed four centres treating hormone receptor-negative, HER2-low metastatic breast cancer",
+      "cohort": "p41203648",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12594972/",
+        "location": "Results",
+        "text": "After a median follow-up of 19.5 months (95% CI: 14.5–21.5 months), the median rwPFS and OS in the whole cohort were 5.0 and 14.9 months, respectively (Fig. 1)."
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 64,
+      "context": {
+        "location": "Results",
+        "text": "Between May 2022 and May 2025, a total of 64 patients were included in this study. … A total of 31 (48.4%) deaths were recorded"
+      },
+      "groups": [
+        {
+          "group": "All treated patients",
+          "median": 5
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 19.5,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "p41203648-all-os",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Ni and colleagues reviewed four centres treating hormone receptor-negative, HER2-low metastatic breast cancer",
+      "cohort": "p41203648",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12594972/",
+        "location": "Results",
+        "text": "After a median follow-up of 19.5 months (95% CI: 14.5–21.5 months), the median rwPFS and OS in the whole cohort were 5.0 and 14.9 months, respectively (Fig. 1)."
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 64,
+      "context": {
+        "location": "Results",
+        "text": "Between May 2022 and May 2025, a total of 64 patients were included in this study. … A total of 31 (48.4%) deaths were recorded"
+      },
+      "groups": [
+        {
+          "group": "All treated patients",
+          "median": 14.9
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 19.5,
+        "unit": "months"
+      },
+      "nEvents": 31
+    },
+    {
+      "id": "p41203648-ihc-pfs",
+      "endpoint": "Real-world progression-free survival",
+      "endpointType": "clinical",
+      "population": "Ni and colleagues reviewed four centres treating hormone receptor-negative, HER2-low metastatic breast cancer",
+      "cohort": "p41203648",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12594972/",
+        "location": "Results",
+        "text": "Subgroup analysis showed patients with HER2 2+ had significantly longer median rwPFS than those with HER2 1+ (6.0 vs. 3.9 months; HR: 0.54, 95% CI: 0.31–0.96, P = 0.020), though the OS did not differ significantly (18.1 vs. 14.0 months; HR. 0.65, 95% CI: 0.32–1.33, P = 0.220) (Fig. 2a, b, Supplementary Table 2)."
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 64,
+      "context": {
+        "location": "Results",
+        "text": "Between May 2022 and May 2025, a total of 64 patients were included in this study. … After a median follow-up of 19.5 months (95% CI: 14.5–21.5 months)"
+      },
+      "groups": [
+        {
+          "group": "IHC 2+",
+          "median": 6
+        },
+        {
+          "group": "IHC 1+",
+          "median": 3.9
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 19.5,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "p41203648-ihc-os",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Ni and colleagues reviewed four centres treating hormone receptor-negative, HER2-low metastatic breast cancer",
+      "cohort": "p41203648",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12594972/",
+        "location": "Results",
+        "text": "Subgroup analysis showed patients with HER2 2+ had significantly longer median rwPFS than those with HER2 1+ (6.0 vs. 3.9 months; HR: 0.54, 95% CI: 0.31–0.96, P = 0.020), though the OS did not differ significantly (18.1 vs. 14.0 months; HR. 0.65, 95% CI: 0.32–1.33, P = 0.220) (Fig. 2a, b, Supplementary Table 2)."
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 64,
+      "context": {
+        "location": "Results",
+        "text": "Between May 2022 and May 2025, a total of 64 patients were included in this study. … After a median follow-up of 19.5 months (95% CI: 14.5–21.5 months)"
+      },
+      "groups": [
+        {
+          "group": "IHC 2+",
+          "median": 18.1
+        },
+        {
+          "group": "IHC 1+",
+          "median": 14
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 19.5,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "p41203648-brain-pfs",
+      "endpoint": "Real-world progression-free survival",
+      "endpointType": "clinical",
+      "population": "Ni and colleagues reviewed four centres treating hormone receptor-negative, HER2-low metastatic breast cancer",
+      "cohort": "p41203648",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12594972/",
+        "location": "Results",
+        "text": "Patients with BM had shorter rwPFS (3.6 vs. 5.6 months; HR: 2.57, 95% CI: 0.97–6.82, P = 0.004) and OS (8.6 vs. 15.7 months; HR: 2.44, 95% CI: 0.78–7.65, P = 0.030) compared to those without BM (Fig. 2c, d, Supplementary Table 2)."
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 64,
+      "context": {
+        "location": "Results",
+        "text": "Between May 2022 and May 2025, a total of 64 patients were included in this study. … After a median follow-up of 19.5 months (95% CI: 14.5–21.5 months)"
+      },
+      "groups": [
+        {
+          "group": "Brain metastases",
+          "median": 3.6
+        },
+        {
+          "group": "No brain metastases",
+          "median": 5.6
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 19.5,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "p41203648-brain-os",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Ni and colleagues reviewed four centres treating hormone receptor-negative, HER2-low metastatic breast cancer",
+      "cohort": "p41203648",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12594972/",
+        "location": "Results",
+        "text": "Patients with BM had shorter rwPFS (3.6 vs. 5.6 months; HR: 2.57, 95% CI: 0.97–6.82, P = 0.004) and OS (8.6 vs. 15.7 months; HR: 2.44, 95% CI: 0.78–7.65, P = 0.030) compared to those without BM (Fig. 2c, d, Supplementary Table 2)."
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 64,
+      "context": {
+        "location": "Results",
+        "text": "Between May 2022 and May 2025, a total of 64 patients were included in this study. … After a median follow-up of 19.5 months (95% CI: 14.5–21.5 months)"
+      },
+      "groups": [
+        {
+          "group": "Brain metastases",
+          "median": 8.6
+        },
+        {
+          "group": "No brain metastases",
+          "median": 15.7
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 19.5,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "p41203648-prior-pfs",
+      "endpoint": "Real-world progression-free survival",
+      "endpointType": "clinical",
+      "population": "Ni and colleagues reviewed four centres treating hormone receptor-negative, HER2-low metastatic breast cancer",
+      "cohort": "p41203648",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12594972/",
+        "location": "Results",
+        "text": "Similarly, prior exposure to Trop-2 ADC was associated with inferior rwPFS (3.1 vs. 5.5 months; HR: 2.51, 95% CI: 0.91–6.93, P = 0.020) and OS (11.1 vs. 15.7 months; HR: 2.46, 95% CI: 0.78–7.73, P = 0.030) compared to Trop-2 ADC-naïve patients (Fig. 2e, f, Supplementary Table 2)."
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 64,
+      "context": {
+        "location": "Results",
+        "text": "Between May 2022 and May 2025, a total of 64 patients were included in this study. … After a median follow-up of 19.5 months (95% CI: 14.5–21.5 months)"
+      },
+      "groups": [
+        {
+          "group": "Prior Trop-2 ADC",
+          "median": 3.1
+        },
+        {
+          "group": "No prior Trop-2 ADC",
+          "median": 5.5
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 19.5,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "p41203648-prior-os",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Ni and colleagues reviewed four centres treating hormone receptor-negative, HER2-low metastatic breast cancer",
+      "cohort": "p41203648",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12594972/",
+        "location": "Results",
+        "text": "Similarly, prior exposure to Trop-2 ADC was associated with inferior rwPFS (3.1 vs. 5.5 months; HR: 2.51, 95% CI: 0.91–6.93, P = 0.020) and OS (11.1 vs. 15.7 months; HR: 2.46, 95% CI: 0.78–7.73, P = 0.030) compared to Trop-2 ADC-naïve patients (Fig. 2e, f, Supplementary Table 2)."
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 64,
+      "context": {
+        "location": "Results",
+        "text": "Between May 2022 and May 2025, a total of 64 patients were included in this study. … After a median follow-up of 19.5 months (95% CI: 14.5–21.5 months)"
+      },
+      "groups": [
+        {
+          "group": "Prior Trop-2 ADC",
+          "median": 11.1
+        },
+        {
+          "group": "No prior Trop-2 ADC",
+          "median": 15.7
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 19.5,
+        "unit": "months"
+      }
+    }
+  ],
+  "40532362": [
+    {
+      "id": "p40532362-pos-pfs",
+      "endpoint": "Real-world progression-free survival",
+      "endpointType": "clinical",
+      "population": "Tarantino, HER2-positive metastatic breast cancer",
+      "cohort": "p40532362-pos",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212133/",
+        "location": "Results",
+        "text": "In the overall population with HER2-positive disease, median rwPFS and OS were 12.3 months and 24.6 months, respectively"
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 884,
+      "context": {
+        "location": "Results",
+        "text": "In total, 884 patients (59.3%) had HER2-positive MBC, 487 (32.7%) had HR-positive/HER2-negative disease, and 119 (8%) had HR-negative/HER2-negative (i.e. triple-negative) disease."
+      },
+      "groups": [
+        {
+          "group": "Trastuzumab deruxtecan",
+          "median": 12.3
+        }
+      ],
+      "subgroup": {
+        "definition": "HER2-positive metastatic breast cancer",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p40532362-pos-os",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Tarantino, HER2-positive metastatic breast cancer",
+      "cohort": "p40532362-pos",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212133/",
+        "location": "Results",
+        "text": "In the overall population with HER2-positive disease, median rwPFS and OS were 12.3 months and 24.6 months, respectively"
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 884,
+      "context": {
+        "location": "Results",
+        "text": "In total, 884 patients (59.3%) had HER2-positive MBC, 487 (32.7%) had HR-positive/HER2-negative disease, and 119 (8%) had HR-negative/HER2-negative (i.e. triple-negative) disease."
+      },
+      "groups": [
+        {
+          "group": "Trastuzumab deruxtecan",
+          "median": 24.6
+        }
+      ],
+      "subgroup": {
+        "definition": "HER2-positive metastatic breast cancer",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p40532362-hr-pfs",
+      "endpoint": "Real-world progression-free survival",
+      "endpointType": "clinical",
+      "population": "Tarantino, hormone receptor-positive, HER2-negative metastatic breast cancer",
+      "cohort": "p40532362-hr",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212133/",
+        "location": "Results",
+        "text": "Patients with HR-positive/HER2-negative disease had longer median rwPFS (7.6 months) and OS (15.5 months) compared with patients with triple-negative disease, who experienced a median rwPFS of 4.3 months and OS of 10.4 months"
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 487,
+      "context": {
+        "location": "Results",
+        "text": "In total, 884 patients (59.3%) had HER2-positive MBC, 487 (32.7%) had HR-positive/HER2-negative disease, and 119 (8%) had HR-negative/HER2-negative (i.e. triple-negative) disease."
+      },
+      "groups": [
+        {
+          "group": "Trastuzumab deruxtecan",
+          "median": 7.6
+        }
+      ],
+      "subgroup": {
+        "definition": "hormone receptor-positive, HER2-negative metastatic breast cancer",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p40532362-hr-os",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Tarantino, hormone receptor-positive, HER2-negative metastatic breast cancer",
+      "cohort": "p40532362-hr",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212133/",
+        "location": "Results",
+        "text": "Patients with HR-positive/HER2-negative disease had longer median rwPFS (7.6 months) and OS (15.5 months) compared with patients with triple-negative disease, who experienced a median rwPFS of 4.3 months and OS of 10.4 months"
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 487,
+      "context": {
+        "location": "Results",
+        "text": "In total, 884 patients (59.3%) had HER2-positive MBC, 487 (32.7%) had HR-positive/HER2-negative disease, and 119 (8%) had HR-negative/HER2-negative (i.e. triple-negative) disease."
+      },
+      "groups": [
+        {
+          "group": "Trastuzumab deruxtecan",
+          "median": 15.5
+        }
+      ],
+      "subgroup": {
+        "definition": "hormone receptor-positive, HER2-negative metastatic breast cancer",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p40532362-tn-pfs",
+      "endpoint": "Real-world progression-free survival",
+      "endpointType": "clinical",
+      "population": "Tarantino, triple-negative metastatic breast cancer",
+      "cohort": "p40532362-tn",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212133/",
+        "location": "Results",
+        "text": "Patients with HR-positive/HER2-negative disease had longer median rwPFS (7.6 months) and OS (15.5 months) compared with patients with triple-negative disease, who experienced a median rwPFS of 4.3 months and OS of 10.4 months"
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 119,
+      "context": {
+        "location": "Results",
+        "text": "In total, 884 patients (59.3%) had HER2-positive MBC, 487 (32.7%) had HR-positive/HER2-negative disease, and 119 (8%) had HR-negative/HER2-negative (i.e. triple-negative) disease."
+      },
+      "groups": [
+        {
+          "group": "Trastuzumab deruxtecan",
+          "median": 4.3
+        }
+      ],
+      "subgroup": {
+        "definition": "triple-negative metastatic breast cancer",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p40532362-tn-os",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Tarantino, triple-negative metastatic breast cancer",
+      "cohort": "p40532362-tn",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212133/",
+        "location": "Results",
+        "text": "Patients with HR-positive/HER2-negative disease had longer median rwPFS (7.6 months) and OS (15.5 months) compared with patients with triple-negative disease, who experienced a median rwPFS of 4.3 months and OS of 10.4 months"
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 119,
+      "context": {
+        "location": "Results",
+        "text": "In total, 884 patients (59.3%) had HER2-positive MBC, 487 (32.7%) had HR-positive/HER2-negative disease, and 119 (8%) had HR-negative/HER2-negative (i.e. triple-negative) disease."
+      },
+      "groups": [
+        {
+          "group": "Trastuzumab deruxtecan",
+          "median": 10.4
+        }
+      ],
+      "subgroup": {
+        "definition": "triple-negative metastatic breast cancer",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p40532362-sg-pfs",
+      "endpoint": "Real-world progression-free survival",
+      "endpointType": "clinical",
+      "population": "Tarantino, triple-negative metastatic breast cancer",
+      "cohort": "p40532362-tn",
+      "groupBasis": "received-treatment",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212133/",
+        "location": "Results",
+        "text": "Median rwPFS was 3.4 months for patients with prior SG versus 5.7 months for patients without prior SG (hazard ratio = 1.9, P = 0.009) (Figure 4A). OS was also significantly shorter among patients with prior receipt of SG versus patients who had not received SG before T-DXd (9.0 months versus 14.5 months, hazard ratio = 2.3, P = 0.002) (Figure 4B)."
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 119,
+      "context": {
+        "location": "Results",
+        "text": "Among all patients with triple-negative MBC included in our study (n = 119), 58 (48.7%) had received prior SG."
+      },
+      "groups": [
+        {
+          "group": "Prior sacituzumab govitecan",
+          "median": 3.4
+        },
+        {
+          "group": "No prior sacituzumab govitecan",
+          "median": 5.7
+        }
+      ]
+    },
+    {
+      "id": "p40532362-sg-os",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Tarantino, triple-negative metastatic breast cancer",
+      "cohort": "p40532362-tn",
+      "groupBasis": "received-treatment",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212133/",
+        "location": "Results",
+        "text": "Median rwPFS was 3.4 months for patients with prior SG versus 5.7 months for patients without prior SG (hazard ratio = 1.9, P = 0.009) (Figure 4A). OS was also significantly shorter among patients with prior receipt of SG versus patients who had not received SG before T-DXd (9.0 months versus 14.5 months, hazard ratio = 2.3, P = 0.002) (Figure 4B)."
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 119,
+      "context": {
+        "location": "Results",
+        "text": "Among all patients with triple-negative MBC included in our study (n = 119), 58 (48.7%) had received prior SG."
+      },
+      "groups": [
+        {
+          "group": "Prior sacituzumab govitecan",
+          "median": 9
+        },
+        {
+          "group": "No prior sacituzumab govitecan",
+          "median": 14.5
+        }
+      ]
+    },
+    {
+      "id": "p40532362-brca",
+      "endpoint": "Real-world progression-free survival",
+      "endpointType": "clinical",
+      "population": "Tarantino, known BRCA status",
+      "cohort": "p40532362-brca",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212133/",
+        "location": "Results",
+        "text": "Median rwPFS with T-DXd was 7.8 months for patients with BRCA mutations versus 9.2 months for patients without BRCA mutations (hazard ratio 1.40, P = 0.02)"
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 1098,
+      "context": {
+        "location": "Results",
+        "text": "The BRCA status was known for 1098 patients in our study; of these, 91 (8.3%) were found to harbor BRCA1 or 2 mutations, including 40 having germline and 51 having somatic mutations"
+      },
+      "groups": [
+        {
+          "group": "BRCA mutation",
+          "median": 7.8
+        },
+        {
+          "group": "No BRCA mutation",
+          "median": 9.2
+        }
+      ]
+    },
+    {
+      "id": "p40532362-pdl",
+      "endpoint": "Real-world progression-free survival",
+      "endpointType": "clinical",
+      "population": "Tarantino, known PDL status",
+      "cohort": "p40532362-pdl",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212133/",
+        "location": "Results",
+        "text": "Median rwPFS with T-DXd was 12.6 months for patients with PD-L1-positive versus 6.9 months for patients with PD-L1-negative disease (hazard ratio 0.70, P = 0.31)"
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 149,
+      "context": {
+        "location": "Results",
+        "text": "Among 149 patients with available PD-L1 CPS status, 18 had PD-L1-positive disease (CPS ≥10)"
+      },
+      "groups": [
+        {
+          "group": "PD-L1 positive",
+          "median": 12.6
+        },
+        {
+          "group": "PD-L1 negative",
+          "median": 6.9
+        }
+      ]
+    },
+    {
+      "id": "p40532362-sg-hr-0",
+      "endpoint": "Real-world progression-free survival",
+      "endpointType": "clinical",
+      "population": "Tarantino, triple-negative metastatic breast cancer",
+      "cohort": "p40532362-tn",
+      "groupBasis": "received-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212133/",
+        "location": "Results",
+        "text": "Median rwPFS was 3.4 months for patients with prior SG versus 5.7 months for patients without prior SG (hazard ratio = 1.9, P = 0.009) (Figure 4A). OS was also significantly shorter among patients with prior receipt of SG versus patients who had not received SG before T-DXd (9.0 months versus 14.5 months, hazard ratio = 2.3, P = 0.002) (Figure 4B)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Prior sacituzumab govitecan",
+      "referenceGroup": "No prior sacituzumab govitecan",
+      "estimate": 1.9,
+      "adjustment": "adjusted",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.009
+      },
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 119,
+      "context": {
+        "location": "Results",
+        "text": "Among all patients with triple-negative MBC included in our study (n = 119), 58 (48.7%) had received prior SG."
+      }
+    },
+    {
+      "id": "p40532362-sg-hr-1",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Tarantino, triple-negative metastatic breast cancer",
+      "cohort": "p40532362-tn",
+      "groupBasis": "received-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212133/",
+        "location": "Results",
+        "text": "Median rwPFS was 3.4 months for patients with prior SG versus 5.7 months for patients without prior SG (hazard ratio = 1.9, P = 0.009) (Figure 4A). OS was also significantly shorter among patients with prior receipt of SG versus patients who had not received SG before T-DXd (9.0 months versus 14.5 months, hazard ratio = 2.3, P = 0.002) (Figure 4B)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Prior sacituzumab govitecan",
+      "referenceGroup": "No prior sacituzumab govitecan",
+      "estimate": 2.3,
+      "adjustment": "adjusted",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.002
+      },
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 119,
+      "context": {
+        "location": "Results",
+        "text": "Among all patients with triple-negative MBC included in our study (n = 119), 58 (48.7%) had received prior SG."
+      }
+    },
+    {
+      "id": "p40532362-line",
+      "endpoint": "Real-world progression-free survival",
+      "endpointType": "clinical",
+      "population": "Tarantino, HER2-positive metastatic breast cancer",
+      "cohort": "p40532362-pos",
+      "groupBasis": "received-treatment",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12212133/",
+        "location": "Results",
+        "text": "Significantly longer rwPFS was observed among patients with HER2-positive disease receiving T-DXd in earlier LOT, with the longest median rwPFS of 14.9 months seen in LOT 1 or 2, followed by 14.5 months in LOT 3, 11.7 months in LOT 4, and 10.6 months in LOT ≥5 (P = 0.021)"
+      },
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 884,
+      "context": {
+        "location": "Results",
+        "text": "Among 884 patients with HER2-positive MBC receiving T-DXd, most received it in the fifth or subsequent LOT (36.7%)"
+      },
+      "hypothesisTest": {
+        "pValue": 0.021,
+        "test": "Log-rank across lines of therapy"
+      },
+      "groups": [
+        {
+          "group": "First or second line",
+          "median": 14.9
+        },
+        {
+          "group": "Third line",
+          "median": 14.5
+        },
+        {
+          "group": "Fourth line",
+          "median": 11.7
+        },
+        {
+          "group": "Fifth or later line",
+          "median": 10.6
+        }
+      ]
+    }
+  ]
+}

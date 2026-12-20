@@ -44,7 +44,7 @@ const limits = {
   b:"One centre selected people for ablation. The clock started at the qualifying scan and some people changed systemic treatment after ablation.",
   continued:"This subgroup was defined by treatment decisions after ablation at a single centre. It excludes people who switched drugs.",
   local:"One centre selected patients for ablation. Response in treated lesions does not measure cancer control elsewhere.",
-  j:"The small screening trial met its relaxed one-sided threshold for progression-free survival but missed conventional significance. The interval crosses no effect. Reviewers knew the diet assignment and the analysis excluded people who never started treatment.",
+  j:"The small screening trial met its relaxed one-sided threshold for progression-free survival but missed conventional significance. The confidence intervals show no clear difference in progression-free or overall survival. Reviewers knew the diet assignment and the analysis excluded people who never started treatment.",
 };
 const trial = "In Jameson’s trial of gemcitabine, nab-paclitaxel and cisplatin for untreated metastatic pancreatic cancer";
 const rt = "In Woodward’s study of capecitabine with radiotherapy for advanced breast cancer";

@@ -7,10 +7,16 @@ function source(pmcid: string, doi: string) {
     links: [{ label: "Full text", url }, { label: "Journal article", url: `https://doi.org/${doi}` }] };
 }
 
+const hu = source("PMC8273876", "10.1038/s41591-020-01206-4");
+
 export const papersPool582: PaperInput[] = [
   {
     kind: "paper", id: "paper-hu-neovax-follow-up", name: "Long-term follow-up after a personalised melanoma vaccine",
-    ...source("PMC8273876", "10.1038/s41591-020-01206-4"),
+    ...hu,
+    links: [...hu.links,
+      { label: "Supplementary tables", url: "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-020-01206-4/MediaObjects/41591_2020_1206_MOESM1_ESM.pdf" },
+      { label: "Commentary", url: "https://pubmed.ncbi.nlm.nih.gov/35121912/" },
+    ],
     authors: "Hu Z, Leet DE, Allesøe RL, et al.", journal: "Nature Medicine", year: 2021, pmid: "33479501",
     paperType: "nonrandomized-trial", studyRole: "updated-analysis", cancers: ["melanoma"], participants: 8,
     registrations: [{ registry: "ClinicalTrials.gov", id: "NCT01970358", relation: "primary-study", statedIn: "multiple", url: "https://clinicaltrials.gov/study/NCT01970358" }],
@@ -21,7 +27,7 @@ export const papersPool582: PaperInput[] = [
       "Researchers could still detect some vaccine-specific T cell responses years later.",
       "The team reported no further vaccine-related side effects during extended follow-up. Earlier reactions included flu-like symptoms, injection site reactions, rash and fatigue."],
     whatItMeans: "Immune responses can persist for years. This small study had no comparison group, so it cannot tell us whether vaccination prevented recurrence or extended life.",
-    caveats: ["The authors followed vaccinated participants only. Some received other treatment after recurrence. The supplementary tables could not be independently checked."],
+    caveats: ["The authors followed vaccinated participants only. Some received other treatment after recurrence. Supplementary Table 1 counts weeks to recurrence from the first vaccination. The report measures follow-up from surgery."],
   },
   {
     kind: "paper", id: "paper-malorni-tnbc-prognosis", name: "Recurrence and survival in triple-negative and oestrogen-driven breast cancer",

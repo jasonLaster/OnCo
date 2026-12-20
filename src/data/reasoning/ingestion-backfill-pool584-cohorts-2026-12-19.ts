@@ -46,7 +46,7 @@ export const pool584 = definePool({
     cbd:"Stage at diagnosis differed between cohorts. The response analysis excluded some participants and cannot establish a survival benefit.",
     safety:"The cohorts differed in tumour size and stage at diagnosis.",
     pp:"The safety analysis covered only people who completed chemoradiation on the programme.",
-    comparison, itt:"The groups were self-selected. The confidence interval crosses no effect.",
+    comparison, itt:"The groups were self-selected. The interval shows no clear difference in overall survival.",
   },
   readings:[
     ["34069003-psa","rlt","psa-response","rlt",prostate+"8 of 15 people had a PSA response after two cycles."],
@@ -65,7 +65,7 @@ export const pool584 = definePool({
     ["42542667-weight","mtp","adverse-event","pp",brain+"4 of 15 completers lost more than 20% of their weight."],
     ["42542667-pfs-median","comparison","progression-free-survival","comparison",brain+"median progression-free survival was 7.3 months for 15 completers and 5.9 months for 14 controls."],
     ["42542667-os-median","comparison","overall-survival","comparison",brain+"median overall survival was 21.5 months for 15 completers and 14.7 months for 14 controls."],
-    ["42542667-pfs-hr","comparison","progression-free-survival","comparison",brain+"the unadjusted hazard ratio for progression among completers versus controls was 0.54 (95% CI 0.25 to 1.19)."],
+    ["42542667-pfs-hr","comparison","progression-free-survival","comparison",brain+"the unadjusted hazard ratio for progression among completers versus controls was 0.54 (95% CI 0.25 to 1.19). The interval shows no clear difference."],
     ["42542667-os-hr","comparison","overall-survival","comparison",brain+"the unadjusted hazard ratio for death among completers versus controls was 0.42 (95% CI 0.18 to 0.97)."],
     ["42542667-itt-os","comparison","overall-survival","itt",brain+"the unadjusted hazard ratio for death among all programme starters versus controls was 0.51 (95% CI 0.23 to 1.13)."],
     ["27301700-ae","cbd","adverse-event","safety",breast+"54 of 190 people experienced grade 3 or 4 adverse events."],

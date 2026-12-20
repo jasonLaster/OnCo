@@ -32,7 +32,7 @@ const additions = {
 export const pool583 = definePool({
   pool: 583, results, designs, additions,
   limits: {
-    ergo: "ERGO2 missed its primary progression-free survival goal. It included recurrent malignant gliomas beyond glioblastoma. The standard diet group ate fewer calories than expected.",
+    ergo: "ERGO2 missed its primary goal of improving progression-free survival at six months. The trial found no clear difference in progression-free or overall survival. It included recurrent malignant gliomas beyond glioblastoma. The standard diet group ate fewer calories than expected.",
     gbm: "This small single-centre study excluded early withdrawals from the evaluable group. Survival cannot establish a benefit from the diet.",
     started: "The study counted events among everyone starting the diet. Attribution to diet was uncertain.",
     fast: "Fasting duration was escalated without random assignment. The small groups received different platinum regimens and included people having adjuvant treatment.",

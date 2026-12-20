@@ -1055,3 +1055,38 @@ $2.86 of the $7.08 estimated PT-day spend (40.4%), against the $8 hold and $10 c
 (`fork/t3/structured-reasoning-graph-study`) lags by 8 commits at `291fcea0d`. Live `onco.jlast.io/build-id.txt` serves
 HTTP 200 at `04e295e90` (ancestor of `main`), one commit behind `795cab28f` which modified
 `packages/convex-explorer/src/evalData.ts`. Coordinator was asked to fast-forward PR 571 and redeploy Explorer.
+
+## Delta, 19 December 5:00 PM PT
+
+After six consecutive idle hours (10 AM to 3 PM PT, $0 Modal), the 4 PM to 5 PM PT hour ran 7 Modal jobs ($0.09, 0
+failed) and recorded ledger merges for Neon pools 569, 570 and 571 (151 results added). Five of nine curves are ok;
+four regressed for a first hour (none for two consecutive runs).
+
+| Curve | 3 PM PT | 4 PM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.00 | 0.09 | 0.91 | ok |
+| Modal $ per job | — | 0.0131 | 0.0072 | regressed, first hour (job mix) |
+| Failed jobs $ | 0.00 | 0.00 | 0.07 | ok |
+| Failed share of Modal $ | — | 0.0% | 8.6% | ok |
+| CPU used of requested | — | 96.3% | 92.9% | ok |
+| Jobs over memory request | — | 28.6% | 15.5% | regressed, first hour (2 of 7) |
+| Mean job wall seconds | — | 107.4 | 72.9 | regressed, first hour (job mix) |
+| Tokens per verified result | — | 244,249 | 141,467 | regressed, first hour (Neon 569-571) |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Job mix and Neon routing explain all four first-hour regressions.** Four of the seven Modal jobs were typechecks
+(118 to 205 s, $0.0156 to $0.0265) and three were validates (22 to 41 s, $0.0011 to $0.0022), with zero failures. Both
+over-memory jobs were pool typechecks (11.0 to 11.2 GB peak RSS on a 10.75 GiB request). Pools 569, 570 and 571 ran on
+`gemini-4-neon` (244,249 tokens per verified result) while Codex remains on weekly quota hold until Monday 21 December
+9:00 PM PT. Estimated PT-day Modal spend is $7.17 against the $8 hold and $10 cap.
+
+**Biggest opportunities.** Routing pools back to Codex after the 21 December reset saves ~38.0M uncached tokens/week
+(41.7% of uncached tokens). On Modal, typecheck remains the largest single spend (~40% of 19 December dollars);
+`@typescript/native-preview` (14 to 38 s) still awaits the owner (`fb-31e9b10077b2327be28c76ae`).
+
+**Live probe (5:00 PM PT) and branch drift.** `onco.jlast.io` (`/` and `/ops`) returned HTTP 200; `/build-id.txt`
+returned `576d00ad6` (HTTP 200). Hosted Convex `overview`, `searchClaims` and `searchEntities` succeeded, and all five
+fixed `aiSearch` questions parsed via `google/gemini-2.5-flash` (0/5 fallbacks, 1.95 to 4.07 s). `fork/main`
+(`576d00ad6`, standalone evaluation reader) is 1 commit ahead of local `main` and PR 571 (`1586f8885`, 0/0); coordinator
+asked to fast-forward local `main`, PR 571 and this review delta.
+

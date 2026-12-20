@@ -8,7 +8,8 @@ import { research } from "./research";
 import { tasks, categories } from "./tasks";
 import { gradeAnswer, summarizeRun } from "./grader";
 import { arms, handle, invoke, listTools } from "./mcp-server";
-import { redact } from "./corpus";
+import { DEFAULT_FULL_LIMIT, hoistDefaults, redact, resultIndex, share } from "./corpus";
+import { paperResultsV2 } from "../../src/data/paper-results-v2";
 import { cliArgs } from "./run";
 
 // This repo's Vitest discovery includes scripts. Also support standalone bun test without @types/bun.
@@ -16,7 +17,15 @@ const runtime = process.versions.bun ? "bun:test" : "vitest";
 const { test, expect }: typeof import("vitest") = await import(runtime);
 const g = argumentGraph();
 const task = (id: string) => tasks.find(t => t.id === id)!;
-const hidden = /"(?:sourceConflict|supersedes|claims?|defeaters?|cohorts?|containedIn|overlapsWith|envelope|searches|ongoingTrials|decisionModels?|premises|appliesTo)":/i;
+const hidden = /"(?:sourceConflict|conflicts?|hasConflict|conflictNote|supersedes|supersededBy|citingClaims|claims?|defeaters?|cohorts?|containedIn|contains|ancestors|relatives|reportedIn|overlapsWith|envelope|eligibility|searches|ongoingTrials|decisionModels?|premises|appliesTo)":/i;
+
+/** Put shared blocks and passages back where a reply references them as "@sN". */
+function unshare<T extends { shared?: Record<string, unknown> }>(reply: T) {
+  const shared = reply.shared ?? {};
+  const walk = (v: unknown): unknown => typeof v === "string" && /^@s\d+$/.test(v) && v.slice(1) in shared ? walk(shared[v.slice(1)])
+    : Array.isArray(v) ? v.map(walk) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)])) : v;
+  return walk(reply) as T;
+}
 
 test("six groups of four distinct natural questions with verified sources and no internal IDs", () => {
   expect(tasks).toHaveLength(24);
@@ -148,11 +157,13 @@ test("paper excerpts are plain unannotated text. Entity projections prune nested
   expect(record.pmid).toBe(pmid);
   expect(JSON.stringify(record)).not.toMatch(hidden);
   for (const id of [pmid, "41308674", "31246959", "36497991"]) {
-    const rows = await invoke("entities", "get_paper_results", { pmid: id });
-    expect(rows.length).toBeGreaterThan(0);
-    expect(JSON.stringify(rows)).not.toMatch(hidden);
+    for (const view of [undefined, "index", "subgroups", "full"]) {
+      const reply = await invoke("entities", "get_paper_results", { pmid: id, ...(view && { view }) });
+      if (view !== "subgroups") expect(reply.results.length).toBeGreaterThan(0);
+      expect(JSON.stringify(reply)).not.toMatch(hidden);
+    }
   }
-  expect(redact([{ claims: [], sourceConflict: {}, nested: { searches: [], containedIn: "", decisionModels: [], defeaters: [], n: 1 } }])).toEqual([{ nested: { n: 1 } }]);
+  expect(redact([{ claims: [], sourceConflict: {}, conflict: {}, hasConflict: true, nested: { searches: [], containedIn: "", decisionModels: [], defeaters: [], n: 1 } }])).toEqual([{ nested: { n: 1 } }]);
 });
 
 test("full graph resolves evidence, defeaters, dated searches, overlap, protocol and cut links", async () => {
@@ -251,13 +262,16 @@ test("claim search discovers models and exposes full source conflicts only in th
   expect(claims).toContainEqual(expect.objectContaining({ id: task("adc").groundTruth.claims![0] }));
   for (const t of tasks.filter(t => t.category === "source-conflict")) {
     const pmid = t.groundTruth.pmids![0];
-    const rows = await invoke("full-graph", "get_paper_results", { pmid });
-    const row = rows.find((r: { id: string }) => r.id === t.groundTruth.results![0]);
-    expect(row.sourceConflict.text.length).toBeGreaterThan(0);
+    const id = t.groundTruth.results![0];
+    const reply = unshare(await invoke("full-graph", "get_paper_results", { pmid, view: "full", resultIds: [id] }));
+    expect(reply.results.map((r: { id: string }) => r.id)).toEqual([id]);
+    const row = reply.results[0];
+    expect(row.conflict.anchor.text.length).toBeGreaterThan(0);
+    expect(reply.paper.conflicts).toContain(id);
     const raw = await invoke("paper-rag", "read_paper", { pmid });
     expect(raw).toContain(row.source.text);
-    expect(raw).not.toContain(row.sourceConflict.note);
-    expect(raw).not.toContain(row.sourceConflict.text);
+    expect(raw).not.toContain(row.conflict.note);
+    expect(raw).not.toContain(row.conflict.anchor.text);
   }
 });
 
@@ -314,13 +328,14 @@ test("a compact index separates arms, preserves values and exposes graph conflic
   const links = await invoke("full-graph", "search_claims", { query: args.pmid });
   expect(links).toContainEqual(expect.objectContaining({ id: "mst-cochrane-os", pmids: [args.pmid] }));
   const index = await invoke("full-graph", "get_paper_results", args);
-  expect(index).toContainEqual(expect.objectContaining({ id: "mst-cochrane-os", sourceConflict: true, estimate: 0.7 }));
+  expect(index.results).toContainEqual(expect.objectContaining({ id: "mst-cochrane-os", hasConflict: true,
+    conflictNote: expect.stringContaining("1.73"), estimate: expect.objectContaining({ scale: "ratio", value: 0.7 }) }));
   const other = await invoke("entities", "get_paper_results", args);
   expect(JSON.stringify(other)).not.toMatch(hidden);
-  expect(other).toContainEqual(expect.objectContaining({ id: "mst-cochrane-os", estimate: 0.7 }));
+  expect(other.results).toContainEqual(expect.objectContaining({ id: "mst-cochrane-os", estimate: expect.objectContaining({ value: 0.7 }) }));
   const numbers = await invoke("full-graph", "get_paper_results", { pmid: "40410638", view: "index" });
-  expect(numbers).toContainEqual(expect.objectContaining({ id: "p454-tnd-frozen-matched",
-    groups: expect.arrayContaining([expect.objectContaining({ numerator: 8, denominator: 60 })]) }));
+  expect(numbers.results).toContainEqual(expect.objectContaining({ id: "p454-tnd-frozen-matched",
+    estimates: expect.arrayContaining([expect.objectContaining({ count: 8, n: 60 })]) }));
   await expect(invoke("paper-rag", "get_paper_results", args)).rejects.toThrow("Tool unavailable");
 });
 
@@ -333,7 +348,7 @@ test("earlier papers point to later reports at the matching row only, in the gra
     if (arm === "full-graph") expect(paper.laterReportsForSomeResults).toContain("42636977");
     else expect(paper).not.toHaveProperty("laterReportsForSomeResults");
     for (const view of ["index", "full"]) {
-      const rows = await invoke(arm, "get_paper_results", { pmid, view });
+      const rows = (await invoke(arm, "get_paper_results", { pmid, view })).results;
       const item = rows.find((r: { id: string }) => r.id === "olympia-os-hr-tnbc-2022");
       if (arm === "full-graph") expect(item.supersededBy).toMatchObject({ result: "olympia-os-hr-tnbc-2026", pmid: "42636977" });
       else expect(JSON.stringify(rows)).not.toContain("supersededBy");
@@ -346,7 +361,7 @@ test("graph rows link to the claims citing that result and their sourced objecti
   expect(listTools("full-graph").find(t => t.name === "get_paper_results")?.description).toContain("citingClaims");
   expect(JSON.stringify(listTools("entities"))).not.toContain("citingClaims");
   for (const view of ["index", "full"]) {
-    const graph = await invoke("full-graph", "get_paper_results", { pmid, view });
+    const graph = (await invoke("full-graph", "get_paper_results", { pmid, view })).results;
     const direct = graph.find((row: { id: string }) => row.id === "mst-direct");
     const links = direct.citingClaims;
     expect(links).toContainEqual(expect.objectContaining({ id: "mst-direct",
@@ -367,11 +382,11 @@ test("graph rows link to the claims citing that result and their sourced objecti
 
 test("the numeric index keeps the time unit and order of a reported difference", async () => {
   for (const arm of ["entities", "full-graph"] as const) {
-    const rows = await invoke(arm, "get_paper_results", { pmid: "42863096", view: "index" });
-    expect(rows).toContainEqual(expect.objectContaining({ assessment: "24 months" }));
-    expect(rows).toContainEqual(expect.objectContaining({ measureUnit: "percentage points",
-      difference: expect.objectContaining({ comparison: "Conventional minus hypofractionated" }) }));
-    expect(JSON.stringify(rows)).not.toMatch(/"context":|"source":/);
+    const reply = unshare(await invoke(arm, "get_paper_results", { pmid: "42863096", view: "index" }));
+    expect(reply.results).toContainEqual(expect.objectContaining({ timing: { label: "24 months" } }));
+    expect(reply.results).toContainEqual(expect.objectContaining({ statistic: "difference", between: "Conventional minus hypofractionated",
+      estimate: expect.objectContaining({ unit: "percentage points", value: -2.1 }) }));
+    expect(JSON.stringify(reply)).not.toMatch(/"context":|"source":/);
   }
 });
 
@@ -391,7 +406,182 @@ test("methods are opt-in, identical on paper reads and confined to authorized so
       const args = { pmid: query };
       expect(await invoke("paper-rag", "read_paper", args, true)).toContain(note);
       expect(await invoke("paper-rag", "read_paper", args)).not.toContain(note);
-      expect(await invoke("full-graph", "get_paper_results", args, true)).toContainEqual({ protocol: note });
+      expect(await invoke("full-graph", "get_paper_results", args, true)).toMatchObject({ protocol: note });
+      expect(await invoke("full-graph", "get_paper_results", args)).not.toHaveProperty("protocol");
     }
   }
 }, 60_000);
+
+// The three Full-Graph misses in docs/evals/AGENT-ABLATION.md: the unfiltered version 1 reply ran past 100 KB before
+// the conflict and denominator rows.
+const large = { paraguay: "31246959", guam: "36497991", ipredict: "31011206" };
+
+test("large papers stay under 100 KB by default, put conflicts on the first page and narrow by filter", async () => {
+  for (const [id, pmid] of Object.entries(large)) {
+    const conflicts = paperResultsV2()[pmid].results.filter(r => r.conflict).map(r => r.id);
+    for (const arm of ["entities", "full-graph"] as const) {
+      const reply = await invoke(arm, "get_paper_results", { pmid });
+      const text = JSON.stringify(reply);
+      expect(Buffer.byteLength(text), id + " " + arm).toBeLessThan(100_000);
+      if (Buffer.byteLength(JSON.stringify(await invoke(arm, "get_paper_results", { pmid, view: "full" }))) > DEFAULT_FULL_LIMIT) {
+        expect(reply.paper).toMatchObject({ view: "index", note: expect.stringContaining("view=full") });
+      }
+      const index = await invoke(arm, "get_paper_results", { pmid, view: "index" });
+      expect(Buffer.byteLength(JSON.stringify(index))).toBeLessThan(100_000);
+      expect(index.paper.resultCount).toBe(paperResultsV2()[pmid].results.length);
+      expect(index.results).toHaveLength(index.paper.resultCount);
+      if (arm === "entities") {
+        expect(text).not.toMatch(hidden);
+        continue;
+      }
+      // The header is first, so the first 12,000-character page names every conflicting result.
+      expect(reply.paper.conflicts).toEqual(conflicts);
+      for (const c of conflicts) expect(text.slice(0, 12_000)).toContain(c);
+      const only = unshare(await invoke(arm, "get_paper_results", { pmid, onlyConflicts: true }));
+      expect(only.results.map((r: { id: string }) => r.id)).toEqual(conflicts);
+      expect(only.results.every((r: { conflict?: { note: string } }) => r.conflict?.note)).toBe(true);
+      expect((await invoke(arm, "get_paper_results", { pmid, view: "conflicts" })).results)
+        .toEqual((await invoke(arm, "get_paper_results", { pmid, onlyConflicts: true })).results);
+    }
+  }
+  const paraguay = unshare(await invoke("full-graph", "get_paper_results", { pmid: large.paraguay, resultIds: ["p414-31246959-t4-hrhpv-mpartners-1"] }));
+  expect(paraguay.results[0].conflict.note).toContain("0.073");
+  // Conflict filters are not offered to, and cannot be passed by, any arm without the graph.
+  for (const args of [{ onlyConflicts: true }, { view: "conflicts" }]) {
+    await expect(invoke("entities", "get_paper_results", { pmid: large.paraguay, ...args })).rejects.toThrow("Invalid arguments");
+  }
+  const described = JSON.stringify(listTools("entities").find(t => t.name === "get_paper_results"));
+  expect(described).not.toMatch(/onlyConflicts|conflicts|citingClaims/);
+  expect(JSON.stringify(listTools("full-graph").find(t => t.name === "get_paper_results"))).toMatch(/onlyConflicts.*conflicts/);
+}, 120_000);
+
+test("filters narrow without reordering and every view is a lossless projection", async () => {
+  const pmid = "36228963";
+  const all = paperResultsV2()[pmid];
+  const os = await invoke("entities", "get_paper_results", { pmid, canonicalEndpoint: "os", view: "index" });
+  expect(os.results.length).toBeGreaterThan(0);
+  expect(os.results.every((r: { endpoint?: string }) => all.endpoints[r.endpoint!]?.canonical === "os")).toBe(true);
+  expect(Object.values(os.endpoints).every(e => (e as { canonical?: string }).canonical === "os")).toBe(true);
+  const ids = all.results.slice(0, 3).map(r => r.id).reverse();
+  const picked = await invoke("full-graph", "get_paper_results", { pmid, resultIds: ids, view: "index" });
+  expect(picked.results.map((r: { id: string }) => r.id)).toEqual([...ids].reverse());
+  expect(picked.paper).toMatchObject({ returned: 3, resultCount: all.results.length });
+  const safety = await invoke("full-graph", "get_paper_results", { pmid: large.ipredict, safetyOnly: true, view: "index" });
+  const ipredict = paperResultsV2()[large.ipredict];
+  for (const r of safety.results) {
+    const full = ipredict.results.find(x => x.id === r.id)!;
+    const endpoint = full.endpoint ? ipredict.endpoints[full.endpoint] : undefined;
+    expect(full.analysisSet === "safety" || endpoint?.type === "safety" || /adverse|dlt|ae-/.test(endpoint?.canonical ?? "") || full.kind === "table" ||
+      "adverseEventGrade" in full || "attribution" in full).toBe(true);
+  }
+  // Subgroups: every result is confined to a subgroup or tests an interaction, grouped into families.
+  const sub = await invoke("full-graph", "get_paper_results", { pmid: large.ipredict, view: "subgroups" });
+  expect(sub.results.length).toBeGreaterThan(0);
+  expect(sub.results.every((r: { subgroup?: unknown; interaction?: unknown }) => r.subgroup || r.interaction)).toBe(true);
+  expect(sub.subgroupFamilies.flatMap((f: { results?: string[]; interactionTests?: string[] }) => [...f.results ?? [], ...f.interactionTests ?? []]).sort())
+    .toEqual(sub.results.map((r: { id: string }) => r.id).sort());
+  expect(sub.subgroupFamilies[0]).toHaveProperty("containedIn");
+  const entitySub = await invoke("entities", "get_paper_results", { pmid: large.ipredict, view: "subgroups" });
+  expect(JSON.stringify(entitySub)).not.toMatch(hidden);
+  expect(await invoke("entities", "get_paper_results", { pmid: large.ipredict, subgroupOnly: true, view: "index" }))
+    .toMatchObject({ results: entitySub.results });
+  // Shared blocks, hoisted defaults and the hoisted source URL put back give the version 2 rows exactly.
+  for (const p of Object.values(large)) {
+    const rows = paperResultsV2()[p].results;
+    expect(unshare(share(rows))).toMatchObject({ results: rows });
+    const { defaults, results } = hoistDefaults(rows as unknown as Record<string, unknown>[]);
+    expect(results.map(r => ({ ...Object.fromEntries(Object.entries(defaults ?? {}).filter(([k]) => !(k in r))), ...r })))
+      .toEqual(rows.map(r => expect.objectContaining(r)));
+    const full = unshare(await invoke("full-graph", "get_paper_results", { pmid: p, view: "full" }));
+    const { sourceAnchor = {}, defaults: d = {} } = full.paper;
+    expect(full.results.map((r: { source: object }) => ({ ...d, ...r, source: { ...r.source, ...sourceAnchor } })))
+      .toEqual(rows.map(r => expect.objectContaining({ ...r, source: expect.objectContaining(r.source) })));
+  }
+}, 120_000);
+
+test("the index keeps subgroup, follow-up, maturity and conflict fields, and hides graph fields from other arms", async () => {
+  const v2 = paperResultsV2()[large.ipredict].results;
+  const withFollowUp = (v2.find(r => r.followUp && r.subgroup) ?? v2.find(r => r.followUp)!) as unknown as Record<string, unknown>;
+  const row = resultIndex(withFollowUp);
+  for (const key of ["followUp", "subgroup", "n", "events", "maturity", "analysisMethod", "hazards", "effectTime", "marker"]) {
+    if (key in withFollowUp) expect(row[key]).toEqual(withFollowUp[key]);
+  }
+  expect(row).not.toHaveProperty("source");
+  const conflict = v2.find(r => r.conflict)!;
+  expect(resultIndex(conflict)).toMatchObject({ hasConflict: true, conflictNote: expect.any(String) });
+  expect((resultIndex(conflict).conflictNote as string).length).toBeLessThanOrEqual(240);
+  const sub = v2.find(r => r.subgroup?.containedIn)!;
+  for (const arm of ["entities", "full-graph"] as const) {
+    const reply = unshare(await invoke(arm, "get_paper_results", { pmid: large.ipredict, view: "index", resultIds: [sub.id] }));
+    const got = reply.results[0];
+    expect(got.subgroup.group).toBe(sub.subgroup!.group);
+    if (arm === "full-graph") expect(got.subgroup.containedIn).toBe(sub.subgroup!.containedIn);
+    else expect(got.subgroup).not.toHaveProperty("containedIn");
+  }
+  // Version 1 rows cited by the argument graph keep the same names in the claim map.
+  const v1 = g.results.get("mst-cochrane-os")!.result;
+  expect(resultIndex(v1)).toMatchObject({ hasConflict: true, conflictNote: expect.stringContaining("1.73") });
+});
+
+test("study lineage and merged eligibility reach get_entity, get_cohort and the paper header, within each arm", async () => {
+  for (const arm of ["entities", "full-graph"] as const) {
+    const trial = await invoke(arm, "get_entity", { id: "olympia" });
+    const reports = trial.studyLineage.trials[0].reports.map((r: { pmid: string }) => r.pmid);
+    expect(reports).toEqual(expect.arrayContaining(["34081848", "36228963", "42636977"]));
+    expect(reports.indexOf("34081848")).toBeLessThan(reports.indexOf("42636977"));
+    // Guidelines that cite the trial are not reports of it.
+    expect(reports).not.toContain("32243226");
+    const paper = await invoke(arm, "get_entity", { id: "paper-olympia-overall-survival-ann-oncol-2022" });
+    expect(paper.studyLineage.trials[0].reports).toContainEqual(expect.objectContaining({ pmid: "36228963", current: true }));
+    const header = (await invoke(arm, "get_paper_results", { pmid: "36228963", view: "index" })).paper;
+    expect(header.studyLineage.trials[0].id).toBe("olympia");
+    if (arm === "entities") {
+      for (const value of [trial, paper, header]) expect(JSON.stringify(value)).not.toMatch(hidden);
+      continue;
+    }
+    expect(header.studyLineage.supersededBy).toContainEqual(expect.objectContaining({ pmid: "42636977",
+      results: expect.arrayContaining([expect.objectContaining({ result: "olympia-os-hr-tnbc-2022", later: "olympia-os-hr-tnbc-2026" })]) }));
+    expect(trial.studyLineage.cohorts).toContainEqual(expect.objectContaining({ id: "olympia-itt",
+      envelope: expect.objectContaining({ ecogMax: 1, sources: expect.arrayContaining([expect.stringContaining("NCT02032823")]) }) }));
+  }
+  const cohort = await invoke("full-graph", "get_cohort", { id: "idea-stage3-mitt" });
+  expect(cohort.studyLineage.ancestors).toContain("accent-idea-oxaliplatin-stage3");
+  expect(cohort.studyLineage.relatives).toContainEqual(expect.objectContaining({ id: "scot-itt" }));
+  // A registry row's protocol notes reach the cohort even though the board does not read them.
+  const cup = await invoke("full-graph", "get_cohort", { id: "cup-enrolled" });
+  expect(cup.eligibility.protocols).toContainEqual(expect.objectContaining({ nctId: "NCT03498521",
+    notes: expect.objectContaining({ cns: expect.stringContaining("leptomeningeal") }) }));
+  expect(cup.envelope).toMatchObject({ ecogMax: 1, cns: "excluded" });
+}, 120_000);
+
+test("reviewed arms, aliases, drugs and biomarkers survive projection and filter composition", async () => {
+  for (const arm of ["entities", "full-graph"] as const) {
+    const index = (pmid: string, filters = {}) => invoke(arm, "get_paper_results", { pmid, view: "index", ...filters });
+    const drugs = await index("36152144");
+    expect(Object.values(drugs.groups)).toContainEqual(expect.objectContaining({
+      arm: expect.objectContaining({ by: "review" }), drugIds: ["ribociclib", "letrozole"],
+    }));
+    const aliases = await index("32305093");
+    expect(aliases.groups.acalabrutinib.sameAs).toBe("acalabrutinib-alone");
+    expect(aliases.groups["acalabrutinib-alone"].arm.by).toBe("review");
+    const safety = await index("32305093", { canonicalEndpoint: "adverse-event-term", safetyOnly: true });
+    expect(safety.results.length).toBeGreaterThan(0);
+    for (const r of safety.results) expect(safety.endpoints[r.endpoint].canonical).toBe("adverse-event-term");
+    const none = await index("32305093", { canonicalEndpoint: "os", resultIds: [safety.results[0].id] });
+    expect(none).toMatchObject({ paper: { returned: 0 }, results: [], groups: {}, endpoints: {} });
+    const markers = await index("30865549");
+    expect(Object.values(markers.biomarkers)).toContainEqual({ name: "JHU AR-V7" });
+    if (arm === "entities") expect(JSON.stringify([drugs, aliases, safety, markers])).not.toMatch(hidden);
+  }
+});
+
+test("the index preserves explicitly false flags, zero counts, marker readers and graph pointers", () => {
+  const row = {
+    subgroup: { group: "stratum", basis: "measured", prespecified: false, formedAt: "before-randomization", containedIn: "parent" },
+    marker: { reader: "investigator", biomarker: "marker" }, events: 0, n: 10, analysisMethod: "itt",
+    hazards: "non-proportional", effectTime: { at: { scale: "months", value: 2 } },
+    adverseEventGrade: { min: 3 }, attribution: "treatment-related", supersededBy: { result: "new" }, citingClaims: [{ id: "link" }],
+  };
+  expect(resultIndex(row)).toEqual(row);
+  expect(JSON.stringify(redact(resultIndex(row)))).not.toMatch(hidden);
+});

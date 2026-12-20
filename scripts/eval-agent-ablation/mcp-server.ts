@@ -5,6 +5,7 @@ import { parseArgs } from "node:util";
 import { claimInput, decisionInput, DraftError, GraphSession } from "./session-graph";
 import { z } from "zod";
 import { launchPolicy, userSession } from "./user-sessions";
+import { CANONICAL_ENDPOINTS } from "../../src/lib/paper-result-v2";
 
 export const arms = ["bare", "paper-rag", "entities", "full-graph"] as const;
 export type Arm = typeof arms[number];
@@ -18,19 +19,34 @@ const range = z.object({
   offset: z.number().int().nonnegative().optional(),
   find: z.string().trim().min(1).max(160).optional(),
 });
-function tool(allowed: string[], description: string, shape: z.ZodRawShape, paged = false) {
+function tool(allowed: string[], description: string, shape: z.ZodRawShape, paged = false, graph?: { shape: z.ZodRawShape; description: string }) {
+  const schema = (s: z.ZodRawShape) => z.strictObject(paged ? { ...s, ...range.shape } : s);
+  const suffix = paged ? " Long responses are paged. Use offset=nextOffset for more or find for a literal, case-insensitive passage." : "";
   return {
     allowed, paged,
-    description: description + (paged ? " Long responses are paged. Use offset=nextOffset for more or find for a literal, case-insensitive passage." : ""),
-    schema: z.strictObject(paged ? { ...shape, ...range.shape } : shape),
+    description: description + suffix,
+    schema: schema(shape),
+    // Parameters and wording only the graph arm gets. Other arms never see them listed and cannot pass them.
+    graph: graph && { description: description + " " + graph.description + suffix, schema: schema({ ...shape, ...graph.shape }) },
   };
 }
+const paperView = ["index", "subgroups", "full"] as const;
+const paperResults = {
+  pmid, view: z.enum(paperView).optional(),
+  canonicalEndpoint: z.enum(CANONICAL_ENDPOINTS).optional(),
+  subgroupOnly: z.boolean().optional(), safetyOnly: z.boolean().optional(),
+  resultIds: z.array(key).min(1).max(50).optional(),
+};
 const spec = new Map([
   ["search_papers", tool(paper, "Find papers by title, author, text or PMID.", { query: key, limit })],
   ["read_paper", tool(paper, "Read one paper's available excerpts.", { pmid }, true)],
   ["search_entities", tool(entity, "Find records by name, text, PMID or NCT. Optional kind e.g. paper, trial, drug.", { query: key, kind: key.optional(), limit })],
   ["get_entity", tool(entity, "Read an entity by the exact id returned by search_entities. A PMID is not an entity id.", { id: key }, true)],
-  ["get_paper_results", tool(entity, "Read extracted numeric results by PMID digits. Use view=index to locate estimates across a long paper. Default gives source passages and context.", { pmid, view: z.enum(["index", "full"]).optional() }, true)],
+  ["get_paper_results", tool(entity, "Read extracted numeric results by PMID digits. Replies are normalized: a paper header with study lineage, then results, then the groups, endpoints, populations and biomarkers they name by key. paper.defaults gives values most results share; a result without that field has the default. view=full gives source passages and context. paper.sourceAnchor supplies common source fields. In any view, a passage or block several results use appears once under shared and is referenced as @key. view=index gives compact estimates, and is the default when the full reply would be long (the header says so). view=subgroups adds subgroup families and interaction tests. Narrow with canonicalEndpoint, subgroupOnly, safetyOnly or resultIds.",
+    paperResults, true, {
+      shape: { view: z.enum([...paperView, "conflicts"]).optional(), onlyConflicts: z.boolean().optional() },
+      description: "Where the source prints a different value, the header lists the result ids under conflicts. Use onlyConflicts or view=conflicts to read only those rows.",
+    })],
   ["search_claims", tool(full, "Find claims with cited PMIDs, cohort IDs and decision models by keywords. Filter by cancer or drug ID or kind (including absence, cohort, model).", { query: key.optional(), cancer: key.optional(), drug: key.optional(), kind: key.optional(), limit })],
   ["get_claim", tool(full, "Open a claim with its evidence and limitations. Use view=map for linked premises, PMIDs, cohorts, objections and later results.", {
     id: key, view: z.enum(["map", "full"]).optional(),
@@ -59,12 +75,15 @@ export const questionInput = z.strictObject({
   question: key, provisional: z.string().trim().min(1).max(2400), forecast: z.string().trim().min(1).max(1800),
 });
 export function listTools(arm: Arm, writable = false, consult = false) {
-  const tools = [...spec].filter(([name, t]) => t.allowed.includes(arm) && (writable || !writesDraft(name))).map(([name, t]) => ({
-    name, description: arm === "full-graph" && name === "get_paper_results"
-      ? t.description + " Follow citingClaims with get_claim to check objections and eligibility, and supersededBy for updates."
-      : t.description,
-    inputSchema: z.toJSONSchema(t.schema, { target: "draft-7" }),
-  }));
+  const tools = [...spec].filter(([name, t]) => t.allowed.includes(arm) && (writable || !writesDraft(name))).map(([name, t]) => {
+    const rule = arm === "full-graph" && t.graph ? t.graph : t;
+    return {
+      name, description: arm === "full-graph" && name === "get_paper_results"
+        ? rule.description + " Follow citingClaims with get_claim to check objections and eligibility, and supersededBy for updates."
+        : rule.description,
+      inputSchema: z.toJSONSchema(rule.schema, { target: "draft-7" }),
+    };
+  });
   if (consult) tools.push({
     name: "ask_care_team",
     description: "Commit once, at the end. Give your provisional recommendation with evidence, one question about a single missing fact and your forecast for two possible replies. The coordinator will deliver a reply in the next turn.",
@@ -76,7 +95,7 @@ export function listTools(arm: Arm, writable = false, consult = false) {
 export async function invoke(arm: Arm, name: string, args: unknown, protocols = false, session?: GraphSession) {
   const t = spec.get(name);
   if (!t?.allowed.includes(arm) || (writesDraft(name) && !session)) throw new Error("Tool unavailable");
-  const parsed = t.schema.safeParse(args);
+  const parsed = (arm === "full-graph" && t.graph ? t.graph.schema : t.schema).safeParse(args);
   if (!parsed.success || (parsed.data.fieldQuery && ["patientSituation", "priorDrugs", "atoms", "selectedOptionIds"]
     .some(k => parsed.data[k] !== undefined))) throw new Error("Invalid arguments");
   if (writesDraft(name)) return session!.create(name, parsed.data);
@@ -180,6 +199,7 @@ export async function handle(arm: Arm, line: string, log?: string, budget?: Retu
           matches = value.map(({ id, kind, statement }) => ({ id, kind, statement }));
         }
         found = value != null && value !== "" && !(Array.isArray(value) && !value.length) &&
+          !(tool === "get_paper_results" && value.paper?.returned === 0) &&
           !(typeof value === "object" && "invalidSituation" in value);
         text = typeof value === "string" ? value : JSON.stringify(value ?? null);
         if (spec.get(tool)?.paged) {

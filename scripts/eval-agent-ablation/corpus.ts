@@ -2,15 +2,19 @@ import type { GraphSession } from "./session-graph";
 import { methods } from "./protocols";
 import { graph } from "../../src/lib/graph";
 import { paperResults } from "../../src/data/paper-results";
+import { paperResultsV2 } from "../../src/data/paper-results-v2";
+import { registryRefs, type PaperResultV2, type PaperResultsV2 } from "../../src/lib/paper-result-v2";
 import type { Arm } from "./mcp-server";
 
 type Hit = { id?: string; kind?: string; name?: string; pmid?: string; nct?: string; tldr?: string; year?: number };
+export type PaperView = "map" | "full" | "index" | "subgroups" | "conflicts";
 export type Args = {
   query?: string; cancer?: string; drug?: string; kind?: string; limit?: number;
   id?: string; pmid?: string; modelId?: string; resultIdOrPmid?: string;
-  view?: "map" | "full" | "index"; fieldQuery?: string;
+  view?: PaperView; fieldQuery?: string;
   patientSituation?: unknown; atoms?: Record<string, string | number>;
   priorDrugs?: string[]; selectedOptionIds?: string[];
+  onlyConflicts?: boolean; canonicalEndpoint?: string; subgroupOnly?: boolean; safetyOnly?: boolean; resultIds?: string[];
 };
 
 const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -27,8 +31,10 @@ export function rank<T>(items: T[], args: Args, describe: (item: T) => string) {
     .slice(0, args.limit ?? 8).map(x => x.item);
 }
 
-// Drop keys at every depth, including nested rows and cross-references.
-const restricted = /^(?:sourceConflict|supersed\w*|claims?|defeaters?|cohorts?|containedIn|overlapsWith|envelopes?|searches|ongoingTrials|decisionModels?|premises|applicability|overlapNote|argumentsFor|argumentsAgainst|bindings|appliesTo)$/i;
+// Drop keys at every depth, including nested rows and cross-references. A source conflict is `sourceConflict` in
+// version 1 and `conflict` in version 2; the index and header flags derived from it are graph-only too. Subgroup
+// `containedIn` goes as well: in version 2 it can still hold a reasoning cohort id rather than a group key.
+const restricted = /^(?:sourceConflict|conflicts?|hasConflict|conflictNote|supersed\w*|claims?|citingClaims|defeaters?|cohorts?|containedIn|contains|ancestors|relatives|reportedIn|overlapsWith|envelopes?|eligibility|laterReportsForSomeResults|searches|ongoingTrials|decisionModels?|premises|applicability|overlapNote|argumentsFor|argumentsAgainst|bindings|appliesTo)$/i;
 export function redact(value: unknown) {
   return JSON.parse(JSON.stringify(value, (k, v) => restricted.test(k) ? undefined : v));
 }
@@ -41,15 +47,260 @@ function rows(pmid: string) {
   return Object.hasOwn(paperResults, pmid) ? paperResults[pmid] : [];
 }
 
-// Navigation fields only. Keep the endpoint, analysis set and units with
-// the value. Open the full row to verify a source passage or discrepancy.
+/** The version 2 document of one paper: registries named once, results that refer to them by key. */
+export function paperDoc(pmid: string): PaperResultsV2 | undefined {
+  return Object.hasOwn(paperResults, pmid) && paperResults[pmid].length ? paperResultsV2()[pmid] : undefined;
+}
+
+// Navigation fields only. Keep the endpoint, analysis set, subgroup, timing, maturity and units with the value.
+// Open the full row to verify a source passage. Reads version 2 results and the version 1 results the argument
+// graph cites (`get_claim` view=map), so both sets of names are listed.
+const INDEX_FIELDS = new Set([
+  // shared
+  "id", "kind", "statistic", "endpoint", "population", "measure", "unit", "basis", "subgroup", "analysis", "analysisSet",
+  "analysisMethod", "validation", "n", "events", "followUp", "maturity", "cohort", "supersedes", "supersededBy", "citingClaims", "reference", "group",
+  "groups", "estimate", "estimates", "difference", "between", "perUnit", "sizes", "statedDirection", "statedSignificance",
+  "hazards", "effectTime", "adverseEventGrade", "attribution", "leadingTo", "gradingSystem", "estimand", "estimator",
+  "competingRisks", "interaction", "claim", "support", "value", "measures", "counts", "variables", "coefficient", "sign",
+  "model", "indexTest", "threshold", "columns", "rows", "test", "timing", "marker", "biomarkerRole", "assay", "perPersonYears", "posterior",
+  // version 1
+  "measureUnit", "timepoint", "assessment", "timeOrigin", "landmark", "referenceGroup", "hypothesisTest",
+  "confidenceInterval", "endpointType", "groupBasis", "nAnalysed", "nEvents", "biomarker", "compartment", "reader",
+]);
+const ADJUSTMENT_FIELDS = ["status", "balancing", "method"] as const;
+const CONFLICT_NOTE = 240;
+
 export function resultIndex(result: object) {
-  const fields = new Set(["id", "kind", "endpoint", "estimate", "measure", "unit", "measureUnit", "groups", "timepoint",
-    "assessment", "difference",
-    "timeOrigin", "landmark", "group", "referenceGroup", "population", "analysis", "analysisSet",
-    "hypothesisTest", "confidenceInterval", "cohort", "supersedes", "sourceConflict"]);
-  return Object.fromEntries(Object.entries(result).filter(([key]) => fields.has(key))
-    .map(([key, value]) => [key, key === "sourceConflict" ? !!value : value]));
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(result)) if (INDEX_FIELDS.has(key)) out[key] = value;
+  if ("adjustment" in result && result.adjustment && typeof result.adjustment === "object") {
+    const a = result.adjustment as Record<string, unknown>;
+    const compact = Object.fromEntries(ADJUSTMENT_FIELDS.filter(k => a[k] !== undefined).map(k => [k, a[k]]));
+    if (Object.keys(compact).length) out.adjustment = compact;
+  }
+  const conflict = "conflict" in result ? result.conflict : "sourceConflict" in result ? result.sourceConflict : undefined;
+  if (conflict && typeof conflict === "object") {
+    const note = "note" in conflict && typeof conflict.note === "string" ? conflict.note : undefined;
+    out.hasConflict = true;
+    if (note) out.conflictNote = note.length > CONFLICT_NOTE ? note.slice(0, CONFLICT_NOTE - 1) + "…" : note;
+  }
+  return out;
+}
+
+const AE_ENDPOINTS = new Set(["dlt", "adverse-events", "adverse-event-term", "ae-discontinuation", "ae-dose-interruption", "ae-dose-reduction"]);
+function isSafety(doc: PaperResultsV2, r: PaperResultV2) {
+  const endpoint = r.endpoint ? doc.endpoints[r.endpoint] : undefined;
+  return r.analysisSet === "safety" || endpoint?.type === "safety" || AE_ENDPOINTS.has(endpoint?.canonical ?? "") ||
+    ("adverseEventGrade" in r && !!r.adverseEventGrade) || ("attribution" in r && !!r.attribution) ||
+    (r.kind === "table" && (r.statistic === "adverse-events" || r.statistic === "dose-levels"));
+}
+const isSubgroup = (r: PaperResultV2) => !!r.subgroup || ("interaction" in r && !!r.interaction);
+
+/** The results a call asked for, in the paper's order. Every filter narrows; none reorders. */
+export function selectResults(doc: PaperResultsV2, args: Args, graphArm: boolean) {
+  const ids = args.resultIds ? new Set(args.resultIds) : undefined;
+  return doc.results.filter(r =>
+    (!ids || ids.has(r.id)) &&
+    (!args.canonicalEndpoint || (r.endpoint !== undefined && doc.endpoints[r.endpoint]?.canonical === args.canonicalEndpoint)) &&
+    (!args.subgroupOnly || isSubgroup(r)) && (args.view !== "subgroups" || isSubgroup(r)) &&
+    (!args.safetyOnly || isSafety(doc, r)) &&
+    // Conflict filters exist only in the graph arm's schema; checked again here so no other arm can use one.
+    (!(args.onlyConflicts || args.view === "conflicts") || (graphArm && !!r.conflict)));
+}
+
+/** Registry entries the selected results use, with the groups and biomarkers those entries point to. */
+function registries(doc: PaperResultsV2, results: readonly PaperResultV2[], compact: boolean, graphArm: boolean) {
+  const used = { groups: new Set<string>(), endpoints: new Set<string>(), populations: new Set<string>(), biomarkers: new Set<string>() };
+  for (const r of results) for (const [path, name, key] of registryRefs(r)) {
+    // Other arms do not see `containedIn`, so the parent it names is not listed for them either.
+    if (graphArm || path.at(-1) !== "containedIn") used[name].add(key);
+  }
+  for (const key of used.groups) {
+    const g = doc.groups[key];
+    if (g?.sameAs) used.groups.add(g.sameAs);
+  }
+  for (const key of used.groups) if (doc.groups[key]?.biomarker) used.biomarkers.add(doc.groups[key].biomarker!);
+  const pick = <T,>(reg: Record<string, T>, keys: Set<string>, slim?: (v: T) => unknown) =>
+    Object.fromEntries([...keys].filter(k => Object.hasOwn(reg, k)).map(k => [k, slim ? slim(reg[k]) : reg[k]]));
+  return {
+    groups: pick(doc.groups, used.groups),
+    endpoints: pick(doc.endpoints, used.endpoints, compact ? ({ label, canonical, modifiers, grade, scope }) =>
+      ({ label, ...(canonical && { canonical }), ...(modifiers && { modifiers }), ...(grade && { grade }), ...(scope && { scope }) }) : undefined),
+    populations: pick(doc.populations, used.populations, compact ? ({ label }) => ({ label }) : undefined),
+    ...(used.biomarkers.size > 0 && { biomarkers: pick(doc.biomarkers, used.biomarkers) }),
+    ...(!compact && graphArm && doc.review && { review: doc.review }),
+  };
+}
+
+// Repeated passages and blocks are written once. A table row block quoted for twelve results, or one covariate set
+// shared by every model in a table, otherwise fills most of a long paper's reply. Values are moved, never changed:
+// an object or a passage's text that occurs more than once becomes "@sN", and `shared.sN` holds it.
+const CONTEXT_KEYS = ["adjustment", "timing", "followUp", "maturity"];
+export const SHARED_INDEX = new Set(CONTEXT_KEYS);
+export const SHARED_FULL = new Set([...CONTEXT_KEYS, "source", "context", "contextHeader", "anchor", "text"]);
+const SHARED_MIN = 40;
+export function share<T>(results: T[], sharedKeys: ReadonlySet<string> = SHARED_FULL): { shared?: Record<string, unknown>; results: T[] } {
+  const shareable = (k: string, x: unknown) => sharedKeys.has(k) && (k === "text" ? typeof x === "string" : !!x && typeof x === "object");
+  const counts = new Map<string, number>();
+  const visit = (v: unknown) => {
+    if (Array.isArray(v)) v.forEach(visit);
+    else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) {
+      if (shareable(k, x)) {
+        const json = JSON.stringify(x);
+        if (json.length >= SHARED_MIN) counts.set(json, (counts.get(json) ?? 0) + 1);
+      }
+      visit(x);
+    }
+  };
+  visit(results);
+  const keys = new Map<string, string>();
+  const shared: Record<string, unknown> = {};
+  // Assign a key only when actually referenced. A shared source already contains its text.
+  if (![...counts.values()].some(n => n > 1)) return { results };
+  const replace = (v: unknown): unknown => {
+    if (Array.isArray(v)) return v.map(replace);
+    if (!v || typeof v !== "object") return v;
+    return Object.fromEntries(Object.entries(v).map(([k, x]) => {
+      if (shareable(k, x)) {
+        const json = JSON.stringify(x);
+        if ((counts.get(json) ?? 0) > 1) {
+          const key = keys.get(json) ?? "s" + (keys.size + 1);
+          keys.set(json, key);
+          shared[key] = x;
+          return [k, "@" + key];
+        }
+      }
+      return [k, replace(x)];
+    }));
+  };
+  return { shared, results: results.map(r => replace(r) as T) };
+}
+
+/**
+ * When every result's source anchor was read at one URL and section, say so once in the header instead of on every
+ * anchor. Only `source` anchors are touched: a context or conflict anchor without a URL stays as it is, so nothing
+ * can appear to come from a document it was not read in.
+ */
+function hoistSource(results: Record<string, unknown>[]) {
+  const sources = results.map(r => r.source as Record<string, unknown> | undefined);
+  const common: Record<string, unknown> = {};
+  for (const field of ["url", "section"]) {
+    const values = new Set(sources.map(s => s?.[field]));
+    const [value] = values;
+    if (values.size === 1 && typeof value === "string") common[field] = value;
+  }
+  if (!Object.keys(common).length || sources.some(s => !s || typeof s !== "object")) return { results };
+  return {
+    sourceAnchor: common,
+    results: results.map(r => ({ ...r, source: Object.fromEntries(Object.entries(r.source as object).filter(([k]) => !(k in common))) })),
+  };
+}
+
+/**
+ * Group a paper's subgroup results into families: the same kind of characteristic and, in the graph arm only, the same
+ * parent (`containedIn`, which other arms do not see and so must not be told about by the grouping either).
+ */
+function subgroupFamilies(doc: PaperResultsV2, results: readonly PaperResultV2[], graphArm: boolean) {
+  const families = new Map<string, { basis?: string; characteristic?: string; containedIn?: string; levels: Set<string>; results: string[]; interactionTests: string[] }>();
+  for (const r of results) {
+    const group = r.subgroup?.group;
+    const reg = group ? doc.groups[group] : undefined;
+    const basis = r.subgroup?.basis ?? ("interaction" in r ? r.interaction?.modifierBasis : undefined);
+    const characteristic = reg?.characteristic;
+    const containedIn = graphArm ? r.subgroup?.containedIn : undefined;
+    const modifier = "interaction" in r ? r.interaction?.modifier : undefined;
+    const key = JSON.stringify([containedIn, basis, characteristic, modifier && !group ? modifier : undefined]);
+    let f = families.get(key);
+    if (!f) families.set(key, f = { ...(basis && { basis }), ...(characteristic && { characteristic }), ...(containedIn && { containedIn }), levels: new Set(), results: [], interactionTests: [] });
+    if (group) f.levels.add(group);
+    ("interaction" in r && r.interaction ? f.interactionTests : f.results).push(r.id);
+    for (const s of ("interaction" in r && r.interaction?.strata) || []) f.levels.add(s);
+  }
+  return [...families.values()].map(({ levels, results, interactionTests, ...f }) => ({
+    ...f, levels: [...levels], ...(results.length > 0 && { results }), ...(interactionTests.length > 0 && { interactionTests }),
+  }));
+}
+
+/**
+ * A value most returned results share is given once, in `paper.defaults`, and left off the results that have it. Only
+ * fields every returned result states are hoisted, so a result without one of them always means the default, never
+ * that the field was missing.
+ */
+const DEFAULT_FIELDS = ["kind", "statistic", "population", "cohort", "basis", "analysis", "analysisSet", "unit"];
+export function hoistDefaults(results: Record<string, unknown>[]) {
+  const defaults: Record<string, string> = {};
+  for (const field of DEFAULT_FIELDS) {
+    if (results.length < 2 || !results.every(r => typeof r[field] === "string")) continue;
+    const counts = new Map<string, number>();
+    for (const r of results) counts.set(r[field] as string, (counts.get(r[field] as string) ?? 0) + 1);
+    const [value, n] = [...counts].sort((a, b) => b[1] - a[1])[0];
+    if (n >= 2 && n * 2 >= results.length) defaults[field] = value;
+  }
+  if (!Object.keys(defaults).length) return { results };
+  return { defaults, results: results.map(r => Object.fromEntries(Object.entries(r).filter(([k, v]) => defaults[k] !== v))) };
+}
+
+/** With no view asked for, a paper whose full reply would exceed this many bytes gets the index instead, and is told so. */
+export const DEFAULT_FULL_LIMIT = 60_000;
+
+async function paperResultsReply(arm: Arm, args: Args, protocol: string | undefined) {
+  const pmid = args.pmid ?? "";
+  const doc = paperDoc(pmid);
+  if (!doc) return protocol ? { protocol } : [];
+  const graphArm = arm === "full-graph";
+  const selected = selectResults(doc, args, graphArm);
+  const tools = graphArm ? await import("./argument-tools") : undefined;
+  const links = selected.map(r => {
+    if (!tools) return {};
+    const update = tools.resultUpdate(r);
+    const claims = tools.citingClaims(r);
+    return { ...(update && { supersededBy: update }), ...(claims && { citingClaims: claims }) };
+  });
+  const { paperLineage, paperByPmid } = await import("./study-lineage");
+  const paper = paperByPmid(pmid);
+  const studyLineage = await paperLineage(pmid, { graphLinks: graphArm });
+  const timing = paper?.analysisTiming;
+  const analysisTiming = timing && {
+    ...("dataCutoff" in timing && { dataCutoff: timing.dataCutoff }),
+    ...("medianFollowUpMonths" in timing && { medianFollowUpMonths: timing.medianFollowUpMonths }),
+    ...("population" in timing && { population: timing.population }),
+  };
+  const conflicts = graphArm ? doc.results.filter(r => r.conflict).map(r => r.id) : [];
+
+  const render = (view: Exclude<PaperView, "map">, note?: string) => {
+    const compact = view === "index" || view === "subgroups";
+    const projected: Record<string, unknown>[] = selected.map((r, i) => ({ ...(compact ? resultIndex(r) : r), ...links[i] }));
+    const header = {
+      pmid, ...(paper && { id: paper.id, name: paper.name, year: paper.year }),
+      ...(paper?.studyRole && { studyRole: paper.studyRole }),
+      ...(analysisTiming && Object.keys(analysisTiming).length > 0 && { analysisTiming }),
+      view, ...(note && { note }), resultCount: doc.results.length, returned: selected.length,
+      ...(conflicts.length > 0 && { conflicts }),
+      ...(studyLineage && { studyLineage }),
+    };
+    const families = view === "subgroups" ? subgroupFamilies(doc, selected, graphArm) : undefined;
+    // Redact before sharing blocks, choosing defaults or calculating response size.
+    const registry = registries(doc, selected, compact, graphArm);
+    const reply = { header, families, results: projected, registry };
+    const { header: head, families: grouped, results, registry: registryParts } = graphArm ? reply : redact(reply);
+    const { sourceAnchor, results: anchored } = compact ? { sourceAnchor: undefined, results } : hoistSource(results);
+    const { defaults, results: plain } = hoistDefaults(anchored);
+    const out = share(plain, compact ? SHARED_INDEX : SHARED_FULL);
+    // The header comes first and the results before the registries, so the first page of a long reply starts with
+    // the paper and its estimates. Registry keys are readable on their own; their labels follow the results.
+    return {
+      ...(protocol && { protocol }),
+      paper: { ...(head as object), ...(defaults && { defaults }), ...(sourceAnchor && { sourceAnchor }) },
+      ...(grouped !== undefined && { subgroupFamilies: grouped }),
+      results: out.results, ...registryParts, ...(out.shared && { shared: out.shared }),
+    };
+  };
+  if (args.view && args.view !== "map") return render(args.view);
+  const full = render("full");
+  const bytes = Buffer.byteLength(JSON.stringify(full));
+  if (bytes <= DEFAULT_FULL_LIMIT) return full;
+  return render("index", `The full view of these results is ${bytes} bytes, so this default reply is the index. ` +
+    "Ask for view=full with resultIds or a filter to read their source passages.");
 }
 
 export async function lookup(arm: Arm, name: string, args: Args, protocols = false, session?: GraphSession) {
@@ -85,23 +336,23 @@ export async function lookup(arm: Arm, name: string, args: Args, protocols = fal
       });
     }
     case "get_entity": {
-      const entity = redact(g.byId.get(args.id!) ?? null);
+      const record = g.byId.get(args.id!);
+      const entity = arm === "full-graph" ? record ?? null : redact(record ?? null);
       const protocol = note(entity?.pmid ?? entity?.nct);
-      return protocol ? { protocol, ...entity } : entity;
+      let studyLineage;
+      if (record && (record.kind === "paper" || record.kind === "trial")) {
+        const { paperLineage, trialLineage } = await import("./study-lineage");
+        const options = { graphLinks: arm === "full-graph" };
+        const recordPmid = record.kind === "paper" ? record.pmid ?? record.pubmedIndex?.pmid : undefined;
+        const lineage = record.kind === "trial" ? await trialLineage(record.id, options)
+          : recordPmid ? await paperLineage(recordPmid, options) : undefined;
+        if (lineage) studyLineage = options.graphLinks ? lineage : redact(lineage);
+      }
+      const withLineage = studyLineage ? { ...entity, studyLineage } : entity;
+      return protocol ? { protocol, ...withLineage } : withLineage;
     }
-    case "get_paper_results": {
-      const source = rows(pmid);
-      const protocol = /^\d+$/.test(pmid) ? note(pmid) : undefined;
-      const header = protocol ? [{ protocol }] : [];
-      const project = (r: object) => args.view === "index" ? resultIndex(r) : r;
-      if (arm !== "full-graph") return [...header, ...redact(source).map(project)];
-      const { citingClaims, resultUpdate } = await import("./argument-tools");
-      return [...header, ...source.map(r => {
-        const update = resultUpdate(r);
-        const claims = citingClaims(r);
-        return { ...project(r), ...(update && { supersededBy: update }), ...(claims && { citingClaims: claims }) };
-      })];
-    }
+    case "get_paper_results":
+      return paperResultsReply(arm, args, /^\d+$/.test(pmid) ? note(pmid) : undefined);
     default:
       if (arm !== "full-graph") throw new Error("Tool unavailable");
       return (await import("./argument-tools")).reason(name, args, session);

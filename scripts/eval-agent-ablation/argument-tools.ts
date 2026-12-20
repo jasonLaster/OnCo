@@ -7,6 +7,7 @@ import { validatePlan } from "../../src/lib/reasoning/reasoner";
 import { DIMENSIONS, DIMENSION_NAMES, SituationSchema, dimensionInScope, situationDimensions } from "../../src/lib/reasoning/situation";
 import { evaluateDecision, optionSituations } from "../../src/lib/reasoning/decision";
 import { rank, resultIndex, type Args } from "./corpus";
+import { cohortEligibility, cohortLineage } from "./study-lineage";
 
 function search(a: Args, g: ReturnType<typeof argumentGraph>, models: typeof decisionModels) {
   const hits: { id: string; kind: string; statement: string; keywords: string }[] = [];
@@ -100,7 +101,7 @@ function trace(key: string) {
   return chain;
 }
 
-export function reason(name: string, a: Args, session?: GraphSession) {
+export async function reason(name: string, a: Args, session?: GraphSession) {
   const g = session?.graph ?? argumentGraph();
   const models = session?.models ?? decisionModels;
   const id = a.id ?? "";
@@ -137,7 +138,12 @@ export function reason(name: string, a: Args, session?: GraphSession) {
     case "get_cohort": {
       const eg = envelopeGraph(g);
       const cohort = eg.cohorts.get(id);
-      return cohort ? { ...cohort, envelope: resolveCohortEnvelope(eg, id).envelope } : null;
+      if (!cohort) return null;
+      // The quoted envelope as the board reads it, then where its bounds came from, the registry rows' protocol notes
+      // and the cohort's relatives and trial reports. Session drafts never add cohorts, so the shared graph serves.
+      const [eligibility, studyLineage] = await Promise.all([cohortEligibility(id), cohortLineage(id)]);
+      return { ...cohort, envelope: resolveCohortEnvelope(eg, id).envelope,
+        ...(eligibility && { eligibility }), ...(studyLineage && { studyLineage }) };
     }
     case "get_supersession": return trace(a.resultIdOrPmid!);
     case "evaluate_decision": {

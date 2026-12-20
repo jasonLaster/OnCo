@@ -1,0 +1,3033 @@
+{
+  "37713020": [
+    {
+      "id": "37713020-severe-0",
+      "cohort": "p618-hero-all",
+      "population": "HERO, advanced prostate cancer",
+      "endpoint": "Grade 3 or higher adverse event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Table 1",
+        "text": "Any AE | 578 (92.9%) | 112 (18.0) | 292 (93.0) | 69 (22.0) | 218 (96.0) | 65 (28.6) | 234 (95.9) | 52 (21.3) | 288 (93.5%) | 63 (20.5) | 163 (92.6) | 36 (20.5) | 131 (95.6) | 40 (29.2) | 119 (96.0) | 32 (25.8)"
+      },
+      "groups": [
+        {
+          "group": "Relugolix",
+          "denominator": 622,
+          "numerator": 112,
+          "percent": 18.0
+        },
+        {
+          "group": "Leuprolide",
+          "denominator": 308,
+          "numerator": 63,
+          "percent": 20.5
+        }
+      ],
+      "assessment": "HERO safety assessment during the 48-week study",
+      "analysisSet": "safety",
+      "analysis": "post-hoc",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Overall population (N = 622) | Antihypertensives (N = 314) | Antithrombotics (N = 227) | Lipid-modifying agents (N = 244) | Overall population (N = 308) | Antihypertensives (N = 176) | Antithrombotics (N = 137) | Lipid-modifying agents (N = 124)"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "37713020-serious-0",
+      "cohort": "p618-hero-all",
+      "population": "HERO, advanced prostate cancer",
+      "endpoint": "Serious adverse event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Table 1",
+        "text": "Serious AE | 76 (12.2%) | – | 47 (15.0) | – | 53 (23.3) | – | 37 (15.2) | – | 47 (15.3%) | – | 25 (14.2) | – | 34 (24.8) | – | 22 (17.7) | –"
+      },
+      "groups": [
+        {
+          "group": "Relugolix",
+          "denominator": 622,
+          "numerator": 76,
+          "percent": 12.2
+        },
+        {
+          "group": "Leuprolide",
+          "denominator": 308,
+          "numerator": 47,
+          "percent": 15.3
+        }
+      ],
+      "assessment": "HERO safety assessment during the 48-week study",
+      "analysisSet": "safety",
+      "analysis": "post-hoc",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Overall population (N = 622) | Antihypertensives (N = 314) | Antithrombotics (N = 227) | Lipid-modifying agents (N = 244) | Overall population (N = 308) | Antihypertensives (N = 176) | Antithrombotics (N = 137) | Lipid-modifying agents (N = 124)"
+      }
+    },
+    {
+      "id": "37713020-withdrawal-0",
+      "cohort": "p618-hero-all",
+      "population": "HERO, advanced prostate cancer",
+      "endpoint": "Adverse event leading to withdrawal",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Table 1",
+        "text": "AE leading to withdrawal | 22 (3.5) | – | 9 (2.9) | – | 10 (4.4) | – | 8 (3.3) | – | 1 (0.3) | – | 1 (0.6) | – | 0 | – | 0 | –"
+      },
+      "groups": [
+        {
+          "group": "Relugolix",
+          "denominator": 622,
+          "numerator": 22,
+          "percent": 3.5
+        },
+        {
+          "group": "Leuprolide",
+          "denominator": 308,
+          "numerator": 1,
+          "percent": 0.3
+        }
+      ],
+      "assessment": "HERO safety assessment during the 48-week study",
+      "analysisSet": "safety",
+      "analysis": "post-hoc",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Overall population (N = 622) | Antihypertensives (N = 314) | Antithrombotics (N = 227) | Lipid-modifying agents (N = 244) | Overall population (N = 308) | Antihypertensives (N = 176) | Antithrombotics (N = 137) | Lipid-modifying agents (N = 124)"
+      }
+    },
+    {
+      "id": "37713020-fatal-0",
+      "cohort": "p618-hero-all",
+      "population": "HERO, advanced prostate cancer",
+      "endpoint": "Fatal adverse event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Table 1",
+        "text": "Fatal AE | 7 (1.1%) | – | 5 (1.6) | – | 6 (2.6) | – | 4 (1.6) | – | 9 (2.9%) | – | 5 (2.8) | – | 8 (5.8) | – | 6 (4.8) | –"
+      },
+      "groups": [
+        {
+          "group": "Relugolix",
+          "denominator": 622,
+          "numerator": 7,
+          "percent": 1.1
+        },
+        {
+          "group": "Leuprolide",
+          "denominator": 308,
+          "numerator": 9,
+          "percent": 2.9
+        }
+      ],
+      "assessment": "HERO safety assessment during the 48-week study",
+      "analysisSet": "safety",
+      "analysis": "post-hoc",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Overall population (N = 622) | Antihypertensives (N = 314) | Antithrombotics (N = 227) | Lipid-modifying agents (N = 244) | Overall population (N = 308) | Antihypertensives (N = 176) | Antithrombotics (N = 137) | Lipid-modifying agents (N = 124)"
+      }
+    },
+    {
+      "id": "37713020-suppression-1",
+      "cohort": "p618-hero-bp",
+      "population": "HERO, advanced prostate cancer, taking antihypertensives",
+      "endpoint": "Sustained testosterone suppression below 50 ng/dL",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Results",
+        "text": "Sustained castration rates for the subgroups of men who received antihypertensives (relugolix 96.2% vs leuprolide 87.9%), antithrombotics (97.3% vs 91.1%), and LMAs (97.9% vs 89.4%) were generally similar to the overall HERO trial mITT population (96.7% vs 88.8%)."
+      },
+      "assessment": "Day 29 through week 48",
+      "groups": [
+        {
+          "group": "Relugolix",
+          "percent": 96.2,
+          "denominator": 314
+        },
+        {
+          "group": "Leuprolide",
+          "percent": 87.9,
+          "denominator": 176
+        }
+      ],
+      "analysis": "post-hoc",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Overall population (N = 622) | Antihypertensives (N = 314) | Antithrombotics (N = 227) | Lipid-modifying agents (N = 244) | Overall population (N = 308) | Antihypertensives (N = 176) | Antithrombotics (N = 137) | Lipid-modifying agents (N = 124)"
+      },
+      "subgroup": {
+        "definition": "Concomitant antihypertensives",
+        "basis": "measured-characteristic",
+        "prespecified": false
+      }
+    },
+    {
+      "id": "37713020-severe-1",
+      "cohort": "p618-hero-bp",
+      "population": "HERO, advanced prostate cancer, taking antihypertensives",
+      "endpoint": "Grade 3 or higher adverse event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Table 1",
+        "text": "Any AE | 578 (92.9%) | 112 (18.0) | 292 (93.0) | 69 (22.0) | 218 (96.0) | 65 (28.6) | 234 (95.9) | 52 (21.3) | 288 (93.5%) | 63 (20.5) | 163 (92.6) | 36 (20.5) | 131 (95.6) | 40 (29.2) | 119 (96.0) | 32 (25.8)"
+      },
+      "groups": [
+        {
+          "group": "Relugolix",
+          "denominator": 314,
+          "numerator": 69,
+          "percent": 22.0
+        },
+        {
+          "group": "Leuprolide",
+          "denominator": 176,
+          "numerator": 36,
+          "percent": 20.5
+        }
+      ],
+      "assessment": "HERO safety assessment during the 48-week study",
+      "analysisSet": "safety",
+      "analysis": "post-hoc",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Overall population (N = 622) | Antihypertensives (N = 314) | Antithrombotics (N = 227) | Lipid-modifying agents (N = 244) | Overall population (N = 308) | Antihypertensives (N = 176) | Antithrombotics (N = 137) | Lipid-modifying agents (N = 124)"
+      },
+      "subgroup": {
+        "definition": "Concomitant antihypertensives",
+        "basis": "measured-characteristic",
+        "prespecified": false
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "37713020-serious-1",
+      "cohort": "p618-hero-bp",
+      "population": "HERO, advanced prostate cancer, taking antihypertensives",
+      "endpoint": "Serious adverse event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Table 1",
+        "text": "Serious AE | 76 (12.2%) | – | 47 (15.0) | – | 53 (23.3) | – | 37 (15.2) | – | 47 (15.3%) | – | 25 (14.2) | – | 34 (24.8) | – | 22 (17.7) | –"
+      },
+      "groups": [
+        {
+          "group": "Relugolix",
+          "denominator": 314,
+          "numerator": 47,
+          "percent": 15.0
+        },
+        {
+          "group": "Leuprolide",
+          "denominator": 176,
+          "numerator": 25,
+          "percent": 14.2
+        }
+      ],
+      "assessment": "HERO safety assessment during the 48-week study",
+      "analysisSet": "safety",
+      "analysis": "post-hoc",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Overall population (N = 622) | Antihypertensives (N = 314) | Antithrombotics (N = 227) | Lipid-modifying agents (N = 244) | Overall population (N = 308) | Antihypertensives (N = 176) | Antithrombotics (N = 137) | Lipid-modifying agents (N = 124)"
+      },
+      "subgroup": {
+        "definition": "Concomitant antihypertensives",
+        "basis": "measured-characteristic",
+        "prespecified": false
+      }
+    },
+    {
+      "id": "37713020-withdrawal-1",
+      "cohort": "p618-hero-bp",
+      "population": "HERO, advanced prostate cancer, taking antihypertensives",
+      "endpoint": "Adverse event leading to withdrawal",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Table 1",
+        "text": "AE leading to withdrawal | 22 (3.5) | – | 9 (2.9) | – | 10 (4.4) | – | 8 (3.3) | – | 1 (0.3) | – | 1 (0.6) | – | 0 | – | 0 | –"
+      },
+      "groups": [
+        {
+          "group": "Relugolix",
+          "denominator": 314,
+          "numerator": 9,
+          "percent": 2.9
+        },
+        {
+          "group": "Leuprolide",
+          "denominator": 176,
+          "numerator": 1,
+          "percent": 0.6
+        }
+      ],
+      "assessment": "HERO safety assessment during the 48-week study",
+      "analysisSet": "safety",
+      "analysis": "post-hoc",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Overall population (N = 622) | Antihypertensives (N = 314) | Antithrombotics (N = 227) | Lipid-modifying agents (N = 244) | Overall population (N = 308) | Antihypertensives (N = 176) | Antithrombotics (N = 137) | Lipid-modifying agents (N = 124)"
+      },
+      "subgroup": {
+        "definition": "Concomitant antihypertensives",
+        "basis": "measured-characteristic",
+        "prespecified": false
+      }
+    },
+    {
+      "id": "37713020-fatal-1",
+      "cohort": "p618-hero-bp",
+      "population": "HERO, advanced prostate cancer, taking antihypertensives",
+      "endpoint": "Fatal adverse event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Table 1",
+        "text": "Fatal AE | 7 (1.1%) | – | 5 (1.6) | – | 6 (2.6) | – | 4 (1.6) | – | 9 (2.9%) | – | 5 (2.8) | – | 8 (5.8) | – | 6 (4.8) | –"
+      },
+      "groups": [
+        {
+          "group": "Relugolix",
+          "denominator": 314,
+          "numerator": 5,
+          "percent": 1.6
+        },
+        {
+          "group": "Leuprolide",
+          "denominator": 176,
+          "numerator": 5,
+          "percent": 2.8
+        }
+      ],
+      "assessment": "HERO safety assessment during the 48-week study",
+      "analysisSet": "safety",
+      "analysis": "post-hoc",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Overall population (N = 622) | Antihypertensives (N = 314) | Antithrombotics (N = 227) | Lipid-modifying agents (N = 244) | Overall population (N = 308) | Antihypertensives (N = 176) | Antithrombotics (N = 137) | Lipid-modifying agents (N = 124)"
+      },
+      "subgroup": {
+        "definition": "Concomitant antihypertensives",
+        "basis": "measured-characteristic",
+        "prespecified": false
+      }
+    },
+    {
+      "id": "37713020-suppression-2",
+      "cohort": "p618-hero-clot",
+      "population": "HERO, advanced prostate cancer, taking antithrombotics",
+      "endpoint": "Sustained testosterone suppression below 50 ng/dL",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Results",
+        "text": "Sustained castration rates for the subgroups of men who received antihypertensives (relugolix 96.2% vs leuprolide 87.9%), antithrombotics (97.3% vs 91.1%), and LMAs (97.9% vs 89.4%) were generally similar to the overall HERO trial mITT population (96.7% vs 88.8%)."
+      },
+      "assessment": "Day 29 through week 48",
+      "groups": [
+        {
+          "group": "Relugolix",
+          "percent": 97.3,
+          "denominator": 227
+        },
+        {
+          "group": "Leuprolide",
+          "percent": 91.1,
+          "denominator": 137
+        }
+      ],
+      "analysis": "post-hoc",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Overall population (N = 622) | Antihypertensives (N = 314) | Antithrombotics (N = 227) | Lipid-modifying agents (N = 244) | Overall population (N = 308) | Antihypertensives (N = 176) | Antithrombotics (N = 137) | Lipid-modifying agents (N = 124)"
+      },
+      "subgroup": {
+        "definition": "Concomitant antithrombotics",
+        "basis": "measured-characteristic",
+        "prespecified": false
+      }
+    },
+    {
+      "id": "37713020-severe-2",
+      "cohort": "p618-hero-clot",
+      "population": "HERO, advanced prostate cancer, taking antithrombotics",
+      "endpoint": "Grade 3 or higher adverse event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Table 1",
+        "text": "Any AE | 578 (92.9%) | 112 (18.0) | 292 (93.0) | 69 (22.0) | 218 (96.0) | 65 (28.6) | 234 (95.9) | 52 (21.3) | 288 (93.5%) | 63 (20.5) | 163 (92.6) | 36 (20.5) | 131 (95.6) | 40 (29.2) | 119 (96.0) | 32 (25.8)"
+      },
+      "groups": [
+        {
+          "group": "Relugolix",
+          "denominator": 227,
+          "numerator": 65,
+          "percent": 28.6
+        },
+        {
+          "group": "Leuprolide",
+          "denominator": 137,
+          "numerator": 40,
+          "percent": 29.2
+        }
+      ],
+      "assessment": "HERO safety assessment during the 48-week study",
+      "analysisSet": "safety",
+      "analysis": "post-hoc",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Overall population (N = 622) | Antihypertensives (N = 314) | Antithrombotics (N = 227) | Lipid-modifying agents (N = 244) | Overall population (N = 308) | Antihypertensives (N = 176) | Antithrombotics (N = 137) | Lipid-modifying agents (N = 124)"
+      },
+      "subgroup": {
+        "definition": "Concomitant antithrombotics",
+        "basis": "measured-characteristic",
+        "prespecified": false
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "37713020-serious-2",
+      "cohort": "p618-hero-clot",
+      "population": "HERO, advanced prostate cancer, taking antithrombotics",
+      "endpoint": "Serious adverse event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Table 1",
+        "text": "Serious AE | 76 (12.2%) | – | 47 (15.0) | – | 53 (23.3) | – | 37 (15.2) | – | 47 (15.3%) | – | 25 (14.2) | – | 34 (24.8) | – | 22 (17.7) | –"
+      },
+      "groups": [
+        {
+          "group": "Relugolix",
+          "denominator": 227,
+          "numerator": 53,
+          "percent": 23.3
+        },
+        {
+          "group": "Leuprolide",
+          "denominator": 137,
+          "numerator": 34,
+          "percent": 24.8
+        }
+      ],
+      "assessment": "HERO safety assessment during the 48-week study",
+      "analysisSet": "safety",
+      "analysis": "post-hoc",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Overall population (N = 622) | Antihypertensives (N = 314) | Antithrombotics (N = 227) | Lipid-modifying agents (N = 244) | Overall population (N = 308) | Antihypertensives (N = 176) | Antithrombotics (N = 137) | Lipid-modifying agents (N = 124)"
+      },
+      "subgroup": {
+        "definition": "Concomitant antithrombotics",
+        "basis": "measured-characteristic",
+        "prespecified": false
+      }
+    },
+    {
+      "id": "37713020-withdrawal-2",
+      "cohort": "p618-hero-clot",
+      "population": "HERO, advanced prostate cancer, taking antithrombotics",
+      "endpoint": "Adverse event leading to withdrawal",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Table 1",
+        "text": "AE leading to withdrawal | 22 (3.5) | – | 9 (2.9) | – | 10 (4.4) | – | 8 (3.3) | – | 1 (0.3) | – | 1 (0.6) | – | 0 | – | 0 | –"
+      },
+      "groups": [
+        {
+          "group": "Relugolix",
+          "denominator": 227,
+          "numerator": 10,
+          "percent": 4.4
+        },
+        {
+          "group": "Leuprolide",
+          "denominator": 137,
+          "numerator": 0,
+          "percent": 0
+        }
+      ],
+      "assessment": "HERO safety assessment during the 48-week study",
+      "analysisSet": "safety",
+      "analysis": "post-hoc",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Overall population (N = 622) | Antihypertensives (N = 314) | Antithrombotics (N = 227) | Lipid-modifying agents (N = 244) | Overall population (N = 308) | Antihypertensives (N = 176) | Antithrombotics (N = 137) | Lipid-modifying agents (N = 124)"
+      },
+      "subgroup": {
+        "definition": "Concomitant antithrombotics",
+        "basis": "measured-characteristic",
+        "prespecified": false
+      }
+    },
+    {
+      "id": "37713020-fatal-2",
+      "cohort": "p618-hero-clot",
+      "population": "HERO, advanced prostate cancer, taking antithrombotics",
+      "endpoint": "Fatal adverse event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Table 1",
+        "text": "Fatal AE | 7 (1.1%) | – | 5 (1.6) | – | 6 (2.6) | – | 4 (1.6) | – | 9 (2.9%) | – | 5 (2.8) | – | 8 (5.8) | – | 6 (4.8) | –"
+      },
+      "groups": [
+        {
+          "group": "Relugolix",
+          "denominator": 227,
+          "numerator": 6,
+          "percent": 2.6
+        },
+        {
+          "group": "Leuprolide",
+          "denominator": 137,
+          "numerator": 8,
+          "percent": 5.8
+        }
+      ],
+      "assessment": "HERO safety assessment during the 48-week study",
+      "analysisSet": "safety",
+      "analysis": "post-hoc",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Overall population (N = 622) | Antihypertensives (N = 314) | Antithrombotics (N = 227) | Lipid-modifying agents (N = 244) | Overall population (N = 308) | Antihypertensives (N = 176) | Antithrombotics (N = 137) | Lipid-modifying agents (N = 124)"
+      },
+      "subgroup": {
+        "definition": "Concomitant antithrombotics",
+        "basis": "measured-characteristic",
+        "prespecified": false
+      }
+    },
+    {
+      "id": "37713020-suppression-3",
+      "cohort": "p618-hero-lipid",
+      "population": "HERO, advanced prostate cancer, taking lipid-modifying agents",
+      "endpoint": "Sustained testosterone suppression below 50 ng/dL",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Results",
+        "text": "Sustained castration rates for the subgroups of men who received antihypertensives (relugolix 96.2% vs leuprolide 87.9%), antithrombotics (97.3% vs 91.1%), and LMAs (97.9% vs 89.4%) were generally similar to the overall HERO trial mITT population (96.7% vs 88.8%)."
+      },
+      "assessment": "Day 29 through week 48",
+      "groups": [
+        {
+          "group": "Relugolix",
+          "percent": 97.9,
+          "denominator": 244
+        },
+        {
+          "group": "Leuprolide",
+          "percent": 89.4,
+          "denominator": 124
+        }
+      ],
+      "analysis": "post-hoc",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Overall population (N = 622) | Antihypertensives (N = 314) | Antithrombotics (N = 227) | Lipid-modifying agents (N = 244) | Overall population (N = 308) | Antihypertensives (N = 176) | Antithrombotics (N = 137) | Lipid-modifying agents (N = 124)"
+      },
+      "subgroup": {
+        "definition": "Concomitant lipid-modifying agents",
+        "basis": "measured-characteristic",
+        "prespecified": false
+      }
+    },
+    {
+      "id": "37713020-severe-3",
+      "cohort": "p618-hero-lipid",
+      "population": "HERO, advanced prostate cancer, taking lipid-modifying agents",
+      "endpoint": "Grade 3 or higher adverse event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Table 1",
+        "text": "Any AE | 578 (92.9%) | 112 (18.0) | 292 (93.0) | 69 (22.0) | 218 (96.0) | 65 (28.6) | 234 (95.9) | 52 (21.3) | 288 (93.5%) | 63 (20.5) | 163 (92.6) | 36 (20.5) | 131 (95.6) | 40 (29.2) | 119 (96.0) | 32 (25.8)"
+      },
+      "groups": [
+        {
+          "group": "Relugolix",
+          "denominator": 244,
+          "numerator": 52,
+          "percent": 21.3
+        },
+        {
+          "group": "Leuprolide",
+          "denominator": 124,
+          "numerator": 32,
+          "percent": 25.8
+        }
+      ],
+      "assessment": "HERO safety assessment during the 48-week study",
+      "analysisSet": "safety",
+      "analysis": "post-hoc",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Overall population (N = 622) | Antihypertensives (N = 314) | Antithrombotics (N = 227) | Lipid-modifying agents (N = 244) | Overall population (N = 308) | Antihypertensives (N = 176) | Antithrombotics (N = 137) | Lipid-modifying agents (N = 124)"
+      },
+      "subgroup": {
+        "definition": "Concomitant lipid-modifying agents",
+        "basis": "measured-characteristic",
+        "prespecified": false
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "37713020-serious-3",
+      "cohort": "p618-hero-lipid",
+      "population": "HERO, advanced prostate cancer, taking lipid-modifying agents",
+      "endpoint": "Serious adverse event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Table 1",
+        "text": "Serious AE | 76 (12.2%) | – | 47 (15.0) | – | 53 (23.3) | – | 37 (15.2) | – | 47 (15.3%) | – | 25 (14.2) | – | 34 (24.8) | – | 22 (17.7) | –"
+      },
+      "groups": [
+        {
+          "group": "Relugolix",
+          "denominator": 244,
+          "numerator": 37,
+          "percent": 15.2
+        },
+        {
+          "group": "Leuprolide",
+          "denominator": 124,
+          "numerator": 22,
+          "percent": 17.7
+        }
+      ],
+      "assessment": "HERO safety assessment during the 48-week study",
+      "analysisSet": "safety",
+      "analysis": "post-hoc",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Overall population (N = 622) | Antihypertensives (N = 314) | Antithrombotics (N = 227) | Lipid-modifying agents (N = 244) | Overall population (N = 308) | Antihypertensives (N = 176) | Antithrombotics (N = 137) | Lipid-modifying agents (N = 124)"
+      },
+      "subgroup": {
+        "definition": "Concomitant lipid-modifying agents",
+        "basis": "measured-characteristic",
+        "prespecified": false
+      }
+    },
+    {
+      "id": "37713020-withdrawal-3",
+      "cohort": "p618-hero-lipid",
+      "population": "HERO, advanced prostate cancer, taking lipid-modifying agents",
+      "endpoint": "Adverse event leading to withdrawal",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Table 1",
+        "text": "AE leading to withdrawal | 22 (3.5) | – | 9 (2.9) | – | 10 (4.4) | – | 8 (3.3) | – | 1 (0.3) | – | 1 (0.6) | – | 0 | – | 0 | –"
+      },
+      "groups": [
+        {
+          "group": "Relugolix",
+          "denominator": 244,
+          "numerator": 8,
+          "percent": 3.3
+        },
+        {
+          "group": "Leuprolide",
+          "denominator": 124,
+          "numerator": 0,
+          "percent": 0
+        }
+      ],
+      "assessment": "HERO safety assessment during the 48-week study",
+      "analysisSet": "safety",
+      "analysis": "post-hoc",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Overall population (N = 622) | Antihypertensives (N = 314) | Antithrombotics (N = 227) | Lipid-modifying agents (N = 244) | Overall population (N = 308) | Antihypertensives (N = 176) | Antithrombotics (N = 137) | Lipid-modifying agents (N = 124)"
+      },
+      "subgroup": {
+        "definition": "Concomitant lipid-modifying agents",
+        "basis": "measured-characteristic",
+        "prespecified": false
+      }
+    },
+    {
+      "id": "37713020-fatal-3",
+      "cohort": "p618-hero-lipid",
+      "population": "HERO, advanced prostate cancer, taking lipid-modifying agents",
+      "endpoint": "Fatal adverse event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Table 1",
+        "text": "Fatal AE | 7 (1.1%) | – | 5 (1.6) | – | 6 (2.6) | – | 4 (1.6) | – | 9 (2.9%) | – | 5 (2.8) | – | 8 (5.8) | – | 6 (4.8) | –"
+      },
+      "groups": [
+        {
+          "group": "Relugolix",
+          "denominator": 244,
+          "numerator": 4,
+          "percent": 1.6
+        },
+        {
+          "group": "Leuprolide",
+          "denominator": 124,
+          "numerator": 6,
+          "percent": 4.8
+        }
+      ],
+      "assessment": "HERO safety assessment during the 48-week study",
+      "analysisSet": "safety",
+      "analysis": "post-hoc",
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Overall population (N = 622) | Antihypertensives (N = 314) | Antithrombotics (N = 227) | Lipid-modifying agents (N = 244) | Overall population (N = 308) | Antihypertensives (N = 176) | Antithrombotics (N = 137) | Lipid-modifying agents (N = 124)"
+      },
+      "subgroup": {
+        "definition": "Concomitant lipid-modifying agents",
+        "basis": "measured-characteristic",
+        "prespecified": false
+      }
+    },
+    {
+      "id": "37713020-losartan",
+      "cohort": "p618-hero-losartan",
+      "population": "HERO, advanced prostate cancer, taking losartan",
+      "endpoint": "Sustained testosterone suppression below 50 ng/dL",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Results",
+        "text": "losartan [n = 103]: relugolix, 95.4% vs leuprolide, 80.6%; amlodipine [n = 229]: 97.2% vs 85.5%; metoprolol [n = 88]: 95.7% vs 86.9%; acetylsalicylic acid [n = 259]: 97.0% vs 92.1%; clopidogrel [n = 43]: 96.4% vs 86.7%; simvastatin [n = 78]: 98.0% vs 87.3%)."
+      },
+      "analysis": "post-hoc",
+      "assessment": "Day 29 through week 48",
+      "subgroup": {
+        "definition": "Concomitant losartan",
+        "basis": "measured-characteristic",
+        "prespecified": false
+      },
+      "nAnalysed": 103,
+      "groups": [
+        {
+          "group": "Relugolix",
+          "percent": 95.4
+        },
+        {
+          "group": "Leuprolide",
+          "percent": 80.6
+        }
+      ]
+    },
+    {
+      "id": "37713020-amlodipine",
+      "cohort": "p618-hero-amlodipine",
+      "population": "HERO, advanced prostate cancer, taking amlodipine",
+      "endpoint": "Sustained testosterone suppression below 50 ng/dL",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Results",
+        "text": "losartan [n = 103]: relugolix, 95.4% vs leuprolide, 80.6%; amlodipine [n = 229]: 97.2% vs 85.5%; metoprolol [n = 88]: 95.7% vs 86.9%; acetylsalicylic acid [n = 259]: 97.0% vs 92.1%; clopidogrel [n = 43]: 96.4% vs 86.7%; simvastatin [n = 78]: 98.0% vs 87.3%)."
+      },
+      "analysis": "post-hoc",
+      "assessment": "Day 29 through week 48",
+      "subgroup": {
+        "definition": "Concomitant amlodipine",
+        "basis": "measured-characteristic",
+        "prespecified": false
+      },
+      "nAnalysed": 229,
+      "groups": [
+        {
+          "group": "Relugolix",
+          "percent": 97.2
+        },
+        {
+          "group": "Leuprolide",
+          "percent": 85.5
+        }
+      ]
+    },
+    {
+      "id": "37713020-metoprolol",
+      "cohort": "p618-hero-metoprolol",
+      "population": "HERO, advanced prostate cancer, taking metoprolol",
+      "endpoint": "Sustained testosterone suppression below 50 ng/dL",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Results",
+        "text": "losartan [n = 103]: relugolix, 95.4% vs leuprolide, 80.6%; amlodipine [n = 229]: 97.2% vs 85.5%; metoprolol [n = 88]: 95.7% vs 86.9%; acetylsalicylic acid [n = 259]: 97.0% vs 92.1%; clopidogrel [n = 43]: 96.4% vs 86.7%; simvastatin [n = 78]: 98.0% vs 87.3%)."
+      },
+      "analysis": "post-hoc",
+      "assessment": "Day 29 through week 48",
+      "subgroup": {
+        "definition": "Concomitant metoprolol",
+        "basis": "measured-characteristic",
+        "prespecified": false
+      },
+      "nAnalysed": 88,
+      "groups": [
+        {
+          "group": "Relugolix",
+          "percent": 95.7
+        },
+        {
+          "group": "Leuprolide",
+          "percent": 86.9
+        }
+      ]
+    },
+    {
+      "id": "37713020-aspirin",
+      "cohort": "p618-hero-aspirin",
+      "population": "HERO, advanced prostate cancer, taking acetylsalicylic acid",
+      "endpoint": "Sustained testosterone suppression below 50 ng/dL",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Results",
+        "text": "losartan [n = 103]: relugolix, 95.4% vs leuprolide, 80.6%; amlodipine [n = 229]: 97.2% vs 85.5%; metoprolol [n = 88]: 95.7% vs 86.9%; acetylsalicylic acid [n = 259]: 97.0% vs 92.1%; clopidogrel [n = 43]: 96.4% vs 86.7%; simvastatin [n = 78]: 98.0% vs 87.3%)."
+      },
+      "analysis": "post-hoc",
+      "assessment": "Day 29 through week 48",
+      "subgroup": {
+        "definition": "Concomitant acetylsalicylic acid",
+        "basis": "measured-characteristic",
+        "prespecified": false
+      },
+      "nAnalysed": 259,
+      "groups": [
+        {
+          "group": "Relugolix",
+          "percent": 97.0
+        },
+        {
+          "group": "Leuprolide",
+          "percent": 92.1
+        }
+      ]
+    },
+    {
+      "id": "37713020-clopidogrel",
+      "cohort": "p618-hero-clopidogrel",
+      "population": "HERO, advanced prostate cancer, taking clopidogrel",
+      "endpoint": "Sustained testosterone suppression below 50 ng/dL",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Results",
+        "text": "losartan [n = 103]: relugolix, 95.4% vs leuprolide, 80.6%; amlodipine [n = 229]: 97.2% vs 85.5%; metoprolol [n = 88]: 95.7% vs 86.9%; acetylsalicylic acid [n = 259]: 97.0% vs 92.1%; clopidogrel [n = 43]: 96.4% vs 86.7%; simvastatin [n = 78]: 98.0% vs 87.3%)."
+      },
+      "analysis": "post-hoc",
+      "assessment": "Day 29 through week 48",
+      "subgroup": {
+        "definition": "Concomitant clopidogrel",
+        "basis": "measured-characteristic",
+        "prespecified": false
+      },
+      "nAnalysed": 43,
+      "groups": [
+        {
+          "group": "Relugolix",
+          "percent": 96.4
+        },
+        {
+          "group": "Leuprolide",
+          "percent": 86.7
+        }
+      ]
+    },
+    {
+      "id": "37713020-simvastatin",
+      "cohort": "p618-hero-simvastatin",
+      "population": "HERO, advanced prostate cancer, taking simvastatin",
+      "endpoint": "Sustained testosterone suppression below 50 ng/dL",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10567896/",
+        "location": "Results",
+        "text": "losartan [n = 103]: relugolix, 95.4% vs leuprolide, 80.6%; amlodipine [n = 229]: 97.2% vs 85.5%; metoprolol [n = 88]: 95.7% vs 86.9%; acetylsalicylic acid [n = 259]: 97.0% vs 92.1%; clopidogrel [n = 43]: 96.4% vs 86.7%; simvastatin [n = 78]: 98.0% vs 87.3%)."
+      },
+      "analysis": "post-hoc",
+      "assessment": "Day 29 through week 48",
+      "subgroup": {
+        "definition": "Concomitant simvastatin",
+        "basis": "measured-characteristic",
+        "prespecified": false
+      },
+      "nAnalysed": 78,
+      "groups": [
+        {
+          "group": "Relugolix",
+          "percent": 98.0
+        },
+        {
+          "group": "Leuprolide",
+          "percent": 87.3
+        }
+      ]
+    }
+  ],
+  "37713657": [
+    {
+      "id": "37713657-fact",
+      "cohort": "gge-cm-high",
+      "population": "CheckMate 649, untreated advanced gastric, gastro-oesophageal junction or oesophageal adenocarcinoma with PD-L1 CPS ≥5",
+      "endpoint": "Time to symptom deterioration on the FACT-Ga total",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713185/",
+        "location": "Results",
+        "text": "In the CPS ≥5 randomly assigned population, nivolumab plus chemotherapy delayed TTSD and reduced the risk of symptom deterioration versus chemotherapy during treatment, on the basis of the FACT-Ga total score (HR, 0.75 [95% CI, 0.58 to 0.97]), GaCS (HR, 0.65 [95% CI, 0.50 to 0.83]), and EQ-5D UI (HR, 0.80 [95% CI, 0.65 to 0.99]; Figs 3A, 3B and 4A; Data Supplement, Fig S4)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "lower": 0.58,
+        "upper": 0.97,
+        "levelPercent": 95
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "PD-L1 combined positive score of at least five",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "endpointDefinition": "First decline from baseline meeting the meaningful change threshold on or before treatment discontinuation.",
+      "context": {
+        "location": "Methods and results",
+        "text": "Among all randomly assigned patients (N = 1,581), 60% (nivolumab plus chemotherapy; n = 473 of 789) and 61% (chemotherapy; n = 482 of 792) had a PD-L1 CPS of ≥5; the proportion of patients with a CPS of ≥5 was similar in the overall PRO analysis population (n = 1,360; 61% [422 of 694] and 60% [400 of 666], respectively; Data Supplement, Fig S1)."
+      }
+    },
+    {
+      "id": "37713657-gacs",
+      "cohort": "gge-cm-high",
+      "population": "CheckMate 649, untreated advanced gastric, gastro-oesophageal junction or oesophageal adenocarcinoma with PD-L1 CPS ≥5",
+      "endpoint": "Time to symptom deterioration on the Gastric Cancer Subscale",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713185/",
+        "location": "Results",
+        "text": "In the CPS ≥5 randomly assigned population, nivolumab plus chemotherapy delayed TTSD and reduced the risk of symptom deterioration versus chemotherapy during treatment, on the basis of the FACT-Ga total score (HR, 0.75 [95% CI, 0.58 to 0.97]), GaCS (HR, 0.65 [95% CI, 0.50 to 0.83]), and EQ-5D UI (HR, 0.80 [95% CI, 0.65 to 0.99]; Figs 3A, 3B and 4A; Data Supplement, Fig S4)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "lower": 0.5,
+        "upper": 0.83,
+        "levelPercent": 95
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "PD-L1 combined positive score of at least five",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "endpointDefinition": "First decline from baseline meeting the meaningful change threshold on or before treatment discontinuation.",
+      "context": {
+        "location": "Methods and results",
+        "text": "Among all randomly assigned patients (N = 1,581), 60% (nivolumab plus chemotherapy; n = 473 of 789) and 61% (chemotherapy; n = 482 of 792) had a PD-L1 CPS of ≥5; the proportion of patients with a CPS of ≥5 was similar in the overall PRO analysis population (n = 1,360; 61% [422 of 694] and 60% [400 of 666], respectively; Data Supplement, Fig S1)."
+      }
+    },
+    {
+      "id": "37713657-eq",
+      "cohort": "gge-cm-high",
+      "population": "CheckMate 649, untreated advanced gastric, gastro-oesophageal junction or oesophageal adenocarcinoma with PD-L1 CPS ≥5",
+      "endpoint": "Time to symptom deterioration on the EQ-5D utility index",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713185/",
+        "location": "Results",
+        "text": "In the CPS ≥5 randomly assigned population, nivolumab plus chemotherapy delayed TTSD and reduced the risk of symptom deterioration versus chemotherapy during treatment, on the basis of the FACT-Ga total score (HR, 0.75 [95% CI, 0.58 to 0.97]), GaCS (HR, 0.65 [95% CI, 0.50 to 0.83]), and EQ-5D UI (HR, 0.80 [95% CI, 0.65 to 0.99]; Figs 3A, 3B and 4A; Data Supplement, Fig S4)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.8,
+      "confidenceInterval": {
+        "lower": 0.65,
+        "upper": 0.99,
+        "levelPercent": 95
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "PD-L1 combined positive score of at least five",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "endpointDefinition": "First decline from baseline meeting the meaningful change threshold on or before treatment discontinuation.",
+      "context": {
+        "location": "Methods and results",
+        "text": "Among all randomly assigned patients (N = 1,581), 60% (nivolumab plus chemotherapy; n = 473 of 789) and 61% (chemotherapy; n = 482 of 792) had a PD-L1 CPS of ≥5; the proportion of patients with a CPS of ≥5 was similar in the overall PRO analysis population (n = 1,360; 61% [422 of 694] and 60% [400 of 666], respectively; Data Supplement, Fig S1)."
+      }
+    },
+    {
+      "id": "37713657-gp5-0",
+      "cohort": "p618-checkmate-649-gp5-0",
+      "population": "CheckMate 649, untreated advanced gastric, gastro-oesophageal junction or oesophageal adenocarcinoma with PD-L1 CPS ≥5, questionnaire respondents",
+      "endpoint": "Not at all or a little bothered by treatment side effects on FACT-G GP5",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713185/",
+        "location": "Results, Descriptive Analyses of Treatment-Related Symptom Burden",
+        "text": "of patients reporting not at all or a little bothered by treatment side effects at postbaseline assessments ranged from 63% (not at all, n = 91 of 336; a little, n = 120 of 336) at week 13 to 94% (n = 12 of 16; n = 3 of 16) at week 115 for nivolumab plus chemotherapy and 62% (n = 92 of 347; n = 124 of 347) at week 7 to 84% (n = 11 of 25; n = 10 of 25) at week 79 for chemotherapy"
+      },
+      "assessment": "Week 13",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "denominator": 336,
+          "percent": 63
+        }
+      ],
+      "missingData": "Only respondents at this visit contributed. The reported extremes occurred at different visits.",
+      "subgroup": {
+        "definition": "PD-L1 combined positive score of at least five",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      }
+    },
+    {
+      "id": "37713657-gp5-1",
+      "cohort": "p618-checkmate-649-gp5-1",
+      "population": "CheckMate 649, untreated advanced gastric, gastro-oesophageal junction or oesophageal adenocarcinoma with PD-L1 CPS ≥5, questionnaire respondents",
+      "endpoint": "Not at all or a little bothered by treatment side effects on FACT-G GP5",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713185/",
+        "location": "Results, Descriptive Analyses of Treatment-Related Symptom Burden",
+        "text": "of patients reporting not at all or a little bothered by treatment side effects at postbaseline assessments ranged from 63% (not at all, n = 91 of 336; a little, n = 120 of 336) at week 13 to 94% (n = 12 of 16; n = 3 of 16) at week 115 for nivolumab plus chemotherapy and 62% (n = 92 of 347; n = 124 of 347) at week 7 to 84% (n = 11 of 25; n = 10 of 25) at week 79 for chemotherapy"
+      },
+      "assessment": "Week 115",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "denominator": 16,
+          "percent": 94
+        }
+      ],
+      "missingData": "Only respondents at this visit contributed. The reported extremes occurred at different visits.",
+      "subgroup": {
+        "definition": "PD-L1 combined positive score of at least five",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      }
+    },
+    {
+      "id": "37713657-gp5-2",
+      "cohort": "p618-checkmate-649-gp5-2",
+      "population": "CheckMate 649, untreated advanced gastric, gastro-oesophageal junction or oesophageal adenocarcinoma with PD-L1 CPS ≥5, questionnaire respondents",
+      "endpoint": "Not at all or a little bothered by treatment side effects on FACT-G GP5",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713185/",
+        "location": "Results, Descriptive Analyses of Treatment-Related Symptom Burden",
+        "text": "of patients reporting not at all or a little bothered by treatment side effects at postbaseline assessments ranged from 63% (not at all, n = 91 of 336; a little, n = 120 of 336) at week 13 to 94% (n = 12 of 16; n = 3 of 16) at week 115 for nivolumab plus chemotherapy and 62% (n = 92 of 347; n = 124 of 347) at week 7 to 84% (n = 11 of 25; n = 10 of 25) at week 79 for chemotherapy"
+      },
+      "assessment": "Week 7",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groups": [
+        {
+          "group": "Chemotherapy",
+          "denominator": 347,
+          "percent": 62
+        }
+      ],
+      "missingData": "Only respondents at this visit contributed. The reported extremes occurred at different visits.",
+      "subgroup": {
+        "definition": "PD-L1 combined positive score of at least five",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      }
+    },
+    {
+      "id": "37713657-gp5-3",
+      "cohort": "p618-checkmate-649-gp5-3",
+      "population": "CheckMate 649, untreated advanced gastric, gastro-oesophageal junction or oesophageal adenocarcinoma with PD-L1 CPS ≥5, questionnaire respondents",
+      "endpoint": "Not at all or a little bothered by treatment side effects on FACT-G GP5",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713185/",
+        "location": "Results, Descriptive Analyses of Treatment-Related Symptom Burden",
+        "text": "of patients reporting not at all or a little bothered by treatment side effects at postbaseline assessments ranged from 63% (not at all, n = 91 of 336; a little, n = 120 of 336) at week 13 to 94% (n = 12 of 16; n = 3 of 16) at week 115 for nivolumab plus chemotherapy and 62% (n = 92 of 347; n = 124 of 347) at week 7 to 84% (n = 11 of 25; n = 10 of 25) at week 79 for chemotherapy"
+      },
+      "assessment": "Week 79",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groups": [
+        {
+          "group": "Chemotherapy",
+          "denominator": 25,
+          "percent": 84
+        }
+      ],
+      "missingData": "Only respondents at this visit contributed. The reported extremes occurred at different visits.",
+      "subgroup": {
+        "definition": "PD-L1 combined positive score of at least five",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      }
+    },
+    {
+      "id": "37713657-gp5-4",
+      "cohort": "p618-checkmate-649-gp5-4",
+      "population": "CheckMate 649, untreated advanced gastric, gastro-oesophageal junction or oesophageal adenocarcinoma, questionnaire respondents",
+      "endpoint": "Not at all or a little bothered by treatment side effects on FACT-G GP5",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713185/",
+        "location": "Results, Descriptive Analyses of Treatment-Related Symptom Burden",
+        "text": "in the overall PRO analysis population, the proportions ranged from 62% (n = 137 of 538; n = 196 of 538) at week 13 to 100% (n = 11 of 11; n = 0 of 11) at week 133 and 60% (n = 60 of 282; n = 109 of 282) at week 25 to 86% (n = 18 of 44; n = 20 of 44) at week 79, respectively."
+      },
+      "assessment": "Week 13",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "denominator": 538,
+          "percent": 62
+        }
+      ],
+      "missingData": "Only respondents at this visit contributed. The reported extremes occurred at different visits."
+    },
+    {
+      "id": "37713657-gp5-5",
+      "cohort": "p618-checkmate-649-gp5-5",
+      "population": "CheckMate 649, untreated advanced gastric, gastro-oesophageal junction or oesophageal adenocarcinoma, questionnaire respondents",
+      "endpoint": "Not at all or a little bothered by treatment side effects on FACT-G GP5",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713185/",
+        "location": "Results, Descriptive Analyses of Treatment-Related Symptom Burden",
+        "text": "in the overall PRO analysis population, the proportions ranged from 62% (n = 137 of 538; n = 196 of 538) at week 13 to 100% (n = 11 of 11; n = 0 of 11) at week 133 and 60% (n = 60 of 282; n = 109 of 282) at week 25 to 86% (n = 18 of 44; n = 20 of 44) at week 79, respectively."
+      },
+      "assessment": "Week 133",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "denominator": 11,
+          "percent": 100
+        }
+      ],
+      "missingData": "Only respondents at this visit contributed. The reported extremes occurred at different visits."
+    },
+    {
+      "id": "37713657-gp5-6",
+      "cohort": "p618-checkmate-649-gp5-6",
+      "population": "CheckMate 649, untreated advanced gastric, gastro-oesophageal junction or oesophageal adenocarcinoma, questionnaire respondents",
+      "endpoint": "Not at all or a little bothered by treatment side effects on FACT-G GP5",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713185/",
+        "location": "Results, Descriptive Analyses of Treatment-Related Symptom Burden",
+        "text": "in the overall PRO analysis population, the proportions ranged from 62% (n = 137 of 538; n = 196 of 538) at week 13 to 100% (n = 11 of 11; n = 0 of 11) at week 133 and 60% (n = 60 of 282; n = 109 of 282) at week 25 to 86% (n = 18 of 44; n = 20 of 44) at week 79, respectively."
+      },
+      "assessment": "Week 25",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groups": [
+        {
+          "group": "Chemotherapy",
+          "denominator": 282,
+          "percent": 60
+        }
+      ],
+      "missingData": "Only respondents at this visit contributed. The reported extremes occurred at different visits."
+    },
+    {
+      "id": "37713657-gp5-7",
+      "cohort": "p618-checkmate-649-gp5-7",
+      "population": "CheckMate 649, untreated advanced gastric, gastro-oesophageal junction or oesophageal adenocarcinoma, questionnaire respondents",
+      "endpoint": "Not at all or a little bothered by treatment side effects on FACT-G GP5",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713185/",
+        "location": "Results, Descriptive Analyses of Treatment-Related Symptom Burden",
+        "text": "in the overall PRO analysis population, the proportions ranged from 62% (n = 137 of 538; n = 196 of 538) at week 13 to 100% (n = 11 of 11; n = 0 of 11) at week 133 and 60% (n = 60 of 282; n = 109 of 282) at week 25 to 86% (n = 18 of 44; n = 20 of 44) at week 79, respectively."
+      },
+      "assessment": "Week 79",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groups": [
+        {
+          "group": "Chemotherapy",
+          "denominator": 44,
+          "percent": 86
+        }
+      ],
+      "missingData": "Only respondents at this visit contributed. The reported extremes occurred at different visits."
+    }
+  ],
+  "37722354": [
+    {
+      "id": "37722354-pfs",
+      "cohort": "p618-selene-all",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Results",
+        "text": "Median PFS was 40.5 months in the ibrutinib + CIT arm vs 23.8 months in the placebo + CIT arm (HR, 0.81; 95% CI, 0.63-1.04; P = .0922; Figure 2A)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Ibrutinib plus chemoimmunotherapy",
+      "referenceGroup": "Placebo plus chemoimmunotherapy",
+      "estimate": 0.81,
+      "confidenceInterval": {
+        "lower": 0.63,
+        "upper": 1.04,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0922,
+        "prespecifiedAlpha": 0.0476
+      },
+      "nAnalysed": 403,
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 84,
+        "unit": "months"
+      },
+      "analysis": "primary",
+      "reader": "local",
+      "context": {
+        "location": "Methods and results",
+        "text": "Between 28 March 2014 and 5 November 2015, 403 patients were randomized to treatment with ibrutinib + CIT (n = 202) or placebo + CIT (n = 201); 1 patient in the ibrutinib + CIT arm and 2 in the placebo + CIT arm never received treatment and were excluded from the safety population (Figure 1). … The median follow-up of the study was 84 months. … In the ibrutinib + CIT arm, 119 patients (58.9%) had a PFS event vs 134 patients (66.7%) in the placebo + CIT arm. … Although a positive trend favoring the ibrutinib + CIT arm was observed for PFS up to ∼36 months, the P value efficacy boundary of .0476 was not crossed; therefore, the primary end point was not met."
+      }
+    },
+    {
+      "id": "37722354-pfs-median",
+      "cohort": "p618-selene-all",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Results",
+        "text": "Median PFS was 40.5 months in the ibrutinib + CIT arm vs 23.8 months in the placebo + CIT arm (HR, 0.81; 95% CI, 0.63-1.04; P = .0922; Figure 2A)."
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "median": 40.5
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "median": 23.8
+        }
+      ],
+      "nAnalysed": 403,
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 84,
+        "unit": "months"
+      },
+      "analysis": "primary",
+      "reader": "local",
+      "context": {
+        "location": "Methods and results",
+        "text": "Between 28 March 2014 and 5 November 2015, 403 patients were randomized to treatment with ibrutinib + CIT (n = 202) or placebo + CIT (n = 201); 1 patient in the ibrutinib + CIT arm and 2 in the placebo + CIT arm never received treatment and were excluded from the safety population (Figure 1). … The median follow-up of the study was 84 months. … In the ibrutinib + CIT arm, 119 patients (58.9%) had a PFS event vs 134 patients (66.7%) in the placebo + CIT arm."
+      }
+    },
+    {
+      "id": "37722354-os",
+      "cohort": "p618-selene-all",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Results",
+        "text": "The OS was similar between treatment arms (HR, 0.98; 95% CI, 0.69-1.40; P = .9115)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Ibrutinib plus chemoimmunotherapy",
+      "referenceGroup": "Placebo plus chemoimmunotherapy",
+      "estimate": 0.98,
+      "confidenceInterval": {
+        "lower": 0.69,
+        "upper": 1.4,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.9115
+      },
+      "nAnalysed": 403,
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 84,
+        "unit": "months"
+      },
+      "analysis": "secondary",
+      "context": {
+        "location": "Methods and results",
+        "text": "Between 28 March 2014 and 5 November 2015, 403 patients were randomized to treatment with ibrutinib + CIT (n = 202) or placebo + CIT (n = 201); 1 patient in the ibrutinib + CIT arm and 2 in the placebo + CIT arm never received treatment and were excluded from the safety population (Figure 1). … The median follow-up of the study was 84 months."
+      }
+    },
+    {
+      "id": "37722354-os-median",
+      "cohort": "p618-selene-all",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Results",
+        "text": "The median OS was not reached in either arm."
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "median": "not-reached"
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "median": "not-reached"
+        }
+      ],
+      "nAnalysed": 403,
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 84,
+        "unit": "months"
+      },
+      "analysis": "secondary",
+      "context": {
+        "location": "Methods and results",
+        "text": "Between 28 March 2014 and 5 November 2015, 403 patients were randomized to treatment with ibrutinib + CIT (n = 202) or placebo + CIT (n = 201); 1 patient in the ibrutinib + CIT arm and 2 in the placebo + CIT arm never received treatment and were excluded from the safety population (Figure 1). … The median follow-up of the study was 84 months."
+      }
+    },
+    {
+      "id": "37722354-fl",
+      "cohort": "p618-selene-fl",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma, Follicular lymphoma only",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Results",
+        "text": "A prespecified analysis of the 347 patients with FL showed that median PFS was 38.4 months (95% CI, 24.18-49.35) in the ibrutinib + CIT arm and 20.6 months (95% CI, 18.69-27.24) in the placebo + CIT arm (HR, 0.81; 95% CI, 0.63-1.05; P = .118; supplemental Figure 2)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Ibrutinib plus chemoimmunotherapy",
+      "referenceGroup": "Placebo plus chemoimmunotherapy",
+      "estimate": 0.81,
+      "confidenceInterval": {
+        "lower": 0.63,
+        "upper": 1.05,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.118
+      },
+      "nAnalysed": 347,
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 84,
+        "unit": "months"
+      },
+      "subgroup": {
+        "definition": "Follicular lymphoma",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Methods and results",
+        "text": "Between 28 March 2014 and 5 November 2015, 403 patients were randomized to treatment with ibrutinib + CIT (n = 202) or placebo + CIT (n = 201); 1 patient in the ibrutinib + CIT arm and 2 in the placebo + CIT arm never received treatment and were excluded from the safety population (Figure 1). … The median follow-up of the study was 84 months."
+      }
+    },
+    {
+      "id": "37722354-fl-median",
+      "cohort": "p618-selene-fl",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma, Follicular lymphoma only",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Results",
+        "text": "A prespecified analysis of the 347 patients with FL showed that median PFS was 38.4 months (95% CI, 24.18-49.35) in the ibrutinib + CIT arm and 20.6 months (95% CI, 18.69-27.24) in the placebo + CIT arm (HR, 0.81; 95% CI, 0.63-1.05; P = .118; supplemental Figure 2)."
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "median": 38.4,
+          "confidenceInterval": {
+            "lower": 24.18,
+            "upper": 49.35,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "median": 20.6,
+          "confidenceInterval": {
+            "lower": 18.69,
+            "upper": 27.24,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "nAnalysed": 347,
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 84,
+        "unit": "months"
+      },
+      "subgroup": {
+        "definition": "Follicular lymphoma",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Methods and results",
+        "text": "Between 28 March 2014 and 5 November 2015, 403 patients were randomized to treatment with ibrutinib + CIT (n = 202) or placebo + CIT (n = 201); 1 patient in the ibrutinib + CIT arm and 2 in the placebo + CIT arm never received treatment and were excluded from the safety population (Figure 1). … The median follow-up of the study was 84 months."
+      }
+    },
+    {
+      "id": "37722354-mzl",
+      "cohort": "p618-selene-mzl",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma, Marginal zone lymphoma only",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Results",
+        "text": "In a prespecified analysis of the 56 patients with MZL, the median PFS was prolonged in both arms (not reached in the ibrutinib + CIT arm [95% CI, 49.25 to not evaluable] vs 91.6 months [95% CI, 9.23 to not evaluable] in the placebo + CIT arm; HR, 0.72; 95% CI, 0.31-1.68; P = .451)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Ibrutinib plus chemoimmunotherapy",
+      "referenceGroup": "Placebo plus chemoimmunotherapy",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "lower": 0.31,
+        "upper": 1.68,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.451
+      },
+      "nAnalysed": 56,
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 84,
+        "unit": "months"
+      },
+      "subgroup": {
+        "definition": "Marginal zone lymphoma",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Methods and results",
+        "text": "Between 28 March 2014 and 5 November 2015, 403 patients were randomized to treatment with ibrutinib + CIT (n = 202) or placebo + CIT (n = 201); 1 patient in the ibrutinib + CIT arm and 2 in the placebo + CIT arm never received treatment and were excluded from the safety population (Figure 1). … The median follow-up of the study was 84 months."
+      }
+    },
+    {
+      "id": "37722354-mzl-median",
+      "cohort": "p618-selene-mzl",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma, Marginal zone lymphoma only",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Results",
+        "text": "In a prespecified analysis of the 56 patients with MZL, the median PFS was prolonged in both arms (not reached in the ibrutinib + CIT arm [95% CI, 49.25 to not evaluable] vs 91.6 months [95% CI, 9.23 to not evaluable] in the placebo + CIT arm; HR, 0.72; 95% CI, 0.31-1.68; P = .451)."
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "median": "not-reached"
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "median": 91.6
+        }
+      ],
+      "nAnalysed": 56,
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 84,
+        "unit": "months"
+      },
+      "subgroup": {
+        "definition": "Marginal zone lymphoma",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Methods and results",
+        "text": "Between 28 March 2014 and 5 November 2015, 403 patients were randomized to treatment with ibrutinib + CIT (n = 202) or placebo + CIT (n = 201); 1 patient in the ibrutinib + CIT arm and 2 in the placebo + CIT arm never received treatment and were excluded from the safety population (Figure 1). … The median follow-up of the study was 84 months."
+      }
+    },
+    {
+      "id": "37722354-fact",
+      "cohort": "p618-selene-all",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma",
+      "endpoint": "Time to worsening on the FACT-Lym subscale",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Results",
+        "text": "The median time to worsening in FACT-Lym Subscale scores was 24.8 months in the ibrutinib + CIT arm, and 37.0 months in the placebo + CIT arm (HR, 1.27; 95% CI, 0.98-1.64; P = .0728; supplemental Figure 3A)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Ibrutinib plus chemoimmunotherapy",
+      "referenceGroup": "Placebo plus chemoimmunotherapy",
+      "estimate": 1.27,
+      "confidenceInterval": {
+        "lower": 0.98,
+        "upper": 1.64,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0728
+      },
+      "nAnalysed": 403,
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 84,
+        "unit": "months"
+      },
+      "analysis": "secondary",
+      "context": {
+        "location": "Methods and results",
+        "text": "Between 28 March 2014 and 5 November 2015, 403 patients were randomized to treatment with ibrutinib + CIT (n = 202) or placebo + CIT (n = 201); 1 patient in the ibrutinib + CIT arm and 2 in the placebo + CIT arm never received treatment and were excluded from the safety population (Figure 1). … The median follow-up of the study was 84 months."
+      }
+    },
+    {
+      "id": "37722354-fact-median",
+      "cohort": "p618-selene-all",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma",
+      "endpoint": "Time to worsening on the FACT-Lym subscale",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Results",
+        "text": "The median time to worsening in FACT-Lym Subscale scores was 24.8 months in the ibrutinib + CIT arm, and 37.0 months in the placebo + CIT arm (HR, 1.27; 95% CI, 0.98-1.64; P = .0728; supplemental Figure 3A)."
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "median": 24.8
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "median": 37
+        }
+      ],
+      "nAnalysed": 403,
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 84,
+        "unit": "months"
+      },
+      "analysis": "secondary",
+      "context": {
+        "location": "Methods and results",
+        "text": "Between 28 March 2014 and 5 November 2015, 403 patients were randomized to treatment with ibrutinib + CIT (n = 202) or placebo + CIT (n = 201); 1 patient in the ibrutinib + CIT arm and 2 in the placebo + CIT arm never received treatment and were excluded from the safety population (Figure 1). … The median follow-up of the study was 84 months."
+      }
+    },
+    {
+      "id": "37722354-os-year",
+      "cohort": "p618-selene-all",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Results",
+        "text": "Estimated 7-year OS rates were 67.4% and 68.3% in the ibrutinib + CIT and placebo + CIT arms, respectively (Figure 3)."
+      },
+      "landmark": {
+        "value": 7,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "percent": 67.4
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "percent": 68.3
+        }
+      ],
+      "nAnalysed": 403,
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 84,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Methods and results",
+        "text": "Between 28 March 2014 and 5 November 2015, 403 patients were randomized to treatment with ibrutinib + CIT (n = 202) or placebo + CIT (n = 201); 1 patient in the ibrutinib + CIT arm and 2 in the placebo + CIT arm never received treatment and were excluded from the safety population (Figure 1). … The median follow-up of the study was 84 months."
+      }
+    },
+    {
+      "id": "37722354-orr",
+      "cohort": "p618-selene-all",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Table 3",
+        "text": "ORR | 185 (91.6) | 182 (90.5)",
+        "tableHeader": "Response, n (%) | Ibrutinib + CIT (n = 202) | Placebo + CIT (n = 201)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Response, n (%) | Ibrutinib + CIT (n = 202) | Placebo + CIT (n = 201)"
+      },
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "denominator": 202,
+          "numerator": 185,
+          "percent": 91.6
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "denominator": 201,
+          "numerator": 182,
+          "percent": 90.5
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Best response during the study"
+    },
+    {
+      "id": "37722354-cr",
+      "cohort": "p618-selene-all",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma",
+      "endpoint": "Complete response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Table 3",
+        "text": "CR | 111 (55.0) | 101 (50.2)",
+        "tableHeader": "Response, n (%) | Ibrutinib + CIT (n = 202) | Placebo + CIT (n = 201)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Response, n (%) | Ibrutinib + CIT (n = 202) | Placebo + CIT (n = 201)"
+      },
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "denominator": 202,
+          "numerator": 111,
+          "percent": 55.0
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "denominator": 201,
+          "numerator": 101,
+          "percent": 50.2
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Best response during the study"
+    },
+    {
+      "id": "37722354-ae",
+      "cohort": "p618-selene-treated",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma",
+      "endpoint": "Treatment-emergent adverse event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Table 4",
+        "text": "TEAE | 199 (99.0) | 197 (99.0)",
+        "tableHeader": "Event, n (%) | Ibrutinib + CIT (n = 201) | Placebo + CIT (n = 199)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Event, n (%) | Ibrutinib + CIT (n = 201) | Placebo + CIT (n = 199)"
+      },
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "denominator": 201,
+          "numerator": 199,
+          "percent": 99.0
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "denominator": 199,
+          "numerator": 197,
+          "percent": 99.0
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent events after at least one dose"
+    },
+    {
+      "id": "37722354-fatal",
+      "cohort": "p618-selene-treated",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma",
+      "endpoint": "Fatal treatment-emergent adverse event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Table 4",
+        "text": "TEAE leading to death | 13 (6.5) | 13 (6.5)",
+        "tableHeader": "Event, n (%) | Ibrutinib + CIT (n = 201) | Placebo + CIT (n = 199)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Event, n (%) | Ibrutinib + CIT (n = 201) | Placebo + CIT (n = 199)"
+      },
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "denominator": 201,
+          "numerator": 13,
+          "percent": 6.5
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "denominator": 199,
+          "numerator": 13,
+          "percent": 6.5
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent events after at least one dose"
+    },
+    {
+      "id": "37722354-severe",
+      "cohort": "p618-selene-treated",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma",
+      "endpoint": "Grade 3 or higher treatment-emergent adverse event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Table 4",
+        "text": "Grade ≥3 TEAE | 172 (85.6) | 150 (75.4)",
+        "tableHeader": "Event, n (%) | Ibrutinib + CIT (n = 201) | Placebo + CIT (n = 199)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Event, n (%) | Ibrutinib + CIT (n = 201) | Placebo + CIT (n = 199)"
+      },
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "denominator": 201,
+          "numerator": 172,
+          "percent": 85.6
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "denominator": 199,
+          "numerator": 150,
+          "percent": 75.4
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent events after at least one dose",
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "37722354-serious",
+      "cohort": "p618-selene-treated",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma",
+      "endpoint": "Serious treatment-emergent adverse event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Table 4",
+        "text": "Serious TEAE | 112 (55.7) | 74 (37.2)",
+        "tableHeader": "Event, n (%) | Ibrutinib + CIT (n = 201) | Placebo + CIT (n = 199)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Event, n (%) | Ibrutinib + CIT (n = 201) | Placebo + CIT (n = 199)"
+      },
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "denominator": 201,
+          "numerator": 112,
+          "percent": 55.7
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "denominator": 199,
+          "numerator": 74,
+          "percent": 37.2
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent events after at least one dose"
+    },
+    {
+      "id": "37722354-dose",
+      "cohort": "p618-selene-treated",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma",
+      "endpoint": "Adverse event leading to dose reduction of ibrutinib or placebo",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Table 4",
+        "text": "TEAE leading to dose reduction of Ibr or Pbo | 41 (20.4) | 21 (10.6)",
+        "tableHeader": "Event, n (%) | Ibrutinib + CIT (n = 201) | Placebo + CIT (n = 199)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Event, n (%) | Ibrutinib + CIT (n = 201) | Placebo + CIT (n = 199)"
+      },
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "denominator": 201,
+          "numerator": 41,
+          "percent": 20.4
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "denominator": 199,
+          "numerator": 21,
+          "percent": 10.6
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent events after at least one dose"
+    },
+    {
+      "id": "37722354-stop",
+      "cohort": "p618-selene-treated",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma",
+      "endpoint": "Adverse event leading to discontinuation of ibrutinib or placebo",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Table 4",
+        "text": "TEAE leading to discontinuation of Ibr or Pbo | 62 (30.8) | 37 (18.6)",
+        "tableHeader": "Event, n (%) | Ibrutinib + CIT (n = 201) | Placebo + CIT (n = 199)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Event, n (%) | Ibrutinib + CIT (n = 201) | Placebo + CIT (n = 199)"
+      },
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "denominator": 201,
+          "numerator": 62,
+          "percent": 30.8
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "denominator": 199,
+          "numerator": 37,
+          "percent": 18.6
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent events after at least one dose"
+    },
+    {
+      "id": "37722354-dor",
+      "cohort": "p618-selene-responders",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma, responders",
+      "endpoint": "Duration of response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Results",
+        "text": "However, the DOR among patients treated with ibrutinib + CIT was 44.3 months (95% CI, 32.89-60.02) compared with 21.7 months (95% CI, 17.61-32.36) in the placebo + CIT arm (supplemental Figure 1)."
+      },
+      "unit": "months",
+      "timeOrigin": "first-response",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "median": 44.3,
+          "n": 185,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 32.89,
+            "upper": 60.02
+          }
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "median": 21.7,
+          "n": 182,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 17.61,
+            "upper": 32.36
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "ORR | 185 (91.6) | 182 (90.5)"
+      }
+    },
+    {
+      "id": "37722354-orr-mzl",
+      "cohort": "p618-selene-mzl",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma, Marginal zone lymphoma only",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Data Supplement, BLOODA_ADV-2023-010298-mmc1.pdf, Table A2 (PDF page 7)",
+        "text": "ORR  25 (89.3)  23 (82.1)"
+      },
+      "analysisSet": "intention-to-treat",
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "denominator": 28,
+          "numerator": 25,
+          "percent": 89.3
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "denominator": 28,
+          "numerator": 23,
+          "percent": 82.1
+        }
+      ],
+      "subgroup": {
+        "definition": "Marginal zone lymphoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "assessment": "Best response during the study",
+      "context": {
+        "location": "Data Supplement, BLOODA_ADV-2023-010298-mmc1.pdf, Table A2 (PDF page 7)",
+        "text": "Patients, no. (%)  (n = 28)  (n = 28)"
+      }
+    },
+    {
+      "id": "37722354-cr-mzl",
+      "cohort": "p618-selene-mzl",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma, Marginal zone lymphoma only",
+      "endpoint": "Complete response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Data Supplement, BLOODA_ADV-2023-010298-mmc1.pdf, Table A2 (PDF page 7)",
+        "text": "CR  18 (64.3)  17 (60.7)"
+      },
+      "analysisSet": "intention-to-treat",
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "denominator": 28,
+          "numerator": 18,
+          "percent": 64.3
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "denominator": 28,
+          "numerator": 17,
+          "percent": 60.7
+        }
+      ],
+      "subgroup": {
+        "definition": "Marginal zone lymphoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "assessment": "Best response during the study",
+      "context": {
+        "location": "Data Supplement, BLOODA_ADV-2023-010298-mmc1.pdf, Table A2 (PDF page 7)",
+        "text": "Patients, no. (%)  (n = 28)  (n = 28)"
+      }
+    },
+    {
+      "id": "37722354-fatal-fl",
+      "cohort": "p618-selene-fl-treated",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma, Follicular lymphoma only",
+      "endpoint": "Fatal treatment-emergent adverse event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Data Supplement, BLOODA_ADV-2023-010298-mmc1.pdf, Table A5 (PDF page 10)",
+        "text": "TEAE leading to death  10 (5.8%)  11 (6.4%)  3 (10.7%)  2 (7.1%)"
+      },
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "denominator": 173,
+          "numerator": 10,
+          "percent": 5.8
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "denominator": 171,
+          "numerator": 11,
+          "percent": 6.4
+        }
+      ],
+      "subgroup": {
+        "definition": "Follicular lymphoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "assessment": "Treatment-emergent events after at least one dose",
+      "context": {
+        "location": "Data Supplement, BLOODA_ADV-2023-010298-mmc1.pdf, Table A5 (PDF page 10)",
+        "text": "(n=173)  (n=171)  (n=28)  (n=28)"
+      }
+    },
+    {
+      "id": "37722354-fatal-mzl",
+      "cohort": "p618-selene-mzl-treated",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma, Marginal zone lymphoma only",
+      "endpoint": "Fatal treatment-emergent adverse event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Data Supplement, BLOODA_ADV-2023-010298-mmc1.pdf, Table A5 (PDF page 10)",
+        "text": "TEAE leading to death  10 (5.8%)  11 (6.4%)  3 (10.7%)  2 (7.1%)"
+      },
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "denominator": 28,
+          "numerator": 3,
+          "percent": 10.7
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "denominator": 28,
+          "numerator": 2,
+          "percent": 7.1
+        }
+      ],
+      "subgroup": {
+        "definition": "Marginal zone lymphoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "assessment": "Treatment-emergent events after at least one dose",
+      "context": {
+        "location": "Data Supplement, BLOODA_ADV-2023-010298-mmc1.pdf, Table A5 (PDF page 10)",
+        "text": "(n=173)  (n=171)  (n=28)  (n=28)"
+      }
+    },
+    {
+      "id": "37722354-severe-fl",
+      "cohort": "p618-selene-fl-treated",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma, Follicular lymphoma only",
+      "endpoint": "Grade 3 or higher treatment-emergent adverse event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Data Supplement, BLOODA_ADV-2023-010298-mmc1.pdf, Table A5 (PDF page 10)",
+        "text": "Grade ≥3 TEAE  147 (85.0%)  123 (71.9%)  25 (89.3%)  27 (96.4%)"
+      },
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "denominator": 173,
+          "numerator": 147,
+          "percent": 85.0
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "denominator": 171,
+          "numerator": 123,
+          "percent": 71.9
+        }
+      ],
+      "subgroup": {
+        "definition": "Follicular lymphoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "assessment": "Treatment-emergent events after at least one dose",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Data Supplement, BLOODA_ADV-2023-010298-mmc1.pdf, Table A5 (PDF page 10)",
+        "text": "(n=173)  (n=171)  (n=28)  (n=28)"
+      }
+    },
+    {
+      "id": "37722354-severe-mzl",
+      "cohort": "p618-selene-mzl-treated",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma, Marginal zone lymphoma only",
+      "endpoint": "Grade 3 or higher treatment-emergent adverse event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Data Supplement, BLOODA_ADV-2023-010298-mmc1.pdf, Table A5 (PDF page 10)",
+        "text": "Grade ≥3 TEAE  147 (85.0%)  123 (71.9%)  25 (89.3%)  27 (96.4%)"
+      },
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "denominator": 28,
+          "numerator": 25,
+          "percent": 89.3
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "denominator": 28,
+          "numerator": 27,
+          "percent": 96.4
+        }
+      ],
+      "subgroup": {
+        "definition": "Marginal zone lymphoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "assessment": "Treatment-emergent events after at least one dose",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Data Supplement, BLOODA_ADV-2023-010298-mmc1.pdf, Table A5 (PDF page 10)",
+        "text": "(n=173)  (n=171)  (n=28)  (n=28)"
+      }
+    },
+    {
+      "id": "37722354-serious-fl",
+      "cohort": "p618-selene-fl-treated",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma, Follicular lymphoma only",
+      "endpoint": "Serious treatment-emergent adverse event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Data Supplement, BLOODA_ADV-2023-010298-mmc1.pdf, Table A5 (PDF page 10)",
+        "text": "Serious TEAE  92 (53.2%)  56 (32.7%)  20 (71.4%)  18 (64.3%)"
+      },
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "denominator": 173,
+          "numerator": 92,
+          "percent": 53.2
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "denominator": 171,
+          "numerator": 56,
+          "percent": 32.7
+        }
+      ],
+      "subgroup": {
+        "definition": "Follicular lymphoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "assessment": "Treatment-emergent events after at least one dose",
+      "context": {
+        "location": "Data Supplement, BLOODA_ADV-2023-010298-mmc1.pdf, Table A5 (PDF page 10)",
+        "text": "(n=173)  (n=171)  (n=28)  (n=28)"
+      }
+    },
+    {
+      "id": "37722354-serious-mzl",
+      "cohort": "p618-selene-mzl-treated",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma, Marginal zone lymphoma only",
+      "endpoint": "Serious treatment-emergent adverse event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Data Supplement, BLOODA_ADV-2023-010298-mmc1.pdf, Table A5 (PDF page 10)",
+        "text": "Serious TEAE  92 (53.2%)  56 (32.7%)  20 (71.4%)  18 (64.3%)"
+      },
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "denominator": 28,
+          "numerator": 20,
+          "percent": 71.4
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "denominator": 28,
+          "numerator": 18,
+          "percent": 64.3
+        }
+      ],
+      "subgroup": {
+        "definition": "Marginal zone lymphoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "assessment": "Treatment-emergent events after at least one dose",
+      "context": {
+        "location": "Data Supplement, BLOODA_ADV-2023-010298-mmc1.pdf, Table A5 (PDF page 10)",
+        "text": "(n=173)  (n=171)  (n=28)  (n=28)"
+      }
+    },
+    {
+      "id": "37722354-dose-fl",
+      "cohort": "p618-selene-fl-treated",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma, Follicular lymphoma only",
+      "endpoint": "Adverse event leading to dose reduction of ibrutinib or placebo",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Data Supplement, BLOODA_ADV-2023-010298-mmc1.pdf, Table A5 (PDF page 10)",
+        "text": "TEAE leading to dose reduction  33 (19.1%)  18 (10.5%)  8 (28.6%)  3 (10.7%)"
+      },
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "denominator": 173,
+          "numerator": 33,
+          "percent": 19.1
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "denominator": 171,
+          "numerator": 18,
+          "percent": 10.5
+        }
+      ],
+      "subgroup": {
+        "definition": "Follicular lymphoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "assessment": "Treatment-emergent events after at least one dose",
+      "context": {
+        "location": "Data Supplement, BLOODA_ADV-2023-010298-mmc1.pdf, Table A5 (PDF page 10)",
+        "text": "(n=173)  (n=171)  (n=28)  (n=28)"
+      }
+    },
+    {
+      "id": "37722354-dose-mzl",
+      "cohort": "p618-selene-mzl-treated",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma, Marginal zone lymphoma only",
+      "endpoint": "Adverse event leading to dose reduction of ibrutinib or placebo",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Data Supplement, BLOODA_ADV-2023-010298-mmc1.pdf, Table A5 (PDF page 10)",
+        "text": "TEAE leading to dose reduction  33 (19.1%)  18 (10.5%)  8 (28.6%)  3 (10.7%)"
+      },
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "denominator": 28,
+          "numerator": 8,
+          "percent": 28.6
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "denominator": 28,
+          "numerator": 3,
+          "percent": 10.7
+        }
+      ],
+      "subgroup": {
+        "definition": "Marginal zone lymphoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "assessment": "Treatment-emergent events after at least one dose",
+      "context": {
+        "location": "Data Supplement, BLOODA_ADV-2023-010298-mmc1.pdf, Table A5 (PDF page 10)",
+        "text": "(n=173)  (n=171)  (n=28)  (n=28)"
+      }
+    },
+    {
+      "id": "37722354-stop-fl",
+      "cohort": "p618-selene-fl-treated",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma, Follicular lymphoma only",
+      "endpoint": "Adverse event leading to discontinuation of ibrutinib or placebo",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Data Supplement, BLOODA_ADV-2023-010298-mmc1.pdf, Table A5 (PDF page 10)",
+        "text": "TEAE leading to discontinuation  54 (31.2%)  30 (17.5%)  8 (28.6%)  7 (25.0%)"
+      },
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "denominator": 173,
+          "numerator": 54,
+          "percent": 31.2
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "denominator": 171,
+          "numerator": 30,
+          "percent": 17.5
+        }
+      ],
+      "subgroup": {
+        "definition": "Follicular lymphoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "assessment": "Treatment-emergent events after at least one dose",
+      "context": {
+        "location": "Data Supplement, BLOODA_ADV-2023-010298-mmc1.pdf, Table A5 (PDF page 10)",
+        "text": "(n=173)  (n=171)  (n=28)  (n=28)"
+      }
+    },
+    {
+      "id": "37722354-stop-mzl",
+      "cohort": "p618-selene-mzl-treated",
+      "population": "SELENE, relapsed or refractory follicular or marginal zone lymphoma, Marginal zone lymphoma only",
+      "endpoint": "Adverse event leading to discontinuation of ibrutinib or placebo",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10709678/",
+        "location": "Data Supplement, BLOODA_ADV-2023-010298-mmc1.pdf, Table A5 (PDF page 10)",
+        "text": "TEAE leading to discontinuation  54 (31.2%)  30 (17.5%)  8 (28.6%)  7 (25.0%)"
+      },
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Ibrutinib plus chemoimmunotherapy",
+          "denominator": 28,
+          "numerator": 8,
+          "percent": 28.6
+        },
+        {
+          "group": "Placebo plus chemoimmunotherapy",
+          "denominator": 28,
+          "numerator": 7,
+          "percent": 25.0
+        }
+      ],
+      "subgroup": {
+        "definition": "Marginal zone lymphoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "assessment": "Treatment-emergent events after at least one dose",
+      "context": {
+        "location": "Data Supplement, BLOODA_ADV-2023-010298-mmc1.pdf, Table A5 (PDF page 10)",
+        "text": "(n=173)  (n=171)  (n=28)  (n=28)"
+      }
+    }
+  ],
+  "37748109": [
+    {
+      "id": "37748109-dfs-year",
+      "cohort": "p618-short-her-all",
+      "population": "ShortHER, resected HER2-positive early breast cancer",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10642895/",
+        "location": "Results",
+        "text": "The 10-year DFS is 77% in the long arm and 78% in the short arm (HR, 1.06; 90% CI, 0.86 to 1.31); the 10-year OS is 89% in the long arm and 88% in the short arm (HR, 1.15[90% CI, 0.85 to 1.56])."
+      },
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Nine weeks of trastuzumab",
+          "percent": 78,
+          "n": 627
+        },
+        {
+          "group": "One year of trastuzumab",
+          "percent": 77,
+          "n": 627
+        }
+      ],
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 9,
+        "unit": "years"
+      },
+      "nAnalysed": 1254,
+      "analysis": "co-primary",
+      "context": {
+        "location": "Methods and results",
+        "text": "Study design and patient characteristics have been published previously.1 In brief, 1,254 patients were randomly assigned to arms A (long, 627) and B (short, 627; Table 1). … In this report for the coprimary end point of OS, the median follow-up is 9 years, with 248 DFS events and 116 deaths."
+      }
+    },
+    {
+      "id": "37748109-dfs",
+      "cohort": "p618-short-her-all",
+      "population": "ShortHER, resected HER2-positive early breast cancer",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10642895/",
+        "location": "Results",
+        "text": "The 10-year DFS is 77% in the long arm and 78% in the short arm (HR, 1.06; 90% CI, 0.86 to 1.31); the 10-year OS is 89% in the long arm and 88% in the short arm (HR, 1.15[90% CI, 0.85 to 1.56])."
+      },
+      "measure": "hazard-ratio",
+      "group": "Nine weeks of trastuzumab",
+      "referenceGroup": "One year of trastuzumab",
+      "estimate": 1.06,
+      "confidenceInterval": {
+        "lower": 0.86,
+        "upper": 1.31,
+        "levelPercent": 90
+      },
+      "nEvents": 248,
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 9,
+        "unit": "years"
+      },
+      "nAnalysed": 1254,
+      "analysis": "co-primary",
+      "hypothesisTest": {
+        "testType": "non-inferiority",
+        "margin": 1.29,
+        "marginScale": "hazard-ratio"
+      },
+      "context": {
+        "location": "Methods and results",
+        "text": "An HR <1.29 was set as a noninferiority margin. … Study design and patient characteristics have been published previously.1 In brief, 1,254 patients were randomly assigned to arms A (long, 627) and B (short, 627; Table 1). … In this report for the coprimary end point of OS, the median follow-up is 9 years, with 248 DFS events and 116 deaths."
+      }
+    },
+    {
+      "id": "37748109-os-year",
+      "cohort": "p618-short-her-all",
+      "population": "ShortHER, resected HER2-positive early breast cancer",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10642895/",
+        "location": "Results",
+        "text": "The 10-year DFS is 77% in the long arm and 78% in the short arm (HR, 1.06; 90% CI, 0.86 to 1.31); the 10-year OS is 89% in the long arm and 88% in the short arm (HR, 1.15[90% CI, 0.85 to 1.56])."
+      },
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Nine weeks of trastuzumab",
+          "percent": 88,
+          "n": 627
+        },
+        {
+          "group": "One year of trastuzumab",
+          "percent": 89,
+          "n": 627
+        }
+      ],
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 9,
+        "unit": "years"
+      },
+      "nAnalysed": 1254,
+      "analysis": "co-primary",
+      "context": {
+        "location": "Methods and results",
+        "text": "Study design and patient characteristics have been published previously.1 In brief, 1,254 patients were randomly assigned to arms A (long, 627) and B (short, 627; Table 1). … In this report for the coprimary end point of OS, the median follow-up is 9 years, with 248 DFS events and 116 deaths."
+      }
+    },
+    {
+      "id": "37748109-os",
+      "cohort": "p618-short-her-all",
+      "population": "ShortHER, resected HER2-positive early breast cancer",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10642895/",
+        "location": "Results",
+        "text": "The 10-year DFS is 77% in the long arm and 78% in the short arm (HR, 1.06; 90% CI, 0.86 to 1.31); the 10-year OS is 89% in the long arm and 88% in the short arm (HR, 1.15[90% CI, 0.85 to 1.56])."
+      },
+      "measure": "hazard-ratio",
+      "group": "Nine weeks of trastuzumab",
+      "referenceGroup": "One year of trastuzumab",
+      "estimate": 1.15,
+      "confidenceInterval": {
+        "lower": 0.85,
+        "upper": 1.56,
+        "levelPercent": 90
+      },
+      "nEvents": 116,
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 9,
+        "unit": "years"
+      },
+      "nAnalysed": 1254,
+      "analysis": "co-primary",
+      "context": {
+        "location": "Methods and results",
+        "text": "Study design and patient characteristics have been published previously.1 In brief, 1,254 patients were randomly assigned to arms A (long, 627) and B (short, 627; Table 1). … In this report for the coprimary end point of OS, the median follow-up is 9 years, with 248 DFS events and 116 deaths."
+      }
+    },
+    {
+      "id": "37748109-dfs-nodes-0",
+      "cohort": "p618-short-her-nodes-0",
+      "population": "ShortHER, resected HER2-positive early breast cancer, N0",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10642895/",
+        "location": "Results",
+        "text": "According to nodal status, the 10-year DFS and OS rates are N0 patients 81% and 89% in the long, 85% and 95% in the short arm, respectively; N1-3 patients 77% and 92% in the long, 79% and 89% in the short arm, respectively; and N4+ patients 63% and 84% in the long, 53% and 64% in the short arm, respectively (Figs 1C, 1E, 1G for DFS and Figs 1D, 1F, 1H for OS)."
+      },
+      "subgroup": {
+        "definition": "Nodal status N0",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Nine weeks of trastuzumab",
+          "percent": 85
+        },
+        {
+          "group": "One year of trastuzumab",
+          "percent": 81
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 9,
+        "unit": "years"
+      },
+      "context": {
+        "location": "Methods and results",
+        "text": "Study design and patient characteristics have been published previously.1 In brief, 1,254 patients were randomly assigned to arms A (long, 627) and B (short, 627; Table 1). … In this report for the coprimary end point of OS, the median follow-up is 9 years, with 248 DFS events and 116 deaths."
+      }
+    },
+    {
+      "id": "37748109-os-nodes-0",
+      "cohort": "p618-short-her-nodes-0",
+      "population": "ShortHER, resected HER2-positive early breast cancer, N0",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10642895/",
+        "location": "Results",
+        "text": "According to nodal status, the 10-year DFS and OS rates are N0 patients 81% and 89% in the long, 85% and 95% in the short arm, respectively; N1-3 patients 77% and 92% in the long, 79% and 89% in the short arm, respectively; and N4+ patients 63% and 84% in the long, 53% and 64% in the short arm, respectively (Figs 1C, 1E, 1G for DFS and Figs 1D, 1F, 1H for OS)."
+      },
+      "subgroup": {
+        "definition": "Nodal status N0",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Nine weeks of trastuzumab",
+          "percent": 95
+        },
+        {
+          "group": "One year of trastuzumab",
+          "percent": 89
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 9,
+        "unit": "years"
+      },
+      "context": {
+        "location": "Methods and results",
+        "text": "Study design and patient characteristics have been published previously.1 In brief, 1,254 patients were randomly assigned to arms A (long, 627) and B (short, 627; Table 1). … In this report for the coprimary end point of OS, the median follow-up is 9 years, with 248 DFS events and 116 deaths."
+      }
+    },
+    {
+      "id": "37748109-dfs-nodes-1",
+      "cohort": "p618-short-her-nodes-1",
+      "population": "ShortHER, resected HER2-positive early breast cancer, N1-3",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10642895/",
+        "location": "Results",
+        "text": "According to nodal status, the 10-year DFS and OS rates are N0 patients 81% and 89% in the long, 85% and 95% in the short arm, respectively; N1-3 patients 77% and 92% in the long, 79% and 89% in the short arm, respectively; and N4+ patients 63% and 84% in the long, 53% and 64% in the short arm, respectively (Figs 1C, 1E, 1G for DFS and Figs 1D, 1F, 1H for OS)."
+      },
+      "subgroup": {
+        "definition": "Nodal status N1-3",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Nine weeks of trastuzumab",
+          "percent": 79
+        },
+        {
+          "group": "One year of trastuzumab",
+          "percent": 77
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 9,
+        "unit": "years"
+      },
+      "context": {
+        "location": "Methods and results",
+        "text": "Study design and patient characteristics have been published previously.1 In brief, 1,254 patients were randomly assigned to arms A (long, 627) and B (short, 627; Table 1). … In this report for the coprimary end point of OS, the median follow-up is 9 years, with 248 DFS events and 116 deaths."
+      }
+    },
+    {
+      "id": "37748109-os-nodes-1",
+      "cohort": "p618-short-her-nodes-1",
+      "population": "ShortHER, resected HER2-positive early breast cancer, N1-3",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10642895/",
+        "location": "Results",
+        "text": "According to nodal status, the 10-year DFS and OS rates are N0 patients 81% and 89% in the long, 85% and 95% in the short arm, respectively; N1-3 patients 77% and 92% in the long, 79% and 89% in the short arm, respectively; and N4+ patients 63% and 84% in the long, 53% and 64% in the short arm, respectively (Figs 1C, 1E, 1G for DFS and Figs 1D, 1F, 1H for OS)."
+      },
+      "subgroup": {
+        "definition": "Nodal status N1-3",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Nine weeks of trastuzumab",
+          "percent": 89
+        },
+        {
+          "group": "One year of trastuzumab",
+          "percent": 92
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 9,
+        "unit": "years"
+      },
+      "context": {
+        "location": "Methods and results",
+        "text": "Study design and patient characteristics have been published previously.1 In brief, 1,254 patients were randomly assigned to arms A (long, 627) and B (short, 627; Table 1). … In this report for the coprimary end point of OS, the median follow-up is 9 years, with 248 DFS events and 116 deaths."
+      }
+    },
+    {
+      "id": "37748109-dfs-nodes-2",
+      "cohort": "p618-short-her-nodes-2",
+      "population": "ShortHER, resected HER2-positive early breast cancer, N4+",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10642895/",
+        "location": "Results",
+        "text": "According to nodal status, the 10-year DFS and OS rates are N0 patients 81% and 89% in the long, 85% and 95% in the short arm, respectively; N1-3 patients 77% and 92% in the long, 79% and 89% in the short arm, respectively; and N4+ patients 63% and 84% in the long, 53% and 64% in the short arm, respectively (Figs 1C, 1E, 1G for DFS and Figs 1D, 1F, 1H for OS)."
+      },
+      "subgroup": {
+        "definition": "Nodal status N4+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Nine weeks of trastuzumab",
+          "percent": 53
+        },
+        {
+          "group": "One year of trastuzumab",
+          "percent": 63
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 9,
+        "unit": "years"
+      },
+      "context": {
+        "location": "Methods and results",
+        "text": "Study design and patient characteristics have been published previously.1 In brief, 1,254 patients were randomly assigned to arms A (long, 627) and B (short, 627; Table 1). … In this report for the coprimary end point of OS, the median follow-up is 9 years, with 248 DFS events and 116 deaths."
+      }
+    },
+    {
+      "id": "37748109-os-nodes-2",
+      "cohort": "p618-short-her-nodes-2",
+      "population": "ShortHER, resected HER2-positive early breast cancer, N4+",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10642895/",
+        "location": "Results",
+        "text": "According to nodal status, the 10-year DFS and OS rates are N0 patients 81% and 89% in the long, 85% and 95% in the short arm, respectively; N1-3 patients 77% and 92% in the long, 79% and 89% in the short arm, respectively; and N4+ patients 63% and 84% in the long, 53% and 64% in the short arm, respectively (Figs 1C, 1E, 1G for DFS and Figs 1D, 1F, 1H for OS)."
+      },
+      "subgroup": {
+        "definition": "Nodal status N4+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Nine weeks of trastuzumab",
+          "percent": 64
+        },
+        {
+          "group": "One year of trastuzumab",
+          "percent": 84
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 9,
+        "unit": "years"
+      },
+      "context": {
+        "location": "Methods and results",
+        "text": "Study design and patient characteristics have been published previously.1 In brief, 1,254 patients were randomly assigned to arms A (long, 627) and B (short, 627; Table 1). … In this report for the coprimary end point of OS, the median follow-up is 9 years, with 248 DFS events and 116 deaths."
+      }
+    }
+  ]
+}

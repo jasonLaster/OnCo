@@ -1,0 +1,54 @@
+{
+  "pmid": "35188552",
+  "reviewedBy": "Antigravity",
+  "groups": {
+    "Paclitaxel plus fluorouracil": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Paclitaxel plus fluorouracil",
+      "evidence": "Between July 1, 2015, and February 26, 2018, a total of 321 patients with esophageal cancer from 11 centers were randomized into the fluorouracil, cisplatin, or carboplatin groups (eTable 1 in Supplement 1; Figure 1).",
+      "drugIds": ["paclitaxel", "fluorouracil"]
+    },
+    "Paclitaxel plus cisplatin": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Paclitaxel plus cisplatin",
+      "evidence": "Between July 1, 2015, and February 26, 2018, a total of 321 patients with esophageal cancer from 11 centers were randomized into the fluorouracil, cisplatin, or carboplatin groups (eTable 1 in Supplement 1; Figure 1).",
+      "drugIds": ["paclitaxel", "cisplatin"]
+    },
+    "Paclitaxel plus carboplatin": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Paclitaxel plus carboplatin",
+      "evidence": "Between July 1, 2015, and February 26, 2018, a total of 321 patients with esophageal cancer from 11 centers were randomized into the fluorouracil, cisplatin, or carboplatin groups (eTable 1 in Supplement 1; Figure 1).",
+      "drugIds": ["paclitaxel", "carboplatin"]
+    }
+  },
+  "endpoints": {
+    "Acute grade 3 or 4 neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The cisplatin group showed higher incidence rates of acute grade 3 or 4 hematologic toxic effects, such as neutropenia (69 events [60.8%] vs 19 [17.8%] for fluorouracil and 37 [34.6%] carboplatin; P < .001), thrombocytopenia (14 events [13.1%] vs 4 [3.7%] for fluorouracil and 5 [4.7%] for carboplatin; P = .01), and gastrointestinal toxic effects, such as grade 2 or higher vomiting (17 events [15.9%] vs 3 [2.8%] for fluorouracil and 5 [4.7%] for carboplatin; P < .001), than the other 2 groups."
+    },
+    "Acute grade 3 or 4 thrombocytopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The cisplatin group showed higher incidence rates of acute grade 3 or 4 hematologic toxic effects, such as neutropenia (69 events [60.8%] vs 19 [17.8%] for fluorouracil and 37 [34.6%] carboplatin; P < .001), thrombocytopenia (14 events [13.1%] vs 4 [3.7%] for fluorouracil and 5 [4.7%] for carboplatin; P = .01), and gastrointestinal toxic effects, such as grade 2 or higher vomiting (17 events [15.9%] vs 3 [2.8%] for fluorouracil and 5 [4.7%] for carboplatin; P < .001), than the other 2 groups."
+    },
+    "Acute grade 2 or higher esophagitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The fluorouracil and carboplatin group exhibited significantly higher incidence rates than the cisplatin group of grade 2 or higher esophagitis (27.1% [29 events] for cisplatin vs 43.0% [46 events] for fluorouracil and 41.1% [44 events] for carboplatin; P = .03) and pneumonitis (4.7% [5 events] vs 26.2% [28 events] for fluorouracil and 21.5% [22 events] for carboplatin; P < .001)."
+    },
+    "Acute grade 2 or higher pneumonitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The fluorouracil and carboplatin group exhibited significantly higher incidence rates than the cisplatin group of grade 2 or higher esophagitis (27.1% [29 events] for cisplatin vs 43.0% [46 events] for fluorouracil and 41.1% [44 events] for carboplatin; P = .03) and pneumonitis (4.7% [5 events] vs 26.2% [28 events] for fluorouracil and 21.5% [22 events] for carboplatin; P < .001)."
+    },
+    "Late esophagitis (all grades)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "A higher proportion of patients with late esophagitis were observed in the fluorouracil group than in the cisplatin or carboplatin groups (17 events [15.9%] vs 8 [7.5%] for cisplatin and 6 [5.6%] for carboplatin; P = .03), while no differences in late cardiac events or pneumonitis were observed (Table 3)."
+    }
+  }
+}

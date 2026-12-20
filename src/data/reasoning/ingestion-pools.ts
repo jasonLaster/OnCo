@@ -436,3 +436,4 @@ import { pool607 } from "./ingestion-backfill-pool607-pneumonitis-2026-12-20"; i
 import { pool608 } from "./ingestion-backfill-pool608-breast-2026-12-20"; ingestionPools.push(pool608);
 import { pool609 } from "./ingestion-backfill-pool609-breast-2026-12-20"; ingestionPools.push(pool609);
 import { pool610 } from "./ingestion-backfill-pool610-p3rct-2026-12-20"; ingestionPools.push(pool610);
+import { pool611 } from "./ingestion-backfill-pool611-trials-2026-12-20"; ingestionPools.push(pool611);

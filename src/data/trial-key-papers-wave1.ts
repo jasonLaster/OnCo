@@ -293,7 +293,7 @@ export const trialKeyPapersWave1: Record<string, string[]> = {
   "profound": ["paper-profound-nejm-2020"],
   "propel": ["paper-propel-lancet-oncol-2023"],
   "propsma": ["paper-propsma-hofman-lancet-2020"],
-  "prospect": ["paper-prospect-nejm-2023"],
+  "prospect": ["paper-prospect-nejm-2023", "paper-basch-prospect-pros-jco-2023"],
   "protect": ["paper-protect-nejm-2016","paper-protect-bju-int-2026-update"],
   "psmaddition": ["paper-psmaddition-lancet-2026"],
   "psmafore": ["paper-psmafore-lancet-2024"],

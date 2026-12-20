@@ -1,0 +1,74 @@
+{
+  "pmid": "37270691",
+  "reviewedBy": "gemini-4-neon",
+  "groups": {
+    "Neoadjuvant FOLFOX with selective chemoradiation": {
+      "decision": "arm",
+      "record": "prospect",
+      "arm": "FOLFOX with chemoradiotherapy only if needed",
+      "evidence": "PROSPECT was a multicenter, unblinded, noninferiority, randomized trial of neoadjuvant FOLFOX versus 5FUCRT, which enrolled adults with rectal cancer clinically staged as T2N+, cT3N–, or cT3N+ who were candidates for sphincter-sparing surgery."
+    },
+    "Neoadjuvant fluorouracil chemoradiation (5FUCRT)": {
+      "decision": "arm",
+      "record": "prospect",
+      "arm": "Chemoradiotherapy",
+      "evidence": "Neoadjuvant 5FUCRT was delivered in 28 fractions over 5.5 weeks, followed by surgery."
+    }
+  },
+  "endpoints": {
+    "Severe (PRO-CTCAE composite score 3) fatigue during neoadjuvant treatment": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Severe (composite score 3) symptoms during neoadjuvant treatment with FOLFOX reported by at least 15% of patients included appetite loss (107 of 492, 21.7%), constipation (132 of 493, 26.8%), fatigue (205 of 492, 41.7%), nausea (102 of 490, 20.8%), neuropathy (94 of 492, 19.1%), and pain (109 of 493, 22.1%) and with 5FUCRT included diarrhea (88 of 447, 19.7%), fatigue (87 of 446, 19.5%), and pain (81 of 446, 18.2%; Appendix Table A3, online only)."
+    },
+    "Severe (PRO-CTCAE composite score 3) pain during neoadjuvant treatment": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Severe (composite score 3) symptoms during neoadjuvant treatment with FOLFOX reported by at least 15% of patients included appetite loss (107 of 492, 21.7%), constipation (132 of 493, 26.8%), fatigue (205 of 492, 41.7%), nausea (102 of 490, 20.8%), neuropathy (94 of 492, 19.1%), and pain (109 of 493, 22.1%) and with 5FUCRT included diarrhea (88 of 447, 19.7%), fatigue (87 of 446, 19.5%), and pain (81 of 446, 18.2%; Appendix Table A3, online only)."
+    },
+    "Severe (PRO-CTCAE composite score 3) diarrhea during neoadjuvant chemoradiation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "with 5FUCRT included diarrhea (88 of 447, 19.7%), fatigue (87 of 446, 19.5%), and pain (81 of 446, 18.2%; Appendix Table A3, online only)."
+    },
+    "Severe (PRO-CTCAE composite score 3) neuropathy during neoadjuvant FOLFOX": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "nausea (102 of 490, 20.8%), neuropathy (94 of 492, 19.1%), and pain (109 of 493, 22.1%)"
+    },
+    "Severe (PRO-CTCAE composite score 3) constipation during neoadjuvant FOLFOX": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "appetite loss (107 of 492, 21.7%), constipation (132 of 493, 26.8%), fatigue (205 of 492, 41.7%)"
+    },
+    "Severe (PRO-CTCAE composite score 3) appetite loss during neoadjuvant FOLFOX": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "appetite loss (107 of 492, 21.7%), constipation (132 of 493, 26.8%), fatigue (205 of 492, 41.7%)"
+    },
+    "Severe (PRO-CTCAE composite score 3) nausea during neoadjuvant FOLFOX": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "nausea (102 of 490, 20.8%), neuropathy (94 of 492, 19.1%), and pain (109 of 493, 22.1%)"
+    },
+    "PRO-CTCAE symptomatic adverse event rates during neoadjuvant treatment": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "During neoadjuvant treatment, patients in the FOLFOX group reported significantly lower rates of diarrhea while rates of anxiety, appetite loss, constipation, depression, dysphagia, dyspnea, edema, fatigue, mucositis, nausea, neuropathy, and vomiting were significantly lower with 5FUCRT (all multiplicity adjusted P < .05; Fig 2; Appendix Table A2, online only)."
+    },
+    "PRO-CTCAE fatigue and neuropathy rates at 12 months after surgery": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "At 12 months after surgery, symptom rates were significantly lower with FOLFOX for fatigue and neuropathy (both multiplicity adjusted P < .05; Fig 2; Appendix Fig A1, online only)."
+    },
+    "Bowel function, sexual function, bladder function, and overall HRQL": {
+      "decision": "none",
+      "note": "Multi-instrument summary combining MSK Bowel Function Instrument, IIEF, FSFI, bladder items and EQ-5D-5L; no single canonical endpoint id applies."
+    },
+    "Receipt of neoadjuvant chemoradiation in the FOLFOX arm": {
+      "decision": "canonical",
+      "canonical": "radiotherapy-receipt",
+      "evidence": "In the FOLFOX group, during neoadjuvant treatment, 555 of 585 (94.9%) patients received at least five cycles of FOLFOX, and 53 of 585 (9.1%) went on to receive neoadjuvant chemoradiation."
+    }
+  }
+}

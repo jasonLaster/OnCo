@@ -322,8 +322,8 @@
     },
     {
       "id": "p569-ctong1103-pps-hr",
-      "cohort": "p569-ctong1103-relapsed",
-      "population": "EMERGING-CTONG 1103 participants with disease progression or relapse after surgery (post hoc analysis)",
+      "cohort": "p569-ctong1103-itt",
+      "population": "EMERGING-CTONG 1103 post-progression analysis within the intention-to-treat population (Supplementary Figure S1)",
       "endpoint": "Post-progression survival",
       "endpointType": "clinical",
       "kind": "relative-effect",
@@ -343,7 +343,7 @@
         "sidedness": "two-sided"
       },
       "timeOrigin": "first-progression",
-      "missingData": "Post hoc analysis restricted to patients who progressed; per-arm event counts for PPS are not stated in text.",
+      "missingData": "Supplementary Figure S1 names the intention-to-treat population. The text does not specify how deaths before relapse entered this analysis.",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9950485/",
@@ -354,13 +354,13 @@
     {
       "id": "p569-ctong1103-subsequent-any",
       "cohort": "p569-ctong1103-relapsed",
-      "population": "EMERGING-CTONG 1103 participants who experienced disease relapse (n = 65)",
+      "population": "EMERGING-CTONG 1103 participants with relapse or death (n = 65, including seven deaths before relapse per Supplementary Table S1)",
       "endpoint": "Receipt of any subsequent treatment after disease relapse",
       "endpointType": "clinical",
       "kind": "observed-proportion",
       "groupBasis": "observed-outcome",
       "analysis": "post-hoc",
-      "assessment": "Proportion of relapsed patients receiving subsequent therapy recorded in medical records",
+      "assessment": "Proportion of patients with relapse or death receiving subsequent therapy recorded in medical records",
       "groups": [
         {
           "group": "Erlotinib",
@@ -373,10 +373,7 @@
           "denominator": 33
         }
       ],
-      "hypothesisTest": {
-        "pValue": 0.165,
-        "sidedness": "two-sided"
-      },
+      "missingData": "The authors report P = 0.165 after describing several treatment categories. They do not specify whether this tests any treatment versus none.",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9950485/",
@@ -391,13 +388,13 @@
     {
       "id": "p569-ctong1103-subsequent-tki",
       "cohort": "p569-ctong1103-relapsed",
-      "population": "EMERGING-CTONG 1103 participants who experienced disease relapse (n = 65)",
+      "population": "EMERGING-CTONG 1103 participants with relapse or death (n = 65, including seven deaths before relapse per Supplementary Table S1)",
       "endpoint": "Receipt of subsequent targeted therapy after disease relapse",
       "endpointType": "clinical",
       "kind": "observed-proportion",
       "groupBasis": "observed-outcome",
       "analysis": "post-hoc",
-      "assessment": "Proportion of relapsed patients receiving targeted therapy alone or combined with chemotherapy or local treatment",
+      "assessment": "Proportion of patients with relapse or death receiving targeted therapy alone or combined with chemotherapy or local treatment",
       "groups": [
         {
           "group": "Erlotinib",

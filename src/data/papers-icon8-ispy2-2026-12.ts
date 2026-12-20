@@ -26,7 +26,7 @@ export const icon8AndIspyPapers: PaperInput[] = [
     summary: "ICON8 compared weekly paclitaxel with weekly or three-weekly carboplatin against both drugs every three weeks. Severe side effects were more frequent on the weekly schedules.",
     whatItMeans: "The first analysis addressed time without progression. A later report examined overall survival.",
     caveats: ["The relative risk changed over time. The abstract and Results give slightly different restricted means for the standard and fully weekly groups."],
-    links: [{ label: "Full text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6902268/" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/31791688/" }],
+    links: [{ label: "Full text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6902268/" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/31791688/" }, { label: "Comment by Eskander", url: "https://pubmed.ncbi.nlm.nih.gov/31791687/" }, { label: "Comment by Balieiro Anastacio da Costa", url: "https://pubmed.ncbi.nlm.nih.gov/32919509/" }, { label: "Comment by Ludmir", url: "https://pubmed.ncbi.nlm.nih.gov/32919510/" }],
   },
   {
     kind: "paper", asOf, id: "paper-icon8-os",
@@ -68,6 +68,6 @@ export const icon8AndIspyPapers: PaperInput[] = [
     summary: "Researchers compared responses across ten treatment arms. In a simulation, selecting treatment by five response-based subtypes gave an estimated complete response rate of 58%, compared with 51% using standard receptor groups.",
     whatItMeans: "The markers could guide future trials of treatment selection.",
     caveats: ["The researchers chose the best treatments in hindsight. Small subgroups and simulated assignments limit conclusions about individual benefit."],
-    links: [{ label: "Full text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426306/" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/35623341/" }],
+    links: [{ label: "Full text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426306/" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/35623341/" }, { label: "Comment by Denkert", url: "https://pubmed.ncbi.nlm.nih.gov/35700705/" }],
   },
 ];

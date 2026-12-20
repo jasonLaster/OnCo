@@ -10,9 +10,43 @@ import type {
 import { bridgeSummary, drugRoles, humanize, mergeSettings, openDefeaters } from "../claimView";
 import { estimateParts, label, object, percentOf, printedNumber, text } from "../format";
 
+export type EvidenceView = "claims" | "decisions" | "graph";
 export type FocusMode = "all" | "decisions" | "contested" | "safety" | "transfer";
 export type InspectorTab = "evidence" | "reasoning" | "article" | "context";
 export type StandingTone = "supported" | "contested" | "conditional" | "neutral";
+
+export interface EvidenceRoute {
+  view: EvidenceView;
+  sliceId: string;
+}
+
+export function parseEvidencePath(pathname: string): EvidenceRoute {
+  const clean = pathname.replace(/\/+$/, "");
+  const rest = clean.replace(/^\/evidence\/?/, "");
+  if (!rest) return { view: "claims", sliceId: "" };
+  const [head = "", ...tail] = rest.split("/");
+  const sliceId = tail.length ? decodeURIComponent(tail.join("/")) : "";
+  if (head === "decisions") return { view: "decisions", sliceId };
+  if (head === "graph") return { view: "graph", sliceId };
+  return { view: "claims", sliceId: "" };
+}
+
+export function buildEvidencePath(
+  view: EvidenceView,
+  sliceId = "",
+  params: Record<string, string | undefined> = {},
+): string {
+  const base =
+    view === "claims"
+      ? "/evidence"
+      : `/evidence/${view}${sliceId ? "/" + encodeURIComponent(sliceId) : ""}`;
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) {
+    if (v) q.set(k, v);
+  }
+  const qs = q.toString();
+  return qs ? `${base}?${qs}` : base;
+}
 
 export const EVIDENCE_PAGE_SIZE = 40;
 

@@ -693,10 +693,14 @@ function ContextTab({
   row,
   facets,
   onFilter,
+  onOpenDecision,
+  onOpenGraph,
 }: {
   row: ClaimRow;
   facets?: ClaimFacets | null;
   onFilter: (changes: Record<string, string | undefined>) => void;
+  onOpenDecision?: (sliceId: string, decisionId: string, claimId: string) => void;
+  onOpenGraph?: (sliceId: string, claimId: string) => void;
 }) {
   const settings = mergeSettings(row.settings);
   const drugs = claimDrugComparison(row, facets);
@@ -784,14 +788,25 @@ function ContextTab({
           <>
             <dt>Decision models</dt>
             <dd>
-              {row.decisions.map(d => (
-                <a
-                  key={d.sliceId + d.id}
-                  href={`/slices/${encodeURIComponent(d.sliceId)}?kind=decision-model&decision=${encodeURIComponent(d.id)}&claim=${encodeURIComponent(row.claimId)}`}
-                >
-                  {d.title} ↗
-                </a>
-              ))}
+              {row.decisions.map(d =>
+                onOpenDecision ? (
+                  <button
+                    key={d.sliceId + d.id}
+                    type="button"
+                    className="spec-link"
+                    onClick={() => onOpenDecision(d.sliceId, d.id, row.claimId)}
+                  >
+                    {d.title} →
+                  </button>
+                ) : (
+                  <a
+                    key={d.sliceId + d.id}
+                    href={`/evidence/decisions/${encodeURIComponent(d.sliceId)}?decision=${encodeURIComponent(d.id)}&claim=${encodeURIComponent(row.claimId)}`}
+                  >
+                    {d.title} →
+                  </a>
+                ),
+              )}
             </dd>
           </>
         )}
@@ -803,9 +818,19 @@ function ContextTab({
       </dl>
 
       <div className="ext-links">
-        <a href={`/slices/${encodeURIComponent(row.sliceId)}?kind=claim&claim=${encodeURIComponent(row.claimId)}`}>
-          View in slice graph <ArrowUpRight size={14} />
-        </a>
+        {onOpenGraph ? (
+          <button
+            type="button"
+            className="text-action"
+            onClick={() => onOpenGraph(row.sliceId, row.claimId)}
+          >
+            Trace in argument graph →
+          </button>
+        ) : (
+          <a href={`/evidence/graph/${encodeURIComponent(row.sliceId)}?claim=${encodeURIComponent(row.claimId)}`}>
+            Trace in argument graph →
+          </a>
+        )}
         <a href={`/claims?claimKey=${encodeURIComponent(row.key)}`}>
           Open in classic Explorer <ArrowUpRight size={14} />
         </a>
@@ -836,6 +861,8 @@ export interface InspectorProps {
   onTabChange: (tab: InspectorTab) => void;
   onFilter: (changes: Record<string, string | undefined>) => void;
   onOpenClaimId: (id: string) => void;
+  onOpenDecision?: (sliceId: string, decisionId: string, claimId: string) => void;
+  onOpenGraph?: (sliceId: string, claimId: string) => void;
 }
 
 export function Inspector({
@@ -849,6 +876,8 @@ export function Inspector({
   onTabChange,
   onFilter,
   onOpenClaimId,
+  onOpenDecision,
+  onOpenGraph,
 }: InspectorProps) {
   const standing = claimStanding(row);
   const overline = claimOverline(row, facets);
@@ -906,6 +935,15 @@ export function Inspector({
         </div>
 
         <div className="dossier-bar-right">
+          {onOpenGraph && (
+            <button
+              type="button"
+              className="mode-btn"
+              onClick={() => onOpenGraph(row.sliceId, row.claimId)}
+            >
+              Trace in graph →
+            </button>
+          )}
           <button
             type="button"
             className="mode-btn"
@@ -952,11 +990,22 @@ export function Inspector({
           <div className="standing-cell">
             <small>Clinical role</small>
             {primaryDecision ? (
-              <a
-                href={`/slices/${encodeURIComponent(primaryDecision.sliceId)}?kind=decision-model&decision=${encodeURIComponent(primaryDecision.id)}&claim=${encodeURIComponent(row.claimId)}`}
-              >
-                {primaryDecision.title} ↗
-              </a>
+              onOpenDecision ? (
+                <button
+                  type="button"
+                  className="spec-link"
+                  style={{ textAlign: "left" }}
+                  onClick={() => onOpenDecision(primaryDecision.sliceId, primaryDecision.id, row.claimId)}
+                >
+                  {primaryDecision.title} →
+                </button>
+              ) : (
+                <a
+                  href={`/evidence/decisions/${encodeURIComponent(primaryDecision.sliceId)}?decision=${encodeURIComponent(primaryDecision.id)}&claim=${encodeURIComponent(row.claimId)}`}
+                >
+                  {primaryDecision.title} →
+                </a>
+              )
             ) : (
               <strong>{standing.detail}</strong>
             )}
@@ -1032,7 +1081,15 @@ export function Inspector({
           />
         )}
 
-        {effectiveTab === "context" && <ContextTab row={row} facets={facets} onFilter={onFilter} />}
+        {effectiveTab === "context" && (
+          <ContextTab
+            row={row}
+            facets={facets}
+            onFilter={onFilter}
+            onOpenDecision={onOpenDecision}
+            onOpenGraph={onOpenGraph}
+          />
+        )}
       </div>
     </div>
   );

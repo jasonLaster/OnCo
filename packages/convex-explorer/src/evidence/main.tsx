@@ -1,4 +1,4 @@
-import { Component, useEffect, useState, type ReactNode } from "react";
+import { Component, useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { ConvexProvider, ConvexReactClient, useQuery } from "convex/react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
@@ -7,17 +7,22 @@ import "@fontsource-variable/source-serif-4";
 import "./style.css";
 import { api, type ClaimRow } from "../api";
 import { count } from "../format";
-import { FilterBar, LedgerList } from "./Ledger";
+import { DecisionsView } from "./DecisionsView";
+import { GRAPH_SECTIONS, GraphView, type GraphSection } from "./GraphView";
 import { Inspector } from "./Inspector";
+import { FilterBar, LedgerList } from "./Ledger";
 import {
+  buildEvidencePath,
   buildEvidenceUrl,
   parseEvidenceParams,
+  parseEvidencePath,
   searchArgsFromState,
   type InspectorTab,
 } from "./model";
 
 const convexUrl = import.meta.env.VITE_CONVEX_URL || "http://127.0.0.1:3210";
 const client = new ConvexReactClient(convexUrl);
+const VALID_GRAPH_SECTIONS = new Set<string>(GRAPH_SECTIONS.map(s => s.id));
 
 function Copier({ value }: { value: string }) {
   const [copied, setCopied] = useState(false);
@@ -50,7 +55,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean
     if (this.state.failed) {
       return (
         <div className="shell empty" role="alert">
-          <p>Couldn’t load claims from {convexUrl}.</p>
+          <p>Couldn’t load evidence from {convexUrl}.</p>
           <button type="button" className="text-action" onClick={() => location.reload()}>
             Retry
           </button>
@@ -63,6 +68,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean
 
 function EvidenceApp() {
   const [url, setUrl] = useState(() => new URL(location.href));
+  const route = parseEvidencePath(url.pathname);
   const state = parseEvidenceParams(url.searchParams);
 
   useEffect(() => {
@@ -70,6 +76,13 @@ function EvidenceApp() {
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
+
+  const go = (dest: string, replace = false) => {
+    if (replace) history.replaceState(null, "", dest);
+    else history.pushState(null, "", dest);
+    setUrl(new URL(location.href));
+    if (!replace) window.scrollTo(0, 0);
+  };
 
   const update = (changes: Record<string, string | undefined>, replace = false) => {
     const dest = buildEvidenceUrl(url.searchParams, changes);
@@ -82,8 +95,9 @@ function EvidenceApp() {
   const stats = overview?.stats ?? null;
   const facets = stats?.claimFacets ?? null;
 
+  const isClaims = route.view === "claims";
   const listArgs = searchArgsFromState(state);
-  const listData = useQuery(api.searchClaims, listArgs);
+  const listData = useQuery(api.searchClaims, isClaims ? listArgs : "skip");
   const items = listData?.items ?? [];
 
   const inList = state.claim
@@ -92,7 +106,7 @@ function EvidenceApp() {
       ? items.find(r => r.claimId === state.claimId)
       : undefined;
 
-  const needsDirectLookup = Boolean((state.claim || state.claimId) && listData && !inList);
+  const needsDirectLookup = Boolean(isClaims && (state.claim || state.claimId) && listData && !inList);
   const directData = useQuery(
     api.searchClaims,
     needsDirectLookup
@@ -103,7 +117,7 @@ function EvidenceApp() {
         }
       : "skip",
   );
-  const selectedRow: ClaimRow | undefined = inList ?? directData?.items?.[0];
+  const selectedRow: ClaimRow | undefined = isClaims ? (inList ?? directData?.items?.[0]) : undefined;
 
   const selectedIndex = selectedRow ? items.findIndex(r => r.key === selectedRow.key) : -1;
   const selectRow = (row: ClaimRow) =>
@@ -115,24 +129,36 @@ function EvidenceApp() {
   };
 
   useEffect(() => {
-    document.title = selectedRow
-      ? `${selectedRow.statement.slice(0, 64)} · OnCo Evidence`
-      : "Claims & Evidence · OnCo";
-  }, [selectedRow]);
+    if (route.view === "decisions") {
+      document.title = "Clinical Decisions · OnCo Evidence";
+    } else if (route.view === "graph") {
+      document.title = "Reasoning Graph · OnCo Evidence";
+    } else {
+      document.title = selectedRow
+        ? `${selectedRow.statement.slice(0, 64)} · OnCo Evidence`
+        : "Claims & Evidence · OnCo";
+    }
+  }, [route.view, selectedRow]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       const inField =
-        target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable);
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable);
       if (e.key === "/" && !inField && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        e.preventDefault();
         const search = document.querySelector<HTMLInputElement>('input[type="search"]');
-        search?.focus();
-        search?.select();
+        if (search) {
+          e.preventDefault();
+          search.focus();
+          search.select();
+        }
         return;
       }
-      if (inField || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (!isClaims || inField || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "Escape" && (state.claim || state.claimId)) {
         update({ claim: undefined, claimId: undefined, tab: undefined, mode: undefined });
       } else if (e.key === "j" && selectedIndex >= 0 && selectedIndex < items.length - 1) {
@@ -145,9 +171,42 @@ function EvidenceApp() {
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  const onNavClick = (e: MouseEvent) => {
+    const a = (e.target as Element).closest("a");
+    if (
+      !a ||
+      e.button ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.altKey ||
+      e.shiftKey ||
+      a.target ||
+      a.origin !== location.origin ||
+      !a.pathname.startsWith("/evidence")
+    )
+      return;
+    e.preventDefault();
+    go(a.pathname + a.search);
+  };
+
+  const openClaimById = (cId: string, sliceId?: string) =>
+    go(buildEvidencePath("claims", "", { claimId: cId, sliceId: sliceId || undefined }));
+  const openClaimDossier = (claimKey: string) =>
+    go(buildEvidencePath("claims", "", { claim: claimKey }));
+  const openDecision = (sliceId: string, decisionId: string, claimId?: string) =>
+    go(buildEvidencePath("decisions", sliceId, { decision: decisionId || undefined, claim: claimId || undefined }));
+  const openGraph = (sliceId: string, claimId?: string) =>
+    go(buildEvidencePath("graph", sliceId, { claim: claimId || undefined }));
+
   const inspecting = Boolean(selectedRow);
-  const showFullDossier = inspecting && state.full;
-  const showSplit = inspecting && !state.full;
+  const showFullDossier = isClaims && inspecting && state.full;
+  const showSplit = isClaims && inspecting && !state.full;
+  const wideBar = showSplit || route.view === "decisions" || route.view === "graph";
+
+  const graphSectionRaw = url.searchParams.get("section") ?? "graph";
+  const graphSection: GraphSection = VALID_GRAPH_SECTIONS.has(graphSectionRaw)
+    ? (graphSectionRaw as GraphSection)
+    : "graph";
 
   const inspectorNode = selectedRow && (
     <Inspector
@@ -170,19 +229,27 @@ function EvidenceApp() {
       onTabChange={(nextTab: InspectorTab) => update({ tab: nextTab === "evidence" ? undefined : nextTab }, true)}
       onFilter={changes => update(changes)}
       onOpenClaimId={id => update({ claim: undefined, claimId: id, tab: undefined })}
+      onOpenDecision={(sId, dId, cId) => openDecision(sId, dId, cId)}
+      onOpenGraph={(sId, cId) => openGraph(sId, cId)}
     />
   );
 
   return (
-    <>
+    <div onClick={onNavClick}>
       <header>
-        <nav className={"bar" + (showSplit ? " is-wide" : "")} aria-label="Primary">
+        <nav className={"bar" + (wideBar ? " is-wide" : "")} aria-label="Primary">
           <a href="/evidence" className="brand">
             <i aria-hidden="true" />
             OnCo
           </a>
-          <a href="/evidence" aria-current="page">
-            Evidence
+          <a href="/evidence" aria-current={route.view === "claims" ? "page" : undefined}>
+            Claims
+          </a>
+          <a href="/evidence/decisions" aria-current={route.view === "decisions" ? "page" : undefined}>
+            Decisions
+          </a>
+          <a href="/evidence/graph" aria-current={route.view === "graph" ? "page" : undefined}>
+            Graph
           </a>
           <a href="/review">Evaluations</a>
           <Copier value={url.href} />
@@ -190,7 +257,56 @@ function EvidenceApp() {
       </header>
 
       <main tabIndex={-1}>
-        {showFullDossier ? (
+        {route.view === "decisions" ? (
+          !stats ? (
+            <div className="shell loading" role="status">
+              Reading clinical decisions…
+            </div>
+          ) : (
+            <DecisionsView
+              stats={stats}
+              sliceId={route.sliceId}
+              decisionId={url.searchParams.get("decision") ?? ""}
+              traceClaimId={url.searchParams.get("claim") ?? ""}
+              onSelectSlice={sId => go(buildEvidencePath("decisions", sId))}
+              onSelectDecision={(sId, dId) =>
+                go(buildEvidencePath("decisions", sId, { decision: dId, claim: url.searchParams.get("claim") || undefined }))
+              }
+              onClearTrace={() =>
+                go(buildEvidencePath("decisions", route.sliceId, { decision: url.searchParams.get("decision") || undefined }))
+              }
+              onOpenClaim={(cId, sId) => openClaimById(cId, sId)}
+              onOpenGraph={(cId, sId) => openGraph(sId, cId || undefined)}
+            />
+          )
+        ) : route.view === "graph" ? (
+          !stats ? (
+            <div className="shell loading" role="status">
+              Reading reasoning graph…
+            </div>
+          ) : (
+            <GraphView
+              stats={stats}
+              sliceId={route.sliceId}
+              claimId={url.searchParams.get("claim") ?? ""}
+              section={graphSection}
+              onSelectSlice={sId => go(buildEvidencePath("graph", sId))}
+              onSelectSection={sec =>
+                go(
+                  buildEvidencePath("graph", route.sliceId, {
+                    claim: url.searchParams.get("claim") || undefined,
+                    section: sec === "graph" ? undefined : sec,
+                  }),
+                )
+              }
+              onFocusClaim={(sId, cId) => go(buildEvidencePath("graph", sId, { claim: cId }))}
+              onOpenDossier={openClaimDossier}
+              onOpenClaimById={(cId, sId) => openClaimById(cId, sId)}
+              onOpenDecision={openDecision}
+              onFilterSliceClaims={sId => go(buildEvidencePath("claims", "", { sliceId: sId }))}
+            />
+          )
+        ) : showFullDossier ? (
           inspectorNode
         ) : showSplit ? (
           <div className="workspace-wrap">
@@ -284,12 +400,12 @@ function EvidenceApp() {
       </main>
 
       <footer>
-        OnCo · Evidence <span>Cited clinical claims · Research only</span>
-        <a href="/claims">
+        OnCo · Evidence <span>Cited clinical claims &amp; decisions · Research only</span>
+        <a href={route.view === "graph" || route.view === "decisions" ? "/slices" : "/claims"}>
           Classic Explorer <ArrowUpRight size={14} />
         </a>
       </footer>
-    </>
+    </div>
   );
 }
 

@@ -625,19 +625,12 @@
       "endpointType": "clinical",
       "population": "KOSIMA trial patients suitable for analysis (100 R-HF, 117 L-NF)",
       "groupBasis": "assigned-treatment",
-      "analysis": "secondary",
+      "analysis": "exploratory",
       "analysisSet": "evaluable",
       "timeOrigin": "not-stated",
       "landmark": { "value": 5, "unit": "years" },
       "estimand": "event-free",
       "nEvents": 5,
-      "followUp": {
-        "statistic": "median",
-        "value": 4.93,
-        "unit": "years",
-        "spread": { "type": "range", "lower": 0.57, "upper": 8.65 },
-        "method": "not-stated"
-      },
       "groups": [
         { "group": "Hypofractionated IMRT (arm R-HF)", "percent": 91.8, "n": 100 },
         { "group": "Normofractionated IMRT (arm L-NF)", "percent": 96.5, "n": 117 }
@@ -661,7 +654,7 @@
       "endpointType": "clinical",
       "population": "KOSIMA trial patients suitable for analysis (100 R-HF, 117 L-NF)",
       "groupBasis": "assigned-treatment",
-      "analysis": "secondary",
+      "analysis": "exploratory",
       "analysisSet": "evaluable",
       "timeOrigin": "not-stated",
       "nEvents": 5,
@@ -696,18 +689,11 @@
       "endpointType": "clinical",
       "population": "KOSIMA trial patients suitable for analysis (100 R-HF, 117 L-NF)",
       "groupBasis": "assigned-treatment",
-      "analysis": "secondary",
+      "analysis": "exploratory",
       "analysisSet": "evaluable",
       "timeOrigin": "not-stated",
       "landmark": { "value": 5, "unit": "years" },
       "estimand": "event-free",
-      "followUp": {
-        "statistic": "median",
-        "value": 4.93,
-        "unit": "years",
-        "spread": { "type": "range", "lower": 0.57, "upper": 8.65 },
-        "method": "not-stated"
-      },
       "groups": [
         { "group": "Hypofractionated IMRT (arm R-HF)", "percent": 95.0, "n": 100 },
         { "group": "Normofractionated IMRT (arm L-NF)", "percent": 97.9, "n": 117 }
@@ -731,7 +717,7 @@
       "endpointType": "clinical",
       "population": "KOSIMA trial patients suitable for analysis (100 R-HF, 117 L-NF)",
       "groupBasis": "assigned-treatment",
-      "analysis": "secondary",
+      "analysis": "exploratory",
       "analysisSet": "evaluable",
       "timeOrigin": "not-stated",
       "groups": ["Hypofractionated IMRT (arm R-HF)", "Normofractionated IMRT (arm L-NF)"],
@@ -768,8 +754,7 @@
       "analysis": "secondary",
       "analysisSet": "evaluable",
       "assessment": "LENT-SOMA physician-based assessment at 2-year follow-up",
-      "adverseEventGrade": { "minimum": 3 },
-      "hypothesisTest": { "pValue": 0.077, "relation": "equal", "sidedness": "two-sided" },
+      "adverseEventGrade": { "minimum": 3, "maximum": 3 },
       "groups": [
         { "group": "Hypofractionated IMRT (arm R-HF)", "percent": 1.2 },
         { "group": "Normofractionated IMRT (arm L-NF)", "percent": 1 }
@@ -792,8 +777,7 @@
       "analysis": "secondary",
       "analysisSet": "evaluable",
       "assessment": "LENT-SOMA physician-based assessment at 2-year follow-up",
-      "adverseEventGrade": { "minimum": 3 },
-      "hypothesisTest": { "pValue": 0.227, "relation": "equal", "sidedness": "two-sided" },
+      "adverseEventGrade": { "minimum": 3, "maximum": 3 },
       "groups": [
         { "group": "Hypofractionated IMRT (arm R-HF)", "percent": 3.7 },
         { "group": "Normofractionated IMRT (arm L-NF)", "percent": 0 }
@@ -817,7 +801,6 @@
       "analysisSet": "evaluable",
       "assessment": "CTCAE version 3.0 physician-based assessment at 6th post-treatment week",
       "adverseEventGrade": { "minimum": 2, "maximum": 2 },
-      "hypothesisTest": { "pValue": 0.044, "relation": "equal", "sidedness": "two-sided" },
       "groups": [
         { "group": "Hypofractionated IMRT (arm R-HF)", "percent": 4 },
         { "group": "Normofractionated IMRT (arm L-NF)", "percent": 0 }

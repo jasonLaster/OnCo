@@ -783,6 +783,22 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
       { analysis: "Exploratory unstratified subgroup hazard ratio from the earlier TASUKI-52 overall survival cut without formal interaction testing." },
     ),
   ]],
+  ["aml-admiral-os", "aml-admiral-os-hr-2019", [
+    stratum("35081255-os-flt3-tkd-hr", "FLT3-TKD mutation", { analysis: exploratory },
+      "Exploratory subgroup in the 2-year ADMIRAL follow-up without multiplicity adjustment; its confidence interval crosses no difference.",
+    ),
+    stratum("35081255-os-low-ar-hr", "Low FLT3-ITD allelic ratio", { analysis: exploratory },
+      "Exploratory subgroup in the 2-year ADMIRAL follow-up without multiplicity adjustment; its confidence interval crosses no difference.",
+    ),
+  ]],
+  ["35081255-os-hr-claim", "35081255-os-hr", [
+    stratum("35081255-os-flt3-tkd-hr", "FLT3-TKD mutation", { analysis: exploratory },
+      "Exploratory subgroup in the ADMIRAL extended follow-up without multiplicity adjustment; its confidence interval crosses no difference.",
+    ),
+    stratum("35081255-os-low-ar-hr", "Low FLT3-ITD allelic ratio", { analysis: exploratory },
+      "Exploratory subgroup in the ADMIRAL extended follow-up without multiplicity adjustment; its confidence interval crosses no difference.",
+    ),
+  ]],
 ];
 
 /** Run on source slices after the last pool. A restored Convex edition already includes these lines. */

@@ -695,6 +695,7 @@ import { papersPool643, trialsPool643 } from "./papers-pool643-2026-12-20";
 import { papersPool644, trialsPool644 } from "./papers-pool644-trials-2026-12-20";
 import { papersPool645 } from "./papers-pool645-2026-12-20";
 import { papersPool646 } from "./papers-trials-pool646-2026-12-20";
+import { papersPool647 } from "./papers-trials-pool647-2026-12-20";
 import { papersSocWave } from "./papers-soc-wave";
 import { modelTechnologies } from "./models-wave";
 import { machineTechnologies, machineCompanies } from "./machines-wave";
@@ -806,6 +807,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...trialsPool644, ...papersPool644,
   ...papersPool645,
   ...papersPool646,
+  ...papersPool647,
   ...papersSubtypesWave,
   ...radiationPapersWave5,
   ...papersRareWave,

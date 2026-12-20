@@ -1,0 +1,2310 @@
+{
+  "34436928": [
+    {
+      "id": "34436928-os-smokers-hr",
+      "cohort": "p674-veliparib-smokers",
+      "population": "Previously untreated advanced or metastatic squamous non-small-cell lung cancer, current smokers (NCT02106546)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Veliparib plus carboplatin and paclitaxel",
+      "referenceGroup": "Placebo plus carboplatin and paclitaxel",
+      "estimate": 0.905,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.744,
+        "upper": 1.101
+      },
+      "hypothesisTest": {
+        "test": "stratified log-rank",
+        "pValue": 0.266,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "nEvents": 400,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577684/",
+        "location": "RESULTS › Efficacy",
+        "text": "At the time of the primary data cut-off, median OS follow-up was 19.3 months and 20.6 months for current smokers within the veliparib plus C and P and placebo plus C and P arms, respectively. There was no statistically significant survival benefit with the addition of veliparib to chemotherapy in current smokers; median OS was 11.9 versus 11.1 months; HR for death was 0.905 (95% CI, 0.744 to 1.101; P = .266; Fig 2)."
+      },
+      "context": {
+        "location": "PATIENTS AND METHODS › Statistical Analysis",
+        "text": "The data cutoff for the primary end point was triggered by 400 OS events in current smokers and 667 events in the total ITT population (2017)."
+      }
+    },
+    {
+      "id": "34436928-os-smokers-median",
+      "cohort": "p674-veliparib-smokers",
+      "population": "Previously untreated advanced or metastatic squamous non-small-cell lung cancer, current smokers (NCT02106546)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "nEvents": 400,
+      "groups": [
+        {
+          "group": "Veliparib plus carboplatin and paclitaxel",
+          "median": 11.9
+        },
+        {
+          "group": "Placebo plus carboplatin and paclitaxel",
+          "median": 11.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577684/",
+        "location": "RESULTS › Efficacy",
+        "text": "At the time of the primary data cut-off, median OS follow-up was 19.3 months and 20.6 months for current smokers within the veliparib plus C and P and placebo plus C and P arms, respectively. There was no statistically significant survival benefit with the addition of veliparib to chemotherapy in current smokers; median OS was 11.9 versus 11.1 months; HR for death was 0.905 (95% CI, 0.744 to 1.101; P = .266; Fig 2)."
+      },
+      "context": {
+        "location": "PATIENTS AND METHODS › Statistical Analysis",
+        "text": "The data cutoff for the primary end point was triggered by 400 OS events in current smokers and 667 events in the total ITT population (2017)."
+      }
+    },
+    {
+      "id": "34436928-os-itt-hr",
+      "cohort": "p674-veliparib-itt",
+      "population": "Previously untreated advanced or metastatic squamous non-small-cell lung cancer, intention-to-treat population (NCT02106546)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Veliparib plus carboplatin and paclitaxel",
+      "referenceGroup": "Placebo plus carboplatin and paclitaxel",
+      "estimate": 0.853,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.747,
+        "upper": 0.974
+      },
+      "hypothesisTest": {
+        "test": "stratified log-rank",
+        "pValue": 0.032,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 970,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577684/",
+        "location": "RESULTS › Efficacy",
+        "text": "OS in the ITT population favored veliparib over placebo, with median OS 12.2 versus 11.2 months (HR, 0.853; 95% CI, 0.747 to 0.974; nominal P = .032; Fig 3A). The treatment effect was observed shortly after completion of study drugs and retained through most of the follow-up period; median follow-up at the final analysis was approximately 4 years (47.1 and 49.8 months in the veliparib and placebo arms, respectively)."
+      },
+      "context": {
+        "location": "RESULTS › Patient Characteristics",
+        "text": "In total, 970 patients were randomly assigned to veliparib (n = 486) or placebo (n = 484) in combination with C and P, and 967 received ≥ 1 dose of veliparib or placebo."
+      }
+    },
+    {
+      "id": "34436928-os-itt-median",
+      "cohort": "p674-veliparib-itt",
+      "population": "Previously untreated advanced or metastatic squamous non-small-cell lung cancer, intention-to-treat population (NCT02106546)",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groups": [
+        {
+          "group": "Veliparib plus carboplatin and paclitaxel",
+          "median": 12.2,
+          "n": 486
+        },
+        {
+          "group": "Placebo plus carboplatin and paclitaxel",
+          "median": 11.2,
+          "n": 484
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577684/",
+        "location": "RESULTS › Efficacy",
+        "text": "OS in the ITT population favored veliparib over placebo, with median OS 12.2 versus 11.2 months (HR, 0.853; 95% CI, 0.747 to 0.974; nominal P = .032; Fig 3A). The treatment effect was observed shortly after completion of study drugs and retained through most of the follow-up period; median follow-up at the final analysis was approximately 4 years (47.1 and 49.8 months in the veliparib and placebo arms, respectively)."
+      },
+      "context": {
+        "location": "RESULTS › Patient Characteristics",
+        "text": "In total, 970 patients were randomly assigned to veliparib (n = 486) or placebo (n = 484) in combination with C and P, and 967 received ≥ 1 dose of veliparib or placebo."
+      }
+    },
+    {
+      "id": "34436928-pfs-itt-hr",
+      "cohort": "p674-veliparib-itt",
+      "population": "Previously untreated advanced or metastatic squamous non-small-cell lung cancer, intention-to-treat population (NCT02106546)",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Veliparib plus carboplatin and paclitaxel",
+      "referenceGroup": "Placebo plus carboplatin and paclitaxel",
+      "estimate": 0.897,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.779,
+        "upper": 1.032
+      },
+      "hypothesisTest": {
+        "test": "stratified log-rank",
+        "pValue": 0.107,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 970,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577684/",
+        "location": "RESULTS › Efficacy",
+        "text": "Median PFS in the ITT population was 5.6 months in both arms (HR, 0.897; 95% CI, 0.779 to 1.032; nominal P = .107; Fig 3B)."
+      },
+      "context": {
+        "location": "RESULTS › Patient Characteristics",
+        "text": "In total, 970 patients were randomly assigned to veliparib (n = 486) or placebo (n = 484) in combination with C and P, and 967 received ≥ 1 dose of veliparib or placebo."
+      }
+    },
+    {
+      "id": "34436928-pfs-itt-median",
+      "cohort": "p674-veliparib-itt",
+      "population": "Previously untreated advanced or metastatic squamous non-small-cell lung cancer, intention-to-treat population (NCT02106546)",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groups": [
+        {
+          "group": "Veliparib plus carboplatin and paclitaxel",
+          "median": 5.6,
+          "n": 486
+        },
+        {
+          "group": "Placebo plus carboplatin and paclitaxel",
+          "median": 5.6,
+          "n": 484
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577684/",
+        "location": "RESULTS › Efficacy",
+        "text": "Median PFS in the ITT population was 5.6 months in both arms (HR, 0.897; 95% CI, 0.779 to 1.032; nominal P = .107; Fig 3B)."
+      },
+      "context": {
+        "location": "RESULTS › Patient Characteristics",
+        "text": "In total, 970 patients were randomly assigned to veliparib (n = 486) or placebo (n = 484) in combination with C and P, and 967 received ≥ 1 dose of veliparib or placebo."
+      }
+    },
+    {
+      "id": "34436928-orr-itt",
+      "cohort": "p674-veliparib-itt",
+      "population": "Previously untreated advanced or metastatic squamous non-small-cell lung cancer, intention-to-treat population (NCT02106546)",
+      "endpoint": "Objective response rate (confirmed CR plus PR)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Confirmed complete or partial response per RECIST v1.1 in the intention-to-treat population",
+      "groups": [
+        {
+          "group": "Veliparib plus carboplatin and paclitaxel",
+          "percent": 37,
+          "numerator": 180,
+          "denominator": 486
+        },
+        {
+          "group": "Placebo plus carboplatin and paclitaxel",
+          "percent": 37,
+          "numerator": 180,
+          "denominator": 484
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577684/",
+        "location": "RESULTS › Efficacy",
+        "text": "The ORR (confirmed complete response plus partial response) was 37% in the veliparib arm and 37% in the placebo arm. Complete response was achieved by eight (2%) and four patients (< 1%) in the veliparib and placebo arms, and partial response was achieved by 172 (35%) and 176 patients (36%), respectively (Data Supplement). No clinically meaningful differences were observed between arms for duration of response, depth of response, quality of life, or changes in ECOG-PS (data not shown). Among patients who achieved an overall response (n = 180 per arm), median duration of response was 5.4 months with veliparib and 5.5 months with placebo."
+      },
+      "context": {
+        "location": "RESULTS › Patient Characteristics",
+        "text": "In total, 970 patients were randomly assigned to veliparib (n = 486) or placebo (n = 484) in combination with C and P, and 967 received ≥ 1 dose of veliparib or placebo."
+      }
+    },
+    {
+      "id": "34436928-os-lp52-pos-hr",
+      "cohort": "p674-veliparib-lp52-pos",
+      "population": "Previously untreated advanced squamous non-small-cell lung cancer, LP52-positive biomarker subgroup (NCT02106546)",
+      "subgroup": {
+        "definition": "LP52-positive",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Veliparib plus carboplatin and paclitaxel",
+      "referenceGroup": "Placebo plus carboplatin and paclitaxel",
+      "estimate": 0.66,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.49,
+        "upper": 0.89
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 202,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577684/",
+        "location": "RESULTS › Biomarker Analysis",
+        "text": "Evaluated using the final clinical database, OS in the LP52+ population favored the veliparib arm (median OS, 14.0 v 9.6 months; HR, 0.66; 95% CI, 0.49 to 0.89; Fig 4A)."
+      },
+      "context": {
+        "location": "RESULTS › Biomarker Analysis",
+        "text": "LP52 status could be determined in tumor tissue samples from 360 patients. Overall, 202/360 (56%) patients were LP52+ (94 in the veliparib group and 108 in the placebo group), and 158 were LP52− (85 in the veliparib group and 73 in the placebo group)."
+      }
+    },
+    {
+      "id": "34436928-os-lp52-pos-median",
+      "cohort": "p674-veliparib-lp52-pos",
+      "population": "Previously untreated advanced squamous non-small-cell lung cancer, LP52-positive biomarker subgroup (NCT02106546)",
+      "subgroup": {
+        "definition": "LP52-positive",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groups": [
+        {
+          "group": "Veliparib plus carboplatin and paclitaxel",
+          "median": 14.0,
+          "n": 94
+        },
+        {
+          "group": "Placebo plus carboplatin and paclitaxel",
+          "median": 9.6,
+          "n": 108
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577684/",
+        "location": "RESULTS › Biomarker Analysis",
+        "text": "Evaluated using the final clinical database, OS in the LP52+ population favored the veliparib arm (median OS, 14.0 v 9.6 months; HR, 0.66; 95% CI, 0.49 to 0.89; Fig 4A)."
+      },
+      "context": {
+        "location": "RESULTS › Biomarker Analysis",
+        "text": "Overall, 202/360 (56%) patients were LP52+ (94 in the veliparib group and 108 in the placebo group), and 158 were LP52− (85 in the veliparib group and 73 in the placebo group)."
+      }
+    },
+    {
+      "id": "34436928-os-lp52-neg-hr",
+      "cohort": "p674-veliparib-lp52-neg",
+      "population": "Previously untreated advanced squamous non-small-cell lung cancer, LP52-negative biomarker subgroup (NCT02106546)",
+      "subgroup": {
+        "definition": "LP52-negative",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Veliparib plus carboplatin and paclitaxel",
+      "referenceGroup": "Placebo plus carboplatin and paclitaxel",
+      "estimate": 1.33,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.95,
+        "upper": 1.86
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 158,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577684/",
+        "location": "RESULTS › Biomarker Analysis",
+        "text": "The trend was reversed in the LP52− population with OS favoring the placebo arm (median OS, 11.0 v 14.4 months; HR, 1.33; 95% CI, 0.95 to 1.86; Fig 4B)."
+      },
+      "context": {
+        "location": "RESULTS › Biomarker Analysis",
+        "text": "Overall, 202/360 (56%) patients were LP52+ (94 in the veliparib group and 108 in the placebo group), and 158 were LP52− (85 in the veliparib group and 73 in the placebo group)."
+      }
+    },
+    {
+      "id": "34436928-os-lp52-neg-median",
+      "cohort": "p674-veliparib-lp52-neg",
+      "population": "Previously untreated advanced squamous non-small-cell lung cancer, LP52-negative biomarker subgroup (NCT02106546)",
+      "subgroup": {
+        "definition": "LP52-negative",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groups": [
+        {
+          "group": "Veliparib plus carboplatin and paclitaxel",
+          "median": 11.0,
+          "n": 85
+        },
+        {
+          "group": "Placebo plus carboplatin and paclitaxel",
+          "median": 14.4,
+          "n": 73
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577684/",
+        "location": "RESULTS › Biomarker Analysis",
+        "text": "The trend was reversed in the LP52− population with OS favoring the placebo arm (median OS, 11.0 v 14.4 months; HR, 1.33; 95% CI, 0.95 to 1.86; Fig 4B)."
+      },
+      "context": {
+        "location": "RESULTS › Biomarker Analysis",
+        "text": "Overall, 202/360 (56%) patients were LP52+ (94 in the veliparib group and 108 in the placebo group), and 158 were LP52− (85 in the veliparib group and 73 in the placebo group)."
+      }
+    },
+    {
+      "id": "34436928-pfs-lp52-pos-hr",
+      "cohort": "p674-veliparib-lp52-pos",
+      "population": "Previously untreated advanced squamous non-small-cell lung cancer, LP52-positive biomarker subgroup (NCT02106546)",
+      "subgroup": {
+        "definition": "LP52-positive",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Veliparib plus carboplatin and paclitaxel",
+      "referenceGroup": "Placebo plus carboplatin and paclitaxel",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.57,
+        "upper": 1.08
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 202,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577684/",
+        "location": "RESULTS › Biomarker Analysis",
+        "text": "Similarly, PFS in the LP52+ population favored the veliparib arm (median PFS, 5.78 v 5.62 months; HR, 0.79; 95% CI, 0.57 to 1.08), whereas in the LP52− population, PFS favored the placebo arm (median PFS, 5.59 v 5.88 months; HR, 1.38; 95% CI, 0.97 to 1.98; Fig 5)."
+      },
+      "context": {
+        "location": "RESULTS › Biomarker Analysis",
+        "text": "Overall, 202/360 (56%) patients were LP52+ (94 in the veliparib group and 108 in the placebo group), and 158 were LP52− (85 in the veliparib group and 73 in the placebo group)."
+      }
+    },
+    {
+      "id": "34436928-pfs-lp52-neg-hr",
+      "cohort": "p674-veliparib-lp52-neg",
+      "population": "Previously untreated advanced squamous non-small-cell lung cancer, LP52-negative biomarker subgroup (NCT02106546)",
+      "subgroup": {
+        "definition": "LP52-negative",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Veliparib plus carboplatin and paclitaxel",
+      "referenceGroup": "Placebo plus carboplatin and paclitaxel",
+      "estimate": 1.38,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.97,
+        "upper": 1.98
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 158,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577684/",
+        "location": "RESULTS › Biomarker Analysis",
+        "text": "Similarly, PFS in the LP52+ population favored the veliparib arm (median PFS, 5.78 v 5.62 months; HR, 0.79; 95% CI, 0.57 to 1.08), whereas in the LP52− population, PFS favored the placebo arm (median PFS, 5.59 v 5.88 months; HR, 1.38; 95% CI, 0.97 to 1.98; Fig 5)."
+      },
+      "context": {
+        "location": "RESULTS › Biomarker Analysis",
+        "text": "Overall, 202/360 (56%) patients were LP52+ (94 in the veliparib group and 108 in the placebo group), and 158 were LP52− (85 in the veliparib group and 73 in the placebo group)."
+      }
+    },
+    {
+      "id": "34436928-ae-grade3plus",
+      "cohort": "p674-veliparib-safety",
+      "population": "Previously untreated advanced squamous non-small-cell lung cancer, safety population (NCT02106546)",
+      "endpoint": "Grade 3 or higher adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "All patients who received at least one dose of study drug",
+      "groups": [
+        {
+          "group": "Veliparib plus carboplatin and paclitaxel",
+          "percent": 60
+        },
+        {
+          "group": "Placebo plus carboplatin and paclitaxel",
+          "percent": 58
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577684/",
+        "location": "RESULTS › Safety",
+        "text": "Grade ≥ 3 AEs were reported in 60% of patients in the veliparib arm and 58% in the placebo arm; most were hematologic (Table 2)."
+      },
+      "context": {
+        "location": "RESULTS › Patient Characteristics",
+        "text": "In total, 970 patients were randomly assigned to veliparib (n = 486) or placebo (n = 484) in combination with C and P, and 967 received ≥ 1 dose of veliparib or placebo."
+      }
+    },
+    {
+      "id": "34436928-ae-discontinuation",
+      "cohort": "p674-veliparib-safety",
+      "population": "Previously untreated advanced squamous non-small-cell lung cancer, safety population (NCT02106546)",
+      "endpoint": "Adverse events leading to discontinuation of veliparib or placebo",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "All patients who received at least one dose of study drug",
+      "groups": [
+        {
+          "group": "Veliparib plus carboplatin and paclitaxel",
+          "percent": 21
+        },
+        {
+          "group": "Placebo plus carboplatin and paclitaxel",
+          "percent": 23
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577684/",
+        "location": "RESULTS › Safety",
+        "text": "In total, 21% of patients in the veliparib arm and 23% in the placebo arm experienced an AE leading to discontinuation of veliparib or placebo."
+      },
+      "context": {
+        "location": "RESULTS › Patient Characteristics",
+        "text": "In total, 970 patients were randomly assigned to veliparib (n = 486) or placebo (n = 484) in combination with C and P, and 967 received ≥ 1 dose of veliparib or placebo."
+      }
+    },
+    {
+      "id": "34436928-ae-serious",
+      "cohort": "p674-veliparib-safety",
+      "population": "Previously untreated advanced squamous non-small-cell lung cancer, safety population (NCT02106546)",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "All patients who received at least one dose of study drug",
+      "groups": [
+        {
+          "group": "Veliparib plus carboplatin and paclitaxel",
+          "percent": 32.0
+        },
+        {
+          "group": "Placebo plus carboplatin and paclitaxel",
+          "percent": 34.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577684/",
+        "location": "RESULTS › Safety",
+        "text": "Serious AEs occurred in 32.0% of patients in the veliparib arm and 34.0% in the placebo arm, with pneumonia, febrile neutropenia, and anemia the most commonly reported in both arms (all ≤ 5% of patients)."
+      }
+    },
+    {
+      "id": "34436928-ae-deaths",
+      "cohort": "p674-veliparib-safety",
+      "population": "Previously untreated advanced squamous non-small-cell lung cancer, safety population (NCT02106546)",
+      "endpoint": "Adverse-event-related deaths",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "All patients who received at least one dose of study drug",
+      "groups": [
+        {
+          "group": "Veliparib plus carboplatin and paclitaxel",
+          "percent": 7.8,
+          "numerator": 38
+        },
+        {
+          "group": "Placebo plus carboplatin and paclitaxel",
+          "percent": 9.1,
+          "numerator": 44
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577684/",
+        "location": "RESULTS › Safety",
+        "text": "AE-related deaths occurred in 38 (7.8%) patients in the veliparib arm and 44 (9.1%) in the placebo arm, and most were considered unrelated to study drugs."
+      }
+    }
+  ],
+  "34454540": [
+    {
+      "id": "34454540-ae-grade34-any",
+      "cohort": "p674-quazar-safety",
+      "population": "QUAZAR AML-001 safety-evaluable population, acute myeloid leukaemia in first remission not candidates for transplant",
+      "endpoint": "Grade 3 or 4 adverse events (any)",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent adverse events from first dose through 28 days after last dose (CTCAE v4.0)",
+      "groups": [
+        {
+          "group": "Oral azacitidine",
+          "percent": 72,
+          "numerator": 169,
+          "denominator": 236
+        },
+        {
+          "group": "Placebo",
+          "percent": 63,
+          "numerator": 147,
+          "denominator": 233
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8401338/",
+        "location": "Table 2",
+        "text": "Patients with ≥ 1 AE | 231 (98) | 169 (72) | 225 (97) | 147 (63)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Oral azacitidine (N = 236) | Placebo (N = 233)"
+      }
+    },
+    {
+      "id": "34454540-ae-discontinuation",
+      "cohort": "p674-quazar-safety",
+      "population": "QUAZAR AML-001 safety-evaluable population, acute myeloid leukaemia in first remission not candidates for transplant",
+      "endpoint": "Permanent treatment discontinuation due to adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety-evaluable patients who received at least one dose of study drug",
+      "groups": [
+        {
+          "group": "Oral azacitidine",
+          "percent": 13,
+          "numerator": 31,
+          "denominator": 236
+        },
+        {
+          "group": "Placebo",
+          "percent": 4,
+          "numerator": 10,
+          "denominator": 233
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8401338/",
+        "location": "Results › Patients and overall safety in QUAZAR AML-001",
+        "text": "AEs infrequently led to permanent discontinuation of oral azacitidine (n = 31; 13%) or placebo (n = 10; 4%) [22]."
+      },
+      "context": {
+        "location": "Results › Patients and overall safety in QUAZAR AML-001",
+        "text": "In all, 472 patients were randomized to treatment; the safety-evaluable population comprised 469 patients (99%) who received ≥ 1 dose of oral azacitidine (n = 236) or placebo (n = 233)."
+      }
+    },
+    {
+      "id": "34454540-ae-interruption",
+      "cohort": "p674-quazar-safety",
+      "population": "QUAZAR AML-001 safety-evaluable population, acute myeloid leukaemia in first remission not candidates for transplant",
+      "endpoint": "Temporary dosing interruptions due to adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety-evaluable patients who received at least one dose of study drug",
+      "groups": [
+        {
+          "group": "Oral azacitidine",
+          "percent": 43
+        },
+        {
+          "group": "Placebo",
+          "percent": 17
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8401338/",
+        "location": "Results › Patients and overall safety in QUAZAR AML-001",
+        "text": "AEs led to temporary dosing interruptions for 43% of patients who received oral azacitidine and 17% of patients in the placebo arm, and required dose reductions for 16% and 3% of patients, respectively."
+      }
+    },
+    {
+      "id": "34454540-ae-dose-reduction",
+      "cohort": "p674-quazar-safety",
+      "population": "QUAZAR AML-001 safety-evaluable population, acute myeloid leukaemia in first remission not candidates for transplant",
+      "endpoint": "Dose reductions due to adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety-evaluable patients who received at least one dose of study drug",
+      "groups": [
+        {
+          "group": "Oral azacitidine",
+          "percent": 16
+        },
+        {
+          "group": "Placebo",
+          "percent": 3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8401338/",
+        "location": "Results › Patients and overall safety in QUAZAR AML-001",
+        "text": "AEs led to temporary dosing interruptions for 43% of patients who received oral azacitidine and 17% of patients in the placebo arm, and required dose reductions for 16% and 3% of patients, respectively."
+      }
+    },
+    {
+      "id": "34454540-ae-gi-any",
+      "cohort": "p674-quazar-safety",
+      "population": "QUAZAR AML-001 safety-evaluable population, acute myeloid leukaemia in first remission not candidates for transplant",
+      "endpoint": "Gastrointestinal adverse events (any grade)",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent adverse events from first dose through 28 days after last dose",
+      "groups": [
+        {
+          "group": "Oral azacitidine",
+          "percent": 91
+        },
+        {
+          "group": "Placebo",
+          "percent": 62
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8401338/",
+        "location": "Results › Gastrointestinal events",
+        "text": "Overall, GI AEs occurred in 91% and 62% of patients in the oral azacitidine and placebo arms, respectively."
+      }
+    },
+    {
+      "id": "34454540-ae-nausea-g34",
+      "cohort": "p674-quazar-safety",
+      "population": "QUAZAR AML-001 safety-evaluable population, acute myeloid leukaemia in first remission not candidates for transplant",
+      "endpoint": "Grade 3 or 4 nausea",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent adverse events from first dose through 28 days after last dose (CTCAE v4.0)",
+      "groups": [
+        {
+          "group": "Oral azacitidine",
+          "numerator": 6,
+          "denominator": 236
+        },
+        {
+          "group": "Placebo",
+          "numerator": 1,
+          "denominator": 233
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8401338/",
+        "location": "Table 2",
+        "text": "Nausea | 153 (65) | 6 (3) | 55 (24) | 1 (< 1)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Oral azacitidine (N = 236) | Placebo (N = 233)"
+      }
+    },
+    {
+      "id": "34454540-ae-vomiting-g34",
+      "cohort": "p674-quazar-safety",
+      "population": "QUAZAR AML-001 safety-evaluable population, acute myeloid leukaemia in first remission not candidates for transplant",
+      "endpoint": "Grade 3 or 4 vomiting",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent adverse events from first dose through 28 days after last dose (CTCAE v4.0)",
+      "groups": [
+        {
+          "group": "Oral azacitidine",
+          "percent": 3,
+          "numerator": 7,
+          "denominator": 236
+        },
+        {
+          "group": "Placebo",
+          "percent": 0,
+          "numerator": 0,
+          "denominator": 233
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8401338/",
+        "location": "Table 2",
+        "text": "Vomiting | 141 (60) | 7 (3) | 23 (10) | 0"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Oral azacitidine (N = 236) | Placebo (N = 233)"
+      }
+    },
+    {
+      "id": "34454540-ae-diarrhea-g34",
+      "cohort": "p674-quazar-safety",
+      "population": "QUAZAR AML-001 safety-evaluable population, acute myeloid leukaemia in first remission not candidates for transplant",
+      "endpoint": "Grade 3 or 4 diarrhoea",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent adverse events from first dose through 28 days after last dose (CTCAE v4.0)",
+      "groups": [
+        {
+          "group": "Oral azacitidine",
+          "percent": 5,
+          "numerator": 12,
+          "denominator": 236
+        },
+        {
+          "group": "Placebo",
+          "percent": 1,
+          "numerator": 3,
+          "denominator": 233
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8401338/",
+        "location": "Table 2",
+        "text": "Diarrhea | 119 (50) | 12 (5) | 50 (21) | 3 (1)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Oral azacitidine (N = 236) | Placebo (N = 233)"
+      }
+    },
+    {
+      "id": "34454540-ae-hematologic-any",
+      "cohort": "p674-quazar-safety",
+      "population": "QUAZAR AML-001 safety-evaluable population, acute myeloid leukaemia in first remission not candidates for transplant",
+      "endpoint": "Hematologic adverse events (any grade)",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent adverse events from first dose through 28 days after last dose",
+      "groups": [
+        {
+          "group": "Oral azacitidine",
+          "percent": 66,
+          "numerator": 155,
+          "denominator": 236
+        },
+        {
+          "group": "Placebo",
+          "percent": 47,
+          "numerator": 110,
+          "denominator": 233
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8401338/",
+        "location": "Results › Hematologic events",
+        "text": "In the QUAZAR AML-001 trial, hematologic AEs were reported in 66% of patients (155/236) in the oral azacitidine arm and 47% (110/233) in the placebo arm."
+      }
+    },
+    {
+      "id": "34454540-ae-neutropenia-g34",
+      "cohort": "p674-quazar-safety",
+      "population": "QUAZAR AML-001 safety-evaluable population, acute myeloid leukaemia in first remission not candidates for transplant",
+      "endpoint": "Grade 3 or 4 neutropenia",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent adverse events from first dose through 28 days after last dose (CTCAE v4.0)",
+      "groups": [
+        {
+          "group": "Oral azacitidine",
+          "percent": 41,
+          "numerator": 97,
+          "denominator": 236
+        },
+        {
+          "group": "Placebo",
+          "percent": 24,
+          "numerator": 55,
+          "denominator": 233
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8401338/",
+        "location": "Table 2",
+        "text": "Neutropenia | 105 (44) | 97 (41) | 61 (26) | 55 (24)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Oral azacitidine (N = 236) | Placebo (N = 233)"
+      }
+    },
+    {
+      "id": "34454540-ae-febrile-neutropenia",
+      "cohort": "p674-quazar-safety",
+      "population": "QUAZAR AML-001 safety-evaluable population, acute myeloid leukaemia in first remission not candidates for transplant",
+      "endpoint": "Febrile neutropenia",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent adverse events from first dose through 28 days after last dose",
+      "groups": [
+        {
+          "group": "Oral azacitidine",
+          "percent": 12
+        },
+        {
+          "group": "Placebo",
+          "percent": 8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8401338/",
+        "location": "Results › Hematologic events",
+        "text": "while neutropenia was reported in 44% of patients receiving oral azacitidine, febrile neutropenia occurred in only 12% of these patients (and in 8% of patients in the placebo arm)"
+      }
+    },
+    {
+      "id": "34454540-ae-thrombocytopenia-g34",
+      "cohort": "p674-quazar-safety",
+      "population": "QUAZAR AML-001 safety-evaluable population, acute myeloid leukaemia in first remission not candidates for transplant",
+      "endpoint": "Grade 3 or 4 thrombocytopenia",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent adverse events from first dose through 28 days after last dose (CTCAE v4.0)",
+      "groups": [
+        {
+          "group": "Oral azacitidine",
+          "percent": 22,
+          "numerator": 53,
+          "denominator": 236
+        },
+        {
+          "group": "Placebo",
+          "percent": 21,
+          "numerator": 50,
+          "denominator": 233
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8401338/",
+        "location": "Table 2",
+        "text": "Thrombocytopenia | 79 (33) | 53 (22) | 63 (27) | 50 (21)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Oral azacitidine (N = 236) | Placebo (N = 233)"
+      }
+    },
+    {
+      "id": "34454540-ae-anemia-g34",
+      "cohort": "p674-quazar-safety",
+      "population": "QUAZAR AML-001 safety-evaluable population, acute myeloid leukaemia in first remission not candidates for transplant",
+      "endpoint": "Grade 3 or 4 anaemia",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent adverse events from first dose through 28 days after last dose (CTCAE v4.0)",
+      "groups": [
+        {
+          "group": "Oral azacitidine",
+          "percent": 14,
+          "numerator": 33,
+          "denominator": 236
+        },
+        {
+          "group": "Placebo",
+          "percent": 13,
+          "numerator": 30,
+          "denominator": 233
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8401338/",
+        "location": "Table 2",
+        "text": "Anemia | 48 (20) | 33 (14) | 42 (18) | 30 (13)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Oral azacitidine (N = 236) | Placebo (N = 233)"
+      }
+    },
+    {
+      "id": "34454540-ae-infections-serious",
+      "cohort": "p674-quazar-safety",
+      "population": "QUAZAR AML-001 safety-evaluable population, acute myeloid leukaemia in first remission not candidates for transplant",
+      "endpoint": "Serious infections",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-emergent serious adverse events in the MedDRA Infections and infestations system organ class",
+      "groups": [
+        {
+          "group": "Oral azacitidine",
+          "percent": 17
+        },
+        {
+          "group": "Placebo",
+          "percent": 8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8401338/",
+        "location": "Results › Infections",
+        "text": "Infections were the most frequent serious AEs in both the oral azacitidine (17%) and placebo (8%) arms."
+      }
+    },
+    {
+      "id": "34454540-ae-hospitalization",
+      "cohort": "p674-quazar-safety",
+      "population": "QUAZAR AML-001 safety-evaluable population, acute myeloid leukaemia in first remission not candidates for transplant",
+      "endpoint": "Hospitalisation for any cause",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Any-cause hospitalisation including acute myeloid leukaemia relapse",
+      "groups": [
+        {
+          "group": "Oral azacitidine",
+          "percent": 46
+        },
+        {
+          "group": "Placebo",
+          "percent": 51
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8401338/",
+        "location": "Results › Patients and overall safety in QUAZAR AML-001",
+        "text": "Hospitalization (for any cause, including AML relapse) was required for 46% of patients in the oral azacitidine arm and 51% of patients in the placebo arm."
+      }
+    }
+  ],
+  "34504990": [
+    {
+      "id": "34504990-pfs-pik3ca-wt-hr",
+      "cohort": "p674-m7-ctdna-biomarker",
+      "population": "MONALEESA-7 baseline ctDNA biomarker population, premenopausal HR-positive HER2-negative advanced breast cancer, wild-type PIK3CA",
+      "subgroup": {
+        "definition": "Wild-type PIK3CA",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ribociclib plus endocrine therapy",
+      "referenceGroup": "Placebo plus endocrine therapy",
+      "estimate": 0.45,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.33,
+        "upper": 0.62
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8423397/",
+        "location": "RESULTS › Association of PFS With Genes in the RTK Pathway › PIK3CA.",
+        "text": "A PFS benefit of ribociclib was observed in patients with WT (HR 0.45 [95% CI, 0.33 to 0.62]) and altered PIK3CA (HR 0.57 [95% CI, 0.36 to 0.90]; P = .09; Fig 6A)."
+      },
+      "context": {
+        "location": "METHODS › Trial and Patients",
+        "text": "In this analysis, PFS was defined as the time from random assignment to the first documented progression per local radiology assessment (RECIST version 1.1) or death from any cause."
+      }
+    },
+    {
+      "id": "34504990-pfs-pik3ca-alt-hr",
+      "cohort": "p674-m7-pik3ca-alt",
+      "population": "MONALEESA-7 baseline ctDNA biomarker population, premenopausal HR-positive HER2-negative advanced breast cancer, altered PIK3CA",
+      "subgroup": {
+        "definition": "Altered PIK3CA",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ribociclib plus endocrine therapy",
+      "referenceGroup": "Placebo plus endocrine therapy",
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.36,
+        "upper": 0.9
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 139,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8423397/",
+        "location": "RESULTS › Association of PFS With Genes in the RTK Pathway › PIK3CA.",
+        "text": "PIK3CA was altered in 139 of 489 patients (28%). The median PFS in patients with WT PIK3CA receiving ribociclib versus placebo was 24.7 (95% CI, 22.1 to not achieved) versus 12.2 months (95% CI, 9.2 to 14.6); in patients with altered PIK3CA, it was 14.8 (95% CI, 11.0 to 19.4) versus 12.9 months (95% CI, 7.4 to 15.0), respectively. A PFS benefit of ribociclib was observed in patients with WT (HR 0.45 [95% CI, 0.33 to 0.62]) and altered PIK3CA (HR 0.57 [95% CI, 0.36 to 0.90]; P = .09; Fig 6A)."
+      }
+    },
+    {
+      "id": "34504990-pfs-pik3ca-alt-median",
+      "cohort": "p674-m7-pik3ca-alt",
+      "population": "MONALEESA-7 baseline ctDNA biomarker population, premenopausal HR-positive HER2-negative advanced breast cancer, altered PIK3CA",
+      "subgroup": {
+        "definition": "Altered PIK3CA",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groups": [
+        {
+          "group": "Ribociclib plus endocrine therapy",
+          "median": 14.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.0,
+            "upper": 19.4
+          }
+        },
+        {
+          "group": "Placebo plus endocrine therapy",
+          "median": 12.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.4,
+            "upper": 15.0
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8423397/",
+        "location": "RESULTS › Association of PFS With Genes in the RTK Pathway › PIK3CA.",
+        "text": "PIK3CA was altered in 139 of 489 patients (28%). The median PFS in patients with WT PIK3CA receiving ribociclib versus placebo was 24.7 (95% CI, 22.1 to not achieved) versus 12.2 months (95% CI, 9.2 to 14.6); in patients with altered PIK3CA, it was 14.8 (95% CI, 11.0 to 19.4) versus 12.9 months (95% CI, 7.4 to 15.0), respectively."
+      },
+      "nAnalysed": 139
+    },
+    {
+      "id": "34504990-pfs-ccnd1-alt-hr",
+      "cohort": "p674-m7-ccnd1-alt",
+      "population": "MONALEESA-7 baseline ctDNA biomarker population, premenopausal HR-positive HER2-negative advanced breast cancer, altered CCND1",
+      "subgroup": {
+        "definition": "Altered CCND1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ribociclib plus endocrine therapy",
+      "referenceGroup": "Placebo plus endocrine therapy",
+      "estimate": 0.21,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.08,
+        "upper": 0.54
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 48,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8423397/",
+        "location": "RESULTS › Association of PFS With Genes Involved in Cell Cycle Regulation › CCND1.",
+        "text": "Benefit with ribociclib was observed in both altered CCND1 and WT groups; although the magnitude varied, benefit with ribociclib appeared greater in patients with altered CCND1 (HR, 0.21 [95% CI, 0.08–0.54]) than in those with WT CCND1 (HR 0.52 [95% CI, 0.39 to 0.68]; P value of gene-treatment interaction = .047; Fig 4A)."
+      },
+      "context": {
+        "location": "RESULTS › Genomic Landscape of Premenopausal Metastatic HR+ and HER2− Breast Cancer in ctDNA",
+        "text": "CCND1, FGF4, FGF3, and FGF19 were localized on Chr11q13.3 and were coamplified in 48 of 489 patients (10%; data not shown)."
+      }
+    },
+    {
+      "id": "34504990-pfs-ccnd1-wt-hr",
+      "cohort": "p674-m7-ctdna-biomarker",
+      "population": "MONALEESA-7 baseline ctDNA biomarker population, premenopausal HR-positive HER2-negative advanced breast cancer, wild-type CCND1",
+      "subgroup": {
+        "definition": "Wild-type CCND1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ribociclib plus endocrine therapy",
+      "referenceGroup": "Placebo plus endocrine therapy",
+      "estimate": 0.52,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.39,
+        "upper": 0.68
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8423397/",
+        "location": "RESULTS › Association of PFS With Genes Involved in Cell Cycle Regulation › CCND1.",
+        "text": "Benefit with ribociclib was observed in both altered CCND1 and WT groups; although the magnitude varied, benefit with ribociclib appeared greater in patients with altered CCND1 (HR, 0.21 [95% CI, 0.08–0.54]) than in those with WT CCND1 (HR 0.52 [95% CI, 0.39 to 0.68]; P value of gene-treatment interaction = .047; Fig 4A)."
+      }
+    },
+    {
+      "id": "34504990-pfs-tp53-wt-hr",
+      "cohort": "p674-m7-ctdna-biomarker",
+      "population": "MONALEESA-7 baseline ctDNA biomarker population, premenopausal HR-positive HER2-negative advanced breast cancer, wild-type TP53",
+      "subgroup": {
+        "definition": "Wild-type TP53",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ribociclib plus endocrine therapy",
+      "referenceGroup": "Placebo plus endocrine therapy",
+      "estimate": 0.48,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.36,
+        "upper": 0.65
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8423397/",
+        "location": "RESULTS › Association of PFS With Genes Involved in Cell Cycle Regulation › TP53.",
+        "text": "A similar PFS benefit of ribociclib was observed in patients with WT TP53 (HR 0.48 [95% CI, 0.36 to 0.65]) and altered TP53 (HR 0.47 [95% CI, 0.27 to 0.82]; P = .98; Fig 4B)."
+      }
+    },
+    {
+      "id": "34504990-pfs-tp53-alt-hr",
+      "cohort": "p674-m7-ctdna-biomarker",
+      "population": "MONALEESA-7 baseline ctDNA biomarker population, premenopausal HR-positive HER2-negative advanced breast cancer, altered TP53",
+      "subgroup": {
+        "definition": "Altered TP53",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ribociclib plus endocrine therapy",
+      "referenceGroup": "Placebo plus endocrine therapy",
+      "estimate": 0.47,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.27,
+        "upper": 0.82
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8423397/",
+        "location": "RESULTS › Association of PFS With Genes Involved in Cell Cycle Regulation › TP53.",
+        "text": "A similar PFS benefit of ribociclib was observed in patients with WT TP53 (HR 0.48 [95% CI, 0.36 to 0.65]) and altered TP53 (HR 0.47 [95% CI, 0.27 to 0.82]; P = .98; Fig 4B)."
+      }
+    },
+    {
+      "id": "34504990-pfs-gata3-wt-hr",
+      "cohort": "p674-m7-ctdna-biomarker",
+      "population": "MONALEESA-7 baseline ctDNA biomarker population, premenopausal HR-positive HER2-negative advanced breast cancer, wild-type GATA3",
+      "subgroup": {
+        "definition": "Wild-type GATA3",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ribociclib plus endocrine therapy",
+      "referenceGroup": "Placebo plus endocrine therapy",
+      "estimate": 0.52,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.39,
+        "upper": 0.68
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8423397/",
+        "location": "RESULTS › Association of PFS With Genes Relevant to the ER Pathway › GATA3.",
+        "text": "However, a PFS benefit of ribociclib was observed among patients with both WT (HR 0.52 [95% CI, 0.39 to 0.68]) and altered GATA3 (HR 0.18 [95% CI, 0.05 to 0.62]; P = .17; Fig 5A)."
+      }
+    },
+    {
+      "id": "34504990-pfs-gata3-alt-hr",
+      "cohort": "p674-m7-gata3-alt",
+      "population": "MONALEESA-7 baseline ctDNA biomarker population, premenopausal HR-positive HER2-negative advanced breast cancer, altered GATA3",
+      "subgroup": {
+        "definition": "Altered GATA3",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ribociclib plus endocrine therapy",
+      "referenceGroup": "Placebo plus endocrine therapy",
+      "estimate": 0.18,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.05,
+        "upper": 0.62
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 41,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8423397/",
+        "location": "RESULTS › Association of PFS With Genes Relevant to the ER Pathway › GATA3.",
+        "text": "Alterations in GATA3 were identified in 41 of 489 patients (8%) in this analysis.24 Alterations in GATA3 were associated with a shorter PFS in patients receiving placebo plus ET than in patients with WT GATA3 (the median PFS for WT v altered with placebo was 12.9 v 5.52 months). These findings suggest that patients with alteration of GATA3 might be resistant to ET and have a worse outcome than patients with WT GATA3. However, a PFS benefit of ribociclib was observed among patients with both WT (HR 0.52 [95% CI, 0.39 to 0.68]) and altered GATA3 (HR 0.18 [95% CI, 0.05 to 0.62]; P = .17; Fig 5A)."
+      }
+    },
+    {
+      "id": "34504990-pfs-myc-wt-hr",
+      "cohort": "p674-m7-ctdna-biomarker",
+      "population": "MONALEESA-7 baseline ctDNA biomarker population, premenopausal HR-positive HER2-negative advanced breast cancer, wild-type MYC",
+      "subgroup": {
+        "definition": "Wild-type MYC",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ribociclib plus endocrine therapy",
+      "referenceGroup": "Placebo plus endocrine therapy",
+      "estimate": 0.49,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 0.65
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8423397/",
+        "location": "RESULTS › Association of PFS With Genes Relevant to the ER Pathway › MYC.",
+        "text": "A similar PFS benefit of ribociclib was observed in patients with WT (HR 0.49 [95% CI, 0.37 to 0.65]) and altered MYC (HR 0.57 [95% CI, 0.25 to 1.31]; Fig 5B) on the basis of HRs (P = .67)."
+      }
+    },
+    {
+      "id": "34504990-pfs-myc-alt-hr",
+      "cohort": "p674-m7-myc-alt",
+      "population": "MONALEESA-7 baseline ctDNA biomarker population, premenopausal HR-positive HER2-negative advanced breast cancer, altered MYC",
+      "subgroup": {
+        "definition": "Altered MYC",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ribociclib plus endocrine therapy",
+      "referenceGroup": "Placebo plus endocrine therapy",
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.25,
+        "upper": 1.31
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 39,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8423397/",
+        "location": "RESULTS › Association of PFS With Genes Relevant to the ER Pathway › MYC.",
+        "text": "Alterations in MYC were observed in 39 of 489 patients (8%).25,26 Patients with altered MYC had shorter PFS regardless of treatment, suggesting that these patients have a worse outcome (the median PFS in patients with WT and altered MYC for ribociclib v placebo was 24.7 v 12.9 months and 7.3 v 7.2 months, respectively; Fig 5B); these results were consistent with other studies in ABC demonstrating MYC as a prognostic marker.27 A similar PFS benefit of ribociclib was observed in patients with WT (HR 0.49 [95% CI, 0.37 to 0.65]) and altered MYC (HR 0.57 [95% CI, 0.25 to 1.31]; Fig 5B) on the basis of HRs (P = .67)."
+      }
+    },
+    {
+      "id": "34504990-pfs-rtk-wt-hr",
+      "cohort": "p674-m7-ctdna-biomarker",
+      "population": "MONALEESA-7 baseline ctDNA biomarker population, premenopausal HR-positive HER2-negative advanced breast cancer, wild-type receptor tyrosine kinases",
+      "subgroup": {
+        "definition": "Wild-type receptor tyrosine kinases",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ribociclib plus endocrine therapy",
+      "referenceGroup": "Placebo plus endocrine therapy",
+      "estimate": 0.5,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 0.67
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8423397/",
+        "location": "RESULTS › Association of PFS With Genes in the RTK Pathway › Receptor tyrosine kinases.",
+        "text": "A PFS benefit was observed with ribociclib among patients with WT (HR 0.50 [95% CI, 0.37 to 0.67]) and altered RTKs (HR 0.26 [95% CI, 0.14 to 0.47]; P = .11; Fig 6C)."
+      }
+    },
+    {
+      "id": "34504990-pfs-rtk-alt-hr",
+      "cohort": "p674-m7-ctdna-biomarker",
+      "population": "MONALEESA-7 baseline ctDNA biomarker population, premenopausal HR-positive HER2-negative advanced breast cancer, altered receptor tyrosine kinases",
+      "subgroup": {
+        "definition": "Altered receptor tyrosine kinases",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ribociclib plus endocrine therapy",
+      "referenceGroup": "Placebo plus endocrine therapy",
+      "estimate": 0.26,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.14,
+        "upper": 0.47
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8423397/",
+        "location": "RESULTS › Association of PFS With Genes in the RTK Pathway › Receptor tyrosine kinases.",
+        "text": "A PFS benefit was observed with ribociclib among patients with WT (HR 0.50 [95% CI, 0.37 to 0.67]) and altered RTKs (HR 0.26 [95% CI, 0.14 to 0.47]; P = .11; Fig 6C)."
+      }
+    },
+    {
+      "id": "34504990-pfs-chr8p-wt-hr",
+      "cohort": "p674-m7-ctdna-biomarker",
+      "population": "MONALEESA-7 baseline ctDNA biomarker population, premenopausal HR-positive HER2-negative advanced breast cancer, wild-type Chr8p11.23",
+      "subgroup": {
+        "definition": "Wild-type Chr8p11.23",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ribociclib plus endocrine therapy",
+      "referenceGroup": "Placebo plus endocrine therapy",
+      "estimate": 0.47,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.36,
+        "upper": 0.63
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8423397/",
+        "location": "RESULTS › Association of PFS With Genes in the RTK Pathway › Chr8p11.23.",
+        "text": "However, on the basis of HRs, a similar PFS benefit of ribociclib was observed in patients with WT (HR 0.47 [95% CI, 0.36 to 0.63]) or altered Chr8p11.23 locus (HR 0.51 [95% CI, 0.26 to 1.0]; P = .75; Fig 6E)."
+      }
+    },
+    {
+      "id": "34504990-pfs-chr8p-alt-hr",
+      "cohort": "p674-m7-chr8p-alt",
+      "population": "MONALEESA-7 baseline ctDNA biomarker population, premenopausal HR-positive HER2-negative advanced breast cancer, altered Chr8p11.23",
+      "subgroup": {
+        "definition": "Altered Chr8p11.23",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ribociclib plus endocrine therapy",
+      "referenceGroup": "Placebo plus endocrine therapy",
+      "estimate": 0.51,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.26,
+        "upper": 1.0
+      },
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 60,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8423397/",
+        "location": "RESULTS › Association of PFS With Genes in the RTK Pathway › Chr8p11.23.",
+        "text": "Alterations (mainly amplification) of FGFR1, ZNF703, and WHSC1L1 were identified in 60 of 489 patients (12%; Fig 6D). Alterations in Chr8p11.23 were prognostic of shorter PFS overall, irrespective of treatment (the median PFS for WT and altered Chr8p11.23 for ribociclib v placebo was 23.0 v 12.8 months and 12.5 v 9.1 months, respectively); these findings were in accordance with other studies demonstrating their prognostic relevance in HR+ ABC.28,29 However, on the basis of HRs, a similar PFS benefit of ribociclib was observed in patients with WT (HR 0.47 [95% CI, 0.36 to 0.63]) or altered Chr8p11.23 locus (HR 0.51 [95% CI, 0.26 to 1.0]; P = .75; Fig 6E)."
+      }
+    }
+  ],
+  "34507350": [
+    {
+      "id": "34507350-orr4-itt",
+      "cohort": "tcl-alcanza",
+      "population": "ALCANZA intention-to-treat population, previously treated CD30-positive mycosis fungoides or primary cutaneous anaplastic large-cell lymphoma",
+      "endpoint": "Objective global response lasting at least 4 months (ORR4) per IRF",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Independent review facility global response score lasting at least 4 months at final data cutoff (28 September 2018)",
+      "groups": [
+        {
+          "group": "Brentuximab vedotin",
+          "percent": 54.7,
+          "numerator": 35,
+          "denominator": 64
+        },
+        {
+          "group": "Physician's choice (methotrexate or bexarotene)",
+          "percent": 12.5,
+          "numerator": 8,
+          "denominator": 64
+        }
+      ],
+      "hypothesisTest": {
+        "test": "stratified Cochran-Mantel-Haenszel",
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 45.9,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9153035/",
+        "location": "Table 1.",
+        "text": "ORR4 per IRF, n (%) | 35 (54.7) * | 8 (12.5) | <.001"
+      },
+      "contextHeader": {
+        "location": "Table 1.",
+        "text": " | Brentuximab vedotin (n = 64) | Physician’s choice (n = 64) | P"
+      },
+      "context": {
+        "location": "Results › Responses",
+        "text": "The final analysis, at a median follow-up of 45.9 months (95% CI, 41.0-49.4), demonstrated significantly improved responses to brentuximab vedotin compared with physician’s choice (Table 1)."
+      }
+    },
+    {
+      "id": "34507350-orr-itt",
+      "cohort": "tcl-alcanza",
+      "population": "ALCANZA intention-to-treat population, previously treated CD30-positive mycosis fungoides or primary cutaneous anaplastic large-cell lymphoma",
+      "endpoint": "Objective response rate (CR plus PR) per IRF",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Independent review facility best global response at final data cutoff",
+      "groups": [
+        {
+          "group": "Brentuximab vedotin",
+          "percent": 65.6,
+          "numerator": 42,
+          "denominator": 64
+        },
+        {
+          "group": "Physician's choice (methotrexate or bexarotene)",
+          "percent": 20.3,
+          "numerator": 13,
+          "denominator": 64
+        }
+      ],
+      "hypothesisTest": {
+        "test": "stratified Cochran-Mantel-Haenszel",
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 45.9,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9153035/",
+        "location": "Table 1.",
+        "text": "ORR (CR+PR) | 42 (65.6) | 13 (20.3) | <.001"
+      },
+      "contextHeader": {
+        "location": "Table 1.",
+        "text": " | Brentuximab vedotin (n = 64) | Physician’s choice (n = 64) | P"
+      },
+      "context": {
+        "location": "Results › Responses",
+        "text": "The final analysis, at a median follow-up of 45.9 months (95% CI, 41.0-49.4), demonstrated significantly improved responses to brentuximab vedotin compared with physician’s choice (Table 1)."
+      }
+    },
+    {
+      "id": "34507350-cr-itt",
+      "cohort": "tcl-alcanza",
+      "population": "ALCANZA intention-to-treat population, previously treated CD30-positive mycosis fungoides or primary cutaneous anaplastic large-cell lymphoma",
+      "endpoint": "Complete response per IRF",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Independent review facility complete global response at final data cutoff",
+      "groups": [
+        {
+          "group": "Brentuximab vedotin",
+          "percent": 17.2,
+          "numerator": 11,
+          "denominator": 64
+        },
+        {
+          "group": "Physician's choice (methotrexate or bexarotene)",
+          "percent": 1.6,
+          "numerator": 1,
+          "denominator": 64
+        }
+      ],
+      "hypothesisTest": {
+        "test": "stratified Cochran-Mantel-Haenszel",
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 45.9,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9153035/",
+        "location": "Table 1.",
+        "text": "CR | 11 (17.2) | 1 (1.6) | .002"
+      },
+      "contextHeader": {
+        "location": "Table 1.",
+        "text": " | Brentuximab vedotin (n = 64) | Physician’s choice (n = 64) | P"
+      },
+      "context": {
+        "location": "Results › Responses",
+        "text": "The final analysis, at a median follow-up of 45.9 months (95% CI, 41.0-49.4), demonstrated significantly improved responses to brentuximab vedotin compared with physician’s choice (Table 1)."
+      }
+    },
+    {
+      "id": "34507350-pfs-itt-hr",
+      "cohort": "tcl-alcanza",
+      "population": "ALCANZA intention-to-treat population, previously treated CD30-positive mycosis fungoides or primary cutaneous anaplastic large-cell lymphoma",
+      "endpoint": "Progression-free survival per IRF",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Brentuximab vedotin",
+      "referenceGroup": "Physician's choice (methotrexate or bexarotene)",
+      "estimate": 0.38,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.25,
+        "upper": 0.58
+      },
+      "hypothesisTest": {
+        "test": "stratified log-rank",
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 128,
+      "followUp": {
+        "statistic": "median",
+        "value": 36.8,
+        "unit": "months"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9153035/",
+        "location": "Results › Survival end points › PFS.",
+        "text": "With a median follow-up of 36.8 months, the key secondary end point of PFS per IRF was significantly longer in the brentuximab vedotin arm than in the physician’s choice arm (median PFS 16.7 vs 3.5 months; HR, 0.38; 95% CI, 0.25-0.58; P < .001; Figure 1; Table 1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of these patients, 128 (64 in each arm) were included in the ITT population (MF, n = 97; C-ALCL, n = 31); 3 patients with MF were excluded because of insufficient CD30 expression."
+      }
+    },
+    {
+      "id": "34507350-pfs-itt-median",
+      "cohort": "tcl-alcanza",
+      "population": "ALCANZA intention-to-treat population, previously treated CD30-positive mycosis fungoides or primary cutaneous anaplastic large-cell lymphoma",
+      "endpoint": "Progression-free survival per IRF",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 36.8,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Brentuximab vedotin",
+          "median": 16.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 15.4,
+            "upper": 21.6
+          },
+          "n": 64
+        },
+        {
+          "group": "Physician's choice (methotrexate or bexarotene)",
+          "median": 3.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.4,
+            "upper": 4.6
+          },
+          "n": 64
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9153035/",
+        "location": "Table 1.",
+        "text": "Median PFS per IRF, months (95% CI) † | 16.7 (15.4-21.6) | 3.5 (2.4-4.6) |"
+      },
+      "contextHeader": {
+        "location": "Table 1.",
+        "text": " | Brentuximab vedotin (n = 64) | Physician’s choice (n = 64) | P"
+      },
+      "context": {
+        "location": "Results › Survival end points › PFS.",
+        "text": "With a median follow-up of 36.8 months, the key secondary end point of PFS per IRF was significantly longer in the brentuximab vedotin arm than in the physician’s choice arm (median PFS 16.7 vs 3.5 months; HR, 0.38; 95% CI, 0.25-0.58; P < .001; Figure 1; Table 1)."
+      }
+    },
+    {
+      "id": "34507350-os-itt-hr",
+      "cohort": "tcl-alcanza",
+      "population": "ALCANZA intention-to-treat population, previously treated CD30-positive mycosis fungoides or primary cutaneous anaplastic large-cell lymphoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Brentuximab vedotin",
+      "referenceGroup": "Physician's choice (methotrexate or bexarotene)",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.42,
+        "upper": 1.32
+      },
+      "hypothesisTest": {
+        "test": "stratified log-rank",
+        "pValue": 0.31,
+        "relation": "equal"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 128,
+      "followUp": {
+        "statistic": "median",
+        "value": 45.9,
+        "unit": "months"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9153035/",
+        "location": "Results › Survival end points › OS.",
+        "text": "Although survival was not a prespecified end point in the study, 3-year estimates of OS, after a median follow-up of 45.9 months, were 64.4% with brentuximab vedotin and 61.9% with physician’s choice (HR, 0.75; 95% CI, 0.42-1.32; P = .310; supplemental Figure 3; Table 1). A subanalysis of patients with advanced-stage MF highlighted an improvement in OS with brentuximab vedotin vs physician’s choice (P = .021); details of OS for patients with early and advanced-stage MF are shown in supplemental Figure 4. Overall, there were 23 deaths in the brentuximab vedotin arm and 25 in the physician’s choice arm."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of these patients, 128 (64 in each arm) were included in the ITT population (MF, n = 97; C-ALCL, n = 31); 3 patients with MF were excluded because of insufficient CD30 expression."
+      }
+    },
+    {
+      "id": "34507350-os-itt-3yr",
+      "cohort": "tcl-alcanza",
+      "population": "ALCANZA intention-to-treat population, previously treated CD30-positive mycosis fungoides or primary cutaneous anaplastic large-cell lymphoma",
+      "endpoint": "3-year overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 45.9,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Brentuximab vedotin",
+          "percent": 64.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 50.7,
+            "upper": 75.2
+          },
+          "n": 64
+        },
+        {
+          "group": "Physician's choice (methotrexate or bexarotene)",
+          "percent": 61.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 47.3,
+            "upper": 73.6
+          },
+          "n": 64
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9153035/",
+        "location": "Table 1.",
+        "text": "3-y OS rate, % (95% CI) | 64.4 (50.7-75.2) | 61.9 (47.3-73.6) ‡ |"
+      },
+      "contextHeader": {
+        "location": "Table 1.",
+        "text": " | Brentuximab vedotin (n = 64) | Physician’s choice (n = 64) | P"
+      },
+      "context": {
+        "location": "Results › Survival end points › OS.",
+        "text": "Although survival was not a prespecified end point in the study, 3-year estimates of OS, after a median follow-up of 45.9 months, were 64.4% with brentuximab vedotin and 61.9% with physician’s choice (HR, 0.75; 95% CI, 0.42-1.32; P = .310; supplemental Figure 3; Table 1)."
+      }
+    },
+    {
+      "id": "34507350-ttnt-itt-hr",
+      "cohort": "tcl-alcanza",
+      "population": "ALCANZA intention-to-treat population, previously treated CD30-positive mycosis fungoides or primary cutaneous anaplastic large-cell lymphoma",
+      "endpoint": "Time to next antineoplastic treatment",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Brentuximab vedotin",
+      "referenceGroup": "Physician's choice (methotrexate or bexarotene)",
+      "estimate": 0.27,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.17,
+        "upper": 0.42
+      },
+      "hypothesisTest": {
+        "test": "stratified log-rank",
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 128,
+      "followUp": {
+        "statistic": "median",
+        "value": 37.3,
+        "unit": "months"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9153035/",
+        "location": "Results › TTNT",
+        "text": "TTNT (median follow-up, 37.3 months) was significantly longer with brentuximab vedotin compared with physician’s choice (14.2 vs 5.6 months; HR, 0.27; 95% CI, 0.17-0.42; P < .001; Figure 3)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of these patients, 128 (64 in each arm) were included in the ITT population (MF, n = 97; C-ALCL, n = 31); 3 patients with MF were excluded because of insufficient CD30 expression."
+      }
+    },
+    {
+      "id": "34507350-ttnt-itt-median",
+      "cohort": "tcl-alcanza",
+      "population": "ALCANZA intention-to-treat population, previously treated CD30-positive mycosis fungoides or primary cutaneous anaplastic large-cell lymphoma",
+      "endpoint": "Time to next antineoplastic treatment",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 37.3,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Brentuximab vedotin",
+          "median": 14.2,
+          "n": 64
+        },
+        {
+          "group": "Physician's choice (methotrexate or bexarotene)",
+          "median": 5.6,
+          "n": 64
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9153035/",
+        "location": "Results › TTNT",
+        "text": "TTNT (median follow-up, 37.3 months) was significantly longer with brentuximab vedotin compared with physician’s choice (14.2 vs 5.6 months; HR, 0.27; 95% CI, 0.17-0.42; P < .001; Figure 3)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Adults with previously treated CD30-expressing MF/C-ALCL were randomly assigned to brentuximab vedotin (n = 64) or physician’s choice (n = 64)."
+      }
+    },
+    {
+      "id": "34507350-pfs-mf-hr",
+      "cohort": "p674-alcanza-mf",
+      "population": "ALCANZA intention-to-treat population, mycosis fungoides subgroup",
+      "subgroup": {
+        "definition": "Mycosis fungoides",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Progression-free survival per IRF",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Brentuximab vedotin",
+      "referenceGroup": "Physician's choice (methotrexate or bexarotene)",
+      "estimate": 0.38,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.24,
+        "upper": 0.61
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 97,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9153035/",
+        "location": "Results › Survival end points › PFS.",
+        "text": "In the patients with MF, median PFS per IRF was 16.1 months in the brentuximab vedotin arm vs 3.5 months in the physician’s choice arm (HR, 0.38; 95% CI, 0.24-0.61) (Figure 2A)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of these patients, 128 (64 in each arm) were included in the ITT population (MF, n = 97; C-ALCL, n = 31); 3 patients with MF were excluded because of insufficient CD30 expression."
+      }
+    },
+    {
+      "id": "34507350-pfs-calcl-hr",
+      "cohort": "p674-alcanza-calcl",
+      "population": "ALCANZA intention-to-treat population, primary cutaneous anaplastic large-cell lymphoma subgroup",
+      "subgroup": {
+        "definition": "Primary cutaneous anaplastic large-cell lymphoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Progression-free survival per IRF",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Brentuximab vedotin",
+      "referenceGroup": "Physician's choice (methotrexate or bexarotene)",
+      "estimate": 0.35,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.13,
+        "upper": 0.95
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 31,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9153035/",
+        "location": "Results › Survival end points › PFS.",
+        "text": "Median PFS per IRF in patients with C-ALCL was 27.5 vs 5.3 months in patients who received brentuximab vedotin vs physician’s choice (HR, 0.35; 95% CI, 0.13-0.95; Figure 2B)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of these patients, 128 (64 in each arm) were included in the ITT population (MF, n = 97; C-ALCL, n = 31); 3 patients with MF were excluded because of insufficient CD30 expression."
+      }
+    },
+    {
+      "id": "34507350-orr4-mf",
+      "cohort": "p674-alcanza-mf",
+      "population": "ALCANZA intention-to-treat population, mycosis fungoides subgroup",
+      "subgroup": {
+        "definition": "Mycosis fungoides",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Objective global response lasting at least 4 months (ORR4) per IRF",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Independent review facility ORR4 in mycosis fungoides subgroup at final data cutoff",
+      "groups": [
+        {
+          "group": "Brentuximab vedotin",
+          "percent": 50,
+          "numerator": 24,
+          "denominator": 48
+        },
+        {
+          "group": "Physician's choice (methotrexate or bexarotene)",
+          "percent": 10,
+          "numerator": 5,
+          "denominator": 49
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9153035/",
+        "location": "Table 3.",
+        "text": "MF | 48 (75) | 24 (50) | 31 (65) | 5 (10) | 49 (77) | 5 (10) | 8 (16) | 0"
+      },
+      "contextHeader": {
+        "location": "Table 3.",
+        "text": " | Brentuximab vedotin (n = 64) | Physician’s choice (n = 64)"
+      }
+    },
+    {
+      "id": "34507350-orr4-calcl",
+      "cohort": "p674-alcanza-calcl",
+      "population": "ALCANZA intention-to-treat population, primary cutaneous anaplastic large-cell lymphoma subgroup",
+      "subgroup": {
+        "definition": "Primary cutaneous anaplastic large-cell lymphoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "endpoint": "Objective global response lasting at least 4 months (ORR4) per IRF",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Independent review facility ORR4 in primary cutaneous anaplastic large-cell lymphoma subgroup at final data cutoff",
+      "groups": [
+        {
+          "group": "Brentuximab vedotin",
+          "percent": 69,
+          "numerator": 11,
+          "denominator": 16
+        },
+        {
+          "group": "Physician's choice (methotrexate or bexarotene)",
+          "percent": 20,
+          "numerator": 3,
+          "denominator": 15
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9153035/",
+        "location": "Table 3.",
+        "text": "C-ALCL | 16 (25) | 11 (69) | 11 (69) | 6 (38) | 15 (23) | 3 (20) | 5 (33) | 1 (7)"
+      },
+      "contextHeader": {
+        "location": "Table 3.",
+        "text": " | Brentuximab vedotin (n = 64) | Physician’s choice (n = 64)"
+      }
+    },
+    {
+      "id": "34507350-pn-any",
+      "cohort": "tcl-alcanza-safety",
+      "population": "ALCANZA safety population, previously treated CD30-positive mycosis fungoides or primary cutaneous anaplastic large-cell lymphoma",
+      "endpoint": "Peripheral neuropathy (any grade, SMQ)",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Standardized MedDRA query for peripheral neuropathy in treated patients",
+      "groups": [
+        {
+          "group": "Brentuximab vedotin",
+          "percent": 67,
+          "numerator": 44,
+          "denominator": 66
+        },
+        {
+          "group": "Physician's choice (methotrexate or bexarotene)",
+          "percent": 6,
+          "numerator": 4,
+          "denominator": 62
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9153035/",
+        "location": "Results › Peripheral neuropathy",
+        "text": "In the safety population, 44 of 66 (67%) patients in the brentuximab vedotin arm and 4 of 62 (6%) patients in the physician’s choice arm experienced PN (standardized Medical Dictionary for Regulatory Activities query), most of which was grade 1 or 2; 6 patients experienced grade 3 PN, the highest grade reported."
+      }
+    },
+    {
+      "id": "34507350-pn-resolution",
+      "cohort": "p674-alcanza-pn-bv",
+      "population": "ALCANZA brentuximab vedotin-treated patients who experienced peripheral neuropathy",
+      "endpoint": "Resolution or improvement of peripheral neuropathy",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Complete resolution or improvement to grade 1 or 2 by final data cutoff (28 September 2018)",
+      "groups": [
+        {
+          "group": "Brentuximab vedotin with peripheral neuropathy",
+          "percent": 86,
+          "numerator": 38,
+          "denominator": 44
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9153035/",
+        "location": "Results › Peripheral neuropathy",
+        "text": "By the final data cutoff, 86% (38 of 44) of patients with any grade PN in the brentuximab vedotin arm had complete resolution (26 of 44) or improvement to grade 1 or 2 (12 of 44), as compared with 36 of 44 (82%) patients in the primary analysis (data cutoff, 31 May 2016; Table 4)."
+      }
+    },
+    {
+      "id": "34507350-pn-discontinuation",
+      "cohort": "tcl-alcanza-safety",
+      "population": "ALCANZA safety population, brentuximab vedotin arm",
+      "endpoint": "Permanent discontinuation of brentuximab vedotin due to peripheral neuropathy",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treated brentuximab vedotin patients who permanently discontinued treatment due to peripheral neuropathy",
+      "groups": [
+        {
+          "group": "Brentuximab vedotin",
+          "percent": 14,
+          "numerator": 9,
+          "denominator": 66
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9153035/",
+        "location": "Results › Peripheral neuropathy",
+        "text": "Of the 44 patients with PN, 23 (52%) required at least 1 brentuximab vedotin dose modification (delay, reduction, or dose held), with 9 patients (14%) permanently discontinuing brentuximab vedotin treatment."
+      },
+      "context": {
+        "location": "Results › Peripheral neuropathy",
+        "text": "In the safety population, 44 of 66 (67%) patients in the brentuximab vedotin arm and 4 of 62 (6%) patients in the physician’s choice arm experienced PN (standardized Medical Dictionary for Regulatory Activities query), most of which was grade 1 or 2; 6 patients experienced grade 3 PN, the highest grade reported."
+      }
+    }
+  ]
+}

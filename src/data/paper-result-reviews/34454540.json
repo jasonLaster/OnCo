@@ -1,0 +1,82 @@
+{
+  "pmid": "34454540",
+  "reviewedBy": "gemini-4-neon",
+  "groups": {
+    "Oral azacitidine": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "oral azacitidine",
+      "drugIds": ["azacitidine"],
+      "evidence": "patients were randomized 1:1 to receive oral azacitidine 300-mg or placebo once-daily for 14 days of repeated 28-day treatment cycles."
+    },
+    "Placebo": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo",
+      "evidence": "patients were randomized 1:1 to receive oral azacitidine 300-mg or placebo once-daily for 14 days of repeated 28-day treatment cycles."
+    }
+  },
+  "endpoints": {
+    "Permanent treatment discontinuation due to adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "AEs infrequently led to permanent discontinuation of oral azacitidine (n = 31; 13%) or placebo (n = 10; 4%) [22]."
+    },
+    "Temporary dosing interruptions due to adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-dose-interruption",
+      "evidence": "AEs led to temporary dosing interruptions for 43% of patients who received oral azacitidine and 17% of patients in the placebo arm, and required dose reductions for 16% and 3% of patients, respectively."
+    },
+    "Gastrointestinal adverse events (any grade)": {
+      "decision": "none",
+      "note": "Organ-class composite of gastrointestinal adverse events rather than any adverse event overall or a single preferred term."
+    },
+    "Grade 3 or 4 nausea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Nausea | 153 (65) | 6 (3) | 55 (24) | 1 (< 1)"
+    },
+    "Grade 3 or 4 vomiting": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Vomiting | 141 (60) | 7 (3) | 23 (10) | 0"
+    },
+    "Grade 3 or 4 diarrhoea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Diarrhea | 119 (50) | 12 (5) | 50 (21) | 3 (1)"
+    },
+    "Hematologic adverse events (any grade)": {
+      "decision": "none",
+      "note": "Organ-class composite of hematologic adverse events rather than any adverse event overall or a single preferred term."
+    },
+    "Grade 3 or 4 neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Neutropenia | 105 (44) | 97 (41) | 61 (26) | 55 (24)"
+    },
+    "Febrile neutropenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "while neutropenia was reported in 44% of patients receiving oral azacitidine, febrile neutropenia occurred in only 12% of these patients (and in 8% of patients in the placebo arm)"
+    },
+    "Grade 3 or 4 thrombocytopenia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Thrombocytopenia | 79 (33) | 53 (22) | 63 (27) | 50 (21)"
+    },
+    "Grade 3 or 4 anaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia | 48 (20) | 33 (14) | 42 (18) | 30 (13)"
+    },
+    "Serious infections": {
+      "decision": "none",
+      "note": "System organ class composite of serious infectious adverse events rather than a single preferred term."
+    },
+    "Hospitalisation for any cause": {
+      "decision": "none",
+      "note": "Healthcare utilization outcome (any-cause hospitalisation including relapse) with no matching canonical endpoint."
+    }
+  }
+}

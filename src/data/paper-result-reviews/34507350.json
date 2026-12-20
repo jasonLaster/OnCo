@@ -1,0 +1,45 @@
+{
+  "pmid": "34507350",
+  "reviewedBy": "gemini-4-neon",
+  "groups": {
+    "Brentuximab vedotin": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "brentuximab vedotin",
+      "drugIds": ["brentuximab-vedotin"],
+      "evidence": "Patients were randomly assigned 1:1 to receive brentuximab vedotin (1.8 mg/kg IV every 3 weeks, for up to 16 cycles) or physician’s choice (methotrexate, 5-50 mg orally once weekly or bexarotene 300 mg/m2 [target dose] orally once daily, for up to 48 weeks)."
+    },
+    "Physician's choice (methotrexate or bexarotene)": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "physician's choice (methotrexate or bexarotene)",
+      "drugIds": ["methotrexate", "bexarotene"],
+      "evidence": "Patients were randomly assigned 1:1 to receive brentuximab vedotin (1.8 mg/kg IV every 3 weeks, for up to 16 cycles) or physician’s choice (methotrexate, 5-50 mg orally once weekly or bexarotene 300 mg/m2 [target dose] orally once daily, for up to 48 weeks)."
+    }
+  },
+  "endpoints": {
+    "Objective global response lasting at least 4 months (ORR4) per IRF": {
+      "decision": "none",
+      "note": "Durable global response lasting at least 4 months (ORR4), distinct from standard objective response rate (ORR)."
+    },
+    "Time to next antineoplastic treatment": {
+      "decision": "canonical",
+      "canonical": "tfst",
+      "evidence": "TTNT (median follow-up, 37.3 months) was significantly longer with brentuximab vedotin compared with physician’s choice (14.2 vs 5.6 months; HR, 0.27; 95% CI, 0.17-0.42; P < .001; Figure 3)."
+    },
+    "Peripheral neuropathy (any grade, SMQ)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In the safety population, 44 of 66 (67%) patients in the brentuximab vedotin arm and 4 of 62 (6%) patients in the physician’s choice arm experienced PN (standardized Medical Dictionary for Regulatory Activities query), most of which was grade 1 or 2; 6 patients experienced grade 3 PN, the highest grade reported."
+    },
+    "Resolution or improvement of peripheral neuropathy": {
+      "decision": "none",
+      "note": "Proportion of peripheral neuropathy cases resolving or improving by final cutoff; not an adverse-event incidence endpoint."
+    },
+    "Permanent discontinuation of brentuximab vedotin due to peripheral neuropathy": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Of the 44 patients with PN, 23 (52%) required at least 1 brentuximab vedotin dose modification (delay, reduction, or dose held), with 9 patients (14%) permanently discontinuing brentuximab vedotin treatment."
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "pmid": "34436928",
+  "reviewedBy": "gemini-4-neon",
+  "groups": {
+    "Veliparib plus carboplatin and paclitaxel": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "veliparib with C and P",
+      "drugIds": ["veliparib", "carboplatin", "paclitaxel"],
+      "evidence": "Patients were randomly assigned 1:1 to veliparib 120 mg twice daily (twice a day) or placebo twice a day, plus C and P."
+    },
+    "Placebo plus carboplatin and paclitaxel": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo with C and P",
+      "drugIds": ["carboplatin", "paclitaxel"],
+      "evidence": "Patients were randomly assigned 1:1 to veliparib 120 mg twice daily (twice a day) or placebo twice a day, plus C and P."
+    }
+  },
+  "endpoints": {
+    "Adverse-event-related deaths": {
+      "decision": "none",
+      "note": "Fatal adverse events across all preferred terms; narrower than overall adverse events and not a single adverse-event term."
+    }
+  }
+}

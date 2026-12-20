@@ -1,0 +1,1551 @@
+{
+  "34380643": [
+    {
+      "id": "34380643-pfs-median",
+      "cohort": "p673-innovate-substudy",
+      "population": "iNNOVATE substudy, rituximab-refractory Waldenström macroglobulinaemia treated with single-agent ibrutinib",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival per independent review committee",
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 31,
+      "nEvents": 18,
+      "followUp": {
+        "statistic": "median",
+        "value": 58,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 9, "upper": 61 }
+      },
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "median": 39,
+          "confidenceInterval": { "levelPercent": 95, "lower": 25, "upper": "not-estimable" }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401517/",
+        "location": "Results › PFS",
+        "text": "At the time of the final analysis, median PFS was 39 months (95% CI: 25–NE); 18 patients had PD or died, and the estimated 60-month PFS rate was 40% (Fig. 1)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Ibrutinib 420 mg was administered once daily to patients (N = 31) who failed to achieve at least a minor response (MR) or who relapsed <12 months after their last rituximab-containing therapy. … After a median follow-up of 58 months (range: 9–61), median PFS was 39 months [95% confidence interval (CI): 25–not evaluable]; 60-month PFS rate was 40%."
+      }
+    },
+    {
+      "id": "34380643-pfs-60m",
+      "cohort": "p673-innovate-substudy",
+      "population": "iNNOVATE substudy, rituximab-refractory Waldenström macroglobulinaemia treated with single-agent ibrutinib",
+      "kind": "landmark-rate",
+      "endpoint": "60-month progression-free survival per independent review committee",
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "landmark": { "value": 60, "unit": "months" },
+      "estimand": "event-free",
+      "nAnalysed": 31,
+      "nEvents": 18,
+      "followUp": {
+        "statistic": "median",
+        "value": 58,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 9, "upper": 61 }
+      },
+      "groups": [
+        { "group": "Ibrutinib", "percent": 40 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401517/",
+        "location": "Results › PFS",
+        "text": "At the time of the final analysis, median PFS was 39 months (95% CI: 25–NE); 18 patients had PD or died, and the estimated 60-month PFS rate was 40% (Fig. 1)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Ibrutinib 420 mg was administered once daily to patients (N = 31) who failed to achieve at least a minor response (MR) or who relapsed <12 months after their last rituximab-containing therapy. … After a median follow-up of 58 months (range: 9–61), median PFS was 39 months [95% confidence interval (CI): 25–not evaluable]; 60-month PFS rate was 40%."
+      }
+    },
+    {
+      "id": "34380643-pfs-cxcr4wt",
+      "cohort": "p673-innovate-sub-myd88-cxcr4wt",
+      "population": "iNNOVATE substudy, rituximab-refractory Waldenström macroglobulinaemia with MYD88 L265P and wild-type CXCR4 genotype",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival per independent review committee",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "MYD88 L265P and wild-type CXCR4 genotype",
+        "basis": "measured-characteristic",
+        "containedIn": "p673-innovate-substudy"
+      },
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 17,
+      "followUp": {
+        "statistic": "median",
+        "value": 58,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 9, "upper": 61 }
+      },
+      "groups": [
+        {
+          "group": "Ibrutinib (MYD88L265P/CXCR4WT)",
+          "median": "not-reached",
+          "confidenceInterval": { "levelPercent": 95, "lower": 27, "upper": "not-estimable" }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401517/",
+        "location": "Results › PFS",
+        "text": "Median PFS was not reached (95% CI: 27–NE) in patients with the MYD88L265P/CXCR4WT genotype (n = 17) and was 18 months (95% CI: 3–28) in patients with the MYD88L265P/CXCR4WHIM genotype (n = 7)."
+      },
+      "context": {
+        "location": "Results › Patient disposition",
+        "text": "The final analysis was performed at the time of study closure, and the median follow-up was 58 months (range: 9–61)."
+      }
+    },
+    {
+      "id": "34380643-pfs-cxcr4whim",
+      "cohort": "p673-innovate-sub-myd88-cxcr4whim",
+      "population": "iNNOVATE substudy, rituximab-refractory Waldenström macroglobulinaemia with MYD88 L265P and CXCR4 WHIM genotype",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival per independent review committee",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "MYD88 L265P and CXCR4 WHIM genotype",
+        "basis": "measured-characteristic",
+        "containedIn": "p673-innovate-substudy"
+      },
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 7,
+      "followUp": {
+        "statistic": "median",
+        "value": 58,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 9, "upper": 61 }
+      },
+      "groups": [
+        {
+          "group": "Ibrutinib (MYD88L265P/CXCR4WHIM)",
+          "median": 18,
+          "confidenceInterval": { "levelPercent": 95, "lower": 3, "upper": 28 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401517/",
+        "location": "Results › PFS",
+        "text": "Median PFS was not reached (95% CI: 27–NE) in patients with the MYD88L265P/CXCR4WT genotype (n = 17) and was 18 months (95% CI: 3–28) in patients with the MYD88L265P/CXCR4WHIM genotype (n = 7)."
+      },
+      "context": {
+        "location": "Results › Patient disposition",
+        "text": "The final analysis was performed at the time of study closure, and the median follow-up was 58 months (range: 9–61)."
+      }
+    },
+    {
+      "id": "34380643-os-60m",
+      "cohort": "p673-innovate-substudy",
+      "population": "iNNOVATE substudy, rituximab-refractory Waldenström macroglobulinaemia treated with single-agent ibrutinib",
+      "kind": "landmark-rate",
+      "endpoint": "60-month overall survival",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "landmark": { "value": 60, "unit": "months" },
+      "estimand": "event-free",
+      "nAnalysed": 31,
+      "followUp": {
+        "statistic": "median",
+        "value": 58,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 9, "upper": 61 }
+      },
+      "groups": [
+        { "group": "Ibrutinib", "percent": 73 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401517/",
+        "location": "Results › OS",
+        "text": "Median OS was not reached (95% CI: NE–NE), and the 60-month OS rate was 73% (Fig. 4)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Ibrutinib 420 mg was administered once daily to patients (N = 31) who failed to achieve at least a minor response (MR) or who relapsed <12 months after their last rituximab-containing therapy. … After a median follow-up of 58 months (range: 9–61), median PFS was 39 months [95% confidence interval (CI): 25–not evaluable]; 60-month PFS rate was 40%."
+      }
+    },
+    {
+      "id": "34380643-os-cxcr4whim",
+      "cohort": "p673-innovate-sub-myd88-cxcr4whim",
+      "population": "iNNOVATE substudy, rituximab-refractory Waldenström macroglobulinaemia with MYD88 L265P and CXCR4 WHIM genotype",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "MYD88 L265P and CXCR4 WHIM genotype",
+        "basis": "measured-characteristic",
+        "containedIn": "p673-innovate-substudy"
+      },
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 7,
+      "followUp": {
+        "statistic": "median",
+        "value": 58,
+        "unit": "months",
+        "spread": { "type": "range", "lower": 9, "upper": 61 }
+      },
+      "groups": [
+        {
+          "group": "Ibrutinib (MYD88L265P/CXCR4WHIM)",
+          "median": 50,
+          "confidenceInterval": { "levelPercent": 95, "lower": 11, "upper": "not-estimable" }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401517/",
+        "location": "Results › OS",
+        "text": "When analyzed by genotype, median OS was not reached (95% CI: NE–NE) in patients with the MYD88L265P/CXCR4WT genotype (n = 17) and was 50 months (95% CI: 11–NE) in patients with the MYD88L265P/CXCR4WHIM genotype (n = 7)."
+      },
+      "context": {
+        "location": "Results › Patient disposition",
+        "text": "The final analysis was performed at the time of study closure, and the median follow-up was 58 months (range: 9–61)."
+      }
+    },
+    {
+      "id": "34380643-orr",
+      "cohort": "p673-innovate-substudy",
+      "population": "iNNOVATE substudy, rituximab-refractory Waldenström macroglobulinaemia treated with single-agent ibrutinib",
+      "kind": "reported-percentage",
+      "endpoint": "Overall response rate (minor response or better) per independent review committee",
+      "endpointType": "surrogate",
+      "analysis": "secondary",
+      "groupBasis": "single-group",
+      "assessment": "Modified sixth IWWM consensus criteria per independent review committee",
+      "nAnalysed": 31,
+      "groups": [
+        { "group": "Ibrutinib", "denominator": 31, "percent": 87 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401517/",
+        "location": "Results › Response",
+        "text": "At the final analysis, the ORR per IRC was 87%; 29% of patients (n = 9) achieved a best response of very good partial response (VGPR), 48% (n = 15) achieved a best response of PR, and 10% (n = 3) had a best response of MR."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Ibrutinib 420 mg was administered once daily to patients (N = 31) who failed to achieve at least a minor response (MR) or who relapsed <12 months after their last rituximab-containing therapy."
+      }
+    },
+    {
+      "id": "34380643-mrr-60m",
+      "cohort": "p673-innovate-substudy",
+      "population": "iNNOVATE substudy, rituximab-refractory Waldenström macroglobulinaemia treated with single-agent ibrutinib",
+      "kind": "reported-percentage",
+      "endpoint": "Major response rate (partial response or better) at 60 months per independent review committee",
+      "endpointType": "surrogate",
+      "analysis": "secondary",
+      "groupBasis": "single-group",
+      "assessment": "Modified sixth IWWM consensus criteria per independent review committee at 60 months",
+      "nAnalysed": 31,
+      "groups": [
+        { "group": "Ibrutinib", "denominator": 31, "percent": 77 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401517/",
+        "location": "Results › Response",
+        "text": "Over time, a deepening of response was observed with major response rates increasing from 61% at 6 months to 71% at 18 months and 77% at 60 months (Fig. 2A)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Ibrutinib 420 mg was administered once daily to patients (N = 31) who failed to achieve at least a minor response (MR) or who relapsed <12 months after their last rituximab-containing therapy."
+      }
+    },
+    {
+      "id": "34380643-hgb-improvement-low",
+      "cohort": "p673-innovate-sub-low-hgb",
+      "population": "iNNOVATE substudy, patients with baseline haemoglobin 11.0 g/dL or less",
+      "kind": "reported-percentage",
+      "endpoint": "Sustained haemoglobin improvement",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "groupBasis": "single-group",
+      "assessment": "Increase to >11.0 g/dL with improvement >=0.5 g/dL for >=56 days",
+      "nAnalysed": 21,
+      "groups": [
+        { "group": "Ibrutinib", "numerator": 17, "denominator": 21, "percent": 81 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401517/",
+        "location": "Results › Hemoglobin and IgM levels",
+        "text": "In total, 22 of 31 patients (71%) exhibited sustained hemoglobin improvement, including 17 of 21 patients (81%) who had baseline hemoglobin levels ≤11.0 g/dL."
+      }
+    },
+    {
+      "id": "34380643-teae-grade3plus",
+      "cohort": "p673-innovate-substudy",
+      "population": "iNNOVATE substudy, rituximab-refractory Waldenström macroglobulinaemia treated with single-agent ibrutinib",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-emergent adverse event",
+      "endpointType": "safety",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "assessment": "Investigator-assessed treatment-emergent adverse events graded per CTCAE v4.03",
+      "nAnalysed": 31,
+      "groups": [
+        { "group": "Ibrutinib", "numerator": 25, "denominator": 31, "percent": 81 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401517/",
+        "location": "Results › Safety",
+        "text": "Overall, 30 patients (97%) experienced a treatment-emergent AE (TEAE), and 25 patients (81%) had a grade ≥3 TEAE."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Ibrutinib 420 mg was administered once daily to patients (N = 31) who failed to achieve at least a minor response (MR) or who relapsed <12 months after their last rituximab-containing therapy."
+      }
+    },
+    {
+      "id": "34380643-teae-discontinuation",
+      "cohort": "p673-innovate-substudy",
+      "population": "iNNOVATE substudy, rituximab-refractory Waldenström macroglobulinaemia treated with single-agent ibrutinib",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment discontinuation due to adverse events",
+      "endpointType": "safety",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "assessment": "Treatment-emergent adverse events leading to discontinuation of ibrutinib",
+      "nAnalysed": 31,
+      "groups": [
+        { "group": "Ibrutinib", "numerator": 2, "denominator": 31, "percent": 6 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401517/",
+        "location": "Results › Patient disposition",
+        "text": "Treatment discontinuations during the study were due to PD (n = 13; 42%), AEs (n = 2; 6%), and withdrawal by patient (n = 2; 6%)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Ibrutinib 420 mg was administered once daily to patients (N = 31) who failed to achieve at least a minor response (MR) or who relapsed <12 months after their last rituximab-containing therapy."
+      }
+    },
+    {
+      "id": "34380643-teae-fatal",
+      "cohort": "p673-innovate-substudy",
+      "population": "iNNOVATE substudy, rituximab-refractory Waldenström macroglobulinaemia treated with single-agent ibrutinib",
+      "kind": "event-count",
+      "endpoint": "Deaths due to treatment-emergent adverse events",
+      "endpointType": "safety",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "nAnalysed": 31,
+      "groups": [
+        { "group": "Ibrutinib", "events": 0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9401517/",
+        "location": "Results › Safety",
+        "text": "No deaths occurred due to TEAEs."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "Ibrutinib 420 mg was administered once daily to patients (N = 31) who failed to achieve at least a minor response (MR) or who relapsed <12 months after their last rituximab-containing therapy."
+      }
+    }
+  ],
+  "34388698": [
+    {
+      "id": "34388698-pfs-hr-gi",
+      "cohort": "p673-pal2-gi",
+      "population": "PALOMA-2 postmenopausal ER-positive, HER2-negative advanced breast cancer with preexisting gastrointestinal disorders",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Baseline MedDRA SOC gastrointestinal disorders (excluding 12 patients with minor dental/oral conditions)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "mhrpos-pal2"
+      },
+      "group": "Palbociclib plus letrozole",
+      "referenceGroup": "Placebo plus letrozole",
+      "estimate": 0.57,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.42, "upper": 0.78 },
+      "timeOrigin": "randomization",
+      "model": { "type": "cox" },
+      "nAnalysed": 276,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8361185/",
+        "location": "Results › Efficacy by preexisting condition",
+        "text": "Among patients with gastrointestinal disorders, median (95 % CI) PFS was 27.6 (17.5–33.1) months in the palbociclib arm (n = 176) versus 13.6 (11.0–18.5) months in the placebo arm (n = 100; hazard ratio [95 % CI], 0.57 [0.42–0.78])."
+      },
+      "context": {
+        "location": "Results › Baseline demographic and disease characteristics",
+        "text": "At baseline, 276 patients (41.4 %) had preexisting gastrointestinal disorders, 390 (58.6 %) had musculoskeletal disorders, 259 (38.9 %) had metabolic disorders, and 382 (57.4 %) had vascular/cardiac disorders."
+      }
+    },
+    {
+      "id": "34388698-pfs-med-gi",
+      "cohort": "p673-pal2-gi",
+      "population": "PALOMA-2 postmenopausal ER-positive, HER2-negative advanced breast cancer with preexisting gastrointestinal disorders",
+      "kind": "median-time-to-event",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Baseline MedDRA SOC gastrointestinal disorders (excluding 12 patients with minor dental/oral conditions)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "mhrpos-pal2"
+      },
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 276,
+      "groups": [
+        {
+          "group": "Palbociclib plus letrozole",
+          "n": 176,
+          "median": 27.6,
+          "confidenceInterval": { "levelPercent": 95, "lower": 17.5, "upper": 33.1 }
+        },
+        {
+          "group": "Placebo plus letrozole",
+          "n": 100,
+          "median": 13.6,
+          "confidenceInterval": { "levelPercent": 95, "lower": 11.0, "upper": 18.5 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8361185/",
+        "location": "Results › Efficacy by preexisting condition",
+        "text": "Among patients with gastrointestinal disorders, median (95 % CI) PFS was 27.6 (17.5–33.1) months in the palbociclib arm (n = 176) versus 13.6 (11.0–18.5) months in the placebo arm (n = 100; hazard ratio [95 % CI], 0.57 [0.42–0.78])."
+      },
+      "context": {
+        "location": "Results › Baseline demographic and disease characteristics",
+        "text": "At baseline, 276 patients (41.4 %) had preexisting gastrointestinal disorders, 390 (58.6 %) had musculoskeletal disorders, 259 (38.9 %) had metabolic disorders, and 382 (57.4 %) had vascular/cardiac disorders."
+      }
+    },
+    {
+      "id": "34388698-pfs-hr-msk",
+      "cohort": "p673-pal2-msk",
+      "population": "PALOMA-2 postmenopausal ER-positive, HER2-negative advanced breast cancer with preexisting musculoskeletal disorders",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Baseline MedDRA SOC musculoskeletal and connective tissue disorders",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "mhrpos-pal2"
+      },
+      "group": "Palbociclib plus letrozole",
+      "referenceGroup": "Placebo plus letrozole",
+      "estimate": 0.53,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.41, "upper": 0.69 },
+      "timeOrigin": "randomization",
+      "model": { "type": "cox" },
+      "nAnalysed": 390,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8361185/",
+        "location": "Results › Efficacy by preexisting condition",
+        "text": "In the musculoskeletal disorders subgroup, median PFS was 27.6 (21.4–33.1) months in the palbociclib arm (n = 252) versus 16.3 (11.2–19.1) months in the placebo arm (n = 138; hazard ratio, 0.53 [0.41–0.69])."
+      },
+      "context": {
+        "location": "Results › Baseline demographic and disease characteristics",
+        "text": "At baseline, 276 patients (41.4 %) had preexisting gastrointestinal disorders, 390 (58.6 %) had musculoskeletal disorders, 259 (38.9 %) had metabolic disorders, and 382 (57.4 %) had vascular/cardiac disorders."
+      }
+    },
+    {
+      "id": "34388698-pfs-med-msk",
+      "cohort": "p673-pal2-msk",
+      "population": "PALOMA-2 postmenopausal ER-positive, HER2-negative advanced breast cancer with preexisting musculoskeletal disorders",
+      "kind": "median-time-to-event",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Baseline MedDRA SOC musculoskeletal and connective tissue disorders",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "mhrpos-pal2"
+      },
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 390,
+      "groups": [
+        {
+          "group": "Palbociclib plus letrozole",
+          "n": 252,
+          "median": 27.6,
+          "confidenceInterval": { "levelPercent": 95, "lower": 21.4, "upper": 33.1 }
+        },
+        {
+          "group": "Placebo plus letrozole",
+          "n": 138,
+          "median": 16.3,
+          "confidenceInterval": { "levelPercent": 95, "lower": 11.2, "upper": 19.1 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8361185/",
+        "location": "Results › Efficacy by preexisting condition",
+        "text": "In the musculoskeletal disorders subgroup, median PFS was 27.6 (21.4–33.1) months in the palbociclib arm (n = 252) versus 16.3 (11.2–19.1) months in the placebo arm (n = 138; hazard ratio, 0.53 [0.41–0.69])."
+      },
+      "context": {
+        "location": "Results › Baseline demographic and disease characteristics",
+        "text": "At baseline, 276 patients (41.4 %) had preexisting gastrointestinal disorders, 390 (58.6 %) had musculoskeletal disorders, 259 (38.9 %) had metabolic disorders, and 382 (57.4 %) had vascular/cardiac disorders."
+      }
+    },
+    {
+      "id": "34388698-pfs-hr-metab",
+      "cohort": "p673-pal2-metab",
+      "population": "PALOMA-2 postmenopausal ER-positive, HER2-negative advanced breast cancer with preexisting metabolic disorders",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Baseline MedDRA SOC metabolism and nutrition disorders",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "mhrpos-pal2"
+      },
+      "group": "Palbociclib plus letrozole",
+      "referenceGroup": "Placebo plus letrozole",
+      "estimate": 0.62,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.44, "upper": 0.87 },
+      "timeOrigin": "randomization",
+      "model": { "type": "cox" },
+      "nAnalysed": 259,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8361185/",
+        "location": "Results › Efficacy by preexisting condition",
+        "text": "In the metabolic disorders subgroup, median PFS was 27.6 (19.3–30.6) months in the palbociclib arm (n = 186) versus 13.8 (8.3–27.4) months in the placebo arm (n = 73; hazard ratio, 0.62 [0.44–0.87])."
+      },
+      "context": {
+        "location": "Results › Baseline demographic and disease characteristics",
+        "text": "At baseline, 276 patients (41.4 %) had preexisting gastrointestinal disorders, 390 (58.6 %) had musculoskeletal disorders, 259 (38.9 %) had metabolic disorders, and 382 (57.4 %) had vascular/cardiac disorders."
+      }
+    },
+    {
+      "id": "34388698-pfs-med-metab",
+      "cohort": "p673-pal2-metab",
+      "population": "PALOMA-2 postmenopausal ER-positive, HER2-negative advanced breast cancer with preexisting metabolic disorders",
+      "kind": "median-time-to-event",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Baseline MedDRA SOC metabolism and nutrition disorders",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "mhrpos-pal2"
+      },
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 259,
+      "groups": [
+        {
+          "group": "Palbociclib plus letrozole",
+          "n": 186,
+          "median": 27.6,
+          "confidenceInterval": { "levelPercent": 95, "lower": 19.3, "upper": 30.6 }
+        },
+        {
+          "group": "Placebo plus letrozole",
+          "n": 73,
+          "median": 13.8,
+          "confidenceInterval": { "levelPercent": 95, "lower": 8.3, "upper": 27.4 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8361185/",
+        "location": "Results › Efficacy by preexisting condition",
+        "text": "In the metabolic disorders subgroup, median PFS was 27.6 (19.3–30.6) months in the palbociclib arm (n = 186) versus 13.8 (8.3–27.4) months in the placebo arm (n = 73; hazard ratio, 0.62 [0.44–0.87])."
+      },
+      "context": {
+        "location": "Results › Baseline demographic and disease characteristics",
+        "text": "At baseline, 276 patients (41.4 %) had preexisting gastrointestinal disorders, 390 (58.6 %) had musculoskeletal disorders, 259 (38.9 %) had metabolic disorders, and 382 (57.4 %) had vascular/cardiac disorders."
+      }
+    },
+    {
+      "id": "34388698-pfs-hr-vasc-card",
+      "cohort": "p673-pal2-vasc-card",
+      "population": "PALOMA-2 postmenopausal ER-positive, HER2-negative advanced breast cancer with preexisting vascular or cardiac disorders",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Baseline combined MedDRA SOC vascular and cardiac disorders",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "mhrpos-pal2"
+      },
+      "group": "Palbociclib plus letrozole",
+      "referenceGroup": "Placebo plus letrozole",
+      "estimate": 0.51,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.39, "upper": 0.66 },
+      "timeOrigin": "randomization",
+      "model": { "type": "cox" },
+      "nAnalysed": 382,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8361185/",
+        "location": "Results › Efficacy by preexisting condition",
+        "text": "In the vascular/cardiac disorders subgroup, median PFS was 30.4 (25.1–36.2) months in the palbociclib arm (n = 254) versus 14.5 (11.0–18.5) months in the placebo arm (n = 128; hazard ratio, 0.51 [0.39–0.66])."
+      },
+      "context": {
+        "location": "Results › Baseline demographic and disease characteristics",
+        "text": "At baseline, 276 patients (41.4 %) had preexisting gastrointestinal disorders, 390 (58.6 %) had musculoskeletal disorders, 259 (38.9 %) had metabolic disorders, and 382 (57.4 %) had vascular/cardiac disorders."
+      }
+    },
+    {
+      "id": "34388698-pfs-med-vasc-card",
+      "cohort": "p673-pal2-vasc-card",
+      "population": "PALOMA-2 postmenopausal ER-positive, HER2-negative advanced breast cancer with preexisting vascular or cardiac disorders",
+      "kind": "median-time-to-event",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Baseline combined MedDRA SOC vascular and cardiac disorders",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "mhrpos-pal2"
+      },
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 382,
+      "groups": [
+        {
+          "group": "Palbociclib plus letrozole",
+          "n": 254,
+          "median": 30.4,
+          "confidenceInterval": { "levelPercent": 95, "lower": 25.1, "upper": 36.2 }
+        },
+        {
+          "group": "Placebo plus letrozole",
+          "n": 128,
+          "median": 14.5,
+          "confidenceInterval": { "levelPercent": 95, "lower": 11.0, "upper": 18.5 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8361185/",
+        "location": "Results › Efficacy by preexisting condition",
+        "text": "In the vascular/cardiac disorders subgroup, median PFS was 30.4 (25.1–36.2) months in the palbociclib arm (n = 254) versus 14.5 (11.0–18.5) months in the placebo arm (n = 128; hazard ratio, 0.51 [0.39–0.66])."
+      },
+      "context": {
+        "location": "Results › Baseline demographic and disease characteristics",
+        "text": "At baseline, 276 patients (41.4 %) had preexisting gastrointestinal disorders, 390 (58.6 %) had musculoskeletal disorders, 259 (38.9 %) had metabolic disorders, and 382 (57.4 %) had vascular/cardiac disorders."
+      }
+    },
+    {
+      "id": "34388698-discont-ae-gi",
+      "cohort": "p673-pal2-gi",
+      "population": "PALOMA-2 postmenopausal ER-positive, HER2-negative advanced breast cancer with preexisting gastrointestinal disorders",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment discontinuation due to adverse events",
+      "endpointType": "safety",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Baseline MedDRA SOC gastrointestinal disorders",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "mhrpos-pal2"
+      },
+      "assessment": "Discontinuation due to an adverse event in safety population",
+      "groups": [
+        { "group": "Palbociclib plus letrozole", "denominator": 176, "percent": 12.5 },
+        { "group": "Placebo plus letrozole", "denominator": 100, "percent": 5.0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8361185/",
+        "location": "Table 3",
+        "text": "Discontinuation due to an AE | 12.5 | 5.0 | 13.1 | 4.4 | 12.9 | 4.1 | 12.2 | 5.5 | 12.5 | 5.7 | 12.3 | 10.3 | 19.6 | 2.9"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + LET (n = 176) | PBO + LET (n = 100) | PAL + LET (n = 252) | PBO + LET (n = 138) | PAL + LET (n = 254) | PBO + LET (n = 128) | PAL + LET (n = 254) | PBO + LET (n = 128) | PAL + LET (n = 232) | PBO + LET (n = 122) | PAL + LET (n = 65) | PBO + LET (n = 29) | PAL + LET (n = 51) | PBO + LET (n = 34)"
+      }
+    },
+    {
+      "id": "34388698-discont-ae-msk",
+      "cohort": "p673-pal2-msk",
+      "population": "PALOMA-2 postmenopausal ER-positive, HER2-negative advanced breast cancer with preexisting musculoskeletal disorders",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment discontinuation due to adverse events",
+      "endpointType": "safety",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Baseline MedDRA SOC musculoskeletal and connective tissue disorders",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "mhrpos-pal2"
+      },
+      "assessment": "Discontinuation due to an adverse event in safety population",
+      "groups": [
+        { "group": "Palbociclib plus letrozole", "denominator": 252, "percent": 13.1 },
+        { "group": "Placebo plus letrozole", "denominator": 138, "percent": 4.4 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8361185/",
+        "location": "Table 3",
+        "text": "Discontinuation due to an AE | 12.5 | 5.0 | 13.1 | 4.4 | 12.9 | 4.1 | 12.2 | 5.5 | 12.5 | 5.7 | 12.3 | 10.3 | 19.6 | 2.9"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + LET (n = 176) | PBO + LET (n = 100) | PAL + LET (n = 252) | PBO + LET (n = 138) | PAL + LET (n = 254) | PBO + LET (n = 128) | PAL + LET (n = 254) | PBO + LET (n = 128) | PAL + LET (n = 232) | PBO + LET (n = 122) | PAL + LET (n = 65) | PBO + LET (n = 29) | PAL + LET (n = 51) | PBO + LET (n = 34)"
+      }
+    },
+    {
+      "id": "34388698-discont-ae-vasc-card",
+      "cohort": "p673-pal2-vasc-card",
+      "population": "PALOMA-2 postmenopausal ER-positive, HER2-negative advanced breast cancer with preexisting vascular or cardiac disorders",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment discontinuation due to adverse events",
+      "endpointType": "safety",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Baseline combined MedDRA SOC vascular and cardiac disorders",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "mhrpos-pal2"
+      },
+      "assessment": "Discontinuation due to an adverse event in safety population",
+      "groups": [
+        { "group": "Palbociclib plus letrozole", "denominator": 254, "percent": 12.2 },
+        { "group": "Placebo plus letrozole", "denominator": 128, "percent": 5.5 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8361185/",
+        "location": "Table 3",
+        "text": "Discontinuation due to an AE | 12.5 | 5.0 | 13.1 | 4.4 | 12.9 | 4.1 | 12.2 | 5.5 | 12.5 | 5.7 | 12.3 | 10.3 | 19.6 | 2.9"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + LET (n = 176) | PBO + LET (n = 100) | PAL + LET (n = 252) | PBO + LET (n = 138) | PAL + LET (n = 254) | PBO + LET (n = 128) | PAL + LET (n = 254) | PBO + LET (n = 128) | PAL + LET (n = 232) | PBO + LET (n = 122) | PAL + LET (n = 65) | PBO + LET (n = 29) | PAL + LET (n = 51) | PBO + LET (n = 34)"
+      }
+    },
+    {
+      "id": "34388698-discont-ae-4plus",
+      "cohort": "p673-pal2-4plus",
+      "population": "PALOMA-2 postmenopausal ER-positive, HER2-negative advanced breast cancer with four or more preexisting conditions",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment discontinuation due to adverse events",
+      "endpointType": "safety",
+      "analysis": "post-hoc",
+      "analysisSet": "safety",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Four or more baseline preexisting conditions",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "mhrpos-pal2"
+      },
+      "assessment": "Discontinuation due to an adverse event in safety population",
+      "groups": [
+        { "group": "Palbociclib plus letrozole", "denominator": 51, "percent": 19.6 },
+        { "group": "Placebo plus letrozole", "denominator": 34, "percent": 2.9 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8361185/",
+        "location": "Table 3",
+        "text": "Discontinuation due to an AE | 12.5 | 5.0 | 13.1 | 4.4 | 12.9 | 4.1 | 12.2 | 5.5 | 12.5 | 5.7 | 12.3 | 10.3 | 19.6 | 2.9"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "PAL + LET (n = 176) | PBO + LET (n = 100) | PAL + LET (n = 252) | PBO + LET (n = 138) | PAL + LET (n = 254) | PBO + LET (n = 128) | PAL + LET (n = 254) | PBO + LET (n = 128) | PAL + LET (n = 232) | PBO + LET (n = 122) | PAL + LET (n = 65) | PBO + LET (n = 29) | PAL + LET (n = 51) | PBO + LET (n = 34)"
+      }
+    }
+  ],
+  "34389273": [
+    {
+      "id": "34389273-dlt-rb",
+      "cohort": "p673-chronos4-sri-rb",
+      "population": "CHRONOS-4 safety run-in, relapsed CD20-positive indolent B-cell lymphoma receiving copanlisib plus rituximab and bendamustine",
+      "kind": "event-count",
+      "endpoint": "Cycle 1 dose-limiting toxicities",
+      "endpointType": "safety",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "nAnalysed": 10,
+      "groups": [
+        { "group": "Copanlisib plus R-B", "events": 0 }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9407680/",
+        "location": "Abstract",
+        "text": "Ten patients received copanlisib plus R-B and 11 received copanlisib plus R-CHOP. No dose-limiting toxicities were reported; RP3D was 60 mg."
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "No DLTs were reported at either dose of copanlisib (45 or 60 mg) in the R-B SRI or the R-CHOP SRI. The recommended Phase III dose of copanlisib was therefore defined as 60 mg for both immunochemotherapy combinations."
+      }
+    },
+    {
+      "id": "34389273-dlt-rchop",
+      "cohort": "p673-chronos4-sri-rchop",
+      "population": "CHRONOS-4 safety run-in, relapsed follicular lymphoma receiving copanlisib plus R-CHOP",
+      "kind": "event-count",
+      "endpoint": "Cycle 1 dose-limiting toxicities",
+      "endpointType": "safety",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "nAnalysed": 11,
+      "groups": [
+        { "group": "Copanlisib plus R-CHOP", "events": 0 }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9407680/",
+        "location": "Abstract",
+        "text": "Ten patients received copanlisib plus R-B and 11 received copanlisib plus R-CHOP. No dose-limiting toxicities were reported; RP3D was 60 mg."
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "No DLTs were reported at either dose of copanlisib (45 or 60 mg) in the R-B SRI or the R-CHOP SRI. The recommended Phase III dose of copanlisib was therefore defined as 60 mg for both immunochemotherapy combinations."
+      }
+    },
+    {
+      "id": "34389273-teae-grade3plus-rb",
+      "cohort": "p673-chronos4-sri-rb",
+      "population": "CHRONOS-4 safety run-in, relapsed CD20-positive indolent B-cell lymphoma receiving copanlisib plus rituximab and bendamustine",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-emergent adverse event",
+      "endpointType": "safety",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "assessment": "Treatment-emergent adverse events graded per CTCAE v4.03 in safety analysis set",
+      "nAnalysed": 10,
+      "groups": [
+        { "group": "Copanlisib plus R-B", "numerator": 7, "denominator": 10, "percent": 70.0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9407680/",
+        "location": "Table 2",
+        "text": "Grade ≥3 | 7 (70.0) | 10 (90.9)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Copanlisib Plus R-B SRI (N = 10) | Copanlisib Plus R-CHOP SRI (N = 11)"
+      }
+    },
+    {
+      "id": "34389273-teae-grade3plus-rchop",
+      "cohort": "p673-chronos4-sri-rchop",
+      "population": "CHRONOS-4 safety run-in, relapsed follicular lymphoma receiving copanlisib plus R-CHOP",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-emergent adverse event",
+      "endpointType": "safety",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "assessment": "Treatment-emergent adverse events graded per CTCAE v4.03 in safety analysis set",
+      "nAnalysed": 11,
+      "groups": [
+        { "group": "Copanlisib plus R-CHOP", "numerator": 10, "denominator": 11, "percent": 90.9 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9407680/",
+        "location": "Table 2",
+        "text": "Grade ≥3 | 7 (70.0) | 10 (90.9)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Copanlisib Plus R-B SRI (N = 10) | Copanlisib Plus R-CHOP SRI (N = 11)"
+      }
+    },
+    {
+      "id": "34389273-sae-rb",
+      "cohort": "p673-chronos4-sri-rb",
+      "population": "CHRONOS-4 safety run-in, relapsed CD20-positive indolent B-cell lymphoma receiving copanlisib plus rituximab and bendamustine",
+      "kind": "reported-percentage",
+      "endpoint": "Serious treatment-emergent adverse event",
+      "endpointType": "safety",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "assessment": "Any serious treatment-emergent adverse event in safety analysis set",
+      "nAnalysed": 10,
+      "groups": [
+        { "group": "Copanlisib plus R-B", "numerator": 2, "denominator": 10, "percent": 20.0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9407680/",
+        "location": "Table 2",
+        "text": "Any serious TEAE | 2 (20.0) | 8 (72.7)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Copanlisib Plus R-B SRI (N = 10) | Copanlisib Plus R-CHOP SRI (N = 11)"
+      }
+    },
+    {
+      "id": "34389273-sae-rchop",
+      "cohort": "p673-chronos4-sri-rchop",
+      "population": "CHRONOS-4 safety run-in, relapsed follicular lymphoma receiving copanlisib plus R-CHOP",
+      "kind": "reported-percentage",
+      "endpoint": "Serious treatment-emergent adverse event",
+      "endpointType": "safety",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "assessment": "Any serious treatment-emergent adverse event in safety analysis set",
+      "nAnalysed": 11,
+      "groups": [
+        { "group": "Copanlisib plus R-CHOP", "numerator": 8, "denominator": 11, "percent": 72.7 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9407680/",
+        "location": "Table 2",
+        "text": "Any serious TEAE | 2 (20.0) | 8 (72.7)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Copanlisib Plus R-B SRI (N = 10) | Copanlisib Plus R-CHOP SRI (N = 11)"
+      }
+    },
+    {
+      "id": "34389273-discont-rb",
+      "cohort": "p673-chronos4-sri-rb",
+      "population": "CHRONOS-4 safety run-in, relapsed CD20-positive indolent B-cell lymphoma receiving copanlisib plus rituximab and bendamustine",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-emergent adverse events leading to discontinuation of copanlisib",
+      "endpointType": "safety",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "assessment": "TEAEs leading to discontinuation of copanlisib in R-B safety run-in",
+      "nAnalysed": 10,
+      "groups": [
+        { "group": "Copanlisib plus R-B", "numerator": 4, "denominator": 10 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9407680/",
+        "location": "Results › Safety",
+        "text": "In the R-B SRI, 4 patients experienced TEAEs leading to discontinuation of copanlisib treatment, and 3 patients had TEAEs leading to discontinuation of R-B."
+      },
+      "context": {
+        "location": "Results › Patients and Treatment",
+        "text": "Ten patients were enrolled and treated in the copanlisib plus R-B SRI, 7 with follicular lymphoma, 1 with lymphoplasmacytic lymphoma, 1 with Waldenström macroglobulinemia, and 1 with extranodal marginal zone lymphoma (Table 1); 3 patients received copanlisib at the 45 mg dose level and 7 patients received copanlisib at the 60 mg dose level."
+      }
+    },
+    {
+      "id": "34389273-discont-rchop",
+      "cohort": "p673-chronos4-sri-rchop",
+      "population": "CHRONOS-4 safety run-in, relapsed follicular lymphoma receiving copanlisib plus R-CHOP",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-emergent adverse events leading to discontinuation of copanlisib",
+      "endpointType": "safety",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "assessment": "TEAEs leading to discontinuation of copanlisib in R-CHOP safety run-in",
+      "nAnalysed": 11,
+      "groups": [
+        { "group": "Copanlisib plus R-CHOP", "numerator": 5, "denominator": 11 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9407680/",
+        "location": "Results › Safety",
+        "text": "In the R-CHOP SRI, 5 patients experienced TEAEs leading to discontinuation of copanlisib treatment, and 3 patients had TEAEs leading to discontinuation of R-CHOP."
+      },
+      "context": {
+        "location": "Results › Patients and Treatment",
+        "text": "Eleven patients were enrolled and treated in the copanlisib plus R-CHOP SRI, all with follicular lymphoma; 5 patients received copanlisib at the 45 mg dose level and 6 patients received copanlisib at the 60 mg dose level."
+      }
+    },
+    {
+      "id": "34389273-orr-rb",
+      "cohort": "p673-chronos4-sri-rb",
+      "population": "CHRONOS-4 safety run-in, relapsed CD20-positive indolent B-cell lymphoma receiving copanlisib plus rituximab and bendamustine",
+      "kind": "reported-percentage",
+      "endpoint": "Investigator-assessed objective response rate",
+      "endpointType": "surrogate",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groupBasis": "single-group",
+      "assessment": "Investigator assessment per Lugano classification (or Owen criteria for WM) in full analysis set with postbaseline tumour assessment",
+      "nAnalysed": 10,
+      "groups": [
+        {
+          "group": "Copanlisib plus R-B",
+          "numerator": 9,
+          "denominator": 10,
+          "percent": 90.0,
+          "confidenceInterval": { "levelPercent": 95, "lower": 55.5, "upper": 99.7 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9407680/",
+        "location": "Table 4",
+        "text": "Objective response rate | 9 (90.0) [55.5, 99.7] | 10 (100) [69.2, 100]"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": " | Copanlisib Plus R-B SRI (N = 10) | Copanlisib Plus R-CHOP SRI (N = 10 a )"
+      }
+    },
+    {
+      "id": "34389273-cr-rb",
+      "cohort": "p673-chronos4-sri-rb",
+      "population": "CHRONOS-4 safety run-in, relapsed CD20-positive indolent B-cell lymphoma receiving copanlisib plus rituximab and bendamustine",
+      "kind": "reported-percentage",
+      "endpoint": "Investigator-assessed complete response rate",
+      "endpointType": "surrogate",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groupBasis": "single-group",
+      "assessment": "Investigator assessment per Lugano classification (or Owen criteria for WM) in full analysis set with postbaseline tumour assessment",
+      "nAnalysed": 10,
+      "groups": [
+        {
+          "group": "Copanlisib plus R-B",
+          "numerator": 5,
+          "denominator": 10,
+          "percent": 50.0,
+          "confidenceInterval": { "levelPercent": 95, "lower": 18.7, "upper": 81.3 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9407680/",
+        "location": "Table 4",
+        "text": "Complete response | 5 (50.0) b [18.7, 81.3] | 3 (30.0) [6.7, 65.2]"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": " | Copanlisib Plus R-B SRI (N = 10) | Copanlisib Plus R-CHOP SRI (N = 10 a )"
+      }
+    },
+    {
+      "id": "34389273-orr-rchop",
+      "cohort": "p673-chronos4-sri-rchop-eff",
+      "population": "CHRONOS-4 safety run-in, relapsed follicular lymphoma receiving copanlisib plus R-CHOP (evaluable postbaseline assessment set)",
+      "kind": "reported-percentage",
+      "endpoint": "Investigator-assessed objective response rate",
+      "endpointType": "surrogate",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groupBasis": "single-group",
+      "assessment": "Investigator assessment per Lugano classification in full analysis set with postbaseline tumour assessment before data cut-off (10 of 11 treated patients)",
+      "nAnalysed": 10,
+      "groups": [
+        {
+          "group": "Copanlisib plus R-CHOP",
+          "numerator": 10,
+          "denominator": 10,
+          "percent": 100,
+          "confidenceInterval": { "levelPercent": 95, "lower": 69.2, "upper": 100 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9407680/",
+        "location": "Table 4",
+        "text": "Objective response rate | 9 (90.0) [55.5, 99.7] | 10 (100) [69.2, 100]"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": " | Copanlisib Plus R-B SRI (N = 10) | Copanlisib Plus R-CHOP SRI (N = 10 a )"
+      }
+    },
+    {
+      "id": "34389273-cr-rchop",
+      "cohort": "p673-chronos4-sri-rchop-eff",
+      "population": "CHRONOS-4 safety run-in, relapsed follicular lymphoma receiving copanlisib plus R-CHOP (evaluable postbaseline assessment set)",
+      "kind": "reported-percentage",
+      "endpoint": "Investigator-assessed complete response rate",
+      "endpointType": "surrogate",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groupBasis": "single-group",
+      "assessment": "Investigator assessment per Lugano classification in full analysis set with postbaseline tumour assessment before data cut-off (10 of 11 treated patients)",
+      "nAnalysed": 10,
+      "groups": [
+        {
+          "group": "Copanlisib plus R-CHOP",
+          "numerator": 3,
+          "denominator": 10,
+          "percent": 30.0,
+          "confidenceInterval": { "levelPercent": 95, "lower": 6.7, "upper": 65.2 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9407680/",
+        "location": "Table 4",
+        "text": "Complete response | 5 (50.0) b [18.7, 81.3] | 3 (30.0) [6.7, 65.2]"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": " | Copanlisib Plus R-B SRI (N = 10) | Copanlisib Plus R-CHOP SRI (N = 10 a )"
+      }
+    }
+  ],
+  "34414532": [
+    {
+      "id": "34414532-ae-grade3plus",
+      "cohort": "p673-compleement1-all",
+      "population": "CompLEEment-1 core phase, HR-positive, HER2-negative advanced breast cancer safety analysis set",
+      "kind": "reported-percentage",
+      "endpoint": "All-cause Grade 3 or higher adverse events",
+      "endpointType": "safety",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "assessment": "All-cause Grade >=3 adverse events in patients receiving >=1 dose of study treatment",
+      "nAnalysed": 3246,
+      "groups": [
+        { "group": "Ribociclib plus letrozole", "numerator": 2461, "denominator": 3246, "percent": 75.8 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8505291/",
+        "location": "Table 2",
+        "text": "AEs | 3,203 (98.7) | 2,461 (75.8)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AEs, n (%) | All patients (N = 3,246)"
+      }
+    },
+    {
+      "id": "34414532-trae-grade3plus",
+      "cohort": "p673-compleement1-all",
+      "population": "CompLEEment-1 core phase, HR-positive, HER2-negative advanced breast cancer safety analysis set",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related Grade 3 or higher adverse events",
+      "endpointType": "safety",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "assessment": "Treatment-related Grade >=3 adverse events in safety analysis set",
+      "nAnalysed": 3246,
+      "groups": [
+        { "group": "Ribociclib plus letrozole", "numerator": 2192, "denominator": 3246, "percent": 67.5 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8505291/",
+        "location": "Results › Primary endpoint",
+        "text": "In total, 3091 (95.2%) patients experienced a treatment-related AE, 2192 (67.5%) patients experienced a grade ≥ 3 treatment-related AE, and 203 (6.3%) patients experienced a treatment-related SAE (Table 2)."
+      },
+      "context": {
+        "location": "Results › Study population and disposition",
+        "text": "Overall, 3,246 patients were enrolled and received ≥ 1 dose of study treatment between November 30, 2016 and March 22, 2018."
+      }
+    },
+    {
+      "id": "34414532-sae-all",
+      "cohort": "p673-compleement1-all",
+      "population": "CompLEEment-1 core phase, HR-positive, HER2-negative advanced breast cancer safety analysis set",
+      "kind": "reported-percentage",
+      "endpoint": "All-cause serious adverse events",
+      "endpointType": "safety",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "assessment": "All-cause serious adverse events (any grade) in safety analysis set",
+      "nAnalysed": 3246,
+      "groups": [
+        { "group": "Ribociclib plus letrozole", "numerator": 702, "denominator": 3246, "percent": 21.6 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8505291/",
+        "location": "Table 2",
+        "text": "SAEs | 702 (21.6) | 590 (18.2)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AEs, n (%) | All patients (N = 3,246)"
+      }
+    },
+    {
+      "id": "34414532-discont-ae-all",
+      "cohort": "p673-compleement1-all",
+      "population": "CompLEEment-1 core phase, HR-positive, HER2-negative advanced breast cancer safety analysis set",
+      "kind": "reported-percentage",
+      "endpoint": "All-cause adverse events leading to discontinuation",
+      "endpointType": "safety",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "assessment": "Adverse events regardless of causality leading to discontinuation in safety analysis set",
+      "nAnalysed": 3246,
+      "groups": [
+        { "group": "Ribociclib plus letrozole", "numerator": 528, "denominator": 3246, "percent": 16.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8505291/",
+        "location": "Table 2",
+        "text": "AEs leading to discontinuation | 528 (16.3) | 310 (9.6)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AEs, n (%) | All patients (N = 3,246)"
+      }
+    },
+    {
+      "id": "34414532-discont-trae",
+      "cohort": "p673-compleement1-all",
+      "population": "CompLEEment-1 core phase, HR-positive, HER2-negative advanced breast cancer safety analysis set",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related adverse events leading to discontinuation",
+      "endpointType": "safety",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "assessment": "Treatment-related adverse events leading to discontinuation in safety analysis set",
+      "nAnalysed": 3246,
+      "groups": [
+        { "group": "Ribociclib plus letrozole", "numerator": 418, "denominator": 3246, "percent": 12.9 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8505291/",
+        "location": "Results › Primary endpoint",
+        "text": "In total, 418 (12.9%) patients had treatment-related AEs (regardless of causality) leading to discontinuation, and 237 (7.3%) patients had grade ≥ 3 treatment-related AEs leading to discontinuation."
+      },
+      "context": {
+        "location": "Results › Study population and disposition",
+        "text": "Overall, 3,246 patients were enrolled and received ≥ 1 dose of study treatment between November 30, 2016 and March 22, 2018."
+      }
+    },
+    {
+      "id": "34414532-fatal-trae",
+      "cohort": "p673-compleement1-all",
+      "population": "CompLEEment-1 core phase, HR-positive, HER2-negative advanced breast cancer safety analysis set",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related fatal serious adverse events",
+      "endpointType": "safety",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "assessment": "On-treatment fatal serious adverse events assessed as treatment-related (through 30 days after last dose)",
+      "nAnalysed": 3246,
+      "groups": [
+        { "group": "Ribociclib plus letrozole", "numerator": 14, "denominator": 3246, "percent": 0.4 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8505291/",
+        "location": "Results › Primary endpoint",
+        "text": "Overall, 14 (0.4%) patients had a treatment-related fatal SAE; 22 deaths were unrelated to treatment."
+      },
+      "context": {
+        "location": "Results › Study population and disposition",
+        "text": "Overall, 3,246 patients were enrolled and received ≥ 1 dose of study treatment between November 30, 2016 and March 22, 2018."
+      }
+    },
+    {
+      "id": "34414532-neutropenia-g3plus",
+      "cohort": "p673-compleement1-all",
+      "population": "CompLEEment-1 core phase, HR-positive, HER2-negative advanced breast cancer safety analysis set",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher neutropenia",
+      "endpointType": "safety",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "assessment": "Grouped neutropenia and neutrophil count decreased Grade >=3 in safety analysis set",
+      "nAnalysed": 3246,
+      "groups": [
+        { "group": "Ribociclib plus letrozole", "numerator": 1856, "denominator": 3246, "percent": 57.2 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8505291/",
+        "location": "Table 2",
+        "text": "Neutropenia a | 2,417 (74.5) | 1,856 (57.2)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AEs, n (%) | All patients (N = 3,246)"
+      }
+    },
+    {
+      "id": "34414532-qtcf-g3plus",
+      "cohort": "p673-compleement1-all",
+      "population": "CompLEEment-1 core phase, HR-positive, HER2-negative advanced breast cancer safety analysis set",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher QTcF prolongation",
+      "endpointType": "safety",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "assessment": "Electrocardiogram QTcF prolonged Grade >=3 in safety analysis set",
+      "nAnalysed": 3246,
+      "groups": [
+        { "group": "Ribociclib plus letrozole", "numerator": 33, "denominator": 3246, "percent": 1.0 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8505291/",
+        "location": "Table 2",
+        "text": "Electrocardiogram QTcF prolonged | 217 (6.7) | 33 (1.0)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AEs, n (%) | All patients (N = 3,246)"
+      }
+    },
+    {
+      "id": "34414532-ttp-median",
+      "cohort": "p673-compleement1-all",
+      "population": "CompLEEment-1 core phase, HR-positive, HER2-negative advanced breast cancer full analysis set",
+      "kind": "median-time-to-event",
+      "endpoint": "Investigator-assessed time to progression",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "analysisSet": "as-treated",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 3246,
+      "followUp": { "statistic": "median", "value": 25.4, "unit": "months" },
+      "groups": [
+        {
+          "group": "Ribociclib plus letrozole",
+          "median": 27.1,
+          "confidenceInterval": { "levelPercent": 95, "lower": 25.7, "upper": "not-estimable" }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8505291/",
+        "location": "Results › Secondary and exploratory endpoints",
+        "text": "Over a median follow-up of 25.4 months, the median TTP was 27.1 months (95% CI, 25.7 to not reached), whereas the estimated event-free probability at 24 months was 54.7% (95% CI, 52.5–56.8; Fig. 1)."
+      },
+      "context": {
+        "location": "Results › Study population and disposition",
+        "text": "Overall, 3,246 patients were enrolled and received ≥ 1 dose of study treatment between November 30, 2016 and March 22, 2018."
+      }
+    },
+    {
+      "id": "34414532-ttp-24m",
+      "cohort": "p673-compleement1-all",
+      "population": "CompLEEment-1 core phase, HR-positive, HER2-negative advanced breast cancer full analysis set",
+      "kind": "landmark-rate",
+      "endpoint": "24-month time-to-progression event-free probability",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "analysisSet": "as-treated",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "landmark": { "value": 24, "unit": "months" },
+      "estimand": "event-free",
+      "nAnalysed": 3246,
+      "followUp": { "statistic": "median", "value": 25.4, "unit": "months" },
+      "groups": [
+        {
+          "group": "Ribociclib plus letrozole",
+          "percent": 54.7,
+          "confidenceInterval": { "levelPercent": 95, "lower": 52.5, "upper": 56.8 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8505291/",
+        "location": "Results › Secondary and exploratory endpoints",
+        "text": "Over a median follow-up of 25.4 months, the median TTP was 27.1 months (95% CI, 25.7 to not reached), whereas the estimated event-free probability at 24 months was 54.7% (95% CI, 52.5–56.8; Fig. 1)."
+      },
+      "context": {
+        "location": "Results › Study population and disposition",
+        "text": "Overall, 3,246 patients were enrolled and received ≥ 1 dose of study treatment between November 30, 2016 and March 22, 2018."
+      }
+    },
+    {
+      "id": "34414532-pfs-median",
+      "cohort": "p673-compleement1-all",
+      "population": "CompLEEment-1 core phase, HR-positive, HER2-negative advanced breast cancer full analysis set",
+      "kind": "median-time-to-event",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "analysisSet": "as-treated",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 3246,
+      "followUp": { "statistic": "median", "value": 25.4, "unit": "months" },
+      "groups": [
+        {
+          "group": "Ribociclib plus letrozole",
+          "median": 26.7,
+          "confidenceInterval": { "levelPercent": 95, "lower": 24.8, "upper": 30.1 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8505291/",
+        "location": "Table 4",
+        "text": "Median PFS | 26.7 (24.8–30.1)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "All patients, n (%) | N = 3,246"
+      },
+      "context": {
+        "location": "Results › Study population and disposition",
+        "text": "The cut-off date for this analysis was November 8, 2019, and the median duration of follow-up was 25.4 months (minimum 19.1 months)."
+      }
+    },
+    {
+      "id": "34414532-orr-all",
+      "cohort": "p673-compleement1-all",
+      "population": "CompLEEment-1 core phase, HR-positive, HER2-negative advanced breast cancer full analysis set",
+      "kind": "reported-percentage",
+      "endpoint": "Investigator-assessed overall response rate",
+      "endpointType": "surrogate",
+      "analysis": "secondary",
+      "analysisSet": "as-treated",
+      "groupBasis": "single-group",
+      "assessment": "Local investigator assessment (complete plus partial response) in full analysis set",
+      "nAnalysed": 3246,
+      "groups": [
+        {
+          "group": "Ribociclib plus letrozole",
+          "numerator": 950,
+          "denominator": 3246,
+          "percent": 29.3,
+          "confidenceInterval": { "levelPercent": 95, "lower": 27.7, "upper": 30.9 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8505291/",
+        "location": "Table 4",
+        "text": "ORR: CR + PR [95% CI] | 950 (29.3) [27.7–30.9]"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "All patients, n (%) | N = 3,246"
+      }
+    },
+    {
+      "id": "34414532-orr-measurable",
+      "cohort": "p673-compleement1-measurable",
+      "population": "CompLEEment-1 core phase, HR-positive, HER2-negative advanced breast cancer with measurable disease at baseline",
+      "kind": "reported-percentage",
+      "endpoint": "Investigator-assessed overall response rate",
+      "endpointType": "surrogate",
+      "analysis": "secondary",
+      "analysisSet": "as-treated",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "Measurable disease at baseline",
+        "basis": "measured-characteristic",
+        "containedIn": "p673-compleement1-all"
+      },
+      "assessment": "Local investigator assessment (complete plus partial response) in patients with measurable disease at baseline",
+      "nAnalysed": 2079,
+      "groups": [
+        {
+          "group": "Ribociclib plus letrozole",
+          "numerator": 907,
+          "denominator": 2079,
+          "percent": 43.6,
+          "confidenceInterval": { "levelPercent": 95, "lower": 41.5, "upper": 45.8 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8505291/",
+        "location": "Table 4",
+        "text": "ORR: CR + PR [95% CI] b | 907 (43.6) [41.5–45.8]"
+      },
+      "context": {
+        "location": "Table 4",
+        "text": "Patients with measurable disease at baseline, n (%) | 2,079 (64.0)"
+      }
+    }
+  ]
+}

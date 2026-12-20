@@ -148,6 +148,8 @@ export const trialsPool610: TrialInput[] = [
   },
   {
     ...trial("trial-walc", "NCT02107066", "PMC10417064", "paper-cartmel-walc-exercise-biomarkers-os-ovarian-2023"),
+    keyPapers: ["paper-cartmel-walc-exercise-biomarkers-os-ovarian-2023", "paper-walc-exercise-neuropathy"],
+    links: [registry("NCT02107066"), article("PMC10417064"), { label: "PubMed Central (neuropathy report)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10394582/" }],
     name: "WALC", status: "completed", yearReported: 2023,
     sponsor: "Yale University", enrolled: 144,
     enrolledBasis: "randomised",

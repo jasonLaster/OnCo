@@ -2,34 +2,6 @@ import type { TrialInput, PaperInput } from "@/lib/schema";
 
 export const trialsPool614: TrialInput[] = [
   {
-    "id": "nct02107066",
-    "kind": "trial",
-    "name": "Women's Activity and Lifestyle Study in Connecticut",
-    "nct": "NCT02107066",
-    "phase": "3",
-    "setting": "Women's Activity and Lifestyle Study in Connecticut",
-    "keyPapers": [
-      "paper-walc-exercise-neuropathy"
-    ],
-    "cancers": [
-      "ovarian"
-    ],
-    "drugs": [],
-    "asOf": "2026-12-20",
-    "tldr": "Women who exercised reported fewer nerve symptoms after chemotherapy for ovarian cancer.",
-    "summary": "Among 134 women who had chemotherapy, the difference in symptom change at six months was -1.6 points for exercise versus weekly health education calls. The 95% confidence interval was -3.1 to -0.2 points.",
-    "links": [
-      {
-        "label": "ClinicalTrials.gov",
-        "url": "https://clinicaltrials.gov/study/NCT02107066"
-      },
-      {
-        "label": "Full text",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10394582/"
-      }
-    ]
-  },
-  {
     "id": "nct04688931",
     "kind": "trial",
     "name": "A Phase 3 Study of UGN-102 for Low-Grade Intermediate-Risk Non-Muscle Invasive Bladder Cancer",
@@ -191,7 +163,7 @@ export const papersPool614: PaperInput[] = [
     "paperType": "rct",
     "studyRole": "secondary-analysis",
     "trials": [
-      "nct02107066"
+      "trial-walc"
     ],
     "registrations": [
       {

@@ -9,7 +9,7 @@ export const tasukiTrial: TrialInput = {
   kind: "trial", id: "tasuki-52", name: "TASUKI-52", nct: "NCT03117049", asOf,
   phase: "3", status: "positive", sponsor: "Ono Pharmaceutical Co., Ltd.", enrolled: 550,
   enrolledBasis: "randomised", cancers: ["nsclc"], drugs: tasuki,
-  keyPapers: ["paper-tasuki-52-four-years"],
+  keyPapers: ["paper-tasuki-52-four-years", "paper-tasuki-52-updated-os"],
   setting: "First treatment for advanced or recurrent non-squamous non-small-cell lung cancer",
   tldr: "Adding nivolumab to chemotherapy and bevacizumab delayed cancer growth. More people were alive four years later.",
   summary: "TASUKI-52 randomly assigned 550 people in Japan, South Korea and Taiwan to nivolumab or placebo with carboplatin, paclitaxel and bevacizumab. Participants had stage IIIB, stage IV or recurrent disease unsuitable for definitive radiotherapy. The trial excluded sensitising EGFR, ALK and ROS1 alterations. Independent reviewers assessed progression for the primary endpoint. They stopped reviewing scans after three years. The final update used the investigators’ assessments.",

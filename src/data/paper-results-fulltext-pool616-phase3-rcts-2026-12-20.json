@@ -1,0 +1,1796 @@
+{
+  "37604981": [
+    {
+      "id": "37604981-int-os-hr",
+      "cohort": "p616-bright-int-fas",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "BRIGHT AML 1019 intensive study, untreated acute myeloid leukaemia eligible for intensive chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 404,
+      "nEvents": 178,
+      "group": "Glasdegib plus cytarabine and daunorubicin",
+      "referenceGroup": "Placebo plus cytarabine and daunorubicin",
+      "measure": "hazard-ratio",
+      "estimate": 1.05,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.782,
+        "upper": 1.408
+      },
+      "hypothesisTest": {
+        "testType": "superiority",
+        "pValue": 0.749,
+        "sidedness": "two-sided"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10539167/",
+        "location": "Results › Efficacy › Intensive study",
+        "text": "Median (range) follow-up for OS, which included all patients, was 12.7 (0.2–28.8) months in the glasdegib arm and 12.2 (0.3–29.1) months in the placebo arm. OS (unstratified) was similar between arms (HR 1.05 [95% CI: 0.782–1.408]; two-sided p = 0.749) (Fig. 3A)"
+      },
+      "context": {
+        "location": "Results › Patients and treatment; Results › Safety and tolerability",
+        "text": "404 patients were randomized and 399 received treatment in the intensive study… A total of 178 (44.1%) patients in the intensive study and 230 (70.8%) in the non-intensive study died."
+      }
+    },
+    {
+      "id": "37604981-int-cr",
+      "cohort": "p616-bright-int-fas",
+      "kind": "observed-proportion",
+      "endpoint": "Complete remission",
+      "endpointType": "clinical",
+      "population": "BRIGHT AML 1019 intensive study, untreated acute myeloid leukaemia eligible for intensive chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Best overall response per 2017 ELN recommendations",
+      "groups": [
+        {
+          "group": "Glasdegib plus cytarabine and daunorubicin",
+          "numerator": 99,
+          "denominator": 201,
+          "percent": 49.3
+        },
+        {
+          "group": "Placebo plus cytarabine and daunorubicin",
+          "numerator": 96,
+          "denominator": 203,
+          "percent": 47.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10539167/",
+        "location": "Results › Efficacy › Intensive study",
+        "text": "Similar percentages of patients in the glasdegib versus placebo arms achieved CR (49.3% [n = 99/201] vs. 47.3% [n = 96/203])"
+      }
+    },
+    {
+      "id": "37604981-int-crmrd-cr-or",
+      "cohort": "p616-bright-int-fas",
+      "kind": "relative-effect",
+      "endpoint": "Complete remission including MRD-negative complete remission",
+      "endpointType": "clinical",
+      "population": "BRIGHT AML 1019 intensive study, untreated acute myeloid leukaemia eligible for intensive chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 404,
+      "group": "Glasdegib plus cytarabine and daunorubicin",
+      "referenceGroup": "Placebo plus cytarabine and daunorubicin",
+      "measure": "odds-ratio",
+      "estimate": 1.068,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.711,
+        "upper": 1.605
+      },
+      "hypothesisTest": {
+        "testType": "superiority",
+        "pValue": 0.754,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10539167/",
+        "location": "Table 2",
+        "text": "Odds ratio (95% CI); p-value e | 1.068 (0.711–1.605); p = 0.754 | NA"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Intensive study (N = 404) | Non-intensive study (N = 325)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "CRMRD-neg + CR | 109 (54.2) | 47.1–61.3 | 107 (52.7) | 45.6–59.7 | NA | NA | NA | NA"
+      }
+    },
+    {
+      "id": "37604981-int-os-interm-hr",
+      "cohort": "p616-bright-int-fas",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "BRIGHT AML 1019 intensive study, untreated acute myeloid leukaemia with intermediate ELN risk",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 322,
+      "subgroup": {
+        "definition": "Intermediate ELN risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "group": "Glasdegib plus cytarabine and daunorubicin",
+      "referenceGroup": "Placebo plus cytarabine and daunorubicin",
+      "measure": "hazard-ratio",
+      "estimate": 1.78,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.041,
+        "upper": 3.045
+      },
+      "hypothesisTest": {
+        "testType": "superiority",
+        "pValue": 0.033,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10539167/",
+        "location": "Results › Efficacy › Intensive study",
+        "text": "OS (unstratified) was similar between arms (HR 1.05 [95% CI: 0.782–1.408]; two-sided p = 0.749) (Fig. 3A), but favored placebo for patients with intermediate ELN risk (HR 1.78 [95% CI: 1.041–3.045]; two-sided p = 0.033) and Asian patients (HR 2.74 [95% CI: 1.365–5.509]; two-sided p = 0.003)"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Intermediate | 161 (80.1) | 161 (79.3) | 322 (79.7) | 123 (75.5) | 124 (76.5) | 247 (76.0)"
+      }
+    },
+    {
+      "id": "37604981-int-os-asian-hr",
+      "cohort": "p616-bright-int-fas",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "BRIGHT AML 1019 intensive study, Asian patients with untreated acute myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 123,
+      "subgroup": {
+        "definition": "Asian patients",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "group": "Glasdegib plus cytarabine and daunorubicin",
+      "referenceGroup": "Placebo plus cytarabine and daunorubicin",
+      "measure": "hazard-ratio",
+      "estimate": 2.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.365,
+        "upper": 5.509
+      },
+      "hypothesisTest": {
+        "testType": "superiority",
+        "pValue": 0.003,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10539167/",
+        "location": "Results › Efficacy › Intensive study",
+        "text": "OS (unstratified) was similar between arms (HR 1.05 [95% CI: 0.782–1.408]; two-sided p = 0.749) (Fig. 3A), but favored placebo for patients with intermediate ELN risk (HR 1.78 [95% CI: 1.041–3.045]; two-sided p = 0.033) and Asian patients (HR 2.74 [95% CI: 1.365–5.509]; two-sided p = 0.003)"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Asian | 66 (32.8) | 57 (28.1) | 123 (30.4) | 51 (31.3) | 44 (27.2) | 95 (29.2)"
+      }
+    },
+    {
+      "id": "37604981-int-g34-teae",
+      "cohort": "p616-bright-int-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Maximum grade 3 or 4 treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "BRIGHT AML 1019 intensive study safety population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "All-causality treatment-emergent adverse events in treated patients",
+      "groups": [
+        {
+          "group": "Glasdegib plus cytarabine and daunorubicin",
+          "numerator": 173,
+          "denominator": 198,
+          "percent": 87.4
+        },
+        {
+          "group": "Placebo plus cytarabine and daunorubicin",
+          "numerator": 169,
+          "denominator": 201,
+          "percent": 84.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10539167/",
+        "location": "Supplementary Information, Supplementary Table S2 (PDF page 4)",
+        "text": "Patients with maximum grade 3/4 TEAEs  173 (87.4)  169 (84.1)  342 (85.7)  106 (65.4)  100 (62.5)  206 (64.0)"
+      },
+      "context": {
+        "location": "Supplementary Information, Supplementary Table S2 (PDF page 4)",
+        "text": "n (%)  (n = 198)  (n = 201)  (N = 399)  (n = 162)  (n = 160)  (N = 322)"
+      }
+    },
+    {
+      "id": "37604981-int-ae-disc",
+      "cohort": "p616-bright-int-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-emergent adverse events leading to permanent discontinuation of any study intervention",
+      "endpointType": "safety",
+      "population": "BRIGHT AML 1019 intensive study safety population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "All-causality treatment-emergent adverse events leading to permanent discontinuation",
+      "groups": [
+        {
+          "group": "Glasdegib plus cytarabine and daunorubicin",
+          "numerator": 26,
+          "denominator": 198,
+          "percent": 13.1
+        },
+        {
+          "group": "Placebo plus cytarabine and daunorubicin",
+          "numerator": 29,
+          "denominator": 201,
+          "percent": 14.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10539167/",
+        "location": "Supplementary Information, Supplementary Table S2 (PDF page 4)",
+        "text": "Patients with TEAEs leading to permanent  26 (13.1)  29 (14.4)  55 (13.8)  67 (41.4)  63 (39.4)  130 (40.4)"
+      },
+      "context": {
+        "location": "Supplementary Information, Supplementary Table S2 (PDF page 4)",
+        "text": "n (%)  (n = 198)  (n = 201)  (N = 399)  (n = 162)  (n = 160)  (N = 322)"
+      }
+    },
+    {
+      "id": "37604981-nonint-os-hr",
+      "cohort": "p616-bright-nonint-fas",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "BRIGHT AML 1019 non-intensive study, untreated acute myeloid leukaemia ineligible for intensive chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 325,
+      "nEvents": 230,
+      "group": "Glasdegib plus azacitidine",
+      "referenceGroup": "Placebo plus azacitidine",
+      "measure": "hazard-ratio",
+      "estimate": 0.99,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.768,
+        "upper": 1.289
+      },
+      "hypothesisTest": {
+        "testType": "superiority",
+        "pValue": 0.969,
+        "sidedness": "two-sided"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10539167/",
+        "location": "Results › Efficacy › Non-intensive study",
+        "text": "Median (range) follow-up for OS, which included all patients, was 10.0 (0.2–36.1) months in the glasdegib arm and 9.7 (0.3–29.3) months in the placebo arm. OS (unstratified) was similar in both arms (HR 0.99 [95% CI 0.768–1.289]; two-sided p = 0.969) (Fig. 3B)."
+      },
+      "context": {
+        "location": "Results › Patients and treatment; Results › Safety and tolerability",
+        "text": "325 were randomized and 322 received treatment in the non-intensive study… A total of 178 (44.1%) patients in the intensive study and 230 (70.8%) in the non-intensive study died."
+      }
+    },
+    {
+      "id": "37604981-nonint-cr",
+      "cohort": "p616-bright-nonint-fas",
+      "kind": "observed-proportion",
+      "endpoint": "Complete remission",
+      "endpointType": "clinical",
+      "population": "BRIGHT AML 1019 non-intensive study, untreated acute myeloid leukaemia ineligible for intensive chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Best overall response per 2017 ELN recommendations",
+      "groups": [
+        {
+          "group": "Glasdegib plus azacitidine",
+          "numerator": 32,
+          "denominator": 163,
+          "percent": 19.6
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "numerator": 21,
+          "denominator": 162,
+          "percent": 13.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10539167/",
+        "location": "Results › Efficacy › Non-intensive study",
+        "text": "CR occurred in 19.6% (n = 32/163) of patients in the glasdegib arm and 13.0% (n = 21/162) in the placebo arm (Table 2)."
+      }
+    },
+    {
+      "id": "37604981-nonint-cr-cri-or",
+      "cohort": "p616-bright-nonint-fas",
+      "kind": "relative-effect",
+      "endpoint": "Complete remission including CRMRD-neg, CRh or CRi",
+      "endpointType": "clinical",
+      "population": "BRIGHT AML 1019 non-intensive study, untreated acute myeloid leukaemia ineligible for intensive chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 325,
+      "group": "Glasdegib plus azacitidine",
+      "referenceGroup": "Placebo plus azacitidine",
+      "measure": "odds-ratio",
+      "estimate": 1.767,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.037,
+        "upper": 3.013
+      },
+      "hypothesisTest": {
+        "testType": "superiority",
+        "pValue": 0.036,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10539167/",
+        "location": "Results › Efficacy › Non-intensive study",
+        "text": "The probability of achieving CRMRD-neg, CR, CRh, or CRi favored glasdegib when stratified by age and ELN risk (odds ratio 1.767 [95% CI: 1.037–3.013]; two-sided p = 0.036; Table 2)."
+      },
+      "context": {
+        "location": "Results › Patients and treatment",
+        "text": "325 were randomized and 322 received treatment in the non-intensive study"
+      }
+    },
+    {
+      "id": "37604981-nonint-g34-teae",
+      "cohort": "p616-bright-nonint-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Maximum grade 3 or 4 treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "BRIGHT AML 1019 non-intensive study safety population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "All-causality treatment-emergent adverse events in treated patients",
+      "groups": [
+        {
+          "group": "Glasdegib plus azacitidine",
+          "numerator": 106,
+          "denominator": 162,
+          "percent": 65.4
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "numerator": 100,
+          "denominator": 160,
+          "percent": 62.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10539167/",
+        "location": "Supplementary Information, Supplementary Table S2 (PDF page 4)",
+        "text": "Patients with maximum grade 3/4 TEAEs  173 (87.4)  169 (84.1)  342 (85.7)  106 (65.4)  100 (62.5)  206 (64.0)"
+      },
+      "context": {
+        "location": "Supplementary Information, Supplementary Table S2 (PDF page 4)",
+        "text": "n (%)  (n = 198)  (n = 201)  (N = 399)  (n = 162)  (n = 160)  (N = 322)"
+      }
+    },
+    {
+      "id": "37604981-nonint-ae-disc",
+      "cohort": "p616-bright-nonint-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-emergent adverse events leading to permanent discontinuation of any study intervention",
+      "endpointType": "safety",
+      "population": "BRIGHT AML 1019 non-intensive study safety population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "All-causality treatment-emergent adverse events leading to permanent discontinuation",
+      "groups": [
+        {
+          "group": "Glasdegib plus azacitidine",
+          "numerator": 67,
+          "denominator": 162,
+          "percent": 41.4
+        },
+        {
+          "group": "Placebo plus azacitidine",
+          "numerator": 63,
+          "denominator": 160,
+          "percent": 39.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10539167/",
+        "location": "Supplementary Information, Supplementary Table S2 (PDF page 4)",
+        "text": "Patients with TEAEs leading to permanent  26 (13.1)  29 (14.4)  55 (13.8)  67 (41.4)  63 (39.4)  130 (40.4)"
+      },
+      "context": {
+        "location": "Supplementary Information, Supplementary Table S2 (PDF page 4)",
+        "text": "n (%)  (n = 198)  (n = 201)  (N = 399)  (n = 162)  (n = 160)  (N = 322)"
+      }
+    }
+  ],
+  "37641544": [
+    {
+      "id": "37641544-os-hr",
+      "cohort": "p484-tasuki",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "TASUKI-52, untreated advanced or recurrent non-squamous non-small-cell lung cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 550,
+      "followUp": {
+        "value": 19.4,
+        "unit": "months",
+        "statistic": "minimum"
+      },
+      "maturity": {
+        "final": false
+      },
+      "group": "Nivolumab with carboplatin, paclitaxel and bevacizumab",
+      "referenceGroup": "Placebo with carboplatin, paclitaxel and bevacizumab",
+      "measure": "hazard-ratio",
+      "estimate": 0.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.58,
+        "upper": 0.94
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501244/",
+        "location": "RESULTS",
+        "text": "The HR was 0.74 (95% CI 0.58–0.94), which corresponds to a 26% lower risk of death for nivolumab relative to placebo."
+      },
+      "context": {
+        "location": "MATERIAL AND METHODS",
+        "text": "Overall, 550 patients (275 per arm) 3 were randomized to the nivolumab arm (360 mg) or the placebo arm… Only data for OS were analyzed through to the cutoff date of February 10, 2021 (minimum follow‐up, 19.4 months) using the intention‐to‐treat analysis set."
+      }
+    },
+    {
+      "id": "37641544-os-median",
+      "cohort": "p484-tasuki",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "TASUKI-52, untreated advanced or recurrent non-squamous non-small-cell lung cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 550,
+      "followUp": {
+        "value": 19.4,
+        "unit": "months",
+        "statistic": "minimum"
+      },
+      "maturity": {
+        "final": false
+      },
+      "groups": [
+        {
+          "group": "Nivolumab with carboplatin, paclitaxel and bevacizumab",
+          "median": 30.8,
+          "n": 275,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 26.8,
+            "upper": 34.7
+          }
+        },
+        {
+          "group": "Placebo with carboplatin, paclitaxel and bevacizumab",
+          "median": 24.7,
+          "n": 275,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 20.9,
+            "upper": 28.3
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501244/",
+        "location": "RESULTS",
+        "text": "A total of 120 of 275 (43.6%) events in the nivolumab arm and 150 of 275 (54.5%) events in the placebo arm were observed by the data cutoff. The median OS was 30.8 (95% CI 26.8–34.7) months at the data cutoff for patients in the nivolumab arm compared with 24.7 (95% CI 20.9–28.3) months for patients allocated to placebo (Figure 1)."
+      },
+      "context": {
+        "location": "MATERIAL AND METHODS",
+        "text": "Overall, 550 patients (275 per arm) 3 were randomized to the nivolumab arm (360 mg) or the placebo arm… Only data for OS were analyzed through to the cutoff date of February 10, 2021 (minimum follow‐up, 19.4 months) using the intention‐to‐treat analysis set."
+      }
+    },
+    {
+      "id": "37641544-os-12m",
+      "cohort": "p484-tasuki",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "TASUKI-52, untreated advanced or recurrent non-squamous non-small-cell lung cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "followUp": {
+        "value": 19.4,
+        "unit": "months",
+        "statistic": "minimum"
+      },
+      "maturity": {
+        "final": false
+      },
+      "groups": [
+        {
+          "group": "Nivolumab with carboplatin, paclitaxel and bevacizumab",
+          "percent": 81.3,
+          "n": 275
+        },
+        {
+          "group": "Placebo with carboplatin, paclitaxel and bevacizumab",
+          "percent": 76.3,
+          "n": 275
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501244/",
+        "location": "RESULTS",
+        "text": "The estimated OS was 81.3% in the nivolumab arm vs. 76.3% in the placebo arm at 12 months, with corresponding values of 69.0% and 61.9% at 18 months."
+      },
+      "context": {
+        "location": "MATERIAL AND METHODS",
+        "text": "Overall, 550 patients (275 per arm) 3 were randomized to the nivolumab arm (360 mg) or the placebo arm… Only data for OS were analyzed through to the cutoff date of February 10, 2021 (minimum follow‐up, 19.4 months) using the intention‐to‐treat analysis set."
+      }
+    },
+    {
+      "id": "37641544-os-18m",
+      "cohort": "p484-tasuki",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "TASUKI-52, untreated advanced or recurrent non-squamous non-small-cell lung cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 18,
+        "unit": "months"
+      },
+      "followUp": {
+        "value": 19.4,
+        "unit": "months",
+        "statistic": "minimum"
+      },
+      "maturity": {
+        "final": false
+      },
+      "groups": [
+        {
+          "group": "Nivolumab with carboplatin, paclitaxel and bevacizumab",
+          "percent": 69.0,
+          "n": 275
+        },
+        {
+          "group": "Placebo with carboplatin, paclitaxel and bevacizumab",
+          "percent": 61.9,
+          "n": 275
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501244/",
+        "location": "RESULTS",
+        "text": "The estimated OS was 81.3% in the nivolumab arm vs. 76.3% in the placebo arm at 12 months, with corresponding values of 69.0% and 61.9% at 18 months."
+      },
+      "context": {
+        "location": "MATERIAL AND METHODS",
+        "text": "Overall, 550 patients (275 per arm) 3 were randomized to the nivolumab arm (360 mg) or the placebo arm… Only data for OS were analyzed through to the cutoff date of February 10, 2021 (minimum follow‐up, 19.4 months) using the intention‐to‐treat analysis set."
+      }
+    },
+    {
+      "id": "37641544-os-pdl1-low-hr",
+      "cohort": "p616-tasuki-pdl1-low",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "TASUKI-52, untreated advanced or recurrent non-squamous non-small-cell lung cancer with tumour PD-L1 below 1% or indeterminate",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "definition": "Tumour PD-L1 expression below 1% or indeterminate",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "group": "Nivolumab with carboplatin, paclitaxel and bevacizumab",
+      "referenceGroup": "Placebo with carboplatin, paclitaxel and bevacizumab",
+      "measure": "hazard-ratio",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.58,
+        "upper": 1.21
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501244/",
+        "location": "RESULTS",
+        "text": "When patients were divided into three categories according to tumor expression levels of PD‐L1, the nivolumab arm had a numerically longer median OS for each category vs. the placebo arm (<1%/indeterminate: 31.0 vs. 22.8 months; 1%–49%: 30.8 vs. 22.7 months; ≥50%: 31.2 vs. 26.6 months; Figure 3). In these three subgroups, the HRs (95% CI) were 0.84 (95% CI 0.58–1.21), 0.59 (95% CI 0.38–0.90), and 0.83 (95% CI 0.51–1.34), respectively."
+      },
+      "context": {
+        "location": "TABLE 1",
+        "text": "<1%/indeterminate c | 120 (43.6) | 120 (43.6)"
+      }
+    },
+    {
+      "id": "37641544-os-pdl1-mid-hr",
+      "cohort": "p616-tasuki-pdl1-mid",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "TASUKI-52, untreated advanced or recurrent non-squamous non-small-cell lung cancer with tumour PD-L1 1% to 49%",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "definition": "Tumour PD-L1 expression 1% to 49%",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "group": "Nivolumab with carboplatin, paclitaxel and bevacizumab",
+      "referenceGroup": "Placebo with carboplatin, paclitaxel and bevacizumab",
+      "measure": "hazard-ratio",
+      "estimate": 0.59,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.38,
+        "upper": 0.9
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501244/",
+        "location": "RESULTS",
+        "text": "When patients were divided into three categories according to tumor expression levels of PD‐L1, the nivolumab arm had a numerically longer median OS for each category vs. the placebo arm (<1%/indeterminate: 31.0 vs. 22.8 months; 1%–49%: 30.8 vs. 22.7 months; ≥50%: 31.2 vs. 26.6 months; Figure 3). In these three subgroups, the HRs (95% CI) were 0.84 (95% CI 0.58–1.21), 0.59 (95% CI 0.38–0.90), and 0.83 (95% CI 0.51–1.34), respectively."
+      },
+      "context": {
+        "location": "TABLE 1",
+        "text": "1%–49% | 82 (29.8) | 81 (29.5)"
+      }
+    },
+    {
+      "id": "37641544-os-pdl1-high-hr",
+      "cohort": "p616-tasuki-pdl1-high",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "TASUKI-52, untreated advanced or recurrent non-squamous non-small-cell lung cancer with tumour PD-L1 50% or higher",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "definition": "Tumour PD-L1 expression 50% or higher",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "group": "Nivolumab with carboplatin, paclitaxel and bevacizumab",
+      "referenceGroup": "Placebo with carboplatin, paclitaxel and bevacizumab",
+      "measure": "hazard-ratio",
+      "estimate": 0.83,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.51,
+        "upper": 1.34
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10501244/",
+        "location": "RESULTS",
+        "text": "When patients were divided into three categories according to tumor expression levels of PD‐L1, the nivolumab arm had a numerically longer median OS for each category vs. the placebo arm (<1%/indeterminate: 31.0 vs. 22.8 months; 1%–49%: 30.8 vs. 22.7 months; ≥50%: 31.2 vs. 26.6 months; Figure 3). In these three subgroups, the HRs (95% CI) were 0.84 (95% CI 0.58–1.21), 0.59 (95% CI 0.38–0.90), and 0.83 (95% CI 0.51–1.34), respectively."
+      },
+      "context": {
+        "location": "TABLE 1",
+        "text": "≥50% | 73 (26.5) | 74 (26.9)"
+      }
+    }
+  ],
+  "37651676": [
+    {
+      "id": "37651676-orr-or",
+      "cohort": "p616-pivot-itt",
+      "kind": "relative-effect",
+      "endpoint": "Objective response rate per BICR",
+      "endpointType": "clinical",
+      "population": "PIVOT IO 001, previously untreated unresectable or metastatic melanoma (ORR population with at least 6 months follow-up)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "group": "Bempegaldesleukin plus nivolumab",
+      "referenceGroup": "Nivolumab",
+      "measure": "odds-ratio",
+      "estimate": 0.66,
+      "confidenceInterval": {
+        "levelPercent": 99.9,
+        "lower": 0.35,
+        "upper": 1.24
+      },
+      "hypothesisTest": {
+        "testType": "superiority",
+        "pValue": 0.0311,
+        "sidedness": "two-sided"
+      },
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10602507/",
+        "location": "RESULTS › Efficacy",
+        "text": "The ORR per BICR was 27.7% (95% CI, 22.4 to 33.4) with BEMPEG plus NIVO and 36.0% (95% CI, 30.3 to 42.0) with NIVO (OR, 0.66; 99.9% CI, 0.35 to 1.24; P = .0311; Table 2; Appendix Fig A1, online only)."
+      }
+    },
+    {
+      "id": "37651676-orr-rate",
+      "cohort": "p616-pivot-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate per BICR",
+      "endpointType": "clinical",
+      "population": "PIVOT IO 001, previously untreated unresectable or metastatic melanoma (ORR population with at least 6 months follow-up)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "assessment": "Blinded independent central review per RECIST 1.1",
+      "groups": [
+        {
+          "group": "Bempegaldesleukin plus nivolumab",
+          "percent": 27.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 22.4,
+            "upper": 33.4
+          }
+        },
+        {
+          "group": "Nivolumab",
+          "percent": 36.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 30.3,
+            "upper": 42.0
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10602507/",
+        "location": "RESULTS › Efficacy",
+        "text": "The ORR per BICR was 27.7% (95% CI, 22.4 to 33.4) with BEMPEG plus NIVO and 36.0% (95% CI, 30.3 to 42.0) with NIVO (OR, 0.66; 99.9% CI, 0.35 to 1.24; P = .0311; Table 2; Appendix Fig A1, online only)."
+      }
+    },
+    {
+      "id": "37651676-pfs-hr",
+      "cohort": "p616-pivot-itt",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival per BICR",
+      "endpointType": "clinical",
+      "population": "PIVOT IO 001, previously untreated unresectable or metastatic melanoma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 783,
+      "followUp": {
+        "value": 11.6,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "maturity": {
+        "final": true
+      },
+      "group": "Bempegaldesleukin plus nivolumab",
+      "referenceGroup": "Nivolumab",
+      "measure": "hazard-ratio",
+      "estimate": 1.09,
+      "confidenceInterval": {
+        "levelPercent": 97,
+        "lower": 0.88,
+        "upper": 1.35
+      },
+      "hypothesisTest": {
+        "testType": "superiority",
+        "pValue": 0.3988
+      },
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "PD-L1 status",
+          "BRAF status",
+          "AJCC M stage"
+        ]
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10602507/",
+        "location": "RESULTS › Efficacy",
+        "text": "The median PFS per BICR was 4.17 months (95% CI, 3.52 to 5.55) with BEMPEG plus NIVO and 4.99 months (95% CI, 4.14 to 7.82) with NIVO (HR, 1.09; 97% CI, 0.88 to 1.35; P = .3988)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Between October 10, 2018, and December 17, 2021, 783 patients at 170 sites in 26 countries were randomly assigned to receive either BEMPEG plus NIVO (391 patients) or NIVO monotherapy (392 patients; Fig 1)… At data cutoff (February 1, 2022), the median follow-up was 11.6 months (range, –0.90 to 37.4; calculated relative to the last patient last visit date of November 19, 2021) and 19.3 months (range, 6.0-37.4) for the ITT and ORR populations, respectively."
+      }
+    },
+    {
+      "id": "37651676-pfs-median",
+      "cohort": "p616-pivot-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival per BICR",
+      "endpointType": "clinical",
+      "population": "PIVOT IO 001, previously untreated unresectable or metastatic melanoma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 783,
+      "followUp": {
+        "value": 11.6,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "maturity": {
+        "final": true
+      },
+      "groups": [
+        {
+          "group": "Bempegaldesleukin plus nivolumab",
+          "median": 4.17,
+          "n": 391,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.52,
+            "upper": 5.55
+          }
+        },
+        {
+          "group": "Nivolumab",
+          "median": 4.99,
+          "n": 392,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.14,
+            "upper": 7.82
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10602507/",
+        "location": "RESULTS › Efficacy",
+        "text": "The median PFS per BICR was 4.17 months (95% CI, 3.52 to 5.55) with BEMPEG plus NIVO and 4.99 months (95% CI, 4.14 to 7.82) with NIVO (HR, 1.09; 97% CI, 0.88 to 1.35; P = .3988)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Between October 10, 2018, and December 17, 2021, 783 patients at 170 sites in 26 countries were randomly assigned to receive either BEMPEG plus NIVO (391 patients) or NIVO monotherapy (392 patients; Fig 1)… At data cutoff (February 1, 2022), the median follow-up was 11.6 months (range, –0.90 to 37.4; calculated relative to the last patient last visit date of November 19, 2021) and 19.3 months (range, 6.0-37.4) for the ITT and ORR populations, respectively."
+      }
+    },
+    {
+      "id": "37651676-os-hr",
+      "cohort": "p616-pivot-itt",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "PIVOT IO 001, previously untreated unresectable or metastatic melanoma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 783,
+      "followUp": {
+        "value": 11.6,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "maturity": {
+        "final": false
+      },
+      "group": "Bempegaldesleukin plus nivolumab",
+      "referenceGroup": "Nivolumab",
+      "measure": "hazard-ratio",
+      "estimate": 0.94,
+      "confidenceInterval": {
+        "levelPercent": 99.929,
+        "lower": 0.59,
+        "upper": 1.48
+      },
+      "hypothesisTest": {
+        "testType": "superiority",
+        "pValue": 0.6361
+      },
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "PD-L1 status",
+          "BRAF status",
+          "AJCC M stage"
+        ]
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10602507/",
+        "location": "RESULTS › Efficacy",
+        "text": "The median OS was 29.67 months (95% CI, 22.14 to NR) with BEMPEG plus NIVO and 28.88 months (95% CI, 21.32 to NR) with NIVO (HR, 0.94; 99.929% CI, 0.59 to 1.48; P = .6361)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Between October 10, 2018, and December 17, 2021, 783 patients at 170 sites in 26 countries were randomly assigned to receive either BEMPEG plus NIVO (391 patients) or NIVO monotherapy (392 patients; Fig 1)… At data cutoff (February 1, 2022), the median follow-up was 11.6 months (range, –0.90 to 37.4; calculated relative to the last patient last visit date of November 19, 2021) and 19.3 months (range, 6.0-37.4) for the ITT and ORR populations, respectively."
+      }
+    },
+    {
+      "id": "37651676-os-median",
+      "cohort": "p616-pivot-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "PIVOT IO 001, previously untreated unresectable or metastatic melanoma",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 783,
+      "followUp": {
+        "value": 11.6,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "maturity": {
+        "final": false
+      },
+      "groups": [
+        {
+          "group": "Bempegaldesleukin plus nivolumab",
+          "median": 29.67,
+          "n": 391,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 22.14,
+            "upper": "not-reached"
+          }
+        },
+        {
+          "group": "Nivolumab",
+          "median": 28.88,
+          "n": 392,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 21.32,
+            "upper": "not-reached"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10602507/",
+        "location": "RESULTS › Efficacy",
+        "text": "The median OS was 29.67 months (95% CI, 22.14 to NR) with BEMPEG plus NIVO and 28.88 months (95% CI, 21.32 to NR) with NIVO (HR, 0.94; 99.929% CI, 0.59 to 1.48; P = .6361)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "Between October 10, 2018, and December 17, 2021, 783 patients at 170 sites in 26 countries were randomly assigned to receive either BEMPEG plus NIVO (391 patients) or NIVO monotherapy (392 patients; Fig 1)… At data cutoff (February 1, 2022), the median follow-up was 11.6 months (range, –0.90 to 37.4; calculated relative to the last patient last visit date of November 19, 2021) and 19.3 months (range, 6.0-37.4) for the ITT and ORR populations, respectively."
+      }
+    },
+    {
+      "id": "37651676-g34-trae",
+      "cohort": "p616-pivot-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "endpointType": "safety",
+      "population": "PIVOT IO 001 safety population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-related adverse events graded per CTCAE version 5.0",
+      "groups": [
+        {
+          "group": "Bempegaldesleukin plus nivolumab",
+          "percent": 21.7,
+          "denominator": 387
+        },
+        {
+          "group": "Nivolumab",
+          "percent": 11.5,
+          "denominator": 382
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10602507/",
+        "location": "RESULTS › Safety",
+        "text": "In patients who received BEMPEG plus NIVO versus those who received NIVO, treatment-related AEs (TRAEs) occurred in 88.6% and 69.1% and grade 3/4 TRAEs were 21.7% and 11.5%, respectively."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "A total of 387 of 391 patents in the BEMPEG plus NIVO arm and 382 of 392 in the NIVO arm received ≥1 dose of study treatment, which represent the safety populations (Fig 1)."
+      }
+    },
+    {
+      "id": "37651676-g34-ae-any",
+      "cohort": "p616-pivot-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 any-cause adverse events",
+      "endpointType": "safety",
+      "population": "PIVOT IO 001 safety population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Any-cause adverse events during treatment graded per CTCAE version 5.0",
+      "groups": [
+        {
+          "group": "Bempegaldesleukin plus nivolumab",
+          "percent": 39.8,
+          "denominator": 387
+        },
+        {
+          "group": "Nivolumab",
+          "percent": 32.2,
+          "denominator": 382
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10602507/",
+        "location": "RESULTS › Safety",
+        "text": "Any grade AEs of any cause during treatment occurred in 95.3% of the patients who received BEMPEG plus NIVO and in 91.9% of those who received NIVO; grade 3/4 AEs of any cause occurred in 39.8% and 32.2%, respectively (Table 3)."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "A total of 387 of 391 patents in the BEMPEG plus NIVO arm and 382 of 392 in the NIVO arm received ≥1 dose of study treatment, which represent the safety populations (Fig 1)."
+      }
+    },
+    {
+      "id": "37651676-trae-disc",
+      "cohort": "p616-pivot-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-related adverse events leading to discontinuation",
+      "endpointType": "safety",
+      "population": "PIVOT IO 001 safety population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Discontinuation due to treatment-related adverse events",
+      "groups": [
+        {
+          "group": "Bempegaldesleukin plus nivolumab",
+          "numerator": 39,
+          "denominator": 387,
+          "percent": 10.1
+        },
+        {
+          "group": "Nivolumab",
+          "numerator": 26,
+          "denominator": 382,
+          "percent": 6.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10602507/",
+        "location": "RESULTS › Safety",
+        "text": "In the combination arm, TRAEs led to discontinuations in 39 patients (10.1%), of which 35 (89.7%) were BEMPEG discontinuations. In the NIVO monotherapy arm, 26 patients (6.8%) discontinued because of TRAEs."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "A total of 387 of 391 patents in the BEMPEG plus NIVO arm and 382 of 392 in the NIVO arm received ≥1 dose of study treatment, which represent the safety populations (Fig 1)."
+      }
+    },
+    {
+      "id": "37651676-ae-disc-any",
+      "cohort": "p616-pivot-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Any-cause adverse events leading to discontinuation of any trial drug",
+      "endpointType": "safety",
+      "population": "PIVOT IO 001 safety population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Discontinuation of any trial drug due to adverse events of any cause",
+      "groups": [
+        {
+          "group": "Bempegaldesleukin plus nivolumab",
+          "percent": 15.0,
+          "denominator": 387
+        },
+        {
+          "group": "Nivolumab",
+          "percent": 11.8,
+          "denominator": 382
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10602507/",
+        "location": "RESULTS › Safety",
+        "text": "AEs of any cause led to the discontinuation of any trial drug in 15.0% of patients in the combination arm (13.7% discontinued BEMPEG and continued with NIVO monotherapy) and in 11.8% of the patients treated with NIVO monotherapy."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "A total of 387 of 391 patents in the BEMPEG plus NIVO arm and 382 of 392 in the NIVO arm received ≥1 dose of study treatment, which represent the safety populations (Fig 1)."
+      }
+    },
+    {
+      "id": "37651676-g34-ice",
+      "cohort": "p616-pivot-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or 4 ischaemic cerebrovascular events",
+      "endpointType": "safety",
+      "population": "PIVOT IO 001 safety population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Ischemic cerebrovascular events graded per CTCAE version 5.0",
+      "groups": [
+        {
+          "group": "Bempegaldesleukin plus nivolumab",
+          "numerator": 5,
+          "denominator": 387,
+          "percent": 1.3
+        },
+        {
+          "group": "Nivolumab",
+          "numerator": 2,
+          "denominator": 382,
+          "percent": 0.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10602507/",
+        "location": "RESULTS › Safety",
+        "text": "In total, 10 patients (2.6%) in the combination arm and three patients (0.8%) in the NIVO arm experienced an ICE of any grade; grade 3/4 events of ICEs occurred in five patients (1.3%) and two patients (0.5%), respectively."
+      },
+      "context": {
+        "location": "RESULTS › Patients",
+        "text": "A total of 387 of 391 patents in the BEMPEG plus NIVO arm and 382 of 392 in the NIVO arm received ≥1 dose of study treatment, which represent the safety populations (Fig 1)."
+      }
+    }
+  ],
+  "37653397": [
+    {
+      "id": "37653397-itt-os-hr",
+      "cohort": "p616-ml3-itt",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "MONALEESA-3 overall trial population, postmenopausal women with HR+/HER2- advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 726,
+      "followUp": {
+        "value": 70.8,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "maturity": {
+        "final": true
+      },
+      "group": "Ribociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "measure": "hazard-ratio",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.62,
+        "upper": 0.92
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10469877/",
+        "location": "Results › Overall survival",
+        "text": "In the overall trial population, ribociclib + fulvestrant demonstrated a significant OS benefit with an mOS of 52.2 months in the ribociclib arm (n = 484) versus 41.5 months in the placebo arm (n = 242; HR 0.75; 95% CI 0.62–0.92; Fig. 1B), with Kaplan–Meier–estimated 5-year survival rates of 45.6% (95% CI 40.8–50.2%) and 35.0% (95% CI 28.8–41.2%) for ribociclib and placebo, respectively."
+      },
+      "context": {
+        "location": "Results › Patient disposition",
+        "text": "Overall, 726 postmenopausal women were randomly assigned between June 18, 2015, and June 10, 2016: 484 to the ribociclib arm and 242 to the placebo arm… The median duration of follow-up for the trial (from randomization to data cutoff) was 70.8 months (minimum, 67.3 months)."
+      }
+    },
+    {
+      "id": "37653397-itt-os-median",
+      "cohort": "p616-ml3-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "MONALEESA-3 overall trial population, postmenopausal women with HR+/HER2- advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "nAnalysed": 726,
+      "followUp": {
+        "value": 70.8,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "maturity": {
+        "final": true
+      },
+      "groups": [
+        {
+          "group": "Ribociclib plus fulvestrant",
+          "median": 52.2,
+          "n": 484
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "median": 41.5,
+          "n": 242
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10469877/",
+        "location": "Results › Overall survival",
+        "text": "In the overall trial population, ribociclib + fulvestrant demonstrated a significant OS benefit with an mOS of 52.2 months in the ribociclib arm (n = 484) versus 41.5 months in the placebo arm (n = 242; HR 0.75; 95% CI 0.62–0.92; Fig. 1B), with Kaplan–Meier–estimated 5-year survival rates of 45.6% (95% CI 40.8–50.2%) and 35.0% (95% CI 28.8–41.2%) for ribociclib and placebo, respectively."
+      },
+      "context": {
+        "location": "Results › Patient disposition",
+        "text": "Overall, 726 postmenopausal women were randomly assigned between June 18, 2015, and June 10, 2016: 484 to the ribociclib arm and 242 to the placebo arm… The median duration of follow-up for the trial (from randomization to data cutoff) was 70.8 months (minimum, 67.3 months)."
+      }
+    },
+    {
+      "id": "37653397-itt-os-5y",
+      "cohort": "p616-ml3-itt",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "MONALEESA-3 overall trial population, postmenopausal women with HR+/HER2- advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "followUp": {
+        "value": 70.8,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "maturity": {
+        "final": true
+      },
+      "groups": [
+        {
+          "group": "Ribociclib plus fulvestrant",
+          "percent": 45.6,
+          "n": 484,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 40.8,
+            "upper": 50.2
+          }
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "percent": 35.0,
+          "n": 242,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 28.8,
+            "upper": 41.2
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10469877/",
+        "location": "Results › Overall survival",
+        "text": "In the overall trial population, ribociclib + fulvestrant demonstrated a significant OS benefit with an mOS of 52.2 months in the ribociclib arm (n = 484) versus 41.5 months in the placebo arm (n = 242; HR 0.75; 95% CI 0.62–0.92; Fig. 1B), with Kaplan–Meier–estimated 5-year survival rates of 45.6% (95% CI 40.8–50.2%) and 35.0% (95% CI 28.8–41.2%) for ribociclib and placebo, respectively."
+      },
+      "context": {
+        "location": "Results › Patient disposition",
+        "text": "The median duration of follow-up for the trial (from randomization to data cutoff) was 70.8 months (minimum, 67.3 months)."
+      }
+    },
+    {
+      "id": "37653397-1l-os-hr",
+      "cohort": "p616-ml3-1l",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "MONALEESA-3 first-line subgroup (de novo or late relapse), postmenopausal women with HR+/HER2- advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "value": 70.8,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "maturity": {
+        "final": true
+      },
+      "subgroup": {
+        "definition": "First-line setting (de novo or late relapse >12 months from completion of [neo]adjuvant endocrine therapy)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "group": "Ribociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "measure": "hazard-ratio",
+      "estimate": 0.67,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 0.9
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10469877/",
+        "location": "Results › Overall survival",
+        "text": "In patients receiving first-line therapy, ribociclib + fulvestrant resulted in a significant OS benefit (mOS, 67.6 months; 95% CI 59.6–NE) versus fulvestrant alone (51.8 months; 95% CI 40.4–61.2 months), with a 33% relative reduction in risk of death with ribociclib treatment (HR 0.67; 95% CI 0.50–0.90) (Fig. 1A)."
+      },
+      "context": {
+        "location": "Results › Patient disposition",
+        "text": "The median duration of follow-up for the trial (from randomization to data cutoff) was 70.8 months (minimum, 67.3 months). In the first-line (de novo or late relapse) subgroup, 237 patients were randomized to the ribociclib arm and 128 to the placebo arm."
+      },
+      "sourceConflict": {
+        "location": "Results › Subsequent therapy in patients in the first-line subgroup",
+        "text": "which corresponded to what was observed in the main analysis (51.8 months [HR 0.67; 95% CI 0.50–0.89])",
+        "note": "The Subsequent therapy section prints the upper 95% CI bound as 0.89, whereas the Abstract and main Overall survival section print 0.90."
+      }
+    },
+    {
+      "id": "37653397-1l-os-median",
+      "cohort": "p616-ml3-1l",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "MONALEESA-3 first-line subgroup (de novo or late relapse), postmenopausal women with HR+/HER2- advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "followUp": {
+        "value": 70.8,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "maturity": {
+        "final": true
+      },
+      "subgroup": {
+        "definition": "First-line setting (de novo or late relapse >12 months from completion of [neo]adjuvant endocrine therapy)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Ribociclib plus fulvestrant",
+          "median": 67.6,
+          "n": 237,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 59.6,
+            "upper": "not-estimable"
+          }
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "median": 51.8,
+          "n": 128,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 40.4,
+            "upper": 61.2
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10469877/",
+        "location": "Results › Overall survival",
+        "text": "In patients receiving first-line therapy, ribociclib + fulvestrant resulted in a significant OS benefit (mOS, 67.6 months; 95% CI 59.6–NE) versus fulvestrant alone (51.8 months; 95% CI 40.4–61.2 months), with a 33% relative reduction in risk of death with ribociclib treatment (HR 0.67; 95% CI 0.50–0.90) (Fig. 1A)."
+      },
+      "context": {
+        "location": "Results › Patient disposition",
+        "text": "The median duration of follow-up for the trial (from randomization to data cutoff) was 70.8 months (minimum, 67.3 months). In the first-line (de novo or late relapse) subgroup, 237 patients were randomized to the ribociclib arm and 128 to the placebo arm."
+      }
+    },
+    {
+      "id": "37653397-1l-os-5y",
+      "cohort": "p616-ml3-1l",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "MONALEESA-3 first-line subgroup (de novo or late relapse), postmenopausal women with HR+/HER2- advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "followUp": {
+        "value": 70.8,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "maturity": {
+        "final": true
+      },
+      "subgroup": {
+        "definition": "First-line setting (de novo or late relapse >12 months from completion of [neo]adjuvant endocrine therapy)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Ribociclib plus fulvestrant",
+          "percent": 56.5,
+          "n": 237,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 49.5,
+            "upper": 62.9
+          }
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "percent": 42.1,
+          "n": 128,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 33.2,
+            "upper": 50.7
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10469877/",
+        "location": "Results › Overall survival",
+        "text": "Kaplan–Meier–estimated 5-year survival rates were 56.5% (95% CI 49.5–62.9%) and 42.1% (95% CI 33.2–50.7%) for ribociclib and placebo, respectively, in this population."
+      },
+      "context": {
+        "location": "Results › Patient disposition",
+        "text": "The median duration of follow-up for the trial (from randomization to data cutoff) was 70.8 months (minimum, 67.3 months). In the first-line (de novo or late relapse) subgroup, 237 patients were randomized to the ribociclib arm and 128 to the placebo arm."
+      }
+    },
+    {
+      "id": "37653397-1l-etnaive-os-hr",
+      "cohort": "p616-ml3-1l-etnaive",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "MONALEESA-3 first-line endocrine-therapy-naive subgroup, postmenopausal women with HR+/HER2- advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "First-line endocrine-therapy-naive disease",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "group": "Ribociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "measure": "hazard-ratio",
+      "estimate": 0.67,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.46,
+        "upper": 0.98
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10469877/",
+        "location": "Results › Overall survival",
+        "text": "When OS was assessed by metastatic presentation (ET naive or late relapse) in patients receiving first-line therapy, ribociclib + fulvestrant (n = 138; mOS, 67.4 months) demonstrated an OS benefit versus fulvestrant alone (n = 73; mOS, 50.9 months) in patients with ET-naive disease (HR 0.67; 95% CI 0.46–0.98)."
+      }
+    },
+    {
+      "id": "37653397-1l-late-os-hr",
+      "cohort": "p616-ml3-1l-late",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "MONALEESA-3 first-line late-relapse subgroup, postmenopausal women with HR+/HER2- advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "First-line late relapse (>12 months after completion of [neo]adjuvant endocrine therapy)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "group": "Ribociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "measure": "hazard-ratio",
+      "estimate": 0.68,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.43,
+        "upper": 1.05
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10469877/",
+        "location": "Results › Overall survival",
+        "text": "Likewise, ribociclib + fulvestrant (n = 99; mOS, 71.6 months) demonstrated a trend toward clinically meaningful OS benefit versus fulvestrant alone (n = 55; mOS, 52.3 months) in those with late relapse (HR 0.68; 95% CI 0.43–1.05)."
+      }
+    },
+    {
+      "id": "37653397-2l-os-hr",
+      "cohort": "p616-ml3-2l",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "MONALEESA-3 second-line subgroup (early relapse or one prior endocrine therapy for advanced breast cancer), postmenopausal women with HR+/HER2- advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Second-line population (early relapse or one prior endocrine therapy for advanced breast cancer)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "group": "Ribociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "measure": "hazard-ratio",
+      "estimate": 0.8,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.61,
+        "upper": 1.05
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10469877/",
+        "location": "Results › Overall survival",
+        "text": "For the second-line population (early relapse or one prior ET for ABC), the mOS was 39.7 months in the ribociclib arm (n = 237) versus 33.7 months in the placebo arm (n = 110; HR 0.80; 95% CI 0.61–1.05; Fig. 1C); the Kaplan–Meier–estimated 5-year survival rates were 34.9% (95% CI 28.6–41.4%) for ribociclib and 25.7% (95% CI 17.7–34.4%) for the placebo arm."
+      }
+    },
+    {
+      "id": "37653397-1l-pfs2-hr",
+      "cohort": "p616-ml3-1l",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival on next-line therapy (PFS2)",
+      "endpointType": "clinical",
+      "population": "MONALEESA-3 first-line subgroup (de novo or late relapse), postmenopausal women with HR+/HER2- advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "First-line setting (de novo or late relapse)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "group": "Ribociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "measure": "hazard-ratio",
+      "estimate": 0.64,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.49,
+        "upper": 0.84
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10469877/",
+        "location": "Results › PFS2 in patients in first-line subgroup",
+        "text": "Following study treatment in the first-line setting, 130 of 237 patients (54.9%) in the ribociclib arm and 93 of 128 patients (72.7%) in the placebo arm had disease progression while receiving subsequent therapy. The median PFS2 was 16.1 months longer in the ribociclib arm (50.7 months; 95% CI 42.1–58.9 months) versus the placebo arm (34.6 months; 95% CI 29.9–42.6 months [HR 0.64; 95% CI 0.49–0.84]; Fig. 3)."
+      }
+    },
+    {
+      "id": "37653397-1l-cfs-hr",
+      "cohort": "p616-ml3-1l",
+      "kind": "relative-effect",
+      "endpoint": "Chemotherapy-free survival",
+      "endpointType": "clinical",
+      "population": "MONALEESA-3 first-line subgroup (de novo or late relapse), postmenopausal women with HR+/HER2- advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "First-line setting (de novo or late relapse)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "group": "Ribociclib plus fulvestrant",
+      "referenceGroup": "Placebo plus fulvestrant",
+      "measure": "hazard-ratio",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.48,
+        "upper": 0.81
+      },
+      "model": {
+        "type": "cox"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10469877/",
+        "location": "Results › Subsequent therapy in patients in the first-line subgroup",
+        "text": "The median CFS was 20.2 months longer: 49.2 (95% CI 40.5–57.7) months in the ribociclib arm versus 29.0 (95% CI 23.5–39.4) months in the placebo arm (HR 0.62; 95% CI 0.48–0.81) (Fig. 2)."
+      },
+      "context": {
+        "location": "Results › Patient disposition",
+        "text": "In the first-line (de novo or late relapse) subgroup, 237 patients were randomized to the ribociclib arm and 128 to the placebo arm."
+      }
+    },
+    {
+      "id": "37653397-1l-g34-neutropenia",
+      "cohort": "p616-ml3-1l",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 neutropenia",
+      "endpointType": "safety",
+      "population": "MONALEESA-3 first-line subgroup safety set, postmenopausal women with HR+/HER2- advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "assessment": "Adverse events of special interest graded per CTCAE version 4.03",
+      "groups": [
+        {
+          "group": "Ribociclib plus fulvestrant",
+          "percent": 60.3,
+          "denominator": 237
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "percent": 1.6,
+          "denominator": 128
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10469877/",
+        "location": "Results › Safety",
+        "text": "The most common grade 3/4 AE observed in the first-line patients (de novo or late relapse) was neutropenia (60.3% vs. 1.6% for ribociclib vs. placebo), with AEs of special interest being generally comparable to those previously reported for the overall trial population (Additional file 1: Table S2)."
+      },
+      "context": {
+        "location": "Results › Patient disposition",
+        "text": "In the first-line (de novo or late relapse) subgroup, 237 patients were randomized to the ribociclib arm and 128 to the placebo arm."
+      }
+    },
+    {
+      "id": "37653397-1l-ae-disc",
+      "cohort": "p616-ml3-1l",
+      "kind": "observed-proportion",
+      "endpoint": "Adverse events leading to treatment discontinuation",
+      "endpointType": "safety",
+      "population": "MONALEESA-3 first-line subgroup, postmenopausal women with HR+/HER2- advanced breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "safety",
+      "assessment": "Discontinuation of first-line study treatment due to adverse event",
+      "groups": [
+        {
+          "group": "Ribociclib plus fulvestrant",
+          "numerator": 23,
+          "denominator": 237,
+          "percent": 9.7
+        },
+        {
+          "group": "Placebo plus fulvestrant",
+          "numerator": 5,
+          "denominator": 128,
+          "percent": 3.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10469877/",
+        "location": "Additional file 1, Supplementary Table 1 (PDF page 1)",
+        "text": "Adverse event  23 (9.7)  5 (3.9)  28 (7.7)"
+      },
+      "context": {
+        "location": "Additional file 1, Supplementary Table 1 (PDF page 1)",
+        "text": "n = 237  n = 128"
+      }
+    }
+  ]
+}

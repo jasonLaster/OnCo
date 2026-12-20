@@ -768,6 +768,18 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
       "Prespecified biomarker subgroup in CSNO2012001 with no formal interaction test reported; its hazard ratio points in the same direction as the overall survival result while its confidence interval crosses no difference.",
     ),
   ]],
+  ["41611341-os-hr-claim", "41611341-os-hr", [
+    stratum(
+      "37641544-os-pdl1-low-hr",
+      "Prespecified PD-L1 below 1% or indeterminate subgroup in the earlier TASUKI-52 overall survival cut; its unstratified hazard ratio points in the same direction as the overall result while its confidence interval crosses no effect and no interaction test was reported.",
+      { analysis: "Exploratory unstratified subgroup hazard ratio from the earlier TASUKI-52 overall survival cut without formal interaction testing." },
+    ),
+    stratum(
+      "37641544-os-pdl1-high-hr",
+      "Prespecified PD-L1 50% or higher subgroup in the earlier TASUKI-52 overall survival cut; its unstratified hazard ratio points in the same direction as the overall result while its confidence interval crosses no effect and no interaction test was reported.",
+      { analysis: "Exploratory unstratified subgroup hazard ratio from the earlier TASUKI-52 overall survival cut without formal interaction testing." },
+    ),
+  ]],
 ];
 
 /** Run on source slices after the last pool. A restored Convex edition already includes these lines. */

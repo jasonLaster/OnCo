@@ -1,0 +1,56 @@
+{
+  "pmid": "35691250",
+  "reviewedBy": "gemini-4-neon",
+  "groups": {
+    "Baseline AMH < 0.5 ng/mL": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "AMH",
+      "evidence": "patients with baseline AMH levels lower than 0.5 ng/mL were more likely to have sustained POI (OR = 9.590, [3.366–27.320], P < 0.001)"
+    },
+    "Baseline AMH >= 0.5 ng/mL": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "AMH",
+      "evidence": "Following the established criteria of the EGOFACT study, POI was still defined as AMH<0.5 ng/mL in this study"
+    },
+    "Pathological stage I": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "Patients with pathological stage Ⅰ cancer (OR = 0.315, [0.124–0.798], P = 0.015)"
+    },
+    "Pathological stage II or III": {
+      "decision": "characteristic",
+      "characteristic": "stage",
+      "evidence": "We found that compared with patients with pathological stage Ⅱ or Ⅲ disease, patients with stage Ⅰ disease had a lower risk of POI"
+    },
+    "Menarche younger than 14 years": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "or with menarche younger than 14 years (OR = 0.470, [0.259–0.852], P = 0.013) had a lower risk of POI"
+    },
+    "Menarche 14 years or older": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "The average AMH level of female patients with menarche earlier than 14 years old was higher than that of those with menarche later than 14 years old"
+    }
+  },
+  "endpoints": {
+    "Premature ovarian insufficiency at 12 months after chemotherapy (AMH < 0.5 ng/mL)": {
+      "decision": "none",
+      "note": "No canonical endpoint for premature ovarian insufficiency."
+    },
+    "Sustained premature ovarian insufficiency at 12 months by baseline AMH < 0.5 ng/mL": {
+      "decision": "none",
+      "note": "No canonical endpoint for premature ovarian insufficiency."
+    },
+    "Premature ovarian insufficiency at 12 months by pathological stage I": {
+      "decision": "none",
+      "note": "No canonical endpoint for premature ovarian insufficiency."
+    },
+    "Premature ovarian insufficiency at 12 months by menarche younger than 14 years": {
+      "decision": "none",
+      "note": "No canonical endpoint for premature ovarian insufficiency."
+    }
+  }
+}

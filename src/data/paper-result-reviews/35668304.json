@@ -1,0 +1,36 @@
+{
+  "pmid": "35668304",
+  "reviewedBy": "gemini-4-neon",
+  "groups": {
+    "Pembrolizumab plus chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Pembrolizumab plus chemotherapy",
+      "drugIds": ["pembrolizumab", "cisplatin", "fluorouracil"],
+      "evidence": "Patients were randomly assigned 1:1 to receive intravenous (IV) pembrolizumab 200 mg or placebo (normal saline) every 3 weeks (Q3W) for up to 35 cycles (~ 2 years) plus chemotherapy (cisplatin 80 mg/m2 IV Q3W for ≤ 6 doses and 5-FU 800 mg/m2/day continuous IV infusion on days 1–5 Q3W per local standard)"
+    },
+    "Placebo plus chemotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Placebo plus chemotherapy",
+      "drugIds": ["cisplatin", "fluorouracil"],
+      "evidence": "Patients were randomly assigned 1:1 to receive intravenous (IV) pembrolizumab 200 mg or placebo (normal saline) every 3 weeks (Q3W) for up to 35 cycles (~ 2 years) plus chemotherapy (cisplatin 80 mg/m2 IV Q3W for ≤ 6 doses and 5-FU 800 mg/m2/day continuous IV infusion on days 1–5 Q3W per local standard)"
+    }
+  },
+  "endpoints": {
+    "All-cause grade 3 to 5 adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Grade 3–5 | 61 (82.4) | 49 (73.1)"
+    },
+    "All-cause adverse events leading to discontinuation": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Led to discontinuation | 19 (25.7) | 14 (20.9)"
+    },
+    "Treatment-related deaths": {
+      "decision": "none",
+      "note": "Fatal treatment-related adverse events across multiple causes (interstitial lung disease and pneumonitis); not a single AE term."
+    }
+  }
+}

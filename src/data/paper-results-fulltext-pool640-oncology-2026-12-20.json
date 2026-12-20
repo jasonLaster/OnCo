@@ -1,0 +1,1485 @@
+{
+  "35653981": [
+    {
+      "id": "35653981-eortc-ghs-triplet-hr",
+      "cohort": "p640-beacon-fas",
+      "endpoint": "Time to definitive 10% deterioration in EORTC QLQ-C30 Global Health Status",
+      "endpointType": "patient-reported",
+      "population": "BEACON CRC, previously treated BRAF V600E-mutant metastatic colorectal cancer, full analysis set",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Encorafenib plus cetuximab with binimetinib",
+      "referenceGroup": "Irinotecan or FOLFIRI plus cetuximab",
+      "estimate": 0.65,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.52, "upper": 0.8 },
+      "nAnalysed": 665,
+      "timeOrigin": "randomization",
+      "adjustment": "adjusted",
+      "model": { "type": "cox" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9271477/",
+        "location": "Results, Time to deterioration: EORTC",
+        "text": "Encorafenib plus cetuximab, with or without binimetinib, was associated with longer median times to definitive 10% deterioration in the EORTC Global Health Status scale relative to the control group [5.6 and 6.2 versus 2.8 months, respectively; HR (95% CI): 0.65 (0.52-0.80) versus 0.61 (0.49-0.75), respectively; Figure 2A]."
+      },
+      "context": {
+        "location": "Results, Patient characteristics and compliance",
+        "text": "The study recruited 665 patients who were randomized to receive encorafenib plus cetuximab with binimetinib (n = 224), encorafenib plus cetuximab (n = 220), or control (n = 221).15,24"
+      }
+    },
+    {
+      "id": "35653981-eortc-ghs-doublet-hr",
+      "cohort": "p640-beacon-fas",
+      "endpoint": "Time to definitive 10% deterioration in EORTC QLQ-C30 Global Health Status",
+      "endpointType": "patient-reported",
+      "population": "BEACON CRC, previously treated BRAF V600E-mutant metastatic colorectal cancer, full analysis set",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Encorafenib plus cetuximab",
+      "referenceGroup": "Irinotecan or FOLFIRI plus cetuximab",
+      "estimate": 0.61,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.49, "upper": 0.75 },
+      "nAnalysed": 665,
+      "timeOrigin": "randomization",
+      "adjustment": "adjusted",
+      "model": { "type": "cox" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9271477/",
+        "location": "Results, Time to deterioration: EORTC",
+        "text": "Encorafenib plus cetuximab, with or without binimetinib, was associated with longer median times to definitive 10% deterioration in the EORTC Global Health Status scale relative to the control group [5.6 and 6.2 versus 2.8 months, respectively; HR (95% CI): 0.65 (0.52-0.80) versus 0.61 (0.49-0.75), respectively; Figure 2A]."
+      },
+      "context": {
+        "location": "Results, Patient characteristics and compliance",
+        "text": "The study recruited 665 patients who were randomized to receive encorafenib plus cetuximab with binimetinib (n = 224), encorafenib plus cetuximab (n = 220), or control (n = 221).15,24"
+      }
+    },
+    {
+      "id": "35653981-eortc-ghs-median",
+      "cohort": "p640-beacon-fas",
+      "endpoint": "Time to definitive 10% deterioration in EORTC QLQ-C30 Global Health Status",
+      "endpointType": "patient-reported",
+      "population": "BEACON CRC, previously treated BRAF V600E-mutant metastatic colorectal cancer, full analysis set",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "randomization",
+      "groups": [
+        { "group": "Encorafenib plus cetuximab with binimetinib", "n": 224, "median": 5.6 },
+        { "group": "Encorafenib plus cetuximab", "n": 220, "median": 6.2 },
+        { "group": "Irinotecan or FOLFIRI plus cetuximab", "n": 221, "median": 2.8 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9271477/",
+        "location": "Results, Time to deterioration: EORTC",
+        "text": "Encorafenib plus cetuximab, with or without binimetinib, was associated with longer median times to definitive 10% deterioration in the EORTC Global Health Status scale relative to the control group [5.6 and 6.2 versus 2.8 months, respectively; HR (95% CI): 0.65 (0.52-0.80) versus 0.61 (0.49-0.75), respectively; Figure 2A]."
+      },
+      "context": {
+        "location": "Results, Patient characteristics and compliance",
+        "text": "The study recruited 665 patients who were randomized to receive encorafenib plus cetuximab with binimetinib (n = 224), encorafenib plus cetuximab (n = 220), or control (n = 221).15,24"
+      }
+    },
+    {
+      "id": "35653981-eortc-emotional-triplet-vs-doublet-hr",
+      "cohort": "p640-beacon-fas",
+      "endpoint": "Time to definitive 10% deterioration in EORTC QLQ-C30 emotional functioning",
+      "endpointType": "patient-reported",
+      "population": "BEACON CRC, previously treated BRAF V600E-mutant metastatic colorectal cancer, full analysis set",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Encorafenib plus cetuximab with binimetinib",
+      "referenceGroup": "Encorafenib plus cetuximab",
+      "estimate": 0.76,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.6, "upper": 0.95 },
+      "nAnalysed": 665,
+      "timeOrigin": "randomization",
+      "adjustment": "adjusted",
+      "model": { "type": "cox" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9271477/",
+        "location": "Results, Time to deterioration: EORTC",
+        "text": "For the emotional functioning subscale, the encorafenib plus cetuximab with binimetinib group was associated with a longer median time to deterioration compared with the encorafenib plus cetuximab group: 7.7 versus 5.9 months [HR (95% CI): 0.76 (0.60-0.95)] (Figure 3B)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics and compliance",
+        "text": "The study recruited 665 patients who were randomized to receive encorafenib plus cetuximab with binimetinib (n = 224), encorafenib plus cetuximab (n = 220), or control (n = 221).15,24"
+      }
+    },
+    {
+      "id": "35653981-factc-crc-triplet-hr",
+      "cohort": "p640-beacon-fas",
+      "endpoint": "Time to definitive 10% deterioration in FACT-C colorectal cancer subscale",
+      "endpointType": "patient-reported",
+      "population": "BEACON CRC, previously treated BRAF V600E-mutant metastatic colorectal cancer, full analysis set",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Encorafenib plus cetuximab with binimetinib",
+      "referenceGroup": "Irinotecan or FOLFIRI plus cetuximab",
+      "estimate": 0.58,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.47, "upper": 0.71 },
+      "nAnalysed": 665,
+      "timeOrigin": "randomization",
+      "adjustment": "adjusted",
+      "model": { "type": "cox" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9271477/",
+        "location": "Results, Time to deterioration: FACT-C",
+        "text": "For the FACT-C CRC subscale, median times to deterioration were 5.9 months for encorafenib plus cetuximab with binimetinib, 6.5 months for encorafenib plus cetuximab, and 2.4 months for control. HR (95% CI) was 0.58 (0.47-0.71) for encorafenib plus cetuximab with binimetinib versus control, and 0.53 (0.43-0.66) for encorafenib plus cetuximab versus control (Figure 2B)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics and compliance",
+        "text": "The study recruited 665 patients who were randomized to receive encorafenib plus cetuximab with binimetinib (n = 224), encorafenib plus cetuximab (n = 220), or control (n = 221).15,24"
+      }
+    },
+    {
+      "id": "35653981-factc-crc-doublet-hr",
+      "cohort": "p640-beacon-fas",
+      "endpoint": "Time to definitive 10% deterioration in FACT-C colorectal cancer subscale",
+      "endpointType": "patient-reported",
+      "population": "BEACON CRC, previously treated BRAF V600E-mutant metastatic colorectal cancer, full analysis set",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Encorafenib plus cetuximab",
+      "referenceGroup": "Irinotecan or FOLFIRI plus cetuximab",
+      "estimate": 0.53,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.43, "upper": 0.66 },
+      "nAnalysed": 665,
+      "timeOrigin": "randomization",
+      "adjustment": "adjusted",
+      "model": { "type": "cox" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9271477/",
+        "location": "Results, Time to deterioration: FACT-C",
+        "text": "For the FACT-C CRC subscale, median times to deterioration were 5.9 months for encorafenib plus cetuximab with binimetinib, 6.5 months for encorafenib plus cetuximab, and 2.4 months for control. HR (95% CI) was 0.58 (0.47-0.71) for encorafenib plus cetuximab with binimetinib versus control, and 0.53 (0.43-0.66) for encorafenib plus cetuximab versus control (Figure 2B)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics and compliance",
+        "text": "The study recruited 665 patients who were randomized to receive encorafenib plus cetuximab with binimetinib (n = 224), encorafenib plus cetuximab (n = 220), or control (n = 221).15,24"
+      }
+    },
+    {
+      "id": "35653981-factc-crc-median",
+      "cohort": "p640-beacon-fas",
+      "endpoint": "Time to definitive 10% deterioration in FACT-C colorectal cancer subscale",
+      "endpointType": "patient-reported",
+      "population": "BEACON CRC, previously treated BRAF V600E-mutant metastatic colorectal cancer, full analysis set",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "randomization",
+      "groups": [
+        { "group": "Encorafenib plus cetuximab with binimetinib", "n": 224, "median": 5.9 },
+        { "group": "Encorafenib plus cetuximab", "n": 220, "median": 6.5 },
+        { "group": "Irinotecan or FOLFIRI plus cetuximab", "n": 221, "median": 2.4 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9271477/",
+        "location": "Results, Time to deterioration: FACT-C",
+        "text": "For the FACT-C CRC subscale, median times to deterioration were 5.9 months for encorafenib plus cetuximab with binimetinib, 6.5 months for encorafenib plus cetuximab, and 2.4 months for control. HR (95% CI) was 0.58 (0.47-0.71) for encorafenib plus cetuximab with binimetinib versus control, and 0.53 (0.43-0.66) for encorafenib plus cetuximab versus control (Figure 2B)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics and compliance",
+        "text": "The study recruited 665 patients who were randomized to receive encorafenib plus cetuximab with binimetinib (n = 224), encorafenib plus cetuximab (n = 220), or control (n = 221).15,24"
+      }
+    },
+    {
+      "id": "35653981-factc-fwb-triplet-hr",
+      "cohort": "p640-beacon-fas",
+      "endpoint": "Time to definitive 10% deterioration in FACT-C functional well-being subscale",
+      "endpointType": "patient-reported",
+      "population": "BEACON CRC, previously treated BRAF V600E-mutant metastatic colorectal cancer, full analysis set",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Encorafenib plus cetuximab with binimetinib",
+      "referenceGroup": "Irinotecan or FOLFIRI plus cetuximab",
+      "estimate": 0.62,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.5, "upper": 0.76 },
+      "nAnalysed": 665,
+      "timeOrigin": "randomization",
+      "adjustment": "adjusted",
+      "model": { "type": "cox" },
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9271477/",
+        "location": "Abstract, Results",
+        "text": "Encorafenib plus cetuximab, both with and without binimetinib, was associated with longer median times to definitive 10% deterioration versus the control group in the EORTC Global Health Status scale [HR (95% CI): 0.65 (0.52-0.80) versus 0.61 (0.49-0.75), respectively] and the FACT-C functional well-being subscale [HR (95% CI): 0.62 (0.50-0.76) versus 0.58 (0.47-0.72), respectively]."
+      },
+      "context": {
+        "location": "Results, Patient characteristics and compliance",
+        "text": "The study recruited 665 patients who were randomized to receive encorafenib plus cetuximab with binimetinib (n = 224), encorafenib plus cetuximab (n = 220), or control (n = 221).15,24"
+      }
+    },
+    {
+      "id": "35653981-factc-fwb-doublet-hr",
+      "cohort": "p640-beacon-fas",
+      "endpoint": "Time to definitive 10% deterioration in FACT-C functional well-being subscale",
+      "endpointType": "patient-reported",
+      "population": "BEACON CRC, previously treated BRAF V600E-mutant metastatic colorectal cancer, full analysis set",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Encorafenib plus cetuximab",
+      "referenceGroup": "Irinotecan or FOLFIRI plus cetuximab",
+      "estimate": 0.58,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.47, "upper": 0.72 },
+      "nAnalysed": 665,
+      "timeOrigin": "randomization",
+      "adjustment": "adjusted",
+      "model": { "type": "cox" },
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9271477/",
+        "location": "Abstract, Results",
+        "text": "Encorafenib plus cetuximab, both with and without binimetinib, was associated with longer median times to definitive 10% deterioration versus the control group in the EORTC Global Health Status scale [HR (95% CI): 0.65 (0.52-0.80) versus 0.61 (0.49-0.75), respectively] and the FACT-C functional well-being subscale [HR (95% CI): 0.62 (0.50-0.76) versus 0.58 (0.47-0.72), respectively]."
+      },
+      "context": {
+        "location": "Results, Patient characteristics and compliance",
+        "text": "The study recruited 665 patients who were randomized to receive encorafenib plus cetuximab with binimetinib (n = 224), encorafenib plus cetuximab (n = 220), or control (n = 221).15,24"
+      }
+    }
+  ],
+  "35666229": [
+    {
+      "id": "35666229-orr-primary",
+      "cohort": "p640-triplete-itt",
+      "endpoint": "Objective response rate",
+      "endpointType": "surrogate",
+      "population": "TRIPLETE, first-line unresectable RAS and BRAF wild-type metastatic colorectal cancer, intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "kind": "reported-percentage",
+      "assessment": "Investigator-assessed RECIST version 1.1 during induction and maintenance treatment",
+      "groups": [
+        { "group": "mFOLFOXIRI plus panitumumab", "percent": 73, "denominator": 218 },
+        { "group": "Modified FOLFOX plus panitumumab", "percent": 76, "numerator": 165, "denominator": 217 }
+      ],
+      "hypothesisTest": { "pValue": 0.526, "relation": "equal", "sidedness": "two-sided", "test": "chi-square", "prespecifiedAlpha": 0.05 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426812/",
+        "location": "RESULTS",
+        "text": "One hundred sixty (73%) of 218 patients in the experimental group achieved response versus 165 (76%) of 217 patients in the control group (OR: 0.87 [95% CI, 0.56 to 1.34]; P = .526)."
+      }
+    },
+    {
+      "id": "35666229-orr-or",
+      "cohort": "p640-triplete-itt",
+      "endpoint": "Objective response rate",
+      "endpointType": "surrogate",
+      "population": "TRIPLETE, first-line unresectable RAS and BRAF wild-type metastatic colorectal cancer, intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "mFOLFOXIRI plus panitumumab",
+      "referenceGroup": "Modified FOLFOX plus panitumumab",
+      "estimate": 0.87,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.56, "upper": 1.34 },
+      "hypothesisTest": { "pValue": 0.526, "relation": "equal", "sidedness": "two-sided", "test": "chi-square", "prespecifiedAlpha": 0.05 },
+      "nAnalysed": 435,
+      "adjustment": "unadjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426812/",
+        "location": "RESULTS",
+        "text": "One hundred sixty (73%) of 218 patients in the experimental group achieved response versus 165 (76%) of 217 patients in the control group (OR: 0.87 [95% CI, 0.56 to 1.34]; P = .526)."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "From September 2017 to September 2021, 435 patients were randomly assigned to the control (n = 217) or the experimental group (n = 218; Fig 1) and were included in the intention-to-treat population."
+      }
+    },
+    {
+      "id": "35666229-orr-or-stratified",
+      "cohort": "p640-triplete-itt",
+      "endpoint": "Objective response rate (stratified)",
+      "endpointType": "surrogate",
+      "population": "TRIPLETE, first-line unresectable RAS and BRAF wild-type metastatic colorectal cancer, intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "mFOLFOXIRI plus panitumumab",
+      "referenceGroup": "Modified FOLFOX plus panitumumab",
+      "estimate": 0.83,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.53, "upper": 1.29 },
+      "hypothesisTest": { "pValue": 0.407, "relation": "equal", "sidedness": "two-sided" },
+      "nAnalysed": 435,
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426812/",
+        "location": "RESULTS",
+        "text": "After adjustment for stratification factors, no difference between arms was observed (OR: 0.83 [95% CI, 0.53 to 1.29]; stratified P = .407)."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "From September 2017 to September 2021, 435 patients were randomly assigned to the control (n = 217) or the experimental group (n = 218; Fig 1) and were included in the intention-to-treat population."
+      }
+    },
+    {
+      "id": "35666229-cr",
+      "cohort": "p640-triplete-itt",
+      "endpoint": "Complete response rate",
+      "endpointType": "surrogate",
+      "population": "TRIPLETE, first-line unresectable RAS and BRAF wild-type metastatic colorectal cancer, intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "kind": "observed-proportion",
+      "assessment": "Investigator-assessed RECIST version 1.1",
+      "groups": [
+        { "group": "mFOLFOXIRI plus panitumumab", "numerator": 15, "denominator": 218 },
+        { "group": "Modified FOLFOX plus panitumumab", "numerator": 15, "denominator": 217 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426812/",
+        "location": "RESULTS",
+        "text": "Fifteen (7%) complete responses and 145 (66%) partial responses were observed in the experimental group versus 15 (7%) complete and 150 (69%) partial responses in the control group (Fig 2A)."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "From September 2017 to September 2021, 435 patients were randomly assigned to the control (n = 217) or the experimental group (n = 218; Fig 1) and were included in the intention-to-treat population."
+      }
+    },
+    {
+      "id": "35666229-ets-or",
+      "cohort": "p640-triplete-itt",
+      "endpoint": "Early tumor shrinkage rate",
+      "endpointType": "surrogate",
+      "population": "TRIPLETE, first-line unresectable RAS and BRAF wild-type metastatic colorectal cancer, intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "mFOLFOXIRI plus panitumumab",
+      "referenceGroup": "Modified FOLFOX plus panitumumab",
+      "estimate": 0.97,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.66, "upper": 1.42 },
+      "hypothesisTest": { "pValue": 0.878, "relation": "equal", "sidedness": "two-sided" },
+      "nAnalysed": 435,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426812/",
+        "location": "RESULTS",
+        "text": "Two hundred fifty-one (58%) patients achieved ETS with no difference between groups (57% in the experimental group v 58% in the control group; OR 0.97 [95% CI, 0.66 to 1.42]; P = .878; Fig 2B)."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "From September 2017 to September 2021, 435 patients were randomly assigned to the control (n = 217) or the experimental group (n = 218; Fig 1) and were included in the intention-to-treat population."
+      }
+    },
+    {
+      "id": "35666229-r0-resection-or",
+      "cohort": "p640-triplete-itt",
+      "endpoint": "R0 resection rate of metastases",
+      "endpointType": "clinical",
+      "population": "TRIPLETE, first-line unresectable RAS and BRAF wild-type metastatic colorectal cancer, intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "mFOLFOXIRI plus panitumumab",
+      "referenceGroup": "Modified FOLFOX plus panitumumab",
+      "estimate": 0.81,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.53, "upper": 1.23 },
+      "hypothesisTest": { "pValue": 0.317, "relation": "equal", "sidedness": "two-sided" },
+      "nAnalysed": 435,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426812/",
+        "location": "RESULTS",
+        "text": "R0 resection rate was not significantly different between the two treatment groups both in the overall population (54 [25%] in the experimental arm v 63 [29%] in the control arm, OR 0.81 [95% CI, 0.53 to 1.23]; P = .317) and in the liver-only subgroup (36 [42%] of 86 v 35 [43%] of 81, OR 0.95 [95% CI, 0.51 to 1.75]; P = .860)."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "From September 2017 to September 2021, 435 patients were randomly assigned to the control (n = 217) or the experimental group (n = 218; Fig 1) and were included in the intention-to-treat population."
+      }
+    },
+    {
+      "id": "35666229-r0-resection-liver-only-or",
+      "cohort": "p640-triplete-liver-only",
+      "endpoint": "R0 resection rate of metastases",
+      "endpointType": "clinical",
+      "population": "TRIPLETE, liver-only metastatic disease subgroup",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Liver-only metastases at baseline", "basis": "measured-characteristic", "formedAt": "before-randomization", "containedIn": "p640-triplete-itt" },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "mFOLFOXIRI plus panitumumab",
+      "referenceGroup": "Modified FOLFOX plus panitumumab",
+      "estimate": 0.95,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.51, "upper": 1.75 },
+      "hypothesisTest": { "pValue": 0.86, "relation": "equal", "sidedness": "two-sided" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426812/",
+        "location": "RESULTS",
+        "text": "R0 resection rate was not significantly different between the two treatment groups both in the overall population (54 [25%] in the experimental arm v 63 [29%] in the control arm, OR 0.81 [95% CI, 0.53 to 1.23]; P = .317) and in the liver-only subgroup (36 [42%] of 86 v 35 [43%] of 81, OR 0.95 [95% CI, 0.51 to 1.75]; P = .860)."
+      }
+    },
+    {
+      "id": "35666229-pfs-hr",
+      "cohort": "p640-triplete-itt",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "TRIPLETE, first-line unresectable RAS and BRAF wild-type metastatic colorectal cancer, intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "mFOLFOXIRI plus panitumumab",
+      "referenceGroup": "Modified FOLFOX plus panitumumab",
+      "estimate": 0.88,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.7, "upper": 1.11 },
+      "hypothesisTest": { "pValue": 0.277, "relation": "equal", "sidedness": "two-sided", "test": "log-rank" },
+      "nAnalysed": 435,
+      "nEvents": 305,
+      "followUp": { "statistic": "median", "value": 26.5, "unit": "months", "spread": { "type": "iqr", "lower": 13.7, "upper": 35.9 }, "method": "reverse-kaplan-meier" },
+      "timeOrigin": "randomization",
+      "adjustment": "unadjusted",
+      "model": { "type": "cox" },
+      "hazards": "non-proportional",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426812/",
+        "location": "RESULTS",
+        "text": "At a median follow-up of 26.5 (IQR: 13.7-35.9) months, 305 (70%) events of disease progression occurred (148 [68%] of 218 patients in the experimental group and 157 [72%] of 217 patients in the control group). The median PFS was 12.7 months (95% CI, 11.1 to 15.5) in the experimental group and 12.3 months (95% CI, 11.1 to 14.3) in the control group (HR, 0.88, 95% CI, 0.70 to 1.11; log-rank test P = .277; Fig 5)."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "From September 2017 to September 2021, 435 patients were randomly assigned to the control (n = 217) or the experimental group (n = 218; Fig 1) and were included in the intention-to-treat population."
+      }
+    },
+    {
+      "id": "35666229-pfs-median",
+      "cohort": "p640-triplete-itt",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "TRIPLETE, first-line unresectable RAS and BRAF wild-type metastatic colorectal cancer, intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "median", "value": 26.5, "unit": "months", "spread": { "type": "iqr", "lower": 13.7, "upper": 35.9 }, "method": "reverse-kaplan-meier" },
+      "groups": [
+        { "group": "mFOLFOXIRI plus panitumumab", "n": 218, "median": 12.7, "confidenceInterval": { "levelPercent": 95, "lower": 11.1, "upper": 15.5 } },
+        { "group": "Modified FOLFOX plus panitumumab", "n": 217, "median": 12.3, "confidenceInterval": { "levelPercent": 95, "lower": 11.1, "upper": 14.3 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426812/",
+        "location": "RESULTS",
+        "text": "At a median follow-up of 26.5 (IQR: 13.7-35.9) months, 305 (70%) events of disease progression occurred (148 [68%] of 218 patients in the experimental group and 157 [72%] of 217 patients in the control group). The median PFS was 12.7 months (95% CI, 11.1 to 15.5) in the experimental group and 12.3 months (95% CI, 11.1 to 14.3) in the control group (HR, 0.88, 95% CI, 0.70 to 1.11; log-rank test P = .277; Fig 5)."
+      }
+    },
+    {
+      "id": "35666229-pfs-rmst-26m",
+      "cohort": "p640-triplete-itt",
+      "endpoint": "Progression-free survival (26-month restricted mean survival time)",
+      "endpointType": "surrogate",
+      "population": "TRIPLETE, first-line unresectable RAS and BRAF wild-type metastatic colorectal cancer, intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "kind": "restricted-mean-time",
+      "restriction": { "value": 26, "unit": "months" },
+      "meanUnit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        { "group": "mFOLFOXIRI plus panitumumab", "n": 218, "mean": 14.3, "confidenceInterval": { "levelPercent": 95, "lower": 13.1, "upper": 15.4 } },
+        { "group": "Modified FOLFOX plus panitumumab", "n": 217, "mean": 13.6, "confidenceInterval": { "levelPercent": 95, "lower": 12.6, "upper": 14.7 } }
+      ],
+      "difference": { "value": 0.62, "confidenceInterval": { "levelPercent": 95, "lower": -0.99, "upper": 2.22 } },
+      "hypothesisTest": { "pValue": 0.451, "relation": "equal", "sidedness": "two-sided" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426812/",
+        "location": "RESULTS",
+        "text": "As the proportional hazards assumption was violated (Data Supplement), the 26-month restricted mean survival time was post hoc calculated and it was 14.3 months (95% CI, 13.1 to 15.4) in the experimental group and 13.6 months (95% CI, 12.6 to 14.7) in the control group, with a difference of 0.62 months (95% CI, –0.99 to 2.22; P = .451)."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "From September 2017 to September 2021, 435 patients were randomly assigned to the control (n = 217) or the experimental group (n = 218; Fig 1) and were included in the intention-to-treat population."
+      }
+    },
+    {
+      "id": "35666229-pfs-hr-stratified",
+      "cohort": "p640-triplete-itt",
+      "endpoint": "Progression-free survival (stratified)",
+      "endpointType": "surrogate",
+      "population": "TRIPLETE, first-line unresectable RAS and BRAF wild-type metastatic colorectal cancer, intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "mFOLFOXIRI plus panitumumab",
+      "referenceGroup": "Modified FOLFOX plus panitumumab",
+      "estimate": 0.89,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.71, "upper": 1.11 },
+      "hypothesisTest": { "pValue": 0.369, "relation": "equal", "sidedness": "two-sided", "test": "stratified log-rank" },
+      "nAnalysed": 435,
+      "nEvents": 305,
+      "timeOrigin": "randomization",
+      "adjustment": "adjusted",
+      "model": { "type": "cox" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426812/",
+        "location": "RESULTS",
+        "text": "After adjustment for stratification factors, no difference between arms was observed in terms of PFS (HR, 0.89, 95% CI, 0.71 to 1.11; stratified log-rank test P = .369)."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "From September 2017 to September 2021, 435 patients were randomly assigned to the control (n = 217) or the experimental group (n = 218; Fig 1) and were included in the intention-to-treat population. … At a median follow-up of 26.5 (IQR: 13.7-35.9) months, 305 (70%) events of disease progression occurred (148 [68%] of 218 patients in the experimental group and 157 [72%] of 217 patients in the control group)."
+      }
+    },
+    {
+      "id": "35666229-grade34-ae",
+      "cohort": "p640-triplete-safety",
+      "endpoint": "All-cause grade 3 to 4 adverse events",
+      "endpointType": "safety",
+      "population": "TRIPLETE, safety population receiving at least one dose of study treatment",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "kind": "observed-proportion",
+      "assessment": "NCI-CTCAE version 4.0 during first-line therapy",
+      "adverseEventGrade": { "minimum": 3, "maximum": 4 },
+      "groups": [
+        { "group": "mFOLFOXIRI plus panitumumab", "numerator": 151, "denominator": 218 },
+        { "group": "Modified FOLFOX plus panitumumab", "numerator": 121, "denominator": 213 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426812/",
+        "location": "RESULTS",
+        "text": "Grade 3-4 adverse events were reported in 151 (69%) of 218 patients in the experimental group and in 121 (57%) of 213 patients in the control group."
+      }
+    },
+    {
+      "id": "35666229-grade34-neutropenia",
+      "cohort": "p640-triplete-safety",
+      "endpoint": "All-cause grade 3 to 4 neutropenia",
+      "endpointType": "safety",
+      "population": "TRIPLETE, safety population receiving at least one dose of study treatment",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "kind": "observed-proportion",
+      "assessment": "NCI-CTCAE version 4.0 during first-line therapy",
+      "adverseEventGrade": { "minimum": 3, "maximum": 4 },
+      "groups": [
+        { "group": "mFOLFOXIRI plus panitumumab", "numerator": 70, "denominator": 218 },
+        { "group": "Modified FOLFOX plus panitumumab", "numerator": 42, "denominator": 213 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426812/",
+        "location": "RESULTS",
+        "text": "The most frequent all-cause grade 3-4 events were neutropenia (70 [32%] in the experimental group v 42 [20%] in the control group), diarrhea (51 [23%] v 14 [7%]), rash acneiform (42 [19%] v 61 [29%]), stomatitis (15 [7%] v 14 [7%]), hypokalemia (16 [7%] v 8 [4%]), and fatigue (16 [7%] v 4 [2%])."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "Four hundred thirty-one patients (213 in the control group and 218 in the experimental group) received at least one dose of the study treatment and were included in the safety population (Fig 1)."
+      }
+    },
+    {
+      "id": "35666229-grade34-diarrhea",
+      "cohort": "p640-triplete-safety",
+      "endpoint": "All-cause grade 3 to 4 diarrhea",
+      "endpointType": "safety",
+      "population": "TRIPLETE, safety population receiving at least one dose of study treatment",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "kind": "observed-proportion",
+      "assessment": "NCI-CTCAE version 4.0 during first-line therapy",
+      "adverseEventGrade": { "minimum": 3, "maximum": 4 },
+      "groups": [
+        { "group": "mFOLFOXIRI plus panitumumab", "numerator": 51, "denominator": 218 },
+        { "group": "Modified FOLFOX plus panitumumab", "numerator": 14, "denominator": 213 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426812/",
+        "location": "RESULTS",
+        "text": "The most frequent all-cause grade 3-4 events were neutropenia (70 [32%] in the experimental group v 42 [20%] in the control group), diarrhea (51 [23%] v 14 [7%]), rash acneiform (42 [19%] v 61 [29%]), stomatitis (15 [7%] v 14 [7%]), hypokalemia (16 [7%] v 8 [4%]), and fatigue (16 [7%] v 4 [2%])."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "Four hundred thirty-one patients (213 in the control group and 218 in the experimental group) received at least one dose of the study treatment and were included in the safety population (Fig 1)."
+      }
+    },
+    {
+      "id": "35666229-grade34-rash",
+      "cohort": "p640-triplete-safety",
+      "endpoint": "All-cause grade 3 to 4 rash acneiform",
+      "endpointType": "safety",
+      "population": "TRIPLETE, safety population receiving at least one dose of study treatment",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "kind": "observed-proportion",
+      "assessment": "NCI-CTCAE version 4.0 during first-line therapy",
+      "adverseEventGrade": { "minimum": 3, "maximum": 4 },
+      "groups": [
+        { "group": "mFOLFOXIRI plus panitumumab", "numerator": 42, "denominator": 218 },
+        { "group": "Modified FOLFOX plus panitumumab", "numerator": 61, "denominator": 213 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426812/",
+        "location": "RESULTS",
+        "text": "The most frequent all-cause grade 3-4 events were neutropenia (70 [32%] in the experimental group v 42 [20%] in the control group), diarrhea (51 [23%] v 14 [7%]), rash acneiform (42 [19%] v 61 [29%]), stomatitis (15 [7%] v 14 [7%]), hypokalemia (16 [7%] v 8 [4%]), and fatigue (16 [7%] v 4 [2%])."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "Four hundred thirty-one patients (213 in the control group and 218 in the experimental group) received at least one dose of the study treatment and were included in the safety population (Fig 1)."
+      }
+    },
+    {
+      "id": "35666229-sae",
+      "cohort": "p640-triplete-safety",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "population": "TRIPLETE, safety population receiving at least one dose of study treatment",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "kind": "observed-proportion",
+      "assessment": "NCI-CTCAE version 4.0 during first-line therapy",
+      "groups": [
+        { "group": "mFOLFOXIRI plus panitumumab", "numerator": 72, "denominator": 218 },
+        { "group": "Modified FOLFOX plus panitumumab", "numerator": 44, "denominator": 213 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426812/",
+        "location": "RESULTS",
+        "text": "Serious adverse events occurred in 72 (33%) and 44 (21%) patients in the experimental and control group, respectively."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "Four hundred thirty-one patients (213 in the control group and 218 in the experimental group) received at least one dose of the study treatment and were included in the safety population (Fig 1)."
+      }
+    },
+    {
+      "id": "35666229-tr-death",
+      "cohort": "p640-triplete-safety",
+      "endpoint": "Treatment-related deaths",
+      "endpointType": "safety",
+      "population": "TRIPLETE, safety population receiving at least one dose of study treatment",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "kind": "observed-proportion",
+      "assessment": "NCI-CTCAE version 4.0 during first-line therapy",
+      "groups": [
+        { "group": "mFOLFOXIRI plus panitumumab", "numerator": 3, "denominator": 218 },
+        { "group": "Modified FOLFOX plus panitumumab", "numerator": 0, "denominator": 213 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9426812/",
+        "location": "RESULTS",
+        "text": "Three deaths because of treatment-related adverse events (sepsis in one patient and diarrhea in two patients) were reported in the experimental group (1%) versus none in the control group."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "Four hundred thirty-one patients (213 in the control group and 218 in the experimental group) received at least one dose of the study treatment and were included in the safety population (Fig 1)."
+      }
+    }
+  ],
+  "35668304": [
+    {
+      "id": "35668304-os-all-hr",
+      "cohort": "p640-kn590-jp",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "KEYNOTE-590, Japanese patients with treatment-naive advanced or metastatic esophageal cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Patients enrolled at Japanese sites", "basis": "measured-characteristic", "prespecified": true, "formedAt": "before-randomization", "containedIn": "oes-key" },
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.71,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.47, "upper": 1.09 },
+      "nAnalysed": 141,
+      "followUp": { "statistic": "median", "value": 24.4, "unit": "months", "spread": { "type": "range", "lower": 17.6, "upper": 33.4 }, "method": "all-patients" },
+      "timeOrigin": "randomization",
+      "model": { "type": "cox" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436840/",
+        "location": "Results, Overall survival",
+        "text": "By the time of interim OS analysis, 42 of 74 patients (56.8%) in the pembrolizumab–chemotherapy group and 45 of 67 patients (67.2%) in the placebo–chemotherapy group died; median OS (95% confidence interval [CI]) was 17.6 months (13.9–not evaluable [NE]) and 11.7 months (9.5–19.0), respectively (HR, 0.71; 95% CI 0.47–1.09) (Fig. 1a)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Of 749 patients enrolled in KEYNOTE-590, 141 were in Japan (pembrolizumab–chemotherapy, 74; placebo–chemotherapy, 67) (Online Resource 1). … Median time from randomization to date of death or data cutoff was 24.4 months (range, 17.6–33.4)."
+      }
+    },
+    {
+      "id": "35668304-os-all-median",
+      "cohort": "p640-kn590-jp",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "KEYNOTE-590, Japanese patients with treatment-naive advanced or metastatic esophageal cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Patients enrolled at Japanese sites", "basis": "measured-characteristic", "prespecified": true, "formedAt": "before-randomization", "containedIn": "oes-key" },
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "median", "value": 24.4, "unit": "months", "spread": { "type": "range", "lower": 17.6, "upper": 33.4 }, "method": "all-patients" },
+      "groups": [
+        { "group": "Pembrolizumab plus chemotherapy", "n": 74, "median": 17.6, "confidenceInterval": { "levelPercent": 95, "lower": 13.9, "upper": "not-estimable" } },
+        { "group": "Placebo plus chemotherapy", "n": 67, "median": 11.7, "confidenceInterval": { "levelPercent": 95, "lower": 9.5, "upper": 19.0 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436840/",
+        "location": "Results, Overall survival",
+        "text": "By the time of interim OS analysis, 42 of 74 patients (56.8%) in the pembrolizumab–chemotherapy group and 45 of 67 patients (67.2%) in the placebo–chemotherapy group died; median OS (95% confidence interval [CI]) was 17.6 months (13.9–not evaluable [NE]) and 11.7 months (9.5–19.0), respectively (HR, 0.71; 95% CI 0.47–1.09) (Fig. 1a)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Median time from randomization to date of death or data cutoff was 24.4 months (range, 17.6–33.4)."
+      }
+    },
+    {
+      "id": "35668304-os-escc-hr",
+      "cohort": "p640-kn590-jp-escc",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "KEYNOTE-590, Japanese patients with esophageal squamous cell carcinoma",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Japanese patients with esophageal squamous cell carcinoma", "basis": "measured-characteristic", "prespecified": true, "formedAt": "before-randomization", "containedIn": "p640-kn590-jp" },
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.69,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.44, "upper": 1.08 },
+      "followUp": { "statistic": "median", "value": 24.4, "unit": "months", "spread": { "type": "range", "lower": 17.6, "upper": 33.4 }, "method": "all-patients" },
+      "timeOrigin": "randomization",
+      "model": { "type": "cox" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436840/",
+        "location": "Results, Overall survival",
+        "text": "In the ESCC subgroup, 37 of 67 patients (55.2%) receiving pembrolizumab–chemotherapy and 40 of 59 patients (67.8%) receiving placebo–chemotherapy died (Fig. 1b); median OS (95% CI) was 17.7 months (13.7–NE) and 11.7 months (9.6–18.3), respectively (HR, 0.69; 95% CI 0.44–1.08)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Median time from randomization to date of death or data cutoff was 24.4 months (range, 17.6–33.4)."
+      }
+    },
+    {
+      "id": "35668304-os-cps10-hr",
+      "cohort": "p640-kn590-jp-cps10",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "KEYNOTE-590, Japanese patients with PD-L1 CPS >= 10 esophageal cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Japanese patients with PD-L1 CPS >= 10", "basis": "measured-characteristic", "prespecified": true, "formedAt": "before-randomization", "containedIn": "p640-kn590-jp" },
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.58,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.35, "upper": 0.98 },
+      "followUp": { "statistic": "median", "value": 24.4, "unit": "months", "spread": { "type": "range", "lower": 17.6, "upper": 33.4 }, "method": "all-patients" },
+      "timeOrigin": "randomization",
+      "model": { "type": "cox" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436840/",
+        "location": "Results, Overall survival",
+        "text": "In the PD-L1 CPS ≥ 10 subgroup, 29 of 48 patients (60.4%) receiving pembrolizumab–chemotherapy and 28 of 36 patients (77.8%) receiving placebo–chemotherapy died (Fig. 1c); median OS (95% CI) was 16.9 months (13.5–NE) and 11.2 months (7.9–15.4), respectively (HR, 0.58; 95% CI 0.35–0.98)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Median time from randomization to date of death or data cutoff was 24.4 months (range, 17.6–33.4)."
+      }
+    },
+    {
+      "id": "35668304-os-escc-cps10-hr",
+      "cohort": "p640-kn590-jp-escc-cps10",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "KEYNOTE-590, Japanese patients with ESCC and PD-L1 CPS >= 10",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Japanese patients with ESCC and PD-L1 CPS >= 10", "basis": "measured-characteristic", "prespecified": true, "formedAt": "before-randomization", "containedIn": "p640-kn590-jp-escc" },
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.55,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.32, "upper": 0.94 },
+      "followUp": { "statistic": "median", "value": 24.4, "unit": "months", "spread": { "type": "range", "lower": 17.6, "upper": 33.4 }, "method": "all-patients" },
+      "timeOrigin": "randomization",
+      "model": { "type": "cox" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436840/",
+        "location": "Results, Overall survival",
+        "text": "In the ESCC PD-L1 CPS ≥ 10 subgroup, 27 of 44 patients (61.4%) receiving pembrolizumab–chemotherapy and 26 of 32 patients (81.3%) receiving placebo–chemotherapy died (Fig. 1d); median OS (95% CI) was 15.8 months (12.8–NE) and 10.9 months (7.8–14.6), respectively (HR, 0.55; 95% CI 0.32–0.94)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Median time from randomization to date of death or data cutoff was 24.4 months (range, 17.6–33.4)."
+      }
+    },
+    {
+      "id": "35668304-pfs-all-hr",
+      "cohort": "p640-kn590-jp",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "KEYNOTE-590, Japanese patients with treatment-naive advanced or metastatic esophageal cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Patients enrolled at Japanese sites", "basis": "measured-characteristic", "prespecified": true, "formedAt": "before-randomization", "containedIn": "oes-key" },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.58,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.4, "upper": 0.84 },
+      "nAnalysed": 141,
+      "followUp": { "statistic": "median", "value": 24.4, "unit": "months", "spread": { "type": "range", "lower": 17.6, "upper": 33.4 }, "method": "all-patients" },
+      "timeOrigin": "randomization",
+      "model": { "type": "cox" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436840/",
+        "location": "Results, Progression-free survival",
+        "text": "By the time of final PFS analysis, 55/74 patients (74.3%) in the pembrolizumab–chemotherapy group and 59/67 patients (88.1%) in the placebo–chemotherapy group died or experienced disease progression (Fig. 2a); median PFS (95% CI) was 6.3 months (6.0–8.2) and 6.0 months (4.2–6.2), respectively (HR, 0.58; 95% CI 0.40–0.84)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Of 749 patients enrolled in KEYNOTE-590, 141 were in Japan (pembrolizumab–chemotherapy, 74; placebo–chemotherapy, 67) (Online Resource 1). … Median time from randomization to date of death or data cutoff was 24.4 months (range, 17.6–33.4)."
+      }
+    },
+    {
+      "id": "35668304-pfs-all-median",
+      "cohort": "p640-kn590-jp",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "KEYNOTE-590, Japanese patients with treatment-naive advanced or metastatic esophageal cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Patients enrolled at Japanese sites", "basis": "measured-characteristic", "prespecified": true, "formedAt": "before-randomization", "containedIn": "oes-key" },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "median", "value": 24.4, "unit": "months", "spread": { "type": "range", "lower": 17.6, "upper": 33.4 }, "method": "all-patients" },
+      "groups": [
+        { "group": "Pembrolizumab plus chemotherapy", "n": 74, "median": 6.3, "confidenceInterval": { "levelPercent": 95, "lower": 6.0, "upper": 8.2 } },
+        { "group": "Placebo plus chemotherapy", "n": 67, "median": 6.0, "confidenceInterval": { "levelPercent": 95, "lower": 4.2, "upper": 6.2 } }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436840/",
+        "location": "Results, Progression-free survival",
+        "text": "By the time of final PFS analysis, 55/74 patients (74.3%) in the pembrolizumab–chemotherapy group and 59/67 patients (88.1%) in the placebo–chemotherapy group died or experienced disease progression (Fig. 2a); median PFS (95% CI) was 6.3 months (6.0–8.2) and 6.0 months (4.2–6.2), respectively (HR, 0.58; 95% CI 0.40–0.84)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Median time from randomization to date of death or data cutoff was 24.4 months (range, 17.6–33.4)."
+      }
+    },
+    {
+      "id": "35668304-pfs-escc-hr",
+      "cohort": "p640-kn590-jp-escc",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "KEYNOTE-590, Japanese patients with esophageal squamous cell carcinoma",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Japanese patients with esophageal squamous cell carcinoma", "basis": "measured-characteristic", "prespecified": true, "formedAt": "before-randomization", "containedIn": "p640-kn590-jp" },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.57,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.38, "upper": 0.85 },
+      "followUp": { "statistic": "median", "value": 24.4, "unit": "months", "spread": { "type": "range", "lower": 17.6, "upper": 33.4 }, "method": "all-patients" },
+      "timeOrigin": "randomization",
+      "model": { "type": "cox" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436840/",
+        "location": "Results, Progression-free survival",
+        "text": "In the ESCC subgroup, 48 of 67 patients (71.6%) receiving pembrolizumab–chemotherapy and 52 of 59 patients (88.1%) receiving placebo–chemotherapy died or experienced disease progression; median PFS (95% CI) was 6.4 months (6.0–8.4) and 6.1 months (4.2–6.3), respectively (HR, 0.57; 95% CI 0.38–0.85)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Median time from randomization to date of death or data cutoff was 24.4 months (range, 17.6–33.4)."
+      }
+    },
+    {
+      "id": "35668304-pfs-cps10-hr",
+      "cohort": "p640-kn590-jp-cps10",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "KEYNOTE-590, Japanese patients with PD-L1 CPS >= 10 esophageal cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Japanese patients with PD-L1 CPS >= 10", "basis": "measured-characteristic", "prespecified": true, "formedAt": "before-randomization", "containedIn": "p640-kn590-jp" },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.36,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.22, "upper": 0.61 },
+      "followUp": { "statistic": "median", "value": 24.4, "unit": "months", "spread": { "type": "range", "lower": 17.6, "upper": 33.4 }, "method": "all-patients" },
+      "timeOrigin": "randomization",
+      "model": { "type": "cox" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436840/",
+        "location": "Results, Progression-free survival",
+        "text": "In the PD-L1 CPS ≥ 10 subgroup, 34 of 48 patients (70.8%) receiving pembrolizumab–chemotherapy and 33 of 36 (91.7%) receiving placebo–chemotherapy died or experienced disease progression; median PFS (95% CI) was 8.2 months (6.0–10.4) and 4.3 months (3.9–6.0), respectively (HR, 0.36; 95% CI 0.22–0.61)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Median time from randomization to date of death or data cutoff was 24.4 months (range, 17.6–33.4)."
+      }
+    },
+    {
+      "id": "35668304-orr-all",
+      "cohort": "p640-kn590-jp",
+      "endpoint": "Objective response rate",
+      "endpointType": "surrogate",
+      "population": "KEYNOTE-590, Japanese patients with treatment-naive advanced or metastatic esophageal cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Patients enrolled at Japanese sites", "basis": "measured-characteristic", "prespecified": true, "formedAt": "before-randomization", "containedIn": "oes-key" },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "kind": "observed-proportion",
+      "assessment": "Investigator-assessed RECIST version 1.1",
+      "groups": [
+        { "group": "Pembrolizumab plus chemotherapy", "numerator": 42, "denominator": 74 },
+        { "group": "Placebo plus chemotherapy", "numerator": 26, "denominator": 67 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436840/",
+        "location": "Results, Response",
+        "text": "In the Japanese population, 42 of 74 patients (56.8%) in the pembrolizumab–chemotherapy group and 26 of 67 patients (38.8%) in the placebo–chemotherapy group achieved objective response."
+      }
+    },
+    {
+      "id": "35668304-orr-escc",
+      "cohort": "p640-kn590-jp-escc",
+      "endpoint": "Objective response rate",
+      "endpointType": "surrogate",
+      "population": "KEYNOTE-590, Japanese patients with esophageal squamous cell carcinoma",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Japanese patients with esophageal squamous cell carcinoma", "basis": "measured-characteristic", "prespecified": true, "formedAt": "before-randomization", "containedIn": "p640-kn590-jp" },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "kind": "observed-proportion",
+      "assessment": "Investigator-assessed RECIST version 1.1",
+      "groups": [
+        { "group": "Pembrolizumab plus chemotherapy", "numerator": 38, "denominator": 67 },
+        { "group": "Placebo plus chemotherapy", "numerator": 24, "denominator": 59 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436840/",
+        "location": "Results, Response",
+        "text": "In the ESCC subgroup, 38 of 67 patients (56.7%) receiving pembrolizumab–chemotherapy and 24/59 (40.7%) receiving placebo–chemotherapy achieved objective response; median DOR (range) was 10.4 months (1.2 + to 31.0 +) and 6.1 months (3.5–17.0), respectively."
+      }
+    },
+    {
+      "id": "35668304-orr-cps10",
+      "cohort": "p640-kn590-jp-cps10",
+      "endpoint": "Objective response rate",
+      "endpointType": "surrogate",
+      "population": "KEYNOTE-590, Japanese patients with PD-L1 CPS >= 10 esophageal cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Japanese patients with PD-L1 CPS >= 10", "basis": "measured-characteristic", "prespecified": true, "formedAt": "before-randomization", "containedIn": "p640-kn590-jp" },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "kind": "observed-proportion",
+      "assessment": "Investigator-assessed RECIST version 1.1",
+      "groups": [
+        { "group": "Pembrolizumab plus chemotherapy", "numerator": 29, "denominator": 48 },
+        { "group": "Placebo plus chemotherapy", "numerator": 11, "denominator": 36 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436840/",
+        "location": "Results, Response",
+        "text": "In the CPS PD-L1 ≥ 10 subgroup, 29 of 48 patients (60.4%) receiving pembrolizumab–chemotherapy and 11 of 36 patients (30.6%) receiving placebo–chemotherapy achieved objective response; median DOR (range) was 10.4 months (2.3 + to 28.9 +) and 4.4 months (3.5–17.0), respectively."
+      }
+    },
+    {
+      "id": "35668304-orr-escc-cps10",
+      "cohort": "p640-kn590-jp-escc-cps10",
+      "endpoint": "Objective response rate",
+      "endpointType": "surrogate",
+      "population": "KEYNOTE-590, Japanese patients with ESCC and PD-L1 CPS >= 10",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Japanese patients with ESCC and PD-L1 CPS >= 10", "basis": "measured-characteristic", "prespecified": true, "formedAt": "before-randomization", "containedIn": "p640-kn590-jp-escc" },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "kind": "observed-proportion",
+      "assessment": "Investigator-assessed RECIST version 1.1",
+      "groups": [
+        { "group": "Pembrolizumab plus chemotherapy", "numerator": 26, "denominator": 44 },
+        { "group": "Placebo plus chemotherapy", "numerator": 10, "denominator": 32 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436840/",
+        "location": "Results, Response",
+        "text": "In the ESCC PD-L1 CPS ≥ 10 subgroup, 26 of 44 patients (59.1%) receiving pembrolizumab–chemotherapy and 10 of 32 (31.3%) receiving placebo–chemotherapy achieved objective response"
+      }
+    },
+    {
+      "id": "35668304-grade35-ae",
+      "cohort": "p640-kn590-jp",
+      "endpoint": "All-cause grade 3 to 5 adverse events",
+      "endpointType": "safety",
+      "population": "KEYNOTE-590, Japanese population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "kind": "observed-proportion",
+      "assessment": "Adverse events in the Japanese population",
+      "adverseEventGrade": { "minimum": 3, "maximum": 5 },
+      "groups": [
+        { "group": "Pembrolizumab plus chemotherapy", "numerator": 61, "denominator": 74 },
+        { "group": "Placebo plus chemotherapy", "numerator": 49, "denominator": 67 }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Event, n (%) | Pembrolizumab + chemotherapy n = 74 | Placebo + chemotherapy n = 67"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436840/",
+        "location": "Table 2",
+        "text": "Grade 3–5 | 61 (82.4) | 49 (73.1)"
+      }
+    },
+    {
+      "id": "35668304-grade35-trae",
+      "cohort": "p640-kn590-jp",
+      "endpoint": "Treatment-related grade 3 to 5 adverse events",
+      "endpointType": "safety",
+      "population": "KEYNOTE-590, Japanese population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "kind": "observed-proportion",
+      "assessment": "Treatment-related adverse events in the Japanese population",
+      "adverseEventGrade": { "minimum": 3, "maximum": 5 },
+      "groups": [
+        { "group": "Pembrolizumab plus chemotherapy", "numerator": 55, "denominator": 74 },
+        { "group": "Placebo plus chemotherapy", "numerator": 41, "denominator": 67 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436840/",
+        "location": "Results, Safety",
+        "text": "Grade 3–5 TRAEs were reported in 55 of 74 patients (74.3%) and 41 of 67 patients (61.2%), respectively."
+      }
+    },
+    {
+      "id": "35668304-ae-discontinuation",
+      "cohort": "p640-kn590-jp",
+      "endpoint": "All-cause adverse events leading to discontinuation",
+      "endpointType": "safety",
+      "population": "KEYNOTE-590, Japanese population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "kind": "observed-proportion",
+      "assessment": "All-cause adverse events leading to treatment discontinuation in the Japanese population",
+      "groups": [
+        { "group": "Pembrolizumab plus chemotherapy", "numerator": 19, "denominator": 74 },
+        { "group": "Placebo plus chemotherapy", "numerator": 14, "denominator": 67 }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Event, n (%) | Pembrolizumab + chemotherapy n = 74 | Placebo + chemotherapy n = 67"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436840/",
+        "location": "Table 2",
+        "text": "Led to discontinuation | 19 (25.7) | 14 (20.9)"
+      }
+    },
+    {
+      "id": "35668304-trae-discontinuation",
+      "cohort": "p640-kn590-jp",
+      "endpoint": "Treatment-related adverse events leading to discontinuation",
+      "endpointType": "safety",
+      "population": "KEYNOTE-590, Japanese population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "kind": "observed-proportion",
+      "assessment": "Treatment-related adverse events leading to treatment discontinuation in the Japanese population",
+      "groups": [
+        { "group": "Pembrolizumab plus chemotherapy", "numerator": 15, "denominator": 74 },
+        { "group": "Placebo plus chemotherapy", "numerator": 11, "denominator": 67 }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Event, n (%) | Pembrolizumab + chemotherapy n = 74 | Placebo + chemotherapy n = 67"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436840/",
+        "location": "Table 2",
+        "text": "Led to discontinuation | 15 (20.3) | 11 (16.4)"
+      }
+    },
+    {
+      "id": "35668304-tr-death",
+      "cohort": "p640-kn590-jp",
+      "endpoint": "Treatment-related deaths",
+      "endpointType": "safety",
+      "population": "KEYNOTE-590, Japanese population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "kind": "observed-proportion",
+      "assessment": "Treatment-related adverse events leading to death in the Japanese population",
+      "adverseEventGrade": { "minimum": 5, "maximum": 5 },
+      "groups": [
+        { "group": "Pembrolizumab plus chemotherapy", "numerator": 2, "denominator": 74 },
+        { "group": "Placebo plus chemotherapy", "numerator": 1, "denominator": 67 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436840/",
+        "location": "Results, Safety",
+        "text": "Treatment-related deaths occurred in 2 of 74 patients in the pembrolizumab–chemotherapy group (2.7%; interstitial lung disease and pneumonitis) and 1 of 67 patients in the placebo–chemotherapy group (1.5%; interstitial lung disease)."
+      }
+    },
+    {
+      "id": "35668304-imae",
+      "cohort": "p640-kn590-jp",
+      "endpoint": "Immune-mediated adverse events",
+      "endpointType": "safety",
+      "population": "KEYNOTE-590, Japanese population",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "kind": "observed-proportion",
+      "assessment": "Immune-mediated adverse events in the Japanese population",
+      "groups": [
+        { "group": "Pembrolizumab plus chemotherapy", "numerator": 21, "denominator": 74 },
+        { "group": "Placebo plus chemotherapy", "numerator": 9, "denominator": 67 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9436840/",
+        "location": "Results, Safety",
+        "text": "Immune-mediated AEs were reported in 21 of 74 patients (28.4%) in the pembrolizumab–chemotherapy group and 9 of 67 patients (13.4%) in the placebo–chemotherapy group (Table 3)."
+      }
+    }
+  ],
+  "35691250": [
+    {
+      "id": "35691250-poi12m-gnrha-or",
+      "cohort": "p640-egofact-all",
+      "endpoint": "Premature ovarian insufficiency at 12 months after chemotherapy (AMH < 0.5 ng/mL)",
+      "endpointType": "clinical",
+      "population": "EGOFACT, premenopausal women with operable stage I to III breast cancer receiving chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Chemotherapy plus GnRHa",
+      "referenceGroup": "Chemotherapy alone",
+      "estimate": 0.09,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.045, "upper": 0.183 },
+      "hypothesisTest": { "pValue": 0.001, "relation": "less-than", "sidedness": "two-sided" },
+      "nAnalysed": 330,
+      "adjustment": "adjusted",
+      "model": { "type": "logistic" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9194452/",
+        "location": "Results, Factors promoting POI and influencing the recovery of impaired ovarian function",
+        "text": "At 12 months after chemotherapy, baseline AMH level, pathological stage, menarche age and GnRHa treatment were important factors affecting the incidence of POI: patients with baseline AMH levels lower than 0.5 ng/mL were more likely to have sustained POI (OR = 9.590, [3.366–27.320], P < 0.001), and patients who received chemotherapy with GnRHa had a lower risk of POI (OR = 0.090, [0.045–0.183], P < 0.001)."
+      },
+      "context": {
+        "location": "Methods, Participants",
+        "text": "In total, 330 patients (165 in the GnRHa group and 165 in the Control group) were included in this statistical analysis (Fig. 1)."
+      }
+    },
+    {
+      "id": "35691250-poi12m-baseline-amh-or",
+      "cohort": "p640-egofact-all",
+      "endpoint": "Sustained premature ovarian insufficiency at 12 months by baseline AMH < 0.5 ng/mL",
+      "endpointType": "clinical",
+      "population": "EGOFACT, premenopausal women with operable stage I to III breast cancer receiving chemotherapy",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Baseline AMH < 0.5 ng/mL",
+      "referenceGroup": "Baseline AMH >= 0.5 ng/mL",
+      "estimate": 9.59,
+      "confidenceInterval": { "levelPercent": 95, "lower": 3.366, "upper": 27.32 },
+      "hypothesisTest": { "pValue": 0.001, "relation": "less-than", "sidedness": "two-sided" },
+      "nAnalysed": 330,
+      "adjustment": "adjusted",
+      "model": { "type": "logistic" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9194452/",
+        "location": "Results, Factors promoting POI and influencing the recovery of impaired ovarian function",
+        "text": "At 12 months after chemotherapy, baseline AMH level, pathological stage, menarche age and GnRHa treatment were important factors affecting the incidence of POI: patients with baseline AMH levels lower than 0.5 ng/mL were more likely to have sustained POI (OR = 9.590, [3.366–27.320], P < 0.001), and patients who received chemotherapy with GnRHa had a lower risk of POI (OR = 0.090, [0.045–0.183], P < 0.001)."
+      },
+      "context": {
+        "location": "Methods, Participants",
+        "text": "In total, 330 patients (165 in the GnRHa group and 165 in the Control group) were included in this statistical analysis (Fig. 1)."
+      },
+      "sourceConflict": {
+        "location": "Abstract, Results",
+        "text": "baseline AMH level higher than 0.5 ng/mL (OR 9.590 [3.366, 27.320], P < 0.001)",
+        "note": "Abstract prints baseline AMH higher than 0.5 ng/mL for OR 9.590, whereas Results section 3.4 states baseline AMH lower than 0.5 ng/mL increased sustained POI."
+      }
+    },
+    {
+      "id": "35691250-poi12m-stage1-or",
+      "cohort": "p640-egofact-all",
+      "endpoint": "Premature ovarian insufficiency at 12 months by pathological stage I",
+      "endpointType": "clinical",
+      "population": "EGOFACT, premenopausal women with operable stage I to III breast cancer receiving chemotherapy",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Pathological stage I",
+      "referenceGroup": "Pathological stage II or III",
+      "estimate": 0.315,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.124, "upper": 0.798 },
+      "hypothesisTest": { "pValue": 0.015, "relation": "equal", "sidedness": "two-sided" },
+      "nAnalysed": 330,
+      "adjustment": "adjusted",
+      "model": { "type": "logistic" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9194452/",
+        "location": "Results, Factors promoting POI and influencing the recovery of impaired ovarian function",
+        "text": "Patients with pathological stage Ⅰ cancer (OR = 0.315, [0.124–0.798], P = 0.015) or with menarche younger than 14 years (OR = 0.470, [0.259–0.852], P = 0.013) had a lower risk of POI (eTable 3, Fig. 3)."
+      },
+      "context": {
+        "location": "Methods, Participants",
+        "text": "In total, 330 patients (165 in the GnRHa group and 165 in the Control group) were included in this statistical analysis (Fig. 1)."
+      }
+    },
+    {
+      "id": "35691250-poi12m-menarche-or",
+      "cohort": "p640-egofact-all",
+      "endpoint": "Premature ovarian insufficiency at 12 months by menarche younger than 14 years",
+      "endpointType": "clinical",
+      "population": "EGOFACT, premenopausal women with operable stage I to III breast cancer receiving chemotherapy",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Menarche younger than 14 years",
+      "referenceGroup": "Menarche 14 years or older",
+      "estimate": 0.47,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.259, "upper": 0.852 },
+      "hypothesisTest": { "pValue": 0.013, "relation": "equal", "sidedness": "two-sided" },
+      "nAnalysed": 330,
+      "adjustment": "adjusted",
+      "model": { "type": "logistic" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9194452/",
+        "location": "Results, Factors promoting POI and influencing the recovery of impaired ovarian function",
+        "text": "Patients with pathological stage Ⅰ cancer (OR = 0.315, [0.124–0.798], P = 0.015) or with menarche younger than 14 years (OR = 0.470, [0.259–0.852], P = 0.013) had a lower risk of POI (eTable 3, Fig. 3)."
+      },
+      "context": {
+        "location": "Methods, Participants",
+        "text": "In total, 330 patients (165 in the GnRHa group and 165 in the Control group) were included in this statistical analysis (Fig. 1)."
+      }
+    },
+    {
+      "id": "35691250-recovery-gnrha-or",
+      "cohort": "p640-egofact-poi6m",
+      "endpoint": "Recovery of ovarian reserve (AMH returning to normal range) after 6-month POI",
+      "endpointType": "biomarker",
+      "population": "EGOFACT, 87 patients who developed POI at 6 months after chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Patients who developed POI at 6 months after chemotherapy", "basis": "observed-outcome", "formedAt": "after-randomization", "containedIn": "p640-egofact-all" },
+      "analysis": "secondary",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Chemotherapy plus GnRHa",
+      "referenceGroup": "Chemotherapy alone",
+      "estimate": 18.487,
+      "confidenceInterval": { "levelPercent": 95, "lower": 3.63, "upper": 94.161 },
+      "hypothesisTest": { "pValue": 0.001, "relation": "less-than", "sidedness": "two-sided" },
+      "nAnalysed": 87,
+      "adjustment": "adjusted",
+      "model": { "type": "logistic" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9194452/",
+        "location": "Results, Factors promoting POI and influencing the recovery of impaired ovarian function",
+        "text": "Patients who received chemotherapy with GnRHa (OR = 18.487, [3.630–94.161], P < 0.001), with menarche younger than 14 years (OR = 5.436, [1.188–24.873], P = 0.029), or with pathological stage I cancer (OR = 65.883, [4.220–1028.474], P = 0.003) were more likely to have restored normal ovarian reserve (eTable 3, Fig. 4)."
+      },
+      "context": {
+        "location": "Results, Factors promoting POI and influencing the recovery of impaired ovarian function",
+        "text": "Among 87 patients who developed POI 6 months after chemotherapy, factors affecting the recovery of ovarian reserve (AMH level returning to normal range) included menarche age, baseline AMH level, pathological stage, and GnRHa application."
+      }
+    },
+    {
+      "id": "35691250-amh-time-treatment-interaction",
+      "cohort": "p640-egofact-all",
+      "endpoint": "Serum AMH trajectory over 0, 6, and 12 months after chemotherapy",
+      "endpointType": "biomarker",
+      "population": "EGOFACT, premenopausal women with operable stage I to III breast cancer receiving chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "kind": "interaction-test",
+      "contrast": "Chemotherapy plus GnRHa versus chemotherapy alone",
+      "modifier": "Time (before, 6 months after, and 12 months after chemotherapy)",
+      "hypothesisTest": { "pValue": 0.001, "relation": "less-than", "sidedness": "two-sided", "test": "repeated-measures ANOVA" },
+      "nAnalysed": 330,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9194452/",
+        "location": "Results, Changes in AMH levels in the EGOFACT study",
+        "text": "As time changed, the difference in AMH levels between the GnRHa group and the control group also changed, indicating that time and treatment had an interaction (F = 34.991, P < 0.001)."
+      },
+      "context": {
+        "location": "Methods, Participants",
+        "text": "In total, 330 patients (165 in the GnRHa group and 165 in the Control group) were included in this statistical analysis (Fig. 1)."
+      }
+    },
+    {
+      "id": "35691250-amh-age-under35-interaction",
+      "cohort": "p640-egofact-all",
+      "endpoint": "Serum AMH trajectory over 0, 6, and 12 months after chemotherapy in patients younger than 35 years",
+      "endpointType": "biomarker",
+      "population": "EGOFACT, premenopausal women younger than 35 years with operable stage I to III breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Age younger than 35 years", "basis": "measured-characteristic", "formedAt": "before-randomization", "containedIn": "p640-egofact-all" },
+      "analysis": "secondary",
+      "kind": "interaction-test",
+      "contrast": "Chemotherapy plus GnRHa versus chemotherapy alone",
+      "modifier": "Time (before, 6 months after, and 12 months after chemotherapy)",
+      "hypothesisTest": { "pValue": 0.311, "relation": "equal", "sidedness": "two-sided", "test": "repeated-measures ANOVA" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9194452/",
+        "location": "Results, Changes in AMH levels in the EGOFACT study",
+        "text": "In patients younger than 35 years, AMH measurements in the GnRHa group and the control group still showed a significant trend over time (F = 35.731, P < 0.001), but there was no statistically significant difference in AMH levels between the GnRHa group and the control group (F = 0.623, P = 0.525), and there was no interaction between time and group (F = 1.180, P = 0.311, Fig. 2B)."
+      }
+    },
+    {
+      "id": "35691250-amh-age-over35-interaction",
+      "cohort": "p640-egofact-all",
+      "endpoint": "Serum AMH trajectory over 0, 6, and 12 months after chemotherapy in patients older than 35 years",
+      "endpointType": "biomarker",
+      "population": "EGOFACT, premenopausal women older than 35 years with operable stage I to III breast cancer",
+      "groupBasis": "assigned-treatment",
+      "subgroup": { "definition": "Age older than 35 years", "basis": "measured-characteristic", "formedAt": "before-randomization", "containedIn": "p640-egofact-all" },
+      "analysis": "secondary",
+      "kind": "interaction-test",
+      "contrast": "Chemotherapy plus GnRHa versus chemotherapy alone",
+      "modifier": "Time (before, 6 months after, and 12 months after chemotherapy)",
+      "hypothesisTest": { "pValue": 0.001, "relation": "less-than", "sidedness": "two-sided", "test": "repeated-measures ANOVA" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9194452/",
+        "location": "Results, Changes in AMH levels in the EGOFACT study",
+        "text": "AMH levels showed a significant trend of change over time (F = 96.942, P < 0.001), and AMH levels between the two groups showed significant differences (F = 10.289, P = 0.001). Time and grouping had an interaction (F = 35.048, P < 0.001, Fig. 2C), which was consistent with pooled analyses of all patients."
+      }
+    }
+  ]
+}

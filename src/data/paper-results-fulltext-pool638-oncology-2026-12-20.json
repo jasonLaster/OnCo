@@ -10,6 +10,8 @@
       "subgroup": {
         "definition": "Primary debulking surgery before study enrolment",
         "basis": "measured-characteristic",
+        "containedIn": "prima-itt",
+        "prespecified": false,
         "formedAt": "before-randomization"
       },
       "analysis": "post-hoc",
@@ -52,6 +54,8 @@
       "subgroup": {
         "definition": "Primary debulking surgery before study enrolment",
         "basis": "measured-characteristic",
+        "containedIn": "prima-itt",
+        "prespecified": false,
         "formedAt": "before-randomization"
       },
       "analysis": "post-hoc",
@@ -93,6 +97,8 @@
       "subgroup": {
         "definition": "Neoadjuvant chemotherapy and interval debulking surgery before study enrolment",
         "basis": "measured-characteristic",
+        "containedIn": "prima-itt",
+        "prespecified": false,
         "formedAt": "before-randomization"
       },
       "analysis": "post-hoc",
@@ -135,6 +141,8 @@
       "subgroup": {
         "definition": "Neoadjuvant chemotherapy and interval debulking surgery before study enrolment",
         "basis": "measured-characteristic",
+        "containedIn": "prima-itt",
+        "prespecified": false,
         "formedAt": "before-randomization"
       },
       "analysis": "post-hoc",
@@ -176,6 +184,8 @@
       "subgroup": {
         "definition": "Primary debulking surgery with visible residual disease",
         "basis": "measured-characteristic",
+        "containedIn": "p638-prima-pds",
+        "prespecified": false,
         "formedAt": "before-randomization"
       },
       "analysis": "post-hoc",
@@ -218,6 +228,8 @@
       "subgroup": {
         "definition": "Primary debulking surgery with visible residual disease",
         "basis": "measured-characteristic",
+        "containedIn": "p638-prima-pds",
+        "prespecified": false,
         "formedAt": "before-randomization"
       },
       "analysis": "post-hoc",
@@ -259,6 +271,8 @@
       "subgroup": {
         "definition": "Neoadjuvant chemotherapy and interval debulking surgery with no visible residual disease",
         "basis": "measured-characteristic",
+        "containedIn": "p638-prima-nact-ids",
+        "prespecified": false,
         "formedAt": "before-randomization"
       },
       "analysis": "post-hoc",
@@ -301,6 +315,8 @@
       "subgroup": {
         "definition": "Neoadjuvant chemotherapy and interval debulking surgery with no visible residual disease",
         "basis": "measured-characteristic",
+        "containedIn": "p638-prima-nact-ids",
+        "prespecified": false,
         "formedAt": "before-randomization"
       },
       "analysis": "post-hoc",
@@ -342,6 +358,8 @@
       "subgroup": {
         "definition": "Neoadjuvant chemotherapy and interval debulking surgery with visible residual disease",
         "basis": "measured-characteristic",
+        "containedIn": "p638-prima-nact-ids",
+        "prespecified": false,
         "formedAt": "before-randomization"
       },
       "analysis": "post-hoc",
@@ -384,6 +402,8 @@
       "subgroup": {
         "definition": "Neoadjuvant chemotherapy and interval debulking surgery with visible residual disease",
         "basis": "measured-characteristic",
+        "containedIn": "p638-prima-nact-ids",
+        "prespecified": false,
         "formedAt": "before-randomization"
       },
       "analysis": "post-hoc",
@@ -656,10 +676,6 @@
       "analysisSet": "intention-to-treat",
       "kind": "observed-proportion",
       "assessment": "Intraoperative monitoring during major lung resection",
-      "hypothesisTest": {
-        "pValue": 0.03,
-        "relation": "equal"
-      },
       "groups": [
         {
           "group": "Subxiphoid uniportal VATS",

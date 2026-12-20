@@ -54,7 +54,7 @@ const additions = {
       id:result+"-claim", statement, situation:{cancer:"mds"}, ...regimen,
       kind:endpoint==="overall-survival" ? "rate" as const : "safety" as const,
       outcome:{endpoint, ...(endpoint==="overall-survival" ? {timeOrigin:"randomization" as const} : {})},
-      evidence:[{result,direction:"supports" as const,inference:"randomized-subgroup" as const,applicability:{cancer:mixedNote}}],
+      evidence:[{result,direction:"supports" as const,inference:endpoint==="overall-survival" ? "randomized-comparison" as const : "randomized-subgroup" as const,applicability:{cancer:mixedNote}}],
     }))],
     defeaters:[...mixedOutcomes.map(([result,endpoint]) => ({
       id:result+"-limit", target:{claim:result+"-claim"},kind:"undermining" as const,status:"residual" as const,basis:{result},

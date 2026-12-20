@@ -1652,8 +1652,7 @@
         "definition": "Baseline plasma cfDNA ≤median (≤11.53 ng/mL)",
         "basis": "measured-characteristic",
         "formedAt": "before-randomization",
-        "containedIn": "ALEX cfDNA biomarker-evaluable population (n = 276)",
-        "prespecified": false
+        "containedIn": "p632-alex-cfdna-bep"
       },
       "kind": "relative-effect",
       "measure": "hazard-ratio",
@@ -1665,7 +1664,6 @@
       "adjustment": "unadjusted",
       "reader": "local",
       "timeOrigin": "randomization",
-      "followUp": { "statistic": "median", "value": 37.8, "unit": "months" },
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9365376/",
@@ -1690,15 +1688,13 @@
         "definition": "Baseline plasma cfDNA ≤median (≤11.53 ng/mL)",
         "basis": "measured-characteristic",
         "formedAt": "before-randomization",
-        "containedIn": "ALEX cfDNA biomarker-evaluable population (n = 276)",
-        "prespecified": false
+        "containedIn": "p632-alex-cfdna-bep"
       },
       "kind": "median-time-to-event",
       "unit": "months",
       "estimator": "kaplan-meier",
       "reader": "local",
       "timeOrigin": "randomization",
-      "followUp": { "statistic": "median", "value": 37.8, "unit": "months" },
       "groups": [
         { "group": "Alectinib", "n": 66, "median": "not-reached", "confidenceInterval": { "lower": 34.9, "upper": "not-reached", "levelPercent": 95 } },
         { "group": "Crizotinib", "n": 72, "median": 14.8, "confidenceInterval": { "lower": 12.7, "upper": 25.6, "levelPercent": 95 } }
@@ -1727,8 +1723,7 @@
         "definition": "Baseline plasma cfDNA >median (>11.53 ng/mL)",
         "basis": "measured-characteristic",
         "formedAt": "before-randomization",
-        "containedIn": "ALEX cfDNA biomarker-evaluable population (n = 276)",
-        "prespecified": false
+        "containedIn": "p632-alex-cfdna-bep"
       },
       "kind": "relative-effect",
       "measure": "hazard-ratio",
@@ -1740,7 +1735,6 @@
       "adjustment": "unadjusted",
       "reader": "local",
       "timeOrigin": "randomization",
-      "followUp": { "statistic": "median", "value": 37.8, "unit": "months" },
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9365376/",
@@ -1765,15 +1759,13 @@
         "definition": "Baseline plasma cfDNA >median (>11.53 ng/mL)",
         "basis": "measured-characteristic",
         "formedAt": "before-randomization",
-        "containedIn": "ALEX cfDNA biomarker-evaluable population (n = 276)",
-        "prespecified": false
+        "containedIn": "p632-alex-cfdna-bep"
       },
       "kind": "median-time-to-event",
       "unit": "months",
       "estimator": "kaplan-meier",
       "reader": "local",
       "timeOrigin": "randomization",
-      "followUp": { "statistic": "median", "value": 37.8, "unit": "months" },
       "groups": [
         { "group": "Alectinib", "n": 71, "median": 14.8, "confidenceInterval": { "lower": 10.9, "upper": 40.4, "levelPercent": 95 } },
         { "group": "Crizotinib", "n": 67, "median": 8.6, "confidenceInterval": { "lower": 7.2, "upper": 10.8, "levelPercent": 95 } }

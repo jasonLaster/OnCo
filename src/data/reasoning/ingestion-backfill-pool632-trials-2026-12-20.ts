@@ -145,7 +145,7 @@ const designs = {
 
 const limits = {
   euramosPrognostic: "Secondary multistate prognostic analysis of EURAMOS-1 combining randomised and non-randomised metastases-free patients with 10-fold multiple imputation for missing predictors; estimates are observational prognostic associations rather than randomised treatment effects.",
-  euramosTimeVarying: "Secondary multistate prognostic analysis of EURAMOS-1 with non-proportional hazards for histological response on Surgery → new metastatic disease; the printed constant HR declines over time according to an exponential time interaction and is an observational prognostic association.",
+  euramosTimeVarying: "This prognostic association weakened over time. The model combines a constant with a time-dependent factor to estimate the hazard ratio after surgery.",
   pacificPostHoc: "Post hoc exploratory subgroup analysis of PACIFIC using unstratified Cox models without formal interaction testing or multiplicity control, from earlier primary cut-offs rather than 5-year follow-up.",
   pacificSafety: "Post hoc exploratory subgroup safety summary from PACIFIC in the as-treated population at the primary OS cut-off, without formal statistical comparison between arms or subgroups.",
   hipecPrimary: "Two-centre single-blind Korean randomised trial (n = 184) that missed its primary overall progression-free survival endpoint; 87 of 92 patients assigned to HIPEC received HIPEC, and no overall hazard ratio was printed.",
@@ -178,6 +178,7 @@ export const pool632 = definePool({
     applicability(r) {
       const notes: Record<string, string> = {};
       if (r.subgroup && r.subgroup.prespecified === false) notes.subgroup = "Post hoc or exploratory subgroup analysis rather than the full randomised trial population.";
+      if (r.subgroup && r.subgroup.prespecified === undefined) notes.subgroup = "The report does not say whether the researchers planned this subgroup before seeing the data.";
       if (r.analysis === "post-hoc" || r.analysis === "exploratory") notes.analysis = "Exploratory or post hoc analysis without multiplicity control.";
       return notes;
     },
@@ -185,7 +186,7 @@ export const pool632 = definePool({
   readings: [
     // 35246418 — EURAMOS-1 multistate prognostic model
     ["35246418-poor-resp-lr", "euramosPoor", "local-recurrence", "euramosPrognostic", "In the EURAMOS-1 multistate model of 1,631 metastases-free patients with resected high-grade osteosarcoma, poor versus good histological response had an adjusted hazard ratio of 1.755 (95% CI 1.444 to 2.133) for local recurrence after surgery."],
-    ["35246418-poor-resp-nm", "euramosPoor", "distant-metastasis", "euramosTimeVarying", "In the EURAMOS-1 multistate model of 1,631 metastases-free patients with resected high-grade osteosarcoma, poor versus good histological response had a constant adjusted hazard ratio of 5.814 (95% CI 5.314 to 6.361) for new metastatic disease after surgery, declining over time."],
+    ["35246418-poor-resp-nm", "euramosPoor", "distant-metastasis", "euramosTimeVarying", "In EURAMOS-1, researchers modelled new metastases after surgery in 1,631 patients with high-grade osteosarcoma and no metastases. For poor versus good histological response, the constant component of the adjusted hazard ratio was 5.814 (95% CI 5.314 to 6.361). The hazard ratio decreased over time."],
     ["35246418-poor-resp-sm", "euramosPoor", "second-primary", "euramosPrognostic", "In the EURAMOS-1 multistate model of 1,631 metastases-free patients with resected high-grade osteosarcoma, poor versus good histological response had an adjusted hazard ratio of 2.072 (95% CI 1.479 to 2.904) for secondary malignancy after surgery."],
     ["35246418-axial-lr", "euramosAxial", "local-recurrence", "euramosPrognostic", "In the EURAMOS-1 multistate model of 1,631 metastases-free patients with resected high-grade osteosarcoma, axial versus other limb tumour location had an adjusted hazard ratio of 10.837 (95% CI 8.458 to 13.885) for local recurrence after surgery."],
     ["35246418-axial-nm", "euramosAxial", "distant-metastasis", "euramosPrognostic", "In the EURAMOS-1 multistate model of 1,631 metastases-free patients with resected high-grade osteosarcoma, axial versus other limb tumour location had an adjusted hazard ratio of 0.700 (95% CI 0.564 to 0.869) for new metastatic disease after surgery."],

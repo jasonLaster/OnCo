@@ -50,12 +50,14 @@ export const papers639: PaperInput[] = [
     journal: "Frontiers in Oncology",
     year: 2022,
     pmid: "35600361",
+    registrations: [{ id: "NCT01403779", registry: "ClinicalTrials.gov", relation: "primary-study", statedIn: "multiple" }],
     doi: "10.3389/fonc.2022.824891",
     participants: 226,
     links: [
       { label: "Full text (PMC)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9117716/" },
       { label: "Journal article", url: "https://doi.org/10.3389/fonc.2022.824891" },
       { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/35600361/" },
+      { label: "KOSIMA appendix, toxicity by grade (PDF)", url: "https://pmc-oa-opendata.s3.amazonaws.com/PMC9117716.1/DataSheet_1.pdf" },
       { label: "ClinicalTrials.gov NCT01403779", url: "https://clinicaltrials.gov/study/NCT01403779" },
     ],
     tldr: "In the non-randomised, single-centre KOSIMA trial of 226 patients aged 60 years or older after breast-conserving surgery, hypofractionated whole-breast IMRT for right-sided tumours met non-inferiority for 2-year composite late toxicity against normofractionated IMRT for left-sided tumours (6.1% vs 13.3%; difference −7.2 percentage points, one-sided 95% CI up to −0.26 against a 15-percentage-point margin).",
@@ -64,6 +66,7 @@ export const papers639: PaperInput[] = [
     caveats: [
       "Treatment was allocated non-randomly by tumour laterality (right-sided to hypofractionation, left-sided to normofractionation) at a single centre, with unblinded physician toxicity assessment.",
       "Total loss to follow-up or withdrawal during the first 2 years was higher in the hypofractionated arm than in the normofractionated arm (25 vs 14 patients, p = 0.021).",
+      "The authors describe survival analyses as unplanned. The appendix compares all grades of fibrosis, breast pain and pneumonitis together for each symptom, so the reported P values cannot establish a difference at one grade.",
       "A protocol amendment lowered the telangiectasia component of the primary composite endpoint from grade III to grade I because no higher-grade telangiectasia occurred.",
     ],
   },
@@ -84,6 +87,7 @@ export const papers639: PaperInput[] = [
     journal: "British Journal of Cancer",
     year: 2022,
     pmid: "35637412",
+    registrations: [{ id: "NCT00433927", registry: "ClinicalTrials.gov", relation: "parent-trial", statedIn: "abstract" }],
     doi: "10.1038/s41416-022-01854-y",
     participants: 400,
     links: [
@@ -118,6 +122,7 @@ export const papers639: PaperInput[] = [
     journal: "The Oncologist",
     year: 2022,
     pmid: "35641198",
+    registrations: [{ id: "NCT00003835", registry: "ClinicalTrials.gov", relation: "parent-trial", statedIn: "multiple" }],
     doi: "10.1093/oncolo/oyab070",
     participants: 1082,
     links: [

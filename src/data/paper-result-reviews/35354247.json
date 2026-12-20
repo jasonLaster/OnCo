@@ -1,0 +1,50 @@
+{
+  "pmid": "35354247",
+  "reviewedBy": "Codex",
+  "groups": {
+    "DARA SC": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "DARA SC",
+      "drugIds": [
+        "daratumumab"
+      ],
+      "evidence": "In total, 522 patients were randomized (DARA SC, n=263; DARA IV, n=259)."
+    },
+    "DARA IV": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "DARA IV",
+      "drugIds": [
+        "daratumumab"
+      ],
+      "evidence": "In total, 522 patients were randomized (DARA SC, n=263; DARA IV, n=259)."
+    }
+  },
+  "endpoints": {
+    "Very good partial response or better": {
+      "decision": "none",
+      "note": "The response threshold includes very good partial responses and deeper responses."
+    },
+    "Complete response or better": {
+      "decision": "canonical",
+      "canonical": "cr",
+      "evidence": "the rates of ≥CR increasing from 1.9% to 4.6% for the DARA SC group and 2.7% to 5.4% for the DARA IV group."
+    },
+    "Any treatment-emergent adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "The overall safety profiles of the DARA SC and DARA IV groups were similar and consistent with the primary analysis after longer follow-up, with 91.5% (n=238) and 93.0% (n=240) patients, respectively, experiencing treatment-emergent adverse events (TEAE) of any grade"
+    },
+    "Infusion-related reactions": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "a low rate of infusion-related reactions (12.7% vs. 34.5%, respectively)"
+    },
+    "Time to next therapy": {
+      "decision": "canonical",
+      "canonical": "tfst",
+      "evidence": "The median times to next therapy were similar, with 8.8 (95% CI: 7.6-10.9) months for the DARA SC group and 9.4 (95% CI: 8.2-10.7) months for the DARA IV group (HR, 0.99; 95% CI: 0.81-1.21)."
+    }
+  }
+}

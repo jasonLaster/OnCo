@@ -1,0 +1,2496 @@
+{
+  "35344750": [
+    {
+      "id": "35344750-investigator-pfs",
+      "cohort": "p634-35344750",
+      "endpoint": "Progression-free survival by investigators",
+      "endpointType": "clinical",
+      "population": "SANET-p and SANET-ep participants with advanced neuroendocrine tumours receiving surufatinib",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9058866/",
+        "location": "Table 2",
+        "text": "PFS, median (95% CI) | 11.1 (8.3-13.8) | 9.2 (7.3-11.0) | 0.67 (0.47-0.97) | 0.036 | 0.65 (0.44-0.97) | 0.035"
+      },
+      "measure": "hazard-ratio",
+      "group": "With early adverse events",
+      "referenceGroup": "Without early adverse events",
+      "estimate": 0.67,
+      "confidenceInterval": {
+        "lower": 0.47,
+        "upper": 0.97,
+        "levelPercent": 95
+      },
+      "adjustment": "unadjusted",
+      "context": {
+        "location": "Table 2 and Results",
+        "text": "Clinical outcomes | With TRAEs a (n = 164) | Without TRAEs a (n = 78) | Univariate analysis | Multivariate analysis b … all patients (n = 242) treated with surufatinib in the SANET-p and SANET-ep trials were included in the analysis"
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.036,
+        "relation": "equal"
+      },
+      "nAnalysed": 242,
+      "analysis": "primary"
+    },
+    {
+      "id": "35344750-investigator-pfs-adj",
+      "cohort": "p634-35344750",
+      "endpoint": "Progression-free survival by investigators",
+      "endpointType": "clinical",
+      "population": "SANET-p and SANET-ep participants with advanced neuroendocrine tumours receiving surufatinib",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9058866/",
+        "location": "Table 2",
+        "text": "PFS, median (95% CI) | 11.1 (8.3-13.8) | 9.2 (7.3-11.0) | 0.67 (0.47-0.97) | 0.036 | 0.65 (0.44-0.97) | 0.035"
+      },
+      "measure": "hazard-ratio",
+      "group": "With early adverse events",
+      "referenceGroup": "Without early adverse events",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "lower": 0.44,
+        "upper": 0.97,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "context": {
+        "location": "Table 2",
+        "text": "Clinical outcomes | With TRAEs a (n = 164) | Without TRAEs a (n = 78) | Univariate analysis | Multivariate analysis b"
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.035,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "35344750-investigator-orr",
+      "cohort": "p634-35344750",
+      "endpoint": "Objective response by investigators",
+      "endpointType": "clinical",
+      "population": "SANET-p and SANET-ep participants with advanced neuroendocrine tumours receiving surufatinib",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9058866/",
+        "location": "Table 2",
+        "text": "ORR, n (%) | 24 (14.6) | 9 (11.5) | 1.31 (0.58-2.98) | 0.512 | 1.55 (0.66-3.62) | 0.315"
+      },
+      "measure": "odds-ratio",
+      "group": "With early adverse events",
+      "referenceGroup": "Without early adverse events",
+      "estimate": 1.31,
+      "confidenceInterval": {
+        "lower": 0.58,
+        "upper": 2.98,
+        "levelPercent": 95
+      },
+      "adjustment": "unadjusted",
+      "context": {
+        "location": "Table 2 and Results",
+        "text": "Clinical outcomes | With TRAEs a (n = 164) | Without TRAEs a (n = 78) | Univariate analysis | Multivariate analysis b … all patients (n = 242) treated with surufatinib in the SANET-p and SANET-ep trials were included in the analysis"
+      },
+      "hypothesisTest": {
+        "pValue": 0.512,
+        "relation": "equal"
+      },
+      "nAnalysed": 242
+    },
+    {
+      "id": "35344750-investigator-orr-adj",
+      "cohort": "p634-35344750",
+      "endpoint": "Objective response by investigators",
+      "endpointType": "clinical",
+      "population": "SANET-p and SANET-ep participants with advanced neuroendocrine tumours receiving surufatinib",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9058866/",
+        "location": "Table 2",
+        "text": "ORR, n (%) | 24 (14.6) | 9 (11.5) | 1.31 (0.58-2.98) | 0.512 | 1.55 (0.66-3.62) | 0.315"
+      },
+      "measure": "odds-ratio",
+      "group": "With early adverse events",
+      "referenceGroup": "Without early adverse events",
+      "estimate": 1.55,
+      "confidenceInterval": {
+        "lower": 0.66,
+        "upper": 3.62,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "context": {
+        "location": "Table 2",
+        "text": "Clinical outcomes | With TRAEs a (n = 164) | Without TRAEs a (n = 78) | Univariate analysis | Multivariate analysis b"
+      },
+      "hypothesisTest": {
+        "pValue": 0.315,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "35344750-investigator-dcr",
+      "cohort": "p634-35344750",
+      "endpoint": "Disease control by investigators",
+      "endpointType": "clinical",
+      "population": "SANET-p and SANET-ep participants with advanced neuroendocrine tumours receiving surufatinib",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9058866/",
+        "location": "Table 2",
+        "text": "DCR, n (%) | 135 (82.3) | 58 (74.4) | 1.61 (0.84-3.07) | 0.150 | 1.85 (0.91-3.77) | 0.091"
+      },
+      "measure": "odds-ratio",
+      "group": "With early adverse events",
+      "referenceGroup": "Without early adverse events",
+      "estimate": 1.61,
+      "confidenceInterval": {
+        "lower": 0.84,
+        "upper": 3.07,
+        "levelPercent": 95
+      },
+      "adjustment": "unadjusted",
+      "context": {
+        "location": "Table 2 and Results",
+        "text": "Clinical outcomes | With TRAEs a (n = 164) | Without TRAEs a (n = 78) | Univariate analysis | Multivariate analysis b … all patients (n = 242) treated with surufatinib in the SANET-p and SANET-ep trials were included in the analysis"
+      },
+      "hypothesisTest": {
+        "pValue": 0.15,
+        "relation": "equal"
+      },
+      "nAnalysed": 242
+    },
+    {
+      "id": "35344750-investigator-dcr-adj",
+      "cohort": "p634-35344750",
+      "endpoint": "Disease control by investigators",
+      "endpointType": "clinical",
+      "population": "SANET-p and SANET-ep participants with advanced neuroendocrine tumours receiving surufatinib",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9058866/",
+        "location": "Table 2",
+        "text": "DCR, n (%) | 135 (82.3) | 58 (74.4) | 1.61 (0.84-3.07) | 0.150 | 1.85 (0.91-3.77) | 0.091"
+      },
+      "measure": "odds-ratio",
+      "group": "With early adverse events",
+      "referenceGroup": "Without early adverse events",
+      "estimate": 1.85,
+      "confidenceInterval": {
+        "lower": 0.91,
+        "upper": 3.77,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "context": {
+        "location": "Table 2",
+        "text": "Clinical outcomes | With TRAEs a (n = 164) | Without TRAEs a (n = 78) | Univariate analysis | Multivariate analysis b"
+      },
+      "hypothesisTest": {
+        "pValue": 0.091,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "35344750-independent-pfs",
+      "cohort": "p634-35344750",
+      "endpoint": "Progression-free survival by independent review",
+      "endpointType": "clinical",
+      "population": "SANET-p and SANET-ep participants with advanced neuroendocrine tumours receiving surufatinib",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9058866/",
+        "location": "Table 2",
+        "text": "PFS, median (95% CI) | 9.4 (9.2-13.9) | 7.5 (7.3-11.0) | 0.75 (0.51-1.10) | 0.132 | 0.62 (0.40-0.94) | 0.024"
+      },
+      "measure": "hazard-ratio",
+      "group": "With early adverse events",
+      "referenceGroup": "Without early adverse events",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "lower": 0.51,
+        "upper": 1.1,
+        "levelPercent": 95
+      },
+      "adjustment": "unadjusted",
+      "context": {
+        "location": "Table 2 and Results",
+        "text": "Clinical outcomes | With TRAEs a (n = 164) | Without TRAEs a (n = 78) | Univariate analysis | Multivariate analysis b … all patients (n = 242) treated with surufatinib in the SANET-p and SANET-ep trials were included in the analysis"
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.132,
+        "relation": "equal"
+      },
+      "nAnalysed": 242
+    },
+    {
+      "id": "35344750-independent-pfs-adj",
+      "cohort": "p634-35344750",
+      "endpoint": "Progression-free survival by independent review",
+      "endpointType": "clinical",
+      "population": "SANET-p and SANET-ep participants with advanced neuroendocrine tumours receiving surufatinib",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9058866/",
+        "location": "Table 2",
+        "text": "PFS, median (95% CI) | 9.4 (9.2-13.9) | 7.5 (7.3-11.0) | 0.75 (0.51-1.10) | 0.132 | 0.62 (0.40-0.94) | 0.024"
+      },
+      "measure": "hazard-ratio",
+      "group": "With early adverse events",
+      "referenceGroup": "Without early adverse events",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "lower": 0.4,
+        "upper": 0.94,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "context": {
+        "location": "Table 2",
+        "text": "Clinical outcomes | With TRAEs a (n = 164) | Without TRAEs a (n = 78) | Univariate analysis | Multivariate analysis b"
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.024,
+        "relation": "equal"
+      },
+      "sourceConflict": {
+        "text": "HR 0.63, 95% CI 0.41-0.95; P = 0.027",
+        "location": "Results",
+        "note": "The narrative gives a different adjusted estimate, interval and P value from the table."
+      }
+    },
+    {
+      "id": "35344750-independent-orr",
+      "cohort": "p634-35344750",
+      "endpoint": "Objective response by independent review",
+      "endpointType": "clinical",
+      "population": "SANET-p and SANET-ep participants with advanced neuroendocrine tumours receiving surufatinib",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9058866/",
+        "location": "Table 2",
+        "text": "ORR, n (%) | 20 (12.2) | 5 (6.4) | 2.03 (0.73-5.62) | 0.167 | 2.26 (0.79-6.46) | 0.130"
+      },
+      "measure": "odds-ratio",
+      "group": "With early adverse events",
+      "referenceGroup": "Without early adverse events",
+      "estimate": 2.03,
+      "confidenceInterval": {
+        "lower": 0.73,
+        "upper": 5.62,
+        "levelPercent": 95
+      },
+      "adjustment": "unadjusted",
+      "context": {
+        "location": "Table 2 and Results",
+        "text": "Clinical outcomes | With TRAEs a (n = 164) | Without TRAEs a (n = 78) | Univariate analysis | Multivariate analysis b … all patients (n = 242) treated with surufatinib in the SANET-p and SANET-ep trials were included in the analysis"
+      },
+      "hypothesisTest": {
+        "pValue": 0.167,
+        "relation": "equal"
+      },
+      "nAnalysed": 242
+    },
+    {
+      "id": "35344750-independent-orr-adj",
+      "cohort": "p634-35344750",
+      "endpoint": "Objective response by independent review",
+      "endpointType": "clinical",
+      "population": "SANET-p and SANET-ep participants with advanced neuroendocrine tumours receiving surufatinib",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9058866/",
+        "location": "Table 2",
+        "text": "ORR, n (%) | 20 (12.2) | 5 (6.4) | 2.03 (0.73-5.62) | 0.167 | 2.26 (0.79-6.46) | 0.130"
+      },
+      "measure": "odds-ratio",
+      "group": "With early adverse events",
+      "referenceGroup": "Without early adverse events",
+      "estimate": 2.26,
+      "confidenceInterval": {
+        "lower": 0.79,
+        "upper": 6.46,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "context": {
+        "location": "Table 2",
+        "text": "Clinical outcomes | With TRAEs a (n = 164) | Without TRAEs a (n = 78) | Univariate analysis | Multivariate analysis b"
+      },
+      "hypothesisTest": {
+        "pValue": 0.13,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "35344750-independent-dcr",
+      "cohort": "p634-35344750",
+      "endpoint": "Disease control by independent review",
+      "endpointType": "clinical",
+      "population": "SANET-p and SANET-ep participants with advanced neuroendocrine tumours receiving surufatinib",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9058866/",
+        "location": "Table 2",
+        "text": "DCR, n (%) | 129 (78.7) | 57 (73.1) | 1.36 (0.73-2.54) | 0.336 | 1.71 (0.88-3.37) | 0.113"
+      },
+      "measure": "odds-ratio",
+      "group": "With early adverse events",
+      "referenceGroup": "Without early adverse events",
+      "estimate": 1.36,
+      "confidenceInterval": {
+        "lower": 0.73,
+        "upper": 2.54,
+        "levelPercent": 95
+      },
+      "adjustment": "unadjusted",
+      "context": {
+        "location": "Table 2 and Results",
+        "text": "Clinical outcomes | With TRAEs a (n = 164) | Without TRAEs a (n = 78) | Univariate analysis | Multivariate analysis b … all patients (n = 242) treated with surufatinib in the SANET-p and SANET-ep trials were included in the analysis"
+      },
+      "hypothesisTest": {
+        "pValue": 0.336,
+        "relation": "equal"
+      },
+      "nAnalysed": 242
+    },
+    {
+      "id": "35344750-independent-dcr-adj",
+      "cohort": "p634-35344750",
+      "endpoint": "Disease control by independent review",
+      "endpointType": "clinical",
+      "population": "SANET-p and SANET-ep participants with advanced neuroendocrine tumours receiving surufatinib",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9058866/",
+        "location": "Table 2",
+        "text": "DCR, n (%) | 129 (78.7) | 57 (73.1) | 1.36 (0.73-2.54) | 0.336 | 1.71 (0.88-3.37) | 0.113"
+      },
+      "measure": "odds-ratio",
+      "group": "With early adverse events",
+      "referenceGroup": "Without early adverse events",
+      "estimate": 1.71,
+      "confidenceInterval": {
+        "lower": 0.88,
+        "upper": 3.37,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "context": {
+        "location": "Table 2",
+        "text": "Clinical outcomes | With TRAEs a (n = 164) | Without TRAEs a (n = 78) | Univariate analysis | Multivariate analysis b"
+      },
+      "hypothesisTest": {
+        "pValue": 0.113,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "35344750-landmark",
+      "cohort": "p634-35344750",
+      "endpoint": "Progression-free survival in the four-week landmark analysis",
+      "endpointType": "clinical",
+      "population": "SANET-p and SANET-ep participants with advanced neuroendocrine tumours receiving surufatinib",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9058866/",
+        "location": "Results, association between adverse events and efficacy",
+        "text": "Additionally, we performed a complementary 4-week landmark analysis, and the results confirmed that the occurrence of TRAEs was significantly associated with prolonged median PFS (11.1 versus 9.2 months; HR 0.66, 95% CI 0.46-0.96; P = 0.030)"
+      },
+      "measure": "hazard-ratio",
+      "group": "With early adverse events",
+      "referenceGroup": "Without early adverse events",
+      "estimate": 0.66,
+      "confidenceInterval": {
+        "lower": 0.46,
+        "upper": 0.96,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal"
+      }
+    }
+  ],
+  "35354247": [
+    {
+      "id": "35354247-orr",
+      "cohort": "p634-35354247",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "population": "COLUMBA participants with relapsed or refractory multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9521240/",
+        "location": "Results, efficacy",
+        "text": "The ORR continued to improve in both treatment groups, from 41.1% to 43.7% in the DARA SC group and from 37.1% to 39.8% in the DARA IV group."
+      },
+      "assessment": "Best response during study follow-up",
+      "groups": [
+        {
+          "group": "DARA SC",
+          "percent": 43.7,
+          "denominator": 263
+        },
+        {
+          "group": "DARA IV",
+          "percent": 39.8,
+          "denominator": 259
+        }
+      ],
+      "analysis": "co-primary",
+      "context": {
+        "location": "Results",
+        "text": "In total, 522 patients were randomized (DARA SC, n=263; DARA IV, n=259)."
+      }
+    },
+    {
+      "id": "35354247-vgpr",
+      "cohort": "p634-35354247",
+      "endpoint": "Very good partial response or better",
+      "endpointType": "clinical",
+      "population": "COLUMBA participants with relapsed or refractory multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9521240/",
+        "location": "Results, efficacy",
+        "text": "In comparison to the primary analysis, the depth of response continued to deepen over time, as shown with rates of ≥VGPR based on the computerized algorithm increasing from 19% to 23.6% for the DARA SC group and from 17% to 21.6% for the DARA IV group (odds ratio, 1.13; 95% CI: 0.74-1.72; Figure 1)"
+      },
+      "assessment": "Best response during study follow-up",
+      "groups": [
+        {
+          "group": "DARA SC",
+          "percent": 23.6,
+          "denominator": 263
+        },
+        {
+          "group": "DARA IV",
+          "percent": 21.6,
+          "denominator": 259
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "In total, 522 patients were randomized (DARA SC, n=263; DARA IV, n=259)."
+      },
+      "analysis": "secondary"
+    },
+    {
+      "id": "35354247-cr",
+      "cohort": "p634-35354247",
+      "endpoint": "Complete response or better",
+      "endpointType": "clinical",
+      "population": "COLUMBA participants with relapsed or refractory multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9521240/",
+        "location": "Results, efficacy",
+        "text": "the rates of ≥CR increasing from 1.9% to 4.6% for the DARA SC group and 2.7% to 5.4% for the DARA IV group."
+      },
+      "assessment": "Best response during study follow-up",
+      "groups": [
+        {
+          "group": "DARA SC",
+          "percent": 4.6,
+          "denominator": 263
+        },
+        {
+          "group": "DARA IV",
+          "percent": 5.4,
+          "denominator": 259
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "In total, 522 patients were randomized (DARA SC, n=263; DARA IV, n=259)."
+      }
+    },
+    {
+      "id": "35354247-pfs",
+      "cohort": "p634-35354247",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "COLUMBA participants with relapsed or refractory multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9521240/",
+        "location": "Results, efficacy",
+        "text": "With a median follow-up of 29.3 months, the median PFS was consistent with the primary analysis in both treatment groups, with 5.6 (95% CI: 4.7-7.5) months and 6.1 (95% CI: 4.7-7.5) months for the DARA SC and DARA IV groups, respectively (hazard ratio [HR], 0.98; 95% CI: 0.81-1.19; Figure 2)."
+      },
+      "measure": "hazard-ratio",
+      "group": "DARA SC",
+      "referenceGroup": "DARA IV",
+      "estimate": 0.98,
+      "confidenceInterval": {
+        "lower": 0.81,
+        "upper": 1.19,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Results",
+        "text": "In total, 522 patients were randomized (DARA SC, n=263; DARA IV, n=259). … With a median follow-up of 29.3 months"
+      },
+      "nAnalysed": 522,
+      "analysis": "secondary",
+      "maturity": {
+        "final": true
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 29.3,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "35354247-os",
+      "cohort": "p634-35354247",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "COLUMBA participants with relapsed or refractory multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9521240/",
+        "location": "Results, efficacy",
+        "text": "The median OS was similar in both arms with 28.2 (95% CI: 22.8-not evaluable) months for the DARA SC group and 25.6 (95% CI: 22.1-not evaluable) months for the DARA IV group, (HR, 0.92; 95% CI: 0.72-1.18)."
+      },
+      "measure": "hazard-ratio",
+      "group": "DARA SC",
+      "referenceGroup": "DARA IV",
+      "estimate": 0.92,
+      "confidenceInterval": {
+        "lower": 0.72,
+        "upper": 1.18,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Results",
+        "text": "In total, 522 patients were randomized (DARA SC, n=263; DARA IV, n=259). … With a median follow-up of 29.3 months"
+      },
+      "nAnalysed": 522,
+      "analysis": "secondary",
+      "maturity": {
+        "final": true
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 29.3,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "35354247-any",
+      "cohort": "p634-35354247",
+      "endpoint": "Any treatment-emergent adverse event",
+      "endpointType": "safety",
+      "population": "COLUMBA participants with relapsed or refractory multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9521240/",
+        "location": "Results, safety",
+        "text": "The overall safety profiles of the DARA SC and DARA IV groups were similar and consistent with the primary analysis after longer follow-up, with 91.5% (n=238) and 93.0% (n=240) patients, respectively, experiencing treatment-emergent adverse events (TEAE) of any grade"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "DARA SC",
+          "percent": 91.5,
+          "numerator": 238
+        },
+        {
+          "group": "DARA IV",
+          "percent": 93,
+          "numerator": 240
+        }
+      ],
+      "analysisSet": "safety"
+    },
+    {
+      "id": "35354247-severe",
+      "cohort": "p634-35354247",
+      "endpoint": "Grade 3 or 4 treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "COLUMBA participants with relapsed or refractory multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9521240/",
+        "location": "Results, safety",
+        "text": "The incidence of grade 3 or 4 TEAE for both groups was similar to the data previously reported in the primary analysis, with the final analysis reporting 50.8% (n=132) of patients in the DARA SC group and 52.7% (n=136) of patients in the DARA IV group;"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "DARA SC",
+          "percent": 50.8,
+          "numerator": 132
+        },
+        {
+          "group": "DARA IV",
+          "percent": 52.7,
+          "numerator": 136
+        }
+      ],
+      "analysisSet": "safety"
+    },
+    {
+      "id": "35354247-serious",
+      "cohort": "p634-35354247",
+      "endpoint": "Serious treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "COLUMBA participants with relapsed or refractory multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9521240/",
+        "location": "Results, safety",
+        "text": "The overall incidence of serious TEAE for both treatment groups also remained consistent with data previously reported in the primary analysis, with the final analysis reporting 31.9% (n=83) of patients in the DARA SC group and 34.5% (n=89) of patients in the DARA IV group;"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "DARA SC",
+          "percent": 31.9,
+          "numerator": 83
+        },
+        {
+          "group": "DARA IV",
+          "percent": 34.5,
+          "numerator": 89
+        }
+      ],
+      "analysisSet": "safety"
+    },
+    {
+      "id": "35354247-irr",
+      "cohort": "p634-35354247",
+      "endpoint": "Infusion-related reactions",
+      "endpointType": "safety",
+      "population": "COLUMBA participants with relapsed or refractory multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9521240/",
+        "location": "Results, safety",
+        "text": "12.7% [n=33] vs. 34.5% [n=89]; odds ratio, 0.28; 95% CI: 0.18-0.44; P<0.0001)"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "DARA SC",
+          "percent": 12.7,
+          "numerator": 33
+        },
+        {
+          "group": "DARA IV",
+          "percent": 34.5,
+          "numerator": 89
+        }
+      ],
+      "analysisSet": "safety"
+    },
+    {
+      "id": "35354247-trough",
+      "cohort": "p634-35354247",
+      "endpoint": "Maximum trough daratumumab concentration",
+      "endpointType": "biomarker",
+      "population": "COLUMBA participants with relapsed or refractory multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "kind": "continuous-summary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9521240/",
+        "location": "Results, pharmacokinetics",
+        "text": "The mean maximum Ctrough concentration was 581 (SD, 315) µg/mL for the DARA SC group and 496 (SD, 231) µg/mL for the DARA IV group."
+      },
+      "groups": [
+        {
+          "group": "DARA SC",
+          "summary": {
+            "statistic": "mean",
+            "value": 581,
+            "spread": {
+              "type": "sd",
+              "value": 315
+            }
+          }
+        },
+        {
+          "group": "DARA IV",
+          "summary": {
+            "statistic": "mean",
+            "value": 496,
+            "spread": {
+              "type": "sd",
+              "value": 231
+            }
+          }
+        }
+      ],
+      "analysis": "co-primary",
+      "measure": "Serum daratumumab concentration",
+      "measureUnit": "µg/mL",
+      "timepoint": "Before dosing on day one of cycle three"
+    },
+    {
+      "id": "35354247-next",
+      "cohort": "p634-35354247",
+      "endpoint": "Time to next therapy",
+      "endpointType": "clinical",
+      "population": "COLUMBA participants with relapsed or refractory multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9521240/",
+        "location": "Results, efficacy",
+        "text": "The median times to next therapy were similar, with 8.8 (95% CI: 7.6-10.9) months for the DARA SC group and 9.4 (95% CI: 8.2-10.7) months for the DARA IV group (HR, 0.99; 95% CI: 0.81-1.21)."
+      },
+      "measure": "hazard-ratio",
+      "group": "DARA SC",
+      "referenceGroup": "DARA IV",
+      "estimate": 0.99,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.81,
+        "upper": 1.21
+      },
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Results",
+        "text": "In total, 522 patients were randomized (DARA SC, n=263; DARA IV, n=259). … With a median follow-up of 29.3 months"
+      },
+      "nAnalysed": 522,
+      "maturity": {
+        "final": true
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 29.3,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "35354247-pfs2",
+      "cohort": "p634-35354247",
+      "endpoint": "PFS2",
+      "endpointType": "clinical",
+      "population": "COLUMBA participants with relapsed or refractory multiple myeloma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9521240/",
+        "location": "Results, efficacy",
+        "text": "PFS2 also remained similar with 19.0 (95% CI: 16.6-21.7) months for the DARA SC group and 18.1 (95% CI: 15.1-21.0) months for the DARA IV group (HR, 0.87; 95% CI: 0.70-1.10; Figure 4)."
+      },
+      "measure": "hazard-ratio",
+      "group": "DARA SC",
+      "referenceGroup": "DARA IV",
+      "estimate": 0.87,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.7,
+        "upper": 1.1
+      },
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Results",
+        "text": "In total, 522 patients were randomized (DARA SC, n=263; DARA IV, n=259). … With a median follow-up of 29.3 months"
+      },
+      "nAnalysed": 522,
+      "maturity": {
+        "final": true
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 29.3,
+        "unit": "months"
+      },
+      "endpointDefinition": "From randomisation to progression or death on the next line of therapy"
+    }
+  ],
+  "35357396": [
+    {
+      "id": "35357396-pfs",
+      "cohort": "p634-35357396",
+      "endpoint": "Progression-free survival by blinded review",
+      "endpointType": "clinical",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Results, efficacy",
+        "text": "The median PFS, according to RECIST guidelines, version 1.1 and assessed by blinded independent review, was 4.3 months (95% CI, 2.9 months to not reached) in arm A vs 4.2 months (95% CI, 2.8-8.3 months) in arm B (HR, 0.98; 95% CI, 0.52-1.84; P = .95)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Carotuximab plus pazopanib",
+      "referenceGroup": "Pazopanib alone",
+      "estimate": 0.98,
+      "confidenceInterval": {
+        "lower": 0.52,
+        "upper": 1.84,
+        "levelPercent": 95
+      },
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.95,
+        "relation": "equal"
+      },
+      "nAnalysed": 123,
+      "context": {
+        "location": "Results",
+        "text": "123 patients had sufficient data for inclusion in the interim analysis"
+      }
+    },
+    {
+      "id": "35357396-local",
+      "cohort": "p634-35357396",
+      "endpoint": "Progression-free survival by investigator review",
+      "endpointType": "clinical",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Results, efficacy",
+        "text": "For the secondary (exploratory) end point, the median PFS by investigator review was 2.9 months (95% CI, 2.8-4.2 months) in arm A vs 3.5 months (95% CI, 2.7-7.0 months) in arm B (univariable HR, 0.72; 95% CI, 0.44-1.18; P = .19)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Carotuximab plus pazopanib",
+      "referenceGroup": "Pazopanib alone",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "lower": 0.44,
+        "upper": 1.18,
+        "levelPercent": 95
+      },
+      "analysis": "exploratory",
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.19,
+        "relation": "equal"
+      },
+      "nAnalysed": 123,
+      "context": {
+        "location": "Results",
+        "text": "123 patients had sufficient data for inclusion in the interim analysis"
+      }
+    },
+    {
+      "id": "35357396-os",
+      "cohort": "p634-35357396",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Results, efficacy",
+        "text": "The median OS was 7.7 months (95% CI, 6.8 months to not reached) in arm A and 10.9 months (95% CI, 6.8 months to not reached) in arm B (HR, 0.79; 95% CI, 0.41-1.51; P = .47)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Carotuximab plus pazopanib",
+      "referenceGroup": "Pazopanib alone",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "lower": 0.41,
+        "upper": 1.51,
+        "levelPercent": 95
+      },
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.47,
+        "relation": "equal"
+      },
+      "nAnalysed": 123,
+      "context": {
+        "location": "Results",
+        "text": "123 patients had sufficient data for inclusion in the interim analysis"
+      }
+    },
+    {
+      "id": "35357396-orr",
+      "cohort": "p634-35357396",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Results, efficacy",
+        "text": "The objective response rate by blinded independent review in arm A was 13% (95% CI, 6%-24%) compared with 5% (95% CI, 1%-14%) in arm B (P = .09)."
+      },
+      "assessment": "Best response during study follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "percent": 5
+        },
+        {
+          "group": "Pazopanib alone",
+          "percent": 13
+        }
+      ],
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.09,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "35357396-skin-pfs",
+      "cohort": "p634-35357396",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "TAPPAS participants with advanced angiosarcoma, cutaneous angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Results, efficacy",
+        "text": "In the 64 patients with cutaneous angiosarcoma, the median PFS in patients with cutaneous disease, according to RECIST guidelines, version 1.1, and assessed by blinded independent review, was 5.6 months (95% CI, 2.6-5.6 months) in arm A vs 4.2 months (95% CI, 2.8-8.3 months) in arm B (n = 64; HR, 1.07; 95% CI, 0.43-2.67; P = .89)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Carotuximab plus pazopanib",
+      "referenceGroup": "Pazopanib alone",
+      "estimate": 1.07,
+      "confidenceInterval": {
+        "lower": 0.43,
+        "upper": 2.67,
+        "levelPercent": 95
+      },
+      "nAnalysed": 64,
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.89,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "cutaneous angiosarcoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      }
+    },
+    {
+      "id": "35357396-skin-os",
+      "cohort": "p634-35357396",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "TAPPAS participants with advanced angiosarcoma, cutaneous angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Results, efficacy",
+        "text": "The median OS was 8 months (95% CI, 6.7 months to not reached) in arm A and was not reached in arm B (95% CI, 6.8 months to not reached) (n = 63; HR, 0.68; 95% CI, 0.25-1.84; P = .45)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Carotuximab plus pazopanib",
+      "referenceGroup": "Pazopanib alone",
+      "estimate": 0.68,
+      "confidenceInterval": {
+        "lower": 0.25,
+        "upper": 1.84,
+        "levelPercent": 95
+      },
+      "nAnalysed": 63,
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.45,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "cutaneous angiosarcoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      }
+    },
+    {
+      "id": "35357396-fatigue",
+      "cohort": "p634-35357396",
+      "endpoint": "Fatigue, any grade",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Results, toxic effects",
+        "text": "fatigue (29 patients [55%] vs 37 [61%])"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "percent": 61.0,
+          "numerator": 37,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "percent": 55.0,
+          "numerator": 29,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-headache",
+      "cohort": "p634-35357396",
+      "endpoint": "Headache, any grade",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Results, toxic effects",
+        "text": "headache (12 patients [23%] vs 39 [64%])"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "percent": 64.0,
+          "numerator": 39,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "percent": 23.0,
+          "numerator": 12,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-diarrhea",
+      "cohort": "p634-35357396",
+      "endpoint": "Diarrhoea, any grade",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Results, toxic effects",
+        "text": "diarrhea (27 patients [51%] vs 35 [57%])"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "percent": 57.0,
+          "numerator": 35,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "percent": 51.0,
+          "numerator": 27,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-nausea",
+      "cohort": "p634-35357396",
+      "endpoint": "Nausea, any grade",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Results, toxic effects",
+        "text": "nausea (26 patients [49%] vs 29 [48%])"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "percent": 48.0,
+          "numerator": 29,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "percent": 49.0,
+          "numerator": 26,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-vomiting",
+      "cohort": "p634-35357396",
+      "endpoint": "Vomiting, any grade",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Results, toxic effects",
+        "text": "vomiting (12 patients [23%] vs 23 [38%])"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "percent": 38.0,
+          "numerator": 23,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "percent": 23.0,
+          "numerator": 12,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-anemia",
+      "cohort": "p634-35357396",
+      "endpoint": "Anaemia, any grade",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Results, toxic effects",
+        "text": "anemia (5 patients [9.4%] vs 27 [44%])"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "percent": 44.0,
+          "numerator": 27,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "percent": 9.4,
+          "numerator": 5,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-epistaxis",
+      "cohort": "p634-35357396",
+      "endpoint": "Epistaxis, any grade",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Results, toxic effects",
+        "text": "epistaxis (2 patients [4%] vs 34 [56%])"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "percent": 56.0,
+          "numerator": 34,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "percent": 4.0,
+          "numerator": 2,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-hypertension",
+      "cohort": "p634-35357396",
+      "endpoint": "Hypertension, any grade",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Results, toxic effects",
+        "text": "hypertension (29 patients [55%] vs 22 [36%])"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "percent": 36.0,
+          "numerator": 22,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "percent": 55.0,
+          "numerator": 29,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-grade-1",
+      "cohort": "p634-35357396",
+      "endpoint": "Increased ALT level, grade 3 or higher",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Table 2",
+        "text": "Increased ALT level | 7 (13) | 3 (5)"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "numerator": 3,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "numerator": 7,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-grade-2",
+      "cohort": "p634-35357396",
+      "endpoint": "Anaemia, grade 3 or higher",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Table 2",
+        "text": "Anemia | 2 (4) | 17 (27)"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "numerator": 17,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "numerator": 2,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-grade-3",
+      "cohort": "p634-35357396",
+      "endpoint": "Increased AST level, grade 3 or higher",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Table 2",
+        "text": "Increased AST level | 5 (9) | 2 (3)"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "numerator": 2,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "numerator": 5,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-grade-4",
+      "cohort": "p634-35357396",
+      "endpoint": "Back pain, grade 3 or higher",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Table 2",
+        "text": "Back pain | 0 | 4 (6)"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "numerator": 4,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "numerator": 0,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-grade-5",
+      "cohort": "p634-35357396",
+      "endpoint": "Diarrhoea, grade 3 or higher",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Table 2",
+        "text": "Diarrhea | 2 (4) | 3 (5)"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "numerator": 3,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "numerator": 2,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-grade-6",
+      "cohort": "p634-35357396",
+      "endpoint": "Dyspnoea, grade 3 or higher",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Table 2",
+        "text": "Dyspnea | 1 (2) | 3 (5)"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "numerator": 3,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "numerator": 1,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-grade-7",
+      "cohort": "p634-35357396",
+      "endpoint": "Fatigue, grade 3 or higher",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Table 2",
+        "text": "Fatigue | 1 (2) | 9 (14)"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "numerator": 9,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "numerator": 1,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-grade-8",
+      "cohort": "p634-35357396",
+      "endpoint": "Headache, grade 3 or higher",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Table 2",
+        "text": "Headache | 0 | 3 (5)"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "numerator": 3,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "numerator": 0,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-grade-9",
+      "cohort": "p634-35357396",
+      "endpoint": "Hypertension, grade 3 or higher",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Table 2",
+        "text": "Hypertension | 15 (27) | 12 (19)"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "numerator": 12,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "numerator": 15,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-grade-10",
+      "cohort": "p634-35357396",
+      "endpoint": "Hypoalbuminemia, grade 3 or higher",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Table 2",
+        "text": "Hypoalbuminemia | 1 (2) | 3 (5)"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "numerator": 3,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "numerator": 1,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-grade-11",
+      "cohort": "p634-35357396",
+      "endpoint": "Hypokalemia, grade 3 or higher",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Table 2",
+        "text": "Hypokalemia | 0 | 3 (5)"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "numerator": 3,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "numerator": 0,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-grade-12",
+      "cohort": "p634-35357396",
+      "endpoint": "Hyponatremia, grade 3 or higher",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Table 2",
+        "text": "Hyponatremia | 3 (5) | 3 (5)"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "numerator": 3,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "numerator": 3,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-grade-13",
+      "cohort": "p634-35357396",
+      "endpoint": "Increased lipase level, grade 3 or higher",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Table 2",
+        "text": "Increased lipase level | 1 (2) | 5 (8)"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "numerator": 5,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "numerator": 1,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-grade-14",
+      "cohort": "p634-35357396",
+      "endpoint": "Decreased lymphocytes, grade 3 or higher",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Table 2",
+        "text": "Decreased lymphocytes | 1 (2) | 4 (6)"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "numerator": 4,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "numerator": 1,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-grade-15",
+      "cohort": "p634-35357396",
+      "endpoint": "Nausea, grade 3 or higher",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Table 2",
+        "text": "Nausea | 3 (5) | 7 (11)"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "numerator": 7,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "numerator": 3,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-grade-16",
+      "cohort": "p634-35357396",
+      "endpoint": "Sepsis, grade 3 or higher",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Table 2",
+        "text": "Sepsis | 3 (5) | 0"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "numerator": 0,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "numerator": 3,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-grade-17",
+      "cohort": "p634-35357396",
+      "endpoint": "Stomatitis, grade 3 or higher",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Table 2",
+        "text": "Stomatitis | 0 | 3 (5)"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "numerator": 3,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "numerator": 0,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    },
+    {
+      "id": "35357396-grade-18",
+      "cohort": "p634-35357396",
+      "endpoint": "Vomiting, grade 3 or higher",
+      "endpointType": "safety",
+      "population": "TAPPAS participants with advanced angiosarcoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8972152/",
+        "location": "Table 2",
+        "text": "Vomiting | 0 | 3 (5)"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Carotuximab plus pazopanib",
+          "numerator": 3,
+          "denominator": 61
+        },
+        {
+          "group": "Pazopanib alone",
+          "numerator": 0,
+          "denominator": 53
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "Table 2",
+        "text": "Arm A (pazopanib) (n = 53) | Arm B (carotuximab plus pazopanib) (n = 61)"
+      }
+    }
+  ],
+  "35377947": [
+    {
+      "id": "35377947-pfs",
+      "cohort": "p634-35377947",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "RESONATE-2 participants aged at least 65 with previously untreated chronic lymphocytic leukaemia without deletion of 17p",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9198904/",
+        "location": "Results, PFS and OS",
+        "text": "Ibrutinib treatment led to an 85% reduction in risk of PD or death vs chlorambucil (HR, 0.154; 95% CI, 0.108-0.220)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Ibrutinib",
+      "referenceGroup": "Chlorambucil",
+      "estimate": 0.154,
+      "confidenceInterval": {
+        "lower": 0.108,
+        "upper": 0.22,
+        "levelPercent": 95
+      },
+      "analysis": "primary",
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Abstract; Results; Results",
+        "text": "median, 82.7 months … In RESONATE-2, 269 patients were randomly assigned to receive ibrutinib (n = 136) or chlorambucil (n = 133; supplemental Figure 1). … Among enrolled patients, 53% (143 of 269) had 1 or more high-risk genomic features (TP53 mutation, del[11q], and/or unmutated IGHV)."
+      },
+      "nAnalysed": 269,
+      "followUp": {
+        "statistic": "median",
+        "value": 82.7,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "35377947-os",
+      "cohort": "p634-35377947",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "RESONATE-2 participants aged at least 65 with previously untreated chronic lymphocytic leukaemia without deletion of 17p",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9198904/",
+        "location": "Results, PFS and OS",
+        "text": "Median OS was not reached for ibrutinib-randomized patients, and the 7-year survival estimate was 78% (Figure 3; HR vs chlorambucil: 0.453; 95% CI, 0.276–0.743)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Ibrutinib",
+      "referenceGroup": "Chlorambucil",
+      "estimate": 0.453,
+      "confidenceInterval": {
+        "lower": 0.276,
+        "upper": 0.743,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Abstract; Results; Results",
+        "text": "median, 82.7 months … In RESONATE-2, 269 patients were randomly assigned to receive ibrutinib (n = 136) or chlorambucil (n = 133; supplemental Figure 1). … Among enrolled patients, 53% (143 of 269) had 1 or more high-risk genomic features (TP53 mutation, del[11q], and/or unmutated IGHV)."
+      },
+      "nAnalysed": 269,
+      "followUp": {
+        "statistic": "median",
+        "value": 82.7,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "35377947-risk-pfs",
+      "cohort": "p634-35377947",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "RESONATE-2 participants aged at least 65 with previously untreated chronic lymphocytic leukaemia without deletion of 17p, TP53 mutation, del(11q) or unmutated IGHV",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9198904/",
+        "location": "Results, PFS and OS",
+        "text": "A significant PFS benefit with ibrutinib was also observed for patients with high-risk genomic features, that is, TP53 mutation, del(11q), and/or unmutated IGHV (HR, 0.098; 95% CI, 0.060-0.161)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Ibrutinib",
+      "referenceGroup": "Chlorambucil",
+      "estimate": 0.098,
+      "confidenceInterval": {
+        "lower": 0.06,
+        "upper": 0.161,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "definition": "TP53 mutation, del(11q) or unmutated IGHV",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Abstract; Results; Results",
+        "text": "median, 82.7 months … In RESONATE-2, 269 patients were randomly assigned to receive ibrutinib (n = 136) or chlorambucil (n = 133; supplemental Figure 1). … Among enrolled patients, 53% (143 of 269) had 1 or more high-risk genomic features (TP53 mutation, del[11q], and/or unmutated IGHV)."
+      },
+      "nAnalysed": 143,
+      "followUp": {
+        "statistic": "median",
+        "value": 82.7,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "35377947-risk-os",
+      "cohort": "p634-35377947",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "RESONATE-2 participants aged at least 65 with previously untreated chronic lymphocytic leukaemia without deletion of 17p, TP53 mutation, del(11q) or unmutated IGHV",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9198904/",
+        "location": "Results, PFS and OS",
+        "text": "Patients with the high-risk genomic features TP53 mutation, del(11q), and/or unmutated IGHV had improved OS with ibrutinib treatment consistent with the intent-to-treat population (HR vs chlorambucil: 0.461; 95% CI, 0.236–0.900)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Ibrutinib",
+      "referenceGroup": "Chlorambucil",
+      "estimate": 0.461,
+      "confidenceInterval": {
+        "lower": 0.236,
+        "upper": 0.9,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "definition": "TP53 mutation, del(11q) or unmutated IGHV",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Abstract; Results; Results",
+        "text": "median, 82.7 months … In RESONATE-2, 269 patients were randomly assigned to receive ibrutinib (n = 136) or chlorambucil (n = 133; supplemental Figure 1). … Among enrolled patients, 53% (143 of 269) had 1 or more high-risk genomic features (TP53 mutation, del[11q], and/or unmutated IGHV)."
+      },
+      "nAnalysed": 143,
+      "followUp": {
+        "statistic": "median",
+        "value": 82.7,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "35377947-orr",
+      "cohort": "p634-35377947",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "population": "RESONATE-2 participants aged at least 65 with previously untreated chronic lymphocytic leukaemia without deletion of 17p",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9198904/",
+        "location": "Results, overall response",
+        "text": "ORR was 92% for patients randomly assigned to ibrutinib (including partial response with lymphocytosis) and 37% for patients randomly assigned to chlorambucil, which is consistent with prior follow-ups."
+      },
+      "assessment": "Best response during study follow-up",
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "percent": 92,
+          "denominator": 136
+        },
+        {
+          "group": "Chlorambucil",
+          "percent": 37,
+          "denominator": 133
+        }
+      ],
+      "context": {
+        "location": "Results, Patients",
+        "text": "In RESONATE-2, 269 patients were randomly assigned to receive ibrutinib (n = 136) or chlorambucil (n = 133; supplemental Figure 1). … Among enrolled patients, 53% (143 of 269) had 1 or more high-risk genomic features (TP53 mutation, del[11q], and/or unmutated IGHV)."
+      }
+    },
+    {
+      "id": "35377947-seven-all",
+      "cohort": "p634-35377947",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "RESONATE-2 participants aged at least 65 with previously untreated chronic lymphocytic leukaemia without deletion of 17p",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9198904/",
+        "location": "Results, PFS and OS",
+        "text": "At 7 years, 59% of ibrutinib-randomized patients were estimated to be progression free and alive vs 9% of chlorambucil-randomized patients."
+      },
+      "landmark": {
+        "value": 7,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "percent": 59,
+          "n": 136
+        },
+        {
+          "group": "Chlorambucil",
+          "percent": 9,
+          "n": 133
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "context": {
+        "location": "Results, Patients",
+        "text": "In RESONATE-2, 269 patients were randomly assigned to receive ibrutinib (n = 136) or chlorambucil (n = 133; supplemental Figure 1). … Among enrolled patients, 53% (143 of 269) had 1 or more high-risk genomic features (TP53 mutation, del[11q], and/or unmutated IGHV)."
+      }
+    },
+    {
+      "id": "35377947-seven-del",
+      "cohort": "p634-35377947",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "RESONATE-2 participants aged at least 65 with previously untreated chronic lymphocytic leukaemia without deletion of 17p, del(11q)",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9198904/",
+        "location": "Results, PFS and OS",
+        "text": "At 7 years, PFS rates were higher for ibrutinib vs chlorambucil for patients with del(11q) (52% vs 0%) and without del(11q) (61% vs 12%)."
+      },
+      "landmark": {
+        "value": 7,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "percent": 52
+        },
+        {
+          "group": "Chlorambucil",
+          "percent": 0
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "definition": "del(11q)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      }
+    },
+    {
+      "id": "35377947-seven-no-del",
+      "cohort": "p634-35377947",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "RESONATE-2 participants aged at least 65 with previously untreated chronic lymphocytic leukaemia without deletion of 17p, without del(11q)",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9198904/",
+        "location": "Results, PFS and OS",
+        "text": "At 7 years, PFS rates were higher for ibrutinib vs chlorambucil for patients with del(11q) (52% vs 0%) and without del(11q) (61% vs 12%)."
+      },
+      "landmark": {
+        "value": 7,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "percent": 61
+        },
+        {
+          "group": "Chlorambucil",
+          "percent": 12
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "definition": "without del(11q)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      }
+    },
+    {
+      "id": "35377947-seven-u",
+      "cohort": "p634-35377947",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "RESONATE-2 participants aged at least 65 with previously untreated chronic lymphocytic leukaemia without deletion of 17p, unmutated IGHV",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9198904/",
+        "location": "Results, PFS and OS",
+        "text": "At 7 years, PFS rates were higher for ibrutinib vs chlorambucil for patients with unmutated IGHV (58% vs 2%) or with mutated IGHV (68% vs 17%)."
+      },
+      "landmark": {
+        "value": 7,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "percent": 58
+        },
+        {
+          "group": "Chlorambucil",
+          "percent": 2
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "definition": "unmutated IGHV",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      }
+    },
+    {
+      "id": "35377947-seven-m",
+      "cohort": "p634-35377947",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "RESONATE-2 participants aged at least 65 with previously untreated chronic lymphocytic leukaemia without deletion of 17p, mutated IGHV",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9198904/",
+        "location": "Results, PFS and OS",
+        "text": "At 7 years, PFS rates were higher for ibrutinib vs chlorambucil for patients with unmutated IGHV (58% vs 2%) or with mutated IGHV (68% vs 17%)."
+      },
+      "landmark": {
+        "value": 7,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "percent": 68
+        },
+        {
+          "group": "Chlorambucil",
+          "percent": 17
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "subgroup": {
+        "definition": "mutated IGHV",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      }
+    },
+    {
+      "id": "35377947-ht",
+      "cohort": "p634-35377947",
+      "endpoint": "Grade 3 hypertension",
+      "endpointType": "safety",
+      "population": "RESONATE-2 participants aged at least 65 with previously untreated chronic lymphocytic leukaemia without deletion of 17p",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9198904/",
+        "location": "Results, safety",
+        "text": "Overall, grade 3 hypertension occurred in 17 (12%) patients."
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "percent": 12,
+          "numerator": 17
+        }
+      ],
+      "analysisSet": "safety"
+    },
+    {
+      "id": "35377947-af",
+      "cohort": "p634-35377947",
+      "endpoint": "Grade 3 atrial fibrillation",
+      "endpointType": "safety",
+      "population": "RESONATE-2 participants aged at least 65 with previously untreated chronic lymphocytic leukaemia without deletion of 17p",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9198904/",
+        "location": "Results, safety",
+        "text": "Overall, grade 3 atrial fibrillation occurred in 8 (6%) patients."
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "percent": 6,
+          "numerator": 8
+        }
+      ],
+      "analysisSet": "safety"
+    },
+    {
+      "id": "35377947-bleed",
+      "cohort": "p634-35377947",
+      "endpoint": "Grade 3 major haemorrhage",
+      "endpointType": "safety",
+      "population": "RESONATE-2 participants aged at least 65 with previously untreated chronic lymphocytic leukaemia without deletion of 17p",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9198904/",
+        "location": "Results, safety",
+        "text": "Overall, grade 3 major hemorrhage occurred in 10 (7%) patients, grade 4 in 1 (<1%) patient, and no grade 5 events occurred."
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "percent": 7,
+          "numerator": 10
+        }
+      ],
+      "analysisSet": "safety"
+    },
+    {
+      "id": "35377947-fatal",
+      "cohort": "p634-35377947",
+      "endpoint": "Fatal cardiac events",
+      "endpointType": "safety",
+      "population": "RESONATE-2 participants aged at least 65 with previously untreated chronic lymphocytic leukaemia without deletion of 17p",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9198904/",
+        "location": "Results, safety",
+        "text": "With up to 8 years of follow-up, fatal cardiac events occurred in 4 (3%) patients:"
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "percent": 3,
+          "numerator": 4
+        }
+      ],
+      "analysisSet": "safety"
+    },
+    {
+      "id": "35377947-stop",
+      "cohort": "p634-35377947",
+      "endpoint": "Discontinuation due to adverse events",
+      "endpointType": "safety",
+      "population": "RESONATE-2 participants aged at least 65 with previously untreated chronic lymphocytic leukaemia without deletion of 17p",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9198904/",
+        "location": "Results, discontinuations and dose management",
+        "text": "The primary reason for discontinuation was AEs for 32 patients (24%)."
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "percent": 24,
+          "numerator": 32
+        }
+      ],
+      "analysisSet": "safety"
+    },
+    {
+      "id": "35377947-reduction",
+      "cohort": "p634-35377947",
+      "endpoint": "Dose reduction due to adverse events",
+      "endpointType": "safety",
+      "population": "RESONATE-2 participants aged at least 65 with previously untreated chronic lymphocytic leukaemia without deletion of 17p",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9198904/",
+        "location": "Results, discontinuations and dose management",
+        "text": "Thirty-one patients (23%) had dose reductions on study because of AEs; 28 of these patients (90%) had improvement or resolution of the AE following dose reduction."
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "percent": 23,
+          "numerator": 31
+        }
+      ],
+      "analysisSet": "safety"
+    },
+    {
+      "id": "35377947-hold-recovery",
+      "cohort": "p634-35377947",
+      "endpoint": "Improvement or resolution of adverse events after a dose hold",
+      "endpointType": "safety",
+      "population": "RESONATE-2 participants aged at least 65 with previously untreated chronic lymphocytic leukaemia without deletion of 17p, with a dose hold for adverse events",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9198904/",
+        "location": "Results, discontinuations and dose management",
+        "text": "Ibrutinib dose-holds (for ≥7 consecutive days) because of AEs of any grade were reported for 79 patients, with most patients (85%, 67 of 79) having improved or resolved AEs following their dose-hold."
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "percent": 85,
+          "numerator": 67,
+          "denominator": 79
+        }
+      ],
+      "analysisSet": "safety"
+    },
+    {
+      "id": "35377947-reduction-recovery",
+      "cohort": "p634-35377947",
+      "endpoint": "Improvement or resolution of adverse events after dose reduction",
+      "endpointType": "safety",
+      "population": "RESONATE-2 participants aged at least 65 with previously untreated chronic lymphocytic leukaemia without deletion of 17p, with a dose reduction for adverse events",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9198904/",
+        "location": "Results, discontinuations and dose management",
+        "text": "Thirty-one patients (23%) had dose reductions on study because of AEs; 28 of these patients (90%) had improvement or resolution of the AE following dose reduction."
+      },
+      "assessment": "During treatment and safety follow-up",
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "percent": 90,
+          "numerator": 28,
+          "denominator": 31
+        }
+      ],
+      "analysisSet": "safety"
+    }
+  ]
+}

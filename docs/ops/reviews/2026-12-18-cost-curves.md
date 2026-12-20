@@ -1299,6 +1299,45 @@ ahead of local `main` and PR 571 (`0bd93379b`, 0 behind) and is already live at 
 Coordinator asked to fast-forward local `main` and PR 571 to `32da1009e` and land this review delta. Next 2-hour live
 probe is due at 11:12 AM PT.
 
+## Delta, 20 December 11:35 AM PT
+
+The 10:00 AM to 11:00 AM PT hour ran 44 Modal jobs ($0.5100 est, **0 failed**) across Wave 90 pools 610–622 and
+coordinator validation. All eight evaluated curves are **ok** (0/9 regressed, 0 rising for two runs in a row), and
+`Tokens per verified result` returned to 167,965 (3 active hours, below the 4-hour median threshold) after all 12 newly
+merged pools (610–618, 620–622) landed with strict verification blocks (666 checked results, 824/824 spans matched).
+
+| Curve | 9 AM PT | 10 AM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.52 | 0.51 | 0.12 | ok |
+| Modal $ per job | 0.0111 | 0.0116 | 0.0123 | ok |
+| Failed jobs $ | 0.04 | 0.00 | 0.00 | ok (0 of 44) |
+| Failed share of Modal $ | 8.4% | 0.0% | 0.0% | ok |
+| CPU used of requested | 74.3% | 74.9% | 96.3% | ok |
+| Jobs over memory request | 36.2% | 34.1% | 33.3% | ok (within 25% margin) |
+| Mean job wall seconds | 86.0 | 90.6 | 105.0 | ok |
+| Tokens per verified result | — | 167,965 | 190,905 | insufficient (3 active hours) |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Zero failures and 100% ledger verification.** The 9:00 AM PT failed-job spike (8.4%) cleared to 0.0%. Nineteen of 44
+jobs exceeded 90% of requested memory (16 `typecheck` + 3 `validate`, 0 OOMs). `typecheck` accounted for 66.3% of the
+hour's Modal spend ($0.3381 across 16 jobs, median wall 145.5 s). Across the 11 newly merged pools with token usage,
+Codex (`gpt-6.3-astra`, n=4: pools 614, 617, 618, 622) used a median 1,917 uncached tokens/result (119,697 input/result,
+393 output/result, 13.2 min/pool) versus Antigravity (`gemini-4-neon`, n=7: pools 610–612, 615–616, 620–621) at 6,946
+uncached/result (203,211 input/result, 2,090 output/result, 21.0 min/pool). Estimated Sunday 20 December PT spend is
+$1.03 across 91 jobs (`typecheck` $0.664 = 64.5%), well under the $8 hold and $10 cap.
+
+**Biggest opportunities.** Routing pools to Codex after the Monday 21 December 9:00 PM PT reset saves ~38.0M uncached
+tokens/week (41.7% of uncached tokens). On Modal, `typecheck` remains the largest single spend (64.5% of Sunday 20
+December dollars); `@typescript/native-preview` (14 to 38 s) still awaits the owner (`fb-31e9b10077b2327be28c76ae`).
+
+**Live probe (11:38 AM PT) and branches.** `onco.jlast.io` (`/`, `/ops`, `/build-id.txt`) returned HTTP 200;
+`/build-id.txt` returned `e6441d617` (ancestor of `main` `fcf7814c3`, 0 `packages/convex-explorer/` changes since).
+Hosted Convex `overview` (96.5 KB), `searchClaims` (`pembrolizumab`, 164.6 KB) and `searchEntities` (`breast`, 16.8 KB)
+succeeded, and all five fixed `aiSearch` questions parsed via `google/gemini-2.5-flash` (0/5 fallbacks, 2.26 to 6.55 s;
+HPV no wrong endpoint; ctDNA ok). Local `main`, `fork/main`, and PR 571 are aligned at `fcf7814c3` (0/0). Next 2-hour
+live probe is due at 1:38 PM PT.
+
+
 
 
 

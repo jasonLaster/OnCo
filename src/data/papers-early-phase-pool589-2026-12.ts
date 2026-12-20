@@ -160,7 +160,7 @@ export const papersPool589: PaperInput[] = [
     caveats: [
       "Although patients were randomized 2:1, no formal comparison between arms was planned or powered; the intravenous arm served only as an internal control for the safety hypothesis.",
       "Internal discrepancies appear between Results prose and Abstract or Discussion: 6-month grade 3 or 4 toxicity in the IT arm is 24.3% (9/37) in Results versus 22.6% in Abstract and Discussion; uninjected lesion response sums to 45% (18/40) in Results versus 50% in Abstract and Discussion; IV arm response is 62% in Results versus 65% in Discussion.",
-      "Extended Data Tables 1 and 2 are empty image-only placeholders in the PMC XML, and exact progression-free survival medians and hazard ratios are not printed in the text.",
+      "Extended Data Table 1 lists enrolment by site and Table 2 lists treatment-related adverse events by grade for all 40 patients in the intratumoural arm and 21 in the intravenous arm. Only 37 in the intratumoural arm were evaluable for the primary safety endpoint. The text does not report exact progression-free survival medians or hazard ratios.",
     ],
   },
 ];

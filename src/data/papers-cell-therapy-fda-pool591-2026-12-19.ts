@@ -149,17 +149,17 @@ export const papersPool591: PaperInput[] = [
       { stage: "Underwent apheresis", n: 28 },
       { stage: "Infused and reported", n: 16 },
     ],
-    tldr: "In a 16-patient first-in-human phase 1a study of non-viral CRISPR-edited personalised neoantigen TCR T cells for refractory solid tumours, 5 patients had stable disease and 11 progressed at day 28, with one grade 1 cytokine release syndrome and one grade 3 encephalitis attributed possibly to therapy.",
+    tldr: "In a 16-patient first-in-human phase 1a study of non-viral CRISPR-edited personalised neoantigen TCR T cells for refractory solid tumours, 5 patients had stable disease and none had a reported objective response at day 28, with one grade 1 cytokine release syndrome and one grade 3 encephalitis attributed possibly to therapy.",
     summary: "Foy and colleagues used non-viral CRISPR-Cas9 genome editing to knock out endogenous T-cell receptors and knock in patient-specific neoantigen-reactive TCRs, infusing up to three distinct neoTCR T-cell products after lymphodepleting chemotherapy in 16 heavily pretreated adults with refractory solid tumours (NCT03970382).",
     findings: [
       "All 16 patients experienced expected grade 3 to 4 pancytopenia from lymphodepleting chemotherapy. Two toxicities were possibly attributed to neoTCR T-cell therapy: grade 1 cytokine release syndrome in 1 patient and grade 3 encephalitis in 1 patient (which resolved after four days of high-dose corticosteroids).",
-      "At the first tumour assessment on day 28, 5 of 16 patients had stable disease and 11 of 16 had progressive disease as best response; no objective complete or partial responses were reported.",
+      "At day 28, the authors reported stable disease in 5 of 16 infused patients and no complete or partial responses.",
       "Of 187 consented patients, 16 reached infusion with the reported manufacturing processes, with a median of 167 days from screening to TCR discovery and 102 days from enrolment to dosing.",
     ],
     whatItMeans: "Clinical-grade non-viral CRISPR TCR replacement and multi-product infusion were technically feasible with post-infusion tumour trafficking, but long manufacturing timelines, attrition before dosing and lack of objective responses remain major barriers.",
     caveats: [
       "This was a small, uncontrolled, single-arm phase 1a dose-escalation trial across five solid tumour types (11 microsatellite-stable colorectal, 2 hormone-receptor-positive breast, 1 ovarian, 1 melanoma and 1 lung cancer), and the trial was subsequently suspended.",
-      "Extended Data Table 3 is image-only in the PubMed Central XML; all reported safety and response counts were verified from the main results text.",
+      "The text counts 11 patients with disease progression. Extended Data Table 3 lists 10 with progression and one without a post-baseline assessment.",
     ],
     links: [
       { label: "Full text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9768791/" },
@@ -221,7 +221,7 @@ export const papersPool591: PaperInput[] = [
       { stage: "Randomised (intent-to-treat)", n: 732 },
       { stage: "Safety population (at least one dose)", n: 711 },
     ],
-    tldr: "The FDA approved datopotamab deruxtecan-dlnk for previously treated unresectable or metastatic hormone-receptor-positive, HER2-negative breast cancer based on TROPION-Breast01, where progression-free survival improved by 2 months while final overall survival did not differ from chemotherapy (hazard ratio 1.01).",
+    tldr: "The FDA approved datopotamab deruxtecan-dlnk for previously treated unresectable or metastatic hormone-receptor-positive, HER2-negative breast cancer based on TROPION-Breast01, where progression-free survival improved by 2 months while the final analysis showed no clear overall survival difference from chemotherapy (hazard ratio 1.01).",
     summary: "Royce and colleagues report the FDA clinical and regulatory review supporting the January 17, 2025 traditional approval of datopotamab deruxtecan-dlnk (DATROWAY) based on TROPION-Breast01 (732 randomised patients; 711 safety population). The summary reports the final overall survival analysis and the FDA's independent all-causality treatment-emergent safety analysis.",
     findings: [
       "At the final overall survival analysis (223 events in the Dato-DXd arm and 213 in the chemotherapy arm), median overall survival was 18.6 months (95% CI 17.3 to 20.1) with Dato-DXd versus 18.3 months (95% CI 17.3 to 20.5) with investigator's choice chemotherapy (stratified hazard ratio 1.01, 95% CI 0.83 to 1.22; not statistically significant).",

@@ -213,8 +213,7 @@
         "pValue": 0.001,
         "relation": "less-than"
       },
-      "nAnalysed": 204,
-      "timeOrigin": "registration",
+      "timeOrigin": "not-stated",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8007590/",
@@ -224,6 +223,11 @@
       "context": {
         "location": "Results",
         "text": "Baseline CTC count was obtained in 204 patients, with a median count of 4 CTC/7.5 mL (range: 0–74,775, interquartile range (IQR) = 1–34)."
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "One hundred and six patients were not randomised because of a baseline CTC count <5 CTC/7.5 mL. One hundred and one patients with ≥5 CTC/7.5 mL at baseline were randomised between CTC-based (arm A, N = 51 patients) and standard (arm B, N = 50 patients) monitoring.",
+        "note": "The baseline count is reported for 204 patients, but the two groups total 207. The number used in the prognostic model is unclear."
       }
     },
     {
@@ -249,8 +253,7 @@
         "pValue": 0.001,
         "relation": "less-than"
       },
-      "nAnalysed": 204,
-      "timeOrigin": "registration",
+      "timeOrigin": "not-stated",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8007590/",
@@ -260,6 +263,11 @@
       "context": {
         "location": "Results",
         "text": "Baseline CTC count was obtained in 204 patients, with a median count of 4 CTC/7.5 mL (range: 0–74,775, interquartile range (IQR) = 1–34)."
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "One hundred and six patients were not randomised because of a baseline CTC count <5 CTC/7.5 mL. One hundred and one patients with ≥5 CTC/7.5 mL at baseline were randomised between CTC-based (arm A, N = 51 patients) and standard (arm B, N = 50 patients) monitoring.",
+        "note": "The baseline count is reported for 204 patients, but the two groups total 207. The number used in the prognostic model is unclear."
       }
     },
     {
@@ -1052,6 +1060,11 @@
       "context": {
         "location": "Methods › Statistical analyses",
         "text": "A Cox model of interaction between AFP and treatment arm assessed predictive value of baseline AFP in REACH."
+      },
+      "subgroup": {
+        "definition": "REACH subgroup with baseline AFP below 400 ng/mL",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
       }
     },
     {
@@ -1092,6 +1105,12 @@
         "location": "Abstract",
         "text": "and was predictive for ramucirumab survival benefit in REACH (p = 0.0042 continuous; p < 0.0001 dichotomous).",
         "note": "Table 1 prints AFP treatment interaction p = 0.008 for REACH dichotomous AFP (<400 vs ≥400 ng/mL), whereas the Abstract states p < 0.0001 dichotomous."
+      },
+      "subgroup": {
+        "definition": "REACH subgroup with baseline AFP at least 400 ng/mL",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
       }
     },
     {
@@ -1122,6 +1141,11 @@
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8039038/",
         "location": "Results › OS by AFP response",
         "text": "Median OS was longer with ramucirumab compared with placebo in patients with AFP 400–1000 ng/ml (11.1 vs. 7.6 months; HR 0.690; 95% CI, 0.443–1.077; p = 0.1003) and significantly longer in patients with AFP > 1000 ng/ml (7.7 vs. 4.6 months; HR 0.672; 95% CI, 0.540–0.835; p = 0.0003)."
+      },
+      "subgroup": {
+        "definition": "REACH and REACH-2 pooled population with baseline AFP 400 to 1000 ng/mL",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
       }
     },
     {
@@ -1152,6 +1176,11 @@
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8039038/",
         "location": "Results › OS by AFP response",
         "text": "Median OS was longer with ramucirumab compared with placebo in patients with AFP 400–1000 ng/ml (11.1 vs. 7.6 months; HR 0.690; 95% CI, 0.443–1.077; p = 0.1003) and significantly longer in patients with AFP > 1000 ng/ml (7.7 vs. 4.6 months; HR 0.672; 95% CI, 0.540–0.835; p = 0.0003)."
+      },
+      "subgroup": {
+        "definition": "REACH and REACH-2 pooled population with baseline AFP above 1000 ng/mL",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
       }
     },
     {
@@ -1237,7 +1266,7 @@
         "pValue": 0.0001,
         "relation": "less-than"
       },
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8039038/",
@@ -1282,6 +1311,11 @@
       "context": {
         "location": "Results › OS by AFP response",
         "text": "A Kaplan–Meier plot of OS for patients with either an AFP response (n = 133) or no AFP response (n = 409), irrespective of treatment arm, is shown in Fig. 2."
+      },
+      "subgroup": {
+        "definition": "REACH and REACH-2 pooled population with baseline AFP at least 400 ng/mL and no on-treatment AFP response",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
       }
     },
     {
@@ -1317,6 +1351,11 @@
       "context": {
         "location": "Results › OS by AFP response",
         "text": "A Kaplan–Meier plot of OS for patients with either an AFP response (n = 133) or no AFP response (n = 409), irrespective of treatment arm, is shown in Fig. 2."
+      },
+      "subgroup": {
+        "definition": "REACH and REACH-2 pooled population with baseline AFP at least 400 ng/mL who had an on-treatment AFP response",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
       }
     },
     {
@@ -1342,7 +1381,7 @@
         "relation": "equal"
       },
       "nAnalysed": 409,
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8039038/",
@@ -1352,6 +1391,11 @@
       "context": {
         "location": "Results › OS by AFP response",
         "text": "A Kaplan–Meier plot of OS for patients with either an AFP response (n = 133) or no AFP response (n = 409), irrespective of treatment arm, is shown in Fig. 2."
+      },
+      "subgroup": {
+        "definition": "REACH and REACH-2 pooled population with baseline AFP at least 400 ng/mL and no on-treatment AFP response",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
       }
     },
     {
@@ -1457,7 +1501,7 @@
         "lower": 0.98,
         "upper": 1.09
       },
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8324476/",
@@ -1489,7 +1533,7 @@
         "lower": 1.09,
         "upper": 1.29
       },
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8324476/",
@@ -1521,7 +1565,7 @@
         "lower": 0.93,
         "upper": 1.15
       },
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8324476/",
@@ -1553,7 +1597,7 @@
         "lower": 0.29,
         "upper": 0.65
       },
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8324476/",
@@ -1585,7 +1629,7 @@
         "lower": 0.57,
         "upper": 0.99
       },
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8324476/",
@@ -1617,7 +1661,7 @@
         "lower": 0.88,
         "upper": 0.98
       },
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8324476/",
@@ -1649,7 +1693,7 @@
         "lower": 0.93,
         "upper": 1.05
       },
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "source": {
         "section": "full-text",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8324476/",

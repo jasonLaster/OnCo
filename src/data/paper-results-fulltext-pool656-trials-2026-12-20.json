@@ -576,7 +576,9 @@
       "timeOrigin": "randomization",
       "subgroup": {
         "definition": "Primary tumor site: Gastric or gastroesophageal junction adenocarcinoma",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
       },
       "estimate": 0.76,
       "confidenceInterval": {
@@ -608,7 +610,9 @@
       "timeOrigin": "randomization",
       "subgroup": {
         "definition": "Primary tumor site: Esophageal squamous cell carcinoma",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
       },
       "estimate": 0.61,
       "confidenceInterval": {
@@ -1326,7 +1330,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "primary",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "nAnalysed": 854,
       "followUp": {
         "statistic": "minimum",
@@ -1361,7 +1365,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "primary",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "nAnalysed": 854,
       "followUp": {
         "statistic": "minimum",
@@ -1416,7 +1420,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "secondary",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "followUp": {
         "statistic": "minimum",
         "value": 64.2,
@@ -1428,7 +1432,8 @@
       },
       "subgroup": {
         "definition": "Tumor histology: Squamous",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
       },
       "groups": [
         {
@@ -1474,7 +1479,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "secondary",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "followUp": {
         "statistic": "minimum",
         "value": 64.5,
@@ -1486,7 +1491,8 @@
       },
       "subgroup": {
         "definition": "Tumor histology: Nonsquamous",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
       },
       "groups": [
         {
@@ -1532,7 +1538,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "secondary",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "followUp": {
         "statistic": "minimum",
         "value": 64.2,
@@ -1545,7 +1551,8 @@
       "biomarker": "PD-L1 (IHC 28-8)",
       "subgroup": {
         "definition": "Tumor PD-L1 expression: ≥ 1%",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
       },
       "groups": [
         {
@@ -1589,7 +1596,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "secondary",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "followUp": {
         "statistic": "minimum",
         "value": 64.2,
@@ -1602,7 +1609,8 @@
       "biomarker": "PD-L1 (IHC 28-8)",
       "subgroup": {
         "definition": "Tumor PD-L1 expression: < 1%",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
       },
       "groups": [
         {
@@ -1648,7 +1656,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "exploratory",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "followUp": {
         "statistic": "minimum",
         "value": 64.2,
@@ -1656,7 +1664,8 @@
       },
       "subgroup": {
         "definition": "Baseline liver metastases: Present",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
       },
       "estimate": 0.67,
       "confidenceInterval": {
@@ -1688,7 +1697,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "exploratory",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "followUp": {
         "statistic": "minimum",
         "value": 64.2,
@@ -1696,7 +1705,8 @@
       },
       "subgroup": {
         "definition": "Baseline adrenal metastases: Present",
-        "basis": "measured-characteristic"
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
       },
       "estimate": 0.41,
       "confidenceInterval": {
@@ -1726,7 +1736,7 @@
       "groupBasis": "assigned-treatment",
       "analysis": "secondary",
       "analysisSet": "intention-to-treat",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "nAnalysed": 854,
       "followUp": {
         "statistic": "minimum",
@@ -1913,7 +1923,7 @@
       "groupBasis": "observed-outcome",
       "analysis": "exploratory",
       "analysisSet": "evaluable",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "followUp": {
         "statistic": "minimum",
         "value": 64.2,
@@ -1957,7 +1967,7 @@
       "groupBasis": "observed-outcome",
       "analysis": "exploratory",
       "analysisSet": "evaluable",
-      "timeOrigin": "randomization",
+      "timeOrigin": "not-stated",
       "followUp": {
         "statistic": "minimum",
         "value": 64.2,

@@ -273,7 +273,7 @@ const limits = {
   oralcarePostRand: "Grouping participants by early oral mucositis occurs after randomisation and cannot establish causal effects; the interval crosses no effect.",
   oralcareSafety: "The primary mucositis endpoint was evaluated over eight weeks in the modified intention-to-treat population.",
   egcPrimary: "This open-label trial enrolled only Chinese inpatients with mixed metastatic esophageal squamous cell carcinoma and gastric or gastroesophageal junction adenocarcinoma at a single centre.",
-  egcSubgroup: "Primary tumour site subgroups were exploratory, lacked formal interaction tests and had intervals crossing no effect.",
+  egcSubgroup: "The prespecified primary tumour site analyses were exploratory, lacked formal interaction tests and had intervals crossing no effect.",
   egcPerProtocol: "Secondary endpoints in this open-label single-centre trial were analysed in the per-protocol population rather than all randomly assigned patients.",
   egcQol: "Quality-of-life scores were assessed in the per-protocol population with substantial week-nine non-compliance in an open-label single-centre trial.",
   prodige9Itt: "This post-hoc landmark re-analysis of PRODIGE 9 excluded participants who died, progressed early or lacked covariates, and the interval crosses no effect.",
@@ -296,7 +296,7 @@ export const pool656 = definePool({
       if (r.kind === "relative-effect" && r.confidenceInterval && r.confidenceInterval.lower < 1 && r.confidenceInterval.upper > 1) {
         notes.imprecise = c.limit;
       }
-      if (r.subgroup) {
+      if (r.subgroup && !r.subgroup.prespecified) {
         notes.subgroup = c.limit;
       }
       if (r.analysis === "exploratory" && (r.groupBasis === "assigned-treatment" || r.groupBasis === "assigned-strategy")) {

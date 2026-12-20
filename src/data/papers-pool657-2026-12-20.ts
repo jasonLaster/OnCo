@@ -94,10 +94,11 @@ export const papersPool657: PaperInput[] = [
     findings: [
       "Primary overall survival did not differ between CTC-based monitoring and standard monitoring: median 8.9 months (95% CI 5.5 to 15.8) vs 11.4 months (95% CI 8.8 to 16.0); HR 0.95 (95% CI 0.6 to 1.4; P = 0.8; 100 events in 101 patients).",
       "Progression-free survival did not differ between arms: median 4.1 months (95% CI 3.3 to 5.5) vs 3.6 months (95% CI 2.8 to 5.0); HR 0.9 (95% CI 0.6 to 1.3; P = 0.6).",
-      "Baseline CTC of 5 or more per 7.5 mL was prognostic in the 204-patient cohort for shorter progression-free survival (median 3.6 vs 12.2 months; HR 3.1, 95% CI 2.3 to 4.1; P < 0.001) and overall survival (median 10.2 vs 19.4 months; HR 2.3, 95% CI 1.7 to 3.0; P < 0.001).",
+      "Baseline CTC of 5 or more per 7.5 mL was associated with shorter progression-free survival (median 3.6 vs 12.2 months; HR 3.1, 95% CI 2.3 to 4.1; P < 0.001) and overall survival (median 10.2 vs 19.4 months; HR 2.3, 95% CI 1.7 to 3.0; P < 0.001).",
     ],
     whatItMeans: "CirCe01 failed to demonstrate clinical utility for early CTC-guided chemotherapy switching in late-line metastatic breast cancer, with severely reduced power from early closure and frequent non-compliance.",
     caveats: [
+      "The authors report baseline cell counts for 204 people, but the groups in Table 1 total 207. The number included in the prognostic analyses is unclear.",
       "Accrual stopped early at 207 of 669 planned screened patients (101 randomised, 100 events vs 190 planned), leaving the trial underpowered.",
       "Protocol compliance in arm A was low: 43 of 51 patients (84% in Results text; 83% in Abstract) completed third-line week-2 CTC monitoring and 13 of 18 non-responders switched chemotherapy; fourth-line monitoring was completed in 18 of 41 patients (44%).",
       "Post hoc analyses of responders and compliant switchers group patients by post-randomisation events with very small subgroup sizes and upper confidence limits not estimable.",

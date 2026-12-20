@@ -69,8 +69,10 @@ const limits = {
     "Single-arm, open-label Phase 3b national subgroup with no control arm; the disposition narrative reports a slightly lower count of adverse-event discontinuations than the adverse-event overview table.",
   ctp16Primary:
     "NCT03676192 was powered for short-term induction objective response rate equivalence rather than progression-free or overall survival.",
+  ctp16PerProtocol:
+    "The per-protocol response analysis in NCT03676192 supported the primary intention-to-treat analysis and excluded some randomised patients.",
   ctp16Secondary:
-    "Secondary time-to-event and supportive per-protocol analyses in NCT03676192 were descriptive with ongoing follow-up (median 11.91 months).",
+    "Secondary time-to-event analyses in NCT03676192 were descriptive with ongoing follow-up (median 11.91 months).",
   ctp16Safety:
     "Safety analysis in NCT03676192 was ongoing at the September data cut-off, and three patients randomised to EU-bevacizumab who received CT-P16 were analysed in the CT-P16 safety set.",
   thurmPrimary:
@@ -364,7 +366,7 @@ export const pool647 = definePool({
       "36169807-orr-pp-rr",
       "ctp16",
       "objective-response",
-      "ctp16Secondary",
+      "ctp16PerProtocol",
       "In the NCT03676192 per-protocol population (318 CT-P16 versus 303 EU-bevacizumab patients), the central-review induction objective response rate risk ratio for CT-P16 versus EU-bevacizumab was 0.9962 (90% CI 0.8387 to 1.1132).",
     ],
     [

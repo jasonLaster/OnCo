@@ -1,0 +1,51 @@
+{
+  "pmid": "35394800",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Placebo": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo",
+      "evidence": "A total of 285 patients were enrolled in the phase III component of the trial with 188 and 97 patients randomly assigned to selinexor or placebo, respectively (Fig 1)."
+    },
+    "Selinexor": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "selinexor",
+      "evidence": "A total of 285 patients were enrolled in the phase III component of the trial with 188 and 97 patients randomly assigned to selinexor or placebo, respectively (Fig 1).",
+      "drugIds": [
+        "selinexor"
+      ]
+    }
+  },
+  "endpoints": {
+    "Time to next treatment": {
+      "decision": "none"
+    },
+    "Fatal treatment-emergent adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "TEAEs leading to death were similar for selinexor (2.1%) and placebo (3.1%)."
+    },
+    "Anaemia of grade 3 or 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Most common grade 3/4 AEs were anemia (18.7% v 8.2%), hyponatremia (nearly all asymptomatic, 10.7% v 0%), asthenia (10.2% v 0%), and thrombocytopenia (10.2% v 0%) with selinexor and placebo, respectively (Table 3)."
+    },
+    "Hyponatraemia of grade 3 or 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Most common grade 3/4 AEs were anemia (18.7% v 8.2%), hyponatremia (nearly all asymptomatic, 10.7% v 0%), asthenia (10.2% v 0%), and thrombocytopenia (10.2% v 0%) with selinexor and placebo, respectively (Table 3)."
+    },
+    "Asthenia of grade 3 or 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Most common grade 3/4 AEs were anemia (18.7% v 8.2%), hyponatremia (nearly all asymptomatic, 10.7% v 0%), asthenia (10.2% v 0%), and thrombocytopenia (10.2% v 0%) with selinexor and placebo, respectively (Table 3)."
+    },
+    "Thrombocytopenia of grade 3 or 4": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Most common grade 3/4 AEs were anemia (18.7% v 8.2%), hyponatremia (nearly all asymptomatic, 10.7% v 0%), asthenia (10.2% v 0%), and thrombocytopenia (10.2% v 0%) with selinexor and placebo, respectively (Table 3)."
+    }
+  }
+}

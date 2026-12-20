@@ -1,0 +1,141 @@
+{
+  "pmid": "34553296",
+  "reviewedBy": "GPT-6.3 Astra",
+  "groups": {
+    "Lapatinib plus capecitabine": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "L+C",
+      "drugIds": [
+        "lapatinib",
+        "capecitabine"
+      ],
+      "evidence": "L+C lapatinib plus capecitabine, mo month, N+C neratinib plus capecitabine"
+    },
+    "Neratinib plus capecitabine": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "N+C",
+      "drugIds": [
+        "neratinib",
+        "capecitabine"
+      ],
+      "evidence": "L+C lapatinib plus capecitabine, mo month, N+C neratinib plus capecitabine"
+    }
+  },
+  "endpoints": {
+    "Intervention for central nervous system disease": {
+      "decision": "none"
+    },
+    "Hospitalisation due to treatment-emergent adverse events": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "The number and incidence of TEAE-related hospitalization were 29.8% (n = 31) and 34.7% (n = 34) in the N+C and L+C group, respectively."
+    },
+    "Grade 3 or 4 diarrhea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Diarrhea | 82 (78.8) | 26 (25.0) | 50 (51.0) | 6 (6.1)"
+    },
+    "Grade 3 or 4 palmar-plantar erythrodysaesthesia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Palmar-plantar erythrodysaesthesia | 53(51.0) | 12 (11.5) | 67 (68.4) | 9 (9.2)"
+    },
+    "Grade 3 or 4 vomiting": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Vomiting | 49 (47.1) | 4 (3.8) | 21 (21.4) | 0 (0.0)"
+    },
+    "Grade 3 or 4 decreased appetite": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Decreased appetite | 42 (40.4) | 2 (1.9) | 18 (18.4) | 3 (3.1)"
+    },
+    "Grade 3 or 4 nausea": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Nausea | 42 (40.4) | 1 (1.0) | 28 (28.6) | 1 (1.0)"
+    },
+    "Grade 3 or 4 fatigue": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatigue | 29 (27.9) | 0 (0.0) | 24 (24.5) | 1 (1.0)"
+    },
+    "Grade 3 or 4 constipation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Constipation | 25 (24.0) | 1 (1.0) | 11 (11.2) | 1 (1.0)"
+    },
+    "Grade 3 or 4 weight decreased": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Weight decreased | 25 (24.0) | 1 (1.0) | 14 (14.3) | 1 (1.0)"
+    },
+    "Grade 3 or 4 stomatitis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Stomatitis | 23 (22.1) | 2 (1.9) | 28 (28.6) | 4 (4.1)"
+    },
+    "Grade 3 or 4 paronychia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Paronychia | 17 (16.3) | 2 (1.9) | 25 (25.5) | 1 (1.0)"
+    },
+    "Grade 3 or 4 dizziness": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dizziness | 15 (14.4) | 0 (0.0) | 14 (14.3) | 1 (1.0)"
+    },
+    "Grade 3 or 4 cough": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Cough | 14 (13.5) | 0 (0.0) | 13 (13.3) | 0 (0.0)"
+    },
+    "Grade 3 or 4 anemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia | 13 (12.5) | 2 (1.9) | 16 (16.3) | 5 (5.1)"
+    },
+    "Grade 3 or 4 pruritus": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pruritus | 13 (12.5) | 0 (0.0) | 11 (11.2) | 0 (0.0)"
+    },
+    "Grade 3 or 4 upper respiratory tract infection": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Upper respiratory tract infection | 13 (12.5) | 0 (0.0) | 7(7.1) | 0 (0.0)"
+    },
+    "Grade 3 or 4 abdominal distension": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Abdominal distension | 11 (10.6) | 0 (0.0) | 6 (6.1) | 2 (2.0)"
+    },
+    "Grade 3 or 4 pyrexia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Pyrexia | 11 (10.6) | 0 (0.0) | 10 (10.2) | 1 (1.0)"
+    },
+    "Grade 3 or 4 headache": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Headache | 10 (9.6) | 1 (1.0) | 14 (14.3) | 3 (3.1)"
+    },
+    "Grade 3 or 4 rash": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Rash | 9 (8.7) | 0 (0.0) | 22 (22.4) | 2 (2.0)"
+    },
+    "Grade 3 or 4 hypokalaemia": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hypokalaemia | 8 (7.7) | 3 (2.9) | 13 (13.3) | 6 (6.1)"
+    },
+    "Grade 3 or 4 dermatitis acneiform": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Dermatitis acneiform | 7 (6.7) | 0 (0.0) | 11 (11.2) | 0 (0.0)"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "pmid": "34597375",
+  "reviewedBy": "GPT-6.3 Astra",
+  "groups": {
+    "Consolidation radiotherapy": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "RT",
+      "evidence": "Finally, 116 patients were randomly assigned to consolidation (RT arm, 58 patients) or OBS (OBS arm, 58 patients)."
+    },
+    "Observation": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "OBS",
+      "evidence": "Finally, 116 patients were randomly assigned to consolidation (RT arm, 58 patients) or OBS (OBS arm, 58 patients)."
+    }
+  },
+  "endpoints": {
+    "Progression": {
+      "decision": "none"
+    },
+    "Progression, In field/bulky site": {
+      "decision": "none"
+    },
+    "Progression, Out of field": {
+      "decision": "none"
+    },
+    "Progression, Not specified": {
+      "decision": "none"
+    },
+    "Secondary neoplasm": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Secondary neoplasm | 2 | 1"
+    },
+    "Severe cardiac toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Severe cardiac toxicity | 0 | 1"
+    },
+    "Severe respiratory toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Severe respiratory toxicity | 1 | 0"
+    },
+    "Other severe toxicity": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Other severe toxicity | 2 | 0"
+    },
+    "Death": {
+      "decision": "canonical",
+      "canonical": "all-cause-mortality",
+      "evidence": "Death | 1 † | 0"
+    },
+    "Patients with at least 1 event": {
+      "decision": "none"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "pmid": "36549781",
+  "reviewedBy": "OpenAI Codex",
+  "groups": {},
+  "endpoints": {
+    "Partial response": {
+      "decision": "none",
+      "note": "Individual response category in the RECIST table."
+    },
+    "Stable disease": {
+      "decision": "none",
+      "note": "Individual response category in the RECIST table."
+    },
+    "Progressive disease": {
+      "decision": "none",
+      "note": "Individual response category in the RECIST table."
+    },
+    "Unable to determine/not reported": {
+      "decision": "none",
+      "note": "Individual response category in the RECIST table."
+    },
+    "Any treatment-related adverse event": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "Any-grade treatment-related adverse events (AEs) occurred in 71 of 73 (97.3%) vs 63 of 65 (96.9%) patients treated with NIVO+IPI versus SUN, respectively (online supplemental table S1)"
+    },
+    "Treatment-related deaths": {
+      "decision": "none",
+      "note": "Deaths attributed to study treatment are narrower than all-cause mortality."
+    }
+  }
+}

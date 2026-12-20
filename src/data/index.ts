@@ -132,6 +132,7 @@ import { subgroupTrials, trialSubgroupPapers } from "./papers-trial-subgroups-20
 import { papersPool492, trialsPool492 } from "./papers-trials-pool492-2026-12-18";
 import { trialOutcomePapers, trialOutcomeStudies } from "./papers-morpho-combi-icwip-2026-12-18";
 import { papersPool675, hd0801 } from "./papers-pool675-trials-2026-12-20";
+import { papersPool678, piscesTrial } from "./papers-pool678-trials-2026-12-20";
 import { pool665Papers, hlx04Trial } from "./papers-pool665-2026-12-20";
 import { pool627Papers, pool627Studies } from "./papers-pool627-2026-12-20";
 import { phaseThreeFollowUpPapers, tasukiTrial } from "./papers-phase-three-follow-up-2026-12-18";
@@ -888,6 +889,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...papersPool492, ...trialsPool492,
   ...trialOutcomePapers, ...trialOutcomeStudies,
   ...papersPool675, hd0801,
+  ...papersPool678, piscesTrial,
   ...pool665Papers, hlx04Trial,
   ...pool627Papers, ...pool627Studies,
   ...phaseThreeFollowUpPapers, tasukiTrial,
@@ -1456,6 +1458,8 @@ const RECORDS: EntityInput[] = RAW_INPUTS_DEDUPED.map((base) => {
     }
     const linked675 = papersPool675.filter(p => p.trials?.includes(t.id) && !t.keyPapers?.includes(p.id));
     if (linked675.length) t = { ...t, keyPapers: [...(t.keyPapers ?? []), ...linked675.map(p => p.id)] };
+    const linked678 = papersPool678.filter(p => p.trials?.includes(t.id) && !t.keyPapers?.includes(p.id));
+    if (linked678.length) t = { ...t, keyPapers: [...(t.keyPapers ?? []), ...linked678.map(p => p.id)] };
     if (trialKeyPapersWave1[t.id]) t = { ...t, keyPapers: [...(t.keyPapers ?? []), ...trialKeyPapersWave1[t.id].filter((id) => !(t.keyPapers ?? []).includes(id))] };
     // Sponsors verified through the ClinicalTrials.gov lead-sponsor field by scripts/fetch-company-drugs.ts (wave 6).
     if (trialCompaniesWave6[t.id]) t = { ...t, companies: [...(t.companies ?? []), ...trialCompaniesWave6[t.id].filter((id) => !(t.companies ?? []).includes(id))] };

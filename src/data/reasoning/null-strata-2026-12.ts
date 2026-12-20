@@ -624,6 +624,8 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   // indolent-mantle-lymphoma
   ["iml-gallium-pfs", "iml-gallium-pfs", [
     stratum("p184-gallium-low", "Low baseline FLIPI score (0–1)", {}),
+    stratum("35194005-inv-pfs-hr", "Patients enrolled at study sites in China", { subgroup, analysis: exploratory }, "Exploratory unpowered Chinese subgroup in GALLIUM; the 95% confidence interval crosses no effect."),
+    stratum("35194005-irc-pfs-hr", "Patients enrolled at study sites in China", { subgroup, analysis: exploratory }, "Exploratory unpowered Chinese subgroup in GALLIUM (IRC-assessed); the 95% confidence interval crosses no effect."),
   ]],
   ["iml-augment-pfs", "iml-augment-pfs", [
     stratum("iml-augment-mzl-pfs", "Marginal zone lymphoma", { cancer, flSetting, flRituximab }, "This limits interpretation of the pooled result across both lymphomas."),
@@ -633,6 +635,12 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ]],
   ["followup-iml-gallium-pfs", "iml-gallium-pfs", [
     stratum("p184-gallium-low", "Low baseline FLIPI score (0–1)", {}),
+    stratum("35194005-inv-pfs-hr", "Patients enrolled at study sites in China", { subgroup, analysis: exploratory }, "Exploratory unpowered Chinese subgroup in GALLIUM; the 95% confidence interval crosses no effect."),
+    stratum("35194005-irc-pfs-hr", "Patients enrolled at study sites in China", { subgroup, analysis: exploratory }, "Exploratory unpowered Chinese subgroup in GALLIUM (IRC-assessed); the 95% confidence interval crosses no effect."),
+  ]],
+  ["p184-gallium-higher-claim", "p184-gallium-higher", [
+    stratum("35194005-inv-pfs-hr", "Patients enrolled at study sites in China", { subgroup, analysis: exploratory }, "Exploratory unpowered Chinese subgroup in GALLIUM; the 95% confidence interval crosses no effect."),
+    stratum("35194005-irc-pfs-hr", "Patients enrolled at study sites in China", { subgroup, analysis: exploratory }, "Exploratory unpowered Chinese subgroup in GALLIUM (IRC-assessed); the 95% confidence interval crosses no effect."),
   ]],
 
   // thyroid-treatment

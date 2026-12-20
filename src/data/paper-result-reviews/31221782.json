@@ -1,0 +1,79 @@
+{
+  "pmid": "31221782",
+  "reviewedBy": "Gemini Neon",
+  "groups": {
+    "D-Rd": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "D-Rd",
+      "drugIds": ["daratumumab", "lenalidomide", "dexamethasone"],
+      "evidence": "Of the 569 patients enrolled, 29/286 (D-Rd) and 35/283 (Rd) were aged ≥75 years, and 124/286 (D-Rd) and 108/283 (Rd) were aged 65 to 74 years."
+    },
+    "Rd": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Rd",
+      "drugIds": ["lenalidomide", "dexamethasone"],
+      "evidence": "Of the 569 patients enrolled, 29/286 (D-Rd) and 35/283 (Rd) were aged ≥75 years, and 124/286 (D-Rd) and 108/283 (Rd) were aged 65 to 74 years."
+    },
+    "D-Vd": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "D-Vd",
+      "drugIds": ["daratumumab", "bortezomib", "dexamethasone"],
+      "evidence": "Of the 498 patients enrolled in CASTOR, 23/251 (D-Vd) and 35/247 (Vd) were aged ≥75 years, and 96/251 (D-Vd) and 87/247 (Vd) were aged 65 to 74 years."
+    },
+    "Vd": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Vd",
+      "drugIds": ["bortezomib", "dexamethasone"],
+      "evidence": "Of the 498 patients enrolled in CASTOR, 23/251 (D-Vd) and 35/247 (Vd) were aged ≥75 years, and 96/251 (D-Vd) and 87/247 (Vd) were aged 65 to 74 years."
+    }
+  },
+  "endpoints": {
+    "Median progression-free survival (POLLUX, age 75 years or older)": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "Similarly, PFS was significantly prolonged with D-Rd compared with Rd in patients aged ≥75 years (median: 28.9 versus 11.4 months; HR, 0.27; 95% CI, 0.10-0.69; P=0.0042; Figure 2A)"
+    },
+    "Complete response or better (POLLUX, age 75 years or older)": {
+      "decision": "canonical",
+      "canonical": "cr",
+      "evidence": "CR or better (55.2% versus 8.8%; P<0.0001)"
+    },
+    "Complete response or better (POLLUX, age 65 to 74 years)": {
+      "decision": "canonical",
+      "canonical": "cr",
+      "evidence": "CR or better: 50.0% versus 22.6%; P<0.0001"
+    },
+    "Treatment discontinuation (all-cause, POLLUX, age 75 years or older)": {
+      "decision": "none",
+      "note": "All-cause treatment discontinuation rather than adverse-event-specific discontinuation."
+    },
+    "Median progression-free survival (CASTOR, age 75 years or older)": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "Similarly, PFS was significantly prolonged with D-Vd compared with Vd in patients aged ≥75 years (median: 17.9 versus 8.1 months; HR, 0.26; 95% CI, 0.10- 0.65; P=0.0022; Figure 2C)"
+    },
+    "Median progression-free survival (CASTOR, age 65 to 74 years)": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "PFS was also significantly prolonged for D-Vd versus Vd in patients aged 65 to 74 years (median: 18.9 versus 6.1 months; HR, 0.25; 95% CI, 0.16-0.40; P<0.0001; Figure 2D)."
+    },
+    "Complete response or better (CASTOR, age 75 years or older)": {
+      "decision": "canonical",
+      "canonical": "cr",
+      "evidence": "CR or better (25.0% versus 3.0%; P=0.0154)"
+    },
+    "Complete response or better (CASTOR, age 65 to 74 years)": {
+      "decision": "canonical",
+      "canonical": "cr",
+      "evidence": "CR or better: 33.3% versus 10.6%; P=0.0003"
+    },
+    "Treatment discontinuation (all-cause, CASTOR, age 75 years or older)": {
+      "decision": "none",
+      "note": "All-cause treatment discontinuation rather than adverse-event-specific discontinuation."
+    }
+  }
+}

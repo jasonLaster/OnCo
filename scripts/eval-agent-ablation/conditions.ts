@@ -31,7 +31,15 @@ let guide: string | undefined;
 // Fixed before the open research run. The named-study pilot completed
 // 23 of 32 graph sessions within eight calls. Keep an unrestricted control.
 export const researchLimit = 8;
-const sessionGuide = `For this session, build a small decision argument in the graph before answering. Use get_claim to open the most relevant source claims, then create_claim to record a new case-specific inference with its premises and explicit limitation. Read it back with get_claim. Use create_decision to weigh at least two options using that draft and any counterevidence. Call evaluate_decision with the new modelId alone and use the comparison to challenge your proposed answer. Drafts are unreviewed reasoning, never independent evidence, validated eligibility or proof of safety. Cite only underlying publications. Keep internal IDs out of the answer.`;
+// This instruction applies only to the writable condition. Keep the shared
+// research guide identical across conditions so the control stays comparable.
+const sessionGuide = `## Start with a provisional decision, then investigate what could change it
+
+1. Before broad research, make one focused search_claims call and open one or two relevant claims with get_claim. As soon as you have a grounded premise, use create_claim for a tentative inference. In limitation, pose a specific unresolved question whose answer could reverse the choice. Immediately use create_decision to compare two plausible options with this draft. Call evaluate_decision with the new modelId alone. Aim to complete this first comparison within eight tool calls. If the evidence cannot support a draft, keep the uncertainty explicit and never invent a premise.
+2. Use the weakest assumption or strongest objection in that comparison to direct the next lookup. Search for counterevidence. Open a new source claim with get_claim, check its underlying paper or protocol when available, and test applicability against the original chart. Look for evidence that could change which option you favour. Stop when the key uncertainty is resolved or the available sources run out.
+3. Revisit the same choice. Use create_claim with a fresh draft- ID to state what changed or held up, citing the newly opened premises and recording any remaining limitation. Read it back with get_claim. Create a revised decision under a new draft- modelId with the updated arguments for and against. Use evaluate_decision on that revision before answering. Keep the earlier version intact. If a gap remains, explain what would settle it.
+
+Respect any total tool allowance. Prioritize checking sources over completing a draft. Drafts are unreviewed reasoning. They cannot establish independent evidence, eligibility or safety. Cite only underlying publications and omit internal IDs and workflow details from the answer.`;
 
 export function systemPrompt(condition: Condition, limit?: number, writable = false) {
   const base = limit === undefined ? instruction : instruction +

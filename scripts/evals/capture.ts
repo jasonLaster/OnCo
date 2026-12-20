@@ -30,7 +30,7 @@ export function settings(suite: Suite, args = process.argv.slice(2)) {
     const name = set === "complex" ? "Complex patient charts · 16 cases" : set === "holdout" ? "Complex holdout charts · 7 cases" : set === "charts" ? "Patient charts" : set === "pathways" ? "Care pathways" : set === "judgment" ? "Clinical judgment · 14 cases" : set === "plans" ? "Combined decisions" : set === "transfer" ? "New studies" : set === "briefs" ? "Decision briefs" :
       set === "research" ? "Open research · " + (args.includes("--unlimited") ? "unlimited" : researchLimit + " lookups") :
       set === "evidence" ? "Evidence challenge" : decisions ? "Decision scenarios" : "Original benchmark";
-    return { mode: name + (args.includes("--session-graph") ? " · session graph" : "") + (partial ? " · sample" : ""), variant: modelLabel(arg("--model") ?? defaultModel) };
+    return { mode: name + (args.includes("--session-graph") ? " · session graph · early draft" : "") + (partial ? " · sample" : ""), variant: modelLabel(arg("--model") ?? defaultModel) };
   }
   const mode = ["strict", "check", "strict-all-fields", "bounds", "preflight", "verify-gold", "no-supplement"]
     .filter(k => args.includes("--" + k)).join(", ");

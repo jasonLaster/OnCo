@@ -100,6 +100,18 @@ test("Graph always includes the skill and legacy arm names never add a duplicate
   for (const set of ["core","decisions","evidence"]) expect(available(set)).toEqual(arms);
 });
 
+test("early decision drafting stays confined to writable Graph sessions", () => {
+  const control = systemPrompt("full-graph");
+  const writable = systemPrompt("full-graph", undefined, true);
+  expect(writable.startsWith(control + "\n\n")).toBe(true);
+  expect(control).not.toContain("create_decision");
+  expect(writable).toMatch(/create_decision.*evaluate_decision[\s\S]*counterevidence[\s\S]*revised decision.*evaluate_decision/);
+  expect(systemPrompt("entities", undefined, true)).toBe(systemPrompt("entities"));
+  const suite = byId.get("agent-ablation")!;
+  expect(settings(suite, ["--set", "complex", "--case", "q", "--session-graph"]).mode).toContain("early draft");
+  expect(settings(suite, ["--set", "complex", "--case", "q"]).mode).not.toContain("early draft");
+});
+
 test("a scientific check has no dependency on tool activity", () => {
   const call = (tool: string, found = true, isError = false) => ({ tool, found, isError, resultBytes: 12 });
   const calls = [call("search_claims"), call("get_claim", false), call("get_cohort", false, true),

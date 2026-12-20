@@ -274,6 +274,12 @@ bun run scripts/eval-agent-ablation/run.ts --set complex --case residual-forecas
 bun run scripts/eval-agent-ablation/run.ts --set complex --case residual-forecast --model neon-medium --arms full-graph --session-graph
 ```
 
+Runs marked **early draft** ask for a provisional comparison within the first eight
+tool calls, a targeted search for contrary evidence, then a revised comparison with
+a new ID. In the trace, check for a successful source read between the two decisions
+and follow its ID into the revised arguments. These are workflow diagnostics. The
+judge sees the same chart and answer rubric in both conditions.
+
 Each writable answer gets a fresh random session key. Only its MCP process owns the
 derived graph. Reconnecting requires the same key and local audit. The model cannot
 supply a key. At most 12 draft claims and decisions can be added per answer. Existing

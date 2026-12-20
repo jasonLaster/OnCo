@@ -1,4 +1,5 @@
 import type { EvidenceView } from "./model";
+import { kindSlug } from "./entityModel";
 
 export function evidencePath(
   view: EvidenceView,
@@ -61,8 +62,40 @@ export function filterClaimsHref(params: Record<string, string | undefined>): st
   return evidencePath("claims", "", params);
 }
 
-/** Classic Explorer entity record (paper, trial, drug). Always shown with an external/Explorer arrow. */
-export function entityHref(entityId: string): string {
+/** Canonical URL to browse the top-level /entities directory (optionally scoped to a kind or filters). */
+export function entitiesHref(
+  kind = "",
+  params: Record<string, string | undefined> = {},
+): string {
+  const slug = kind ? (kind === "payloads" ? "payloads" : kindSlug(kind)) : "";
+  const base = slug ? `/entities/${encodeURIComponent(slug)}` : "/entities";
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) {
+    if (v) q.set(k, v);
+  }
+  const qs = q.toString();
+  return qs ? `${base}?${qs}` : base;
+}
+
+/** Canonical URL to open an entity dossier inside the unified editorial reader (/entities/:kind/:id). */
+export function entityHref(
+  entityId: string,
+  kind?: string,
+  params: Record<string, string | undefined> = {},
+): string {
+  const base = kind
+    ? `/entities/${encodeURIComponent(kindSlug(kind))}/${encodeURIComponent(entityId)}`
+    : `/entities/id/${encodeURIComponent(entityId)}`;
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) {
+    if (v) q.set(k, v);
+  }
+  const qs = q.toString();
+  return qs ? `${base}?${qs}` : base;
+}
+
+/** Classic Explorer legacy entity record. Always shown with an external/Explorer arrow. */
+export function classicEntityHref(entityId: string): string {
   return "/entity/" + encodeURIComponent(entityId);
 }
 

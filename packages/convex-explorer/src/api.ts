@@ -171,6 +171,9 @@ export type ClaimSearchArgs = {
   q?: string;
   claimId?: string;
   claimKey?: string;
+  paperId?: string;
+  pmid?: string;
+  pmids?: string[];
   cancer?: string;
   subtype?: string;
   setting?: string;
@@ -294,8 +297,18 @@ export type HistoryData = Identity & {
     author: string;
   }[];
 };
-export type Sort = "name" | "results" | "conflicts";
+export type Sort = "name" | "results" | "conflicts" | "year";
 type SearchArgs = { q?: string; kind?: string; limit?: number };
+export type EntitySearchArgs = SearchArgs & {
+  hasFullText?: boolean;
+  onlyConflicts?: boolean;
+  phase?: string;
+  paperType?: string;
+  status?: string;
+  sort?: Sort;
+  cursor?: string;
+  entityIds?: string[];
+};
 
 export type ArticleTable = {
   type: "table";
@@ -339,8 +352,8 @@ export const api = {
   overview: makeFunctionReference<"query", Record<string, never>, OverviewData>("explorer:overview"),
   searchEntities: makeFunctionReference<
     "query",
-    SearchArgs & { hasFullText?: boolean; sort?: Sort },
-    { items: Entity[]; mode: "browse" | "search" }
+    EntitySearchArgs,
+    { items: Entity[]; mode: "browse" | "search" | "ids"; continueCursor?: string | null; isDone?: boolean }
   >("explorer:searchEntities"),
   getEntity: makeFunctionReference<"query", { entityId: string }, EntityDetail | null>("explorer:getEntity"),
   getPaperResults: makeFunctionReference<

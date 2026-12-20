@@ -1,5 +1,5 @@
 import type { InspectedRunSummary, InspectedToolStep } from "../EvalRunPage";
-import { claimHref, decisionHref } from "../evidence/links";
+import { claimHref, decisionHref, entitiesHref, entityHref } from "../evidence/links";
 export type Scenario = NonNullable<InspectedRunSummary["cases"]>[number];
 export const holdout = "e2db2134b1ef9d622e146b0a83ec334ef839d66d3c364fea9e1212f199deab30";
 export const dev = "62ce620f3567e3d07125afbb2eacc8c33535afcb28687e1627e9902b11104db1";
@@ -79,11 +79,17 @@ export function citedLines(answer: string, ids: number[]) {
     return [{ n, text }];
   });
 }
+export function entityRecordHref(raw: string): string {
+  const clean = raw.trim().replace(/^PMID\s*/i, "");
+  if (/^\d+$/.test(clean)) return entityHref(clean, "paper");
+  return entityHref(clean);
+}
 export function targetHref(t: InspectedToolStep["target"]) {
   if (!t) return;
   const { sliceId, modelId, claimId } = t;
   if (sliceId && modelId) return decisionHref(sliceId, modelId);
   if (claimId) return claimHref({ claimId, sliceId });
-  const id = t.pmid || t.entityId || t.query;
-  if (id) return "/catalog?q=" + encodeURIComponent(id);
+  if (t.pmid) return entityRecordHref(t.pmid);
+  if (t.entityId) return entityRecordHref(t.entityId);
+  if (t.query) return entitiesHref("", { q: t.query });
 }

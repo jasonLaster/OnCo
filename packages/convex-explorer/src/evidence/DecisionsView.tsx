@@ -6,6 +6,7 @@ import { count, text } from "../format";
 import { extractDecisionCitations } from "../sliceGraph";
 import { DecisionCard, parseDecisionModel } from "./Cards";
 import { claimHref, decisionHref, graphHref } from "./links";
+import { useSsrFallback } from "./ssr";
 
 export interface DecisionsViewProps {
   stats: Stats;
@@ -244,10 +245,9 @@ export function DecisionsView({
     .filter(s => s.decisions > 0)
     .sort((a, b) => b.decisions - a.decisions || b.claims - a.claims || a.id.localeCompare(b.id));
   const activeSlice = (sliceId ? slices.find(s => s.id === sliceId) : undefined) ?? slices[0];
-  const data = useQuery(
-    api.getSlice,
-    activeSlice ? { sliceId: activeSlice.id, kind: "decision-model", limit: 150 } : "skip",
-  );
+  const sliceArgs = activeSlice ? { sliceId: activeSlice.id, kind: "decision-model", limit: 150 } : ("skip" as const);
+  const liveData = useQuery(api.getSlice, sliceArgs);
+  const data = useSsrFallback(liveData, "getSlice", sliceArgs);
   const decisionRows = data?.sections["decision-model"];
 
   return (

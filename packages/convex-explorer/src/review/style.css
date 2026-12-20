@@ -206,16 +206,25 @@ h2 {
   display: flex;
   gap: 3px;
 }
-.switch button {
+.switch button,
+.switch .switch-link {
   border-radius: 5px;
   padding: 6px 12px;
   color: var(--dim);
   font-weight: 540;
+  font-size: 14px;
 }
 .switch button[aria-pressed="true"],
-.switch button:hover {
+.switch button:hover,
+.switch .switch-link[aria-current="page"],
+.switch .switch-link:hover {
   color: var(--blue);
   background: var(--tint);
+}
+.review-subbar {
+  display: flex;
+  align-items: center;
+  padding: 14px 0 0;
 }
 .matrix {
   border-block: 1px solid var(--ink);

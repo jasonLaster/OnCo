@@ -9,8 +9,9 @@ import type {
 } from "../api";
 import { bridgeSummary, drugRoles, humanize, mergeSettings, openDefeaters } from "../claimView";
 import { estimateParts, label, object, percentOf, printedNumber, text } from "../format";
+import { kindFromSlug } from "./entityModel";
 
-export type EvidenceView = "claims" | "decisions" | "graph";
+export type EvidenceView = "claims" | "decisions" | "graph" | "entities";
 export type FocusMode = "all" | "decisions" | "contested" | "safety" | "transfer";
 export type InspectorTab = "evidence" | "reasoning" | "article" | "context";
 export type StandingTone = "supported" | "contested" | "conditional" | "neutral";
@@ -18,16 +19,40 @@ export type StandingTone = "supported" | "contested" | "conditional" | "neutral"
 export interface EvidenceRoute {
   view: EvidenceView;
   sliceId: string;
+  entityKind?: string;
+  entityId?: string;
 }
 
 export function parseEvidencePath(pathname: string): EvidenceRoute {
   const clean = pathname.replace(/\/+$/, "");
+  if (clean === "/entities" || clean.startsWith("/entities/")) {
+    const rest = clean.replace(/^\/entities\/?/, "");
+    if (!rest) return { view: "entities", sliceId: "", entityKind: "", entityId: "" };
+    const [seg1 = "", ...tail] = rest.split("/");
+    const seg2 = tail.length ? decodeURIComponent(tail.join("/")) : "";
+    if (seg1 === "id" && seg2) {
+      return { view: "entities", sliceId: "", entityKind: "", entityId: seg2 };
+    }
+    const kind = kindFromSlug(decodeURIComponent(seg1));
+    if (kind) {
+      return { view: "entities", sliceId: "", entityKind: kind, entityId: seg2 };
+    }
+    return { view: "entities", sliceId: "", entityKind: "", entityId: decodeURIComponent(rest) };
+  }
   const rest = clean.replace(/^\/evidence\/?/, "");
   if (!rest) return { view: "claims", sliceId: "" };
   const [head = "", ...tail] = rest.split("/");
   const sliceId = tail.length ? decodeURIComponent(tail.join("/")) : "";
   if (head === "decisions") return { view: "decisions", sliceId };
   if (head === "graph") return { view: "graph", sliceId };
+  if (head === "entities") {
+    const [sub1 = "", ...subTail] = tail;
+    const sub2 = subTail.length ? decodeURIComponent(subTail.join("/")) : "";
+    if (sub1 === "id" && sub2) return { view: "entities", sliceId: "", entityKind: "", entityId: sub2 };
+    const kind = sub1 ? kindFromSlug(decodeURIComponent(sub1)) : "";
+    if (kind) return { view: "entities", sliceId: "", entityKind: kind, entityId: sub2 };
+    return { view: "entities", sliceId: "", entityKind: "", entityId: sub1 ? decodeURIComponent(tail.join("/")) : "" };
+  }
   return { view: "claims", sliceId: "" };
 }
 

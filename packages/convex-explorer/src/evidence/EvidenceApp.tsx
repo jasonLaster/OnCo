@@ -1,0 +1,440 @@
+import { Component, useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { useQuery } from "convex/react";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
+import { api, type ClaimRow } from "../api";
+import { count } from "../format";
+import { DecisionsView } from "./DecisionsView";
+import { EntitiesDirectory } from "./EntitiesDirectory";
+import { EntityDossier } from "./EntityDossier";
+import { kindLabel, parseEntitiesParams } from "./entityModel";
+import { GRAPH_SECTIONS, GraphView, type GraphSection } from "./GraphView";
+import { Inspector } from "./Inspector";
+import { FilterBar, LedgerList } from "./Ledger";
+import {
+  buildEvidenceUrl,
+  parseEvidenceParams,
+  parseEvidencePath,
+  searchArgsFromState,
+  type InspectorTab,
+} from "./model";
+import { classicEntityHref, decisionHref, graphHref } from "./links";
+import { useSsrFallback } from "./ssr";
+
+const VALID_GRAPH_SECTIONS = new Set<string>(GRAPH_SECTIONS.map(s => s.id));
+
+function Copier({ value }: { value: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <button
+      type="button"
+      className="copy-btn"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(value);
+          setCopied(true);
+          setTimeout(() => setCopied(false), 1800);
+        } catch {
+          /* Clipboard unavailable. */
+        }
+      }}
+    >
+      {copied ? <Check size={15} /> : <Copy size={15} />}
+      {copied ? "Copied" : "Copy link"}
+    </button>
+  );
+}
+
+export class ErrorBoundary extends Component<{ children: ReactNode; convexUrl?: string }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    if (this.state.failed) {
+      return (
+        <div className="shell empty" role="alert">
+          <p>Couldn’t load evidence{this.props.convexUrl ? ` from ${this.props.convexUrl}` : ""}.</p>
+          <button type="button" className="text-action" onClick={() => location.reload()}>
+            Retry
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
+  const [url, setUrl] = useState(
+    () => new URL(initialUrl ?? (typeof location !== "undefined" ? location.href : "https://onco.jlast.io/evidence")),
+  );
+  const route = parseEvidencePath(url.pathname);
+  const state = parseEvidenceParams(url.searchParams);
+
+  useEffect(() => {
+    const onPop = () => setUrl(new URL(location.href));
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  const go = (dest: string, replace = false) => {
+    if (replace) history.replaceState(null, "", dest);
+    else history.pushState(null, "", dest);
+    setUrl(new URL(location.href));
+    if (!replace) window.scrollTo(0, 0);
+  };
+
+  const update = (changes: Record<string, string | undefined>, replace = false) => {
+    const dest = buildEvidenceUrl(url.searchParams, changes);
+    if (replace) history.replaceState(null, "", dest);
+    else history.pushState(null, "", dest);
+    setUrl(new URL(location.href));
+  };
+
+  const liveOverview = useQuery(api.overview, {});
+  const overview = useSsrFallback(liveOverview, "overview", {});
+  const stats = overview?.stats ?? null;
+  const facets = stats?.claimFacets ?? null;
+
+  const isClaims = route.view === "claims";
+  const listArgs = searchArgsFromState(state);
+  const liveListData = useQuery(api.searchClaims, isClaims ? listArgs : "skip");
+  const listData = useSsrFallback(liveListData, "searchClaims", isClaims ? listArgs : "skip");
+  const items = listData?.items ?? [];
+
+  const inList = state.claim
+    ? items.find(r => r.key === state.claim)
+    : state.claimId
+      ? items.find(r => r.claimId === state.claimId)
+      : undefined;
+
+  const needsDirectLookup = Boolean(isClaims && (state.claim || state.claimId) && listData && !inList);
+  const directArgs = needsDirectLookup
+    ? {
+        claimKey: state.claim || undefined,
+        claimId: !state.claim && state.claimId ? state.claimId : undefined,
+        limit: 1,
+      }
+    : ("skip" as const);
+  const liveDirectData = useQuery(api.searchClaims, directArgs);
+  const directData = useSsrFallback(liveDirectData, "searchClaims", directArgs);
+  const selectedRow: ClaimRow | undefined = isClaims ? (inList ?? directData?.items?.[0]) : undefined;
+
+  const selectedIndex = selectedRow ? items.findIndex(r => r.key === selectedRow.key) : -1;
+  const selectRow = (row: ClaimRow) =>
+    update({ claim: row.key, claimId: undefined, tab: undefined });
+
+  const stepTo = (nextIndex: number) => {
+    const next = items[nextIndex];
+    if (next) selectRow(next);
+  };
+
+  useEffect(() => {
+    if (route.view === "decisions") {
+      document.title = "Clinical Decisions · OnCo Evidence";
+    } else if (route.view === "graph") {
+      document.title = "Reasoning Graph · OnCo Evidence";
+    } else if (route.view === "entities") {
+      if (!route.entityId) {
+        document.title = route.entityKind
+          ? `${kindLabel(route.entityKind, true)} · OnCo Entities`
+          : "Entities · OnCo";
+      }
+    } else {
+      document.title = selectedRow
+        ? `${selectedRow.statement.slice(0, 64)} · OnCo Evidence`
+        : "Claims & Evidence · OnCo";
+    }
+  }, [route.view, route.entityKind, route.entityId, selectedRow]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const inField =
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable);
+      if (e.key === "/" && !inField && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        const search = document.querySelector<HTMLInputElement>('input[type="search"]');
+        if (search) {
+          e.preventDefault();
+          search.focus();
+          search.select();
+        }
+        return;
+      }
+      if (!isClaims || inField || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "Escape" && (state.claim || state.claimId)) {
+        update({ claim: undefined, claimId: undefined, tab: undefined, mode: undefined });
+      } else if (e.key === "j" && selectedIndex >= 0 && selectedIndex < items.length - 1) {
+        stepTo(selectedIndex + 1);
+      } else if (e.key === "k" && selectedIndex > 0) {
+        stepTo(selectedIndex - 1);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  const onNavClick = (e: MouseEvent) => {
+    const a = (e.target as Element).closest("a");
+    if (
+      !a ||
+      e.button ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.altKey ||
+      e.shiftKey ||
+      a.target ||
+      a.origin !== location.origin ||
+      !(a.pathname.startsWith("/evidence") || a.pathname.startsWith("/entities"))
+    )
+      return;
+    e.preventDefault();
+    go(a.pathname + a.search);
+  };
+
+  const inspecting = Boolean(selectedRow);
+  const showFullDossier = isClaims && inspecting && state.full;
+  const showSplit = isClaims && inspecting && !state.full;
+  const wideBar = showSplit || route.view === "decisions" || route.view === "graph";
+  const entitiesState = parseEntitiesParams(url.searchParams);
+
+  const graphSectionRaw = url.searchParams.get("section") ?? "graph";
+  const graphSection: GraphSection = VALID_GRAPH_SECTIONS.has(graphSectionRaw)
+    ? (graphSectionRaw as GraphSection)
+    : "graph";
+
+  const backToLedgerHref = buildEvidenceUrl(url.searchParams, {
+    claim: undefined,
+    claimId: undefined,
+    tab: undefined,
+    mode: undefined,
+  });
+
+  const inspectorNode = selectedRow && (
+    <Inspector
+      row={selectedRow}
+      facets={facets}
+      tab={state.tab}
+      full={state.full}
+      backHref={backToLedgerHref}
+      position={
+        selectedIndex >= 0
+          ? {
+              index: selectedIndex,
+              total: items.length,
+              prevHref:
+                selectedIndex > 0
+                  ? buildEvidenceUrl(url.searchParams, {
+                      claim: items[selectedIndex - 1]!.key,
+                      claimId: undefined,
+                      tab: undefined,
+                    })
+                  : undefined,
+              nextHref:
+                selectedIndex < items.length - 1
+                  ? buildEvidenceUrl(url.searchParams, {
+                      claim: items[selectedIndex + 1]!.key,
+                      claimId: undefined,
+                      tab: undefined,
+                    })
+                  : undefined,
+            }
+          : undefined
+      }
+      onToggleFull={() => update({ mode: state.full ? undefined : "full" })}
+      onTabChange={(nextTab: InspectorTab) => update({ tab: nextTab === "evidence" ? undefined : nextTab }, true)}
+    />
+  );
+
+  return (
+    <div onClick={onNavClick}>
+      <header>
+        <nav className={"bar" + (wideBar ? " is-wide" : "")} aria-label="Primary">
+          <a href="/evidence" className="brand">
+            <i aria-hidden="true" />
+            OnCo
+          </a>
+          <div className="nav-links">
+            <a href="/evidence" aria-current={route.view === "claims" ? "page" : undefined}>
+              Claims
+            </a>
+            <a href="/evidence/decisions" aria-current={route.view === "decisions" ? "page" : undefined}>
+              Decisions
+            </a>
+            <a href="/evidence/graph" aria-current={route.view === "graph" ? "page" : undefined}>
+              Graph
+            </a>
+            <a href="/entities" aria-current={route.view === "entities" ? "page" : undefined}>
+              Entities
+            </a>
+            <a href="/review">Evaluations</a>
+          </div>
+          <Copier value={url.href} />
+        </nav>
+      </header>
+
+      <main tabIndex={-1}>
+        {route.view === "entities" ? (
+          route.entityId ? (
+            <EntityDossier
+              entityId={route.entityId}
+              routeKind={route.entityKind ?? ""}
+              stats={stats}
+              tab={entitiesState.tab}
+              selectedPmid={entitiesState.pmid}
+              onNavigate={go}
+            />
+          ) : (
+            <EntitiesDirectory
+              stats={stats}
+              activeKind={route.entityKind ?? ""}
+              state={entitiesState}
+              onNavigate={go}
+            />
+          )
+        ) : route.view === "decisions" ? (
+          !stats ? (
+            <div className="shell loading" role="status">
+              Reading clinical decisions…
+            </div>
+          ) : (
+            <DecisionsView
+              stats={stats}
+              sliceId={route.sliceId}
+              decisionId={url.searchParams.get("decision") ?? ""}
+              traceClaimId={url.searchParams.get("claim") ?? ""}
+              onSelectSlice={sId => go(decisionHref(sId))}
+            />
+          )
+        ) : route.view === "graph" ? (
+          !stats ? (
+            <div className="shell loading" role="status">
+              Reading reasoning graph…
+            </div>
+          ) : (
+            <GraphView
+              stats={stats}
+              sliceId={route.sliceId}
+              claimId={url.searchParams.get("claim") ?? ""}
+              section={graphSection}
+              onSelectSlice={sId => go(graphHref(sId))}
+              onFocusClaim={(sId, cId) => go(graphHref(sId, cId))}
+            />
+          )
+        ) : showFullDossier ? (
+          inspectorNode
+        ) : showSplit ? (
+          <div className="workspace-wrap">
+            <div className="workspace">
+              <section className="ledger-rail" aria-label="Claims list">
+                <FilterBar
+                  facets={facets}
+                  state={state}
+                  totalMatched={listData?.totalMatched ?? items.length}
+                  shownCount={items.length}
+                  loading={!listData}
+                  truncated={Boolean(listData?.truncated)}
+                  compact
+                  onUpdate={changes => update(changes, true)}
+                />
+                <LedgerList
+                  items={items}
+                  facets={facets}
+                  loading={!listData}
+                  totalMatched={listData?.totalMatched ?? items.length}
+                  hasMore={Boolean(listData?.hasMore)}
+                  state={state}
+                  currentParams={url.searchParams}
+                  selectedKey={selectedRow?.key}
+                  compact
+                  onUpdate={changes => update(changes)}
+                />
+              </section>
+              <aside className="inspector-pane" aria-label="Selected claim">
+                {inspectorNode}
+              </aside>
+            </div>
+          </div>
+        ) : (
+          <div className="shell">
+            <section className="intro">
+              <div className="kicker">
+                Evidence ledger
+                {stats && (
+                  <>
+                    <span>/</span>
+                    {count(stats.totalClaims)} structured claims
+                  </>
+                )}
+              </div>
+              <h1>Claims and the evidence behind them</h1>
+              <p>
+                Select any claim to inspect its primary clinical estimate, verbatim source passage, and open
+                objections.
+              </p>
+            </section>
+
+            <FilterBar
+              facets={facets}
+              state={state}
+              totalMatched={listData?.totalMatched ?? items.length}
+              shownCount={items.length}
+              loading={!listData}
+              truncated={Boolean(listData?.truncated)}
+              onUpdate={changes => update(changes, true)}
+            />
+
+            {(state.claim || state.claimId) && directData !== undefined && !selectedRow && (
+              <div className="empty" role="status">
+                <p>
+                  Claim <code>{state.claim || state.claimId}</code> was not found in the live index.
+                </p>
+                <button
+                  type="button"
+                  className="text-action"
+                  onClick={() => update({ claim: undefined, claimId: undefined })}
+                >
+                  Return to all claims
+                </button>
+              </div>
+            )}
+
+            <LedgerList
+              items={items}
+              facets={facets}
+              loading={!listData}
+              totalMatched={listData?.totalMatched ?? items.length}
+              hasMore={Boolean(listData?.hasMore)}
+              state={state}
+              currentParams={url.searchParams}
+              selectedKey={selectedRow?.key}
+              onUpdate={changes => update(changes)}
+            />
+          </div>
+        )}
+      </main>
+
+      <footer>
+        OnCo · {route.view === "entities" ? "Entities" : "Evidence"}{" "}
+        <span>Cited clinical claims, records &amp; decisions · Research only</span>
+        <a
+          href={
+            route.view === "entities"
+              ? route.entityId
+                ? classicEntityHref(route.entityId)
+                : "/catalog"
+              : route.view === "graph" || route.view === "decisions"
+                ? "/slices"
+                : "/claims"
+          }
+        >
+          Classic Explorer <ArrowUpRight size={14} />
+        </a>
+      </footer>
+    </div>
+  );
+}

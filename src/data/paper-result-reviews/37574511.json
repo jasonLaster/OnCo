@@ -1,0 +1,53 @@
+{
+  "pmid": "37574511",
+  "reviewedBy": "Gemini",
+  "groups": {
+    "Envonalkib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "envonalkib",
+      "evidence": "The participants in the experimental group received envonalkib 600 mg BID, and the control group received crizotinib 250 mg BID in each 28-day cycle."
+    },
+    "Crizotinib": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "crizotinib",
+      "drugIds": ["crizotinib"],
+      "evidence": "The participants in the experimental group received envonalkib 600 mg BID, and the control group received crizotinib 250 mg BID in each 28-day cycle."
+    }
+  },
+  "endpoints": {
+    "IRC-assessed progression-free survival (PFS)": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "The primary endpoint was IRC-assessed PFS, according to RECIST 1.1, defined as the time from randomization to the first occurrence of disease progression or death from any cause, whichever occurred first."
+    },
+    "IRC-assessed median progression-free survival (PFS)": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "The primary endpoint was IRC-assessed PFS, according to RECIST 1.1, defined as the time from randomization to the first occurrence of disease progression or death from any cause, whichever occurred first."
+    },
+    "IRC-assessed progression-free survival across prespecified subgroups": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "The primary endpoint was IRC-assessed PFS, according to RECIST 1.1, defined as the time from randomization to the first occurrence of disease progression or death from any cause, whichever occurred first."
+    },
+    "IRC-assessed confirmed objective response rate (ORR)": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "IRC-assessed confirmed ORR, including the proportion of participants who achieved complete response (CR) or partial response (PR)"
+    },
+    "IRC-assessed confirmed intracranial objective response rate (CNS-ORR)": {
+      "decision": "none",
+      "note": "Intracranial-only objective response per RANO-BM criteria rather than overall RECIST ORR."
+    },
+    "IRC-assessed CNS time to progression (CNS-TTP) in baseline brain metastases": {
+      "decision": "none",
+      "note": "Site-specific intracranial time to progression excluding death."
+    },
+    "IRC-assessed incidence of brain metastasis during treatment": {
+      "decision": "none",
+      "note": "Site-specific incidence of new brain metastasis during treatment."
+    }
+  }
+}

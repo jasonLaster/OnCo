@@ -1,5 +1,7 @@
 # OnCo agent ablation
 
+For Neon Medium and the 64-chart [One question benchmark](../../docs/evals/ONE-QUESTION.md), use the dedicated protocol and run commands.
+
 Run from a checkout with dependencies installed, Bun, and a local Claude Code login.
 The harness uses the Claude CLI directly. It requires no API key or AI Gateway.
 Claude still sends prompts and retrieved public evidence to the model service and

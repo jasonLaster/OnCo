@@ -65,12 +65,15 @@ preferences, scheduling consequences and outcome keys are fictional.
 2. A tool-free Neon High classifier gets just the question and a permuted list of
    topics. An unmatched, compound or already answered request receives no new fact.
    An off-target but answerable request gets only its own two replies.
+   The topic match is final before disclosure. The original workflow check on
+   ask-nipple-1 and ask-nipple-4 let a later judge reassess question selection.
+   Keep that run separate from runs marked **blind selection**.
 3. Each reply goes to a separate Neon Medium process with the same chart and
    commitment. It has eight additional calls. Writable forks replay only pre-question
    events under distinct keys. This is a reconstruction of the recorded context,
    not a clone of hidden model state. The initial process never sees either reply.
 4. A fresh Neon High judge receives the chart, transcript and rubric, with no arm
-   name or tool log. It returns supporting line numbers. A single overall pass
+   name or tool log. It returns supporting line numbers. Each update must cite lines from its own reply. A single overall pass
    requires a match to the intended fact, a credible provisional choice and
    prediction, both appropriate updates, an explicit evidence limitation and a
    cited identifier observed in a successful pre-question read. A matched ID alone

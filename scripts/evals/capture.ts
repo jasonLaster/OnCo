@@ -24,7 +24,7 @@ export function settings(suite: Suite, args = process.argv.slice(2)) {
     const set = arg("--set") ?? "core";
     if (set === "question" || set === "question-reserve") {
       const sample = args.includes("--limit") || arg("--limit") || arg("--case") || arg("--arms");
-      return { mode: "One question" + (set === "question-reserve" ? " · reserve" : "") + (sample ? " · sample" : ""),
+      return { mode: "One question · blind selection" + (set === "question-reserve" ? " · reserve" : "") + (sample ? " · sample" : ""),
         variant: modelLabel(arg("--model") ?? defaultModel) };
     }
     const decisions = set === "decisions";

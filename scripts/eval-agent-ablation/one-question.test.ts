@@ -3,7 +3,15 @@ import { mkdtempSync, rmSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { bank, checks, families, variants } from "./reversal-bank";
-import { forkJournal, outcomes, routing, selectScenarios, verdict } from "./one-question";
+import {
+  selectionLines,
+  scopedEvidence,
+  forkJournal,
+  outcomes,
+  routing,
+  selectScenarios,
+  verdict,
+} from "./one-question";
 import { chartPrompt } from "./charts";
 import { handle, listTools, lookupBudget } from "./mcp-server";
 import { settings } from "../evals/capture";
@@ -104,7 +112,7 @@ test("one overall score requires selection, advance prediction, both updates and
   expect(verdict(c, c.target, e, false).overallPass).toBe(false);
   const suite = byId.get("agent-ablation")!;
   expect(settings(suite, ["--set", "question", "--model", "neon-medium", "--limit", "1"]).mode).toEqual(
-    "One question · sample",
+    "One question · blind selection · sample",
   );
   const score = project(suite.id, {
     set: "question",
@@ -112,4 +120,24 @@ test("one overall score requires selection, advance prediction, both updates and
     results: [{ arm: "entities", id: c.id, category: "One question", grade }],
   });
   expect(score.cases[0].state).toBe("pass");
+});
+
+test("question credit freezes before disclosure, and no supplied update or sibling answer earns credit", () => {
+  const c = bank[0];
+  const ask = { provisional: "a\n\nb", question: "When?", forecast: "Today or next week" };
+  expect(selectionLines(c, c.target, ask)).toEqual([5]);
+  expect(selectionLines(c, 3, ask)).toEqual([]);
+  const raw = { choice: [], forecast: [2, 8], first: [9, 10, 12, 17], second: [12, 16, 17], limit: [4, 9, 12, 16] };
+  expect(
+    scopedEvidence(raw, 7, 8, [
+      [10, 12],
+      [17, 20],
+    ]),
+  ).toEqual({ forecast: [2, 8], first: [10, 12], second: [17], limit: [4, 12] });
+  expect(
+    scopedEvidence({ ...raw, forecast: [2, 15] }, 7, 8, [
+      [10, 12],
+      [17, 20],
+    ]).forecast,
+  ).toEqual([]);
 });

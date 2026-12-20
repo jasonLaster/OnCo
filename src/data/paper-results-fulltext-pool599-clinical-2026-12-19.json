@@ -1,0 +1,3586 @@
+{
+  "39908010": [
+    {
+      "id": "p39908010-orr",
+      "cohort": "p39908010",
+      "endpoint": "Confirmed objective response",
+      "endpointType": "clinical",
+      "population": "Abemaciclib alone for previously treated retinoblastoma-positive metastatic triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Abemaciclib",
+          "numerator": 0,
+          "denominator": 27,
+          "percent": 0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0,
+            "upper": 24.7
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11995003/",
+        "location": "Table 3",
+        "text": "ORR; CR + PR | 0 (0.0%) | 0.0%–24.7%"
+      },
+      "assessment": "During abemaciclib treatment",
+      "context": {
+        "location": "Results, Patient population",
+        "text": "A total of 27 patients were enrolled (Fig. 1) before the trial was terminated early because of slow accrual."
+      },
+      "analysis": "primary"
+    },
+    {
+      "id": "p39908010-benefit",
+      "cohort": "p39908010",
+      "endpoint": "Clinical benefit including stable disease for at least 24 weeks",
+      "endpointType": "clinical",
+      "population": "Abemaciclib alone for previously treated retinoblastoma-positive metastatic triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Abemaciclib",
+          "numerator": 4,
+          "denominator": 27,
+          "percent": 14.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.2,
+            "upper": 33.7
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11995003/",
+        "location": "Table 3",
+        "text": "Clinical benefit rate (CR + PR + SD ≥ 24 weeks) | 4 (14.8%) | 4.2%–33.7%"
+      },
+      "assessment": "During abemaciclib treatment",
+      "context": {
+        "location": "Results, Patient population",
+        "text": "A total of 27 patients were enrolled (Fig. 1) before the trial was terminated early because of slow accrual."
+      },
+      "analysis": "secondary"
+    },
+    {
+      "id": "p39908010-control",
+      "cohort": "p39908010",
+      "endpoint": "Disease control including stable disease for at least 16 weeks",
+      "endpointType": "clinical",
+      "population": "Abemaciclib alone for previously treated retinoblastoma-positive metastatic triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Abemaciclib",
+          "numerator": 6,
+          "denominator": 27,
+          "percent": 22.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.6,
+            "upper": 42.3
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11995003/",
+        "location": "Table 3",
+        "text": "Disease control rate (CR + PR + SD ≥ 16 weeks) | 6 (22.2%) | 8.6%–42.3%"
+      },
+      "assessment": "During abemaciclib treatment",
+      "context": {
+        "location": "Results, Patient population",
+        "text": "A total of 27 patients were enrolled (Fig. 1) before the trial was terminated early because of slow accrual."
+      },
+      "analysis": "secondary"
+    },
+    {
+      "id": "p39908010-pfs",
+      "cohort": "p39908010",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "Abemaciclib alone for previously treated retinoblastoma-positive metastatic triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Abemaciclib",
+          "median": 1.94,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.84,
+            "upper": 11.47
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11995003/",
+        "location": "Figure 2B legend",
+        "text": "B, Kaplan–Meier plot represents PFS probability for all patients with advanced TNBC. Numbers of patients at risk over time are depicted under graph. [Median survival, 95% CI, 1.94 (1.84–11.47)]. Median follow-up time was 14.3 months."
+      },
+      "context": {
+        "location": "Results, Patient population",
+        "text": "A total of 27 patients were enrolled (Fig. 1) before the trial was terminated early because of slow accrual."
+      },
+      "nAnalysed": 27,
+      "unit": "months",
+      "timeOrigin": "registration",
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 14.3,
+        "unit": "months"
+      },
+      "estimator": "kaplan-meier"
+    },
+    {
+      "id": "p39908010-os",
+      "cohort": "p39908010",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Abemaciclib alone for previously treated retinoblastoma-positive metastatic triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Abemaciclib",
+          "median": 8.44,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.57,
+            "upper": 15.57
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11995003/",
+        "location": "Results, Efficacy",
+        "text": "After a median follow-up of 28.5 months, the confirmed RECIST ORR was 0% [95% confidence interval (CI), 0%–24.7%; Fig. 2A]. The median PFS was 1.94 months (95% CI, 1.84–11.47; Fig. 2B), and the median OS was 8.44 months (95% CI, 4.57–15.57; Fig. 2C)."
+      },
+      "context": {
+        "location": "Results, Patient population",
+        "text": "A total of 27 patients were enrolled (Fig. 1) before the trial was terminated early because of slow accrual."
+      },
+      "nAnalysed": 27,
+      "unit": "months",
+      "timeOrigin": "registration",
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 28.5,
+        "unit": "months"
+      },
+      "estimator": "kaplan-meier"
+    },
+    {
+      "id": "p39908010-g3-0",
+      "cohort": "p39908010",
+      "endpoint": "Grade 3 treatment-related diarrhea",
+      "endpointType": "safety",
+      "population": "Abemaciclib alone for previously treated retinoblastoma-positive metastatic triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Abemaciclib",
+          "numerator": 4,
+          "denominator": 27,
+          "percent": 14.81
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11995003/",
+        "location": "Table 2",
+        "text": "Diarrhea | 7 (25.93%) | 4 (14.81%) | 11 (40.74%)"
+      },
+      "assessment": "During abemaciclib treatment",
+      "context": {
+        "location": "Results, Patient population",
+        "text": "A total of 27 patients were enrolled (Fig. 1) before the trial was terminated early because of slow accrual."
+      },
+      "analysis": "secondary",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Top adverse events | Grade 2 | Grade 3 | Total"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      }
+    },
+    {
+      "id": "p39908010-g3-1",
+      "cohort": "p39908010",
+      "endpoint": "Grade 3 treatment-related neutrophil count decreased",
+      "endpointType": "safety",
+      "population": "Abemaciclib alone for previously treated retinoblastoma-positive metastatic triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Abemaciclib",
+          "numerator": 6,
+          "denominator": 27,
+          "percent": 22.22
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11995003/",
+        "location": "Table 2",
+        "text": "Neutrophil count decreased | 5 (18.52%) | 6 (22.22%) | 11 (40.74%)"
+      },
+      "assessment": "During abemaciclib treatment",
+      "context": {
+        "location": "Results, Patient population",
+        "text": "A total of 27 patients were enrolled (Fig. 1) before the trial was terminated early because of slow accrual."
+      },
+      "analysis": "secondary",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Top adverse events | Grade 2 | Grade 3 | Total"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      }
+    },
+    {
+      "id": "p39908010-g3-2",
+      "cohort": "p39908010",
+      "endpoint": "Grade 3 treatment-related anemia",
+      "endpointType": "safety",
+      "population": "Abemaciclib alone for previously treated retinoblastoma-positive metastatic triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Abemaciclib",
+          "numerator": 3,
+          "denominator": 27,
+          "percent": 11.11
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11995003/",
+        "location": "Table 2",
+        "text": "Anemia | 5 (18.52%) | 3 (11.11%) | 8 (29.63%)"
+      },
+      "assessment": "During abemaciclib treatment",
+      "context": {
+        "location": "Results, Patient population",
+        "text": "A total of 27 patients were enrolled (Fig. 1) before the trial was terminated early because of slow accrual."
+      },
+      "analysis": "secondary",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Top adverse events | Grade 2 | Grade 3 | Total"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      }
+    },
+    {
+      "id": "p39908010-g3-3",
+      "cohort": "p39908010",
+      "endpoint": "Grade 3 treatment-related nausea",
+      "endpointType": "safety",
+      "population": "Abemaciclib alone for previously treated retinoblastoma-positive metastatic triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Abemaciclib",
+          "numerator": 2,
+          "denominator": 27,
+          "percent": 7.41
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11995003/",
+        "location": "Table 2",
+        "text": "Nausea | 6 (22.22%) | 2 (7.41%) | 8 (29.63%)"
+      },
+      "assessment": "During abemaciclib treatment",
+      "context": {
+        "location": "Results, Patient population",
+        "text": "A total of 27 patients were enrolled (Fig. 1) before the trial was terminated early because of slow accrual."
+      },
+      "analysis": "secondary",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Top adverse events | Grade 2 | Grade 3 | Total"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      }
+    },
+    {
+      "id": "p39908010-g3-4",
+      "cohort": "p39908010",
+      "endpoint": "Grade 3 treatment-related anorexia",
+      "endpointType": "safety",
+      "population": "Abemaciclib alone for previously treated retinoblastoma-positive metastatic triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Abemaciclib",
+          "numerator": 2,
+          "denominator": 27,
+          "percent": 7.41
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11995003/",
+        "location": "Table 2",
+        "text": "Anorexia | 6 (22.22%) | 2 (7.41%) | 6 (22.22%)"
+      },
+      "assessment": "During abemaciclib treatment",
+      "context": {
+        "location": "Results, Patient population",
+        "text": "A total of 27 patients were enrolled (Fig. 1) before the trial was terminated early because of slow accrual."
+      },
+      "analysis": "secondary",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Top adverse events | Grade 2 | Grade 3 | Total"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "sourceConflict": {
+        "location": "Table 2",
+        "text": "Anorexia | 6 (22.22%) | 2 (7.41%) | 6 (22.22%)",
+        "note": "The total equals the grade two count alone. Only the separate grade three cell is used."
+      }
+    },
+    {
+      "id": "p39908010-g3-5",
+      "cohort": "p39908010",
+      "endpoint": "Grade 3 treatment-related fatigue",
+      "endpointType": "safety",
+      "population": "Abemaciclib alone for previously treated retinoblastoma-positive metastatic triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Abemaciclib",
+          "numerator": 2,
+          "denominator": 27,
+          "percent": 7.41
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11995003/",
+        "location": "Table 2",
+        "text": "Fatigue | 4 (14.81%) | 2 (7.41%) | 6 (22.22%)"
+      },
+      "assessment": "During abemaciclib treatment",
+      "context": {
+        "location": "Results, Patient population",
+        "text": "A total of 27 patients were enrolled (Fig. 1) before the trial was terminated early because of slow accrual."
+      },
+      "analysis": "secondary",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Top adverse events | Grade 2 | Grade 3 | Total"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      }
+    },
+    {
+      "id": "p39908010-g3-6",
+      "cohort": "p39908010",
+      "endpoint": "Grade 3 treatment-related vomiting",
+      "endpointType": "safety",
+      "population": "Abemaciclib alone for previously treated retinoblastoma-positive metastatic triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Abemaciclib",
+          "numerator": 2,
+          "denominator": 27,
+          "percent": 7.41
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11995003/",
+        "location": "Table 2",
+        "text": "Vomiting | 3 (11.11%) | 2 (7.41%) | 5 (18.52%)"
+      },
+      "assessment": "During abemaciclib treatment",
+      "context": {
+        "location": "Results, Patient population",
+        "text": "A total of 27 patients were enrolled (Fig. 1) before the trial was terminated early because of slow accrual."
+      },
+      "analysis": "secondary",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Top adverse events | Grade 2 | Grade 3 | Total"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      }
+    },
+    {
+      "id": "p39908010-g3-7",
+      "cohort": "p39908010",
+      "endpoint": "Grade 3 treatment-related generalized muscle weakness",
+      "endpointType": "safety",
+      "population": "Abemaciclib alone for previously treated retinoblastoma-positive metastatic triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Abemaciclib",
+          "numerator": 1,
+          "denominator": 27,
+          "percent": 3.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11995003/",
+        "location": "Table 2",
+        "text": "Generalized muscle weakness | 3 (11.11%) | 1 (3.70%) | 4 (14.81%)"
+      },
+      "assessment": "During abemaciclib treatment",
+      "context": {
+        "location": "Results, Patient population",
+        "text": "A total of 27 patients were enrolled (Fig. 1) before the trial was terminated early because of slow accrual."
+      },
+      "analysis": "secondary",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Top adverse events | Grade 2 | Grade 3 | Total"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      }
+    },
+    {
+      "id": "p39908010-g3-8",
+      "cohort": "p39908010",
+      "endpoint": "Grade 3 treatment-related abdominal pain",
+      "endpointType": "safety",
+      "population": "Abemaciclib alone for previously treated retinoblastoma-positive metastatic triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Abemaciclib",
+          "numerator": 1,
+          "denominator": 27,
+          "percent": 3.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11995003/",
+        "location": "Table 2",
+        "text": "Abdominal pain | 2 (7.41%) | 1 (3.70%) | 3 (11.11%)"
+      },
+      "assessment": "During abemaciclib treatment",
+      "context": {
+        "location": "Results, Patient population",
+        "text": "A total of 27 patients were enrolled (Fig. 1) before the trial was terminated early because of slow accrual."
+      },
+      "analysis": "secondary",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Top adverse events | Grade 2 | Grade 3 | Total"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      }
+    },
+    {
+      "id": "p39908010-g3-9",
+      "cohort": "p39908010",
+      "endpoint": "Grade 3 treatment-related dehydration",
+      "endpointType": "safety",
+      "population": "Abemaciclib alone for previously treated retinoblastoma-positive metastatic triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Abemaciclib",
+          "numerator": 2,
+          "denominator": 27,
+          "percent": 7.41
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11995003/",
+        "location": "Table 2",
+        "text": "Dehydration | 1 (3.70%) | 2 (7.41%) | 3 (11.11%)"
+      },
+      "assessment": "During abemaciclib treatment",
+      "context": {
+        "location": "Results, Patient population",
+        "text": "A total of 27 patients were enrolled (Fig. 1) before the trial was terminated early because of slow accrual."
+      },
+      "analysis": "secondary",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Top adverse events | Grade 2 | Grade 3 | Total"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      }
+    },
+    {
+      "id": "p39908010-g3-10",
+      "cohort": "p39908010",
+      "endpoint": "Grade 3 treatment-related febrile neutropenia",
+      "endpointType": "safety",
+      "population": "Abemaciclib alone for previously treated retinoblastoma-positive metastatic triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Abemaciclib",
+          "numerator": 1,
+          "denominator": 27,
+          "percent": 3.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11995003/",
+        "location": "Table 2",
+        "text": "Febrile neutropenia | 0 (0.00%) | 1 (3.70%) | 1 (3.70%)"
+      },
+      "assessment": "During abemaciclib treatment",
+      "context": {
+        "location": "Results, Patient population",
+        "text": "A total of 27 patients were enrolled (Fig. 1) before the trial was terminated early because of slow accrual."
+      },
+      "analysis": "secondary",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Top adverse events | Grade 2 | Grade 3 | Total"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      }
+    },
+    {
+      "id": "p39908010-g3-12",
+      "cohort": "p39908010",
+      "endpoint": "Grade 3 treatment-related urinary tract infection",
+      "endpointType": "safety",
+      "population": "Abemaciclib alone for previously treated retinoblastoma-positive metastatic triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Abemaciclib",
+          "numerator": 1,
+          "denominator": 27,
+          "percent": 3.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11995003/",
+        "location": "Table 2",
+        "text": "Urinary tract infection | 1 (3.70%) | 1 (3.70%) | 2 (7.41%)"
+      },
+      "assessment": "During abemaciclib treatment",
+      "context": {
+        "location": "Results, Patient population",
+        "text": "A total of 27 patients were enrolled (Fig. 1) before the trial was terminated early because of slow accrual."
+      },
+      "analysis": "secondary",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Top adverse events | Grade 2 | Grade 3 | Total"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      }
+    },
+    {
+      "id": "p39908010-g3-13",
+      "cohort": "p39908010",
+      "endpoint": "Grade 3 treatment-related white blood cell decreased",
+      "endpointType": "safety",
+      "population": "Abemaciclib alone for previously treated retinoblastoma-positive metastatic triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Abemaciclib",
+          "numerator": 1,
+          "denominator": 27,
+          "percent": 3.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11995003/",
+        "location": "Table 2",
+        "text": "White blood cell decreased | 0 (0.00%) | 1 (3.70%) | 1 (3.70%)"
+      },
+      "assessment": "During abemaciclib treatment",
+      "context": {
+        "location": "Results, Patient population",
+        "text": "A total of 27 patients were enrolled (Fig. 1) before the trial was terminated early because of slow accrual."
+      },
+      "analysis": "secondary",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Top adverse events | Grade 2 | Grade 3 | Total"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      }
+    },
+    {
+      "id": "p39908010-marker-b",
+      "cohort": "p39908010",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "Abemaciclib alone for previously treated retinoblastoma-positive metastatic triple-negative breast cancer with known AR status",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "AR negative",
+          "n": 16,
+          "median": 1.46,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.05,
+            "upper": 11.47
+          }
+        },
+        {
+          "group": "AR positive",
+          "n": 11,
+          "median": 6.69,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.03,
+            "upper": "not-reached"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11995003/",
+        "location": "Figure 4B legend",
+        "text": "B, Kaplan–Meier plot represents PFS probability of patients with advanced TNBC that are positive (blue) or negative (orange) for the AR. Numbers of patients at risk over time are depicted under graph [median survival, 95% CI, 1.46 (1.05–11.47) for AR-negative; 6.69 (2.03–NR) for AR-positive]. No difference was detected between the two strata (P = 0.063)."
+      },
+      "timeOrigin": "registration",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "hypothesisTest": {
+        "pValue": 0.063
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "AR status Positive 11 40.7 Negative 16 59.3"
+      },
+      "subgroup": {
+        "definition": "AR status",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39908010-marker-e",
+      "cohort": "p39908010-pdl1",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "Abemaciclib alone for previously treated retinoblastoma-positive metastatic triple-negative breast cancer with known PD-L1 status",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "PD-L1 negative",
+          "n": 15,
+          "median": 2.04,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.54,
+            "upper": "not-reached"
+          }
+        },
+        {
+          "group": "PD-L1 positive",
+          "n": 11,
+          "median": 1.84,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.38,
+            "upper": "not-reached"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11995003/",
+        "location": "Figure 4E legend",
+        "text": "E, Kaplan–Meier plot represents PFS probability of patients with advanced TNBC that are positive (blue) or negative (orange) for PD-L1. Numbers of patients at risk over time are depicted under graph [median survival, 95% CI, 2.04 (1.54–NR) for PD-L1–negative; 1.84 (1.38–NR) for PD-L1–positive]. No difference was detected between the two strata (P = 0.48)."
+      },
+      "timeOrigin": "registration",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "hypothesisTest": {
+        "pValue": 0.48
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "PD-L1 status Positive 11 40.7 Negative 15 55.6"
+      },
+      "subgroup": {
+        "definition": "PD-L1 status",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39908010-marker-f",
+      "cohort": "p39908010-pdl1",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Abemaciclib alone for previously treated retinoblastoma-positive metastatic triple-negative breast cancer with known PD-L1 status",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "PD-L1 negative",
+          "n": 15,
+          "median": 8.44,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.54,
+            "upper": "not-reached"
+          }
+        },
+        {
+          "group": "PD-L1 positive",
+          "n": 11,
+          "median": 11.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.54,
+            "upper": "not-reached"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11995003/",
+        "location": "Figure 4F legend",
+        "text": "F, Kaplan–Meier plot represents OS probability of patients with advanced TNBC that are positive (blue) or negative (orange) for PD-L1. Numbers of patients at risk over time are depicted under graph [median survival, 95% CI, 8.44 (1.54–NR) for PD-L1–negative; 11.50 (6.54–NR) for PD-L1–positive]. No difference was detected between the two strata (P = 0.12)."
+      },
+      "timeOrigin": "registration",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "hypothesisTest": {
+        "pValue": 0.12
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "PD-L1 status Positive 11 40.7 Negative 15 55.6"
+      },
+      "subgroup": {
+        "definition": "PD-L1 status",
+        "basis": "measured-characteristic"
+      }
+    }
+  ],
+  "39962445": [
+    {
+      "id": "p39962445-any",
+      "cohort": "p39962445",
+      "endpoint": "Patient-reported hand-foot syndrome, any grade",
+      "endpointType": "safety",
+      "population": "Urea cream to prevent hand-foot syndrome during capecitabine treatment for mixed solid tumours",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Usual care",
+          "numerator": 70,
+          "denominator": 109
+        },
+        {
+          "group": "Urea cream plus usual care",
+          "numerator": 60,
+          "denominator": 107
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11831840/",
+        "location": "Table 2, patients’ report",
+        "text": "Any grade | 70 (62.8) | 60 (56.1) | 0.36"
+      },
+      "assessment": "Throughout capecitabine treatment",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Degree of worst HFS | Usual care (N = 109) | Urea cream + Usual care (N = 107) | p value"
+      },
+      "analysis": "primary",
+      "sourceConflict": {
+        "location": "Abstract; Results",
+        "text": "After a median of six capecitabine cycles, any grade HFS was reported by 68 of 109 patients (62.4%) who received usual care and by 60 of 107 patients (56%) who used urea cream (p = 0.36).…Table 2 shows the occurrence and degree of HFS. Of 216 patients, 66 (62.8%) who received usual care and 58 (56.1%) who received urea-based cream reported at least grade 1 HFS (p = 0.34).",
+        "note": "Abstract, prose and table disagree on event counts. The table percentage for usual care does not fit its count. The printed table P value does not reproduce with the stated Pearson test."
+      }
+    },
+    {
+      "id": "p39962445-moderate",
+      "cohort": "p39962445",
+      "endpoint": "Patient-reported hand-foot syndrome, grade 2 or higher",
+      "endpointType": "safety",
+      "population": "Urea cream to prevent hand-foot syndrome during capecitabine treatment for mixed solid tumours",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Usual care",
+          "numerator": 64,
+          "denominator": 109,
+          "percent": 58.7
+        },
+        {
+          "group": "Urea cream plus usual care",
+          "numerator": 59,
+          "denominator": 107,
+          "percent": 55.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11831840/",
+        "location": "Table 2, patients’ report",
+        "text": "≥grade 2 | 64 (58.7) | 59 (55.1) | 0.35"
+      },
+      "assessment": "Throughout capecitabine treatment",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Degree of worst HFS | Usual care (N = 109) | Urea cream + Usual care (N = 107) | p value"
+      },
+      "sourceConflict": {
+        "location": "Table 2",
+        "text": "≥grade 2 | 64 (58.7) | 59 (55.1) | 0.35",
+        "note": "The stated Pearson test does not reproduce this printed P value to the precision shown. No test is attached."
+      }
+    },
+    {
+      "id": "p39962445-severe",
+      "cohort": "p39962445",
+      "endpoint": "Patient-reported hand-foot syndrome, grade 3 or higher",
+      "endpointType": "safety",
+      "population": "Urea cream to prevent hand-foot syndrome during capecitabine treatment for mixed solid tumours",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Usual care",
+          "numerator": 51,
+          "denominator": 109,
+          "percent": 46.8
+        },
+        {
+          "group": "Urea cream plus usual care",
+          "numerator": 43,
+          "denominator": 107,
+          "percent": 40.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11831840/",
+        "location": "Table 2, patients’ report",
+        "text": "≥grade 3 | 51 (46.8) | 43 (40.2) | 0.2"
+      },
+      "assessment": "Throughout capecitabine treatment",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Degree of worst HFS | Usual care (N = 109) | Urea cream + Usual care (N = 107) | p value"
+      },
+      "analysis": "secondary",
+      "sourceConflict": {
+        "location": "Abstract; Results",
+        "text": "who received usual care and urea cream had similar proportions of grade 3 HFS occurrence [52 (47.7%) vs. 44 (41.1%), respectively, p = 0.34]…HFS at any point during capecitabine therapy was reported by 51 patients (46.8%) and 43 patients (40.2%) who received usual care and urea-based cream, respectively (p = 0.2).",
+        "note": "The abstract gives different counts from the table and body. The printed table P value does not reproduce with the stated Pearson test."
+      }
+    },
+    {
+      "id": "p39962445-md-any",
+      "cohort": "p39962445",
+      "endpoint": "Physician-assessed hand-foot syndrome, any grade",
+      "endpointType": "safety",
+      "population": "Urea cream to prevent hand-foot syndrome during capecitabine treatment for mixed solid tumours",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Usual care",
+          "numerator": 49,
+          "denominator": 109,
+          "percent": 45.0
+        },
+        {
+          "group": "Urea cream plus usual care",
+          "numerator": 38,
+          "denominator": 107,
+          "percent": 35.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11831840/",
+        "location": "Table 2, physician assessment",
+        "text": "Any grade | 49 (45) | 38 (35.5) | 0.17"
+      },
+      "assessment": "Throughout capecitabine treatment",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Degree of worst HFS | Usual care (N = 109) | Urea cream + Usual care (N = 107) | p value"
+      },
+      "sourceConflict": {
+        "location": "Table 2",
+        "text": "Any grade | 49 (45) | 38 (35.5) | 0.17",
+        "note": "The stated Pearson test does not reproduce this printed P value to the precision shown. No test is attached."
+      }
+    },
+    {
+      "id": "p39962445-md-moderate",
+      "cohort": "p39962445",
+      "endpoint": "Physician-assessed hand-foot syndrome, grade 2 or higher",
+      "endpointType": "safety",
+      "population": "Urea cream to prevent hand-foot syndrome during capecitabine treatment for mixed solid tumours",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Usual care",
+          "numerator": 37,
+          "denominator": 109,
+          "percent": 33.9
+        },
+        {
+          "group": "Urea cream plus usual care",
+          "numerator": 31,
+          "denominator": 107,
+          "percent": 29.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11831840/",
+        "location": "Table 2, physician assessment",
+        "text": "≥grade 2 | 37 (33.9) | 31 (29) | 0.46"
+      },
+      "assessment": "Throughout capecitabine treatment",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Degree of worst HFS | Usual care (N = 109) | Urea cream + Usual care (N = 107) | p value"
+      },
+      "sourceConflict": {
+        "location": "Table 2",
+        "text": "≥grade 2 | 37 (33.9) | 31 (29) | 0.46",
+        "note": "The stated Pearson test does not reproduce this printed P value to the precision shown. No test is attached."
+      }
+    },
+    {
+      "id": "p39962445-md-severe",
+      "cohort": "p39962445",
+      "endpoint": "Physician-assessed hand-foot syndrome, grade 3 or higher",
+      "endpointType": "safety",
+      "population": "Urea cream to prevent hand-foot syndrome during capecitabine treatment for mixed solid tumours",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Usual care",
+          "numerator": 16,
+          "denominator": 109,
+          "percent": 14.7
+        },
+        {
+          "group": "Urea cream plus usual care",
+          "numerator": 10,
+          "denominator": 107,
+          "percent": 9.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11831840/",
+        "location": "Table 2, physician assessment",
+        "text": "≥grade 3 | 16 (14.7) | 10 (9.3) | 0.3"
+      },
+      "assessment": "Throughout capecitabine treatment",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Degree of worst HFS | Usual care (N = 109) | Urea cream + Usual care (N = 107) | p value"
+      },
+      "analysis": "secondary",
+      "sourceConflict": {
+        "location": "Table 2",
+        "text": "≥grade 3 | 16 (14.7) | 10 (9.3) | 0.3",
+        "note": "The stated Pearson test does not reproduce this printed P value to the precision shown. No test is attached."
+      }
+    },
+    {
+      "id": "p39962445-delay",
+      "cohort": "p39962445",
+      "endpoint": "Capecitabine dose reduction or delay for hand-foot syndrome",
+      "endpointType": "safety",
+      "population": "Urea cream to prevent hand-foot syndrome during capecitabine treatment for mixed solid tumours",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Usual care",
+          "numerator": 20,
+          "denominator": 109
+        },
+        {
+          "group": "Urea cream plus usual care",
+          "numerator": 17,
+          "denominator": 107
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11831840/",
+        "location": "Table 3",
+        "text": "Yes, because of HFS | 20 (18.3) | 17 (15.9)"
+      },
+      "assessment": "Throughout capecitabine treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Capecitabine modifications | Usual care (N = 109) | Urea cream + Usual care (N = 107) | p value"
+      },
+      "analysis": "secondary",
+      "sourceConflict": {
+        "location": "Results, Capecitabine modifications",
+        "text": "Table 3 shows the capecitabine modifications (i.e., dose reduction, delay, or discontinuation) because of AEs. Capecitabine modifications because of significant HFS were required in 20 patients (18.3%) who received usual care and in 17 patients (15.9%) who received urea cream (p = 0.69). Capecitabine discontinuation because of severe HFS was needed in two patients (2.5%) in each group.",
+        "note": "The prose gives a different P value. The table test covers all modification categories."
+      }
+    },
+    {
+      "id": "p39962445-stop",
+      "cohort": "p39962445",
+      "endpoint": "Capecitabine discontinuation for hand-foot syndrome",
+      "endpointType": "safety",
+      "population": "Urea cream to prevent hand-foot syndrome during capecitabine treatment for mixed solid tumours",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Usual care",
+          "numerator": 3,
+          "denominator": 109
+        },
+        {
+          "group": "Urea cream plus usual care",
+          "numerator": 3,
+          "denominator": 107
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11831840/",
+        "location": "Table 3",
+        "text": "HFS | 3 (2.8) | 3 (2.9)"
+      },
+      "assessment": "Throughout capecitabine treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Capecitabine modifications | Usual care (N = 109) | Urea cream + Usual care (N = 107) | p value"
+      },
+      "analysis": "secondary",
+      "sourceConflict": {
+        "location": "Results, Capecitabine modifications",
+        "text": "Table 3 shows the capecitabine modifications (i.e., dose reduction, delay, or discontinuation) because of AEs. Capecitabine modifications because of significant HFS were required in 20 patients (18.3%) who received usual care and in 17 patients (15.9%) who received urea cream (p = 0.69). Capecitabine discontinuation because of severe HFS was needed in two patients (2.5%) in each group.",
+        "note": "The text says two per group and the table says three. Percentages do not match assigned totals."
+      }
+    },
+    {
+      "id": "p39962445-other",
+      "cohort": "p39962445",
+      "endpoint": "Capecitabine discontinuation for other adverse events",
+      "endpointType": "safety",
+      "population": "Urea cream to prevent hand-foot syndrome during capecitabine treatment for mixed solid tumours",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Usual care",
+          "numerator": 21,
+          "denominator": 109
+        },
+        {
+          "group": "Urea cream plus usual care",
+          "numerator": 9,
+          "denominator": 107
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11831840/",
+        "location": "Table 3",
+        "text": "Other AEs | 21 (19.8) | 9 (8.7)"
+      },
+      "assessment": "Throughout capecitabine treatment",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Capecitabine modifications | Usual care (N = 109) | Urea cream + Usual care (N = 107) | p value"
+      },
+      "analysis": "secondary"
+    }
+  ],
+  "39798981": [
+    {
+      "id": "p39798981-dlt-0",
+      "cohort": "p39798981-a",
+      "endpoint": "Dose-limiting toxicity",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "single-group",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "events": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Results, Safety",
+        "text": "No dose-limiting toxicities (DLT) occurred in Regimen A. One DLT was observed in Regimen B (9×108 cells on days 1 and 15) consisting of prolonged grade 4 thrombocytopenia. The cohort was expanded with no further DLT, and dose escalation continued. The maximum tolerated dose was not identified. The recommended phase 2 dose was preliminarily determined to be the maximum assessed dose of 1·8×109 cells per dose administered in three doses for Regimen B."
+      },
+      "analysis": "primary"
+    },
+    {
+      "id": "p39798981-dlt-1",
+      "cohort": "p39798981-b",
+      "endpoint": "Dose-limiting toxicity",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "single-group",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "events": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Results, Safety",
+        "text": "No dose-limiting toxicities (DLT) occurred in Regimen A. One DLT was observed in Regimen B (9×108 cells on days 1 and 15) consisting of prolonged grade 4 thrombocytopenia. The cohort was expanded with no further DLT, and dose escalation continued. The maximum tolerated dose was not identified. The recommended phase 2 dose was preliminarily determined to be the maximum assessed dose of 1·8×109 cells per dose administered in three doses for Regimen B."
+      },
+      "analysis": "primary"
+    },
+    {
+      "id": "p39798981-any",
+      "cohort": "p39798981",
+      "endpoint": "Any adverse event",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "numerator": 18,
+          "denominator": 18
+        },
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 68,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 2",
+        "text": "Any adverse event | 18 (100) | 68 (100)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Regimen A N=18 n (%) | Regimen B N=68 n (%)"
+      }
+    },
+    {
+      "id": "p39798981-severe",
+      "cohort": "p39798981",
+      "endpoint": "Grade 3 or higher adverse event",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "numerator": 17,
+          "denominator": 18
+        },
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 66,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 2",
+        "text": "Grade ≥3 adverse event | 17 (94) | 66 (97)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Regimen A N=18 n (%) | Regimen B N=68 n (%)"
+      }
+    },
+    {
+      "id": "p39798981-related",
+      "cohort": "p39798981",
+      "endpoint": "FT596-related adverse event",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "numerator": 10,
+          "denominator": 18
+        },
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 38,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 2",
+        "text": "FT596-related adverse event | 10 (56) | 38 (56)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Regimen A N=18 n (%) | Regimen B N=68 n (%)"
+      }
+    },
+    {
+      "id": "p39798981-serious",
+      "cohort": "p39798981",
+      "endpoint": "Serious adverse event",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "numerator": 12,
+          "denominator": 18
+        },
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 24,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 2",
+        "text": "Serious adverse event | 12 (67) | 24 (35)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Regimen A N=18 n (%) | Regimen B N=68 n (%)"
+      }
+    },
+    {
+      "id": "p39798981-related-serious",
+      "cohort": "p39798981",
+      "endpoint": "FT596-related serious adverse event",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "numerator": 0,
+          "denominator": 18
+        },
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 1,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 2",
+        "text": "FT596-related serious adverse event | 0 | 1 (1·5)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Regimen A N=18 n (%) | Regimen B N=68 n (%)"
+      }
+    },
+    {
+      "id": "p39798981-stop",
+      "cohort": "p39798981",
+      "endpoint": "FT596-related adverse event leading to discontinuation or death",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "numerator": 0,
+          "denominator": 18
+        },
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 0,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 2",
+        "text": "FT596-related adverse event that resulted in study discontinuation or death | 0 | 0"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Regimen A N=18 n (%) | Regimen B N=68 n (%)"
+      }
+    },
+    {
+      "id": "p39798981-crs",
+      "cohort": "p39798981",
+      "endpoint": "Grade 3 or higher cytokine release syndrome",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "numerator": 0,
+          "denominator": 18
+        },
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 0,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 4",
+        "text": "Cytokine release syndrome | 1 (6) | 0 | 0 | 7 (10) | 3 (4) | 0",
+        "tableHeader": " | Grade 1 | Grade 2 | Grade ≥3 | Grade 1 | Grade 2 | Grade ≥3"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "contextHeader": {
+        "location": "Table 4",
+        "text": " | Regimen A N=18 n (%) | Regimen B N=68 n (%)"
+      },
+      "context": {
+        "location": "Table 4",
+        "text": " | Grade 1 | Grade 2 | Grade ≥3 | Grade 1 | Grade 2 | Grade ≥3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "sourceConflict": {
+        "location": "Results, Safety",
+        "text": "Cytokine release syndrome (CRS) was reported in 10 patients (12%); eight with grade 1, and three with grade 2.",
+        "note": "The grade counts sum to more than the reported total. Only severe events are counted here."
+      }
+    },
+    {
+      "id": "p39798981-icans",
+      "cohort": "p39798981",
+      "endpoint": "Grade 3 or higher immune effector cell-associated neurotoxicity syndrome",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "numerator": 0,
+          "denominator": 18
+        },
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 0,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 4",
+        "text": "Immune effector cell-associated neurotoxicity syndrome | 0 | 0 | 0 | 0 | 0 | 0",
+        "tableHeader": " | Grade 1 | Grade 2 | Grade ≥3 | Grade 1 | Grade 2 | Grade ≥3"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "contextHeader": {
+        "location": "Table 4",
+        "text": " | Regimen A N=18 n (%) | Regimen B N=68 n (%)"
+      },
+      "context": {
+        "location": "Table 4",
+        "text": " | Grade 1 | Grade 2 | Grade ≥3 | Grade 1 | Grade 2 | Grade ≥3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p39798981-gvhd",
+      "cohort": "p39798981",
+      "endpoint": "Grade 3 or higher graft-versus-host disease",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "numerator": 0,
+          "denominator": 18
+        },
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 0,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 4",
+        "text": "Graft-versus-host disease | 0 | 0 | 0 | 0 | 0 | 0",
+        "tableHeader": " | Grade 1 | Grade 2 | Grade ≥3 | Grade 1 | Grade 2 | Grade ≥3"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "contextHeader": {
+        "location": "Table 4",
+        "text": " | Regimen A N=18 n (%) | Regimen B N=68 n (%)"
+      },
+      "context": {
+        "location": "Table 4",
+        "text": " | Grade 1 | Grade 2 | Grade ≥3 | Grade 1 | Grade 2 | Grade ≥3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p39798981-g3-3",
+      "cohort": "p39798981",
+      "endpoint": "Grade 3 or higher neutropenia",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "numerator": 14,
+          "denominator": 18
+        },
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 60,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 3",
+        "text": "Neutropenia * | 15 (83) | 14 (78) | 60 (88) | 60 (88)",
+        "tableHeader": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Regimen A N=18 n (%) | Regimen B N=68 n (%)"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p39798981-g3-4",
+      "cohort": "p39798981",
+      "endpoint": "Grade 3 or higher anemia",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "numerator": 7,
+          "denominator": 18
+        },
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 30,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 3",
+        "text": "Anemia | 11 (16) | 7 (39) | 40 (59) | 30 (44)",
+        "tableHeader": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Regimen A N=18 n (%) | Regimen B N=68 n (%)"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p39798981-g3-5",
+      "cohort": "p39798981",
+      "endpoint": "Grade 3 or higher thrombocytopenia",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "numerator": 7,
+          "denominator": 18
+        },
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 33,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 3",
+        "text": "Thrombocytopenia * | 12 (67) | 7 (39) | 39 (57) | 33 (49)",
+        "tableHeader": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Regimen A N=18 n (%) | Regimen B N=68 n (%)"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p39798981-g3-6",
+      "cohort": "p39798981",
+      "endpoint": "Grade 3 or higher nausea",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "numerator": 0,
+          "denominator": 18
+        },
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 0,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 3",
+        "text": "Nausea | 10 (56) | 0 | 36 (53) | 0",
+        "tableHeader": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Regimen A N=18 n (%) | Regimen B N=68 n (%)"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p39798981-g3-7",
+      "cohort": "p39798981",
+      "endpoint": "Grade 3 or higher fatigue",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "numerator": 0,
+          "denominator": 18
+        },
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 1,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 3",
+        "text": "Fatigue | 7 (39) | 0 | 30 (44) | 1 (1)",
+        "tableHeader": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Regimen A N=18 n (%) | Regimen B N=68 n (%)"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p39798981-g3-8",
+      "cohort": "p39798981",
+      "endpoint": "Grade 3 or higher decreased appetite",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "numerator": 0,
+          "denominator": 18
+        },
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 1,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 3",
+        "text": "Decreased appetite | 4 (22) | 0 | 17 (25) | 1 (1)",
+        "tableHeader": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Regimen A N=18 n (%) | Regimen B N=68 n (%)"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p39798981-g3-9",
+      "cohort": "p39798981",
+      "endpoint": "Grade 3 or higher diarrhea",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "numerator": 0,
+          "denominator": 18
+        },
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 1,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 3",
+        "text": "Diarrhea | 5 (28) | 0 | 16 (24) | 1 (1)",
+        "tableHeader": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Regimen A N=18 n (%) | Regimen B N=68 n (%)"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p39798981-g3-10",
+      "cohort": "p39798981",
+      "endpoint": "Grade 3 or higher constipation",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "numerator": 0,
+          "denominator": 18
+        },
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 0,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 3",
+        "text": "Constipation | 5 (28) | 0 | 15 (22) | 0",
+        "tableHeader": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Regimen A N=18 n (%) | Regimen B N=68 n (%)"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p39798981-g3-11",
+      "cohort": "p39798981",
+      "endpoint": "Grade 3 or higher hypophosphatemia",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "numerator": 0,
+          "denominator": 18
+        },
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 0,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 3",
+        "text": "Hypophosphatemia | 3 (17) | 0 | 17 (25) | 0",
+        "tableHeader": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Regimen A N=18 n (%) | Regimen B N=68 n (%)"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p39798981-g3-12",
+      "cohort": "p39798981",
+      "endpoint": "Grade 3 or higher leukopenia",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "numerator": 9,
+          "denominator": 18
+        },
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 9,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 3",
+        "text": "Leukopenia * | 9 (50) | 9 (50) | 10 (15) | 9 (13)",
+        "tableHeader": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Regimen A N=18 n (%) | Regimen B N=68 n (%)"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p39798981-g3-13",
+      "cohort": "p39798981",
+      "endpoint": "Grade 3 or higher pyrexia",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "numerator": 0,
+          "denominator": 18
+        },
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 0,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 3",
+        "text": "Pyrexia | 6 (33) | 0 | 11 (16) | 0",
+        "tableHeader": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Regimen A N=18 n (%) | Regimen B N=68 n (%)"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p39798981-g3-14",
+      "cohort": "p39798981",
+      "endpoint": "Grade 3 or higher dizziness",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "numerator": 0,
+          "denominator": 18
+        },
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 0,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 3",
+        "text": "Dizziness | 4 (22) | 0 | 11 (16) | 0",
+        "tableHeader": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Regimen A N=18 n (%) | Regimen B N=68 n (%)"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p39798981-g3-15",
+      "cohort": "p39798981",
+      "endpoint": "Grade 3 or higher peripheral edema",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "numerator": 0,
+          "denominator": 18
+        },
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 0,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 3",
+        "text": "Peripheral edema | 5 (28) | 0 | 10 (15) | 0",
+        "tableHeader": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Regimen A N=18 n (%) | Regimen B N=68 n (%)"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p39798981-g3-16",
+      "cohort": "p39798981",
+      "endpoint": "Grade 3 or higher febrile neutropenia",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "numerator": 5,
+          "denominator": 18
+        },
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 5,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 3",
+        "text": "Febrile neutropenia | 5 (28) | 5 (28) | 5 (7) | 5 (7)",
+        "tableHeader": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Regimen A N=18 n (%) | Regimen B N=68 n (%)"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p39798981-g3-17",
+      "cohort": "p39798981",
+      "endpoint": "Grade 3 or higher lymphopenia",
+      "endpointType": "safety",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 alone",
+          "numerator": 6,
+          "denominator": 18
+        },
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 3,
+          "denominator": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 3",
+        "text": "Lymphopenia * | 6 (33) | 6 (33) | 3 (4) | 3 (4)",
+        "tableHeader": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Regimen A N=18 n (%) | Regimen B N=68 n (%)"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": " | Any grade | Grade ≥3 | Any grade | Grade ≥3"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p39798981-orr-1",
+      "cohort": "p39798981-b-1",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Large B-cell lymphoma",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 12,
+          "denominator": 32,
+          "percent": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Objective response rate | 12 (38) | 3 (14) | 9 (82) | 9 (45) | 13 (100) | 12 (52) | 37 (54)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Total N=32 n (%) | de novo DLBCL N=21 n (%) | Other LBCL * N=11 n (%) | Prior CAR T N=20 n (%)"
+      },
+      "subgroup": {
+        "definition": "Large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-orr-2",
+      "cohort": "p39798981-b-2",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, De novo diffuse large B-cell lymphoma",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 3,
+          "denominator": 21,
+          "percent": 14
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Objective response rate | 12 (38) | 3 (14) | 9 (82) | 9 (45) | 13 (100) | 12 (52) | 37 (54)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Total N=32 n (%) | de novo DLBCL N=21 n (%) | Other LBCL * N=11 n (%) | Prior CAR T N=20 n (%)"
+      },
+      "subgroup": {
+        "definition": "De novo diffuse large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-orr-3",
+      "cohort": "p39798981-b-3",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Other large B-cell lymphoma",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 9,
+          "denominator": 11,
+          "percent": 82
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Objective response rate | 12 (38) | 3 (14) | 9 (82) | 9 (45) | 13 (100) | 12 (52) | 37 (54)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Total N=32 n (%) | de novo DLBCL N=21 n (%) | Other LBCL * N=11 n (%) | Prior CAR T N=20 n (%)"
+      },
+      "subgroup": {
+        "definition": "Other large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-orr-4",
+      "cohort": "p39798981-b-4",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Large B-cell lymphoma after CAR T cells",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 9,
+          "denominator": 20,
+          "percent": 45
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Objective response rate | 12 (38) | 3 (14) | 9 (82) | 9 (45) | 13 (100) | 12 (52) | 37 (54)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Total N=32 n (%) | de novo DLBCL N=21 n (%) | Other LBCL * N=11 n (%) | Prior CAR T N=20 n (%)"
+      },
+      "subgroup": {
+        "definition": "Large B-cell lymphoma after CAR T cells",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-orr-5",
+      "cohort": "p39798981-b-5",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Follicular lymphoma",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 13,
+          "denominator": 13,
+          "percent": 100
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Objective response rate | 12 (38) | 3 (14) | 9 (82) | 9 (45) | 13 (100) | 12 (52) | 37 (54)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Best Overall Response | Large B-Cell Lymphoma | Follicular Lymphoma N=13 n (%) | Other (RT, MCL, MZL, SLL) N=23 n (%) | Total N=68 n (%)"
+      },
+      "subgroup": {
+        "definition": "Follicular lymphoma",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-orr-6",
+      "cohort": "p39798981-b-6",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Other lymphomas",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 12,
+          "denominator": 23,
+          "percent": 52
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Objective response rate | 12 (38) | 3 (14) | 9 (82) | 9 (45) | 13 (100) | 12 (52) | 37 (54)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Best Overall Response | Large B-Cell Lymphoma | Follicular Lymphoma N=13 n (%) | Other (RT, MCL, MZL, SLL) N=23 n (%) | Total N=68 n (%)"
+      },
+      "subgroup": {
+        "definition": "Other lymphomas",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-orr-7",
+      "cohort": "p39798981-b",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, All histologies",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 37,
+          "denominator": 68,
+          "percent": 54
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Objective response rate | 12 (38) | 3 (14) | 9 (82) | 9 (45) | 13 (100) | 12 (52) | 37 (54)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Best Overall Response | Large B-Cell Lymphoma | Follicular Lymphoma N=13 n (%) | Other (RT, MCL, MZL, SLL) N=23 n (%) | Total N=68 n (%)"
+      }
+    },
+    {
+      "id": "p39798981-cr-1",
+      "cohort": "p39798981-b-1",
+      "endpoint": "Complete response",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Large B-cell lymphoma",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 8,
+          "denominator": 32,
+          "percent": 25
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Complete response | 8 (25) | 1 (5) | 7 (64) | 6 (30) | 11 (85) | 6 (26) | 25 (37)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Total N=32 n (%) | de novo DLBCL N=21 n (%) | Other LBCL * N=11 n (%) | Prior CAR T N=20 n (%)"
+      },
+      "subgroup": {
+        "definition": "Large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-cr-2",
+      "cohort": "p39798981-b-2",
+      "endpoint": "Complete response",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, De novo diffuse large B-cell lymphoma",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 1,
+          "denominator": 21,
+          "percent": 5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Complete response | 8 (25) | 1 (5) | 7 (64) | 6 (30) | 11 (85) | 6 (26) | 25 (37)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Total N=32 n (%) | de novo DLBCL N=21 n (%) | Other LBCL * N=11 n (%) | Prior CAR T N=20 n (%)"
+      },
+      "subgroup": {
+        "definition": "De novo diffuse large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-cr-3",
+      "cohort": "p39798981-b-3",
+      "endpoint": "Complete response",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Other large B-cell lymphoma",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 7,
+          "denominator": 11,
+          "percent": 64
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Complete response | 8 (25) | 1 (5) | 7 (64) | 6 (30) | 11 (85) | 6 (26) | 25 (37)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Total N=32 n (%) | de novo DLBCL N=21 n (%) | Other LBCL * N=11 n (%) | Prior CAR T N=20 n (%)"
+      },
+      "subgroup": {
+        "definition": "Other large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-cr-4",
+      "cohort": "p39798981-b-4",
+      "endpoint": "Complete response",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Large B-cell lymphoma after CAR T cells",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 6,
+          "denominator": 20,
+          "percent": 30
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Complete response | 8 (25) | 1 (5) | 7 (64) | 6 (30) | 11 (85) | 6 (26) | 25 (37)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Total N=32 n (%) | de novo DLBCL N=21 n (%) | Other LBCL * N=11 n (%) | Prior CAR T N=20 n (%)"
+      },
+      "subgroup": {
+        "definition": "Large B-cell lymphoma after CAR T cells",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-cr-5",
+      "cohort": "p39798981-b-5",
+      "endpoint": "Complete response",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Follicular lymphoma",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 11,
+          "denominator": 13,
+          "percent": 85
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Complete response | 8 (25) | 1 (5) | 7 (64) | 6 (30) | 11 (85) | 6 (26) | 25 (37)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Best Overall Response | Large B-Cell Lymphoma | Follicular Lymphoma N=13 n (%) | Other (RT, MCL, MZL, SLL) N=23 n (%) | Total N=68 n (%)"
+      },
+      "subgroup": {
+        "definition": "Follicular lymphoma",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-cr-6",
+      "cohort": "p39798981-b-6",
+      "endpoint": "Complete response",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Other lymphomas",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 6,
+          "denominator": 23,
+          "percent": 26
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Complete response | 8 (25) | 1 (5) | 7 (64) | 6 (30) | 11 (85) | 6 (26) | 25 (37)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Best Overall Response | Large B-Cell Lymphoma | Follicular Lymphoma N=13 n (%) | Other (RT, MCL, MZL, SLL) N=23 n (%) | Total N=68 n (%)"
+      },
+      "subgroup": {
+        "definition": "Other lymphomas",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-cr-7",
+      "cohort": "p39798981-b",
+      "endpoint": "Complete response",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, All histologies",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 25,
+          "denominator": 68,
+          "percent": 37
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Complete response | 8 (25) | 1 (5) | 7 (64) | 6 (30) | 11 (85) | 6 (26) | 25 (37)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Best Overall Response | Large B-Cell Lymphoma | Follicular Lymphoma N=13 n (%) | Other (RT, MCL, MZL, SLL) N=23 n (%) | Total N=68 n (%)"
+      }
+    },
+    {
+      "id": "p39798981-pr-1",
+      "cohort": "p39798981-b-1",
+      "endpoint": "Partial response",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Large B-cell lymphoma",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 4,
+          "denominator": 32,
+          "percent": 13
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Partial response | 4 (13) | 2 (10) | 2 (18) | 3 (15) | 2 (15) | 6 (26) | 12 (17)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Total N=32 n (%) | de novo DLBCL N=21 n (%) | Other LBCL * N=11 n (%) | Prior CAR T N=20 n (%)"
+      },
+      "subgroup": {
+        "definition": "Large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-pr-2",
+      "cohort": "p39798981-b-2",
+      "endpoint": "Partial response",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, De novo diffuse large B-cell lymphoma",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 2,
+          "denominator": 21,
+          "percent": 10
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Partial response | 4 (13) | 2 (10) | 2 (18) | 3 (15) | 2 (15) | 6 (26) | 12 (17)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Total N=32 n (%) | de novo DLBCL N=21 n (%) | Other LBCL * N=11 n (%) | Prior CAR T N=20 n (%)"
+      },
+      "subgroup": {
+        "definition": "De novo diffuse large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-pr-3",
+      "cohort": "p39798981-b-3",
+      "endpoint": "Partial response",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Other large B-cell lymphoma",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 2,
+          "denominator": 11,
+          "percent": 18
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Partial response | 4 (13) | 2 (10) | 2 (18) | 3 (15) | 2 (15) | 6 (26) | 12 (17)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Total N=32 n (%) | de novo DLBCL N=21 n (%) | Other LBCL * N=11 n (%) | Prior CAR T N=20 n (%)"
+      },
+      "subgroup": {
+        "definition": "Other large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-pr-4",
+      "cohort": "p39798981-b-4",
+      "endpoint": "Partial response",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Large B-cell lymphoma after CAR T cells",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 3,
+          "denominator": 20,
+          "percent": 15
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Partial response | 4 (13) | 2 (10) | 2 (18) | 3 (15) | 2 (15) | 6 (26) | 12 (17)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Total N=32 n (%) | de novo DLBCL N=21 n (%) | Other LBCL * N=11 n (%) | Prior CAR T N=20 n (%)"
+      },
+      "subgroup": {
+        "definition": "Large B-cell lymphoma after CAR T cells",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-pr-5",
+      "cohort": "p39798981-b-5",
+      "endpoint": "Partial response",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Follicular lymphoma",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 2,
+          "denominator": 13,
+          "percent": 15
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Partial response | 4 (13) | 2 (10) | 2 (18) | 3 (15) | 2 (15) | 6 (26) | 12 (17)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Best Overall Response | Large B-Cell Lymphoma | Follicular Lymphoma N=13 n (%) | Other (RT, MCL, MZL, SLL) N=23 n (%) | Total N=68 n (%)"
+      },
+      "subgroup": {
+        "definition": "Follicular lymphoma",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-pr-6",
+      "cohort": "p39798981-b-6",
+      "endpoint": "Partial response",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Other lymphomas",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 6,
+          "denominator": 23,
+          "percent": 26
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Partial response | 4 (13) | 2 (10) | 2 (18) | 3 (15) | 2 (15) | 6 (26) | 12 (17)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Best Overall Response | Large B-Cell Lymphoma | Follicular Lymphoma N=13 n (%) | Other (RT, MCL, MZL, SLL) N=23 n (%) | Total N=68 n (%)"
+      },
+      "subgroup": {
+        "definition": "Other lymphomas",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-pr-7",
+      "cohort": "p39798981-b",
+      "endpoint": "Partial response",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, All histologies",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 12,
+          "denominator": 68,
+          "percent": 17
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Partial response | 4 (13) | 2 (10) | 2 (18) | 3 (15) | 2 (15) | 6 (26) | 12 (17)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Best Overall Response | Large B-Cell Lymphoma | Follicular Lymphoma N=13 n (%) | Other (RT, MCL, MZL, SLL) N=23 n (%) | Total N=68 n (%)"
+      }
+    },
+    {
+      "id": "p39798981-sd-1",
+      "cohort": "p39798981-b-1",
+      "endpoint": "Stable disease",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Large B-cell lymphoma",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 6,
+          "denominator": 32,
+          "percent": 19
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Stable disease | 6 (19) | 5 (24) | 1 (9) | 2 (10) | 0 | 2 (9) | 8 (12)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Total N=32 n (%) | de novo DLBCL N=21 n (%) | Other LBCL * N=11 n (%) | Prior CAR T N=20 n (%)"
+      },
+      "subgroup": {
+        "definition": "Large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-sd-2",
+      "cohort": "p39798981-b-2",
+      "endpoint": "Stable disease",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, De novo diffuse large B-cell lymphoma",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 5,
+          "denominator": 21,
+          "percent": 24
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Stable disease | 6 (19) | 5 (24) | 1 (9) | 2 (10) | 0 | 2 (9) | 8 (12)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Total N=32 n (%) | de novo DLBCL N=21 n (%) | Other LBCL * N=11 n (%) | Prior CAR T N=20 n (%)"
+      },
+      "subgroup": {
+        "definition": "De novo diffuse large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-sd-3",
+      "cohort": "p39798981-b-3",
+      "endpoint": "Stable disease",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Other large B-cell lymphoma",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 1,
+          "denominator": 11,
+          "percent": 9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Stable disease | 6 (19) | 5 (24) | 1 (9) | 2 (10) | 0 | 2 (9) | 8 (12)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Total N=32 n (%) | de novo DLBCL N=21 n (%) | Other LBCL * N=11 n (%) | Prior CAR T N=20 n (%)"
+      },
+      "subgroup": {
+        "definition": "Other large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-sd-4",
+      "cohort": "p39798981-b-4",
+      "endpoint": "Stable disease",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Large B-cell lymphoma after CAR T cells",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 2,
+          "denominator": 20,
+          "percent": 10
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Stable disease | 6 (19) | 5 (24) | 1 (9) | 2 (10) | 0 | 2 (9) | 8 (12)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Total N=32 n (%) | de novo DLBCL N=21 n (%) | Other LBCL * N=11 n (%) | Prior CAR T N=20 n (%)"
+      },
+      "subgroup": {
+        "definition": "Large B-cell lymphoma after CAR T cells",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-sd-5",
+      "cohort": "p39798981-b-5",
+      "endpoint": "Stable disease",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Follicular lymphoma",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 0,
+          "denominator": 13
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Stable disease | 6 (19) | 5 (24) | 1 (9) | 2 (10) | 0 | 2 (9) | 8 (12)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Best Overall Response | Large B-Cell Lymphoma | Follicular Lymphoma N=13 n (%) | Other (RT, MCL, MZL, SLL) N=23 n (%) | Total N=68 n (%)"
+      },
+      "subgroup": {
+        "definition": "Follicular lymphoma",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-sd-6",
+      "cohort": "p39798981-b-6",
+      "endpoint": "Stable disease",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Other lymphomas",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 2,
+          "denominator": 23,
+          "percent": 9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Stable disease | 6 (19) | 5 (24) | 1 (9) | 2 (10) | 0 | 2 (9) | 8 (12)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Best Overall Response | Large B-Cell Lymphoma | Follicular Lymphoma N=13 n (%) | Other (RT, MCL, MZL, SLL) N=23 n (%) | Total N=68 n (%)"
+      },
+      "subgroup": {
+        "definition": "Other lymphomas",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-sd-7",
+      "cohort": "p39798981-b",
+      "endpoint": "Stable disease",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, All histologies",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 8,
+          "denominator": 68,
+          "percent": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Stable disease | 6 (19) | 5 (24) | 1 (9) | 2 (10) | 0 | 2 (9) | 8 (12)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Best Overall Response | Large B-Cell Lymphoma | Follicular Lymphoma N=13 n (%) | Other (RT, MCL, MZL, SLL) N=23 n (%) | Total N=68 n (%)"
+      }
+    },
+    {
+      "id": "p39798981-pd-1",
+      "cohort": "p39798981-b-1",
+      "endpoint": "Progressive disease",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Large B-cell lymphoma",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 14,
+          "denominator": 32,
+          "percent": 44
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Progressive disease | 14 (44) | 13 (62) | 1 (9) | 9 (45) | 0 | 5 (22) | 23 (34)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Total N=32 n (%) | de novo DLBCL N=21 n (%) | Other LBCL * N=11 n (%) | Prior CAR T N=20 n (%)"
+      },
+      "subgroup": {
+        "definition": "Large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-pd-2",
+      "cohort": "p39798981-b-2",
+      "endpoint": "Progressive disease",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, De novo diffuse large B-cell lymphoma",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 13,
+          "denominator": 21,
+          "percent": 62
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Progressive disease | 14 (44) | 13 (62) | 1 (9) | 9 (45) | 0 | 5 (22) | 23 (34)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Total N=32 n (%) | de novo DLBCL N=21 n (%) | Other LBCL * N=11 n (%) | Prior CAR T N=20 n (%)"
+      },
+      "subgroup": {
+        "definition": "De novo diffuse large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-pd-3",
+      "cohort": "p39798981-b-3",
+      "endpoint": "Progressive disease",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Other large B-cell lymphoma",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 1,
+          "denominator": 11,
+          "percent": 9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Progressive disease | 14 (44) | 13 (62) | 1 (9) | 9 (45) | 0 | 5 (22) | 23 (34)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Total N=32 n (%) | de novo DLBCL N=21 n (%) | Other LBCL * N=11 n (%) | Prior CAR T N=20 n (%)"
+      },
+      "subgroup": {
+        "definition": "Other large B-cell lymphoma",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-pd-4",
+      "cohort": "p39798981-b-4",
+      "endpoint": "Progressive disease",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Large B-cell lymphoma after CAR T cells",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 9,
+          "denominator": 20,
+          "percent": 45
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Progressive disease | 14 (44) | 13 (62) | 1 (9) | 9 (45) | 0 | 5 (22) | 23 (34)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Total N=32 n (%) | de novo DLBCL N=21 n (%) | Other LBCL * N=11 n (%) | Prior CAR T N=20 n (%)"
+      },
+      "subgroup": {
+        "definition": "Large B-cell lymphoma after CAR T cells",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-pd-5",
+      "cohort": "p39798981-b-5",
+      "endpoint": "Progressive disease",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Follicular lymphoma",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 0,
+          "denominator": 13
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Progressive disease | 14 (44) | 13 (62) | 1 (9) | 9 (45) | 0 | 5 (22) | 23 (34)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Best Overall Response | Large B-Cell Lymphoma | Follicular Lymphoma N=13 n (%) | Other (RT, MCL, MZL, SLL) N=23 n (%) | Total N=68 n (%)"
+      },
+      "subgroup": {
+        "definition": "Follicular lymphoma",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-pd-6",
+      "cohort": "p39798981-b-6",
+      "endpoint": "Progressive disease",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, Other lymphomas",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 5,
+          "denominator": 23,
+          "percent": 22
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Progressive disease | 14 (44) | 13 (62) | 1 (9) | 9 (45) | 0 | 5 (22) | 23 (34)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Best Overall Response | Large B-Cell Lymphoma | Follicular Lymphoma N=13 n (%) | Other (RT, MCL, MZL, SLL) N=23 n (%) | Total N=68 n (%)"
+      },
+      "subgroup": {
+        "definition": "Other lymphomas",
+        "basis": "measured-characteristic"
+      }
+    },
+    {
+      "id": "p39798981-pd-7",
+      "cohort": "p39798981-b",
+      "endpoint": "Progressive disease",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B, All histologies",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "numerator": 23,
+          "denominator": 68,
+          "percent": 34
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Table 5",
+        "text": "Progressive disease | 14 (44) | 13 (62) | 1 (9) | 9 (45) | 0 | 5 (22) | 23 (34)"
+      },
+      "assessment": "During study treatment",
+      "analysisSet": "evaluable",
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Best Overall Response | Large B-Cell Lymphoma | Follicular Lymphoma N=13 n (%) | Other (RT, MCL, MZL, SLL) N=23 n (%) | Total N=68 n (%)"
+      }
+    },
+    {
+      "id": "p39798981-os",
+      "cohort": "p39798981",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Both regimens",
+          "median": 8.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.7,
+            "upper": "not-estimable"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Results, Activity",
+        "text": "Median overall survival for all patients was 8.1 months (95% CI, 5·7 months to not estimable)."
+      },
+      "unit": "months",
+      "nAnalysed": 86,
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Results, Patient Characteristics and Disposition; Results, Activity",
+        "text": "the safety and efficacy-evaluable populations both included all 86 patients that received FT596 (Table 1).…Median study follow up time for all patients was 7·3 months (range 1·1 to 36·4 months)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 7.3,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "p39798981-dor-1",
+      "cohort": "p39798981-responders-1",
+      "endpoint": "Duration of response",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B responders, Large B-cell lymphoma",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "median": "not-reached",
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2,
+            "upper": "not-estimable"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Results, Activity",
+        "text": "Objective response rate and CR rate in patients with large B-cell lymphomas (LBCL: de novo diffuse large B-cell lymphoma, grade 3B follicular lymphoma, transformed indolent B-cell lymphoma, high-grade B-cell lymphoma, and gray zone lymphoma) were 38% and 25%, respectively, with median duration of response not reached (95% CI, 2·0 months to not estimable) at median study follow-up of 9·1 months."
+      },
+      "nAnalysed": 12,
+      "timeOrigin": "first-response",
+      "unit": "months",
+      "followUp": {
+        "statistic": "median",
+        "value": 9.1,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Table 5",
+        "text": "Objective response rate | 12 (38) | 3 (14) | 9 (82) | 9 (45) | 13 (100) | 12 (52) | 37 (54)"
+      },
+      "subgroup": {
+        "definition": "Large B-cell lymphoma responders",
+        "basis": "observed-outcome"
+      }
+    },
+    {
+      "id": "p39798981-dor-5",
+      "cohort": "p39798981-responders-5",
+      "endpoint": "Duration of response",
+      "endpointType": "clinical",
+      "population": "FT596 with or without rituximab in relapsed or refractory B-cell lymphoma, regimen B responders, Follicular lymphoma",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "FT596 plus rituximab",
+          "median": 16.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.6,
+            "upper": "not-estimable"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827677/",
+        "location": "Results, Activity",
+        "text": "In patients with FL, objective response rate was 100% and CR rate was 85%. After a median follow-up of 15·1 months, median duration of response was 16·9 months (95% CI, 4·6 months to not estimable)."
+      },
+      "nAnalysed": 13,
+      "timeOrigin": "first-response",
+      "unit": "months",
+      "followUp": {
+        "statistic": "median",
+        "value": 15.1,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Table 5",
+        "text": "Objective response rate | 12 (38) | 3 (14) | 9 (82) | 9 (45) | 13 (100) | 12 (52) | 37 (54)"
+      },
+      "subgroup": {
+        "definition": "Follicular lymphoma responders",
+        "basis": "observed-outcome"
+      }
+    }
+  ],
+  "39538331": [
+    {
+      "id": "p39538331-htn",
+      "cohort": "p39538331",
+      "endpoint": "Grade 3 hypertension",
+      "endpointType": "safety",
+      "population": "Personalised DNA vaccination after chemotherapy and surgery for residual triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Personalised DNA vaccine",
+          "events": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11562513/",
+        "location": "Results, Evaluation of clinical outcomes after neoantigen DNA vaccination",
+        "text": "Vaccination was well-tolerated in general with only one grade 3 adverse event (hypertension) with the remaining adverse events being grade 2 related to pain at the injection site (13 grade 2 events out of 28 total), or grade 1 mostly related to myalgia (Fig. 6A)."
+      },
+      "analysis": "primary",
+      "context": {
+        "location": "Results, Treatment with personalized neoantigen DNA vaccines is feasible",
+        "text": "Neoantigen DNA vaccines were administered to 18 subjects (Fig. 1B, Table 1)."
+      }
+    },
+    {
+      "id": "p39538331-pain",
+      "cohort": "p39538331",
+      "endpoint": "Grade 2 injection site pain",
+      "endpointType": "safety",
+      "population": "Personalised DNA vaccination after chemotherapy and surgery for residual triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Personalised DNA vaccine",
+          "events": 13
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11562513/",
+        "location": "Results, Evaluation of clinical outcomes after neoantigen DNA vaccination",
+        "text": "Vaccination was well-tolerated in general with only one grade 3 adverse event (hypertension) with the remaining adverse events being grade 2 related to pain at the injection site (13 grade 2 events out of 28 total), or grade 1 mostly related to myalgia (Fig. 6A)."
+      },
+      "analysis": "primary",
+      "context": {
+        "location": "Results, Treatment with personalized neoantigen DNA vaccines is feasible",
+        "text": "Neoantigen DNA vaccines were administered to 18 subjects (Fig. 1B, Table 1)."
+      }
+    },
+    {
+      "id": "p39538331-rfs",
+      "cohort": "p39538331",
+      "endpoint": "Recurrence-free survival",
+      "endpointType": "clinical",
+      "population": "Personalised DNA vaccination after chemotherapy and surgery for residual triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Personalised DNA vaccine",
+          "percent": 87.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 72.7,
+            "upper": 100
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11562513/",
+        "location": "Results, Evaluation of clinical outcomes after neoantigen DNA vaccination",
+        "text": "After 36 months of follow-up, RFS was 87.5 (95% CI: 72.7–100%) in vaccinated patients, compared to 49% (95% CI: 36.4–65.9%) in the institutional TNBC controls (p = 0.011)."
+      },
+      "landmark": {
+        "value": 36,
+        "unit": "months"
+      },
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 18,
+      "context": {
+        "location": "Results, Treatment with personalized neoantigen DNA vaccines is feasible",
+        "text": "Neoantigen DNA vaccines were administered to 18 subjects (Fig. 1B, Table 1)."
+      }
+    },
+    {
+      "id": "p39538331-immune",
+      "cohort": "p39538331",
+      "endpoint": "Neoantigen-specific immune response",
+      "endpointType": "biomarker",
+      "population": "Personalised DNA vaccination after chemotherapy and surgery for residual triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Personalised DNA vaccine",
+          "numerator": 14,
+          "denominator": 18
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11562513/",
+        "location": "Discussion",
+        "text": "Using ELISpot as the primary readout, neoantigen-specific immune responses were detected in 14 of 18 vaccinated patients."
+      },
+      "assessment": "After vaccination"
+    },
+    {
+      "id": "p39538331-historical-rfs",
+      "cohort": "p39538331-historical",
+      "endpoint": "Recurrence-free survival",
+      "endpointType": "clinical",
+      "population": "Historical controls with triple-negative breast cancer who remained relapse-free four months after surgery, with the clock reset at that point",
+      "groupBasis": "single-group",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Historical controls",
+          "percent": 49,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 36.4,
+            "upper": 65.9
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11562513/",
+        "location": "Results, Evaluation of clinical outcomes after neoantigen DNA vaccination",
+        "text": "After 36 months of follow-up, RFS was 87.5 (95% CI: 72.7–100%) in vaccinated patients, compared to 49% (95% CI: 36.4–65.9%) in the institutional TNBC controls (p = 0.011)."
+      },
+      "landmark": {
+        "value": 36,
+        "unit": "months"
+      },
+      "timeOrigin": "post-treatment",
+      "nAnalysed": 60,
+      "context": {
+        "location": "Results, Evaluation of clinical outcomes after neoantigen DNA vaccination",
+        "text": "Out of 117 patients treated with neoadjuvant chemotherapy, 60 in this series were selected as controls based on Stage II/III disease, and relapse-free status greater than 4 months after surgery. The 0 time point of the survival curve in the control group was reset as 4 months after surgery to account for the time required to design and manufacture neoantigen DNA vaccines."
+      }
+    }
+  ]
+}

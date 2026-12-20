@@ -5,6 +5,7 @@
  * A skipped comparison is never a pass. Use --jats-dir DIR to replay body reviews against local XML.
  */
 import { recordEval } from "../evals/capture";
+import { assertLocalCorpusScriptAllowed } from "../local-worker-guard";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -1112,6 +1113,7 @@ export type ConsistencyReport = ReturnType<typeof evaluateConsistency>;
 
 async function main() {
   const { values } = parseArgs({ options: { "jats-dir": { type: "string" }, verbose: { type: "boolean" }, json: { type: "boolean" }, check: { type: "boolean" } } });
+  assertLocalCorpusScriptAllowed("tsx scripts/reasoning/eval-corpus-consistency.ts");
   if (values["jats-dir"]) await verifyReviews(values["jats-dir"]);
   // paper-results includes ingestionPools, as does the graph's reportedResults.
   const { paperResults } = await import("@/data/paper-results");

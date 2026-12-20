@@ -9,10 +9,14 @@
  * bevacizumab record), and an alias that is a generic word ("Inc."). The other classes are ratcheted, not zeroed, in
  * scripts/link-sense-audit.test.ts.
  */
-import { graph } from "../src/lib/graph";
-import { makeCtx, nameFindings, roleFindings } from "./link-sense-audit";
+import { assertLocalCorpusScriptAllowed } from "./local-worker-guard";
 
-try {
+async function main() {
+  assertLocalCorpusScriptAllowed("tsx scripts/validate.ts");
+  const [{ graph }, { makeCtx, nameFindings, roleFindings }] = await Promise.all([
+    import("../src/lib/graph"),
+    import("./link-sense-audit"),
+  ]);
   const g = graph();
   const counts = [...g.byKind.entries()].map(([k, v]) => `${k}: ${v.length}`).join(", ");
   const c = makeCtx(g, { ctgovDir: null });
@@ -22,7 +26,9 @@ try {
     process.exit(1);
   }
   console.log(`OK — ${g.entities.length} entities (${counts})`);
-} catch (e) {
+}
+
+main().catch((e) => {
   console.error(String(e instanceof Error ? e.message : e));
   process.exit(1);
-}
+});

@@ -1,11 +1,13 @@
 import { defineConfig } from "vitest/config";
 import path from "node:path";
 import { evalReporter } from "./scripts/evals/reporter";
-import { assertLocalRunAllowed } from "./scripts/vitest-local-guard";
+import { prepareLocalVitestRun } from "./scripts/vitest-local-guard";
 
-// Broad runs on the laptop go to Modal: see scripts/vitest-local-guard.ts.
-assertLocalRunAllowed();
+// Broad/heavy runs on the laptop go to Modal, and concurrent local runs share a global worker cap:
+// see scripts/vitest-local-guard.ts and scripts/local-worker-guard.ts.
+const localRun = prepareLocalVitestRun();
 export default defineConfig({ resolve: { alias: { "@": path.resolve(__dirname, "src") } }, test: {
+    ...(localRun.maxWorkers ? { maxWorkers: localRun.maxWorkers } : {}),
     fsModuleCache: true,
     reporters: ["default", evalReporter()],
     // A larger young generation for every worker. The whole-page renders and the reasoning eval allocate a graph per

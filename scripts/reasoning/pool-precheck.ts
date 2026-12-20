@@ -1,5 +1,5 @@
 // Keep main local while deferring graph imports until after argument validation.
-export {};
+import { assertLocalCorpusScriptAllowed } from "../local-worker-guard";
 
 async function main() {
   const [flag, list, ...extra] = process.argv.slice(2);
@@ -7,6 +7,7 @@ async function main() {
     console.error("Usage: npx tsx scripts/reasoning/pool-precheck.ts --pmids <a,b,c>");
     return 2;
   }
+  assertLocalCorpusScriptAllowed("tsx scripts/reasoning/pool-precheck.ts");
   const pmids = new Set(list.split(","));
   const { poolFindings, ratioReview, unreadableNotes } = await import("./gate-diagnostics");
   const { argumentGraph, decisionModels } = await import("@/data/reasoning");

@@ -17,6 +17,7 @@ import { z } from "zod";
 import { PaperResultSchema } from "../src/lib/paper-result";
 import { PaperResultsV2Schema } from "../src/lib/paper-result-v2";
 import { migratePaper } from "../src/lib/paper-result-v2-migrate";
+import { assertLocalCorpusScriptAllowed } from "./local-worker-guard";
 import { paperContexts, readAllResults, readReviews } from "./migrate-paper-results-v2";
 
 /** A label that speaks of adverse events, adverse reactions, toxicity or complications as a whole, not one named event. */
@@ -112,6 +113,7 @@ export function expandSlices(args: string[]): string[] {
 }
 
 async function main() {
+  assertLocalCorpusScriptAllowed("tsx scripts/check-paper-result-reviews.ts");
   const args = expandSlices(process.argv.slice(2));
   if (args[0] === "--open") {
     for (const pmid of args.slice(1)) console.log(JSON.stringify(await openQuestions(pmid), null, 2));

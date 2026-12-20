@@ -55,8 +55,10 @@ or `packages/`. A filter of `.`, `src`, `scripts` or `packages`, or a bare word 
 path, counts as the whole suite. The refusal comes before any sandbox starts, exits 4 and prints one line
 saying how to name the files. `--gates all` runs validation, type checking and lint. Only the owner approves
 a whole-suite run, by setting `ONCO_FULL_SUITE_APPROVED=1` for that run, and the runner records the
-override in the trace's `meta.json`. An agent never sets it. On a Mac,
-[vitest-local-guard](../scripts/vitest-local-guard.ts) separately refuses broad local runs.
+override in the trace's `meta.json`. An agent never sets it. On a Mac, [vitest-local-guard](../scripts/vitest-local-guard.ts) and [local-worker-guard](../scripts/local-worker-guard.ts)
+refuse broad runs, heavy whole-corpus/render tests (`gates.test.ts` and the five render tests below),
+explicit `--maxWorkers` above 2, and concurrent local runs beyond the machine-wide cap of 2 workers across
+all worktrees (shared between Vitest and corpus-loading `tsx` scripts) or when macOS swap exceeds 16 GB.
 
 ## Running checks on Modal
 

@@ -2,7 +2,7 @@ import { useEffect, useState, type MouseEvent } from "react";
 import { createRoot } from "react-dom/client";
 import { ConvexProvider, ConvexReactClient, useAction, usePaginatedQuery, useQuery } from "convex/react";
 import { makeFunctionReference, type FunctionReference } from "convex/server";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import "@fontsource-variable/public-sans";
 import "@fontsource-variable/source-serif-4";
 import "./style.css";
@@ -10,7 +10,7 @@ import { evals } from "../evalData";
 import type { InspectedRunSummary } from "../EvalRunPage";
 import { Copier, Reader } from "./Reader";
 import { Cover, Matrix, Story } from "./Report";
-import { holdout, dev, date, runUrl } from "./model";
+import { holdout, dev, date, resolveLegacyEvalRedirect, runUrl } from "./model";
 
 const evalInspectRunResultsRef = makeFunctionReference<"action">(
   "evalInspect:runResults",
@@ -94,12 +94,7 @@ function Archive() {
       ) : !filtered.length ? (
         <p>No matching runs.</p>
       ) : null}
-      <p className="note">
-        Completed model comparisons with an archived report.{" "}
-        <a href="/evals?view=history">
-          All suites and interrupted runs <ArrowUpRight size={13} />
-        </a>
-      </p>
+      <p className="note">Completed model comparisons with an archived report.</p>
     </>
   );
 }
@@ -111,9 +106,9 @@ function Loading() {
   );
 }
 function Study({ path, q, change }: { path: string; q: URLSearchParams; change: (url: string) => void }) {
-  const report = path === "/review";
+  const report = path === "/evals";
 
-  const key = report ? holdout : path.slice("/review/".length);
+  const key = report ? holdout : path.slice("/evals/".length);
   const id = q.get("case") || undefined;
   const receipt = useReceipt(key);
   const selected = useReceipt(key, id);
@@ -142,10 +137,7 @@ function Study({ path, q, change }: { path: string; q: URLSearchParams; change: 
     return (
       <div className="intro">
         <h1>{id ? "Case unavailable" : "No public answers available"}</h1>
-        <a href={id ? path : "/review/runs"}>Back to {id ? "summary" : "runs"}</a> ·{" "}
-        <a href={"/evals/runs/" + encodeURIComponent(key)}>
-          Original record <ArrowUpRight size={13} />
-        </a>
+        <a href={id ? path : "/evals/runs"}>Back to {id ? "summary" : "runs"}</a>
       </div>
     );
   if (id && selected?.caseDetail)
@@ -166,46 +158,55 @@ function Study({ path, q, change }: { path: string; q: URLSearchParams; change: 
         <Cover />
       ) : (
         <div className="intro">
-          <a href="/review/runs">← All runs</a>
+          <a href="/evals/runs">← All runs</a>
           <h1>{detail?.run.mode || receipt.set || "Model comparison"}</h1>
           <p>
             {detail?.run.variant || receipt.model} · {detail && date(detail.run.at)} · {key.slice(0, 8)}
           </p>
           {[holdout, dev].includes(key) && (
-            <a href="/review">
+            <a href="/evals">
               Read report 01 <ArrowRight />
             </a>
           )}
         </div>
       )}
       <Matrix key={key} cases={receipt.cases} path={path} graphSkill={receipt.graphSkill} />
-      <a href={report ? runUrl(key) : "/evals/runs/" + key}>
-        {report ? (
-          <>
-            Open the holdout run <ArrowRight />
-          </>
-        ) : (
-          <>
-            Original run record <ArrowUpRight />
-          </>
-        )}
-      </a>
+      {report && (
+        <a href={runUrl(key)}>
+          Open the holdout run <ArrowRight />
+        </a>
+      )}
       {report && <Story />}
     </>
   );
 }
 function App() {
-  const [url, set] = useState(() => new URL(location.href));
+  const [url, set] = useState(() => {
+    const redirected = resolveLegacyEvalRedirect(location.href);
+    if (redirected) {
+      history.replaceState(null, "", redirected);
+      return new URL(redirected, location.origin);
+    }
+    return new URL(location.href);
+  });
   const path = url.pathname.replace(/\/$/, "");
   const id = url.searchParams.get("case");
   useEffect(() => {
-    const back = () => set(new URL(location.href));
+    const back = () => {
+      const redirected = resolveLegacyEvalRedirect(location.href);
+      if (redirected) {
+        history.replaceState(null, "", redirected);
+        set(new URL(redirected, location.origin));
+      } else {
+        set(new URL(location.href));
+      }
+    };
     window.addEventListener("popstate", back);
     return () => window.removeEventListener("popstate", back);
   }, []);
   useEffect(() => {
     document.title =
-      (id || (path === "/review" ? "Does the graph change the answer?" : "Evaluation runs")) + " · OnCo";
+      (id || (path === "/evals" ? "Does the graph change the answer?" : "Evaluation runs")) + " · OnCo";
   }, [path, id]);
   function change(to: string) {
     history.pushState(null, "", to);
@@ -222,7 +223,7 @@ function App() {
       e.shiftKey ||
       a.target ||
       a.origin !== location.origin ||
-      !a.pathname.startsWith("/review")
+      !a.pathname.startsWith("/evals")
     )
       return;
     e.preventDefault();
@@ -234,17 +235,17 @@ function App() {
     <div onClick={navigate}>
       <header>
         <nav>
-          <a href="/evidence" className="brand">
+          <a href="/" className="brand">
             <i aria-hidden="true" />
             OnCo
           </a>
           <div className="nav-links">
-            <a href="/evidence">Claims</a>
-            <a href="/evidence/decisions">Decisions</a>
-            <a href="/evidence/graph">Graph</a>
+            <a href="/claims">Claims</a>
+            <a href="/decisions">Decisions</a>
+            <a href="/graph">Graph</a>
             <a href="/entities">Entities</a>
-            <a href="/review" aria-current="page">
-              Evaluations
+            <a href="/evals" aria-current="page">
+              Evals
             </a>
           </div>
           <Copier key={url.href} value={url.href} title="Copy link" />
@@ -254,26 +255,23 @@ function App() {
         {!id && (
           <div className="review-subbar">
             <div className="switch" role="navigation" aria-label="Evaluations views">
-              <a href="/review" className="switch-link" aria-current={path === "/review" ? "page" : undefined}>
+              <a href="/evals" className="switch-link" aria-current={path === "/evals" ? "page" : undefined}>
                 Report
               </a>
-              <a href="/review/runs" className="switch-link" aria-current={path !== "/review" ? "page" : undefined}>
+              <a href="/evals/runs" className="switch-link" aria-current={path !== "/evals" ? "page" : undefined}>
                 Runs
               </a>
             </div>
           </div>
         )}
-        {path === "/review/runs" ? (
+        {path === "/evals/runs" ? (
           <Archive />
         ) : (
           <Study key={path + "/" + id} path={path} q={url.searchParams} change={change} />
         )}
       </main>
       <footer>
-        OnCo · Evaluations <span>Synthetic cases · Research only</span>
-        <a href="/evals">
-          Classic Explorer <ArrowUpRight size={14} />
-        </a>
+        OnCo · Evals <span>Synthetic cases · Research only</span>
       </footer>
     </div>
   );

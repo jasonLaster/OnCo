@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { caseUrl, citedLines, targetHref, totals, type Scenario } from "./model";
+import { caseUrl, citedLines, dev, holdout, plans, resolveLegacyEvalRedirect, runUrl, targetHref, totals, type Scenario } from "./model";
 import { Matrix } from "./Report";
 import { Reader } from "./Reader";
 const cases: Scenario[] = [
@@ -39,7 +39,7 @@ describe("Evaluation reader", () => {
         ],
       },
     ];
-    const html = renderToStaticMarkup(<Matrix cases={paired} path="/review" />);
+    const html = renderToStaticMarkup(<Matrix cases={paired} path="/evals" />);
     expect(html).toContain("Graph · Miss");
     expect(html).toContain("arm=guided-graph");
     expect(html).not.toMatch(/arm=full-graph|Reasoning|Sources|Unguided/);
@@ -48,19 +48,47 @@ describe("Evaluation reader", () => {
     expect(citedLines(" \r\n # Header\n\n  Highlight \n", [2, 4])).toEqual([{ n: 2, text: "Highlight" }]);
   });
   it("distinguishes exact targets from searches and routes entities/PMIDs to /entities", () => {
-    expect(targetHref({ claimId: "a&b", sliceId: "s" })).toBe("/evidence?claimId=a%26b&sliceId=s");
-    expect(targetHref({ sliceId: "s", modelId: "x" })).toBe("/evidence/decisions/s?decision=x");
+    expect(targetHref({ claimId: "a&b", sliceId: "s" })).toBe("/claims?claimId=a%26b&sliceId=s");
+    expect(targetHref({ sliceId: "s", modelId: "x" })).toBe("/decisions/s?decision=x");
     expect(targetHref({ pmid: "39282906" })).toBe("/entities/papers/39282906");
     expect(targetHref({ entityId: "keynote-522" })).toBe("/entities/id/keynote-522");
     expect(targetHref({ query: "tnbc" })).toBe("/entities?q=tnbc");
     expect(targetHref(undefined)).toBeUndefined();
   });
+  it("normalizes legacy /evals query params, /evals/runs/:key, /evals/reports, and /review/* to canonical /evals URLs", () => {
+    expect(runUrl(holdout)).toBe(`/evals/${holdout}`);
+    expect(
+      resolveLegacyEvalRedirect(
+        `https://onco.jlast.io/evals?suite=agent-ablation&set=holdout&run=${holdout}`,
+      ),
+    ).toBe(`/evals/${holdout}`);
+    expect(
+      resolveLegacyEvalRedirect(
+        `https://onco.jlast.io/evals?suite=agent-ablation&set=holdout&run=${holdout}&case=mcl-transplant&arm=guided-graph`,
+      ),
+    ).toBe(`/evals/${holdout}?case=mcl-transplant&arm=guided-graph`);
+    expect(resolveLegacyEvalRedirect("https://onco.jlast.io/evals?view=history")).toBe("/evals/runs");
+    expect(resolveLegacyEvalRedirect("https://onco.jlast.io/evals?suite=agent-ablation&set=complex&case=colon-duration")).toBe(
+      `/evals/${dev}?case=colon-duration`,
+    );
+    expect(resolveLegacyEvalRedirect("https://onco.jlast.io/evals?suite=agent-ablation&set=plans")).toBe(`/evals/${plans}`);
+    expect(resolveLegacyEvalRedirect("https://onco.jlast.io/evals?suite=agent-ablation&set=holdout")).toBe("/evals");
+    expect(resolveLegacyEvalRedirect(`https://onco.jlast.io/evals/runs/${holdout}`)).toBe(`/evals/${holdout}`);
+    expect(resolveLegacyEvalRedirect("https://onco.jlast.io/evals/reports/report-1")).toBe("/evals");
+    expect(resolveLegacyEvalRedirect("https://onco.jlast.io/review?case=q&arm=bare")).toBe("/evals?case=q&arm=bare");
+    expect(resolveLegacyEvalRedirect("https://onco.jlast.io/review/runs")).toBe("/evals/runs");
+    expect(resolveLegacyEvalRedirect(`https://onco.jlast.io/review/${holdout}`)).toBe(`/evals/${holdout}`);
+    expect(resolveLegacyEvalRedirect("https://onco.jlast.io/evals")).toBeNull();
+    expect(resolveLegacyEvalRedirect("https://onco.jlast.io/evals?case=mcl-transplant")).toBeNull();
+    expect(resolveLegacyEvalRedirect("https://onco.jlast.io/evals/runs")).toBeNull();
+    expect(resolveLegacyEvalRedirect(`https://onco.jlast.io/evals/${holdout}`)).toBeNull();
+  });
   it("links each question and each answer independently", () => {
-    const html = renderToStaticMarkup(<Matrix cases={cases} path="/review" />);
-    expect(html).toContain('href="/review?case=q"');
-    expect(html).toContain('href="/review?case=q&amp;arm=bare"');
-    expect(caseUrl("/review", "q 1", "bare", "paper-rag")).toBe(
-      "/review?case=q+1&arm=bare&compare=paper-rag",
+    const html = renderToStaticMarkup(<Matrix cases={cases} path="/evals" />);
+    expect(html).toContain('href="/evals?case=q"');
+    expect(html).toContain('href="/evals?case=q&amp;arm=bare"');
+    expect(caseUrl("/evals", "q 1", "bare", "paper-rag")).toBe(
+      "/evals?case=q+1&arm=bare&compare=paper-rag",
     );
   });
   it("renders archived Markdown without remote images or injected markup", () => {
@@ -77,7 +105,7 @@ describe("Evaluation reader", () => {
       ],
     };
     const html = renderToStaticMarkup(
-      <Reader cases={cases} item={item} path="/review" q={new URLSearchParams()} change={() => {}} />,
+      <Reader cases={cases} item={item} path="/evals" q={new URLSearchParams()} change={() => {}} />,
     );
     expect(html).toContain("<strong>Strong</strong>");
     expect(html).not.toMatch(/<script|<img/);
@@ -117,7 +145,7 @@ describe("Evaluation reader", () => {
       <Reader
         cases={cases}
         item={item}
-        path="/review"
+        path="/evals"
         q={new URLSearchParams("view=Grading")}
         change={() => {}}
       />,
@@ -163,7 +191,7 @@ it("shows ranked search results, filters and only successful later opens in this
     <Reader
       cases={cases}
       item={item}
-      path="/review"
+      path="/evals"
       q={new URLSearchParams("view=Tools")}
       change={() => {}}
     />,
@@ -178,7 +206,7 @@ it("shows ranked search results, filters and only successful later opens in this
     "Opened at step 4",
     "No matches",
     "Results unavailable",
-    "/evidence?claimId=a%26b",
+    "/claims?claimId=a%26b",
   ])
     expect(html).toContain(text);
   expect(html).not.toMatch(/Opened at step [13]|claimId=m|catalog\?q=my|entities\?q=my/);
@@ -220,7 +248,7 @@ it("routes reference set PMIDs and readIds to /entities instead of Classic /cata
       cases={cases}
       item={item}
       input={{ id: "q", title: "Question?", group: "Test", records: ["PMID 39282906", "keynote-522"] }}
-      path="/review"
+      path="/evals"
       q={new URLSearchParams("view=Grading")}
       change={() => {}}
     />,
@@ -233,7 +261,7 @@ it("routes reference set PMIDs and readIds to /entities instead of Classic /cata
     <Reader
       cases={cases}
       item={item}
-      path="/review"
+      path="/evals"
       q={new URLSearchParams("view=Tools")}
       change={() => {}}
     />,
@@ -276,13 +304,13 @@ it("links draft decisions to the session and public premises to Explorer", () =>
     <Reader
       cases={cases}
       item={item}
-      path="/review"
+      path="/evals"
       q={new URLSearchParams("view=Tools")}
       change={() => {}}
     />,
   );
   expect(html).toContain("draft-inference · step 1");
-  expect(html).toContain("/evidence?claimId=source");
+  expect(html).toContain("/claims?claimId=source");
   expect(html).toContain("Session draft · Unreviewed");
   expect(html).toContain("Open patient questions (1)");
   expect(html).toContain("Ask · Team");
@@ -293,7 +321,7 @@ it("links draft decisions to the session and public premises to Explorer", () =>
 
 it("distinguishes graph access and private drafts on one-question receipts", () => {
   const paired = [{...cases[0]!,category:"One question",arms:["entities","full-graph","read-graph"].map(arm=>({...cases[0]!.arms[0]!,arm}))}];
-  const html = renderToStaticMarkup(<Matrix cases={paired} path="/review" graphSkill />);
+  const html = renderToStaticMarkup(<Matrix cases={paired} path="/evals" graphSkill />);
   expect(html).toContain("How one question is graded");
   expect(html).toContain("Graph · Miss");
   expect(html).toContain("Drafts · Miss");

@@ -67,14 +67,23 @@ describe("Explorer build id", () => {
 
   it("keeps /build-id.txt out of the SPA rewrite and serves it as uncached plain text", () => {
     const vercel = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8")) as {
+      redirects: { source: string; destination: string; permanent?: boolean }[];
       rewrites: { source: string; destination: string }[];
       headers: { source: string; headers: { key: string; value: string }[] }[];
     };
     const spa = vercel.rewrites.find(r => r.destination === "/index.html")!;
     const matches = (path: string) => new RegExp(`^${spa.source}$`).test(path);
     expect(matches("/build-id.txt")).toBe(false);
-    expect(matches("/claims")).toBe(true);
-    expect(matches("/ask")).toBe(true);
+    expect(matches("/unknown-route")).toBe(true);
+    expect(vercel.rewrites.find(r => r.source === "/")?.destination).toBe("/api/ssr?__ssr_path=/");
+    expect(vercel.rewrites.find(r => r.source === "/claims")?.destination).toBe("/api/ssr?__ssr_path=/claims");
+    expect(vercel.rewrites.find(r => r.source === "/decisions")?.destination).toBe("/api/ssr?__ssr_path=/decisions");
+    expect(vercel.rewrites.find(r => r.source === "/graph")?.destination).toBe("/api/ssr?__ssr_path=/graph");
+    expect(vercel.rewrites.find(r => r.source === "/entities")?.destination).toBe("/api/ssr?__ssr_path=/entities");
+    expect(vercel.rewrites.find(r => r.source === "/evals" && r.destination === "/evals.html")).toBeTruthy();
+    expect(vercel.redirects.find(r => r.source === "/review")?.destination).toBe("/evals");
+    expect(vercel.redirects.find(r => r.source === "/evidence")?.destination).toBe("/claims");
+    expect(vercel.redirects.find(r => r.source === "/catalog")?.destination).toBe("/entities");
     const headers = vercel.headers.find(h => h.source === "/build-id.txt")!.headers;
     expect(headers).toContainEqual({ key: "Cache-Control", value: "no-store" });
     expect(headers.find(h => h.key === "Content-Type")?.value).toMatch(/^text\/plain/);
@@ -82,17 +91,25 @@ describe("Explorer build id", () => {
 });
 
 describe("Explorer public reports", () => {
-  it("serves the ADC review at its permanent address and leaves Explorer routes alone", () => {
+  it("serves the ADC review at its permanent address and routes legacy tools separately from unified SSR routes", () => {
     const { rewrites } = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8")) as {
-      rewrites: { source: string; destination: string }[];
+      rewrites: { source: string; destination: string; has?: unknown[] }[];
     };
-    const matches = (path: string) => rewrites.filter(r => new RegExp("^" + r.source + "$").test(path));
+    const pathOnly = rewrites.filter(r => !r.has);
+    const matches = (path: string) =>
+      pathOnly.filter(r => {
+        const rx = r.source.replace(/:[a-zA-Z0-9_]+\*/g, ".*").replace(/:[a-zA-Z0-9_]+/g, "[^/]+");
+        return new RegExp("^" + rx + "$").test(path);
+      });
     for (const path of ["/reports/targets", "/reports/targets/"]) {
       expect(matches(path).map(r => r.destination)).toEqual(["/reports/targets.html"]);
     }
     expect(matches("/reports/targets.html")).toEqual([]);
-    for (const path of ["/", "/reports/targets-other", "/research", "/claims", "/ask"]) {
-      expect(matches(path).map(r => r.destination)).toEqual(["/index.html"]);
-    }
+    expect(matches("/")[0]?.destination).toBe("/api/ssr?__ssr_path=/");
+    expect(matches("/claims")[0]?.destination).toBe("/api/ssr?__ssr_path=/claims");
+    expect(matches("/evals")[0]?.destination).toBe("/evals.html");
+    expect(matches("/research")[0]?.destination).toBe("/legacy.html");
+    expect(matches("/ask")[0]?.destination).toBe("/legacy.html");
+    expect(matches("/reports/targets-other").map(r => r.destination)).toEqual(["/index.html"]);
   });
 });

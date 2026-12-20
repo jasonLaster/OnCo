@@ -4,7 +4,44 @@ export type Scenario = NonNullable<InspectedRunSummary["cases"]>[number];
 export const holdout = "e2db2134b1ef9d622e146b0a83ec334ef839d66d3c364fea9e1212f199deab30";
 export const dev = "62ce620f3567e3d07125afbb2eacc8c33535afcb28687e1627e9902b11104db1";
 export const plans = "74b4e53f97974c4382efa1a6ebf5083447b59096b605ed9612ce9155d173eebd";
-export const runUrl = (key: string) => "/review/" + key;
+export const runUrl = (key: string) => "/evals/" + key;
+
+const READER_QUERY_KEYS = ["case", "arm", "compare", "view"] as const;
+
+/** Maps legacy /review/*, /evals/runs/:key, /evals/reports*, and /evals?suite=...&run=... URLs to canonical /evals paths. */
+export function resolveLegacyEvalRedirect(rawUrl: string): string | null {
+  const url = new URL(rawUrl, "https://onco.jlast.io");
+  const clean = url.pathname.replace(/\/+$/, "") || "/";
+  const kept = new URLSearchParams();
+  for (const k of READER_QUERY_KEYS) {
+    const v = url.searchParams.get(k);
+    if (v && !(k === "view" && v === "history")) kept.set(k, v);
+  }
+  const suffix = kept.size ? "?" + kept.toString() : "";
+
+  if (clean === "/review") return "/evals" + suffix;
+  if (clean === "/review/runs") return "/evals/runs";
+  if (clean.startsWith("/review/")) return "/evals/" + clean.slice("/review/".length) + suffix;
+  if (clean.startsWith("/evals/runs/")) return "/evals/" + clean.slice("/evals/runs/".length) + suffix;
+  if (clean === "/evals/reports" || clean.startsWith("/evals/reports/")) return "/evals";
+
+  if (clean === "/evals") {
+    const run = url.searchParams.get("run")?.trim();
+    if (run) return "/evals/" + encodeURIComponent(run) + suffix;
+    if (url.searchParams.get("view") === "history") return "/evals/runs";
+    const set = url.searchParams.get("set")?.trim();
+    if (set) {
+      if (set === "complex") return "/evals/" + dev + suffix;
+      if (set === "plans") return "/evals/" + plans + suffix;
+      if (set === "holdout") return "/evals" + suffix;
+      return kept.size ? "/evals" + suffix : "/evals/runs";
+    }
+    if (url.searchParams.has("suite") || url.searchParams.has("grade")) {
+      return "/evals" + suffix;
+    }
+  }
+  return null;
+}
 export function caseUrl(path: string, id: string, arm?: string, compare?: string) {
   const q = new URLSearchParams({ case: id });
   if (arm) q.set("arm", arm);

@@ -10,7 +10,7 @@ import { ArgumentFlow } from "./GraphView";
 import { LedgerList } from "./Ledger";
 import { Inspector } from "./Inspector";
 import { ArticleContent } from "./ArticleView";
-import { classicEntityHref, entitiesHref, entityHref } from "./links";
+import { entitiesHref, entityHref } from "./links";
 import {
   buildEvidencePath,
   buildEvidenceUrl,
@@ -107,11 +107,14 @@ describe("Evidence reader model", () => {
     expect(args.hasConflict).toBe(true);
     expect(args.cancer).toBe("breast-cancer");
 
+    const legacy = parseEvidenceParams(new URLSearchParams("claimKey=breast-tnbc/k522-efs"));
+    expect(legacy.claim).toBe("breast-tnbc/k522-efs");
+
     const next = buildEvidenceUrl(new URLSearchParams("cancer=breast-cancer&focus=contested"), {
       focus: undefined,
       claim: "breast-tnbc/k522-efs",
     });
-    expect(next).toBe("/evidence?cancer=breast-cancer&claim=breast-tnbc%2Fk522-efs");
+    expect(next).toBe("/claims?cancer=breast-cancer&claim=breast-tnbc%2Fk522-efs");
   });
 
   it("derives standing, overline and headline figure accurately", () => {
@@ -199,7 +202,7 @@ describe("Evidence reader rendering", () => {
         onUpdate={() => {}}
       />,
     );
-    expect(html).toContain('href="/evidence?claim=breast-tnbc%2Fk522-efs"');
+    expect(html).toContain('href="/claims?claim=breast-tnbc%2Fk522-efs"');
     expect(html).toContain("Pembrolizumab added to neoadjuvant chemotherapy");
     expect(html).toContain("Direct evidence");
     expect(html).toContain("Decision");
@@ -390,7 +393,17 @@ describe("Evidence reader rendering", () => {
     expect(html).toContain("Matched in Abstract");
   });
 
-  it("parses unified /evidence paths for claims, decisions, and graph views", () => {
+  it("parses canonical top-level and legacy /evidence paths for claims, decisions, and graph views", () => {
+    expect(parseEvidencePath("/")).toEqual({ view: "claims", sliceId: "" });
+    expect(parseEvidencePath("/claims")).toEqual({ view: "claims", sliceId: "" });
+    expect(parseEvidencePath("/decisions/dlbcl-treatment")).toEqual({
+      view: "decisions",
+      sliceId: "dlbcl-treatment",
+    });
+    expect(parseEvidencePath("/graph/breast-tnbc")).toEqual({
+      view: "graph",
+      sliceId: "breast-tnbc",
+    });
     expect(parseEvidencePath("/evidence")).toEqual({ view: "claims", sliceId: "" });
     expect(parseEvidencePath("/evidence/decisions/dlbcl-treatment")).toEqual({
       view: "decisions",
@@ -401,10 +414,10 @@ describe("Evidence reader rendering", () => {
       sliceId: "breast-tnbc",
     });
     expect(buildEvidencePath("decisions", "dlbcl-treatment", { decision: "d1", claim: "c1" })).toBe(
-      "/evidence/decisions/dlbcl-treatment?decision=d1&claim=c1",
+      "/decisions/dlbcl-treatment?decision=d1&claim=c1",
     );
     expect(buildEvidencePath("graph", "breast-tnbc", { claim: "k522-efs" })).toBe(
-      "/evidence/graph/breast-tnbc?claim=k522-efs",
+      "/graph/breast-tnbc?claim=k522-efs",
     );
   });
 
@@ -446,8 +459,8 @@ describe("Evidence reader rendering", () => {
         highlightClaimId="dlbcl-polarix-pfs"
       />,
     );
-    expect(html).toContain('href="/evidence?claimId=dlbcl-polarix-pfs&amp;sliceId=dlbcl-treatment"');
-    expect(html).toContain('href="/evidence/graph/dlbcl-treatment?claim=dlbcl-polarix-pfs"');
+    expect(html).toContain('href="/claims?claimId=dlbcl-polarix-pfs&amp;sliceId=dlbcl-treatment"');
+    expect(html).toContain('href="/graph/dlbcl-treatment?claim=dlbcl-polarix-pfs"');
     expect(html).toContain("First-line DLBCL treatment");
     expect(html).toContain("Pola-R-CHP");
     expect(html).toContain("Arguments for (1)");
@@ -499,8 +512,8 @@ describe("Evidence reader rendering", () => {
         decisionsLoading={false}
       />,
     );
-    expect(flowHtml).toContain('href="/evidence?claim=breast-tnbc%2Fk522-efs"');
-    expect(flowHtml).toContain('href="/evidence/decisions/breast-tnbc?decision=tnbc-early&amp;claim=k522-efs"');
+    expect(flowHtml).toContain('href="/claims?claim=breast-tnbc%2Fk522-efs"');
+    expect(flowHtml).toContain('href="/decisions/breast-tnbc?decision=tnbc-early&amp;claim=k522-efs"');
     expect(flowHtml).toContain("01 / Upstream");
     expect(flowHtml).toContain("02 / Claim");
     expect(flowHtml).toContain("03 / Downstream");
@@ -592,7 +605,6 @@ describe("Evidence reader rendering", () => {
     expect(entitiesHref("payloads")).toBe("/entities/payloads");
     expect(entityHref("keynote-522", "trial")).toBe("/entities/trials/keynote-522");
     expect(entityHref("keynote-522")).toBe("/entities/id/keynote-522");
-    expect(classicEntityHref("keynote-522")).toBe("/entity/keynote-522");
 
     expect(kindSlug("paper")).toBe("papers");
     expect(kindFromSlug("key-papers")).toBe("paper");
@@ -701,7 +713,7 @@ describe("Evidence reader rendering", () => {
     expect(targetHtml).toContain("HGNC:3430");
     expect(targetHtml).toContain("55-65%");
     expect(targetHtml).toContain("/entities/drugs/trastuzumab-deruxtecan");
-    expect(targetHtml).toContain("/evidence?target=her2");
+    expect(targetHtml).toContain("/claims?target=her2");
 
     // Cancer dossier Standard of Care tab
     const cancerDetail: EntityDetail = {

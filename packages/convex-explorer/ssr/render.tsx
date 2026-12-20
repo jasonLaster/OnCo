@@ -111,7 +111,7 @@ export async function renderEvidenceSsr(opts: {
     title: "Claims & Evidence · OnCo",
     description:
       "Inspect structured oncology claims, primary clinical estimates, verbatim source passages, and open objections.",
-    canonicalPath: url.pathname,
+    canonicalPath: url.pathname === "/" ? "/" : "/claims",
   };
   let fetchedPrimary = false;
 
@@ -223,7 +223,7 @@ export async function renderEvidenceSsr(opts: {
           meta = {
             title: `${activeSlice.title} · Clinical Decisions · OnCo`,
             description: `Structured clinical decision models and cited arguments for ${activeSlice.title}.`,
-            canonicalPath: `/evidence/decisions/${encodeURIComponent(activeSlice.id)}`,
+            canonicalPath: `/decisions/${encodeURIComponent(activeSlice.id)}`,
           };
         }
       }
@@ -297,7 +297,7 @@ export async function renderEvidenceSsr(opts: {
           meta = {
             title: `${slice.title} · Reasoning Graph · OnCo`,
             description: `Explore upstream evidence, claims, objections, and downstream clinical decisions for ${slice.title}.`,
-            canonicalPath: `/evidence/graph/${encodeURIComponent(slice.id)}`,
+            canonicalPath: `/graph/${encodeURIComponent(slice.id)}`,
           };
         }
       }
@@ -335,7 +335,7 @@ export async function renderEvidenceSsr(opts: {
         meta = {
           title: `${selected.statement.slice(0, 64)} · OnCo Evidence`,
           description: selected.statement,
-          canonicalPath: `/evidence?claim=${encodeURIComponent(selected.key)}`,
+          canonicalPath: `/claims?claim=${encodeURIComponent(selected.key)}`,
         };
       }
     }

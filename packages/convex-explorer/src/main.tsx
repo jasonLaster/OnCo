@@ -65,6 +65,31 @@ function Header({ page }: { page: Page }) {
   }, [dark]);
   return (
     <header>
+      <div
+        role="status"
+        style={{
+          background: "#f4f2ec",
+          borderBottom: "1px solid #d9d9de",
+          color: "#222",
+          fontSize: "13px",
+          padding: "8px 16px",
+          textAlign: "center",
+        }}
+      >
+        Legacy Explorer (deprecated) — use the unified{" "}
+        <a href="/claims" style={{ color: "#203feb", textDecoration: "underline" }}>
+          Claims
+        </a>
+        ,{" "}
+        <a href="/entities" style={{ color: "#203feb", textDecoration: "underline" }}>
+          Entities
+        </a>
+        , and{" "}
+        <a href="/evals" style={{ color: "#203feb", textDecoration: "underline" }}>
+          Evals
+        </a>{" "}
+        reader.
+      </div>
       <div className="shell bar">
         <a className="brand" href="/">
           <Network size={26} />

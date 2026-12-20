@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-const evidenceHtmlPath = resolve(import.meta.dirname, "dist/evidence.html");
+const evidenceHtmlPath = resolve(import.meta.dirname, "dist/index.html");
 const evidenceHtmlTemplate = readFileSync(evidenceHtmlPath, "utf8");
 const convexUrl = process.env.VITE_CONVEX_URL || "https://expert-gazelle-103.convex.cloud";
 

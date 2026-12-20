@@ -25,6 +25,17 @@ export interface EvidenceRoute {
 
 export function parseEvidencePath(pathname: string): EvidenceRoute {
   const clean = pathname.replace(/\/+$/, "");
+  if (!clean || clean === "/claims" || clean.startsWith("/claims/")) {
+    return { view: "claims", sliceId: "" };
+  }
+  if (clean === "/decisions" || clean.startsWith("/decisions/")) {
+    const rest = clean.replace(/^\/decisions\/?/, "");
+    return { view: "decisions", sliceId: rest ? decodeURIComponent(rest) : "" };
+  }
+  if (clean === "/graph" || clean.startsWith("/graph/")) {
+    const rest = clean.replace(/^\/graph\/?/, "");
+    return { view: "graph", sliceId: rest ? decodeURIComponent(rest) : "" };
+  }
   if (clean === "/entities" || clean.startsWith("/entities/")) {
     const rest = clean.replace(/^\/entities\/?/, "");
     if (!rest) return { view: "entities", sliceId: "", entityKind: "", entityId: "" };
@@ -63,8 +74,10 @@ export function buildEvidencePath(
 ): string {
   const base =
     view === "claims"
-      ? "/evidence"
-      : `/evidence/${view}${sliceId ? "/" + encodeURIComponent(sliceId) : ""}`;
+      ? "/claims"
+      : view === "entities"
+        ? "/entities"
+        : `/${view}${sliceId ? "/" + encodeURIComponent(sliceId) : ""}`;
   const q = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) {
     if (v) q.set(k, v);
@@ -133,7 +146,7 @@ export function parseEvidenceParams(params: URLSearchParams): EvidenceQueryState
     sliceId: params.get("sliceId") ?? "",
     sort,
     offset,
-    claim: params.get("claim") ?? "",
+    claim: params.get("claim") ?? params.get("claimKey") ?? "",
     claimId: params.get("claimId") ?? "",
     tab,
     full: params.get("mode") === "full",
@@ -147,12 +160,13 @@ export function buildEvidenceUrl(
   changes: Record<string, string | undefined>,
 ): string {
   const next = new URLSearchParams(current);
+  if ("claim" in changes) next.delete("claimKey");
   for (const [key, value] of Object.entries(changes)) {
     if (!value) next.delete(key);
     else next.set(key, value);
   }
   const qs = next.toString();
-  return qs ? "/evidence?" + qs : "/evidence";
+  return qs ? "/claims?" + qs : "/claims";
 }
 
 export function searchArgsFromState(state: EvidenceQueryState): ClaimSearchArgs {

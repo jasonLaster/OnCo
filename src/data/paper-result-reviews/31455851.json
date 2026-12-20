@@ -1,0 +1,41 @@
+{
+  "pmid": "31455851",
+  "reviewedBy": "gemini-4-neon",
+  "groups": {
+    "IGHV mutated": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "IGHV"
+    },
+    "IGHV unmutated": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "IGHV"
+    }
+  },
+  "endpoints": {
+    "Grade 3 or higher infusion-related reactions (AESI)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "AESI/AEPI (basket terms) included neutropenia (any grade, 77.9%, grade ≥ 3, 70.7%), IRRs (any grade, 69.3%; grade ≥ 3, 19.3% [Supplementary Table S3]), infections (any grade, 56.4%, grade ≥ 3, 15.7%)"
+    },
+    "Grade 3 or higher infections (AESI)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "AESI/AEPI (basket terms) included neutropenia (any grade, 77.9%, grade ≥ 3, 70.7%), IRRs (any grade, 69.3%; grade ≥ 3, 19.3% [Supplementary Table S3]), infections (any grade, 56.4%, grade ≥ 3, 15.7%)"
+    },
+    "Grade 3 or higher neutropenia (preferred term)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In total, 87.1% of patients experienced grade ≥ 3 AEs (Table 2), the most common of which (affecting >5% of patients) were neutropenia (67.1%), thrombocytopenia (17.1%), anemia (10.7%), leukopenia (7.9%), febrile neutropenia (7.1%), and pneumonia (5.7%)."
+    },
+    "Grade 3 or higher thrombocytopenia (preferred term)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "In total, 87.1% of patients experienced grade ≥ 3 AEs (Table 2), the most common of which (affecting >5% of patients) were neutropenia (67.1%), thrombocytopenia (17.1%), anemia (10.7%), leukopenia (7.9%), febrile neutropenia (7.1%), and pneumonia (5.7%)."
+    },
+    "Fatal adverse events": {
+      "decision": "none"
+    }
+  }
+}

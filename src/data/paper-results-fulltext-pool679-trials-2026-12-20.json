@@ -1,0 +1,1928 @@
+{
+  "31455851": [
+    {
+      "id": "31455851-grade3-ae",
+      "cohort": "p679-green-gfc",
+      "endpoint": "Grade 3 or higher adverse events",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "population": "GREEN G-FC subgroup: previously untreated, fit patients with chronic lymphocytic leukemia (n=140)",
+      "assessment": "Safety population (NCI-CTCAE v4.0), median observation time 25.6 months (data cutoff December 29, 2016)",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "nAnalysed": 140,
+      "groups": [
+        {
+          "group": "Obinutuzumab plus fludarabine and cyclophosphamide",
+          "numerator": 122,
+          "denominator": 140,
+          "percent": 87.1
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Number (%) of patients reporting AEs (n = 140)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Grade ≥ 3 AEs by preferred term (reported by ≥2% of patients)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7214269/",
+        "location": "Table 2, Grade ≥ 3 AEs by preferred term",
+        "text": "Any | 122 (87.1)"
+      }
+    },
+    {
+      "id": "31455851-sae",
+      "cohort": "p679-green-gfc",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "population": "GREEN G-FC subgroup: previously untreated, fit patients with chronic lymphocytic leukemia (n=140)",
+      "assessment": "Safety population (NCI-CTCAE v4.0), median observation time 25.6 months (data cutoff December 29, 2016)",
+      "nAnalysed": 140,
+      "groups": [
+        {
+          "group": "Obinutuzumab plus fludarabine and cyclophosphamide",
+          "numerator": 59,
+          "denominator": 140,
+          "percent": 42.1
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Number (%) of patients reporting AEs (n = 140)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7214269/",
+        "location": "Table 2, SAEs by preferred term",
+        "text": "Any | 59 (42.1)"
+      }
+    },
+    {
+      "id": "31455851-ae-discontinuation",
+      "cohort": "p679-green-gfc",
+      "endpoint": "Treatment discontinuation due to adverse events",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "population": "GREEN G-FC subgroup: previously untreated, fit patients with chronic lymphocytic leukemia (n=140)",
+      "assessment": "Premature discontinuation of G-FC treatment due to adverse events, safety population",
+      "nAnalysed": 140,
+      "groups": [
+        {
+          "group": "Obinutuzumab plus fludarabine and cyclophosphamide",
+          "numerator": 14,
+          "denominator": 140,
+          "percent": 10.0
+        }
+      ],
+      "context": {
+        "location": "Results › Patients",
+        "text": "Both the ITT and safety populations in this analysis comprised 140 fit patients with previously untreated CLL; all patients received G-FC treatment."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7214269/",
+        "location": "Results › Safety",
+        "text": "Fourteen patients (10.0%) discontinued G-FC treatment prematurely because of AEs, most common AESI/AEPI were neutropenia (3.6%; n = 5), thrombocytopenia (2.1%; n = 3), or infections (1.4%; n = 2)."
+      }
+    },
+    {
+      "id": "31455851-grade3-irr",
+      "cohort": "p679-green-gfc",
+      "endpoint": "Grade 3 or higher infusion-related reactions (AESI)",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "population": "GREEN G-FC subgroup: previously untreated, fit patients with chronic lymphocytic leukemia (n=140)",
+      "assessment": "Adverse events of special interest (basket terms), safety population",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "nAnalysed": 140,
+      "groups": [
+        {
+          "group": "Obinutuzumab plus fludarabine and cyclophosphamide",
+          "numerator": 27,
+          "denominator": 140,
+          "percent": 19.3
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Number (%) of patients reporting AEs (n = 140)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Grade ≥ 3 AESI/AEPI (basket terms)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7214269/",
+        "location": "Table 2, Grade ≥ 3 AESI/AEPI (basket terms)",
+        "text": "IRRs † | 27 (19.3)"
+      }
+    },
+    {
+      "id": "31455851-grade3-infections",
+      "cohort": "p679-green-gfc",
+      "endpoint": "Grade 3 or higher infections (AESI)",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "population": "GREEN G-FC subgroup: previously untreated, fit patients with chronic lymphocytic leukemia (n=140)",
+      "assessment": "Adverse events of special interest (MedDRA SOC infections and infestations), safety population",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "nAnalysed": 140,
+      "groups": [
+        {
+          "group": "Obinutuzumab plus fludarabine and cyclophosphamide",
+          "numerator": 22,
+          "denominator": 140,
+          "percent": 15.7
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Number (%) of patients reporting AEs (n = 140)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Grade ≥ 3 AESI/AEPI (basket terms)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7214269/",
+        "location": "Table 2, Grade ≥ 3 AESI/AEPI (basket terms)",
+        "text": "Infections § | 22 (15.7)"
+      }
+    },
+    {
+      "id": "31455851-grade3-neutropenia",
+      "cohort": "p679-green-gfc",
+      "endpoint": "Grade 3 or higher neutropenia (preferred term)",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "population": "GREEN G-FC subgroup: previously untreated, fit patients with chronic lymphocytic leukemia (n=140)",
+      "assessment": "Grade 3 or higher adverse events by preferred term, safety population",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "nAnalysed": 140,
+      "groups": [
+        {
+          "group": "Obinutuzumab plus fludarabine and cyclophosphamide",
+          "numerator": 94,
+          "denominator": 140,
+          "percent": 67.1
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Number (%) of patients reporting AEs (n = 140)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Grade ≥ 3 AEs by preferred term (reported by ≥2% of patients)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7214269/",
+        "location": "Table 2, Grade ≥ 3 AEs by preferred term",
+        "text": "Neutropenia | 94 (67.1)"
+      }
+    },
+    {
+      "id": "31455851-grade3-thrombocytopenia",
+      "cohort": "p679-green-gfc",
+      "endpoint": "Grade 3 or higher thrombocytopenia (preferred term)",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "population": "GREEN G-FC subgroup: previously untreated, fit patients with chronic lymphocytic leukemia (n=140)",
+      "assessment": "Grade 3 or higher adverse events by preferred term, safety population",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "nAnalysed": 140,
+      "groups": [
+        {
+          "group": "Obinutuzumab plus fludarabine and cyclophosphamide",
+          "numerator": 24,
+          "denominator": 140,
+          "percent": 17.1
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Number (%) of patients reporting AEs (n = 140)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Grade ≥ 3 AEs by preferred term (reported by ≥2% of patients)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7214269/",
+        "location": "Table 2, Grade ≥ 3 AEs by preferred term",
+        "text": "Thrombocytopenia | 24 (17.1)"
+      }
+    },
+    {
+      "id": "31455851-fatal-ae",
+      "cohort": "p679-green-gfc",
+      "endpoint": "Fatal adverse events",
+      "endpointType": "safety",
+      "kind": "event-count",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "population": "GREEN G-FC subgroup: previously untreated, fit patients with chronic lymphocytic leukemia (n=140)",
+      "nAnalysed": 140,
+      "groups": [
+        {
+          "group": "Obinutuzumab plus fludarabine and cyclophosphamide",
+          "events": 4
+        }
+      ],
+      "context": {
+        "location": "Results › Patients",
+        "text": "Both the ITT and safety populations in this analysis comprised 140 fit patients with previously untreated CLL; all patients received G-FC treatment."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7214269/",
+        "location": "Results › Safety",
+        "text": "There were four AEs leading to death (one case each of sepsis, second malignancy [acute myeloid leukemia], pneumonia, and unexplained death) (Supplementary Table S4); three of the four patients who died had previously discontinued treatment due to AEs."
+      }
+    },
+    {
+      "id": "31455851-orr",
+      "cohort": "p679-green-gfc",
+      "endpoint": "Overall response rate at final response assessment",
+      "endpointType": "surrogate",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "single-group",
+      "population": "GREEN G-FC subgroup: previously untreated, fit patients with chronic lymphocytic leukemia (n=140)",
+      "assessment": "Investigator-assessed per iwCLL criteria at final response assessment (~3 months after last dose), ITT population",
+      "nAnalysed": 140,
+      "groups": [
+        {
+          "group": "Obinutuzumab plus fludarabine and cyclophosphamide",
+          "numerator": 126,
+          "denominator": 140,
+          "percent": 90.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 83.8,
+            "upper": 94.4
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "n (%) [95% CI] | All patients (n = 140)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7214269/",
+        "location": "Table 3, ORR",
+        "text": "ORR | 126 (90.0) [83.8–94.4]"
+      }
+    },
+    {
+      "id": "31455851-cr",
+      "cohort": "p679-green-gfc",
+      "endpoint": "Complete response rate at final response assessment",
+      "endpointType": "surrogate",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "single-group",
+      "population": "GREEN G-FC subgroup: previously untreated, fit patients with chronic lymphocytic leukemia (n=140)",
+      "assessment": "Investigator-assessed confirmed CR (excluding CRi) at final response assessment, ITT population",
+      "nAnalysed": 140,
+      "groups": [
+        {
+          "group": "Obinutuzumab plus fludarabine and cyclophosphamide",
+          "numerator": 37,
+          "denominator": 140,
+          "percent": 26.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 19.3,
+            "upper": 34.5
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "n (%) [95% CI] | All patients (n = 140)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7214269/",
+        "location": "Table 3, CR",
+        "text": "CR | 37 (26.4) [19.3–34.5]"
+      }
+    },
+    {
+      "id": "31455851-cr-cri",
+      "cohort": "p679-green-gfc",
+      "endpoint": "Complete response including CRi at final response assessment",
+      "endpointType": "surrogate",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "single-group",
+      "population": "GREEN G-FC subgroup: previously untreated, fit patients with chronic lymphocytic leukemia (n=140)",
+      "assessment": "Investigator-assessed CR plus CRi at final response assessment, ITT population",
+      "nAnalysed": 140,
+      "groups": [
+        {
+          "group": "Obinutuzumab plus fludarabine and cyclophosphamide",
+          "percent": 46.4
+        }
+      ],
+      "context": {
+        "location": "Results › Patients",
+        "text": "Both the ITT and safety populations in this analysis comprised 140 fit patients with previously untreated CLL; all patients received G-FC treatment."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7214269/",
+        "location": "Results › Response rate at final response assessment",
+        "text": "ORR at the final response assessment was 90.0% (95% CI: 83.8‒94.4), with 46.4% of patients achieving a CR (including CRi) and 43.6% of patients achieving a PR (Table 3)."
+      }
+    },
+    {
+      "id": "31455851-mrd-pb-itt",
+      "cohort": "p679-green-gfc",
+      "endpoint": "Minimal residual disease negativity in peripheral blood (ITT)",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "single-group",
+      "population": "GREEN G-FC subgroup: previously untreated, fit patients with chronic lymphocytic leukemia (n=140)",
+      "assessment": "Four-color flow cytometry in peripheral blood at final response assessment, ITT population",
+      "nAnalysed": 140,
+      "groups": [
+        {
+          "group": "Obinutuzumab plus fludarabine and cyclophosphamide",
+          "numerator": 90,
+          "denominator": 140,
+          "percent": 64.3
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "n/N (%) | All patients (n = 140)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7214269/",
+        "location": "Table 4, Peripheral blood, Intent-to-treat population",
+        "text": "MRD negative | 90/140 (64.3)"
+      }
+    },
+    {
+      "id": "31455851-mrd-bm-itt",
+      "cohort": "p679-green-gfc",
+      "endpoint": "Minimal residual disease negativity in bone marrow (ITT)",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "single-group",
+      "population": "GREEN G-FC subgroup: previously untreated, fit patients with chronic lymphocytic leukemia (n=140)",
+      "assessment": "Four-color flow cytometry in bone marrow at final response assessment, ITT population",
+      "nAnalysed": 140,
+      "groups": [
+        {
+          "group": "Obinutuzumab plus fludarabine and cyclophosphamide",
+          "numerator": 50,
+          "denominator": 140,
+          "percent": 35.7
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "n/N (%) | All patients (n = 140)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7214269/",
+        "location": "Table 4, Bone marrow, Intent-to-treat population",
+        "text": "MRD negative | 50/140 (35.7)"
+      }
+    },
+    {
+      "id": "31455851-mrd-pb-evaluable",
+      "cohort": "p679-green-gfc",
+      "endpoint": "Minimal residual disease negativity in peripheral blood (MRD-evaluable)",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groupBasis": "single-group",
+      "population": "GREEN G-FC subgroup: MRD-evaluable peripheral blood samples (n=96)",
+      "assessment": "Four-color flow cytometry in peripheral blood at final response assessment, MRD-evaluable population",
+      "nAnalysed": 96,
+      "groups": [
+        {
+          "group": "Obinutuzumab plus fludarabine and cyclophosphamide",
+          "numerator": 90,
+          "denominator": 96,
+          "percent": 93.8
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "n/N (%) | All patients (n = 140)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7214269/",
+        "location": "Table 4, Peripheral blood, Evaluable population",
+        "text": "MRD negative | 90/96 (93.8)"
+      }
+    },
+    {
+      "id": "31455851-mrd-bm-evaluable",
+      "cohort": "p679-green-gfc",
+      "endpoint": "Minimal residual disease negativity in bone marrow (MRD-evaluable)",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groupBasis": "single-group",
+      "population": "GREEN G-FC subgroup: MRD-evaluable bone marrow samples (n=69)",
+      "assessment": "Four-color flow cytometry in bone marrow at final response assessment, MRD-evaluable population",
+      "nAnalysed": 69,
+      "groups": [
+        {
+          "group": "Obinutuzumab plus fludarabine and cyclophosphamide",
+          "numerator": 50,
+          "denominator": 69,
+          "percent": 72.5
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "n/N (%) | All patients (n = 140)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7214269/",
+        "location": "Table 4, Bone marrow, Evaluable population",
+        "text": "MRD negative | 50/69 (72.5)"
+      }
+    },
+    {
+      "id": "31455851-pfs-2yr",
+      "cohort": "p679-green-gfc",
+      "endpoint": "Progression-free survival at 2 years",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "single-group",
+      "timeOrigin": "start-of-treatment",
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "population": "GREEN G-FC subgroup: previously untreated, fit patients with chronic lymphocytic leukemia (n=140)",
+      "nAnalysed": 140,
+      "nEvents": 12,
+      "followUp": {
+        "statistic": "median",
+        "value": 25.6,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 2.0,
+          "upper": 37.8
+        }
+      },
+      "groups": [
+        {
+          "group": "Obinutuzumab plus fludarabine and cyclophosphamide",
+          "percent": 91,
+          "n": 140,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 84,
+            "upper": 96
+          }
+        }
+      ],
+      "context": {
+        "location": "Results › Patients",
+        "text": "Both the ITT and safety populations in this analysis comprised 140 fit patients with previously untreated CLL; all patients received G-FC treatment."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7214269/",
+        "location": "Results › Progression-free survival and time to new antileukemic therapy",
+        "text": "After a median observation time of 25.6 (range, 2.0–37.8) months and 12 PFS events, median PFS was not reached (Fig. 2). At 2 years, estimated PFS was 91% (95% CI: 84‒96%)."
+      }
+    },
+    {
+      "id": "31455851-pfs-2yr-ighv-mut",
+      "cohort": "p679-green-gfc-ighv-mut",
+      "endpoint": "Progression-free survival at 2 years (IGHV-mutated)",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "start-of-treatment",
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "subgroup": {
+        "definition": "IGHV mutated",
+        "basis": "measured-characteristic",
+        "containedIn": "GREEN G-FC subgroup (n=140)"
+      },
+      "population": "GREEN G-FC subgroup with IGHV-mutated chronic lymphocytic leukemia (n=37)",
+      "nAnalysed": 37,
+      "followUp": {
+        "statistic": "median",
+        "value": 25.6,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 2.0,
+          "upper": 37.8
+        }
+      },
+      "groups": [
+        {
+          "group": "IGHV mutated",
+          "percent": 96,
+          "n": 37,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 75,
+            "upper": 99
+          }
+        }
+      ],
+      "context": {
+        "location": "Results › Progression-free survival and time to new antileukemic therapy",
+        "text": "After a median observation time of 25.6 (range, 2.0–37.8) months and 12 PFS events, median PFS was not reached (Fig. 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7214269/",
+        "location": "Results › Progression-free survival and time to new antileukemic therapy",
+        "text": "Among IGHV mutated (n = 37) and unmutated (n = 78) patients, 2 year PFS was 96% (95% CI: 75‒99%) and 88% (95% CI: 76‒94%), respectively (Supplementary Fig. S1)."
+      }
+    },
+    {
+      "id": "31455851-pfs-2yr-ighv-unmut",
+      "cohort": "p679-green-gfc-ighv-unmut",
+      "endpoint": "Progression-free survival at 2 years (IGHV-unmutated)",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "start-of-treatment",
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "subgroup": {
+        "definition": "IGHV unmutated",
+        "basis": "measured-characteristic",
+        "containedIn": "GREEN G-FC subgroup (n=140)"
+      },
+      "population": "GREEN G-FC subgroup with IGHV-unmutated chronic lymphocytic leukemia (n=78)",
+      "nAnalysed": 78,
+      "followUp": {
+        "statistic": "median",
+        "value": 25.6,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 2.0,
+          "upper": 37.8
+        }
+      },
+      "groups": [
+        {
+          "group": "IGHV unmutated",
+          "percent": 88,
+          "n": 78,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 76,
+            "upper": 94
+          }
+        }
+      ],
+      "context": {
+        "location": "Results › Progression-free survival and time to new antileukemic therapy",
+        "text": "After a median observation time of 25.6 (range, 2.0–37.8) months and 12 PFS events, median PFS was not reached (Fig. 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7214269/",
+        "location": "Results › Progression-free survival and time to new antileukemic therapy",
+        "text": "Among IGHV mutated (n = 37) and unmutated (n = 78) patients, 2 year PFS was 96% (95% CI: 75‒99%) and 88% (95% CI: 76‒94%), respectively (Supplementary Fig. S1)."
+      }
+    }
+  ],
+  "31492766": [
+    {
+      "id": "31492766-erse-rr-3arm",
+      "cohort": "p679-egf-evaluable",
+      "endpoint": "Response rate of EGFR inhibitor-related skin adverse events across treatment arms",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "groupBasis": "assigned-treatment",
+      "population": "Evaluable patients with locally advanced or metastatic NSCLC, CRC, or pancreatic cancer and grade >=2 EGFR inhibitor-related skin adverse events (n=80)",
+      "assessment": "Reduction from grade >=2 to grade <=1, or grade >=3 downgrading to grade 2 lasting >=2 weeks, assessed at 2 weeks and every 4 weeks thereafter",
+      "groups": [
+        {
+          "group": "Arm 1: Placebo",
+          "numerator": 12,
+          "denominator": 27,
+          "percent": 44.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 25.5,
+            "upper": 64.7
+          }
+        },
+        {
+          "group": "Arm 2: EGF ointment 1 ppm",
+          "numerator": 16,
+          "denominator": 26,
+          "percent": 61.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 40.6,
+            "upper": 79.8
+          }
+        },
+        {
+          "group": "Arm 3: EGF ointment 20 ppm",
+          "numerator": 21,
+          "denominator": 27,
+          "percent": 77.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 57.7,
+            "upper": 91.4
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "test": "Pearson chi-square test across Arm 1, Arm 2, and Arm 3",
+        "pValue": 0.042,
+        "relation": "equal"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Response | Arm 1 (n = 27), n (%) | Arm 2 (n = 26), n (%) | Arm 3 (n = 27), n (%) | Arm 1 vs. 2 vs. 3 p value a | Arm 1 vs. 2 + 3 p value a | Linear correlation p value b"
+      },
+      "context": {
+        "location": "Results › Efficacy of EGF Ointment",
+        "text": "According to predefined response criteria, RR was 44.4% (95% CI, 25.5%–64.7%) in arm 1, 61.5% (95% CI, 40.6%–79.8%) in arm 2, and 77.8% (95% CI, 57.7%–91.4%) in arm 3 (p = .042)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6964120/",
+        "location": "Table 2, Response (+)",
+        "text": "(+) | 12 (44.4) | 16 (61.5) | 21 (77.8) | .042 | .028 | .012"
+      }
+    },
+    {
+      "id": "31492766-erse-rr-trend",
+      "cohort": "p679-egf-evaluable",
+      "endpoint": "Dose-response linear trend for EGFR inhibitor-related skin adverse events response rate",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "groupBasis": "assigned-treatment",
+      "population": "Evaluable patients with locally advanced or metastatic NSCLC, CRC, or pancreatic cancer and grade >=2 EGFR inhibitor-related skin adverse events (n=80)",
+      "assessment": "Cochran-Armitage trend test across placebo, 1 ppm EGF ointment, and 20 ppm EGF ointment",
+      "groups": [
+        {
+          "group": "Arm 1: Placebo",
+          "numerator": 12,
+          "denominator": 27,
+          "percent": 44.4
+        },
+        {
+          "group": "Arm 2: EGF ointment 1 ppm",
+          "numerator": 16,
+          "denominator": 26,
+          "percent": 61.5
+        },
+        {
+          "group": "Arm 3: EGF ointment 20 ppm",
+          "numerator": 21,
+          "denominator": 27,
+          "percent": 77.8
+        }
+      ],
+      "hypothesisTest": {
+        "test": "Cochran-Armitage trend test",
+        "pValue": 0.012,
+        "relation": "equal"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Response | Arm 1 (n = 27), n (%) | Arm 2 (n = 26), n (%) | Arm 3 (n = 27), n (%) | Arm 1 vs. 2 vs. 3 p value a | Arm 1 vs. 2 + 3 p value a | Linear correlation p value b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6964120/",
+        "location": "Table 2, Response (+)",
+        "text": "(+) | 12 (44.4) | 16 (61.5) | 21 (77.8) | .042 | .028 | .012"
+      }
+    },
+    {
+      "id": "31492766-erse-rr-combined",
+      "cohort": "p679-egf-evaluable",
+      "endpoint": "Response rate of EGFR inhibitor-related skin adverse events (EGF ointment combined vs placebo)",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "groupBasis": "assigned-treatment",
+      "population": "Evaluable patients with locally advanced or metastatic NSCLC, CRC, or pancreatic cancer and grade >=2 EGFR inhibitor-related skin adverse events (n=80)",
+      "assessment": "Comparison of placebo (Arm 1) versus combined EGF ointment arms (Arms 2 and 3)",
+      "nAnalysed": 80,
+      "groups": [
+        {
+          "group": "Arm 1: Placebo",
+          "percent": 44.4
+        },
+        {
+          "group": "Arms 2 and 3: EGF ointment (1 ppm or 20 ppm)",
+          "percent": 69.8
+        }
+      ],
+      "hypothesisTest": {
+        "test": "Pearson chi-square test",
+        "pValue": 0.028,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "Of the remaining 80 patients, 43 had CRC, 28 had NSCLC, and 9 had PC."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6964120/",
+        "location": "Results › Efficacy of EGF Ointment",
+        "text": "RRs were significantly different between arm 1 and the combination of arms 2 and 3 (44.4% vs. 69.8%; p = .028)."
+      }
+    },
+    {
+      "id": "31492766-erse-rr-crc-cetuximab",
+      "cohort": "p679-egf-crc-cetuximab",
+      "endpoint": "ERSE response rate in cetuximab-treated colorectal cancer subgroup (Arm 3 vs Arm 1)",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Colon cancer treated with cetuximab",
+        "basis": "measured-characteristic",
+        "containedIn": "Evaluable ERSE trial cohort (n=80)"
+      },
+      "population": "Patients with colon cancer treated with cetuximab (n=43)",
+      "assessment": "Response rate comparison between Arm 3 (20 ppm EGF ointment) and Arm 1 (placebo)",
+      "nAnalysed": 43,
+      "groups": [
+        {
+          "group": "Arm 3: EGF ointment 20 ppm",
+          "percent": 76.9
+        },
+        {
+          "group": "Arm 1: Placebo",
+          "percent": 40.0
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.049,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6964120/",
+        "location": "Results › Efficacy of EGF Ointment",
+        "text": "Among patients with colon cancer who were treated with cetuximab (n = 43), RR was significantly higher in arm 3 than that in arm 1 (76.9% vs. 40.0%; p = .049)."
+      }
+    },
+    {
+      "id": "31492766-erse-rr-egfr-tki",
+      "cohort": "p679-egf-tki",
+      "endpoint": "ERSE response rate in EGFR TKI-treated subgroup",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Patients treated with EGFR tyrosine kinase inhibitors",
+        "basis": "measured-characteristic",
+        "containedIn": "Evaluable ERSE trial cohort (n=80)"
+      },
+      "population": "Patients treated with EGFR TKIs (n=37)",
+      "assessment": "Response rate across treatment arms in EGFR TKI subgroup",
+      "nAnalysed": 37,
+      "groups": [
+        {
+          "group": "Arm 1: Placebo",
+          "percent": 50.0
+        },
+        {
+          "group": "Arm 2: EGF ointment 1 ppm",
+          "percent": 72.7
+        },
+        {
+          "group": "Arm 3: EGF ointment 20 ppm",
+          "percent": 78.6
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.209,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6964120/",
+        "location": "Results › Efficacy of EGF Ointment",
+        "text": "In patients treated with EGFR TKIs (n = 37), RR was 50.0% in arm 1, 72.7% in arm 2, and 78.6% in arm 3 (p = .209; supplemental online Fig. 2)."
+      }
+    },
+    {
+      "id": "31492766-erse-rr-no-concomitant",
+      "cohort": "p679-egf-no-concomitant",
+      "endpoint": "ERSE response rate in patients without concomitant oral medication",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Not receiving concomitant oral medication for ERSEs",
+        "basis": "measured-characteristic",
+        "containedIn": "Evaluable ERSE trial cohort (n=80)"
+      },
+      "population": "Patients not receiving concomitant oral medication for ERSEs (n=66)",
+      "assessment": "Response rate across treatment arms in subgroup without concomitant oral ERSE medication",
+      "nAnalysed": 66,
+      "groups": [
+        {
+          "group": "Arm 1: Placebo",
+          "percent": 42.9
+        },
+        {
+          "group": "Arm 2: EGF ointment 1 ppm",
+          "percent": 60.9
+        },
+        {
+          "group": "Arm 3: EGF ointment 20 ppm",
+          "percent": 77.3
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.070,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6964120/",
+        "location": "Results › Efficacy of EGF Ointment",
+        "text": "In patients not receiving concomitant oral medication for the management of ERSEs (n = 66), RR in arm 2 (60.9%) or arm 3 (77.3%) was higher than that in arm 1 (42.9%, p = .070; test for trend, p = .066), although it was not significantly higher."
+      }
+    },
+    {
+      "id": "31492766-skindex-composite",
+      "cohort": "p679-egf-qol",
+      "endpoint": "Maximum change in Skindex-16 composite score from baseline",
+      "endpointType": "patient-reported",
+      "kind": "continuous-summary",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groupBasis": "assigned-treatment",
+      "measure": "Skindex-16 composite score change (0 to 100 scale; negative indicates improvement)",
+      "measureUnit": "points",
+      "timepoint": "Maximum change after treatment",
+      "population": "Patients with Skindex-16 quality-of-life data available (n=74)",
+      "nAnalysed": 74,
+      "groups": [
+        {
+          "group": "Arm 1: Placebo",
+          "summary": {
+            "statistic": "mean",
+            "value": -5.2,
+            "spread": {
+              "type": "sd",
+              "value": 8.6
+            }
+          }
+        },
+        {
+          "group": "Arm 2: EGF ointment 1 ppm",
+          "summary": {
+            "statistic": "mean",
+            "value": -11.7,
+            "spread": {
+              "type": "sd",
+              "value": 14.2
+            }
+          }
+        },
+        {
+          "group": "Arm 3: EGF ointment 20 ppm",
+          "summary": {
+            "statistic": "mean",
+            "value": -18.6,
+            "spread": {
+              "type": "sd",
+              "value": 17.7
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "test": "Kruskal-Wallis test across three arms",
+        "pValue": 0.008,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Results › QoL Outcomes",
+        "text": "QoL analysis was available for 74 patients. Results are summarized in Table 4. Improved mean score was indicated by a negative mean difference."
+      },
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6964120/",
+        "location": "Abstract",
+        "text": "Maximum changes in composite scores by Skindex‐16 after treatment were significantly different among arms (mean ± SD: −5.2 ± 8.6 for arm 1, −11.7 ± 14.2 for arm 2, and − 18.6 ± 17.7 for arm 3; p = .008)."
+      }
+    },
+    {
+      "id": "31492766-treatment-related-ae",
+      "cohort": "p679-egf-evaluable",
+      "endpoint": "Adverse events related to study treatment",
+      "endpointType": "safety",
+      "kind": "event-count",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groupBasis": "assigned-treatment",
+      "population": "Evaluable patients with EGFR inhibitor-related skin adverse events (n=80)",
+      "nAnalysed": 80,
+      "groups": [
+        {
+          "group": "Arm 2: EGF ointment 1 ppm",
+          "events": 2
+        },
+        {
+          "group": "Arm 3: EGF ointment 20 ppm",
+          "events": 1
+        }
+      ],
+      "context": {
+        "location": "Results › Patients",
+        "text": "Of the remaining 80 patients, 43 had CRC, 28 had NSCLC, and 9 had PC."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6964120/",
+        "location": "Results › Efficacy of EGF Ointment",
+        "text": "Adverse events related to study treatment were observed in two patients in arm 2 (skin fissure and pyogenic granuloma) and one patient in arm 3 (periungual skin overgrowth; supplemental online Fig. 3)."
+      }
+    }
+  ],
+  "31537689": [
+    {
+      "id": "31537689-tp53-disruption-prevalence",
+      "cohort": "p679-mcl0208-mol",
+      "endpoint": "TP53 disruption (mutation or deletion) prevalence",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "groupBasis": "single-group",
+      "population": "FIL-MCL0208 molecular cohort: young fit advanced-stage MCL patients evaluable for mutations and copy number abnormalities (n=186)",
+      "assessment": "Targeted NGS and copy number analysis of baseline CD19+ sorted bone marrow tumor DNA",
+      "nAnalysed": 186,
+      "groups": [
+        {
+          "group": "FIL-MCL0208 molecular cohort",
+          "numerator": 31,
+          "denominator": 186,
+          "percent": 16.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7271566/",
+        "location": "Results › Description of genomic alterations",
+        "text": "TP53 was inactivated by mutations or deletions in 31 of 186 (16.6%) cases, including 8 of 186 (4.3%) mutated/deleted cases, 16 of 186 (8.6%) deleted but not mutated cases, and 7 of 186 (3.7%) mutated but not deleted cases."
+      }
+    },
+    {
+      "id": "31537689-kmt2d-disruption-prevalence",
+      "cohort": "p679-mcl0208-mol",
+      "endpoint": "KMT2D inactivation (mutation or deletion) prevalence",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "groupBasis": "single-group",
+      "population": "FIL-MCL0208 molecular cohort: young fit advanced-stage MCL patients evaluable for mutations and copy number abnormalities (n=186)",
+      "assessment": "Targeted NGS and copy number analysis of baseline CD19+ sorted bone marrow tumor DNA",
+      "nAnalysed": 186,
+      "groups": [
+        {
+          "group": "FIL-MCL0208 molecular cohort",
+          "numerator": 25,
+          "denominator": 186,
+          "percent": 13.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7271566/",
+        "location": "Results › Description of genomic alterations",
+        "text": "KMT2D was inactivated by mutations or deletions in 25 of 186 (13.4%) cases, including 1 of 186 (<1%) mutated/deleted case, 2 of 186 (<1%) deleted but non mutated cases, and 22 of 186 (11.8%) mutated but not deleted cases."
+      }
+    },
+    {
+      "id": "31537689-kmt2d-pfs-4yr",
+      "cohort": "p679-mcl0208-mol",
+      "endpoint": "Progression-free survival at 4 years by KMT2D mutation status",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "population": "FIL-MCL0208 molecular cohort (n=186)",
+      "nAnalysed": 186,
+      "groups": [
+        {
+          "group": "KMT2D mutated",
+          "percent": 33.2
+        },
+        {
+          "group": "KMT2D wild-type",
+          "percent": 63.7
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "context": {
+        "location": "Results › Patients characteristics",
+        "text": "Out of the 300 patients enrolled in the FIL-MCL0208 clinical trial, 186 (62%) were provided with CD19+ sorted tumor cells from the BM and were evaluable for both mutations and copy number abnormalities."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7271566/",
+        "location": "Results › KMT2D mutations and TP53 disruption associate with poor outcome in MCL",
+        "text": "At 4 years, the PFS of KMT2D mutated patients was 33.2% versus 63.7% (P<0.001) in wild-type (WT) cases (Figure 2A)."
+      }
+    },
+    {
+      "id": "31537689-kmt2d-os-4yr",
+      "cohort": "p679-mcl0208-mol",
+      "endpoint": "Overall survival at 4 years by KMT2D mutation status",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "population": "FIL-MCL0208 molecular cohort (n=186)",
+      "nAnalysed": 186,
+      "groups": [
+        {
+          "group": "KMT2D mutated",
+          "percent": 62.3
+        },
+        {
+          "group": "KMT2D wild-type",
+          "percent": 86.8
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Results › Patients characteristics",
+        "text": "Out of the 300 patients enrolled in the FIL-MCL0208 clinical trial, 186 (62%) were provided with CD19+ sorted tumor cells from the BM and were evaluable for both mutations and copy number abnormalities."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7271566/",
+        "location": "Results › KMT2D mutations and TP53 disruption associate with poor outcome in MCL",
+        "text": "At 4 years, the PFS of KMT2D mutated patients was 33.2% versus 63.7% (P<0.001) in wild-type (WT) cases (Figure 2A). The OS of KMT2D mutated patients was 62.3% versus 86.8% (P=0.002) in WT patients (Figure 2B)."
+      }
+    },
+    {
+      "id": "31537689-combined-pfs-4yr",
+      "cohort": "p679-mcl0208-mol",
+      "endpoint": "Progression-free survival at 4 years by combined KMT2D mutation or TP53 disruption",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "population": "FIL-MCL0208 molecular cohort (n=186)",
+      "nAnalysed": 186,
+      "groups": [
+        {
+          "group": "KMT2D mutated and/or TP53 disrupted",
+          "percent": 32.0,
+          "n": 49
+        },
+        {
+          "group": "Wild-type for KMT2D and TP53",
+          "percent": 69.9
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7271566/",
+        "location": "Results › KMT2D mutations and TP53 disruption associate with poor outcome in MCL",
+        "text": "Patients carrying at least one of these genetic lesions, namely KMT2D mutations, TP53 mutations or deletion (n=49/186, 26.3%), had a 4-year PFS of 32.0% versus 69.9% of WT patients (P<0.0001) and a 4-year OS of 65.1% versus 90.3% (P<0.0001), respectively (Figure 4)."
+      }
+    },
+    {
+      "id": "31537689-combined-os-4yr",
+      "cohort": "p679-mcl0208-mol",
+      "endpoint": "Overall survival at 4 years by combined KMT2D mutation or TP53 disruption",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "population": "FIL-MCL0208 molecular cohort (n=186)",
+      "nAnalysed": 186,
+      "groups": [
+        {
+          "group": "KMT2D mutated and/or TP53 disrupted",
+          "percent": 65.1,
+          "n": 49
+        },
+        {
+          "group": "Wild-type for KMT2D and TP53",
+          "percent": 90.3
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7271566/",
+        "location": "Results › KMT2D mutations and TP53 disruption associate with poor outcome in MCL",
+        "text": "Patients carrying at least one of these genetic lesions, namely KMT2D mutations, TP53 mutations or deletion (n=49/186, 26.3%), had a 4-year PFS of 32.0% versus 69.9% of WT patients (P<0.0001) and a 4-year OS of 65.1% versus 90.3% (P<0.0001), respectively (Figure 4)."
+      }
+    },
+    {
+      "id": "31537689-mipig-pfs-4yr",
+      "cohort": "p679-mcl0208-mipig",
+      "endpoint": "Progression-free survival at 4 years by MIPI-g risk group",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "population": "FIL-MCL0208 patients with complete MIPI-g data (n=172)",
+      "nAnalysed": 172,
+      "groups": [
+        {
+          "group": "MIPI-g low risk (0 points)",
+          "percent": 72.0,
+          "n": 121
+        },
+        {
+          "group": "MIPI-g intermediate risk (1 to 2 points)",
+          "percent": 42.2,
+          "n": 38
+        },
+        {
+          "group": "MIPI-g high risk (3 or more points)",
+          "percent": 11.5,
+          "n": 13
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "context": {
+        "location": "Results › Integration of a genetic score into the MIPI-c: the “MIPI-g” model",
+        "text": "In order to integrate the clinical impact of KMT2D mutations and TP53 disruptions into the MIPI-c prognostic index (complete data available for 172 patients)… Patients were then grouped into three risk classes, according to their total score, in the “MIPI-g” index, namely: i) 0 points, low risk group (LR 121 patients, 70.3%); ii) 1-2 points, intermediate risk group (IR 38 patients, 22.1%); iii) ≥3 points, high risk group (HR 13 patients, 7.6%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7271566/",
+        "location": "Results › Integration of a genetic score into the MIPI-c: the “MIPI-g” model",
+        "text": "PFS and OS at 4-years for low-, intermediate-, and high-risk groups were 72.0%, 42.2%, 11.5% (P<0.0001) and 94.5%, 65.8%, 44.9% (P<0.0001), respectively (Figure 5)."
+      }
+    },
+    {
+      "id": "31537689-mipig-os-4yr",
+      "cohort": "p679-mcl0208-mipig",
+      "endpoint": "Overall survival at 4 years by MIPI-g risk group",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "population": "FIL-MCL0208 patients with complete MIPI-g data (n=172)",
+      "nAnalysed": 172,
+      "groups": [
+        {
+          "group": "MIPI-g low risk (0 points)",
+          "percent": 94.5,
+          "n": 121
+        },
+        {
+          "group": "MIPI-g intermediate risk (1 to 2 points)",
+          "percent": 65.8,
+          "n": 38
+        },
+        {
+          "group": "MIPI-g high risk (3 or more points)",
+          "percent": 44.9,
+          "n": 13
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "context": {
+        "location": "Results › Integration of a genetic score into the MIPI-c: the “MIPI-g” model",
+        "text": "In order to integrate the clinical impact of KMT2D mutations and TP53 disruptions into the MIPI-c prognostic index (complete data available for 172 patients)… Patients were then grouped into three risk classes, according to their total score, in the “MIPI-g” index, namely: i) 0 points, low risk group (LR 121 patients, 70.3%); ii) 1-2 points, intermediate risk group (IR 38 patients, 22.1%); iii) ≥3 points, high risk group (HR 13 patients, 7.6%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7271566/",
+        "location": "Results › Integration of a genetic score into the MIPI-c: the “MIPI-g” model",
+        "text": "PFS and OS at 4-years for low-, intermediate-, and high-risk groups were 72.0%, 42.2%, 11.5% (P<0.0001) and 94.5%, 65.8%, 44.9% (P<0.0001), respectively (Figure 5)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "MIPI-g prognostic index",
+      "predictionTask": "Progression-free survival discrimination in FIL-MCL0208",
+      "evaluationPopulation": "FIL-MCL0208 patients with complete MIPI-g data (n=172)",
+      "evaluationUnit": "patients",
+      "metric": "c-index",
+      "auroc": 0.675,
+      "validation": "apparent",
+      "n": 172,
+      "context": {
+        "location": "Results › Integration of a genetic score into the MIPI-c: the “MIPI-g” model",
+        "text": "In order to integrate the clinical impact of KMT2D mutations and TP53 disruptions into the MIPI-c prognostic index (complete data available for 172 patients), we assigned a score to each of the single variables, based on the multivariate Cox regression analysis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7271566/",
+        "location": "Results › Integration of a genetic score into the MIPI-c: the “MIPI-g” model",
+        "text": "The MIPI-g index improved the model discrimination ability, with a C-statistics of 0.675 for PFS (bootstrapping corrected 0.654) and 0.776 for OS (boot-strapping corrected 0.747), as compared to MIPI-c alone (C-statistics 0.592 and 0.7, respectively)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "MIPI-g prognostic index",
+      "predictionTask": "Overall survival discrimination in FIL-MCL0208",
+      "evaluationPopulation": "FIL-MCL0208 patients with complete MIPI-g data (n=172)",
+      "evaluationUnit": "patients",
+      "metric": "c-index",
+      "auroc": 0.776,
+      "validation": "apparent",
+      "n": 172,
+      "context": {
+        "location": "Results › Integration of a genetic score into the MIPI-c: the “MIPI-g” model",
+        "text": "In order to integrate the clinical impact of KMT2D mutations and TP53 disruptions into the MIPI-c prognostic index (complete data available for 172 patients), we assigned a score to each of the single variables, based on the multivariate Cox regression analysis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7271566/",
+        "location": "Results › Integration of a genetic score into the MIPI-c: the “MIPI-g” model",
+        "text": "The MIPI-g index improved the model discrimination ability, with a C-statistics of 0.675 for PFS (bootstrapping corrected 0.654) and 0.776 for OS (boot-strapping corrected 0.747), as compared to MIPI-c alone (C-statistics 0.592 and 0.7, respectively)."
+      }
+    },
+    {
+      "id": "31537689-tp53-mrd-pb",
+      "cohort": "p679-mcl0208-mol",
+      "endpoint": "MRD negativity in peripheral blood after ASCT by TP53 disruption",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "population": "FIL-MCL0208 patients evaluated for peripheral blood MRD after ASCT",
+      "assessment": "Qualitative PCR for IGH rearrangements and BCL1/IGH MTC in peripheral blood after ASCT",
+      "groups": [
+        {
+          "group": "TP53 disrupted",
+          "percent": 58
+        },
+        {
+          "group": "TP53 wild-type",
+          "percent": 80
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7271566/",
+        "location": "Results › KMT2D mutations and TP53 disruption associate with poor outcome in MCL",
+        "text": "Moreover, TP53 disrupted patients reached lower levels of MRD negativity after ASCT, if compared with WT ones: 35% versus 58% in BM (P=0.06) and 58% versus 80% in PB (P=0.04), respectively."
+      }
+    },
+    {
+      "id": "31537689-tp53-mrd-bm",
+      "cohort": "p679-mcl0208-mol",
+      "endpoint": "MRD negativity in bone marrow after ASCT by TP53 disruption",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "population": "FIL-MCL0208 patients evaluated for bone marrow MRD after ASCT",
+      "assessment": "Qualitative PCR for IGH rearrangements and BCL1/IGH MTC in bone marrow after ASCT",
+      "groups": [
+        {
+          "group": "TP53 disrupted",
+          "percent": 35
+        },
+        {
+          "group": "TP53 wild-type",
+          "percent": 58
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.06,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7271566/",
+        "location": "Results › KMT2D mutations and TP53 disruption associate with poor outcome in MCL",
+        "text": "Moreover, TP53 disrupted patients reached lower levels of MRD negativity after ASCT, if compared with WT ones: 35% versus 58% in BM (P=0.06) and 58% versus 80% in PB (P=0.04), respectively."
+      }
+    },
+    {
+      "id": "31537689-nordic-mipig-os-4yr",
+      "cohort": "p679-nordic-val",
+      "endpoint": "Overall survival at 4 years by MIPI-g risk group (Nordic validation)",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "validation": "external",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "population": "Nordic Lymphoma Group MCL2 and MCL3 external validation series (n=152)",
+      "groups": [
+        {
+          "group": "MIPI-g low risk",
+          "percent": 91.3,
+          "n": 103
+        },
+        {
+          "group": "MIPI-g intermediate risk",
+          "percent": 72.2,
+          "n": 36
+        },
+        {
+          "group": "MIPI-g high risk",
+          "percent": 15.4,
+          "n": 13
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7271566/",
+        "location": "Validation set",
+        "text": "Consistently, also the MIPI-g validation on the Nordic series showed similar results: 4-year OS for LR (n=103), IR (n=36) and HR (n=13) MIPI-g groups were 91.3%, 72.2%, 15.4%."
+      }
+    }
+  ],
+  "31573078": [
+    {
+      "id": "31573078-arr-any",
+      "cohort": "p679-mabrella-all",
+      "endpoint": "Administration-related reactions (any grade)",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "groupBasis": "measured-characteristic",
+      "population": "Spanish MabRella cohort: first-line CD20+ DLBCL (n=29) or grade 1 to 3a FL (n=111) switched from IV to SC rituximab (total n=140)",
+      "assessment": "Treatment-related adverse events within 24 hours of subcutaneous rituximab administration, median follow-up 33.5 months",
+      "nAnalysed": 140,
+      "groups": [
+        {
+          "group": "Overall (DLBCL and FL)",
+          "numerator": 68,
+          "denominator": 140,
+          "percent": 48.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 40.1,
+            "upper": 57.1
+          }
+        },
+        {
+          "group": "DLBCL",
+          "numerator": 10,
+          "denominator": 29,
+          "percent": 34.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 18.6,
+            "upper": 54.3
+          }
+        },
+        {
+          "group": "Follicular lymphoma",
+          "numerator": 58,
+          "denominator": 111,
+          "percent": 52.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 42.6,
+            "upper": 61.7
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Variable | DLBCL (N = 29) | FL (N = 111) | Total (N = 140)"
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "Sixty‐eight (48·6%, 95% CI 40·1–57·1%) patients exhibited at least one of the 218 reported ARRs (DLBCL, 34·5%, 95% CI 18·6–54·3%; FL, 52·3%, 95% CI 42·6–61·7%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7065214/",
+        "location": "Table 3, ARRs",
+        "text": "ARRs, n (%) † | 10 (34·5) | 0 (0·0) | 58 (52·3) | 3 (2·7) | 68 (48·6) | 3 (2·1)"
+      }
+    },
+    {
+      "id": "31573078-arr-grade3",
+      "cohort": "p679-mabrella-all",
+      "endpoint": "Grade 3 or higher administration-related reactions",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "groupBasis": "measured-characteristic",
+      "population": "Spanish MabRella cohort: first-line CD20+ DLBCL (n=29) or grade 1 to 3a FL (n=111) switched from IV to SC rituximab (total n=140)",
+      "assessment": "Grade 3 administration-related reactions (no grade >=4 ARRs reported), median follow-up 33.5 months",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "nAnalysed": 140,
+      "groups": [
+        {
+          "group": "Overall (DLBCL and FL)",
+          "numerator": 3,
+          "denominator": 140,
+          "percent": 2.1
+        },
+        {
+          "group": "DLBCL",
+          "numerator": 0,
+          "denominator": 29,
+          "percent": 0.0
+        },
+        {
+          "group": "Follicular lymphoma",
+          "numerator": 3,
+          "denominator": 111,
+          "percent": 2.7
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Variable | DLBCL (N = 29) | FL (N = 111) | Total (N = 140)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7065214/",
+        "location": "Table 3, ARRs",
+        "text": "ARRs, n (%) † | 10 (34·5) | 0 (0·0) | 58 (52·3) | 3 (2·7) | 68 (48·6) | 3 (2·1)"
+      }
+    },
+    {
+      "id": "31573078-ae-grade3",
+      "cohort": "p679-mabrella-all",
+      "endpoint": "Grade 3 or higher adverse events",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "measured-characteristic",
+      "population": "Spanish MabRella cohort: first-line CD20+ DLBCL (n=29) or grade 1 to 3a FL (n=111) switched from IV to SC rituximab (total n=140)",
+      "assessment": "All-cause grade 3 or higher adverse events throughout study, median follow-up 33.5 months",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "nAnalysed": 140,
+      "groups": [
+        {
+          "group": "Overall (DLBCL and FL)",
+          "numerator": 54,
+          "denominator": 140,
+          "percent": 38.6
+        },
+        {
+          "group": "DLBCL",
+          "numerator": 14,
+          "denominator": 29,
+          "percent": 48.3
+        },
+        {
+          "group": "Follicular lymphoma",
+          "numerator": 40,
+          "denominator": 111,
+          "percent": 36.0
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Variable | DLBCL (N = 29) | FL (N = 111) | Total (N = 140)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7065214/",
+        "location": "Table 3, AEs",
+        "text": "AEs, n (%) * | 27 (93·1) | 14 (48·3) | 106 (95·5) | 40 (36·0) | 133 (95·0) | 54 (38·6)"
+      }
+    },
+    {
+      "id": "31573078-sae",
+      "cohort": "p679-mabrella-all",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "measured-characteristic",
+      "population": "Spanish MabRella cohort: first-line CD20+ DLBCL (n=29) or grade 1 to 3a FL (n=111) switched from IV to SC rituximab (total n=140)",
+      "assessment": "Serious adverse events of any grade throughout study, median follow-up 33.5 months",
+      "nAnalysed": 140,
+      "groups": [
+        {
+          "group": "Overall (DLBCL and FL)",
+          "numerator": 42,
+          "denominator": 140,
+          "percent": 30.0
+        },
+        {
+          "group": "DLBCL",
+          "numerator": 11,
+          "denominator": 29,
+          "percent": 37.9
+        },
+        {
+          "group": "Follicular lymphoma",
+          "numerator": 31,
+          "denominator": 111,
+          "percent": 27.9
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Variable | DLBCL (N = 29) | FL (N = 111) | Total (N = 140)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7065214/",
+        "location": "Table 3, SAEs",
+        "text": "SAEs, n (%) † | 11 (37·9) | 11 (37·9) | 31 (27·9) | 28 (25·2) | 42 (30·0) | 39 (27·9)"
+      }
+    },
+    {
+      "id": "31573078-ae-withdrawal",
+      "cohort": "p679-mabrella-all",
+      "endpoint": "Permanent treatment discontinuation due to adverse events",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "measured-characteristic",
+      "population": "Spanish MabRella cohort: first-line CD20+ DLBCL (n=29) or grade 1 to 3a FL (n=111) switched from IV to SC rituximab (total n=140)",
+      "assessment": "Adverse events leading to permanent study treatment withdrawal (pneumococcal pneumonia in 1 FL patient)",
+      "nAnalysed": 140,
+      "groups": [
+        {
+          "group": "Overall (DLBCL and FL)",
+          "numerator": 1,
+          "denominator": 140,
+          "percent": 0.7
+        },
+        {
+          "group": "DLBCL",
+          "numerator": 0,
+          "denominator": 29,
+          "percent": 0.0
+        },
+        {
+          "group": "Follicular lymphoma",
+          "numerator": 1,
+          "denominator": 111,
+          "percent": 0.9
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Variable | DLBCL (N = 29) | FL (N = 111) | Total (N = 140)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7065214/",
+        "location": "Table 3, AEs leading to withdrawal",
+        "text": "AEs leading to withdrawal, n (%) ‡ | 0 (0·0) | 0 (0·0) | 1 (0·9) | 0 (0·0) | 1 (0·7) | 0 (0·0)"
+      }
+    },
+    {
+      "id": "31573078-fatal-ae",
+      "cohort": "p679-mabrella-all",
+      "endpoint": "Fatal adverse events",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "measured-characteristic",
+      "population": "Spanish MabRella cohort: first-line CD20+ DLBCL (n=29) or grade 1 to 3a FL (n=111) switched from IV to SC rituximab (total n=140)",
+      "assessment": "Fatal adverse events (gastrointestinal haemorrhage, brain neoplasm, and rituximab-related sepsis)",
+      "nAnalysed": 140,
+      "groups": [
+        {
+          "group": "Overall (DLBCL and FL)",
+          "numerator": 3,
+          "denominator": 140,
+          "percent": 2.1
+        },
+        {
+          "group": "DLBCL",
+          "numerator": 2,
+          "denominator": 29,
+          "percent": 6.9
+        },
+        {
+          "group": "Follicular lymphoma",
+          "numerator": 1,
+          "denominator": 111,
+          "percent": 0.9
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Variable | DLBCL (N = 29) | FL (N = 111) | Total (N = 140)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7065214/",
+        "location": "Table 3, Fatal AEs",
+        "text": "Fatal AEs, n (%) ‡ | 2 (6·9) | 2 (6·9) | 1 (0·9) | 1 (0·9) | 3 (2·1) | 3 (2·1)"
+      }
+    },
+    {
+      "id": "31573078-cr-cru-induction",
+      "cohort": "p679-mabrella-induction",
+      "endpoint": "Complete response or unconfirmed complete response after induction",
+      "endpointType": "surrogate",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "population": "Spanish MabRella patients who received SC rituximab during induction (total n=56: DLBCL n=29, FL n=27)",
+      "assessment": "CR plus CRu assessed 4 to 6 weeks after induction treatment",
+      "nAnalysed": 56,
+      "groups": [
+        {
+          "group": "Overall induction (DLBCL and FL)",
+          "percent": 69.6
+        },
+        {
+          "group": "DLBCL induction",
+          "percent": 65.5
+        },
+        {
+          "group": "Follicular lymphoma induction",
+          "percent": 74.1
+        }
+      ],
+      "context": {
+        "location": "Results › Efficacy › Treatment response",
+        "text": "Response to induction treatment with subcutaneous rituximab was assessed in the 56 patients who received it throughout the study (DLBCL, n = 29; FL, n = 27; Fig 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7065214/",
+        "location": "Results › Efficacy › Treatment response",
+        "text": "The complete response rate (i.e., complete response [CR] plus unconfirmed complete response [CRu]) was 69·6% (DLBCL, 65·5%; FL, 74·1%): CR 64·3% (DLBCL, 62·1%; FL, 66·7%) and CRu 5·4% (DLBCL, 3·4%; FL, 7·4%)."
+      }
+    },
+    {
+      "id": "31573078-eq5d-vas-induction",
+      "cohort": "p679-mabrella-induction",
+      "endpoint": "EuroQoL 5D visual analogue scale score at end of induction",
+      "endpointType": "patient-reported",
+      "kind": "continuous-summary",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "measure": "EQ-5D health state visual analogue scale (0 to 100)",
+      "measureUnit": "points",
+      "timepoint": "End of induction",
+      "population": "Spanish MabRella patients completing EQ-5D at end of induction (Total n=34: DLBCL n=14, FL n=20)",
+      "nAnalysed": 34,
+      "groups": [
+        {
+          "group": "DLBCL (end of induction)",
+          "n": 14,
+          "summary": {
+            "statistic": "mean",
+            "value": 75.9,
+            "spread": {
+              "type": "sd",
+              "value": 21.9
+            }
+          }
+        },
+        {
+          "group": "Follicular lymphoma (end of induction)",
+          "n": 20,
+          "summary": {
+            "statistic": "mean",
+            "value": 75.0,
+            "spread": {
+              "type": "sd",
+              "value": 13.6
+            }
+          }
+        },
+        {
+          "group": "Total (end of induction)",
+          "n": 34,
+          "summary": {
+            "statistic": "mean",
+            "value": 75.4,
+            "spread": {
+              "type": "sd",
+              "value": 17.2
+            }
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 6",
+        "text": "DLBCL (N = 14) | FL (N = 20) | Total (N = 34) | FL (N = 88)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7065214/",
+        "location": "Table 6, Your health state today (VAS)",
+        "text": "Your health state today (VAS), mean ± SD | 75·9 ± 21·9 | 75·0 ± 13·6 | 75·4 ± 17·2 | 73·9 ± 21·3 *"
+      }
+    },
+    {
+      "id": "31573078-eq5d-vas-maintenance",
+      "cohort": "p679-mabrella-fl",
+      "endpoint": "EuroQoL 5D visual analogue scale score at end of maintenance (follicular lymphoma)",
+      "endpointType": "patient-reported",
+      "kind": "continuous-summary",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groupBasis": "single-group",
+      "measure": "EQ-5D health state visual analogue scale (0 to 100)",
+      "measureUnit": "points",
+      "timepoint": "End of maintenance",
+      "population": "Spanish MabRella follicular lymphoma patients completing EQ-5D at end of maintenance (N=88, 1 missing)",
+      "groups": [
+        {
+          "group": "Follicular lymphoma (end of maintenance)",
+          "n": 88,
+          "summary": {
+            "statistic": "mean",
+            "value": 73.9,
+            "spread": {
+              "type": "sd",
+              "value": 21.3
+            }
+          }
+        }
+      ],
+      "contextHeader": {
+        "location": "Table 6",
+        "text": "DLBCL (N = 14) | FL (N = 20) | Total (N = 34) | FL (N = 88)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7065214/",
+        "location": "Table 6, Your health state today (VAS)",
+        "text": "Your health state today (VAS), mean ± SD | 75·9 ± 21·9 | 75·0 ± 13·6 | 75·4 ± 17·2 | 73·9 ± 21·3 *"
+      }
+    }
+  ]
+}

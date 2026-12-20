@@ -1,0 +1,2292 @@
+{
+  "39984446": [
+    {
+      "id": "39984446-baseline",
+      "cohort": "p577-elliott",
+      "population": "Elliott, early breast cancer treated before surgery at Princess Margaret",
+      "endpoint": "Baseline ctDNA detection",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11845481/",
+        "text": "The overall rate of ctDNA detection at baseline was 77.2% (88/114) (Table 2); baseline detection differed by receptor subtype: ER+ 70.0% (28/40), TNBC 89.7% (26/29), and HER2+ 75.6% [34/45; HER2+/ER−: 13/15 (87.0%) and HER2+/ER+: 21/30 (70.0%)] (Table 2, p = 0.15)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Before neoadjuvant therapy",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Baseline samples",
+          "numerator": 88,
+          "denominator": 114
+        }
+      ]
+    },
+    {
+      "id": "39984446-subtypes",
+      "cohort": "p577-elliott",
+      "population": "Elliott, early breast cancer treated before surgery at Princess Margaret",
+      "endpoint": "Baseline ctDNA detection by receptor subtype",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11845481/",
+        "text": "The overall rate of ctDNA detection at baseline was 77.2% (88/114) (Table 2); baseline detection differed by receptor subtype: ER+ 70.0% (28/40), TNBC 89.7% (26/29), and HER2+ 75.6% [34/45; HER2+/ER−: 13/15 (87.0%) and HER2+/ER+: 21/30 (70.0%)] (Table 2, p = 0.15)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Before neoadjuvant therapy",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "ER-positive, HER2-negative",
+          "numerator": 28,
+          "denominator": 40
+        },
+        {
+          "group": "Triple-negative",
+          "numerator": 26,
+          "denominator": 29
+        },
+        {
+          "group": "HER2-positive",
+          "numerator": 34,
+          "denominator": 45
+        }
+      ]
+    },
+    {
+      "id": "39984446-peri",
+      "cohort": "p577-elliott",
+      "population": "Elliott, early breast cancer treated before surgery at Princess Margaret",
+      "endpoint": "Perioperative ctDNA detection",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11845481/",
+        "text": "Few participants (5/119, 4.2%) had ctDNA detected at perioperative timepoints;"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Around surgery",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Primary cohort",
+          "numerator": 5,
+          "denominator": 119
+        }
+      ]
+    },
+    {
+      "id": "39984446-rfi-baseline",
+      "cohort": "p577-elliott",
+      "population": "Elliott, early breast cancer treated before surgery at Princess Margaret",
+      "endpoint": "Recurrence-free interval by ctDNA at baseline",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11845481/",
+        "text": "Detection of ctDNA at baseline was associated with a shorter recurrence-free interval (RFI) (Fig. 3A; HR: 2.89, 95% CI: 1.003–8.31, p = 0.049)"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "ctDNA detected at baseline",
+      "referenceGroup": "ctDNA undetected at baseline",
+      "estimate": 2.89,
+      "confidenceInterval": {
+        "lower": 1.003,
+        "upper": 8.31,
+        "levelPercent": 95
+      },
+      "timeOrigin": "diagnosis",
+      "hypothesisTest": {
+        "pValue": 0.049,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Results",
+        "text": "The overall rate of ctDNA detection at baseline was 77.2% (88/114) (Table 2); baseline detection differed by receptor subtype: ER+ 70.0% (28/40), TNBC 89.7% (26/29), and HER2+ 75.6% [34/45; HER2+/ER−: 13/15 (87.0%) and HER2+/ER+: 21/30 (70.0%)] (Table 2, p = 0.15)."
+      },
+      "nAnalysed": 114
+    },
+    {
+      "id": "39984446-rfi-er",
+      "cohort": "p577-elliott",
+      "population": "Elliott, early breast cancer treated before surgery at Princess Margaret",
+      "endpoint": "Recurrence-free interval by ctDNA at baseline in ER-positive, HER2-negative disease",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11845481/",
+        "text": "In an exploratory analysis by receptor subtype, this association was present but not statistically significant in participants with ER + EBC (Supplementary Fig. 3A; HR: 3.03, 95% CI: 0.87–10.62, p = 0.083)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "ctDNA detected at baseline in ER-positive, HER2-negative disease",
+      "referenceGroup": "ctDNA undetected at baseline in ER-positive, HER2-negative disease",
+      "estimate": 3.03,
+      "confidenceInterval": {
+        "lower": 0.87,
+        "upper": 10.62,
+        "levelPercent": 95
+      },
+      "timeOrigin": "diagnosis",
+      "hypothesisTest": {
+        "pValue": 0.083,
+        "relation": "equal"
+      },
+      "analysis": "exploratory",
+      "sourceConflict": {
+        "location": "Results",
+        "text": "The overall rate of ctDNA detection at baseline was 77.2% (88/114) (Table 2); baseline detection differed by receptor subtype: ER+ 70.0% (28/40), TNBC 89.7% (26/29), and HER2+ 75.6% [34/45; HER2+/ER−: 13/15 (87.0%) and HER2+/ER+: 21/30 (70.0%)] (Table 2, p = 0.15).",
+        "note": "Supplementary Figure 3A starts with 12 undetected and 29 detected, while the baseline text gives 28 detected among 40. The fitted sample size is uncertain."
+      }
+    },
+    {
+      "id": "39984446-rfi-early",
+      "cohort": "p577-e-early",
+      "population": "Elliott, early breast cancer treated before surgery at Princess Margaret",
+      "endpoint": "Recurrence-free interval by ctDNA before cycle two",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11845481/",
+        "text": "Persistent detection of ctDNA pre-C2 was not associated with an increased risk of recurrence in all participants (Supplementary Fig. 3C; HR: 1.13, 95%CI: 0.44-2.96, p = 0.80)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "ctDNA detected before cycle two",
+      "referenceGroup": "ctDNA undetected before cycle two",
+      "estimate": 1.13,
+      "confidenceInterval": {
+        "lower": 0.44,
+        "upper": 2.96,
+        "levelPercent": 95
+      },
+      "timeOrigin": "diagnosis",
+      "hypothesisTest": {
+        "pValue": 0.8,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "39984446-rfi-mid",
+      "cohort": "p577-e-mid",
+      "population": "Elliott, early breast cancer treated before surgery at Princess Margaret",
+      "endpoint": "Recurrence-free interval by ctDNA midway through therapy",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11845481/",
+        "text": "However, persistent detection of ctDNA mid-NAT was associated with a worse RFI in all participants, with 6/14 evaluable patients experiencing disease recurrence (Fig. 3B; HR: 3.59, 95%CI: 0.99-12.87, p = 0.050)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "ctDNA detected midway through therapy",
+      "referenceGroup": "ctDNA undetected midway through therapy",
+      "estimate": 3.59,
+      "confidenceInterval": {
+        "lower": 0.99,
+        "upper": 12.87,
+        "levelPercent": 95
+      },
+      "timeOrigin": "diagnosis",
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "equal"
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "Of those with ctDNA detected mid-NAT, 47% (8/17) were HER2+, of which no participant experienced a subsequent clinical recurrence while 67% (6/9) of the HER2-negative participants experienced disease recurrence at the time of the data cutoff.",
+        "note": "Figure 3B shows 17 positive participants and 14 total recurrences. The earlier sentence gives 6/14, which should not be read as the risk among those testing positive."
+      }
+    },
+    {
+      "id": "39984446-rfi-negative",
+      "cohort": "p577-e-negative",
+      "population": "Elliott, early breast cancer treated before surgery at Princess Margaret",
+      "endpoint": "Recurrence-free interval by ctDNA midway through therapy in HER2-negative disease",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11845481/",
+        "text": "In an analysis excluding HER2+ participants, the detection of ctDNA mid-NAT was associated with a worse RFI (Fig. 3C; HR: 14.43, 95% CI: 3.00–69.53, p = 0.0009)"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "ctDNA detected midway through therapy in HER2-negative disease",
+      "referenceGroup": "ctDNA undetected midway through therapy in HER2-negative disease",
+      "estimate": 14.43,
+      "confidenceInterval": {
+        "lower": 3,
+        "upper": 69.53,
+        "levelPercent": 95
+      },
+      "timeOrigin": "diagnosis",
+      "hypothesisTest": {
+        "pValue": 0.0009,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "39984446-rfi-post",
+      "cohort": "p577-e-post",
+      "population": "Elliott, early breast cancer treated before surgery at Princess Margaret",
+      "endpoint": "Recurrence-free interval by ctDNA after surgery or during follow-up",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11845481/",
+        "text": "In a binary analysis, any ctDNA detection postoperatively or in follow-up was associated with disease recurrence (Fig. 6; HR: 35.7, 95%CI: 4.30-297; p < 0.0001)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "ctDNA detected after surgery or during follow-up",
+      "referenceGroup": "ctDNA undetected after surgery or during follow-up",
+      "estimate": 35.7,
+      "confidenceInterval": {
+        "lower": 4.3,
+        "upper": 297,
+        "levelPercent": 95
+      },
+      "timeOrigin": "diagnosis",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "39984446-lead",
+      "cohort": "p577-elliott",
+      "population": "Elliott, early breast cancer treated before surgery at Princess Margaret",
+      "endpoint": "Lead time from molecular detection to clinical recurrence",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11845481/",
+        "text": "A lead time from ctDNA detection to clinical recurrence was evaluable in 8/12 participants; one had ctDNA detected at recurrence. The median lead time from detection of ctDNA until clinical recurrence was 374 days (Table 3; range: 13–1010 days)."
+      },
+      "kind": "continuous-summary",
+      "measure": "Lead time",
+      "measureUnit": "days",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Evaluable paired events",
+          "n": 8,
+          "summary": {
+            "statistic": "median",
+            "value": 374
+          }
+        }
+      ]
+    }
+  ],
+  "42395173": [
+    {
+      "id": "42395173-anees-pfs",
+      "cohort": "p577-anees",
+      "population": "Anees, advanced solid tumours treated with checkpoint inhibitors with or without chemotherapy",
+      "endpoint": "Progression-free survival by molecular progression by cycle three",
+      "endpointType": "clinical",
+      "source": {
+        "section": "abstract",
+        "location": "Abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13324675/",
+        "text": "mPD stratified progression-free and overall survival across both cohorts (PFS HR 5.8 95% CI 3.4-9.9; OS HR 4.1 95%CI 2.3-7.0)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "Molecular progression by cycle three",
+      "referenceGroup": "No molecular progression by cycle three",
+      "estimate": 5.8,
+      "confidenceInterval": {
+        "lower": 3.4,
+        "upper": 9.9,
+        "levelPercent": 95
+      },
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Survival from the cycle three blood sampling landmark.",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Smoking status"
+        ]
+      },
+      "nAnalysed": 142,
+      "context": {
+        "location": "Table 1",
+        "text": "Characteristic | Overall N = 142 a | AHN N = 72 a | NORTH N = 70 a"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "42395173-anees-os",
+      "cohort": "p577-anees",
+      "population": "Anees, advanced solid tumours treated with checkpoint inhibitors with or without chemotherapy",
+      "endpoint": "Overall survival by molecular progression by cycle three",
+      "endpointType": "clinical",
+      "source": {
+        "section": "abstract",
+        "location": "Abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13324675/",
+        "text": "mPD stratified progression-free and overall survival across both cohorts (PFS HR 5.8 95% CI 3.4-9.9; OS HR 4.1 95%CI 2.3-7.0)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "Molecular progression by cycle three",
+      "referenceGroup": "No molecular progression by cycle three",
+      "estimate": 4.1,
+      "confidenceInterval": {
+        "lower": 2.3,
+        "upper": 7,
+        "levelPercent": 95
+      },
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Survival from the cycle three blood sampling landmark.",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Smoking status"
+        ]
+      },
+      "nAnalysed": 142,
+      "context": {
+        "location": "Table 1",
+        "text": "Characteristic | Overall N = 142 a | AHN N = 72 a | NORTH N = 70 a"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "42395173-ahn-pfs",
+      "cohort": "p577-ahn",
+      "population": "Anees, advanced solid tumours treated with checkpoint inhibitors with or without chemotherapy, AHN cohort",
+      "endpoint": "Progression-free survival by molecular progression by cycle three",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13324675/",
+        "text": "In univariate analysis, mPD was significantly associated with worse PFS (HR 7.0, 95% CI 3.3–14.9, p = 4.4 × 10−7, C-index 0.69) and OS (HR 6.2, 95% CI 2.8–13.8, p = 7.8 × 10−6, C-index 0.70)"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "Molecular progression by cycle three",
+      "referenceGroup": "No molecular progression by cycle three",
+      "estimate": 7,
+      "confidenceInterval": {
+        "lower": 3.3,
+        "upper": 14.9,
+        "levelPercent": 95
+      },
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Survival from the cycle three blood sampling landmark.",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 72,
+      "context": {
+        "location": "Table 1",
+        "text": "Characteristic | Overall N = 142 a | AHN N = 72 a | NORTH N = 70 a"
+      }
+    },
+    {
+      "id": "42395173-ahn-os",
+      "cohort": "p577-ahn",
+      "population": "Anees, advanced solid tumours treated with checkpoint inhibitors with or without chemotherapy, AHN cohort",
+      "endpoint": "Overall survival by molecular progression by cycle three",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13324675/",
+        "text": "In univariate analysis, mPD was significantly associated with worse PFS (HR 7.0, 95% CI 3.3–14.9, p = 4.4 × 10−7, C-index 0.69) and OS (HR 6.2, 95% CI 2.8–13.8, p = 7.8 × 10−6, C-index 0.70)"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "Molecular progression by cycle three",
+      "referenceGroup": "No molecular progression by cycle three",
+      "estimate": 6.2,
+      "confidenceInterval": {
+        "lower": 2.8,
+        "upper": 13.8,
+        "levelPercent": 95
+      },
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Survival from the cycle three blood sampling landmark.",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 72,
+      "context": {
+        "location": "Table 1",
+        "text": "Characteristic | Overall N = 142 a | AHN N = 72 a | NORTH N = 70 a"
+      }
+    },
+    {
+      "id": "42395173-north-pfs",
+      "cohort": "p577-north",
+      "population": "Anees, advanced solid tumours treated with checkpoint inhibitors with or without chemotherapy, NORTH cohort",
+      "endpoint": "Progression-free survival by molecular progression by cycle three",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13324675/",
+        "text": "The mPD classifier significantly stratified both PFS (HR 5.9, 95% CI 2.7–13.0, p = 9.8 × 10−6, C-index 0.69) and OS (HR 3.2, 95% CI 1.4–7.2, p = 0.004, C-index 0.63) in the independent NORTH cohort without modification"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "Molecular progression by cycle three",
+      "referenceGroup": "No molecular progression by cycle three",
+      "estimate": 5.9,
+      "confidenceInterval": {
+        "lower": 2.7,
+        "upper": 13,
+        "levelPercent": 95
+      },
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Survival from the cycle three blood sampling landmark.",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Smoking status"
+        ]
+      },
+      "nAnalysed": 70,
+      "context": {
+        "location": "Table 1",
+        "text": "Characteristic | Overall N = 142 a | AHN N = 72 a | NORTH N = 70 a"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "42395173-north-os",
+      "cohort": "p577-north",
+      "population": "Anees, advanced solid tumours treated with checkpoint inhibitors with or without chemotherapy, NORTH cohort",
+      "endpoint": "Overall survival by molecular progression by cycle three",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13324675/",
+        "text": "The mPD classifier significantly stratified both PFS (HR 5.9, 95% CI 2.7–13.0, p = 9.8 × 10−6, C-index 0.69) and OS (HR 3.2, 95% CI 1.4–7.2, p = 0.004, C-index 0.63) in the independent NORTH cohort without modification"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "Molecular progression by cycle three",
+      "referenceGroup": "No molecular progression by cycle three",
+      "estimate": 3.2,
+      "confidenceInterval": {
+        "lower": 1.4,
+        "upper": 7.2,
+        "levelPercent": 95
+      },
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Survival from the cycle three blood sampling landmark.",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Smoking status"
+        ]
+      },
+      "nAnalysed": 70,
+      "context": {
+        "location": "Table 1",
+        "text": "Characteristic | Overall N = 142 a | AHN N = 72 a | NORTH N = 70 a"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "42395173-mono-pfs",
+      "cohort": "p577-mono",
+      "population": "Anees, advanced solid tumours treated with checkpoint inhibitors with or without chemotherapy, immunotherapy alone",
+      "endpoint": "Progression-free survival by molecular progression by cycle three",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13324675/",
+        "text": "In patients receiving ICI monotherapy, mPD was significantly associated with PFS (HR 13.3, 95% CI 4.2–42.4) and OS (HR 4.4, 95% CI 1.4–13.7)"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "Molecular progression by cycle three",
+      "referenceGroup": "No molecular progression by cycle three",
+      "estimate": 13.3,
+      "confidenceInterval": {
+        "lower": 4.2,
+        "upper": 42.4,
+        "levelPercent": 95
+      },
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Survival from the cycle three blood sampling landmark.",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 84,
+      "context": {
+        "location": "Table 1",
+        "text": "Immunotherapy | 84 (59%) | 43 (60%) | 41 (59%)"
+      }
+    },
+    {
+      "id": "42395173-mono-os",
+      "cohort": "p577-mono",
+      "population": "Anees, advanced solid tumours treated with checkpoint inhibitors with or without chemotherapy, immunotherapy alone",
+      "endpoint": "Overall survival by molecular progression by cycle three",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13324675/",
+        "text": "In patients receiving ICI monotherapy, mPD was significantly associated with PFS (HR 13.3, 95% CI 4.2–42.4) and OS (HR 4.4, 95% CI 1.4–13.7)"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "Molecular progression by cycle three",
+      "referenceGroup": "No molecular progression by cycle three",
+      "estimate": 4.4,
+      "confidenceInterval": {
+        "lower": 1.4,
+        "upper": 13.7,
+        "levelPercent": 95
+      },
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Survival from the cycle three blood sampling landmark.",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 84,
+      "context": {
+        "location": "Table 1",
+        "text": "Immunotherapy | 84 (59%) | 43 (60%) | 41 (59%)"
+      }
+    },
+    {
+      "id": "42395173-combo-pfs",
+      "cohort": "p577-combo",
+      "population": "Anees, advanced solid tumours treated with checkpoint inhibitors with or without chemotherapy, chemo-immunotherapy",
+      "endpoint": "Progression-free survival by molecular progression by cycle three",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13324675/",
+        "text": "Consistent findings were also observed in chemo-immunotherapy patients (PFS HR 11.2, 95% CI 4.3–29.1, p<0.001; OS HR 5.6, 95% CI 2.2–14.3, p<0.001)"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "Molecular progression by cycle three",
+      "referenceGroup": "No molecular progression by cycle three",
+      "estimate": 11.2,
+      "confidenceInterval": {
+        "lower": 4.3,
+        "upper": 29.1,
+        "levelPercent": 95
+      },
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Survival from the cycle three blood sampling landmark.",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 58,
+      "context": {
+        "location": "Table 1",
+        "text": "Immunotherapy and Chemotherapy | 58 (41%) | 29 (40%) | 29 (41%)"
+      }
+    },
+    {
+      "id": "42395173-combo-os",
+      "cohort": "p577-combo",
+      "population": "Anees, advanced solid tumours treated with checkpoint inhibitors with or without chemotherapy, chemo-immunotherapy",
+      "endpoint": "Overall survival by molecular progression by cycle three",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13324675/",
+        "text": "Consistent findings were also observed in chemo-immunotherapy patients (PFS HR 11.2, 95% CI 4.3–29.1, p<0.001; OS HR 5.6, 95% CI 2.2–14.3, p<0.001)"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "Molecular progression by cycle three",
+      "referenceGroup": "No molecular progression by cycle three",
+      "estimate": 5.6,
+      "confidenceInterval": {
+        "lower": 2.2,
+        "upper": 14.3,
+        "levelPercent": 95
+      },
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Survival from the cycle three blood sampling landmark.",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 58,
+      "context": {
+        "location": "Table 1",
+        "text": "Immunotherapy and Chemotherapy | 58 (41%) | 29 (40%) | 29 (41%)"
+      }
+    },
+    {
+      "id": "42395173-stable-os",
+      "cohort": "p577-stable",
+      "population": "Anees, advanced solid tumours treated with checkpoint inhibitors with or without chemotherapy, stable disease by central review at six months",
+      "endpoint": "Overall survival by molecular progression by cycle three",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13324675/",
+        "text": "Among the 25 patients whose six-month best overall BICR RECIST response was stable disease, a population in which imaging cannot reliably distinguish treatment benefit from early treatment failure, mPD remained significantly associated with OS (HR 8.4, 95% CI 1.4–48.7, p = 0.018, C-index 0.82) (Fig. 3b)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "Molecular progression by cycle three",
+      "referenceGroup": "No molecular progression by cycle three",
+      "estimate": 8.4,
+      "confidenceInterval": {
+        "lower": 1.4,
+        "upper": 48.7,
+        "levelPercent": 95
+      },
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Survival from the cycle three blood sampling landmark.",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 25
+    },
+    {
+      "id": "42395173-serial-pfs",
+      "cohort": "p577-anees",
+      "population": "Anees, advanced solid tumours treated with checkpoint inhibitors with or without chemotherapy",
+      "endpoint": "Progression-free survival by molecular progression at any sampling time",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13324675/",
+        "text": "Longitudinal mPD (any increase compared to prior timepoint) was significantly associated with worse PFS (HR 4.1, 95% CI 2.4–7.0, p = 2.0 × 10−7, C-index 0.69) and OS in univariate analysis (HR 3.3, 95% CI 1.9–5.8, p = 2.4 × 10−5, C-index 0.65)"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "Molecular progression at any sampling time",
+      "referenceGroup": "No molecular progression at any sampling time",
+      "estimate": 4.1,
+      "confidenceInterval": {
+        "lower": 2.4,
+        "upper": 7,
+        "levelPercent": 95
+      },
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Survival from the cycle three blood sampling landmark.",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 142,
+      "context": {
+        "location": "Table 1",
+        "text": "Characteristic | Overall N = 142 a | AHN N = 72 a | NORTH N = 70 a"
+      }
+    },
+    {
+      "id": "42395173-serial-os",
+      "cohort": "p577-anees",
+      "population": "Anees, advanced solid tumours treated with checkpoint inhibitors with or without chemotherapy",
+      "endpoint": "Overall survival by molecular progression at any sampling time",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13324675/",
+        "text": "Longitudinal mPD (any increase compared to prior timepoint) was significantly associated with worse PFS (HR 4.1, 95% CI 2.4–7.0, p = 2.0 × 10−7, C-index 0.69) and OS in univariate analysis (HR 3.3, 95% CI 1.9–5.8, p = 2.4 × 10−5, C-index 0.65)"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "Molecular progression at any sampling time",
+      "referenceGroup": "No molecular progression at any sampling time",
+      "estimate": 3.3,
+      "confidenceInterval": {
+        "lower": 1.9,
+        "upper": 5.8,
+        "levelPercent": 95
+      },
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Survival from the cycle three blood sampling landmark.",
+      "model": {
+        "type": "cox"
+      },
+      "nAnalysed": 142,
+      "context": {
+        "location": "Table 1",
+        "text": "Characteristic | Overall N = 142 a | AHN N = 72 a | NORTH N = 70 a"
+      }
+    },
+    {
+      "id": "42395173-lead",
+      "cohort": "p577-anees",
+      "population": "Anees, advanced solid tumours treated with checkpoint inhibitors with or without chemotherapy",
+      "endpoint": "Lead time from molecular progression to clinical progression",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13324675/",
+        "text": "29 patients with both mPD and clinical progression events, mPD preceded progression by a median of 62 days (Wilcoxon paired p = 1.16 × 10−5) (Fig. 4d)."
+      },
+      "kind": "continuous-summary",
+      "measure": "Lead time",
+      "measureUnit": "days",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Evaluable paired events",
+          "n": 29,
+          "summary": {
+            "statistic": "median",
+            "value": 62
+          }
+        }
+      ]
+    }
+  ],
+  "40405286": [
+    {
+      "id": "40405286-response",
+      "cohort": "p577-kim",
+      "population": "Kim, propensity score matched breast cancer cohort after neoadjuvant chemotherapy",
+      "endpoint": "Pathological complete response",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12096599/",
+        "text": "After matching, pCR rate was 26.5% (45/170) for wild-type patients and 40.0% (34/85) for BRCA1/2 PV carriers (BRCA1/2 mutation vs. wild-type, OR = 1.85, 95% CI = 1.07–3.22, P = 0.029)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "At surgery",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "BRCA pathogenic variant",
+          "numerator": 34,
+          "denominator": 85
+        },
+        {
+          "group": "Wild type",
+          "numerator": 45,
+          "denominator": 170
+        }
+      ],
+      "analysis": "primary",
+      "sourceConflict": {
+        "location": "Results",
+        "text": "After matching, BRCA1/2 mutation and wild-type groups included 170 and 85 patients, respectively.",
+        "note": "The characteristics paragraph reverses the group sizes. Table 1 and the response counts agree."
+      }
+    },
+    {
+      "id": "40405286-t2-3",
+      "cohort": "p577-kim",
+      "population": "Kim, propensity score matched breast cancer cohort after neoadjuvant chemotherapy",
+      "endpoint": "Pathological complete response",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12096599/",
+        "text": "BRCA1/2: Mutation vs. Wild-type | 1.85 (1.07,3.22) | 0.029"
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "BRCA1/2 pathogenic variant",
+      "referenceGroup": "Wild type",
+      "estimate": 1.85,
+      "confidenceInterval": {
+        "lower": 1.07,
+        "upper": 3.22,
+        "levelPercent": 95
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.029
+      }
+    },
+    {
+      "id": "40405286-t2-4",
+      "cohort": "p577-kim",
+      "population": "Kim, propensity score matched breast cancer cohort after neoadjuvant chemotherapy",
+      "endpoint": "Pathological complete response",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12096599/",
+        "text": "BRCA1: Mutation vs. Wild-type | 2.71 (1.45,5.05) | 0.002"
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "BRCA1 pathogenic variant",
+      "referenceGroup": "Wild type",
+      "estimate": 2.71,
+      "confidenceInterval": {
+        "lower": 1.45,
+        "upper": 5.05,
+        "levelPercent": 95
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.002
+      }
+    },
+    {
+      "id": "40405286-t2-5",
+      "cohort": "p577-kim",
+      "population": "Kim, propensity score matched breast cancer cohort after neoadjuvant chemotherapy",
+      "endpoint": "Pathological complete response",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12096599/",
+        "text": "BRCA2: Mutation vs. Wild-type | 0.71 (0.31,1.67) | 0.436"
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "BRCA2 pathogenic variant",
+      "referenceGroup": "Wild type",
+      "estimate": 0.71,
+      "confidenceInterval": {
+        "lower": 0.31,
+        "upper": 1.67,
+        "levelPercent": 95
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.436
+      }
+    },
+    {
+      "id": "40405286-t2-7",
+      "cohort": "p577-kim",
+      "population": "Kim, propensity score matched breast cancer cohort after neoadjuvant chemotherapy",
+      "endpoint": "Distant metastasis",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12096599/",
+        "text": "pCR: Yes vs. No | 0.06 (0.01,0.45) | 0.006"
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "groupBasis": "observed-outcome",
+      "group": "Pathological complete response",
+      "referenceGroup": "Residual disease",
+      "estimate": 0.06,
+      "confidenceInterval": {
+        "lower": 0.01,
+        "upper": 0.45,
+        "levelPercent": 95
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.006
+      }
+    },
+    {
+      "id": "40405286-t2-8",
+      "cohort": "p577-kim",
+      "population": "Kim, propensity score matched breast cancer cohort after neoadjuvant chemotherapy",
+      "endpoint": "Distant metastasis",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12096599/",
+        "text": "BRCA1/2: Mutation vs. Wild-type | 0.26 (0.09,0.76) | 0.015"
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "BRCA1/2 pathogenic variant",
+      "referenceGroup": "Wild type",
+      "estimate": 0.26,
+      "confidenceInterval": {
+        "lower": 0.09,
+        "upper": 0.76,
+        "levelPercent": 95
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.015
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "Both pCR (P = 0.015) and BRCA1/2 mutations (P = 0.006) were independent favorable prognostic factors for DM in the matched group (Table 2).",
+        "note": "The text swaps the P values for response and mutation status. The two odds ratios follow the table."
+      }
+    },
+    {
+      "id": "40405286-t2-9",
+      "cohort": "p577-kim",
+      "population": "Kim, propensity score matched breast cancer cohort after neoadjuvant chemotherapy",
+      "endpoint": "Distant metastasis",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12096599/",
+        "text": "BRCA1: Mutation vs. Wild-type | 0.24 (0.07,0.82) | 0.037"
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "BRCA1 pathogenic variant",
+      "referenceGroup": "Wild type",
+      "estimate": 0.24,
+      "confidenceInterval": {
+        "lower": 0.07,
+        "upper": 0.82,
+        "levelPercent": 95
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.037
+      }
+    },
+    {
+      "id": "40405286-t2-10",
+      "cohort": "p577-kim",
+      "population": "Kim, propensity score matched breast cancer cohort after neoadjuvant chemotherapy",
+      "endpoint": "Distant metastasis",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12096599/",
+        "text": "BRCA2: Mutation vs. Wild-type | 0.13 (0.02,0.98) | 0.042"
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "BRCA2 pathogenic variant",
+      "referenceGroup": "Wild type",
+      "estimate": 0.13,
+      "confidenceInterval": {
+        "lower": 0.02,
+        "upper": 0.98,
+        "levelPercent": 95
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.042
+      }
+    },
+    {
+      "id": "40405286-t2-12",
+      "cohort": "p577-kim",
+      "population": "Kim, propensity score matched breast cancer cohort after neoadjuvant chemotherapy",
+      "endpoint": "All-cause death",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12096599/",
+        "text": "pCR: Yes vs. No | 0.19 (0.04,0.81) | 0.025"
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "groupBasis": "observed-outcome",
+      "group": "Pathological complete response",
+      "referenceGroup": "Residual disease",
+      "estimate": 0.19,
+      "confidenceInterval": {
+        "lower": 0.04,
+        "upper": 0.81,
+        "levelPercent": 95
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.025
+      }
+    },
+    {
+      "id": "40405286-t2-13",
+      "cohort": "p577-kim",
+      "population": "Kim, propensity score matched breast cancer cohort after neoadjuvant chemotherapy",
+      "endpoint": "All-cause death",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12096599/",
+        "text": "BRCA1/2: Mutation vs. Wild-type | 0.54 (0.19,1.52) | 0.244"
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "BRCA1/2 pathogenic variant",
+      "referenceGroup": "Wild type",
+      "estimate": 0.54,
+      "confidenceInterval": {
+        "lower": 0.19,
+        "upper": 1.52,
+        "levelPercent": 95
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.244
+      }
+    },
+    {
+      "id": "40405286-t2-16",
+      "cohort": "p577-residual",
+      "population": "Kim, propensity score matched breast cancer cohort after neoadjuvant chemotherapy, residual disease at surgery",
+      "endpoint": "Distant metastasis",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12096599/",
+        "text": "BRCA1/2: Mutation vs. Wild-type | 0.27 (0.09,0.81) | 0.02"
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "BRCA1/2 pathogenic variant",
+      "referenceGroup": "Wild type",
+      "estimate": 0.27,
+      "confidenceInterval": {
+        "lower": 0.09,
+        "upper": 0.81,
+        "levelPercent": 95
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.02
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Subgroup analysis in patients with non-pCR (n = 176)"
+      },
+      "nAnalysed": 176,
+      "sourceConflict": {
+        "location": "Results",
+        "text": "Among the 176 patients who did not achieve pCR, those with BRCA1/2 PV carriers had a significantly better DMFS compared to wild-type patients (hazard ratio (HR) = 0.27, 95% confidence interval (CI) = 0.09–0.81, P = 0.02). However, there was no significant difference in OS between BRCA1/2 PV carriers and noncarriers (HR = 0.47, 95% CI = 0.15–1.47, P = 0.197) (Fig. 1; Table 3).",
+        "note": "The text calls these hazard ratios. Table 2 labels them odds ratios and the Cox estimates in Table 3 differ."
+      }
+    },
+    {
+      "id": "40405286-t2-18",
+      "cohort": "p577-residual",
+      "population": "Kim, propensity score matched breast cancer cohort after neoadjuvant chemotherapy, residual disease at surgery",
+      "endpoint": "All-cause death",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12096599/",
+        "text": "BRCA1/2: Mutation vs. Wild-type | 0.47 (0.15,1.47) | 0.197"
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "BRCA1/2 pathogenic variant",
+      "referenceGroup": "Wild type",
+      "estimate": 0.47,
+      "confidenceInterval": {
+        "lower": 0.15,
+        "upper": 1.47,
+        "levelPercent": 95
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.197
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Subgroup analysis in patients with non-pCR (n = 176)"
+      },
+      "nAnalysed": 176,
+      "sourceConflict": {
+        "location": "Results",
+        "text": "Among the 176 patients who did not achieve pCR, those with BRCA1/2 PV carriers had a significantly better DMFS compared to wild-type patients (hazard ratio (HR) = 0.27, 95% confidence interval (CI) = 0.09–0.81, P = 0.02). However, there was no significant difference in OS between BRCA1/2 PV carriers and noncarriers (HR = 0.47, 95% CI = 0.15–1.47, P = 0.197) (Fig. 1; Table 3).",
+        "note": "The text calls these hazard ratios. Table 2 labels them odds ratios and the Cox estimates in Table 3 differ."
+      }
+    },
+    {
+      "id": "40405286-t4-3",
+      "cohort": "p577-er",
+      "population": "Kim, propensity score matched breast cancer cohort after neoadjuvant chemotherapy, ER-positive subgroup",
+      "endpoint": "Pathological complete response",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12096599/",
+        "text": "BRCA1/2: Mutation vs. Wild-type | 1.36 (0.61,3.01) | 0.451"
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "BRCA1/2 pathogenic variant",
+      "referenceGroup": "Wild type",
+      "estimate": 1.36,
+      "confidenceInterval": {
+        "lower": 0.61,
+        "upper": 3.01,
+        "levelPercent": 95
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.451
+      }
+    },
+    {
+      "id": "40405286-t4-4",
+      "cohort": "p577-er",
+      "population": "Kim, propensity score matched breast cancer cohort after neoadjuvant chemotherapy, ER-positive subgroup",
+      "endpoint": "Pathological complete response",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12096599/",
+        "text": "BRCA1: Mutation vs. Wild-type | 2.82 (1.09,7.35) | 0.033"
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "BRCA1 pathogenic variant",
+      "referenceGroup": "Wild type",
+      "estimate": 2.82,
+      "confidenceInterval": {
+        "lower": 1.09,
+        "upper": 7.35,
+        "levelPercent": 95
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.033
+      }
+    },
+    {
+      "id": "40405286-t4-5",
+      "cohort": "p577-er",
+      "population": "Kim, propensity score matched breast cancer cohort after neoadjuvant chemotherapy, ER-positive subgroup",
+      "endpoint": "Pathological complete response",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12096599/",
+        "text": "BRCA2: Mutation vs. Wild-type | 0.53 (0.17,1.67) | 0.279"
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "BRCA2 pathogenic variant",
+      "referenceGroup": "Wild type",
+      "estimate": 0.53,
+      "confidenceInterval": {
+        "lower": 0.17,
+        "upper": 1.67,
+        "levelPercent": 95
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.279
+      }
+    },
+    {
+      "id": "40405286-t4-7",
+      "cohort": "p577-er",
+      "population": "Kim, propensity score matched breast cancer cohort after neoadjuvant chemotherapy, ER-positive subgroup",
+      "endpoint": "Distant metastasis",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12096599/",
+        "text": "BRCA1/2: Mutation vs. Wild-type | 0.27 (0.07,0.97) | 0.044"
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "groupBasis": "measured-characteristic",
+      "group": "BRCA1/2 pathogenic variant",
+      "referenceGroup": "Wild type",
+      "estimate": 0.27,
+      "confidenceInterval": {
+        "lower": 0.07,
+        "upper": 0.97,
+        "levelPercent": 95
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.044
+      }
+    },
+    {
+      "id": "40405286-t4-8",
+      "cohort": "p577-er",
+      "population": "Kim, propensity score matched breast cancer cohort after neoadjuvant chemotherapy, ER-positive subgroup",
+      "endpoint": "Distant metastasis",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12096599/",
+        "text": "pCR: Yes vs. No | 0.13 (0.02,1.03) | 0.053"
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "groupBasis": "observed-outcome",
+      "group": "Pathological complete response",
+      "referenceGroup": "Residual disease",
+      "estimate": 0.13,
+      "confidenceInterval": {
+        "lower": 0.02,
+        "upper": 1.03,
+        "levelPercent": 95
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "hypothesisTest": {
+        "relation": "equal",
+        "pValue": 0.053
+      }
+    }
+  ],
+  "41836225": [
+    {
+      "id": "41836225-testing-2",
+      "cohort": "p577-mishkin",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer",
+      "endpoint": "BRCA testing before metastatic diagnosis",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "All eligible patients | 3741 | 1985 (53.1)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Before metastatic diagnosis",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All eligible patients",
+          "numerator": 1985,
+          "denominator": 3741
+        }
+      ]
+    },
+    {
+      "id": "41836225-testing-4",
+      "cohort": "p577-mishkin",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer",
+      "endpoint": "BRCA testing before metastatic diagnosis",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "≤50 years old | 771 | 610 (79.1)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Before metastatic diagnosis",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "≤50 years old",
+          "numerator": 610,
+          "denominator": 771
+        }
+      ]
+    },
+    {
+      "id": "41836225-testing-5",
+      "cohort": "p577-mishkin",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer",
+      "endpoint": "BRCA testing before metastatic diagnosis",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "51–65 years old | 1344 | 738 (54.9)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Before metastatic diagnosis",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "51–65 years old",
+          "numerator": 738,
+          "denominator": 1344
+        }
+      ]
+    },
+    {
+      "id": "41836225-testing-6",
+      "cohort": "p577-mishkin",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer",
+      "endpoint": "BRCA testing before metastatic diagnosis",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": ">65 years old | 1626 | 637 (39.2)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Before metastatic diagnosis",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": ">65 years old",
+          "numerator": 637,
+          "denominator": 1626
+        }
+      ]
+    },
+    {
+      "id": "41836225-testing-8",
+      "cohort": "p577-mishkin",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer",
+      "endpoint": "BRCA testing before metastatic diagnosis",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "2022 | 2153 | 1100 (51.1)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Before metastatic diagnosis",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "2022",
+          "numerator": 1100,
+          "denominator": 2153
+        }
+      ]
+    },
+    {
+      "id": "41836225-testing-9",
+      "cohort": "p577-mishkin",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer",
+      "endpoint": "BRCA testing before metastatic diagnosis",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "2023 | 1575 | 878 (55.7)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Before metastatic diagnosis",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "2023",
+          "numerator": 878,
+          "denominator": 1575
+        }
+      ]
+    },
+    {
+      "id": "41836225-testing-10",
+      "cohort": "p577-mishkin",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer",
+      "endpoint": "BRCA testing before metastatic diagnosis",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "2024 | 13 | 7 (53.8)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Before metastatic diagnosis",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "2024",
+          "numerator": 7,
+          "denominator": 13
+        }
+      ]
+    },
+    {
+      "id": "41836225-testing-12",
+      "cohort": "p577-mishkin",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer",
+      "endpoint": "BRCA testing before metastatic diagnosis",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "HR-positive | 3232 | 1630 (50.4)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Before metastatic diagnosis",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "HR-positive",
+          "numerator": 1630,
+          "denominator": 3232
+        }
+      ]
+    },
+    {
+      "id": "41836225-testing-13",
+      "cohort": "p577-mishkin",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer",
+      "endpoint": "BRCA testing before metastatic diagnosis",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "TNBC | 509 | 355 (69.7)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Before metastatic diagnosis",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "TNBC",
+          "numerator": 355,
+          "denominator": 509
+        }
+      ]
+    },
+    {
+      "id": "41836225-testing-15",
+      "cohort": "p577-mishkin",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer",
+      "endpoint": "BRCA testing before metastatic diagnosis",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "I | 2854 | 1447 (50.7)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Before metastatic diagnosis",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "I",
+          "numerator": 1447,
+          "denominator": 2854
+        }
+      ]
+    },
+    {
+      "id": "41836225-testing-16",
+      "cohort": "p577-mishkin",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer",
+      "endpoint": "BRCA testing before metastatic diagnosis",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "II | 608 | 347 (57.1)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Before metastatic diagnosis",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "II",
+          "numerator": 347,
+          "denominator": 608
+        }
+      ]
+    },
+    {
+      "id": "41836225-testing-17",
+      "cohort": "p577-mishkin",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer",
+      "endpoint": "BRCA testing before metastatic diagnosis",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "III | 279 | 191 (68.5)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Before metastatic diagnosis",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "III",
+          "numerator": 191,
+          "denominator": 279
+        }
+      ]
+    },
+    {
+      "id": "41836225-mutation",
+      "cohort": "p577-tested",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer",
+      "endpoint": "BRCA mutation prevalence by receptor status",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "The 96 patients with BRCA-mutated breast cancer included 51 of 1630 patients (3%) in the HR+ cohort and 45 of 355 (13%) in the TNBC cohort (Table 2)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Testing before metastatic diagnosis",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Hormone receptor-positive",
+          "numerator": 51,
+          "denominator": 1630
+        },
+        {
+          "group": "Triple-negative",
+          "numerator": 45,
+          "denominator": 355
+        }
+      ]
+    },
+    {
+      "id": "41836225-care-3",
+      "cohort": "p577-tested",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer",
+      "endpoint": "Definitive surgery",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "Definitive surgery a | 1922 (96.8) | 93 (96.9) | 1816 (96.8) | 13 (100)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During early breast cancer care",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "BRCA mutation",
+          "numerator": 93,
+          "denominator": 96
+        },
+        {
+          "group": "Negative test",
+          "numerator": 1816,
+          "denominator": 1876
+        },
+        {
+          "group": "Unknown result",
+          "numerator": 13,
+          "denominator": 13
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "BRCAm (n = 96) | Negative (n = 1876) | Unknown (n = 13)"
+      }
+    },
+    {
+      "id": "41836225-care-4",
+      "cohort": "p577-surgery",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer",
+      "endpoint": "Breast-conserving",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "Breast-conserving | 1246 (64.8) | 16 (17.2) | 1226 (67.5) | 4 (30.8)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During early breast cancer care",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "BRCA mutation",
+          "numerator": 16,
+          "denominator": 93
+        },
+        {
+          "group": "Negative test",
+          "numerator": 1226,
+          "denominator": 1816
+        },
+        {
+          "group": "Unknown result",
+          "numerator": 4,
+          "denominator": 13
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "Definitive surgery a | 1922 (96.8) | 93 (96.9) | 1816 (96.8) | 13 (100)"
+      }
+    },
+    {
+      "id": "41836225-care-5",
+      "cohort": "p577-surgery",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer",
+      "endpoint": "Mastectomy",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "Mastectomy | 674 (35.1) | 77 (82.8) | 588 (32.4) | 9 (69.2)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During early breast cancer care",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "BRCA mutation",
+          "numerator": 77,
+          "denominator": 93
+        },
+        {
+          "group": "Negative test",
+          "numerator": 588,
+          "denominator": 1816
+        },
+        {
+          "group": "Unknown result",
+          "numerator": 9,
+          "denominator": 13
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "Definitive surgery a | 1922 (96.8) | 93 (96.9) | 1816 (96.8) | 13 (100)"
+      }
+    },
+    {
+      "id": "41836225-care-7",
+      "cohort": "p577-tested",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer",
+      "endpoint": "Radiation to primary site",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "Radiation to primary site a | 1371 (69.1) | 44 (45.8) | 1319 (70.3) | 8 (61.5)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During early breast cancer care",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "BRCA mutation",
+          "numerator": 44,
+          "denominator": 96
+        },
+        {
+          "group": "Negative test",
+          "numerator": 1319,
+          "denominator": 1876
+        },
+        {
+          "group": "Unknown result",
+          "numerator": 8,
+          "denominator": 13
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "BRCAm (n = 96) | Negative (n = 1876) | Unknown (n = 13)"
+      }
+    },
+    {
+      "id": "41836225-care-13",
+      "cohort": "p577-surgery",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer",
+      "endpoint": "Neoadjuvant only systemic therapy",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "Neoadjuvant only | 145 (7.5) | 27 (29.0) | 116 (6.4) | 2 (15.4)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During early breast cancer care",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "BRCA mutation",
+          "numerator": 27,
+          "denominator": 93
+        },
+        {
+          "group": "Negative test",
+          "numerator": 116,
+          "denominator": 1816
+        },
+        {
+          "group": "Unknown result",
+          "numerator": 2,
+          "denominator": 13
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "All HER2– eBC, N b | 1922 | 93 | 1816 | 13"
+      }
+    },
+    {
+      "id": "41836225-care-14",
+      "cohort": "p577-surgery",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer",
+      "endpoint": "Adjuvant only systemic therapy",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "Adjuvant only | 1244 (64.7) | 23 (24.7) | 1216 (67.0) | 5 (38.5)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During early breast cancer care",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "BRCA mutation",
+          "numerator": 23,
+          "denominator": 93
+        },
+        {
+          "group": "Negative test",
+          "numerator": 1216,
+          "denominator": 1816
+        },
+        {
+          "group": "Unknown result",
+          "numerator": 5,
+          "denominator": 13
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "All HER2– eBC, N b | 1922 | 93 | 1816 | 13"
+      }
+    },
+    {
+      "id": "41836225-care-15",
+      "cohort": "p577-surgery",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer",
+      "endpoint": "Neoadjuvant + adjuvant systemic therapy",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "Neoadjuvant + adjuvant | 348 (18.1) | 33 (35.5) | 310 (17.1) | 5 (38.5)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During early breast cancer care",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "BRCA mutation",
+          "numerator": 33,
+          "denominator": 93
+        },
+        {
+          "group": "Negative test",
+          "numerator": 310,
+          "denominator": 1816
+        },
+        {
+          "group": "Unknown result",
+          "numerator": 5,
+          "denominator": 13
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "All HER2– eBC, N b | 1922 | 93 | 1816 | 13"
+      }
+    },
+    {
+      "id": "41836225-care-16",
+      "cohort": "p577-surgery",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer",
+      "endpoint": "No recorded neoadjuvant or adjuvant systemic therapy",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "No neoadjuvant or adjuvant c | 185 (9.6) | 10 (10.8) | 174 (9.6) | 1 (7.7)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During early breast cancer care",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "BRCA mutation",
+          "numerator": 10,
+          "denominator": 93
+        },
+        {
+          "group": "Negative test",
+          "numerator": 174,
+          "denominator": 1816
+        },
+        {
+          "group": "Unknown result",
+          "numerator": 1,
+          "denominator": 13
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "All HER2– eBC, N b | 1922 | 93 | 1816 | 13"
+      },
+      "endpointDefinition": "Treatment was absent or incompletely documented."
+    },
+    {
+      "id": "41836225-care-18",
+      "cohort": "p577-hr",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer, hormone receptor-positive after surgery",
+      "endpoint": "Neoadjuvant only systemic therapy",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "Neoadjuvant only | 49 (3.1) | 7 (14.3) | 41 (2.7) | 1 (16.7)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During early breast cancer care",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "BRCA mutation",
+          "numerator": 7,
+          "denominator": 49
+        },
+        {
+          "group": "Negative test",
+          "numerator": 41,
+          "denominator": 1528
+        },
+        {
+          "group": "Unknown result",
+          "numerator": 1,
+          "denominator": 6
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "HR+/HER2– cohort, N b | 1583 | 49 | 1528 | 6"
+      }
+    },
+    {
+      "id": "41836225-care-19",
+      "cohort": "p577-hr",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer, hormone receptor-positive after surgery",
+      "endpoint": "Adjuvant only systemic therapy",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "Adjuvant only | 1179 (74.5) | 20 (40.8) | 1155 (75.6) | 4 (66.7)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During early breast cancer care",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "BRCA mutation",
+          "numerator": 20,
+          "denominator": 49
+        },
+        {
+          "group": "Negative test",
+          "numerator": 1155,
+          "denominator": 1528
+        },
+        {
+          "group": "Unknown result",
+          "numerator": 4,
+          "denominator": 6
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "HR+/HER2– cohort, N b | 1583 | 49 | 1528 | 6"
+      }
+    },
+    {
+      "id": "41836225-care-20",
+      "cohort": "p577-hr",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer, hormone receptor-positive after surgery",
+      "endpoint": "Neoadjuvant + adjuvant systemic therapy",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "Neoadjuvant + adjuvant | 196 (12.4) | 16 (32.7) | 179 (11.7) | 1 (16.7)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During early breast cancer care",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "BRCA mutation",
+          "numerator": 16,
+          "denominator": 49
+        },
+        {
+          "group": "Negative test",
+          "numerator": 179,
+          "denominator": 1528
+        },
+        {
+          "group": "Unknown result",
+          "numerator": 1,
+          "denominator": 6
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "HR+/HER2– cohort, N b | 1583 | 49 | 1528 | 6"
+      }
+    },
+    {
+      "id": "41836225-care-21",
+      "cohort": "p577-hr",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer, hormone receptor-positive after surgery",
+      "endpoint": "No recorded neoadjuvant or adjuvant systemic therapy",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "No neoadjuvant or adjuvant c | 159 (10.0) | 6 (12.2) | 153 (10.0) | 0"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During early breast cancer care",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "BRCA mutation",
+          "numerator": 6,
+          "denominator": 49
+        },
+        {
+          "group": "Negative test",
+          "numerator": 153,
+          "denominator": 1528
+        },
+        {
+          "group": "Unknown result",
+          "numerator": 0,
+          "denominator": 6
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "HR+/HER2– cohort, N b | 1583 | 49 | 1528 | 6"
+      },
+      "endpointDefinition": "Treatment was absent or incompletely documented."
+    },
+    {
+      "id": "41836225-care-23",
+      "cohort": "p577-tn",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer, triple-negative after surgery",
+      "endpoint": "Neoadjuvant only systemic therapy",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "Neoadjuvant only | 96 (28.3) | 20 (45.5) | 75 (26.0) | 1 (14.3)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During early breast cancer care",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "BRCA mutation",
+          "numerator": 20,
+          "denominator": 44
+        },
+        {
+          "group": "Negative test",
+          "numerator": 75,
+          "denominator": 288
+        },
+        {
+          "group": "Unknown result",
+          "numerator": 1,
+          "denominator": 7
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "TNBC cohort, N b | 339 | 44 | 288 | 7"
+      }
+    },
+    {
+      "id": "41836225-care-24",
+      "cohort": "p577-tn",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer, triple-negative after surgery",
+      "endpoint": "Adjuvant only systemic therapy",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "Adjuvant only | 65 (19.2) | 3 (6.8) | 61 (21.2) | 1 (14.3)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During early breast cancer care",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "BRCA mutation",
+          "numerator": 3,
+          "denominator": 44
+        },
+        {
+          "group": "Negative test",
+          "numerator": 61,
+          "denominator": 288
+        },
+        {
+          "group": "Unknown result",
+          "numerator": 1,
+          "denominator": 7
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "TNBC cohort, N b | 339 | 44 | 288 | 7"
+      }
+    },
+    {
+      "id": "41836225-care-25",
+      "cohort": "p577-tn",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer, triple-negative after surgery",
+      "endpoint": "Neoadjuvant + adjuvant systemic therapy",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "Neoadjuvant + adjuvant | 152 (44.8) | 17 (38.6) | 131 (45.5) | 4 (57.1)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During early breast cancer care",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "BRCA mutation",
+          "numerator": 17,
+          "denominator": 44
+        },
+        {
+          "group": "Negative test",
+          "numerator": 131,
+          "denominator": 288
+        },
+        {
+          "group": "Unknown result",
+          "numerator": 4,
+          "denominator": 7
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "TNBC cohort, N b | 339 | 44 | 288 | 7"
+      }
+    },
+    {
+      "id": "41836225-care-26",
+      "cohort": "p577-tn",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer, triple-negative after surgery",
+      "endpoint": "No recorded neoadjuvant or adjuvant systemic therapy",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "No neoadjuvant or adjuvant c | 26 (7.7) | 4 (9.1) | 21 (7.3) | 1 (14.3)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "During early breast cancer care",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "BRCA mutation",
+          "numerator": 4,
+          "denominator": 44
+        },
+        {
+          "group": "Negative test",
+          "numerator": 21,
+          "denominator": 288
+        },
+        {
+          "group": "Unknown result",
+          "numerator": 1,
+          "denominator": 7
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "TNBC cohort, N b | 339 | 44 | 288 | 7"
+      },
+      "endpointDefinition": "Treatment was absent or incompletely documented."
+    },
+    {
+      "id": "41836225-adjuvant",
+      "cohort": "p577-carriers",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer",
+      "endpoint": "Adjuvant therapy by receptor status",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "Of the 49 patients with BRCA-mutated HR+/HER2-negative breast cancer who had definitive surgery, 36 (73%) received adjuvant therapy, most commonly endocrine therapy only (20/36 patients, 59%; Table 5). Of the 44 patients with BRCA-mutated TNBC, 20 (45%) received adjuvant therapy, most commonly immunotherapy (11/20 patients, 55%)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "After definitive surgery",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Hormone receptor-positive",
+          "numerator": 36,
+          "denominator": 49
+        },
+        {
+          "group": "Triple-negative",
+          "numerator": 20,
+          "denominator": 44
+        }
+      ]
+    },
+    {
+      "id": "41836225-olaparib",
+      "cohort": "p577-olaparib",
+      "population": "Mishkin, US community cohort with stage I to III HER2-negative breast cancer",
+      "endpoint": "Adjuvant olaparib regimen",
+      "endpointType": "clinical",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983088/",
+        "text": "A total of 18 patients received adjuvant olaparib, either as monotherapy (6 patients) or as part of a combination regimen (12 patients)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Adjuvant therapy",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Monotherapy",
+          "numerator": 6,
+          "denominator": 18
+        }
+      ]
+    }
+  ]
+}

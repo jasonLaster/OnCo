@@ -604,3 +604,43 @@ test("claim searches save ranked matches and filters without crediting an eviden
   expect(audit).toMatchObject({ graphReads: 0, readIds: [[], []], emptyLookups: 1,
     toolTrace: [{ target: args, matches }, { target: args, matches: [] }] });
 });
+
+test("graph writes are opt-in, answer-scoped, bounded, and never count as evidence", async () => {
+  const { GraphSession } = await import("./session-graph");
+  const { ClaimSchema } = await import("../../src/lib/reasoning/argument-schema");
+  type Graph = import("../../src/lib/reasoning/argument").ArgumentGraph;
+  const source = ClaimSchema.parse({id: "source", statement: "Synthetic source", kind: "rate", situation:{cancer:"breast-cancer"}});
+  // Keep this isolation test independent of the corpus loaded by the full reasoner.
+  const base = { claims: new Map([[source.id, source]]), bindings: new Map(), cohorts: new Map(),
+    derive({claims}: {claims: typeof source[]}): Graph {
+      return { ...base, claims: new Map(claims.map(c => [c.id, c])) } as unknown as Graph;
+    },
+  } as unknown as Graph;
+  const claim = { id: "draft-summary", statement:"Inference", limitation:"Uncertain", premises:["source"] };
+  const decision = { modelId:"draft-choice", title:"Choice", options:[
+    {id:"a",label:"A",supports:[claim.id],opposes:[]}, {id:"b",label:"B",supports:[],opposes:["source"]},
+  ] };
+  const session = new GraphSession("one",base,[]);
+  expect(listTools("full-graph").some(t => t.name.startsWith("create_"))).toBe(false);
+  expect(listTools("entities",true).some(t => t.name.startsWith("create_"))).toBe(false);
+  expect(listTools("full-graph",true).filter(t => t.name.startsWith("create_"))).toHaveLength(2);
+  expect(() => session.create("create_claim",claim)).toThrow(/Open each/);
+  expect(() => session.create("create_claim",{...claim,sessionKey:"two"})).toThrow();
+  const events = [["get_claim",{id:"source"}],["create_claim",claim],["create_decision",decision]].map(([tool,args]) => ({
+    sessionKey:"one", tool:String(tool), args:args as Record<string,unknown>, found:true, isError:false, resultBytes:20,
+  }));
+  session.restore(events);
+  expect(session.graph.claims.get(claim.id)?.premises).toEqual(["source"]);
+  expect(session.models[0].options[0].argumentsFor[0].claim).toBe(claim.id);
+  expect(() => session.create("create_claim",claim)).toThrow(/new draft/);
+  const fresh = new GraphSession("two", base, []);
+  fresh.restore(events);
+  expect(fresh.models).toHaveLength(0);
+  expect(fresh.graph.claims.has(claim.id)).toBe(false);
+  expect(base.claims.size).toBe(1);
+  const audit = toolAudit("full-graph",[...events,{...events[0],draftRead:true}]);
+  expect(audit.graphReads).toBe(1);
+  expect(JSON.stringify(audit)).not.toContain("sessionKey");
+  for(let i=0;i<10;i++) session.create("create_claim",{...claim,id:"draft-"+i});
+  expect(() => session.create("create_claim",{...claim,id:"draft-over"})).toThrow(/limit/);
+});

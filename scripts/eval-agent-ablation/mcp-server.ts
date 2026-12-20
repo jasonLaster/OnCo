@@ -2,6 +2,7 @@
 import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 import { parseArgs } from "node:util";
+import { claimInput, decisionInput, DraftError, GraphSession } from "./session-graph";
 import { z } from "zod";
 
 export const arms = ["bare", "paper-rag", "entities", "full-graph"] as const;
@@ -33,6 +34,8 @@ const spec = new Map([
   ["get_claim", tool(full, "Open a claim with its evidence and limitations. Use view=map for linked premises, PMIDs, cohorts, objections and later results.", {
     id: key, view: z.enum(["map", "full"]).optional(),
   }, true)],
+  ["create_claim", tool(full, "Create a session-only inference from opened claims. Use a unique draft- prefixed kebab-case id and state a limitation.", claimInput.shape)],
+  ["create_decision", tool(full, "Compare 2–5 choices using a unique draft- prefixed modelId. Link opened claim IDs under supports or opposes for each option, including a draft claim. Use [] for an empty side. No treatment or safety validation.", decisionInput.shape)],
   ["get_cohort", tool(full, "Read population relationships and protocol eligibility.", { id: key }, true)],
   ["get_supersession", tool(full, "Trace earlier and later estimates by result ID or PMID.", { resultIdOrPmid: key }, true)],
   ["evaluate_decision", tool(full, "Compare options and validate each plan. Supply modelId alone to see acceptable situation fields and options. Supply modelId and fieldQuery alone to find categorical input names and values by substring. Situation uses cancer ID and arrays of categorical values. Atoms are measurements or history.", {
@@ -49,8 +52,10 @@ export function graphOnly(name: string) {
   return !!rule && rule.allowed.includes("full-graph") && !rule.allowed.includes("entities");
 }
 
-export function listTools(arm: Arm) {
-  return [...spec].filter(([, t]) => t.allowed.includes(arm)).map(([name, t]) => ({
+export const writesDraft = (name: string) => name === "create_claim" || name === "create_decision";
+
+export function listTools(arm: Arm, writable = false) {
+  return [...spec].filter(([name, t]) => t.allowed.includes(arm) && (writable || !writesDraft(name))).map(([name, t]) => ({
     name, description: arm === "full-graph" && name === "get_paper_results"
       ? t.description + " Follow citingClaims with get_claim to check objections and eligibility, and supersededBy for updates."
       : t.description,
@@ -58,15 +63,16 @@ export function listTools(arm: Arm) {
   }));
 }
 
-export async function invoke(arm: Arm, name: string, args: unknown, protocols = false) {
+export async function invoke(arm: Arm, name: string, args: unknown, protocols = false, session?: GraphSession) {
   const t = spec.get(name);
-  if (!t?.allowed.includes(arm)) throw new Error("Tool unavailable");
+  if (!t?.allowed.includes(arm) || (writesDraft(name) && !session)) throw new Error("Tool unavailable");
   const parsed = t.schema.safeParse(args);
   if (!parsed.success || (parsed.data.fieldQuery && ["patientSituation", "priorDrugs", "atoms", "selectedOptionIds"]
     .some(k => parsed.data[k] !== undefined))) throw new Error("Invalid arguments");
+  if (writesDraft(name)) return session!.create(name, parsed.data);
   // Initialize stdio before loading the corpus. No benchmark tasks or grader imported.
   const { lookup } = await import("./corpus");
-  return lookup(arm, name, parsed.data, protocols);
+  return lookup(arm, name, parsed.data, protocols, arm === "full-graph" ? session : undefined);
 }
 
 // Oversized MCP replies can be moved to a file by the CLI. The isolated model
@@ -98,7 +104,7 @@ export function readPage(text: string, options: z.infer<typeof range>) {
 // answer key here. A mention cannot establish that any claim was verified.
 export function identifiersInRead(tool: string, args: unknown, text: string) {
   const ids = new Set<string>();
-  if (tool.startsWith("search_")) return [];
+  if (tool.startsWith("search_") || writesDraft(tool)) return [];
   if ((tool === "get_paper_results" || tool === "read_paper") && args && typeof args === "object" &&
     "pmid" in args && typeof args.pmid === "string") ids.add(args.pmid);
   for (const m of text.matchAll(/\bNCT[- :#]*(\d{8})\b/gi)) ids.add("NCT" + m[1]);
@@ -117,7 +123,7 @@ export function lookupBudget(limit: number, log?: string) {
   const spent = log && existsSync(log) ? readFileSync(log, "utf8").split("\n").filter(Boolean).length : 0;
   return { remaining: Math.max(0, limit - spent) };
 }
-export async function handle(arm: Arm, line: string, log?: string, budget?: ReturnType<typeof lookupBudget>, protocols = false) {
+export async function handle(arm: Arm, line: string, log?: string, budget?: ReturnType<typeof lookupBudget>, protocols = false, session?: GraphSession | (() => Promise<GraphSession>)) {
   const failure = (code: number, message: string, id: unknown = null) =>
     ({ jsonrpc: "2.0", id, error: { code, message } });
   let raw: unknown;
@@ -135,10 +141,11 @@ export async function handle(arm: Arm, line: string, log?: string, budget?: Retu
         capabilities: { tools: {} }, serverInfo: { name: "onco", version: "1.0.0" },
       });
     case "ping": return ok({});
-    case "tools/list": return ok({ tools: listTools(arm) });
+    case "tools/list": return ok({ tools: listTools(arm, !!session) });
     case "tools/call": {
       const tool = typeof params.name === "string" ? params.name : "";
       const args = params.arguments ?? {};
+      let draftRead = false;
       let matches: { id: string; kind: string; statement: string }[] | undefined;
       let text: string, originalBytes: number | undefined, isError = false, found = false;
       const blocked = budget?.remaining === 0;
@@ -147,7 +154,8 @@ export async function handle(arm: Arm, line: string, log?: string, budget?: Retu
         isError = true;
       } else try {
         if (budget) budget.remaining--;
-        const value = await invoke(arm, tool, args, protocols);
+        if (typeof session === "function") session = await session();
+        const value = await invoke(arm, tool, args, protocols, session);
         // Keep the ranked search projection separate from identifiers actually read.
         if (log && tool === "search_claims" && Array.isArray(value)) {
           matches = value.map(({ id, kind, statement }) => ({ id, kind, statement }));
@@ -161,15 +169,21 @@ export async function handle(arm: Arm, line: string, log?: string, budget?: Retu
           if (page !== text) originalBytes = Buffer.byteLength(text);
           text = page;
         }
+        if (found && session && (tool === "get_claim" || tool === "evaluate_decision")) {
+          const target = args as {id: string; modelId: string};
+          const id = (tool === "get_claim" ? target.id : target.modelId).trim();
+          if (tool === "get_claim") session.open(id);
+          draftRead = session.has(id);
+        }
       } catch (error) {
         isError = true;
-        text = error instanceof Error && ["Tool unavailable", "Invalid arguments"].includes(error.message)
+        text = error instanceof DraftError ? error.message : error instanceof Error && ["Tool unavailable", "Invalid arguments"].includes(error.message)
           ? error.message : "Lookup failed. Check IDs and input schema.";
       }
       if (budget && !blocked) text += "\n[Evidence lookups remaining: " + budget.remaining + "]";
       if (log) appendFileSync(log, JSON.stringify({
-        ts: new Date().toISOString(), arm, tool, args, matches,
-        readIds: found && !isError ? identifiersInRead(tool, args, text) : [], resultBytes: Buffer.byteLength(text), originalBytes, isError, found, ...(budget && { blocked, remaining: budget.remaining }),
+        ts: new Date().toISOString(), arm, tool, args, matches, sessionKey: typeof session === "function" ? undefined : session?.key, ...(draftRead && { draftRead }),
+        readIds: found && !isError && !draftRead ? identifiersInRead(tool, args, text) : [], resultBytes: Buffer.byteLength(text), originalBytes, isError, found, ...(budget && { blocked, remaining: budget.remaining }),
       }) + "\n");
       return ok({ content: [{ type: "text", text }], isError });
     }
@@ -178,13 +192,29 @@ export async function handle(arm: Arm, line: string, log?: string, budget?: Retu
 }
 
 async function main() {
-  const { values } = parseArgs({ options: { protocols: { type: "boolean" }, arm: { type: "string" }, log: { type: "string" }, lookups: { type: "string" } } });
+  const { values } = parseArgs({ options: { session: { type: "string" }, protocols: { type: "boolean" }, arm: { type: "string" }, log: { type: "string" }, lookups: { type: "string" } } });
   const arm = z.enum(["paper-rag", "entities", "full-graph"]).parse(values.arm);
   const budget = values.lookups === undefined ? undefined :
     lookupBudget(z.coerce.number().int().positive().parse(values.lookups), values.log);
+  let session: (() => Promise<GraphSession>) | undefined;
+  if (values.session !== undefined) {
+    if (arm !== "full-graph") throw Error("Session writes require Graph");
+    const key = z.uuid().parse(values.session);
+    // Answer the MCP handshake before loading the corpus.
+    let active: GraphSession | undefined;
+    session = async () => {
+      if (active) return active;
+      const { argumentGraph, decisionModels } = await import("../../src/data/reasoning");
+      const graph = new GraphSession(key, argumentGraph(), decisionModels);
+      if (values.log && existsSync(values.log)) {
+        graph.restore(readFileSync(values.log, "utf8").split("\n").filter(Boolean).map(line => JSON.parse(line)));
+      }
+      return active = graph;
+    };
+  }
   for await (const line of createInterface({ input: process.stdin, crlfDelay: Infinity })) {
     if (!line.trim()) continue;
-    const response = await handle(arm, line, values.log, budget, values.protocols);
+    const response = await handle(arm, line, values.log, budget, values.protocols, session);
     if (response) process.stdout.write(JSON.stringify(response) + "\n");
   }
 }

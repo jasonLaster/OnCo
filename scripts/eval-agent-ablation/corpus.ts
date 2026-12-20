@@ -1,3 +1,4 @@
+import type { GraphSession } from "./session-graph";
 import { methods } from "./protocols";
 import { graph } from "../../src/lib/graph";
 import { paperResults } from "../../src/data/paper-results";
@@ -51,7 +52,7 @@ export function resultIndex(result: object) {
     .map(([key, value]) => [key, key === "sourceConflict" ? !!value : value]));
 }
 
-export async function lookup(arm: Arm, name: string, args: Args, protocols = false) {
+export async function lookup(arm: Arm, name: string, args: Args, protocols = false, session?: GraphSession) {
   const g = graph();
   const note = (id: string) => protocols ? methods.get(id) : undefined;
   const pmid = args.pmid ?? "";
@@ -103,6 +104,6 @@ export async function lookup(arm: Arm, name: string, args: Args, protocols = fal
     }
     default:
       if (arm !== "full-graph") throw new Error("Tool unavailable");
-      return (await import("./argument-tools")).reason(name, args);
+      return (await import("./argument-tools")).reason(name, args, session);
   }
 }

@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { arms, graphOnly, type Arm } from "./mcp-server";
+import { arms, graphOnly, writesDraft, type Arm } from "./mcp-server";
 
 // Retain the fifth key for reading old reports. New runs always include the skill in Graph.
 export const conditions = [...arms, "guided-graph"] as const;
@@ -31,7 +31,9 @@ let guide: string | undefined;
 // Fixed before the open research run. The named-study pilot completed
 // 23 of 32 graph sessions within eight calls. Keep an unrestricted control.
 export const researchLimit = 8;
-export function systemPrompt(condition: Condition, limit?: number) {
+const sessionGuide = `For this session, build a small decision argument in the graph before answering. Use get_claim to open the most relevant source claims, then create_claim to record a new case-specific inference with its premises and explicit limitation. Read it back with get_claim. Use create_decision to weigh at least two options using that draft and any counterevidence. Call evaluate_decision with the new modelId alone and use the comparison to challenge your proposed answer. Drafts are unreviewed reasoning, never independent evidence, validated eligibility or proof of safety. Cite only underlying publications. Keep internal IDs out of the answer.`;
+
+export function systemPrompt(condition: Condition, limit?: number, writable = false) {
   const base = limit === undefined ? instruction : instruction +
     " You have at most " + limit + " evidence tool calls in total if tools are available. Every request counts, including parallel, empty or rejected requests. Stop earlier if the evidence is sufficient.";
   if (permission(condition) !== "full-graph") return base;
@@ -41,12 +43,13 @@ export function systemPrompt(condition: Condition, limit?: number) {
     if (!body.startsWith("# ")) throw Error("Invalid graph skill");
     guide = body;
   }
-  return base + "\n\n" + guide;
+  return base + "\n\n" + guide + (writable ? "\n\n" + sessionGuide : "");
 }
 
 type Call = {
   tool: string; isError: boolean; found: boolean; args?: Record<string, unknown>; blocked?: boolean;
   resultBytes: number; originalBytes?: number; readIds?: string[];
+  draftRead?: boolean;
   matches?: { id: string; kind: string; statement: string }[];
 };
 const TARGET_KEYS = ["claimId", "modelId", "cohortId", "entityId", "resultId", "pmid", "sliceId", "kind", "view", "query", "q", "id"] as const;
@@ -67,7 +70,7 @@ export function toolAudit(condition: Condition, calls: Call[]) {
   const graph = permission(condition) === "full-graph";
   // Search hits, empty pages, schema inspection and rejected situations are
   // not evidence reads. This is a diagnostic, never an input to grading.
-  const reads = calls.filter(c => c.found && !c.isError && graphOnly(c.tool) && c.tool !== "search_claims" &&
+  const reads = calls.filter(c => c.found && !c.isError && graphOnly(c.tool) && c.tool !== "search_claims" && !writesDraft(c.tool) && !c.draftRead &&
     (c.tool !== "evaluate_decision" || !!c.args?.patientSituation));
   return {
     blockedCalls: calls.filter(c => c.blocked).length,
@@ -80,6 +83,8 @@ export function toolAudit(condition: Condition, calls: Call[]) {
       isError: c.isError,
       ...(c.blocked ? { blocked: true } : {}),
       target: pickTarget(c),
+      ...(c.draftRead && { draftRead: true }),
+      ...(writesDraft(c.tool) && c.found && !c.isError ? { draft: c.args } : {}),
       ...(c.tool === "search_claims" && c.matches && !c.isError ? { matches: c.matches } : {}),
       ...(c.readIds?.length ? { readIds: c.readIds } : {}),
       resultBytes: c.resultBytes,

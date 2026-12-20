@@ -1,14 +1,14 @@
+import type { GraphSession } from "./session-graph";
 import { argumentGraph, decisionModels } from "../../src/data/reasoning";
 import { interventionKey } from "../../src/lib/reasoning/argument";
 import { compareOptionsForBoard, envelopeGraph } from "../../src/lib/reasoning/tumor-board";
 import { resolveCohortEnvelope } from "../../src/lib/reasoning/enrolment-envelope";
 import { validatePlan } from "../../src/lib/reasoning/reasoner";
 import { DIMENSIONS, DIMENSION_NAMES, SituationSchema, dimensionInScope, situationDimensions } from "../../src/lib/reasoning/situation";
-import { optionSituations } from "../../src/lib/reasoning/decision";
+import { evaluateDecision, optionSituations } from "../../src/lib/reasoning/decision";
 import { rank, resultIndex, type Args } from "./corpus";
 
-function search(a: Args) {
-  const g = argumentGraph();
+function search(a: Args, g: ReturnType<typeof argumentGraph>, models: typeof decisionModels) {
   const hits: { id: string; kind: string; statement: string; keywords: string }[] = [];
   for (const c of g.claims.values()) {
     if ((a.kind && a.kind !== c.kind) || (a.cancer && c.situation.cancer !== a.cancer)) continue;
@@ -24,7 +24,7 @@ function search(a: Args) {
     for (const c of g.cohorts.values()) hits.push({ id: c.id, kind: "cohort", statement: c.description, keywords: c.trial ?? "" });
   }
   if (!a.kind || a.kind === "model") {
-    for (const m of decisionModels) {
+    for (const m of models) {
       if (a.cancer && m.situation.cancer !== a.cancer) continue;
       const drugs = m.options.flatMap(o => o.intervention.map(interventionKey));
       if (a.drug && !drugs.includes(a.drug)) continue;
@@ -100,14 +100,19 @@ function trace(key: string) {
   return chain;
 }
 
-export function reason(name: string, a: Args) {
-  const g = argumentGraph();
+export function reason(name: string, a: Args, session?: GraphSession) {
+  const g = session?.graph ?? argumentGraph();
+  const models = session?.models ?? decisionModels;
   const id = a.id ?? "";
   switch (name) {
-    case "search_claims": return search(a);
+    case "search_claims": return search(a, g, models);
     case "get_claim": {
       const c = g.claims.get(id);
       if (!c) return null;
+      if (session?.has(id)) return {
+        status: "Unreviewed session inference", ...c, standing: g.standing(id),
+        sources: c.premises.map(p => ({ id: p, statement: g.claims.get(p)?.statement, doubts: g.doubts(g.claims.get(p)!) })),
+      };
       // Keep pointers to both supporting and contrary evidence. The compact
       // view is for navigation. The original record is still available.
       if (a.view === "map") return {
@@ -136,8 +141,16 @@ export function reason(name: string, a: Args) {
     }
     case "get_supersession": return trace(a.resultIdOrPmid!);
     case "evaluate_decision": {
-      const model = decisionModels.find(m => m.id === a.modelId);
+      const model = models.find(m => m.id === a.modelId);
       if (!model) return null;
+      if (session?.has(model.id)) {
+        // Draft decisions compare arguments only. Do not imply medical eligibility
+        // or safety from a model authored without validated patient gates.
+        return { id: model.id, title: model.title,
+          status: "Unreviewed session comparison. No eligibility, treatment or safety assessment.",
+          options: evaluateDecision(g, model, model.situation).map(({ id, label, argumentsFor, argumentsAgainst }) =>
+            ({ id, label, argumentsFor, argumentsAgainst })) };
+      }
       // Let callers discover the schema, including gates absent from the
       // model's entry criteria, without guessing patient values.
       const fields = situationDimensions(model.situation, ...model.options.flatMap(optionSituations));

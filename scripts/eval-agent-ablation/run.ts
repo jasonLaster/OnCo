@@ -9,7 +9,7 @@ import { z } from "zod";
 import { agyJudgeModel, agyModelId, defaultModel, isAgyModel, models, reportedModels } from "./models";
 import { listTools } from "./mcp-server";
 import { available, conditions, selectedArms, isEvidenceSet, permission, researchLimit, schedule, systemPrompt, toolAudit, type Condition } from "./conditions";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { tasks, type Task } from "./tasks";
 import { clinicalCase, decisions, type Decision } from "./decisions";
 import { evidence } from "./evidence";
@@ -29,15 +29,16 @@ import { gradeAnswer, report, summarizeRun, type Result } from "./grader";
 const server = fileURLToPath(new URL("./mcp-server.ts", import.meta.url));
 const execute = promisify(execFile);
 
-export function cliArgs(condition: Condition, model: string, log: string, question: string, lookups?: number, protocols = false) {
+export function cliArgs(condition: Condition, model: string, log: string, question: string, lookups?: number, protocols = false, session?: string) {
   const arm = permission(condition);
+  if (session && arm !== "full-graph") throw Error("Session writes require Graph");
   const mcpServers = arm === "bare" ? {} : {
-    onco: { command: process.execPath, args: ["run", server, "--arm", arm, "--log", log, ...(protocols ? ["--protocols"] : []), ...(lookups ? ["--lookups", String(lookups)] : [])] },
+    onco: { command: process.execPath, args: ["run", server, "--arm", arm, "--log", log, ...(session ? ["--session", session] : []), ...(protocols ? ["--protocols"] : []), ...(lookups ? ["--lookups", String(lookups)] : [])] },
   };
   return ["-p", "--model", model, "--tools", "", "--strict-mcp-config", "--mcp-config",
     JSON.stringify({ mcpServers }), "--allowedTools", "mcp__onco__*", "--no-session-persistence",
     "--restricted", "--no-chrome", "--setting-sources", "", "--disable-slash-commands", "--output-format", "json",
-    "--system-prompt", systemPrompt(condition, lookups), "--", question];
+    "--system-prompt", systemPrompt(condition, lookups, !!session), "--", question];
 }
 
 const response = z.object({
@@ -113,7 +114,8 @@ async function invokeAgy(dir: string, modelId: string, prompt: string, env: Node
   };
 }
 
-async function runOne(task: Task | Decision | Chart, arm: Condition, model: string, root: string, out: string, lookups?: number) {
+async function runOne(task: Task | Decision | Chart, arm: Condition, model: string, root: string, out: string, lookups?: number, writable = false) {
+  const session = writable && permission(arm) === "full-graph" ? randomUUID() : undefined;
   const key = arm + "-" + task.id;
   const cwd = join(root, "sandbox", key);
   mkdirSync(cwd, { recursive: true, mode: 0o700 });
@@ -123,7 +125,7 @@ async function runOne(task: Task | Decision | Chart, arm: Condition, model: stri
   const grade = (answer: string) => "notes" in task ? gradeChart(task, answer) : "figures" in task ? scoreDecision(task, answer) : gradeAnswer(task, answer);
   const audit = () => toolAudit(arm, existsSync(log) ? readFileSync(log, "utf8").split("\n").filter(Boolean).map(row => JSON.parse(row)) : []);
   const base = { id: task.id, category: task.category, arm, model, question,
-    systemHash: createHash("sha256").update(systemPrompt(arm, lookups)).digest("hex"),
+    systemHash: createHash("sha256").update(systemPrompt(arm, lookups, !!session)).digest("hex"),
     title: "title" in task ? task.title : undefined, requireSource: chart ? true : "figures" in task ? !!task.requireSource : undefined };
   // Local CLI login only. No inherited API keys, custom endpoints, preload hooks or provider flags.
   const env = Object.fromEntries(["HOME", "USER", "PATH", "LANG", "TMPDIR", "SHELL", "LOGNAME"]
@@ -137,7 +139,7 @@ async function runOne(task: Task | Decision | Chart, arm: Condition, model: stri
       const outAgy = await invokeAgy(cwd, agyModelId(model), question, env, 300_000);
       ({ modelIds, ...data } = outAgy);
     } else {
-      const { stdout } = await execute("claude", cliArgs(arm, model, log, question, lookups, !!chart || clinicalCase(task.category)), {
+      const { stdout } = await execute("claude", cliArgs(arm, model, log, question, lookups, !!chart || clinicalCase(task.category), session), {
         cwd, env, timeout: 240_000, maxBuffer: 8_000_000, encoding: "utf8",
       });
       const raw = JSON.parse(stdout);
@@ -201,12 +203,12 @@ async function main() {
   const { values: v } = parseArgs({ options: {
     set: { type: "string", default: "core" }, case: { type: "string" }, "from-run": { type: "string" },
     model: { type: "string", default: defaultModel }, arms: { type: "string" },
-    unlimited: { type: "boolean" }, limit: { type: "string" }, concurrency: { type: "string", default: "3" }, out: { type: "string" },
+    "session-graph": { type: "boolean" }, unlimited: { type: "boolean" }, limit: { type: "string" }, concurrency: { type: "string", default: "3" }, out: { type: "string" },
   } });
   if (v.unlimited && v.set !== "research") throw Error("Use --unlimited only with --set research");
   const lookups = v.set === "research" && !v.unlimited ? researchLimit : undefined;
   if (v["from-run"]) {
-    if (v.set !== "decisions" || v.case || v.limit || v.out || process.argv.slice(2).some(arg =>
+    if (v["session-graph"] || v.set !== "decisions" || v.case || v.limit || v.out || process.argv.slice(2).some(arg =>
       /^--(?:model|arms|concurrency)(=|$)/.test(arg))) throw Error("Use --set decisions --from-run KEY by itself");
     const report = await (await import("./decision-replay")).fromRun(v["from-run"]);
     recordEval(report);
@@ -216,6 +218,9 @@ async function main() {
   const model = z.enum(models).parse(v.model);
   const allowed = available(v.set!);
   const selected = v.arms === undefined ? [...allowed] : selectedArms(v.arms.split(",").map(a => z.enum(conditions).parse(a)));
+  if (v["session-graph"] && (model !== "opus" || !selected.includes("full-graph"))) {
+    throw Error("--session-graph requires Opus and the Graph arm");
+  }
   const studies = isEvidenceSet(v.set);
   const bank = selectTasks(v.set!, v.case);
   const limit = z.coerce.number().int().positive().parse(v.limit ?? bank.length);
@@ -230,7 +235,7 @@ async function main() {
   const { stdout: revision } = await execute("git", ["rev-parse", "HEAD"], { cwd: fileURLToPath(new URL(".", import.meta.url)) });
   const results: Awaited<ReturnType<typeof runOne>>[] = [];
   let next = 0;
-  const meta = { revision: revision.trim(), model, set: v.set, planned: jobs.length, graphSkill: selected.includes("full-graph"),
+  const meta = { revision: revision.trim(), model, set: v.set, planned: jobs.length, sessionGraph: v["session-graph"], graphSkill: selected.includes("full-graph"),
     lookupLimit: lookups, citationPolicy: v.set === "complex" || v.set === "holdout" || v.set === "charts" ? "reference-coverage" : studies ? "source-roles" : v.set === "decisions" ? "scenario-sources" : "task-allowlist" };
   console.log("Output", out);
   if (v.set === "research") console.log("Evidence calls per answer", lookups ?? "unlimited");
@@ -239,7 +244,7 @@ async function main() {
     while (next < jobs.length) {
       const index = next++;
       const { task, arm } = jobs[index];
-      const r = results[index] = await runOne(task, arm, model, root, out, lookups);
+      const r = results[index] = await runOne(task, arm, model, root, out, lookups, v["session-graph"]);
       console.log(arm, task.id, r.error ?? (r.grade.overallPass ? "PASS" : "FAIL"), r.toolCalls ?? 0, "calls");
       const done: Result[] = results.filter(Boolean);
       const summary = summarizeRun(done);

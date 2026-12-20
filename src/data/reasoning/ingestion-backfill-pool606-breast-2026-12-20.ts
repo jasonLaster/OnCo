@@ -5,7 +5,7 @@ import { definePool, type PoolDesign, type SliceAdditions } from "./ingestion-po
 
 // Pool 606 (wave 2026-12-w90):
 // - PMID 40229998 (PMC12134193; Özkurt et al., World J Surg 2025; NCT03986268): single-centre
-//   prospective quasi-randomised study of weekly oral vitamin D3 (50,000 IU) during neoadjuvant
+//   prospective study with conflicting allocation descriptions of weekly oral vitamin D3 (50,000 IU) during neoadjuvant
 //   systemic therapy in 227 analysed (of 237 enrolled) stage I to III breast cancer patients.
 // - PMID 42531804 (PMC13452295; Cabel et al., ESMO Open 2026; SCANDARE NCT03017573): retrospective
 //   ultrasensitive tumour-informed WGS ctDNA analysis in 86 stage I to III TNBC patients treated
@@ -204,15 +204,15 @@ const designs = {
 
 const limits = {
   ozkurtPrimary:
-    "Single-centre open-label study using quasi-randomised alternate allocation by order of clinic admission performed by the primary surgeon, excluding patients who discontinued follow-up before surgery. ClinicalTrials.gov registration NCT03986268 lists a non-randomised design with a smaller enrolment.",
+    "The paper reports that the primary surgeon generated a random sequence and assigned patients in admission order. The analysis excluded patients who discontinued follow-up before surgery. ClinicalTrials.gov registration NCT03986268 lists a non-randomised design with a smaller enrolment.",
   ozkurtSurvival:
-    "Quasi-randomised single-centre completer analysis with unstated survival time origin and immature follow-up; survival differences did not reach statistical significance.",
+    "Single-centre completer analysis with conflicting allocation descriptions, unstated survival time origin and immature follow-up; survival differences did not reach statistical significance.",
   ozkurtSafety:
     "The post-treatment vitamin D table reports 3 of 114 (2.6%) study-group patients with hypervitaminosis D (>100 ng/mL) and prints Total as 9 (4.9%) despite 0 in control, contradicting the Results text statement that there were no harms or unintended effects.",
   scandare:
     "Retrospective single-centre biomarker analysis from SCANDARE (NCT03017573), mostly treated without neoadjuvant immunotherapy; small subgroup sizes yielded wide confidence intervals and adjuvant chemotherapy could have influenced outcomes.",
   ademuyiwa:
-    "Prospective translational substudy of NCT02124902 with small event counts, unprinted confidence intervals for hazard ratios, unstated time origin for recurrence-free interval, and inaccessible supplementary files. Post-surgical denominators differ between the abstract and Results.",
+    "Prospective translational substudy of NCT02124902 with few events. The survival plots measure recurrence-free interval from surgery. Several hazard ratio confidence intervals include the null despite small reported P values. Post-surgical denominators differ between the abstract and Results.",
   leePostHoc:
     "Post hoc analysis of Korean women from two single-centre scalp-cooling trials with few persistent alopecia events, producing wide confidence intervals; endocrine therapy adherence outside visits was not verified.",
   leeChemoConflict:
@@ -249,8 +249,8 @@ export const pool606 = definePool({
       return "prognostic-association";
     },
     uncontrolled: {
-      when: r => r.id.startsWith("42531804-") || r.id.startsWith("40116350-") || r.id.startsWith("41224782-"),
-      note: "There was no randomised comparison.",
+      when: () => true,
+      note: "These observations cannot establish a treatment effect.",
     },
   },
   readings: [

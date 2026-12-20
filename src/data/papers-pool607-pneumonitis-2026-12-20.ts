@@ -18,7 +18,7 @@ export const papersPool607: PaperInput[] = [
     ],
     caveats: [
       "Single-centre retrospective cohort of 52 patients mixing non-small-cell and small-cell lung cancer across stages I to IV without a control group.",
-      "Supplementary tables and figures referenced in the article returned an HTTP 500 error when queried from the Europe PMC archive."
+      "Supplementary Tables 1 and 2 describe symptom timing and blood markers in the 11 patients with pneumonitis. They do not provide a comparison group for these measurements."
     ],
     whatItMeans: "Patients who receive immunotherapy before thoracic radiotherapy face a substantial risk of serious lung inflammation, especially when a larger share of the lung receives 20 Gy or more, though this small retrospective series cannot prove cause and effect.",
     cancers: ["nsclc", "sclc"],

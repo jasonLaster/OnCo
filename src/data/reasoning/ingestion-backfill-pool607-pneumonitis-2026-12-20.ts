@@ -260,7 +260,7 @@ const additions = {
 } as const satisfies SliceAdditions;
 
 const limits = {
-  fuRetro: "Single-centre retrospective series mixing non-small-cell and small-cell lung cancer across stages without randomisation or a control group; supplementary files returned a server error when queried from the Europe PMC archive.",
+  fuRetro: "Single-centre retrospective series mixing non-small-cell and small-cell lung cancer across stages without randomisation or a control group. The supplementary tables describe only the patients who developed pneumonitis.",
   fuV20: "Exploratory unadjusted dosimetric comparison in a small single-centre retrospective series without randomisation; residual confounding by stage and tumour volume is possible.",
   baconRetro: "Single-institution retrospective chart review without randomisation or adjustment for multiple comparisons, with few pneumonitis events overall.",
   baconMva: "Retrospective non-randomised multivariable comparison without adjustment for multiple testing; patients receiving T-DM1 were younger, had higher clinical stage, and received more locoregional radiotherapy.",

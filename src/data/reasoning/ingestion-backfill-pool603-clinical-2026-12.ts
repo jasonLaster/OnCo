@@ -182,9 +182,9 @@ export const pool603 = definePool({
     ["40613977-hosp-obese", "tnbcObese", "adverse-event", "mezzanotteSubgroup",
       "In the Mezzanotte-Sharpe triple-negative breast cancer cohort treated with neoadjuvant pembrolizumab and chemotherapy, hospitalisation occurred in 32% of obese patients versus 18.5% of normal-weight patients (estimated difference 0.135, 95% CI 0.027 to 0.239, P = 0.014)."],
     ["40613977-ae-g3-race", "tnbcRace", "adverse-event", "mezzanotteSubgroup",
-      "In the Mezzanotte-Sharpe triple-negative breast cancer cohort treated with neoadjuvant pembrolizumab and chemotherapy, grade 3 or greater adverse events occurred in 44.5% of White patients versus 32.6% of Black patients (P = 0.053; interval crosses no effect)."],
+      "In the Mezzanotte-Sharpe triple-negative breast cancer cohort treated with neoadjuvant pembrolizumab and chemotherapy, grade 3 or greater adverse events occurred in 44.5% of White patients versus 32.6% of Black patients (P = 0.053; the difference was not statistically significant)."],
     ["40613977-pcr-irae", "tnbcIrae", "pathologic-complete-response", "mezzanotteSubgroup",
-      "In the Mezzanotte-Sharpe triple-negative breast cancer cohort treated with neoadjuvant pembrolizumab and chemotherapy, pathological complete response was 54.5% in patients with a suspected immune-related or multifactorial adverse event versus 46.9% without (P = 0.116; interval crosses no effect)."],
+      "In the Mezzanotte-Sharpe triple-negative breast cancer cohort treated with neoadjuvant pembrolizumab and chemotherapy, pathological complete response was 54.5% in patients with a suspected immune-related or multifactorial adverse event versus 46.9% without (P = 0.116; the difference was not statistically significant)."],
 
     ["40989697-cip-g34", "wuCipAll", "adverse-event", "wuRate",
       "In the Wu retrospective cohort of 106 lung cancer patients with checkpoint inhibitor pneumonitis, 17 of 106 (16.0%) had grade 3 to 4 pneumonitis."],

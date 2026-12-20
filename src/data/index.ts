@@ -212,6 +212,7 @@ import { papersPool570, trialsPool570 } from "./papers-trials-pool570-2026-12-19
 import { papersPool571, trialsPool571 } from "./papers-trials-pool571-2026-12-19";
 import { papersPool576, trialsPool576 } from "./papers-trials-pool576-2026-12-19";
 import { papersPool582 } from "./papers-cohorts-pool582-2026-12-19";
+import { papersPool584, linksPool584 } from "./papers-cohorts-pool584-2026-12-19";
 import { papersPool577 } from "./papers-cohorts-pool577-2026-12-19";
 import { papersPool581, trialsPool581 } from "./papers-ablation-pool581-2026-12-19";
 import { papersPool583, trialsPool583 } from "./papers-trials-pool583-2026-12-19";
@@ -843,6 +844,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...trialsPool571, ...papersPool571,
   ...trialsPool576, ...papersPool576,
   ...papersPool582,
+  ...papersPool584,
   ...papersPool577,
   ...papersPool581, ...trialsPool581,
   ...trialsPool583, ...papersPool583,
@@ -1162,7 +1164,7 @@ const RECORDS: EntityInput[] = RAW_INPUTS_DEDUPED.map((base) => {
   const raw = withNewsweekRank(withCensusFillBacklinks(applyFulltextReview(supplemented)));
   // Paper pages written for DOIs a record cites in its external links by scripts/fetch-cited-papers.ts (wave 7): the
   // citing record, whatever its kind, gains the paper in `keyPapers`. Applied first so the kind-specific steps below see it.
-  const cited = [...(citedPaperLinksWave7[raw.id] ?? []), ...(wave11BreastBackfillKeyPapers[raw.id] ?? [])];
+  const cited = [...(linksPool584[raw.id] ?? []), ...(citedPaperLinksWave7[raw.id] ?? []), ...(wave11BreastBackfillKeyPapers[raw.id] ?? [])];
   let e: EntityInput = cited.length ? { ...raw, keyPapers: [...(raw.keyPapers ?? []), ...cited.filter((id) => !(raw.keyPapers ?? []).includes(id))] } : raw;
   const subjectArticles = articlesBySubject.get(e.id);
   if (subjectArticles) e = { ...e, subjectArticles: [...(e.subjectArticles ?? []), ...subjectArticles] };

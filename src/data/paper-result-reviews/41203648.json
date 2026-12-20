@@ -1,0 +1,47 @@
+{
+  "pmid": "41203648",
+  "reviewedBy": "Codex",
+  "groups": {
+    "IHC 2+": {
+      "decision": "characteristic",
+      "characteristic": "biomarker"
+    },
+    "IHC 1+": {
+      "decision": "characteristic",
+      "characteristic": "biomarker"
+    },
+    "Brain metastases": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "No brain metastases": {
+      "decision": "characteristic",
+      "characteristic": "other"
+    },
+    "Prior Trop-2 ADC": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment"
+    },
+    "No prior Trop-2 ADC": {
+      "decision": "characteristic",
+      "characteristic": "prior-treatment"
+    }
+  },
+  "endpoints": {
+    "Treatment discontinuation due to grade 3 or 4 adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Treatment was discontinued in 53 (82.8%) patients, primarily due to disease progression (n = 50), followed by grade 3/4 AEs (n = 2), and loss to follow-up (n = 1)"
+    },
+    "Drug-related interstitial lung disease": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Drug-related interstitial lung disease (ILD) occurred in three patients (4.7%), including one case of grade 3 ILD that required hospitalization for steroid treatment."
+    },
+    "Real-world progression-free survival": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "Real-world PFS (rwPFS) was measured from the start of T-DXd treatment to the first documented disease progression (clinical or radiographic) or death from any cause."
+    }
+  }
+}

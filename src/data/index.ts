@@ -643,6 +643,7 @@ import { cancersWave4Haematology } from "./cancers-wave4-haematology";
 import { cancersWave4Rare } from "./cancers-wave4-rare";
 import { cancersWave4EndocrineThoracicGynae } from "./cancers-wave4-endocrine-thoracic-gynae";
 import { trialsSocWave } from "./trials-soc-wave";
+import { breastPool601 } from "./papers-breast-pool601-2026-12-19";
 import { papersSocWave } from "./papers-soc-wave";
 import { modelTechnologies } from "./models-wave";
 import { machineTechnologies, machineCompanies } from "./machines-wave";
@@ -739,6 +740,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...supporting,
   ...gapFill,
   ...keyPapers,
+  ...breastPool601,
   ...papersSubtypesWave,
   ...radiationPapersWave5,
   ...papersRareWave,

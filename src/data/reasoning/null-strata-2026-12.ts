@@ -452,6 +452,8 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
     stratum("p75-k-highadeno-os-hr", "EAC PD-L1 CPS ≥10", { subgroup, analysis: postHoc }),
     stratum("p75-k-adlow-os-hr", "EAC PD-L1 CPS <1", { subgroup, analysis: postHoc }),
     stratum("p75-k-squnderten-os-hr", "ESCC PD-L1 CPS <10", { subgroup, analysis: postHoc }),
+    stratum("35668304-os-all-hr", "Patients enrolled at Japanese sites", { immature }),
+    stratum("35668304-os-escc-hr", "Japanese patients with esophageal squamous cell carcinoma", { immature }),
   ]],
   ["oes-key-pfs", "oes-key-pfs", [
     stratum("p75-k-lowsq-pfs-hr", "ESCC PD-L1 CPS <1", { subgroup, analysis: postHoc }),
@@ -461,6 +463,7 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ]],
   ["oes-key-sq-os", "oes-key-sq-os", [
     stratum("p75-k-squnderten-os-hr", "ESCC PD-L1 CPS <10", { subgroup, analysis: postHoc }),
+    stratum("35668304-os-escc-hr", "Japanese patients with esophageal squamous cell carcinoma", { immature }),
   ]],
   ["oes-key-sq-pfs", "oes-key-sq-pfs", [
     stratum("p75-k-lowsq-pfs-hr", "ESCC PD-L1 CPS <1", { subgroup, analysis: postHoc }),
@@ -474,6 +477,8 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
     stratum("p75-k-highadeno-os-hr", "EAC PD-L1 CPS ≥10", { subgroup, analysis: postHoc }),
     stratum("p75-k-adlow-os-hr", "EAC PD-L1 CPS <1", { subgroup, analysis: postHoc }),
     stratum("p75-k-squnderten-os-hr", "ESCC PD-L1 CPS <10", { subgroup, analysis: postHoc }),
+    stratum("35668304-os-all-hr", "Patients enrolled at Japanese sites", { immature }),
+    stratum("35668304-os-escc-hr", "Japanese patients with esophageal squamous cell carcinoma", { immature }),
   ]],
   ["p75-k-all-pfs-hr-claim", "p75-k-all-pfs-hr", [
     stratum("p75-k-lowsq-pfs-hr", "ESCC PD-L1 CPS <1", { subgroup, analysis: postHoc }),

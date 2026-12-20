@@ -1,0 +1,70 @@
+{
+  "pmid": "37352262",
+  "reviewedBy": "Codex GPT-6.3 Astra",
+  "groups": {
+    "tacrolimus with full-dose methotrexate": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "full-MTX",
+      "evidence": "a randomized trial comparing Tac/MTX (full-MTX) with Tac/mini-MTX/MMF (mini-MTX/MMF) for GVHD prevention after allogeneic hematopoietic cell transplantation (HCT)."
+    },
+    "tacrolimus with reduced-dose methotrexate and mycophenolate": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "mini-MTX/MMF",
+      "evidence": "a randomized trial comparing Tac/MTX (full-MTX) with Tac/mini-MTX/MMF (mini-MTX/MMF) for GVHD prevention after allogeneic hematopoietic cell transplantation (HCT)."
+    }
+  },
+  "endpoints": {
+    "grade 2 to 4 acute graft-versus-host disease": {
+      "decision": "none",
+      "note": "No dedicated canonical endpoint for this transplant outcome."
+    },
+    "grade 3 or 4 acute graft-versus-host disease": {
+      "decision": "none",
+      "note": "No dedicated canonical endpoint for this transplant outcome."
+    },
+    "chronic graft-versus-host disease": {
+      "decision": "none",
+      "note": "No dedicated canonical endpoint for this transplant outcome."
+    },
+    "moderate to severe chronic graft-versus-host disease": {
+      "decision": "none",
+      "note": "No dedicated canonical endpoint for this transplant outcome."
+    },
+    "neutrophil engraftment": {
+      "decision": "none",
+      "note": "No dedicated canonical endpoint for this transplant outcome."
+    },
+    "platelet engraftment": {
+      "decision": "none",
+      "note": "No dedicated canonical endpoint for this transplant outcome."
+    },
+    "non-relapse mortality": {
+      "decision": "none",
+      "note": "No dedicated canonical endpoint for this transplant outcome."
+    },
+    "graft-versus-host disease-free and relapse-free survival": {
+      "decision": "none",
+      "note": "No dedicated canonical endpoint for this transplant outcome."
+    },
+    "severe mucositis": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "For mucositis, patients receiving mini-MTX/MMF had significantly lower grade 3 or 4 mucositis (N = 27, 57%) than those receiving full-MTX (N = 40, 82%; P = .01) per World Health Organization criteria."
+    },
+    "respiratory failure requiring intubation": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "However, there was a nonsignificant but lower incidence of respiratory failure requiring intubation in the mini-MTX/MMF group (n = 3 [6%]) than in full-MTX group (n = 9 [18%]; P = .076)."
+    },
+    "acute graft-versus-host disease": {
+      "decision": "none",
+      "note": "The prophylaxis endpoint is acute graft-versus-host disease. There is no dedicated canonical endpoint."
+    },
+    "severe acute graft-versus-host disease": {
+      "decision": "none",
+      "note": "The prophylaxis endpoint is acute graft-versus-host disease. There is no dedicated canonical endpoint."
+    }
+  }
+}

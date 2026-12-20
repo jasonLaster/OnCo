@@ -1,3 +1,4 @@
+import { papers641, kovHipecTrial } from "./papers-oncology-641-2026-12-20";
 import { papers593, trial593 } from "./papers-pool593";
 import { papers578 } from "./papers-tnbc-pool578-2026-12";
 import { papers600 } from "./papers-breast-pool600-2026-12-19";
@@ -791,6 +792,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...papersPool624,
   ...trialsPool625, ...papersPool625,
   ...trialsPool637, ...papersPool637,
+  kovHipecTrial, ...papers641,
   ...trialsPool629, ...papersPool629,
   ...trialsPool636, ...papersPool636,
   ...trialsPool638, ...papersPool638,

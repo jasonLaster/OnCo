@@ -422,3 +422,4 @@ import { pool593 } from "./ingestion-backfill-pool593"; ingestionPools.push(pool
 import { pool594 } from "./ingestion-backfill-pool594-breast-ovarian-2026-12"; ingestionPools.push(pool594);
 import { pool595 } from "./ingestion-backfill-pool595-biomarkers-2026-12-19"; ingestionPools.push(pool595);
 import { pool596 } from "./ingestion-backfill-pool596-clinical-oa-2026-12-19"; ingestionPools.push(pool596);
+import { pool597 } from "./ingestion-backfill-pool597-clinical-oa-2026-12-20"; ingestionPools.push(pool597);

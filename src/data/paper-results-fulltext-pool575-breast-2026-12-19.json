@@ -1,0 +1,1315 @@
+{
+  "38078899": [
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870111/",
+        "location": "Results",
+        "text": "In total, 839/899 of plasma time points tested had concordant test results, giving an overall test agreement between RaDaR and dPCR assays of 93.3% (95% CI, 91.4%–94.8%; Fig. 2B)"
+      },
+      "population": "Early triple-negative breast cancer in the c-TRAK TN paired plasma study",
+      "kind": "diagnostic-accuracy",
+      "test": "RaDaR by plasma samples",
+      "referenceStandard": "Digital PCR by plasma samples",
+      "measures": [
+        {
+          "measure": "overall-percent-agreement",
+          "numerator": 839,
+          "denominator": 899,
+          "percent": 93.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 91.4,
+            "upper": 94.8
+          }
+        }
+      ]
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870111/",
+        "location": "Results",
+        "text": "From a per-patient perspective, concordant test results occurred in 92.9% (131/141) of patients,"
+      },
+      "population": "Early triple-negative breast cancer in the c-TRAK TN paired plasma study",
+      "kind": "diagnostic-accuracy",
+      "test": "RaDaR by patients",
+      "referenceStandard": "Digital PCR by patients",
+      "measures": [
+        {
+          "measure": "overall-percent-agreement",
+          "numerator": 131,
+          "denominator": 141,
+          "percent": 92.9
+        }
+      ]
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870111/",
+        "location": "Results",
+        "text": "Among those 114 patients, 47 (41.2%) had a clinical relapse, and 67 (58.8%) were relapse-free at 24 months. The sensitivity of RaDaR was 95.7% (95% CI, 84.3%–99.3%), with 45 of 47 patients with relapse having a previous ctDNA-positive result. The specificity was 91.0% (95% CI, 80.9%–96.3%); 61 of 67 relapse-free patients did not have ctDNA detection during the follow-up, although assessment of specificity is limited by follow-up. The positive and negative predictive values were 88.2% and 96.8%, respectively (Supplementary Table S6)."
+      },
+      "population": "Early triple-negative breast cancer in the c-TRAK TN paired plasma study",
+      "kind": "diagnostic-accuracy",
+      "test": "RaDaR",
+      "referenceStandard": "Clinical relapse by 24 months from study entry in evaluable patients",
+      "counts": {
+        "truePositive": 45,
+        "trueNegative": 61
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 95.7,
+          "numerator": 45,
+          "denominator": 47,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 84.3,
+            "upper": 99.3
+          }
+        },
+        {
+          "measure": "specificity",
+          "percent": 91,
+          "numerator": 61,
+          "denominator": 67,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 80.9,
+            "upper": 96.3
+          }
+        },
+        {
+          "measure": "positive-predictive-value",
+          "percent": 88.2
+        },
+        {
+          "measure": "negative-predictive-value",
+          "percent": 96.8
+        }
+      ]
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870111/",
+        "location": "Results",
+        "text": "Of the 48 patients who had MRD detected by both assays, MRD was detected by RaDaR at an earlier time point than dPCR in 47.9% (23/48) patients, MRD was first detected at the same time point in 52.1% (25/48) of patients, and there were no cases where MRD was first detected by dPCR (Fig. 2C; P < 0.001 Fisher exact test)."
+      },
+      "population": "Early triple-negative breast cancer in the c-TRAK TN paired plasma study",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "RaDaR first",
+          "numerator": 23,
+          "denominator": 48
+        },
+        {
+          "group": "Simultaneous",
+          "numerator": 25,
+          "denominator": 48
+        }
+      ],
+      "assessment": "First positive plasma sample during surveillance",
+      "groupBasis": "observed-outcome",
+      "id": "38078899-first",
+      "endpoint": "First detection of ctDNA among patients positive on both assays",
+      "endpointType": "clinical",
+      "cohort": "p575-both"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870111/",
+        "location": "Results",
+        "text": "By 24 months, the total duration of ctDNA testing, 39.7% (56/141) of patients had MRD detected by a RaDaR assay and 35.5% (50/141) had MRD detected by a dPCR assay."
+      },
+      "population": "Early triple-negative breast cancer in the c-TRAK TN paired plasma study",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "RaDaR",
+          "numerator": 56,
+          "denominator": 141
+        },
+        {
+          "group": "Digital PCR",
+          "numerator": 50,
+          "denominator": 141
+        }
+      ],
+      "assessment": "By the end of 24 months of testing",
+      "groupBasis": "repeated-measurement",
+      "timeOrigin": "registration",
+      "id": "38078899-detected",
+      "endpoint": "ctDNA detection during surveillance",
+      "endpointType": "clinical",
+      "cohort": "p575-38078899"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870111/",
+        "location": "Results",
+        "text": "The rate of ctDNA detection by 12 months after the end of treatment (date of surgery for neoadjuvant chemotherapy, date of last cycle of chemotherapy for adjuvant chemotherapy) with RaDaR was 36.9% (95% CI, 28.3%–45.5%) and with dPCR assays was 29.8% (21.5%–37.1%; Fig. 3A)."
+      },
+      "population": "Early triple-negative breast cancer in the c-TRAK TN paired plasma study",
+      "kind": "landmark-rate",
+      "groupBasis": "repeated-measurement",
+      "timeOrigin": "post-treatment",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "RaDaR",
+          "percent": 36.9,
+          "n": 141,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 28.3,
+            "upper": 45.5
+          }
+        },
+        {
+          "group": "Digital PCR",
+          "percent": 29.8,
+          "n": 141,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 21.5,
+            "upper": 37.1
+          }
+        }
+      ],
+      "context": {
+        "location": "Methods",
+        "text": "The proportion of patients with positive ctDNA detection by 12 months from study entry was calculated with the Kaplan–Meier method including all patients with information in both assays (n = 141)."
+      },
+      "id": "38078899-year",
+      "endpoint": "ctDNA detection after treatment",
+      "endpointType": "clinical",
+      "cohort": "p575-38078899",
+      "sourceConflict": {
+        "text": "The proportion of patients with positive ctDNA detection by 12 months from study entry was calculated with the Kaplan–Meier method including all patients with information in both assays (n = 141).",
+        "location": "Statistical analysis",
+        "note": "Methods describe study entry and a separate analysis from treatment completion. Results label these rates from treatment completion."
+      }
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870111/",
+        "location": "Results",
+        "text": "For all patients where ctDNA was detected at a plasma time point prior to clinical relapse, the median lead time from ctDNA detection to relapse was 6.1 (95% CI, 4.2–9.0) months with RaDaR and 3.9 (95% CI, 2.8–6.5) months with dPCR (P = 0.004, mixed-effects Cox model; Fig. 3C and Supplementary Fig. S2)."
+      },
+      "population": "Early triple-negative breast cancer in the c-TRAK TN paired plasma study",
+      "kind": "continuous-summary",
+      "measure": "Median lead time",
+      "measureUnit": "months",
+      "timeOrigin": "sample-collection",
+      "groupBasis": "repeated-measurement",
+      "groups": [
+        {
+          "group": "RaDaR",
+          "summary": {
+            "statistic": "median",
+            "value": 6.1,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 4.2,
+              "upper": 9
+            }
+          }
+        },
+        {
+          "group": "Digital PCR",
+          "summary": {
+            "statistic": "median",
+            "value": 3.9,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 2.8,
+              "upper": 6.5
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.004,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "id": "38078899-lead",
+      "endpoint": "Lead time from first positive ctDNA sample to relapse",
+      "endpointType": "clinical",
+      "cohort": "p575-38078899"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870111/",
+        "location": "Results",
+        "text": "With the RaDaR assay, detection of ctDNA at the first time point was associated with shorter time to relapse, than detection at a subsequent time point (median lead time 4.2 vs. 7.1 months; P = 0.02; Fig. 3D)."
+      },
+      "population": "Early triple-negative breast cancer in the c-TRAK TN paired plasma study",
+      "kind": "continuous-summary",
+      "measure": "Median lead time",
+      "measureUnit": "months",
+      "timeOrigin": "sample-collection",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "First sample positive",
+          "summary": {
+            "statistic": "median",
+            "value": 4.2
+          }
+        },
+        {
+          "group": "Later sample positive",
+          "summary": {
+            "statistic": "median",
+            "value": 7.1
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "id": "38078899-timing",
+      "endpoint": "Lead time from first positive ctDNA sample to relapse",
+      "endpointType": "clinical",
+      "cohort": "p575-38078899"
+    }
+  ],
+  "39695754": [
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11657785/",
+        "location": "Results",
+        "text": "Of 450 patients, 201 (44.7%) achieved pCR after neoadjuvant systemic treatments."
+      },
+      "population": "Bae cohort with non-metastatic triple-negative breast cancer treated before surgery",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "All patients",
+          "numerator": 201,
+          "denominator": 450
+        }
+      ],
+      "assessment": "At surgery, ypT0/is N0",
+      "groupBasis": "single-group",
+      "id": "39695754-overall",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "clinical",
+      "cohort": "p575-39695754"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11657785/",
+        "location": "Results",
+        "text": "Specifically, pCR rates were 32.4% (79/247) in the non-carboplatin chemotherapy group, 57.5% (69/120) in the carboplatin-chemotherapy group, and 63.9% (53/83) in the pembrolizumab-chemotherapy group (Fig. 1A)."
+      },
+      "population": "Bae cohort with non-metastatic triple-negative breast cancer treated before surgery",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Chemotherapy without carboplatin",
+          "numerator": 79,
+          "denominator": 247
+        },
+        {
+          "group": "Carboplatin chemotherapy",
+          "numerator": 69,
+          "denominator": 120
+        },
+        {
+          "group": "Pembrolizumab with carboplatin chemotherapy",
+          "numerator": 53,
+          "denominator": 83
+        }
+      ],
+      "assessment": "At surgery, ypT0/is N0",
+      "groupBasis": "received-treatment",
+      "id": "39695754-regimens",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "clinical",
+      "cohort": "p575-39695754",
+      "sourceConflict": {
+        "text": "32.4% (79/247)",
+        "location": "Results",
+        "note": "The percentage disagrees with the fraction. The abstract percentage agrees with the counts."
+      }
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11657785/",
+        "location": "Results",
+        "text": "These outcomes of pCR according to the regimens were consistent in the subset of 369 patients evaluated for sTILs: pCR rates were 34.1% (60/176) in the non-carboplatin-chemotherapy group, 57.0% (65/114) in the carboplatin regimen group, and 64.6% (51/79) in the pembrolizumab-chemotherapy group (Fig. 1B)."
+      },
+      "population": "Bae cohort with non-metastatic triple-negative breast cancer treated before surgery",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Chemotherapy without carboplatin",
+          "numerator": 60,
+          "denominator": 176
+        },
+        {
+          "group": "Carboplatin chemotherapy",
+          "numerator": 65,
+          "denominator": 114
+        },
+        {
+          "group": "Pembrolizumab with carboplatin chemotherapy",
+          "numerator": 51,
+          "denominator": 79
+        }
+      ],
+      "assessment": "At surgery, ypT0/is N0",
+      "groupBasis": "received-treatment",
+      "id": "39695754-scored",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "clinical",
+      "cohort": "p575-scored"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11657785/",
+        "location": "Results",
+        "text": "Within the patients with LPBC, the pCR rates for the non-carboplatin- (28/56 [50.0%]) and carboplatin- (10/24 [41.7%]) chemotherapy groups were similar, whereas the pCR rate for the pembrolizumab-chemotherapy group (10/12 [83.3%]) was significantly higher compared to the other two groups (Fig. 2A)."
+      },
+      "population": "Bae cohort with non-metastatic triple-negative breast cancer treated before surgery, baseline stromal lymphocytes at least 50%",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Chemotherapy without carboplatin",
+          "numerator": 28,
+          "denominator": 56
+        },
+        {
+          "group": "Carboplatin chemotherapy",
+          "numerator": 10,
+          "denominator": 24
+        },
+        {
+          "group": "Pembrolizumab with carboplatin chemotherapy",
+          "numerator": 10,
+          "denominator": 12
+        }
+      ],
+      "assessment": "At surgery, ypT0/is N0",
+      "groupBasis": "received-treatment",
+      "id": "39695754-high",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "clinical",
+      "cohort": "p575-high"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11657785/",
+        "location": "Results",
+        "text": "Among the patients with non-LPBC, the non-carboplatin-chemotherapy group (32/120 [26.7%]) had a significantly lower pCR rate compared to the other groups, while the carboplatin- (55/90 [61.1%]) and pembrolizumab- (41 of 67 [62.5%]) chemotherapy groups had similar pCR rates (Fig. 2B)."
+      },
+      "population": "Bae cohort with non-metastatic triple-negative breast cancer treated before surgery, baseline stromal lymphocytes below 50%",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Chemotherapy without carboplatin",
+          "numerator": 32,
+          "denominator": 120
+        },
+        {
+          "group": "Carboplatin chemotherapy",
+          "numerator": 55,
+          "denominator": 90
+        },
+        {
+          "group": "Pembrolizumab with carboplatin chemotherapy",
+          "numerator": 41,
+          "denominator": 67
+        }
+      ],
+      "assessment": "At surgery, ypT0/is N0",
+      "groupBasis": "received-treatment",
+      "id": "39695754-low",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "clinical",
+      "cohort": "p575-low",
+      "sourceConflict": {
+        "text": "41 of 67 [62.5%]",
+        "location": "Results",
+        "note": "The percentage disagrees with the fraction. The abstract percentage agrees with the counts."
+      }
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11657785/",
+        "location": "Table 2",
+        "text": "≥ 50% | 1.27 | 0.79–2.04 | 0.322 | 1.60 | 0.95–2.69 | 0.079"
+      },
+      "population": "Bae cohort with non-metastatic triple-negative breast cancer treated before surgery, with measured stromal lymphocytes",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Stromal lymphocytes at least 50%",
+      "referenceGroup": "Stromal lymphocytes below 50%",
+      "groupBasis": "measured-characteristic",
+      "estimate": 1.6,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.95,
+        "upper": 2.69
+      },
+      "hypothesisTest": {
+        "pValue": 0.079,
+        "relation": "equal"
+      },
+      "id": "39695754-scored-or-0",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "clinical",
+      "cohort": "p575-scored"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11657785/",
+        "location": "Table 2",
+        "text": "Carboplatin | 2.57 | 1.58–4.16 | < 0.001 | 2.73 | 1.64–4.53 | < 0.001"
+      },
+      "population": "Bae cohort with non-metastatic triple-negative breast cancer treated before surgery, with measured stromal lymphocytes",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Carboplatin chemotherapy",
+      "referenceGroup": "Chemotherapy without carboplatin",
+      "groupBasis": "received-treatment",
+      "estimate": 2.73,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.64,
+        "upper": 4.53
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "id": "39695754-scored-or-1",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "clinical",
+      "cohort": "p575-scored",
+      "sourceConflict": {
+        "text": "2.73; 95% CI, 1.64–4.57",
+        "location": "Results",
+        "note": "The upper limit in the text differs from Table 2."
+      }
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11657785/",
+        "location": "Table 2",
+        "text": "Pembrolizumab | 3.52 | 2.02–6.14 | < 0.001 | 4.00 | 2.20–7.16 | < 0.001"
+      },
+      "population": "Bae cohort with non-metastatic triple-negative breast cancer treated before surgery, with measured stromal lymphocytes",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Pembrolizumab with carboplatin chemotherapy",
+      "referenceGroup": "Chemotherapy without carboplatin",
+      "groupBasis": "received-treatment",
+      "estimate": 4.0,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.2,
+        "upper": 7.16
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "id": "39695754-scored-or-2",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "clinical",
+      "cohort": "p575-scored"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11657785/",
+        "location": "Table 3",
+        "text": "Carboplatin | 1.01 | 0.31–3.26 | 0.986"
+      },
+      "population": "Bae cohort with non-metastatic triple-negative breast cancer treated before surgery, stromal lymphocytes at least 50%",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Carboplatin chemotherapy",
+      "referenceGroup": "Chemotherapy without carboplatin",
+      "groupBasis": "received-treatment",
+      "estimate": 1.01,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.31,
+        "upper": 3.26
+      },
+      "hypothesisTest": {
+        "pValue": 0.986,
+        "relation": "equal"
+      },
+      "id": "39695754-high-or-0",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "clinical",
+      "cohort": "p575-high"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11657785/",
+        "location": "Table 3",
+        "text": "Pembrolizumab | 6.40 | 1.09–37.47 | 0.040"
+      },
+      "population": "Bae cohort with non-metastatic triple-negative breast cancer treated before surgery, stromal lymphocytes at least 50%",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Pembrolizumab with carboplatin chemotherapy",
+      "referenceGroup": "Chemotherapy without carboplatin",
+      "groupBasis": "received-treatment",
+      "estimate": 6.4,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.09,
+        "upper": 37.47
+      },
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal"
+      },
+      "id": "39695754-high-or-1",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "clinical",
+      "cohort": "p575-high"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11657785/",
+        "location": "Table 3",
+        "text": "Carboplatin | 4.09 | 2.24–7.48 | < 0.001"
+      },
+      "population": "Bae cohort with non-metastatic triple-negative breast cancer treated before surgery, stromal lymphocytes below 50%",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Carboplatin chemotherapy",
+      "referenceGroup": "Chemotherapy without carboplatin",
+      "groupBasis": "received-treatment",
+      "estimate": 4.09,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.24,
+        "upper": 7.48
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "id": "39695754-low-or-2",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "clinical",
+      "cohort": "p575-low",
+      "sourceConflict": {
+        "text": "The multivariable analysis showed that both the carboplatin (adjusted OR, 4.36; 95% CI, 2.17–8.78; p < 0.001) and pembrolizumab (adjusted OR, 3.94; 95% CI, 1.91–8.13; p < 0.001) groups significantly increased pCR rate compared the non-carboplatin group (Table 3).",
+        "location": "Results",
+        "note": "The prose quotes the clinically node-positive rows. This estimate follows the full subgroup in Table 3."
+      }
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11657785/",
+        "location": "Table 3",
+        "text": "Pembrolizumab | 4.47 | 2.30–8.67 | < 0.001"
+      },
+      "population": "Bae cohort with non-metastatic triple-negative breast cancer treated before surgery, stromal lymphocytes below 50%",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Pembrolizumab with carboplatin chemotherapy",
+      "referenceGroup": "Chemotherapy without carboplatin",
+      "groupBasis": "received-treatment",
+      "estimate": 4.47,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.3,
+        "upper": 8.67
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "id": "39695754-low-or-3",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "clinical",
+      "cohort": "p575-low",
+      "sourceConflict": {
+        "text": "The multivariable analysis showed that both the carboplatin (adjusted OR, 4.36; 95% CI, 2.17–8.78; p < 0.001) and pembrolizumab (adjusted OR, 3.94; 95% CI, 1.91–8.13; p < 0.001) groups significantly increased pCR rate compared the non-carboplatin group (Table 3).",
+        "location": "Results",
+        "note": "The prose quotes the clinically node-positive rows. This estimate follows the full subgroup in Table 3."
+      }
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11657785/",
+        "location": "Table 3",
+        "text": "Carboplatin | 0.98 | 0.30–3.23 | 0.977"
+      },
+      "population": "Bae cohort with non-metastatic triple-negative breast cancer treated before surgery, clinically node-positive, stromal lymphocytes at least 50%",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Carboplatin chemotherapy",
+      "referenceGroup": "Chemotherapy without carboplatin",
+      "groupBasis": "received-treatment",
+      "estimate": 0.98,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.3,
+        "upper": 3.23
+      },
+      "hypothesisTest": {
+        "pValue": 0.977,
+        "relation": "equal"
+      },
+      "id": "39695754-node-high-or-4",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "clinical",
+      "cohort": "p575-node-high"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11657785/",
+        "location": "Table 3",
+        "text": "Pembrolizumab | 11.45 | 1.17-112.43 | 0.036"
+      },
+      "population": "Bae cohort with non-metastatic triple-negative breast cancer treated before surgery, clinically node-positive, stromal lymphocytes at least 50%",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Pembrolizumab with carboplatin chemotherapy",
+      "referenceGroup": "Chemotherapy without carboplatin",
+      "groupBasis": "received-treatment",
+      "estimate": 11.45,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.17,
+        "upper": 112.43
+      },
+      "hypothesisTest": {
+        "pValue": 0.036,
+        "relation": "equal"
+      },
+      "id": "39695754-node-high-or-5",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "clinical",
+      "cohort": "p575-node-high"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11657785/",
+        "location": "Table 3",
+        "text": "Carboplatin | 4.36 | 2.17–8.78 | < 0.001"
+      },
+      "population": "Bae cohort with non-metastatic triple-negative breast cancer treated before surgery, clinically node-positive, stromal lymphocytes below 50%",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Carboplatin chemotherapy",
+      "referenceGroup": "Chemotherapy without carboplatin",
+      "groupBasis": "received-treatment",
+      "estimate": 4.36,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.17,
+        "upper": 8.78
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "id": "39695754-node-low-or-6",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "clinical",
+      "cohort": "p575-node-low"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11657785/",
+        "location": "Table 3",
+        "text": "Pembrolizumab | 3.94 | 1.91–8.13 | < 0.001"
+      },
+      "population": "Bae cohort with non-metastatic triple-negative breast cancer treated before surgery, clinically node-positive, stromal lymphocytes below 50%",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "group": "Pembrolizumab with carboplatin chemotherapy",
+      "referenceGroup": "Chemotherapy without carboplatin",
+      "groupBasis": "received-treatment",
+      "estimate": 3.94,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.91,
+        "upper": 8.13
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "id": "39695754-node-low-or-7",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "clinical",
+      "cohort": "p575-node-low"
+    }
+  ],
+  "37380911": [
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11702681/",
+        "location": "Results",
+        "text": "Overall, SLN-only was performed in 973 patients (61.7%), SLN & ALND in 136 patients (8.6%) and ALND-only in 469 patients (29.7%)."
+      },
+      "population": "I-SPY2 breast cancer cohort after neoadjuvant chemotherapy",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "All patients",
+          "numerator": 973,
+          "denominator": 1578
+        }
+      ],
+      "assessment": "At surgery after chemotherapy",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results",
+        "text": "The clinical and pathologic characteristics of the 1,578 patients are shown in Table 1."
+      },
+      "id": "37380911-sln",
+      "endpoint": "Treatment received: Sentinel node surgery alone",
+      "endpointType": "clinical",
+      "cohort": "p575-37380911"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11702681/",
+        "location": "Results",
+        "text": "Overall, SLN-only was performed in 973 patients (61.7%), SLN & ALND in 136 patients (8.6%) and ALND-only in 469 patients (29.7%)."
+      },
+      "population": "I-SPY2 breast cancer cohort after neoadjuvant chemotherapy",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "All patients",
+          "numerator": 136,
+          "denominator": 1578
+        }
+      ],
+      "assessment": "At surgery after chemotherapy",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results",
+        "text": "The clinical and pathologic characteristics of the 1,578 patients are shown in Table 1."
+      },
+      "id": "37380911-both",
+      "endpoint": "Treatment received: Sentinel node surgery and axillary dissection",
+      "endpointType": "clinical",
+      "cohort": "p575-37380911"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11702681/",
+        "location": "Results",
+        "text": "Overall, SLN-only was performed in 973 patients (61.7%), SLN & ALND in 136 patients (8.6%) and ALND-only in 469 patients (29.7%)."
+      },
+      "population": "I-SPY2 breast cancer cohort after neoadjuvant chemotherapy",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "All patients",
+          "numerator": 469,
+          "denominator": 1578
+        }
+      ],
+      "assessment": "At surgery after chemotherapy",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results",
+        "text": "The clinical and pathologic characteristics of the 1,578 patients are shown in Table 1."
+      },
+      "id": "37380911-alnd",
+      "endpoint": "Treatment received: Axillary dissection alone",
+      "endpointType": "clinical",
+      "cohort": "p575-37380911"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11702681/",
+        "location": "Results",
+        "text": "The type of axillary surgery significantly changed over the time period of the study with an increase in SLN-only (from 38.0% in 2011 to 69.2% in 2021, p<0.0001) and concomitant decrease in ALND-only (49.3% to 19.9%, p<0.0001), while SLN surgery with completion ALND did not change significantly (Figure 1A)."
+      },
+      "population": "I-SPY2 breast cancer cohort after neoadjuvant chemotherapy",
+      "kind": "reported-percentage",
+      "assessment": "At surgery in 2011 and 2021",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "2011",
+          "percent": 38
+        },
+        {
+          "group": "2021",
+          "percent": 69.2
+        }
+      ],
+      "id": "37380911-all-sln",
+      "endpoint": "Treatment received: Sentinel node surgery alone",
+      "endpointType": "clinical",
+      "cohort": "p575-37380911"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11702681/",
+        "location": "Results",
+        "text": "The type of axillary surgery significantly changed over the time period of the study with an increase in SLN-only (from 38.0% in 2011 to 69.2% in 2021, p<0.0001) and concomitant decrease in ALND-only (49.3% to 19.9%, p<0.0001), while SLN surgery with completion ALND did not change significantly (Figure 1A)."
+      },
+      "population": "I-SPY2 breast cancer cohort after neoadjuvant chemotherapy",
+      "kind": "reported-percentage",
+      "assessment": "At surgery in 2011 and 2021",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "2011",
+          "percent": 49.3
+        },
+        {
+          "group": "2021",
+          "percent": 19.9
+        }
+      ],
+      "id": "37380911-all-alnd",
+      "endpoint": "Treatment received: Axillary dissection alone",
+      "endpointType": "clinical",
+      "cohort": "p575-37380911"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11702681/",
+        "location": "Results",
+        "text": "Over the study period, use of SLN-only increased from 70.0% in 2011 to 87.5% in 2021 (p=0.0020), while use of ALND-only decreased from 20% to 6.25% (p=0.0078)."
+      },
+      "population": "I-SPY2 breast cancer cohort after neoadjuvant chemotherapy, cN0",
+      "kind": "reported-percentage",
+      "assessment": "At surgery in 2011 and 2021",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "2011",
+          "percent": 70
+        },
+        {
+          "group": "2021",
+          "percent": 87.5
+        }
+      ],
+      "id": "37380911-cn0-sln",
+      "endpoint": "Treatment received: Sentinel node surgery alone",
+      "endpointType": "clinical",
+      "cohort": "p575-cn0"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11702681/",
+        "location": "Results",
+        "text": "Over the study period, use of SLN-only increased from 70.0% in 2011 to 87.5% in 2021 (p=0.0020), while use of ALND-only decreased from 20% to 6.25% (p=0.0078)."
+      },
+      "population": "I-SPY2 breast cancer cohort after neoadjuvant chemotherapy, cN0",
+      "kind": "reported-percentage",
+      "assessment": "At surgery in 2011 and 2021",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "2011",
+          "percent": 20
+        },
+        {
+          "group": "2021",
+          "percent": 6.25
+        }
+      ],
+      "id": "37380911-cn0-alnd",
+      "endpoint": "Treatment received: Axillary dissection alone",
+      "endpointType": "clinical",
+      "cohort": "p575-cn0"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11702681/",
+        "location": "Results",
+        "text": "In cN+ disease (n=846), ALND was the most commonly performed surgery in 2011 with 70.7% of patients having ALND-only. There was a significant decrease in use of ALND-only to 29.4% in 2021 (p<0.0001), while SLN-only increased from 14.6% to 56.5% (p<0.0001) during this timeframe, with SLN-only being more common than ALND-only from 2017 onwards."
+      },
+      "population": "I-SPY2 breast cancer cohort after neoadjuvant chemotherapy, cN+",
+      "kind": "reported-percentage",
+      "assessment": "At surgery in 2011 and 2021",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "2011",
+          "percent": 14.6
+        },
+        {
+          "group": "2021",
+          "percent": 56.5
+        }
+      ],
+      "id": "37380911-cnpos-sln",
+      "endpoint": "Treatment received: Sentinel node surgery alone",
+      "endpointType": "clinical",
+      "cohort": "p575-cnpos"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11702681/",
+        "location": "Results",
+        "text": "In cN+ disease (n=846), ALND was the most commonly performed surgery in 2011 with 70.7% of patients having ALND-only. There was a significant decrease in use of ALND-only to 29.4% in 2021 (p<0.0001), while SLN-only increased from 14.6% to 56.5% (p<0.0001) during this timeframe, with SLN-only being more common than ALND-only from 2017 onwards."
+      },
+      "population": "I-SPY2 breast cancer cohort after neoadjuvant chemotherapy, cN+",
+      "kind": "reported-percentage",
+      "assessment": "At surgery in 2011 and 2021",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "2011",
+          "percent": 70.7
+        },
+        {
+          "group": "2021",
+          "percent": 29.4
+        }
+      ],
+      "id": "37380911-cnpos-alnd",
+      "endpoint": "Treatment received: Axillary dissection alone",
+      "endpointType": "clinical",
+      "cohort": "p575-cnpos"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11702681/",
+        "location": "Results",
+        "text": "Evaluating the type of axillary surgery performed by pathologic nodal status, most patients with pathologic negative nodes (n=1053) had SLN-only surgery performed with rates of SLN-only increasing from 59.5% in 2011 to 83.8% in 2021 (p<0.0001) and ALND-only decreasing from 35.7% to 10.5% (p<0.0001)."
+      },
+      "population": "I-SPY2 breast cancer cohort after neoadjuvant chemotherapy, pN0",
+      "kind": "reported-percentage",
+      "assessment": "At surgery in 2011 and 2021",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "2011",
+          "percent": 59.5
+        },
+        {
+          "group": "2021",
+          "percent": 83.8
+        }
+      ],
+      "id": "37380911-pn0-sln",
+      "endpoint": "Treatment received: Sentinel node surgery alone",
+      "endpointType": "clinical",
+      "cohort": "p575-pn0"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11702681/",
+        "location": "Results",
+        "text": "Evaluating the type of axillary surgery performed by pathologic nodal status, most patients with pathologic negative nodes (n=1053) had SLN-only surgery performed with rates of SLN-only increasing from 59.5% in 2011 to 83.8% in 2021 (p<0.0001) and ALND-only decreasing from 35.7% to 10.5% (p<0.0001)."
+      },
+      "population": "I-SPY2 breast cancer cohort after neoadjuvant chemotherapy, pN0",
+      "kind": "reported-percentage",
+      "assessment": "At surgery in 2011 and 2021",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "2011",
+          "percent": 35.7
+        },
+        {
+          "group": "2021",
+          "percent": 10.5
+        }
+      ],
+      "id": "37380911-pn0-alnd",
+      "endpoint": "Treatment received: Axillary dissection alone",
+      "endpointType": "clinical",
+      "cohort": "p575-pn0"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11702681/",
+        "location": "Results",
+        "text": "Among patients with confirmed pathologic positive nodes after NAC (n=525), the most common procedure performed was ALND-only (54.5%) with an additional 19.6% having SLN & ALND. However, ALND-only decreased over the timeframe studied from 69.0% to 39.2% (p<0.0001) and SLN-only increased from 6.9% to 39.2% (p<0.0001) (Figure 1E)."
+      },
+      "population": "I-SPY2 breast cancer cohort after neoadjuvant chemotherapy, pN+",
+      "kind": "reported-percentage",
+      "assessment": "At surgery in 2011 and 2021",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "2011",
+          "percent": 6.9
+        },
+        {
+          "group": "2021",
+          "percent": 39.2
+        }
+      ],
+      "context": { "location": "Results", "text": "from January 1, 2011 through December 31, 2021" },
+      "id": "37380911-pnpos-sln",
+      "endpoint": "Treatment received: Sentinel node surgery alone",
+      "endpointType": "clinical",
+      "cohort": "p575-pnpos"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11702681/",
+        "location": "Results",
+        "text": "Among patients with confirmed pathologic positive nodes after NAC (n=525), the most common procedure performed was ALND-only (54.5%) with an additional 19.6% having SLN & ALND. However, ALND-only decreased over the timeframe studied from 69.0% to 39.2% (p<0.0001) and SLN-only increased from 6.9% to 39.2% (p<0.0001) (Figure 1E)."
+      },
+      "population": "I-SPY2 breast cancer cohort after neoadjuvant chemotherapy, pN+",
+      "kind": "reported-percentage",
+      "assessment": "At surgery in 2011 and 2021",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "2011",
+          "percent": 69
+        },
+        {
+          "group": "2021",
+          "percent": 39.2
+        }
+      ],
+      "context": { "location": "Results", "text": "from January 1, 2011 through December 31, 2021" },
+      "id": "37380911-pnpos-alnd",
+      "endpoint": "Treatment received: Axillary dissection alone",
+      "endpointType": "clinical",
+      "cohort": "p575-pnpos"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11702681/",
+        "location": "Results",
+        "text": "A total of 136 patients underwent SLN surgery and completion ALND, of which 8 patients had a negative SLN and positive node(s) identified on ALND for an overall false negative rate (FNR) of 7.5% (8/106)."
+      },
+      "population": "I-SPY2 breast cancer cohort after neoadjuvant chemotherapy",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Node-positive at surgery",
+          "numerator": 8,
+          "denominator": 106
+        }
+      ],
+      "assessment": "Compared with completion axillary dissection",
+      "groupBasis": "single-group",
+      "id": "37380911-fnr",
+      "endpoint": "False-negative rate of sentinel node surgery",
+      "endpointType": "clinical",
+      "cohort": "p575-fnr"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11702681/",
+        "location": "Results",
+        "text": "In patients who were cN0 (n=38), there was only 1 false negative (FNR=1/31=3.2%). In patients who were cN+ (n=98), there were 7 false negative cases (FNR=7/75=9.3%, p=0.43)."
+      },
+      "population": "I-SPY2 breast cancer cohort after neoadjuvant chemotherapy",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Clinically node-negative",
+          "numerator": 1,
+          "denominator": 31
+        },
+        {
+          "group": "Clinically node-positive",
+          "numerator": 7,
+          "denominator": 75
+        }
+      ],
+      "assessment": "Compared with completion axillary dissection",
+      "groupBasis": "measured-characteristic",
+      "id": "37380911-fnr-stage",
+      "endpoint": "False-negative rate of sentinel node surgery",
+      "endpointType": "clinical",
+      "cohort": "p575-fnr"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11702681/",
+        "location": "Results",
+        "text": "Of the 73 with positive SLN(s), only 30 patients (41%) went on to ALND and of those, there were additional positive axillary nodes identified in 10 patients (33.3%)."
+      },
+      "population": "I-SPY2 breast cancer cohort after neoadjuvant chemotherapy, cN0, Positive sentinel node",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Positive sentinel node",
+          "numerator": 30,
+          "denominator": 73
+        }
+      ],
+      "assessment": "At surgery after chemotherapy",
+      "groupBasis": "single-group",
+      "id": "37380911-cn0-completion",
+      "endpoint": "Treatment received: completion axillary dissection",
+      "endpointType": "clinical",
+      "cohort": "p575-cn0"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11702681/",
+        "location": "Results",
+        "text": "Of the 73 with positive SLN(s), only 30 patients (41%) went on to ALND and of those, there were additional positive axillary nodes identified in 10 patients (33.3%)."
+      },
+      "population": "I-SPY2 breast cancer cohort after neoadjuvant chemotherapy, cN0, Completion dissection after positive sentinel node",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Completion dissection after positive sentinel node",
+          "numerator": 10,
+          "denominator": 30
+        }
+      ],
+      "assessment": "At surgery after chemotherapy",
+      "groupBasis": "single-group",
+      "id": "37380911-cn0-additional",
+      "endpoint": "Additional positive nodes on dissection",
+      "endpointType": "clinical",
+      "cohort": "p575-cn0"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11702681/",
+        "location": "Results",
+        "text": "Among the 169 patients with positive SLN, 68 (40.2%) underwent ALND, and additional positive nodes were identified in 41 cases (60.3%)."
+      },
+      "population": "I-SPY2 breast cancer cohort after neoadjuvant chemotherapy, cN+, Positive sentinel node",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Positive sentinel node",
+          "numerator": 68,
+          "denominator": 169
+        }
+      ],
+      "assessment": "At surgery after chemotherapy",
+      "groupBasis": "single-group",
+      "id": "37380911-cnpos-completion",
+      "endpoint": "Treatment received: completion axillary dissection",
+      "endpointType": "clinical",
+      "cohort": "p575-cnpos"
+    },
+    {
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11702681/",
+        "location": "Results",
+        "text": "Among the 169 patients with positive SLN, 68 (40.2%) underwent ALND, and additional positive nodes were identified in 41 cases (60.3%)."
+      },
+      "population": "I-SPY2 breast cancer cohort after neoadjuvant chemotherapy, cN+, Completion dissection after positive sentinel node",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Completion dissection after positive sentinel node",
+          "numerator": 41,
+          "denominator": 68
+        }
+      ],
+      "assessment": "At surgery after chemotherapy",
+      "groupBasis": "single-group",
+      "id": "37380911-cnpos-additional",
+      "endpoint": "Additional positive nodes on dissection",
+      "endpointType": "clinical",
+      "cohort": "p575-cnpos"
+    }
+  ]
+}

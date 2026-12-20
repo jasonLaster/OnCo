@@ -48,6 +48,10 @@ function stratum(result: string, group: string, applicability: Record<string, st
 // Each entry names the supporting result so a change to the claim cannot silently orphan its subgroup lines.
 const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = [
 
+  ["41365333-dfs-claim", "41365333-dfs", [
+    stratum("41365333-dfs-young", "Age at most 50 years", { subgroup, analysis: exploratory }, "The disease-free survival hazard ratio points in the opposite direction from the overall estimate."),
+    stratum("41365333-dfs-zero", "HER2-zero disease", { subgroup, analysis: exploratory }, "The disease-free survival hazard ratio is nearer to one than the overall estimate."),
+  ]],
   ["41173494-til-claim", "41173494-til", [
     stratum("41173494-ec", "Higher endothelial cell density in the cancer area after resistance", { subgroup, analysis: postHoc },
       "ATTLAS examined a different marker in the same tissue cohort. The two groups may overlap, and this comparison cannot show whether the markers predict different treatment effects."),

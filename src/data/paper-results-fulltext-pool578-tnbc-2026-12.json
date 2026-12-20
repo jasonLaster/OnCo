@@ -1,0 +1,1710 @@
+{
+  "38588696": [
+    {
+      "id": "38588696-pcr",
+      "cohort": "p578-p-response",
+      "endpoint": "Pathological complete response",
+      "endpointType": "surrogate",
+      "population": "PARTNER, germline BRCA wild-type early triple-negative breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11136660/",
+        "location": "Efficacy",
+        "text": "A total of 543 patients had pathological response data at surgery available, of which 141/276 (51.1%) in the research arm (gap schedule) and 140/267 (52.4%) in the control arm had a pCR with a difference of −1.3% (95% confidence interval (CI) −9.7% to 7.0%, P value = 0.753; Fig. 2a)."
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Gap schedule olaparib plus chemotherapy",
+          "numerator": 141,
+          "denominator": 276
+        },
+        {
+          "group": "Chemotherapy alone",
+          "numerator": 140,
+          "denominator": 267
+        }
+      ],
+      "assessment": "At surgery",
+      "hypothesisTest": {
+        "pValue": 0.753
+      }
+    },
+    {
+      "id": "38588696-efs",
+      "cohort": "p578-p",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "population": "PARTNER, germline BRCA wild-type early triple-negative breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11136660/",
+        "location": "Efficacy",
+        "text": "A total of 110 patients (57 research (gap schedule); 53 control) had an event or died with a hazard ratio (HR) of 0.9 (95% CI 0.6 to 1.4, P = 0.781; Fig. 3a). A detailed breakdown of the event types is shown in Extended Data Table 3. The estimated EFS rate at 36 months was 80.2% (95% CI 75.2 to 85.5) in the research arm (gap schedule) and 79.1% (95% CI 73.9 to 84.7) in the control arm, with a median EFS not reached in either (Extended Data Table 4)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.9,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 1.4
+      },
+      "group": "Gap schedule olaparib plus chemotherapy",
+      "referenceGroup": "Chemotherapy alone",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Patients and treatment",
+        "text": "The data cutoff for analysis was 30 November 2023 with a median follow-up of 38 months. Five patients (3 opt-out, 1 breach, 1 toxicity) in the research arm (gap schedule) and three patients (1 ineligible, 2 opt-out) in the control arm did not receive any treatment after randomization. In the research arm (gap schedule), one patient was found to be ineligible after receiving treatment. The resulting modified intention-to-treat population consisted of 550 patients."
+      },
+      "nAnalysed": 550,
+      "followUp": {
+        "statistic": "median",
+        "value": 38,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.781,
+        "relation": "equal"
+      },
+      "nEvents": 110,
+      "sourceConflict": {
+        "location": "Efficacy",
+        "text": "A total of 110 patients (57 research (gap schedule); 53 control) had an event or died with a hazard ratio (HR) of 0.9 (95% CI 0.6 to 1.4, P = 0.781; Fig. 3a).",
+        "note": "Extended Data Table 4 gives a Cox hazard ratio of 1.0 (95% CI 0.7 to 1.4, P = 0.947). The efficacy text gives the estimate retained here. Neither shows a clear difference."
+      }
+    },
+    {
+      "id": "38588696-efs-36",
+      "cohort": "p578-p",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "population": "PARTNER, germline BRCA wild-type early triple-negative breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11136660/",
+        "location": "Efficacy",
+        "text": "A total of 110 patients (57 research (gap schedule); 53 control) had an event or died with a hazard ratio (HR) of 0.9 (95% CI 0.6 to 1.4, P = 0.781; Fig. 3a). A detailed breakdown of the event types is shown in Extended Data Table 3. The estimated EFS rate at 36 months was 80.2% (95% CI 75.2 to 85.5) in the research arm (gap schedule) and 79.1% (95% CI 73.9 to 84.7) in the control arm, with a median EFS not reached in either (Extended Data Table 4)."
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 36,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Gap schedule olaparib plus chemotherapy",
+          "percent": 80.2
+        },
+        {
+          "group": "Chemotherapy alone",
+          "percent": 79.1
+        }
+      ],
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Patients and treatment",
+        "text": "The data cutoff for analysis was 30 November 2023 with a median follow-up of 38 months. Five patients (3 opt-out, 1 breach, 1 toxicity) in the research arm (gap schedule) and three patients (1 ineligible, 2 opt-out) in the control arm did not receive any treatment after randomization. In the research arm (gap schedule), one patient was found to be ineligible after receiving treatment. The resulting modified intention-to-treat population consisted of 550 patients."
+      },
+      "nAnalysed": 550,
+      "followUp": {
+        "statistic": "median",
+        "value": 38,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "38588696-os",
+      "cohort": "p578-p",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "PARTNER, germline BRCA wild-type early triple-negative breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11136660/",
+        "location": "Efficacy",
+        "text": "A total of 63 patients (31 research (gap schedule); 32 control) died, with an HR of 0.9 (95% CI 0.6 to 1.5, P = 0.8; Fig. 3b). The estimated OS rate at 36 months was 90.3% (95% CI 86.5 to 94.2) in the research arm (gap schedule) with a median OS not reached, and 87.2% (95% CI 82.8 to 91.9) in the control arm with a median OS of 74.7 months (Extended Data Table 4)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.9,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 1.5
+      },
+      "group": "Gap schedule olaparib plus chemotherapy",
+      "referenceGroup": "Chemotherapy alone",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Patients and treatment",
+        "text": "The data cutoff for analysis was 30 November 2023 with a median follow-up of 38 months. Five patients (3 opt-out, 1 breach, 1 toxicity) in the research arm (gap schedule) and three patients (1 ineligible, 2 opt-out) in the control arm did not receive any treatment after randomization. In the research arm (gap schedule), one patient was found to be ineligible after receiving treatment. The resulting modified intention-to-treat population consisted of 550 patients."
+      },
+      "nAnalysed": 550,
+      "followUp": {
+        "statistic": "median",
+        "value": 38,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.8,
+        "relation": "equal"
+      },
+      "nEvents": 63
+    },
+    {
+      "id": "38588696-os-36",
+      "cohort": "p578-p",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "PARTNER, germline BRCA wild-type early triple-negative breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11136660/",
+        "location": "Efficacy",
+        "text": "A total of 63 patients (31 research (gap schedule); 32 control) died, with an HR of 0.9 (95% CI 0.6 to 1.5, P = 0.8; Fig. 3b). The estimated OS rate at 36 months was 90.3% (95% CI 86.5 to 94.2) in the research arm (gap schedule) with a median OS not reached, and 87.2% (95% CI 82.8 to 91.9) in the control arm with a median OS of 74.7 months (Extended Data Table 4)."
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 36,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Gap schedule olaparib plus chemotherapy",
+          "percent": 90.3
+        },
+        {
+          "group": "Chemotherapy alone",
+          "percent": 87.2
+        }
+      ],
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Patients and treatment",
+        "text": "The data cutoff for analysis was 30 November 2023 with a median follow-up of 38 months. Five patients (3 opt-out, 1 breach, 1 toxicity) in the research arm (gap schedule) and three patients (1 ineligible, 2 opt-out) in the control arm did not receive any treatment after randomization. In the research arm (gap schedule), one patient was found to be ineligible after receiving treatment. The resulting modified intention-to-treat population consisted of 550 patients."
+      },
+      "nAnalysed": 550,
+      "followUp": {
+        "statistic": "median",
+        "value": 38,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "38588696-ddfs",
+      "cohort": "p578-p",
+      "endpoint": "Distant disease-free survival",
+      "endpointType": "clinical",
+      "population": "PARTNER, germline BRCA wild-type early triple-negative breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11136660/",
+        "location": "Efficacy",
+        "text": "A total of 77 patients (42 research (gap schedule); 35 control) had a distant relapse or died with an HR of 1.1 (95% CI 0.7 to 1.7, P = 0.632; Fig. 3c). The estimated distant disease-free survival (DDFS) rate at 36 months was 85.5% (95% CI 81.2 to 90.1) in the research arm (gap schedule) and 86.2% (95% CI 81.7 to 90.9) in the control arm, with a median DDFS not reached in either (Extended Data Table 4)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 1.1,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.7,
+        "upper": 1.7
+      },
+      "group": "Gap schedule olaparib plus chemotherapy",
+      "referenceGroup": "Chemotherapy alone",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Patients and treatment",
+        "text": "The data cutoff for analysis was 30 November 2023 with a median follow-up of 38 months. Five patients (3 opt-out, 1 breach, 1 toxicity) in the research arm (gap schedule) and three patients (1 ineligible, 2 opt-out) in the control arm did not receive any treatment after randomization. In the research arm (gap schedule), one patient was found to be ineligible after receiving treatment. The resulting modified intention-to-treat population consisted of 550 patients."
+      },
+      "nAnalysed": 550,
+      "followUp": {
+        "statistic": "median",
+        "value": 38,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.632,
+        "relation": "equal"
+      },
+      "nEvents": 77
+    },
+    {
+      "id": "38588696-ddfs-36",
+      "cohort": "p578-p",
+      "endpoint": "Distant disease-free survival",
+      "endpointType": "clinical",
+      "population": "PARTNER, germline BRCA wild-type early triple-negative breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11136660/",
+        "location": "Efficacy",
+        "text": "A total of 77 patients (42 research (gap schedule); 35 control) had a distant relapse or died with an HR of 1.1 (95% CI 0.7 to 1.7, P = 0.632; Fig. 3c). The estimated distant disease-free survival (DDFS) rate at 36 months was 85.5% (95% CI 81.2 to 90.1) in the research arm (gap schedule) and 86.2% (95% CI 81.7 to 90.9) in the control arm, with a median DDFS not reached in either (Extended Data Table 4)."
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 36,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Gap schedule olaparib plus chemotherapy",
+          "percent": 85.5
+        },
+        {
+          "group": "Chemotherapy alone",
+          "percent": 86.2
+        }
+      ],
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Patients and treatment",
+        "text": "The data cutoff for analysis was 30 November 2023 with a median follow-up of 38 months. Five patients (3 opt-out, 1 breach, 1 toxicity) in the research arm (gap schedule) and three patients (1 ineligible, 2 opt-out) in the control arm did not receive any treatment after randomization. In the research arm (gap schedule), one patient was found to be ineligible after receiving treatment. The resulting modified intention-to-treat population consisted of 550 patients."
+      },
+      "nAnalysed": 550,
+      "followUp": {
+        "statistic": "median",
+        "value": 38,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "38588696-ae",
+      "cohort": "p578-p-safety",
+      "endpoint": "Grade 3 or higher adverse events",
+      "endpointType": "safety",
+      "population": "PARTNER, germline BRCA wild-type early triple-negative breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11136660/",
+        "location": "Safety and toxicity",
+        "text": "Patients in the research arm experienced slightly more adverse events (AEs) of grade ≥3 than those in the control arm (64.2% versus 58.7%; Table 2)."
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Gap schedule olaparib plus chemotherapy",
+          "percent": 64.2
+        },
+        {
+          "group": "Chemotherapy alone",
+          "percent": 58.7
+        }
+      ],
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Safety and toxicity",
+        "text": "A total of 551 (282 research (gap schedule); 269 control) patients were evaluated for safety."
+      }
+    },
+    {
+      "id": "38588696-stop",
+      "cohort": "p578-p-safety",
+      "endpoint": "Treatment discontinuation due to toxicity",
+      "endpointType": "safety",
+      "population": "PARTNER, germline BRCA wild-type early triple-negative breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11136660/",
+        "location": "Safety and toxicity",
+        "text": "A total of 47 (16.6%) patients in the research arm (gap schedule) and 38 (14.1%) in the control arm stopped treatment early with toxicity being the most common reason (21 research (gap schedule); 22 control group)."
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Gap schedule olaparib plus chemotherapy",
+          "numerator": 21,
+          "denominator": 282
+        },
+        {
+          "group": "Chemotherapy alone",
+          "numerator": 22,
+          "denominator": 269
+        }
+      ],
+      "assessment": "During study treatment",
+      "context": {
+        "location": "Safety and toxicity",
+        "text": "A total of 551 (282 research (gap schedule); 269 control) patients were evaluated for safety."
+      }
+    }
+  ],
+  "39442958": [
+    {
+      "id": "39442958-dfs",
+      "cohort": "p578-b",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "BCTOP-T-A01, signature-defined high-risk operable triple-negative breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11497771/",
+        "location": "Results › Efficacy outcomes in patients at high risk",
+        "text": "The primary endpoint of three year disease-free survival rate (originally a secondary endpoint) was 90.9% for arm A and 80.6% for arm B (a 10.3 percentage point difference; fig 2, top). Disease-free survival was significantly higher among patients receiving intensive chemotherapy than in those receiving standard therapy (hazard ratio 0.51, 95% CI 0.28 to 0.95; P=0.03)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.51,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.28,
+        "upper": 0.95
+      },
+      "group": "Intensive chemotherapy (arm A)",
+      "referenceGroup": "Standard chemotherapy (arm B)",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Results › Efficacy outcomes in patients at high risk",
+        "text": "As of the data cut-off date of 25 December 2023, the median follow-up time was 45.1 months. A total of 47 (14%) disease-free survival events occurred among 336 patients at high risk,"
+      },
+      "nAnalysed": 336,
+      "followUp": {
+        "statistic": "median",
+        "value": 45.1,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal"
+      },
+      "nEvents": 47
+    },
+    {
+      "id": "39442958-dfs-3",
+      "cohort": "p578-b",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "BCTOP-T-A01, signature-defined high-risk operable triple-negative breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11497771/",
+        "location": "Results › Efficacy outcomes in patients at high risk",
+        "text": "The primary endpoint of three year disease-free survival rate (originally a secondary endpoint) was 90.9% for arm A and 80.6% for arm B (a 10.3 percentage point difference; fig 2, top). Disease-free survival was significantly higher among patients receiving intensive chemotherapy than in those receiving standard therapy (hazard ratio 0.51, 95% CI 0.28 to 0.95; P=0.03)."
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Intensive chemotherapy (arm A)",
+          "percent": 90.9
+        },
+        {
+          "group": "Standard chemotherapy (arm B)",
+          "percent": 80.6
+        }
+      ],
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Results › Efficacy outcomes in patients at high risk",
+        "text": "As of the data cut-off date of 25 December 2023, the median follow-up time was 45.1 months. A total of 47 (14%) disease-free survival events occurred among 336 patients at high risk,"
+      },
+      "nAnalysed": 336,
+      "followUp": {
+        "statistic": "median",
+        "value": 45.1,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "39442958-rfs",
+      "cohort": "p578-b",
+      "endpoint": "Recurrence-free survival",
+      "endpointType": "clinical",
+      "population": "BCTOP-T-A01, signature-defined high-risk operable triple-negative breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11497771/",
+        "location": "Results › Efficacy outcomes in patients at high risk",
+        "text": "The three year recurrence-free survival rate (the original primary endpoint) was higher in arm A than in arm B (92.6% v 83.2%; hazard ratio 0.50, 95% CI 0.25 to 0.98; P=0.04; fig 2, middle)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.5,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.25,
+        "upper": 0.98
+      },
+      "group": "Intensive chemotherapy (arm A)",
+      "referenceGroup": "Standard chemotherapy (arm B)",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Results › Efficacy outcomes in patients at high risk",
+        "text": "As of the data cut-off date of 25 December 2023, the median follow-up time was 45.1 months. A total of 47 (14%) disease-free survival events occurred among 336 patients at high risk,"
+      },
+      "nAnalysed": 336,
+      "followUp": {
+        "statistic": "median",
+        "value": 45.1,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "39442958-rfs-3",
+      "cohort": "p578-b",
+      "endpoint": "Recurrence-free survival",
+      "endpointType": "clinical",
+      "population": "BCTOP-T-A01, signature-defined high-risk operable triple-negative breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11497771/",
+        "location": "Results › Efficacy outcomes in patients at high risk",
+        "text": "The three year recurrence-free survival rate (the original primary endpoint) was higher in arm A than in arm B (92.6% v 83.2%; hazard ratio 0.50, 95% CI 0.25 to 0.98; P=0.04; fig 2, middle)."
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Intensive chemotherapy (arm A)",
+          "percent": 92.6
+        },
+        {
+          "group": "Standard chemotherapy (arm B)",
+          "percent": 83.2
+        }
+      ],
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Results › Efficacy outcomes in patients at high risk",
+        "text": "As of the data cut-off date of 25 December 2023, the median follow-up time was 45.1 months. A total of 47 (14%) disease-free survival events occurred among 336 patients at high risk,"
+      },
+      "nAnalysed": 336,
+      "followUp": {
+        "statistic": "median",
+        "value": 45.1,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "39442958-os",
+      "cohort": "p578-b",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "BCTOP-T-A01, signature-defined high-risk operable triple-negative breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11497771/",
+        "location": "Results › Efficacy outcomes in patients at high risk",
+        "text": "As of data cut-off, overall survival events were recorded in a total of 18 (5%) patients in arm A and B. Preliminary data at this early time point indicated a trend favouring arm A over arm B in overall survival (three year overall survival rate 98.2% v 91.3%; hazard ratio 0.58, 95% CI 0.22 to 1.54; P=0.27; fig 2, bottom);"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.58,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.22,
+        "upper": 1.54
+      },
+      "group": "Intensive chemotherapy (arm A)",
+      "referenceGroup": "Standard chemotherapy (arm B)",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Results › Efficacy outcomes in patients at high risk",
+        "text": "As of the data cut-off date of 25 December 2023, the median follow-up time was 45.1 months. A total of 47 (14%) disease-free survival events occurred among 336 patients at high risk,"
+      },
+      "nAnalysed": 336,
+      "followUp": {
+        "statistic": "median",
+        "value": 45.1,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.27,
+        "relation": "equal"
+      },
+      "nEvents": 18
+    },
+    {
+      "id": "39442958-os-3",
+      "cohort": "p578-b",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "BCTOP-T-A01, signature-defined high-risk operable triple-negative breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11497771/",
+        "location": "Results › Efficacy outcomes in patients at high risk",
+        "text": "As of data cut-off, overall survival events were recorded in a total of 18 (5%) patients in arm A and B. Preliminary data at this early time point indicated a trend favouring arm A over arm B in overall survival (three year overall survival rate 98.2% v 91.3%; hazard ratio 0.58, 95% CI 0.22 to 1.54; P=0.27; fig 2, bottom);"
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Intensive chemotherapy (arm A)",
+          "percent": 98.2
+        },
+        {
+          "group": "Standard chemotherapy (arm B)",
+          "percent": 91.3
+        }
+      ],
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Results › Efficacy outcomes in patients at high risk",
+        "text": "As of the data cut-off date of 25 December 2023, the median follow-up time was 45.1 months. A total of 47 (14%) disease-free survival events occurred among 336 patients at high risk,"
+      },
+      "nAnalysed": 336,
+      "followUp": {
+        "statistic": "median",
+        "value": 45.1,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "39442958-ae",
+      "cohort": "p578-b-safety",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "endpointType": "safety",
+      "population": "BCTOP-T-A01, signature-defined high-risk operable triple-negative breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11497771/",
+        "location": "Results › Safety",
+        "text": "The overall incidence of grade 3 or 4 treatment related adverse events was 105 (64%) of 163 patients in the arm A, 86 (51%) of 169 patients in arm B, and 90 (54%) of 166 patients in arm C."
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Intensive chemotherapy (arm A)",
+          "numerator": 105,
+          "denominator": 163
+        },
+        {
+          "group": "Standard chemotherapy (arm B)",
+          "numerator": 86,
+          "denominator": 169
+        }
+      ],
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "The overall incidence of grade 3 or 4 treatment related adverse events was 105 (64%) of 163 patients in the arm A, 86 (51%) of 169 patients in arm B, and 90 (54%) of 166 patients in arm C."
+      }
+    },
+    {
+      "id": "39442958-stop",
+      "cohort": "p578-b-safety",
+      "endpoint": "Treatment discontinuation due to toxicity",
+      "endpointType": "safety",
+      "population": "BCTOP-T-A01, signature-defined high-risk operable triple-negative breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11497771/",
+        "location": "Results › Safety",
+        "text": "Discontinuation of study treatment due to toxicity was recorded in eight (5%), five (3%), and four (2%) patients, respectively, in arms A, B, and C."
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Intensive chemotherapy (arm A)",
+          "percent": 5
+        },
+        {
+          "group": "Standard chemotherapy (arm B)",
+          "percent": 3
+        }
+      ],
+      "assessment": "During study treatment",
+      "context": {
+        "location": "Results › Safety",
+        "text": "The overall incidence of grade 3 or 4 treatment related adverse events was 105 (64%) of 163 patients in the arm A, 86 (51%) of 169 patients in arm B, and 90 (54%) of 166 patients in arm C."
+      }
+    }
+  ],
+  "41436191": [
+    {
+      "id": "41436191-dfs",
+      "cohort": "p578-c",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "CITRINE, high-risk early triple-negative breast cancer after surgery",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12723525/",
+        "location": "Results › Primary efficacy outcome",
+        "text": "As of the data cut-off date of 10 March 2025, the median follow-up time was 44.7 months. A total of 104 (12.9%) disease-free survival events occurred, including 79 local, regional, or distant relapses, 18 second primary malignancies, and seven contralateral breast cancers, as summarised in table 2. Estimated percentages of patients who would be disease-free at three years were 92.3% in the carboplatin arm and 85.8% in the control arm, with a statistically significant difference (unadjusted hazard ratio 0.64, 95% confidence interval (CI) 0.43 to 0.95; P=0.03) (fig 2, top)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.64,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.43,
+        "upper": 0.95
+      },
+      "group": "Carboplatin arm",
+      "referenceGroup": "Control arm",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Results › Patients’ characteristics",
+        "text": "Between March 2020 and March 2022, 808 patients were enrolled in China and randomly assigned to two treatment arms: 404 to the control arm and 404 to the carboplatin arm (fig 1)."
+      },
+      "nAnalysed": 808,
+      "followUp": {
+        "statistic": "median",
+        "value": 44.7,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal"
+      },
+      "nEvents": 104,
+      "hazards": "non-proportional",
+      "adjustment": "unadjusted"
+    },
+    {
+      "id": "41436191-dfs-3",
+      "cohort": "p578-c",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "CITRINE, high-risk early triple-negative breast cancer after surgery",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12723525/",
+        "location": "Results › Primary efficacy outcome",
+        "text": "As of the data cut-off date of 10 March 2025, the median follow-up time was 44.7 months. A total of 104 (12.9%) disease-free survival events occurred, including 79 local, regional, or distant relapses, 18 second primary malignancies, and seven contralateral breast cancers, as summarised in table 2. Estimated percentages of patients who would be disease-free at three years were 92.3% in the carboplatin arm and 85.8% in the control arm, with a statistically significant difference (unadjusted hazard ratio 0.64, 95% confidence interval (CI) 0.43 to 0.95; P=0.03) (fig 2, top)."
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Carboplatin arm",
+          "percent": 92.3
+        },
+        {
+          "group": "Control arm",
+          "percent": 85.8
+        }
+      ],
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Results › Patients’ characteristics",
+        "text": "Between March 2020 and March 2022, 808 patients were enrolled in China and randomly assigned to two treatment arms: 404 to the control arm and 404 to the carboplatin arm (fig 1)."
+      },
+      "nAnalysed": 808,
+      "followUp": {
+        "statistic": "median",
+        "value": 44.7,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "41436191-dfs-adjusted",
+      "cohort": "p578-c",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "CITRINE, high-risk early triple-negative breast cancer after surgery",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12723525/",
+        "location": "Results › Primary efficacy outcome",
+        "text": "As of the data cut-off date of 10 March 2025, the median follow-up time was 44.7 months. A total of 104 (12.9%) disease-free survival events occurred, including 79 local, regional, or distant relapses, 18 second primary malignancies, and seven contralateral breast cancers, as summarised in table 2. Estimated percentages of patients who would be disease-free at three years were 92.3% in the carboplatin arm and 85.8% in the control arm, with a statistically significant difference (unadjusted hazard ratio 0.64, 95% confidence interval (CI) 0.43 to 0.95; P=0.03) (fig 2, top). An additional Cox regression analysis adjusting for pre-specified prognostic factors was consistent with the unadjusted analyses, yielding an adjusted hazard ratio of 0.65 (95% CI 0.44 to 0.96; P=0.03)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.44,
+        "upper": 0.96
+      },
+      "group": "Carboplatin arm",
+      "referenceGroup": "Control arm",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Results › Patients’ characteristics",
+        "text": "Between March 2020 and March 2022, 808 patients were enrolled in China and randomly assigned to two treatment arms: 404 to the control arm and 404 to the carboplatin arm (fig 1)."
+      },
+      "nAnalysed": 808,
+      "followUp": {
+        "statistic": "median",
+        "value": 44.7,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal"
+      },
+      "nEvents": 104,
+      "adjustment": "adjusted",
+      "hazards": "non-proportional"
+    },
+    {
+      "id": "41436191-dfs-early",
+      "cohort": "p578-c",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "CITRINE, high-risk early triple-negative breast cancer after surgery",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12723525/",
+        "location": "Results › Primary efficacy outcome",
+        "text": "A piecewise Cox model showed that the treatment effect changed over time: the hazard ratio was 0.31 (95% CI 0.13 to 0.73) for 0-12 months, 0.65 (0.39 to 1.09) for 12-36 months, and 1.98 (0.69 to 5.69) for >36 months (fig 2, bottom; supplementary table A)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.31,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.13,
+        "upper": 0.73
+      },
+      "group": "Carboplatin arm",
+      "referenceGroup": "Control arm",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Results › Patients’ characteristics; Results › Primary efficacy outcome",
+        "text": "Between March 2020 and March 2022, 808 patients were enrolled in China and randomly assigned to two treatment arms: 404 to the control arm and 404 to the carboplatin arm (fig 1).…As of the data cut-off date of 10 March 2025, the median follow-up time was 44.7 months."
+      },
+      "nAnalysed": 808,
+      "effectTime": {
+        "until": {
+          "value": 12,
+          "unit": "months"
+        }
+      },
+      "hazards": "non-proportional",
+      "followUp": {
+        "statistic": "median",
+        "value": 44.7,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "41436191-dfs-middle",
+      "cohort": "p578-c",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "CITRINE, high-risk early triple-negative breast cancer after surgery",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12723525/",
+        "location": "Results › Primary efficacy outcome",
+        "text": "A piecewise Cox model showed that the treatment effect changed over time: the hazard ratio was 0.31 (95% CI 0.13 to 0.73) for 0-12 months, 0.65 (0.39 to 1.09) for 12-36 months, and 1.98 (0.69 to 5.69) for >36 months (fig 2, bottom; supplementary table A)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.39,
+        "upper": 1.09
+      },
+      "group": "Carboplatin arm",
+      "referenceGroup": "Control arm",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Results › Patients’ characteristics; Results › Primary efficacy outcome",
+        "text": "Between March 2020 and March 2022, 808 patients were enrolled in China and randomly assigned to two treatment arms: 404 to the control arm and 404 to the carboplatin arm (fig 1).…As of the data cut-off date of 10 March 2025, the median follow-up time was 44.7 months."
+      },
+      "nAnalysed": 808,
+      "effectTime": {
+        "from": {
+          "value": 12,
+          "unit": "months"
+        },
+        "until": {
+          "value": 36,
+          "unit": "months"
+        }
+      },
+      "hazards": "non-proportional",
+      "followUp": {
+        "statistic": "median",
+        "value": 44.7,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "41436191-dfs-late",
+      "cohort": "p578-c",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "CITRINE, high-risk early triple-negative breast cancer after surgery",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12723525/",
+        "location": "Results › Primary efficacy outcome",
+        "text": "A piecewise Cox model showed that the treatment effect changed over time: the hazard ratio was 0.31 (95% CI 0.13 to 0.73) for 0-12 months, 0.65 (0.39 to 1.09) for 12-36 months, and 1.98 (0.69 to 5.69) for >36 months (fig 2, bottom; supplementary table A)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 1.98,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.69,
+        "upper": 5.69
+      },
+      "group": "Carboplatin arm",
+      "referenceGroup": "Control arm",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Results › Patients’ characteristics; Results › Primary efficacy outcome",
+        "text": "Between March 2020 and March 2022, 808 patients were enrolled in China and randomly assigned to two treatment arms: 404 to the control arm and 404 to the carboplatin arm (fig 1).…As of the data cut-off date of 10 March 2025, the median follow-up time was 44.7 months."
+      },
+      "nAnalysed": 808,
+      "effectTime": {
+        "from": {
+          "value": 36,
+          "unit": "months"
+        }
+      },
+      "hazards": "non-proportional",
+      "followUp": {
+        "statistic": "median",
+        "value": 44.7,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "41436191-rfs",
+      "cohort": "p578-c",
+      "endpoint": "Recurrence-free survival",
+      "endpointType": "clinical",
+      "population": "CITRINE, high-risk early triple-negative breast cancer after surgery",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12723525/",
+        "location": "Results › Secondary efficacy outcomes",
+        "text": "For secondary endpoints, treatment with carboplatin was associated with improvement in three year recurrence-free survival (93.8%) compared with control (88.3%; hazard ratio 0.59, 95% CI 0.37 to 0.93; P=0.02) (fig 3, top), in three year distant disease-free survival (94.8% v 89.8%; hazard ratio 0.61, 0.37 to 0.98; P=0.04) (fig 3, middle), and in three year overall survival (98.0% v 94.0%; hazard ratio 0.41, 0.20 to 0.83; P=0.01) (fig 3, bottom)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.59,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 0.93
+      },
+      "group": "Carboplatin arm",
+      "referenceGroup": "Control arm",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Results › Patients’ characteristics; Results › Primary efficacy outcome",
+        "text": "Between March 2020 and March 2022, 808 patients were enrolled in China and randomly assigned to two treatment arms: 404 to the control arm and 404 to the carboplatin arm (fig 1).…As of the data cut-off date of 10 March 2025, the median follow-up time was 44.7 months."
+      },
+      "nAnalysed": 808,
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 44.7,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "41436191-rfs-3",
+      "cohort": "p578-c",
+      "endpoint": "Recurrence-free survival",
+      "endpointType": "clinical",
+      "population": "CITRINE, high-risk early triple-negative breast cancer after surgery",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12723525/",
+        "location": "Results › Secondary efficacy outcomes",
+        "text": "For secondary endpoints, treatment with carboplatin was associated with improvement in three year recurrence-free survival (93.8%) compared with control (88.3%; hazard ratio 0.59, 95% CI 0.37 to 0.93; P=0.02) (fig 3, top), in three year distant disease-free survival (94.8% v 89.8%; hazard ratio 0.61, 0.37 to 0.98; P=0.04) (fig 3, middle), and in three year overall survival (98.0% v 94.0%; hazard ratio 0.41, 0.20 to 0.83; P=0.01) (fig 3, bottom)."
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Carboplatin arm",
+          "percent": 93.8
+        },
+        {
+          "group": "Control arm",
+          "percent": 88.3
+        }
+      ],
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Results › Patients’ characteristics; Results › Primary efficacy outcome",
+        "text": "Between March 2020 and March 2022, 808 patients were enrolled in China and randomly assigned to two treatment arms: 404 to the control arm and 404 to the carboplatin arm (fig 1).…As of the data cut-off date of 10 March 2025, the median follow-up time was 44.7 months."
+      },
+      "nAnalysed": 808,
+      "followUp": {
+        "statistic": "median",
+        "value": 44.7,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "41436191-ddfs",
+      "cohort": "p578-c",
+      "endpoint": "Distant disease-free survival",
+      "endpointType": "clinical",
+      "population": "CITRINE, high-risk early triple-negative breast cancer after surgery",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12723525/",
+        "location": "Results › Secondary efficacy outcomes",
+        "text": "For secondary endpoints, treatment with carboplatin was associated with improvement in three year recurrence-free survival (93.8%) compared with control (88.3%; hazard ratio 0.59, 95% CI 0.37 to 0.93; P=0.02) (fig 3, top), in three year distant disease-free survival (94.8% v 89.8%; hazard ratio 0.61, 0.37 to 0.98; P=0.04) (fig 3, middle), and in three year overall survival (98.0% v 94.0%; hazard ratio 0.41, 0.20 to 0.83; P=0.01) (fig 3, bottom)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.61,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 0.98
+      },
+      "group": "Carboplatin arm",
+      "referenceGroup": "Control arm",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Results › Patients’ characteristics; Results › Primary efficacy outcome",
+        "text": "Between March 2020 and March 2022, 808 patients were enrolled in China and randomly assigned to two treatment arms: 404 to the control arm and 404 to the carboplatin arm (fig 1).…As of the data cut-off date of 10 March 2025, the median follow-up time was 44.7 months."
+      },
+      "nAnalysed": 808,
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 44.7,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "41436191-ddfs-3",
+      "cohort": "p578-c",
+      "endpoint": "Distant disease-free survival",
+      "endpointType": "clinical",
+      "population": "CITRINE, high-risk early triple-negative breast cancer after surgery",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12723525/",
+        "location": "Results › Secondary efficacy outcomes",
+        "text": "For secondary endpoints, treatment with carboplatin was associated with improvement in three year recurrence-free survival (93.8%) compared with control (88.3%; hazard ratio 0.59, 95% CI 0.37 to 0.93; P=0.02) (fig 3, top), in three year distant disease-free survival (94.8% v 89.8%; hazard ratio 0.61, 0.37 to 0.98; P=0.04) (fig 3, middle), and in three year overall survival (98.0% v 94.0%; hazard ratio 0.41, 0.20 to 0.83; P=0.01) (fig 3, bottom)."
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Carboplatin arm",
+          "percent": 94.8
+        },
+        {
+          "group": "Control arm",
+          "percent": 89.8
+        }
+      ],
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Results › Patients’ characteristics; Results › Primary efficacy outcome",
+        "text": "Between March 2020 and March 2022, 808 patients were enrolled in China and randomly assigned to two treatment arms: 404 to the control arm and 404 to the carboplatin arm (fig 1).…As of the data cut-off date of 10 March 2025, the median follow-up time was 44.7 months."
+      },
+      "nAnalysed": 808,
+      "followUp": {
+        "statistic": "median",
+        "value": 44.7,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "41436191-os",
+      "cohort": "p578-c",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CITRINE, high-risk early triple-negative breast cancer after surgery",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12723525/",
+        "location": "Results › Secondary efficacy outcomes",
+        "text": "For secondary endpoints, treatment with carboplatin was associated with improvement in three year recurrence-free survival (93.8%) compared with control (88.3%; hazard ratio 0.59, 95% CI 0.37 to 0.93; P=0.02) (fig 3, top), in three year distant disease-free survival (94.8% v 89.8%; hazard ratio 0.61, 0.37 to 0.98; P=0.04) (fig 3, middle), and in three year overall survival (98.0% v 94.0%; hazard ratio 0.41, 0.20 to 0.83; P=0.01) (fig 3, bottom)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.41,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.2,
+        "upper": 0.83
+      },
+      "group": "Carboplatin arm",
+      "referenceGroup": "Control arm",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Results › Patients’ characteristics; Results › Primary efficacy outcome",
+        "text": "Between March 2020 and March 2022, 808 patients were enrolled in China and randomly assigned to two treatment arms: 404 to the control arm and 404 to the carboplatin arm (fig 1).…As of the data cut-off date of 10 March 2025, the median follow-up time was 44.7 months."
+      },
+      "nAnalysed": 808,
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 44.7,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "41436191-os-3",
+      "cohort": "p578-c",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "CITRINE, high-risk early triple-negative breast cancer after surgery",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12723525/",
+        "location": "Results › Secondary efficacy outcomes",
+        "text": "For secondary endpoints, treatment with carboplatin was associated with improvement in three year recurrence-free survival (93.8%) compared with control (88.3%; hazard ratio 0.59, 95% CI 0.37 to 0.93; P=0.02) (fig 3, top), in three year distant disease-free survival (94.8% v 89.8%; hazard ratio 0.61, 0.37 to 0.98; P=0.04) (fig 3, middle), and in three year overall survival (98.0% v 94.0%; hazard ratio 0.41, 0.20 to 0.83; P=0.01) (fig 3, bottom)."
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Carboplatin arm",
+          "percent": 98
+        },
+        {
+          "group": "Control arm",
+          "percent": 94
+        }
+      ],
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Results › Patients’ characteristics; Results › Primary efficacy outcome",
+        "text": "Between March 2020 and March 2022, 808 patients were enrolled in China and randomly assigned to two treatment arms: 404 to the control arm and 404 to the carboplatin arm (fig 1).…As of the data cut-off date of 10 March 2025, the median follow-up time was 44.7 months."
+      },
+      "nAnalysed": 808,
+      "followUp": {
+        "statistic": "median",
+        "value": 44.7,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "41436191-ae",
+      "cohort": "p578-c-safety",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "endpointType": "safety",
+      "population": "CITRINE, high-risk early triple-negative breast cancer after surgery",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12723525/",
+        "location": "Results › Safety",
+        "text": "The overall incidence of grade 3 or 4 treatment related adverse events was 222 (55.0%) of 404 patients in the control arm and 269 (66.7%) of 403 patients in the carboplatin arm."
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Carboplatin arm",
+          "numerator": 269,
+          "denominator": 403
+        },
+        {
+          "group": "Control arm",
+          "numerator": 222,
+          "denominator": 404
+        }
+      ],
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "context": {
+        "location": "Results › Safety",
+        "text": "The overall incidence of grade 3 or 4 treatment related adverse events was 222 (55.0%) of 404 patients in the control arm and 269 (66.7%) of 403 patients in the carboplatin arm."
+      }
+    },
+    {
+      "id": "41436191-stop",
+      "cohort": "p578-c-safety",
+      "endpoint": "Treatment discontinuation due to toxicity",
+      "endpointType": "safety",
+      "population": "CITRINE, high-risk early triple-negative breast cancer after surgery",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12723525/",
+        "location": "Results › Safety",
+        "text": "Discontinuation of study treatment due to toxicity was recorded in 2 (0.5%) and 18 (4.5%) patients, respectively."
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Carboplatin arm",
+          "numerator": 18,
+          "denominator": 403
+        },
+        {
+          "group": "Control arm",
+          "numerator": 2,
+          "denominator": 404
+        }
+      ],
+      "assessment": "During study treatment",
+      "context": {
+        "location": "Results › Safety",
+        "text": "The overall incidence of grade 3 or 4 treatment related adverse events was 222 (55.0%) of 404 patients in the control arm and 269 (66.7%) of 403 patients in the carboplatin arm."
+      },
+      "sourceConflict": {
+        "location": "Results › Safety",
+        "text": "We found no significant difference in the incidence of treatment related serious adverse events or treatment related adverse events leading to dose discontinuation (supplementary table C).",
+        "note": "The prose describes no significant difference, but Supplementary Table C gives an interval excluding zero for permanent discontinuation and labels those events treatment-emergent. Use the counts descriptively."
+      }
+    }
+  ],
+  "41365333": [
+    {
+      "id": "41365333-dfs",
+      "cohort": "p578-r",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "RJBC 1501, early triple-negative breast cancer after surgery",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12794722/",
+        "location": "RESULTS › Efficacy",
+        "text": "At data cutoff date (March 1, 2025), with a median follow-up of 4.52 years (IQR, 2.83-6.06), a total of 103 DFS events occurred, of which 62 and 41 events recorded in EC-T group and EC-TCb group, respectively (Table 2). The addition carboplatin treatment significantly improved DFS (HR, 0.66 [95% CI, 0.44 to 0.97], two-sided stratified log-rank P = .034, Fig 2A)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.66,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.44,
+        "upper": 0.97
+      },
+      "group": "EC-TCb",
+      "referenceGroup": "EC-T",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "RESULTS › Patents and Treatment",
+        "text": "Between March 2016 and March 2023, a total of 786 patients were recruited and randomly assigned across 19 centers in China (391 in the EC-T group and 395 in the EC-TCb group; Fig 1 and Appendix Table A1, online only)."
+      },
+      "nAnalysed": 786,
+      "followUp": {
+        "statistic": "median",
+        "value": 4.52,
+        "unit": "years"
+      },
+      "hypothesisTest": {
+        "pValue": 0.034,
+        "relation": "equal"
+      },
+      "nEvents": 103
+    },
+    {
+      "id": "41365333-dfs-3",
+      "cohort": "p578-r",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "RJBC 1501, early triple-negative breast cancer after surgery",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12794722/",
+        "location": "RESULTS › Efficacy",
+        "text": "At data cutoff date (March 1, 2025), with a median follow-up of 4.52 years (IQR, 2.83-6.06), a total of 103 DFS events occurred, of which 62 and 41 events recorded in EC-T group and EC-TCb group, respectively (Table 2). The addition carboplatin treatment significantly improved DFS (HR, 0.66 [95% CI, 0.44 to 0.97], two-sided stratified log-rank P = .034, Fig 2A). The cumulative incidence curves for each DFS events are demonstrated in Appendix Figure A1. Distant metastasis was observed as the first DFS event among 30 patients (7.7%) in the EC-T group and 13 patients (3.3%) in the EC-TCb group. One patient in each treatment arm encountered AML/myelodysplastic syndrome. The 3-year DFS rate was 89.8% (95% CI, 86.8 to 92.9) and 93.1% (95% CI, 90.5 to 95.7) in the EC-T and EC-TCb groups, respectively; where the DFS benefit was further separated at the 5-year time point (82.6% [95% CI, 78.5 to 87.0] among EC-T group and 89.5% [95% CI, 86.1 to 92.9] among EC-TCb group)."
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "EC-TCb",
+          "percent": 93.1
+        },
+        {
+          "group": "EC-T",
+          "percent": 89.8
+        }
+      ],
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "RESULTS › Patents and Treatment",
+        "text": "Between March 2016 and March 2023, a total of 786 patients were recruited and randomly assigned across 19 centers in China (391 in the EC-T group and 395 in the EC-TCb group; Fig 1 and Appendix Table A1, online only)."
+      },
+      "nAnalysed": 786,
+      "followUp": {
+        "statistic": "median",
+        "value": 4.52,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "41365333-dfs-5",
+      "cohort": "p578-r",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "RJBC 1501, early triple-negative breast cancer after surgery",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12794722/",
+        "location": "RESULTS › Efficacy",
+        "text": "At data cutoff date (March 1, 2025), with a median follow-up of 4.52 years (IQR, 2.83-6.06), a total of 103 DFS events occurred, of which 62 and 41 events recorded in EC-T group and EC-TCb group, respectively (Table 2). The addition carboplatin treatment significantly improved DFS (HR, 0.66 [95% CI, 0.44 to 0.97], two-sided stratified log-rank P = .034, Fig 2A). The cumulative incidence curves for each DFS events are demonstrated in Appendix Figure A1. Distant metastasis was observed as the first DFS event among 30 patients (7.7%) in the EC-T group and 13 patients (3.3%) in the EC-TCb group. One patient in each treatment arm encountered AML/myelodysplastic syndrome. The 3-year DFS rate was 89.8% (95% CI, 86.8 to 92.9) and 93.1% (95% CI, 90.5 to 95.7) in the EC-T and EC-TCb groups, respectively; where the DFS benefit was further separated at the 5-year time point (82.6% [95% CI, 78.5 to 87.0] among EC-T group and 89.5% [95% CI, 86.1 to 92.9] among EC-TCb group)."
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "EC-TCb",
+          "percent": 89.5
+        },
+        {
+          "group": "EC-T",
+          "percent": 82.6
+        }
+      ],
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "RESULTS › Patents and Treatment",
+        "text": "Between March 2016 and March 2023, a total of 786 patients were recruited and randomly assigned across 19 centers in China (391 in the EC-T group and 395 in the EC-TCb group; Fig 1 and Appendix Table A1, online only)."
+      },
+      "nAnalysed": 786,
+      "followUp": {
+        "statistic": "median",
+        "value": 4.52,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "41365333-ddfs",
+      "cohort": "p578-r",
+      "endpoint": "Distant disease-free survival",
+      "endpointType": "clinical",
+      "population": "RJBC 1501, early triple-negative breast cancer after surgery",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12794722/",
+        "location": "RESULTS › Efficacy",
+        "text": "Regarding DDFS, 44 (11.3%) and 28 (7.1%) events occurred among EC-T and EC-TCb group, respectively. EC-TCb regimen was also associated with superior DDFS (HR, 0.61 [95% CI, 0.38 to 0.98]; two-sided stratified log-rank P = .040, Fig 2B)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.61,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.38,
+        "upper": 0.98
+      },
+      "group": "EC-TCb",
+      "referenceGroup": "EC-T",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "RESULTS › Patents and Treatment; RESULTS › Efficacy",
+        "text": "Between March 2016 and March 2023, a total of 786 patients were recruited and randomly assigned across 19 centers in China (391 in the EC-T group and 395 in the EC-TCb group; Fig 1 and Appendix Table A1, online only).…At data cutoff date (March 1, 2025), with a median follow-up of 4.52 years (IQR, 2.83-6.06)"
+      },
+      "nAnalysed": 786,
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 4.52,
+        "unit": "years"
+      },
+      "endpointDefinition": "Includes other non-breast second primary invasive cancers as well as distant metastases and death."
+    },
+    {
+      "id": "41365333-os",
+      "cohort": "p578-r",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "RJBC 1501, early triple-negative breast cancer after surgery",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12794722/",
+        "location": "RESULTS › Efficacy",
+        "text": "At the data cutoff date, 25 patients had died (18 in the EC-T group and seven in the EC-TCb group). Prolonged OS was observed for EC-TCb arm (HR, 0.39 [95% CI, 0.16 to 0.94], two-sided stratified log-rank P = .029, Fig 2C)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.39,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.16,
+        "upper": 0.94
+      },
+      "group": "EC-TCb",
+      "referenceGroup": "EC-T",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "RESULTS › Patents and Treatment; RESULTS › Efficacy",
+        "text": "Between March 2016 and March 2023, a total of 786 patients were recruited and randomly assigned across 19 centers in China (391 in the EC-T group and 395 in the EC-TCb group; Fig 1 and Appendix Table A1, online only).…At data cutoff date (March 1, 2025), with a median follow-up of 4.52 years (IQR, 2.83-6.06)"
+      },
+      "nAnalysed": 786,
+      "hypothesisTest": {
+        "pValue": 0.029,
+        "relation": "equal"
+      },
+      "nEvents": 25,
+      "followUp": {
+        "statistic": "median",
+        "value": 4.52,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "41365333-dfs-young",
+      "cohort": "p578-r-young",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "RJBC 1501, early triple-negative breast cancer after surgery, Age ≤50 years",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12794722/",
+        "location": "RESULTS › Efficacy",
+        "text": "Exploratory subgroup analyses demonstrated that the DFS benefit of carboplatin was comparable across most subgroups, with the exception of age (≤50 years v >50 years, HR, 1.22 [95% CI, 0.72 to 2.06] v 0.27 [95% CI, 0.13 to 0.54], interaction P = .001), and HER2 1+ to 2+ status (HER2-0 v 1+ to 2+, HR, 0.93 [95% CI, 0.58 to 1.49] v 0.29 [95% CI, 0.13 to 0.64], interaction P = .01; Fig 3)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 1.22,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.72,
+        "upper": 2.06
+      },
+      "group": "EC-TCb",
+      "referenceGroup": "EC-T",
+      "timeOrigin": "randomization",
+      "nAnalysed": 390,
+      "context": {
+        "location": "TABLE A2",
+        "text": "Characteristic | Age ≤50 Years (n = 390) | Age >50 Years (n = 396)"
+      },
+      "subgroup": {
+        "definition": "Age ≤50 years",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "RJBC 1501, early triple-negative breast cancer after surgery"
+      }
+    },
+    {
+      "id": "41365333-dfs-older",
+      "cohort": "p578-r-older",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "RJBC 1501, early triple-negative breast cancer after surgery, Age >50 years",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12794722/",
+        "location": "RESULTS › Efficacy",
+        "text": "Exploratory subgroup analyses demonstrated that the DFS benefit of carboplatin was comparable across most subgroups, with the exception of age (≤50 years v >50 years, HR, 1.22 [95% CI, 0.72 to 2.06] v 0.27 [95% CI, 0.13 to 0.54], interaction P = .001), and HER2 1+ to 2+ status (HER2-0 v 1+ to 2+, HR, 0.93 [95% CI, 0.58 to 1.49] v 0.29 [95% CI, 0.13 to 0.64], interaction P = .01; Fig 3)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.27,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.13,
+        "upper": 0.54
+      },
+      "group": "EC-TCb",
+      "referenceGroup": "EC-T",
+      "timeOrigin": "randomization",
+      "nAnalysed": 396,
+      "context": {
+        "location": "TABLE A2",
+        "text": "Characteristic | Age ≤50 Years (n = 390) | Age >50 Years (n = 396)"
+      },
+      "subgroup": {
+        "definition": "Age >50 years",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "RJBC 1501, early triple-negative breast cancer after surgery"
+      }
+    },
+    {
+      "id": "41365333-dfs-zero",
+      "cohort": "p578-r-zero",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "RJBC 1501, early triple-negative breast cancer after surgery, HER2-0",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12794722/",
+        "location": "RESULTS › Efficacy",
+        "text": "Exploratory subgroup analyses demonstrated that the DFS benefit of carboplatin was comparable across most subgroups, with the exception of age (≤50 years v >50 years, HR, 1.22 [95% CI, 0.72 to 2.06] v 0.27 [95% CI, 0.13 to 0.54], interaction P = .001), and HER2 1+ to 2+ status (HER2-0 v 1+ to 2+, HR, 0.93 [95% CI, 0.58 to 1.49] v 0.29 [95% CI, 0.13 to 0.64], interaction P = .01; Fig 3)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.93,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.58,
+        "upper": 1.49
+      },
+      "group": "EC-TCb",
+      "referenceGroup": "EC-T",
+      "timeOrigin": "randomization",
+      "nAnalysed": 503,
+      "context": {
+        "location": "TABLE A3",
+        "text": "Characteristic | HER2-Zero (n = 503) | HER2 1+ to 2+ (n = 283)"
+      },
+      "subgroup": {
+        "definition": "HER2-0",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "RJBC 1501, early triple-negative breast cancer after surgery"
+      }
+    },
+    {
+      "id": "41365333-dfs-low",
+      "cohort": "p578-r-low",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "RJBC 1501, early triple-negative breast cancer after surgery, HER2 1+ to 2+",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12794722/",
+        "location": "RESULTS › Efficacy",
+        "text": "Exploratory subgroup analyses demonstrated that the DFS benefit of carboplatin was comparable across most subgroups, with the exception of age (≤50 years v >50 years, HR, 1.22 [95% CI, 0.72 to 2.06] v 0.27 [95% CI, 0.13 to 0.54], interaction P = .001), and HER2 1+ to 2+ status (HER2-0 v 1+ to 2+, HR, 0.93 [95% CI, 0.58 to 1.49] v 0.29 [95% CI, 0.13 to 0.64], interaction P = .01; Fig 3)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.29,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.13,
+        "upper": 0.64
+      },
+      "group": "EC-TCb",
+      "referenceGroup": "EC-T",
+      "timeOrigin": "randomization",
+      "nAnalysed": 283,
+      "context": {
+        "location": "TABLE A3",
+        "text": "Characteristic | HER2-Zero (n = 503) | HER2 1+ to 2+ (n = 283)"
+      },
+      "subgroup": {
+        "definition": "HER2 1+ to 2+",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "RJBC 1501, early triple-negative breast cancer after surgery"
+      }
+    },
+    {
+      "id": "41365333-ae",
+      "cohort": "p578-r-safety",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "endpointType": "safety",
+      "population": "RJBC 1501, early triple-negative breast cancer after surgery",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12794722/",
+        "location": "RESULTS › Safety",
+        "text": "Grade 3 to 4 AEs were more frequent among EC-TCb arm (176 patients [49.9%]) than the EC-T arm (163 patients [38.7%]), which was primarily driven by higher incidence rates of neutropenia (166 patients [47.0%] v 159 patients [37.8%]) and thrombocytopenia (16 patients [4.5%] v none)."
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "EC-TCb",
+          "numerator": 176,
+          "denominator": 353
+        },
+        {
+          "group": "EC-T",
+          "numerator": 163,
+          "denominator": 421
+        }
+      ],
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "contextHeader": {
+        "location": "TABLE 3",
+        "text": "EC-T (n = 421), No. (%) | EC-TCb (n = 353), No. (%) | EC-T (n = 421), No. (%) | EC-TCb (n = 353), No. (%)"
+      }
+    },
+    {
+      "id": "41365333-stop",
+      "cohort": "p578-r",
+      "endpoint": "Treatment discontinuation due to toxicity",
+      "endpointType": "safety",
+      "population": "RJBC 1501, early triple-negative breast cancer after surgery",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12794722/",
+        "location": "RESULTS › Patents and Treatment",
+        "text": "Study treatment discontinuations because of intolerable treatment-related toxicities occurred for one (0.3%) and nine (2.3%) patients in EC-T and EC-TCb groups, respectively."
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "EC-TCb",
+          "percent": 2.3
+        },
+        {
+          "group": "EC-T",
+          "percent": 0.3
+        }
+      ],
+      "assessment": "During study treatment"
+    }
+  ]
+}

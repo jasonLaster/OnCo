@@ -196,6 +196,21 @@ function DraftRecord({
       ) : (
         <>
           <p>{d.title}</p>
+          {d.revises && links("Revises", [d.revises])}
+          {!!d.patientQuestions?.length && (
+            <details className="patient-questions">
+              <summary>
+                Open patient questions ({d.patientQuestions.length}) <ChevronDown size={15} />
+              </summary>
+              {d.patientQuestions.map(({ ask, question, impact }) => (
+                <div key={question}>
+                  <small>Ask · {ask}</small>
+                  <b>{question}</b>
+                  <div>{impact}</div>
+                </div>
+              ))}
+            </details>
+          )}
           {d.options.map((option, i) => (
             <div className="draft-option" key={i}>
               <b>{option.label}</b>

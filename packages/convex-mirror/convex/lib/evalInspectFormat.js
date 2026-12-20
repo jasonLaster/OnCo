@@ -95,7 +95,7 @@ function cleanGrade(grade) {
   };
 }
 
-function cleanDraft(tool, d) {
+function cleanDraft(tool, d, decisions) {
   const id = s => isSafeString(s) && /^[a-z0-9-]{1,180}$/.test(s);
   const ids = list => Array.isArray(list) && list.length <= 6 && list.every(id);
   const text = s => isSafeString(s) && s.length <= 600;
@@ -105,8 +105,23 @@ function cleanDraft(tool, d) {
   if (tool === "create_decision" && id(d?.modelId) && text(d.title) && Array.isArray(d.options) &&
     d.options.length >= 2 && d.options.length <= 5 && d.options.every(o =>
       text(o?.label) && ids(o.supports) && ids(o.opposes))) {
-    return { id: d.modelId, title: d.title,
+    // Reconstruct the questions visible at this step from this answer only.
+    const parent = id(d.revises) && decisions.get(d.revises);
+    const inherited = parent?.patientQuestions ?? [];
+    const questions = new Map(inherited.map(q => [q.question, q]));
+    if (Array.isArray(d.patientQuestions) && d.patientQuestions.length <= 4) {
+      for (const q of d.patientQuestions) {
+        if (text(q?.ask) && text(q.question) && text(q.impact) && !questions.has(q.question)) {
+          questions.set(q.question, { ask: q.ask, question: q.question, impact: q.impact });
+        }
+      }
+    }
+    const decision = { id: d.modelId, title: d.title,
+      ...(parent && { revises: parent.id }),
+      ...(questions.size && { patientQuestions: [...questions.values()] }),
       options: d.options.map(({ label, supports, opposes }) => ({ label, supports, opposes })) };
+    decisions.set(d.modelId, decision);
+    return decision;
   }
 }
 
@@ -117,6 +132,7 @@ function cleanToolSteps(row, sessionGraph) {
   const rawSizes = Array.isArray(row.responseSizes) ? row.responseSizes : [];
   const count = Math.max(names.length, rawTrace.length);
   const steps = [];
+  const decisions = new Map();
   for (let i = 0; i < Math.min(count, 120); i++) {
     const tr = rawTrace[i] && typeof rawTrace[i] === "object" ? rawTrace[i] : undefined;
     const tool = isSafeString(tr?.tool) ? tr.tool.trim() : names[i];
@@ -132,7 +148,7 @@ function cleanToolSteps(row, sessionGraph) {
       typeof sz?.originalBytes === "number" && Number.isFinite(sz.originalBytes) ? sz.originalBytes : undefined;
     const stepReads = flattenIds(Array.isArray(tr?.readIds) ? tr.readIds : Array.isArray(rawReads[i]) ? rawReads[i] : typeof rawReads[i] === "string" ? [rawReads[i]] : [], 24);
     const target = cleanTarget(tr?.target, tool === "search_claims");
-    const draft = sessionGraph && tr?.found && !tr.isError && !tr.blocked && cleanDraft(tool, tr.draft);
+    const draft = sessionGraph && tr?.found && !tr.isError && !tr.blocked && cleanDraft(tool, tr.draft, decisions);
     const draftRead = sessionGraph && tr?.draftRead === true;
     if (tool === "get_claim" && !draftRead && target?.id && !target.claimId) target.claimId = target.id;
     steps.push({

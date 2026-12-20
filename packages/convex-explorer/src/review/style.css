@@ -919,6 +919,25 @@ small {
 .draft-option {
   margin-top: 8px;
 }
+.patient-questions {
+  margin-top: 12px;
+  border-block: 1px solid var(--hair);
+  overflow-wrap: anywhere;
+}
+.patient-questions summary {
+  padding: 9px 0;
+  color: var(--blue);
+  font-weight: 600;
+}
+.patient-questions > div {
+  padding: 10px 0;
+  border-top: 1px solid var(--hair);
+}
+.patient-questions b,
+.patient-questions small {
+  display: block;
+  margin-bottom: 4px;
+}
 .draft-index,
 .draft-refs {
   display: flex;

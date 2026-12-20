@@ -192,6 +192,7 @@ it("links draft decisions to the session and public premises to Explorer", () =>
       draft: {
         id: "draft-model",
         title: "Choice",
+        patientQuestions: [{ ask: "Team", question: "What remains unknown?", impact: "Could change the plan" }],
         options: [{ label: "Consider", supports: ["draft-inference"], opposes: ["other"] }],
       },
     },
@@ -221,5 +222,9 @@ it("links draft decisions to the session and public premises to Explorer", () =>
   expect(html).toContain("draft-inference · step 1");
   expect(html).toContain("/claims?claimId=source");
   expect(html).toContain("Session draft · Unreviewed");
+  expect(html).toContain("Open patient questions (1)");
+  expect(html).toContain("Ask · Team");
+  expect(html).toContain("What remains unknown?");
+  expect(html).toContain("Could change the plan");
   expect(html).not.toContain("claimId=draft-");
 });

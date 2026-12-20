@@ -392,17 +392,23 @@ test("session drafts appear only in synthetic Graph traces and never expose a se
   const { extractPublicRunReport } = await import("../convex/lib/evalInspectFormat.js");
   const data = { id: "draft-a", statement: "Inference", limitation: "Unknown", premises: ["source"] };
   const options = [{ label: "A", supports: ["draft-a"], opposes: [] }, { label: "B", supports: [], opposes: ["source"] }];
+  const question = { ask: "Patient", question: "What matters most?", impact: "Changes the preference" };
   const toolTrace = [
     { tool:"create_claim", found:true, draft: { ...data, sessionKey: "private" } },
-    { tool:"create_decision", found:true, draft: {modelId:"draft-model", title:"Choice", options} },
+    { tool:"create_decision", found:true, draft: {modelId:"draft-model", title:"Choice", options,
+      patientQuestions:[{...question, sessionKey:"private"}, {...question, question:"/Users/private"}]} },
     { tool:"get_claim", found:true, draftRead:true, target:{id:"draft-a"} },
     { tool:"create_claim", found:true, draft: {...data, statement:"/Users/private"} },
+    { tool:"create_decision", found:true, draft: {modelId:"draft-next", revises:"draft-model", title:"Revision", options} },
   ];
   const raw = { sessionGraph: true, results:["full-graph","entities"].map(arm => ({arm,id:"q",toolTrace})) };
   const detail = extractPublicRunReport(raw,"q");
   const steps = detail.caseDetail.arms.find(a => a.arm === "full-graph").telemetry.toolSteps;
   assert.deepEqual(steps[0].draft, data);
   assert.deepEqual(steps[1].draft.options, options);
+  assert.deepEqual(steps[1].draft.patientQuestions, [question]);
+  assert.deepEqual(steps[4].draft.patientQuestions, [question]);
+  assert.equal(steps[4].draft.revises, "draft-model");
   assert.equal(steps[2].target.claimId, undefined);
   assert.equal(steps[2].draftRead, true);
   assert.equal(steps[3].draft, undefined);

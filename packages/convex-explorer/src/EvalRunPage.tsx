@@ -75,7 +75,13 @@ export type InspectedToolStep = {
   draftRead?: boolean;
   draft?:
     | { id: string; statement: string; limitation: string; premises: string[] }
-    | { id: string; title: string; options: { label: string; supports: string[]; opposes: string[] }[] };
+    | {
+        id: string;
+        title: string;
+        revises?: string;
+        patientQuestions?: { ask: string; question: string; impact: string }[];
+        options: { label: string; supports: string[]; opposes: string[] }[];
+      };
 };
 
 export type InspectedArm = {

@@ -1,0 +1,33 @@
+{
+  "pmid": "38078899",
+  "reviewedBy": "Codex",
+  "groups": {
+    "First sample positive": {
+      "decision": "characteristic",
+      "characteristic": "outcome"
+    },
+    "Later sample positive": {
+      "decision": "characteristic",
+      "characteristic": "outcome"
+    }
+  },
+  "endpoints": {
+    "Digital PCR by plasma samples": {
+      "decision": "none"
+    },
+    "Digital PCR by patients": {
+      "decision": "none"
+    },
+    "Clinical relapse by 24 months from study entry in evaluable patients": {
+      "decision": "none"
+    },
+    "First detection of ctDNA among patients positive on both assays": {
+      "decision": "canonical",
+      "canonical": "ctdna-detection",
+      "evidence": "MRD was detected by RaDaR at an earlier time point than dPCR in 47.9% (23/48) patients"
+    },
+    "Lead time from first positive ctDNA sample to relapse": {
+      "decision": "none"
+    }
+  }
+}

@@ -1120,4 +1120,39 @@ tokens); on Modal, `typecheck` remains the largest spend (`@typescript/native-pr
 `fb-31e9b10077b2327be28c76ae`). `main`, `fork/main` and PR 571 are equal at `53e8f830f` (0/0), with no
 `packages/convex-explorer/` changes since live build `576d00ad6`. Next 2-hour live probe is due at 7:00 PM PT.
 
+## Delta, 19 December 7:00 PM PT
+
+The 6 PM to 7 PM PT hour ran 4 Modal jobs ($0.06, 0 failed) while Audit W90r (`0d6f89482`, pools 581 to 587, 0 P1)
+landed on `main` (`4656bf205`). Five of nine curves are ok, one is insufficient (no new ledger merges in the hour), and
+three regressed for a third consecutive hour (`Jobs over memory request`, `Mean job wall seconds`, and `Modal $ per job`).
+
+| Curve | 5 PM PT | 6 PM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.59 | 0.06 | 0.75 | ok |
+| Modal $ per job | 0.0123 | 0.0147 | 0.0072 | regressed, 3rd hour (job mix) |
+| Failed jobs $ | 0.00 | 0.00 | 0.06 | ok |
+| Failed share of Modal $ | 0.0% | 0.0% | 6.9% | ok |
+| CPU used of requested | 79.0% | 96.7% | 92.9% | ok |
+| Jobs over memory request | 31.3% | 50.0% | 15.5% | regressed, 3rd hour (2 of 4) |
+| Mean job wall seconds | 99.6 | 116.3 | 72.9 | regressed, 3rd hour (job mix) |
+| Tokens per verified result | 158,812 | — | 190,328 | insufficient (no merges) |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Small-sample `typecheck` mix drives all three third-hour regressions.** Three of the 4 jobs were `typecheck` ($0.0573
+of $0.0587 = 97.6% of hour spend; 125.6 to 183.5 s), and both over-memory jobs were `typecheck` peaking at 10.8 to
+11.2 GB against the 10.75 GiB request (0 OOMs). Estimated PT-day Modal spend is $7.82 across 1,070 jobs (131 `typecheck`
+jobs = $3.43, 43.9% of day spend), still below the $8 hold and $10 cap; IQM is idle until after midnight PT with all 19
+pools (569 to 587; 67 papers, 800 results) audited (0 P1) and on `main`.
+
+**Biggest opportunities.** Routing pools to Codex after the Monday 21 December 9:00 PM PT reset saves ~38.0M uncached
+tokens/week (41.7% of uncached tokens). On Modal, `typecheck` remains the largest single spend (43.9% of 19 December
+dollars); `@typescript/native-preview` (14 to 38 s) still awaits the owner (`fb-31e9b10077b2327be28c76ae`).
+
+**Live probe (7:00 PM PT) and branch drift.** `onco.jlast.io` (`/` and `/ops`) returned HTTP 200; `/build-id.txt`
+returned `e0b530cde` (HTTP 200, equal to `fork/main`). Hosted Convex `overview`, `searchClaims` (`pembrolizumab`) and
+`searchEntities` (`breast`) succeeded, and all five fixed `aiSearch` questions parsed via `google/gemini-2.5-flash`
+(0/5 fallbacks, 2.34 to 6.24 s; HPV no wrong endpoint). `fork/main` (`e0b530cde`, 4 eval-reader and ablation commits
+`6759b57d1..e0b530cde`) is 4 commits ahead of local `main` and PR 571 (`4656bf205`, 0 behind); coordinator asked to
+fast-forward local `main`, PR 571 and this review delta. Next 2-hour live probe is due at 9:00 PM PT.
+
 

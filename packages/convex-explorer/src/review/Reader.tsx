@@ -1,0 +1,356 @@
+import { useState } from "react";
+import Markdown from "react-markdown";
+import gfm from "remark-gfm";
+import { ArrowLeft, ArrowRight, Copy, Check, ChevronDown, ArrowUpRight } from "lucide-react";
+import type { InspectedCaseDetail, InspectedArm } from "../EvalRunPage";
+import type { EvalInput } from "../evalData";
+import { graphLinksForCase } from "../evalGraphLinks";
+import { label, citedLines, caseUrl, targetHref, type Scenario } from "./model";
+
+export function Copier({ value, title }: { value: string; title: string }) {
+  const [status, set] = useState("");
+  return (
+    <button
+      className="copy"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(value);
+          set("Copied");
+        } catch {
+          set("Copy unavailable");
+        }
+        setTimeout(() => set(""), 1800);
+      }}
+    >
+      {status === "Copied" ? <Check size={15} /> : <Copy size={15} />}
+      {status || title}
+    </button>
+  );
+}
+
+const verdict = (s?: boolean) => (s === true ? "Pass" : s === false ? "Miss" : "Unscored");
+function Grading({ answer: a, input }: { answer: InspectedArm; input?: EvalInput }) {
+  const g = a.grade;
+  if (!g) return <p>No grade available.</p>;
+  const names = new Map(input?.rubric?.map((r) => [r[1], r[2]]));
+  const missed = [...g.missingCaveats, ...g.traps, ...g.missingFigures];
+  return (
+    <div className="grading">
+      <p>
+        Reasoning · {verdict(g.answerPass)}
+        <br />
+        Source coverage · {verdict(g.citationPass)}
+      </p>
+      {a.evidence ? (
+        Object.entries(a.evidence).map(([id, lines]) => {
+          const quotes = citedLines(a.result, lines);
+          const name = names.get(id) || id;
+          return (
+            <details key={id} className="criterion">
+              <summary>
+                <span className={lines.length ? "positive" : "negative"}>
+                  {lines.length ? "Pass" : "Miss"}
+                </span>{" "}
+                {name}
+                <ChevronDown size={15} />
+              </summary>
+              {quotes.length ? (
+                quotes.map((q) => (
+                  <p key={q.n}>
+                    <b>L{q.n}</b> {q.text}
+                  </p>
+                ))
+              ) : (
+                <p>No lines credited by the judge.</p>
+              )}
+            </details>
+          );
+        })
+      ) : (
+        <>
+          {missed.length > 0 && <p>Missed checks · {missed.map((k) => names.get(k) || k).join(", ")}</p>}
+          {(["formatPass", "figurePass", "caveatPass", "trapAvoided", "strictPass"] as const).map(
+            (k) =>
+              typeof g[k] === "boolean" && (
+                <p key={k}>
+                  {
+                    {
+                      formatPass: "Format",
+                      figurePass: "Figures",
+                      caveatPass: "Caveats",
+                      trapAvoided: "Avoided traps",
+                      strictPass: "Strict grading",
+                    }[k]
+                  }{" "}
+                  · {verdict(g[k])}
+                </p>
+              ),
+          )}
+        </>
+      )}
+      {g.missingReferences.length > 0 && (
+        <p>Missing sources · {g.missingReferences.map((k) => names.get(k) || k).join(", ")}</p>
+      )}
+      {g.invalidCitations.length > 0 && <p>Invalid citations · {g.invalidCitations.join(", ")}</p>}
+      {input?.records?.length ? (
+        <p>
+          Reference set ·{" "}
+          {input.records.map((r) => (
+            <a key={r} href={"/catalog?q=" + encodeURIComponent(r.replace(/^PMID /, ""))}>
+              {r}{" "}
+            </a>
+          ))}
+        </p>
+      ) : null}
+      {a.evidence && (
+        <p className="note">
+          Expand a check for the judge’s evidence. Line numbers count non-empty lines in the original answer.
+        </p>
+      )}
+    </div>
+  );
+}
+function Trace({ answer: a, id }: { answer: InspectedArm; id: string }) {
+  const t = a.telemetry;
+  const links = graphLinksForCase(id);
+  return (
+    <div>
+      {links && (
+        <details>
+          <summary>
+            Related graph records <ChevronDown size={15} />
+          </summary>
+          <p className="note">
+            These links describe the case. Only the log below records which tools this answer used.
+          </p>
+          <a className="record" href={links.decisionHref}>
+            {links.decisionLabel} <ArrowUpRight />
+          </a>
+          {links.claims.map((c) => (
+            <a className="record" key={c.id} href={c.href}>
+              {c.id}
+              <ArrowUpRight />
+            </a>
+          ))}
+        </details>
+      )}
+      {!t.toolSteps?.length ? (
+        <p>{t.toolCalls === 0 ? "This answer used no tools." : "No step log was archived."}</p>
+      ) : (
+        <>
+          {!t.toolSteps.some((s) => s.target) && (
+            <p className="note">This run predates exact tool targets. Links show recorded identifiers.</p>
+          )}
+          <ol className="trace">
+            {t.toolSteps.map((s, i) => {
+              const href = targetHref(s.target);
+              const name =
+                s.target?.claimId ||
+                s.target?.modelId ||
+                s.target?.entityId ||
+                s.target?.pmid ||
+                s.target?.query;
+              return (
+                <li key={i}>
+                  <b>{s.tool.replaceAll("_", " ")}</b>{" "}
+                  <small>
+                    {s.blocked
+                      ? "Blocked"
+                      : s.isError
+                        ? "Error"
+                        : s.found === false
+                          ? "Empty"
+                          : s.resultBytes != null
+                            ? s.resultBytes.toLocaleString() + " B"
+                            : ""}
+                  </small>
+                  {href ? (
+                    <div>
+                      <a href={href}>{name}</a>
+                    </div>
+                  ) : (
+                    <div>{s.target?.cohortId || s.target?.resultId || s.target?.id}</div>
+                  )}
+                  {s.readIds.map((x) => (
+                    <a key={x} href={"/catalog?q=" + encodeURIComponent(x)}>
+                      {x}{" "}
+                    </a>
+                  ))}
+                </li>
+              );
+            })}
+          </ol>
+        </>
+      )}
+    </div>
+  );
+}
+
+function Answer({ a, id, tab, input }: { a: InspectedArm; id: string; tab: string; input?: EvalInput }) {
+  const [raw, set] = useState(false);
+  if (tab === "Grading") return <Grading answer={a} input={input} />;
+  if (tab === "Tools") return <Trace answer={a} id={id} />;
+  return (
+    <>
+      <div className="answer">
+        {raw || /^\s*[{[]/.test(a.result) ? (
+          <pre>{a.result}</pre>
+        ) : (
+          <Markdown
+            skipHtml
+            remarkPlugins={[gfm]}
+            components={{
+              table: ({ children }) => <table tabIndex={0}>{children}</table>,
+              img: () => null,
+              a: ({ href, children }) =>
+                href && /^https?:\/\//.test(href) ? (
+                  <a href={href} rel="noreferrer" target="_blank">
+                    {children}
+                  </a>
+                ) : (
+                  <>{children}</>
+                ),
+            }}
+          >
+            {a.result || "No archived response."}
+          </Markdown>
+        )}
+      </div>
+      <div className="tools">
+        <button onClick={() => set(!raw)}>{raw ? "Formatted" : "Raw response"}</button>
+        <Copier value={a.result} title="Copy answer" />
+      </div>
+    </>
+  );
+}
+export function Reader({
+  cases,
+  item,
+  path,
+  q,
+  input,
+  change,
+}: {
+  cases: Scenario[];
+  item: InspectedCaseDetail;
+  path: string;
+  q: URLSearchParams;
+  input?: EvalInput;
+  change: (url: string) => void;
+}) {
+  const tab = ["Grading", "Tools"].find((t) => t === q.get("view")) || "Answers";
+  function setTab(t: string) {
+    const next = new URLSearchParams(q);
+    if (t === "Answers") next.delete("view");
+    else next.set("view", t);
+    change(path + "?" + next);
+  }
+
+  function select(url: string) {
+    if (tab !== "Answers") url += "&view=" + tab;
+    change(url);
+  }
+  const { id, arms } = item;
+  const first =
+    arms.find((a) => a.arm === q.get("arm")) ?? arms.find((a) => a.arm === "full-graph") ?? arms[0]!;
+  const other =
+    arms.find((a) => a !== first && a.arm === q.get("compare")) ??
+    (!q.has("arm") ? [...arms].reverse().find((a) => a !== first) : undefined);
+  const pos = cases.findIndex((c) => c.id === id);
+  const question = item.question.split("\n\n")[0] || item.title;
+  const move = (to: Scenario) =>
+    caseUrl(path, to.id, first.arm, other?.arm) + (tab === "Answers" ? "" : "&view=" + tab);
+  return (
+    <>
+      <div className="crumb">
+        <a href={path}>
+          <ArrowLeft /> {path === "/review" ? "Report" : "All cases"}
+        </a>
+        <span>
+          {pos + 1} of {cases.length}
+        </span>
+        {[pos - 1, pos + 1].map(
+          (i, j) =>
+            cases[i] && (
+              <a key={i} aria-label={j ? "Next case" : "Previous case"} href={move(cases[i])}>
+                {j ? <ArrowRight /> : <ArrowLeft />}
+              </a>
+            ),
+        )}
+      </div>
+      <div className="intro">
+        <div className="kicker">{item.category || "Case"}</div>
+        <h1>{item.title || id}</h1>
+        {question !== item.title && question.length <= 500 && !question.startsWith("{") && <p>{question}</p>}
+        <details className="prompt">
+          <summary>
+            Full prompt {item.question.includes("Synthetic patient chart") ? "& patient chart" : ""}
+            <ChevronDown />
+          </summary>
+          <Copier value={item.question} title="Copy prompt" />
+          <pre>{item.question || "No archived prompt."}</pre>
+        </details>
+      </div>
+      <div className="tools readerTabs">
+        <div className="switch">
+          {["Answers", "Grading", "Tools"].map((x) => (
+            <button key={x} aria-pressed={x === tab} onClick={() => setTab(x)}>
+              {x}
+            </button>
+          ))}
+        </div>
+        {arms.length > 1 && (
+          <button
+            onClick={() => {
+              select(
+                caseUrl(
+                  path,
+                  id,
+                  first.arm,
+                  other ? undefined : [...arms].reverse().find((a) => a !== first)?.arm,
+                ),
+              );
+            }}
+          >
+            {other ? "Single answer" : "Compare"}
+          </button>
+        )}
+      </div>
+      <div className={"columns" + (other ? " pair" : "")}>
+        {[first, other].map(
+          (a, i) =>
+            a && (
+              <section key={a.arm}>
+                <div className="colhead">
+                  <select
+                    aria-label={"Answer " + (i + 1)}
+                    value={a.arm}
+                    onChange={(event) => {
+                      const v = event.target.value;
+                      select(caseUrl(path, id, i ? first.arm : v, i ? v : other?.arm));
+                    }}
+                  >
+                    {arms.map((x) => (
+                      <option key={x.arm} disabled={x === (i ? first : other)} value={x.arm}>
+                        {label(x.arm)}
+                      </option>
+                    ))}
+                  </select>
+                  {other && (
+                    <button className="flip" onClick={() => select(caseUrl(path, id, other.arm, first.arm))}>
+                      {label(i ? first.arm : other.arm)} ⇄
+                    </button>
+                  )}
+                  <span>{a.telemetry.toolCalls ?? "—"} calls</span>
+                  <b className={a.grade?.overallPass ? "positive" : "negative"}>
+                    {a.isError ? "Error" : verdict(a.grade?.overallPass)}
+                  </b>
+                </div>
+                <Answer id={id} a={a} tab={tab} input={input} />
+              </section>
+            ),
+        )}
+      </div>
+    </>
+  );
+}

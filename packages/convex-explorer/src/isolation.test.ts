@@ -32,6 +32,9 @@ const imports = new Set([
   "convex/server",
   "lucide-react",
   "@fontsource-variable/public-sans",
+  "@fontsource-variable/source-serif-4",
+  "react-markdown",
+  "remark-gfm",
   "vitest",
   "typescript",
   "node:fs",
@@ -74,7 +77,7 @@ describe("Convex isolation", () => {
             checkImport(node.arguments[0]!);
           if (!name.includes(".test.")) {
             if (fn === "useAction") {
-              expect(["ArticlePane.tsx", "SmartClaimSearch.tsx", "EvalRunPage.tsx"]).toContain(name);
+              expect(["ArticlePane.tsx", "SmartClaimSearch.tsx", "EvalRunPage.tsx", "review/main.tsx"]).toContain(name);
               expect(node.arguments[0]?.getText(file)).toBe(
                 name === "ArticlePane.tsx"
                   ? "api.getArticle"
@@ -97,6 +100,8 @@ describe("Convex isolation", () => {
                 expect(ref).toBe("researchBoard");
                 expect(source).toContain('("researchBoard:current")');
                 expect(node.arguments[1]?.getText(file)).toBe("{}");
+              } else if (name === "review/main.tsx") {
+                expect(fn === "useQuery" ? ["evals.detail", "evals.inputs"] : ["evals.history"]).toContain(ref);
               } else if (name === "Evals.tsx") {
                 expect(fn === "useQuery" ? ["evals.catalog", "evals.detail", "evals.inputs"] : ["evals.history", "evals.cases", "evals.checks"]).toContain(ref);
               } else if (name === "EvalRunPage.tsx") {

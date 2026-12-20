@@ -1,0 +1,1406 @@
+{
+  "33199443": [
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Tissue ddPCR EGFR copy number (ratio >= 2.0)",
+      "referenceStandard": "Tissue FISH EGFR amplification",
+      "population": "REAL3 participants with matched pretreatment tumour tissue tested by both FISH and ddPCR (n = 107)",
+      "threshold": "EGFR/CNTNAP2 ddPCR ratio >= 2.0",
+      "measures": [
+        {
+          "measure": "overall-percent-agreement",
+          "percent": 98
+        },
+        {
+          "measure": "sensitivity",
+          "proportion": 1,
+          "confidenceInterval": { "levelPercent": 95, "lower": 0.61, "upper": 1.0 }
+        },
+        {
+          "measure": "specificity",
+          "proportion": 0.97,
+          "confidenceInterval": { "levelPercent": 95, "lower": 0.92, "upper": 0.99 }
+        },
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.81,
+          "confidenceInterval": { "levelPercent": 95, "lower": 0.47, "upper": 0.96 }
+        },
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.95,
+          "confidenceInterval": { "levelPercent": 95, "lower": 0.95, "upper": 1.0 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8355876/",
+        "location": "Results › Comparative EGFR CN analysis in solid and liquid biopsies",
+        "text": "Concordance between EGFR CNV assessed by ddPCR and FISH on tumour tissue was 98%. Compared with FISH, ddPCR showed sensitivity of 1 (95% CI 0.61 to 1.00), specificity of 0.97 (95% CI 0.92 to 0.99), positive predictive value of 0.81 (95% CI 0.47 to 0.96), and negative predictive value of 0.95 (95% CI 0.95 to 1.00) (online supplemental table 2)."
+      },
+      "context": {
+        "location": "Results › Comparative EGFR CN analysis in solid and liquid biopsies",
+        "text": "Comparison between EGFR CNV determined by FISH and ddPCR on tissue was available in 107 cases, while comparison between EGFR CNV determined by ddPCR both on tissue and cfDNA was possible in 170 cases."
+      }
+    },
+    {
+      "id": "33199443-tissue-pfs-median",
+      "cohort": "p654-real3-tissue-ddpcr",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival by tissue EGFR amplification status (ddPCR ratio >= 2)",
+      "endpointType": "clinical",
+      "population": "REAL3 participants with pretreatment tumour tissue tested by ddPCR for EGFR copy number (n = 250)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "nAnalysed": 250,
+      "groups": [
+        {
+          "group": "EGFR-amplified (tissue ddPCR >= 2)",
+          "median": 4.57,
+          "confidenceInterval": { "levelPercent": 95, "lower": 2.5, "upper": 10.56 }
+        },
+        {
+          "group": "EGFR non-amplified (tissue ddPCR < 2)",
+          "median": 6.41,
+          "confidenceInterval": { "levelPercent": 95, "lower": 5.99, "upper": 7.34 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8355876/",
+        "location": "Results › EGFR CN in tissue and prognosis in the REAL3 trial",
+        "text": "Patients whose tumours harboured EGFR-amplification (ddPCR CNV score ≥2) had a median PFS of 4.57 months (95% CI 2.5 to 10.56 months), compared with 6.41 months (95% CI 5.99 to 7.34 months) for non-amplified cases (HR 1.30 (95% CI 0.78 to 2.16); p=0.32)"
+      },
+      "context": {
+        "location": "Results › EGFR CN in tissue and prognosis in the REAL3 trial",
+        "text": "Given the high concordance between EGFR status assessed by FISH and ddPCR on tissue samples, we performed a survival analysis on the 250 patients for whom ddPCR EGFR CNV data on tissue were available."
+      }
+    },
+    {
+      "id": "33199443-tissue-pfs-hr",
+      "cohort": "p654-real3-tissue-ddpcr",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival by tissue EGFR amplification status (ddPCR ratio >= 2)",
+      "endpointType": "clinical",
+      "population": "REAL3 participants with pretreatment tumour tissue tested by ddPCR for EGFR copy number (n = 250)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 250,
+      "group": "EGFR-amplified (tissue ddPCR >= 2)",
+      "referenceGroup": "EGFR non-amplified (tissue ddPCR < 2)",
+      "estimate": 1.3,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.78, "upper": 2.16 },
+      "hypothesisTest": { "pValue": 0.32, "relation": "equal" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8355876/",
+        "location": "Results › EGFR CN in tissue and prognosis in the REAL3 trial",
+        "text": "Patients whose tumours harboured EGFR-amplification (ddPCR CNV score ≥2) had a median PFS of 4.57 months (95% CI 2.5 to 10.56 months), compared with 6.41 months (95% CI 5.99 to 7.34 months) for non-amplified cases (HR 1.30 (95% CI 0.78 to 2.16); p=0.32)"
+      },
+      "context": {
+        "location": "Results › EGFR CN in tissue and prognosis in the REAL3 trial",
+        "text": "Given the high concordance between EGFR status assessed by FISH and ddPCR on tissue samples, we performed a survival analysis on the 250 patients for whom ddPCR EGFR CNV data on tissue were available."
+      }
+    },
+    {
+      "id": "33199443-tissue-pfs-hr-cn5",
+      "cohort": "p654-real3-tissue-ddpcr",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival by tissue EGFR amplification status (ddPCR ratio >= 5)",
+      "endpointType": "clinical",
+      "population": "REAL3 participants with pretreatment tumour tissue tested by ddPCR for EGFR copy number (n = 250)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 250,
+      "group": "EGFR-amplified (tissue ddPCR >= 5)",
+      "referenceGroup": "EGFR non-amplified (tissue ddPCR < 5)",
+      "estimate": 1.7,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.92, "upper": 3.12 },
+      "hypothesisTest": { "pValue": 0.09, "relation": "equal" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8355876/",
+        "location": "Results › EGFR CN in tissue and prognosis in the REAL3 trial",
+        "text": "a similar trend was observed when a higher threshold (ddPCR CNV score ≥5) was used for identifying EGFR-amplification (HR 1.70 (95% CI 0.92 to 3.12) p:0.09) (online supplemental table 5)."
+      },
+      "context": {
+        "location": "Results › EGFR CN in tissue and prognosis in the REAL3 trial",
+        "text": "Given the high concordance between EGFR status assessed by FISH and ddPCR on tissue samples, we performed a survival analysis on the 250 patients for whom ddPCR EGFR CNV data on tissue were available."
+      }
+    },
+    {
+      "id": "33199443-tissue-os-median",
+      "cohort": "p654-real3-tissue-ddpcr",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival by tissue EGFR amplification status (ddPCR ratio >= 2)",
+      "endpointType": "clinical",
+      "population": "REAL3 participants with pretreatment tumour tissue tested by ddPCR for EGFR copy number (n = 250)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "nAnalysed": 250,
+      "groups": [
+        {
+          "group": "EGFR-amplified (tissue ddPCR >= 2)",
+          "median": 9.74,
+          "confidenceInterval": { "levelPercent": 95, "lower": 3.68, "upper": 11.35 }
+        },
+        {
+          "group": "EGFR non-amplified (tissue ddPCR < 2)",
+          "median": 11.18,
+          "confidenceInterval": { "levelPercent": 95, "lower": 8.78, "upper": 13.16 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8355876/",
+        "location": "Results › EGFR CN in tissue and prognosis in the REAL3 trial",
+        "text": "Patients with EGFR-amplified tumours (ddPCR CNV score ≥2) also had a lower median OS of 9.74 months (95% CI 3.68 to 11.35 months), compared with 11.18 months for patients with EGFR non-amplified tumours (95% CI 8.78 to 13.16 months) (HR 1.28 (95% CI 0.77 to 2.13); p=0.35)."
+      },
+      "context": {
+        "location": "Results › EGFR CN in tissue and prognosis in the REAL3 trial",
+        "text": "Given the high concordance between EGFR status assessed by FISH and ddPCR on tissue samples, we performed a survival analysis on the 250 patients for whom ddPCR EGFR CNV data on tissue were available."
+      }
+    },
+    {
+      "id": "33199443-tissue-os-hr",
+      "cohort": "p654-real3-tissue-ddpcr",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival by tissue EGFR amplification status (ddPCR ratio >= 2)",
+      "endpointType": "clinical",
+      "population": "REAL3 participants with pretreatment tumour tissue tested by ddPCR for EGFR copy number (n = 250)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 250,
+      "group": "EGFR-amplified (tissue ddPCR >= 2)",
+      "referenceGroup": "EGFR non-amplified (tissue ddPCR < 2)",
+      "estimate": 1.28,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.77, "upper": 2.13 },
+      "hypothesisTest": { "pValue": 0.35, "relation": "equal" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8355876/",
+        "location": "Results › EGFR CN in tissue and prognosis in the REAL3 trial",
+        "text": "Patients with EGFR-amplified tumours (ddPCR CNV score ≥2) also had a lower median OS of 9.74 months (95% CI 3.68 to 11.35 months), compared with 11.18 months for patients with EGFR non-amplified tumours (95% CI 8.78 to 13.16 months) (HR 1.28 (95% CI 0.77 to 2.13); p=0.35)."
+      },
+      "context": {
+        "location": "Results › EGFR CN in tissue and prognosis in the REAL3 trial",
+        "text": "Given the high concordance between EGFR status assessed by FISH and ddPCR on tissue samples, we performed a survival analysis on the 250 patients for whom ddPCR EGFR CNV data on tissue were available."
+      }
+    },
+    {
+      "id": "33199443-tissue-os-hr-cn5",
+      "cohort": "p654-real3-tissue-ddpcr",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival by tissue EGFR amplification status (ddPCR ratio >= 5)",
+      "endpointType": "clinical",
+      "population": "REAL3 participants with pretreatment tumour tissue tested by ddPCR for EGFR copy number (n = 250)",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "nAnalysed": 250,
+      "group": "EGFR-amplified (tissue ddPCR >= 5)",
+      "referenceGroup": "EGFR non-amplified (tissue ddPCR < 5)",
+      "estimate": 1.5,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.82, "upper": 2.79 },
+      "hypothesisTest": { "pValue": 0.47, "relation": "equal" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8355876/",
+        "location": "Results › EGFR CN in tissue and prognosis in the REAL3 trial",
+        "text": "A similar trend was observed when a higher cut-off (ddPCR CNV score ≥5) was applied in order to identify EGFR amplification (HR 1.5 (95% CI 0.82 to 2.79); p=0.47) (online supplemental table 7)."
+      },
+      "context": {
+        "location": "Results › EGFR CN in tissue and prognosis in the REAL3 trial",
+        "text": "Given the high concordance between EGFR status assessed by FISH and ddPCR on tissue samples, we performed a survival analysis on the 250 patients for whom ddPCR EGFR CNV data on tissue were available."
+      }
+    },
+    {
+      "id": "33199443-egfr-amp-orr",
+      "cohort": "p654-real3-egfr-tested",
+      "kind": "reported-percentage",
+      "endpoint": "Overall response rate by treatment arm in EGFR-amplified cases",
+      "endpointType": "surrogate",
+      "population": "REAL3 participants with EGFR-amplified advanced gastro-oesophageal adenocarcinoma (tissue and cfDNA combined)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "assessment": "Radiological overall response rate in EGFR-amplified REAL3 subgroup",
+      "groups": [
+        { "group": "EOX plus panitumumab", "percent": 50 },
+        { "group": "EOX", "percent": 78 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8355876/",
+        "location": "Results › Combined analysis of the effect of EGFR CN and treatment on the outcome of patients in the REAL3 trial",
+        "text": "Indeed, when the analysis was conducted among all the EGFR-amplified cases (based on plasma and cfDNA), the overall response rate was 78% in EOX vs 50% in EOX-P treated patients with a 6 months PFS of 71.4% (95% CI 44.7% to 100%) vs 39.8% (95% CI 24.1% to 65.9%) in EOX compared with EOX-P, respectively (online supplemental figure 3A, B)."
+      }
+    },
+    {
+      "id": "33199443-egfr-amp-pfs-6m",
+      "cohort": "p654-real3-egfr-tested",
+      "kind": "landmark-rate",
+      "endpoint": "6-month progression-free survival by treatment arm in EGFR-amplified cases",
+      "endpointType": "clinical",
+      "population": "REAL3 participants with EGFR-amplified advanced gastro-oesophageal adenocarcinoma (tissue and cfDNA combined)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "landmark": { "value": 6, "unit": "months" },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "EOX plus panitumumab",
+          "percent": 39.8,
+          "confidenceInterval": { "levelPercent": 95, "lower": 24.1, "upper": 65.9 }
+        },
+        {
+          "group": "EOX",
+          "percent": 71.4,
+          "confidenceInterval": { "levelPercent": 95, "lower": 44.7, "upper": 100 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8355876/",
+        "location": "Results › Combined analysis of the effect of EGFR CN and treatment on the outcome of patients in the REAL3 trial",
+        "text": "Indeed, when the analysis was conducted among all the EGFR-amplified cases (based on plasma and cfDNA), the overall response rate was 78% in EOX vs 50% in EOX-P treated patients with a 6 months PFS of 71.4% (95% CI 44.7% to 100%) vs 39.8% (95% CI 24.1% to 65.9%) in EOX compared with EOX-P, respectively (online supplemental figure 3A, B)."
+      }
+    }
+  ],
+  "33231285": [
+    {
+      "id": "33231285-os-tps50",
+      "cohort": "p654-kn042-china-tps50",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (PD-L1 TPS >= 50%)",
+      "endpointType": "clinical",
+      "population": "KEYNOTE-042 China participants with previously untreated locally advanced or metastatic NSCLC and PD-L1 TPS >= 50% without EGFR/ALK alterations",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "median", "value": 33.0, "unit": "months" },
+      "group": "Pembrolizumab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.63,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.43, "upper": 0.94 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048589/",
+        "location": "RESULTS › Efficacy outcomes in the ITT population",
+        "text": "OS improved with pembrolizumab vs chemotherapy across all prespecified PD‐L1 TPS cut‐points (HRs: TPS ≥50%, 0.63 [95% CI, 0.43‐0.94]; TPS ≥20%, 0.66 [95% CI, 0.47‐0.92]; TPS ≥1%, 0.67 [95% CI, 0.50‐0.89]; Figure 1A‐C)"
+      },
+      "context": {
+        "location": "RESULTS › Patients and treatment",
+        "text": "Median (range) follow‐up duration, defined as the time from randomization to the database cutoff date, was 33.0 (25.6‐41.9) months."
+      }
+    },
+    {
+      "id": "33231285-os-tps20",
+      "cohort": "p654-kn042-china-tps20",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (PD-L1 TPS >= 20%)",
+      "endpointType": "clinical",
+      "population": "KEYNOTE-042 China participants with previously untreated locally advanced or metastatic NSCLC and PD-L1 TPS >= 20% without EGFR/ALK alterations",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "median", "value": 33.0, "unit": "months" },
+      "group": "Pembrolizumab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.66,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.47, "upper": 0.92 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048589/",
+        "location": "RESULTS › Efficacy outcomes in the ITT population",
+        "text": "OS improved with pembrolizumab vs chemotherapy across all prespecified PD‐L1 TPS cut‐points (HRs: TPS ≥50%, 0.63 [95% CI, 0.43‐0.94]; TPS ≥20%, 0.66 [95% CI, 0.47‐0.92]; TPS ≥1%, 0.67 [95% CI, 0.50‐0.89]; Figure 1A‐C)"
+      },
+      "context": {
+        "location": "RESULTS › Patients and treatment",
+        "text": "Median (range) follow‐up duration, defined as the time from randomization to the database cutoff date, was 33.0 (25.6‐41.9) months."
+      }
+    },
+    {
+      "id": "33231285-os-tps1",
+      "cohort": "p654-kn042-china-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (PD-L1 TPS >= 1%)",
+      "endpointType": "clinical",
+      "population": "KEYNOTE-042 China ITT participants with previously untreated locally advanced or metastatic NSCLC and PD-L1 TPS >= 1% without EGFR/ALK alterations",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 262,
+      "followUp": { "statistic": "median", "value": 33.0, "unit": "months" },
+      "group": "Pembrolizumab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.67,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.5, "upper": 0.89 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048589/",
+        "location": "RESULTS › Efficacy outcomes in the ITT population",
+        "text": "OS improved with pembrolizumab vs chemotherapy across all prespecified PD‐L1 TPS cut‐points (HRs: TPS ≥50%, 0.63 [95% CI, 0.43‐0.94]; TPS ≥20%, 0.66 [95% CI, 0.47‐0.92]; TPS ≥1%, 0.67 [95% CI, 0.50‐0.89]; Figure 1A‐C)"
+      },
+      "context": {
+        "location": "RESULTS › Patients and treatment",
+        "text": "Of 745 patients screened at 27 sites in China, 262 eligible patients (global study, n = 92; extension study [ie, after global study enrollment ended], n = 170) were randomized to pembrolizumab (n = 128) or chemotherapy (n = 134) between August 26, 2016, and January 4, 2018 (Figure S1). … Median (range) follow‐up duration, defined as the time from randomization to the database cutoff date, was 33.0 (25.6‐41.9) months."
+      }
+    },
+    {
+      "id": "33231285-os-tps1-49",
+      "cohort": "p654-kn042-china-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (PD-L1 TPS 1% to 49%)",
+      "endpointType": "clinical",
+      "population": "KEYNOTE-042 China participants with previously untreated locally advanced or metastatic NSCLC and PD-L1 TPS 1% to 49% without EGFR/ALK alterations",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "median", "value": 33.0, "unit": "months" },
+      "group": "Pembrolizumab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.71,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.46, "upper": 1.09 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048589/",
+        "location": "RESULTS › Efficacy outcomes in the ITT population",
+        "text": "and in the TPS 1% to 49% group (HR, 0.71 [95% CI, 0.46‐1.09]; exploratory analysis, Figure 1D)."
+      },
+      "context": {
+        "location": "RESULTS › Patients and treatment",
+        "text": "Median (range) follow‐up duration, defined as the time from randomization to the database cutoff date, was 33.0 (25.6‐41.9) months."
+      }
+    },
+    {
+      "id": "33231285-pfs-tps50",
+      "cohort": "p654-kn042-china-tps50",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (PD-L1 TPS >= 50%)",
+      "endpointType": "clinical",
+      "population": "KEYNOTE-042 China participants with previously untreated locally advanced or metastatic NSCLC and PD-L1 TPS >= 50% without EGFR/ALK alterations",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "median", "value": 33.0, "unit": "months" },
+      "group": "Pembrolizumab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.84,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.58, "upper": 1.21 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048589/",
+        "location": "RESULTS › Efficacy outcomes in the ITT population",
+        "text": "Pembrolizumab improved PFS vs chemotherapy only in the TPS ≥50% group (HR, 0.84 [95% CI, 0.58‐1.21]; Table S1)."
+      },
+      "context": {
+        "location": "RESULTS › Patients and treatment",
+        "text": "Median (range) follow‐up duration, defined as the time from randomization to the database cutoff date, was 33.0 (25.6‐41.9) months."
+      }
+    },
+    {
+      "id": "33231285-pfs-tps20",
+      "cohort": "p654-kn042-china-tps20",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (PD-L1 TPS >= 20%)",
+      "endpointType": "clinical",
+      "population": "KEYNOTE-042 China participants with previously untreated locally advanced or metastatic NSCLC and PD-L1 TPS >= 20% without EGFR/ALK alterations",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "median", "value": 33.0, "unit": "months" },
+      "group": "Pembrolizumab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.95,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.69, "upper": 1.29 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048589/",
+        "location": "RESULTS › Efficacy outcomes in the ITT population",
+        "text": "PFS was similar to pembrolizumab vs chemotherapy in the PD‐L1 TPS ≥20% (HR, 0.95 [95% CI, 0.69‐1.29]) and PD‐L1 TPS ≥1% groups (HR, 1.00 [95% CI, 0.76‐1.31]; Table S1, Figure S2)."
+      },
+      "context": {
+        "location": "RESULTS › Patients and treatment",
+        "text": "Median (range) follow‐up duration, defined as the time from randomization to the database cutoff date, was 33.0 (25.6‐41.9) months."
+      }
+    },
+    {
+      "id": "33231285-pfs-tps1",
+      "cohort": "p654-kn042-china-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (PD-L1 TPS >= 1%)",
+      "endpointType": "clinical",
+      "population": "KEYNOTE-042 China ITT participants with previously untreated locally advanced or metastatic NSCLC and PD-L1 TPS >= 1% without EGFR/ALK alterations",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 262,
+      "followUp": { "statistic": "median", "value": 33.0, "unit": "months" },
+      "group": "Pembrolizumab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 1.0,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.76, "upper": 1.31 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048589/",
+        "location": "RESULTS › Efficacy outcomes in the ITT population",
+        "text": "PFS was similar to pembrolizumab vs chemotherapy in the PD‐L1 TPS ≥20% (HR, 0.95 [95% CI, 0.69‐1.29]) and PD‐L1 TPS ≥1% groups (HR, 1.00 [95% CI, 0.76‐1.31]; Table S1, Figure S2)."
+      },
+      "context": {
+        "location": "RESULTS › Patients and treatment",
+        "text": "Of 745 patients screened at 27 sites in China, 262 eligible patients (global study, n = 92; extension study [ie, after global study enrollment ended], n = 170) were randomized to pembrolizumab (n = 128) or chemotherapy (n = 134) between August 26, 2016, and January 4, 2018 (Figure S1). … Median (range) follow‐up duration, defined as the time from randomization to the database cutoff date, was 33.0 (25.6‐41.9) months."
+      }
+    },
+    {
+      "id": "33231285-orr-tps50",
+      "cohort": "p654-kn042-china-tps50",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate (PD-L1 TPS >= 50%)",
+      "endpointType": "surrogate",
+      "population": "KEYNOTE-042 China participants with previously untreated locally advanced or metastatic NSCLC and PD-L1 TPS >= 50% without EGFR/ALK alterations",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "RECIST v1.1 by blinded independent central review",
+      "groups": [
+        { "group": "Pembrolizumab", "percent": 40.3 },
+        { "group": "Chemotherapy", "percent": 24.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048589/",
+        "location": "RESULTS › Efficacy outcomes in the ITT population",
+        "text": "ORR was higher with pembrolizumab vs chemotherapy across all TPS groups (ORRs: PD‐L1 TPS ≥50%, 40.3% vs 24.3%; PD‐L1 TPS ≥20%, 33.7% vs 24.3%; PD‐L1 TPS ≥1%, 31.3% vs 24.6% for pembrolizumab vs chemotherapy, respectively; Table S1)."
+      }
+    },
+    {
+      "id": "33231285-orr-tps20",
+      "cohort": "p654-kn042-china-tps20",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate (PD-L1 TPS >= 20%)",
+      "endpointType": "surrogate",
+      "population": "KEYNOTE-042 China participants with previously untreated locally advanced or metastatic NSCLC and PD-L1 TPS >= 20% without EGFR/ALK alterations",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "RECIST v1.1 by blinded independent central review",
+      "groups": [
+        { "group": "Pembrolizumab", "percent": 33.7 },
+        { "group": "Chemotherapy", "percent": 24.3 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048589/",
+        "location": "RESULTS › Efficacy outcomes in the ITT population",
+        "text": "ORR was higher with pembrolizumab vs chemotherapy across all TPS groups (ORRs: PD‐L1 TPS ≥50%, 40.3% vs 24.3%; PD‐L1 TPS ≥20%, 33.7% vs 24.3%; PD‐L1 TPS ≥1%, 31.3% vs 24.6% for pembrolizumab vs chemotherapy, respectively; Table S1)."
+      }
+    },
+    {
+      "id": "33231285-orr-tps1",
+      "cohort": "p654-kn042-china-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate (PD-L1 TPS >= 1%)",
+      "endpointType": "surrogate",
+      "population": "KEYNOTE-042 China ITT participants with previously untreated locally advanced or metastatic NSCLC and PD-L1 TPS >= 1% without EGFR/ALK alterations",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "RECIST v1.1 by blinded independent central review",
+      "groups": [
+        { "group": "Pembrolizumab", "percent": 31.3, "denominator": 128 },
+        { "group": "Chemotherapy", "percent": 24.6, "denominator": 134 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048589/",
+        "location": "RESULTS › Efficacy outcomes in the ITT population",
+        "text": "ORR was higher with pembrolizumab vs chemotherapy across all TPS groups (ORRs: PD‐L1 TPS ≥50%, 40.3% vs 24.3%; PD‐L1 TPS ≥20%, 33.7% vs 24.3%; PD‐L1 TPS ≥1%, 31.3% vs 24.6% for pembrolizumab vs chemotherapy, respectively; Table S1)."
+      },
+      "context": {
+        "location": "RESULTS › Patients and treatment",
+        "text": "Of 745 patients screened at 27 sites in China, 262 eligible patients (global study, n = 92; extension study [ie, after global study enrollment ended], n = 170) were randomized to pembrolizumab (n = 128) or chemotherapy (n = 134) between August 26, 2016, and January 4, 2018 (Figure S1)."
+      }
+    },
+    {
+      "id": "33231285-pfs2-median",
+      "cohort": "p654-kn042-china-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival on next-line therapy (PFS-2)",
+      "endpointType": "clinical",
+      "population": "KEYNOTE-042 China ITT participants with previously untreated locally advanced or metastatic NSCLC and PD-L1 TPS >= 1% without EGFR/ALK alterations",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "nAnalysed": 262,
+      "followUp": { "statistic": "median", "value": 33.0, "unit": "months" },
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "median": 14.3,
+          "confidenceInterval": { "levelPercent": 95, "lower": 10.8, "upper": 17.0 }
+        },
+        {
+          "group": "Chemotherapy",
+          "median": 8.9,
+          "confidenceInterval": { "levelPercent": 95, "lower": 7.8, "upper": 10.7 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048589/",
+        "location": "RESULTS › Efficacy outcomes in the ITT population",
+        "text": "Median (95% CI) PFS‐2 was 14.3 (10.8‐17.0) months in the pembrolizumab group and 8.9 (7.8‐10.7) months in the chemotherapy group (HR, 0.57; 95% CI, 0.43‐0.75)."
+      },
+      "context": {
+        "location": "RESULTS › Patients and treatment",
+        "text": "Of 745 patients screened at 27 sites in China, 262 eligible patients (global study, n = 92; extension study [ie, after global study enrollment ended], n = 170) were randomized to pembrolizumab (n = 128) or chemotherapy (n = 134) between August 26, 2016, and January 4, 2018 (Figure S1). … Median (range) follow‐up duration, defined as the time from randomization to the database cutoff date, was 33.0 (25.6‐41.9) months."
+      }
+    },
+    {
+      "id": "33231285-pfs2-hr",
+      "cohort": "p654-kn042-china-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival on next-line therapy (PFS-2)",
+      "endpointType": "clinical",
+      "population": "KEYNOTE-042 China ITT participants with previously untreated locally advanced or metastatic NSCLC and PD-L1 TPS >= 1% without EGFR/ALK alterations",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "nAnalysed": 262,
+      "followUp": { "statistic": "median", "value": 33.0, "unit": "months" },
+      "group": "Pembrolizumab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.57,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.43, "upper": 0.75 },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048589/",
+        "location": "RESULTS › Efficacy outcomes in the ITT population",
+        "text": "Median (95% CI) PFS‐2 was 14.3 (10.8‐17.0) months in the pembrolizumab group and 8.9 (7.8‐10.7) months in the chemotherapy group (HR, 0.57; 95% CI, 0.43‐0.75)."
+      },
+      "context": {
+        "location": "RESULTS › Patients and treatment",
+        "text": "Of 745 patients screened at 27 sites in China, 262 eligible patients (global study, n = 92; extension study [ie, after global study enrollment ended], n = 170) were randomized to pembrolizumab (n = 128) or chemotherapy (n = 134) between August 26, 2016, and January 4, 2018 (Figure S1). … Median (range) follow‐up duration, defined as the time from randomization to the database cutoff date, was 33.0 (25.6‐41.9) months."
+      }
+    },
+    {
+      "id": "33231285-trae-grade3-5",
+      "cohort": "p654-kn042-china-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 to 5 treatment-related adverse events",
+      "endpointType": "safety",
+      "population": "KEYNOTE-042 China as-treated safety population (pembrolizumab n = 128, chemotherapy n = 125)",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "as-treated",
+      "assessment": "NCI CTCAE version 4.0 in the as-treated population",
+      "adverseEventGrade": { "minimum": 3, "maximum": 5 },
+      "groups": [
+        { "group": "Pembrolizumab", "numerator": 25, "denominator": 128, "percent": 19.5 },
+        { "group": "Chemotherapy", "numerator": 86, "denominator": 125, "percent": 68.8 }
+      ],
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": " | Pembrolizumab (n = 128) | Chemotherapy (n = 125)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048589/",
+        "location": "TABLE 2, Treatment-related adverse events",
+        "text": "Any | 105 (82.0) | 25 (19.5) | 115 (92.0) | 86 (68.8)"
+      },
+      "context": {
+        "location": "RESULTS › Safety in the ITT population",
+        "text": "Treatment‐related adverse events (AEs) occurred less frequently with pembrolizumab (82.0%) vs chemotherapy (92.0%), including Grade 3 to 5 events (19.5% vs 68.8%; Table 2)."
+      }
+    },
+    {
+      "id": "33231285-trae-death",
+      "cohort": "p654-kn042-china-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related adverse events leading to death",
+      "endpointType": "safety",
+      "population": "KEYNOTE-042 China as-treated safety population (pembrolizumab n = 128, chemotherapy n = 125)",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "as-treated",
+      "assessment": "NCI CTCAE version 4.0 in the as-treated population",
+      "adverseEventGrade": { "minimum": 5, "maximum": 5 },
+      "groups": [
+        { "group": "Pembrolizumab", "numerator": 7, "denominator": 128, "percent": 5.5 },
+        { "group": "Chemotherapy", "numerator": 4, "denominator": 125, "percent": 3.2 }
+      ],
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": " | Pembrolizumab (n = 128) | Chemotherapy (n = 125)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048589/",
+        "location": "TABLE 2, Treatment-related adverse events",
+        "text": "Led to death | 7 (5.5) | 7 (5.5) b | 4 (3.2) | 4 (3.2) c"
+      }
+    },
+    {
+      "id": "33231285-imae-grade3-5",
+      "cohort": "p654-kn042-china-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 to 5 immune-mediated adverse events and infusion reactions",
+      "endpointType": "safety",
+      "population": "KEYNOTE-042 China as-treated safety population (pembrolizumab n = 128, chemotherapy n = 125)",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "as-treated",
+      "assessment": "NCI CTCAE version 4.0 in the as-treated population, irrespective of attribution",
+      "adverseEventGrade": { "minimum": 3, "maximum": 5 },
+      "groups": [
+        { "group": "Pembrolizumab", "numerator": 9, "denominator": 128, "percent": 7.0 },
+        { "group": "Chemotherapy", "numerator": 4, "denominator": 125, "percent": 3.2 }
+      ],
+      "contextHeader": {
+        "location": "TABLE 2",
+        "text": " | Pembrolizumab (n = 128) | Chemotherapy (n = 125)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048589/",
+        "location": "TABLE 2, Immune-mediated adverse events and infusion reactions",
+        "text": "Any | 34 (26.6) | 9 (7.0) | 7 (5.6) | 4 (3.2)"
+      },
+      "context": {
+        "location": "RESULTS › Safety in the ITT population",
+        "text": "As anticipated with immunotherapy, immune‐mediated AEs and infusion reactions, irrespective of treatment attribution by the investigator, occurred more frequently in pembrolizumab‐treated (26.6%) vs chemotherapy‐treated (5.6%) patients; Grade 3 to 5 events occurred in 7.0% vs 3.2%."
+      }
+    },
+    {
+      "id": "33231285-35cycles-orr",
+      "cohort": "p654-kn042-china-35cycles",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate among patients completing 35 cycles of pembrolizumab",
+      "endpointType": "surrogate",
+      "population": "KEYNOTE-042 China participants who completed 35 cycles of pembrolizumab (n = 22)",
+      "groupBasis": "observed-outcome",
+      "analysis": "exploratory",
+      "assessment": "RECIST v1.1 by blinded independent central review",
+      "groups": [
+        { "group": "Completed 35 cycles of pembrolizumab", "percent": 77, "denominator": 22 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8048589/",
+        "location": "RESULTS › Patients who completed 35 cycles of pembrolizumab",
+        "text": "As of the data cutoff date, 20 of 22 patients (91%) who completed 35 cycles (~2 years) of pembrolizumab remained alive. ORR among patients who completed 35 cycles (~2 years) of pembrolizumab was 77% and median (range) DOR was 27.6 (6.1‐33.2+) months (+ indicates that response was ongoing at the last disease assessment before the data cutoff)."
+      }
+    }
+  ],
+  "33231879": [
+    {
+      "id": "33231879-1022-crcri",
+      "cohort": "p654-inovate-phpos",
+      "kind": "reported-percentage",
+      "endpoint": "Complete remission or complete remission with incomplete haematologic recovery (CR/CRi)",
+      "endpointType": "surrogate",
+      "population": "Study 1022 (INO-VATE) Ph+ relapsed or refractory ALL subgroup (InO n = 22, SC n = 27)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "assessment": "CR/CRi in final study database",
+      "groups": [
+        {
+          "group": "Inotuzumab ozogamicin",
+          "numerator": 16,
+          "denominator": 22,
+          "percent": 72.7,
+          "confidenceInterval": { "levelPercent": 95, "lower": 49.8, "upper": 89.3 }
+        },
+        {
+          "group": "Standard chemotherapy",
+          "numerator": 15,
+          "denominator": 27,
+          "percent": 55.6,
+          "confidenceInterval": { "levelPercent": 95, "lower": 35.3, "upper": 74.5 }
+        }
+      ],
+      "hypothesisTest": { "pValue": 0.1075, "relation": "equal" },
+      "contextHeader": {
+        "location": "TABLE 1",
+        "text": "InO (n = 22) | SC (n = 27) | P | InO (n = 16)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7983935/",
+        "location": "TABLE 1",
+        "text": "CR/CRi, n (% [95% CI]) | 16 (72.7 [49.8‐89.3]) | 15 (55.6 [35.3‐74.5]) | .1075 | 9 (56.3 [29.9‐80.3])"
+      }
+    },
+    {
+      "id": "33231879-1022-cr",
+      "cohort": "p654-inovate-phpos",
+      "kind": "reported-percentage",
+      "endpoint": "Complete remission (CR)",
+      "endpointType": "surrogate",
+      "population": "Study 1022 (INO-VATE) Ph+ relapsed or refractory ALL subgroup (InO n = 22, SC n = 27)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "assessment": "CR in final study database",
+      "groups": [
+        {
+          "group": "Inotuzumab ozogamicin",
+          "numerator": 10,
+          "denominator": 22,
+          "percent": 45.5,
+          "confidenceInterval": { "levelPercent": 95, "lower": 24.4, "upper": 67.8 }
+        },
+        {
+          "group": "Standard chemotherapy",
+          "numerator": 8,
+          "denominator": 27,
+          "percent": 29.6,
+          "confidenceInterval": { "levelPercent": 95, "lower": 13.8, "upper": 50.2 }
+        }
+      ],
+      "hypothesisTest": { "pValue": 0.1265, "relation": "equal" },
+      "contextHeader": {
+        "location": "TABLE 1",
+        "text": "InO (n = 22) | SC (n = 27) | P | InO (n = 16)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7983935/",
+        "location": "TABLE 1",
+        "text": "CR, n (% [95% CI]) | 10 (45.5 [24.4‐67.8]) | 8 (29.6 [13.8‐50.2]) | .1265 | 4 (25.0)"
+      }
+    },
+    {
+      "id": "33231879-1022-mrd",
+      "cohort": "p654-inovate-phpos-cr",
+      "kind": "reported-percentage",
+      "endpoint": "Minimal residual disease negativity among patients achieving CR/CRi",
+      "endpointType": "surrogate",
+      "population": "Study 1022 (INO-VATE) Ph+ relapsed or refractory ALL patients achieving CR/CRi (InO n = 16, SC n = 15)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "assessment": "MRD negativity among patients achieving CR/CRi",
+      "groups": [
+        {
+          "group": "Inotuzumab ozogamicin",
+          "numerator": 13,
+          "denominator": 16,
+          "percent": 81.3,
+          "confidenceInterval": { "levelPercent": 95, "lower": 54.4, "upper": 96.0 }
+        },
+        {
+          "group": "Standard chemotherapy",
+          "numerator": 5,
+          "denominator": 15,
+          "percent": 33.3,
+          "confidenceInterval": { "levelPercent": 95, "lower": 11.8, "upper": 61.6 }
+        }
+      ],
+      "hypothesisTest": { "pValue": 0.009, "relation": "equal" },
+      "context": {
+        "location": "TABLE 1 footnote a",
+        "text": "a Percentage of patients who achieved CR/CRi (16 InO patients and 15 SC patients in study 1022 and 9 patients in study 1010)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7983935/",
+        "location": "TABLE 1",
+        "text": "MRD negativity, n (% [95% CI]) a | 13 (81.3 [54.4‐96.0]) | 5 (33.3 [11.8‐61.6]) | .009 | 9 (100.0 [66.4‐100.0])"
+      }
+    },
+    {
+      "id": "33231879-1022-os-median",
+      "cohort": "p654-inovate-phpos",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival (Study 1022 Ph+ ALL)",
+      "endpointType": "clinical",
+      "population": "Study 1022 (INO-VATE) Ph+ relapsed or refractory ALL subgroup (InO n = 22, SC n = 27)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Inotuzumab ozogamicin",
+          "n": 22,
+          "median": 8.7,
+          "confidenceInterval": { "levelPercent": 95, "lower": 3.6, "upper": 14.1 }
+        },
+        {
+          "group": "Standard chemotherapy",
+          "n": 27,
+          "median": 8.4,
+          "confidenceInterval": { "levelPercent": 95, "lower": 5.0, "upper": 14.3 }
+        }
+      ],
+      "contextHeader": {
+        "location": "TABLE 1",
+        "text": "InO (n = 22) | SC (n = 27) | P | InO (n = 16)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7983935/",
+        "location": "TABLE 1, OS",
+        "text": "Median, mo (95% CI) | 8.7 (3.6‐14.1) | 8.4 (5.0‐14.3) |  | 7.4 (4.3‐11.3)"
+      }
+    },
+    {
+      "id": "33231879-1022-os-hr",
+      "cohort": "p654-inovate-phpos",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival (Study 1022 Ph+ ALL)",
+      "endpointType": "clinical",
+      "population": "Study 1022 (INO-VATE) Ph+ relapsed or refractory ALL subgroup (InO n = 22, SC n = 27)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated",
+      "group": "Inotuzumab ozogamicin",
+      "referenceGroup": "Standard chemotherapy",
+      "estimate": 1.17,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.64, "upper": 2.14 },
+      "hypothesisTest": { "pValue": 0.6912, "relation": "equal" },
+      "contextHeader": {
+        "location": "TABLE 1",
+        "text": "InO (n = 22) | SC (n = 27) | P | InO (n = 16)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7983935/",
+        "location": "TABLE 1, OS",
+        "text": "HR (95% CI) | 1.17 (0.64‐2.14) | .6912 | —"
+      }
+    },
+    {
+      "id": "33231879-1022-pfs-median",
+      "cohort": "p654-inovate-phpos",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival (Study 1022 Ph+ ALL)",
+      "endpointType": "clinical",
+      "population": "Study 1022 (INO-VATE) Ph+ relapsed or refractory ALL subgroup (InO n = 22, SC n = 27)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Inotuzumab ozogamicin",
+          "n": 22,
+          "median": 3.9,
+          "confidenceInterval": { "levelPercent": 95, "lower": 2.1, "upper": 9.2 }
+        },
+        {
+          "group": "Standard chemotherapy",
+          "n": 27,
+          "median": 3.1,
+          "confidenceInterval": { "levelPercent": 95, "lower": 1.1, "upper": 6.2 }
+        }
+      ],
+      "contextHeader": {
+        "location": "TABLE 1",
+        "text": "InO (n = 22) | SC (n = 27) | P | InO (n = 16)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7983935/",
+        "location": "TABLE 1, PFS",
+        "text": "Median, mo (95% CI) | 3.9 (2.1‐9.2) | 3.1 (1.1‐6.2) |  | 4.4 (1.8‐5.9)"
+      }
+    },
+    {
+      "id": "33231879-1022-pfs-hr",
+      "cohort": "p654-inovate-phpos",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival (Study 1022 Ph+ ALL)",
+      "endpointType": "clinical",
+      "population": "Study 1022 (INO-VATE) Ph+ relapsed or refractory ALL subgroup (InO n = 22, SC n = 27)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated",
+      "group": "Inotuzumab ozogamicin",
+      "referenceGroup": "Standard chemotherapy",
+      "estimate": 0.65,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.34, "upper": 1.25 },
+      "hypothesisTest": { "pValue": 0.0963, "relation": "equal" },
+      "contextHeader": {
+        "location": "TABLE 1",
+        "text": "InO (n = 22) | SC (n = 27) | P | InO (n = 16)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7983935/",
+        "location": "TABLE 1, PFS",
+        "text": "HR (95% CI) | 0.65 (0.34‐1.25) | .0963 | —"
+      }
+    },
+    {
+      "id": "33231879-1022-pfs-12m",
+      "cohort": "p654-inovate-phpos",
+      "kind": "landmark-rate",
+      "endpoint": "12-month progression-free survival (Study 1022 Ph+ ALL)",
+      "endpointType": "clinical",
+      "population": "Study 1022 (INO-VATE) Ph+ relapsed or refractory ALL subgroup (InO n = 22, SC n = 27)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated",
+      "landmark": { "value": 12, "unit": "months" },
+      "estimand": "event-free",
+      "groups": [
+        { "group": "Inotuzumab ozogamicin", "n": 22, "percent": 20.1 },
+        { "group": "Standard chemotherapy", "n": 27, "percent": 4.8 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7983935/",
+        "location": "Results › Efficacy",
+        "text": "For PFS, the probability of being alive and event‐free at 12 months in study 1022 was higher for InO versus SC (20.1% vs 4.8%)."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "A total of 22 Ph+ patients in study 1022 were randomly assigned to InO and 27 to SC (22 received SC) (Fig. 1)."
+      }
+    },
+    {
+      "id": "33231879-1022-hsct",
+      "cohort": "p654-inovate-phpos",
+      "kind": "reported-percentage",
+      "endpoint": "Proceeded to haematopoietic stem cell transplantation (Study 1022 Ph+ ALL)",
+      "endpointType": "clinical",
+      "population": "Study 1022 (INO-VATE) Ph+ relapsed or refractory ALL subgroup (InO n = 22, SC n = 27)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "assessment": "Follow-up HSCT after study treatment",
+      "groups": [
+        { "group": "Inotuzumab ozogamicin", "numerator": 9, "denominator": 22, "percent": 41 },
+        { "group": "Standard chemotherapy", "numerator": 5, "denominator": 27, "percent": 19 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7983935/",
+        "location": "Results › Efficacy",
+        "text": "Following treatment in study 1022, 41% (n = 9/22) of patients in the InO group and 19% (n = 5/27) in the SC group proceeded to HSCT."
+      }
+    },
+    {
+      "id": "33231879-1022-vod",
+      "cohort": "p654-inovate-phpos",
+      "kind": "reported-percentage",
+      "endpoint": "Veno-occlusive liver disease (InO arm, Study 1022 Ph+ ALL)",
+      "endpointType": "safety",
+      "population": "Study 1022 (INO-VATE) Ph+ relapsed or refractory ALL patients treated with inotuzumab ozogamicin (n = 22)",
+      "groupBasis": "received-treatment",
+      "analysis": "post-hoc",
+      "assessment": "Veno-occlusive liver disease reported in safety follow-up",
+      "groups": [
+        { "group": "Inotuzumab ozogamicin", "numerator": 2, "denominator": 22, "percent": 9 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7983935/",
+        "location": "Results › Safety",
+        "text": "Two Ph+ patients in the InO group in each study (9% in study 1022 and 13% in study 1010) had veno‐occlusive liver disease (VOD). Both cases of VOD in study 1022 were post HSCT, constituting 22.2% (n = 2/9) of all patients who proceeded to HSCT while in study 1010, 1 case of VOD (33.3%; 1/3 patients) occurred post HSCT; none of these patients had undergone HSCT before study treatment."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "A total of 22 Ph+ patients in study 1022 were randomly assigned to InO and 27 to SC (22 received SC) (Fig. 1)."
+      }
+    },
+    {
+      "id": "33231879-1010-crcri",
+      "cohort": "p654-study1010-phpos",
+      "kind": "reported-percentage",
+      "endpoint": "Complete remission or complete remission with incomplete haematologic recovery (Study 1010 Ph+ ALL)",
+      "endpointType": "surrogate",
+      "population": "Study 1010 Ph+ relapsed or refractory ALL patients treated with inotuzumab ozogamicin (n = 16)",
+      "groupBasis": "single-group",
+      "analysis": "post-hoc",
+      "assessment": "CR/CRi in final study database",
+      "groups": [
+        {
+          "group": "Inotuzumab ozogamicin",
+          "numerator": 9,
+          "denominator": 16,
+          "percent": 56.3,
+          "confidenceInterval": { "levelPercent": 95, "lower": 29.9, "upper": 80.3 }
+        }
+      ],
+      "contextHeader": {
+        "location": "TABLE 1",
+        "text": "InO (n = 22) | SC (n = 27) | P | InO (n = 16)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7983935/",
+        "location": "TABLE 1",
+        "text": "CR/CRi, n (% [95% CI]) | 16 (72.7 [49.8‐89.3]) | 15 (55.6 [35.3‐74.5]) | .1075 | 9 (56.3 [29.9‐80.3])"
+      }
+    },
+    {
+      "id": "33231879-1010-mrd",
+      "cohort": "p654-study1010-phpos-cr",
+      "kind": "reported-percentage",
+      "endpoint": "Minimal residual disease negativity among patients achieving CR/CRi (Study 1010 Ph+ ALL)",
+      "endpointType": "surrogate",
+      "population": "Study 1010 Ph+ relapsed or refractory ALL patients achieving CR/CRi on inotuzumab ozogamicin (n = 9)",
+      "groupBasis": "single-group",
+      "analysis": "post-hoc",
+      "assessment": "MRD negativity among patients achieving CR/CRi",
+      "groups": [
+        {
+          "group": "Inotuzumab ozogamicin",
+          "numerator": 9,
+          "denominator": 9,
+          "percent": 100.0,
+          "confidenceInterval": { "levelPercent": 95, "lower": 66.4, "upper": 100.0 }
+        }
+      ],
+      "context": {
+        "location": "TABLE 1 footnote a",
+        "text": "a Percentage of patients who achieved CR/CRi (16 InO patients and 15 SC patients in study 1022 and 9 patients in study 1010)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7983935/",
+        "location": "TABLE 1",
+        "text": "MRD negativity, n (% [95% CI]) a | 13 (81.3 [54.4‐96.0]) | 5 (33.3 [11.8‐61.6]) | .009 | 9 (100.0 [66.4‐100.0])"
+      }
+    },
+    {
+      "id": "33231879-1010-os-median",
+      "cohort": "p654-study1010-phpos",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival (Study 1010 Ph+ ALL)",
+      "endpointType": "clinical",
+      "population": "Study 1010 Ph+ relapsed or refractory ALL patients treated with inotuzumab ozogamicin (n = 16)",
+      "groupBasis": "single-group",
+      "analysis": "post-hoc",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Inotuzumab ozogamicin",
+          "n": 16,
+          "median": 7.4,
+          "confidenceInterval": { "levelPercent": 95, "lower": 4.3, "upper": 11.3 }
+        }
+      ],
+      "contextHeader": {
+        "location": "TABLE 1",
+        "text": "InO (n = 22) | SC (n = 27) | P | InO (n = 16)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7983935/",
+        "location": "TABLE 1, OS",
+        "text": "Median, mo (95% CI) | 8.7 (3.6‐14.1) | 8.4 (5.0‐14.3) |  | 7.4 (4.3‐11.3)"
+      }
+    },
+    {
+      "id": "33231879-1010-pfs-median",
+      "cohort": "p654-study1010-phpos",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival (Study 1010 Ph+ ALL)",
+      "endpointType": "clinical",
+      "population": "Study 1010 Ph+ relapsed or refractory ALL patients treated with inotuzumab ozogamicin (n = 16)",
+      "groupBasis": "single-group",
+      "analysis": "post-hoc",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Inotuzumab ozogamicin",
+          "n": 16,
+          "median": 4.4,
+          "confidenceInterval": { "levelPercent": 95, "lower": 1.8, "upper": 5.9 }
+        }
+      ],
+      "contextHeader": {
+        "location": "TABLE 1",
+        "text": "InO (n = 22) | SC (n = 27) | P | InO (n = 16)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7983935/",
+        "location": "TABLE 1, PFS",
+        "text": "Median, mo (95% CI) | 3.9 (2.1‐9.2) | 3.1 (1.1‐6.2) |  | 4.4 (1.8‐5.9)"
+      }
+    }
+  ],
+  "33326255": [
+    {
+      "id": "33326255-ghs-c3",
+      "cohort": "p654-maia-itt",
+      "kind": "continuous-summary",
+      "endpoint": "EORTC QLQ-C30 global health status score change from baseline at cycle 3",
+      "endpointType": "patient-reported",
+      "population": "MAIA ITT participants with transplant-ineligible newly diagnosed multiple myeloma (D-Rd n = 368, Rd n = 369)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "measure": "LS mean change from baseline in EORTC QLQ-C30 global health status score",
+      "measureUnit": "points",
+      "timepoint": "Cycle 3",
+      "nAnalysed": 737,
+      "followUp": { "statistic": "median", "value": 28.0, "unit": "months" },
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide and dexamethasone",
+          "summary": { "statistic": "model-estimate", "value": 4.5, "spread": { "type": "confidence-interval", "lower": 2.4, "upper": 6.6 } }
+        },
+        {
+          "group": "Lenalidomide and dexamethasone",
+          "summary": { "statistic": "model-estimate", "value": 1.5, "spread": { "type": "confidence-interval", "lower": -0.7, "upper": 3.7 } }
+        }
+      ],
+      "hypothesisTest": { "pValue": 0.0454, "relation": "equal" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078427/",
+        "location": "RESULTS › Treatment Effect on EORTC QLQ-C30 GHS Scores › ITT population",
+        "text": "EORTC QLQ-C30 GHS scores improved in both treatment groups across all time points (Fig 1A), with significantly greater improvement from baseline to cycle 3 in the D-Rd versus Rd group (4.5 [95% CI, 2.4 to 6.6] v 1.5 [95% CI, ‒0.7 to 3.7]; P = .0454)."
+      },
+      "context": {
+        "location": "PATIENTS AND METHODS › Statistical Analyses; RESULTS › Baseline Characteristics and PRO Compliance Rates",
+        "text": "The PRO analyses included patients in the intent-to-treat (ITT) population from the interim analysis (median follow-up: 28.0 months).15 … A total of 737 patients were randomly assigned to D-Rd (n = 368) or Rd (n = 369) (Appendix Fig A1, online only)."
+      }
+    },
+    {
+      "id": "33326255-ghs-ttimp",
+      "cohort": "p654-maia-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Time to EORTC QLQ-C30 global health status improvement",
+      "endpointType": "patient-reported",
+      "population": "MAIA ITT participants with transplant-ineligible newly diagnosed multiple myeloma (D-Rd n = 368, Rd n = 369)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "nAnalysed": 737,
+      "followUp": { "statistic": "median", "value": 28.0, "unit": "months" },
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide and dexamethasone",
+          "n": 368,
+          "median": 2.1,
+          "range": { "lower": 1.8, "upper": 27.4 }
+        },
+        {
+          "group": "Lenalidomide and dexamethasone",
+          "n": 369,
+          "median": 3.1,
+          "range": { "lower": 1.7, "upper": 27.0 }
+        }
+      ],
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078427/",
+        "location": "RESULTS › Treatment Effect on EORTC QLQ-C30 GHS Scores › ITT population",
+        "text": "Median time to GHS improvement was 1 month shorter with D-Rd (2.1 months; range, 1.8-27.4) than Rd (3.1 months; range, 1.7-27.0), and the median time to worsening was 1 month longer with D-Rd (22.5 months; range, 17.4-32.2) than Rd (21.1 months; range, 10.9-24.3), although these differences were not statistically significant."
+      },
+      "context": {
+        "location": "PATIENTS AND METHODS › Statistical Analyses; RESULTS › Baseline Characteristics and PRO Compliance Rates",
+        "text": "The PRO analyses included patients in the intent-to-treat (ITT) population from the interim analysis (median follow-up: 28.0 months).15 … A total of 737 patients were randomly assigned to D-Rd (n = 368) or Rd (n = 369) (Appendix Fig A1, online only)."
+      }
+    },
+    {
+      "id": "33326255-ghs-ttwors",
+      "cohort": "p654-maia-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Time to EORTC QLQ-C30 global health status worsening",
+      "endpointType": "patient-reported",
+      "population": "MAIA ITT participants with transplant-ineligible newly diagnosed multiple myeloma (D-Rd n = 368, Rd n = 369)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "nAnalysed": 737,
+      "followUp": { "statistic": "median", "value": 28.0, "unit": "months" },
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide and dexamethasone",
+          "n": 368,
+          "median": 22.5,
+          "range": { "lower": 17.4, "upper": 32.2 }
+        },
+        {
+          "group": "Lenalidomide and dexamethasone",
+          "n": 369,
+          "median": 21.1,
+          "range": { "lower": 10.9, "upper": 24.3 }
+        }
+      ],
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078427/",
+        "location": "RESULTS › Treatment Effect on EORTC QLQ-C30 GHS Scores › ITT population",
+        "text": "Median time to GHS improvement was 1 month shorter with D-Rd (2.1 months; range, 1.8-27.4) than Rd (3.1 months; range, 1.7-27.0), and the median time to worsening was 1 month longer with D-Rd (22.5 months; range, 17.4-32.2) than Rd (21.1 months; range, 10.9-24.3), although these differences were not statistically significant."
+      },
+      "context": {
+        "location": "PATIENTS AND METHODS › Statistical Analyses; RESULTS › Baseline Characteristics and PRO Compliance Rates",
+        "text": "The PRO analyses included patients in the intent-to-treat (ITT) population from the interim analysis (median follow-up: 28.0 months).15 … A total of 737 patients were randomly assigned to D-Rd (n = 368) or Rd (n = 369) (Appendix Fig A1, online only)."
+      }
+    },
+    {
+      "id": "33326255-pain-c3",
+      "cohort": "p654-maia-itt",
+      "kind": "continuous-summary",
+      "endpoint": "EORTC QLQ-C30 pain score change from baseline at cycle 3",
+      "endpointType": "patient-reported",
+      "population": "MAIA ITT participants with transplant-ineligible newly diagnosed multiple myeloma (D-Rd n = 368, Rd n = 369)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "measure": "LS mean change from baseline in EORTC QLQ-C30 pain score",
+      "measureUnit": "points",
+      "timepoint": "Cycle 3",
+      "nAnalysed": 737,
+      "followUp": { "statistic": "median", "value": 28.0, "unit": "months" },
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide and dexamethasone",
+          "summary": { "statistic": "model-estimate", "value": -17.9, "spread": { "type": "confidence-interval", "lower": -20.7, "upper": -15.0 } }
+        },
+        {
+          "group": "Lenalidomide and dexamethasone",
+          "summary": { "statistic": "model-estimate", "value": -11.0, "spread": { "type": "confidence-interval", "lower": -14.0, "upper": -8.1 } }
+        }
+      ],
+      "hypothesisTest": { "pValue": 0.0007, "relation": "equal" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078427/",
+        "location": "RESULTS › Treatment Effect on EORTC QLQ-C30 GHS Scores › ITT population",
+        "text": "A significantly greater reduction from baseline in pain scores was reported early (cycle 3) in the D-Rd (−17.9 [95% CI, −20.7 to −15.0]) versus Rd group (−11.0 [95% CI, −14.0 to −8.1]; P = .0007); the magnitude of change was generally sustained through cycle 12 (Fig 1B)."
+      },
+      "context": {
+        "location": "PATIENTS AND METHODS › Statistical Analyses; RESULTS › Baseline Characteristics and PRO Compliance Rates",
+        "text": "The PRO analyses included patients in the intent-to-treat (ITT) population from the interim analysis (median follow-up: 28.0 months).15 … A total of 737 patients were randomly assigned to D-Rd (n = 368) or Rd (n = 369) (Appendix Fig A1, online only)."
+      }
+    },
+    {
+      "id": "33326255-fatigue-imp",
+      "cohort": "p654-maia-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Meaningful improvement in EORTC QLQ-C30 fatigue score at any time on treatment",
+      "endpointType": "patient-reported",
+      "population": "MAIA ITT participants with transplant-ineligible newly diagnosed multiple myeloma (D-Rd n = 368, Rd n = 369)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Clinically meaningful improvement (>= 10 points) in EORTC QLQ-C30 fatigue score at any time during treatment",
+      "groups": [
+        { "group": "Daratumumab plus lenalidomide and dexamethasone", "percent": 62.2 },
+        { "group": "Lenalidomide and dexamethasone", "percent": 52 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078427/",
+        "location": "RESULTS › Treatment Effect on EORTC QLQ-C30 GHS Scores › ITT population",
+        "text": "Greater proportions of patients reported meaningful improvement with D-Rd compared with Rd in fatigue (62.2% v 52%) and physical functioning (49.7% v 40.9%)."
+      }
+    },
+    {
+      "id": "33326255-physfunc-imp",
+      "cohort": "p654-maia-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Meaningful improvement in EORTC QLQ-C30 physical functioning score at any time on treatment",
+      "endpointType": "patient-reported",
+      "population": "MAIA ITT participants with transplant-ineligible newly diagnosed multiple myeloma (D-Rd n = 368, Rd n = 369)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Clinically meaningful improvement (>= 10 points) in EORTC QLQ-C30 physical functioning score at any time during treatment",
+      "groups": [
+        { "group": "Daratumumab plus lenalidomide and dexamethasone", "percent": 49.7 },
+        { "group": "Lenalidomide and dexamethasone", "percent": 40.9 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078427/",
+        "location": "RESULTS › Treatment Effect on EORTC QLQ-C30 GHS Scores › ITT population",
+        "text": "Greater proportions of patients reported meaningful improvement with D-Rd compared with Rd in fatigue (62.2% v 52%) and physical functioning (49.7% v 40.9%)."
+      }
+    },
+    {
+      "id": "33326255-vas-c12",
+      "cohort": "p654-maia-itt",
+      "kind": "continuous-summary",
+      "endpoint": "EQ-5D-5L visual analog scale score change from baseline at cycle 12",
+      "endpointType": "patient-reported",
+      "population": "MAIA ITT participants with transplant-ineligible newly diagnosed multiple myeloma (D-Rd n = 368, Rd n = 369)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "measure": "LS mean change from baseline in EQ-5D-5L VAS score",
+      "measureUnit": "points",
+      "timepoint": "Cycle 12",
+      "nAnalysed": 737,
+      "followUp": { "statistic": "median", "value": 28.0, "unit": "months" },
+      "groups": [
+        {
+          "group": "Daratumumab plus lenalidomide and dexamethasone",
+          "summary": { "statistic": "model-estimate", "value": 10.1, "spread": { "type": "confidence-interval", "lower": 8.1, "upper": 12.1 } }
+        },
+        {
+          "group": "Lenalidomide and dexamethasone",
+          "summary": { "statistic": "model-estimate", "value": 4.9, "spread": { "type": "confidence-interval", "lower": 2.8, "upper": 7.0 } }
+        }
+      ],
+      "hypothesisTest": { "pValue": 0.0002, "relation": "equal" },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8078427/",
+        "location": "RESULTS › Treatment Effect on EQ-5D-5L VAS Scores › ITT population",
+        "text": "EQ-5D-5L VAS scores improved from baseline in both treatment groups (Fig 1C), with significantly greater improvement with D-Rd versus Rd at cycle 12 (10.1 [95% CI, 8.1 to 12.1] v 4.9 [95% CI, 2.8 to 7.0]; P = .0002)."
+      },
+      "context": {
+        "location": "PATIENTS AND METHODS › Statistical Analyses; RESULTS › Baseline Characteristics and PRO Compliance Rates",
+        "text": "The PRO analyses included patients in the intent-to-treat (ITT) population from the interim analysis (median follow-up: 28.0 months).15 … A total of 737 patients were randomly assigned to D-Rd (n = 368) or Rd (n = 369) (Appendix Fig A1, online only)."
+      }
+    }
+  ]
+}

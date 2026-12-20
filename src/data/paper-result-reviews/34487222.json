@@ -1,0 +1,39 @@
+{
+  "pmid": "34487222",
+  "reviewedBy": "Codex",
+  "endpoints": {
+    "Mini-Mental State Examination": {
+      "decision": "none"
+    },
+    "Attention test age-adjusted percentile": {
+      "decision": "none"
+    }
+  },
+  "groups": {
+    "Below median": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Day 6 blood glucose"
+    },
+    "Above median": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Day 6 blood glucose"
+    },
+    "Normal weight": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "Body mass index category"
+    },
+    "Overweight": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "Body mass index category"
+    },
+    "Obese": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "Body mass index category"
+    }
+  }
+}

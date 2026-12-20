@@ -1,0 +1,74 @@
+{
+  "pmid": "35960871",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Oral azacitidine": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "Oral-AZA",
+      "evidence": "patients were randomized 1:1 to receive Oral-AZA 300 mg or placebo once daily for 14 days of repeated 28-day treatment cycles.",
+      "drugIds": [
+        "azacitidine"
+      ]
+    },
+    "Placebo": {
+      "decision": "arm",
+      "record": "article",
+      "arm": "placebo",
+      "evidence": "patients were randomized 1:1 to receive Oral-AZA 300 mg or placebo once daily for 14 days of repeated 28-day treatment cycles."
+    },
+    "NPM1 mutated": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "NPM1 mutation status at diagnosis: NPM1 mut vs NPM1 wt | 0.624 | 0.469-0.829 | .001",
+      "biomarker": "NPM1"
+    },
+    "NPM1 wild type": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "NPM1 mutation status at diagnosis: NPM1 mut vs NPM1 wt | 0.624 | 0.469-0.829 | .001",
+      "biomarker": "NPM1"
+    },
+    "FLT3 mutated": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "FLT3 mutation status at diagnosis: FLT3 mut (ITD/TKD) vs FLT3 wt | 1.444 | 1.023-2.039 | .036",
+      "biomarker": "FLT3"
+    },
+    "FLT3 wild type": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "FLT3 mutation status at diagnosis: FLT3 mut (ITD/TKD) vs FLT3 wt | 1.444 | 1.023-2.039 | .036",
+      "biomarker": "FLT3"
+    },
+    "Poor cytogenetic risk": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Cytogenetic risk at diagnosis: poor vs intermediate | 1.853 | 1.376-2.495 | <.001"
+    },
+    "Intermediate cytogenetic risk": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "evidence": "Cytogenetic risk at diagnosis: poor vs intermediate | 1.853 | 1.376-2.495 | <.001"
+    },
+    "MRD positive": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "MRD status at screening: MRD + vs MRD – | 1.716 | 1.380-2.133 | <.001",
+      "biomarker": "MRD"
+    },
+    "MRD negative": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "evidence": "MRD status at screening: MRD + vs MRD – | 1.716 | 1.380-2.133 | <.001",
+      "biomarker": "MRD"
+    }
+  },
+  "endpoints": {
+    "Conversion to undetectable residual disease": {
+      "decision": "canonical",
+      "canonical": "mrd-negativity",
+      "evidence": "MRD response (conversion from MRD at baseline to no MRD on study)"
+    }
+  }
+}

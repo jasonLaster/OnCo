@@ -386,9 +386,28 @@ const additions: [claim: string, supporting: string, lines: EvidenceLine[]][] = 
   ["p150-cm214-os-itt-claim", "p150-cm214-os-itt", [
     stratum("p150-cm214-os-favourable", "Favourable IMDC risk at entry", { analysis: exploratory, immature }, "Reports at different times or with different methods can count the same participants."),
     stratum("cm214-os-hr-fav-2026", "IMDC favorable risk, reported as an exploratory population", { timeOrigin, subgroup, analysis: exploratory }, "Reports at different times or with different methods can count the same participants."),
+    stratum("31633185-ip-os-hr", "Japanese patients with IMDC intermediate/poor-risk advanced RCC", { timeOrigin, subgroup, analysis: exploratory }, "Small exploratory Japanese regional subgroup from CheckMate 214 extended follow-up."),
+    stratum("31633185-itt-os-hr", "Japanese intent-to-treat patients", { timeOrigin, subgroup, analysis: exploratory }, "Small exploratory Japanese regional subgroup from CheckMate 214 extended follow-up."),
   ]],
   ["p194-cm-inv-itt-claim", "p194-cm-inv-itt", [
     stratum("p194-cm-inv-fav", "Favourable IMDC risk", { subgroup, analysis: exploratory }),
+    stratum("31633185-ip-pfs-hr", "Japanese patients with IMDC intermediate/poor-risk advanced RCC", { subgroup, analysis: exploratory }, "Small exploratory Japanese regional subgroup with investigator-assessed progression."),
+    stratum("31633185-itt-pfs-hr", "Japanese intent-to-treat patients", { subgroup, analysis: exploratory }, "Small exploratory Japanese regional subgroup with investigator-assessed progression."),
+  ]],
+  ["rcc-1l-nivolumab-ipilimumab-os-intermediate-poor", "cm214-os-hr-ip-2026", [
+    stratum("31633185-ip-os-hr", "Japanese patients with IMDC intermediate/poor-risk advanced RCC", { subgroup, analysis: exploratory }, "Small exploratory Japanese regional subgroup from CheckMate 214 extended follow-up."),
+  ]],
+  ["p194-cm-pfs-ip-claim", "p194-cm-pfs-ip", [
+    stratum("31633185-ip-pfs-hr", "Japanese patients with IMDC intermediate/poor-risk advanced RCC", { subgroup, analysis: exploratory }, "Small exploratory Japanese regional subgroup with investigator-assessed progression."),
+  ]],
+  ["p194-cm-inv-ip-claim", "p194-cm-inv-ip", [
+    stratum("31633185-ip-pfs-hr", "Japanese patients with IMDC intermediate/poor-risk advanced RCC", { subgroup, analysis: exploratory }, "Small exploratory Japanese regional subgroup with investigator-assessed progression."),
+  ]],
+  ["35383908-ip-os-claim", "35383908-ip-os", [
+    stratum("31633185-ip-os-hr", "Japanese patients with IMDC intermediate/poor-risk advanced RCC", { timeOrigin, subgroup, analysis: exploratory }, "Small exploratory Japanese regional subgroup from CheckMate 214 extended follow-up."),
+  ]],
+  ["35383908-ip-pfs-claim", "35383908-ip-pfs", [
+    stratum("31633185-ip-pfs-hr", "Japanese patients with IMDC intermediate/poor-risk advanced RCC", { timeOrigin, subgroup, analysis: exploratory }, "Small exploratory Japanese regional subgroup with investigator-assessed progression."),
   ]],
 
   // dlbcl-treatment

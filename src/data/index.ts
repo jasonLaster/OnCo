@@ -134,6 +134,7 @@ import { trialOutcomePapers, trialOutcomeStudies } from "./papers-morpho-combi-i
 import { papersPool675, hd0801 } from "./papers-pool675-trials-2026-12-20";
 import { papersPool678, piscesTrial } from "./papers-pool678-trials-2026-12-20";
 import { papersPool679, trialsPool679 } from "./papers-pool679-trials-2026-12-20";
+import { papersPool680, trialsPool680 } from "./papers-pool680-trials-2026-12-20";
 import { pool665Papers, hlx04Trial } from "./papers-pool665-2026-12-20";
 import { pool627Papers, pool627Studies } from "./papers-pool627-2026-12-20";
 import { phaseThreeFollowUpPapers, tasukiTrial } from "./papers-phase-three-follow-up-2026-12-18";
@@ -896,6 +897,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...papersPool675, hd0801,
   ...papersPool678, piscesTrial,
   ...trialsPool679, ...papersPool679,
+  ...papersPool680, ...trialsPool680,
   ...pool665Papers, hlx04Trial,
   ...pool627Papers, ...pool627Studies,
   ...phaseThreeFollowUpPapers, tasukiTrial,
@@ -1468,6 +1470,8 @@ const RECORDS: EntityInput[] = RAW_INPUTS_DEDUPED.map((base) => {
     if (linked678.length) t = { ...t, keyPapers: [...(t.keyPapers ?? []), ...linked678.map(p => p.id)] };
     const linked679 = papersPool679.filter(p => p.trials?.includes(t.id) && !t.keyPapers?.includes(p.id));
     if (linked679.length) t = { ...t, keyPapers: [...(t.keyPapers ?? []), ...linked679.map(p => p.id)] };
+    const linked680 = papersPool680.filter(p => p.trials?.includes(t.id) && !t.keyPapers?.includes(p.id));
+    if (linked680.length) t = { ...t, keyPapers: [...(t.keyPapers ?? []), ...linked680.map(p => p.id)] };
     if (trialKeyPapersWave1[t.id]) t = { ...t, keyPapers: [...(t.keyPapers ?? []), ...trialKeyPapersWave1[t.id].filter((id) => !(t.keyPapers ?? []).includes(id))] };
     // Sponsors verified through the ClinicalTrials.gov lead-sponsor field by scripts/fetch-company-drugs.ts (wave 6).
     if (trialCompaniesWave6[t.id]) t = { ...t, companies: [...(t.companies ?? []), ...trialCompaniesWave6[t.id].filter((id) => !(t.companies ?? []).includes(id))] };

@@ -219,6 +219,7 @@ import { papersPool577 } from "./papers-cohorts-pool577-2026-12-19";
 import { papersPool581, trialsPool581 } from "./papers-ablation-pool581-2026-12-19";
 import { trialsPool587, papersPool587 } from "./papers-neovax-rcc-2026-12-19";
 import { papersPool583, trialsPool583 } from "./papers-trials-pool583-2026-12-19";
+import { papersPool591, linksPool591 } from "./papers-cell-therapy-fda-pool591-2026-12-19";
 import { papersWave82Pool457 } from "./papers-wave82-pool457";
 import { wave11BreastBackfillKeyPapers, wave11BreastBackfillPapers } from "./wave11-breast-backfill-papers";
 import { shasqiTechnologies, shasqiDrugs, shasqiTrials, shasqiPapers } from "./shasqi-depth";
@@ -854,6 +855,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...papersPool581, ...trialsPool581,
   ...trialsPool587, ...papersPool587,
   ...trialsPool583, ...papersPool583,
+  ...papersPool591,
   ...papersWave82Pool457,
   ...trialsPool502, ...papersPool502,
   rezorTrial, ...papersPool490,
@@ -1170,7 +1172,7 @@ const RECORDS: EntityInput[] = RAW_INPUTS_DEDUPED.map((base) => {
   const raw = withNewsweekRank(withCensusFillBacklinks(applyFulltextReview(supplemented)));
   // Paper pages written for DOIs a record cites in its external links by scripts/fetch-cited-papers.ts (wave 7): the
   // citing record, whatever its kind, gains the paper in `keyPapers`. Applied first so the kind-specific steps below see it.
-  const cited = [...(linksPool584[raw.id] ?? []), ...(citedPaperLinksWave7[raw.id] ?? []), ...(wave11BreastBackfillKeyPapers[raw.id] ?? [])];
+  const cited = [...(linksPool584[raw.id] ?? []), ...(linksPool591[raw.id] ?? []), ...(citedPaperLinksWave7[raw.id] ?? []), ...(wave11BreastBackfillKeyPapers[raw.id] ?? [])];
   let e: EntityInput = cited.length ? { ...raw, keyPapers: [...(raw.keyPapers ?? []), ...cited.filter((id) => !(raw.keyPapers ?? []).includes(id))] } : raw;
   const subjectArticles = articlesBySubject.get(e.id);
   if (subjectArticles) e = { ...e, subjectArticles: [...(e.subjectArticles ?? []), ...subjectArticles] };

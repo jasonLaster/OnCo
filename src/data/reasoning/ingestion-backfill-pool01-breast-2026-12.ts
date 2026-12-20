@@ -38,7 +38,7 @@ const arms: Record<string, Arm> = {
 type Line = NonNullable<ClaimInput["evidence"]>[number];
 type Row = [
   result: string, endpoint: Endpoint, kind: ClaimInput["kind"], inference: Line["inference"], arm: string,
-  statement: string, limit: string, notes?: Line["applicability"],
+  statement: string, limit: string, notes?: Line["applicability"], cited?: string,
 ];
 
 const hr_positive_cdk46: Row[] = [
@@ -136,7 +136,8 @@ const metastatic_hrpos: Row[] = [
   ["p01-tb01-pfs-12m", "progression-free-survival", "effect", "randomized-comparison", "tb", "At 12 months in TROPION-Breast01, 25.5% of patients given datopotamab deruxtecan and 14.6% given chemotherapy were progression-free on central review.", "Landmark estimates without intervals."],
   ["p01-tb01-pfs-events", "progression-free-survival", "rate", "randomized-comparison", "tb", "In TROPION-Breast01, a progression or death event was recorded for 212 of 365 patients on datopotamab deruxtecan and 235 of 367 on chemotherapy.", "Crude counts that ignore time."],
   ["p01-tb01-pfs-investigator-hr", "progression-free-survival", "effect", "randomized-comparison", "tb", "By investigator assessment in TROPION-Breast01, the hazard ratio for progression or death with datopotamab deruxtecan versus chemotherapy was 0.64 (95% CI 0.53 to 0.76).", "Investigators knew the treatment given."],
-  ["p01-tb01-os-hr-interim", "overall-survival", "effect", "randomized-comparison", "tb", "The interim TROPION-Breast01 analysis showed no established survival difference (hazard ratio 0.84, 95% CI 0.62 to 1.14).", "Immature data with an interval that includes no difference.", {"immature": "Interim analysis with immature survival data.", "imprecise": "The interval includes no difference."}],
+  // Head claim superseded by the final OS analysis in the FDA approval summary (PMID 40864501, pool 591) cites only the latest cut.
+  ["p01-tb01-os-hr-interim", "overall-survival", "effect", "randomized-comparison", "tb", "The final TROPION-Breast01 overall survival analysis showed no clear survival difference between datopotamab deruxtecan and investigator's choice of chemotherapy (hazard ratio 1.01, 95% CI 0.83 to 1.22).", "Open-label trial; the FDA approval summary does not state the overall survival time origin or median follow-up duration, and the confidence interval crosses no effect.", {"imprecise": "The interval includes no difference.", "timeOrigin": "The FDA approval summary does not state the overall survival time origin explicitly; the primary TROPION-Breast01 report measured survival from randomisation."}, "p591-tb01-os-hr-final"],
   ["p01-tb01-orr", "objective-response", "effect", "randomized-comparison", "tb", "In TROPION-Breast01, a confirmed response occurred in 133 of 365 patients on datopotamab deruxtecan and 84 of 367 on chemotherapy.", "Response is a surrogate, and the confidence about survival does not follow from it."],
   ["p01-tb01-orr-or", "objective-response", "effect", "randomized-comparison", "tb", "In TROPION-Breast01, the odds ratio for response with datopotamab deruxtecan versus chemotherapy was 1.95 (95% CI 1.41 to 2.71).", "Response is a surrogate end point."],
   ["p01-tb01-complete-response", "objective-response", "rate", "randomized-comparison", "tb", "In TROPION-Breast01, central review recorded a complete response in 2 of 365 patients on datopotamab deruxtecan and 0 of 367 on chemotherapy.", "A descriptive count of response categories."],
@@ -186,8 +187,9 @@ const UNTIMED = /-(orr|orr-or|complete-response|progressive-disease|disease-cont
 
 function compile(rows: Row[], cohorts: SliceAddition["cohorts"]): SliceAddition {
   const slice: SliceAddition = { cohorts, claims: [], bindings: [], defeaters: [] };
-  for (const [result, endpoint, kind, inference, arm, statement, limit, notes = {}] of rows) {
+  for (const [result, endpoint, kind, inference, arm, statement, limit, notes = {}, cited] of rows) {
     const id = result + "-claim";
+    const latest = cited ?? result;
     const { situation, ...treatment } = arms[arm];
     const timeOrigin = UNTIMED.test(result) ? undefined : origin(result, kind);
     slice.bindings.push({ result, population: situation, ...treatment, endpoint });
@@ -195,12 +197,12 @@ function compile(rows: Row[], cohorts: SliceAddition["cohorts"]): SliceAddition 
       id, kind, statement, situation,
       intervention: treatment.intervention, comparator: treatment.comparator, regimen: treatment.regimen,
       outcome: timeOrigin ? { endpoint, timeOrigin } : { endpoint },
-      evidence: [{ result, direction: "supports", inference, applicability: notes }],
+      evidence: [{ result: latest, direction: "supports", inference, applicability: notes }],
     });
     // A single-arm figure stays open: nothing in the article sets a comparison group beside it.
     slice.defeaters.push(inference === "single-arm"
-      ? { id: result + "-no-control", target: { claim: id }, basis: { result }, statement: "Read as a single-arm figure with no control arm. " + limit, kind: "undercutting", status: "open" }
-      : { id: result + "-limit", target: { claim: id }, basis: { result }, statement: limit, kind: "undercutting", status: "residual" });
+      ? { id: result + "-no-control", target: { claim: id }, basis: { result: latest }, statement: "Read as a single-arm figure with no control arm. " + limit, kind: "undercutting", status: "open" }
+      : { id: result + "-limit", target: { claim: id }, basis: { result: latest }, statement: limit, kind: "undercutting", status: "residual" });
   }
   return slice;
 }

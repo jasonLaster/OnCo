@@ -1,0 +1,1604 @@
+{
+  "40643985": [
+    {
+      "id": "40643985-dlt",
+      "cohort": "p598-novyi-all",
+      "kind": "observed-proportion",
+      "endpoint": "Dose-limiting toxicity (grade 3 injection-site abscess)",
+      "endpointType": "safety",
+      "population": "NCT03435952 phase Ib, all enrolled patients with advanced solid tumours across four dose levels",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Initial 6-week DLT window (data cutoff 30 June 2023)",
+      "adverseEventGrade": { "minimum": 3, "maximum": 3 },
+      "groups": [
+        { "group": "Pembrolizumab plus intratumoral C. novyi-NT", "numerator": 1, "denominator": 16 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12434394/",
+        "location": "Results › Safety evaluation",
+        "text": "All 16 patients enrolled across four dose levels were evaluable for safety and DLTs. Ten patients (63%) experienced at least one grade 1 or 2 TRAE, with only one patient experiencing a DLT of grade 3 abscess formation at the intratumoral injection site (Table 2)."
+      }
+    },
+    {
+      "id": "40643985-trae-g12",
+      "cohort": "p598-novyi-all",
+      "kind": "reported-percentage",
+      "endpoint": "At least one grade 1 or 2 treatment-related adverse event",
+      "endpointType": "safety",
+      "population": "NCT03435952 phase Ib, all enrolled patients with advanced solid tumours across four dose levels",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Safety evaluation through data cutoff 30 June 2023",
+      "adverseEventGrade": { "minimum": 1, "maximum": 2 },
+      "groups": [
+        { "group": "Pembrolizumab plus intratumoral C. novyi-NT", "percent": 63, "numerator": 10, "denominator": 16 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12434394/",
+        "location": "Results › Safety evaluation",
+        "text": "All 16 patients enrolled across four dose levels were evaluable for safety and DLTs. Ten patients (63%) experienced at least one grade 1 or 2 TRAE, with only one patient experiencing a DLT of grade 3 abscess formation at the intratumoral injection site (Table 2)."
+      }
+    },
+    {
+      "id": "40643985-sae",
+      "cohort": "p598-novyi-all",
+      "kind": "observed-proportion",
+      "endpoint": "Serious adverse events (any cause)",
+      "endpointType": "safety",
+      "population": "NCT03435952 phase Ib, all enrolled patients with advanced solid tumours across four dose levels",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Safety evaluation through data cutoff 30 June 2023",
+      "groups": [
+        { "group": "Pembrolizumab plus intratumoral C. novyi-NT", "numerator": 6, "denominator": 16 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12434394/",
+        "location": "Results › Safety evaluation",
+        "text": "Serious AEs (SAE) were reported in six patients, with one serious TRAE in dose level 4 linked to C. novyi-NT secondary to grade 3 abscess formation at the injection site, requiring hospitalization and medical intervention, which led to the only DLT observed in the study."
+      },
+      "context": {
+        "location": "Results › Safety evaluation",
+        "text": "All 16 patients enrolled across four dose levels were evaluable for safety and DLTs."
+      }
+    },
+    {
+      "id": "40643985-ae-disc",
+      "cohort": "p598-novyi-all",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment discontinuation due to treatment-related adverse event",
+      "endpointType": "safety",
+      "population": "NCT03435952 phase Ib, all enrolled patients with advanced solid tumours across four dose levels",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Safety evaluation through data cutoff 30 June 2023",
+      "adverseEventGrade": { "minimum": 2, "maximum": 2 },
+      "groups": [
+        { "group": "Pembrolizumab plus intratumoral C. novyi-NT", "numerator": 1, "denominator": 16 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12434394/",
+        "location": "Results › Safety evaluation",
+        "text": "Notably, only one patient discontinued the trial due to a TRAE secondary to grade 2 immune-related dermatitis from pembrolizumab, refractory to UV phototherapy and a topical steroid regimen."
+      },
+      "context": {
+        "location": "Results › Safety evaluation",
+        "text": "All 16 patients enrolled across four dose levels were evaluable for safety and DLTs."
+      }
+    },
+    {
+      "id": "40643985-orr",
+      "cohort": "p598-novyi-all",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed objective response rate (RECIST v1.1)",
+      "endpointType": "surrogate",
+      "population": "NCT03435952 phase Ib, all enrolled patients with advanced solid tumours across four dose levels",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "Best overall response by RECIST v1.1 through data cutoff 30 June 2023",
+      "groups": [
+        { "group": "Pembrolizumab plus intratumoral C. novyi-NT", "percent": 25, "denominator": 16 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12434394/",
+        "location": "Results › Efficacy",
+        "text": "Among the 16 patients, there were 3 (19%) partial responses (PR) and 1 (6%) complete response (CR). The confirmed ORR was 25%."
+      }
+    },
+    {
+      "id": "40643985-cr",
+      "cohort": "p598-novyi-all",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed complete response rate (RECIST v1.1)",
+      "endpointType": "surrogate",
+      "population": "NCT03435952 phase Ib, all enrolled patients with advanced solid tumours across four dose levels",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "Best overall response by RECIST v1.1 through data cutoff 30 June 2023",
+      "groups": [
+        { "group": "Pembrolizumab plus intratumoral C. novyi-NT", "percent": 6, "numerator": 1, "denominator": 16 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12434394/",
+        "location": "Results › Efficacy",
+        "text": "Among the 16 patients, there were 3 (19%) partial responses (PR) and 1 (6%) complete response (CR)."
+      }
+    },
+    {
+      "id": "40643985-injected-orr",
+      "cohort": "p598-novyi-all",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed objective response rate in injected lesions",
+      "endpointType": "surrogate",
+      "population": "NCT03435952 phase Ib, all enrolled patients with advanced solid tumours across four dose levels",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "Best response in injected lesion through data cutoff 30 June 2023",
+      "groups": [
+        { "group": "Pembrolizumab plus intratumoral C. novyi-NT", "percent": 19, "denominator": 16 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12434394/",
+        "location": "Results › Efficacy",
+        "text": "The median injected tumor size for all patients was 2.65 cm (range, 1–11) with the confirmed ORR in injected lesions at 19% with two PRs and one CR."
+      },
+      "context": {
+        "location": "Results › Efficacy",
+        "text": "All 16 patients enrolled across four dose levels were evaluable for efficacy (Supplementary Table S4)."
+      }
+    },
+    {
+      "id": "40643985-sd",
+      "cohort": "p598-novyi-all",
+      "kind": "reported-percentage",
+      "endpoint": "Stable disease in target lesions",
+      "endpointType": "surrogate",
+      "population": "NCT03435952 phase Ib, all enrolled patients with advanced solid tumours across four dose levels",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "Best overall response in target lesions through data cutoff 30 June 2023",
+      "groups": [
+        { "group": "Pembrolizumab plus intratumoral C. novyi-NT", "percent": 69, "numerator": 11, "denominator": 16 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12434394/",
+        "location": "Results › Efficacy",
+        "text": "Notably, 11 patients (69%) had stable disease in the target lesions, whereas nine patients (56%) had stable disease in the injected lesions as their best response."
+      },
+      "context": {
+        "location": "Results › Efficacy",
+        "text": "All 16 patients enrolled across four dose levels were evaluable for efficacy (Supplementary Table S4)."
+      }
+    },
+    {
+      "id": "40643985-dor",
+      "cohort": "p598-novyi-resp",
+      "kind": "median-time-to-event",
+      "endpoint": "Duration of response",
+      "endpointType": "surrogate",
+      "population": "NCT03435952 phase Ib, confirmed responders",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "nAnalysed": 4,
+      "timeOrigin": "first-response",
+      "unit": "months",
+      "estimator": "observed",
+      "groups": [
+        { "group": "Confirmed responders", "median": 10.93, "n": 4 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12434394/",
+        "location": "Results › Efficacy",
+        "text": "Among the responders, the median duration of response was 10.93 months (2.8–18.1 months), and one patient (25%) had prior ICI exposure."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The confirmed overall objective response rate of 25% was observed among four patients"
+      }
+    },
+    {
+      "id": "40643985-pfs-median",
+      "cohort": "p598-novyi-all",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "NCT03435952 phase Ib, all enrolled patients with advanced solid tumours across four dose levels",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "nAnalysed": 16,
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Pembrolizumab plus intratumoral C. novyi-NT",
+          "median": 3.6,
+          "confidenceInterval": { "levelPercent": 95, "lower": 2.1, "upper": 8.2 },
+          "n": 16
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12434394/",
+        "location": "Results › Efficacy",
+        "text": "The median PFS was 3.6 months (95% CI, 2.1–8.2)."
+      },
+      "context": {
+        "location": "Results › Efficacy; Patients and Methods › Statistical analysis",
+        "text": "All 16 patients enrolled across four dose levels were evaluable for efficacy (Supplementary Table S4). … Progression-free survival (PFS) was defined as the time from treatment start to progression or death, whichever occurred first, or the last follow-up."
+      }
+    },
+    {
+      "id": "40643985-pfs-3m",
+      "cohort": "p598-novyi-all",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival at 3 months",
+      "endpointType": "surrogate",
+      "population": "NCT03435952 phase Ib, all enrolled patients with advanced solid tumours across four dose levels",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "nAnalysed": 16,
+      "timeOrigin": "start-of-treatment",
+      "landmark": { "value": 3, "unit": "months" },
+      "estimand": "event-free",
+      "groups": [
+        { "group": "Pembrolizumab plus intratumoral C. novyi-NT", "percent": 56.2, "n": 16 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12434394/",
+        "location": "Results › Efficacy",
+        "text": "The median PFS rate at 3 months was 56.2%."
+      },
+      "context": {
+        "location": "Results › Efficacy; Patients and Methods › Statistical analysis",
+        "text": "All 16 patients enrolled across four dose levels were evaluable for efficacy (Supplementary Table S4). … Progression-free survival (PFS) was defined as the time from treatment start to progression or death, whichever occurred first, or the last follow-up."
+      }
+    },
+    {
+      "id": "40643985-os-median",
+      "cohort": "p598-novyi-all",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "NCT03435952 phase Ib, all enrolled patients with advanced solid tumours across four dose levels",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "nAnalysed": 16,
+      "nEvents": 9,
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Pembrolizumab plus intratumoral C. novyi-NT",
+          "median": 13.0,
+          "confidenceInterval": { "levelPercent": 95, "lower": 7.9, "upper": "not-reached" },
+          "n": 16
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12434394/",
+        "location": "Results › Efficacy",
+        "text": "The median OS was 13.0 months [95% confidence interval (CI), 7.9–not reached]."
+      },
+      "context": {
+        "location": "Results › Efficacy; Patients and Methods › Statistical analysis",
+        "text": "All 16 patients enrolled across four dose levels were evaluable for efficacy (Supplementary Table S4). … At the time of data cutoff on June 30, 2023, five patients (31%) remained alive, whereas nine patients (56%) had died, and two patients had unknown survival status with no further patients remaining in the trial. … Overall survival (OS) was defined as the time from treatment start to death or the last follow-up."
+      }
+    },
+    {
+      "id": "40643985-os-12m",
+      "cohort": "p598-novyi-all",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival at 12 months",
+      "endpointType": "clinical",
+      "population": "NCT03435952 phase Ib, all enrolled patients with advanced solid tumours across four dose levels",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "nAnalysed": 16,
+      "nEvents": 9,
+      "timeOrigin": "start-of-treatment",
+      "landmark": { "value": 12, "unit": "months" },
+      "estimand": "event-free",
+      "groups": [
+        { "group": "Pembrolizumab plus intratumoral C. novyi-NT", "percent": 53.4, "n": 16 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12434394/",
+        "location": "Results › Efficacy",
+        "text": "The median OS rate at 12 months was 53.4%."
+      },
+      "context": {
+        "location": "Results › Efficacy; Patients and Methods › Statistical analysis",
+        "text": "All 16 patients enrolled across four dose levels were evaluable for efficacy (Supplementary Table S4). … At the time of data cutoff on June 30, 2023, five patients (31%) remained alive, whereas nine patients (56%) had died, and two patients had unknown survival status with no further patients remaining in the trial. … Overall survival (OS) was defined as the time from treatment start to death or the last follow-up."
+      }
+    }
+  ],
+  "40471518": [
+    {
+      "id": "40471518-dlt-dl1",
+      "cohort": "p598-geda-p1",
+      "kind": "observed-proportion",
+      "endpoint": "Dose-limiting toxicity at dose level 1 (grade 3 neutropenia)",
+      "endpointType": "safety",
+      "population": "BTCRC-BRE18-337 phase I dose level 1 (talazoparib 0.75 mg daily plus gedatolisib 180 mg weekly)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Cycle 1 DLT observation window",
+      "adverseEventGrade": { "minimum": 3, "maximum": 3 },
+      "groups": [
+        { "group": "Dose level 1", "numerator": 1, "denominator": 6 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208992/",
+        "location": "Results › Phase I/dose escalation",
+        "text": "There was 1 DLT of grade 3 neutropenia at dose level 1."
+      },
+      "context": {
+        "location": "Results › Phase I/dose escalation",
+        "text": "There were 6 patients enrolled to dose level 1 and received intended treatment."
+      }
+    },
+    {
+      "id": "40471518-dlt-dl2",
+      "cohort": "p598-geda-p1",
+      "kind": "event-count",
+      "endpoint": "Dose-limiting toxicity at dose level 2 (thrombocytopenia)",
+      "endpointType": "safety",
+      "population": "BTCRC-BRE18-337 phase I dose level 2 (talazoparib 1 mg daily plus gedatolisib 180 mg weekly; 8 enrolled, 2 replaced for early progression)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "nAnalysed": 8,
+      "groups": [
+        { "group": "Dose level 2", "events": 1 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208992/",
+        "location": "Results › Phase I/dose escalation",
+        "text": "There were 8 patients enrolled to dose level 2 as 2 patients experienced progression before the DLT period was over and thus were classified as inevaluable per protocol and replaced. There was 1 DLT of thrombocytopenia at dose level 2."
+      }
+    },
+    {
+      "id": "40471518-g4-p1",
+      "cohort": "p598-geda-p1",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 4 adverse events outside the DLT window in phase I",
+      "endpointType": "safety",
+      "population": "BTCRC-BRE18-337 phase I safety run-in",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Phase I safety run-in outside cycle 1 DLT window",
+      "adverseEventGrade": { "minimum": 4, "maximum": 4 },
+      "groups": [
+        { "group": "Phase I safety run-in", "numerator": 3, "denominator": 14 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208992/",
+        "location": "Results › Phase I/dose escalation",
+        "text": "Three patients experienced grade 4 AEs (2 thrombocytopenia and 1 lymphopenia), which were outside the DLT window."
+      },
+      "context": {
+        "location": "Results › Patients",
+        "text": "From 06/05/19–05/03/21, the safety run-in enrolled 14 female patients."
+      }
+    },
+    {
+      "id": "40471518-pneumonitis-g3",
+      "cohort": "p598-geda-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 pneumonitis attributed to gedatolisib",
+      "endpointType": "safety",
+      "population": "BTCRC-BRE18-337 safety population (phase I and II)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "All phase I and II patients receiving at least one dose",
+      "adverseEventGrade": { "minimum": 3, "maximum": 3 },
+      "groups": [
+        { "group": "Gedatolisib plus talazoparib", "numerator": 2, "denominator": 33 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208992/",
+        "location": "Results › Safety",
+        "text": "There were 2 patients who experienced grade 3 pneumonitis. One of those patients was categorized as experiencing a serious AE (SAE) requiring hospitalization. Both patients who developed grade 3 pneumonitis discontinued study therapy due to this AE, and both instances were attributed to gedatolisib."
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Most common AE | All grades (n = 33) | Grade 1 | Grade 2 | Grade 3 | Grade 4"
+      }
+    },
+    {
+      "id": "40471518-ae-disc",
+      "cohort": "p598-geda-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment discontinuation due to grade 3 adverse events",
+      "endpointType": "safety",
+      "population": "BTCRC-BRE18-337 safety population (phase I and II)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "All phase I and II patients receiving at least one dose",
+      "adverseEventGrade": { "minimum": 3, "maximum": 3 },
+      "groups": [
+        { "group": "Gedatolisib plus talazoparib", "numerator": 4, "denominator": 33 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208992/",
+        "location": "Results › Safety",
+        "text": "Four patients discontinued study therapy due to grade 3 AEs of mucositis, pneumonitis, fatigue, and neutropenia."
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Most common AE | All grades (n = 33) | Grade 1 | Grade 2 | Grade 3 | Grade 4"
+      }
+    },
+    {
+      "id": "40471518-anaemia",
+      "cohort": "p598-geda-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-emergent anaemia (any grade)",
+      "endpointType": "safety",
+      "population": "BTCRC-BRE18-337 safety population (phase I and II)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "All phase I and II patients receiving at least one dose (CTCAE v5)",
+      "groups": [
+        { "group": "Gedatolisib plus talazoparib", "percent": 70, "numerator": 23, "denominator": 33 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208992/",
+        "location": "Table 2, Anemia",
+        "text": "Anemia | 23 (70%) | 6 (26%) | 8 (35%) | 8 (35%) | 1 (4%)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Most common AE | All grades (n = 33) | Grade 1 | Grade 2 | Grade 3 | Grade 4"
+      }
+    },
+    {
+      "id": "40471518-fatigue",
+      "cohort": "p598-geda-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-emergent fatigue (any grade)",
+      "endpointType": "safety",
+      "population": "BTCRC-BRE18-337 safety population (phase I and II)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "All phase I and II patients receiving at least one dose (CTCAE v5)",
+      "groups": [
+        { "group": "Gedatolisib plus talazoparib", "percent": 70, "numerator": 23, "denominator": 33 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208992/",
+        "location": "Table 2, Fatigue",
+        "text": "Fatigue | 23 (70%) | 12 (52%) | 6 (26%) | 5 (22%) | 0"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Most common AE | All grades (n = 33) | Grade 1 | Grade 2 | Grade 3 | Grade 4"
+      }
+    },
+    {
+      "id": "40471518-mucositis",
+      "cohort": "p598-geda-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-emergent oral mucositis (any grade)",
+      "endpointType": "safety",
+      "population": "BTCRC-BRE18-337 safety population (phase I and II)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "All phase I and II patients receiving at least one dose (CTCAE v5)",
+      "groups": [
+        { "group": "Gedatolisib plus talazoparib", "percent": 64, "numerator": 21, "denominator": 33 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208992/",
+        "location": "Table 2, Oral mucositis",
+        "text": "Oral mucositis | 21 (64%) | 8 (38%) | 11 (52%) | 2 (10%) | 0"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Most common AE | All grades (n = 33) | Grade 1 | Grade 2 | Grade 3 | Grade 4"
+      }
+    },
+    {
+      "id": "40471518-hyperglycaemia",
+      "cohort": "p598-geda-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-emergent hyperglycaemia (any grade)",
+      "endpointType": "safety",
+      "population": "BTCRC-BRE18-337 safety population (phase I and II)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "All phase I and II patients receiving at least one dose (CTCAE v5)",
+      "groups": [
+        { "group": "Gedatolisib plus talazoparib", "percent": 27, "numerator": 9, "denominator": 33 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208992/",
+        "location": "Table 2, Hyperglycemia",
+        "text": "Hyperglycemia | 9 (27%) | 8 (89%) | 0 | 1 (11%) | 0"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Most common AE | All grades (n = 33) | Grade 1 | Grade 2 | Grade 3 | Grade 4"
+      }
+    },
+    {
+      "id": "40471518-orr-p2",
+      "cohort": "p598-geda-p2-wt",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed objective response rate in phase II BRCA1/2 wild-type or unknown mTNBC",
+      "endpointType": "surrogate",
+      "population": "BTCRC-BRE18-337 phase II BRCA1/2 wild-type or unknown metastatic triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "assessment": "Best confirmed response (prespecified efficacy threshold 20%, recommendation boundary >= 4/17)",
+      "groups": [
+        {
+          "group": "Gedatolisib plus talazoparib",
+          "percent": 12,
+          "numerator": 2,
+          "denominator": 17
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208992/",
+        "location": "Results › Efficacy",
+        "text": "The ORR in the phase II cohort (excluding the 2 patients with a gBRCA2 m) was 12% (95% CI 0.01, 0.36) with 2/17 patients achieving PR."
+      }
+    },
+    {
+      "id": "40471518-cbr16",
+      "cohort": "p598-geda-p2-wt",
+      "kind": "reported-percentage",
+      "endpoint": "Clinical benefit rate at 16 weeks (CR, PR, or SD)",
+      "endpointType": "surrogate",
+      "population": "BTCRC-BRE18-337 phase II BRCA1/2 wild-type or unknown metastatic triple-negative breast cancer",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "16-week clinical benefit rate",
+      "groups": [
+        { "group": "Gedatolisib plus talazoparib", "percent": 23.5, "denominator": 17 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208992/",
+        "location": "Results › Efficacy",
+        "text": "An additional 6 patients (35%) attained SD, with a CBR at 16 weeks of 23.5%."
+      },
+      "context": {
+        "location": "Results › Efficacy",
+        "text": "The ORR in the phase II cohort (excluding the 2 patients with a gBRCA2 m) was 12% (95% CI 0.01, 0.36) with 2/17 patients achieving PR."
+      }
+    },
+    {
+      "id": "40471518-pfs-p2",
+      "cohort": "p598-geda-p2-all",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "BTCRC-BRE18-337 all phase II patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 19,
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Gedatolisib plus talazoparib",
+          "median": 2.5,
+          "confidenceInterval": { "levelPercent": 95, "lower": 1.71, "upper": 9.89 },
+          "n": 19
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208992/",
+        "location": "Results › Efficacy",
+        "text": "Including all phase II patients, the median PFS was approximately 2.5 months (95% CI 1.71, 9.89) and median OS was approximately 7 months (95% CI 4.3, NA)."
+      },
+      "context": {
+        "location": "Results › Patients; Methods › Study design and oversight",
+        "text": "The phase II cohorts enrolled 19 female patients from 08/06/21–10/04/22 … PFS was defined as time from the date of treatment initiation to the date of recurrence or death from any cause whichever occurred first."
+      }
+    },
+    {
+      "id": "40471518-os-p2",
+      "cohort": "p598-geda-p2-all",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "BTCRC-BRE18-337 all phase II patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 19,
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Gedatolisib plus talazoparib",
+          "median": 7,
+          "confidenceInterval": { "levelPercent": 95, "lower": 4.3, "upper": "not-estimable" },
+          "n": 19
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208992/",
+        "location": "Results › Efficacy",
+        "text": "Including all phase II patients, the median PFS was approximately 2.5 months (95% CI 1.71, 9.89) and median OS was approximately 7 months (95% CI 4.3, NA). The upper bound of median OS 95% CI was not estimable due to limited follow-up duration."
+      },
+      "context": {
+        "location": "Results › Patients; Methods › Study design and oversight",
+        "text": "The phase II cohorts enrolled 19 female patients from 08/06/21–10/04/22 … OS was defined by the date of treatment initiation to date of death from any cause."
+      }
+    },
+    {
+      "id": "40471518-gis-test",
+      "cohort": "p598-geda-p2-gis",
+      "kind": "comparison-test",
+      "endpoint": "Response (PR or CBR16) by genomic instability score (high >= 33 vs low < 33)",
+      "endpointType": "biomarker",
+      "population": "BTCRC-BRE18-337 phase II BRCA1/2 wild-type patients with available tumour tissue",
+      "groupBasis": "measured-characteristic",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 16,
+      "groups": ["High GIS (>= 33)", "Low GIS (< 33)"],
+      "referenceGroup": "Low GIS (< 33)",
+      "hypothesisTest": {
+        "test": "Fisher exact test",
+        "pValue": 0.63,
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12208992/",
+        "location": "Results › Correlatives",
+        "text": "Response was analyzed by GIS, using a cutoff of ≥ 33 as high GIS (Fig. 3 and Table S3 in Supplementary). Patients with a known gBRCA1/2 m were not included in this analysis, and 1 patient did not have available tissue at the time of analysis. Fisher exact test was performed, and there was no statistically significant difference in response (PR or CBR16) based on GIS (p = 0.63)."
+      },
+      "context": {
+        "location": "Results › Correlatives",
+        "text": "Of the 17 patients in the phase II cohort, 6 had a clinically significant mutation"
+      }
+    }
+  ],
+  "40300087": [
+    {
+      "id": "40300087-orr-16w",
+      "cohort": "p598-bracelet-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate at 16 weeks (RECIST v1.1)",
+      "endpointType": "surrogate",
+      "population": "BRACELET-01/PrE0113 randomised patients with HR+/HER2- metastatic breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Investigator-assessed RECIST 1.1 response at 16 weeks (formal between-arm statistical comparison not planned)",
+      "groups": [
+        {
+          "group": "Paclitaxel",
+          "percent": 20,
+          "numerator": 3,
+          "denominator": 15,
+          "confidenceInterval": { "levelPercent": 95, "lower": 4, "upper": 48 }
+        },
+        {
+          "group": "Paclitaxel plus pelareorep",
+          "percent": 31,
+          "numerator": 5,
+          "denominator": 16,
+          "confidenceInterval": { "levelPercent": 95, "lower": 11, "upper": 59 }
+        },
+        {
+          "group": "Paclitaxel plus pelareorep plus avelumab",
+          "percent": 14,
+          "numerator": 2,
+          "denominator": 14,
+          "confidenceInterval": { "levelPercent": 95, "lower": 2, "upper": 43 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12209820/",
+        "location": "Table 2, Objective response (CR + PR)",
+        "text": "Objective response (CR + PR) | 3 (20%) (95% CI, 4%–48%) | 5 (31%) (95% CI, 11%–59%) | 2 (14%) (95% CI, 2%–43%)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Response | Pac (n = 15) | Pac + Pel (n = 16) | Pac + Pel + Ave (n = 14)"
+      }
+    },
+    {
+      "id": "40300087-dcr-16w",
+      "cohort": "p598-bracelet-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Disease control rate at 16 weeks (CR + PR + SD)",
+      "endpointType": "surrogate",
+      "population": "BRACELET-01/PrE0113 randomised patients with HR+/HER2- metastatic breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "assessment": "Investigator-assessed RECIST 1.1 disease control at 16 weeks",
+      "groups": [
+        {
+          "group": "Paclitaxel",
+          "percent": 47,
+          "numerator": 7,
+          "denominator": 15,
+          "confidenceInterval": { "levelPercent": 95, "lower": 21, "upper": 73 }
+        },
+        {
+          "group": "Paclitaxel plus pelareorep",
+          "percent": 62,
+          "numerator": 10,
+          "denominator": 16,
+          "confidenceInterval": { "levelPercent": 95, "lower": 35, "upper": 85 }
+        },
+        {
+          "group": "Paclitaxel plus pelareorep plus avelumab",
+          "percent": 64,
+          "numerator": 9,
+          "denominator": 14,
+          "confidenceInterval": { "levelPercent": 95, "lower": 35, "upper": 87 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12209820/",
+        "location": "Table 2, Disease control (CR + PR + SD)",
+        "text": "Disease control (CR + PR + SD) | 7 (47%) (95% CI, 21%–73%) | 10 (62%) (95% CI, 35%–85%) | 9 (64%) (95% CI, 35%–87%)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Response | Pac (n = 15) | Pac + Pel (n = 16) | Pac + Pel + Ave (n = 14)"
+      }
+    },
+    {
+      "id": "40300087-pfs-6m",
+      "cohort": "p598-bracelet-itt",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival at 6 months",
+      "endpointType": "surrogate",
+      "population": "BRACELET-01/PrE0113 randomised patients with HR+/HER2- metastatic breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 45,
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "median", "value": 14, "unit": "months" },
+      "landmark": { "value": 6, "unit": "months" },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "Paclitaxel",
+          "percent": 60,
+          "n": 15,
+          "confidenceInterval": { "levelPercent": 95, "lower": 24, "upper": 83 }
+        },
+        {
+          "group": "Paclitaxel plus pelareorep",
+          "percent": 92,
+          "n": 16,
+          "confidenceInterval": { "levelPercent": 95, "lower": 57, "upper": 99 }
+        },
+        {
+          "group": "Paclitaxel plus pelareorep plus avelumab",
+          "percent": 48,
+          "n": 14,
+          "confidenceInterval": { "levelPercent": 95, "lower": 14, "upper": 76 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12209820/",
+        "location": "Table 3, 6-month PFS",
+        "text": "6-month PFS | 60% (95% CI, 24–83) | 92% (95% CI, 57–99) | 48% (95% CI, 14–76)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Pac (n = 15) | Pac/Pel (n = 16) | Pac/Pel/Ave (n = 14)"
+      },
+      "context": {
+        "location": "Results; Patients and Methods › Statistical considerations",
+        "text": "Forty-five patients started protocol therapy … 44 patients had discontinued treatment as of the data cutoff date (August 2024, median follow-up 14 months) … PFS was defined as the time from randomization to the first documented disease progression per RECIST v1.1 or death from any cause, whichever occurs first."
+      }
+    },
+    {
+      "id": "40300087-pfs-median",
+      "cohort": "p598-bracelet-itt",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "population": "BRACELET-01/PrE0113 randomised patients with HR+/HER2- metastatic breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 45,
+      "timeOrigin": "randomization",
+      "followUp": { "statistic": "median", "value": 14, "unit": "months" },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Paclitaxel",
+          "median": 6.4,
+          "n": 15,
+          "confidenceInterval": { "levelPercent": 95, "lower": 2.0, "upper": "not-reached" }
+        },
+        {
+          "group": "Paclitaxel plus pelareorep",
+          "median": 12.1,
+          "n": 16,
+          "confidenceInterval": { "levelPercent": 95, "lower": 6.5, "upper": 24.8 }
+        },
+        {
+          "group": "Paclitaxel plus pelareorep plus avelumab",
+          "median": 5.8,
+          "n": 14,
+          "confidenceInterval": { "levelPercent": 95, "lower": 3.5, "upper": 9.4 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12209820/",
+        "location": "Results",
+        "text": "The median PFS was 6.4 months (95% CI, 2.0, not reached), 12.1 months (95% CI, 6.5–24.8), and 5.8 months (95% CI, 3.5–9,4) in the Pac, Pac/Pel, and Pac/Pel/Ave arms, respectively."
+      },
+      "context": {
+        "location": "Results; Table 3",
+        "text": "Among the 48 patients enrolled, three patients were randomized to the safety run-in, 15 to Pac, 16 to Pel/Pac, and 14 to Pac/Pel/Ave. Forty-five patients started protocol therapy … (August 2024, median follow-up 14 months) … 5.8 (95% CI, 3.5–9.4)"
+      },
+      "sourceConflict": {
+        "location": "Table 3, Median PFS (months)",
+        "text": "Median PFS (months) | 6.4 (95% CI, 2.0–0.0) | 12.1 (95% CI, 6.5–24.8) | 5.8 (95% CI, 3.5–9.4)",
+        "note": "Table 3 misprints the paclitaxel upper 95% CI bound as 0.0 instead of not reached as reported in the Results text; Results text misprints 9.4 as 9,4."
+      }
+    },
+    {
+      "id": "40300087-pel-disc",
+      "cohort": "p598-bracelet-pel",
+      "kind": "reported-percentage",
+      "endpoint": "Discontinuation of pelareorep due to adverse events",
+      "endpointType": "safety",
+      "population": "BRACELET-01/PrE0113 patients assigned to pelareorep who started protocol therapy (Pac/Pel and Pac/Pel/Ave including run-in)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Through August 2024 data cutoff (median follow-up 14 months)",
+      "groups": [
+        { "group": "Pelareorep-containing arms", "percent": 33, "numerator": 11, "denominator": 33 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12209820/",
+        "location": "Results",
+        "text": "Eleven of the 33 (33%) patients assigned to receive Pel discontinued the drug due to adverse events and nine of 33 (27%) due to a Pel-related adverse event."
+      }
+    },
+    {
+      "id": "40300087-ave-disc",
+      "cohort": "p598-bracelet-ave",
+      "kind": "reported-percentage",
+      "endpoint": "Discontinuation of avelumab due to avelumab-related adverse events",
+      "endpointType": "safety",
+      "population": "BRACELET-01/PrE0113 patients assigned to avelumab who started protocol therapy (Pac/Pel/Ave including run-in)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Through August 2024 data cutoff (median follow-up 14 months)",
+      "groups": [
+        { "group": "Paclitaxel plus pelareorep plus avelumab", "percent": 29, "numerator": 5, "denominator": 17 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12209820/",
+        "location": "Results",
+        "text": "Five of the 17 (29%) assigned to receive Ave discontinued the drug due to an Ave-related adverse event."
+      }
+    },
+    {
+      "id": "40300087-irr",
+      "cohort": "p598-bracelet-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Infusion-related reaction (any grade)",
+      "endpointType": "safety",
+      "population": "BRACELET-01/PrE0113 safety population (all patients who started protocol therapy)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-related adverse events (CTCAE v5.0) through August 2024 data cutoff",
+      "groups": [
+        { "group": "Paclitaxel", "percent": 8, "numerator": 1, "denominator": 12 },
+        { "group": "Paclitaxel plus pelareorep", "percent": 19, "numerator": 3, "denominator": 16 },
+        { "group": "Paclitaxel plus pelareorep plus avelumab", "percent": 53, "numerator": 9, "denominator": 17 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12209820/",
+        "location": "Table 4, Infusion-related reaction",
+        "text": "Infusion-related reaction | 1 (8%) | 0 (0%) | 3 (19%) | 0 (0%) | 9 (53%) | 1 (6%)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Adverse event grade | Pac (n = 12) | Pac/Pel (n = 16) | Pac/Pel/Ave (n = 17)"
+      }
+    },
+    {
+      "id": "40300087-pyrexia",
+      "cohort": "p598-bracelet-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Pyrexia (any grade)",
+      "endpointType": "safety",
+      "population": "BRACELET-01/PrE0113 safety population (all patients who started protocol therapy)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-related adverse events (CTCAE v5.0) through August 2024 data cutoff",
+      "groups": [
+        { "group": "Paclitaxel", "percent": 0, "numerator": 0, "denominator": 12 },
+        { "group": "Paclitaxel plus pelareorep", "percent": 50, "numerator": 8, "denominator": 16 },
+        { "group": "Paclitaxel plus pelareorep plus avelumab", "percent": 65, "numerator": 11, "denominator": 17 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12209820/",
+        "location": "Table 4, Pyrexia",
+        "text": "Pyrexia | 0 (0%) | 0 (0%) | 8 (50%) | 1 (6%) | 11 (65%) | 0 (0%)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Adverse event grade | Pac (n = 12) | Pac/Pel (n = 16) | Pac/Pel/Ave (n = 17)"
+      }
+    },
+    {
+      "id": "40300087-neutropenia-g3",
+      "cohort": "p598-bracelet-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher neutropenia",
+      "endpointType": "safety",
+      "population": "BRACELET-01/PrE0113 safety population (all patients who started protocol therapy)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-related adverse events (CTCAE v5.0) through August 2024 data cutoff",
+      "adverseEventGrade": { "minimum": 3 },
+      "groups": [
+        { "group": "Paclitaxel", "percent": 8, "numerator": 1, "denominator": 12 },
+        { "group": "Paclitaxel plus pelareorep", "percent": 19, "numerator": 3, "denominator": 16 },
+        { "group": "Paclitaxel plus pelareorep plus avelumab", "percent": 35, "numerator": 6, "denominator": 17 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12209820/",
+        "location": "Table 4, Neutropenia",
+        "text": "Neutropenia | 3 (25%) | 1 (8%) | 5 (31%) | 3 (19%) | 11 (65%) | 6 a (35%)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Adverse event grade | Pac (n = 12) | Pac/Pel (n = 16) | Pac/Pel/Ave (n = 17)"
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "Neutropenia was higher in patients receiving Pac/Pel (5/16, 31%) and Pac/Pel/Ave (10/17, 59%) compared with Pac (3/12, 25%), and two patients (2/17, 12%) in the Pac/Pel/Ave arm developed febrile neutropenia.",
+        "note": "Results text reports any-grade neutropenia in Pac/Pel/Ave as 10/17 (59%), whereas Table 4 prints 11 (65%)."
+      }
+    },
+    {
+      "id": "40300087-fatigue-g3",
+      "cohort": "p598-bracelet-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher fatigue",
+      "endpointType": "safety",
+      "population": "BRACELET-01/PrE0113 safety population (all patients who started protocol therapy)",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Treatment-related adverse events (CTCAE v5.0) through August 2024 data cutoff",
+      "adverseEventGrade": { "minimum": 3 },
+      "groups": [
+        { "group": "Paclitaxel", "percent": 0, "numerator": 0, "denominator": 12 },
+        { "group": "Paclitaxel plus pelareorep", "percent": 19, "numerator": 3, "denominator": 16 },
+        { "group": "Paclitaxel plus pelareorep plus avelumab", "percent": 6, "numerator": 1, "denominator": 17 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12209820/",
+        "location": "Table 4, Fatigue",
+        "text": "Fatigue | 5 (42%) | 0 (0%) | 12 (75%) | 3 (19%) | 9 (53%) | 1 (6%)"
+      },
+      "contextHeader": {
+        "location": "Table 4",
+        "text": "Adverse event grade | Pac (n = 12) | Pac/Pel (n = 16) | Pac/Pel/Ave (n = 17)"
+      }
+    }
+  ],
+  "40205198": [
+    {
+      "id": "40205198-teae-g3",
+      "cohort": "p598-ima203-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-emergent adverse events (any)",
+      "endpointType": "safety",
+      "population": "IMA203-101 safety analysis set (started lymphodepletion)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Interim analysis through data cutoff 4 July 2023",
+      "adverseEventGrade": { "minimum": 3 },
+      "groups": [
+        { "group": "IMA203 monotherapy safety set", "percent": 100.0, "numerator": 41, "denominator": 41 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283372/",
+        "location": "Table 2, Patient with any AE",
+        "text": "Patient with any AE | 41 | 100.0 | 41 | 100.0"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "MedDRA system organ class | All grades | ≥Grade 3"
+      }
+    },
+    {
+      "id": "40205198-crs-any",
+      "cohort": "p598-ima203-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Cytokine release syndrome (any grade)",
+      "endpointType": "safety",
+      "population": "IMA203-101 safety analysis set (started lymphodepletion)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Interim analysis through data cutoff 4 July 2023",
+      "groups": [
+        { "group": "IMA203 monotherapy safety set", "percent": 92.7, "numerator": 38, "denominator": 41 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283372/",
+        "location": "Table 2, CRS",
+        "text": "CRS a | 38 | 92.7 | 2 | 4.9"
+      },
+      "context": {
+        "location": "Results › Primary endpoint: safety",
+        "text": "Safety analysis comprised 41 patients who received at least one dose of lymphodepletion, including one patient not receiving IMA203 due to an intercurrent infection."
+      }
+    },
+    {
+      "id": "40205198-crs-g3",
+      "cohort": "p598-ima203-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher cytokine release syndrome",
+      "endpointType": "safety",
+      "population": "IMA203-101 safety analysis set (started lymphodepletion)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Interim analysis through data cutoff 4 July 2023",
+      "adverseEventGrade": { "minimum": 3 },
+      "groups": [
+        { "group": "IMA203 monotherapy safety set", "percent": 4.9, "numerator": 2, "denominator": 41 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283372/",
+        "location": "Table 2, CRS",
+        "text": "CRS a | 38 | 92.7 | 2 | 4.9"
+      },
+      "context": {
+        "location": "Results › Primary endpoint: safety",
+        "text": "Safety analysis comprised 41 patients who received at least one dose of lymphodepletion … Only two patients (4.9%) had grade 3 CRS … No grade 4 or grade 5 CRS events were observed within this trial, and no treatment-related patient deaths were reported."
+      }
+    },
+    {
+      "id": "40205198-icans-any",
+      "cohort": "p598-ima203-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Immune effector cell-associated neurotoxicity syndrome (ICANS, any grade)",
+      "endpointType": "safety",
+      "population": "IMA203-101 safety analysis set (started lymphodepletion)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Interim analysis through data cutoff 4 July 2023 (0% grade >= 3)",
+      "groups": [
+        { "group": "IMA203 monotherapy safety set", "percent": 12.2, "numerator": 5, "denominator": 41 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283372/",
+        "location": "Table 2, ICANS",
+        "text": "ICANS | 5 | 12.2 | 0 | 0.0"
+      },
+      "context": {
+        "location": "Results › Primary endpoint: safety",
+        "text": "Safety analysis comprised 41 patients who received at least one dose of lymphodepletion … No grade 3 or higher neurotoxicities occurred."
+      }
+    },
+    {
+      "id": "40205198-dlt",
+      "cohort": "p598-ima203-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Dose-limiting toxicity (grade 3 atrial fibrillation with hypotension at DL2)",
+      "endpointType": "safety",
+      "population": "IMA203-101 safety analysis set (started lymphodepletion)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "Interim analysis through data cutoff 4 July 2023 (MTD not reached)",
+      "adverseEventGrade": { "minimum": 3, "maximum": 3 },
+      "groups": [
+        { "group": "IMA203 monotherapy safety set", "numerator": 1, "denominator": 41 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283372/",
+        "location": "Results › Primary endpoint: safety",
+        "text": "A single dose-limiting toxicity (DLT) was observed with a patient treated at DL2 experiencing grade 3 atrial fibrillation, hypotension with hemodynamic instability and transfer to intensive care unit. The event resolved in 3 d after treatment with intravenous fluids, low-dose phenylephrine, amiodarone and tocilizumab. A formal maximum tolerated dose (MTD) was not reached for IMA203 and the highest dose levels (DL4/DL5), and an equivalent range of 1 × 109 to 10 × 109 total transduced TCR T cells was selected for further clinical development."
+      },
+      "context": {
+        "location": "Results › Primary endpoint: safety",
+        "text": "Safety analysis comprised 41 patients who received at least one dose of lymphodepletion, including one patient not receiving IMA203 due to an intercurrent infection."
+      }
+    },
+    {
+      "id": "40205198-corr-all",
+      "cohort": "p598-ima203-all",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed objective response rate (RECIST 1.1, all indications)",
+      "endpointType": "surrogate",
+      "population": "IMA203-101 all infused patients with second scan or prior progression across DL1–DL5",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "RECIST 1.1 confirmed response at 4 July 2023 data cutoff (second scan pending in 2 of 40 patients)",
+      "groups": [
+        {
+          "group": "IMA203 all indications (DL1–DL5)",
+          "percent": 28.9,
+          "numerator": 11,
+          "denominator": 38,
+          "confidenceInterval": { "levelPercent": 95, "lower": 15.4, "upper": 45.9 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283372/",
+        "location": "Table 3, All indications (basket), All DL (DL1–DL5)",
+        "text": "All indications (basket) | All DL (DL1–DL5) | 40 | 52.5% (21/40) (36.1–68.5) | 28.9% (11/38*) (15.4–45.9) | 4.4 (2.4, 23.0) (2.6–not reached) | 2.8 (1.2, 24.4) (2.5–4.4) | 8.6 (1.3+, 34.2+) (5.2–11.4) | 11.7 (7.9–not defined)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Indication | Dose | Patients treated | u/cORR % (n/N) (95% CI) | cORR % (n/N) (95% CI) | DOR (mo) median (min, max) (95% CI) | PFS (mo) median (min, max) (95% CI) | OS (mo) median (min, max) (95% CI) | mFU (mo) (95% CI)"
+      }
+    },
+    {
+      "id": "40205198-ucorr-all",
+      "cohort": "p598-ima203-all",
+      "kind": "reported-percentage",
+      "endpoint": "Unconfirmed or confirmed objective response rate (RECIST 1.1, all indications)",
+      "endpointType": "surrogate",
+      "population": "IMA203-101 all infused patients across DL1–DL5",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "RECIST 1.1 unconfirmed or confirmed response at 4 July 2023 data cutoff",
+      "groups": [
+        {
+          "group": "IMA203 all indications (DL1–DL5)",
+          "percent": 52.5,
+          "numerator": 21,
+          "denominator": 40,
+          "confidenceInterval": { "levelPercent": 95, "lower": 36.1, "upper": 68.5 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283372/",
+        "location": "Table 3, All indications (basket), All DL (DL1–DL5)",
+        "text": "All indications (basket) | All DL (DL1–DL5) | 40 | 52.5% (21/40) (36.1–68.5) | 28.9% (11/38*) (15.4–45.9) | 4.4 (2.4, 23.0) (2.6–not reached) | 2.8 (1.2, 24.4) (2.5–4.4) | 8.6 (1.3+, 34.2+) (5.2–11.4) | 11.7 (7.9–not defined)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Indication | Dose | Patients treated | u/cORR % (n/N) (95% CI) | cORR % (n/N) (95% CI) | DOR (mo) median (min, max) (95% CI) | PFS (mo) median (min, max) (95% CI) | OS (mo) median (min, max) (95% CI) | mFU (mo) (95% CI)"
+      }
+    },
+    {
+      "id": "40205198-pfs-all",
+      "cohort": "p598-ima203-all",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival (all indications)",
+      "endpointType": "surrogate",
+      "population": "IMA203-101 all infused patients across DL1–DL5",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "nAnalysed": 40,
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "IMA203 all indications (DL1–DL5)",
+          "median": 2.8,
+          "n": 40,
+          "confidenceInterval": { "levelPercent": 95, "lower": 2.5, "upper": 4.4 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283372/",
+        "location": "Table 3, All indications (basket), All DL (DL1–DL5)",
+        "text": "All indications (basket) | All DL (DL1–DL5) | 40 | 52.5% (21/40) (36.1–68.5) | 28.9% (11/38*) (15.4–45.9) | 4.4 (2.4, 23.0) (2.6–not reached) | 2.8 (1.2, 24.4) (2.5–4.4) | 8.6 (1.3+, 34.2+) (5.2–11.4) | 11.7 (7.9–not defined)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Indication | Dose | Patients treated | u/cORR % (n/N) (95% CI) | cORR % (n/N) (95% CI) | DOR (mo) median (min, max) (95% CI) | PFS (mo) median (min, max) (95% CI) | OS (mo) median (min, max) (95% CI) | mFU (mo) (95% CI)"
+      },
+      "context": {
+        "location": "Methods › Trial design and statistical analysis",
+        "text": "PFS was defined as the time between T cell infusion and event (progression or death, whichever occured first)."
+      }
+    },
+    {
+      "id": "40205198-os-all",
+      "cohort": "p598-ima203-all",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival (all indications)",
+      "endpointType": "clinical",
+      "population": "IMA203-101 all infused patients across DL1–DL5",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "nAnalysed": 40,
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "IMA203 all indications (DL1–DL5)",
+          "median": 8.6,
+          "n": 40,
+          "confidenceInterval": { "levelPercent": 95, "lower": 5.2, "upper": 11.4 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283372/",
+        "location": "Table 3, All indications (basket), All DL (DL1–DL5)",
+        "text": "All indications (basket) | All DL (DL1–DL5) | 40 | 52.5% (21/40) (36.1–68.5) | 28.9% (11/38*) (15.4–45.9) | 4.4 (2.4, 23.0) (2.6–not reached) | 2.8 (1.2, 24.4) (2.5–4.4) | 8.6 (1.3+, 34.2+) (5.2–11.4) | 11.7 (7.9–not defined)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Indication | Dose | Patients treated | u/cORR % (n/N) (95% CI) | cORR % (n/N) (95% CI) | DOR (mo) median (min, max) (95% CI) | PFS (mo) median (min, max) (95% CI) | OS (mo) median (min, max) (95% CI) | mFU (mo) (95% CI)"
+      },
+      "context": {
+        "location": "Methods › Trial design and statistical analysis",
+        "text": "OS was defined as the time between T cell infusion and death of the patients."
+      }
+    },
+    {
+      "id": "40205198-corr-p1a",
+      "cohort": "p598-ima203-p1a",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed objective response rate in phase 1a dose escalation (DL1–DL4)",
+      "endpointType": "surrogate",
+      "population": "IMA203-101 phase 1a dose-escalation cohort (DL1–DL4)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "RECIST 1.1 confirmed response at 4 July 2023 data cutoff",
+      "groups": [
+        {
+          "group": "Phase 1a dose escalation (DL1–DL4)",
+          "percent": 18.5,
+          "numerator": 5,
+          "denominator": 27,
+          "confidenceInterval": { "levelPercent": 95, "lower": 6.3, "upper": 38.1 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283372/",
+        "location": "Table 3, Dose-escalation phase 1a (DL1–DL4)",
+        "text": "Dose-escalation phase 1a (DL1–DL4) | 27 | 48.1% (13/27) (28.7–68.1) | 18.5% (5/27) (6.3–38.1) | 4.4 (2.4, 23.0) (2.4–not reached) | 2.8 (1.3, 24.4) (2.4–3.1) | 7.5 (1.9, 34.2+) (4.0–10.9) | Not defined a"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Indication | Dose | Patients treated | u/cORR % (n/N) (95% CI) | cORR % (n/N) (95% CI) | DOR (mo) median (min, max) (95% CI) | PFS (mo) median (min, max) (95% CI) | OS (mo) median (min, max) (95% CI) | mFU (mo) (95% CI)"
+      }
+    },
+    {
+      "id": "40205198-corr-p1b",
+      "cohort": "p598-ima203-p1b",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed objective response rate in phase 1b dose extension (DL4/DL5)",
+      "endpointType": "surrogate",
+      "population": "IMA203-101 phase 1b dose-extension cohort (DL4/DL5)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "RECIST 1.1 confirmed response at 4 July 2023 data cutoff (second scan pending in 2 of 13 patients)",
+      "groups": [
+        {
+          "group": "Phase 1b dose extension (DL4/DL5)",
+          "percent": 54.5,
+          "numerator": 6,
+          "denominator": 11,
+          "confidenceInterval": { "levelPercent": 95, "lower": 23.4, "upper": 83.3 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283372/",
+        "location": "Table 3, Dose-extension phase 1b (DL4/DL5)",
+        "text": "Dose-extension phase 1b (DL4/DL5) | 13 | 61.5% (8/13) (31.6–86.1) | 54.5% (6/11*) (23.4–83.3) | 8.1 (2.6, 11.8+) (2.6–not reached) | 5.7 (1.2, 13.1+) (2.4–not reached) | Not reached (1.3+, 12.0+) (4.2–not reached) | 11.5 (7.9–not defined)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Indication | Dose | Patients treated | u/cORR % (n/N) (95% CI) | cORR % (n/N) (95% CI) | DOR (mo) median (min, max) (95% CI) | PFS (mo) median (min, max) (95% CI) | OS (mo) median (min, max) (95% CI) | mFU (mo) (95% CI)"
+      }
+    },
+    {
+      "id": "40205198-pfs-p1b",
+      "cohort": "p598-ima203-p1b",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival in phase 1b dose extension (DL4/DL5)",
+      "endpointType": "surrogate",
+      "population": "IMA203-101 phase 1b dose-extension cohort (DL4/DL5)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "nAnalysed": 13,
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Phase 1b dose extension (DL4/DL5)",
+          "median": 5.7,
+          "n": 13,
+          "confidenceInterval": { "levelPercent": 95, "lower": 2.4, "upper": "not-reached" }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283372/",
+        "location": "Table 3, Dose-extension phase 1b (DL4/DL5)",
+        "text": "Dose-extension phase 1b (DL4/DL5) | 13 | 61.5% (8/13) (31.6–86.1) | 54.5% (6/11*) (23.4–83.3) | 8.1 (2.6, 11.8+) (2.6–not reached) | 5.7 (1.2, 13.1+) (2.4–not reached) | Not reached (1.3+, 12.0+) (4.2–not reached) | 11.5 (7.9–not defined)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Indication | Dose | Patients treated | u/cORR % (n/N) (95% CI) | cORR % (n/N) (95% CI) | DOR (mo) median (min, max) (95% CI) | PFS (mo) median (min, max) (95% CI) | OS (mo) median (min, max) (95% CI) | mFU (mo) (95% CI)"
+      },
+      "context": {
+        "location": "Methods › Trial design and statistical analysis",
+        "text": "PFS was defined as the time between T cell infusion and event (progression or death, whichever occured first)."
+      }
+    },
+    {
+      "id": "40205198-corr-mel-all",
+      "cohort": "p598-ima203-mel-all",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed objective response rate in melanoma (all dose levels)",
+      "endpointType": "surrogate",
+      "population": "IMA203-101 melanoma subgroup across all dose levels (cutaneous, uveal, mucosal, unknown primary)",
+      "groupBasis": "single-group",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "assessment": "RECIST 1.1 confirmed response at 4 July 2023 data cutoff",
+      "groups": [
+        {
+          "group": "Melanoma (all DLs)",
+          "percent": 37.5,
+          "numerator": 6,
+          "denominator": 16,
+          "confidenceInterval": { "levelPercent": 95, "lower": 15.2, "upper": 64.6 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283372/",
+        "location": "Table 3, Melanoma (cutaneous, uveal, mucosal, unknown primary), All DL",
+        "text": "Melanoma (cutaneous, uveal, mucosal, unknown primary) | All DL | 16 | 75.0% (12/16) (47.6–92.7) | 37.5% (6/16) (15.2–64.6) | 8.1 (2.4, 11.8+) (2.4–not reached) | 3.3 (1.4, 13.1+) (2.4–5.8) | 8.1 (2.9+, 12.0+) (4.0–not reached) | 11.5 (7.9–not defined)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Indication | Dose | Patients treated | u/cORR % (n/N) (95% CI) | cORR % (n/N) (95% CI) | DOR (mo) median (min, max) (95% CI) | PFS (mo) median (min, max) (95% CI) | OS (mo) median (min, max) (95% CI) | mFU (mo) (95% CI)"
+      }
+    },
+    {
+      "id": "40205198-pfs-mel-all",
+      "cohort": "p598-ima203-mel-all",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival in melanoma (all dose levels)",
+      "endpointType": "surrogate",
+      "population": "IMA203-101 melanoma subgroup across all dose levels (cutaneous, uveal, mucosal, unknown primary)",
+      "groupBasis": "single-group",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 16,
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Melanoma (all DLs)",
+          "median": 3.3,
+          "n": 16,
+          "confidenceInterval": { "levelPercent": 95, "lower": 2.4, "upper": 5.8 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283372/",
+        "location": "Table 3, Melanoma (cutaneous, uveal, mucosal, unknown primary), All DL",
+        "text": "Melanoma (cutaneous, uveal, mucosal, unknown primary) | All DL | 16 | 75.0% (12/16) (47.6–92.7) | 37.5% (6/16) (15.2–64.6) | 8.1 (2.4, 11.8+) (2.4–not reached) | 3.3 (1.4, 13.1+) (2.4–5.8) | 8.1 (2.9+, 12.0+) (4.0–not reached) | 11.5 (7.9–not defined)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Indication | Dose | Patients treated | u/cORR % (n/N) (95% CI) | cORR % (n/N) (95% CI) | DOR (mo) median (min, max) (95% CI) | PFS (mo) median (min, max) (95% CI) | OS (mo) median (min, max) (95% CI) | mFU (mo) (95% CI)"
+      },
+      "context": {
+        "location": "Methods › Trial design and statistical analysis",
+        "text": "PFS was defined as the time between T cell infusion and event (progression or death, whichever occured first)."
+      }
+    },
+    {
+      "id": "40205198-os-mel-all",
+      "cohort": "p598-ima203-mel-all",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival in melanoma (all dose levels)",
+      "endpointType": "clinical",
+      "population": "IMA203-101 melanoma subgroup across all dose levels (cutaneous, uveal, mucosal, unknown primary)",
+      "groupBasis": "single-group",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 16,
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Melanoma (all DLs)",
+          "median": 8.1,
+          "n": 16,
+          "confidenceInterval": { "levelPercent": 95, "lower": 4.0, "upper": "not-reached" }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283372/",
+        "location": "Table 3, Melanoma (cutaneous, uveal, mucosal, unknown primary), All DL",
+        "text": "Melanoma (cutaneous, uveal, mucosal, unknown primary) | All DL | 16 | 75.0% (12/16) (47.6–92.7) | 37.5% (6/16) (15.2–64.6) | 8.1 (2.4, 11.8+) (2.4–not reached) | 3.3 (1.4, 13.1+) (2.4–5.8) | 8.1 (2.9+, 12.0+) (4.0–not reached) | 11.5 (7.9–not defined)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Indication | Dose | Patients treated | u/cORR % (n/N) (95% CI) | cORR % (n/N) (95% CI) | DOR (mo) median (min, max) (95% CI) | PFS (mo) median (min, max) (95% CI) | OS (mo) median (min, max) (95% CI) | mFU (mo) (95% CI)"
+      },
+      "context": {
+        "location": "Methods › Trial design and statistical analysis",
+        "text": "OS was defined as the time between T cell infusion and death of the patients."
+      }
+    },
+    {
+      "id": "40205198-corr-mel-dl45",
+      "cohort": "p598-ima203-mel-dl45",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed objective response rate in melanoma at DL4/DL5",
+      "endpointType": "surrogate",
+      "population": "IMA203-101 post hoc melanoma subgroup treated at DL4/DL5",
+      "groupBasis": "single-group",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "assessment": "RECIST 1.1 confirmed response at 4 July 2023 data cutoff",
+      "groups": [
+        {
+          "group": "Melanoma (DL4/DL5)",
+          "percent": 50.0,
+          "numerator": 5,
+          "denominator": 10,
+          "confidenceInterval": { "levelPercent": 95, "lower": 18.7, "upper": 81.3 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283372/",
+        "location": "Table 3, Melanoma, DL4/DL5",
+        "text": "DL4/DL5 | 10 | 70.0% (7/10) (34.8–93.3) | 50.0% (5/10) (18.7–81.3) | Not reached (2.4, 11.8+) (2.4–not reached) | 5.1 (1.4, 13.1+) (1.4–not reached) | Not reached (2.9+, 12.0+) (3.2–not reached) | 11.5 (7.9–not defined)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Indication | Dose | Patients treated | u/cORR % (n/N) (95% CI) | cORR % (n/N) (95% CI) | DOR (mo) median (min, max) (95% CI) | PFS (mo) median (min, max) (95% CI) | OS (mo) median (min, max) (95% CI) | mFU (mo) (95% CI)"
+      }
+    },
+    {
+      "id": "40205198-pfs-mel-dl45",
+      "cohort": "p598-ima203-mel-dl45",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival in melanoma at DL4/DL5",
+      "endpointType": "surrogate",
+      "population": "IMA203-101 post hoc melanoma subgroup treated at DL4/DL5",
+      "groupBasis": "single-group",
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "nAnalysed": 10,
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Melanoma (DL4/DL5)",
+          "median": 5.1,
+          "n": 10,
+          "confidenceInterval": { "levelPercent": 95, "lower": 1.4, "upper": "not-reached" }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283372/",
+        "location": "Table 3, Melanoma, DL4/DL5",
+        "text": "DL4/DL5 | 10 | 70.0% (7/10) (34.8–93.3) | 50.0% (5/10) (18.7–81.3) | Not reached (2.4, 11.8+) (2.4–not reached) | 5.1 (1.4, 13.1+) (1.4–not reached) | Not reached (2.9+, 12.0+) (3.2–not reached) | 11.5 (7.9–not defined)"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Indication | Dose | Patients treated | u/cORR % (n/N) (95% CI) | cORR % (n/N) (95% CI) | DOR (mo) median (min, max) (95% CI) | PFS (mo) median (min, max) (95% CI) | OS (mo) median (min, max) (95% CI) | mFU (mo) (95% CI)"
+      },
+      "context": {
+        "location": "Methods › Trial design and statistical analysis",
+        "text": "PFS was defined as the time between T cell infusion and event (progression or death, whichever occured first)."
+      }
+    }
+  ]
+}

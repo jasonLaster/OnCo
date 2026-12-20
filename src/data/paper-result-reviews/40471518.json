@@ -1,0 +1,50 @@
+{
+  "pmid": "40471518",
+  "reviewedBy": "Antigravity (pool 598)",
+  "groups": {
+    "High GIS (>= 33)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Myriad HRD genomic instability score",
+      "evidence": "Response was analyzed by GIS, using a cutoff of ≥ 33 as high GIS (Fig. 3 and Table S3 in Supplementary)."
+    },
+    "Low GIS (< 33)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Myriad HRD genomic instability score",
+      "evidence": "HRD status was analyzed by high (≥ 33) or low (< 33) genomic instability score, and there was no difference in response rate between the groups."
+    }
+  },
+  "endpoints": {
+    "Grade 3 pneumonitis attributed to gedatolisib": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "There were 2 patients who experienced grade 3 pneumonitis. One of those patients was categorized as experiencing a serious AE (SAE) requiring hospitalization."
+    },
+    "Treatment discontinuation due to grade 3 adverse events": {
+      "decision": "canonical",
+      "canonical": "ae-discontinuation",
+      "evidence": "Four patients discontinued study therapy due to grade 3 AEs of mucositis, pneumonitis, fatigue, and neutropenia."
+    },
+    "Treatment-emergent anaemia (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Anemia | 23 (70%) | 6 (26%) | 8 (35%) | 8 (35%) | 1 (4%)"
+    },
+    "Treatment-emergent fatigue (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Fatigue | 23 (70%) | 12 (52%) | 6 (26%) | 5 (22%) | 0"
+    },
+    "Treatment-emergent oral mucositis (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Oral mucositis | 21 (64%) | 8 (38%) | 11 (52%) | 2 (10%) | 0"
+    },
+    "Treatment-emergent hyperglycaemia (any grade)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "Hyperglycemia | 9 (27%) | 8 (89%) | 0 | 1 (11%) | 0"
+    }
+  }
+}

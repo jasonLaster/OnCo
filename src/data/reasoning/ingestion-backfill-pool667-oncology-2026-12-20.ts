@@ -204,15 +204,15 @@ export const pool667 = definePool({
   readings: [
     // ---- 34037282 (PALOMA-3) ----
     ["34037282-mva-os-tx", "pal3", "overall-survival", "pal3PostHocOs",
-      "In a post hoc multivariable Cox model of PALOMA-3 (n = 521) in HR-positive, HER2-negative advanced breast cancer, palbociclib plus fulvestrant versus placebo plus fulvestrant had an adjusted overall survival hazard ratio of 0.808 (95% CI 0.639 to 1.023, crosses no effect)."],
+      "In a post hoc multivariable Cox model of PALOMA-3 in HR-positive, HER2-negative advanced breast cancer, palbociclib plus fulvestrant versus placebo plus fulvestrant had an adjusted overall survival hazard ratio of 0.808 (95% CI 0.639 to 1.023, crosses no effect)."],
     ["34037282-mva-os-ets", "pal3Prognostic", "overall-survival", "pal3Prognostic",
-      "In the PALOMA-3 multivariable overall survival model (n = 521), sensitivity to prior hormonal therapy versus no sensitivity was associated with a hazard ratio of 0.591 (95% CI 0.455 to 0.767)."],
+      "In the PALOMA-3 multivariable overall survival model, sensitivity to prior hormonal therapy versus no sensitivity was associated with a hazard ratio of 0.591 (95% CI 0.455 to 0.767)."],
     ["34037282-mva-os-nonvisceral", "pal3Prognostic", "overall-survival", "pal3Prognostic",
-      "In the PALOMA-3 multivariable overall survival model (n = 521), nonvisceral versus visceral disease was associated with a hazard ratio of 0.556 (95% CI 0.436 to 0.709)."],
+      "In the PALOMA-3 multivariable overall survival model, nonvisceral versus visceral disease was associated with a hazard ratio of 0.556 (95% CI 0.436 to 0.709)."],
     ["34037282-mva-os-prior-ct", "pal3Prognostic", "overall-survival", "pal3Prognostic",
-      "In the PALOMA-3 multivariable overall survival model (n = 521), prior chemotherapy versus no prior chemotherapy for advanced breast cancer was associated with a hazard ratio of 1.329 (95% CI 1.052 to 1.678)."],
+      "In the PALOMA-3 multivariable overall survival model, prior chemotherapy versus no prior chemotherapy for advanced breast cancer was associated with a hazard ratio of 1.329 (95% CI 1.052 to 1.678)."],
     ["34037282-mva-os-ecog", "pal3Prognostic", "overall-survival", "pal3Prognostic",
-      "In the PALOMA-3 multivariable overall survival model (n = 521), baseline ECOG performance status 1 or higher versus 0 was associated with a hazard ratio of 1.439 (95% CI 1.147 to 1.805)."],
+      "In the PALOMA-3 multivariable overall survival model, baseline ECOG performance status 1 or higher versus 0 was associated with a hazard ratio of 1.439 (95% CI 1.147 to 1.805)."],
 
     ["34037282-os-ecog0-hr", "pal3", "overall-survival", "pal3PostHocOs",
       "In PALOMA-3 patients with HR-positive, HER2-negative advanced breast cancer and baseline ECOG performance status 0, the overall survival hazard ratio for palbociclib plus fulvestrant versus placebo plus fulvestrant was 0.75 (95% CI 0.55 to 1.01, crosses no effect)."],

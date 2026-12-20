@@ -34,11 +34,11 @@ export const papersPool666: PaperInput[] = [
     summary:
       "GEM-CLARIDEX randomised 286 patients aged 65 years or older with newly diagnosed multiple myeloma ineligible for autologous stem cell transplant to continuous clarithromycin plus lenalidomide and dexamethasone (C-Rd) or lenalidomide and dexamethasone alone (Rd). Although complete response or better was more frequent with C-Rd, progression-free survival did not improve and toxic deaths were higher in the clarithromycin arm.",
     whatItMeans:
-      "Continuous clarithromycin should not be added to lenalidomide and dexamethasone in older, transplant-ineligible patients with newly diagnosed multiple myeloma, as delayed steroid clearance increased severe steroid-related adverse events and fatal toxicity without extending progression-free survival.",
+      "Adding clarithromycin did not prolong progression-free survival. Severe steroid-related side effects and fatal adverse events were more frequent with clarithromycin. The authors suggest that slower steroid clearance may partly explain these findings.",
     caveats: [
       "The trial was open label and did not meet its primary progression-free survival endpoint.",
       "The Abstract prints an inverted progression-free survival hazard ratio (0.783) relative to Results (1.293 for C-Rd versus Rd), and the Results text similarly inverts subgroup hazard ratios compared with Table 2.",
-      "Table 3 prints Fisher exact P values that correspond to one-sided rather than two-sided tests, and the Abstract reports different total death denominators (50 and 40) than Results (46 and 38).",
+      "Table 3 prints Fisher exact P values that correspond to one-sided rather than two-sided tests, and the Abstract reports different death counts (50 and 40) than Results (46 and 38).",
       "This extraction covers the main article. Supplementary files are outside its scope.",
     ],
     analysisTiming: {

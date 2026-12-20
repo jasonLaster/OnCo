@@ -1,6 +1,7 @@
 import { papers593, trial593 } from "./papers-pool593";
 import { papers578 } from "./papers-tnbc-pool578-2026-12";
 import { papers600 } from "./papers-breast-pool600-2026-12-19";
+import { papers608 } from "./papers-pool608-breast-2026-12-20";
 import { papers572 } from "./papers-tnbc-pool572-2026-12-19";
 import { papers597 } from "./papers-clinical-oa-pool597-2026-12-20";
 import { companiesElicitMap } from "./companies-elicit-map";
@@ -808,6 +809,7 @@ const RAW_INPUTS: EntityInput[] = [
   ...trialsPool506, ...papersPool506,
   ...trialsPool512, ...papersPool512,
   ...trialsPool516, ...papersPool516,
+  ...papers608,
   ...papers572,
   ...papers597,
   ...papers578,

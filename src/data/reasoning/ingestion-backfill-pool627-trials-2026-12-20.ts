@@ -106,6 +106,8 @@ const additions = {
     cohorts: [
       { id: "p627-illuminate-itt", trial: "illuminate", n: 229, description: "iLLUMINATE intention-to-treat population (113 ibrutinib plus obinutuzumab, 116 chlorambucil plus obinutuzumab)." },
       { id: "p627-illuminate-highrisk", trial: "illuminate", n: 148, containedIn: "p627-illuminate-itt", description: "iLLUMINATE high-risk subgroup with del(17p), TP53 mutation, del(11q), or unmutated IGHV." },
+      { id: "p627-illuminate-ighv-unmut", trial: "illuminate", containedIn: "p627-illuminate-highrisk", description: "iLLUMINATE subgroup: Unmutated IGHV." },
+      { id: "p627-illuminate-ighv-mut", trial: "illuminate", containedIn: "p627-illuminate-itt", description: "iLLUMINATE subgroup: Mutated IGHV." },
       { id: "p627-illuminate-ibr", trial: "illuminate", n: 113, containedIn: "p627-illuminate-itt", description: "iLLUMINATE ibrutinib plus obinutuzumab arm." },
     ],
     bindings: [],
@@ -120,6 +122,10 @@ const additions = {
   },
   "aml-mds-treatment": {
     cohorts: [
+      { id: "p627-admiral-flt3-itd", trial: "admiral", containedIn: "aml-admiral", description: "ADMIRAL subgroup: FLT3-ITD mutation." },
+      { id: "p627-admiral-flt3-tkd", trial: "admiral", containedIn: "aml-admiral", description: "ADMIRAL subgroup: FLT3-TKD mutation." },
+      { id: "p627-admiral-high-int", trial: "admiral", containedIn: "aml-admiral", description: "ADMIRAL subgroup: Preselected for high-intensity salvage chemotherapy." },
+      { id: "p627-admiral-low-int", trial: "admiral", containedIn: "aml-admiral", description: "ADMIRAL subgroup: Preselected for low-intensity salvage chemotherapy." },
       { id: "p627-admiral-gilt-safety", trial: "admiral", n: 246, containedIn: "aml-admiral", description: "ADMIRAL gilteritinib safety analysis set (patients who received at least one dose of gilteritinib)." },
     ],
     bindings: [],
@@ -154,6 +160,9 @@ export const pool627 = definePool({
   rules: {
     applicability(r) {
       const notes: Record<string, string> = {};
+      if (r.subgroup && !r.subgroup.prespecified) {
+        notes.subgroup = "The report does not state whether this subgroup analysis was prespecified.";
+      }
       if ("analysis" in r && r.analysis === "exploratory") {
         notes.analysis = "Exploratory subgroup estimate from a randomised trial without multiplicity adjustment.";
       }

@@ -71,7 +71,7 @@ export const papersPool624: PaperInput[] = [
       "Randomisation between COPP and COPDAC stopped early at 937 patients because interim fertility data favoured COPDAC, after which 270 patients were assigned directly to COPDAC; 158 patients also declined randomisation.",
       "The lower 95% confidence bound for the per-protocol COPDAC minus COPP 5-year event-free survival difference (-8.0 percentage points) touched the prespecified -8% non-inferiority margin.",
       "5-year overall survival curves appear in supplementary figures without printed point estimates in the text.",
-      "A published erratum exists (Lancet Oncol 2022;23(2):e59, PMID 35114129, DOI 10.1016/S1470-2045(22)00029-8); its full text was not available via Europe PMC."
+      "The published correction (PMID 35114129, DOI 10.1016/S1470-2045(22)00029-8) clarifies that doctors omitted radiotherapy when patients responded adequately after two cycles of OEPA induction chemotherapy, before consolidation."
     ],
     links: [
       doi("Lancet Oncol 2022", "10.1016/S1470-2045(21)00470-8"),

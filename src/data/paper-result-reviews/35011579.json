@@ -1,0 +1,80 @@
+{
+  "pmid": "35011579",
+  "reviewedBy": "Gemini Neon",
+  "groups": {
+    ">20% VEGFR-1+CD14 decrease at week 20 (T3)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "VEGFR-1+CD14",
+      "evidence": "patients with a >20% decrease from baseline had a median PFS and OS of 24 months and 37 months, respectively"
+    },
+    "<20% VEGFR-1+CD14 decrease at week 20 (T3)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "VEGFR-1+CD14",
+      "evidence": "whereas those with <20% decrease from baseline had a median PFS of 9 months (p = 0.032) and a median OS of 16 months (p = 0.033)"
+    },
+    "Larger week-20 VEGFR-1+CD14 decrease (continuous)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "VEGFR-1+CD14",
+      "evidence": "These results were confirmed when the decrease in VEGFR-1+CD14 cells at T3 was considered as a continuous variable (p = 0.028 for PFS and p = 0.003 for OS)."
+    },
+    "Smaller week-20 VEGFR-1+CD14 decrease (continuous)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "VEGFR-1+CD14",
+      "evidence": "These results were confirmed when the decrease in VEGFR-1+CD14 cells at T3 was considered as a continuous variable (p = 0.028 for PFS and p = 0.003 for OS)."
+    },
+    "Decrease in Tie2+CD14 at week 20 (T3)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Tie2+CD14",
+      "evidence": "A decrease in Tie2+CD14 at T3 also predicted an OS benefit at 18 months after therapy (p = 0.04)"
+    },
+    "No decrease in Tie2+CD14 at week 20 (T3)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "Tie2+CD14",
+      "evidence": "A decrease in Tie2+CD14 at T3 also predicted an OS benefit at 18 months after therapy (p = 0.04)"
+    },
+    "Reduction in VEGFR-1+CD14 at week 20 (T3)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "VEGFR-1+CD14",
+      "evidence": "Patients with a reduction in VEGFR-1+CD14 at T3 were also more likely to have responded to antiangiogenic therapy defined according to best clinical response using RECIST criteria (p = 0.035)."
+    },
+    "No reduction in VEGFR-1+CD14 at week 20 (T3)": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "VEGFR-1+CD14",
+      "evidence": "Patients with a reduction in VEGFR-1+CD14 at T3 were also more likely to have responded to antiangiogenic therapy defined according to best clinical response using RECIST criteria (p = 0.035)."
+    }
+  },
+  "endpoints": {
+    "Association of continuous week-20 VEGFR-1+CD14 decrease with progression-free survival": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "These results were confirmed when the decrease in VEGFR-1+CD14 cells at T3 was considered as a continuous variable (p = 0.028 for PFS and p = 0.003 for OS)."
+    },
+    "Association of continuous week-20 VEGFR-1+CD14 decrease with overall survival": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "These results were confirmed when the decrease in VEGFR-1+CD14 cells at T3 was considered as a continuous variable (p = 0.028 for PFS and p = 0.003 for OS)."
+    },
+    "Association of week-20 Tie2+CD14 decrease with 18-month overall survival": {
+      "decision": "canonical",
+      "canonical": "os",
+      "evidence": "A decrease in Tie2+CD14 at T3 also predicted an OS benefit at 18 months after therapy (p = 0.04)"
+    },
+    "Association of week-20 VEGFR-1+CD14 reduction with RECIST best clinical response": {
+      "decision": "canonical",
+      "canonical": "bor",
+      "evidence": "Patients with a reduction in VEGFR-1+CD14 at T3 were also more likely to have responded to antiangiogenic therapy defined according to best clinical response using RECIST criteria (p = 0.035)."
+    },
+    "Partial response (RECIST 1.1 best response)": {
+      "decision": "none",
+      "note": "Partial response alone is a component of objective response rather than a separate canonical endpoint."
+    }
+  }
+}

@@ -1,0 +1,1994 @@
+{
+  "34348666": [
+    {
+      "id": "34348666-crcl-combined",
+      "cohort": "p672-rarp-vent",
+      "population": "Men undergoing robot-assisted radical prostatectomy in Denmark, combined randomised cohort",
+      "endpoint": "Creatinine clearance at baseline versus during surgery",
+      "endpointType": "biomarker",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "repeated-measurement",
+      "nAnalysed": 24,
+      "kind": "continuous-summary",
+      "measure": "median",
+      "measureUnit": "ml/min",
+      "groups": [
+        {
+          "group": "Baseline",
+          "n": 24,
+          "summary": {
+            "statistic": "median",
+            "value": 112.0,
+            "spread": {
+              "type": "iqr",
+              "lower": 83.4,
+              "upper": 126.7
+            }
+          }
+        },
+        {
+          "group": "During surgery",
+          "n": 24,
+          "summary": {
+            "statistic": "median",
+            "value": 45.1,
+            "spread": {
+              "type": "iqr",
+              "lower": 25.4,
+              "upper": 84.3
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "test": "Wilcoxon signed-rank test",
+        "pValue": 0.006,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8340542/",
+        "location": "Results › Renal function and electrolytes",
+        "text": "In both groups combined, CrCl decreased significantly from 112.0 ml/min at baseline to 45.1 ml/min during surgery, while the patients had increased IAP in Trendelenburg position (p = 0.006) (Table 5)."
+      },
+      "context": {
+        "location": "Results; Table 5",
+        "text": "A total of 24 patients were included; none of the patients meet the prior exclusion criteria. … Creatinine clearance (ml/min) 3 | 112.0 [83.4;126.7] | 45.1 [25.4;84.3]* | 112.0 [92.0; 134.2] | 122.0 [106.4;134.0]* | < 0.0001 | "
+      }
+    },
+    {
+      "id": "34348666-crcl-arms-surgery",
+      "cohort": "p672-rarp-vent",
+      "population": "Men undergoing robot-assisted radical prostatectomy, LTV-h.PEEP versus HTV-l.PEEP ventilation",
+      "endpoint": "Creatinine clearance during surgery",
+      "endpointType": "biomarker",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "nAnalysed": 24,
+      "kind": "continuous-summary",
+      "measure": "median",
+      "measureUnit": "ml/min",
+      "timepoint": "During surgery (Urine 2)",
+      "groups": [
+        {
+          "group": "HTV-l.PEEP",
+          "n": 12,
+          "summary": {
+            "statistic": "median",
+            "value": 49.0,
+            "spread": {
+              "type": "iqr",
+              "lower": 32.0,
+              "upper": 75.1
+            }
+          }
+        },
+        {
+          "group": "LTV-h.PEEP",
+          "n": 12,
+          "summary": {
+            "statistic": "median",
+            "value": 33.3,
+            "spread": {
+              "type": "iqr",
+              "lower": 25.4,
+              "upper": 147.3
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "test": "Mann-Whitney U test",
+        "pValue": 0.833,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8340542/",
+        "location": "Table 5",
+        "text": "HTV-l.PEEP | 113.7 [81.3;131.2] | 49.0 [32.0;75.1]* | 117.8 [93.2;145.1] | 123.2 [117.5;136.9]* | 0.0004 | 0.572"
+      },
+      "contextHeader": {
+        "location": "Table 5",
+        "text": " | Urine 1 (Baseline) | Urine 2 (Surgery) | Urine 3 (Day 1) | Urine 4 (Day 2) | P-value 1 | P-value 2"
+      },
+      "context": {
+        "location": "Results; Table 5",
+        "text": "A total of 24 patients were included; none of the patients meet the prior exclusion criteria. Patients were equally randomized with 12 patients in each group. … LTV-h.PEEP | 112.0 [83.4;117.7] | 33.3 [25.4;147.3] | 103.5 [92.4;131.9] | 121.4 [104.9;133.7]* | 0.034 … P | 0.722 | 0.833 | 0.514 | 0.525 |  | "
+      }
+    },
+    {
+      "id": "34348666-uacr-day2",
+      "cohort": "p672-rarp-vent",
+      "population": "Men undergoing robot-assisted radical prostatectomy, LTV-h.PEEP versus HTV-l.PEEP ventilation",
+      "endpoint": "Creatinine-adjusted urine albumin (UACR) at postoperative day 2",
+      "endpointType": "biomarker",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "nAnalysed": 24,
+      "kind": "continuous-summary",
+      "measure": "median",
+      "measureUnit": "mmol/mmol crea",
+      "timepoint": "Postoperative day 2 (Urine 4)",
+      "groups": [
+        {
+          "group": "HTV-l.PEEP",
+          "n": 12,
+          "summary": {
+            "statistic": "median",
+            "value": 10.7,
+            "spread": {
+              "type": "iqr",
+              "lower": 7.7,
+              "upper": 13.3
+            }
+          }
+        },
+        {
+          "group": "LTV-h.PEEP",
+          "n": 12,
+          "summary": {
+            "statistic": "median",
+            "value": 16.4,
+            "spread": {
+              "type": "iqr",
+              "lower": 12.8,
+              "upper": 24.6
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "test": "Mann-Whitney U test",
+        "pValue": 0.012,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8340542/",
+        "location": "Table 5",
+        "text": "LTV-h.PEEP | 0.7 [0.4;1.1] | 11.2 [9.6;28.6]* | 17.4 [15.0;20.3]* | 16.4 [12.8;24.6]* | < 0.0001"
+      },
+      "contextHeader": {
+        "location": "Table 5",
+        "text": " | Urine 1 (Baseline) | Urine 2 (Surgery) | Urine 3 (Day 1) | Urine 4 (Day 2) | P-value 1 | P-value 2"
+      },
+      "context": {
+        "location": "Results; Table 5",
+        "text": "A total of 24 patients were included; none of the patients meet the prior exclusion criteria. Patients were equally randomized with 12 patients in each group. … HTV-l.PEEP | 0.8 [0.5;1.3] | 13.0 [6.8;22.7]* | 13.1 [7.3;18.5]* | 10.7 [7.7;13.3]* | 0.0002 | 0.312 … P | 0.630 | 0.671 | 0.089 | 0.012 |  | "
+      }
+    },
+    {
+      "id": "34348666-uenac-day2",
+      "cohort": "p672-rarp-vent",
+      "population": "Men undergoing robot-assisted radical prostatectomy, LTV-h.PEEP versus HTV-l.PEEP ventilation",
+      "endpoint": "Creatinine-adjusted urinary epithelial sodium channel (u-ENaCCr) at postoperative day 2",
+      "endpointType": "biomarker",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "nAnalysed": 24,
+      "kind": "continuous-summary",
+      "measure": "median",
+      "measureUnit": "ng/mmol crea",
+      "timepoint": "Postoperative day 2 (Urine 4)",
+      "groups": [
+        {
+          "group": "HTV-l.PEEP",
+          "n": 12,
+          "summary": {
+            "statistic": "median",
+            "value": 108.3,
+            "spread": {
+              "type": "iqr",
+              "lower": 101.6,
+              "upper": 132.1
+            }
+          }
+        },
+        {
+          "group": "LTV-h.PEEP",
+          "n": 12,
+          "summary": {
+            "statistic": "median",
+            "value": 130.5,
+            "spread": {
+              "type": "iqr",
+              "lower": 117.0,
+              "upper": 167.9
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "test": "Mann-Whitney U test",
+        "pValue": 0.045,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8340542/",
+        "location": "Table 6",
+        "text": "LTV-h.PEEP | 88.8 [80.4;143.0] | 168.4 [102.3;240.6]* | 113.9 [98.7;155.1]* | 130.5 [117.0;167.9]* | 0.002"
+      },
+      "contextHeader": {
+        "location": "Table 6",
+        "text": " | Urine 1 (Baseline) | Urine 2 (Surgery) | Urine 3 (Day 1) | Urine 4 (Day 2) | P-value 1 | P-value 1"
+      },
+      "context": {
+        "location": "Results; Table 6",
+        "text": "A total of 24 patients were included; none of the patients meet the prior exclusion criteria. Patients were equally randomized with 12 patients in each group. … HTV-l.PEEP | 79.8 [57.0;123.5] | 160.0 [110.9;259.3]* | 96.1 [73.7;111.9] | 108.3 [101.6;132.1] | 0.005 | 0.627 … P | 0.198 | 0.843 | 0.089 | 0.045 |  | "
+      }
+    },
+    {
+      "id": "34348666-pbnp-day7",
+      "cohort": "p672-rarp-vent",
+      "population": "Men undergoing robot-assisted radical prostatectomy, LTV-h.PEEP versus HTV-l.PEEP ventilation",
+      "endpoint": "Plasma brain natriuretic peptide (p-BNP) at postoperative day 7",
+      "endpointType": "biomarker",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "nAnalysed": 24,
+      "kind": "continuous-summary",
+      "measure": "median",
+      "measureUnit": "pmol/l",
+      "timepoint": "Postoperative day 7 (Blood 6)",
+      "groups": [
+        {
+          "group": "HTV-l.PEEP",
+          "n": 12,
+          "summary": {
+            "statistic": "median",
+            "value": 3.2,
+            "spread": {
+              "type": "iqr",
+              "lower": 2.9,
+              "upper": 4.2
+            }
+          }
+        },
+        {
+          "group": "LTV-h.PEEP",
+          "n": 12,
+          "summary": {
+            "statistic": "median",
+            "value": 7.2,
+            "spread": {
+              "type": "iqr",
+              "lower": 4.5,
+              "upper": 13.5
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "test": "Mann-Whitney U test",
+        "pValue": 0.033,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8340542/",
+        "location": "Table 7",
+        "text": "LTV-h.PEEP | 4.8 [3.3;8.5] | 6.2 [3.7;12.9]* | 7.3 [3.9;11.9]* | 7.3 [5.2;16.5]* | 8.1 [5.8;14.3]* | 7.2 [4.5;13.5] | 0.030"
+      },
+      "contextHeader": {
+        "location": "Table 7",
+        "text": " | Blood 1 (Baseline) | Blood 2 (Surgery, 1 h) | Blood 3 (Surgery, end) | Blood 4 (Day 1) | Blood 5 (Day 2) | Blood 6 (Day 7) | P-value 1 | P-value 2"
+      },
+      "context": {
+        "location": "Results; Table 7",
+        "text": "A total of 24 patients were included; none of the patients meet the prior exclusion criteria. Patients were equally randomized with 12 patients in each group. … HTV-l.PEEP | 5.4 [2.9;11.1] | 6.9 [3.5;10.6]* | 8.0 [4.4;11.3]* | 9.5 [3.0;12.0] | 4.2 [2.9;7.15] | 3.2 [2.9;4.2] | 0.003 | 0.319 … P | 0.845 | 0.811 | 0.854 | 0.712 | 0.018 | 0.033 |  | "
+      }
+    },
+    {
+      "id": "34348666-blood-loss",
+      "cohort": "p672-rarp-vent",
+      "population": "Men undergoing robot-assisted radical prostatectomy, LTV-h.PEEP versus HTV-l.PEEP ventilation",
+      "endpoint": "Perioperative blood loss",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "nAnalysed": 24,
+      "kind": "continuous-summary",
+      "measure": "median",
+      "measureUnit": "ml",
+      "groups": [
+        {
+          "group": "HTV-l.PEEP",
+          "n": 12,
+          "summary": {
+            "statistic": "median",
+            "value": 250,
+            "spread": {
+              "type": "iqr",
+              "lower": 150,
+              "upper": 386
+            }
+          }
+        },
+        {
+          "group": "LTV-h.PEEP",
+          "n": 12,
+          "summary": {
+            "statistic": "median",
+            "value": 110,
+            "spread": {
+              "type": "iqr",
+              "lower": 100,
+              "upper": 150
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8340542/",
+        "location": "Results",
+        "text": "However, perioperative blood loss was significantly higher in the HTV-l.PEEP group compared to the LTV-h.PEEP group (medians [25–75% quartiles] of 250 [150; 386] and 110 [100; 150] respectively). None of the patients received blood transfusions."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 24 patients were included; none of the patients meet the prior exclusion criteria. Patients were equally randomized with 12 patients in each group."
+      }
+    }
+  ],
+  "34363528": [
+    {
+      "id": "34363528-qlqc30-ghs-diff",
+      "cohort": "p672-kn061-hrqol",
+      "population": "KEYNOTE-061, advanced gastric or gastroesophageal junction cancer with PD-L1 CPS >= 1, HRQoL analysis population",
+      "endpoint": "EORTC QLQ-C30 global health status/quality of life LSM change from baseline to week 12",
+      "endpointType": "patient-reported",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "assigned-treatment",
+      "nAnalysed": 371,
+      "kind": "score-difference",
+      "instrument": "EORTC QLQ-C30 GHS/QoL",
+      "measureUnit": "points (0 to 100 scale)",
+      "timepoint": "Week 12",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Paclitaxel",
+      "groupSizes": [
+        {
+          "group": "Pembrolizumab",
+          "n": 188
+        },
+        {
+          "group": "Paclitaxel",
+          "n": 183
+        }
+      ],
+      "difference": -3.54,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -8.92,
+        "upper": 1.84
+      },
+      "hypothesisTest": {
+        "test": "constrained longitudinal data analysis model (nominal)",
+        "pValue": 0.196,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8502140/",
+        "location": "Results › Change from baseline in HRQoL › EORTC QLQ-C30",
+        "text": "The LSM score change from baseline to week 12 in GHS/QoL score was slightly worse in the pembrolizumab group versus the paclitaxel group (difference, –3.54; 95% CI – 8.92 to 1.84; nominal p = 0.196)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The HRQoL population included 371 patients (pembrolizumab, n = 188; paclitaxel, n = 183)."
+      }
+    },
+    {
+      "id": "34363528-eq5d-utility-diff",
+      "cohort": "p672-kn061-hrqol",
+      "population": "KEYNOTE-061, advanced gastric or gastroesophageal junction cancer with PD-L1 CPS >= 1, HRQoL analysis population",
+      "endpoint": "EQ-5D-3L utility score LSM change from baseline to week 12",
+      "endpointType": "patient-reported",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "assigned-treatment",
+      "nAnalysed": 371,
+      "kind": "score-difference",
+      "instrument": "EQ-5D-3L utility",
+      "timepoint": "Week 12",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Paclitaxel",
+      "groupSizes": [
+        {
+          "group": "Pembrolizumab",
+          "n": 188
+        },
+        {
+          "group": "Paclitaxel",
+          "n": 183
+        }
+      ],
+      "difference": -0.07,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -0.13,
+        "upper": -0.01
+      },
+      "hypothesisTest": {
+        "test": "constrained longitudinal data analysis model (nominal)",
+        "pValue": 0.029,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8502140/",
+        "location": "Results › Change from baseline in HRQoL › EQ-5D-3L",
+        "text": "LSM for utility scores differed between groups (difference, − 0.07; 95% CI − 0.13 to − 0.01; nominal p = 0.029) but not for VAS (difference − 2.37; 95% CI − 7.17 to 2.43; nominal p = 0.331)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The HRQoL population included 371 patients (pembrolizumab, n = 188; paclitaxel, n = 183)."
+      }
+    },
+    {
+      "id": "34363528-eq5d-vas-diff",
+      "cohort": "p672-kn061-hrqol",
+      "population": "KEYNOTE-061, advanced gastric or gastroesophageal junction cancer with PD-L1 CPS >= 1, HRQoL analysis population",
+      "endpoint": "EQ-5D-3L visual analog scale LSM change from baseline to week 12",
+      "endpointType": "patient-reported",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "assigned-treatment",
+      "nAnalysed": 371,
+      "kind": "score-difference",
+      "instrument": "EQ-5D-3L VAS",
+      "timepoint": "Week 12",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Paclitaxel",
+      "groupSizes": [
+        {
+          "group": "Pembrolizumab",
+          "n": 188
+        },
+        {
+          "group": "Paclitaxel",
+          "n": 183
+        }
+      ],
+      "difference": -2.37,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -7.17,
+        "upper": 2.43
+      },
+      "hypothesisTest": {
+        "test": "constrained longitudinal data analysis model (nominal)",
+        "pValue": 0.331,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8502140/",
+        "location": "Results › Change from baseline in HRQoL › EQ-5D-3L",
+        "text": "LSM for utility scores differed between groups (difference, − 0.07; 95% CI − 0.13 to − 0.01; nominal p = 0.029) but not for VAS (difference − 2.37; 95% CI − 7.17 to 2.43; nominal p = 0.331)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The HRQoL population included 371 patients (pembrolizumab, n = 188; paclitaxel, n = 183)."
+      }
+    },
+    {
+      "id": "34363528-ttd-ghs-hr",
+      "cohort": "p672-kn061-hrqol",
+      "population": "KEYNOTE-061, advanced gastric or gastroesophageal junction cancer with PD-L1 CPS >= 1, HRQoL analysis population",
+      "endpoint": "Time to deterioration in EORTC QLQ-C30 GHS/QoL score",
+      "endpointType": "patient-reported",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "assigned-treatment",
+      "nAnalysed": 371,
+      "timeOrigin": "start-of-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Paclitaxel",
+      "estimate": 1.06,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.71,
+        "upper": 1.58
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8502140/",
+        "location": "Results › Time to deterioration",
+        "text": "Among the 41% pembrolizumab-treated and 33% of paclitaxel-treated patients who experienced deterioration in GHS/QoL scores, median TTD was 10.1 months in the pembrolizumab group and 6.9 months in the paclitaxel group (HR 1.06; 95% CI 0.71–1.58) (Fig. 4a);"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The HRQoL population included 371 patients (pembrolizumab, n = 188; paclitaxel, n = 183)."
+      }
+    },
+    {
+      "id": "34363528-ttd-ghs-median",
+      "cohort": "p672-kn061-hrqol",
+      "population": "KEYNOTE-061, advanced gastric or gastroesophageal junction cancer with PD-L1 CPS >= 1, HRQoL analysis population",
+      "endpoint": "Time to deterioration in EORTC QLQ-C30 GHS/QoL score",
+      "endpointType": "patient-reported",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "assigned-treatment",
+      "nAnalysed": 371,
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "n": 188,
+          "median": 10.1
+        },
+        {
+          "group": "Paclitaxel",
+          "n": 183,
+          "median": 6.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8502140/",
+        "location": "Results › Time to deterioration",
+        "text": "Among the 41% pembrolizumab-treated and 33% of paclitaxel-treated patients who experienced deterioration in GHS/QoL scores, median TTD was 10.1 months in the pembrolizumab group and 6.9 months in the paclitaxel group (HR 1.06; 95% CI 0.71–1.58) (Fig. 4a);"
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The HRQoL population included 371 patients (pembrolizumab, n = 188; paclitaxel, n = 183)."
+      }
+    },
+    {
+      "id": "34363528-ttd-nausea-hr",
+      "cohort": "p672-kn061-hrqol",
+      "population": "KEYNOTE-061, advanced gastric or gastroesophageal junction cancer with PD-L1 CPS >= 1, HRQoL analysis population",
+      "endpoint": "Time to deterioration in EORTC QLQ-C30 nausea/vomiting subscale",
+      "endpointType": "patient-reported",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "assigned-treatment",
+      "nAnalysed": 371,
+      "timeOrigin": "start-of-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Paclitaxel",
+      "estimate": 0.81,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 1.33
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8502140/",
+        "location": "Results › Time to deterioration",
+        "text": "Median TTD was similar for pembrolizumab and paclitaxel for the EORTC QLQ-C30 subscales for nausea/vomiting (HR 0.81; 95% CI 0.50–1.33; 15% of all patients in both groups experienced deterioration) and appetite loss (HR 1.22; 95% CI 0.76–1.96; 36% of pembrolizumab-treated and 27% of paclitaxel-treated patients experienced deterioration) and for EORTC QLQ-STO22 pain (HR 1.09; 95% CI 0.65–1.83; 29% of pembrolizumab-treated and 27% of paclitaxel-treated patients experienced deterioration) (Fig. 4b–d)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The HRQoL population included 371 patients (pembrolizumab, n = 188; paclitaxel, n = 183)."
+      }
+    },
+    {
+      "id": "34363528-ttd-appetite-hr",
+      "cohort": "p672-kn061-hrqol",
+      "population": "KEYNOTE-061, advanced gastric or gastroesophageal junction cancer with PD-L1 CPS >= 1, HRQoL analysis population",
+      "endpoint": "Time to deterioration in EORTC QLQ-C30 appetite loss subscale",
+      "endpointType": "patient-reported",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "assigned-treatment",
+      "nAnalysed": 371,
+      "timeOrigin": "start-of-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Paclitaxel",
+      "estimate": 1.22,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.76,
+        "upper": 1.96
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8502140/",
+        "location": "Results › Time to deterioration",
+        "text": "Median TTD was similar for pembrolizumab and paclitaxel for the EORTC QLQ-C30 subscales for nausea/vomiting (HR 0.81; 95% CI 0.50–1.33; 15% of all patients in both groups experienced deterioration) and appetite loss (HR 1.22; 95% CI 0.76–1.96; 36% of pembrolizumab-treated and 27% of paclitaxel-treated patients experienced deterioration) and for EORTC QLQ-STO22 pain (HR 1.09; 95% CI 0.65–1.83; 29% of pembrolizumab-treated and 27% of paclitaxel-treated patients experienced deterioration) (Fig. 4b–d)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The HRQoL population included 371 patients (pembrolizumab, n = 188; paclitaxel, n = 183)."
+      }
+    },
+    {
+      "id": "34363528-ttd-pain-hr",
+      "cohort": "p672-kn061-hrqol",
+      "population": "KEYNOTE-061, advanced gastric or gastroesophageal junction cancer with PD-L1 CPS >= 1, HRQoL analysis population",
+      "endpoint": "Time to deterioration in EORTC QLQ-STO22 pain subscale",
+      "endpointType": "patient-reported",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "assigned-treatment",
+      "nAnalysed": 371,
+      "timeOrigin": "start-of-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Paclitaxel",
+      "estimate": 1.09,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.65,
+        "upper": 1.83
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8502140/",
+        "location": "Results › Time to deterioration",
+        "text": "Median TTD was similar for pembrolizumab and paclitaxel for the EORTC QLQ-C30 subscales for nausea/vomiting (HR 0.81; 95% CI 0.50–1.33; 15% of all patients in both groups experienced deterioration) and appetite loss (HR 1.22; 95% CI 0.76–1.96; 36% of pembrolizumab-treated and 27% of paclitaxel-treated patients experienced deterioration) and for EORTC QLQ-STO22 pain (HR 1.09; 95% CI 0.65–1.83; 29% of pembrolizumab-treated and 27% of paclitaxel-treated patients experienced deterioration) (Fig. 4b–d)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The HRQoL population included 371 patients (pembrolizumab, n = 188; paclitaxel, n = 183)."
+      }
+    },
+    {
+      "id": "34363528-deterioration-wk12",
+      "cohort": "p672-kn061-hrqol",
+      "population": "KEYNOTE-061, advanced gastric or gastroesophageal junction cancer with PD-L1 CPS >= 1, HRQoL analysis population",
+      "endpoint": "Deterioration (>=10-point decrease) in EORTC QLQ-C30 GHS/QoL at week 12",
+      "endpointType": "patient-reported",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "assigned-treatment",
+      "nAnalysed": 371,
+      "kind": "reported-percentage",
+      "assessment": "Week 12 change from baseline (>=10-point decrease), multiple imputation",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "denominator": 188,
+          "percent": 41
+        },
+        {
+          "group": "Paclitaxel",
+          "denominator": 183,
+          "percent": 33
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8502140/",
+        "location": "Results › Proportion of patients with deteriorated or improved status at week 12",
+        "text": "At week 12, 41% and 33% of patients in the pembrolizumab group and the paclitaxel group, respectively, experienced deterioration from baseline in the EORTC QLQ-C30 GHS/QoL mean score change; 23% in both groups experienced improvement (Fig. 3)."
+      },
+      "context": {
+        "location": "Abstract",
+        "text": "The HRQoL population included 371 patients (pembrolizumab, n = 188; paclitaxel, n = 183)."
+      }
+    },
+    {
+      "id": "34363528-compliance-wk12",
+      "cohort": "p672-kn061-hrqol",
+      "population": "KEYNOTE-061, advanced gastric or gastroesophageal junction cancer with PD-L1 CPS >= 1, HRQoL analysis population",
+      "endpoint": "EORTC QLQ-C30 questionnaire completion at week 12",
+      "endpointType": "patient-reported",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "assigned-treatment",
+      "nAnalysed": 371,
+      "kind": "observed-proportion",
+      "assessment": "Completed >= 1 HRQoL assessment among total HRQoL analysis population at week 12",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "numerator": 97,
+          "denominator": 188
+        },
+        {
+          "group": "Paclitaxel",
+          "numerator": 101,
+          "denominator": 183
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8502140/",
+        "location": "Table 1",
+        "text": "Week 12 | 97/112 (86.6) | 101/123 (82.1) | 97/188 (51.6) | 101/183 (55.2)"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Pembrolizumab n/N (%) | Paclitaxel n/N (%) | Pembrolizumab n/N (%) | Paclitaxel n/N (%)"
+      },
+      "context": {
+        "location": "Abstract; Table 1",
+        "text": "The HRQoL population included 371 patients (pembrolizumab, n = 188; paclitaxel, n = 183). … Treatment Visit | Compliance a | Completion b"
+      }
+    }
+  ],
+  "34364385": [
+    {
+      "id": "34364385-pfs-hgf-cabo",
+      "cohort": "p672-meteor-bm-cabo",
+      "population": "METEOR, advanced clear-cell renal cell carcinoma after prior VEGFR-TKI, cabozantinib arm with baseline plasma biomarker data",
+      "endpoint": "Progression-free survival by baseline plasma HGF (high vs low, univariate)",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "nAnalysed": 316,
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Baseline plasma HGF >= median",
+      "referenceGroup": "Baseline plasma HGF < median",
+      "estimate": 1.77,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.3,
+        "upper": 2.4
+      },
+      "hypothesisTest": {
+        "test": "Cox proportional hazards model",
+        "pValue": 0.05,
+        "relation": "less-than"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "unadjusted",
+      "biomarker": "HGF",
+      "biomarkerRole": {
+        "supports": "prognostic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8349489/",
+        "location": "Table 2",
+        "text": "HGF | 5.6 | 9.2 | 1.77 (1.30, 2.40)* | 3.7 | 5.4 | 1.48 (1.12, 1.95)* | 0.47"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Plasma Biomarker | Cabozantinib | Everolimus | Pinteraction"
+      },
+      "context": {
+        "location": "Results › Patients and baseline plasma biomarker levels and on-treatment changes; Table 2",
+        "text": "Baseline biomarker data were available for 316/330 patients in the cabozantinib arm and 305/328 patients in the everolimus arm, and fold change data at week 4 were available for 304/330 and 280/328 patients, respectively. … * p < 0.05 for the analysis"
+      }
+    },
+    {
+      "id": "34364385-pfs-hgf-eve",
+      "cohort": "p672-meteor-bm-eve",
+      "population": "METEOR, advanced clear-cell renal cell carcinoma after prior VEGFR-TKI, everolimus arm with baseline plasma biomarker data",
+      "endpoint": "Progression-free survival by baseline plasma HGF (high vs low, univariate)",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "nAnalysed": 305,
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Baseline plasma HGF >= median",
+      "referenceGroup": "Baseline plasma HGF < median",
+      "estimate": 1.48,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.12,
+        "upper": 1.95
+      },
+      "hypothesisTest": {
+        "test": "Cox proportional hazards model",
+        "pValue": 0.05,
+        "relation": "less-than"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "unadjusted",
+      "biomarker": "HGF",
+      "biomarkerRole": {
+        "supports": "prognostic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8349489/",
+        "location": "Table 2",
+        "text": "HGF | 5.6 | 9.2 | 1.77 (1.30, 2.40)* | 3.7 | 5.4 | 1.48 (1.12, 1.95)* | 0.47"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Plasma Biomarker | Cabozantinib | Everolimus | Pinteraction"
+      },
+      "context": {
+        "location": "Results › Patients and baseline plasma biomarker levels and on-treatment changes; Table 2",
+        "text": "Baseline biomarker data were available for 316/330 patients in the cabozantinib arm and 305/328 patients in the everolimus arm, and fold change data at week 4 were available for 304/330 and 280/328 patients, respectively. … * p < 0.05 for the analysis"
+      }
+    },
+    {
+      "id": "34364385-pfs-axl-cabo",
+      "cohort": "p672-meteor-bm-cabo",
+      "population": "METEOR, advanced clear-cell renal cell carcinoma after prior VEGFR-TKI, cabozantinib arm with baseline plasma biomarker data",
+      "endpoint": "Progression-free survival by baseline plasma AXL (high vs low, univariate)",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "nAnalysed": 316,
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Baseline plasma AXL >= median",
+      "referenceGroup": "Baseline plasma AXL < median",
+      "estimate": 1.45,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.07,
+        "upper": 1.96
+      },
+      "hypothesisTest": {
+        "test": "Cox proportional hazards model",
+        "pValue": 0.05,
+        "relation": "less-than"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "unadjusted",
+      "biomarker": "AXL",
+      "biomarkerRole": {
+        "supports": "predictive"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8349489/",
+        "location": "Table 2",
+        "text": "AXL | 6.0 | 9.1 | 1.45 (1.07, 1.96)* | 3.8 | 3.9 | 0.92 (0.70, 1.21) | 0.02*"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Plasma Biomarker | Cabozantinib | Everolimus | Pinteraction"
+      },
+      "context": {
+        "location": "Results › Patients and baseline plasma biomarker levels and on-treatment changes; Table 2",
+        "text": "Baseline biomarker data were available for 316/330 patients in the cabozantinib arm and 305/328 patients in the everolimus arm, and fold change data at week 4 were available for 304/330 and 280/328 patients, respectively. … * p < 0.05 for the analysis"
+      }
+    },
+    {
+      "id": "34364385-pfs-axl-eve",
+      "cohort": "p672-meteor-bm-eve",
+      "population": "METEOR, advanced clear-cell renal cell carcinoma after prior VEGFR-TKI, everolimus arm with baseline plasma biomarker data",
+      "endpoint": "Progression-free survival by baseline plasma AXL (high vs low, univariate)",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "nAnalysed": 305,
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Baseline plasma AXL >= median",
+      "referenceGroup": "Baseline plasma AXL < median",
+      "estimate": 0.92,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.7,
+        "upper": 1.21
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "unadjusted",
+      "biomarker": "AXL",
+      "biomarkerRole": {
+        "supports": "predictive"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8349489/",
+        "location": "Table 2",
+        "text": "AXL | 6.0 | 9.1 | 1.45 (1.07, 1.96)* | 3.8 | 3.9 | 0.92 (0.70, 1.21) | 0.02*"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Plasma Biomarker | Cabozantinib | Everolimus | Pinteraction"
+      },
+      "context": {
+        "location": "Results › Patients and baseline plasma biomarker levels and on-treatment changes",
+        "text": "Baseline biomarker data were available for 316/330 patients in the cabozantinib arm and 305/328 patients in the everolimus arm, and fold change data at week 4 were available for 304/330 and 280/328 patients, respectively."
+      }
+    },
+    {
+      "id": "34364385-pfs-vegf-cabo",
+      "cohort": "p672-meteor-bm-cabo",
+      "population": "METEOR, advanced clear-cell renal cell carcinoma after prior VEGFR-TKI, cabozantinib arm with baseline plasma biomarker data",
+      "endpoint": "Progression-free survival by baseline plasma VEGF (high vs low, univariate)",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "nAnalysed": 316,
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Baseline plasma VEGF >= median",
+      "referenceGroup": "Baseline plasma VEGF < median",
+      "estimate": 1.57,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.17,
+        "upper": 2.12
+      },
+      "hypothesisTest": {
+        "test": "Cox proportional hazards model",
+        "pValue": 0.05,
+        "relation": "less-than"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "unadjusted",
+      "biomarker": "VEGF",
+      "biomarkerRole": {
+        "supports": "prognostic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8349489/",
+        "location": "Table 2",
+        "text": "VEGF | 5.6 | 9.2 | 1.57 (1.17, 2.12)* | 3.7 | 4.1 | 1.15 (0.87, 1.51) | 0.16"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Plasma Biomarker | Cabozantinib | Everolimus | Pinteraction"
+      },
+      "context": {
+        "location": "Results › Patients and baseline plasma biomarker levels and on-treatment changes; Table 2",
+        "text": "Baseline biomarker data were available for 316/330 patients in the cabozantinib arm and 305/328 patients in the everolimus arm, and fold change data at week 4 were available for 304/330 and 280/328 patients, respectively. … * p < 0.05 for the analysis"
+      }
+    },
+    {
+      "id": "34364385-pfs-il8-eve",
+      "cohort": "p672-meteor-bm-eve",
+      "population": "METEOR, advanced clear-cell renal cell carcinoma after prior VEGFR-TKI, everolimus arm with baseline plasma biomarker data",
+      "endpoint": "Progression-free survival by baseline plasma IL-8 (high vs low, univariate)",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "nAnalysed": 305,
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Baseline plasma IL-8 >= median",
+      "referenceGroup": "Baseline plasma IL-8 < median",
+      "estimate": 1.4,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.06,
+        "upper": 1.85
+      },
+      "hypothesisTest": {
+        "test": "Cox proportional hazards model",
+        "pValue": 0.05,
+        "relation": "less-than"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "unadjusted",
+      "biomarker": "IL-8",
+      "biomarkerRole": {
+        "supports": "prognostic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8349489/",
+        "location": "Table 2",
+        "text": "IL-8 | 7.3 | 7.4 | 1.10 (0.82, 1.49) | 3.7 | 5.3 | 1.40 (1.06, 1.85)* | 0.21"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Plasma Biomarker | Cabozantinib | Everolimus | Pinteraction"
+      },
+      "context": {
+        "location": "Results › Patients and baseline plasma biomarker levels and on-treatment changes; Table 2",
+        "text": "Baseline biomarker data were available for 316/330 patients in the cabozantinib arm and 305/328 patients in the everolimus arm, and fold change data at week 4 were available for 304/330 and 280/328 patients, respectively. … * p < 0.05 for the analysis"
+      }
+    },
+    {
+      "id": "34364385-os-hgf-cabo",
+      "cohort": "p672-meteor-bm-cabo",
+      "population": "METEOR, advanced clear-cell renal cell carcinoma after prior VEGFR-TKI, cabozantinib arm with baseline plasma biomarker data",
+      "endpoint": "Overall survival by baseline plasma HGF (high vs low, univariate)",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "nAnalysed": 316,
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Baseline plasma HGF >= median",
+      "referenceGroup": "Baseline plasma HGF < median",
+      "estimate": 2.79,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.92,
+        "upper": 4.05
+      },
+      "hypothesisTest": {
+        "test": "Cox proportional hazards model",
+        "pValue": 0.05,
+        "relation": "less-than"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "unadjusted",
+      "biomarker": "HGF",
+      "biomarkerRole": {
+        "supports": "prognostic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8349489/",
+        "location": "Table 3",
+        "text": "HGF | 15.4 | NR | 2.79 (1.92, 4.05)* | 13.0 | 19.4 | 1.78 (1.32, 2.42)* | 0.08"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Cabozantinib | Everolimus"
+      },
+      "context": {
+        "location": "Results › Patients and baseline plasma biomarker levels and on-treatment changes; Table 3",
+        "text": "Baseline biomarker data were available for 316/330 patients in the cabozantinib arm and 305/328 patients in the everolimus arm, and fold change data at week 4 were available for 304/330 and 280/328 patients, respectively. … * p < 0.05 for the analysis"
+      }
+    },
+    {
+      "id": "34364385-os-hgf-eve",
+      "cohort": "p672-meteor-bm-eve",
+      "population": "METEOR, advanced clear-cell renal cell carcinoma after prior VEGFR-TKI, everolimus arm with baseline plasma biomarker data",
+      "endpoint": "Overall survival by baseline plasma HGF (high vs low, univariate)",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "nAnalysed": 305,
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Baseline plasma HGF >= median",
+      "referenceGroup": "Baseline plasma HGF < median",
+      "estimate": 1.78,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.32,
+        "upper": 2.42
+      },
+      "hypothesisTest": {
+        "test": "Cox proportional hazards model",
+        "pValue": 0.05,
+        "relation": "less-than"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "unadjusted",
+      "biomarker": "HGF",
+      "biomarkerRole": {
+        "supports": "prognostic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8349489/",
+        "location": "Table 3",
+        "text": "HGF | 15.4 | NR | 2.79 (1.92, 4.05)* | 13.0 | 19.4 | 1.78 (1.32, 2.42)* | 0.08"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Cabozantinib | Everolimus"
+      },
+      "context": {
+        "location": "Results › Patients and baseline plasma biomarker levels and on-treatment changes; Table 3",
+        "text": "Baseline biomarker data were available for 316/330 patients in the cabozantinib arm and 305/328 patients in the everolimus arm, and fold change data at week 4 were available for 304/330 and 280/328 patients, respectively. … * p < 0.05 for the analysis"
+      }
+    },
+    {
+      "id": "34364385-os-gas6-cabo",
+      "cohort": "p672-meteor-bm-cabo",
+      "population": "METEOR, advanced clear-cell renal cell carcinoma after prior VEGFR-TKI, cabozantinib arm with baseline plasma biomarker data",
+      "endpoint": "Overall survival by baseline plasma GAS6 (high vs low, univariate)",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "nAnalysed": 316,
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Baseline plasma GAS6 >= median",
+      "referenceGroup": "Baseline plasma GAS6 < median",
+      "estimate": 2.01,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.41,
+        "upper": 2.86
+      },
+      "hypothesisTest": {
+        "test": "Cox proportional hazards model",
+        "pValue": 0.05,
+        "relation": "less-than"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "unadjusted",
+      "biomarker": "GAS6",
+      "biomarkerRole": {
+        "supports": "prognostic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8349489/",
+        "location": "Table 3",
+        "text": "GAS6 | 17.2 | NR | 2.01 (1.41, 2.86)* | 13.9 | 18.4 | 1.42 (1.05, 1.92)* | 0.14"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Cabozantinib | Everolimus"
+      },
+      "context": {
+        "location": "Results › Patients and baseline plasma biomarker levels and on-treatment changes; Table 3",
+        "text": "Baseline biomarker data were available for 316/330 patients in the cabozantinib arm and 305/328 patients in the everolimus arm, and fold change data at week 4 were available for 304/330 and 280/328 patients, respectively. … * p < 0.05 for the analysis"
+      }
+    },
+    {
+      "id": "34364385-os-vegf-cabo",
+      "cohort": "p672-meteor-bm-cabo",
+      "population": "METEOR, advanced clear-cell renal cell carcinoma after prior VEGFR-TKI, cabozantinib arm with baseline plasma biomarker data",
+      "endpoint": "Overall survival by baseline plasma VEGF (high vs low, univariate)",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "nAnalysed": 316,
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Baseline plasma VEGF >= median",
+      "referenceGroup": "Baseline plasma VEGF < median",
+      "estimate": 2.16,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.51,
+        "upper": 3.08
+      },
+      "hypothesisTest": {
+        "test": "Cox proportional hazards model",
+        "pValue": 0.05,
+        "relation": "less-than"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "unadjusted",
+      "biomarker": "VEGF",
+      "biomarkerRole": {
+        "supports": "prognostic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8349489/",
+        "location": "Table 3",
+        "text": "VEGF | 16.1 | NR | 2.16 (1.51, 3.08)* | 14.9 | 18.4 | 1.43 (1.06, 1.94)* | 0.09"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": "Cabozantinib | Everolimus"
+      },
+      "context": {
+        "location": "Results › Patients and baseline plasma biomarker levels and on-treatment changes; Table 3",
+        "text": "Baseline biomarker data were available for 316/330 patients in the cabozantinib arm and 305/328 patients in the everolimus arm, and fold change data at week 4 were available for 304/330 and 280/328 patients, respectively. … * p < 0.05 for the analysis"
+      }
+    },
+    {
+      "id": "34364385-pfs-mv-hgf-cabo",
+      "cohort": "p672-meteor-bm-cabo",
+      "population": "METEOR, advanced clear-cell renal cell carcinoma after prior VEGFR-TKI, cabozantinib arm multivariable biomarker model",
+      "endpoint": "Progression-free survival by baseline plasma HGF (high vs low, multi-biomarker multivariable)",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "nAnalysed": 304,
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Baseline plasma HGF >= median",
+      "referenceGroup": "Baseline plasma HGF < median",
+      "estimate": 1.46,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.02,
+        "upper": 2.08
+      },
+      "hypothesisTest": {
+        "test": "Multivariable Cox proportional hazards model",
+        "pValue": 0.04,
+        "relation": "equal"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "adjusted",
+      "biomarker": "HGF",
+      "biomarkerRole": {
+        "supports": "prognostic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8349489/",
+        "location": "Table 6",
+        "text": "HGF | 1.46 (1.02, 2.08) | 0.04*"
+      },
+      "contextHeader": {
+        "location": "Table 6",
+        "text": "Plasma Biomarker | HR (95% CI) | P value"
+      },
+      "context": {
+        "location": "Results › Patients and baseline plasma biomarker levels and on-treatment changes",
+        "text": "Baseline biomarker data were available for 316/330 patients in the cabozantinib arm and 305/328 patients in the everolimus arm, and fold change data at week 4 were available for 304/330 and 280/328 patients, respectively."
+      }
+    },
+    {
+      "id": "34364385-pfs-mv-hgf-eve",
+      "cohort": "p672-meteor-bm-eve",
+      "population": "METEOR, advanced clear-cell renal cell carcinoma after prior VEGFR-TKI, everolimus arm multivariable biomarker model",
+      "endpoint": "Progression-free survival by baseline plasma HGF (high vs low, multi-biomarker multivariable)",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "nAnalysed": 280,
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Baseline plasma HGF >= median",
+      "referenceGroup": "Baseline plasma HGF < median",
+      "estimate": 1.37,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.03,
+        "upper": 1.82
+      },
+      "hypothesisTest": {
+        "test": "Multivariable Cox proportional hazards model",
+        "pValue": 0.03,
+        "relation": "equal"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "adjusted",
+      "biomarker": "HGF",
+      "biomarkerRole": {
+        "supports": "prognostic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8349489/",
+        "location": "Table 6",
+        "text": "HGF | 1.37 (1.03, 1.82) | 0.03*"
+      },
+      "contextHeader": {
+        "location": "Table 6",
+        "text": "Plasma Biomarker | HR (95% CI) | P value"
+      },
+      "context": {
+        "location": "Results › Patients and baseline plasma biomarker levels and on-treatment changes",
+        "text": "Baseline biomarker data were available for 316/330 patients in the cabozantinib arm and 305/328 patients in the everolimus arm, and fold change data at week 4 were available for 304/330 and 280/328 patients, respectively."
+      }
+    },
+    {
+      "id": "34364385-os-mv-hgf-cabo",
+      "cohort": "p672-meteor-bm-cabo",
+      "population": "METEOR, advanced clear-cell renal cell carcinoma after prior VEGFR-TKI, cabozantinib arm multivariable biomarker model",
+      "endpoint": "Overall survival by baseline plasma HGF (high vs low, multi-biomarker multivariable)",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "nAnalysed": 304,
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Baseline plasma HGF >= median",
+      "referenceGroup": "Baseline plasma HGF < median",
+      "estimate": 2.17,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.41,
+        "upper": 3.35
+      },
+      "hypothesisTest": {
+        "test": "Multivariable Cox proportional hazards model",
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "adjusted",
+      "biomarker": "HGF",
+      "biomarkerRole": {
+        "supports": "prognostic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8349489/",
+        "location": "Table 6",
+        "text": "HGF | 2.17 (1.41, 3.35) | < 0.001*"
+      },
+      "contextHeader": {
+        "location": "Table 6",
+        "text": "Plasma Biomarker | HR (95% CI) | P value"
+      },
+      "context": {
+        "location": "Results › Patients and baseline plasma biomarker levels and on-treatment changes",
+        "text": "Baseline biomarker data were available for 316/330 patients in the cabozantinib arm and 305/328 patients in the everolimus arm, and fold change data at week 4 were available for 304/330 and 280/328 patients, respectively."
+      }
+    },
+    {
+      "id": "34364385-os-mv-gas6-cabo",
+      "cohort": "p672-meteor-bm-cabo",
+      "population": "METEOR, advanced clear-cell renal cell carcinoma after prior VEGFR-TKI, cabozantinib arm multivariable biomarker model",
+      "endpoint": "Overall survival by baseline plasma GAS6 (high vs low, multi-biomarker multivariable)",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "nAnalysed": 304,
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Baseline plasma GAS6 >= median",
+      "referenceGroup": "Baseline plasma GAS6 < median",
+      "estimate": 1.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.08,
+        "upper": 2.42
+      },
+      "hypothesisTest": {
+        "test": "Multivariable Cox proportional hazards model",
+        "pValue": 0.02,
+        "relation": "equal"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "adjusted",
+      "biomarker": "GAS6",
+      "biomarkerRole": {
+        "supports": "prognostic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8349489/",
+        "location": "Table 6",
+        "text": "GAS6 | 1.62 (1.08–2.42) | 0.02*"
+      },
+      "contextHeader": {
+        "location": "Table 6",
+        "text": "Plasma Biomarker | HR (95% CI) | P value"
+      },
+      "context": {
+        "location": "Results › Patients and baseline plasma biomarker levels and on-treatment changes",
+        "text": "Baseline biomarker data were available for 316/330 patients in the cabozantinib arm and 305/328 patients in the everolimus arm, and fold change data at week 4 were available for 304/330 and 280/328 patients, respectively."
+      }
+    },
+    {
+      "id": "34364385-os-mv-vegf-cabo",
+      "cohort": "p672-meteor-bm-cabo",
+      "population": "METEOR, advanced clear-cell renal cell carcinoma after prior VEGFR-TKI, cabozantinib arm multivariable biomarker model",
+      "endpoint": "Overall survival by baseline plasma VEGF (high vs low, multi-biomarker multivariable)",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "nAnalysed": 304,
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Baseline plasma VEGF >= median",
+      "referenceGroup": "Baseline plasma VEGF < median",
+      "estimate": 1.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.04,
+        "upper": 2.53
+      },
+      "hypothesisTest": {
+        "test": "Multivariable Cox proportional hazards model",
+        "pValue": 0.03,
+        "relation": "equal"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "adjusted",
+      "biomarker": "VEGF",
+      "biomarkerRole": {
+        "supports": "prognostic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8349489/",
+        "location": "Table 6",
+        "text": "VEGF | 1.62 (1.04, 2.53) | 0.03*"
+      },
+      "contextHeader": {
+        "location": "Table 6",
+        "text": "Plasma Biomarker | HR (95% CI) | P value"
+      },
+      "context": {
+        "location": "Results › Patients and baseline plasma biomarker levels and on-treatment changes",
+        "text": "Baseline biomarker data were available for 316/330 patients in the cabozantinib arm and 305/328 patients in the everolimus arm, and fold change data at week 4 were available for 304/330 and 280/328 patients, respectively."
+      }
+    },
+    {
+      "id": "34364385-pfs-dhgf-cabo",
+      "cohort": "p672-meteor-bm-cabo",
+      "population": "METEOR, advanced clear-cell renal cell carcinoma after prior VEGFR-TKI, cabozantinib arm with week 4 fold change data",
+      "endpoint": "Progression-free survival per log2 fold change in plasma HGF at week 4",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "groupBasis": "measured-characteristic",
+      "nAnalysed": 304,
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "perUnit": "log2 fold change in plasma HGF at week 4",
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.63,
+        "upper": 0.93
+      },
+      "hypothesisTest": {
+        "test": "Cox proportional hazards model",
+        "pValue": 0.05,
+        "relation": "less-than"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "unadjusted",
+      "biomarker": "HGF",
+      "biomarkerRole": {
+        "supports": "predictive"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8349489/",
+        "location": "Table 5",
+        "text": "HGF | 0.77 (0.63, 0.93)* | 1.06 (0.88, 1.28) | 0.02* | 0. 80 (0.65, 0.98)* | 1.00 (0.80, 1.26) | 0.14"
+      },
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Plasma Biomarker | Hazard Ratio (95% CI) for PFS | Pinteraction | Hazard Ratio (95% CI) for OS | Pinteraction"
+      },
+      "context": {
+        "location": "Results › Patients and baseline plasma biomarker levels and on-treatment changes; Table 5",
+        "text": "Baseline biomarker data were available for 316/330 patients in the cabozantinib arm and 305/328 patients in the everolimus arm, and fold change data at week 4 were available for 304/330 and 280/328 patients, respectively. … * p < 0.05 for the analysis"
+      }
+    }
+  ],
+  "34378365": [
+    {
+      "id": "34378365-pfs-inv-hr",
+      "cohort": "p672-paola-jp",
+      "population": "PAOLA-1/ENGOT-ov25 Japan subset, newly diagnosed advanced ovarian cancer after first-line platinum-taxane chemotherapy plus bevacizumab",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Prespecified Japan subset (7 centers in Japan)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "paola-itt"
+      },
+      "nAnalysed": 24,
+      "nEvents": 16,
+      "timeOrigin": "randomization",
+      "followUp": {
+        "value": 27.7,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Olaparib plus bevacizumab",
+      "referenceGroup": "Placebo plus bevacizumab",
+      "estimate": 0.34,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.11,
+        "upper": 1.0
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "unadjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8362816/",
+        "location": "RESULTS",
+        "text": "At the time of DCO, PFS events had occurred in 16 of 24 patients (67% data maturity). The number of PFS events in the olaparib plus bevacizumab group was 8 (53%) and in the placebo plus bevacizumab group was 8 (89%). The duration of investigator-assessed PFS was significantly longer in the olaparib plus bevacizumab group than in the placebo plus bevacizumab group (median 27.4 vs.19.4 months; HR=0.34; 95% CI=0.11–1.00; Fig. 2)."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "At the primary PFS analysis DCO, median follow-up for PFS in the Japan subset was 27.7 (interquartile range [IQR], 24.8–29.1) months and 24.0 (IQR, 24.0–24.0) months in the olaparib plus bevacizumab and placebo plus bevacizumab groups, respectively."
+      }
+    },
+    {
+      "id": "34378365-pfs-inv-median",
+      "cohort": "p672-paola-jp",
+      "population": "PAOLA-1/ENGOT-ov25 Japan subset, newly diagnosed advanced ovarian cancer after first-line platinum-taxane chemotherapy plus bevacizumab",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Prespecified Japan subset (7 centers in Japan)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "paola-itt"
+      },
+      "nAnalysed": 24,
+      "nEvents": 16,
+      "timeOrigin": "randomization",
+      "followUp": {
+        "value": 27.7,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Olaparib plus bevacizumab",
+          "n": 15,
+          "median": 27.4
+        },
+        {
+          "group": "Placebo plus bevacizumab",
+          "n": 9,
+          "median": 19.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8362816/",
+        "location": "RESULTS",
+        "text": "At the time of DCO, PFS events had occurred in 16 of 24 patients (67% data maturity). The number of PFS events in the olaparib plus bevacizumab group was 8 (53%) and in the placebo plus bevacizumab group was 8 (89%). The duration of investigator-assessed PFS was significantly longer in the olaparib plus bevacizumab group than in the placebo plus bevacizumab group (median 27.4 vs.19.4 months; HR=0.34; 95% CI=0.11–1.00; Fig. 2)."
+      },
+      "context": {
+        "location": "Abstract; RESULTS",
+        "text": "After a median follow-up for PFS of 27.7 months for olaparib plus bevacizumab and 24.0 months for placebo plus bevacizumab, median PFS was 27.4 versus 19.4 months, respectively (hazard ratio [HR]=0.34; 95% confidence interval [CI]=0.11–1.00). … Of the 24 patients randomized from 7 centers in Japan, 15 were assigned to olaparib plus bevacizumab and 9 to placebo plus bevacizumab (Fig. 1)."
+      }
+    },
+    {
+      "id": "34378365-pfs-bicr-hr",
+      "cohort": "p672-paola-jp",
+      "population": "PAOLA-1/ENGOT-ov25 Japan subset, newly diagnosed advanced ovarian cancer after first-line platinum-taxane chemotherapy plus bevacizumab",
+      "endpoint": "Progression-free survival by blinded independent central review",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Prespecified Japan subset (7 centers in Japan)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "paola-itt"
+      },
+      "nAnalysed": 24,
+      "timeOrigin": "randomization",
+      "followUp": {
+        "value": 27.7,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Olaparib plus bevacizumab",
+      "referenceGroup": "Placebo plus bevacizumab",
+      "estimate": 0.4,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.13,
+        "upper": 1.23
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "unadjusted",
+      "reader": "central",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8362816/",
+        "location": "RESULTS",
+        "text": "Results of the sensitivity analysis of PFS by BICR were consistent with those of the investigator-based PFS analysis, with a median PFS of 27.2 months in the olaparib plus bevacizumab group versus 18.3 months in the placebo plus bevacizumab group (HR=0.40; 95% CI=0.13–1.23)."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "Of the 24 patients randomized from 7 centers in Japan, 15 were assigned to olaparib plus bevacizumab and 9 to placebo plus bevacizumab (Fig. 1). … At the primary PFS analysis DCO, median follow-up for PFS in the Japan subset was 27.7 (interquartile range [IQR], 24.8–29.1) months and 24.0 (IQR, 24.0–24.0) months in the olaparib plus bevacizumab and placebo plus bevacizumab groups, respectively."
+      }
+    },
+    {
+      "id": "34378365-pfs-hrd-hr",
+      "cohort": "p672-paola-jp-hrd",
+      "population": "PAOLA-1/ENGOT-ov25 Japan subset, HRD-positive subgroup",
+      "endpoint": "Investigator-assessed progression-free survival in HRD-positive tumours",
+      "endpointType": "clinical",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "HRD-positive tumours (tumor BRCAm and/or GIS >= 42) within Japan subset",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "p672-paola-jp"
+      },
+      "nAnalysed": 16,
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Olaparib plus bevacizumab",
+      "referenceGroup": "Placebo plus bevacizumab",
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.16,
+        "upper": 2.09
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "unadjusted",
+      "biomarker": "HRD",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8362816/",
+        "location": "RESULTS",
+        "text": "In patients with tumors positive for HRD, the HR for PFS with olaparib plus bevacizumab versus placebo plus bevacizumab was 0.57 (95% CI=0.16–2.09)."
+      },
+      "context": {
+        "location": "DISCUSSION",
+        "text": "The small number of patients in the Japan subset who were HRD positive (n=16) makes interpretation of these data difficult; the HR for PFS in the HRD-positive subgroup was 0.57 (95% CI=0.16–2.09)."
+      }
+    },
+    {
+      "id": "34378365-pfs2-hr",
+      "cohort": "p672-paola-jp",
+      "population": "PAOLA-1/ENGOT-ov25 Japan subset, newly diagnosed advanced ovarian cancer",
+      "endpoint": "Time to second progression or death (PFS2)",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "Prespecified Japan subset (7 centers in Japan)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "paola-itt"
+      },
+      "nAnalysed": 24,
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Olaparib plus bevacizumab",
+      "referenceGroup": "Placebo plus bevacizumab",
+      "estimate": 0.88,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.28,
+        "upper": 3.02
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "unadjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8362816/",
+        "location": "RESULTS",
+        "text": "In the analysis of PFS2 (54% data maturity), median PFS2 was 28.7 months in the olaparib plus bevacizumab group and 28.6 months in the placebo plus bevacizumab group (HR=0.88; 95% CI=0.28–3.02)."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "Of the 24 patients randomized from 7 centers in Japan, 15 were assigned to olaparib plus bevacizumab and 9 to placebo plus bevacizumab (Fig. 1)."
+      }
+    },
+    {
+      "population": "PAOLA-1/ENGOT-ov25 Japan subset, safety analysis set",
+      "analysisSet": "safety",
+      "groupBasis": "received-treatment",
+      "gradingSystem": "CTCAE v4.03",
+      "attribution": "any-cause",
+      "kind": "adverse-event-table",
+      "groups": [
+        {
+          "group": "Olaparib + bevacizumab",
+          "denominator": 15
+        },
+        {
+          "group": "Placebo + bevacizumab",
+          "denominator": 9
+        }
+      ],
+      "events": [
+        {
+          "term": "Anemia",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Olaparib + bevacizumab",
+              "n": 5,
+              "percent": 33
+            },
+            {
+              "group": "Placebo + bevacizumab",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Leukopenia",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Olaparib + bevacizumab",
+              "n": 4,
+              "percent": 27
+            },
+            {
+              "group": "Placebo + bevacizumab",
+              "n": 1,
+              "percent": 11
+            }
+          ]
+        },
+        {
+          "term": "Neutropenia",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Olaparib + bevacizumab",
+              "n": 3,
+              "percent": 20
+            },
+            {
+              "group": "Placebo + bevacizumab",
+              "n": 0
+            }
+          ]
+        },
+        {
+          "term": "Lymphopenia",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Olaparib + bevacizumab",
+              "n": 2,
+              "percent": 13
+            },
+            {
+              "group": "Placebo + bevacizumab",
+              "n": 2,
+              "percent": 22
+            }
+          ]
+        },
+        {
+          "term": "Hypertension",
+          "adverseEventGrade": {
+            "minimum": 3
+          },
+          "counts": [
+            {
+              "group": "Olaparib + bevacizumab",
+              "n": 0
+            },
+            {
+              "group": "Placebo + bevacizumab",
+              "n": 2,
+              "percent": 22
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8362816/",
+        "location": "Table 2",
+        "text": "Anemia † 11 (73) 5 (33) 1 (11) 0 Leukopenia ‡ 11 (73) 4 (27) 4 (44) 1 (11) Neutropenia § 11 (73) 3 (20) 1 (11) 0 Lymphopenia ¶ 8 (53) 2 (13) 4 (44) 2 (22) Nausea 6 (40) 0 1 (11) 0 Hypertension 4 (27) 0 8 (89) 2 (22)"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "AE | Olaparib + bevacizumab (n=15) | Placebo + bevacizumab (n=9)"
+      }
+    },
+    {
+      "id": "34378365-sae",
+      "cohort": "p672-paola-jp",
+      "population": "PAOLA-1/ENGOT-ov25 Japan subset, safety analysis set",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "received-treatment",
+      "nAnalysed": 24,
+      "kind": "reported-percentage",
+      "assessment": "During study treatment or up to 30 days after discontinuation",
+      "groups": [
+        {
+          "group": "Olaparib plus bevacizumab",
+          "denominator": 15,
+          "percent": 27
+        },
+        {
+          "group": "Placebo plus bevacizumab",
+          "denominator": 9,
+          "percent": 22
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8362816/",
+        "location": "RESULTS",
+        "text": "Serious AEs occurred in 27% and 22% of patients in the olaparib plus bevacizumab and placebo plus bevacizumab groups, respectively (Table S1)."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "Of the 24 patients randomized from 7 centers in Japan, 15 were assigned to olaparib plus bevacizumab and 9 to placebo plus bevacizumab (Fig. 1)."
+      }
+    },
+    {
+      "id": "34378365-ae-discontinuation",
+      "cohort": "p672-paola-jp",
+      "population": "PAOLA-1/ENGOT-ov25 Japan subset, safety analysis set",
+      "endpoint": "Treatment discontinuation because of adverse events",
+      "endpointType": "safety",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "received-treatment",
+      "nAnalysed": 24,
+      "kind": "reported-percentage",
+      "assessment": "During study treatment or up to 30 days after discontinuation",
+      "groups": [
+        {
+          "group": "Olaparib plus bevacizumab",
+          "denominator": 15,
+          "percent": 27
+        },
+        {
+          "group": "Placebo plus bevacizumab",
+          "denominator": 9,
+          "percent": 11
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8362816/",
+        "location": "RESULTS",
+        "text": "Discontinuation because of AEs occurred in 27% of patients in the olaparib plus bevacizumab group and 11% of patients in the placebo plus bevacizumab group (Table S2)."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "Of the 24 patients randomized from 7 centers in Japan, 15 were assigned to olaparib plus bevacizumab and 9 to placebo plus bevacizumab (Fig. 1)."
+      }
+    },
+    {
+      "id": "34378365-ae-dose-reduction",
+      "cohort": "p672-paola-jp",
+      "population": "PAOLA-1/ENGOT-ov25 Japan subset, safety analysis set",
+      "endpoint": "Dose reduction because of adverse events",
+      "endpointType": "safety",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "groupBasis": "received-treatment",
+      "nAnalysed": 24,
+      "kind": "reported-percentage",
+      "assessment": "During study treatment or up to 30 days after discontinuation",
+      "groups": [
+        {
+          "group": "Olaparib plus bevacizumab",
+          "denominator": 15,
+          "percent": 60
+        },
+        {
+          "group": "Placebo plus bevacizumab",
+          "denominator": 9,
+          "percent": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8362816/",
+        "location": "RESULTS",
+        "text": "Dose interruption because of AEs occurred in 73% of patients in the olaparib plus bevacizumab group and 44% of patients in the placebo plus bevacizumab group, with dose reduction because of AEs occurring in 60% and 0% of patients, respectively."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "Of the 24 patients randomized from 7 centers in Japan, 15 were assigned to olaparib plus bevacizumab and 9 to placebo plus bevacizumab (Fig. 1)."
+      }
+    }
+  ]
+}

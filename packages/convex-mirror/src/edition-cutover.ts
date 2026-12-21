@@ -11,7 +11,7 @@ import type { RawGraph } from "../../../scripts/convex/phase3-lib";
 import { encodeArtifact, loadEdition, readLock, type Edition, type EditionLock } from "../../../src/lib/convex-edition";
 import { canonical } from "../convex/lib/canonical.js";
 import { COLLECTIONS } from "../convex/lib/collections.js";
-import { byteBatches, createRpcClient, loadConfig, mapPool, REPO_ROOT, sha256Hex, type RpcClient } from "./client";
+import { byteBatches, createPublicQueryClient, createRpcClient, DEFAULT_PUBLIC_CONVEX_URL, loadConfig, mapPool, REPO_ROOT, sha256Hex, type RpcClient } from "./client";
 import { EDITION_FORMAT, EVIDENCE_KINDS, fetchLiveHeads, type EditionSummary, type EvidenceKind, type LiveHead } from "./evidence";
 
 const kinds = ["entity", ...EVIDENCE_KINDS].sort();
@@ -293,6 +293,13 @@ export function reconstruct(records: Map<string, Revision[]>): Edition {
 }
 
 async function provenance(client: RpcClient, records: Map<string, Revision[]>, seq: number) {
+  if (client.endpoint !== "/evidence") {
+    const found = await client<{ sourceCommit: string; cutAt: string } | null>("provenance", { seq });
+    if (found && typeof found.sourceCommit === "string" && typeof found.cutAt === "string") {
+      return { sourceCommit: found.sourceCommit, cutAt: found.cutAt };
+    }
+    throw Error("Missing edition changeset provenance for sequence " + seq);
+  }
   for (const [kind, rows] of records) {
     const changed = rows.find(r => r.seq === seq);
     if (!changed) continue;
@@ -312,8 +319,19 @@ function atomicWrite(file: string, text: string) {
   renameSync(tmp, file);
 }
 
-async function materialize(client: RpcClient, seq?: number, out?: string, writeLock = false) {
+export async function materialize(client: RpcClient, seq?: number, out?: string, writeLock = false, force = false) {
   const pinned = !writeLock && !seq && existsSync(join(REPO_ROOT, "convex-edition.lock.json")) ? readLock(REPO_ROOT) : undefined;
+  if (!writeLock && !force && pinned) {
+    const targetDir = out ? resolve(out) : join(REPO_ROOT, ".convex-edition", pinned.manifestSha256);
+    if (existsSync(targetDir)) {
+      try {
+        loadEdition(targetDir, pinned);
+        return { dir: targetDir, lock: pinned, cached: true };
+      } catch {
+        // Corrupt or incomplete local cache; re-materialize below.
+      }
+    }
+  }
   seq ??= pinned?.seq;
   const record = await client<EditionSummary | null>(seq ? "edition" : "published", seq ? { seq } : {});
   if (!record || (seq && seq !== record.seq) || (pinned && pinned.manifestSha256 !== record.manifestSha256)) {
@@ -379,23 +397,35 @@ async function verifyParity(dir: string) {
 
 async function main() {
   const { positionals, values } = parseArgs({ args: process.argv.slice(2), allowPositionals: true, options: {
-    config: { type: "string" }, "allow-remote": { type: "boolean" }, seq: { type: "string" }, dir: { type: "string" },
-    out: { type: "string" }, "write-lock": { type: "boolean" },
+    config: { type: "string" }, "convex-url": { type: "string" }, "allow-remote": { type: "boolean" },
+    seq: { type: "string" }, dir: { type: "string" }, out: { type: "string" },
+    "write-lock": { type: "boolean" }, force: { type: "boolean" },
   } });
   const [cmd] = positionals;
   if (positionals.length !== 1 || !["promote-all", "materialize", "verify-parity"].includes(cmd)) {
-    throw Error("Expected promote-all | materialize [--seq N] [--out DIR] [--write-lock] | verify-parity --dir DIR");
+    throw Error("Expected promote-all | materialize [--convex-url URL] [--config FILE] [--seq N] [--out DIR] [--write-lock] [--force] | verify-parity --dir DIR");
   }
   if (cmd === "verify-parity") {
     if (!values.dir) throw Error("Missing --dir");
     return verifyParity(resolve(values.dir));
   }
-  const cfg = loadConfig(values.config);
-  const client = createRpcClient(cfg.site, cfg.token, "/evidence", { allowRemote: values["allow-remote"] });
-  if (cmd === "promote-all") return promoteAll(client);
+  if (cmd === "promote-all") {
+    const cfg = loadConfig(values.config);
+    const client = createRpcClient(cfg.site, cfg.token, "/evidence", { allowRemote: values["allow-remote"] });
+    return promoteAll(client);
+  }
   const seq = values.seq === undefined ? undefined : Number(values.seq);
   if (seq !== undefined && (!Number.isSafeInteger(seq) || seq < 1)) throw Error("Invalid sequence");
-  return materialize(client, seq, values.out, values["write-lock"]);
+  const client = values.config
+    ? (() => {
+        const cfg = loadConfig(values.config);
+        return createRpcClient(cfg.site, cfg.token, "/evidence", { allowRemote: values["allow-remote"] });
+      })()
+    : createPublicQueryClient(
+        values["convex-url"] ?? process.env.ONCO_CONVEX_URL ?? DEFAULT_PUBLIC_CONVEX_URL,
+        "publicExport",
+      );
+  return materialize(client, seq, values.out, Boolean(values["write-lock"]), Boolean(values.force));
 }
 
 if (import.meta.main) main().then(result => console.log(JSON.stringify(result, null, 2))).catch(error => {

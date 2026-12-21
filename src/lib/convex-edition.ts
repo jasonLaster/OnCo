@@ -1,6 +1,6 @@
 /** Synchronous build input. No network, Git data imports or fallback to an unpinned edition. */
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Entity } from "./schema";
 import type { PaperResult } from "./paper-result";
@@ -103,12 +103,19 @@ export function loadEdition(dir: string, lock: EditionLock): Edition {
 }
 
 let cached: Edition | undefined;
+export function resetEditionCache() {
+  cached = undefined;
+}
 export function convexEdition(): Edition | undefined {
-  if (process.env.ONCO_CONTENT_SOURCE !== "convex-edition") return;
+  if (process.env.ONCO_CONTENT_SOURCE === "git") return;
   if (!cached) {
     const root = process.cwd();
     const lock = readLock(root);
-    cached = loadEdition(join(root, ".convex-edition", lock.manifestSha256), lock);
+    const dir = join(root, ".convex-edition", lock.manifestSha256);
+    if (!existsSync(dir)) {
+      throw Error(`Missing Convex edition cache at ${dir}. Run: bun run convex:materialize`);
+    }
+    cached = loadEdition(dir, lock);
   }
   return cached;
 }

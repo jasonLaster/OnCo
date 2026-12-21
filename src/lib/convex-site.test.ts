@@ -1,0 +1,274 @@
+import { createHash } from "node:crypto";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, expect, test, vi } from "vitest";
+import {
+  decodeConvexSafe,
+  loadSiteTable,
+  readSiteLock,
+  resetSiteCache,
+  SITE_FORMAT,
+  SITE_TABLES,
+  siteContentCategory,
+  siteContentData,
+  siteContentRow,
+  siteEnrolmentEnvelopes,
+  sitePaperResultReviews,
+  siteRareDossiers,
+  siteRegulatoryRecords,
+  siteReviewedTranslations,
+  siteSimpleSummaries,
+  siteTargetEnrichments,
+  siteTranslations,
+  siteTranslationsByLang,
+  siteTrialSites,
+  type SiteLock,
+  type SiteTableMeta,
+  type SiteTableName,
+} from "./convex-site";
+
+const sha = (s: string) => createHash("sha256").update(s).digest("hex");
+const dirs: string[] = [];
+
+function createFixture(overrides: Partial<Record<SiteTableName, unknown[]>> = {}) {
+  const root = mkdtempSync(join(tmpdir(), "onco-site-reader-"));
+  dirs.push(root);
+
+  const tableData: Record<SiteTableName, unknown[]> = {
+    paperResultReviews: [
+      { pmid: "111", decisionCount: 2, sha256: "h1", payloadJson: JSON.stringify({ groups: { g1: "ok" } }) },
+    ],
+    enrolmentEnvelopes: [
+      { key: "w1:NCT1", wave: "w1", trial: "NCT1", sha256: "h2", payloadJson: JSON.stringify({ arms: 2 }) },
+    ],
+    regulatoryRecords: [
+      {
+        recordId: "fda-1",
+        agency: "FDA",
+        drug: "olaparib",
+        cancer: "breast",
+        sha256: "h3",
+        payloadJson: JSON.stringify({ status: "approved" }),
+      },
+    ],
+    rareDossiers: [
+      {
+        slug: "chordoma",
+        name: "Chordoma",
+        sourceKind: "hand",
+        orpha: "ORPHA:178",
+        hub: "sarcoma",
+        hasSignoff: true,
+        surveillanceCount: 4,
+        searchText: "chordoma",
+        sha256: "h4",
+        payloadJson: JSON.stringify({ slug: "chordoma", sections: 5 }),
+      },
+    ],
+    siteTranslations: [
+      { entityId: "tnbc", lang: "es", text: "CMTN", reviewed: true, sha256: "h5a" },
+      { entityId: "nsclc", lang: "es", text: "CPCNP", sha256: "h5b" },
+      { entityId: "tnbc", lang: "fr", text: "CSTN", sha256: "h5c" },
+    ],
+    siteSimpleSummaries: [
+      { entityId: "tnbc", text: "Triple-negative breast cancer in plain English.", sha256: "h6" },
+    ],
+    trialSites: [
+      {
+        trialId: "NCT1",
+        countries: ["US"],
+        siteCount: 3,
+        sha256: "h7",
+        payloadJson: JSON.stringify({ countries: { US: [["Boston", 3]] } }),
+      },
+    ],
+    targetEnrichments: [
+      {
+        targetId: "her2",
+        wikidataId: "Q419",
+        sha256: "h8",
+        payloadJson: JSON.stringify({ wikidataId: "Q419", assays: "IHC" }),
+      },
+    ],
+    siteContent: [
+      {
+        slug: "country/_codes",
+        category: "country",
+        itemCount: 2,
+        sha256: "h9a",
+        payloadJson: JSON.stringify({
+          CTGOV_COUNTRY: {
+            _entries: [
+              ["Côte d’Ivoire", "CI"],
+              ["Turkey (Türkiye)", "TR"],
+            ],
+          },
+          nested: [{ _entries: [["$special", { ok: true }]] }],
+        }),
+      },
+      {
+        slug: "country/gb",
+        category: "country",
+        itemCount: 1,
+        sha256: "h9b",
+        payloadJson: JSON.stringify({ iso2: "GB" }),
+      },
+      {
+        slug: "catalog/deals",
+        category: "catalog",
+        itemCount: 1,
+        sha256: "h9c",
+        payloadJson: JSON.stringify({ deals: ["d1"] }),
+      },
+    ],
+    ...overrides,
+  };
+
+  const tables = {} as Record<SiteTableName, SiteTableMeta>;
+  const serialized = {} as Record<SiteTableName, string>;
+  let rows = 0;
+  let bytes = 0;
+  for (const table of SITE_TABLES) {
+    const text = JSON.stringify(tableData[table]);
+    const byteLen = Buffer.byteLength(text, "utf8");
+    serialized[table] = text;
+    tables[table] = { rows: tableData[table].length, bytes: byteLen, sha256: sha(text) };
+    rows += tableData[table].length;
+    bytes += byteLen;
+  }
+
+  const manifestText = JSON.stringify({ format: SITE_FORMAT, rows, bytes, tables });
+  const manifestSha256 = sha(manifestText);
+  const cacheDir = join(root, ".convex-edition", "site", manifestSha256);
+  mkdirSync(cacheDir, { recursive: true });
+  writeFileSync(join(cacheDir, "manifest.json"), manifestText);
+  for (const table of SITE_TABLES) {
+    writeFileSync(join(cacheDir, `${table}.json`), serialized[table]);
+  }
+
+  const lock: SiteLock = {
+    format: SITE_FORMAT,
+    manifestSha256,
+    rows,
+    bytes,
+    tables,
+    cutAt: new Date(0).toISOString(),
+  };
+  writeFileSync(join(root, "convex-site.lock.json"), JSON.stringify(lock, null, 2));
+  return { root, cacheDir, lock };
+}
+
+afterEach(() => {
+  resetSiteCache();
+  vi.restoreAllMocks();
+  for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true });
+});
+
+test("decodeConvexSafe recursively decodes { _entries } objects while preserving arrays and normal objects", () => {
+  const decoded = decodeConvexSafe<{
+    codes: Record<string, string>;
+    arr: Array<Record<string, number>>;
+    normal: { _entries: string; extra: number };
+    primitive: number;
+  }>({
+    codes: {
+      _entries: [
+        ["Côte d’Ivoire", "CI"],
+        ["$key", "val"],
+      ],
+    },
+    arr: [{ _entries: [["é", 1]] }, { plain: 2 }],
+    normal: { _entries: "not-an-encoded-map", extra: 3 },
+    primitive: 42,
+  });
+
+  expect(decoded.codes).toEqual({ "Côte d’Ivoire": "CI", $key: "val" });
+  expect(decoded.arr).toEqual([{ é: 1 }, { plain: 2 }]);
+  expect(decoded.normal).toEqual({ _entries: "not-an-encoded-map", extra: 3 });
+  expect(decoded.primitive).toBe(42);
+});
+
+test("typed lazy accessors read and decode all 9 site tables", () => {
+  const { root } = createFixture();
+  vi.spyOn(process, "cwd").mockReturnValue(root);
+
+  expect(siteContentRow("country/gb")?.category).toBe("country");
+  expect(siteContentRow("missing/slug")).toBeUndefined();
+  expect(() => siteContentData("missing/slug")).toThrow(/Missing siteContent row/);
+
+  const codes = siteContentData<{ CTGOV_COUNTRY: Record<string, string>; nested: Array<Record<string, { ok: boolean }>> }>(
+    "country/_codes",
+  );
+  expect(codes.CTGOV_COUNTRY["Côte d’Ivoire"]).toBe("CI");
+  expect(codes.CTGOV_COUNTRY["Turkey (Türkiye)"]).toBe("TR");
+  expect(codes.nested[0].$special).toEqual({ ok: true });
+
+  const countries = siteContentCategory("country");
+  expect(countries.map(c => c.slug)).toEqual(["country/_codes", "country/gb"]);
+
+  expect(sitePaperResultReviews()).toEqual([{ pmid: "111", decisionCount: 2, payload: { groups: { g1: "ok" } } }]);
+  expect(siteEnrolmentEnvelopes()).toEqual([{ key: "w1:NCT1", wave: "w1", trial: "NCT1", payload: { arms: 2 } }]);
+  expect(siteRegulatoryRecords()).toEqual([
+    { recordId: "fda-1", agency: "FDA", drug: "olaparib", cancer: "breast", payload: { status: "approved" } },
+  ]);
+  expect(siteRareDossiers()).toEqual([
+    {
+      slug: "chordoma",
+      name: "Chordoma",
+      sourceKind: "hand",
+      orpha: "ORPHA:178",
+      hub: "sarcoma",
+      hasSignoff: true,
+      surveillanceCount: 4,
+      payload: { slug: "chordoma", sections: 5 },
+    },
+  ]);
+  expect(siteTranslations()).toEqual([
+    { entityId: "tnbc", lang: "es", text: "CMTN", reviewed: true },
+    { entityId: "nsclc", lang: "es", text: "CPCNP" },
+    { entityId: "tnbc", lang: "fr", text: "CSTN" },
+  ]);
+  expect(siteTranslationsByLang("es")).toEqual({ tnbc: "CMTN", nsclc: "CPCNP" });
+  expect(siteTranslationsByLang("ja")).toEqual({});
+  expect(siteReviewedTranslations()).toEqual({ tnbc: { es: "CMTN" } });
+  expect(siteSimpleSummaries()).toEqual({ tnbc: "Triple-negative breast cancer in plain English." });
+  expect(siteTrialSites()).toEqual({ NCT1: { countries: { US: [["Boston", 3]] } } });
+  expect(siteTargetEnrichments()).toEqual({ her2: { wikidataId: "Q419", assays: "IHC" } });
+});
+
+test("lazy loading one table never reads or fails on unrelated tables", () => {
+  const { root, cacheDir } = createFixture();
+  // Remove unrelated large table `siteTranslations.json`
+  rmSync(join(cacheDir, "siteTranslations.json"));
+  vi.spyOn(process, "cwd").mockReturnValue(root);
+
+  // Reading `siteSimpleSummaries` succeeds without touching `siteTranslations.json`
+  expect(siteSimpleSummaries()).toEqual({ tnbc: "Triple-negative breast cancer in plain English." });
+
+  // Accessing `siteTranslations` itself fails with actionable message
+  expect(() => siteTranslations()).toThrow(/bun run convex:materialize/);
+});
+
+test("rejects missing cache directory, tampered manifest, and tampered table files", () => {
+  const { root, cacheDir, lock } = createFixture();
+
+  // Missing cache directory produces actionable materialize instruction
+  rmSync(cacheDir, { recursive: true, force: true });
+  vi.spyOn(process, "cwd").mockReturnValue(root);
+  expect(() => siteSimpleSummaries()).toThrow(/Missing Convex site cache.*bun run convex:materialize/);
+
+  // Tampered table file is rejected by SHA-256 / byte check
+  const f2 = createFixture();
+  writeFileSync(join(f2.cacheDir, "trialSites.json"), "[]");
+  expect(() => loadSiteTable(f2.cacheDir, readSiteLock(f2.root), "trialSites")).toThrow(/byte length|SHA-256/);
+
+  // Tampered manifest is rejected
+  const f3 = createFixture();
+  writeFileSync(join(f3.cacheDir, "manifest.json"), "{}");
+  expect(() => loadSiteTable(f3.cacheDir, f3.lock, "siteContent")).toThrow(/SHA-256/);
+
+  // Mismatched lock metadata is rejected
+  const f4 = createFixture();
+  expect(() => loadSiteTable(f4.cacheDir, { ...lock, rows: 999 }, "siteContent")).toThrow(/manifest/);
+});

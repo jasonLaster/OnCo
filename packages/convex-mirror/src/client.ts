@@ -11,6 +11,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 export const MIRROR_DIR = resolve(HERE, "..");
 export const REPO_ROOT = resolve(MIRROR_DIR, "..", "..");
 export const DEFAULT_LOCAL_CONFIG = resolve(MIRROR_DIR, ".convex", "onco-local.json");
+export const DEFAULT_PUBLIC_CONVEX_URL = "https://expert-gazelle-103.convex.cloud";
 
 export type ConvexConfig = {
   site: string;
@@ -140,6 +141,68 @@ export function createRpcClient(
 
   call.endpoint = endpoint;
   call.site = site;
+  return call;
+}
+
+export function createPublicQueryClient(
+  convexUrl: string,
+  modulePrefix = "publicExport",
+): RpcClient {
+  const base = convexUrl.replace(/\/+$/, "");
+  const url = base + "/api/query";
+
+  const call = (async <T = unknown>(
+    op: string,
+    args: Record<string, unknown> = {},
+    timeoutMs = 120_000,
+  ): Promise<T> => {
+    const path = `${modulePrefix}:${op}`;
+    const body = JSON.stringify({ path, args, format: "json" });
+    let lastError: unknown;
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body,
+          signal: controller.signal,
+        });
+        clearTimeout(timer);
+        const text = await res.text();
+        if (res.ok) {
+          const parsed = JSON.parse(text) as { status: string; value?: T; errorMessage?: string };
+          if (parsed.status === "success") {
+            return parsed.value as T;
+          }
+          throw new Error(`Convex query ${path} failed: ${parsed.errorMessage ?? text.slice(0, 320)}`);
+        }
+        const detail = text.slice(0, 320);
+        if ([429, 500, 502, 503, 504].includes(res.status) && attempt < 4) {
+          await new Promise(r => setTimeout(r, 500 * (attempt + 1)));
+          lastError = new Error(`HTTP ${res.status} on ${path}: ${detail}`);
+          continue;
+        }
+        throw new Error(`HTTP ${res.status} on ${path}: ${detail}`);
+      } catch (err) {
+        clearTimeout(timer);
+        const isClientError =
+          err instanceof Error &&
+          (/^HTTP 4(?!29)/.test(err.message) || err.message.startsWith(`Convex query ${path} failed:`));
+        if (attempt < 4 && !isClientError) {
+          await new Promise(r => setTimeout(r, 500 * (attempt + 1)));
+          lastError = err;
+          continue;
+        }
+        throw err;
+      }
+    }
+    throw lastError;
+  }) as RpcClient;
+
+  call.endpoint = "/api/query";
+  call.site = base;
   return call;
 }
 

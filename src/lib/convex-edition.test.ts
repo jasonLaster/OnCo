@@ -1,52 +1,95 @@
 import { createHash } from "node:crypto";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, expect, test, vi } from "vitest";
-import { convexEdition, encodeArtifact, loadEdition, readLock, type EditionLock } from "./convex-edition";
+import {
+  convexEdition,
+  encodeArtifact,
+  loadEdition,
+  readLock,
+  resetEditionCache,
+  type EditionLock,
+} from "./convex-edition";
 
 const sha = (s: string) => createHash("sha256").update(s).digest("hex");
 const dirs: string[] = [];
-function fixture() {
-  const dir = mkdtempSync(join(tmpdir(), "onco-edition-"));
-  dirs.push(dir);
-  const save = (name: string, value: unknown) => {
-    const text = encodeArtifact(value);
-    writeFileSync(join(dir, name), text);
-    return sha(text);
-  };
+function fixture(layout: "flat" | "workspace" = "flat") {
+  const root = mkdtempSync(join(tmpdir(), "onco-edition-"));
+  dirs.push(root);
+  const filesMap: Record<string, string> = {};
+  const serialize = (value: unknown) => encodeArtifact(value);
   const kinds = { entity: 2, "paper-result": 1, slice: 0, "cohort-protocol": 0 };
   const files = Object.entries(kinds).map(([kind, rows]) => ({ kind, rows, bytes: rows, sha256: sha(kind) }));
   const format = "onco-edition-v1", seq = 7, contentSha256 = sha("content");
+  filesMap["manifest.json"] = serialize({ format, seq, contentSha256, files });
+  filesMap["entities.json"] = serialize([
+    { kind: "paper", id: "a", pubmedIndex: { pmid: "5" }, optional: undefined },
+    { kind: "paper", id: "b", pmid: "6", pubmedIndex: { pmid: "5" } },
+  ]);
+  filesMap["paper-results.json"] = serialize({ "5": [{ id: "result", value: -0 }] });
+  filesMap["graph.json"] = serialize({ slices: [], cohortProtocols: [] });
+
   const lock: EditionLock = {
-    format, seq, contentSha256, rows: 3, bytes: 3, kinds, sourceCommit: "a".repeat(40), cutAt: new Date(0).toISOString(),
-    manifestSha256: save("manifest.json", { format, seq, contentSha256, files }),
+    format,
+    seq,
+    contentSha256,
+    rows: 3,
+    bytes: 3,
+    kinds,
+    sourceCommit: "a".repeat(40),
+    cutAt: new Date(0).toISOString(),
+    manifestSha256: sha(filesMap["manifest.json"]),
     artifacts: {
-      "entities.json": save("entities.json", [
-        { kind: "paper", id: "a", pubmedIndex: { pmid: "5" }, optional: undefined },
-        { kind: "paper", id: "b", pmid: "6", pubmedIndex: { pmid: "5" } },
-      ]),
-      "paper-results.json": save("paper-results.json", { "5": [{ id: "result", value: -0 }] }),
-      "graph.json": save("graph.json", { slices: [], cohortProtocols: [] }),
+      "entities.json": sha(filesMap["entities.json"]),
+      "paper-results.json": sha(filesMap["paper-results.json"]),
+      "graph.json": sha(filesMap["graph.json"]),
     },
   };
-  save("convex-edition.lock.json", lock);
-  return { dir, lock };
+
+  const targetDir = layout === "workspace" ? join(root, ".convex-edition", lock.manifestSha256) : root;
+  mkdirSync(targetDir, { recursive: true });
+  for (const [name, text] of Object.entries(filesMap)) {
+    writeFileSync(join(targetDir, name), text);
+  }
+  writeFileSync(join(root, "convex-edition.lock.json"), serialize(lock));
+  return { dir: targetDir, root, lock };
 }
 
 afterEach(() => {
+  resetEditionCache();
   vi.unstubAllEnvs();
   vi.restoreAllMocks();
   for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
 
-test("Git never needs the cache and an opted-in missing lock fails closed", () => {
-  const { dir } = fixture();
-  vi.spyOn(process, "cwd").mockReturnValue(join(dir, "missing"));
+test("Convex edition is the default, Git opt-out skips the cache, and missing lock/cache fail closed", () => {
+  const { root, dir } = fixture("workspace");
+
+  // Explicit Git opt-out never touches the cache
+  vi.spyOn(process, "cwd").mockReturnValue(join(root, "missing"));
   vi.stubEnv("ONCO_CONTENT_SOURCE", "git");
   expect(convexEdition()).toBeUndefined();
+
+  // Default (unset ONCO_CONTENT_SOURCE) fails closed on missing lock
+  vi.stubEnv("ONCO_CONTENT_SOURCE", "");
+  delete process.env.ONCO_CONTENT_SOURCE;
+  expect(() => convexEdition()).toThrow(/convex-edition.lock/);
+
+  // Explicit convex-edition also fails closed on missing lock
   vi.stubEnv("ONCO_CONTENT_SOURCE", "convex-edition");
   expect(() => convexEdition()).toThrow(/convex-edition.lock/);
+
+  // Present lock + present cache loads by default
+  delete process.env.ONCO_CONTENT_SOURCE;
+  vi.spyOn(process, "cwd").mockReturnValue(root);
+  const loaded = convexEdition();
+  expect(loaded?.entities).toHaveLength(2);
+
+  // Present lock + missing cache dir gives actionable materialize error
+  resetEditionCache();
+  rmSync(dir, { recursive: true, force: true });
+  expect(() => convexEdition()).toThrow(/Missing Convex edition cache.*bun run convex:materialize/);
 });
 
 test("reattaches by indexed PMID, prefers curated PMID and retains explicit undefined", () => {

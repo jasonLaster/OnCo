@@ -5,22 +5,6 @@
 }
 
 :root {
-  --ink: #17181d;
-  --dim: #5b5e69;
-  --muted: #767985;
-  --blue: #203feb;
-  --blue-hover: #0d1b97;
-  --hair: #d9d9de;
-  --hair-soft: #e8e7e2;
-  --tint: #eef0ff;
-  --paper: #fdfcf9;
-  --stone: #f4f2ec;
-  --rust: #9a420f;
-  --rust-bg: #fbf3ee;
-  --rust-hair: #e8ccb9;
-  --serif: "Source Serif 4 Variable", Georgia, serif;
-  --sans: "Public Sans Variable", system-ui, -apple-system, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   /* Bridge variables so shared components like Ingest render seamlessly inside the editorial palette. */
   --bg: var(--stone);
   --border: var(--hair);
@@ -155,8 +139,31 @@ svg {
     0 7px var(--blue);
 }
 
-.ops-copy-btn {
+.ops-bar-actions {
   margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ops-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  color: var(--dim);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.ops-theme-btn:hover {
+  background: var(--tint);
+  color: var(--blue);
+}
+
+.ops-copy-btn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -279,7 +286,7 @@ svg {
 }
 
 .ops-kicker .sep {
-  color: #8b94cc;
+  color: var(--sep);
 }
 
 .ops-kicker .is-stale {
@@ -296,7 +303,7 @@ svg {
 
 .ops-lede {
   font: 400 16.5px/1.48 var(--serif);
-  color: #41434a;
+  color: var(--prose);
   margin-top: 8px;
   max-width: 680px;
 }
@@ -312,7 +319,7 @@ svg {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border-top: 1px solid var(--hair);
   border-bottom: 1px solid var(--hair);
-  background: #fff;
+  background: var(--surface);
 }
 
 .ops-strip.cols-5 {
@@ -434,7 +441,7 @@ svg {
 
 /* Editorial surface box */
 .ops-box {
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--hair);
   border-radius: 8px;
 }
@@ -497,7 +504,7 @@ svg {
 .ops-disclosure {
   border: 1px solid var(--hair);
   border-radius: 8px;
-  background: #fff;
+  background: var(--surface);
 }
 
 .ops-disclosure > summary {
@@ -560,7 +567,7 @@ svg {
   padding: 5px 12px;
   border-radius: 999px;
   border: 1px solid var(--hair);
-  background: #fff;
+  background: var(--surface);
   font-size: 13px;
   font-weight: 520;
   color: var(--dim);
@@ -582,11 +589,11 @@ svg {
   display: flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid #b8b9c2;
+  border: 1px solid var(--control-border);
   border-radius: 6px;
   padding: 0 11px;
   height: 38px;
-  background: #fff;
+  background: var(--surface);
   color: var(--dim);
   min-width: 240px;
   flex: 1;
@@ -612,7 +619,7 @@ svg {
   padding: 6px 13px;
   border-radius: 6px;
   border: 1px solid var(--hair);
-  background: #fff;
+  background: var(--surface);
   font-size: 13px;
   font-weight: 560;
   color: var(--blue);
@@ -911,7 +918,7 @@ svg {
 
 .ops-ref-card:hover {
   border-color: var(--blue);
-  background: #fff;
+  background: var(--surface);
 }
 
 .ops-ref-head {
@@ -968,14 +975,14 @@ svg {
   text-align: center;
   border: 1px solid var(--hair);
   border-radius: 8px;
-  background: #fff;
+  background: var(--surface);
   color: var(--dim);
   font-size: 14px;
 }
 
 /* Shared panel & search helpers for embedded Ingest view */
 .panel {
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--hair);
   border-radius: 8px;
 }
@@ -989,11 +996,11 @@ svg {
   display: flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid #b8b9c2;
+  border: 1px solid var(--control-border);
   border-radius: 6px;
   padding: 0 11px;
   height: 38px;
-  background: #fff;
+  background: var(--surface);
   color: var(--dim);
 }
 
@@ -1050,15 +1057,59 @@ button.text:hover {
 
 @media (max-width: 720px) {
   .ops-bar {
-    gap: 14px;
-    overflow-x: auto;
-  }
-  .ops-nav-links {
-    gap: 16px;
+    height: auto;
+    flex-wrap: wrap;
+    row-gap: 0;
+    column-gap: 12px;
+    padding-top: 10px;
+    font-size: 13.5px;
   }
   .ops-brand {
-    padding-right: 16px;
-    font-size: 24px;
+    font-size: 22px;
+    border-right: 0;
+    padding-right: 0;
+    gap: 7px;
+    height: 36px;
+  }
+  .ops-brand i {
+    width: 18px;
+    height: 3px;
+    box-shadow:
+      0 -5px var(--blue),
+      0 5px var(--blue);
+  }
+  .ops-theme-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .ops-copy-btn {
+    padding: 6px 8px;
+    font-size: 12.5px;
+  }
+  .ops-nav-links {
+    order: 3;
+    flex: 1 0 100%;
+    gap: 18px;
+    border-top: 1px solid var(--hair-soft);
+    margin-top: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .ops-nav-links::-webkit-scrollbar {
+    display: none;
+  }
+  .ops-nav-links a {
+    white-space: nowrap;
+    line-height: 42px;
+  }
+  .ops-bar [aria-current="page"] {
+    line-height: 42px;
+  }
+  .ops-subbar a {
+    min-height: 40px;
+  }
+  .ops-pills button {
+    min-height: 40px;
   }
   .ops-directory {
     grid-template-columns: 1fr;

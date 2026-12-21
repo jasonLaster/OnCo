@@ -257,7 +257,7 @@ function Ready({ on, icon: Icon, name }: { on: boolean; icon: LucideIcon; name: 
   return (
     <span className={"ing-ready" + (on ? " on" : "")} title={`${name}: ${on ? "stored" : "not stored"}`}>
       <Icon size={16} aria-hidden="true" />
-      <span className="sr">{`${name}: ${on ? "stored" : "not stored"}`}</span>
+      <span className="sr-only">{`${name}: ${on ? "stored" : "not stored"}`}</span>
     </span>
   );
 }
@@ -609,9 +609,9 @@ export const INGEST_CSS = `
 .ingest .ing-pill.trial-report,.ingest .ing-pill.trial-result,.ingest .ing-pill.in_progress,.ingest .ing-pill.queued,.ingest .ing-pill.extracted{background:var(--tint);color:var(--blue)}
 .ingest .ing-pill.skipped{background:var(--warning);color:var(--amber)}
 .ingest .ing-readiness{display:inline-flex;gap:10px}
-.ingest .ing-ready{color:var(--border);display:inline-flex}
-.ingest .ing-ready.on{color:var(--accent)}
-.ingest .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ingest .ing-ready{color:var(--muted);opacity:.55;display:inline-flex}
+.ingest .ing-ready.on{color:var(--accent);opacity:1}
+.ingest .sr-only,.ingest .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ingest .ing-note{text-align:center;color:var(--muted);padding:26px}
 .ingest .ing-more{text-align:center;padding:14px}
 .ingest .ing-overview{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}

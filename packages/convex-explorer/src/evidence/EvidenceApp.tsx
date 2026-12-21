@@ -20,6 +20,7 @@ import {
 } from "./model";
 import { decisionHref } from "./links";
 import { useSsrFallback } from "./ssr";
+import { useTheme } from "../useTheme";
 
 function Copier({ value }: { value: string }) {
   const [copied, setCopied] = useState(false);
@@ -67,38 +68,7 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
   const [url, setUrl] = useState(
     () => new URL(initialUrl ?? (typeof location !== "undefined" ? location.href : "https://onco.jlast.io/claims")),
   );
-  const [dark, setDark] = useState(false);
-  const [themeReady, setThemeReady] = useState(false);
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem("theme");
-      const attr = document.documentElement.dataset.theme;
-      const initial =
-        saved === "dark"
-          ? true
-          : saved === "light"
-            ? false
-            : attr === "dark"
-              ? true
-              : attr === "light"
-                ? false
-                : (window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false);
-      setDark(initial);
-      document.documentElement.dataset.theme = initial ? "dark" : "light";
-    } catch {
-      /* ignore */
-    }
-    setThemeReady(true);
-  }, []);
-  useEffect(() => {
-    if (!themeReady || typeof document === "undefined") return;
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
-    try {
-      localStorage.setItem("theme", dark ? "dark" : "light");
-    } catch {
-      /* ignore */
-    }
-  }, [dark, themeReady]);
+  const [dark, toggleDark] = useTheme();
   const route = parseEvidencePath(url.pathname);
   const state = parseEvidenceParams(url.searchParams);
 
@@ -319,7 +289,7 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
               className="theme-btn"
               aria-label={dark ? "Use light mode" : "Use dark mode"}
               title={dark ? "Switch to light mode" : "Switch to dark mode"}
-              onClick={() => setDark(d => !d)}
+              onClick={toggleDark}
             >
               {dark ? <Sun size={16} /> : <Moon size={16} />}
             </button>

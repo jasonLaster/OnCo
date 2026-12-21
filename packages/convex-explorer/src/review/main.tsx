@@ -2,10 +2,12 @@ import { useEffect, useState, type MouseEvent } from "react";
 import { createRoot } from "react-dom/client";
 import { ConvexProvider, ConvexReactClient, useAction, usePaginatedQuery, useQuery } from "convex/react";
 import { makeFunctionReference, type FunctionReference } from "convex/server";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Moon, Sun } from "lucide-react";
 import "@fontsource-variable/public-sans";
 import "@fontsource-variable/source-serif-4";
+import "../editorialTokens.css";
 import "./style.css";
+import { useTheme } from "../useTheme";
 import { evals } from "../evalData";
 import type { InspectedRunSummary } from "../EvalRunPage";
 import { Copier, Reader } from "./Reader";
@@ -349,6 +351,7 @@ function Study({
 }
 
 function App() {
+  const [dark, toggleDark] = useTheme();
   const [url, set] = useState(() => {
     const redirected = resolveLegacyEvalRedirect(location.href);
     if (redirected) {
@@ -439,7 +442,18 @@ function App() {
             </a>
             <a href="/ops">Ops</a>
           </div>
-          <Copier key={url.href} value={url.href} title="Copy link" />
+          <div className="bar-actions">
+            <button
+              type="button"
+              className="theme-btn"
+              aria-label={dark ? "Use light mode" : "Use dark mode"}
+              title={dark ? "Switch to light mode" : "Switch to dark mode"}
+              onClick={toggleDark}
+            >
+              {dark ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
+            <Copier key={url.href} value={url.href} title="Copy link" />
+          </div>
         </nav>
       </header>
       <main tabIndex={-1}>

@@ -1,4 +1,4 @@
-import snapshot from "./workstreams.generated";
+import { snapshot } from "./workstreams.generated";
 
 type Progress = { done: number; total: number; hours: number | null; partial: boolean; unit: string };
 

@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "packages/convex-explorer/src/ops/workstreams.generated.ts"
-PREFIX = "export default "
+PREFIX = "export const snapshot = "
 PUBLIC = ("schema", "translation", "ingestion", "evals", "reasoning",
           "explorer", "marketing", "research", "ops")
 STATES = dict(run="running", idle="idle", snooze="snoozed", done="done")

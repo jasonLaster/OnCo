@@ -1,4 +1,4 @@
-export default {
+export const snapshot = {
   "generated": "Dec 21, 2026 at 12:50 PM PT",
   "rows": [
     {

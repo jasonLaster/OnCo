@@ -1,0 +1,913 @@
+{
+  "41142474": [
+    {
+      "id": "41142474-neoadj-pcr-overall",
+      "cohort": "p714-msight-neoadjuvant",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Retrospective University of Chicago cohort of 218 breast cancer patients across all receptor subtypes treated with neoadjuvant chemotherapy",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Pathologic assessment of surgical specimen after neoadjuvant chemotherapy",
+      "groups": [
+        {
+          "group": "Neoadjuvant breast cancer cohort",
+          "numerator": 81,
+          "denominator": 218,
+          "percent": 37
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+        "location": "Supplemental Table 1",
+        "text": "Response to Therapy, n (%) | pCR Residual Disease Missing | 2 (12) 6 (35) 9 (53) | 81 (37) 137 (61) 0 (0)"
+      },
+      "context": {
+        "location": "Supplemental Table 1",
+        "text": "n | 17 | 218"
+      },
+      "sourceConflict": {
+        "location": "Discussion",
+        "text": "In our study of over 300 patients receiving neoadjuvant therapy, we observed that the density of predicted CD8+ T cells was independently associated with a favorable response to neoadjuvant therapy.",
+        "note": "Methods, Results, Abstract, and Supplemental Table 1 state 218 neoadjuvant patients (81 pCR, 137 residual disease; 137/218 is 62.8%, printed as 61% in Supplemental Table 1), whereas Discussion refers to over 300 patients."
+      }
+    },
+    {
+      "id": "41142474-cd8-density-pcr-aor",
+      "cohort": "p714-msight-neoadjuvant",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Retrospective University of Chicago cohort of 218 breast cancer patients across all receptor subtypes treated with neoadjuvant chemotherapy",
+      "analysis": "primary",
+      "groupBasis": "measured-characteristic",
+      "validation": "external",
+      "nAnalysed": 218,
+      "biomarker": "mSIGHT-predicted CD8+ T-cell density",
+      "reader": "automated",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Higher predicted CD8+ T-cell density",
+      "referenceGroup": "Lower predicted CD8+ T-cell density",
+      "estimate": 1.89,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.23,
+        "upper": 2.8
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "other predicted immune cell densities",
+          "age",
+          "grade",
+          "tumor size",
+          "pathologist TIL annotations",
+          "receptor status"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wald test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+        "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+        "text": "On multivariable models, we found the patient-level predicted density of CD8+ T cells (aOR 1.89, 95% CI 1.23–2.80, p = 0.002) was associated with pCR to neoadjuvant therapy after adjusting for other immune cell density, age, grade, tumor size, pathologist TIL annotations, and receptor status (Figure 4(b), Supplemental Table 7)."
+      },
+      "context": {
+        "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+        "text": "We evaluated model performance on 753 H&E-stained tissue slides of breast core-needle biopsies from a retrospective cohort of 218 cases treated with neoadjuvant chemotherapy with digital pathology available (Supplemental Table 1)."
+      },
+      "sourceConflict": {
+        "location": "Supplemental Table 7",
+        "text": "CD8+ T | 1.37 (1.03 - 1.83) | 0.032 | 1.89 (1.27 - 2.80) | 0.002",
+        "note": "Main text and abstract print 95% CI 1.23–2.80 for adjusted OR 1.89 (p = 0.002), whereas Supplemental Table 7 prints 95% CI 1.27–2.80."
+      }
+    },
+    {
+      "id": "41142474-cd8-density-pcr-uor",
+      "cohort": "p714-msight-neoadjuvant",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Retrospective University of Chicago cohort of 218 breast cancer patients across all receptor subtypes treated with neoadjuvant chemotherapy",
+      "analysis": "secondary",
+      "groupBasis": "measured-characteristic",
+      "validation": "external",
+      "nAnalysed": 218,
+      "biomarker": "mSIGHT-predicted CD8+ T-cell density",
+      "reader": "automated",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Higher predicted CD8+ T-cell density",
+      "referenceGroup": "Lower predicted CD8+ T-cell density",
+      "estimate": 1.37,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.03,
+        "upper": 1.83
+      },
+      "adjustment": "unadjusted",
+      "model": {
+        "type": "logistic"
+      },
+      "hypothesisTest": {
+        "pValue": 0.032,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wald test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+        "location": "Supplemental Table 7",
+        "text": "CD8+ T | 1.37 (1.03 - 1.83) | 0.032 | 1.89 (1.27 - 2.80) | 0.002"
+      },
+      "context": {
+        "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+        "text": "We evaluated model performance on 753 H&E-stained tissue slides of breast core-needle biopsies from a retrospective cohort of 218 cases treated with neoadjuvant chemotherapy with digital pathology available (Supplemental Table 1)."
+      }
+    },
+    {
+      "id": "41142474-cd4-density-pcr-aor",
+      "cohort": "p714-msight-neoadjuvant",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Retrospective University of Chicago cohort of 218 breast cancer patients across all receptor subtypes treated with neoadjuvant chemotherapy",
+      "analysis": "secondary",
+      "groupBasis": "measured-characteristic",
+      "validation": "external",
+      "nAnalysed": 218,
+      "biomarker": "mSIGHT-predicted CD4+ T-cell density",
+      "reader": "automated",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Higher predicted CD4+ T-cell density",
+      "referenceGroup": "Lower predicted CD4+ T-cell density",
+      "estimate": 0.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 1.21
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "other predicted immune cell densities",
+          "age",
+          "grade",
+          "tumor size",
+          "pathologist TIL annotations",
+          "receptor status"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.32,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wald test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+        "location": "Supplemental Table 7",
+        "text": "CD4+ T | 1.07 (0.80 - 1.41) | 0.657 | 0.82 (0.56 - 1.21) | 0.32"
+      },
+      "context": {
+        "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+        "text": "We evaluated model performance on 753 H&E-stained tissue slides of breast core-needle biopsies from a retrospective cohort of 218 cases treated with neoadjuvant chemotherapy with digital pathology available (Supplemental Table 1)."
+      }
+    },
+    {
+      "id": "41142474-cd20-density-pcr-aor",
+      "cohort": "p714-msight-neoadjuvant",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Retrospective University of Chicago cohort of 218 breast cancer patients across all receptor subtypes treated with neoadjuvant chemotherapy",
+      "analysis": "secondary",
+      "groupBasis": "measured-characteristic",
+      "validation": "external",
+      "nAnalysed": 218,
+      "biomarker": "mSIGHT-predicted CD20+ B-cell density",
+      "reader": "automated",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Higher predicted CD20+ B-cell density",
+      "referenceGroup": "Lower predicted CD20+ B-cell density",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 1.31
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "other predicted immune cell densities",
+          "age",
+          "grade",
+          "tumor size",
+          "pathologist TIL annotations",
+          "receptor status"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.441,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wald test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+        "location": "Supplemental Table 7",
+        "text": "CD20+ B | 1.09 (0.83 - 1.44) | 0.528 | 0.84 (0.54 - 1.31) | 0.441"
+      },
+      "context": {
+        "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+        "text": "We evaluated model performance on 753 H&E-stained tissue slides of breast core-needle biopsies from a retrospective cohort of 218 cases treated with neoadjuvant chemotherapy with digital pathology available (Supplemental Table 1)."
+      }
+    },
+    {
+      "id": "41142474-tils-pcr-aor",
+      "cohort": "p714-msight-neoadjuvant",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Retrospective University of Chicago cohort of 218 breast cancer patients across all receptor subtypes treated with neoadjuvant chemotherapy",
+      "analysis": "secondary",
+      "groupBasis": "measured-characteristic",
+      "validation": "external",
+      "nAnalysed": 218,
+      "biomarker": "Pathologist-annotated TILs",
+      "reader": "local",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "perUnit": "10% increase in TILs",
+      "estimate": 1.25,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.1,
+        "upper": 1.41
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "predicted immune cell densities",
+          "age",
+          "grade",
+          "tumor size",
+          "receptor status"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wald test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+        "location": "Supplemental Table 7",
+        "text": "TILs (per 10%) | 1.19 (1.07 - 1.32) | 0.001 | 1.25 (1.10 - 1.41) | 0.001"
+      },
+      "context": {
+        "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+        "text": "We evaluated model performance on 753 H&E-stained tissue slides of breast core-needle biopsies from a retrospective cohort of 218 cases treated with neoadjuvant chemotherapy with digital pathology available (Supplemental Table 1)."
+      }
+    },
+    {
+      "id": "41142474-cd20-to-cd8-prox-pcr-aor",
+      "cohort": "p714-msight-neoadjuvant",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Retrospective University of Chicago cohort of 218 breast cancer patients across all receptor subtypes treated with neoadjuvant chemotherapy",
+      "analysis": "secondary",
+      "groupBasis": "measured-characteristic",
+      "validation": "external",
+      "nAnalysed": 218,
+      "biomarker": "mSIGHT-predicted CD20+ B-cell to CD8+ T-cell spatial proximity (within 20 microns)",
+      "reader": "automated",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Higher predicted CD20+ B-cell to CD8+ T-cell proximity",
+      "referenceGroup": "Lower predicted CD20+ B-cell to CD8+ T-cell proximity",
+      "estimate": 2.76,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.09,
+        "upper": 6.98
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "age",
+          "grade",
+          "tumor size",
+          "pathologist TIL annotations",
+          "receptor status"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.032,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wald test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+        "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+        "text": "In addition, predicted spatial proximity of CD20+ B cells to CD8+ T cells was the strongest individual predictor of response (aOR 2.76, 95% CI 1.09–6.98, p = 0.032; Figure 4(c)), suggesting that reconstruction of spatial proximity of multiple immune cell subtypes can improve response prediction over prediction of single cell types."
+      },
+      "context": {
+        "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+        "text": "We evaluated model performance on 753 H&E-stained tissue slides of breast core-needle biopsies from a retrospective cohort of 218 cases treated with neoadjuvant chemotherapy with digital pathology available (Supplemental Table 1)."
+      }
+    },
+    {
+      "id": "41142474-tumor-to-cd8-prox-pcr-aor",
+      "cohort": "p714-msight-neoadjuvant",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Retrospective University of Chicago cohort of 218 breast cancer patients across all receptor subtypes treated with neoadjuvant chemotherapy",
+      "analysis": "secondary",
+      "groupBasis": "measured-characteristic",
+      "validation": "external",
+      "nAnalysed": 218,
+      "biomarker": "mSIGHT-predicted tumor to CD8+ T-cell spatial proximity (within 20 microns)",
+      "reader": "automated",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Higher predicted tumor to CD8+ T-cell proximity",
+      "referenceGroup": "Lower predicted tumor to CD8+ T-cell proximity",
+      "estimate": 1.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.15,
+        "upper": 2.95
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "age",
+          "grade",
+          "tumor size",
+          "pathologist TIL annotations",
+          "receptor status"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.012,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wald test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+        "location": "Supplemental Table 7",
+        "text": "Tumor:CD8+ T | 1.45 (1.09 - 1.94) | 0.012 | 1.84 (1.15 - 2.95) | 0.012"
+      },
+      "context": {
+        "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+        "text": "We evaluated model performance on 753 H&E-stained tissue slides of breast core-needle biopsies from a retrospective cohort of 218 cases treated with neoadjuvant chemotherapy with digital pathology available (Supplemental Table 1)."
+      }
+    },
+    {
+      "id": "41142474-cd8-to-tumor-prox-pcr-aor",
+      "cohort": "p714-msight-neoadjuvant",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Retrospective University of Chicago cohort of 218 breast cancer patients across all receptor subtypes treated with neoadjuvant chemotherapy",
+      "analysis": "secondary",
+      "groupBasis": "measured-characteristic",
+      "validation": "external",
+      "nAnalysed": 218,
+      "biomarker": "mSIGHT-predicted CD8+ T-cell to tumor spatial proximity (within 20 microns)",
+      "reader": "automated",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Higher predicted CD8+ T-cell to tumor proximity",
+      "referenceGroup": "Lower predicted CD8+ T-cell to tumor proximity",
+      "estimate": 1.26,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.03,
+        "upper": 1.54
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "age",
+          "grade",
+          "tumor size",
+          "pathologist TIL annotations",
+          "receptor status"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.026,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wald test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+        "location": "Supplemental Table 7",
+        "text": "CD8+ T:Tumor | 1.21 (1.04 - 1.42) | 0.016 | 1.26 (1.03 - 1.54) | 0.026"
+      },
+      "context": {
+        "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+        "text": "We evaluated model performance on 753 H&E-stained tissue slides of breast core-needle biopsies from a retrospective cohort of 218 cases treated with neoadjuvant chemotherapy with digital pathology available (Supplemental Table 1)."
+      }
+    },
+    {
+      "id": "41142474-cd4-to-cd8-prox-pcr-aor",
+      "cohort": "p714-msight-neoadjuvant",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Retrospective University of Chicago cohort of 218 breast cancer patients across all receptor subtypes treated with neoadjuvant chemotherapy",
+      "analysis": "secondary",
+      "groupBasis": "measured-characteristic",
+      "validation": "external",
+      "nAnalysed": 218,
+      "biomarker": "mSIGHT-predicted CD4+ T-cell to CD8+ T-cell spatial proximity (within 20 microns)",
+      "reader": "automated",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Higher predicted CD4+ T-cell to CD8+ T-cell proximity",
+      "referenceGroup": "Lower predicted CD4+ T-cell to CD8+ T-cell proximity",
+      "estimate": 1.56,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.01,
+        "upper": 2.41
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "age",
+          "grade",
+          "tumor size",
+          "pathologist TIL annotations",
+          "receptor status"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.047,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wald test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+        "location": "Supplemental Table 7",
+        "text": "CD4+ T:CD8+ T | 1.22 (1.00 - 1.50) | 0.055 | 1.56 (1.01 - 2.41) | 0.047"
+      },
+      "context": {
+        "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+        "text": "We evaluated model performance on 753 H&E-stained tissue slides of breast core-needle biopsies from a retrospective cohort of 218 cases treated with neoadjuvant chemotherapy with digital pathology available (Supplemental Table 1)."
+      }
+    },
+    {
+      "id": "41142474-cd4-to-cd20-prox-pcr-aor",
+      "cohort": "p714-msight-neoadjuvant",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Retrospective University of Chicago cohort of 218 breast cancer patients across all receptor subtypes treated with neoadjuvant chemotherapy",
+      "analysis": "secondary",
+      "groupBasis": "measured-characteristic",
+      "validation": "external",
+      "nAnalysed": 218,
+      "biomarker": "mSIGHT-predicted CD4+ T-cell to CD20+ B-cell spatial proximity (within 20 microns)",
+      "reader": "automated",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Higher predicted CD4+ T-cell to CD20+ B-cell proximity",
+      "referenceGroup": "Lower predicted CD4+ T-cell to CD20+ B-cell proximity",
+      "estimate": 0.58,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.31,
+        "upper": 1.1
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "age",
+          "grade",
+          "tumor size",
+          "pathologist TIL annotations",
+          "receptor status"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.097,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wald test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+        "location": "Supplemental Table 7",
+        "text": "CD4+ T:CD20+ B | 1.14 (0.86 - 1.50) | 0.360 | 0.58 (0.31 - 1.10) | 0.097"
+      },
+      "context": {
+        "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+        "text": "We evaluated model performance on 753 H&E-stained tissue slides of breast core-needle biopsies from a retrospective cohort of 218 cases treated with neoadjuvant chemotherapy with digital pathology available (Supplemental Table 1)."
+      }
+    },
+    {
+      "id": "41142474-cd8-to-cd20-prox-pcr-aor",
+      "cohort": "p714-msight-neoadjuvant",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Retrospective University of Chicago cohort of 218 breast cancer patients across all receptor subtypes treated with neoadjuvant chemotherapy",
+      "analysis": "secondary",
+      "groupBasis": "measured-characteristic",
+      "validation": "external",
+      "nAnalysed": 218,
+      "biomarker": "mSIGHT-predicted CD8+ T-cell to CD20+ B-cell spatial proximity (within 20 microns)",
+      "reader": "automated",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "Higher predicted CD8+ T-cell to CD20+ B-cell proximity",
+      "referenceGroup": "Lower predicted CD8+ T-cell to CD20+ B-cell proximity",
+      "estimate": 0.97,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.48,
+        "upper": 1.97
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "age",
+          "grade",
+          "tumor size",
+          "pathologist TIL annotations",
+          "receptor status"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.932,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wald test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+        "location": "Supplemental Table 7",
+        "text": "CD8+ T:CD20+ B | 1.26 (0.95 - 1.67) | 0.115 | 0.97 (0.48 - 1.97) | 0.932"
+      },
+      "context": {
+        "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+        "text": "We evaluated model performance on 753 H&E-stained tissue slides of breast core-needle biopsies from a retrospective cohort of 218 cases treated with neoadjuvant chemotherapy with digital pathology available (Supplemental Table 1)."
+      }
+    },
+    {
+      "id": "41142474-cd8-density-pcr-extremes",
+      "cohort": "p714-msight-neoadjuvant",
+      "endpoint": "Pathologic complete response",
+      "endpointType": "surrogate",
+      "population": "Retrospective University of Chicago cohort of 218 breast cancer patients treated with neoadjuvant chemotherapy, stratified by mSIGHT-predicted CD8+ T-cell density",
+      "analysis": "exploratory",
+      "groupBasis": "measured-characteristic",
+      "validation": "external",
+      "biomarker": "mSIGHT-predicted CD8+ T-cell density",
+      "reader": "automated",
+      "kind": "reported-percentage",
+      "assessment": "Pathologic complete response rate across lowest decile and top 5% of predicted CD8+ T-cell density",
+      "groups": [
+        {
+          "group": "Lowest decile of predicted CD8+ T-cell density",
+          "percent": 23.8
+        },
+        {
+          "group": "Top 5% of predicted CD8+ T-cell density",
+          "percent": 63.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+        "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+        "text": "Increasing predicted CD8+ T-cell density was associated with increasing response rates (Figure 4(d)), ranging from 23.8% in cases with the lowest decile of CD8+ T-cell density, to 63.6% in cases in the top 5%."
+      },
+      "context": {
+        "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+        "text": "We evaluated model performance on 753 H&E-stained tissue slides of breast core-needle biopsies from a retrospective cohort of 218 cases treated with neoadjuvant chemotherapy with digital pathology available (Supplemental Table 1)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "mSIGHT virtual multiplex immunofluorescence",
+      "predictionTask": "Identification of image tiles in the top tertile of ground-truth tumor cell density",
+      "evaluationPopulation": "Held-out internal validation tiles from 2 triple-negative breast cancer core-needle biopsies",
+      "evaluationUnit": "image tiles",
+      "metric": "auroc",
+      "auroc": 0.78,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.7,
+        "upper": 0.86
+      },
+      "validation": "held-out",
+      "n": 160,
+      "biomarker": "Tumor cell density",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+        "location": "Results, Consistency of cell classification from pairs of ground truth and generated multiplex images",
+        "text": "mSIGHT-generated images accurately predicted image tiles with high densities of tumor (AUROC 0.78, 95% CI 0.70–0.86), CD4+ T-cells (AUROC 0.77, 95% CI 0.69–0.85), CD20+ B-cells (AUROC 0.65, 95% CI 0.54–0.75), and CD8+ T-cells (AUROC 0.61, 95% CI 0.51–0.71, Figure 3(a), Supplemental Table 4)."
+      },
+      "context": {
+        "location": "Results, Accurate multiplex immunofluorescence images generated from hematoxylin and eosin histology",
+        "text": "We trained models to reconstruct mIF images using data from fifteen patients (418 paired image tiles, representing approximately 75% of all image tiles) and held out data from two patients (160 tiles) for validation."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "mSIGHT virtual multiplex immunofluorescence",
+      "predictionTask": "Identification of image tiles in the top tertile of ground-truth CD4+ T-cell density",
+      "evaluationPopulation": "Held-out internal validation tiles from 2 triple-negative breast cancer core-needle biopsies",
+      "evaluationUnit": "image tiles",
+      "metric": "auroc",
+      "auroc": 0.77,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.69,
+        "upper": 0.85
+      },
+      "validation": "held-out",
+      "n": 160,
+      "biomarker": "CD4+ T-cell density",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+        "location": "Results, Consistency of cell classification from pairs of ground truth and generated multiplex images",
+        "text": "mSIGHT-generated images accurately predicted image tiles with high densities of tumor (AUROC 0.78, 95% CI 0.70–0.86), CD4+ T-cells (AUROC 0.77, 95% CI 0.69–0.85), CD20+ B-cells (AUROC 0.65, 95% CI 0.54–0.75), and CD8+ T-cells (AUROC 0.61, 95% CI 0.51–0.71, Figure 3(a), Supplemental Table 4)."
+      },
+      "context": {
+        "location": "Results, Accurate multiplex immunofluorescence images generated from hematoxylin and eosin histology",
+        "text": "We trained models to reconstruct mIF images using data from fifteen patients (418 paired image tiles, representing approximately 75% of all image tiles) and held out data from two patients (160 tiles) for validation."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "mSIGHT virtual multiplex immunofluorescence",
+      "predictionTask": "Identification of image tiles in the top tertile of ground-truth CD20+ B-cell density",
+      "evaluationPopulation": "Held-out internal validation tiles from 2 triple-negative breast cancer core-needle biopsies",
+      "evaluationUnit": "image tiles",
+      "metric": "auroc",
+      "auroc": 0.65,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 0.75
+      },
+      "validation": "held-out",
+      "n": 160,
+      "biomarker": "CD20+ B-cell density",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+        "location": "Results, Consistency of cell classification from pairs of ground truth and generated multiplex images",
+        "text": "mSIGHT-generated images accurately predicted image tiles with high densities of tumor (AUROC 0.78, 95% CI 0.70–0.86), CD4+ T-cells (AUROC 0.77, 95% CI 0.69–0.85), CD20+ B-cells (AUROC 0.65, 95% CI 0.54–0.75), and CD8+ T-cells (AUROC 0.61, 95% CI 0.51–0.71, Figure 3(a), Supplemental Table 4)."
+      },
+      "context": {
+        "location": "Results, Accurate multiplex immunofluorescence images generated from hematoxylin and eosin histology",
+        "text": "We trained models to reconstruct mIF images using data from fifteen patients (418 paired image tiles, representing approximately 75% of all image tiles) and held out data from two patients (160 tiles) for validation."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "mSIGHT virtual multiplex immunofluorescence",
+      "predictionTask": "Identification of image tiles in the top tertile of ground-truth CD8+ T-cell density",
+      "evaluationPopulation": "Held-out internal validation tiles from 2 triple-negative breast cancer core-needle biopsies",
+      "evaluationUnit": "image tiles",
+      "metric": "auroc",
+      "auroc": 0.61,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.51,
+        "upper": 0.71
+      },
+      "validation": "held-out",
+      "n": 160,
+      "biomarker": "CD8+ T-cell density",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+        "location": "Results, Consistency of cell classification from pairs of ground truth and generated multiplex images",
+        "text": "mSIGHT-generated images accurately predicted image tiles with high densities of tumor (AUROC 0.78, 95% CI 0.70–0.86), CD4+ T-cells (AUROC 0.77, 95% CI 0.69–0.85), CD20+ B-cells (AUROC 0.65, 95% CI 0.54–0.75), and CD8+ T-cells (AUROC 0.61, 95% CI 0.51–0.71, Figure 3(a), Supplemental Table 4)."
+      },
+      "context": {
+        "location": "Results, Accurate multiplex immunofluorescence images generated from hematoxylin and eosin histology",
+        "text": "We trained models to reconstruct mIF images using data from fifteen patients (418 paired image tiles, representing approximately 75% of all image tiles) and held out data from two patients (160 tiles) for validation."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "mSIGHT-generated tumor cell density",
+        "Ground-truth mIF tumor cell density"
+      ],
+      "population": "Held-out internal validation tiles from 2 triple-negative breast cancer core-needle biopsies",
+      "analysisUnit": "regions",
+      "coefficient": "spearman",
+      "value": 0.52,
+      "direction": "positive",
+      "n": 160,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.39,
+        "upper": 0.62
+      },
+      "biomarker": "Tumor cell density",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+        "location": "Results, Consistency of cell classification from pairs of ground truth and generated multiplex images",
+        "text": "We also found a moderate to weak correlation between cell densities in the GAN-generated multiplex images and ground truth validation images for tumor cells (Spearman ρ = 0.52, 95% CI 0.39–0.62), CD4+ T cells (Spearman ρ = 0.49, 95% CI 0.37–0.60), CD20+ B-cells (Spearman ρ = 0.28, 95% CI 0.13–0.42) and CD8+ T cells (Spearman ρ = 0.20, 95% CI 0.05–0.35)."
+      },
+      "context": {
+        "location": "Results, Accurate multiplex immunofluorescence images generated from hematoxylin and eosin histology",
+        "text": "We trained models to reconstruct mIF images using data from fifteen patients (418 paired image tiles, representing approximately 75% of all image tiles) and held out data from two patients (160 tiles) for validation."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "mSIGHT-generated CD4+ T-cell density",
+        "Ground-truth mIF CD4+ T-cell density"
+      ],
+      "population": "Held-out internal validation tiles from 2 triple-negative breast cancer core-needle biopsies",
+      "analysisUnit": "regions",
+      "coefficient": "spearman",
+      "value": 0.49,
+      "direction": "positive",
+      "n": 160,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 0.6
+      },
+      "biomarker": "CD4+ T-cell density",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+        "location": "Results, Consistency of cell classification from pairs of ground truth and generated multiplex images",
+        "text": "We also found a moderate to weak correlation between cell densities in the GAN-generated multiplex images and ground truth validation images for tumor cells (Spearman ρ = 0.52, 95% CI 0.39–0.62), CD4+ T cells (Spearman ρ = 0.49, 95% CI 0.37–0.60), CD20+ B-cells (Spearman ρ = 0.28, 95% CI 0.13–0.42) and CD8+ T cells (Spearman ρ = 0.20, 95% CI 0.05–0.35)."
+      },
+      "context": {
+        "location": "Results, Accurate multiplex immunofluorescence images generated from hematoxylin and eosin histology",
+        "text": "We trained models to reconstruct mIF images using data from fifteen patients (418 paired image tiles, representing approximately 75% of all image tiles) and held out data from two patients (160 tiles) for validation."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "mSIGHT-generated CD20+ B-cell density",
+        "Ground-truth mIF CD20+ B-cell density"
+      ],
+      "population": "Held-out internal validation tiles from 2 triple-negative breast cancer core-needle biopsies",
+      "analysisUnit": "regions",
+      "coefficient": "spearman",
+      "value": 0.28,
+      "direction": "positive",
+      "n": 160,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.13,
+        "upper": 0.42
+      },
+      "biomarker": "CD20+ B-cell density",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+        "location": "Results, Consistency of cell classification from pairs of ground truth and generated multiplex images",
+        "text": "We also found a moderate to weak correlation between cell densities in the GAN-generated multiplex images and ground truth validation images for tumor cells (Spearman ρ = 0.52, 95% CI 0.39–0.62), CD4+ T cells (Spearman ρ = 0.49, 95% CI 0.37–0.60), CD20+ B-cells (Spearman ρ = 0.28, 95% CI 0.13–0.42) and CD8+ T cells (Spearman ρ = 0.20, 95% CI 0.05–0.35)."
+      },
+      "context": {
+        "location": "Results, Accurate multiplex immunofluorescence images generated from hematoxylin and eosin histology",
+        "text": "We trained models to reconstruct mIF images using data from fifteen patients (418 paired image tiles, representing approximately 75% of all image tiles) and held out data from two patients (160 tiles) for validation."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "mSIGHT-generated CD8+ T-cell density",
+        "Ground-truth mIF CD8+ T-cell density"
+      ],
+      "population": "Held-out internal validation tiles from 2 triple-negative breast cancer core-needle biopsies",
+      "analysisUnit": "regions",
+      "coefficient": "spearman",
+      "value": 0.2,
+      "direction": "positive",
+      "n": 160,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.05,
+        "upper": 0.35
+      },
+      "biomarker": "CD8+ T-cell density",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+        "location": "Results, Consistency of cell classification from pairs of ground truth and generated multiplex images",
+        "text": "We also found a moderate to weak correlation between cell densities in the GAN-generated multiplex images and ground truth validation images for tumor cells (Spearman ρ = 0.52, 95% CI 0.39–0.62), CD4+ T cells (Spearman ρ = 0.49, 95% CI 0.37–0.60), CD20+ B-cells (Spearman ρ = 0.28, 95% CI 0.13–0.42) and CD8+ T cells (Spearman ρ = 0.20, 95% CI 0.05–0.35)."
+      },
+      "context": {
+        "location": "Results, Accurate multiplex immunofluorescence images generated from hematoxylin and eosin histology",
+        "text": "We trained models to reconstruct mIF images using data from fifteen patients (418 paired image tiles, representing approximately 75% of all image tiles) and held out data from two patients (160 tiles) for validation."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "mSIGHT-generated CD4+ T-cell to tumor adjacency",
+        "Ground-truth mIF CD4+ T-cell to tumor adjacency"
+      ],
+      "population": "Held-out internal validation tiles from 2 triple-negative breast cancer core-needle biopsies",
+      "analysisUnit": "regions",
+      "coefficient": "spearman",
+      "value": 0.45,
+      "direction": "positive",
+      "n": 160,
+      "biomarker": "CD4+ T-cell to tumor spatial adjacency",
+      "reader": "automated",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.32,
+        "upper": 0.57
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+        "location": "Results, Consistency of cell classification from pairs of ground truth and generated multiplex images",
+        "text": "Cell–cell adjacency metrics were also significantly correlated—in particular, CD4+ T cell:tumor (Spearman ρ = 0.45, 95% CI 0.32–0.57) and tumor:CD8+ T cell (Spearman ρ = 0.41, 95% CI 0.27–0.54) were accurately captured by the model."
+      },
+      "context": {
+        "location": "Results, Accurate multiplex immunofluorescence images generated from hematoxylin and eosin histology",
+        "text": "We trained models to reconstruct mIF images using data from fifteen patients (418 paired image tiles, representing approximately 75% of all image tiles) and held out data from two patients (160 tiles) for validation."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "mSIGHT-generated tumor to CD8+ T-cell adjacency",
+        "Ground-truth mIF tumor to CD8+ T-cell adjacency"
+      ],
+      "population": "Held-out internal validation tiles from 2 triple-negative breast cancer core-needle biopsies",
+      "analysisUnit": "regions",
+      "coefficient": "spearman",
+      "value": 0.41,
+      "direction": "positive",
+      "n": 160,
+      "biomarker": "Tumor to CD8+ T-cell spatial adjacency",
+      "reader": "automated",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.27,
+        "upper": 0.54
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+        "location": "Results, Consistency of cell classification from pairs of ground truth and generated multiplex images",
+        "text": "Cell–cell adjacency metrics were also significantly correlated—in particular, CD4+ T cell:tumor (Spearman ρ = 0.45, 95% CI 0.32–0.57) and tumor:CD8+ T cell (Spearman ρ = 0.41, 95% CI 0.27–0.54) were accurately captured by the model."
+      },
+      "context": {
+        "location": "Results, Accurate multiplex immunofluorescence images generated from hematoxylin and eosin histology",
+        "text": "We trained models to reconstruct mIF images using data from fifteen patients (418 paired image tiles, representing approximately 75% of all image tiles) and held out data from two patients (160 tiles) for validation."
+      }
+    }
+  ]
+}

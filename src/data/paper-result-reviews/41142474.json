@@ -1,0 +1,124 @@
+{
+  "pmid": "41142474",
+  "reviewedBy": "Antigravity (Gemini)",
+  "groups": {
+    "Higher predicted CD8+ T-cell density": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "mSIGHT-predicted CD8+ T-cell density"
+    },
+    "Lower predicted CD8+ T-cell density": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "mSIGHT-predicted CD8+ T-cell density"
+    },
+    "Higher predicted CD4+ T-cell density": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "mSIGHT-predicted CD4+ T-cell density"
+    },
+    "Lower predicted CD4+ T-cell density": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "mSIGHT-predicted CD4+ T-cell density"
+    },
+    "Higher predicted CD20+ B-cell density": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "mSIGHT-predicted CD20+ B-cell density"
+    },
+    "Lower predicted CD20+ B-cell density": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "mSIGHT-predicted CD20+ B-cell density"
+    },
+    "Higher predicted CD20+ B-cell to CD8+ T-cell proximity": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "mSIGHT-predicted CD20+ B-cell to CD8+ T-cell spatial proximity (within 20 microns)"
+    },
+    "Lower predicted CD20+ B-cell to CD8+ T-cell proximity": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "mSIGHT-predicted CD20+ B-cell to CD8+ T-cell spatial proximity (within 20 microns)"
+    },
+    "Higher predicted tumor to CD8+ T-cell proximity": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "mSIGHT-predicted tumor to CD8+ T-cell spatial proximity (within 20 microns)"
+    },
+    "Lower predicted tumor to CD8+ T-cell proximity": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "mSIGHT-predicted tumor to CD8+ T-cell spatial proximity (within 20 microns)"
+    },
+    "Higher predicted CD8+ T-cell to tumor proximity": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "mSIGHT-predicted CD8+ T-cell to tumor spatial proximity (within 20 microns)"
+    },
+    "Lower predicted CD8+ T-cell to tumor proximity": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "mSIGHT-predicted CD8+ T-cell to tumor spatial proximity (within 20 microns)"
+    },
+    "Higher predicted CD4+ T-cell to CD8+ T-cell proximity": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "mSIGHT-predicted CD4+ T-cell to CD8+ T-cell spatial proximity (within 20 microns)"
+    },
+    "Lower predicted CD4+ T-cell to CD8+ T-cell proximity": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "mSIGHT-predicted CD4+ T-cell to CD8+ T-cell spatial proximity (within 20 microns)"
+    },
+    "Higher predicted CD4+ T-cell to CD20+ B-cell proximity": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "mSIGHT-predicted CD4+ T-cell to CD20+ B-cell spatial proximity (within 20 microns)"
+    },
+    "Lower predicted CD4+ T-cell to CD20+ B-cell proximity": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "mSIGHT-predicted CD4+ T-cell to CD20+ B-cell spatial proximity (within 20 microns)"
+    },
+    "Higher predicted CD8+ T-cell to CD20+ B-cell proximity": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "mSIGHT-predicted CD8+ T-cell to CD20+ B-cell spatial proximity (within 20 microns)"
+    },
+    "Lower predicted CD8+ T-cell to CD20+ B-cell proximity": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "mSIGHT-predicted CD8+ T-cell to CD20+ B-cell spatial proximity (within 20 microns)"
+    },
+    "Lowest decile of predicted CD8+ T-cell density": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "mSIGHT-predicted CD8+ T-cell density"
+    },
+    "Top 5% of predicted CD8+ T-cell density": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "mSIGHT-predicted CD8+ T-cell density"
+    }
+  },
+  "endpoints": {
+    "Identification of image tiles in the top tertile of ground-truth tumor cell density": {
+      "decision": "none",
+      "note": "Analytical virtual-staining tile-level AUROC task, not a clinical canonical endpoint."
+    },
+    "Identification of image tiles in the top tertile of ground-truth CD4+ T-cell density": {
+      "decision": "none",
+      "note": "Analytical virtual-staining tile-level AUROC task, not a clinical canonical endpoint."
+    },
+    "Identification of image tiles in the top tertile of ground-truth CD20+ B-cell density": {
+      "decision": "none",
+      "note": "Analytical virtual-staining tile-level AUROC task, not a clinical canonical endpoint."
+    },
+    "Identification of image tiles in the top tertile of ground-truth CD8+ T-cell density": {
+      "decision": "none",
+      "note": "Analytical virtual-staining tile-level AUROC task, not a clinical canonical endpoint."
+    }
+  }
+}

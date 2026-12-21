@@ -3,11 +3,20 @@ import { v } from "convex/values";
 import { articleFiles } from "./explorerSchema.js";
 
 async function lookup(ctx, key) {
-  const by = field =>
+  const by = (field, value = key) =>
     ctx.db
       .query("explorerArticles")
-      .withIndex("by_" + field, q => q.eq(field, key))
+      .withIndex("by_" + field, q => q.eq(field, value))
       .unique();
+  if (key.startsWith("doi:")) {
+    const raw = key.slice(4);
+    const lower = raw.toLowerCase();
+    return (
+      (await by("key", "doi:" + lower)) ??
+      (await by("doi", lower)) ??
+      (raw !== lower ? await by("doi", raw) : null)
+    );
+  }
   return key.startsWith("PMC") ? ((await by("pmcid")) ?? by("key")) : by("key");
 }
 
@@ -29,8 +38,12 @@ function summary(row) {
   const legacy = row.sourceKind ? null : JSON.parse(row.payloadJson);
   return {
     key: row.key,
-    pmid: row.pmid || legacy?.pmid || (!row.key.startsWith("PMC") ? row.key : undefined),
+    pmid:
+      row.pmid ||
+      legacy?.pmid ||
+      (!row.key.startsWith("PMC") && !row.key.startsWith("doi:") ? row.key : undefined),
     pmcid: row.pmcid || legacy?.pmcid,
+    doi: row.doi || legacy?.doi,
     sourceKind: row.sourceKind || legacy?.sourceKind,
     pdfStatus: row.pdfStatus,
     pdfStorageId: row.pdfStorageId,
@@ -75,28 +88,40 @@ async function verifyFile(ctx, args, kind) {
 async function save(ctx, args) {
   const article = JSON.parse(args.payloadJson);
   const { pmid, pmcid, doi, sourceKind } = article;
+  const normalizedDoi = doi ? doi.toLowerCase() : undefined;
+  const argsDoi = args.doi ? args.doi.toLowerCase() : undefined;
+  const expectedKey = pmid || pmcid || (normalizedDoi ? "doi:" + normalizedDoi : undefined);
+  const incomingKey = args.key.startsWith("doi:") ? "doi:" + args.key.slice(4).toLowerCase() : args.key;
   if (
+    !expectedKey ||
     !kinds.includes(sourceKind) ||
-    (pmid || pmcid) !== args.key ||
+    expectedKey !== incomingKey ||
     (args.pmid && args.pmid !== pmid) ||
     (args.pmcid && args.pmcid !== pmcid) ||
-    (args.doi && args.doi !== doi) ||
+    (argsDoi && argsDoi !== normalizedDoi) ||
     (args.sourceKind && args.sourceKind !== sourceKind)
   ) {
     throw Error("Article identity mismatch");
   }
-  const existing = (await lookup(ctx, args.key)) ?? (pmcid && (await lookup(ctx, pmcid)));
+  const existing =
+    (await lookup(ctx, incomingKey)) ??
+    (pmcid ? await lookup(ctx, pmcid) : null) ??
+    (normalizedDoi ? await lookup(ctx, "doi:" + normalizedDoi) : null);
   const prior = existing && summary(existing);
-  if ((prior?.pmid && pmid && prior.pmid !== pmid) || (prior?.pmcid && pmcid && prior.pmcid !== pmcid)) {
+  if (
+    (prior?.pmid && pmid && prior.pmid !== pmid) ||
+    (prior?.pmcid && pmcid && prior.pmcid !== pmcid) ||
+    (prior?.doi && normalizedDoi && prior.doi.toLowerCase() !== normalizedDoi)
+  ) {
     throw Error("Conflicting article identifiers");
   }
-  const { payloadJson, key, pdfOnly, ...files } = args;
+  const { payloadJson, key: _key, pdfOnly, pmid: _pmid, pmcid: _pmcid, doi: _doi, ...files } = args;
   const row = {
     ...files,
-    key: pmid || prior?.pmid || key,
+    key: pmid || prior?.pmid || pmcid || prior?.pmcid || incomingKey,
     ...(pmid && { pmid }),
     ...(pmcid && { pmcid }),
-    ...(doi && { doi }),
+    ...(normalizedDoi && { doi: normalizedDoi }),
     payloadJson,
     sourceKind,
     fetchedAt: Date.now(),
@@ -130,11 +155,14 @@ export const articleUpsert = internalMutationGeneric({
     ...fields,
     ...articleFiles,
     pdfOnly: v.optional(v.boolean()),
-    pmid: v.string(),
+    pmid: v.optional(v.string()),
     doi: v.optional(v.string()),
     sourceKind: v.string(),
   },
   handler: async (ctx, args) => {
+    if (!args.pmid && !args.pmcid && !args.doi) {
+      throw Error("Article requires pmid, pmcid, or doi");
+    }
     if (
       (args.pdfStatus && !["stored", "non-oa", "unavailable", "error"].includes(args.pdfStatus)) ||
       (args.pdfStatus === "stored" && !args.pdfStorageId) ||

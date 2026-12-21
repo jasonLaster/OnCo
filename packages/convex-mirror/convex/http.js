@@ -54,6 +54,9 @@ router.route({path:"/mirror", method:"POST", handler:httpAction(async (ctx, requ
   if (op === "explorerUpsertDecisionCards") return Response.json(await ctx.runMutation(anyApi.explorer.upsertDecisionCards, args));
   if (op === "explorerPruneDecisionCards") return Response.json(await ctx.runMutation(anyApi.explorer.pruneDecisionCards, args));
   if (op === "explorerSetStats") return Response.json(await ctx.runMutation(anyApi.explorer.setStats, args));
+  if (op === "siteHashes") return Response.json(await ctx.runQuery(anyApi.site.siteHashes, args));
+  if (op === "siteUpsertBatch") return Response.json(await ctx.runMutation(anyApi.site.siteUpsertBatch, args));
+  if (op === "sitePrune") return Response.json(await ctx.runMutation(anyApi.site.sitePrune, args));
   if (["missing","read","status"].includes(op)) return Response.json(await ctx.runQuery(anyApi.mirror[op], args));
   if (!["put","upload","attach","seal"].includes(op)) return new Response(null, {status:400});
   if (op === "put") {

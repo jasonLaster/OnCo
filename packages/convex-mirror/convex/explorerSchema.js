@@ -45,7 +45,7 @@ export const explorerTables = {
     pmcid: v.optional(v.string()),
     fetchedAt: v.number(),
     payloadJson: v.string(),
-  }).index("by_key", ["key"]).index("by_pmcid", ["pmcid"]),
+  }).index("by_key", ["key"]).index("by_pmcid", ["pmcid"]).index("by_doi", ["doi"]),
 
   explorerEntities: defineTable({
     entityId: v.string(),

@@ -507,3 +507,76 @@ test("selectPapers partitions extracted and corpus-papers cleanly and carries en
   expect(all.map(p => p.pmid)).toEqual(["100", "200", "300", "400", "500"]);
   expect(all[1]).toMatchObject({ pmid: "200", pmcid: "PMC200", doi: "10.1000/200" });
 });
+
+test("DOI-only articles upsert, summarize without pmid, lookup by doi:, upgrade on PMID, and serve getArticle from cache", async () => {
+  const { ctx, rows } = fixture();
+  const payload = {
+    doi: "10.1056/NEJMoa2400001",
+    title: "DOI-only Trial Report",
+    sourceKind: "abstract-only",
+    abstract: "Abstract text.",
+  };
+
+  // Must require at least one of pmid, pmcid, or doi.
+  await expect(
+    handlerOf(cache.articleUpsert)(ctx, {
+      key: "doi:10.1056/nejmoa2400001",
+      sourceKind: "abstract-only",
+      payloadJson: JSON.stringify(payload),
+    }),
+  ).rejects.toThrow("Article requires pmid, pmcid, or doi");
+
+  // Case-insensitive DOI matching and key normalization.
+  const saved = await handlerOf(cache.articleUpsert)(ctx, {
+    key: "doi:10.1056/nejmoa2400001",
+    doi: "10.1056/NEJMoa2400001",
+    sourceKind: "abstract-only",
+    payloadJson: JSON.stringify(payload),
+  });
+  expect(saved).toMatchObject({
+    key: "doi:10.1056/nejmoa2400001",
+    doi: "10.1056/nejmoa2400001",
+    sourceKind: "abstract-only",
+  });
+  expect((saved as { pmid?: string }).pmid).toBeUndefined();
+  expect(rows).toHaveLength(1);
+  expect(rows[0]).toMatchObject({
+    key: "doi:10.1056/nejmoa2400001",
+    doi: "10.1056/nejmoa2400001",
+  });
+
+  // Identity mismatch on wrong DOI is rejected.
+  await expect(
+    handlerOf(cache.articleUpsert)(ctx, {
+      key: "doi:10.1056/nejmoa2400001",
+      doi: "10.1056/other",
+      sourceKind: "abstract-only",
+      payloadJson: JSON.stringify(payload),
+    }),
+  ).rejects.toThrow("Article identity mismatch");
+
+  // Read by doi: key (mixed-case input) resolves cached row.
+  const found = await handlerOf(cache.read)(ctx, { key: "doi:10.1056/NEJMoa2400001" });
+  expect(found).toMatchObject({ payloadJson: JSON.stringify(payload) });
+
+  // getArticle({ doi }) hits cache directly without upstream fetches.
+  const cached = await handlerOf(getArticle)(
+    { ...ctx, runQuery: (_: unknown, args: object) => handlerOf(cache.read)(ctx, args) },
+    { doi: "https://doi.org/10.1056/NEJMoa2400001" },
+  );
+  expect(cached).toMatchObject({ title: "DOI-only Trial Report", doi: "10.1056/NEJMoa2400001" });
+
+  // When a PMID arrives for the same DOI, existing row upgrades in place and by_doi lookup still resolves it!
+  const upgraded = await handlerOf(cache.articleUpsert)(ctx, {
+    key: "39123456",
+    pmid: "39123456",
+    doi: "10.1056/NEJMoa2400001",
+    sourceKind: "abstract-only",
+    payloadJson: JSON.stringify({ ...payload, pmid: "39123456" }),
+  });
+  expect(rows).toHaveLength(1);
+  expect(upgraded).toMatchObject({ key: "39123456", pmid: "39123456", doi: "10.1056/nejmoa2400001" });
+  const viaDoiIndex = await handlerOf(cache.read)(ctx, { key: "doi:10.1056/nejmoa2400001" });
+  expect(viaDoiIndex).not.toBeNull();
+  expect(JSON.parse((viaDoiIndex as { payloadJson: string }).payloadJson).pmid).toBe("39123456");
+});

@@ -9,13 +9,16 @@ const read = makeFunctionReference("articleCache:read");
 const write = makeFunctionReference("articleCache:write");
 
 // Source URLs are identifiers only. Never request an arbitrary upstream URL.
-function identifier({ pmid, pmcid, url = "" }) {
+function identifier({ pmid, pmcid, doi, url = "" }) {
   if (/^\d{1,10}$/.test(pmid)) return pmid;
   if (/^PMC\d{1,10}$/i.test(pmcid)) return pmcid.toUpperCase();
-  return (
+  const fromUrl =
     url.match(/\bPMC\d{1,10}\b/i)?.[0].toUpperCase() ??
-    url.match(/(?:pubmed\.ncbi\.nlm\.nih\.gov|\/pubmed|\/MED)\/(\d{1,10})\b/i)?.[1]
-  );
+    url.match(/(?:pubmed\.ncbi\.nlm\.nih\.gov|\/pubmed|\/MED)\/(\d{1,10})\b/i)?.[1];
+  if (fromUrl) return fromUrl;
+  const cleanDoi = typeof doi === "string" ? doi.trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, "") : "";
+  if (/^10\.\d{4,9}\/\S{1,200}$/.test(cleanDoi)) return "doi:" + cleanDoi.toLowerCase();
+  return undefined;
 }
 
 async function request(path, format) {
@@ -29,7 +32,12 @@ async function request(path, format) {
 }
 
 export const getArticle = actionGeneric({
-  args: { pmid: v.optional(v.string()), pmcid: v.optional(v.string()), url: v.optional(v.string()) },
+  args: {
+    pmid: v.optional(v.string()),
+    pmcid: v.optional(v.string()),
+    doi: v.optional(v.string()),
+    url: v.optional(v.string()),
+  },
   handler: async (ctx, args) => {
     const key = identifier(args);
     if (!key) return null;
@@ -45,6 +53,37 @@ export const getArticle = actionGeneric({
             pdfStatus: entry.pdfStatus,
           }
         : article;
+    if (key.startsWith("doi:")) {
+      if (previous) return withPdf(previous);
+      const doi = key.slice(4);
+      const response = await request(
+        "/search?query=DOI:%22" + encodeURIComponent(doi) + "%22&format=json&resultType=core",
+        "json",
+      );
+      const record = response?.resultList?.result?.find(r => r.doi?.toLowerCase() === doi);
+      if (!record) return null;
+      const pmcid = /^PMC\d+$/.test(record.pmcid) ? record.pmcid : "";
+      let full;
+      if (pmcid) {
+        const xml = await request("/" + pmcid + "/fullTextXML", "text");
+        if (xml) {
+          const parsed = parseJats(xml);
+          if (!parsed.pmcid || parsed.pmcid === pmcid) full = parsed;
+        }
+      }
+      const article = buildArticle(record, full, pmcid);
+      const cacheKey = article.pmid || article.pmcid || key;
+      try {
+        await ctx.runMutation(write, {
+          key: cacheKey,
+          ...(article.pmcid && { pmcid: article.pmcid }),
+          payloadJson: JSON.stringify(article),
+        });
+      } catch {
+        console.warn("Could not cache Europe PMC article", key);
+      }
+      return withPdf(article);
+    }
     const ttl = previous?.sourceKind === "pmc-fulltext" ? 7 * 86400000 : 3600000;
     if (previous && Date.now() - entry.fetchedAt < ttl) return withPdf(previous);
 

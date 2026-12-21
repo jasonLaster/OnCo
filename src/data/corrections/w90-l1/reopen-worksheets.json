@@ -1,0 +1,39 @@
+{
+  "format": "onco-reopen-worksheets-v1",
+  "note": "Review worksheets for the two reopened exclusions. No result rows or result IDs are authored here: IDs come from the ingestion pool tooling at assignment. Facts below were read from the original figure images. Hazard ratios are not read from curves.",
+  "papers": [
+    {
+      "pmid": "40273234",
+      "originalPool": "701",
+      "pmc": "PMC12110762",
+      "figure": "Figure 1E (nihms-2079739-f0001.jpg, read)",
+      "descriptivePrognosis": [
+        { "cohort": "TCGA_LIHC", "comparison": "tumour EPO low versus high", "endpoint": "overall survival", "logRankP": 0.0017, "direction": "EPO high has lower survival", "axis": "Overall survival (months), 0 to 70, start event not labelled", "n": "not printed in the figure" },
+        { "cohort": "LIRI-JR_LIHC", "comparison": "tumour EPO low versus high", "endpoint": "overall survival", "logRankP": 0.027, "direction": "EPO high has lower survival", "axis": "Overall survival (months), 0 to 70, start event not labelled", "n": "not printed in the figure" }
+      ],
+      "doNot": ["read an HR from a curve", "infer human immunotherapy benefit from the Keap1-knockout mouse anti-PD-1 result (Figure 1B, P = 0.0030)", "pool the two human cohorts"],
+      "clock": "unknown (not-stated)",
+      "ledger": "blocked, see LEDGER.md"
+    },
+    {
+      "pmid": "35393580",
+      "originalPool": "703",
+      "pmc": "PMC9050907",
+      "figure": "Figure 6b–m (nihms-1784010-f0006.jpg, read)",
+      "descriptivePrognosis": [
+        { "panel": "c", "stratum": "high CD8 TIL, SKCM", "n": 214, "logRankP": 0.0036, "fdr": "<0.1", "direction": "CAST high has better survival" },
+        { "panel": "d", "stratum": "high CD8 TIL, HNSC", "n": 248, "logRankP": 0.00086, "fdr": "<0.1", "direction": "CAST high better" },
+        { "panel": "e", "stratum": "high CD8 TIL, CESC", "n": 141, "logRankP": 0.0068, "fdr": "<0.1", "direction": "CAST high better" },
+        { "panel": "f", "stratum": "high CD8 TIL, PAAD", "n": 82, "logRankP": 0.011, "fdr": "<0.1", "direction": "CAST high better" },
+        { "panel": "g", "stratum": "low CD8 TIL, SKCM", "n": 214, "logRankP": 0.15, "fdr": ">0.1" },
+        { "panel": "h", "stratum": "low CD8 TIL, HNSC", "n": 249, "logRankP": 0.38, "fdr": ">0.1" },
+        { "panel": "i", "stratum": "low CD8 TIL, CESC", "n": 141, "logRankP": 0.79, "fdr": ">0.1" },
+        { "panel": "j", "stratum": "low CD8 TIL, PAAD", "n": 81, "logRankP": 0.013, "fdr": "<0.1", "direction": "CAST high has worse survival (opposite to panel f)" }
+      ],
+      "panelM": "Four paired cases (su005, su006, su008, su009): CAST score post versus pre anti-PD-1, *** , NS, **, ***. Cell-level tests, not a randomised comparison.",
+      "clock": "unknown (days axis, start event not labelled)",
+      "doNot": ["treat caption cancer totals as the stratum denominators", "infer HRs from pixels", "infer a randomised human vaccine effect"],
+      "ledger": "blocked, see LEDGER.md"
+    }
+  ]
+}

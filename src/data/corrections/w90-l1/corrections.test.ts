@@ -97,4 +97,25 @@ describe("Wave 90 L1 corrections replay offline", () => {
       expect(existsSync(join(dir, gf.bundle))).toBe(true);
     }
   });
+
+  it("logs every guarded row in changes[], so downstream copies are explicit", () => {
+    for (const label of labels) {
+      const gf = read<GuardFile>(`${label}.guards.json`);
+      const logged = new Set(gf.changes.map(c => c.id));
+      const missing = gf.guards.filter(g => !logged.has(g.key) && !logged.has(g.key.replace(/-claim$/, ""))).map(g => g.kind + " " + g.key);
+      expect(missing, `${label}: guarded rows without a change entry`).toEqual([]);
+    }
+  });
+
+  it("proves chained final values: every key ends at the new revision of the last bundle that touched it", () => {
+    let ed = convexEdition();
+    const last = new Map<string, Guard>();
+    for (const label of labels) {
+      const gf = read<GuardFile>(`${label}.guards.json`);
+      ed = applyPoolBundles(ed, [validatePoolBundle(read(gf.bundle), gf.bundle)]);
+      for (const g of gf.guards) last.set(g.kind + "\t" + g.key, g);
+    }
+    expect(last.size).toBeGreaterThan(0);
+    for (const [id, g] of last) expect(sha(current(ed, g)), `final value of ${id}`).toBe(g.newSha256);
+  });
 });

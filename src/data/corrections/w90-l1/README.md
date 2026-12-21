@@ -17,6 +17,7 @@ Each correction is a pair:
 | `p2` | L1 P2/P3 that could be verified against text, tables or supplements I could read |
 | `q1-l5-p1` | L5 P1: 37681577 (three), 32130895, 33268821 (two), 41832987-tumour-23 |
 | `q2-l5-p2` | L5 P2/P3 on named rows |
+| `r3-figures` | Findings settled by reading original figure, table-image and supplement pages (EMN01, MCL0208, TARGET, CASTOR/POLLUX, CLL14, ERSE, Park, Yadav) |
 
 `MANIFEST.md` is the generated changed-row manifest (every guarded row, including downstream claims and paper summaries). Regenerate it from the guards files.
 
@@ -24,7 +25,9 @@ Each correction is a pair:
 
 Results prose: 10.3% versus 27.7%. Table S9, Luminal A, TP53: ATM 3 of 29 (10.3%) versus sporadic 354 of 1,632 (21.7%). 354/1632 = 21.69%, and no count in S9 gives 27.7%. The row now carries the count-supported table values with counts, the prose sentence verbatim as a `sourceConflict`, and a note that author confirmation was not obtained. The comparator is therefore qualified rather than settled. The adjacent CCND1 values (31.0% and 16.6%) agree in both sources.
 
-## Not applied, unresolved or blocked
+See `FINDINGS.md` for the per-finding fixed/partly/blocked map, `proposals.json` for source-backed offline proposals for unnamed and review rows, `reopen-worksheets.json` for the two reopened exclusions and `LEDGER.md` for the ledger viability report.
+
+## Not applied, unresolved or blocked (superseded in part by FINDINGS.md)
 
 Applied only where I read the raw source. These items are **not** in any bundle:
 

@@ -191,6 +191,7 @@ function AtlasWires({
     const el = svg?.parentElement;
     if (!el || typeof window === "undefined") return;
     const stacks = Array.from(el.querySelectorAll<HTMLElement>(".atlas-stack-scroll"));
+    const middleBody = el.querySelector<HTMLElement>(".atlas-middle-body");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const desktop = window.matchMedia("(min-width: 701px)");
 
@@ -202,6 +203,7 @@ function AtlasWires({
     };
 
     let rafId = 0;
+    let measureRafId = 0;
     let paint = () => {};
     const measure = () => {
       const centerEl = el.querySelector(".center");
@@ -237,15 +239,19 @@ function AtlasWires({
       });
 
       paint = () => {
+        const scrollOffsets = new Map<HTMLElement, number>();
         for (const s of stackMap.values()) {
-          const offset = s.el.scrollTop;
+          scrollOffsets.set(s.el, s.el.scrollTop);
+        }
+        for (const s of stackMap.values()) {
+          const offset = scrollOffsets.get(s.el) ?? 0;
           s.el.style.setProperty("--fade-top", `${Math.min(36, offset)}px`);
           s.el.style.setProperty("--fade-bottom", `${Math.min(36, Math.max(0, s.max - offset))}px`);
         }
 
         const next: { d: string; relation?: string; opacity: number; record?: string }[] = [];
         for (const { node, parentStack, x, base, u, v } of nodes) {
-          const offset = parentStack ? parentStack.el.scrollTop : 0;
+          const offset = parentStack ? (scrollOffsets.get(parentStack.el) ?? 0) : 0;
           const y = base - offset;
           let opacity = 1;
           if (parentStack && desktop.matches && parentStack.height > 0) {
@@ -295,23 +301,35 @@ function AtlasWires({
       });
     };
 
+    const scheduleMeasure = () => {
+      if (measureRafId) return;
+      measureRafId = window.requestAnimationFrame(() => {
+        measureRafId = 0;
+        measure();
+      });
+    };
+
     measure();
     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
     if (observer) {
       observer.observe(el);
       for (const stackEl of stacks) observer.observe(stackEl);
+      if (middleBody) observer.observe(middleBody);
       el.querySelectorAll(".atlas-node").forEach(e => observer.observe(e));
     }
     for (const stackEl of stacks) {
       stackEl.addEventListener("scroll", schedulePaint, { passive: true });
     }
+    middleBody?.addEventListener("scroll", scheduleMeasure, { passive: true });
     reduced.addEventListener("change", schedulePaint);
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      if (measureRafId) window.cancelAnimationFrame(measureRafId);
       observer?.disconnect();
       for (const stackEl of stacks) {
         stackEl.removeEventListener("scroll", schedulePaint);
       }
+      middleBody?.removeEventListener("scroll", scheduleMeasure);
       reduced.removeEventListener("change", schedulePaint);
     };
   }, [nodeKey, viewKey]);

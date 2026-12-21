@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useAction } from "convex/react";
 import {
   ArrowLeft,
@@ -6,6 +6,8 @@ import {
   ChevronDown,
   ChevronUp,
   GitFork,
+  Maximize2,
+  Minimize2,
   Search,
   Sparkles,
   Wrench,
@@ -29,6 +31,171 @@ import {
 } from "./evalTraceModel";
 
 const traceCache = new Map<string, Promise<InspectedRunSummary | null>>();
+
+export const TRACE_HEIGHT_STORAGE_KEY = "onco.atlas.traceHeight";
+export const TRACE_DEFAULT_HEIGHT = 252;
+export const TRACE_MIN_HEIGHT = 160;
+const TRACE_MAX_RATIO = 0.8;
+const TRACE_CANVAS_RESERVE = 160;
+
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+export function maxTraceDockHeight(canvasHeight?: number): number {
+  const containerH =
+    canvasHeight && canvasHeight > 0
+      ? canvasHeight
+      : typeof window !== "undefined"
+        ? Math.max(0, window.innerHeight - 110)
+        : 640;
+  const byRatio = Math.round(containerH * TRACE_MAX_RATIO);
+  const byReserve = Math.round(containerH - TRACE_CANVAS_RESERVE);
+  return Math.max(TRACE_MIN_HEIGHT, Math.min(byRatio, byReserve));
+}
+
+export function clampTraceDockHeight(raw: number, canvasHeight?: number): number {
+  const max = maxTraceDockHeight(canvasHeight);
+  return Math.min(max, Math.max(TRACE_MIN_HEIGHT, Math.round(raw)));
+}
+
+export function nextTraceDockHeightForDrag(
+  startHeight: number,
+  startY: number,
+  currentY: number,
+  canvasHeight?: number,
+): number {
+  return clampTraceDockHeight(startHeight + (startY - currentY), canvasHeight);
+}
+
+export function nextTraceDockHeightForKey(
+  currentHeight: number,
+  key: string,
+  shiftKey = false,
+  canvasHeight?: number,
+): number | null {
+  const step = shiftKey ? 72 : 24;
+  const diff = key === "ArrowUp" ? step : key === "ArrowDown" ? -step : 0;
+  if (!diff) return null;
+  return clampTraceDockHeight(currentHeight + diff, canvasHeight);
+}
+
+export function readStoredTraceHeight(storage?: Pick<Storage, "getItem"> | null): number | undefined {
+  const store = storage ?? (typeof window !== "undefined" ? window.localStorage : null);
+  if (!store) return undefined;
+  try {
+    const raw = store.getItem(TRACE_HEIGHT_STORAGE_KEY);
+    if (raw == null || raw === "") return undefined;
+    const v = Number(raw);
+    return Number.isFinite(v) && v >= TRACE_MIN_HEIGHT ? Math.round(v) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+export function writeStoredTraceHeight(
+  px: number | undefined,
+  storage?: Pick<Storage, "setItem" | "removeItem"> | null,
+): void {
+  const store = storage ?? (typeof window !== "undefined" ? window.localStorage : null);
+  if (!store) return;
+  try {
+    if (px === undefined) {
+      store.removeItem(TRACE_HEIGHT_STORAGE_KEY);
+    } else {
+      store.setItem(TRACE_HEIGHT_STORAGE_KEY, String(Math.round(px)));
+    }
+  } catch {
+    /* ignore */
+  }
+}
+
+export function TraceDockDivider({
+  height,
+  onResize,
+  onReset,
+}: {
+  height: number;
+  onResize: (px: number) => void;
+  onReset: () => void;
+}) {
+  const dragRef = useRef<{ startY: number; startH: number } | null>(null);
+  const [dragging, setDragging] = useState(false);
+
+  const getCanvasHeight = (el: HTMLElement | null): number | undefined => {
+    const canvas = el?.closest<HTMLElement>(".atlas-canvas") ?? el?.parentElement?.parentElement;
+    return canvas && canvas.clientHeight > 0 ? canvas.clientHeight : undefined;
+  };
+
+  const stopDrag = (el: HTMLElement, pointerId?: number) => {
+    if (pointerId !== undefined && el.hasPointerCapture?.(pointerId)) {
+      try {
+        el.releasePointerCapture(pointerId);
+      } catch {
+        /* ignore */
+      }
+    }
+    dragRef.current = null;
+    setDragging(false);
+  };
+
+  return (
+    <div
+      className={"trace-dock-divider" + (dragging ? " is-dragging" : "")}
+      role="separator"
+      tabIndex={0}
+      aria-label="Resize eval trace dock"
+      aria-orientation="horizontal"
+      aria-valuemin={TRACE_MIN_HEIGHT}
+      aria-valuenow={Math.round(height)}
+      title="Drag to resize · Double-click to reset"
+      onPointerDown={e => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        const el = e.currentTarget;
+        el.setPointerCapture?.(e.pointerId);
+        dragRef.current = {
+          startY: e.clientY,
+          startH: el.parentElement?.clientHeight || height || TRACE_DEFAULT_HEIGHT,
+        };
+        setDragging(true);
+      }}
+      onPointerMove={e => {
+        if (!dragRef.current) return;
+        if (e.currentTarget.hasPointerCapture && !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+        onResize(
+          nextTraceDockHeightForDrag(
+            dragRef.current.startH,
+            dragRef.current.startY,
+            e.clientY,
+            getCanvasHeight(e.currentTarget),
+          ),
+        );
+      }}
+      onPointerUp={e => {
+        if (!dragRef.current) return;
+        stopDrag(e.currentTarget, e.pointerId);
+      }}
+      onPointerCancel={e => {
+        if (!dragRef.current) return;
+        stopDrag(e.currentTarget, e.pointerId);
+      }}
+      onLostPointerCapture={() => {
+        dragRef.current = null;
+        setDragging(false);
+      }}
+      onDoubleClick={e => {
+        e.preventDefault();
+        onReset();
+      }}
+      onKeyDown={e => {
+        const current = e.currentTarget.parentElement?.clientHeight || height || TRACE_DEFAULT_HEIGHT;
+        const next = nextTraceDockHeightForKey(current, e.key, e.shiftKey, getCanvasHeight(e.currentTarget));
+        if (next === null) return;
+        e.preventDefault();
+        onResize(next);
+      }}
+    />
+  );
+}
 
 type TraceFilter = "all" | "nodes" | "searches" | "drafts";
 
@@ -82,6 +249,55 @@ export function EvalTraceDockBody({
 }) {
   const [collapsed, setCollapsed] = useState(false);
   const [filter, setFilter] = useState<TraceFilter>("all");
+  const dockRef = useRef<HTMLElement>(null);
+  const [dockHeight, setDockHeight] = useState<number | undefined>(undefined);
+  const restoreHeightRef = useRef<number | undefined>(undefined);
+
+  useIsomorphicLayoutEffect(() => {
+    const saved = readStoredTraceHeight();
+    if (saved !== undefined) {
+      setDockHeight(saved);
+    }
+  }, []);
+
+  const getCanvasHeight = (): number | undefined => {
+    const canvas = dockRef.current?.closest<HTMLElement>(".atlas-canvas") ?? dockRef.current?.parentElement;
+    return canvas && canvas.clientHeight > 0 ? canvas.clientHeight : undefined;
+  };
+
+  const handleResize = (px: number) => {
+    setDockHeight(px);
+    writeStoredTraceHeight(px);
+  };
+
+  const handleResetHeight = () => {
+    setDockHeight(undefined);
+    restoreHeightRef.current = undefined;
+    writeStoredTraceHeight(undefined);
+  };
+
+  const tallCutoff =
+    dockHeight !== undefined ? Math.min(420, Math.round(maxTraceDockHeight(getCanvasHeight()) * 0.85)) : 420;
+  const isTall = dockHeight !== undefined && dockHeight >= tallCutoff;
+
+  const toggleTallHeight = () => {
+    const canvasH = getCanvasHeight();
+    const targetTall = clampTraceDockHeight(canvasH ? canvasH * 0.75 : 540, canvasH);
+    const cutoff = Math.min(420, Math.round(maxTraceDockHeight(canvasH) * 0.85));
+    const currentRendered = dockRef.current?.clientHeight || dockHeight || TRACE_DEFAULT_HEIGHT;
+    if (currentRendered >= cutoff) {
+      const prev = restoreHeightRef.current;
+      restoreHeightRef.current = undefined;
+      if (prev !== undefined && prev < cutoff) {
+        handleResize(clampTraceDockHeight(prev, canvasH));
+      } else {
+        handleResetHeight();
+      }
+    } else {
+      restoreHeightRef.current = dockHeight;
+      handleResize(targetTall);
+    }
+  };
 
   const detail: InspectedCaseDetail | null = summary?.caseDetail ?? null;
   const arms = detail?.arms ?? [];
@@ -166,11 +382,23 @@ export function EvalTraceDockBody({
       })
     : undefined;
 
+  const dockStyle =
+    dockHeight !== undefined ? ({ "--atlas-trace-h": `${dockHeight}px` } as CSSProperties) : undefined;
+
   return (
     <section
+      ref={dockRef}
       className={"atlas-trace-dock" + (collapsed ? " is-collapsed" : "")}
+      style={dockStyle}
       aria-label="Evaluation tool trace"
     >
+      {!collapsed && (
+        <TraceDockDivider
+          height={dockHeight ?? TRACE_DEFAULT_HEIGHT}
+          onResize={handleResize}
+          onReset={handleResetHeight}
+        />
+      )}
       <div className="trace-dock-head">
         <div className="trace-dock-title">
           <span className="trace-dock-kicker">
@@ -234,6 +462,19 @@ export function EvalTraceDockBody({
             <ArrowLeft size={13} />
             Back to eval
           </a>
+
+          {!collapsed && (
+            <button
+              type="button"
+              className="atlas-btn"
+              aria-label={isTall ? "Restore trace dock height" : "Expand trace dock taller"}
+              aria-pressed={isTall}
+              title={isTall ? "Restore trace dock height" : "Expand trace dock taller"}
+              onClick={toggleTallHeight}
+            >
+              {isTall ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+            </button>
+          )}
 
           <button
             type="button"

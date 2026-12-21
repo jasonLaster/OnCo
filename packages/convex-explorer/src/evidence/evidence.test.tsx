@@ -9,7 +9,18 @@ import { claimFilterForEntity, kindFromSlug, kindSlug, matchPayloadFamily, preva
 import { AtlasBranch } from "./AtlasGraph";
 import { DecisionReport } from "./DecisionReport";
 import { buildClientDecisionReport, evaluateCardAgainstFilters } from "./decisionReportModel";
-import { EvalTraceDockBody } from "./EvalTraceDock";
+import {
+  clampTraceDockHeight,
+  EvalTraceDockBody,
+  maxTraceDockHeight,
+  nextTraceDockHeightForDrag,
+  nextTraceDockHeightForKey,
+  readStoredTraceHeight,
+  TRACE_DEFAULT_HEIGHT,
+  TRACE_HEIGHT_STORAGE_KEY,
+  TRACE_MIN_HEIGHT,
+  writeStoredTraceHeight,
+} from "./EvalTraceDock";
 import {
   collectTraceRecordIds,
   graphTraceHref,
@@ -1418,5 +1429,66 @@ describe("Evidence reader rendering", () => {
     expect(dockHtml).toContain("create claim");
     expect(dockHtml).toContain("colon-duration-scot-whole-trial");
     expect(dockHtml).toContain(`href="/evals/${runKey}?case=colon-duration&amp;arm=guided-graph&amp;view=Tools"`);
+    expect(dockHtml).toContain('class="trace-dock-divider"');
+    expect(dockHtml).toContain('role="separator"');
+    expect(dockHtml).toContain('aria-orientation="horizontal"');
+    expect(dockHtml).toContain('aria-label="Resize eval trace dock"');
+    expect(dockHtml).toContain(`aria-valuemin="${TRACE_MIN_HEIGHT}"`);
+    expect(dockHtml).toContain(`aria-valuenow="${TRACE_DEFAULT_HEIGHT}"`);
+    expect(dockHtml).toContain('aria-label="Expand trace dock taller"');
+  });
+
+  it("clamps, resizes by pointer/keyboard, and persists EvalTraceDock height cleanly", () => {
+    // 1. Dynamic upper bound up to 80% of canvas height while reserving space for graph above
+    expect(maxTraceDockHeight(800)).toBe(640);
+    expect(maxTraceDockHeight(960)).toBe(768);
+    expect(maxTraceDockHeight(600)).toBe(440);
+    expect(maxTraceDockHeight(220)).toBe(TRACE_MIN_HEIGHT);
+
+    // 2. Clamping respects compact minimum and upper bound
+    expect(clampTraceDockHeight(80, 800)).toBe(TRACE_MIN_HEIGHT);
+    expect(clampTraceDockHeight(900, 800)).toBe(640);
+    expect(clampTraceDockHeight(412.6, 800)).toBe(413);
+
+    // 3. Drag upward (smaller clientY) increases height; downward decreases height
+    expect(nextTraceDockHeightForDrag(252, 500, 300, 800)).toBe(452);
+    expect(nextTraceDockHeightForDrag(252, 500, 700, 800)).toBe(TRACE_MIN_HEIGHT);
+    expect(nextTraceDockHeightForDrag(252, 500, 10, 800)).toBe(640);
+
+    // 4. Keyboard ArrowUp/ArrowDown resize with Shift acceleration
+    expect(nextTraceDockHeightForKey(252, "ArrowUp", false, 800)).toBe(276);
+    expect(nextTraceDockHeightForKey(252, "ArrowDown", false, 800)).toBe(228);
+    expect(nextTraceDockHeightForKey(252, "ArrowUp", true, 800)).toBe(324);
+    expect(nextTraceDockHeightForKey(170, "ArrowDown", false, 800)).toBe(TRACE_MIN_HEIGHT);
+    expect(nextTraceDockHeightForKey(252, "Enter", false, 800)).toBeNull();
+
+    // 5. localStorage persistence & reset via onco.atlas.traceHeight
+    const map = new Map<string, string>();
+    const storage = {
+      getItem: (k: string) => map.get(k) ?? null,
+      setItem: (k: string, v: string) => {
+        map.set(k, v);
+      },
+      removeItem: (k: string) => {
+        map.delete(k);
+      },
+    };
+    expect(readStoredTraceHeight(storage)).toBeUndefined();
+    writeStoredTraceHeight(488.4, storage);
+    expect(map.get(TRACE_HEIGHT_STORAGE_KEY)).toBe("488");
+    expect(readStoredTraceHeight(storage)).toBe(488);
+
+    // Below-minimum or corrupt values are ignored
+    map.set(TRACE_HEIGHT_STORAGE_KEY, "90");
+    expect(readStoredTraceHeight(storage)).toBeUndefined();
+    map.set(TRACE_HEIGHT_STORAGE_KEY, "not-a-number");
+    expect(readStoredTraceHeight(storage)).toBeUndefined();
+
+    // Reset clears the stored preference
+    writeStoredTraceHeight(520, storage);
+    expect(readStoredTraceHeight(storage)).toBe(520);
+    writeStoredTraceHeight(undefined, storage);
+    expect(map.has(TRACE_HEIGHT_STORAGE_KEY)).toBe(false);
+    expect(readStoredTraceHeight(storage)).toBeUndefined();
   });
 });

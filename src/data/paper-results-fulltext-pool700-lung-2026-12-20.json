@@ -1,0 +1,193 @@
+{
+  "28559824": [
+    {
+      "id": "28559824-confirmed",
+      "cohort": "p700-lung",
+      "population": "One woman with rectal cancer metastatic to both lungs",
+      "endpoint": "Confirmed lung metastases after three doses of pembrolizumab",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436004/",
+        "location": "Case Presentation",
+        "text": "There were a total of 6 confirmed metastases on both sides after the first 3 doses of pembrolizumab (standard dose with 2 mg/kg every third week). The CT evaluation showed size increase of all lung metastases, but no new lesions."
+      },
+      "kind": "event-count",
+      "endpointType": "clinical",
+      "analysisUnit": "lesions",
+      "groups": [
+        {
+          "group": "Rectal cancer with lung metastases",
+          "events": 6
+        }
+      ]
+    },
+    {
+      "id": "28559824-recurrence",
+      "cohort": "p700-lung",
+      "population": "One woman with rectal cancer metastatic to both lungs",
+      "endpoint": "Follow-up without signs of new or recurrent lung metastases after microwave ablation and pembrolizumab",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436004/",
+        "location": "Case Presentation",
+        "text": "After 8 months of follow-up, there have been no signs of new or recurrent lung metastases."
+      },
+      "kind": "continuous-summary",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groups": [
+        {
+          "group": "Patient with rectal cancer metastatic to both lungs",
+          "summary": {
+            "statistic": "observed",
+            "value": 8
+          }
+        }
+      ],
+      "measure": "Observed follow-up without detected lung recurrence",
+      "measureUnit": "months"
+    }
+  ],
+  "27139883": [
+    {
+      "id": "27139883-metastasis",
+      "cohort": "p700-renal",
+      "population": "One man with clear cell renal cell carcinoma metastatic to the lung",
+      "endpoint": "Time from radical nephrectomy to solitary lung metastasis",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4852434/",
+        "location": "Sample selection and clinical characteristics of the patient",
+        "text": "PDXs were established using surgically resected matched pRCC (pT1Nx; Fuhrman Grade 3) and paired lung metastasis from a 43-year-old man with ccRCC who experienced solitary lung metastasis 1 year after radical nephrectomy (IRB number 2010-04-004)."
+      },
+      "kind": "continuous-summary",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "measure": "Time from radical nephrectomy to solitary lung metastasis",
+      "measureUnit": "year",
+      "groups": [
+        {
+          "group": "Patient with clear cell renal cell carcinoma",
+          "summary": {
+            "statistic": "observed",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "27139883-death",
+      "cohort": "p700-renal",
+      "population": "One man with clear cell renal cell carcinoma metastatic to the lung",
+      "endpoint": "Time from complete metastasectomy to death from tumour progression",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4852434/",
+        "location": "Sample selection and clinical characteristics of the patient",
+        "text": "He showed signs of rapid tumor dissemination to the bone, lung, pleura, and brain despite multiple salvage regimens, including pazopanib, everolimus, and high-dose interleukin (IL)-2, and finally died 16 months after complete metastatectomy as a result of rapid tumor progression."
+      },
+      "kind": "continuous-summary",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "measure": "Time from complete metastasectomy to death from tumour progression",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "Patient with clear cell renal cell carcinoma",
+          "summary": {
+            "statistic": "observed",
+            "value": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "27139883-both",
+      "cohort": "p700-renal-cells",
+      "population": "One man with clear cell renal cell carcinoma metastatic to the lung",
+      "endpoint": "Both EGFR and Src active in cells from the lung metastasis",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4852434/",
+        "location": "Heterogeneity in drug response signatures within a tumor",
+        "text": "Only a fraction of cells (23.5 % in parental mRCC; 27.8 % in PDX-mRCC) with activated status for both in EGFR and Src signaling pathways were predicted to be sensitive to both afatinib and dasatinib."
+      },
+      "kind": "reported-percentage",
+      "endpointType": "biomarker",
+      "analysisUnit": "cells",
+      "assessment": "Pathway classification by single-cell RNA sequencing of the original metastatic tissue",
+      "groups": [
+        {
+          "group": "Cells from the patient’s lung metastasis",
+          "denominator": 34,
+          "percent": 23.5
+        }
+      ],
+      "context": {
+        "location": "Single-cell RNA sequencing and quality assessment for expression profiling",
+        "text": "After filtering out poor-quality cells, a total of 116 tumor cells from the parental mRCC (n = 34), PDX-mRCC (n = 36), and PDX-pRCC (n = 46) were used in subsequent analyses (Additional file 6: Figure S4 and Additional file 7: Table S3)."
+      }
+    },
+    {
+      "id": "27139883-neither",
+      "cohort": "p700-renal-cells",
+      "population": "One man with clear cell renal cell carcinoma metastatic to the lung",
+      "endpoint": "Neither EGFR nor Src active in cells from the lung metastasis",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4852434/",
+        "location": "Heterogeneity in drug response signatures within a tumor",
+        "text": "A population with inactivated status in both signaling pathways (14.7 % in parental mRCC; 13.9 % in PDX-mRCC) is unlikely to respond to afatinib or dasatinib."
+      },
+      "kind": "reported-percentage",
+      "endpointType": "biomarker",
+      "analysisUnit": "cells",
+      "assessment": "Pathway classification by single-cell RNA sequencing of the original metastatic tissue",
+      "groups": [
+        {
+          "group": "Cells from the patient’s lung metastasis",
+          "denominator": 34,
+          "percent": 14.7
+        }
+      ],
+      "context": {
+        "location": "Single-cell RNA sequencing and quality assessment for expression profiling",
+        "text": "After filtering out poor-quality cells, a total of 116 tumor cells from the parental mRCC (n = 34), PDX-mRCC (n = 36), and PDX-pRCC (n = 46) were used in subsequent analyses (Additional file 6: Figure S4 and Additional file 7: Table S3)."
+      }
+    },
+    {
+      "id": "27139883-one",
+      "cohort": "p700-renal-cells",
+      "population": "One man with clear cell renal cell carcinoma metastatic to the lung",
+      "endpoint": "Exactly one of EGFR and Src active in cells from the lung metastasis",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4852434/",
+        "location": "Heterogeneity in drug response signatures within a tumor",
+        "text": "The largest proportion of cells (61.8 % in parental mRCC; 58.3 % in PDX-mRCC) had signaling pathway activation in either of the two pathways, suggesting a mutually exclusive response to the corresponding drugs."
+      },
+      "kind": "reported-percentage",
+      "endpointType": "biomarker",
+      "analysisUnit": "cells",
+      "assessment": "Pathway classification by single-cell RNA sequencing of the original metastatic tissue",
+      "groups": [
+        {
+          "group": "Cells from the patient’s lung metastasis",
+          "denominator": 34,
+          "percent": 61.8
+        }
+      ],
+      "context": {
+        "location": "Single-cell RNA sequencing and quality assessment for expression profiling",
+        "text": "After filtering out poor-quality cells, a total of 116 tumor cells from the parental mRCC (n = 34), PDX-mRCC (n = 36), and PDX-pRCC (n = 46) were used in subsequent analyses (Additional file 6: Figure S4 and Additional file 7: Table S3)."
+      }
+    }
+  ]
+}

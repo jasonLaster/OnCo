@@ -5,8 +5,7 @@ import { StaticTable, type StaticColumn, type StaticRow } from "@/components/fil
 import { Container, PageHeader, Section } from "@/components/ui";
 import { DOSSIERS, type Dossier, type Src } from "@/data/rare/dossiers";
 import { generatedPages } from "@/data/rare/generated";
-import studies from "@/data/rare/studies.json";
-import { STUDY_LINES } from "@/data/rare/studies";
+import { STUDIES as studies, STUDY_LINES } from "@/data/rare/studies";
 import { scheduleFor } from "@/data/surveillance";
 import { graph } from "@/lib/graph";
 import { phaseLabel, routeFor } from "@/lib/kinds";

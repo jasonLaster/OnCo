@@ -1,13 +1,11 @@
 /**
- * Pages written by the rare-disease pipeline (scripts/rare/pipeline.ts), turned into the records and dossiers the site
- * shows. Every claim was checked against its source by a program and by a second model. When a named clinician or patient
- * organisation has read a page, src/data/rare/signoff.json records it and the page says so.
+ * Thin Convex-backed facade for rare-disease pipeline pages, terms, signoffs, and the rare-diseases hub.
+ * Reads materialized datasets from `.convex-edition/site/` via `siteRareDossiers()` and `siteContentData()`.
  */
+import { siteContentData, siteRareDossiers } from "@/lib/convex-site";
 import type { TermInput } from "@/lib/schema";
 import type { Schedule } from "@/lib/surveillance";
 import type { Dossier } from "./dossiers";
-import signoff from "./signoff.json";
-import { GENERATED } from "./generated/index";
 
 type Claim = { text: string; evidence: Array<{ src: string; quote: string }> };
 export type Generated = {
@@ -26,7 +24,17 @@ export type Generated = {
 
 /** Who read a page, and when: a clinician or a patient organisation, by name, with their say-so. */
 type Signoff = { by: string; role: string; on: string };
-const SIGNED = signoff as Record<string, Signoff>;
+
+type RareSignoffContent = { count: number; signoffs: Record<string, Signoff> };
+type RareMetaContent = { rareHub?: TermInput };
+type RareDossierPayloadLike = { raw?: Generated };
+
+const SIGNED: Record<string, Signoff> = siteContentData<RareSignoffContent>("rare/signoff").signoffs;
+
+const GENERATED: Generated[] = siteRareDossiers()
+  .map((row) => (row.payload as RareDossierPayloadLike).raw)
+  .filter((raw): raw is Generated => Boolean(raw))
+  .sort((a, b) => (`${a.slug}.json` < `${b.slug}.json` ? -1 : `${a.slug}.json` > `${b.slug}.json` ? 1 : 0));
 
 const src = (c: Claim) => c.evidence[0].src;
 
@@ -69,8 +77,10 @@ export const generatedTerms: TermInput[] = GENERATED.filter((g) => !g.hub).map((
   links: [...new Map([g.tldr, ...g.summary].flatMap((c) => c.evidence).map((e) => [e.src, { label: g.sources[e.src].label, url: g.sources[e.src].url }])).values()],
 }));
 
+const metaHub = siteContentData<RareMetaContent>("rare/meta").rareHub;
+
 /** The record every rare disease hangs from, so a newly written one is never an orphan. */
-export const rareHub: TermInput = {
+export const rareHub: TermInput = metaHub ?? {
   id: "rare-diseases", kind: "term", category: "clinical", name: "Rare diseases", aka: ["rare disease", "orphan disease"], asOf: "2026-12-09", tags: ["rare-disease"],
   tldr: "A rare disease is one that affects few people, though there are thousands of them. Several share their biology with cancer, which is why some cancer medicines now treat them.",
   summary: "Orphanet, the European reference for rare diseases, gives each one a number, and publishes its genes, signs and inheritance as open data.\n\nTuberous sclerosis complex and CLOVES syndrome are caused by the same growth signals that drive many cancers, and are treated with medicines first made for cancer.",

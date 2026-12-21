@@ -11,7 +11,7 @@
  * file system, so a page bundle or the edition writer reads the same decisions as a script.
  */
 import { paperResults } from "@/data/paper-results";
-import * as reviewFiles from "@/data/paper-result-reviews";
+import { paperResultReviewsByPmid } from "@/data/paper-result-reviews";
 import { graph } from "@/lib/graph";
 import type { PaperResult } from "@/lib/paper-result";
 import { PaperReviewSchema, type PaperResultsV2, type PaperReview } from "@/lib/paper-result-v2";
@@ -23,10 +23,9 @@ export { paperResultIdsV2 };
 /** Every review file, keyed by PubMed id. A file's name and the pmid it holds must agree. */
 export function paperReviews(): Record<string, PaperReview> {
   const out: Record<string, PaperReview> = {};
-  for (const [name, raw] of Object.entries(reviewFiles)) {
-    if (!/^r\d+$/.test(name)) continue;
+  for (const [pmid, raw] of Object.entries(paperResultReviewsByPmid())) {
     const review = PaperReviewSchema.parse(raw);
-    if (`r${review.pmid}` !== name) throw new Error(`${name.slice(1)}.json holds the review of ${review.pmid}`);
+    if (review.pmid !== pmid) throw new Error(`${pmid}.json holds the review of ${review.pmid}`);
     out[review.pmid] = review;
   }
   return out;

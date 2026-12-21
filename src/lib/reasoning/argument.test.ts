@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { ArgumentGraph, type CitedResult } from "./argument";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
-import { ArgumentGraph } from "./argument";
 
 describe("independent confirmations", () => {
   const g = argumentGraph();
@@ -138,5 +138,37 @@ it("distinguishes an unanswered survival comparison from a direct result and a s
   });
   expect(limit("dlbcl-epcoritamab-single-arm")).toMatchObject({
     status: "open", statement: expect.stringContaining("A single-arm study can describe survival but cannot establish an overall survival benefit"),
+  });
+});
+
+describe("interactionTestsFor", () => {
+  const original = argumentGraph();
+  const target = "p141-rx-under50-hr", linked = "p141-rx-age-test", decoy = "other-test";
+  const estimate = original.results.get(target)!;
+  const test = original.results.get(linked)!;
+  const data = { claims: [], bindings: [], cohorts: [...original.cohorts.values()], consumers: [], defeaters: [] };
+  function fixture(id: string, includeTest = true) {
+    if (test.result.kind !== "interaction-test" || estimate.result.kind !== "relative-effect") throw Error("Missing pilot fixture");
+    const results = new Map<string, CitedResult>([[id, { ...estimate, result: { ...estimate.result, id } }], [decoy, {
+      ...test, result: { ...test.result, id: decoy, modifier: "Premenopausal" },
+    }]]);
+    if (includeTest) results.set(linked, test);
+    return new ArgumentGraph(data, results);
+  }
+
+  it("prefers a verified age link over the overlapping word premenopausal", () => {
+    expect(fixture(target).interactionTestsFor(target)).toEqual([linked]);
+    expect(original.interactionTestsFor(target)).toEqual([linked]);
+  });
+
+  it("keeps word matching for an unlinked estimate in the same paper", () => {
+    expect(fixture("unlinked").interactionTestsFor("unlinked")).toEqual([decoy]);
+    expect(original.interactionTestsFor("meso-beat-non")).toEqual(["meso-beat-interaction"]);
+  });
+
+  it("does not borrow a word match when a linked test is hidden or explicitly excluded", () => {
+    expect(fixture(target, false).interactionTestsFor(target)).toEqual([]);
+    const override = new ArgumentGraph(data, fixture(target).results, { analysisLinks: new Map([[target, []]]) });
+    expect(override.interactionTestsFor(target)).toEqual([]);
   });
 });

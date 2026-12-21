@@ -1,5 +1,8 @@
 /** A publication owns its analysis, level and result ids. Only reasoning cohort ids cross papers. */
 import { z } from "zod";
+import {
+  CANONICAL_ENDPOINT_TABLE, DIRECTIONS_OF_BENEFIT, ENDPOINT_FAMILIES, EXPANDED_GROUP_CHARACTERISTICS, canonicalEndpoint,
+} from "./canonical-endpoints";
 import { analysisSet, GROUP_BASES, PaperResultSchema, TIME_ORIGINS } from "./paper-result";
 import {
   AdjustmentSchema, AnchorSchema, BiomarkerSchema, EndpointSchema, FollowUpSchema, GROUP_CHARACTERISTICS,
@@ -15,7 +18,23 @@ const distinct = (xs: string[]) => new Set(xs).size === xs.length;
 const keys = z.array(key).refine(distinct, "Repeated key");
 const regions = z.array(label).min(1).refine(distinct);
 const registry = <T extends z.ZodType>(entry: T) => z.record(key, entry);
-const characteristic = z.enum([...GROUP_CHARACTERISTICS, "unknown"]);
+const characteristic = z.enum([...EXPANDED_GROUP_CHARACTERISTICS, "unknown"]);
+
+// Keep canonical/idFrom as the v2 decision. A label rule may now suggest a code
+// outside that vocabulary, even for an endpoint explicitly reviewed as "none".
+export const EndpointV3Schema = EndpointSchema.safeExtend({
+  code: z.enum(CANONICAL_ENDPOINT_TABLE.map(e => e.code)).optional(),
+  slug: z.enum(CANONICAL_ENDPOINT_TABLE.map(e => e.slug)).optional(),
+  family: z.enum(ENDPOINT_FAMILIES).optional(),
+  directionOfBenefit: z.enum(DIRECTIONS_OF_BENEFIT).optional(),
+  isSurrogateFor: z.array(label).optional(),
+}).refine(e => {
+  const row = e.code && canonicalEndpoint(e.code);
+  return (!e.canonical || e.canonical === e.code) && e.slug === row?.slug &&
+    e.family === row?.family && e.directionOfBenefit === row?.directionOfBenefit &&
+    JSON.stringify(e.isSurrogateFor) === JSON.stringify(row?.isSurrogateFor);
+}, "Inconsistent endpoint taxonomy");
+
 const timing = z.strictObject({
   at: SubgroupFamilySchema.shape.timing.shape.at.or(z.literal("on-treatment")),
   formedAt: z.enum(["before-randomization", "after-randomization", "unknown"]),
@@ -37,6 +56,8 @@ export const AnalysisV3Schema = z.strictObject({
 });
 export const SubgroupFamilyV3Schema = z.strictObject({
   analysis: key.optional(), modifier: label, characteristic, basis: z.enum(GROUP_BASES).optional(),
+  // Only needed where a label rule refines the original group classification.
+  v2Characteristic: z.enum(GROUP_CHARACTERISTICS).optional(),
   biomarker: key.optional(), assay: label.optional(), timing,
   prespecified: z.boolean().nullable(), stratificationFactor: z.boolean().nullable(),
   // An isolated label or an interaction without named strata cannot establish a partition.
@@ -130,7 +151,7 @@ export function statisticRefs(r: PaperResultV2 | PaperResultV3) {
 const publication = z.strictObject({
   pmid: PublicationSchema.shape.pmid,
   groups: registry(GroupSchema), analyses: registry(AnalysisV3Schema), subgroupFamilies: registry(SubgroupFamilyV3Schema),
-  baselines: registry(BaselineV3Schema), endpoints: registry(EndpointSchema), populations: registry(PopulationSchema),
+  baselines: registry(BaselineV3Schema), endpoints: registry(EndpointV3Schema), populations: registry(PopulationSchema),
   biomarkers: registry(BiomarkerSchema), gaps: z.array(PaperGapSchema), results: z.array(PaperResultV3Schema).min(1),
   review: z.array(ReviewSchema).optional(), decisions: PaperReviewSchema.optional(),
   // Source inventory row ids are not result ids. Even pending rows can be cited by another inventory row.

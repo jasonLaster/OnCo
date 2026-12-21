@@ -1,0 +1,196 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "p1",
+  "wave": "90",
+  "paperResults": {
+    "31492766": [
+      {
+        "kind": "reported-percentage",
+        "id": "31492766-erse-rr-crc-cetuximab",
+        "cohort": "p679-egf-crc-cetuximab",
+        "endpoint": "ERSE response rate in cetuximab-treated colorectal cancer subgroup (Arm 3 vs Arm 1)",
+        "endpointType": "clinical",
+        "population": "Patients with colon cancer treated with cetuximab, comparing arm 3 (n = 13) with arm 1 (n = 15). The subgroup holds 43 patients across the three arms (15, 15 and 13); arm 2 is not part of this contrast.",
+        "groupBasis": "assigned-treatment",
+        "subgroup": {
+          "definition": "Colon cancer treated with cetuximab",
+          "basis": "measured-characteristic",
+          "containedIn": "Evaluable ERSE trial cohort (n=80); colon cancer treated with cetuximab subgroup (n=43 across three arms)"
+        },
+        "analysis": "exploratory",
+        "analysisSet": "evaluable",
+        "hypothesisTest": {
+          "pValue": 0.049,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results › Efficacy of EGF Ointment",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6964120/",
+          "text": "Among patients with colon cancer who were treated with cetuximab (n = 43), RR was significantly higher in arm 3 than that in arm 1 (76.9% vs. 40.0%; p = .049)."
+        },
+        "assessment": "Response rate comparison between Arm 3 (20 ppm EGF ointment) and Arm 1 (placebo)",
+        "groups": [
+          {
+            "group": "Arm 3: EGF ointment 20 ppm",
+            "percent": 76.9,
+            "denominator": 13
+          },
+          {
+            "group": "Arm 1: Placebo",
+            "percent": 40,
+            "denominator": 15
+          }
+        ],
+        "contextHeader": {
+          "location": "Table 1",
+          "text": "Arm 1 (n = 27), n (%) | Arm 2 (n = 26), n (%) | Arm 3 (n = 27), n (%) | p value"
+        },
+        "context": {
+          "location": "Table 1, Cancer type",
+          "text": "Colorectal | 15 (55.6) | 15 (57.7) | 13 (48.1)"
+        }
+      }
+    ],
+    "31573078": [
+      {
+        "kind": "continuous-summary",
+        "id": "31573078-eq5d-vas-maintenance",
+        "cohort": "p679-mabrella-fl",
+        "endpoint": "EuroQoL 5D visual analogue scale score at end of maintenance (follicular lymphoma)",
+        "endpointType": "patient-reported",
+        "population": "Spanish MabRella follicular lymphoma patients who completed the EQ-5D at the end of maintenance (88 completed the questionnaire; one of them has no VAS value)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "analysisSet": "evaluable",
+        "source": {
+          "section": "full-text",
+          "location": "Table 6, Your health state today (VAS)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7065214/",
+          "text": "Your health state today (VAS), mean ± SD | 75·9 ± 21·9 | 75·0 ± 13·6 | 75·4 ± 17·2 | 73·9 ± 21·3 *"
+        },
+        "contextHeader": {
+          "location": "Table 6",
+          "text": "DLBCL (N = 14) | FL (N = 20) | Total (N = 34) | FL (N = 88)"
+        },
+        "measure": "EQ-5D health state visual analogue scale (0 to 100)",
+        "measureUnit": "points",
+        "timepoint": "End of maintenance",
+        "groups": [
+          {
+            "group": "Follicular lymphoma (end of maintenance)",
+            "summary": {
+              "statistic": "mean",
+              "value": 73.9,
+              "spread": {
+                "type": "sd",
+                "value": 21.3
+              }
+            }
+          }
+        ],
+        "missingData": "Table 6 footnote: one missing value for the VAS row. The count of 87 observed scores follows by subtraction from the 88 questionnaire completers and is not printed, so no analytic n is recorded."
+      }
+    ]
+  },
+  "graphSlices": {
+    "indolent-mantle-lymphoma": {
+      "claims": [
+        {
+          "id": "31573078-eq5d-vas-maintenance-claim",
+          "statement": "In Spanish MabRella follicular lymphoma patients who completed the EQ-5D at the end of subcutaneous rituximab maintenance (88 completed the questionnaire, one without a VAS value), mean health state visual analogue score was 73.9 (SD 21.3).",
+          "situation": {
+            "cancer": "follicular-lymphoma",
+            "flSetting": [
+              "advanced-untreated-needing-treatment"
+            ]
+          },
+          "intervention": [
+            "rituximab"
+          ],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "quality-of-life"
+          },
+          "kind": "rate",
+          "evidence": [
+            {
+              "result": "31573078-eq5d-vas-maintenance",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "single-arm"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "entities": [
+    {
+      "id": "paper-sympatico-sri-jho-2021",
+      "kind": "paper",
+      "name": "Concurrent ibrutinib plus venetoclax in relapsed/refractory mantle cell lymphoma: the safety run-in of the phase 3 SYMPATICO study",
+      "aka": [],
+      "tldr": "In the 21-patient SYMPATICO safety run-in for relapsed or refractory mantle cell lymphoma, concurrent ibrutinib plus venetoclax without an ibrutinib lead-in caused one laboratory tumour lysis syndrome event, and 3 of 21 patients (14%) experienced dose-limiting toxicities during venetoclax ramp-up, supporting concurrent dosing in the randomised phase 3 trial.",
+      "summary": "Open-label safety run-in cohort of the phase 3 SYMPATICO study evaluating concurrent daily ibrutinib 560 mg plus 5-week venetoclax ramp-up to 400 mg in 21 patients with relapsed or refractory mantle cell lymphoma (6 low TLS risk, 15 increased TLS risk). During the 5-week ramp-up, 1 patient (increased-risk group) had laboratory TLS, 0 had clinical TLS, and 3 patients (14%) had dose-limiting toxicities. At a median follow-up of 31 months, overall response rate was 81% (17/21), complete response rate was 62% (13/21), and median progression-free survival and overall survival were each 35.0 months.",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Full text (PMC8556975)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8556975/"
+        },
+        {
+          "label": "ClinicalTrials.gov (NCT03112174)",
+          "url": "https://clinicaltrials.gov/study/NCT03112174"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "mantle-cell-lymphoma"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "ibrutinib",
+        "venetoclax"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [
+        "sympatico"
+      ],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Journal of Hematology & Oncology",
+      "year": 2021,
+      "doi": "10.1186/s13045-021-01188-x",
+      "pmid": "34717692",
+      "authors": "Wang M, Ramchandren R, Chen R, Karlin L, Chong G, et al.",
+      "analysisTiming": {
+        "medianFollowUpMonths": 31
+      },
+      "paperType": "nonrandomized-trial",
+      "studyRole": "primary-report",
+      "findings": [
+        "During the 5-week venetoclax ramp-up, 1 of 21 patients (at increased TLS risk) had laboratory TLS, 0 had clinical TLS, and 3 of 21 (14%) had dose-limiting toxicities.",
+        "Grade 3 or higher infections occurred in 8 of 21 patients (38%), grade 3 or higher diarrhoea and neutropenia in 7 of 21 each (33%), and 5 of 21 (24%) discontinued both drugs due to adverse events.",
+        "Overall response rate was 81% (17/21; 95% CI 58% to 95%), complete response rate was 62% (13/21; 95% CI 38% to 82%), and all 11 patients with baseline detectable MRD achieved undetectable MRD.",
+        "At a median follow-up of 31 months, median progression-free survival was 35.0 months (95% CI 13.7 to not estimable) and 30-month PFS was 60% (95% CI 31% to 80%)."
+      ],
+      "whatItMeans": "Concurrent initiation of ibrutinib plus venetoclax was feasible without an ibrutinib lead-in under TLS prophylaxis and monitoring, though efficacy estimates come from a small single-arm cohort of 21 patients.",
+      "caveats": [
+        "Small single-arm, open-label safety run-in cohort (n = 21) with no concurrent control arm and wide confidence intervals.",
+        "Time origin for progression-free survival, overall survival, and duration of response was not explicitly stated in the report."
+      ],
+      "participants": 21
+    }
+  ]
+}

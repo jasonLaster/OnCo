@@ -1,0 +1,33 @@
+{
+  "pmid": "41491099",
+  "reviewedBy": "gemini-4-neon",
+  "groups": {
+    "MICA high-risk": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "MICA multimodal risk group",
+      "evidence": "Kaplan–Meier analysis revealed clear separation between high- and low-risk groups (HR = 3.11; 95% CI: 2.11–4.57; P < 0.001), with median PFS times of 4.4 and 15.1 months, respectively (Fig. 6c)."
+    },
+    "MICA low-risk": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "MICA multimodal risk group",
+      "evidence": "Kaplan–Meier analysis revealed clear separation between high- and low-risk groups (HR = 3.11; 95% CI: 2.11–4.57; P < 0.001), with median PFS times of 4.4 and 15.1 months, respectively (Fig. 6c)."
+    }
+  },
+  "endpoints": {
+    "Survival prognosis (RFS/DSS/OS) in early-stage NSCLC across four external validation cohorts": {
+      "decision": "none",
+      "note": "Multi-cohort prognostic discrimination task combining RFS, DSS, and OS across four independent validation cohorts."
+    },
+    "Survival prognosis in early-stage NSCLC compared with clinical variables alone": {
+      "decision": "none",
+      "note": "Multi-cohort prognostic discrimination task integrating MICA with standard clinical variables across RFS, DSS, and OS."
+    },
+    "Median progression-free survival (PFS) by MICA risk group": {
+      "decision": "canonical",
+      "canonical": "pfs",
+      "evidence": "Kaplan–Meier analysis revealed clear separation between high- and low-risk groups (HR = 3.11; 95% CI: 2.11–4.57; P < 0.001), with median PFS times of 4.4 and 15.1 months, respectively (Fig. 6c)."
+    }
+  }
+}

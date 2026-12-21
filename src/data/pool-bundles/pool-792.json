@@ -71,7 +71,7 @@
       "studyRole": "biomarker-substudy",
       "findings": [
         "Nine of the 20 patients who underwent resection had 10% or less residual viable tumour.",
-        "Post-treatment tumour T-cell clonality was inversely correlated with percent residual tumour (Spearman R = −0.65, P = 0.041) and was higher in patients with major pathologic response than in those without (Mann–Whitney P = 0.0085).",
+        "Post-treatment tumour T-cell clonality was higher in patients with major pathologic response than in those without (Mann–Whitney P = 0.0085).",
         "The top 1% most abundant intratumoral clonotypes occupied a median 31.6% of clonal space in patients with major pathologic response versus 18.8% without (P = 0.011).",
         "Top 1% intratumoral clonotypes that had expanded in blood between weeks 2 and 4 made up a median 17.7% in patients with major pathologic response versus 0.3% without (P = 0.012)."
       ],
@@ -88,7 +88,7 @@
       "name": "Concordance between whole exome sequencing of circulating tumor DNA and tumor tissue",
       "aka": [],
       "tldr": "In 15 patients with breast, gastrointestinal, sarcoma or melanoma tumours, exome sequencing of ctDNA overlapped moderately with tumour tissue: mean Jaccard index 0.59 in breast and 0.64 in gastrointestinal cancer.",
-      "summary": "Leenanitikul and colleagues compared whole-exome sequencing of circulating tumour DNA and paired tumour biopsies in 15 patients. ctDNA fractions of 16.4% or less yielded very few variants, and concordance varied with ctDNA fraction and with the time between sample collections. Shared variant allele frequencies correlated at 0.78 in breast and 0.74 in gastrointestinal cancer pairs.",
+      "summary": "Leenanitikul and colleagues compared whole-exome sequencing of circulating tumour DNA and paired tumour biopsies in 15 patients. ctDNA fractions of 16.4% or less yielded very few variants, and concordance varied with ctDNA fraction and with the time between sample collections.",
       "asOf": "2026-12-21",
       "links": [
         {
@@ -145,7 +145,6 @@
       "studyRole": "primary-report",
       "findings": [
         "Among breast cancer pairs the mean Jaccard index for non-synonymous variants was 0.59 (SD 0.16); among gastrointestinal cancer pairs it was 0.64 (SD 0.34).",
-        "Variant allele frequencies of shared variants correlated at 0.78 in breast cancer (528 shared variants) and 0.74 in gastrointestinal cancer (1965 shared variants).",
         "The median number of non-synonymous variants identified was 3 for samples with ctDNA fractions of 16.4% or less and 95 for samples above 30%."
       ],
       "whatItMeans": "In this 15-patient technical study, ctDNA exome sequencing captured many tumour variants but missed some, and low ctDNA fractions gave too few variants for useful comparison, so a ctDNA result cannot be assumed to match a biopsy.",
@@ -185,60 +184,6 @@
         "context": {
           "location": "Results, Intratumoral TCR repertoire",
           "text": "We previously reported the feasibility, efficacy, and safety of neoadjuvant PD-1 blockade in treatment naïve, surgically resectable (stage I, II, or IIIA) NSCLC (3). Briefly, 21 patients were treated with two preoperative doses of anti-PD-1 with minimal toxicity and no delays to surgery."
-        }
-      },
-      {
-        "kind": "correlation",
-        "variables": [
-          "Post-treatment intratumoral TCR clonality",
-          "Percent residual tumour at surgery"
-        ],
-        "population": "Patients with untreated, resectable stage I to IIIA non-small cell lung cancer given two preoperative doses of nivolumab (NCT02259621)",
-        "analysisUnit": "patients",
-        "coefficient": "spearman",
-        "value": -0.65,
-        "hypothesisTest": {
-          "pValue": 0.041,
-          "relation": "equal",
-          "test": "Spearman rank correlation",
-          "sidedness": "two-sided"
-        },
-        "source": {
-          "section": "full-text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7073288/",
-          "location": "Results, Intratumoral TCR repertoire",
-          "text": "An inverse association was observed between intratumoral TCR repertoire clonality and percent residual tumor at the time of surgery (Spearman’s rank correlation, R=−0.65, P=0.041, Fig. 1C)."
-        },
-        "context": {
-          "location": "Results, Intratumoral TCR repertoire",
-          "text": "A clonality value of 0 represents the most diverse repertoire (every T-cell in a sample contains a unique TCR) whereas a value of 1 represents a monoclonal T-cell population."
-        }
-      },
-      {
-        "kind": "correlation",
-        "variables": [
-          "Tumour mutational burden",
-          "Post-treatment intratumoral TCR clonality"
-        ],
-        "population": "Patients with untreated, resectable stage I to IIIA non-small cell lung cancer given two preoperative doses of nivolumab (NCT02259621)",
-        "analysisUnit": "patients",
-        "coefficient": "spearman",
-        "value": 0.7,
-        "hypothesisTest": {
-          "pValue": 0.025,
-          "relation": "equal",
-          "test": "Spearman rank correlation",
-          "sidedness": "two-sided"
-        },
-        "source": {
-          "section": "full-text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7073288/",
-          "location": "Results, Intratumoral TCR repertoire",
-          "text": "TMB positively correlated with intratumoral clonality (Spearman’s rank correlation, R=0.7, P=0.025; Fig. 1B)"
-        },
-        "context": {
-          "location": "Results, Intratumoral TCR repertoire",
-          "text": "A clonality value of 0 represents the most diverse repertoire (every T-cell in a sample contains a unique TCR) whereas a value of 1 represents a monoclonal T-cell population."
         }
       },
       {
@@ -456,33 +401,6 @@
         }
       },
       {
-        "kind": "correlation",
-        "variables": [
-          "Intratumoral clonal space of clones expanded in blood between weeks 2 and 4",
-          "Percent residual tumour at surgery"
-        ],
-        "population": "Patients with untreated, resectable stage I to IIIA non-small cell lung cancer given two preoperative doses of nivolumab (NCT02259621)",
-        "analysisUnit": "patients",
-        "coefficient": "spearman",
-        "value": -0.62,
-        "hypothesisTest": {
-          "pValue": 0.041,
-          "relation": "equal",
-          "test": "Spearman rank correlation",
-          "sidedness": "two-sided"
-        },
-        "source": {
-          "section": "full-text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7073288/",
-          "location": "Results, Clonal expansion of ITCs in peripheral blood",
-          "text": "the intratumoral clonal space of clones expanded between weeks 2 to 4 was inversely correlated with residual tumor (Spearman’s rank correlation, R=−0.62, P=0.041, Fig. 3C)"
-        },
-        "context": {
-          "location": "Results, Clonal expansion of ITCs in peripheral blood",
-          "text": "A total of 689 dynamic clonotypes were found among 17 patients with available serial blood samples (Fig. S7)."
-        }
-      },
-      {
         "id": "31754049-expanded-clonal-space-mpr-vs-nonmpr",
         "cohort": "p792-nivolumab-neoadjuvant-nsclc-tcr",
         "kind": "comparison-test",
@@ -635,140 +553,6 @@
         "context": {
           "location": "Results, Concordance between ctDNA WES and tumor WES",
           "text": "This results in six ctDNA-tumor pairs from five breast cancer patients, four ctDNA-tumor pairs from four gastrointestinal cancer patients, and two ctDNA-tumor pairs from one melanoma patient (S3 Table in S1 File)."
-        }
-      },
-      {
-        "kind": "correlation",
-        "variables": [
-          "Variant allele frequency in ctDNA whole-exome sequencing",
-          "Variant allele frequency in tumour whole-exome sequencing"
-        ],
-        "population": "Pairs of ctDNA and tumour tissue whole-exome sequences from breast cancer patients, using the closest-collected tumour sample per patient",
-        "analysisUnit": "variants",
-        "coefficient": "pearson",
-        "value": 0.78,
-        "source": {
-          "section": "full-text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10599540/",
-          "location": "Results, Concordance between ctDNA WES and tumor WES",
-          "text": "VAFs of shared variants estimated from ctDNA and tumor WES are moderately concordant with an overall Pearson’s correlation of 0.78 (Fig 3A, n = 528 shared variants)."
-        },
-        "context": {
-          "location": "Results, Concordance between ctDNA WES and tumor WES",
-          "text": "This results in six ctDNA-tumor pairs from five breast cancer patients, four ctDNA-tumor pairs from four gastrointestinal cancer patients, and two ctDNA-tumor pairs from one melanoma patient (S3 Table in S1 File)."
-        },
-        "n": 528
-      },
-      {
-        "kind": "correlation",
-        "variables": [
-          "Variant allele frequency in ctDNA whole-exome sequencing",
-          "Variant allele frequency in tumour whole-exome sequencing"
-        ],
-        "population": "Pairs of ctDNA and tumour tissue whole-exome sequences from gastrointestinal cancer patients (cecum, colon, duodenum)",
-        "analysisUnit": "variants",
-        "coefficient": "pearson",
-        "value": 0.74,
-        "source": {
-          "section": "full-text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10599540/",
-          "location": "Results, Concordance between ctDNA WES and tumor WES",
-          "text": "The concordant in VAF of shared variants are moderately high with an overall Pearson’s correlation of 0.74 (Fig 3B, n = 1965 shared variants)."
-        },
-        "context": {
-          "location": "Results, Concordance between ctDNA WES and tumor WES",
-          "text": "This results in six ctDNA-tumor pairs from five breast cancer patients, four ctDNA-tumor pairs from four gastrointestinal cancer patients, and two ctDNA-tumor pairs from one melanoma patient (S3 Table in S1 File)."
-        },
-        "n": 1965
-      },
-      {
-        "kind": "correlation",
-        "variables": [
-          "ctDNA fraction",
-          "Number of non-synonymous variants identified by whole-exome sequencing"
-        ],
-        "population": "Paired ctDNA and tumour whole-exome sequencing samples from 15 patients with breast cancer, sarcoma, gastrointestinal cancer or melanoma",
-        "analysisUnit": "specimens",
-        "coefficient": "pearson",
-        "value": 0.4657,
-        "source": {
-          "section": "full-text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10599540/",
-          "location": "Results, Impact of ctDNA tumor fraction on exome sequencing",
-          "text": "There is a positive trend between the number of identified variants and ctDNA fraction, but the correlation is not significant, likely due to the high variation and low number of identified variants among samples with ctDNA fractions above 50% (Fig 2A, Pearson’s correlation = 0.4657, p-value = 0.069)."
-        },
-        "context": {
-          "location": "Results, Patient characteristics",
-          "text": "ctDNA and tumor whole exome sequencing (WES) data from 15 cancer patients with 4 cancer types were analyzed (Table 1)."
-        },
-        "hypothesisTest": {
-          "pValue": 0.069,
-          "relation": "equal",
-          "test": "Pearson correlation",
-          "sidedness": "two-sided"
-        }
-      },
-      {
-        "kind": "correlation",
-        "variables": [
-          "ctDNA fraction",
-          "Jaccard index of non-synonymous variant overlap between ctDNA and tumour"
-        ],
-        "population": "Paired ctDNA and tumour whole-exome sequencing samples from 15 patients with breast cancer, sarcoma, gastrointestinal cancer or melanoma",
-        "analysisUnit": "specimens",
-        "coefficient": "pearson",
-        "value": 0.0067,
-        "source": {
-          "section": "full-text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10599540/",
-          "location": "Results, Impact of ctDNA tumor fraction on exome sequencing",
-          "text": "In contrast, there is no correlation between ctDNA fraction and the Jaccard Index of the overlap in identified non-synonymous variants (S3 Table in S1 File, Pearson’s correlation = 0.0067)."
-        },
-        "context": {
-          "location": "Results, Patient characteristics",
-          "text": "ctDNA and tumor whole exome sequencing (WES) data from 15 cancer patients with 4 cancer types were analyzed (Table 1)."
-        }
-      },
-      {
-        "kind": "correlation",
-        "variables": [
-          "Time interval between ctDNA and tumour sample collection",
-          "Concordance of variant allele frequencies between ctDNA and tumour whole-exome sequencing"
-        ],
-        "population": "Paired ctDNA and tumour whole-exome sequencing samples from 15 patients with breast cancer, sarcoma, gastrointestinal cancer or melanoma",
-        "analysisUnit": "specimens",
-        "coefficient": "pearson",
-        "value": -0.49,
-        "source": {
-          "section": "full-text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10599540/",
-          "location": "Results, The drift in mutational profiles over time",
-          "text": "The length of time interval between sample collection clearly negatively correlates with the concordance between WES data from ctDNA and tumor tissue in terms of both VAFs and the Jaccard Index of the overlap in identified non-synonymous variants (Fig 2C, Pearson’s correlation = −0.49 and −0.25, respectively)."
-        },
-        "context": {
-          "location": "Results, The drift in mutational profiles over time",
-          "text": "Here, the average and median time intervals between sample collection are 4 and 3 months, respectively."
-        }
-      },
-      {
-        "kind": "correlation",
-        "variables": [
-          "Time interval between ctDNA and tumour sample collection",
-          "Jaccard index of non-synonymous variant overlap between ctDNA and tumour"
-        ],
-        "population": "Paired ctDNA and tumour whole-exome sequencing samples from 15 patients with breast cancer, sarcoma, gastrointestinal cancer or melanoma",
-        "analysisUnit": "specimens",
-        "coefficient": "pearson",
-        "value": -0.25,
-        "source": {
-          "section": "full-text",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10599540/",
-          "location": "Results, The drift in mutational profiles over time",
-          "text": "The length of time interval between sample collection clearly negatively correlates with the concordance between WES data from ctDNA and tumor tissue in terms of both VAFs and the Jaccard Index of the overlap in identified non-synonymous variants (Fig 2C, Pearson’s correlation = −0.49 and −0.25, respectively)."
-        },
-        "context": {
-          "location": "Results, The drift in mutational profiles over time",
-          "text": "Here, the average and median time intervals between sample collection are 4 and 3 months, respectively."
         }
       },
       {

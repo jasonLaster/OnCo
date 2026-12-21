@@ -11,7 +11,7 @@ import { bridgeSummary, drugRoles, humanize, mergeSettings, openDefeaters } from
 import { estimateParts, label, object, percentOf, printedNumber, text } from "../format";
 import { kindFromSlug } from "./entityModel";
 
-export type EvidenceView = "home" | "claims" | "decisions" | "graph" | "entities";
+export type EvidenceView = "home" | "claims" | "decisions" | "graph" | "entities" | "docs";
 export type FocusMode = "all" | "decisions" | "contested" | "safety" | "transfer";
 export type InspectorTab = "evidence" | "reasoning" | "article" | "context";
 export type StandingTone = "supported" | "contested" | "conditional" | "neutral";
@@ -21,12 +21,17 @@ export interface EvidenceRoute {
   sliceId: string;
   entityKind?: string;
   entityId?: string;
+  docSlug?: string;
 }
 
 export function parseEvidencePath(pathname: string): EvidenceRoute {
   const clean = pathname.replace(/\/+$/, "");
   if (!clean) {
     return { view: "home", sliceId: "" };
+  }
+  if (clean === "/docs" || clean.startsWith("/docs/")) {
+    const rest = clean.replace(/^\/docs\/?/, "");
+    return { view: "docs", sliceId: "", docSlug: rest ? decodeURIComponent(rest) : "" };
   }
   if (clean === "/claims" || clean.startsWith("/claims/")) {
     return { view: "claims", sliceId: "" };
@@ -82,7 +87,9 @@ export function buildEvidencePath(
         ? "/claims"
         : view === "entities"
           ? "/entities"
-          : `/${view}${sliceId ? "/" + encodeURIComponent(sliceId) : ""}`;
+          : view === "docs"
+            ? `/docs${sliceId ? "/" + encodeURIComponent(sliceId) : ""}`
+            : `/${view}${sliceId ? "/" + encodeURIComponent(sliceId) : ""}`;
   const q = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) {
     if (v) q.set(k, v);

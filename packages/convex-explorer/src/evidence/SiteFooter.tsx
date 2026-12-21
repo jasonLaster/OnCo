@@ -81,6 +81,7 @@ const FOOTER_COLUMNS: readonly FooterColumn[] = [
       { label: "Bottlenecks", href: entitiesHref("bottleneck") },
       { label: "Year by year", href: entitiesHref("year") },
       { label: "Editions audit trail", href: "/editions" },
+      { label: "Technical docs", href: "/docs" },
       { label: "GitHub", href: "https://github.com/judegomila/OnCo", external: true },
       { label: "onco.cc", href: "https://onco.cc", external: true },
     ],
@@ -135,6 +136,7 @@ export function SiteFooter() {
             <a href="/decisions">Decisions</a>
             <a href="/graph">Graph</a>
             <a href="/evals">Evals</a>
+            <a href="/docs">Docs</a>
             <a href="https://github.com/judegomila/OnCo" target="_blank" rel="noopener noreferrer">
               GitHub
             </a>

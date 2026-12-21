@@ -318,6 +318,46 @@ describe("SSR handler & renderer", () => {
     expect(home.html).toContain("7,139");
     expect(home.html).toContain("/entities/papers?full=1");
     expect(home.html).toContain('href="/evals"');
+    expect(home.html).toContain('href="/docs" class="land-cta-primary"');
+    expect(home.html).toContain("View technical walkthrough");
+    expect(home.html).not.toContain('href="/docs" target="_blank"');
+
+    const docsIndex = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/docs",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+    expect(docsIndex.status).toBe(200);
+    expect(docsIndex.ssrHit).toBe(true);
+    expect(docsIndex.html).toContain("<title>Claims engine docs · OnCo</title>");
+    expect(docsIndex.html).toContain('rel="canonical" href="https://onco.jlast.io/docs"');
+    expect(docsIndex.html).toContain("How OnCo is built.");
+    expect(docsIndex.html).toContain("/docs/architecture");
+    expect(docsIndex.html).toContain("/docs/kernel");
+
+    const docsArch = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/docs/architecture",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+    expect(docsArch.status).toBe(200);
+    expect(docsArch.ssrHit).toBe(true);
+    expect(docsArch.html).toContain("<title>OnCo architecture · OnCo Docs</title>");
+    expect(docsArch.html).toContain('rel="canonical" href="https://onco.jlast.io/docs/architecture"');
+    expect(docsArch.html).toContain("From a quote to a PaperResult");
+    expect(docsArch.html).toContain("create-x-os-hr-tnbc");
+
+    const docsMissing = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/docs/no-such-doc",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+    expect(docsMissing.status).toBe(404);
+    expect(docsMissing.ssrHit).toBe(true);
+    expect(docsMissing.html).toContain("Documentation page not found");
 
     const claims = await renderEvidenceSsr({
       requestUrl: "https://onco.jlast.io/claims",

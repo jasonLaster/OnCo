@@ -3,7 +3,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import type { Article, ClaimRow, EntityDetail, Row, Slice, Stats } from "../api";
 import { annotation } from "../annotations";
 import { ClaimsWalkthrough } from "./ClaimsWalkthrough";
-import { buildEntityGrid, buildPipelineRows } from "./landingModel";
+import { DocsPage } from "./DocsPage";
+import { DOCS_PAGES } from "./docsData";
+import { TECHNICAL_WALKTHROUGH_URL, buildEntityGrid, buildPipelineRows } from "./landingModel";
 import { DecisionCard, UnifiedBindingCard, UnifiedCohortCard, parseDecisionModel } from "./Cards";
 import { EntityDirectoryRow, EntityKindSidebar, PayloadsLensView, entityDirectoryQueryArgs } from "./EntitiesDirectory";
 import { EntityDossierContent, dedupeEdgesById } from "./EntityDossier";
@@ -46,7 +48,7 @@ import { ArgumentFlow } from "./GraphView";
 import { LedgerList } from "./Ledger";
 import { Inspector } from "./Inspector";
 import { ArticleContent } from "./ArticleView";
-import { entitiesHref, entityHref } from "./links";
+import { docsHref, entitiesHref, entityHref } from "./links";
 import {
   atlasNodeHref,
   buildCardSelection,
@@ -1741,5 +1743,69 @@ describe("Evidence reader rendering", () => {
     expect(wtHtml).toContain("View record");
     expect(wtHtml).toContain("View graph");
     expect(wtHtml).toContain("/graph?node=claim%3Atnbc-residual%2Fcapecitabine-os-residual-tnbc-without-io");
+    expect(TECHNICAL_WALKTHROUGH_URL).toBe("/docs");
+  });
+
+  it("parses /docs routes and renders the documentation index, architecture walkthrough, kernel, compiler, and subpages", () => {
+    expect(parseEvidencePath("/docs")).toEqual({ view: "docs", sliceId: "", docSlug: "" });
+    expect(parseEvidencePath("/docs/")).toEqual({ view: "docs", sliceId: "", docSlug: "" });
+    expect(parseEvidencePath("/docs/architecture")).toEqual({
+      view: "docs",
+      sliceId: "",
+      docSlug: "architecture",
+    });
+    expect(parseEvidencePath("/docs/argument-graph")).toEqual({
+      view: "docs",
+      sliceId: "",
+      docSlug: "argument-graph",
+    });
+    expect(buildEvidencePath("docs")).toBe("/docs");
+    expect(buildEvidencePath("docs", "kernel")).toBe("/docs/kernel");
+    expect(docsHref()).toBe("/docs");
+    expect(docsHref("compiler", "decision-compiler")).toBe("/docs/compiler#decision-compiler");
+
+    const indexHtml = renderToStaticMarkup(<DocsPage slug="" />);
+    expect(indexHtml).toContain("How OnCo is built.");
+    expect(indexHtml).toContain("Claims engine docs");
+    for (const page of DOCS_PAGES) {
+      expect(indexHtml).toContain(page.title);
+      expect(indexHtml).toContain(`href="/docs/${page.slug}"`);
+    }
+    expect(indexHtml).toContain('href="/claims"');
+    expect(indexHtml).toContain('href="/decisions"');
+    expect(indexHtml).toContain('href="/graph"');
+    expect(indexHtml).toContain('href="/entities"');
+    expect(indexHtml).toContain('href="/evals"');
+
+    const archHtml = renderToStaticMarkup(<DocsPage slug="architecture" />);
+    expect(archHtml).toContain("OnCo architecture");
+    expect(archHtml).toContain("From a quote to a PaperResult");
+    expect(archHtml).toContain("create-x-os-hr-tnbc");
+    expect(archHtml).toContain("ratio-holds-after-io");
+    expect(archHtml).toContain("dmmmdmdmmmmm");
+    expect(archHtml).toContain("/claims?claim=tnbc-residual%2Fcapecitabine-os-residual-tnbc-without-io");
+    expect(archHtml).toContain("/decisions/tnbc-residual");
+    expect(archHtml).toContain('href="#the-five-parts"');
+
+    const kernelHtml = renderToStaticMarkup(<DocsPage slug="kernel" />);
+    expect(kernelHtml).toContain("The reasoning kernel");
+    expect(kernelHtml).toContain("Reasoning kernel modules");
+    expect(kernelHtml).toContain("26,879");
+    expect(kernelHtml).toContain("/docs-diagrams/kernel-1.svg");
+
+    const compilerHtml = renderToStaticMarkup(<DocsPage slug="compiler" />);
+    expect(compilerHtml).toContain("The decision compiler");
+    expect(compilerHtml).toContain("siii-pacific");
+    expect(compilerHtml).toContain("runProgram → undetermined");
+    expect(compilerHtml).toContain("/docs-diagrams/compiler-1.svg");
+
+    const evalsHtml = renderToStaticMarkup(<DocsPage slug="evals" />);
+    expect(evalsHtml).toContain("Evaluation registry");
+    expect(evalsHtml).toContain('href="/evals"');
+    expect(evalsHtml).toContain("/docs-diagrams/evals-1.svg");
+    expect(evalsHtml).not.toContain("/claims/docs/");
+
+    const missingHtml = renderToStaticMarkup(<DocsPage slug="does-not-exist" />);
+    expect(missingHtml).toContain("Documentation page not found");
   });
 });

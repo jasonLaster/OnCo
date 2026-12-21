@@ -13,13 +13,21 @@ export function evidencePath(
         ? "/claims"
         : view === "entities"
           ? "/entities"
-          : `/${view}${sliceId ? "/" + encodeURIComponent(sliceId) : ""}`;
+          : view === "docs"
+            ? `/docs${sliceId ? "/" + encodeURIComponent(sliceId) : ""}`
+            : `/${view}${sliceId ? "/" + encodeURIComponent(sliceId) : ""}`;
   const q = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) {
     if (v) q.set(k, v);
   }
   const qs = q.toString();
   return qs ? `${base}?${qs}` : base;
+}
+
+/** Canonical URL to open the Claims engine documentation (/docs or /docs/:slug). */
+export function docsHref(slug = "", hash = ""): string {
+  const base = slug ? `/docs/${encodeURIComponent(slug)}` : "/docs";
+  return hash ? `${base}#${encodeURIComponent(hash)}` : base;
 }
 
 /** Canonical URL to inspect a claim in the unified Claims & Evidence reader. */

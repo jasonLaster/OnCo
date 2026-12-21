@@ -15,7 +15,6 @@ import {
   AlertTriangle,
   ArrowLeftRight,
   ArrowRight,
-  ArrowUpRight,
   Atom,
   BarChart3,
   BookMarked,
@@ -1180,13 +1179,8 @@ export function LandingPage({
               )}
             </p>
             <div className="land-engine-ctas">
-              <a
-                href={TECHNICAL_WALKTHROUGH_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="land-cta-primary"
-              >
-                View technical walkthrough <ArrowUpRight size={15} aria-hidden="true" />
+              <a href={TECHNICAL_WALKTHROUGH_URL} className="land-cta-primary">
+                View technical walkthrough <ArrowRight size={15} aria-hidden="true" />
               </a>
               <a href={WALKTHROUGH_ENDPOINTS.os.graphHref} className="land-cta-secondary">
                 Open interactive graph <ArrowRight size={15} aria-hidden="true" />

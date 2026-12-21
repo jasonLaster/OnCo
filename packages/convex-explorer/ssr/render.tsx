@@ -2,6 +2,7 @@ import { renderToString } from "react-dom/server";
 import { ConvexProvider, ConvexReactClient } from "convex/react";
 import type { ClaimRow, EntityDetail, HistoryData, OverviewData, Row } from "../src/api";
 import { EvidenceApp, ErrorBoundary } from "../src/evidence/EvidenceApp";
+import { findDocPage } from "../src/evidence/docsData";
 import { entityDirectoryQueryArgs } from "../src/evidence/EntitiesDirectory";
 import {
   parseAtlasNodeKey,
@@ -134,6 +135,33 @@ export async function renderEvidenceSsr(opts: {
           "Every cancer, drug, target, trial, and paper in one linked graph, compiled into source-verified claims. Built to answer what works, for whom, and where the evidence stops.",
         canonicalPath: "/",
       };
+    } else if (route.view === "docs") {
+      fetchedPrimary = true;
+      const slug = route.docSlug ?? "";
+      if (!slug) {
+        meta = {
+          title: "Claims engine docs · OnCo",
+          description:
+            "OnCo's technical documentation: architecture, ingestion, the argument graph, the reasoning kernel, the decision compiler, the Explorer and the evaluation registry.",
+          canonicalPath: "/docs",
+        };
+      } else {
+        const doc = findDocPage(slug);
+        if (doc) {
+          meta = {
+            title: `${doc.title} · OnCo Docs`,
+            description: doc.summary,
+            canonicalPath: `/docs/${encodeURIComponent(doc.slug)}`,
+          };
+        } else {
+          status = 404;
+          meta = {
+            title: "Doc not found · OnCo Docs",
+            description: `Documentation page ${slug} was not found in OnCo.`,
+            canonicalPath: url.pathname,
+          };
+        }
+      }
     } else if (route.view === "entities" && route.entityId) {
       const entityArgs = { entityId: route.entityId };
       const [overview, entity] = await Promise.all([

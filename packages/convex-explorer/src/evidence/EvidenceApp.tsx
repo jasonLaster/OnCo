@@ -5,6 +5,8 @@ import { api, type ClaimRow } from "../api";
 import { count } from "../format";
 import { AtlasGraphView } from "./AtlasGraph";
 import { DecisionsView } from "./DecisionsView";
+import { DocsPage } from "./DocsPage";
+import { findDocPage } from "./docsData";
 import { EntitiesDirectory } from "./EntitiesDirectory";
 import { EntityDossier } from "./EntityDossier";
 import { kindLabel, parseEntitiesParams } from "./entityModel";
@@ -112,8 +114,9 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
   const go = (dest: string, replace = false) => {
     if (replace) history.replaceState(null, "", dest);
     else history.pushState(null, "", dest);
-    setUrl(new URL(location.href));
-    if (!replace) window.scrollTo(0, 0);
+    const nextUrl = new URL(location.href);
+    setUrl(nextUrl);
+    if (!replace && !nextUrl.hash) window.scrollTo(0, 0);
   };
 
   const update = (changes: Record<string, string | undefined>, replace = false) => {
@@ -164,6 +167,13 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
   useEffect(() => {
     if (route.view === "home") {
       document.title = "OnCo · Total information dominance on cancer";
+    } else if (route.view === "docs") {
+      const doc = route.docSlug ? findDocPage(route.docSlug) : undefined;
+      document.title = doc
+        ? `${doc.title} · OnCo Docs`
+        : route.docSlug
+          ? "Doc not found · OnCo Docs"
+          : "Claims engine docs · OnCo";
     } else if (route.view === "decisions") {
       document.title = "Clinical Decisions · OnCo Evidence";
     } else if (route.view === "graph") {
@@ -179,7 +189,7 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
         ? `${selectedRow.statement.slice(0, 64)} · OnCo Evidence`
         : "Claims & Evidence · OnCo";
     }
-  }, [route.view, route.entityKind, route.entityId, selectedRow]);
+  }, [route.view, route.entityKind, route.entityId, route.docSlug, selectedRow]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -216,6 +226,8 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
 
   const isSpaPath = (pathname: string) =>
     pathname === "/" ||
+    pathname === "/docs" ||
+    pathname.startsWith("/docs/") ||
     pathname === "/claims" ||
     pathname.startsWith("/claims/") ||
     pathname === "/decisions" ||
@@ -239,8 +251,11 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
       !isSpaPath(a.pathname)
     )
       return;
+    if (a.pathname === url.pathname && a.search === url.search && a.hash) {
+      return;
+    }
     e.preventDefault();
-    go(a.pathname + a.search);
+    go(a.pathname + a.search + a.hash);
   };
 
   const inspecting = Boolean(selectedRow);
@@ -352,6 +367,8 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
       <main tabIndex={-1}>
         {route.view === "home" ? (
           <LandingPage overview={overview} onNavigate={go} />
+        ) : route.view === "docs" ? (
+          <DocsPage slug={route.docSlug ?? ""} hash={url.hash} />
         ) : route.view === "entities" ? (
           route.entityId ? (
             <EntityDossier

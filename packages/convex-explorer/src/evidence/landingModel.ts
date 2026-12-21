@@ -370,8 +370,7 @@ export interface WalkthroughEndpoint {
   certaintySteps: readonly WalkthroughCertaintyStep[];
 }
 
-export const TECHNICAL_WALKTHROUGH_URL =
-  "https://github.com/jasonLaster/OnCo/blob/main/docs/REASONING.md";
+export const TECHNICAL_WALKTHROUGH_URL = "/docs";
 
 export const WALKTHROUGH_TRANSLATION = {
   id: "translation" as const,

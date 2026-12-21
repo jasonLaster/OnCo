@@ -1,0 +1,62 @@
+{
+  "pmid": "36347854",
+  "reviewedBy": "Antigravity",
+  "endpoints": {
+    "Prediction of binary PD-L1 IHC status (Ventana SP142, IC >=1%) from H&E-stained TMA images": {
+      "decision": "none",
+      "note": "Diagnostic biomarker model discrimination task (AUROC for predicting PD-L1 IHC status from H&E images); no canonical clinical outcome endpoint."
+    },
+    "Pathologist annotation of Ventana SP142 PD-L1 IHC (IC >=1%)": {
+      "decision": "none",
+      "note": "Pathology immunohistochemistry reference standard for PD-L1 diagnostic accuracy evaluation; no canonical clinical outcome endpoint."
+    },
+    "Prediction of binary PD-L1 IHC status (Ventana SP142, IC >=1%) from H&E-stained TMA images after removing 4 discordant low-PS positive cases": {
+      "decision": "none",
+      "note": "Diagnostic biomarker model discrimination task on a concordant subset; no canonical clinical outcome endpoint."
+    },
+    "Pathologist annotation of Ventana SP142 PD-L1 IHC (IC >=1%) excluding 4 discordant low-PS positive cases": {
+      "decision": "none",
+      "note": "Pathology immunohistochemistry reference standard on a concordant subset; no canonical clinical outcome endpoint."
+    },
+    "External validation of binary PD-L1 IHC status (Ventana SP142, IC >=1%) prediction from H&E-stained TMA images": {
+      "decision": "none",
+      "note": "External diagnostic biomarker model discrimination task; no canonical clinical outcome endpoint."
+    },
+    "External validation of binary PD-L1 IHC status (Ventana SP142, IC >=1%) prediction from H&E-stained TMA images after last-layer fine-tuning": {
+      "decision": "none",
+      "note": "Calibrated external diagnostic biomarker model discrimination task; no canonical clinical outcome endpoint."
+    },
+    "External validation of binary PD-L1 IHC status (Ventana SP142, IC >=1%) prediction from H&E-stained TMA images after excluding 10 pathologist-discordant cases": {
+      "decision": "none",
+      "note": "Calibrated external diagnostic biomarker model discrimination task on a concordant subset; no canonical clinical outcome endpoint."
+    },
+    "Concordant dual-pathologist annotation of Ventana SP142 PD-L1 IHC (IC >=1%)": {
+      "decision": "none",
+      "note": "Dual-pathologist immunohistochemistry reference standard for PD-L1 diagnostic accuracy evaluation; no canonical clinical outcome endpoint."
+    },
+    "Prediction of binary PD-1 IHC status (Ventana NAT105, CPS >=1%) from H&E-stained TMA images": {
+      "decision": "none",
+      "note": "Diagnostic biomarker model discrimination task (AUROC for predicting PD-1 IHC status from H&E images); no canonical clinical outcome endpoint."
+    },
+    "Pathologist annotation of Ventana NAT105 PD-1 IHC (CPS >=1%)": {
+      "decision": "none",
+      "note": "Pathology immunohistochemistry reference standard for PD-1 diagnostic accuracy evaluation; no canonical clinical outcome endpoint."
+    },
+    "Prediction of binary PD-1 IHC status (Ventana NAT105, CPS >=1%) from H&E-stained TMA images after removing 2 discordant low-PS positive cases": {
+      "decision": "none",
+      "note": "Diagnostic biomarker model discrimination task for PD-1 on a concordant subset; no canonical clinical outcome endpoint."
+    },
+    "Pathologist annotation of Ventana NAT105 PD-1 IHC (CPS >=1%) excluding 2 discordant low-PS positive cases": {
+      "decision": "none",
+      "note": "Pathology immunohistochemistry reference standard for PD-1 on a concordant subset; no canonical clinical outcome endpoint."
+    },
+    "Prediction of binary PD-L1 IHC status (Ventana SP142, IC >=1%) using AI prediction score plus 19 molecular biomarkers": {
+      "decision": "none",
+      "note": "Multivariate diagnostic biomarker model discrimination task combining AI score and molecular biomarkers; no canonical clinical outcome endpoint."
+    },
+    "First expert pathologist PD-L1 IHC annotation (Ventana SP142, IC >=1%)": {
+      "decision": "none",
+      "note": "Interobserver pathology reference standard for PD-L1 IHC concordance evaluation; no canonical clinical outcome endpoint."
+    }
+  }
+}

@@ -1,0 +1,848 @@
+{
+  "36347854": [
+    {
+      "id": "36347854-bcca-pdl1-positivity",
+      "cohort": "p710-bcca-pdl1",
+      "endpoint": "PD-L1 positive status (Ventana SP142, IC >=1%)",
+      "endpointType": "biomarker",
+      "population": "Women with newly diagnosed invasive breast cancer in the BCCA cohort included in PD-L1 analysis (1986 to 1992)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Expert pathologist annotation of Ventana SP142 PD-L1 immunohistochemistry on tissue microarray cores (positive defined as >=1% tumor-infiltrating immune cells)",
+      "analysisSet": "evaluable",
+      "biomarker": "PD-L1 (Ventana SP142)",
+      "reader": "central",
+      "nAnalysed": 3376,
+      "groups": [
+        {
+          "group": "BCCA cohort (PD-L1 evaluable)",
+          "numerator": 557,
+          "denominator": 3376,
+          "percent": 16.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "location": "Table 1",
+        "text": "Positive | 557 | 16.5% | 107 | 3.1% | 23 | 8.4%"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Biomarker | PD-L1 | PD-1 | PD-L1"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Total | 3376 | 100.0% | 3495 | 100.0% | 275 | 100.0%"
+      }
+    },
+    {
+      "id": "36347854-ma31-pdl1-positivity",
+      "cohort": "p710-ma31-pdl1",
+      "endpoint": "PD-L1 positive status (Ventana SP142, IC >=1%)",
+      "endpointType": "biomarker",
+      "population": "Patients with ERBB2-positive metastatic breast cancer in the MA31 trial cohort included in PD-L1 analysis",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Expert pathologist annotation of Ventana SP142 PD-L1 immunohistochemistry on tissue microarray cores (positive defined as >=1% tumor-infiltrating immune cells)",
+      "analysisSet": "evaluable",
+      "biomarker": "PD-L1 (Ventana SP142)",
+      "reader": "central",
+      "nAnalysed": 275,
+      "groups": [
+        {
+          "group": "MA31 cohort (PD-L1 evaluable)",
+          "numerator": 23,
+          "denominator": 275,
+          "percent": 8.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "location": "Table 1",
+        "text": "Positive | 557 | 16.5% | 107 | 3.1% | 23 | 8.4%"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Cohort | BCCA | MA31"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Total | 3376 | 100.0% | 3495 | 100.0% | 275 | 100.0%"
+      }
+    },
+    {
+      "id": "36347854-bcca-pd1-positivity",
+      "cohort": "p710-bcca-pd1",
+      "endpoint": "PD-1 positive status (Ventana NAT105, CPS >=1%)",
+      "endpointType": "biomarker",
+      "population": "Women with newly diagnosed invasive breast cancer in the BCCA cohort included in PD-1 analysis (1986 to 1992)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Expert pathologist annotation of Ventana NAT105 PD-1 immunohistochemistry on tissue microarray cores (positive defined as combined positive score >=1%)",
+      "analysisSet": "evaluable",
+      "biomarker": "PD-1 (Ventana NAT105)",
+      "reader": "central",
+      "nAnalysed": 3495,
+      "groups": [
+        {
+          "group": "BCCA cohort (PD-1 evaluable)",
+          "numerator": 107,
+          "denominator": 3495,
+          "percent": 3.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "location": "Table 1",
+        "text": "Positive | 557 | 16.5% | 107 | 3.1% | 23 | 8.4%"
+      },
+      "contextHeader": {
+        "location": "Table 1",
+        "text": "Biomarker | PD-L1 | PD-1 | PD-L1"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Total | 3376 | 100.0% | 3495 | 100.0% | 275 | 100.0%"
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "CNN H&E-based PD-L1 predictor (5-fold cross-validation)",
+      "predictionTask": "Prediction of binary PD-L1 IHC status (Ventana SP142, IC >=1%) from H&E-stained TMA images",
+      "evaluationPopulation": "BCCA breast cancer training cohort evaluated via 5-fold patient-level cross-validation",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.911,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.891,
+        "upper": 0.925
+      },
+      "validation": "cross-validated",
+      "development": {
+        "selection": "machine-learning",
+        "predictors": [
+          "H&E-stained TMA images"
+        ],
+        "resamples": 5
+      },
+      "n": 2516,
+      "biomarker": "PD-L1 (Ventana SP142)",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "location": "Table 2",
+        "text": "PD-L1 | BCCA-CV | 0.911 (0.891 – 0.925) | 0.976 | 0.916 | 0.672 | 0.907 | 2516 | 1446 (57.5%) | 1070 (42.5%) | 16.60% | 2.40% | 35.70%"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Biomarker | Group (+model) | AUC (95% CI) | NPV | Sensitivity | Specificity | Accuracy | # Patients | # Patients predicted as: (%) | % Positive patients | % Positive patients in:"
+      },
+      "context": {
+        "location": "Results › Training and testing the system",
+        "text": "The training set was further randomly divided at the patient level to five train, and validation folds and the system was then trained and validated using 5-fold cross-validation (CV)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "CNN H&E-based PD-L1 predictor (low-PS vs high-PS threshold tuned on BCCA-CV)",
+      "referenceStandard": "Pathologist annotation of Ventana SP142 PD-L1 IHC (IC >=1%)",
+      "population": "BCCA breast cancer training cohort evaluated via 5-fold patient-level cross-validation (n = 2516)",
+      "analysisUnit": "patients",
+      "threshold": "Low-PS vs high-PS threshold tuned on BCCA cross-validation",
+      "validation": "cross-validated",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.976
+        },
+        {
+          "measure": "sensitivity",
+          "proportion": 0.916
+        },
+        {
+          "measure": "specificity",
+          "proportion": 0.672
+        },
+        {
+          "measure": "accuracy",
+          "proportion": 0.907
+        }
+      ],
+      "biomarker": "PD-L1 (Ventana SP142)",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "location": "Table 2",
+        "text": "PD-L1 | BCCA-CV | 0.911 (0.891 – 0.925) | 0.976 | 0.916 | 0.672 | 0.907 | 2516 | 1446 (57.5%) | 1070 (42.5%) | 16.60% | 2.40% | 35.70%"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Biomarker | Group (+model) | AUC (95% CI) | NPV | Sensitivity | Specificity | Accuracy | # Patients | # Patients predicted as: (%) | % Positive patients | % Positive patients in:"
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "CNN H&E-based PD-L1 predictor (trained on BCCA training set)",
+      "predictionTask": "Prediction of binary PD-L1 IHC status (Ventana SP142, IC >=1%) from H&E-stained TMA images",
+      "evaluationPopulation": "Held-out BCCA breast cancer test set",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.915,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.883,
+        "upper": 0.937
+      },
+      "validation": "held-out",
+      "n": 860,
+      "biomarker": "PD-L1 (Ventana SP142)",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "location": "Table 2",
+        "text": " | BCCA-test | 0.915 (0.883 – 0.937) | 0.983 | 0.943 | 0.646 | 0.900 | 860 | 473 (55.0%) | 387 (45.0%) | 16.30% | 1.70% | 34.10%"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Biomarker | Group (+model) | AUC (95% CI) | NPV | Sensitivity | Specificity | Accuracy | # Patients | # Patients predicted as: (%) | % Positive patients | % Positive patients in:"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "CNN H&E-based PD-L1 predictor (low-PS vs high-PS threshold)",
+      "referenceStandard": "Pathologist annotation of Ventana SP142 PD-L1 IHC (IC >=1%)",
+      "population": "Held-out BCCA breast cancer test set (n = 860)",
+      "analysisUnit": "patients",
+      "threshold": "Low-PS vs high-PS threshold fixed from BCCA cross-validation",
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.983
+        },
+        {
+          "measure": "sensitivity",
+          "proportion": 0.943
+        },
+        {
+          "measure": "specificity",
+          "proportion": 0.646
+        },
+        {
+          "measure": "accuracy",
+          "proportion": 0.9
+        }
+      ],
+      "biomarker": "PD-L1 (Ventana SP142)",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "location": "Table 2",
+        "text": " | BCCA-test | 0.915 (0.883 – 0.937) | 0.983 | 0.943 | 0.646 | 0.900 | 860 | 473 (55.0%) | 387 (45.0%) | 16.30% | 1.70% | 34.10%"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Biomarker | Group (+model) | AUC (95% CI) | NPV | Sensitivity | Specificity | Accuracy | # Patients | # Patients predicted as: (%) | % Positive patients | % Positive patients in:"
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "CNN H&E-based PD-L1 predictor (concordant subset)",
+      "predictionTask": "Prediction of binary PD-L1 IHC status (Ventana SP142, IC >=1%) from H&E-stained TMA images after removing 4 discordant low-PS positive cases",
+      "evaluationPopulation": "Held-out BCCA breast cancer test set after removing 4 pathologist-discordant low-PS cases (BCCA-test-con)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.928,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.902,
+        "upper": 0.948
+      },
+      "validation": "held-out",
+      "n": 856,
+      "biomarker": "PD-L1 (Ventana SP142)",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "location": "Table 2",
+        "text": " | BCCA-test-con | 0.928 (0.902 – 0.948) | 0.991 | 0.971 | 0.646 | 0.904 | 856 | 469 (54.8%) | 387 (45.2%) | 15.90% | 0.90% | 34.10%s"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Biomarker | Group (+model) | AUC (95% CI) | NPV | Sensitivity | Specificity | Accuracy | # Patients | # Patients predicted as: (%) | % Positive patients | % Positive patients in:"
+      },
+      "context": {
+        "location": "Results › Interobserver variability and discordant cases",
+        "text": "Please note that for the BCCA-test data, although an increase in the performance was marked, the new AUC may be biased because cases removed were only from the low-PS positive group."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "CNN H&E-based PD-L1 predictor (low-PS vs high-PS threshold, concordant subset)",
+      "referenceStandard": "Pathologist annotation of Ventana SP142 PD-L1 IHC (IC >=1%) excluding 4 discordant low-PS positive cases",
+      "population": "Held-out BCCA breast cancer test set after removing 4 pathologist-discordant low-PS cases (BCCA-test-con, n = 856)",
+      "analysisUnit": "patients",
+      "threshold": "Low-PS vs high-PS threshold fixed from BCCA cross-validation",
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.991
+        },
+        {
+          "measure": "sensitivity",
+          "proportion": 0.971
+        },
+        {
+          "measure": "specificity",
+          "proportion": 0.646
+        },
+        {
+          "measure": "accuracy",
+          "proportion": 0.904
+        }
+      ],
+      "biomarker": "PD-L1 (Ventana SP142)",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "location": "Table 2",
+        "text": " | BCCA-test-con | 0.928 (0.902 – 0.948) | 0.991 | 0.971 | 0.646 | 0.904 | 856 | 469 (54.8%) | 387 (45.2%) | 15.90% | 0.90% | 34.10%s"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Biomarker | Group (+model) | AUC (95% CI) | NPV | Sensitivity | Specificity | Accuracy | # Patients | # Patients predicted as: (%) | % Positive patients | % Positive patients in:"
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "CNN H&E-based PD-L1 predictor (uncalibrated, trained on BCCA)",
+      "predictionTask": "External validation of binary PD-L1 IHC status (Ventana SP142, IC >=1%) prediction from H&E-stained TMA images",
+      "evaluationPopulation": "External MA31 clinical trial cohort of patients with ERBB2-positive metastatic breast cancer",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.854,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.771,
+        "upper": 0.908
+      },
+      "validation": "external",
+      "n": 275,
+      "biomarker": "PD-L1 (Ventana SP142)",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "location": "Table 2",
+        "text": " | MA31 | 0.854 (0.771 – 0.908) | 0.993 | 0.957 | 0.563 | 0.869 | 275 | 143 (52.0%) | 132 (48.0%) | 8.40% | 0.70% | 16.70%"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Biomarker | Group (+model) | AUC (95% CI) | NPV | Sensitivity | Specificity | Accuracy | # Patients | # Patients predicted as: (%) | % Positive patients | % Positive patients in:"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "CNN H&E-based PD-L1 predictor (uncalibrated, low-PS vs high-PS threshold)",
+      "referenceStandard": "Pathologist annotation of Ventana SP142 PD-L1 IHC (IC >=1%)",
+      "population": "External MA31 clinical trial cohort of patients with ERBB2-positive metastatic breast cancer (n = 275)",
+      "analysisUnit": "patients",
+      "threshold": "Low-PS vs high-PS threshold fixed from BCCA cross-validation",
+      "validation": "external",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.993
+        },
+        {
+          "measure": "sensitivity",
+          "proportion": 0.957
+        },
+        {
+          "measure": "specificity",
+          "proportion": 0.563
+        },
+        {
+          "measure": "accuracy",
+          "proportion": 0.869
+        }
+      ],
+      "biomarker": "PD-L1 (Ventana SP142)",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "location": "Table 2",
+        "text": " | MA31 | 0.854 (0.771 – 0.908) | 0.993 | 0.957 | 0.563 | 0.869 | 275 | 143 (52.0%) | 132 (48.0%) | 8.40% | 0.70% | 16.70%"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Biomarker | Group (+model) | AUC (95% CI) | NPV | Sensitivity | Specificity | Accuracy | # Patients | # Patients predicted as: (%) | % Positive patients | % Positive patients in:"
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "CNN H&E-based PD-L1 predictor (MA31-cal, transfer-learning calibrated)",
+      "predictionTask": "External validation of binary PD-L1 IHC status (Ventana SP142, IC >=1%) prediction from H&E-stained TMA images after last-layer fine-tuning",
+      "evaluationPopulation": "External MA31 clinical trial cohort excluding calibration subset (MA31-cal)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.886,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.805,
+        "upper": 0.934
+      },
+      "validation": "external",
+      "n": 268,
+      "biomarker": "PD-L1 (Ventana SP142)",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "location": "Table 2",
+        "text": " | MA31-cal | 0.886 (0.805 – 0.934) | 0.989 | 0.913 | 0.747 | 0.862 | 268 | 185 (69.0%) | 83 (31.0%) | 8.60% | 1.10% | 25.30%"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Biomarker | Group (+model) | AUC (95% CI) | NPV | Sensitivity | Specificity | Accuracy | # Patients | # Patients predicted as: (%) | % Positive patients | % Positive patients in:"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "CNN H&E-based PD-L1 predictor (MA31-cal, low-PS vs high-PS threshold)",
+      "referenceStandard": "Pathologist annotation of Ventana SP142 PD-L1 IHC (IC >=1%)",
+      "population": "External MA31 clinical trial cohort excluding calibration subset (MA31-cal, n = 268)",
+      "analysisUnit": "patients",
+      "threshold": "Low-PS vs high-PS threshold fixed from BCCA cross-validation",
+      "validation": "external",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.989
+        },
+        {
+          "measure": "sensitivity",
+          "proportion": 0.913
+        },
+        {
+          "measure": "specificity",
+          "proportion": 0.747
+        },
+        {
+          "measure": "accuracy",
+          "proportion": 0.862
+        }
+      ],
+      "biomarker": "PD-L1 (Ventana SP142)",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "location": "Table 2",
+        "text": " | MA31-cal | 0.886 (0.805 – 0.934) | 0.989 | 0.913 | 0.747 | 0.862 | 268 | 185 (69.0%) | 83 (31.0%) | 8.60% | 1.10% | 25.30%"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Biomarker | Group (+model) | AUC (95% CI) | NPV | Sensitivity | Specificity | Accuracy | # Patients | # Patients predicted as: (%) | % Positive patients | % Positive patients in:"
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "CNN H&E-based PD-L1 predictor (MA31-cal-con, calibrated and pathologist-concordant)",
+      "predictionTask": "External validation of binary PD-L1 IHC status (Ventana SP142, IC >=1%) prediction from H&E-stained TMA images after excluding 10 pathologist-discordant cases",
+      "evaluationPopulation": "External MA31 clinical trial cohort calibrated subset excluding 10 pathologist-discordant cases (MA31-cal-con)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.919,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.864,
+        "upper": 0.952
+      },
+      "validation": "external",
+      "n": 258,
+      "biomarker": "PD-L1 (Ventana SP142)",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "location": "Table 2",
+        "text": " | MA31-cal-con | 0.919 (0.864 – 0.952) | 1.000 | 1.000 | 0.757 | 0.876 | 258 | 181 (70.2%) | 77 (29.8%) | 7.40% | 0.00% | 24.70%"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Biomarker | Group (+model) | AUC (95% CI) | NPV | Sensitivity | Specificity | Accuracy | # Patients | # Patients predicted as: (%) | % Positive patients | % Positive patients in:"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "CNN H&E-based PD-L1 predictor (MA31-cal-con, low-PS vs high-PS threshold)",
+      "referenceStandard": "Concordant dual-pathologist annotation of Ventana SP142 PD-L1 IHC (IC >=1%)",
+      "population": "External MA31 clinical trial cohort calibrated subset excluding 10 pathologist-discordant cases (MA31-cal-con, n = 258)",
+      "analysisUnit": "patients",
+      "threshold": "Low-PS vs high-PS threshold fixed from BCCA cross-validation",
+      "validation": "external",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 1
+        },
+        {
+          "measure": "sensitivity",
+          "proportion": 1
+        },
+        {
+          "measure": "specificity",
+          "proportion": 0.757
+        },
+        {
+          "measure": "accuracy",
+          "proportion": 0.876
+        }
+      ],
+      "biomarker": "PD-L1 (Ventana SP142)",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "location": "Table 2",
+        "text": " | MA31-cal-con | 0.919 (0.864 – 0.952) | 1.000 | 1.000 | 0.757 | 0.876 | 258 | 181 (70.2%) | 77 (29.8%) | 7.40% | 0.00% | 24.70%"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Biomarker | Group (+model) | AUC (95% CI) | NPV | Sensitivity | Specificity | Accuracy | # Patients | # Patients predicted as: (%) | % Positive patients | % Positive patients in:"
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "CNN H&E-based PD-1 predictor (5-fold cross-validation)",
+      "predictionTask": "Prediction of binary PD-1 IHC status (Ventana NAT105, CPS >=1%) from H&E-stained TMA images",
+      "evaluationPopulation": "BCCA breast cancer PD-1 training cohort evaluated via 5-fold patient-level cross-validation",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.848,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.807,
+        "upper": 0.883
+      },
+      "validation": "cross-validated",
+      "development": {
+        "selection": "machine-learning",
+        "predictors": [
+          "H&E-stained TMA images"
+        ],
+        "resamples": 5
+      },
+      "n": 2618,
+      "biomarker": "PD-1 (Ventana NAT105)",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "location": "Table 2",
+        "text": "PD-1 | BCCA-CV | 0.848 (0.807 – 0.883) | 0.998 | 0.974 | 0.422 | 0.966 | 2618 | 1074 (41.0%) | 1074 (41.0%) | 3.00% | 0.20% | 4.90%"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Biomarker | Group (+model) | AUC (95% CI) | NPV | Sensitivity | Specificity | Accuracy | # Patients | # Patients predicted as: (%) | % Positive patients | % Positive patients in:"
+      },
+      "context": {
+        "location": "Results › Training and testing the system",
+        "text": "The training set was further randomly divided at the patient level to five train, and validation folds and the system was then trained and validated using 5-fold cross-validation (CV)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "CNN H&E-based PD-1 predictor (low-PS vs high-PS threshold)",
+      "referenceStandard": "Pathologist annotation of Ventana NAT105 PD-1 IHC (CPS >=1%)",
+      "population": "BCCA breast cancer PD-1 training cohort evaluated via 5-fold patient-level cross-validation (n = 2618)",
+      "analysisUnit": "patients",
+      "threshold": "Low-PS vs high-PS threshold tuned on BCCA cross-validation",
+      "validation": "cross-validated",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.998
+        },
+        {
+          "measure": "sensitivity",
+          "proportion": 0.974
+        },
+        {
+          "measure": "specificity",
+          "proportion": 0.422
+        },
+        {
+          "measure": "accuracy",
+          "proportion": 0.966
+        }
+      ],
+      "biomarker": "PD-1 (Ventana NAT105)",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "location": "Table 2",
+        "text": "PD-1 | BCCA-CV | 0.848 (0.807 – 0.883) | 0.998 | 0.974 | 0.422 | 0.966 | 2618 | 1074 (41.0%) | 1074 (41.0%) | 3.00% | 0.20% | 4.90%"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Biomarker | Group (+model) | AUC (95% CI) | NPV | Sensitivity | Specificity | Accuracy | # Patients | # Patients predicted as: (%) | % Positive patients | % Positive patients in:"
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "CNN H&E-based PD-1 predictor (trained on BCCA training set)",
+      "predictionTask": "Prediction of binary PD-1 IHC status (Ventana NAT105, CPS >=1%) from H&E-stained TMA images",
+      "evaluationPopulation": "Held-out BCCA breast cancer PD-1 test set",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.825,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.697,
+        "upper": 0.89
+      },
+      "validation": "held-out",
+      "n": 877,
+      "biomarker": "PD-1 (Ventana NAT105)",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "location": "Table 2",
+        "text": " | BCCA-test | 0.825 (0.697 – 0.890) | 0.994 | 0.913 | 0.377 | 0.966 | 877 | 322 (36.7%) | 555 (63.3%) | 3.30% | 0.60% | 4.90%"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Biomarker | Group (+model) | AUC (95% CI) | NPV | Sensitivity | Specificity | Accuracy | # Patients | # Patients predicted as: (%) | % Positive patients | % Positive patients in:"
+      },
+      "context": {
+        "location": "Results › Training and testing the system",
+        "text": "The training set was further randomly divided at the patient level to five train, and validation folds and the system was then trained and validated using 5-fold cross-validation (CV)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "CNN H&E-based PD-1 predictor (low-PS vs high-PS threshold)",
+      "referenceStandard": "Pathologist annotation of Ventana NAT105 PD-1 IHC (CPS >=1%)",
+      "population": "Held-out BCCA breast cancer PD-1 test set (n = 877)",
+      "analysisUnit": "patients",
+      "threshold": "Low-PS vs high-PS threshold fixed from BCCA cross-validation",
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 0.994
+        },
+        {
+          "measure": "sensitivity",
+          "proportion": 0.913
+        },
+        {
+          "measure": "specificity",
+          "proportion": 0.377
+        },
+        {
+          "measure": "accuracy",
+          "proportion": 0.966
+        }
+      ],
+      "biomarker": "PD-1 (Ventana NAT105)",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "location": "Table 2",
+        "text": " | BCCA-test | 0.825 (0.697 – 0.890) | 0.994 | 0.913 | 0.377 | 0.966 | 877 | 322 (36.7%) | 555 (63.3%) | 3.30% | 0.60% | 4.90%"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Biomarker | Group (+model) | AUC (95% CI) | NPV | Sensitivity | Specificity | Accuracy | # Patients | # Patients predicted as: (%) | % Positive patients | % Positive patients in:"
+      },
+      "sourceConflict": {
+        "location": "Results › PD-1 prediction on the BCCA cohort",
+        "text": "Amongst patients classified as low-PS (36.7%), only 2 were designated positive by the first pathologist (NPV = 0.994, sensitivity = 0.931).",
+        "note": "Table 2 prints sensitivity as 0.913 for PD-1 BCCA-test, whereas the Results prose reports sensitivity = 0.931 (consistent with 27/29 = 0.931 given 3.30% positive in 877 patients)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "CNN H&E-based PD-1 predictor (concordant subset)",
+      "predictionTask": "Prediction of binary PD-1 IHC status (Ventana NAT105, CPS >=1%) from H&E-stained TMA images after removing 2 discordant low-PS positive cases",
+      "evaluationPopulation": "Held-out BCCA breast cancer PD-1 test set excluding 2 pathologist-discordant low-PS cases (BCCA-test-con)",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.875,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.808,
+        "upper": 0.92
+      },
+      "validation": "held-out",
+      "n": 875,
+      "biomarker": "PD-1 (Ventana NAT105)",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "location": "Table 2",
+        "text": " | BCCA-test-con | 0.875 (0.808 – 0.920) | 1.000 | 1.000 | 0.377 | 0.968 | 875 | 320 (36.6%) | 555 (63.4%) | 3.10% | 0.00% | 4.90%"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Biomarker | Group (+model) | AUC (95% CI) | NPV | Sensitivity | Specificity | Accuracy | # Patients | # Patients predicted as: (%) | % Positive patients | % Positive patients in:"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "CNN H&E-based PD-1 predictor (low-PS vs high-PS threshold, concordant subset)",
+      "referenceStandard": "Pathologist annotation of Ventana NAT105 PD-1 IHC (CPS >=1%) excluding 2 discordant low-PS positive cases",
+      "population": "Held-out BCCA breast cancer PD-1 test set excluding 2 pathologist-discordant low-PS cases (BCCA-test-con, n = 875)",
+      "analysisUnit": "patients",
+      "threshold": "Low-PS vs high-PS threshold fixed from BCCA cross-validation",
+      "validation": "held-out",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "proportion": 1
+        },
+        {
+          "measure": "sensitivity",
+          "proportion": 1
+        },
+        {
+          "measure": "specificity",
+          "proportion": 0.377
+        },
+        {
+          "measure": "accuracy",
+          "proportion": 0.968
+        }
+      ],
+      "biomarker": "PD-1 (Ventana NAT105)",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "location": "Table 2",
+        "text": " | BCCA-test-con | 0.875 (0.808 – 0.920) | 1.000 | 1.000 | 0.377 | 0.968 | 875 | 320 (36.6%) | 555 (63.4%) | 3.10% | 0.00% | 4.90%"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": "Biomarker | Group (+model) | AUC (95% CI) | NPV | Sensitivity | Specificity | Accuracy | # Patients | # Patients predicted as: (%) | % Positive patients | % Positive patients in:"
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "L1-regularized logistic regression combining AI score and 19 molecular biomarkers",
+      "predictionTask": "Prediction of binary PD-L1 IHC status (Ventana SP142, IC >=1%) using AI prediction score plus 19 molecular biomarkers",
+      "evaluationPopulation": "Held-out BCCA breast cancer test set",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.928,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.897,
+        "upper": 0.946
+      },
+      "validation": "held-out",
+      "development": {
+        "selection": "lasso",
+        "predictors": [
+          "AI score",
+          "19 additional molecular biomarkers"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.006,
+        "relation": "equal",
+        "sidedness": "one-sided"
+      },
+      "biomarker": "PD-L1 (Ventana SP142)",
+      "reader": "automated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "location": "Results › Data interpretation by feature space visualization",
+        "text": "The overall AUC performance for PD-L1 prediction using both the AI score and all biomarkers was 0.928 (95% CI: 0.897–0.946). The addition of biomarkers to the analysis has significantly increased the AUC (P = 0.006)."
+      },
+      "context": {
+        "location": "Methods › Statistical analysis",
+        "text": "P < 0.05 with a 1-tailed hypothesis test indicated statistical significance."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "Pathologist 1 PD-L1 status (Ventana SP142, IC >=1%)",
+        "Pathologist 2 PD-L1 status (Ventana SP142, IC >=1%)"
+      ],
+      "population": "External MA31 clinical trial cohort of patients with ERBB2-positive metastatic breast cancer (n = 275)",
+      "analysisUnit": "patients",
+      "coefficient": "cohen-kappa",
+      "value": 0.772,
+      "n": 275,
+      "biomarker": "PD-L1 (Ventana SP142)",
+      "reader": "central",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "location": "Results › Interobserver variability and discordant cases",
+        "text": "The Cohen’s-kappa concordance between the pathologists was 0.772."
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "Total | 250 | 25 | 275 | "
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Second expert pathologist blinded PD-L1 IHC annotation (Ventana SP142, IC >=1%)",
+      "referenceStandard": "First expert pathologist PD-L1 IHC annotation (Ventana SP142, IC >=1%)",
+      "population": "External MA31 clinical trial cohort of patients with ERBB2-positive metastatic breast cancer (n = 275)",
+      "analysisUnit": "patients",
+      "counts": {
+        "truePositive": 19,
+        "falsePositive": 6,
+        "falseNegative": 4,
+        "trueNegative": 246
+      },
+      "measures": [
+        {
+          "measure": "positive-percent-agreement",
+          "percent": 82.6,
+          "numerator": 19,
+          "denominator": 23
+        },
+        {
+          "measure": "negative-percent-agreement",
+          "percent": 97.6,
+          "numerator": 246,
+          "denominator": 252
+        }
+      ],
+      "biomarker": "PD-L1 (Ventana SP142)",
+      "reader": "central",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643479/",
+        "location": "Results › Interobserver variability and discordant cases",
+        "text": "Out of the 23 patients that were classified positive in MA31 by the first pathologist, 19 (82.6%) were classified positive by the second one as well, and the remaining 4 were classified negative, discordant from the first pathologist. Out of the 252 patients classified negative by the first pathologist, 246 (97.6%) were classified negative by the second one, and 6 (2.4%) as positive (Table 3a)."
+      }
+    }
+  ]
+}

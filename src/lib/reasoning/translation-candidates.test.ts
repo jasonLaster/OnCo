@@ -1,5 +1,7 @@
+import { translationHotspotSkips } from "@/data/reasoning/translation-hotspot-skips";
 import { argumentGraph, decisionModels, reasoningSlices } from "@/data/reasoning";
 import { translationPairSkips } from "@/data/reasoning/translation-pair-skips";
+import { envelopeGraph } from "./tumor-board";
 import { describe, expect, it } from "vitest";
 import { ArgumentGraph, type ArgumentData, type CitedResult } from "./argument";
 import type { DecisionModel } from "./decision";
@@ -431,6 +433,41 @@ describe("written pair skips", () => {
     expect(new Set(translationPairSkips.map(key)).size).toBe(translationPairSkips.length);
     expect(resolved.size).toBe(translationPairSkips.length);
     for (const entry of translationPairSkips) {
+      expect(entry.reason.trim()).not.toBe("");
+      expect(resolved.get(key(entry)), key(entry)).toBe(entry.reason);
+    }
+  });
+});
+
+describe("written hotspot skips", () => {
+  it("applies a review only to the named axis when a source names it", () => {
+    const { data, results, models } = buildFixture();
+    const skip = translationHotspotSkips[0]!;
+    data.claims[0]!.id = skip.premiseClaimId;
+    models[0]!.options[0]!.argumentsFor[0]!.claim = skip.premiseClaimId;
+    const census = () => discoverTranslationCandidates(new ArgumentGraph(data, results), models);
+    const report = census();
+    expect(report.envelopeHotspots.find(h => h.criterion === skip.criterion))
+      .toMatchObject({ triage: "written-skip", skipReason: skip.reason });
+    expect(report.summary.envelopeHotspotsWrittenSkip).toBe(1);
+    expect(report.summary.envelopeHotspotsNoAxisQuote).toBe(0);
+    expect(report.summary.envelopeHotspotsOpen).toBe(4);
+
+    data.cohorts[0]!.envelope!.sources = [{ ...quote, text: "Stage III disease." }];
+    const unquoted = census().envelopeHotspots.find(h => h.criterion === skip.criterion);
+    expect(unquoted?.triage).toBe("no-axis-quote");
+    expect(unquoted?.skipReason).toBeUndefined();
+  });
+
+  it("resolves every unique, explained review to an otherwise open hotspot", () => {
+    const g = argumentGraph();
+    const report = discoverTranslationCandidates(g, decisionModels, { envelopeGraph: envelopeGraph(g) });
+    const key = ({ premiseClaimId, criterion }: { premiseClaimId: string; criterion: string }) =>
+      JSON.stringify([premiseClaimId, criterion]);
+    const resolved = new Map(report.envelopeHotspots.filter(h => h.triage === "written-skip")
+      .map(h => [key(h), h.skipReason]));
+    expect(new Set(translationHotspotSkips.map(key)).size).toBe(translationHotspotSkips.length);
+    for (const entry of translationHotspotSkips) {
       expect(entry.reason.trim()).not.toBe("");
       expect(resolved.get(key(entry)), key(entry)).toBe(entry.reason);
     }

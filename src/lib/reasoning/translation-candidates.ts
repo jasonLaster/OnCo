@@ -1,3 +1,4 @@
+import { translationHotspotSkips } from "@/data/reasoning/translation-hotspot-skips";
 import { translationPairSkips } from "@/data/reasoning/translation-pair-skips";
 import type { ArgumentGraph, Claim, Endpoint } from "./argument";
 import type { DecisionModel, DecisionOption } from "./decision";
@@ -113,12 +114,17 @@ export type EnvelopeHotspotCandidate = {
   /**
    * "no-axis-quote": none of the envelope's quoted protocol sources names this exclusion (for example a
    * CNS flag whose only wording is "metastatic disease" or "M0"), so a translation claim would have to stretch
-   * a quote. Null when at least one source states the axis.
+   * a quote. "written-skip" records a reviewer’s reason. Null means the hotspot remains open.
    */
   triage: HotspotTriage | null;
+  skipReason?: string;
 };
 
-export type HotspotTriage = "no-axis-quote";
+export type HotspotTriage = "no-axis-quote" | "written-skip";
+
+const writtenHotspotSkips = new Map(
+  translationHotspotSkips.map(({ premiseClaimId, criterion, reason }) => [`${premiseClaimId}|${criterion}`, reason]),
+);
 
 const AXIS_QUOTE: Record<EnvelopeCriterion, RegExp> = {
   ecog: /ECOG|performance (status|score)|Zubrod|WHO\b|Karnofsky|\bPS\b/i,
@@ -183,8 +189,9 @@ export type TranslationDiscoveryReport = {
     competingOptionPairsProcessOption: number;
     competingOptionPairsNoLeadEvidence: number;
     envelopeHotspots: number;
-    /** Hotspots whose protocol sources name the axis: the ones a translation claim can close. */
+    /** Hotspots with a source naming the axis and no written skip. */
     envelopeHotspotsOpen: number;
+    envelopeHotspotsWrittenSkip: number;
     envelopeHotspotsNoAxisQuote: number;
     envelopeHotspotsByCriterion: Record<EnvelopeCriterion, number>;
     anchoredIndirectPairs: number;
@@ -609,6 +616,8 @@ export function discoverTranslationCandidates(
       const dedupeKey = `${c.id}|${axis.criterion}`;
       if (seenHotspot.has(dedupeKey)) continue;
       seenHotspot.add(dedupeKey);
+      const namesAxis = envelopeSourceNamesAxis(axis.criterion, chosenEnv.sources);
+      const skipReason = namesAxis ? writtenHotspotSkips.get(dedupeKey) : undefined;
 
       envelopeHotspots.push({
         slice: s,
@@ -627,7 +636,8 @@ export function discoverTranslationCandidates(
         protocolBound: axis.protocolBound,
         ...(axis.enrolledNote ? { enrolledNote: axis.enrolledNote } : {}),
         sourcesCount: chosenEnv.sources.length,
-        triage: envelopeSourceNamesAxis(axis.criterion, chosenEnv.sources) ? null : "no-axis-quote",
+        triage: !namesAxis ? "no-axis-quote" : skipReason ? "written-skip" : null,
+        ...(skipReason ? { skipReason } : {}),
       });
     }
   }
@@ -807,8 +817,9 @@ export function discoverTranslationCandidates(
       competingOptionPairsProcessOption: competingOptionPairs.filter(x => x.triage === "process-option").length,
       competingOptionPairsNoLeadEvidence: competingOptionPairs.filter(x => x.triage === "no-lead-evidence").length,
       envelopeHotspots: envelopeHotspots.length,
-      envelopeHotspotsOpen: envelopeHotspots.filter(h => !h.triage).length,
-      envelopeHotspotsNoAxisQuote: envelopeHotspots.filter(h => h.triage).length,
+      envelopeHotspotsOpen: envelopeHotspots.filter(h => h.triage === null).length,
+      envelopeHotspotsWrittenSkip: envelopeHotspots.filter(h => h.triage === "written-skip").length,
+      envelopeHotspotsNoAxisQuote: envelopeHotspots.filter(h => h.triage === "no-axis-quote").length,
       envelopeHotspotsByCriterion,
       anchoredIndirectPairs: anchoredIndirectPairs.length,
       emptyComparatorRandomizedHrs: totalEmptyComparator,

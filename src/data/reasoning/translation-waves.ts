@@ -5,6 +5,7 @@ import { translationWave3 } from "./translation-wave-3-2026-12";
 import { translationWave4 } from "./translation-wave-4-2026-12";
 import { translationWave5cHaem } from "./translation-wave-5c-haem-2026-12";
 import { translationWave5dGuGyn } from "./translation-wave-5d-gu-gyn-2026-12";
+import { translationWave5bGi } from "./translation-wave-5b-gi-2026-12";
 
 /**
  * Append-only registry of typed translation waves overlaid onto materialized Convex slices
@@ -17,4 +18,5 @@ export const TRANSLATION_WAVES: readonly TranslationWave[] = [
   translationWave4,
   translationWave5cHaem,
   translationWave5dGuGyn,
+  translationWave5bGi,
 ];

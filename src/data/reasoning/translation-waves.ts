@@ -1,5 +1,8 @@
 import type { TranslationWave } from "@/lib/reasoning/translation-wave";
 import { translationWave1Pilot } from "./translation-wave-1-pilot-2026-12";
+import { translationWave2 } from "./translation-wave-2-2026-12";
+import { translationWave3 } from "./translation-wave-3-2026-12";
+import { translationWave4 } from "./translation-wave-4-2026-12";
 
 /**
  * Append-only registry of typed translation waves overlaid onto materialized Convex slices
@@ -7,4 +10,7 @@ import { translationWave1Pilot } from "./translation-wave-1-pilot-2026-12";
  */
 export const TRANSLATION_WAVES: readonly TranslationWave[] = [
   translationWave1Pilot,
+  translationWave2,
+  translationWave3,
+  translationWave4,
 ];

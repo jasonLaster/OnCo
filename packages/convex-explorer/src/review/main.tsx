@@ -31,6 +31,7 @@ import {
   groupOtherSuites,
   holdout,
   parseRunFilter,
+  pickExampleRun,
   reportUrl,
   resolveLegacyEvalRedirect,
   runArmSummary,
@@ -395,16 +396,18 @@ function Loading() {
 
 function Study({
   report,
+  runKey,
   path,
   q,
   change,
 }: {
   report?: EditorialReport;
+  runKey?: string;
   path: string;
   q: URLSearchParams;
   change: (url: string) => void;
 }) {
-  const key = report ? report.runKey : path.slice("/evals/".length);
+  const key = runKey ?? (report ? report.runKey : path.slice("/evals/".length));
   const id = q.get("case") || undefined;
   const receipt = useReceipt(key);
   const selected = useReceipt(key, id);
@@ -497,6 +500,36 @@ function Study({
   );
 }
 
+function Examples({ q, change }: { q: URLSearchParams; change: (url: string) => void }) {
+  const history = useQuery(evals.history, { suite: "agent-ablation", paginationOpts: { numItems: 60, cursor: null } });
+  const run = history && pickExampleRun(history.page);
+  if (history === undefined) return <Loading />;
+  if (!run)
+    return (
+      <div className="intro">
+        <h1>No finished chart run yet</h1>
+        <a href="/evals">Browse all runs</a>
+      </div>
+    );
+  return (
+    <>
+      <div className="intro">
+        <div className="kicker">Worked examples</div>
+        <h1>How an agent uses OnCo on a patient chart</h1>
+        <p>
+          Synthetic charts, the question each patient asked, the exact prompt, every tool set’s answer and every tool
+          call behind the OnCo graph answer. This page always shows the latest finished run, including its misses. To
+          give your own agent the same tools, see <a href="/#getting-started">Getting started</a>.
+        </p>
+        <p>
+          Latest run: {run.mode} · {date(run.at)} · <a href={runUrl(run.key)}>full run</a>
+        </p>
+      </div>
+      <Study key={run.key + "/" + q.get("case")} runKey={run.key} path="/evals/examples" q={q} change={change} />
+    </>
+  );
+}
+
 function App() {
   const [dark, toggleDark] = useTheme();
   const [url, set] = useState(() => {
@@ -511,6 +544,7 @@ function App() {
   const id = url.searchParams.get("case");
   const isRunsArchive = path === "/evals" || path === "/evals/runs";
   const isReportsIndex = path === "/evals/reports";
+  const isExamples = path === "/evals/examples";
   const reportSlug = path.startsWith("/evals/reports/") ? path.slice("/evals/reports/".length) : undefined;
   const activeReport = reportSlug ? findEditorialReport(reportSlug) : undefined;
 
@@ -620,6 +654,8 @@ function App() {
       <main tabIndex={-1}>
         {isRunsArchive ? (
           <Archive q={url.searchParams} replace={replace} />
+        ) : isExamples ? (
+          <Examples q={url.searchParams} change={change} />
         ) : isReportsIndex ? (
           <ReportsIndex />
         ) : reportSlug && !activeReport ? (

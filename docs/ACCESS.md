@@ -56,6 +56,22 @@ claude mcp add onco -- npx -y onco-mcp
 
 The `ask` tool and `onco ask` run the site's deterministic pipeline (`src/lib/ask-pipeline.ts`), bundled in at build time over `search.json`, `embeddings.json`, `ask-index.json` and `entities/<id>.json`, so the three surfaces give the same cited answer for the same question (the `/ask/` web page additionally loads the distilled argument-graph layer from `ask-reasoning/`). See [Ask OnCo](ASK.md) for the full pipeline.
 
+## Public agent endpoint
+
+The hosted Convex deployment serves a keyless MCP endpoint at `https://onco.jlast.io/mcp` (Streamable HTTP, JSON replies,
+stateless; the Explorer proxies it to the deployment's `.convex.site` origin). The skill an agent reads is
+`https://onco.jlast.io/skill.md`, a hosted rewrite of `.claude/skills/use-onco-graph/SKILL.md` for these tools. The landing
+page's Getting started section carries a copyable prompt, and `/evals/examples` shows the latest archived agent
+answers over synthetic patient charts with every tool call.
+
+Reads call the Explorer's public queries (`search_claims`, `get_claim`, `search_entities`, `get_entity`,
+`get_paper_results`, `search_decisions`, `get_decision`). Writes, `create_claim` and `create_decision`, save drafts in the
+`agentDrafts` table under an unguessable session id that the first write returns; `get_session` and `get_claim` read
+them back. Drafts must cite existing claims or the session's earlier drafts, cap at 60 per session, are
+never synced, reviewed or promoted, and can be read by anyone who holds the session id, so agents send public or
+synthetic details only. The endpoint exposes no generic function dispatch and no corpus writes. Code:
+`packages/convex-mirror/convex/agent.js` and `lib/agentTools.js`; test: `node --test packages/convex-mirror/test/agent.test.mjs`.
+
 ## Research with the argument graph
 
 Use the [graph skill](../.claude/skills/use-onco-graph/SKILL.md) with the

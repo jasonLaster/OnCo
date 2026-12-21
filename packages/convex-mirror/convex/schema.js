@@ -6,6 +6,7 @@ import { ingestTables } from "./ingestSchema.js";
 import { evalTables } from "./evalSchema.js";
 import { researchTables } from "./researchSchema.js";
 import { siteTables } from "./siteSchema.js";
+import { agentTables } from "./agentSchema.js";
 import * as ops from "./opsFields";
 
 // Small presence records let us check a complete edition without reading its payloads.
@@ -55,4 +56,5 @@ export default defineSchema({
   ...evalTables,
   ...researchTables,
   ...siteTables,
+  ...agentTables,
 });

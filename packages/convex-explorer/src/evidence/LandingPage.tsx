@@ -56,6 +56,7 @@ import {
 import { api, type ClaimRow, type Entity, type Evidence, type OverviewData, type Stats } from "../api";
 import { count } from "../format";
 import { ClaimsWalkthrough } from "./ClaimsWalkthrough";
+import { GettingStarted } from "./GettingStarted";
 import {
   TECHNICAL_WALKTHROUGH_URL,
   WALKTHROUGH_ENDPOINTS,
@@ -1289,6 +1290,8 @@ export function LandingPage({
           )}
         </div>
       </section>
+
+      <GettingStarted />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { anyApi, httpActionGeneric as httpAction, httpRouter } from "convex/server";
 import { evidence } from "./evidenceHttp.js";
+import { mcp, mcpGet, mcpOptions } from "./agent.js";
 
 const router = httpRouter();
 const hash = async text => {
@@ -78,4 +79,8 @@ router.route({ path: "/evals", method: "POST", handler: httpAction(async (ctx, r
   if (!["put", "register", "record", "exclude", "testRuns", "sources"].includes(op)) return new Response(null, { status: 400 });
   return Response.json(await ctx.runMutation(anyApi.evals[op], args));
 }) });
+// Public agent endpoint: Explorer reads and session drafts only. See agent.js and docs/ACCESS.md.
+router.route({ path: "/mcp", method: "POST", handler: mcp });
+router.route({ path: "/mcp", method: "GET", handler: mcpGet });
+router.route({ path: "/mcp", method: "OPTIONS", handler: mcpOptions });
 export default router;

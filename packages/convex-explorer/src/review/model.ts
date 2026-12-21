@@ -399,3 +399,12 @@ export function formatSuiteMetric(m: Metric): string {
   if (m.unit === "ms") return m.value >= 1000 ? `${(m.value / 1000).toFixed(1)}s` : `${Math.round(m.value)}ms`;
   return m.value.toLocaleString("en-US");
 }
+
+// /evals/examples shows the newest finished, unexcluded run over synthetic patient charts, so a link to it
+// needs no update after each run.
+type ExampleRow = { key: string; status: string; report?: string; cases: number; mode?: string; exclusion?: unknown };
+export function pickExampleRun<T extends ExampleRow>(rows: T[]): T | undefined {
+  return rows.find(r =>
+    r.status === "complete" && !!r.report && r.cases > 0 && !r.exclusion &&
+    /^(Complex patient charts|Patient charts)\b/.test(r.mode ?? "") && !/\bsample\b/i.test(r.mode ?? ""));
+}

@@ -1,0 +1,824 @@
+{
+  "38238771": [
+    {
+      "id": "p38238771-emory-pcr",
+      "cohort": "p38238771-emory",
+      "kind": "observed-proportion",
+      "endpoint": "Pathological complete response to neoadjuvant chemotherapy",
+      "endpointType": "surrogate",
+      "population": "Treatment-naive patients with triple-negative breast cancer in the Emory Hospital (Decatur Hospital) model development cohort with eligible pre-neoadjuvant chemotherapy H&E whole-slide biopsies",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "assessment": "Pathological response after neoadjuvant chemotherapy",
+      "groups": [
+        {
+          "group": "Emory Hospital development cohort",
+          "numerator": 51,
+          "denominator": 85
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10797728/",
+        "location": "Abstract, Methods",
+        "text": "H&E-stained WSIs of treatment-naïve biopsies from 85 patients (51 with pCR and 34 with RD) of the model development cohort and 79 patients (41 with pCR and 38 with RD) of the validation cohort"
+      }
+    },
+    {
+      "id": "p38238771-galway-pcr",
+      "cohort": "p38238771-galway",
+      "kind": "observed-proportion",
+      "endpoint": "Pathological complete response to neoadjuvant chemotherapy",
+      "endpointType": "surrogate",
+      "population": "Treatment-naive patients with triple-negative breast cancer in the University of Galway independent validation cohort with eligible pre-neoadjuvant chemotherapy H&E whole-slide biopsies",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "assessment": "Pathological response after neoadjuvant chemotherapy",
+      "groups": [
+        {
+          "group": "University of Galway validation cohort",
+          "numerator": 41,
+          "denominator": 79
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10797728/",
+        "location": "Abstract, Methods",
+        "text": "H&E-stained WSIs of treatment-naïve biopsies from 85 patients (51 with pCR and 34 with RD) of the model development cohort and 79 patients (41 with pCR and 38 with RD) of the validation cohort"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "RBF SVM classifier using top 8 spatial tumour microenvironment graph features from H&E whole-slide images",
+      "referenceStandard": "Pathological complete response versus residual disease after neoadjuvant chemotherapy",
+      "population": "Emory Hospital model development cohort of treatment-naive triple-negative breast cancer patients (n = 85: 51 pCR, 34 RD)",
+      "analysisUnit": "patients",
+      "validation": "cross-validated",
+      "reader": "automated",
+      "compartment": "whole-image",
+      "development": {
+        "selection": "machine-learning",
+        "chosenOnEvaluationData": true
+      },
+      "counts": {
+        "truePositive": 42,
+        "falsePositive": 5,
+        "falseNegative": 9,
+        "trueNegative": 29
+      },
+      "measures": [
+        {
+          "measure": "accuracy",
+          "proportion": 0.835,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.808,
+            "upper": 0.862
+          }
+        },
+        {
+          "measure": "sensitivity",
+          "proportion": 0.824,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.768,
+            "upper": 0.879
+          }
+        },
+        {
+          "measure": "specificity",
+          "proportion": 0.853,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.818,
+            "upper": 0.887
+          }
+        },
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.894,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.849,
+            "upper": 0.938
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10797728/",
+        "location": "Table 2, RBF SVM",
+        "text": "RBF SVM | 0.835 [0.808, 0.862] | 0.827 [0.786, 0.868] | 0.824 [0.768, 0.879] | 0.853 [0.818, 0.887] | 0.894 [0.849, 0.938] | 0.857 [0.823, 0.892]"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Accuracy | AUC | Sensitivity | Specificity | Precision | F1"
+      },
+      "context": {
+        "location": "Results, Spatial TME features of paired histology classes predict NAC response",
+        "text": "Out of 51 cases, 42 were correctly predicted as pCR. Twenty-nine out of 34 patients were correctly predicted as RD (Fig. 6A). The FP and FN groups included five and nine misclassified patients, respectively, resulting in a specificity of 85.29% and sensitivity of 82.35% (Fig. 6A)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "RBF SVM classifier using top 8 spatial tumour microenvironment graph features from H&E whole-slide images",
+      "predictionTask": "Pathological complete response versus residual disease after neoadjuvant chemotherapy in triple-negative breast cancer",
+      "evaluationPopulation": "Emory Hospital model development cohort of treatment-naive triple-negative breast cancer patients (n = 85: 51 pCR, 34 RD)",
+      "evaluationUnit": "patient",
+      "metric": "auroc",
+      "auroc": 0.827,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.786,
+        "upper": 0.868
+      },
+      "validation": "cross-validated",
+      "n": 85,
+      "reader": "automated",
+      "compartment": "whole-image",
+      "development": {
+        "selection": "machine-learning",
+        "chosenOnEvaluationData": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10797728/",
+        "location": "Table 2, RBF SVM",
+        "text": "RBF SVM | 0.835 [0.808, 0.862] | 0.827 [0.786, 0.868] | 0.824 [0.768, 0.879] | 0.853 [0.818, 0.887] | 0.894 [0.849, 0.938] | 0.857 [0.823, 0.892]"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Accuracy | AUC | Sensitivity | Specificity | Precision | F1"
+      },
+      "context": {
+        "location": "Methods, Study population; Table 2 footnote",
+        "text": "After this screening process, the final sample sizes of the model development and validation cohorts for prediction analyses were 85 and 79, respectively [19]. … The average and 95% confidence interval of accuracy, AUC, sensitivity, specificity, precision, and F1-Score are presented for each model by a leave-one-out cross-validation strategy"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "1NN classifier using spatial tumour microenvironment graph features from H&E whole-slide images",
+      "referenceStandard": "Pathological complete response versus residual disease after neoadjuvant chemotherapy",
+      "population": "Emory Hospital model development cohort of treatment-naive triple-negative breast cancer patients (n = 85: 51 pCR, 34 RD)",
+      "analysisUnit": "patients",
+      "validation": "cross-validated",
+      "reader": "automated",
+      "compartment": "whole-image",
+      "measures": [
+        {
+          "measure": "accuracy",
+          "proportion": 0.729,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.703,
+            "upper": 0.756
+          }
+        },
+        {
+          "measure": "sensitivity",
+          "proportion": 0.745,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.693,
+            "upper": 0.797
+          }
+        },
+        {
+          "measure": "specificity",
+          "proportion": 0.706,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.676,
+            "upper": 0.736
+          }
+        },
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.792,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.755,
+            "upper": 0.828
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10797728/",
+        "location": "Table 2, 1NN",
+        "text": "1NN | 0.729 [0.703, 0.756] | 0.735 [0.690, 0.779] | 0.745 [0.693, 0.797] | 0.706 [0.676, 0.736] | 0.792 [0.755, 0.828] | 0.768 [0.747, 0.788]"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Accuracy | AUC | Sensitivity | Specificity | Precision | F1"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "The average and 95% confidence interval of accuracy, AUC, sensitivity, specificity, precision, and F1-Score are presented for each model by a leave-one-out cross-validation strategy"
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "1NN classifier using spatial tumour microenvironment graph features from H&E whole-slide images",
+      "predictionTask": "Pathological complete response versus residual disease after neoadjuvant chemotherapy in triple-negative breast cancer",
+      "evaluationPopulation": "Emory Hospital model development cohort of treatment-naive triple-negative breast cancer patients (n = 85: 51 pCR, 34 RD)",
+      "evaluationUnit": "patient",
+      "metric": "auroc",
+      "auroc": 0.735,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.69,
+        "upper": 0.779
+      },
+      "validation": "cross-validated",
+      "n": 85,
+      "reader": "automated",
+      "compartment": "whole-image",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10797728/",
+        "location": "Table 2, 1NN",
+        "text": "1NN | 0.729 [0.703, 0.756] | 0.735 [0.690, 0.779] | 0.745 [0.693, 0.797] | 0.706 [0.676, 0.736] | 0.792 [0.755, 0.828] | 0.768 [0.747, 0.788]"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Accuracy | AUC | Sensitivity | Specificity | Precision | F1"
+      },
+      "context": {
+        "location": "Methods, Study population; Table 2 footnote",
+        "text": "After this screening process, the final sample sizes of the model development and validation cohorts for prediction analyses were 85 and 79, respectively [19]. … The average and 95% confidence interval of accuracy, AUC, sensitivity, specificity, precision, and F1-Score are presented for each model by a leave-one-out cross-validation strategy"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Linear SVM classifier using spatial tumour microenvironment graph features from H&E whole-slide images",
+      "referenceStandard": "Pathological complete response versus residual disease after neoadjuvant chemotherapy",
+      "population": "Emory Hospital model development cohort of treatment-naive triple-negative breast cancer patients (n = 85: 51 pCR, 34 RD)",
+      "analysisUnit": "patients",
+      "validation": "cross-validated",
+      "reader": "automated",
+      "compartment": "whole-image",
+      "measures": [
+        {
+          "measure": "accuracy",
+          "proportion": 0.624,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.586,
+            "upper": 0.66
+          }
+        },
+        {
+          "measure": "sensitivity",
+          "proportion": 0.49,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.425,
+            "upper": 0.555
+          }
+        },
+        {
+          "measure": "specificity",
+          "proportion": 0.824,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.801,
+            "upper": 0.846
+          }
+        },
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.806,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.774,
+            "upper": 0.839
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10797728/",
+        "location": "Table 2, Linear SVM",
+        "text": "Linear SVM | 0.624 [0.586, 0.660] | 0.709 [0.654, 0.764] | 0.490 [0.425, 0.555] | 0.824 [0.801, 0.846] | 0.806 [0.774, 0.839] | 0.610 [0.581, 0.638]"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Accuracy | AUC | Sensitivity | Specificity | Precision | F1"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "The average and 95% confidence interval of accuracy, AUC, sensitivity, specificity, precision, and F1-Score are presented for each model by a leave-one-out cross-validation strategy"
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Linear SVM classifier using spatial tumour microenvironment graph features from H&E whole-slide images",
+      "predictionTask": "Pathological complete response versus residual disease after neoadjuvant chemotherapy in triple-negative breast cancer",
+      "evaluationPopulation": "Emory Hospital model development cohort of treatment-naive triple-negative breast cancer patients (n = 85: 51 pCR, 34 RD)",
+      "evaluationUnit": "patient",
+      "metric": "auroc",
+      "auroc": 0.709,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.654,
+        "upper": 0.764
+      },
+      "validation": "cross-validated",
+      "n": 85,
+      "reader": "automated",
+      "compartment": "whole-image",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10797728/",
+        "location": "Table 2, Linear SVM",
+        "text": "Linear SVM | 0.624 [0.586, 0.660] | 0.709 [0.654, 0.764] | 0.490 [0.425, 0.555] | 0.824 [0.801, 0.846] | 0.806 [0.774, 0.839] | 0.610 [0.581, 0.638]"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Accuracy | AUC | Sensitivity | Specificity | Precision | F1"
+      },
+      "context": {
+        "location": "Methods, Study population; Table 2 footnote",
+        "text": "After this screening process, the final sample sizes of the model development and validation cohorts for prediction analyses were 85 and 79, respectively [19]. … The average and 95% confidence interval of accuracy, AUC, sensitivity, specificity, precision, and F1-Score are presented for each model by a leave-one-out cross-validation strategy"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "EnsembleTree RUSBoost classifier using spatial tumour microenvironment graph features from H&E whole-slide images",
+      "referenceStandard": "Pathological complete response versus residual disease after neoadjuvant chemotherapy",
+      "population": "Emory Hospital model development cohort of treatment-naive triple-negative breast cancer patients (n = 85: 51 pCR, 34 RD)",
+      "analysisUnit": "patients",
+      "validation": "cross-validated",
+      "reader": "automated",
+      "compartment": "whole-image",
+      "measures": [
+        {
+          "measure": "accuracy",
+          "proportion": 0.706,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.686,
+            "upper": 0.725
+          }
+        },
+        {
+          "measure": "sensitivity",
+          "proportion": 0.784,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.735,
+            "upper": 0.833
+          }
+        },
+        {
+          "measure": "specificity",
+          "proportion": 0.588,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.566,
+            "upper": 0.611
+          }
+        },
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.741,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.705,
+            "upper": 0.777
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10797728/",
+        "location": "Table 2, EnsembleTree RUSBoost",
+        "text": "EnsembleTree RUSBoost | 0.706 [0.686, 0.725] | 0.681 [0.648, 0.714] | 0.784 [0.735, 0.833] | 0.588 [0.566, 0.611] | 0.741 [0.705, 0.777] | 0.762 [0.740, 0.784]"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Accuracy | AUC | Sensitivity | Specificity | Precision | F1"
+      },
+      "context": {
+        "location": "Table 2 footnote",
+        "text": "The average and 95% confidence interval of accuracy, AUC, sensitivity, specificity, precision, and F1-Score are presented for each model by a leave-one-out cross-validation strategy"
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "EnsembleTree RUSBoost classifier using spatial tumour microenvironment graph features from H&E whole-slide images",
+      "predictionTask": "Pathological complete response versus residual disease after neoadjuvant chemotherapy in triple-negative breast cancer",
+      "evaluationPopulation": "Emory Hospital model development cohort of treatment-naive triple-negative breast cancer patients (n = 85: 51 pCR, 34 RD)",
+      "evaluationUnit": "patient",
+      "metric": "auroc",
+      "auroc": 0.681,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.648,
+        "upper": 0.714
+      },
+      "validation": "cross-validated",
+      "n": 85,
+      "reader": "automated",
+      "compartment": "whole-image",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10797728/",
+        "location": "Table 2, EnsembleTree RUSBoost",
+        "text": "EnsembleTree RUSBoost | 0.706 [0.686, 0.725] | 0.681 [0.648, 0.714] | 0.784 [0.735, 0.833] | 0.588 [0.566, 0.611] | 0.741 [0.705, 0.777] | 0.762 [0.740, 0.784]"
+      },
+      "contextHeader": {
+        "location": "Table 2",
+        "text": " | Accuracy | AUC | Sensitivity | Specificity | Precision | F1"
+      },
+      "context": {
+        "location": "Methods, Study population; Table 2 footnote",
+        "text": "After this screening process, the final sample sizes of the model development and validation cohorts for prediction analyses were 85 and 79, respectively [19]. … The average and 95% confidence interval of accuracy, AUC, sensitivity, specificity, precision, and F1-Score are presented for each model by a leave-one-out cross-validation strategy"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "RBF SVM classifier using top 8 spatial tumour microenvironment graph features from H&E whole-slide images",
+      "referenceStandard": "Pathological complete response versus residual disease after neoadjuvant chemotherapy",
+      "population": "University of Galway independent validation cohort of treatment-naive triple-negative breast cancer patients (n = 79: 41 pCR, 38 RD)",
+      "analysisUnit": "patients",
+      "validation": "external",
+      "reader": "automated",
+      "compartment": "whole-image",
+      "counts": {
+        "truePositive": 33,
+        "falsePositive": 7,
+        "falseNegative": 8,
+        "trueNegative": 31
+      },
+      "measures": [
+        {
+          "measure": "accuracy",
+          "proportion": 0.81,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.783,
+            "upper": 0.837
+          }
+        },
+        {
+          "measure": "sensitivity",
+          "proportion": 0.805,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.749,
+            "upper": 0.86
+          }
+        },
+        {
+          "measure": "specificity",
+          "proportion": 0.816,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.779,
+            "upper": 0.853
+          }
+        },
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.825,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.787,
+            "upper": 0.863
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10797728/",
+        "location": "Table 3, RBF SVM",
+        "text": "RBF SVM | 0.810 [0.783, 0.837] | 0.832 [0.792, 0.873] | 0.805 [0.749, 0.860] | 0.816 [0.779, 0.853] | 0.825 [0.787, 0.863] | 0.815 [0.786, 0.844]"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Accuracy | AUC | Sensitivity | Specificity | Precision | F1"
+      },
+      "context": {
+        "location": "Results, Validating the NAC response prediction performance in an independent cohort",
+        "text": "The positive and negative group included 41 and 38 patients, respectively. Our prediction method correctly predicted 33 and 31 patients from the positive and negative groups, respectively, with a prediction accuracy of 81.01%. The FP and FN groups included seven and eight misclassified patients, respectively, resulting in a specificity of 81.58% and sensitivity of 80.49% (Fig. 7A)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "RBF SVM classifier using top 8 spatial tumour microenvironment graph features from H&E whole-slide images",
+      "predictionTask": "Pathological complete response versus residual disease after neoadjuvant chemotherapy in triple-negative breast cancer",
+      "evaluationPopulation": "University of Galway independent validation cohort of treatment-naive triple-negative breast cancer patients (n = 79: 41 pCR, 38 RD)",
+      "evaluationUnit": "patient",
+      "metric": "auroc",
+      "auroc": 0.832,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.792,
+        "upper": 0.873
+      },
+      "validation": "external",
+      "n": 79,
+      "reader": "automated",
+      "compartment": "whole-image",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10797728/",
+        "location": "Table 3, RBF SVM",
+        "text": "RBF SVM | 0.810 [0.783, 0.837] | 0.832 [0.792, 0.873] | 0.805 [0.749, 0.860] | 0.816 [0.779, 0.853] | 0.825 [0.787, 0.863] | 0.815 [0.786, 0.844]"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Accuracy | AUC | Sensitivity | Specificity | Precision | F1"
+      },
+      "context": {
+        "location": "Results, Validating the NAC response prediction performance in an independent cohort; Table 3 footnote",
+        "text": "We validated the prediction performance of the pipeline in an independent cohort consisting of 79 WSIs. … The average and 95% confidence interval of accuracy, AUC, sensitivity, specificity, precision, and F1-Score are presented for each model by a leave-one-out cross-validation strategy"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "1NN classifier using spatial tumour microenvironment graph features from H&E whole-slide images",
+      "referenceStandard": "Pathological complete response versus residual disease after neoadjuvant chemotherapy",
+      "population": "University of Galway independent validation cohort of treatment-naive triple-negative breast cancer patients (n = 79: 41 pCR, 38 RD)",
+      "analysisUnit": "patients",
+      "validation": "external",
+      "reader": "automated",
+      "compartment": "whole-image",
+      "measures": [
+        {
+          "measure": "accuracy",
+          "proportion": 0.684,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.645,
+            "upper": 0.717
+          }
+        },
+        {
+          "measure": "sensitivity",
+          "proportion": 0.585,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.522,
+            "upper": 0.648
+          }
+        },
+        {
+          "measure": "specificity",
+          "proportion": 0.789,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.765,
+            "upper": 0.814
+          }
+        },
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.75,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.712,
+            "upper": 0.788
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10797728/",
+        "location": "Table 3, 1NN",
+        "text": "1NN | 0.684 [0.645, 0.717] | 0.671 [0.524, 0.824] | 0.585 [0.522, 0.648] | 0.789 [0.765, 0.814] | 0.75 [0.712, 0.788] | 0.653 [0.619, 0.696]"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Accuracy | AUC | Sensitivity | Specificity | Precision | F1"
+      },
+      "context": {
+        "location": "Table 3 footnote",
+        "text": "The average and 95% confidence interval of accuracy, AUC, sensitivity, specificity, precision, and F1-Score are presented for each model by a leave-one-out cross-validation strategy"
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "1NN classifier using spatial tumour microenvironment graph features from H&E whole-slide images",
+      "predictionTask": "Pathological complete response versus residual disease after neoadjuvant chemotherapy in triple-negative breast cancer",
+      "evaluationPopulation": "University of Galway independent validation cohort of treatment-naive triple-negative breast cancer patients (n = 79: 41 pCR, 38 RD)",
+      "evaluationUnit": "patient",
+      "metric": "auroc",
+      "auroc": 0.671,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.524,
+        "upper": 0.824
+      },
+      "validation": "external",
+      "n": 79,
+      "reader": "automated",
+      "compartment": "whole-image",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10797728/",
+        "location": "Table 3, 1NN",
+        "text": "1NN | 0.684 [0.645, 0.717] | 0.671 [0.524, 0.824] | 0.585 [0.522, 0.648] | 0.789 [0.765, 0.814] | 0.75 [0.712, 0.788] | 0.653 [0.619, 0.696]"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Accuracy | AUC | Sensitivity | Specificity | Precision | F1"
+      },
+      "context": {
+        "location": "Results, Validating the NAC response prediction performance in an independent cohort; Table 3 footnote",
+        "text": "We validated the prediction performance of the pipeline in an independent cohort consisting of 79 WSIs. … The average and 95% confidence interval of accuracy, AUC, sensitivity, specificity, precision, and F1-Score are presented for each model by a leave-one-out cross-validation strategy"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Linear SVM classifier using spatial tumour microenvironment graph features from H&E whole-slide images",
+      "referenceStandard": "Pathological complete response versus residual disease after neoadjuvant chemotherapy",
+      "population": "University of Galway independent validation cohort of treatment-naive triple-negative breast cancer patients (n = 79: 41 pCR, 38 RD)",
+      "analysisUnit": "patients",
+      "validation": "external",
+      "reader": "automated",
+      "compartment": "whole-image",
+      "measures": [
+        {
+          "measure": "accuracy",
+          "proportion": 0.608,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.572,
+            "upper": 0.643
+          }
+        },
+        {
+          "measure": "sensitivity",
+          "proportion": 0.488,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.428,
+            "upper": 0.548
+          }
+        },
+        {
+          "measure": "specificity",
+          "proportion": 0.737,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.707,
+            "upper": 0.766
+          }
+        },
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.667,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.643,
+            "upper": 0.69
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10797728/",
+        "location": "Table 3, Linear SVM",
+        "text": "Linear SVM | 0.608 [0.572, 0.643] | 0.617 [0.574, 0.660] | 0.488 [0.428, 0.548] | 0.737 [0.707, 0.766] | 0.667 [0.643, 0.690] | 0.563 [0.542, 0.585]"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Accuracy | AUC | Sensitivity | Specificity | Precision | F1"
+      },
+      "context": {
+        "location": "Table 3 footnote",
+        "text": "The average and 95% confidence interval of accuracy, AUC, sensitivity, specificity, precision, and F1-Score are presented for each model by a leave-one-out cross-validation strategy"
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Linear SVM classifier using spatial tumour microenvironment graph features from H&E whole-slide images",
+      "predictionTask": "Pathological complete response versus residual disease after neoadjuvant chemotherapy in triple-negative breast cancer",
+      "evaluationPopulation": "University of Galway independent validation cohort of treatment-naive triple-negative breast cancer patients (n = 79: 41 pCR, 38 RD)",
+      "evaluationUnit": "patient",
+      "metric": "auroc",
+      "auroc": 0.617,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.574,
+        "upper": 0.66
+      },
+      "validation": "external",
+      "n": 79,
+      "reader": "automated",
+      "compartment": "whole-image",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10797728/",
+        "location": "Table 3, Linear SVM",
+        "text": "Linear SVM | 0.608 [0.572, 0.643] | 0.617 [0.574, 0.660] | 0.488 [0.428, 0.548] | 0.737 [0.707, 0.766] | 0.667 [0.643, 0.690] | 0.563 [0.542, 0.585]"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Accuracy | AUC | Sensitivity | Specificity | Precision | F1"
+      },
+      "context": {
+        "location": "Results, Validating the NAC response prediction performance in an independent cohort; Table 3 footnote",
+        "text": "We validated the prediction performance of the pipeline in an independent cohort consisting of 79 WSIs. … The average and 95% confidence interval of accuracy, AUC, sensitivity, specificity, precision, and F1-Score are presented for each model by a leave-one-out cross-validation strategy"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "EnsembleTree RUSBoost classifier using spatial tumour microenvironment graph features from H&E whole-slide images",
+      "referenceStandard": "Pathological complete response versus residual disease after neoadjuvant chemotherapy",
+      "population": "University of Galway independent validation cohort of treatment-naive triple-negative breast cancer patients (n = 79: 41 pCR, 38 RD)",
+      "analysisUnit": "patients",
+      "validation": "external",
+      "reader": "automated",
+      "compartment": "whole-image",
+      "measures": [
+        {
+          "measure": "accuracy",
+          "proportion": 0.671,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.643,
+            "upper": 0.699
+          }
+        },
+        {
+          "measure": "sensitivity",
+          "proportion": 0.683,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.625,
+            "upper": 0.741
+          }
+        },
+        {
+          "measure": "specificity",
+          "proportion": 0.658,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.622,
+            "upper": 0.694
+          }
+        },
+        {
+          "measure": "positive-predictive-value",
+          "proportion": 0.683,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.645,
+            "upper": 0.721
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10797728/",
+        "location": "Table 3, EnsembleTree RUSBoost",
+        "text": "EnsembleTree RUSBoost | 0.671 [0.643, 0.699] | 0.691 [0.654, 0.727] | 0.683 [0.625, 0.741] | 0.658 [0.622, 0.694] | 0.683 [0.645, 0.721] | 0.683 [0.652, 0.714]"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Accuracy | AUC | Sensitivity | Specificity | Precision | F1"
+      },
+      "context": {
+        "location": "Table 3 footnote",
+        "text": "The average and 95% confidence interval of accuracy, AUC, sensitivity, specificity, precision, and F1-Score are presented for each model by a leave-one-out cross-validation strategy"
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "EnsembleTree RUSBoost classifier using spatial tumour microenvironment graph features from H&E whole-slide images",
+      "predictionTask": "Pathological complete response versus residual disease after neoadjuvant chemotherapy in triple-negative breast cancer",
+      "evaluationPopulation": "University of Galway independent validation cohort of treatment-naive triple-negative breast cancer patients (n = 79: 41 pCR, 38 RD)",
+      "evaluationUnit": "patient",
+      "metric": "auroc",
+      "auroc": 0.691,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.654,
+        "upper": 0.727
+      },
+      "validation": "external",
+      "n": 79,
+      "reader": "automated",
+      "compartment": "whole-image",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10797728/",
+        "location": "Table 3, EnsembleTree RUSBoost",
+        "text": "EnsembleTree RUSBoost | 0.671 [0.643, 0.699] | 0.691 [0.654, 0.727] | 0.683 [0.625, 0.741] | 0.658 [0.622, 0.694] | 0.683 [0.645, 0.721] | 0.683 [0.652, 0.714]"
+      },
+      "contextHeader": {
+        "location": "Table 3",
+        "text": " | Accuracy | AUC | Sensitivity | Specificity | Precision | F1"
+      },
+      "context": {
+        "location": "Results, Validating the NAC response prediction performance in an independent cohort; Table 3 footnote",
+        "text": "We validated the prediction performance of the pipeline in an independent cohort consisting of 79 WSIs. … The average and 95% confidence interval of accuracy, AUC, sensitivity, specificity, precision, and F1-Score are presented for each model by a leave-one-out cross-validation strategy"
+      }
+    }
+  ]
+}

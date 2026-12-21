@@ -523,3 +523,4 @@ import { pool695 } from "./ingestion-backfill-pool695-biomarkers-2026-12-20"; in
 import { pool696 } from "./ingestion-backfill-pool696-brca-prevalence-2026-12-20"; ingestionPools.push(pool696);
 import { pool697 } from "./ingestion-backfill-pool697-breast-2026-12-20"; ingestionPools.push(pool697);
 import { pool698 } from "./ingestion-backfill-pool698-fapi-rlt-2026-12-20"; ingestionPools.push(pool698);
+import { pool709 } from "./ingestion-backfill-pool709-tnbc-2026-12-20"; ingestionPools.push(pool709);

@@ -1924,19 +1924,163 @@
   "paperResultReviews": {
     "32564260": {
       "pmid": "32564260",
-      "reviewedBy": "Claude"
+      "reviewedBy": "Claude",
+      "groups": {
+        "Pertuzumab plus trastuzumab plus docetaxel": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Pertuzumab plus trastuzumab plus docetaxel",
+          "drugIds": [
+            "pertuzumab",
+            "trastuzumab",
+            "docetaxel"
+          ],
+          "evidence": "to pertuzumab (840 mg loading dose, followed by 420 mg every 3 weeks), trastuzumab (8 mg/kg loading dose, then 6 mg/kg every 3 weeks), and docetaxel (75 mg/m2 every 3 weeks) or placebo, trastuzumab, and docetaxel"
+        },
+        "Placebo plus trastuzumab plus docetaxel": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Placebo plus trastuzumab plus docetaxel",
+          "drugIds": [
+            "trastuzumab",
+            "docetaxel"
+          ],
+          "evidence": "to pertuzumab (840 mg loading dose, followed by 420 mg every 3 weeks), trastuzumab (8 mg/kg loading dose, then 6 mg/kg every 3 weeks), and docetaxel (75 mg/m2 every 3 weeks) or placebo, trastuzumab, and docetaxel"
+        }
+      },
+      "endpoints": {
+        "Deaths at the clinical cut-off (overall survival immature)": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+        },
+        "Febrile neutropenia, grade 3 or higher": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+        },
+        "Diarrhoea, grade 3 or higher": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+        },
+        "LVEF decrease of at least 10 percentage points to below 50%": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+        },
+        "Withdrawal from treatment because of adverse events or death": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+        }
+      }
     },
     "32583557": {
       "pmid": "32583557",
-      "reviewedBy": "Claude"
+      "reviewedBy": "Claude",
+      "groups": {
+        "Nivolumab 3 mg/kg every 2 weeks": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Nivolumab 3 mg/kg every 2 weeks",
+          "drugIds": [
+            "nivolumab"
+          ],
+          "evidence": "the patients were randomized at a ratio of 2:1 to receive either nivolumab (nivolumab group) or the IC (methotrexate, docetaxel, or cetuximab; IC group)"
+        },
+        "Investigator's choice (methotrexate, docetaxel or cetuximab)": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Investigator's choice (methotrexate, docetaxel or cetuximab)",
+          "drugIds": [
+            "methotrexate",
+            "docetaxel",
+            "cetuximab"
+          ],
+          "evidence": "the patients were randomized at a ratio of 2:1 to receive either nivolumab (nivolumab group) or the IC (methotrexate, docetaxel, or cetuximab; IC group)"
+        }
+      },
+      "endpoints": {
+        "Skin-related treatment-related adverse events, any grade": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+        }
+      }
     },
     "32583567": {
       "pmid": "32583567",
-      "reviewedBy": "Claude"
+      "reviewedBy": "Claude",
+      "groups": {
+        "Group A: D2 gastrectomy then adjuvant SOX (S-1 plus oxaliplatin)": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Group A: D2 gastrectomy then adjuvant SOX (S-1 plus oxaliplatin)",
+          "drugIds": [
+            "tegafur-gimeracil-oteracil",
+            "oxaliplatin"
+          ],
+          "evidence": "In group A, patients received D2 gastrectomy without preoperative NAC but received SOX regimen for 2‐6 cycles in 1 month following the surgery"
+        },
+        "Group B: perioperative SOX (S-1 plus oxaliplatin)": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Group B: perioperative SOX (S-1 plus oxaliplatin)",
+          "drugIds": [
+            "tegafur-gimeracil-oteracil",
+            "oxaliplatin"
+          ],
+          "evidence": "In group B, patients received two cycles of neoadjuvant SOX chemotherapy preoperatively"
+        },
+        "Group C: perioperative XELOX (capecitabine plus oxaliplatin)": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Group C: perioperative XELOX (capecitabine plus oxaliplatin)",
+          "drugIds": [
+            "capecitabine",
+            "oxaliplatin"
+          ],
+          "evidence": "In group C, patients received preoperative XELOX regimen for two cycles"
+        }
+      },
+      "endpoints": {
+        "R0 resection rate": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+        }
+      }
     },
     "32584935": {
       "pmid": "32584935",
-      "reviewedBy": "Claude"
+      "reviewedBy": "Claude",
+      "groups": {
+        "UDCA 300 mg daily": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "UDCA 300 mg daily",
+          "drugIds": [],
+          "evidence": "to receive 300 mg of UDCA, 600 mg of UDCA, or placebo at a ratio of 1:1:1"
+        },
+        "UDCA 600 mg daily": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "UDCA 600 mg daily",
+          "drugIds": [],
+          "evidence": "to receive 300 mg of UDCA, 600 mg of UDCA, or placebo at a ratio of 1:1:1"
+        },
+        "Placebo": {
+          "decision": "arm",
+          "record": "article",
+          "arm": "Placebo",
+          "drugIds": [],
+          "evidence": "to receive 300 mg of UDCA, 600 mg of UDCA, or placebo at a ratio of 1:1:1"
+        }
+      },
+      "endpoints": {
+        "Gallstone formation within 12 months after gastrectomy": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+        },
+        "Participants with adverse drug reactions": {
+          "decision": "none",
+          "note": "Not one of the canonical endpoint ids: a response, safety, detection, symptom or composite event measure specific to this paper."
+        }
+      }
     }
   }
 }

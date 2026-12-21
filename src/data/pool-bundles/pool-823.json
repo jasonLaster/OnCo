@@ -2581,26 +2581,32 @@
         },
         "ECOG PS >= 2": {
           "decision": "characteristic",
+          "characteristic": "performance-status",
           "evidence": "In the final model for the day 180 observation period, only the ECOG PS (≥2), hemoglobin (<10 g/dL), and platelet count (≥350,000/mm3) were significant risk factors of mortality."
         },
         "ECOG PS < 2": {
           "decision": "characteristic",
+          "characteristic": "performance-status",
           "evidence": "ECOG PS (≥2 vs <2) 6.71 (3.22‐13.95) < .0001 19.17 (5.48‐67.03) < .0001"
         },
         "Hemoglobin < 10 g/dL": {
           "decision": "characteristic",
+          "characteristic": "other",
           "evidence": "Hemoglobin (<10 g/dL vs not) 3.13 (1.51‐6.48) .002"
         },
         "Hemoglobin >= 10 g/dL": {
           "decision": "characteristic",
+          "characteristic": "other",
           "evidence": "Hemoglobin (<10 g/dL vs not) 3.13 (1.51‐6.48) .002"
         },
         "Platelet counts > 350,000/mm3": {
           "decision": "characteristic",
+          "characteristic": "other",
           "evidence": "Platelet counts (>350 000/mm^3 vs not) 1.88 (1.04‐3.38) .036 4.88 (1.66‐14.35) .004"
         },
         "Platelet counts <= 350,000/mm3": {
           "decision": "characteristic",
+          "characteristic": "other",
           "evidence": "Platelet counts (>350 000/mm^3 vs not) 1.88 (1.04‐3.38) .036 4.88 (1.66‐14.35) .004"
         }
       },

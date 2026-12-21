@@ -1,0 +1,138 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "778",
+  "wave": "90",
+  "entities": [
+    {
+      "id": "paper-park-hematopoietic-aging-il1a-emergency-myelopoiesis-science-2024",
+      "kind": "paper",
+      "name": "Hematopoietic aging promotes cancer by fueling IL-1α-driven emergency myelopoiesis",
+      "aka": [],
+      "tldr": "In a translational study combining murine heterochronic bone marrow transplantation with human single-cell RNA-seq and cohort analyses, hematopoietic aging drove emergency myelopoiesis and local accumulation of IL-1α-producing myeloid cells in lung tumors. In a published cohort of 35 patients with treatment-naïve, surgically resected NSCLC, recurrence occurred in 8 of 18 (44.4%) older patients (age ≥ 70) versus 4 of 17 (23.5%) younger patients (age < 70), and tumoral IL1A-positive monocyte-derived macrophages were enriched in older and recurrent patients.",
+      "summary": "Park and colleagues investigated how aging of the immune system promotes solid tumor progression using heterochronic bone marrow transplantation, orthotopic lung adenocarcinoma, colorectal, and pancreatic cancer mouse models, single-cell RNA sequencing, and human tumor and cohort analyses. In mice, hematopoietic aging enhanced tumor-induced emergency myelopoiesis and local accumulation of IL-1α-producing myeloid progenitor-like cells, linked to age-associated decline in DNMT3A; early IL-1R1 blockade with anakinra normalized myelopoiesis, slowed tumor growth, and improved anti-PD-1 tumor clearance in old mice. To assess human translational relevance, the authors analyzed single-cell RNA-seq data from 35 treatment-naïve, surgically resected NSCLC patients (Leader et al., 2021), finding that IL1A-program-positive monocyte-derived macrophages (IL1APOS mo-macs) were enriched in tumors compared with adjacent normal lung and more frequent in older (age ≥ 70, n = 18) than younger (age < 70, n = 17) patients. A greater proportion of older patients experienced cancer recurrence (8 of 18, 44.4%) than younger patients (4 of 17, 23.5%), and tumoral IL1APOS mo-macs were significantly enriched in patients who recurred. Additional figure-only analyses reported worse overall survival for high expressors of the IL-1α mRNA program across TCGA/GDC NSCLC datasets, elevated circulating IL-1α and IL-1β prior to lung cancer diagnosis in the Lung Cancer Cohort Consortium, and age-associated enrichment of tumoral IL1APOS mo-macs and monocytes in 31 colorectal cancer patients.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616710/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39236155/"
+        },
+        {
+          "label": "Science 2024",
+          "url": "https://doi.org/10.1126/science.adn0327"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "nsclc",
+        "resectable-nsclc",
+        "colorectal"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Science",
+      "year": 2024,
+      "doi": "10.1126/science.adn0327",
+      "pmid": "39236155",
+      "authors": "Park MD, Le Berichel J, Hamon P, Wilk CM, Belabed M, et al.",
+      "participants": 35,
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC7616710",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616710/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "translational",
+      "studyRole": "primary-report",
+      "findings": [
+        "In 35 patients with treatment-naïve, surgically resected NSCLC (Leader et al., 2021 scRNA-seq cohort), cancer recurrence occurred in 8 of 18 (44.4%) older patients (age ≥ 70) versus 4 of 17 (23.5%) younger patients (age < 70).",
+        "Tumoral IL1A-program-positive monocyte-derived macrophages were enriched in NSCLC tumors versus adjacent normal lung, in older (age ≥ 70) versus younger (age < 70) patients (not seen in adjacent normal tissue, p = 0.94), and in patients who experienced recurrence versus those who did not.",
+        "In qualitative/figure-only human analyses, high expression of the IL-1α mRNA program was associated with worse overall survival in TCGA/GDC NSCLC datasets (Fig. 6G), circulating IL-1α and IL-1β were associated with elevated pre-diagnostic lung cancer risk in the Lung Cancer Cohort Consortium (Fig. 6H), and tumoral IL1APOS mo-macs and monocytes were enriched in older patients in a 31-patient colorectal cancer scRNA-seq cohort (Fig. 6I)."
+      ],
+      "whatItMeans": "Hematopoietic aging and IL-1α-driven emergency myelopoiesis are proposed as a biological link between older age and worse NSCLC outcomes, with higher recurrence observed in older resected NSCLC patients and tumoral IL1APOS macrophages enriched in recurrent disease. Because the human clinical analyses are retrospective and largely small or figure-only, and IL-1R1 blockade (anakinra) was tested only in mouse models, prospective clinical trials are required before translating IL-1α/IL-1R1 targeting to lung cancer prevention or treatment.",
+      "caveats": [
+        "Most of the study consists of preclinical murine experiments (heterochronic bone marrow transplantation, orthotopic lung, colorectal, and pancreatic cancer models, and anakinra plus anti-PD-1 therapy), which are excluded from clinical outcome extraction.",
+        "The human NSCLC recurrence analysis is a small retrospective reanalysis (n = 35) of a previously published single-cell RNA-seq cohort (Leader et al., 2021); follow-up duration, stage distribution, and a p-value for the age-stratified recurrence comparison are not printed in the main text.",
+        "Quantitative hazard ratios, confidence intervals, sample sizes, and p-values for the TCGA/GDC overall survival analysis (Fig. 6G) and odds ratios/p-values for the Lung Cancer Cohort Consortium circulating proteome analysis (Fig. 6H) are shown only inside figure panels and are not printed in the main text or figure captions, so they are not extracted as structured results."
+      ]
+    }
+  ],
+  "paperResults": {
+    "39236155": [
+      {
+        "id": "39236155-nsclc-recurrence-by-age",
+        "cohort": "p778-park-leader-resected-nsclc",
+        "kind": "observed-proportion",
+        "endpoint": "Recurrence",
+        "endpointDefinition": "Proportion of patients with treatment-naïve, surgically resected NSCLC who experienced a cancer recurrence",
+        "endpointType": "surrogate",
+        "assessment": "Post-resection follow-up (treatment-naïve surgically resected NSCLC cohort)",
+        "population": "Patients with treatment-naïve, surgically resected non-small cell lung cancer in the published scRNA-seq cohort (Leader et al., 2021; n = 35)",
+        "analysisUnit": "patients",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "nAnalysed": 35,
+        "groups": [
+          {
+            "group": "Older patients (age ≥ 70)",
+            "numerator": 8,
+            "denominator": 18,
+            "percent": 44.4
+          },
+          {
+            "group": "Younger patients (age < 70)",
+            "numerator": 4,
+            "denominator": 17,
+            "percent": 23.5
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616710/",
+          "location": "Results, IL-1α-associated mRNA program stratifies patients on the basis of age and outcome (Fig. 6F)",
+          "text": "These tumor-associated IL1APOS mo-macs were greater in frequency in the tumors of older patients (age ≥ 70, n=18) than in younger patients (age < 70, n=17) (Fig. 6E); this age-dependent difference was not seen in adjacent, normal tissues (p=0.94). These data supported our study of the IL-1α mRNA program as a tumoral, molecular signature that is associated with age. Moreover, we found that a greater proportion of older patients experienced a recurrence (n=8 of 18, 44.4%), compared to younger patients (n=4 of 17, 23.5%) (Fig. 6F, left)."
+        },
+        "context": {
+          "location": "Results, IL-1α-associated mRNA program stratifies patients on the basis of age and outcome",
+          "text": "We then mined scRNAseq of our published map of treatment-naïve, surgically-resected NSCLC lesions of 35 patients, from whom we characterized immune cells in adjacent normal and tumor tissues (27)."
+        }
+      }
+    ]
+  },
+  "paperResultReviews": {
+    "39236155": {
+      "pmid": "39236155",
+      "reviewedBy": "Antigravity (pool 778)",
+      "groups": {
+        "Older patients (age ≥ 70)": {
+          "decision": "characteristic",
+          "characteristic": "age",
+          "evidence": "These tumor-associated IL1APOS mo-macs were greater in frequency in the tumors of older patients (age ≥ 70, n=18) than in younger patients (age < 70, n=17) (Fig. 6E)"
+        },
+        "Younger patients (age < 70)": {
+          "decision": "characteristic",
+          "characteristic": "age",
+          "evidence": "These tumor-associated IL1APOS mo-macs were greater in frequency in the tumors of older patients (age ≥ 70, n=18) than in younger patients (age < 70, n=17) (Fig. 6E)"
+        }
+      }
+    }
+  }
+}

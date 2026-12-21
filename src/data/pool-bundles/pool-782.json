@@ -1,0 +1,473 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "782",
+  "wave": "90",
+  "entities": [
+    {
+      "id": "paper-clemmensen-tattoo-ink-lymphoma-skin-cancer-twins-bmc-public-health-2025",
+      "kind": "paper",
+      "name": "Tattoo ink exposure is associated with lymphoma and skin cancers – a Danish study of twins",
+      "aka": [],
+      "tldr": "In Danish twin studies, tattooed individuals had higher hazards of skin cancer (case-cotwin HR 1.62; cohort HR 3.91) and, for large tattoos, of lymphoma (HR 2.73), though the case-cotwin matched analysis for skin cancer was imprecise (HR 1.33, 95% CI 0.46–3.84).",
+      "summary": "The Danish Twin Tattoo Cohort used a 2021 survey of tattoo exposure linked to the Danish Cancer Registry in two designs: a case-cotwin study of 316 responding twins born 1960–1996 and a cohort study of 2,367 randomly selected twins. Cox regression with age as timescale, stratified by sex and with tattoo exposure as a time-dependent covariate, gave a skin cancer hazard ratio of 1.62 (95% CI 1.08–2.41) in the case-cotwin individual-level analysis and 3.91 (95% CI 1.42–10.78) in the cohort study. Large tattoos, bigger than the palm of a hand, were associated with lymphoma (2.73, 95% CI 1.33–5.60) and skin cancer (2.37, 95% CI 1.11–5.06) in the case-cotwin study.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11736920/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39819495/"
+        },
+        {
+          "label": "BMC Public Health 2025",
+          "url": "https://doi.org/10.1186/s12889-025-21413-3"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "skin-cancer",
+        "basal-cell-carcinoma",
+        "non-hodgkin-lymphoma",
+        "hodgkin-lymphoma"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [
+        "risk-factor"
+      ],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "BMC Public Health",
+      "year": 2025,
+      "doi": "10.1186/s12889-025-21413-3",
+      "pmid": "39819495",
+      "authors": "Clemmensen SB, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC11736920",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11736920/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "findings": [
+        "In the case-cotwin study, the individual-level hazard ratio of skin cancer for tattoo exposure was 1.62 (95% CI 1.08–2.41); for large tattoos it was 2.37 (95% CI 1.11–5.06), and the matched analysis of 14 discordant twin pairs gave 1.33 (95% CI 0.46–3.84).",
+        "In the case-cotwin study, large tattoo exposure compared with no tattoo gave a lymphoma hazard ratio of 2.73 (95% CI 1.33–5.60).",
+        "In the twin cohort study, the hazard ratio of skin cancer for tattoo exposure was 3.91 (95% CI 1.42–10.78) and of basal cell carcinoma 2.83 (95% CI 1.30–6.16)."
+      ],
+      "whatItMeans": "These registry-linked twin analyses suggest an association between tattoos and skin cancer and lymphoma, but they rest on few cases and cannot show that tattoo ink caused the cancers.",
+      "caveats": [
+        "Very few cases underlie the estimates: the cohort study counted 6 lymphoma, 16 skin cancer and 29 basal cell carcinoma cases among 2,367 twins, and lymphoma could not be estimated in the cohort or matched analyses.",
+        "Tattoo exposure was self-reported in a 2021 survey with response rates of 56% (case-cotwin) and 52% (cohort), and the matched analysis of skin cancer, which controls for shared genetic and family factors, was imprecise (HR 1.33, 95% CI 0.46–3.84, 14 pairs).",
+        "The authors note that the matched design is sensitive to non-shared confounding."
+      ]
+    }
+  ],
+  "paperResults": {
+    "39819495": [
+      {
+        "id": "39819495-cc-skin-tattoo",
+        "cohort": "p782-dtt-case-cotwin",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Skin cancer (melanoma and non-melanoma excluding basal cell carcinoma), diagnosed from age 20 years",
+        "endpointDefinition": "Skin cancer defined as melanoma (ICD-10 C43) and non-melanoma (C44, excluding basal cell carcinoma C44.91) from the Danish Cancer Registry",
+        "endpointType": "clinical",
+        "population": "Twins born in Denmark 1960–1996 with lymphoma, skin cancer or bladder/urinary tract cancer diagnosed from age 20 years, and their cotwins (Danish Twin Tattoo Cohort case-cotwin study)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "group": "Tattooed (time-dependent exposure)",
+        "referenceGroup": "No tattoo",
+        "adjustment": "adjusted",
+        "timeOrigin": "not-stated",
+        "estimate": 1.62,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.08,
+          "upper": 2.41
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11736920/",
+          "location": "Results › Time-to-event analysis › The case-cotwin study",
+          "text": "The hazard ratio of skin cancer for tattoo exposure was estimated to 1.62 (95% CI: 1.08–2.41) in individual-level analysis (Table 2)."
+        },
+        "context": {
+          "location": "Methods › Time-to-event analysis; Methods › The case-cotwin study",
+          "text": "we applied Cox regression with age as timescale and stratification by sex. Tattoo exposure was included as a time-dependent covariate, meaning that the exposure status of an individual was allowed to change over time, i.e. it changed at time of first tattoo. … A total of 568 individual twins complied with the first criteria, and 504 individual twins (including both twins in 219 pairs) further complied with the second criteria and were invited to participate in the survey. Of these, 316 (56%) responded."
+        },
+        "model": {
+          "type": "cox",
+          "stratifiedBy": [
+            "sex"
+          ]
+        }
+      },
+      {
+        "id": "39819495-cc-skin-large-tattoo",
+        "cohort": "p782-dtt-case-cotwin",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Skin cancer (melanoma and non-melanoma excluding basal cell carcinoma), diagnosed from age 20 years",
+        "endpointDefinition": "Skin cancer defined as melanoma (ICD-10 C43) and non-melanoma (C44, excluding basal cell carcinoma C44.91) from the Danish Cancer Registry",
+        "endpointType": "clinical",
+        "population": "Twins born in Denmark 1960–1996 with lymphoma, skin cancer or bladder/urinary tract cancer diagnosed from age 20 years, and their cotwins (Danish Twin Tattoo Cohort case-cotwin study)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "group": "Large tattoo (larger than the palm of one’s hand)",
+        "referenceGroup": "No tattoo",
+        "adjustment": "adjusted",
+        "timeOrigin": "not-stated",
+        "estimate": 2.37,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.11,
+          "upper": 5.06
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11736920/",
+          "location": "Results › Time-to-event analysis › The case-cotwin study",
+          "text": "When considering size of tattoo, there was evidence of an effect of large tattoos, HR: 2.37 (95% CI: 1.11–5.06)."
+        },
+        "context": {
+          "location": "Methods › Time-to-event analysis; Methods › The case-cotwin study",
+          "text": "Similarly, we assessed a dose-response relationship by splitting tattoo exposure into small and large (large defined as larger than the palm of one’s hand). … A total of 568 individual twins complied with the first criteria, and 504 individual twins (including both twins in 219 pairs) further complied with the second criteria and were invited to participate in the survey. Of these, 316 (56%) responded."
+        },
+        "model": {
+          "type": "cox",
+          "stratifiedBy": [
+            "sex"
+          ]
+        }
+      },
+      {
+        "id": "39819495-cc-skin-matched",
+        "cohort": "p782-dtt-case-cotwin",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Skin cancer (melanoma and non-melanoma excluding basal cell carcinoma), diagnosed from age 20 years",
+        "endpointDefinition": "Skin cancer defined as melanoma (ICD-10 C43) and non-melanoma (C44, excluding basal cell carcinoma C44.91) from the Danish Cancer Registry",
+        "endpointType": "clinical",
+        "population": "Twin pairs discordant for tattoo ink exposure and skin cancer outcome (matched case-cotwin analysis, 14 informative pairs)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "group": "Tattooed (time-dependent exposure)",
+        "referenceGroup": "No tattoo",
+        "adjustment": "adjusted",
+        "timeOrigin": "not-stated",
+        "estimate": 1.33,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.46,
+          "upper": 3.84
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11736920/",
+          "location": "Results › Time-to-event analysis › The case-cotwin study",
+          "text": "The effect of tattoo exposure on hazard of skin cancer in the matched analysis showed HR: 1.33 (95% CI: (0.46–3.84)) and was based on 14 twin pairs discordant for tattoo ink exposure and skin cancer outcome."
+        },
+        "context": {
+          "location": "Methods › Time-to-event analysis",
+          "text": "Finally, we did a matched case-cotwin analysis (also known as a discordant twin design analysis) using a stratified Cox model with twin pair-specific baseline hazards."
+        },
+        "model": {
+          "type": "cox",
+          "name": "stratified Cox model with twin pair-specific baseline hazards"
+        }
+      },
+      {
+        "id": "39819495-cc-skin-red-ink",
+        "cohort": "p782-dtt-case-cotwin",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Skin cancer (melanoma and non-melanoma excluding basal cell carcinoma), diagnosed from age 20 years",
+        "endpointDefinition": "Skin cancer defined as melanoma (ICD-10 C43) and non-melanoma (C44, excluding basal cell carcinoma C44.91) from the Danish Cancer Registry",
+        "endpointType": "clinical",
+        "population": "Twins born in Denmark 1960–1996 with lymphoma, skin cancer or bladder/urinary tract cancer diagnosed from age 20 years, and their cotwins (Danish Twin Tattoo Cohort case-cotwin study)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "group": "Tattoo containing red ink",
+        "referenceGroup": "No tattoo",
+        "adjustment": "adjusted",
+        "timeOrigin": "not-stated",
+        "estimate": 1.44,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.85,
+          "upper": 2.45
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11736920/",
+          "location": "Results › Time-to-event analysis › The case-cotwin study",
+          "text": "No effect of exposure to red ink in a tattoo could be detected (HR: 1.44 (95% CI: 0.85–2.45))."
+        },
+        "context": {
+          "location": "Methods › Time-to-event analysis; Methods › The case-cotwin study",
+          "text": "we applied Cox regression with age as timescale and stratification by sex. Tattoo exposure was included as a time-dependent covariate, meaning that the exposure status of an individual was allowed to change over time, i.e. it changed at time of first tattoo. … A total of 568 individual twins complied with the first criteria, and 504 individual twins (including both twins in 219 pairs) further complied with the second criteria and were invited to participate in the survey. Of these, 316 (56%) responded."
+        },
+        "model": {
+          "type": "cox",
+          "stratifiedBy": [
+            "sex"
+          ]
+        }
+      },
+      {
+        "id": "39819495-cc-lymphoma-large-tattoo",
+        "cohort": "p782-dtt-case-cotwin",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Lymphoma (Hodgkin or non-Hodgkin), diagnosed from age 20 years",
+        "endpointDefinition": "Hodgkin or non-Hodgkin lymphoma identified from the Danish Cancer Registry with ICD-10 along with ICD-O-3 by NORDCAN",
+        "endpointType": "clinical",
+        "population": "Twins born in Denmark 1960–1996 with lymphoma, skin cancer or bladder/urinary tract cancer diagnosed from age 20 years, and their cotwins (Danish Twin Tattoo Cohort case-cotwin study)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "group": "Large tattoo (larger than the palm of one’s hand)",
+        "referenceGroup": "No tattoo",
+        "adjustment": "adjusted",
+        "timeOrigin": "not-stated",
+        "estimate": 2.73,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.33,
+          "upper": 5.6
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11736920/",
+          "location": "Results › Time-to-event analysis › The case-cotwin study",
+          "text": "The hazard ratio of lymphoma for large tattoo exposure compared to no tattoo was estimated to 2.73 (95% CI: 1.33–5.60) using an individual-level analysis (Table 2)."
+        },
+        "context": {
+          "location": "Methods › Time-to-event analysis; Methods › The case-cotwin study",
+          "text": "Similarly, we assessed a dose-response relationship by splitting tattoo exposure into small and large (large defined as larger than the palm of one’s hand). … A total of 568 individual twins complied with the first criteria, and 504 individual twins (including both twins in 219 pairs) further complied with the second criteria and were invited to participate in the survey. Of these, 316 (56%) responded."
+        },
+        "model": {
+          "type": "cox",
+          "stratifiedBy": [
+            "sex"
+          ]
+        }
+      },
+      {
+        "id": "39819495-co-skin-tattoo",
+        "cohort": "p782-dtt-twin-cohort",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Skin cancer (melanoma and non-melanoma excluding basal cell carcinoma), diagnosed from age 20 years",
+        "endpointDefinition": "Skin cancer defined as melanoma (ICD-10 C43) and non-melanoma (C44, excluding basal cell carcinoma C44.91) from the Danish Cancer Registry",
+        "endpointType": "clinical",
+        "population": "Randomly selected Danish twins born 1960–1996 (Danish Twin Tattoo Cohort twin cohort study)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "group": "Tattooed (time-dependent exposure)",
+        "referenceGroup": "No tattoo",
+        "adjustment": "adjusted",
+        "timeOrigin": "not-stated",
+        "estimate": 3.91,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.42,
+          "upper": 10.78
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11736920/",
+          "location": "Results › Time-to-event analysis › The twin cohort study",
+          "text": "The hazard ratio of skin cancer for tattoo exposure was estimated to 3.91 (95% CI: 1.42–10.78) indicating an increased hazard among tattooed individuals (Table 3)."
+        },
+        "context": {
+          "location": "Methods › Time-to-event analysis; Methods › The twin cohort",
+          "text": "we applied Cox regression with age as timescale and stratification by sex. Tattoo exposure was included as a time-dependent covariate, meaning that the exposure status of an individual was allowed to change over time, i.e. it changed at time of first tattoo. … A total of 4,532 individual twins were invited and 2,367 (52%) participated (including both twins in 673 pairs)."
+        },
+        "model": {
+          "type": "cox",
+          "stratifiedBy": [
+            "sex"
+          ]
+        }
+      },
+      {
+        "id": "39819495-co-bcc-tattoo",
+        "cohort": "p782-dtt-twin-cohort",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Basal cell carcinoma, diagnosed from age 20 years",
+        "endpointDefinition": "Basal cell carcinoma (ICD-10 C44.91) from the Danish Cancer Registry",
+        "endpointType": "clinical",
+        "population": "Randomly selected Danish twins born 1960–1996 (Danish Twin Tattoo Cohort twin cohort study)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "group": "Tattooed (time-dependent exposure)",
+        "referenceGroup": "No tattoo",
+        "adjustment": "adjusted",
+        "timeOrigin": "not-stated",
+        "estimate": 2.83,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.3,
+          "upper": 6.16
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11736920/",
+          "location": "Results › Time-to-event analysis › The twin cohort study",
+          "text": "Likewise, the hazard ratio of basal cell carcinoma for tattoo exposure was estimated to 2.83 (95% CI: 1.30–6.16)."
+        },
+        "context": {
+          "location": "Methods › Time-to-event analysis; Methods › The twin cohort",
+          "text": "we applied Cox regression with age as timescale and stratification by sex. Tattoo exposure was included as a time-dependent covariate, meaning that the exposure status of an individual was allowed to change over time, i.e. it changed at time of first tattoo. … A total of 4,532 individual twins were invited and 2,367 (52%) participated (including both twins in 673 pairs)."
+        },
+        "model": {
+          "type": "cox",
+          "stratifiedBy": [
+            "sex"
+          ]
+        }
+      },
+      {
+        "id": "39819495-co-skin-or-bcc-tattoo",
+        "cohort": "p782-dtt-twin-cohort",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Skin cancer or basal cell carcinoma combined, diagnosed from age 20 years",
+        "endpointDefinition": "Skin cancer (melanoma and non-melanoma excluding basal cell carcinoma) and basal cell carcinoma combined",
+        "endpointType": "clinical",
+        "population": "Randomly selected Danish twins born 1960–1996 (Danish Twin Tattoo Cohort twin cohort study)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "group": "Tattooed (time-dependent exposure)",
+        "referenceGroup": "No tattoo",
+        "adjustment": "adjusted",
+        "timeOrigin": "not-stated",
+        "estimate": 3.28,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.76,
+          "upper": 6.09
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11736920/",
+          "location": "Results › Time-to-event analysis › The twin cohort study",
+          "text": "When combining the two cancer types, the hazard ratio was 3.28 (95% CI: 1.76–6.09)."
+        },
+        "context": {
+          "location": "Methods › Time-to-event analysis; Methods › The twin cohort",
+          "text": "we applied Cox regression with age as timescale and stratification by sex. Tattoo exposure was included as a time-dependent covariate, meaning that the exposure status of an individual was allowed to change over time, i.e. it changed at time of first tattoo. … A total of 4,532 individual twins were invited and 2,367 (52%) participated (including both twins in 673 pairs)."
+        },
+        "model": {
+          "type": "cox",
+          "stratifiedBy": [
+            "sex"
+          ]
+        }
+      },
+      {
+        "id": "39819495-co-bcc-tattoo-smoking-adjusted",
+        "cohort": "p782-dtt-twin-cohort",
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "endpoint": "Basal cell carcinoma, diagnosed from age 20 years",
+        "endpointDefinition": "Basal cell carcinoma (ICD-10 C44.91) from the Danish Cancer Registry",
+        "endpointType": "clinical",
+        "population": "Randomly selected Danish twins born 1960–1996 (Danish Twin Tattoo Cohort twin cohort study)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "group": "Tattooed (time-dependent exposure)",
+        "referenceGroup": "No tattoo",
+        "adjustment": "adjusted",
+        "timeOrigin": "not-stated",
+        "estimate": 3.52,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.63,
+          "upper": 7.61
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11736920/",
+          "location": "Results › Time-to-event analysis › The twin cohort study",
+          "text": "For basal cell carcinoma, the effect of tattooing was estimated to HR = 3.52 (95% CI: 1.63–7.61) when adjusting for smoking."
+        },
+        "context": {
+          "location": "Methods › Time-to-event analysis; Methods › The twin cohort",
+          "text": "Smoking was added as a risk factor to block potential unmeasured confounders such as lifestyle factors associated with smoking. … A total of 4,532 individual twins were invited and 2,367 (52%) participated (including both twins in 673 pairs)."
+        },
+        "model": {
+          "type": "cox",
+          "covariates": [
+            "Smoking (ever vs never smoker, time-dependent)"
+          ],
+          "stratifiedBy": [
+            "sex"
+          ]
+        }
+      }
+    ]
+  },
+  "paperResultReviews": {
+    "39819495": {
+      "pmid": "39819495",
+      "reviewedBy": "Claude",
+      "groups": {
+        "Tattooed (time-dependent exposure)": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "Tattoo exposure was included as a time-dependent covariate, meaning that the exposure status of an individual was allowed to change over time, i.e. it changed at time of first tattoo."
+        },
+        "No tattoo": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "Tattoo exposure was included as a time-dependent covariate, meaning that the exposure status of an individual was allowed to change over time, i.e. it changed at time of first tattoo."
+        },
+        "Large tattoo (larger than the palm of one’s hand)": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "Similarly, we assessed a dose-response relationship by splitting tattoo exposure into small and large (large defined as larger than the palm of one’s hand)."
+        },
+        "Tattoo containing red ink": {
+          "decision": "characteristic",
+          "characteristic": "other",
+          "evidence": "We further examined the influence of exposure to certain colors of tattoo ink by comparing the hazard of cancer between individuals with tattoos and those without"
+        }
+      },
+      "endpoints": {
+        "Skin cancer (melanoma and non-melanoma excluding basal cell carcinoma), diagnosed from age 20 years": {
+          "decision": "none",
+          "note": "Cancer incidence in a registry-linked twin study; no canonical trial endpoint applies"
+        },
+        "Lymphoma (Hodgkin or non-Hodgkin), diagnosed from age 20 years": {
+          "decision": "none",
+          "note": "Cancer incidence in a registry-linked twin study; no canonical trial endpoint applies"
+        },
+        "Basal cell carcinoma, diagnosed from age 20 years": {
+          "decision": "none",
+          "note": "Cancer incidence in a registry-linked twin study; no canonical trial endpoint applies"
+        },
+        "Skin cancer or basal cell carcinoma combined, diagnosed from age 20 years": {
+          "decision": "none",
+          "note": "Cancer incidence in a registry-linked twin study; no canonical trial endpoint applies"
+        }
+      }
+    }
+  }
+}

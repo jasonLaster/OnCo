@@ -557,7 +557,7 @@ export const translationWave7aPairs = defineTranslationWave({
       // cll-ibrutinib-relapsed vs cll-pirtobrutinib-venetoclax-rituximab
       {
         id: "cll-ibrutinib-vs-pirtobrutinib-vr-indirect",
-        statement: "At relapse before any targeted treatment, the benefit of adding pirtobrutinib to venetoclax and rituximab does not show whether the triplet delays progression longer than ibrutinib. The search concerns venetoclax with rituximab alone. It does not establish whether the pirtobrutinib triplet has been compared directly with a BTK inhibitor.",
+        statement: "At relapse before any targeted treatment, no randomised trial in this evidence compares ibrutinib with pirtobrutinib added to venetoclax and rituximab. The two results come from different trials with different control arms, so they cannot show which delays progression longer.",
         situation: {
           cancer: "cll",
           cllLine: ["relapsed-refractory"],

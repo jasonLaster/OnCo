@@ -1720,5 +1720,53 @@ fast-forward local `main` and PR 571 to `7ee680d61` and land this review delta. 
 10:00 PM PT.
 
 
+## Delta, 20 December 9:00 PM PT
+
+**3 of 9** curves were **ok** in the 8:00 PM to 9:00 PM PT hour (55 Modal jobs in `ops-trends`, $0.7159 est, 10 failed
+across 57 finished jobs), with **6 regressions**: `Estimated Modal $` (**$0.7159** vs $0.5565 median, rate-gated),
+`Modal $ per job` (**$0.0130** vs $0.0090, 2nd consecutive rise), `Failed jobs $` (**$0.3649** vs $0.0584, down from
+$0.6406), `Failed share of Modal $` (**51.0%** vs 13.0%, 3rd consecutive rise), `CPU used %` (**61.5%** vs 105.5%, 2nd
+consecutive fall), and `Tokens per verified result` (**244,696** vs 117,732.5, 2nd consecutive rise). `Mean job wall
+seconds` (**95.8 s** vs 80.0 s) stayed within the 25% margin though rising for a 2nd hour; `Jobs over memory request`
+(**23.6%** vs 24.1%, 7 `typecheck` + 6 `gates` + 1 `validate`, 0 OOMs) and `Full-suite runs` (**0**) stayed ok. As in
+the 7 PM PT hour, a single branch (`t3/convex-cutover-integrate`) drove **97.6%** (**$0.3563** of $0.3649) of failed
+dollars and the low CPU figure via three failed `next_compile` jobs (165–896 s, 29–48% CPU, $0.3174) and one failed
+`cutover_tests` job (161 s, 16.7% CPU, $0.0384). Ingestion pools (`722, 725, 726, 729`) had only **$0.0086** failed
+(three cheap Step 1 checks on `t3/pool-725`, 0 `typecheck` or `gates` failures).
+
+| Curve | 7 PM PT | 8 PM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 1.67 | 0.72 | 0.56 | regressed (rate over median; cutover branch) |
+| Modal $ per job | 0.0090 | 0.0130 | 0.0090 | regressed (2nd rise; cutover branch) |
+| Failed jobs $ | 0.641 | 0.365 | 0.058 | regressed (falling; 97.6% cutover branch) |
+| Failed share of Modal $ | 38.3% | 51.0% | 13.0% | regressed (3rd rise; 97.6% cutover branch) |
+| CPU used of requested | 74.9% | 61.5% | 105.5% | regressed (2nd fall; cutover `next_compile`) |
+| Jobs over memory request | 19.4% | 23.6% | 24.1% | ok (7 tc + 6 gates + 1 val; 0 OOMs) |
+| Mean job wall seconds | 79.9 | 95.8 | 80.0 | ok (2nd rise, under 25% margin) |
+| Tokens per verified result | 145,544 | 244,696 | 117,733 | regressed (2nd rise; 5 small tail pools, 71 res) |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Ledger & pools.** Nine pools (`722, 724–731`) landed on `main` with complete `assign`/`run`/`merge` events: 5 small
+result-bearing tail pools (`722, 724, 725, 726, 729`, 1–2 papers each, **71** verified results total, 5/5 with both
+`usage` and strict `verification` blocks; `tot/res` 185K–349K on low 6–25 result denominators despite small 2.1M–4.7M
+pool totals) and 4 all-excluded pools (`727, 728, 730, 731`, completing the Obsidian Tier-1 PMID+PMCID backlog). No new
+audit commits landed since 8:00 PM PT.
+
+**Budget pace, feedback, and opportunities.** Estimated Sunday 20 December PT Modal spend reached **$12.92** across
+1,781 jobs (`typecheck` 216 jobs = $4.47 = 34.6%), above the $8 hold and $10 daily cap; the loop launches no Modal-heavy
+work until midnight PT. Hosted ops feedback is unchanged at 3 open and 4 in-progress items (queue pending 0). Routing
+pools to Codex after the Monday 21 December 9:00 PM PT reset remains the largest token opportunity (~72.6M uncached
+tokens/week, 48.3% share); `@typescript/native-preview` (14–38 s, `fb-31e9b10077b2327be28c76ae`, awaiting owner) and
+stopping failed jobs ($23.24/week upper bound, 21.6% share) remain the largest Modal opportunities. Claude Fable 5.2 and
+`claudeAgent` weekly limits reset at 10:00 PM PT tonight.
+
+**Branches and live build.** `fork/main` (`f51eb8569`) is **5 commits ahead, 0 behind** local `main` and PR 571
+(`4c93406ee`): `4765bb16a..f51eb8569` (17 files, all in `packages/convex-explorer/`: landing page/search, header nav
+with Ops, SEO footer, `/evals` sidebar, `/decisions` polish). `onco.jlast.io/build-id.txt` already serves HTTP 200 at
+`f51eb8569`. Coordinator asked to fast-forward local `main` and PR 571 to `f51eb8569` and land this review delta. Next
+2-hour live probe is due at 10:00 PM PT.
+
+
+
 
 

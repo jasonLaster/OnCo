@@ -1,0 +1,70 @@
+{
+  "pmid": "40859002",
+  "reviewedBy": "Codex",
+  "endpoints": {
+    "Local tumour progression-free survival per tumour": {
+      "decision": "none"
+    },
+    "Local progression after initial ablation": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "The primary LTP rates were 4% for tumors ≤ 2 cm (8/181), 6% for tumors 2–3 cm (3/52), and 8% for tumors 3–5 cm (2/24) (p = 0.689)."
+    },
+    "Local progression accounting for repeat ablation": {
+      "decision": "canonical",
+      "canonical": "local-recurrence",
+      "evidence": "Four recurrent tumors were successfully re-ablated; the resulting secondary LTP rates were 3% for tumors ≤ 2 cm (6/181), and 4% for both tumors 2–3 cm (2/52) and tumors 3–5 cm (1/24) (p = 0.966)."
+    },
+    "New liver tumours outside the target area": {
+      "decision": "none"
+    },
+    "New or progressive disease outside the liver": {
+      "decision": "none"
+    },
+    "Technical success per procedure": {
+      "decision": "none"
+    },
+    "Complications per procedure": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "The complication rate was lowest for procedures involving tumors ≤ 2 cm (4/102, 4%), followed by tumors 2–3 cm (3/47, 6%), and tumors 3–5 cm (3/23, 13%) (p = 0.236)."
+    },
+    "Bleeding requiring embolisation per procedure": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "The most common complication was bleeding requiring embolization (6/172, 3%)."
+    },
+    "Grade 3 complications per procedure": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "CTCAE grade 3 | 2 (1) | – | 1 (2) | 1 (4)"
+    }
+  },
+  "groups": {
+    "At most 2 cm": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "Largest tumour diameter for procedures, individual tumour diameter for lesion outcomes."
+    },
+    "2 to 3 cm": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "Largest tumour diameter for procedures, individual tumour diameter for lesion outcomes."
+    },
+    "3 to 5 cm": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "Largest tumour diameter for procedures, individual tumour diameter for lesion outcomes."
+    },
+    "Hepatocellular carcinoma": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "Underlying cancer type."
+    },
+    "Colorectal liver metastases": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "Underlying cancer type."
+    }
+  }
+}

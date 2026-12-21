@@ -57,13 +57,21 @@ function unsupported(row: Wave16Envelope) {
 }
 
 describe("Wave 16 enrolment envelopes", () => {
-  it("covers each cohort once under its own trial, with two analyses of ASCENT", () => {
+  it("covers each cohort once under its own trial and checks every shared registration", () => {
     const g = argumentGraph();
     expect(rows.map(r => r.cohortId)).toEqual(expect.arrayContaining(expected));
+    // Envelopes are keyed by cohort. One registration covers both ASCENT's
+    // CNS-restricted and ITT analyses. CheckMate 227 Part 1 likewise shares
+    // a registration across its PD-L1 cohorts.
     expect(new Set(rows.map(r => r.cohortId)).size).toBe(rows.length);
-    // Only ASCENT has two populations with distinct CNS criteria under the same registration.
-    const repeated = rows.filter((r, i) => rows.findIndex(other => other.nctId === r.nctId) !== i);
-    expect(repeated.map(r => r.nctId)).toEqual(["NCT02574455"]);
+    const shared: Record<string, string[]> = {};
+    for (const [nctId, group] of Map.groupBy(rows, r => r.nctId)) {
+      if (group.length > 1) shared[nctId] = group.map(r => r.cohortId).sort();
+    }
+    expect(shared).toEqual({
+      NCT02574455: ["ascent-brain-metastasis-negative", "ascent-final-itt"],
+      NCT02477826: ["checkmate-227-negative", "checkmate-227-positive"],
+    });
     expect(new Set([...enrolmentEnvelopesWave15, ...rows].map(r => r.nctId)).size).toBeGreaterThanOrEqual(72);
     for (const row of rows) {
       expect(Wave16EnvelopeSchema.parse(row)).toEqual(row);

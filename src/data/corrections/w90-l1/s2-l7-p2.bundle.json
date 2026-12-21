@@ -1,0 +1,1957 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "s2-l7-p2",
+  "wave": "90",
+  "paperResults": {
+    "39592577": [
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "39592577-merged-sa8-drfs-uni",
+        "timeOrigin": "diagnosis",
+        "cohort": "p713-wang-merged-tnbc",
+        "endpoint": "Distant relapse-free survival",
+        "endpointType": "clinical",
+        "population": "Merged ST TNBC discovery cohort (n = 94 with SA8 defined here), METABRIC and SCAN-B early-stage triple-negative breast cancer cohorts; the patient count for this endpoint is not printed",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.0015,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "likelihood ratio test",
+          "falseDiscoveryRate": 0.013
+        },
+        "biomarker": "Spatial archetype 8 (SA8) from bulk RNA-seq",
+        "source": {
+          "section": "full-text",
+          "location": "Supplementary Figure 33a (41467_2024_54145_MOESM1_ESM.pdf, p. 54)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11599601/",
+          "text": "SA8 1.8 1.3 to 2.6 0.0015 0.013"
+        },
+        "context": {
+          "location": "Supplementary Figure 33 (41467_2024_54145_MOESM1_ESM.pdf, p. 54)",
+          "text": "Prognostic value of the nine spatial archetypes in the merged ST TNBC, METABRIC and SCAN-B TNBC cohorts (N = 1101) using bulk RNA-seq data. a Forest plots of the 9 spatial archetypes for iBCFS, DRFS and OS, univariate analysis."
+        },
+        "group": "Spatial archetype 8 (SA8)",
+        "referenceGroup": "Other spatial archetypes",
+        "adjustment": "unadjusted",
+        "model": {
+          "type": "cox"
+        },
+        "estimate": 1.8,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.3,
+          "upper": 2.6
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "39592577-merged-sa8-os-uni",
+        "timeOrigin": "diagnosis",
+        "cohort": "p713-wang-merged-tnbc",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "Merged ST TNBC discovery cohort (n = 94 with SA8 defined here), METABRIC and SCAN-B early-stage triple-negative breast cancer cohorts; the patient count for this endpoint is not printed",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.0023,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "likelihood ratio test",
+          "falseDiscoveryRate": 0.021
+        },
+        "biomarker": "Spatial archetype 8 (SA8) from bulk RNA-seq",
+        "source": {
+          "section": "full-text",
+          "location": "Supplementary Figure 33a (41467_2024_54145_MOESM1_ESM.pdf, p. 54)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11599601/",
+          "text": "SA8 1.7 1.2 to 2.4 0.0023 0.021"
+        },
+        "context": {
+          "location": "Supplementary Figure 33 (41467_2024_54145_MOESM1_ESM.pdf, p. 54)",
+          "text": "Prognostic value of the nine spatial archetypes in the merged ST TNBC, METABRIC and SCAN-B TNBC cohorts (N = 1101) using bulk RNA-seq data. a Forest plots of the 9 spatial archetypes for iBCFS, DRFS and OS, univariate analysis."
+        },
+        "group": "Spatial archetype 8 (SA8)",
+        "referenceGroup": "Other spatial archetypes",
+        "adjustment": "unadjusted",
+        "model": {
+          "type": "cox"
+        },
+        "estimate": 1.7,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.2,
+          "upper": 2.4
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "39592577-merged-sa8-drfs-multi",
+        "timeOrigin": "diagnosis",
+        "cohort": "p713-wang-merged-tnbc",
+        "endpoint": "Distant relapse-free survival",
+        "endpointType": "clinical",
+        "population": "Merged ST TNBC discovery cohort (n = 94 with SA8 defined here), METABRIC and SCAN-B early-stage triple-negative breast cancer cohorts; the patient count for this endpoint is not printed",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.012,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "likelihood ratio test",
+          "falseDiscoveryRate": 0.11
+        },
+        "biomarker": "Spatial archetype 8 (SA8) from bulk RNA-seq",
+        "source": {
+          "section": "full-text",
+          "location": "Supplementary Figure 33b (41467_2024_54145_MOESM1_ESM.pdf, p. 54)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11599601/",
+          "text": "SA8 1.6 1.1 to 2.3 0.012 0.11"
+        },
+        "context": {
+          "location": "Supplementary Figure 33 (41467_2024_54145_MOESM1_ESM.pdf, p. 54)",
+          "text": "Prognostic value of the nine spatial archetypes in the merged ST TNBC, METABRIC and SCAN-B TNBC cohorts (N = 1101) using bulk RNA-seq data. … b Forest plots of the 9 spatial archetypes for iBCFS, DRFS and OS, multivariate analysis correcting for clinic-pathological parameters (age, tumor size, nodal status)."
+        },
+        "group": "Spatial archetype 8 (SA8)",
+        "referenceGroup": "Other spatial archetypes",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "covariates": [
+            "age",
+            "tumor size",
+            "nodal status"
+          ]
+        },
+        "estimate": 1.6,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.1,
+          "upper": 2.3
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "39592577-merged-sa8-os-multi",
+        "timeOrigin": "diagnosis",
+        "cohort": "p713-wang-merged-tnbc",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "Merged ST TNBC discovery cohort (n = 94 with SA8 defined here), METABRIC and SCAN-B early-stage triple-negative breast cancer cohorts; the patient count for this endpoint is not printed",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.022,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "likelihood ratio test",
+          "falseDiscoveryRate": 0.19
+        },
+        "biomarker": "Spatial archetype 8 (SA8) from bulk RNA-seq",
+        "source": {
+          "section": "full-text",
+          "location": "Supplementary Figure 33b (41467_2024_54145_MOESM1_ESM.pdf, p. 54)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11599601/",
+          "text": "SA8 1.5 1.1 to 2.2 0.022 0.19"
+        },
+        "context": {
+          "location": "Supplementary Figure 33 (41467_2024_54145_MOESM1_ESM.pdf, p. 54)",
+          "text": "Prognostic value of the nine spatial archetypes in the merged ST TNBC, METABRIC and SCAN-B TNBC cohorts (N = 1101) using bulk RNA-seq data. … b Forest plots of the 9 spatial archetypes for iBCFS, DRFS and OS, multivariate analysis correcting for clinic-pathological parameters (age, tumor size, nodal status)."
+        },
+        "group": "Spatial archetype 8 (SA8)",
+        "referenceGroup": "Other spatial archetypes",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "covariates": [
+            "age",
+            "tumor size",
+            "nodal status"
+          ]
+        },
+        "estimate": 1.5,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.1,
+          "upper": 2.2
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "39592577-merged-sa8-ibcfs-multi",
+        "timeOrigin": "diagnosis",
+        "cohort": "p713-wang-merged-tnbc",
+        "endpoint": "Invasive breast cancer-free survival",
+        "endpointType": "clinical",
+        "population": "Merged ST TNBC discovery cohort (SA8 defined here), METABRIC and SCAN-B early-stage triple-negative breast cancer cohorts (N = 1,101)",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.0043,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "likelihood ratio test",
+          "falseDiscoveryRate": 0.039
+        },
+        "nAnalysed": 1101,
+        "biomarker": "Spatial archetype 8 (SA8) from bulk RNA-seq",
+        "source": {
+          "section": "full-text",
+          "location": "Supplementary Figure 33b (41467_2024_54145_MOESM1_ESM.pdf, p. 54)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11599601/",
+          "text": "SA8 1.8 1.2 to 2.5 0.0043 0.039"
+        },
+        "context": {
+          "location": "Supplementary Figure 33 (41467_2024_54145_MOESM1_ESM.pdf, p. 54)",
+          "text": "Prognostic value of the nine spatial archetypes in the merged ST TNBC, METABRIC and SCAN-B TNBC cohorts (N = 1101) using bulk RNA-seq data. … b Forest plots of the 9 spatial archetypes for iBCFS, DRFS and OS, multivariate analysis correcting for clinic-pathological parameters (age, tumor size, nodal status)."
+        },
+        "group": "Spatial archetype 8 (SA8)",
+        "referenceGroup": "Other spatial archetypes",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "cox",
+          "covariates": [
+            "age",
+            "tumor size",
+            "nodal status"
+          ]
+        },
+        "estimate": 1.8,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.2,
+          "upper": 2.5
+        }
+      }
+    ],
+    "40624052": [
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "40624052-ici-discovery-pfs",
+        "timeOrigin": "start-of-treatment",
+        "cohort": "p713-li-stanford-ge-ici",
+        "endpoint": "Progression-free survival",
+        "endpointDefinition": "Time from treatment initiation until progression or death; non-progressing patients censored at last follow-up",
+        "endpointType": "clinical",
+        "population": "Stanford discovery cohort of advanced gastro-oesophageal cancer treated with anti-PD-(L)1 immune checkpoint inhibitors (n = 98); the high/low cut-off was chosen on this same cohort and the stepwise Cox model was fitted on it",
+        "groupBasis": "measured-characteristic",
+        "validation": "apparent",
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than"
+        },
+        "nAnalysed": 98,
+        "biomarker": "H&E single-cell spatial PFS biomarker",
+        "reader": "automated",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Single-cell analysis identified spatial biomarker of immunotherapy response",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12234899/",
+          "text": "In the discovery cohort, patients with a higher biomarker value had a significantly worse PFS compared to patients with a lower biomarker value, with a hazard ratio = 3.16 (95% CI 1.83–5.46), P < 0.001 (Fig. 6d)."
+        },
+        "context": {
+          "location": "Methods, Immunotherapy cohorts",
+          "text": "The discovery cohort includes 98 patients (66 male and 32 female; median [IQR] age: 64 [53–73]) with advanced gastroesophageal cancer (originating from the esophagus, gastroesophageal junction, or stomach) treated with ICIs at Stanford University. … PFS was determined from the date of treatment initiation until the date of progression or death; patients who did not progress were censored at the date of the last follow-up."
+        },
+        "group": "Higher spatial biomarker value",
+        "referenceGroup": "Lower spatial biomarker value",
+        "estimate": 3.16,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.83,
+          "upper": 5.46
+        }
+      }
+    ],
+    "40971094": [
+      {
+        "kind": "stated-comparison",
+        "id": "40971094-sysmh",
+        "timeOrigin": "not-stated",
+        "cohort": "p712-sysmh",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "Sun Yat-Sen Memorial Hospital breast cancer (the source does not define this cohort: its Methods describe only four prospectively enrolled patients, which cannot support a Kaplan-Meier analysis, and Fig. 4h states no n, cut-off, test or P value)",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "CD8Teff infiltration defines \"Hot\" tumors and predicts better clinical outcomes",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449285/",
+          "text": "Kaplan–Meier survival analysis demonstrated that higher levels of CD8Teff cells were significantly associated with improved progression-free survival (PFS) (Fig. 4g) in patients from the TCGA cohort and overall survival (OS) (Fig. 4h) in patients from the Sun Yat-Sen Memorial Hospital, Sun Yat-Sen University (SYSMH) cohort."
+        },
+        "groups": [
+          {
+            "group": "Higher CD8Teff infiltration"
+          },
+          {
+            "group": "Lower CD8Teff infiltration"
+          }
+        ],
+        "direction": "Favourable association with higher CD8Teff infiltration"
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "40971094-early",
+        "cohort": "p712-early",
+        "endpoint": "Pathological complete response",
+        "endpointType": "surrogate",
+        "population": "Early triple-negative breast cancer (two patients)",
+        "groupBasis": "single-group",
+        "source": {
+          "section": "full-text",
+          "location": "Study design and patients",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449285/",
+          "text": "Two early-stage TNBC patients received neoadjuvant chemotherapy combined with immune checkpoint inhibitors (ICIs); one achieved a pathological complete response (pCR, defined as the response), and the other did not (non-pCR, defined as the no-response)."
+        },
+        "assessment": "Pathology after neoadjuvant therapy",
+        "groups": [
+          {
+            "group": "Neoadjuvant chemotherapy with checkpoint inhibition",
+            "numerator": 1,
+            "denominator": 2
+          }
+        ]
+      },
+      {
+        "kind": "observed-proportion",
+        "id": "40971094-advanced",
+        "cohort": "p712-advanced",
+        "endpoint": "Investigator-described response",
+        "endpointType": "surrogate",
+        "population": "Advanced triple-negative breast cancer (two patients; response criteria not specified)",
+        "groupBasis": "single-group",
+        "source": {
+          "section": "full-text",
+          "location": "Study design and patients",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449285/",
+          "text": "Additionally, two advanced TNBC patients receiving first-line chemoimmunotherapy were included, with blood samples collected before and after treatment; one response and the other did not (Supplementary Table 1)."
+        },
+        "assessment": "Response during first-line treatment, criteria unspecified",
+        "groups": [
+          {
+            "group": "First-line chemoimmunotherapy",
+            "numerator": 1,
+            "denominator": 2
+          }
+        ]
+      },
+      {
+        "kind": "comparison-test",
+        "id": "40971094-mel-d",
+        "timeOrigin": "not-stated",
+        "cohort": "p712-mel",
+        "endpoint": "Survival (endpoint, test, group cut-off and sidedness are not stated in the sentence; Fig. 4 uses overall survival for melanoma and progression-free survival for NSCLC)",
+        "endpointType": "clinical",
+        "population": "Melanoma treated with checkpoint inhibitors",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.0013
+        },
+        "source": {
+          "section": "full-text",
+          "location": "CD8Teff coordinate TME remodeling and metabolic reprogramming",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449285/",
+          "text": "In contrast, higher infiltration of DC and cDC cells was consistently linked to improved survival, with significant results observed in both the melanoma ICIs cohort (P = 0.0013 for DCs, P = 0.0057 for cDCs) and the NSCLC ICIs datasets (P = 0.02 for DCs, P = 0.024 for cDCs) (Fig. 6p, q, s, t)."
+        },
+        "groups": [
+          "Higher infiltration by dendritic cells",
+          "Lower infiltration by dendritic cells"
+        ],
+        "direction": "Longer survival with higher infiltration"
+      },
+      {
+        "kind": "comparison-test",
+        "id": "40971094-mel-c",
+        "timeOrigin": "not-stated",
+        "cohort": "p712-mel",
+        "endpoint": "Survival (endpoint, test, group cut-off and sidedness are not stated in the sentence; Fig. 4 uses overall survival for melanoma and progression-free survival for NSCLC)",
+        "endpointType": "clinical",
+        "population": "Melanoma treated with checkpoint inhibitors",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.0057
+        },
+        "source": {
+          "section": "full-text",
+          "location": "CD8Teff coordinate TME remodeling and metabolic reprogramming",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449285/",
+          "text": "In contrast, higher infiltration of DC and cDC cells was consistently linked to improved survival, with significant results observed in both the melanoma ICIs cohort (P = 0.0013 for DCs, P = 0.0057 for cDCs) and the NSCLC ICIs datasets (P = 0.02 for DCs, P = 0.024 for cDCs) (Fig. 6p, q, s, t)."
+        },
+        "groups": [
+          "Higher infiltration by conventional dendritic cells",
+          "Lower infiltration by conventional dendritic cells"
+        ],
+        "direction": "Longer survival with higher infiltration"
+      },
+      {
+        "kind": "comparison-test",
+        "id": "40971094-lung-d",
+        "timeOrigin": "not-stated",
+        "cohort": "p712-lung",
+        "endpoint": "Survival (endpoint, test, group cut-off and sidedness are not stated in the sentence; Fig. 4 uses overall survival for melanoma and progression-free survival for NSCLC)",
+        "endpointType": "clinical",
+        "population": "Non-small cell lung cancer treated with checkpoint inhibitors",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.02
+        },
+        "source": {
+          "section": "full-text",
+          "location": "CD8Teff coordinate TME remodeling and metabolic reprogramming",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449285/",
+          "text": "In contrast, higher infiltration of DC and cDC cells was consistently linked to improved survival, with significant results observed in both the melanoma ICIs cohort (P = 0.0013 for DCs, P = 0.0057 for cDCs) and the NSCLC ICIs datasets (P = 0.02 for DCs, P = 0.024 for cDCs) (Fig. 6p, q, s, t)."
+        },
+        "groups": [
+          "Higher infiltration by dendritic cells",
+          "Lower infiltration by dendritic cells"
+        ],
+        "direction": "Longer survival with higher infiltration"
+      },
+      {
+        "kind": "comparison-test",
+        "id": "40971094-lung-c",
+        "timeOrigin": "not-stated",
+        "cohort": "p712-lung",
+        "endpoint": "Survival (endpoint, test, group cut-off and sidedness are not stated in the sentence; Fig. 4 uses overall survival for melanoma and progression-free survival for NSCLC)",
+        "endpointType": "clinical",
+        "population": "Non-small cell lung cancer treated with checkpoint inhibitors",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.024
+        },
+        "source": {
+          "section": "full-text",
+          "location": "CD8Teff coordinate TME remodeling and metabolic reprogramming",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449285/",
+          "text": "In contrast, higher infiltration of DC and cDC cells was consistently linked to improved survival, with significant results observed in both the melanoma ICIs cohort (P = 0.0013 for DCs, P = 0.0057 for cDCs) and the NSCLC ICIs datasets (P = 0.02 for DCs, P = 0.024 for cDCs) (Fig. 6p, q, s, t)."
+        },
+        "groups": [
+          "Higher infiltration by conventional dendritic cells",
+          "Lower infiltration by conventional dendritic cells"
+        ],
+        "direction": "Longer survival with higher infiltration"
+      }
+    ],
+    "41142474": [
+      {
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "id": "41142474-cd8-density-pcr-aor",
+        "cohort": "p714-msight-neoadjuvant",
+        "endpoint": "Pathologic complete response",
+        "endpointType": "surrogate",
+        "population": "Retrospective University of Chicago cohort of 218 breast cancer patients across all receptor subtypes treated with neoadjuvant chemotherapy (model n not stated; adjusted for grade, hormone receptor status and TILs, so at most 213 (TIL quantification missing in 5 patients) and fewer if grade (missing in 10) is in the model)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "primary",
+        "validation": "external",
+        "hypothesisTest": {
+          "pValue": 0.002,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "Wald test"
+        },
+        "biomarker": "mSIGHT-predicted CD8+ T-cell density",
+        "reader": "automated",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+          "text": "On multivariable models, we found the patient-level predicted density of CD8+ T cells (aOR 1.89, 95% CI 1.23–2.80, p = 0.002) was associated with pCR to neoadjuvant therapy after adjusting for other immune cell density, age, grade, tumor size, pathologist TIL annotations, and receptor status (Figure 4(b), Supplemental Table 7)."
+        },
+        "context": {
+          "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+          "text": "We evaluated model performance on 753 H&E-stained tissue slides of breast core-needle biopsies from a retrospective cohort of 218 cases treated with neoadjuvant chemotherapy with digital pathology available (Supplemental Table 1)."
+        },
+        "sourceConflict": {
+          "text": "CD8+ T | 1.37 (1.03 - 1.83) | 0.032 | 1.89 (1.27 - 2.80) | 0.002",
+          "location": "Supplemental Table 7",
+          "note": "Main text and abstract print 95% CI 1.23–2.80 for adjusted OR 1.89 (p = 0.002), whereas Supplemental Table 7 prints 95% CI 1.27–2.80."
+        },
+        "adjustment": "adjusted",
+        "model": {
+          "type": "logistic",
+          "covariates": [
+            "other predicted immune cell densities",
+            "age",
+            "grade",
+            "tumor size",
+            "pathologist TIL annotations",
+            "receptor status"
+          ]
+        },
+        "estimate": 1.89,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.23,
+          "upper": 2.8
+        },
+        "perUnit": "average predicted CD8+ T-cell density (unit not stated)"
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "id": "41142474-cd4-density-pcr-aor",
+        "cohort": "p714-msight-neoadjuvant",
+        "endpoint": "Pathologic complete response",
+        "endpointType": "surrogate",
+        "population": "Retrospective University of Chicago cohort of 218 breast cancer patients across all receptor subtypes treated with neoadjuvant chemotherapy (model n not stated; adjusted for grade, hormone receptor status and TILs, so at most 213 (TIL quantification missing in 5 patients) and fewer if grade (missing in 10) is in the model)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "validation": "external",
+        "hypothesisTest": {
+          "pValue": 0.32,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "Wald test"
+        },
+        "biomarker": "mSIGHT-predicted CD4+ T-cell density",
+        "reader": "automated",
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Table 7",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+          "text": "CD4+ T | 1.07 (0.80 - 1.41) | 0.657 | 0.82 (0.56 - 1.21) | 0.32"
+        },
+        "context": {
+          "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+          "text": "We evaluated model performance on 753 H&E-stained tissue slides of breast core-needle biopsies from a retrospective cohort of 218 cases treated with neoadjuvant chemotherapy with digital pathology available (Supplemental Table 1)."
+        },
+        "adjustment": "adjusted",
+        "model": {
+          "type": "logistic",
+          "covariates": [
+            "other predicted immune cell densities",
+            "age",
+            "grade",
+            "tumor size",
+            "pathologist TIL annotations",
+            "receptor status"
+          ]
+        },
+        "estimate": 0.82,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.56,
+          "upper": 1.21
+        },
+        "perUnit": "average predicted CD4+ T-cell density (unit not stated)"
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "id": "41142474-cd20-density-pcr-aor",
+        "cohort": "p714-msight-neoadjuvant",
+        "endpoint": "Pathologic complete response",
+        "endpointType": "surrogate",
+        "population": "Retrospective University of Chicago cohort of 218 breast cancer patients across all receptor subtypes treated with neoadjuvant chemotherapy (model n not stated; adjusted for grade, hormone receptor status and TILs, so at most 213 (TIL quantification missing in 5 patients) and fewer if grade (missing in 10) is in the model)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "validation": "external",
+        "hypothesisTest": {
+          "pValue": 0.441,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "Wald test"
+        },
+        "biomarker": "mSIGHT-predicted CD20+ B-cell density",
+        "reader": "automated",
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Table 7",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+          "text": "CD20+ B | 1.09 (0.83 - 1.44) | 0.528 | 0.84 (0.54 - 1.31) | 0.441"
+        },
+        "context": {
+          "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+          "text": "We evaluated model performance on 753 H&E-stained tissue slides of breast core-needle biopsies from a retrospective cohort of 218 cases treated with neoadjuvant chemotherapy with digital pathology available (Supplemental Table 1)."
+        },
+        "adjustment": "adjusted",
+        "model": {
+          "type": "logistic",
+          "covariates": [
+            "other predicted immune cell densities",
+            "age",
+            "grade",
+            "tumor size",
+            "pathologist TIL annotations",
+            "receptor status"
+          ]
+        },
+        "estimate": 0.84,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.54,
+          "upper": 1.31
+        },
+        "perUnit": "average predicted CD20+ B-cell density (unit not stated)"
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "id": "41142474-tils-pcr-aor",
+        "cohort": "p714-msight-neoadjuvant",
+        "endpoint": "Pathologic complete response",
+        "endpointType": "surrogate",
+        "population": "Retrospective University of Chicago cohort of 218 breast cancer patients across all receptor subtypes treated with neoadjuvant chemotherapy (model n not stated; adjusted for grade, hormone receptor status and TILs, so at most 213 (TIL quantification missing in 5 patients) and fewer if grade (missing in 10) is in the model)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "validation": "external",
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "Wald test"
+        },
+        "biomarker": "Pathologist-annotated TILs",
+        "reader": "local",
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Table 7",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+          "text": "TILs (per 10%) | 1.19 (1.07 - 1.32) | 0.001 | 1.25 (1.10 - 1.41) | 0.001"
+        },
+        "context": {
+          "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+          "text": "We evaluated model performance on 753 H&E-stained tissue slides of breast core-needle biopsies from a retrospective cohort of 218 cases treated with neoadjuvant chemotherapy with digital pathology available (Supplemental Table 1)."
+        },
+        "perUnit": "10% increase in TILs",
+        "adjustment": "adjusted",
+        "model": {
+          "type": "logistic",
+          "covariates": [
+            "predicted immune cell densities",
+            "age",
+            "grade",
+            "tumor size",
+            "receptor status"
+          ]
+        },
+        "estimate": 1.25,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.1,
+          "upper": 1.41
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "id": "41142474-cd20-to-cd8-prox-pcr-aor",
+        "cohort": "p714-msight-neoadjuvant",
+        "endpoint": "Pathologic complete response",
+        "endpointType": "surrogate",
+        "population": "Retrospective University of Chicago cohort of 218 breast cancer patients across all receptor subtypes treated with neoadjuvant chemotherapy (model n not stated; adjusted for grade and hormone receptor status, so at most 208 (grade missing in 10 patients))",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "validation": "external",
+        "hypothesisTest": {
+          "pValue": 0.032,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "Wald test"
+        },
+        "biomarker": "mSIGHT-predicted CD20+ B-cell to CD8+ T-cell spatial proximity (within 20 microns)",
+        "reader": "automated",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+          "text": "In addition, predicted spatial proximity of CD20+ B cells to CD8+ T cells was the strongest individual predictor of response (aOR 2.76, 95% CI 1.09–6.98, p = 0.032; Figure 4(c)), suggesting that reconstruction of spatial proximity of multiple immune cell subtypes can improve response prediction over prediction of single cell types."
+        },
+        "context": {
+          "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+          "text": "We evaluated model performance on 753 H&E-stained tissue slides of breast core-needle biopsies from a retrospective cohort of 218 cases treated with neoadjuvant chemotherapy with digital pathology available (Supplemental Table 1)."
+        },
+        "adjustment": "adjusted",
+        "model": {
+          "type": "logistic",
+          "covariates": [
+            "age",
+            "grade",
+            "tumor size",
+            "pathologist TIL annotations",
+            "receptor status"
+          ]
+        },
+        "estimate": 2.76,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.09,
+          "upper": 6.98
+        },
+        "perUnit": "predicted spatial proximity, counted as the number of cells of the first type within 20 microns of the second (unit not stated)"
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "id": "41142474-tumor-to-cd8-prox-pcr-aor",
+        "cohort": "p714-msight-neoadjuvant",
+        "endpoint": "Pathologic complete response",
+        "endpointType": "surrogate",
+        "population": "Retrospective University of Chicago cohort of 218 breast cancer patients across all receptor subtypes treated with neoadjuvant chemotherapy (model n not stated; adjusted for grade and hormone receptor status, so at most 208 (grade missing in 10 patients))",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "validation": "external",
+        "hypothesisTest": {
+          "pValue": 0.012,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "Wald test"
+        },
+        "biomarker": "mSIGHT-predicted tumor to CD8+ T-cell spatial proximity (within 20 microns)",
+        "reader": "automated",
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Table 7",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+          "text": "Tumor:CD8+ T | 1.45 (1.09 - 1.94) | 0.012 | 1.84 (1.15 - 2.95) | 0.012"
+        },
+        "context": {
+          "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+          "text": "We evaluated model performance on 753 H&E-stained tissue slides of breast core-needle biopsies from a retrospective cohort of 218 cases treated with neoadjuvant chemotherapy with digital pathology available (Supplemental Table 1)."
+        },
+        "adjustment": "adjusted",
+        "model": {
+          "type": "logistic",
+          "covariates": [
+            "age",
+            "grade",
+            "tumor size",
+            "pathologist TIL annotations",
+            "receptor status"
+          ]
+        },
+        "estimate": 1.84,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.15,
+          "upper": 2.95
+        },
+        "perUnit": "predicted spatial proximity, counted as the number of cells of the first type within 20 microns of the second (unit not stated)",
+        "sourceConflict": {
+          "text": "tumor cell:CD8+ T-cell proximity (representing the number of tumor cells with a CD8+ T cell present within 20 microns) is negatively associated with pCR",
+          "location": "Figure 4 caption (panel c)",
+          "note": "The Figure 4 legend calls tumour cell:CD8+ T-cell proximity negatively associated with pCR. Supplemental Table 7 prints adjusted odds ratios above 1 for Tumor:CD8+ T (1.84, 1.15-2.95) and CD8+ T:Tumor (1.26, 1.03-1.54). The rows keep the table values; the direction is unresolved between the legend and the table."
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "id": "41142474-cd8-to-tumor-prox-pcr-aor",
+        "cohort": "p714-msight-neoadjuvant",
+        "endpoint": "Pathologic complete response",
+        "endpointType": "surrogate",
+        "population": "Retrospective University of Chicago cohort of 218 breast cancer patients across all receptor subtypes treated with neoadjuvant chemotherapy (model n not stated; adjusted for grade and hormone receptor status, so at most 208 (grade missing in 10 patients))",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "validation": "external",
+        "hypothesisTest": {
+          "pValue": 0.026,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "Wald test"
+        },
+        "biomarker": "mSIGHT-predicted CD8+ T-cell to tumor spatial proximity (within 20 microns)",
+        "reader": "automated",
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Table 7",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+          "text": "CD8+ T:Tumor | 1.21 (1.04 - 1.42) | 0.016 | 1.26 (1.03 - 1.54) | 0.026"
+        },
+        "context": {
+          "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+          "text": "We evaluated model performance on 753 H&E-stained tissue slides of breast core-needle biopsies from a retrospective cohort of 218 cases treated with neoadjuvant chemotherapy with digital pathology available (Supplemental Table 1)."
+        },
+        "adjustment": "adjusted",
+        "model": {
+          "type": "logistic",
+          "covariates": [
+            "age",
+            "grade",
+            "tumor size",
+            "pathologist TIL annotations",
+            "receptor status"
+          ]
+        },
+        "estimate": 1.26,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.03,
+          "upper": 1.54
+        },
+        "perUnit": "predicted spatial proximity, counted as the number of cells of the first type within 20 microns of the second (unit not stated)",
+        "sourceConflict": {
+          "text": "tumor cell:CD8+ T-cell proximity (representing the number of tumor cells with a CD8+ T cell present within 20 microns) is negatively associated with pCR",
+          "location": "Figure 4 caption (panel c)",
+          "note": "The Figure 4 legend calls tumour cell:CD8+ T-cell proximity negatively associated with pCR. Supplemental Table 7 prints adjusted odds ratios above 1 for Tumor:CD8+ T (1.84, 1.15-2.95) and CD8+ T:Tumor (1.26, 1.03-1.54). The rows keep the table values; the direction is unresolved between the legend and the table."
+        }
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "id": "41142474-cd4-to-cd8-prox-pcr-aor",
+        "cohort": "p714-msight-neoadjuvant",
+        "endpoint": "Pathologic complete response",
+        "endpointType": "surrogate",
+        "population": "Retrospective University of Chicago cohort of 218 breast cancer patients across all receptor subtypes treated with neoadjuvant chemotherapy (model n not stated; adjusted for grade and hormone receptor status, so at most 208 (grade missing in 10 patients))",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "validation": "external",
+        "hypothesisTest": {
+          "pValue": 0.047,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "Wald test"
+        },
+        "biomarker": "mSIGHT-predicted CD4+ T-cell to CD8+ T-cell spatial proximity (within 20 microns)",
+        "reader": "automated",
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Table 7",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+          "text": "CD4+ T:CD8+ T | 1.22 (1.00 - 1.50) | 0.055 | 1.56 (1.01 - 2.41) | 0.047"
+        },
+        "context": {
+          "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+          "text": "We evaluated model performance on 753 H&E-stained tissue slides of breast core-needle biopsies from a retrospective cohort of 218 cases treated with neoadjuvant chemotherapy with digital pathology available (Supplemental Table 1)."
+        },
+        "adjustment": "adjusted",
+        "model": {
+          "type": "logistic",
+          "covariates": [
+            "age",
+            "grade",
+            "tumor size",
+            "pathologist TIL annotations",
+            "receptor status"
+          ]
+        },
+        "estimate": 1.56,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.01,
+          "upper": 2.41
+        },
+        "perUnit": "predicted spatial proximity, counted as the number of cells of the first type within 20 microns of the second (unit not stated)"
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "id": "41142474-cd4-to-cd20-prox-pcr-aor",
+        "cohort": "p714-msight-neoadjuvant",
+        "endpoint": "Pathologic complete response",
+        "endpointType": "surrogate",
+        "population": "Retrospective University of Chicago cohort of 218 breast cancer patients across all receptor subtypes treated with neoadjuvant chemotherapy (model n not stated; adjusted for grade and hormone receptor status, so at most 208 (grade missing in 10 patients))",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "validation": "external",
+        "hypothesisTest": {
+          "pValue": 0.097,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "Wald test"
+        },
+        "biomarker": "mSIGHT-predicted CD4+ T-cell to CD20+ B-cell spatial proximity (within 20 microns)",
+        "reader": "automated",
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Table 7",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+          "text": "CD4+ T:CD20+ B | 1.14 (0.86 - 1.50) | 0.360 | 0.58 (0.31 - 1.10) | 0.097"
+        },
+        "context": {
+          "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+          "text": "We evaluated model performance on 753 H&E-stained tissue slides of breast core-needle biopsies from a retrospective cohort of 218 cases treated with neoadjuvant chemotherapy with digital pathology available (Supplemental Table 1)."
+        },
+        "adjustment": "adjusted",
+        "model": {
+          "type": "logistic",
+          "covariates": [
+            "age",
+            "grade",
+            "tumor size",
+            "pathologist TIL annotations",
+            "receptor status"
+          ]
+        },
+        "estimate": 0.58,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.31,
+          "upper": 1.1
+        },
+        "perUnit": "predicted spatial proximity, counted as the number of cells of the first type within 20 microns of the second (unit not stated)"
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "id": "41142474-cd8-to-cd20-prox-pcr-aor",
+        "cohort": "p714-msight-neoadjuvant",
+        "endpoint": "Pathologic complete response",
+        "endpointType": "surrogate",
+        "population": "Retrospective University of Chicago cohort of 218 breast cancer patients across all receptor subtypes treated with neoadjuvant chemotherapy (model n not stated; adjusted for grade and hormone receptor status, so at most 208 (grade missing in 10 patients))",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "validation": "external",
+        "hypothesisTest": {
+          "pValue": 0.932,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "Wald test"
+        },
+        "biomarker": "mSIGHT-predicted CD8+ T-cell to CD20+ B-cell spatial proximity (within 20 microns)",
+        "reader": "automated",
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Table 7",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+          "text": "CD8+ T:CD20+ B | 1.26 (0.95 - 1.67) | 0.115 | 0.97 (0.48 - 1.97) | 0.932"
+        },
+        "context": {
+          "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+          "text": "We evaluated model performance on 753 H&E-stained tissue slides of breast core-needle biopsies from a retrospective cohort of 218 cases treated with neoadjuvant chemotherapy with digital pathology available (Supplemental Table 1)."
+        },
+        "adjustment": "adjusted",
+        "model": {
+          "type": "logistic",
+          "covariates": [
+            "age",
+            "grade",
+            "tumor size",
+            "pathologist TIL annotations",
+            "receptor status"
+          ]
+        },
+        "estimate": 0.97,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.48,
+          "upper": 1.97
+        },
+        "perUnit": "predicted spatial proximity, counted as the number of cells of the first type within 20 microns of the second (unit not stated)"
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "id": "41142474-cd8-density-pcr-uor",
+        "cohort": "p714-msight-neoadjuvant",
+        "endpoint": "Pathologic complete response",
+        "endpointType": "surrogate",
+        "population": "Retrospective University of Chicago cohort of 218 breast cancer patients across all receptor subtypes treated with neoadjuvant chemotherapy",
+        "groupBasis": "measured-characteristic",
+        "analysis": "secondary",
+        "validation": "external",
+        "hypothesisTest": {
+          "pValue": 0.032,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "Wald test"
+        },
+        "nAnalysed": 218,
+        "biomarker": "mSIGHT-predicted CD8+ T-cell density",
+        "reader": "automated",
+        "source": {
+          "section": "full-text",
+          "location": "Supplemental Table 7",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+          "text": "CD8+ T | 1.37 (1.03 - 1.83) | 0.032 | 1.89 (1.27 - 2.80) | 0.002"
+        },
+        "context": {
+          "location": "Results, Immune cell metrics generated from standard H&E pathology predict response to therapy",
+          "text": "We evaluated model performance on 753 H&E-stained tissue slides of breast core-needle biopsies from a retrospective cohort of 218 cases treated with neoadjuvant chemotherapy with digital pathology available (Supplemental Table 1)."
+        },
+        "adjustment": "unadjusted",
+        "model": {
+          "type": "logistic"
+        },
+        "estimate": 1.37,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.03,
+          "upper": 1.83
+        },
+        "perUnit": "average predicted CD8+ T-cell density (unit not stated)"
+      }
+    ]
+  },
+  "graphSlices": {
+    "gastric-gej-treatment": {
+      "defeaters": [
+        {
+          "id": "40624052-ici-discovery-pfs-claim-limit",
+          "target": {
+            "claim": "40624052-ici-discovery-pfs-claim"
+          },
+          "basis": {
+            "result": "40624052-ici-discovery-pfs"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Retrospective biomarker cohort of advanced gastro-oesophageal cancer treated with immune checkpoint inhibitor monotherapy or chemo-immunotherapy across treatment lines without prospective biomarker-guided randomisation. The high/low biomarker cut-off was chosen on the discovery cohort itself (optimal P value), so this hazard ratio is an in-sample estimate, not a validated one."
+        }
+      ]
+    },
+    "tnbc-residual": {
+      "claims": [
+        {
+          "id": "39592577-merged-sa8-drfs-uni-claim",
+          "statement": "In Wang and colleagues' merged ST TNBC (discovery), METABRIC and SCAN-B early-stage triple-negative breast cancer cohorts (patient count for this endpoint not printed), spatial archetype SA8 had a univariable distant relapse-free survival HR of 1.8 (95% CI 1.3 to 2.6; P = 0.0015, FDR = 0.013).",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "phase": [
+              "adjuvant-after-primary-surgery"
+            ]
+          },
+          "intervention": [],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "distant-disease-free-survival",
+            "timeOrigin": "diagnosis"
+          },
+          "kind": "prognosis",
+          "evidence": [
+            {
+              "result": "39592577-merged-sa8-drfs-uni",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "prognostic-association"
+            }
+          ]
+        },
+        {
+          "id": "39592577-merged-sa8-os-uni-claim",
+          "statement": "In Wang and colleagues' merged ST TNBC (discovery), METABRIC and SCAN-B early-stage triple-negative breast cancer cohorts (patient count for this endpoint not printed), spatial archetype SA8 had a univariable overall survival HR of 1.7 (95% CI 1.2 to 2.4; P = 0.0023, FDR = 0.021).",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "phase": [
+              "adjuvant-after-primary-surgery"
+            ]
+          },
+          "intervention": [],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "overall-survival",
+            "timeOrigin": "diagnosis"
+          },
+          "kind": "prognosis",
+          "evidence": [
+            {
+              "result": "39592577-merged-sa8-os-uni",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "prognostic-association"
+            }
+          ]
+        },
+        {
+          "id": "39592577-merged-sa8-drfs-multi-claim",
+          "statement": "In Wang and colleagues' merged ST TNBC (discovery), METABRIC and SCAN-B early-stage triple-negative breast cancer cohorts (patient count for this endpoint not printed), spatial archetype SA8 had an adjusted distant relapse-free survival HR of 1.6 (95% CI 1.1 to 2.3; P = 0.012, FDR = 0.11).",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "phase": [
+              "adjuvant-after-primary-surgery"
+            ]
+          },
+          "intervention": [],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "distant-disease-free-survival",
+            "timeOrigin": "diagnosis"
+          },
+          "kind": "prognosis",
+          "evidence": [
+            {
+              "result": "39592577-merged-sa8-drfs-multi",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "prognostic-association"
+            }
+          ]
+        },
+        {
+          "id": "39592577-merged-sa8-os-multi-claim",
+          "statement": "In Wang and colleagues' merged ST TNBC (discovery), METABRIC and SCAN-B early-stage triple-negative breast cancer cohorts (patient count for this endpoint not printed), spatial archetype SA8 had an adjusted overall survival HR of 1.5 (95% CI 1.1 to 2.2; P = 0.022, FDR = 0.19).",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative"
+            ],
+            "phase": [
+              "adjuvant-after-primary-surgery"
+            ]
+          },
+          "intervention": [],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "overall-survival",
+            "timeOrigin": "diagnosis"
+          },
+          "kind": "prognosis",
+          "evidence": [
+            {
+              "result": "39592577-merged-sa8-os-multi",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "prognostic-association"
+            }
+          ]
+        },
+        {
+          "id": "41142474-cd8-density-pcr-aor-claim",
+          "statement": "In Li and colleagues' retrospective neoadjuvant chemotherapy cohort (218 patients; the adjusted model's n is not stated), mSIGHT-predicted CD8+ T-cell density (average predicted density, unit not stated) was associated with pathologic complete response with an adjusted odds ratio of 1.89 (95% CI 1.23 to 2.80, p = 0.002; Supplemental Table 7 prints a slightly higher lower confidence bound) after adjustment for other predicted immune cell densities, age, grade, tumor size, pathologist TIL annotations, and receptor status.",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative",
+              "hr-positive-her2-negative",
+              "her2-positive"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "pathologic-complete-response"
+          },
+          "kind": "prognosis",
+          "evidence": [
+            {
+              "result": "41142474-cd8-density-pcr-aor",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "prognostic-association"
+            }
+          ]
+        },
+        {
+          "id": "41142474-cd4-density-pcr-aor-claim",
+          "statement": "In Li and colleagues' retrospective neoadjuvant chemotherapy cohort (218 patients; the adjusted model's n is not stated), mSIGHT-predicted CD4+ T-cell density (average predicted density, unit not stated) had an adjusted odds ratio of 0.82 (95% CI 0.56 to 1.21, p = 0.32; crosses no effect) for pathologic complete response.",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative",
+              "hr-positive-her2-negative",
+              "her2-positive"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "pathologic-complete-response"
+          },
+          "kind": "prognosis",
+          "evidence": [
+            {
+              "result": "41142474-cd4-density-pcr-aor",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "prognostic-association"
+            }
+          ]
+        },
+        {
+          "id": "41142474-cd20-density-pcr-aor-claim",
+          "statement": "In Li and colleagues' retrospective neoadjuvant chemotherapy cohort (218 patients; the adjusted model's n is not stated), mSIGHT-predicted CD20+ B-cell density (average predicted density, unit not stated) had an adjusted odds ratio of 0.84 (95% CI 0.54 to 1.31, p = 0.441; crosses no effect) for pathologic complete response.",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative",
+              "hr-positive-her2-negative",
+              "her2-positive"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "pathologic-complete-response"
+          },
+          "kind": "prognosis",
+          "evidence": [
+            {
+              "result": "41142474-cd20-density-pcr-aor",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "prognostic-association"
+            }
+          ]
+        },
+        {
+          "id": "41142474-tils-pcr-aor-claim",
+          "statement": "In Li and colleagues' retrospective neoadjuvant chemotherapy cohort (218 patients; the adjusted model's n is not stated), each 10% increase in pathologist-annotated TILs had an adjusted odds ratio of 1.25 (95% CI 1.10 to 1.41, p = 0.001) for pathologic complete response.",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative",
+              "hr-positive-her2-negative",
+              "her2-positive"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "pathologic-complete-response"
+          },
+          "kind": "prognosis",
+          "evidence": [
+            {
+              "result": "41142474-tils-pcr-aor",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "prognostic-association"
+            }
+          ]
+        },
+        {
+          "id": "41142474-cd20-to-cd8-prox-pcr-aor-claim",
+          "statement": "In Li and colleagues' retrospective neoadjuvant chemotherapy cohort (218 patients; the adjusted model's n is not stated), mSIGHT-predicted spatial proximity (count within 20 microns, unit not stated) of CD20+ B cells to CD8+ T cells had an adjusted odds ratio of 2.76 (95% CI 1.09 to 6.98, p = 0.032) for pathologic complete response.",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative",
+              "hr-positive-her2-negative",
+              "her2-positive"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "pathologic-complete-response"
+          },
+          "kind": "prognosis",
+          "evidence": [
+            {
+              "result": "41142474-cd20-to-cd8-prox-pcr-aor",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "prognostic-association"
+            }
+          ]
+        },
+        {
+          "id": "41142474-tumor-to-cd8-prox-pcr-aor-claim",
+          "statement": "In Li and colleagues' retrospective neoadjuvant chemotherapy cohort (218 patients; the adjusted model's n is not stated), mSIGHT-predicted spatial proximity (count within 20 microns, unit not stated) of tumor cells to CD8+ T cells had an adjusted odds ratio of 1.84 (95% CI 1.15 to 2.95, p = 0.012) for pathologic complete response (the paper's Figure 4 legend calls the tumour:CD8+ T-cell association negative; Supplemental Table 7 gives odds ratios above 1).",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative",
+              "hr-positive-her2-negative",
+              "her2-positive"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "pathologic-complete-response"
+          },
+          "kind": "prognosis",
+          "evidence": [
+            {
+              "result": "41142474-tumor-to-cd8-prox-pcr-aor",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "prognostic-association"
+            }
+          ]
+        },
+        {
+          "id": "41142474-cd8-to-tumor-prox-pcr-aor-claim",
+          "statement": "In Li and colleagues' retrospective neoadjuvant chemotherapy cohort (218 patients; the adjusted model's n is not stated), mSIGHT-predicted spatial proximity (count within 20 microns, unit not stated) of CD8+ T cells to tumor cells had an adjusted odds ratio of 1.26 (95% CI 1.03 to 1.54, p = 0.026) for pathologic complete response (the paper's Figure 4 legend calls the tumour:CD8+ T-cell association negative; Supplemental Table 7 gives odds ratios above 1).",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative",
+              "hr-positive-her2-negative",
+              "her2-positive"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "pathologic-complete-response"
+          },
+          "kind": "prognosis",
+          "evidence": [
+            {
+              "result": "41142474-cd8-to-tumor-prox-pcr-aor",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "prognostic-association"
+            }
+          ]
+        },
+        {
+          "id": "41142474-cd4-to-cd8-prox-pcr-aor-claim",
+          "statement": "In Li and colleagues' retrospective neoadjuvant chemotherapy cohort (218 patients; the adjusted model's n is not stated), mSIGHT-predicted spatial proximity (count within 20 microns, unit not stated) of CD4+ T cells to CD8+ T cells had an adjusted odds ratio of 1.56 (95% CI 1.01 to 2.41, p = 0.047) for pathologic complete response.",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative",
+              "hr-positive-her2-negative",
+              "her2-positive"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "pathologic-complete-response"
+          },
+          "kind": "prognosis",
+          "evidence": [
+            {
+              "result": "41142474-cd4-to-cd8-prox-pcr-aor",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "prognostic-association"
+            }
+          ]
+        },
+        {
+          "id": "41142474-cd4-to-cd20-prox-pcr-aor-claim",
+          "statement": "In Li and colleagues' retrospective neoadjuvant chemotherapy cohort (218 patients; the adjusted model's n is not stated), mSIGHT-predicted spatial proximity of CD4+ T cells to CD20+ B cells had an adjusted odds ratio of 0.58 (95% CI 0.31 to 1.10, p = 0.097; crosses no effect) for pathologic complete response.",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative",
+              "hr-positive-her2-negative",
+              "her2-positive"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "pathologic-complete-response"
+          },
+          "kind": "prognosis",
+          "evidence": [
+            {
+              "result": "41142474-cd4-to-cd20-prox-pcr-aor",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "prognostic-association"
+            }
+          ]
+        },
+        {
+          "id": "41142474-cd8-to-cd20-prox-pcr-aor-claim",
+          "statement": "In Li and colleagues' retrospective neoadjuvant chemotherapy cohort (218 patients; the adjusted model's n is not stated), mSIGHT-predicted spatial proximity of CD8+ T cells to CD20+ B cells had an adjusted odds ratio of 0.97 (95% CI 0.48 to 1.97, p = 0.932; crosses no effect) for pathologic complete response.",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative",
+              "hr-positive-her2-negative",
+              "her2-positive"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "pathologic-complete-response"
+          },
+          "kind": "prognosis",
+          "evidence": [
+            {
+              "result": "41142474-cd8-to-cd20-prox-pcr-aor",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "prognostic-association"
+            }
+          ]
+        },
+        {
+          "id": "41142474-cd8-density-pcr-uor-claim",
+          "statement": "In Li and colleagues' retrospective cohort of 218 breast cancer patients treated with neoadjuvant chemotherapy, mSIGHT-predicted CD8+ T-cell density (average predicted density, unit not stated) had an unadjusted odds ratio of 1.37 (95% CI 1.03 to 1.83, p = 0.032) for pathologic complete response.",
+          "situation": {
+            "cancer": "breast-cancer",
+            "receptorStatus": [
+              "triple-negative",
+              "hr-positive-her2-negative",
+              "her2-positive"
+            ],
+            "phase": [
+              "neoadjuvant"
+            ]
+          },
+          "intervention": [],
+          "comparator": [],
+          "outcome": {
+            "endpoint": "pathologic-complete-response"
+          },
+          "kind": "prognosis",
+          "evidence": [
+            {
+              "result": "41142474-cd8-density-pcr-uor",
+              "direction": "supports",
+              "applicability": {},
+              "inference": "prognostic-association"
+            }
+          ]
+        }
+      ],
+      "defeaters": [
+        {
+          "id": "39592577-merged-sa8-drfs-uni-claim-limit",
+          "target": {
+            "claim": "39592577-merged-sa8-drfs-uni-claim"
+          },
+          "basis": {
+            "result": "39592577-merged-sa8-drfs-uni"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Retrospective pooled bulk RNA-seq validation across ST TNBC, METABRIC, and SCAN-B cohorts treated before routine neoadjuvant immunotherapy; spatial archetypes were projected from bulk expression rather than directly profiled by spatial transcriptomics. SA8 was defined in the discovery spatial transcriptomics cohort, which is part of this pooled analysis, so the estimate mixes discovery and external samples."
+        },
+        {
+          "id": "39592577-merged-sa8-os-uni-claim-limit",
+          "target": {
+            "claim": "39592577-merged-sa8-os-uni-claim"
+          },
+          "basis": {
+            "result": "39592577-merged-sa8-os-uni"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Retrospective pooled bulk RNA-seq validation across ST TNBC, METABRIC, and SCAN-B cohorts treated before routine neoadjuvant immunotherapy; spatial archetypes were projected from bulk expression rather than directly profiled by spatial transcriptomics. SA8 was defined in the discovery spatial transcriptomics cohort, which is part of this pooled analysis, so the estimate mixes discovery and external samples."
+        },
+        {
+          "id": "39592577-merged-sa8-drfs-multi-claim-limit",
+          "target": {
+            "claim": "39592577-merged-sa8-drfs-multi-claim"
+          },
+          "basis": {
+            "result": "39592577-merged-sa8-drfs-multi"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Retrospective pooled bulk RNA-seq validation across ST TNBC, METABRIC, and SCAN-B cohorts treated before routine neoadjuvant immunotherapy; spatial archetypes were projected from bulk expression rather than directly profiled by spatial transcriptomics. SA8 was defined in the discovery spatial transcriptomics cohort, which is part of this pooled analysis, so the estimate mixes discovery and external samples."
+        },
+        {
+          "id": "39592577-merged-sa8-os-multi-claim-limit",
+          "target": {
+            "claim": "39592577-merged-sa8-os-multi-claim"
+          },
+          "basis": {
+            "result": "39592577-merged-sa8-os-multi"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Retrospective pooled bulk RNA-seq validation across ST TNBC, METABRIC, and SCAN-B cohorts treated before routine neoadjuvant immunotherapy; spatial archetypes were projected from bulk expression rather than directly profiled by spatial transcriptomics. SA8 was defined in the discovery spatial transcriptomics cohort, which is part of this pooled analysis, so the estimate mixes discovery and external samples."
+        },
+        {
+          "id": "39592577-merged-sa8-ibcfs-multi-claim-limit",
+          "target": {
+            "claim": "39592577-merged-sa8-ibcfs-multi-claim"
+          },
+          "basis": {
+            "result": "39592577-merged-sa8-ibcfs-multi"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Retrospective pooled bulk RNA-seq validation across ST TNBC, METABRIC, and SCAN-B cohorts treated before routine neoadjuvant immunotherapy; spatial archetypes were projected from bulk expression rather than directly profiled by spatial transcriptomics. SA8 was defined in the discovery spatial transcriptomics cohort, which is part of this pooled analysis, so the estimate mixes discovery and external samples."
+        },
+        {
+          "id": "41142474-neoadj-pcr-overall-claim-limit",
+          "target": {
+            "claim": "41142474-neoadj-pcr-overall-claim"
+          },
+          "basis": {
+            "result": "41142474-neoadj-pcr-overall"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Retrospective single-centre cohort of 218 breast cancer patients across all receptor subtypes treated predominantly with neoadjuvant chemotherapy without immunotherapy, without paired multiplex immunofluorescence or IHC ground truth in the neoadjuvant cohort, and with no survival endpoints. The cohort is 51% ER-positive and 37% HER2-positive (Supplemental Table 1), so this association is not specific to triple-negative disease."
+        },
+        {
+          "id": "41142474-cd8-density-pcr-aor-claim-limit",
+          "target": {
+            "claim": "41142474-cd8-density-pcr-aor-claim"
+          },
+          "basis": {
+            "result": "41142474-cd8-density-pcr-aor"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Retrospective single-centre cohort of 218 breast cancer patients across all receptor subtypes treated predominantly with neoadjuvant chemotherapy without immunotherapy, without paired multiplex immunofluorescence ground truth in the neoadjuvant cohort; Supplemental Table 7 prints a slightly higher lower confidence bound than the main text and abstract. The cohort is 51% ER-positive and 37% HER2-positive (Supplemental Table 1), so this association is not specific to triple-negative disease."
+        },
+        {
+          "id": "41142474-cd4-density-pcr-aor-claim-limit",
+          "target": {
+            "claim": "41142474-cd4-density-pcr-aor-claim"
+          },
+          "basis": {
+            "result": "41142474-cd4-density-pcr-aor"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Retrospective single-centre cohort of 218 breast cancer patients across all receptor subtypes treated predominantly with neoadjuvant chemotherapy without immunotherapy, without paired multiplex immunofluorescence or IHC ground truth in the neoadjuvant cohort, and with no survival endpoints. The cohort is 51% ER-positive and 37% HER2-positive (Supplemental Table 1), so this association is not specific to triple-negative disease."
+        },
+        {
+          "id": "41142474-cd20-density-pcr-aor-claim-limit",
+          "target": {
+            "claim": "41142474-cd20-density-pcr-aor-claim"
+          },
+          "basis": {
+            "result": "41142474-cd20-density-pcr-aor"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Retrospective single-centre cohort of 218 breast cancer patients across all receptor subtypes treated predominantly with neoadjuvant chemotherapy without immunotherapy, without paired multiplex immunofluorescence or IHC ground truth in the neoadjuvant cohort, and with no survival endpoints. The cohort is 51% ER-positive and 37% HER2-positive (Supplemental Table 1), so this association is not specific to triple-negative disease."
+        },
+        {
+          "id": "41142474-tils-pcr-aor-claim-limit",
+          "target": {
+            "claim": "41142474-tils-pcr-aor-claim"
+          },
+          "basis": {
+            "result": "41142474-tils-pcr-aor"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Retrospective single-centre cohort of 218 breast cancer patients across all receptor subtypes treated predominantly with neoadjuvant chemotherapy without immunotherapy, without paired multiplex immunofluorescence or IHC ground truth in the neoadjuvant cohort, and with no survival endpoints. The cohort is 51% ER-positive and 37% HER2-positive (Supplemental Table 1), so this association is not specific to triple-negative disease."
+        },
+        {
+          "id": "41142474-cd20-to-cd8-prox-pcr-aor-claim-limit",
+          "target": {
+            "claim": "41142474-cd20-to-cd8-prox-pcr-aor-claim"
+          },
+          "basis": {
+            "result": "41142474-cd20-to-cd8-prox-pcr-aor"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Retrospective single-centre cohort of 218 breast cancer patients across all receptor subtypes treated predominantly with neoadjuvant chemotherapy without immunotherapy; directional spatial proximity metrics were fitted in separate logistic models without multiplicity correction and lacked paired multiplex immunofluorescence ground truth. The cohort is 51% ER-positive and 37% HER2-positive (Supplemental Table 1), so this association is not specific to triple-negative disease."
+        },
+        {
+          "id": "41142474-tumor-to-cd8-prox-pcr-aor-claim-limit",
+          "target": {
+            "claim": "41142474-tumor-to-cd8-prox-pcr-aor-claim"
+          },
+          "basis": {
+            "result": "41142474-tumor-to-cd8-prox-pcr-aor"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Retrospective single-centre cohort of 218 breast cancer patients across all receptor subtypes treated predominantly with neoadjuvant chemotherapy without immunotherapy; directional spatial proximity metrics were fitted in separate logistic models without multiplicity correction and lacked paired multiplex immunofluorescence ground truth. The cohort is 51% ER-positive and 37% HER2-positive (Supplemental Table 1), so this association is not specific to triple-negative disease."
+        },
+        {
+          "id": "41142474-cd8-to-tumor-prox-pcr-aor-claim-limit",
+          "target": {
+            "claim": "41142474-cd8-to-tumor-prox-pcr-aor-claim"
+          },
+          "basis": {
+            "result": "41142474-cd8-to-tumor-prox-pcr-aor"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Retrospective single-centre cohort of 218 breast cancer patients across all receptor subtypes treated predominantly with neoadjuvant chemotherapy without immunotherapy; directional spatial proximity metrics were fitted in separate logistic models without multiplicity correction and lacked paired multiplex immunofluorescence ground truth. The cohort is 51% ER-positive and 37% HER2-positive (Supplemental Table 1), so this association is not specific to triple-negative disease."
+        },
+        {
+          "id": "41142474-cd4-to-cd8-prox-pcr-aor-claim-limit",
+          "target": {
+            "claim": "41142474-cd4-to-cd8-prox-pcr-aor-claim"
+          },
+          "basis": {
+            "result": "41142474-cd4-to-cd8-prox-pcr-aor"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Retrospective single-centre cohort of 218 breast cancer patients across all receptor subtypes treated predominantly with neoadjuvant chemotherapy without immunotherapy; directional spatial proximity metrics were fitted in separate logistic models without multiplicity correction and lacked paired multiplex immunofluorescence ground truth. The cohort is 51% ER-positive and 37% HER2-positive (Supplemental Table 1), so this association is not specific to triple-negative disease."
+        },
+        {
+          "id": "41142474-cd4-to-cd20-prox-pcr-aor-claim-limit",
+          "target": {
+            "claim": "41142474-cd4-to-cd20-prox-pcr-aor-claim"
+          },
+          "basis": {
+            "result": "41142474-cd4-to-cd20-prox-pcr-aor"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Retrospective single-centre cohort of 218 breast cancer patients across all receptor subtypes treated predominantly with neoadjuvant chemotherapy without immunotherapy; directional spatial proximity metrics were fitted in separate logistic models without multiplicity correction and lacked paired multiplex immunofluorescence ground truth. The cohort is 51% ER-positive and 37% HER2-positive (Supplemental Table 1), so this association is not specific to triple-negative disease."
+        },
+        {
+          "id": "41142474-cd8-to-cd20-prox-pcr-aor-claim-limit",
+          "target": {
+            "claim": "41142474-cd8-to-cd20-prox-pcr-aor-claim"
+          },
+          "basis": {
+            "result": "41142474-cd8-to-cd20-prox-pcr-aor"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Retrospective single-centre cohort of 218 breast cancer patients across all receptor subtypes treated predominantly with neoadjuvant chemotherapy without immunotherapy; directional spatial proximity metrics were fitted in separate logistic models without multiplicity correction and lacked paired multiplex immunofluorescence ground truth. The cohort is 51% ER-positive and 37% HER2-positive (Supplemental Table 1), so this association is not specific to triple-negative disease."
+        },
+        {
+          "id": "41142474-cd8-density-pcr-uor-claim-limit",
+          "target": {
+            "claim": "41142474-cd8-density-pcr-uor-claim"
+          },
+          "basis": {
+            "result": "41142474-cd8-density-pcr-uor"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Retrospective single-centre cohort of 218 breast cancer patients across all receptor subtypes treated predominantly with neoadjuvant chemotherapy without immunotherapy, without paired multiplex immunofluorescence or IHC ground truth in the neoadjuvant cohort, and with no survival endpoints. The cohort is 51% ER-positive and 37% HER2-positive (Supplemental Table 1), so this association is not specific to triple-negative disease."
+        },
+        {
+          "id": "41142474-cd8-density-pcr-extremes-claim-limit",
+          "target": {
+            "claim": "41142474-cd8-density-pcr-extremes-claim"
+          },
+          "basis": {
+            "result": "41142474-cd8-density-pcr-extremes"
+          },
+          "kind": "undercutting",
+          "status": "residual",
+          "statement": "Exploratory post-hoc percentile stratification of a retrospective single-centre cohort of 218 breast cancer patients across all receptor subtypes without subgroup denominators printed in the text. The cohort is 51% ER-positive and 37% HER2-positive (Supplemental Table 1), so this association is not specific to triple-negative disease."
+        }
+      ]
+    }
+  },
+  "entities": [
+    {
+      "id": "paper-mao-cd8teff-tnbc",
+      "kind": "paper",
+      "name": "Single-cell RNA sequencing identifies CD8Teff cell activation as a predictive biomarker in triple-negative breast cancer immunotherapy",
+      "aka": [],
+      "tldr": "Researchers found more immune cells called CD8 effector T cells in the breast tumour that responded to treatment. Only two people provided tumour samples; the hot and cold response comparison also uses 18 public triple-negative tumour samples (GSE176078 and GSE161892).",
+      "summary": "Mao and colleagues studied CD8 effector T cells in triple-negative breast cancer. They analysed tumour tissue from people with early disease and blood from those with advanced disease. In separate breast cancer analyses, higher levels of these cells were associated with longer progression-free survival in The Cancer Genome Atlas and longer overall survival in a cohort the paper labels Sun Yat-Sen Memorial Hospital but does not define.",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Full text and supplementary tables",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449285/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "tnbc"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Molecular Biomedicine",
+      "year": 2025,
+      "doi": "10.1186/s43556-025-00306-2",
+      "pmid": "40971094",
+      "authors": "Mao L et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC12449285",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449285/",
+        "accessed": "2026-12-20"
+      },
+      "paperType": "translational",
+      "studyRole": "primary-report",
+      "cohorts": [
+        {
+          "name": "Sun Yat-Sen Memorial Hospital prospective cohort",
+          "role": "study-cohort",
+          "n": 4,
+          "regimen": "Camrelizumab with chemotherapy",
+          "subgroups": [
+            {
+              "label": "Early disease, tumour tissue",
+              "n": 2
+            },
+            {
+              "label": "Advanced disease, blood",
+              "n": 2
+            }
+          ]
+        },
+        {
+          "name": "Independent single-cell datasets",
+          "role": "validation",
+          "from": "GSE176078 and GSE161892",
+          "n": 18
+        }
+      ],
+      "findings": [
+        "One of two people with early disease had a pathological complete response after treatment before surgery. One of two people with advanced disease responded to first-line treatment.",
+        "The pathology model classified tumours by CD8 effector T cell content. The area under the curve was 0.823 in training and 0.805 in validation."
+      ],
+      "whatItMeans": "The study raises the question of whether these immune cells could help identify who benefits from immunotherapy. The image model measured immune cell patterns, so its accuracy cannot tell a patient how likely treatment is to work.",
+      "caveats": [
+        "The prospective cohort had no comparison group receiving chemotherapy alone. The authors defined response differently across disease stages.",
+        "The survival analyses used separate datasets. The quoted comparisons do not establish the size of a treatment benefit or specify when follow-up began."
+      ]
+    },
+    {
+      "id": "paper-yuan-progpath-pancancer-prognosis-sttt-2025",
+      "kind": "paper",
+      "name": "Pancancer outcome prediction via a unified weakly supervised deep learning model",
+      "aka": [],
+      "tldr": "PROGPATH, a unified multimodal deep learning model integrating routine H&E whole-slide histopathology with age, sex, and tumour stage, was trained on 7,999 slides from 6,670 TCGA patients across 15 cancer types and externally validated on 17 cohorts (7,374 slides from 4,441 patients across 12 cancer types), achieving mean concordance indices of 0.731 in TCGA held-out tests, 0.727 in PLCO, 0.664 in CPTAC, and 0.677 in independent clinical cohorts.",
+      "summary": "Yuan and colleagues developed PROGPATH, a unified pancancer survival prediction model combining foundation-model histopathology features (Virchow2) aggregated via attention multiple instance learning with routinely collected clinical variables (age, sex, and tumour stage) through a cross-attention transformer and cancer-aware routing module. The model was trained using 5-fold cross-validation on 7,999 H&E whole-slide images from 6,670 TCGA patients spanning 15 cancer types and externally validated across 17 independent cohorts from 8 consortia and institutions (PLCO, CPTAC, YYH, CCF, SR, UHC, VU, and YU) totaling 7,374 slides from 4,441 patients across 12 cancer types.\n\nIn TCGA held-out test sets, PROGPATH reached a mean C-index of 0.731 (vs 0.694 for histopathology-only PROGPATH-H and 0.683 for clinical-only PROGPATH-C) and mean time-dependent AUC of 0.737 (vs 0.706 and 0.674), outperforming multimodal baselines MCAT (C-index 0.683), MOTCAT (0.689), and SurvPath (0.678). On external validation, PROGPATH achieved mean C-indices of 0.727 in PLCO cohorts (disease-specific survival), 0.664 in CPTAC cohorts (overall survival), and 0.677 in independent clinical cohorts. In early-stage (stages I to II) subgroups, PROGPATH achieved C-indices of 0.728 in TCGA, 0.643 in PLCO, 0.661 in CPTAC, and 0.654 in independent clinical cohorts, and stratified high- versus low-risk survival across treatment and biomarker-defined subgroups.",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Signal Transduction and Targeted Therapy",
+          "url": "https://doi.org/10.1038/s41392-025-02374-w"
+        },
+        {
+          "label": "PubMed 40897689",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40897689/"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12405520/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [
+        "Pan-cancer model trained on 15 TCGA cancer types and validated on 12; the source reports no triple-negative or receptor-subtype analysis, and the breast cohort (BRCA) is not subtyped, so no breast subtype tag applies."
+      ],
+      "journal": "Signal Transduction and Targeted Therapy",
+      "year": 2025,
+      "doi": "10.1038/s41392-025-02374-w",
+      "pmid": "40897689",
+      "authors": "Yuan W, Chen Y, Zhu B, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC12405520",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12405520/",
+        "accessed": "2026-12-20"
+      },
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "findings": [
+        "In TCGA held-out test sets across 15 cancer types (6,670 patients, 7,999 WSIs), PROGPATH achieved a mean C-index of 0.731 and mean time-dependent AUC of 0.737, exceeding unimodal histopathology-only (C-index 0.694, AUC 0.706) and clinical-only (C-index 0.683, AUC 0.674) baselines.",
+        "Across 17 independent external validation cohorts (4,441 patients, 7,374 WSIs), PROGPATH achieved mean C-indices of 0.727 in PLCO cohorts (DSS), 0.664 in CPTAC cohorts (OS), and 0.677 in independent clinical cohorts.",
+        "In early-stage (stages I to II) cancers, PROGPATH achieved a C-index of 0.728 in TCGA held-out tests and 0.643, 0.661, and 0.654 in PLCO, CPTAC, and independent clinical external cohorts, respectively.",
+        "Across pharmacotherapy and radiotherapy subgroups, PROGPATH achieved significant high- versus low-risk log-rank separation (P < 0.05) in 15 and 12 subgroups, respectively, and in 12 of 18 biomarker-positive cohorts (66.7%)."
+      ],
+      "whatItMeans": "Combining routine H&E slide morphology with basic clinical staging in a unified pancancer deep learning model improves prognostic discrimination over histology or staging alone across external cohorts, though the authors emphasize that PROGPATH is currently prognostic rather than predictive of specific treatment benefit and requires prospective validation.",
+      "caveats": [
+        "Retrospective validation using basic demographic and staging variables only; the authors explicitly note that PROGPATH is prognostic rather than predictive of specific therapeutic decisions and does not account for emerging therapies such as immunotherapy or targeted agents.",
+        "External validation cohorts mix survival endpoints (disease-specific survival in PLCO and SR, overall survival in CPTAC, CCF, VU, YU, and YYH-STAD, and disease-free interval in YYH-BRCA), and UHC small cell lung cancer slides were inferred using the lung adenocarcinoma cancer-type token because SCLC was absent from training.",
+        "Main text reports aggregate mean C-indices and AUCs across cohort groups without confidence intervals; per-cohort metrics and patient counts reside in supplementary files."
+      ],
+      "participants": 11111
+    },
+    {
+      "id": "paper-wang-spatial-transcriptomics-tnbc-natcommun-2024",
+      "kind": "paper",
+      "name": "Spatial transcriptomics reveals substantial heterogeneity in triple-negative breast cancer with potential clinical implications",
+      "aka": [],
+      "tldr": "Spatial transcriptomics profiling of 92 early-stage triple-negative breast cancer patients (with external validation in METABRIC, SCAN-B, I-SPY2, and 14 metastatic immunotherapy cohorts) derived a 30-gene tertiary lymphoid structure (TLS) signature associated with neoadjuvant pathological complete response in I-SPY2 (all breast cancers OR 2.6; TNBC all arms OR 2.0; TNBC pembrolizumab arm OR 6.9) and nine spatial archetypes in which archetype SA8 was associated with worse survival in merged TNBC cohorts including the discovery cohort (1,101 patients in the multivariable iBCFS analysis; HR 1.8).",
+      "summary": "Wang and colleagues performed spatial transcriptomics (281 subarrays, 270,310 spots) alongside matched bulk RNA sequencing and pathologist histomorphological annotation on fresh-frozen primary surgical specimens from 92 early-stage triple-negative breast cancer (TNBC) patients treated at the Institut Jules Bordet (2000 to 2016; 87.9% received adjuvant chemotherapy and 96.7% adjuvant radiotherapy; distant relapse occurred in 13 of 92 patients [14.1%] and death in 21 of 92 [22.8%]). External clinical validation used METABRIC (335 TNBCs), SCAN-B (672 TNBCs), I-SPY2 (987 breast cancers including 363 TNBCs), and 14 metastatic non-breast immune checkpoint blockade cohorts (1,073 patients).\n\nDeconvolution of tertiary lymphoid structures (TLS) yielded a 30-gene TLS spatial transcriptomics signature associated with higher pathological complete response (pCR) odds in I-SPY2 overall (OR 2.6, 95% CI 2 to 3.4; P = 2.3e-12, FDR = 1.0e-10), across I-SPY2 TNBC arms (OR 2.0, 95% CI 1.3 to 3.1; P = 0.0016, FDR = 0.023), in the I-SPY2 TNBC pembrolizumab arm (OR 6.9, 95% CI 1.1 to 42; P = 0.031, FDR = 0.088), and in the TNBC veliparib plus carboplatin arm (OR 5.2, 95% CI 1.1 to 25; P = 0.045, FDR = 0.10), but not significantly in the TNBC control arm (OR 1.6, 95% CI 0.49 to 5; P = 0.41). Stepwise clustering defined 14 megaclusters and 9 spatial archetypes (SAs); in merged bulk RNA-seq TNBC cohorts (ST discovery, METABRIC and SCAN-B; N = 1,101 for iBCFS, not printed for DRFS or OS), SA8 was associated with worse survival in univariable (DRFS HR 1.8, 95% CI 1.3 to 2.6, P = 0.0015; OS HR 1.7, 95% CI 1.2 to 2.4, P = 0.0023) and multivariable models adjusted for age, tumour size, and nodal status (iBCFS HR 1.8, 95% CI 1.2 to 2.5, P = 0.0043, FDR = 0.039; DRFS HR 1.6, 95% CI 1.1 to 2.3, P = 0.012, FDR = 0.11; OS HR 1.5, 95% CI 1.1 to 2.2, P = 0.022, FDR = 0.19).",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Nature Communications",
+          "url": "https://doi.org/10.1038/s41467-024-54145-w"
+        },
+        {
+          "label": "PubMed 39592577",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39592577/"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11599601/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "tnbc"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [
+        "pembrolizumab",
+        "carboplatin"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Nature Communications",
+      "year": 2024,
+      "doi": "10.1038/s41467-024-54145-w",
+      "pmid": "39592577",
+      "authors": "Wang X, Venet D, Lifrange F, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC11599601",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11599601/",
+        "accessed": "2026-12-20"
+      },
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "findings": [
+        "In the Institut Jules Bordet early-stage TNBC spatial transcriptomics cohort (N = 92), distant relapse occurred in 13 patients (14.1%), locoregional relapse in 11 (12.0%), and death in 21 (22.8%).",
+        "In I-SPY2, the 30-gene TLS spatial transcriptomics signature was associated with higher neoadjuvant pCR odds across all breast cancers (OR 2.6, 95% CI 2 to 3.4; P = 2.3e-12, FDR = 1.0e-10) and TNBC overall (OR 2.0, 95% CI 1.3 to 3.1; P = 0.0016, FDR = 0.023), with OR 6.9 (95% CI 1.1 to 42; P = 0.031, FDR = 0.088) in the TNBC pembrolizumab arm and OR 1.6 (95% CI 0.49 to 5; P = 0.41) in the TNBC control arm.",
+        "Across the merged ST discovery, METABRIC and SCAN-B TNBC cohorts (N = 1,101 for iBCFS; not printed for DRFS or OS), spatial archetype SA8 was associated with worse univariable DRFS (HR 1.8, 95% CI 1.3 to 2.6; P = 0.0015, FDR = 0.013) and OS (HR 1.7, 95% CI 1.2 to 2.4; P = 0.0023, FDR = 0.021), and worse multivariable iBCFS (HR 1.8, 95% CI 1.2 to 2.5; P = 0.0043, FDR = 0.039), DRFS (HR 1.6, 95% CI 1.1 to 2.3; P = 0.012, FDR = 0.11), and OS (HR 1.5, 95% CI 1.1 to 2.2; P = 0.022, FDR = 0.19)."
+      ],
+      "whatItMeans": "Spatial transcriptomics identifies tertiary lymphoid structure gene programs and tumour microenvironment archetypes linked to neoadjuvant immunotherapy response and long-term survival in triple-negative breast cancer, though clinical utility requires prospective clinical trial validation and scalable assays.",
+      "caveats": [
+        "Discovery spatial transcriptomics used 100-micrometre spot arrays (up to 200 cells per spot) on a retrospective single-centre cohort (N = 92) treated before routine neoadjuvant immunotherapy; external validation projected spatial archetypes onto bulk RNA-seq datasets.",
+        "Quantitative survival hazard ratios and I-SPY2 pCR odds ratios are reported in figures and supplementary PDF pages (Supplementary Figures 7 and 33; Supplementary Table 1) rather than main-text prose; SA4 forest-plot text in Supplementary Figure 33 had overlapping PDF text-layer lines and was therefore not extracted as a verified quote.",
+        "Within individual I-SPY2 TNBC treatment arms, sample sizes are small with wide confidence intervals (for example, TNBC pembrolizumab arm OR 6.9, 95% CI 1.1 to 42; FDR = 0.088)."
+      ],
+      "participants": 92
+    },
+    {
+      "id": "paper-li-msight-virtual-mif-breast-2025",
+      "kind": "paper",
+      "name": "Virtual multiplex immunofluorescence identifies lymphocyte subsets predictive of response to neoadjuvant therapy",
+      "aka": [],
+      "tldr": "In a retrospective University of Chicago cohort of 218 breast cancer patients treated with neoadjuvant chemotherapy (81 with pCR), virtual multiplex immunofluorescence generated from routine H&E biopsies by the mSIGHT model identified predicted CD8+ T-cell density (adjusted OR 1.89, 95% CI 1.23 to 2.80, p = 0.002; Supplemental Table 7 prints 1.27 to 2.80) and CD20+ B-cell to CD8+ T-cell spatial proximity (adjusted OR 2.76, 95% CI 1.09 to 6.98, p = 0.032) as independently associated with pathologic complete response beyond clinicopathologic features and pathologist TIL annotations.",
+      "summary": "Li and colleagues developed and validated mSIGHT (multiplex Synthetic Immunofluorescence Generated through H&E Translation), a conditional GAN incorporating a registration network trained on paired H&E and six-channel multiplex immunofluorescence (mIF: DAPI, pan-CK, CD3, CD4, CD8, CD20) whole-slide images from 17 triple-negative breast cancer core-needle biopsies (15 patients, 418 tiles for training; 2 patients, 160 tiles held out for internal validation; 2 of 19 consented biopsies were excluded for alignment failure).\n\nOn the 160 held-out validation tiles, mSIGHT achieved lower pixel-level error and structural distance than CycleGAN and Pix2Pix, and identified top-tertile high-density tiles with AUROCs of 0.78 (95% CI 0.70 to 0.86) for tumour cells, 0.77 (0.69 to 0.85) for CD4+ T cells, 0.65 (0.54 to 0.75) for CD20+ B cells, and 0.61 (0.51 to 0.71) for CD8+ T cells, with Spearman correlations of 0.52, 0.49, 0.28, and 0.20, respectively.\n\nApplied externally to 753 pre-treatment H&E core-needle biopsy slides from 218 breast cancer patients across all receptor subtypes treated with neoadjuvant chemotherapy at the University of Chicago (2006 to 2021; 81 [37%] achieved pCR, 137 had residual disease; only 2 received immunotherapy), higher patient-level predicted CD8+ T-cell density was independently associated with pCR after adjustment for other predicted immune cell densities, age, grade, tumour size, pathologist TIL annotations, and receptor status (aOR 1.89, 95% CI 1.23 to 2.80, p = 0.002 in main text; 1.27 to 2.80 in Supplemental Table 7). Neither predicted CD4+ T-cell density (aOR 0.82, p = 0.32) nor predicted CD20+ B-cell density (aOR 0.84, p = 0.441) was significantly associated with pCR. Among directional 20-micron spatial proximity metrics, CD20+ B-cell to CD8+ T-cell proximity (aOR 2.76, p = 0.032), tumour to CD8+ T-cell proximity (aOR 1.84, p = 0.012), CD4+ T-cell to CD8+ T-cell proximity (aOR 1.56, p = 0.047), and CD8+ T-cell to tumour proximity (aOR 1.26, p = 0.026) were positively associated with pCR, whereas CD4+ T-cell to CD20+ B-cell proximity (aOR 0.58, p = 0.097) and CD8+ T-cell to CD20+ B-cell proximity (aOR 0.97, p = 0.932) were not statistically significant. Observed pCR rates rose from 23.8% in the lowest decile of predicted CD8+ T-cell density to 63.6% in the top 5%.",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Therapeutic Advances in Medical Oncology",
+          "url": "https://doi.org/10.1177/17588359251379411"
+        },
+        {
+          "label": "PubMed 41142474",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41142474/"
+        },
+        {
+          "label": "Full text (PMC12547128)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer",
+        "tnbc"
+      ],
+      "sections": [],
+      "technologies": [
+        "digital-pathology-ai",
+        "multiplex-immunofluorescence"
+      ],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [
+        "tils",
+        "pcr"
+      ],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Therapeutic Advances in Medical Oncology",
+      "year": 2025,
+      "doi": "10.1177/17588359251379411",
+      "pmid": "41142474",
+      "authors": "Li A, Torcasso M, Woodard A, Hieromnimon H, Trujillo J, Nguyen L, Matossian M, Dolezal J, Abraham R, Clark MR, Khramtsova G, Zha Y, Giger ML, Pearson AT, Howard FM",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC12547128",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12547128/",
+        "accessed": "2026-12-20"
+      },
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "findings": [
+        "In 218 breast cancer patients treated with neoadjuvant chemotherapy (81 pCR, 37%), patient-level mSIGHT-predicted CD8+ T-cell density was independently associated with pCR (adjusted OR 1.89, 95% CI 1.23 to 2.80, p = 0.002; Supplemental Table 7 prints 1.27 to 2.80) after adjusting for age, grade, tumour size, receptor status, pathologist TILs (aOR 1.25 per 10%, p = 0.001), and other immune cell densities.",
+        "Predicted CD4+ T-cell density (aOR 0.82, 95% CI 0.56 to 1.21, p = 0.32) and predicted CD20+ B-cell density (aOR 0.84, 95% CI 0.54 to 1.31, p = 0.441) were not statistically significantly associated with pCR in the multivariable cell density model.",
+        "Predicted spatial proximity of CD20+ B cells to CD8+ T cells within 20 microns was the strongest individual spatial predictor of pCR (aOR 2.76, 95% CI 1.09 to 6.98, p = 0.032), alongside tumour-to-CD8+ T-cell (aOR 1.84, p = 0.012), CD4+ T-cell-to-CD8+ T-cell (aOR 1.56, p = 0.047), and CD8+ T-cell-to-tumour (aOR 1.26, p = 0.026) proximity; pCR rates ranged from 23.8% in the lowest decile of predicted CD8+ T-cell density to 63.6% in the top 5%.",
+        "On 160 held-out validation tiles from two TNBC biopsies, mSIGHT predicted top-tertile high-density tiles with AUROC 0.78 for tumour cells, 0.77 for CD4+ T cells, 0.65 for CD20+ B cells, and 0.61 for CD8+ T cells (Spearman rho 0.52, 0.49, 0.28, and 0.20, respectively)."
+      ],
+      "whatItMeans": "Virtual multiplex immunofluorescence generated from routine pre-treatment H&E breast biopsy slides can extract predicted CD8+ T-cell density and lymphocyte spatial proximity features associated with neoadjuvant chemotherapy pCR beyond standard pathologist TIL scoring, though the model was trained on only 15 TNBC cases, showed modest tile-level CD8+ T-cell correlation (rho 0.20), and requires prospective multi-centre validation including modern chemo-immunotherapy cohorts.",
+      "caveats": [
+        "Single-institution retrospective study (University of Chicago, 2006 to 2021) predating routine neoadjuvant chemo-immunotherapy (only 2 of 218 patients received immunotherapy), and the neoadjuvant validation cohort lacked paired real mIF or IHC staining to verify generated immune cell predictions directly.",
+        "Training and internal validation used a small cohort of 17 TNBC biopsies (15 training, 2 held-out validation; 2 of 19 consented cases excluded for alignment failure), and internal validation accuracy for CD8+ T-cell density was modest (AUROC 0.61, Spearman rho 0.20) and non-significant for CD20+ B:CD8+ T proximity (AUROC 0.54, rho 0.12, p = 0.149).",
+        "Minor reporting discrepancies exist across the article and supplement: the main text and abstract report adjusted OR 1.89 (95% CI 1.23 to 2.80) for CD8+ T-cell density whereas Supplemental Table 7 prints 1.27 to 2.80; the Discussion mentions over 300 neoadjuvant patients whereas Methods, Results, and Supplemental Table 1 state 218 cases; and Supplemental Table 1 prints 137 (61%) for residual disease in 218 patients (137 of 218 is 62.8%).",
+        "The Discussion describes predicted CD4+:CD20+ cell proximity as associated with resistance, whereas Supplemental Table 7 reports a non-significant adjusted OR of 0.58 (95% CI 0.31 to 1.10, p = 0.097); no survival or clinical progression outcomes were analysed.",
+        "The Figure 4 legend calls tumour cell:CD8+ T-cell proximity negatively associated with pCR, while Supplemental Table 7 gives adjusted odds ratios above 1 (Tumor:CD8+ T 1.84; CD8+ T:Tumor 1.26); the direction is unresolved. The odds ratios use average predicted density and proximity counts with no unit stated, and the adjusted models' n is not printed (at most 213, fewer with grade). The cohort is 51% ER-positive and 37% HER2-positive."
+      ],
+      "participants": 235
+    }
+  ]
+}

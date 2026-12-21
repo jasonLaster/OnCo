@@ -1,0 +1,1044 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "s1-l2-p2",
+  "wave": "90",
+  "paperResults": {
+    "30914433": [
+      {
+        "kind": "continuous-summary",
+        "id": "30914433-tcga-hr-loh-cytolytic",
+        "cohort": "p686-kraya-tcga-brca",
+        "endpoint": "Cytolytic index, TNBC LOH-negative versus Rec+ LOH-positive (the P value is printed for this pair only)",
+        "endpointType": "biomarker",
+        "population": "TCGA germline BRCA1/2 breast cancers stratified by hormone receptor and allele-specific LOH status",
+        "analysisUnit": "tumours",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.052,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results, Hormone receptor expression and HRD jointly stratify BRCA1/2 breast cancer immunogenicity",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+          "text": "Similarly, when partitioning by BRCA1/2 allele-specific LOH status and hormone receptor expression, we found that TNBC, LOH-negative cancers had the highest cytolytic index (n=2, mean cytolytic index = 303.1) at a borderline significantly higher level than Rec+, LOH-positive cancers (n=8, mean cytolytic index = 97.7, p=0.052), and Rec+, LOH-negative and TNBC, LOH-positive had middling levels of cytolytic index (mean cytolytic index = 143.6 and 156.4, respectively)."
+        },
+        "measure": "Cytolytic index",
+        "groups": [
+          {
+            "group": "TNBC, LOH-negative",
+            "n": 2,
+            "summary": {
+              "statistic": "mean",
+              "value": 303.1
+            }
+          },
+          {
+            "group": "Rec+, LOH-positive",
+            "n": 8,
+            "summary": {
+              "statistic": "mean",
+              "value": 97.7
+            }
+          }
+        ],
+        "referenceGroup": "Rec+, LOH-positive"
+      },
+      {
+        "kind": "comparison-test",
+        "id": "30914433-tcga-brca2-loh-cytolytic",
+        "cohort": "p686-kraya-tcga-brca2-germline",
+        "endpoint": "Cytolytic index by allele-specific LOH status in germline BRCA2 breast cancers",
+        "endpointType": "biomarker",
+        "population": "TCGA germline BRCA2-mutated breast cancers with (n = 10) and without (n = 7) allele-specific LOH",
+        "analysisUnit": "tumours",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.011,
+          "relation": "equal",
+          "sidedness": "two-sided"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results, Effects of complete loss of wild type BRCA1/2 on breast cancer immunogenicity",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+          "text": "In the TCGA data set, we examined breast cancers associated with germline mutations in BRCA2 only, including those with (n=10, 59%) and without (n=7, 41%) allele-specific LOH. We found that allele-specific LOH associated with germline mutations in BRCA2 was associated with lower Type II IFN signaling, cytolytic index, and immune ESTIMATE scores (Fig. 2A; p=0.01, p=0.011, p=0.039, respectively)."
+        },
+        "groups": [
+          "Germline BRCA2 with allele-specific LOH",
+          "Germline BRCA2 without allele-specific LOH"
+        ],
+        "referenceGroup": "Germline BRCA2 without allele-specific LOH",
+        "groupSizes": [
+          {
+            "group": "Germline BRCA2 with allele-specific LOH",
+            "n": 10
+          },
+          {
+            "group": "Germline BRCA2 without allele-specific LOH",
+            "n": 7
+          }
+        ],
+        "direction": "lower in germline BRCA2 breast cancers with allele-specific LOH",
+        "sourceConflict": {
+          "text": "by BRCA2 allele-specific LOH (LOHpos, n=7; LOHneg, n=10)",
+          "location": "Figure 2 caption",
+          "note": "The Figure 2A caption gives LOH-positive n = 7 and LOH-negative n = 10, the reverse of the text (n = 10, 59% with allele-specific LOH; n = 7, 41% without). The row follows the text; the group sizes stay unresolved between the two readings."
+        }
+      },
+      {
+        "kind": "comparison-test",
+        "id": "30914433-tcga-tnbc-hrdlow-vs-recpos-hrdhigh",
+        "cohort": "p686-kraya-tcga-brca",
+        "endpoint": "Cytolytic index and immune ESTIMATE score: TNBC HRD-low versus hormone receptor-positive HRD-high (one P value printed for both measures)",
+        "endpointType": "biomarker",
+        "population": "TCGA BRCA1/2 breast cancers stratified by hormone receptor and HRD status: TNBC HRD-low (n = 10) versus Rec+ HRD-high (n = 22)",
+        "analysisUnit": "tumours",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.0013,
+          "relation": "equal",
+          "sidedness": "two-sided"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results, Hormone receptor expression and HRD jointly stratify BRCA1/2 breast cancer immunogenicity",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+          "text": "Comparing cytolytic index and immune ESTIMATE in TCGA, we found the greatest difference between TNBC HRD-low (n=10) and Rec+ HRD-high BRCA1/2 breast cancers (n=22, p=0.0013, Figs. 4D, 4E)."
+        },
+        "groups": [
+          "TNBC HRD-low BRCA1/2 breast cancers",
+          "Rec+ HRD-high BRCA1/2 breast cancers"
+        ],
+        "referenceGroup": "Rec+ HRD-high BRCA1/2 breast cancers",
+        "groupSizes": [
+          {
+            "group": "TNBC HRD-low BRCA1/2 breast cancers",
+            "n": 10
+          },
+          {
+            "group": "Rec+ HRD-high BRCA1/2 breast cancers",
+            "n": 22
+          }
+        ],
+        "direction": "higher in TNBC HRD-low BRCA1/2 breast cancers"
+      },
+      {
+        "kind": "continuous-summary",
+        "id": "30914433-tcga-ploidy-hrd",
+        "cohort": "p686-kraya-tcga-brca",
+        "endpoint": "Estimated tumour ploidy by HRD score",
+        "endpointType": "biomarker",
+        "population": "TCGA BRCA1/2 germline or somatic mutation-associated breast cancers dichotomized by median HRD score (50.65)",
+        "analysisUnit": "tumours",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.047,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results, Association of homologous recombination deficiency (HRD) with mutational and neoantigen burden in TCGA breast cancers",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+          "text": "BRCA1/2 cancers with higher HRD tended to exhibit a greater degree of aneuploidy (HRD high mean ploidy = 3.6, HRD low mean ploidy = 3.1, p=0.047) than HRD low cancers."
+        },
+        "measure": "Estimated tumour ploidy",
+        "groups": [
+          {
+            "group": "HRD-high BRCA1/2 breast cancers",
+            "summary": {
+              "statistic": "mean",
+              "value": 3.6
+            }
+          },
+          {
+            "group": "HRD-low BRCA1/2 breast cancers",
+            "summary": {
+              "statistic": "mean",
+              "value": 3.1
+            }
+          }
+        ],
+        "referenceGroup": "HRD-low BRCA1/2 breast cancers"
+      },
+      {
+        "kind": "comparison-test",
+        "id": "30914433-penn-cd8-hrd",
+        "cohort": "p686-kraya-penn",
+        "endpoint": "Total CD8+ T-cell infiltrate by HRD level (IHC)",
+        "endpointType": "biomarker",
+        "population": "Penn Medicine germline BRCA1 (n = 23) or BRCA2 (n = 12) mutation-associated breast cancers (total n = 35)",
+        "analysisUnit": "tumours",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.037,
+          "relation": "equal"
+        },
+        "compartment": "total-tumour",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Immune infiltrates and T-cell effector activity in Penn BRCA1/2 breast cancers",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+          "text": "Intratumoral, stromal, and total CD8+ (p=0.0018, p=0.041, and p=0.037, respectively) T-cells were lower in BRCA1/2 breast cancers with elevated levels of HRD (Fig. 3A and 3B), consistent with our results from our analysis of TCGA dataset, whereas no differences were observed in other immune markers (Supplementary Fig. S3D)."
+        },
+        "groups": [
+          "HRD-high germline BRCA1/2 breast cancers",
+          "HRD-low germline BRCA1/2 breast cancers"
+        ],
+        "referenceGroup": "HRD-low germline BRCA1/2 breast cancers",
+        "direction": "lower in HRD-high germline BRCA1/2 breast cancers"
+      },
+      {
+        "kind": "comparison-test",
+        "id": "30914433-penn-cd8-loh",
+        "cohort": "p686-kraya-penn",
+        "endpoint": "Total CD8+ T-cell infiltrate by allele-specific LOH status (IHC)",
+        "endpointType": "biomarker",
+        "population": "Penn Medicine germline BRCA1/2 mutation-associated breast cancers (n = 35: 23 LOH-positive, 12 LOH-negative)",
+        "analysisUnit": "tumours",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.015,
+          "relation": "equal"
+        },
+        "compartment": "total-tumour",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Immune infiltrates and T-cell effector activity in Penn BRCA1/2 breast cancers",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+          "text": "However, we found those that were BRCA1/2 LOH positive (LOHpos) had a lower number of CD8+ T cells (intratumoral p=0.13, stromal p=0.035, and total p=0.015), CD20+ B cells (intratumoral p=0.043, stromal p=0.223, and total p=0.189), and CD45+ T cells (intratumoral p=0.002, stromal p=0.041, and total p=0.037) (Figs. 3C, 3D)."
+        },
+        "groups": [
+          "BRCA1/2 allele-specific LOH-positive",
+          "BRCA1/2 allele-specific LOH-negative"
+        ],
+        "referenceGroup": "BRCA1/2 allele-specific LOH-negative",
+        "direction": "lower in BRCA1/2 allele-specific LOH-positive breast cancers"
+      },
+      {
+        "kind": "comparison-test",
+        "id": "30914433-penn-cd45-loh",
+        "cohort": "p686-kraya-penn",
+        "endpoint": "Total CD45+ immune cell infiltrate by allele-specific LOH status (IHC)",
+        "endpointType": "biomarker",
+        "population": "Penn Medicine germline BRCA1/2 mutation-associated breast cancers (n = 35)",
+        "analysisUnit": "tumours",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.037,
+          "relation": "equal"
+        },
+        "compartment": "total-tumour",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Immune infiltrates and T-cell effector activity in Penn BRCA1/2 breast cancers",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+          "text": "However, we found those that were BRCA1/2 LOH positive (LOHpos) had a lower number of CD8+ T cells (intratumoral p=0.13, stromal p=0.035, and total p=0.015), CD20+ B cells (intratumoral p=0.043, stromal p=0.223, and total p=0.189), and CD45+ T cells (intratumoral p=0.002, stromal p=0.041, and total p=0.037) (Figs. 3C, 3D)."
+        },
+        "groups": [
+          "BRCA1/2 allele-specific LOH-positive",
+          "BRCA1/2 allele-specific LOH-negative"
+        ],
+        "referenceGroup": "BRCA1/2 allele-specific LOH-negative",
+        "direction": "lower in BRCA1/2 allele-specific LOH-positive breast cancers"
+      },
+      {
+        "kind": "comparison-test",
+        "id": "30914433-penn-pdl1-loh",
+        "cohort": "p686-kraya-penn",
+        "endpoint": "Macrophage plus tumour PD-L1 expression by allele-specific LOH status (IHC)",
+        "endpointType": "biomarker",
+        "population": "Penn Medicine germline BRCA1/2 mutation-associated breast cancers (n = 35)",
+        "analysisUnit": "tumours",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.012,
+          "relation": "equal"
+        },
+        "biomarker": "PD-L1",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Immune infiltrates and T-cell effector activity in Penn BRCA1/2 breast cancers",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+          "text": "We found lower levels of macrophage membrane (p=0.048) and macrophage + tumor PDL1 (p=0.012) in cancers with allele-specific LOH relative to cancers without allele-specific LOH (Figs. 3E, 3F), indicating lower tumor inflammation (25)."
+        },
+        "groups": [
+          "BRCA1/2 allele-specific LOH-positive",
+          "BRCA1/2 allele-specific LOH-negative"
+        ],
+        "referenceGroup": "BRCA1/2 allele-specific LOH-negative",
+        "direction": "lower in BRCA1/2 allele-specific LOH-positive breast cancers"
+      },
+      {
+        "kind": "comparison-test",
+        "id": "30914433-penn-tnbc-lohneg-vs-recpos-lohpos-cd8",
+        "cohort": "p686-kraya-penn",
+        "endpoint": "Total CD8+ T-cell infiltrate: TNBC LOH-negative versus Rec+ LOH-positive (IHC)",
+        "endpointType": "biomarker",
+        "population": "Penn Medicine germline BRCA1/2 breast cancers: TNBC LOH-negative (n = 4) versus Rec+ LOH-positive (n = 8)",
+        "analysisUnit": "tumours",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.0011,
+          "relation": "equal"
+        },
+        "compartment": "total-tumour",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Hormone receptor expression and HRD jointly stratify BRCA1/2 breast cancer immunogenicity",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+          "text": "TNBC, LOH-negative (n=4) cancers had the highest CD8 infiltrate when compared to TNBC, LOH-positive (n=14; intratumoral p=9.22e-5, stromal p=0.0063, total p=0.0023) and Rec+, LOH-positive (n=8; intratumoral p=0.00051, stromal p=0.0016, total p=0.0011) cancers, but non-significantly higher than Rec+, LOH-negative (n=8; intratumoral p=0.13, stromal p=0.088, total p=0.13) cancers (Supplementary Fig. S4D)."
+        },
+        "groups": [
+          "TNBC, LOH-negative",
+          "Rec+, LOH-positive"
+        ],
+        "referenceGroup": "Rec+, LOH-positive",
+        "groupSizes": [
+          {
+            "group": "TNBC, LOH-negative",
+            "n": 4
+          },
+          {
+            "group": "Rec+, LOH-positive",
+            "n": 8
+          }
+        ],
+        "direction": "higher in TNBC, LOH-negative breast cancers"
+      },
+      {
+        "kind": "comparison-test",
+        "id": "30914433-penn-tnbc-lohneg-vs-recpos-lohpos-prf1",
+        "cohort": "p686-kraya-penn",
+        "endpoint": "Perforin 1 (PRF1)-positive cells: TNBC LOH-negative versus Rec+ LOH-positive (IHC)",
+        "endpointType": "biomarker",
+        "population": "Penn Medicine germline BRCA1/2 breast cancers stratified by hormone receptor and LOH status",
+        "analysisUnit": "tumours",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.014,
+          "relation": "equal"
+        },
+        "biomarker": "Perforin 1 (PRF1)",
+        "source": {
+          "section": "full-text",
+          "location": "Results, Hormone receptor expression and HRD jointly stratify BRCA1/2 breast cancer immunogenicity",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6635013/",
+          "text": "Further, the number of PRF1-positive cells in the tumor microenvironment was highest in TNBC, LOH-negative cancers relative to TNBC, LOH-positive (p=0.024), Rec+, LOH-positive (p=0.014), and Rec+, LOH-negative (p=0.021) cancers (Supplementary Fig. S4G)."
+        },
+        "groups": [
+          "TNBC, LOH-negative",
+          "Rec+, LOH-positive"
+        ],
+        "referenceGroup": "Rec+, LOH-positive",
+        "direction": "higher in TNBC, LOH-negative breast cancers"
+      }
+    ],
+    "31388834": [
+      {
+        "kind": "comparison-test",
+        "id": "31388834-best-sensitivity-p",
+        "cohort": "p682-dalonzo-mri-eval",
+        "endpoint": "Sensitivity comparison, Table 2 \"p value\" column (one P value per row, printed beside the Best, <= 5, <= 10 and <= 20 mm columns of each method; the table does not say which columns it compares)",
+        "endpointType": "surrogate",
+        "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72)",
+        "analysisUnit": "patients",
+        "groupBasis": "repeated-measurement",
+        "validation": "external",
+        "hypothesisTest": {
+          "pValue": 0.537,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+          "text": "Sensitivity (%) | 78.3 | 8.7 | 26.1 | 34.8 | 73.9 | 43.5 | 43.5 | 73.9 | 0.537"
+        },
+        "contextHeader": {
+          "location": "Table 2",
+          "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+        },
+        "groups": [
+          "3D automated (Table 2)",
+          "2D manual (Table 2)"
+        ],
+        "referenceGroup": "2D manual (Table 2)"
+      },
+      {
+        "kind": "comparison-test",
+        "id": "31388834-best-specificity-p",
+        "cohort": "p682-dalonzo-mri-eval",
+        "endpoint": "Specificity comparison, Table 2 \"p value\" column (one P value per row, printed beside the Best, <= 5, <= 10 and <= 20 mm columns of each method; the table does not say which columns it compares)",
+        "endpointType": "surrogate",
+        "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72)",
+        "analysisUnit": "patients",
+        "groupBasis": "repeated-measurement",
+        "validation": "external",
+        "hypothesisTest": {
+          "pValue": 0.197,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+          "text": "Specificity (%) | 71.4 | 100.0 | 100.0 | 85.7 | 61.2 | 95.9 | 85.7 | 61.2 | 0.197"
+        },
+        "contextHeader": {
+          "location": "Table 2",
+          "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+        },
+        "groups": [
+          "3D automated (Table 2)",
+          "2D manual (Table 2)"
+        ],
+        "referenceGroup": "2D manual (Table 2)"
+      },
+      {
+        "kind": "comparison-test",
+        "id": "31388834-best-ppv-p",
+        "cohort": "p682-dalonzo-mri-eval",
+        "endpoint": "Positive predictive value comparison, Table 2 \"p value\" column (one P value per row, printed beside the Best, <= 5, <= 10 and <= 20 mm columns of each method; the table does not say which columns it compares)",
+        "endpointType": "surrogate",
+        "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72)",
+        "analysisUnit": "patients",
+        "groupBasis": "repeated-measurement",
+        "validation": "external",
+        "hypothesisTest": {
+          "pValue": 0.276,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+          "text": "PPV (%) | 56.3 | 100. | 100.0 | 53.3 | 47.2 | 83.3 | 58.8 | 47.2 | 0.276"
+        },
+        "contextHeader": {
+          "location": "Table 2",
+          "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+        },
+        "groups": [
+          "3D automated (Table 2)",
+          "2D manual (Table 2)"
+        ],
+        "referenceGroup": "2D manual (Table 2)"
+      },
+      {
+        "kind": "comparison-test",
+        "id": "31388834-best-npv-p",
+        "cohort": "p682-dalonzo-mri-eval",
+        "endpoint": "Negative predictive value comparison, Table 2 \"p value\" column (one P value per row, printed beside the Best, <= 5, <= 10 and <= 20 mm columns of each method; the table does not say which columns it compares)",
+        "endpointType": "surrogate",
+        "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72)",
+        "analysisUnit": "patients",
+        "groupBasis": "repeated-measurement",
+        "validation": "external",
+        "hypothesisTest": {
+          "pValue": 0.477,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+          "text": "NPV (%) | 87.5 | 70.0 | 74.3 | 73.7 | 83.3 | 78.3 | 76.4 | 83.3 | 0.477"
+        },
+        "contextHeader": {
+          "location": "Table 2",
+          "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+        },
+        "groups": [
+          "3D automated (Table 2)",
+          "2D manual (Table 2)"
+        ],
+        "referenceGroup": "2D manual (Table 2)"
+      },
+      {
+        "kind": "comparison-test",
+        "id": "31388834-best-accuracy-p",
+        "cohort": "p682-dalonzo-mri-eval",
+        "endpoint": "Accuracy comparison, Table 2 \"p value\" column (one P value per row, printed beside the Best, <= 5, <= 10 and <= 20 mm columns of each method; the table does not say which columns it compares)",
+        "endpointType": "surrogate",
+        "population": "D'Alonzo and colleagues external validation cohort: breast cancer mastectomy patients with evaluated tumour-to-NAC distance (n = 72)",
+        "analysisUnit": "patients",
+        "groupBasis": "repeated-measurement",
+        "validation": "external",
+        "hypothesisTest": {
+          "pValue": 0.281,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Table 2",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/",
+          "text": "Accuracy (%) | 73.6 | 70.8 | 76.4 | 69.5 | 65.3 | 79.2 | 72.2 | 65.3 | 0.281"
+        },
+        "contextHeader": {
+          "location": "Table 2",
+          "text": "Best (≤ 30 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm | Best (≤ 21 mm) | ≤ 5 mm | ≤ 10 mm | ≤ 20 mm"
+        },
+        "groups": [
+          "3D automated (Table 2)",
+          "2D manual (Table 2)"
+        ],
+        "referenceGroup": "2D manual (Table 2)"
+      }
+    ],
+    "36859416": [
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "36859416-cdk2-pfs",
+        "timeOrigin": "start-of-treatment",
+        "cohort": "p687-cdk2",
+        "endpoint": "Progression-free survival",
+        "endpointType": "clinical",
+        "population": "Advanced HR-positive, HER2-negative breast cancer on endocrine therapy with a CDK4/6 inhibitor, CDK-Validation-2 plasma tumour fraction at least 3%",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.032,
+          "relation": "equal"
+        },
+        "nAnalysed": 65,
+        "followUp": {
+          "statistic": "median",
+          "value": 12.3,
+          "unit": "months"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+          "text": "With a median follow-up of 12.3 months, the RB-LOH signature was significantly associated with worse PFS when evaluated as a continuous variable (hazard ratio=1.42 [1.03–1.96], p = 0.032), and using the previously defined cutoffs (i.e., tertiles) derived from the CDK-Validation-1 cohort"
+        },
+        "context": {
+          "location": "Table 2",
+          "text": "Number of patients | 124 | 87 | 121 | 65"
+        },
+        "estimate": 1.42,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.03,
+          "upper": 1.96
+        },
+        "perUnit": "RB-LOH signature score, evaluated as a continuous variable (the unit is not stated)"
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "36859416-low-pfs",
+        "timeOrigin": "start-of-treatment",
+        "cohort": "p687-low",
+        "endpoint": "Progression-free survival",
+        "endpointType": "clinical",
+        "population": "Advanced HR-positive, HER2-negative breast cancer on endocrine therapy with a CDK4/6 inhibitor, Plasma tumour fraction 3% to 10%",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.023,
+          "relation": "equal"
+        },
+        "nAnalysed": 71,
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+          "text": "Like the overall population, we observed a statistically significant association with both clinical endpoints (PFS: hazard ratio = 1.32, p = 0.023; OS: Hazard ratio = 1.54, p = 0.011), suggesting that our approach can work in patients with low TF (3–10%)."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Moreover, we evaluated if the ctDNA-based RB-LOH was significantly associated with PFS and OS in 71 patients with a TF 3–10% before starting endocrine therapy in combination with a CDK4/6 inhibitor."
+        },
+        "estimate": 1.32,
+        "perUnit": "RB-LOH signature score (the scale of the hazard ratio is not stated in the text)"
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "36859416-low-os",
+        "timeOrigin": "start-of-treatment",
+        "cohort": "p687-low",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "Advanced HR-positive, HER2-negative breast cancer on endocrine therapy with a CDK4/6 inhibitor, Plasma tumour fraction 3% to 10%",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.011,
+          "relation": "equal"
+        },
+        "nAnalysed": 71,
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+          "text": "Like the overall population, we observed a statistically significant association with both clinical endpoints (PFS: hazard ratio = 1.32, p = 0.023; OS: Hazard ratio = 1.54, p = 0.011), suggesting that our approach can work in patients with low TF (3–10%)."
+        },
+        "context": {
+          "location": "Results",
+          "text": "Moreover, we evaluated if the ctDNA-based RB-LOH was significantly associated with PFS and OS in 71 patients with a TF 3–10% before starting endocrine therapy in combination with a CDK4/6 inhibitor."
+        },
+        "estimate": 1.54,
+        "perUnit": "RB-LOH signature score (the scale of the hazard ratio is not stated in the text)"
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "36859416-msk-pfs",
+        "timeOrigin": "start-of-treatment",
+        "cohort": "p687-msk",
+        "endpoint": "Progression-free survival",
+        "endpointType": "clinical",
+        "population": "Advanced HR-positive, HER2-negative breast cancer on endocrine therapy with a CDK4/6 inhibitor, MSK tissue",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than"
+        },
+        "nAnalysed": 381,
+        "followUp": {
+          "statistic": "median",
+          "value": 71,
+          "unit": "months"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+          "text": "With a median follow-up of 71.0 months, the RB-LOH signature was significantly associated with PFS (hazard ratio = 1.41, 95% CI 1.21–1.64, p < 0.001)"
+        },
+        "context": {
+          "location": "Results",
+          "text": "To provide more evidence of the prognostic value of the RB-LOH signature, we evaluated publicly available data from an independent cohort of 381 patients with advanced HR+/HER2- breast cancer treated with endocrine therapy and a CDK4/6 inhibitor at the Memorial Sloan Kettering Cancer Center (MSK)26."
+        },
+        "estimate": 1.41,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.21,
+          "upper": 1.64
+        },
+        "perUnit": "RB-LOH signature score (the scale of the hazard ratio is not stated in the text)"
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "36859416-msk-year-pfs",
+        "timeOrigin": "start-of-treatment",
+        "cohort": "p687-msk-year",
+        "endpoint": "Progression-free survival",
+        "endpointType": "clinical",
+        "population": "Advanced HR-positive, HER2-negative breast cancer on endocrine therapy with a CDK4/6 inhibitor, MSK tissue within one year of treatment",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.001,
+          "relation": "less-than"
+        },
+        "nAnalysed": 223,
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+          "text": "Similar results were obtained in the subset of 223 patients where the MSK-IMPACT assay was performed in biopsies taken within 1 year of starting therapy (PFS hazard ratio = 1.61, 95% CI 1.32–1.96, p < 0.001)"
+        },
+        "estimate": 1.61,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.32,
+          "upper": 1.96
+        },
+        "perUnit": "RB-LOH signature score (the scale of the hazard ratio is not stated in the text)"
+      },
+      {
+        "kind": "relative-effect",
+        "measure": "hazard-ratio",
+        "id": "36859416-combined-os",
+        "timeOrigin": "start-of-treatment",
+        "cohort": "p687-combined",
+        "endpoint": "Overall survival",
+        "endpointType": "clinical",
+        "population": "Advanced HR-positive, HER2-negative breast cancer on endocrine therapy with a CDK4/6 inhibitor, Combined plasma cohorts",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.004,
+          "relation": "equal"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+          "text": "Cluster 3, which has the highest ctDNA-based RB-LOH signature score (p < 0.001; Supplemental Fig. S21), was significantly associated with worse PFS and OS compared to Cluster 1 (PFS hazard ratio = 4.76, 2.29–9.91, p < 0.001; OS hazard ratio = 5.21, 1.68–16.19, p < 0.001)"
+        },
+        "context": {
+          "location": "Figure 4 caption (panel d)",
+          "text": "OS (Log Rank p < 0.001; Cluster 3 vs. Cluster 1 p = 0.004) (right) of the 4 ctDNA-based clusters in 152 patients"
+        },
+        "group": "Cluster 3",
+        "referenceGroup": "Cluster 1",
+        "estimate": 5.21,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.68,
+          "upper": 16.19
+        },
+        "nAnalysed": 152,
+        "sourceConflict": {
+          "text": "OS hazard ratio = 5.21, 1.68–16.19, p < 0.001",
+          "location": "Results",
+          "note": "The Results text prints p < 0.001 for this OS hazard ratio. The Figure 4 legend (the row's context) gives Cluster 3 versus Cluster 1 p = 0.004 for OS, and the interval 1.68-16.19 implies about 0.004. The row carries the legend value and keeps the text value here. The PFS comparison (p < 0.001) agrees in both places."
+        }
+      }
+    ],
+    "37173324": [
+      {
+        "kind": "stated-comparison",
+        "id": "37173324-pics-renal",
+        "cohort": "p687-renal",
+        "endpoint": "Polygenic immune checkpoint blockade score",
+        "endpointType": "biomarker",
+        "population": "Clear cell renal carcinoma treated with immune checkpoint blockade",
+        "groupBasis": "observed-outcome",
+        "nAnalysed": 68,
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10182072/",
+          "text": "In both cohorts, responders had significantly higher polygenic ICB scores (PICS) (Fig. 5A, B) and in ROC analysis the PICS achieved an area under the curve >0.7"
+        },
+        "context": {
+          "location": "Methods",
+          "text": "The final immunotherapy cohort consisted of 68 clear cell renal carcinoma, 279 melanoma and 34 non-small-cell lung cancer patients."
+        },
+        "groups": [
+          {
+            "group": "Responders (iRECIST complete response, partial response or stable disease)"
+          },
+          {
+            "group": "Nonresponders (iRECIST progressive disease)"
+          }
+        ],
+        "direction": "Higher in responders. The reported area under the receiver operating characteristic curve exceeded 0.7.",
+        "sourceConflict": {
+          "text": "(n = 70)",
+          "location": "Figure 5 caption (panel A, Miao et al. cohort)",
+          "note": "The Methods give 68 clear cell renal carcinoma patients in the final immunotherapy cohort (the row's nAnalysed); the Figure 5A caption gives n = 70 for the Miao cohort. The source does not reconcile them."
+        }
+      },
+      {
+        "kind": "stated-comparison",
+        "id": "37173324-pics-lung",
+        "cohort": "p687-lung",
+        "endpoint": "Polygenic immune checkpoint blockade score",
+        "endpointType": "biomarker",
+        "population": "Non-small cell lung cancer treated with immune checkpoint blockade",
+        "groupBasis": "observed-outcome",
+        "nAnalysed": 34,
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10182072/",
+          "text": "In both cohorts, responders had significantly higher polygenic ICB scores (PICS) (Fig. 5A, B) and in ROC analysis the PICS achieved an area under the curve >0.7"
+        },
+        "context": {
+          "location": "Methods",
+          "text": "The final immunotherapy cohort consisted of 68 clear cell renal carcinoma, 279 melanoma and 34 non-small-cell lung cancer patients."
+        },
+        "groups": [
+          {
+            "group": "Responders (iRECIST complete response, partial response or stable disease)"
+          },
+          {
+            "group": "Nonresponders (iRECIST progressive disease)"
+          }
+        ],
+        "direction": "Higher in responders. The reported area under the receiver operating characteristic curve exceeded 0.7."
+      },
+      {
+        "kind": "stated-comparison",
+        "id": "37173324-variants",
+        "cohort": "p687-mel",
+        "endpoint": "Association of individual inherited variants with checkpoint blockade response",
+        "endpointType": "biomarker",
+        "population": "Four melanoma cohorts receiving checkpoint inhibitors",
+        "groupBasis": "observed-outcome",
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10182072/",
+          "text": "No individual eQTLs were significantly associated with ICB response after multiple testing correction (Supplementary Data 15)."
+        },
+        "context": {
+          "location": "Results",
+          "text": "We conducted meta-analysis with METAL64 using the four melanoma ICB cohorts to evaluate SNP associations with ICB response."
+        },
+        "groups": [
+          {
+            "group": "Responders (iRECIST complete response, partial response or stable disease)"
+          },
+          {
+            "group": "Nonresponders (iRECIST progressive disease)"
+          }
+        ],
+        "direction": "No individual association reached significance after correction for multiple testing."
+      },
+      {
+        "kind": "stated-comparison",
+        "id": "37173324-melanoma-risk",
+        "cohort": "p687-risk",
+        "endpoint": "Odds of melanoma",
+        "endpointType": "clinical",
+        "population": "MD Anderson melanoma cases and controls",
+        "groupBasis": "measured-characteristic",
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10182072/",
+          "text": "3A), but the odds of melanoma were significantly different in the top and bottom 10th quantile in the validation cohort"
+        },
+        "context": {
+          "location": "Results",
+          "text": "We validated the melanoma PRS in 3029 melanoma cases and controls from UT MD Anderson69."
+        },
+        "groups": [
+          {
+            "group": "Top genetic risk decile"
+          },
+          {
+            "group": "Bottom genetic risk decile"
+          }
+        ],
+        "direction": "The authors reported significantly different odds between the extreme deciles.",
+        "sourceConflict": {
+          "text": "1317 melanoma cases and 382 controls",
+          "location": "Figure 3 caption (panel A)",
+          "note": "The Results sentence in the context quote gives 3029 melanoma cases and controls for the MD Anderson validation; the Figure 3A caption gives 1317 cases and 382 controls (1,699) in the High Density Melanoma cohort. The source does not reconcile them."
+        }
+      },
+      {
+        "kind": "comparison-test",
+        "id": "37173324-variance",
+        "cohort": "p687-pics",
+        "endpoint": "Variance explained in checkpoint blockade response",
+        "endpointType": "biomarker",
+        "population": "Checkpoint blockade cohorts with tumour mutation burden and immune checkpoint expression data (the quoted sentence names no cohort; Supplementary Fig. 7F was not read)",
+        "groupBasis": "measured-characteristic",
+        "hypothesisTest": {
+          "pValue": 0.007,
+          "relation": "less-than"
+        },
+        "source": {
+          "section": "full-text",
+          "location": "Results",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10182072/",
+          "text": "Models that used PICS together with TMB and immune checkpoint gene expression had significantly higher variance explained compared to TMB and immune checkpoint gene expression alone (anova p < 0.007; Supplementary Fig."
+        },
+        "groups": [
+          "Genetic score plus mutation burden and checkpoint expression",
+          "Mutation burden and checkpoint expression alone"
+        ],
+        "direction": "Higher with the genetic score"
+      }
+    ]
+  },
+  "entities": [
+    {
+      "id": "paper-dalonzo-3d-automated-mri-nac-involvement-eur-radiol-exp-2019",
+      "kind": "paper",
+      "name": "Nipple-sparing mastectomy: external validation of a three-dimensional automated method to predict nipple occult tumour involvement on preoperative breast MRI",
+      "aka": [],
+      "tldr": "In an external validation cohort of 72 patients with breast cancer who underwent total or skin-sparing mastectomy after preoperative MRI (23 with occult nipple involvement at pathology), a 3D automated tumour-to-nipple-areola complex distance method had an AUC of 0.76 versus 0.72 for 2D manual measurement (P = 0.431).",
+      "summary": "This single-centre retrospective study evaluated a previously developed 3D automated preoperative breast MRI segmentation and tumour-to-nipple-areola complex (NAC) distance algorithm against standard 2D manual axial measurement on an external 1.5-T MRI dataset from 77 total or skin-sparing mastectomy patients (72 evaluable; 23 [32%] with occult NAC tumour involvement on final paraffin pathology). Diagnostic accuracy was compared across ROC-optimal cut-offs (≤30 mm automated versus ≤21 mm manual) and fixed clinical thresholds (≤5 mm, ≤10 mm, and ≤20 mm).",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Full article in PubMed Central",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6684692/"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "European Radiology Experimental",
+      "year": 2019,
+      "doi": "10.1186/s41747-019-0108-3",
+      "pmid": "31388834",
+      "authors": "D'Alonzo M, Martincich L, Fenoglio A, et al.",
+      "paperType": "observational",
+      "studyRole": "primary-report",
+      "findings": [
+        "The 3D automated tumour-to-NAC distance was computed in 72 of 77 patients (93.5%), with 97% per-lesion tumour detection sensitivity (95% CI 91% to 100%) and 141 of 154 nipples properly segmented (92%, 95% CI 86% to 95%); occult NAC tumour involvement was present at pathology in 23 of 72 patients (32%).",
+        "Overall ROC discrimination did not differ significantly between 3D automated and 2D manual tumour-to-NAC distance (AUC 0.76 in Results [0.77 in Abstract] versus 0.72; P = 0.431).",
+        "Table 2 gives, at each method's best cut-off (<= 30 mm automated, <= 21 mm manual), sensitivity 78.3% versus 73.9%, specificity 71.4% versus 61.2%, PPV 56.3% versus 47.2%, NPV 87.5% versus 83.3% and accuracy 73.6% versus 65.3%. It prints one unlabelled 'p value' per measure (0.537, 0.197, 0.276, 0.477, 0.281) and does not say which columns that P value compares. For the 20 mm cut-off the Results text gives other P values: sensitivity and specificity < 0.001, PPV 0.471, NPV 0.164.",
+        "At ≤10 mm, automated measurement achieved 100.0% specificity, 100.0% PPV, 26.1% sensitivity, 74.3% NPV, and 76.4% accuracy, compared with 85.7% specificity, 58.8% PPV, 43.5% sensitivity, 76.4% NPV, and 72.2% accuracy for manual measurement."
+      ],
+      "whatItMeans": "On an external MRI scanner and protocol, the 3D automated method achieved overall discrimination comparable to 2D manual measurement without a statistically significant AUC difference. At the ≤10 mm threshold, automated measurement showed 100.0% specificity and 100.0% positive predictive value but only 26.1% sensitivity, meaning intraoperative subareolar frozen-section pathology remains necessary when selecting candidates for nipple-sparing mastectomy.",
+      "caveats": [
+        "Retrospective single-centre cohort. The Methods give a patient flow of 403 mastectomy specimens retrieved, 124 cases initially selected, 103 with MRI at the institution, 81 full MRI studies retrieved and 77 with all image sequences; 72 were evaluated after excluding 2 tumour-detection failures, 2 nipple segmentation or malposition failures and 1 missing pathology specification. No prospective surgical decision-making outcomes were measured. At the 5 mm cut-off only 3 patients had an automated distance below 5 mm against 12 by manual measurement.",
+        "Internal printing discrepancies exist in the published article: the Abstract reports automated AUC 0.77 and swaps positive predictive value (87.5%) and negative predictive value (56.3%) compared with Results (AUC 0.76) and Table 2 (PPV 56.3%, NPV 87.5%); at the 20 mm cut-off, Results states automated sensitivity was higher than manual (P < 0.001), whereas Table 2 lists automated sensitivity 34.8% versus manual 73.9%; Results also reports 141 of 154 properly segmented nipples while referring to both nipples of 72 patients.",
+        "The optimal automated cut-off shifted from ≤21 mm in the development study to ≤30 mm in this external dataset, and sensitivity at ≤10 mm (26.1%) leaves most patients with occult NAC involvement undetected on MRI alone."
+      ],
+      "participants": 77
+    },
+    {
+      "id": "paper-prat-plasma-dna-metastatic-breast",
+      "kind": "paper",
+      "name": "Circulating tumor DNA reveals complex biological features with clinical relevance in metastatic breast cancer",
+      "aka": [],
+      "tldr": "Patterns in tumour DNA in the blood were linked to how long metastatic breast cancer stayed under control during treatment.",
+      "summary": "In hormone receptor-positive, HER2-negative disease, higher scores for a pattern of genetic losses were associated with earlier progression during endocrine therapy with a CDK4/6 inhibitor. Researchers also compared response and survival across four tumour DNA groups.",
+      "asOf": "2026-12-20",
+      "links": [],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-hr-positive"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Nature communications",
+      "year": 2023,
+      "doi": "10.1038/s41467-023-36801-9",
+      "pmid": "36859416",
+      "authors": "Prat A, Brasó-Maristany F, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC9977734",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "accessed": "2026-12-20"
+      },
+      "paperType": "translational",
+      "studyRole": "primary-report",
+      "cohorts": [
+        {
+          "name": "CDK-Validation-1",
+          "role": "validation",
+          "n": 124
+        },
+        {
+          "name": "CDK-Validation-2",
+          "role": "validation",
+          "n": 121
+        },
+        {
+          "name": "MSK tissue cohort",
+          "role": "external-validation",
+          "n": 381
+        }
+      ],
+      "findings": [],
+      "whatItMeans": "These findings describe outcomes among people on the combination. They cannot show who benefits from adding the inhibitor.",
+      "caveats": [
+        "Plasma signature analyses required enough tumour DNA in the blood. The tissue analysis used a different assay. Figure-only estimates are outside this extraction.",
+        "RB-LOH was not prognostic in the 158 MSK biopsies taken more than 1 year before starting CDK4/6 inhibitor therapy (Supplementary Fig. 14d); the published rows record the all-biopsy (n = 381) and within-one-year (n = 223) results, not this null stratum."
+      ]
+    },
+    {
+      "id": "paper-pagadala-germline-tumor-immunity",
+      "kind": "paper",
+      "name": "Germline modifiers of the tumor immune microenvironment implicate drivers of cancer risk and immunotherapy response",
+      "aka": [],
+      "tldr": "Inherited genetic differences helped researchers distinguish people whose cancer did not progress (complete or partial response, or stable disease) from those whose cancer progressed, in two groups with kidney or lung cancer.",
+      "summary": "Researchers built a genetic score using melanoma studies. Responders, defined as complete or partial response or stable disease against progression, had higher scores in two independent cohorts. No single variant passed the correction for multiple tests in the melanoma analysis.",
+      "asOf": "2026-12-20",
+      "links": [],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "melanoma",
+        "clear-cell-rcc",
+        "nsclc"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Nature communications",
+      "year": 2023,
+      "doi": "10.1038/s41467-023-38271-5",
+      "pmid": "37173324",
+      "authors": "Pagadala M, Sears TJ, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC10182072",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10182072/",
+        "accessed": "2026-12-20"
+      },
+      "paperType": "translational",
+      "studyRole": "primary-report",
+      "cohorts": [
+        {
+          "name": "Melanoma checkpoint blockade",
+          "role": "training",
+          "n": 279
+        },
+        {
+          "name": "Clear cell renal carcinoma",
+          "role": "external-validation",
+          "n": 68
+        },
+        {
+          "name": "Non-small cell lung cancer",
+          "role": "external-validation",
+          "n": 34
+        },
+        {
+          "name": "MD Anderson melanoma cases and controls",
+          "role": "validation",
+          "n": 3029
+        },
+        {
+          "name": "ELLIPSE prostate cancer cases and controls",
+          "role": "validation",
+          "n": 91644
+        }
+      ],
+      "findings": [],
+      "whatItMeans": "The score needs further testing before it can guide treatment choices.",
+      "caveats": [
+        "The study reused patient cohorts. The experiments testing inhibition of cathepsin S were in mice."
+      ]
+    }
+  ]
+}

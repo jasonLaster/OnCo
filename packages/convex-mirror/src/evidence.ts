@@ -6,6 +6,16 @@
 import { canonical } from "../convex/lib/canonical.js";
 import { COLLECTIONS } from "../convex/lib/collections.js";
 import { byteBatches, mapPool, sha256Hex, type RpcClient } from "./client";
+import {
+  contentId,
+  contentKeysFromIds,
+  contentResultKeys,
+  ordinalKey,
+  reconcileIndexWithHeads,
+  resultKeyKind,
+  type IndexRow,
+  type KeyEntry,
+} from "./result-key";
 
 export const EDITION_FORMAT = "onco-edition-v1";
 
@@ -131,14 +141,86 @@ export async function fetchLiveHeads(client: RpcClient, kind: string, page = 200
   }
 }
 
+/** What `identities` reports for one live head of a paper: its content id, or null when the head has an id of its own. */
+export type HeadIdentity = { key: string; rev: string; ordinal: number | null; contentId: string | null };
+export type EvidenceTip = { seq: number; published: number | null; inFlight: string | null };
+/** The edition the checkout is pinned to (`convex-edition.lock.json`). */
+export type EditionPin = { seq: number; manifestSha256: string; contentSha256: string };
+
+/**
+ * Why live heads cannot be taken as the published edition, or undefined when they can. The index and the catalogue's
+ * stats say "edition N", so before any catalogue write the committed sequence, the publication pointer, the published
+ * summary and the local pin must all name the same edition, with the same manifest and content hashes. A committed
+ * sequence ahead of the publication means the heads include changes nobody has published or verified.
+ */
+export function publicationRefusal(tip: EvidenceTip, published: EditionSummary | null, pin: EditionPin): string | undefined {
+  if (tip.inFlight) return `promotion ${tip.inFlight} is in flight`;
+  if (tip.published === null || published === null) return "no edition is published";
+  if (tip.seq !== tip.published) {
+    return `the committed sequence ${tip.seq} is not the published edition ${tip.published}, so the live heads include unpublished changes`;
+  }
+  if (published.seq !== tip.published) return `the published summary is edition ${published.seq} but the pointer says ${tip.published}`;
+  if (pin.seq !== published.seq) return `the local pin is edition ${pin.seq} and the published edition is ${published.seq}`;
+  if (pin.manifestSha256 !== published.manifestSha256) return "the local pin's manifest hash differs from the published edition's";
+  if (pin.contentSha256 !== published.contentSha256) return "the local pin's content hash differs from the published edition's";
+  return undefined;
+}
+
+/**
+ * The paper-result index rows for a sync that skips the evidence graph (`--skip-evidence`), checked against the live
+ * heads. Everything is checked before the caller writes anything to the catalogue, and a refusal leaves the live index
+ * entries as they are:
+ *
+ *  - publication: committed sequence, publication pointer, published summary and local pin name one edition, with equal
+ *    manifest and content hashes, and nothing is in flight (`publicationRefusal`);
+ *  - stability: the tip and the published summary are unchanged between the start and the end of the head read;
+ *  - parity: the heads and the checkout describe the same documents (`reconcileIndexWithHeads`). Unchanged `@ordinal`
+ *    heads keep their index row under the head's key until the heads are migrated.
+ */
+export async function reconcileSkippedEvidence<T extends IndexRow>(
+  client: RpcClient,
+  index: readonly T[],
+  pin: EditionPin,
+  env: Record<string, string | undefined> = process.env,
+) {
+  // A local pool overlay adds rows the published edition does not hold. Indexed, they would describe no live document.
+  if (env.ONCO_POOL_OVERLAY) {
+    throw new Error("Refusing --skip-evidence: ONCO_POOL_OVERLAY is set, so the checkout holds rows the live heads do not. Nothing was written.");
+  }
+  const read = async () => ({ tip: await client<EvidenceTip>("tip"), published: await client<EditionSummary | null>("published") });
+  const before = await read();
+  const why = publicationRefusal(before.tip, before.published, pin);
+  if (why) throw new Error(`Refusing --skip-evidence: ${why}. Nothing was written.`);
+  const live = await fetchLiveHeads(client, "paper-result");
+  const after = await read();
+  if (canonical(after) !== canonical(before)) {
+    throw new Error(
+      `Refusing --skip-evidence: the evidence graph moved while its heads were read ` +
+        `(seq ${before.tip.seq} -> ${after.tip.seq}, published ${before.tip.published} -> ${after.tip.published}). Nothing was written.`,
+    );
+  }
+  const reconciled = reconcileIndexWithHeads(index, live.values());
+  if (!reconciled.consistent) {
+    const sample = (keys: string[]) => keys.slice(0, 5).join(", ") + (keys.length > 5 ? ", …" : "");
+    throw new Error(
+      `Refusing --skip-evidence: the live paper-result heads and this checkout describe different documents ` +
+        `(${reconciled.missing.length} checkout rows have no live head at their revision: ${sample(reconciled.missing)}; ` +
+        `${reconciled.extra.length} live heads have no checkout row: ${sample(reconciled.extra)}). ` +
+        `Run the sync without --skip-evidence, or promote the matching edition first. Nothing was written.`,
+    );
+  }
+  return { index: reconciled.index, aliased: reconciled.aliased, tip: after.tip, published: after.published };
+}
+
 export async function stageChangeset(
   client: RpcClient,
   key: string,
   rows: readonly EvidenceRow[],
   schemaGitSha: string,
   author = "explorer-sync-bun",
+  expectedSeq?: number,
 ) {
-  const result = await stage(client, { key, author, schemaGitSha, rows: [...rows] });
+  const result = await stage(client, { key, author, schemaGitSha, expectedSeq, rows: [...rows] });
   if (!result.ok) {
     const sample = JSON.stringify(result.refused.slice(0, 3));
     throw new Error(`Changeset ${key} refused ${result.refusedCount} rows: ${sample}`);
@@ -261,9 +343,19 @@ async function exportEditionInMemory(client: RpcClient, seq: number) {
   return { seq, manifestSha256, contentSha256, rows: totalRows, bytes: totalBytes, files };
 }
 
-/** Deterministic double-export verification + record + compare-and-set publish, matching `evidence.py cut`. */
-export async function cutAndPublishEdition(client: RpcClient, publish = true) {
+/**
+ * Deterministic double-export verification + record + compare-and-set publish, matching `evidence.py cut`. With `expect`
+ * the cut is bound to the state the caller verified: the edition it cuts is the sequence the caller owns and it replaces
+ * the pointer the caller saw, or nothing is cut. Without it the cut names whatever is committed now.
+ */
+export async function cutAndPublishEdition(client: RpcClient, publish = true, expect?: { seq: number; published: number | null }) {
   const tip = await client<{ seq: number; published: number | null; inFlight: string | null }>("tip");
+  if (expect && (tip.inFlight || tip.seq !== expect.seq || tip.published !== expect.published)) {
+    throw new Error(
+      `Refusing to cut: the evidence graph is at sequence ${tip.seq} (published ${tip.published}${tip.inFlight ? `, ${tip.inFlight} in flight` : ""}), ` +
+        `not the sequence ${expect.seq} (published ${expect.published}) that was verified. Nothing was cut or published.`,
+    );
+  }
   const seq = tip.seq;
   const a = await exportEditionInMemory(client, seq);
   const b = await exportEditionInMemory(client, seq);
@@ -294,6 +386,16 @@ export async function syncEvidenceRows(
   schemaGitSha: string,
   workers = 4,
 ) {
+  // W1: a promotion already in flight owns the heads; the server would refuse to stage, so refuse before planning on them.
+  const before = await client<EvidenceTip>("tip");
+  if (before.inFlight) throw new Error(`Refusing evidence sync: promotion ${before.inFlight} is in flight. Nothing was written.`);
+  // This sync publishes what it finds. Heads another writer committed and nobody published would go out under its name.
+  if (before.seq > 0 && before.published !== before.seq) {
+    throw new Error(
+      `Refusing evidence sync: the committed sequence ${before.seq} is not the published edition ${before.published}, ` +
+        `so the heads hold unpublished changes this sync did not make. Nothing was written.`,
+    );
+  }
   const tPlan = performance.now();
   const liveEntries = await mapPool(EVIDENCE_KINDS, workers, async kind => [kind, await fetchLiveHeads(client, kind)] as const);
   const liveByKind: Record<string, Map<string, LiveHead>> = Object.fromEntries(liveEntries);
@@ -305,22 +407,62 @@ export async function syncEvidenceRows(
   if (dirty.length > 0) {
     const csKey = `cs-explorer-${schemaGitSha.slice(0, 12)}-${Math.floor(Date.now() / 1000)}`;
     const tStage = performance.now();
-    const staged = await stageChangeset(client, csKey, dirty, schemaGitSha);
+    // Bound to the sequence the plan was read at: another writer's promotion since then conflicts instead of landing
+    // beside this one.
+    const staged = await stageChangeset(client, csKey, dirty, schemaGitSha, undefined, before.seq);
     console.log(`[evidence] staged ${dirty.length} rows in ${((performance.now() - tStage) / 1000).toFixed(1)}s (${staged.calls} calls)`);
     const tProm = performance.now();
     promoted = await promoteChangeset(client, csKey);
     console.log(`[evidence] promoted in ${((performance.now() - tProm) / 1000).toFixed(1)}s (seq=${promoted.seq})`);
+    // Only this changeset moved the sequence, and by one: the edition about to be cut holds nothing else.
+    if ((promoted.written as number) > 0 && promoted.seq !== before.seq + 1) {
+      throw new Error(`Refusing to continue: the changeset landed at sequence ${promoted.seq}, not ${before.seq + 1}. The catalogue was not written.`);
+    }
   }
+  const expectedSeq = promoted ? (promoted.seq as number) : before.seq;
 
-  const tip = await client<{ seq: number; published: number | null; inFlight: string | null }>("tip");
+  // Before anything is cut: the graph is at the sequence this call produced or found, and nothing is running.
+  let tip = await client<EvidenceTip>("tip");
+  if (tip.inFlight || tip.seq !== expectedSeq) {
+    throw new Error(
+      `Refusing to cut an edition: ${tip.inFlight ? `promotion ${tip.inFlight} is in flight` : `the committed sequence is ${tip.seq}, not ${expectedSeq}, so another promotion landed during the sync`}. ` +
+        `Nothing was cut or published, and the catalogue was not written.`,
+    );
+  }
+  // The pointer is the one this sync saw. Someone else moved it (an administrator's rollback, another publisher) and this
+  // sync must not decide that for them: it would republish over the rollback.
+  if (tip.published !== before.published) {
+    throw new Error(
+      `Refusing to cut an edition: the publication pointer moved from ${before.published} to ${tip.published} during the sync ` +
+        `(a rollback or another publisher). Nothing was cut or published, and the catalogue was not written.`,
+    );
+  }
   let pub = await client<EditionSummary | null>("published");
   if (tip.seq > 0 && (!pub || pub.seq !== tip.seq)) {
     console.log(`[evidence] cutting & publishing immutable edition at seq=${tip.seq}...`);
     const tCut = performance.now();
-    await cutAndPublishEdition(client, true);
+    // The compare-and-set publishes against the pointer read before planning, not whatever it is now.
+    const cut = await cutAndPublishEdition(client, true, { seq: expectedSeq, published: before.published });
+    if (cut.publication && cut.publication.ok === false) {
+      throw new Error(`Refusing to continue: publication of edition ${tip.seq} was refused (${JSON.stringify(cut.publication)}). The catalogue was not written.`);
+    }
     pub = await client<EditionSummary | null>("published");
     console.log(`[evidence] published seq=${pub?.seq} in ${((performance.now() - tCut) / 1000).toFixed(1)}s`);
   }
+
+  // The catalogue and index are written next and say "edition N". They may follow only an evidence graph that this call
+  // left published and at rest: no promotion running, nothing past the sequence this call produced or found, and the
+  // committed sequence, pointer and summary equal.
+  tip = await client<EvidenceTip>("tip");
+  pub = await client<EditionSummary | null>("published");
+  const why = tip.inFlight
+    ? `promotion ${tip.inFlight} is in flight`
+    : tip.seq !== expectedSeq
+      ? `the committed sequence is ${tip.seq}, not ${expectedSeq}, so another promotion landed during the sync`
+      : tip.seq > 0 && (tip.published !== tip.seq || pub?.seq !== tip.seq)
+        ? `the committed sequence ${tip.seq} is not the published edition (pointer ${tip.published}, summary ${pub?.seq ?? "none"})`
+        : undefined;
+  if (why) throw new Error(`Refusing to continue: ${why}. The catalogue was not written.`);
 
   return {
     totalRows: desiredRows.length,
@@ -328,7 +470,7 @@ export async function syncEvidenceRows(
     kindCounts: counts,
     promoted,
     published: pub,
-    tip: await client<{ seq: number; published: number | null; inFlight: string | null }>("tip"),
+    tip,
   };
 }
 
@@ -339,14 +481,19 @@ import { gunzipSync, gzipSync } from "node:zlib";
 
 export { canonicalEditionLine, compareEditionRows, fetchBodiesVerified, COLLECTIONS };
 export type Row = Omit<EvidenceRow, "kind"> & { kind: string; expectedTail?: number | null };
-export type Plan = { key: string; author: string; schemaGitSha: string; baseEdition?: number; rows: Row[] };
+export type Plan = { key: string; author: string; schemaGitSha: string; baseEdition?: number; expectedSeq?: number; rows: Row[] };
 export type Tip = { seq: number; published: number | null; inFlight: string | null };
 export type Publication = { ok: boolean; moved: boolean; published: number | null; reason?: string };
 export const PLACE = ["group", "ordinal", "graphId"] as const;
 export const DUMP = "#onco-dump-v1";
 export const nameOf = (r: Pick<Row, "kind" | "key">) => `${r.kind} ${r.key}`;
 export const elapsed = (start: number) => Math.round((performance.now() - start) / 10) / 100;
-export const resultKey = (group: string, ordinal: number, id?: string) => `${group}/${id || "@" + ordinal}`;
+/**
+ * The key of a result that has no content to name it: its own id, or (legacy) its position. A row without an id is
+ * keyed from its content by `contentResultKeys` (result-key.ts); this position key survives only to read heads written
+ * before content keys and for an index-only dump that carries no row body.
+ */
+export const resultKey = (group: string, ordinal: number, id?: string) => (id ? `${group}/${id}` : ordinalKey(group, ordinal));
 export function integer(value: string, min = 0) {
   const n = Number(value);
   if (!/^\d+$/.test(value) || !Number.isSafeInteger(n) || n < min) throw Error("Invalid integer: " + value);
@@ -390,12 +537,64 @@ export function dumpRows(path: string, bytes = readFileSync(path)) {
   return { kinds, rows };
 }
 
-export async function planShadow(client: RpcClient, kinds: string[], rows: Row[], groups?: Set<string>) {
+/**
+ * How a whole-kind plan may treat paper results. A plan from a dump is complete by nature: every live head the dump does
+ * not hold is retired. For paper results that has two ways to do harm, so each needs an explicit word:
+ *
+ *  - `fullSnapshot`: the dump is the whole corpus. Without it, a dump that leaves out papers that are live would retire
+ *    every one of them (a one-paper dump retired the rest of the corpus). Name the papers (`groups`) or say so.
+ *  - `historicalKeys`: the dump may carry legacy `PMID/@N` keys. Without it they are refused, because against migrated
+ *    heads a legacy dump would put the old keys back and retire the content keys, reversing the migration. Only a
+ *    deliberate restore of an old edition sets it.
+ */
+export type ShadowMode = { fullSnapshot?: boolean; historicalKeys?: boolean };
+
+function refuseUnsafePaperPlan(live: Map<string, LiveHead>, rows: readonly Row[], groups: Set<string> | undefined, mode: ShadowMode) {
+  const papers = rows.filter(r => r.kind === "paper-result" && r.op === "put");
+  const sample = (items: string[]) => items.slice(0, 5).join(", ") + (items.length > 5 ? ", …" : "");
+  if (!mode.historicalKeys) {
+    const legacy = papers.filter(r => resultKeyKind(r.key) === "ordinal").map(r => r.key);
+    if (legacy.length) {
+      throw new Error(
+        `Refusing the plan: ${legacy.length} paper-result rows carry legacy @N keys (${sample(legacy)}). A forward import writes ` +
+          `content keys only, and a legacy dump would reverse a migrated paper. Restoring an old edition is a separate, explicit ` +
+          `mode (--historical-restore). Nothing was written.`,
+      );
+    }
+  }
+  // A paper's positions are 0..n-1, once each (as an assembled import requires). Two keys at one position, or a gap, are
+  // not a paper the Explorer or an edition can read, and a plan must not publish one.
+  const places = new Map<string, number[]>();
+  for (const r of papers) (places.get(r.group!) ?? places.set(r.group!, []).get(r.group!)!).push(r.ordinal as number);
+  const broken = [...places].filter(([, list]) =>
+    [...list].sort((a, b) => a - b).some((n, i) => !Number.isSafeInteger(n) || n !== i),
+  );
+  if (broken.length) {
+    throw new Error(
+      `Refusing the plan: ${broken.length} papers do not hold positions 0..n-1 once each (${sample(broken.map(([g]) => g))}); ` +
+        `a duplicated or missing position would be published. Nothing was written.`,
+    );
+  }
+  if (!groups && !mode.fullSnapshot) {
+    const held = new Set(papers.map(r => r.group));
+    const unmentioned = new Set([...live.values()].map(h => h.group).filter(g => g !== undefined && !held.has(g)));
+    if (unmentioned.size) {
+      throw new Error(
+        `Refusing the plan: it covers the whole paper-result kind but the dump holds no row for ${unmentioned.size} live papers ` +
+          `(${sample([...unmentioned] as string[])}), which it would retire. Say that the dump is the complete corpus ` +
+          `(--full-snapshot), or plan one paper at a time (plan-assembled). Nothing was written.`,
+      );
+    }
+  }
+}
+
+export async function planShadow(client: RpcClient, kinds: string[], rows: Row[], groups?: Set<string>, mode: ShadowMode = {}) {
   const live: Record<string, Map<string, LiveHead>> = Object.create(null);
   for (const kind of kinds) {
     checkKind(kind);
     live[kind] = await fetchLiveHeads(client, kind);
   }
+  if (kinds.includes("paper-result")) refuseUnsafePaperPlan(live["paper-result"], rows, groups, mode);
   // The existing planner uses the supplied list of kinds at runtime, including raw-result.
   const { dirty, counts } = diffShadow(kinds, live, rows as EvidenceRow[]);
   if (!groups) return { dirty, counts };
@@ -407,6 +606,31 @@ export async function planShadow(client: RpcClient, kinds: string[], rows: Row[]
       return false;
     }),
   };
+}
+
+/**
+ * The plan for an assembled import: a complete diff of every paper the file names, against the live heads. A row whose
+ * key, revision and place are unchanged is skipped. A changed or new row is a put (with the head it replaces as its
+ * expected revision). A live head of a named paper that no row accounts for is retired, conditional on its revision.
+ * That includes the `@ordinal` head a content key replaces and the content key an edited identity leaves behind, so an
+ * import never leaves two live heads in one paper position. Papers the file does not name are untouched.
+ *
+ * The plan is a proposal against the state it read, and says which: `expectedSeq` is the promotion sequence at the start
+ * of planning, and the changeset lands only if the store is still at it. Row-level checks cannot do this job. A revision
+ * says nothing about position, so a key that moved, appeared or vanished since planning slips past them (from ABC,
+ * `ABCD` and `XABC` both landed, and so did `ABCD` then `AB`). Any other promotion since the plan conflicts instead,
+ * and the way forward is to plan again.
+ */
+export async function planAssembled(client: RpcClient, rows: Row[]) {
+  const start = await client<EvidenceTip>("tip");
+  if (start.inFlight) throw new Error(`Refusing the plan: promotion ${start.inFlight} is in flight. Nothing was written.`);
+  const groups = new Set(rows.map(r => r.group!));
+  const { dirty, counts } = await planShadow(client, ["paper-result"], rows, groups);
+  const end = await client<EvidenceTip>("tip");
+  if (end.seq !== start.seq || end.inFlight) {
+    throw new Error(`Refusing the plan: the evidence graph moved while it was read (seq ${start.seq} -> ${end.seq}). Nothing was written.`);
+  }
+  return { dirty, counts, unchanged: counts["paper-result"].unchanged, expectedSeq: start.seq };
 }
 
 export function without<T extends object, K extends keyof T>(value: T, key: K): Omit<T, K> {
@@ -446,7 +670,16 @@ export async function withHeads(client: RpcClient, rows: Row[], append = false) 
       group.forEach((json, i) => revisions.set(json, revs[i]));
     }
   }
-  const papers = new Map<string, { tail: number | null; next: number; spare: Map<string, LiveHead[]> }>();
+  type Paper = {
+    tail: number | null;
+    next: number;
+    spare: Map<string, LiveHead[]>;
+    keys: Set<string>;
+    legacy: boolean;
+    /** The paper's live heads as the key allocator sees them, read only when a new unnamed row needs a key. */
+    entries?: KeyEntry[];
+  };
+  const papers = new Map<string, Paper>();
   for (const row of rows) {
     const head = append && !row.graphId ? null : heads.get(row.key);
     row.expectedHeadRev = head?.rev ?? null;
@@ -466,7 +699,15 @@ export async function withHeads(client: RpcClient, rows: Row[], append = false) 
         if (!spare.has(h.rev)) spare.set(h.rev, []);
         spare.get(h.rev)!.push(h);
       }
-      paper = { tail: last < 0 ? null : last, next: last + 1, spare };
+      paper = {
+        tail: last < 0 ? null : last,
+        next: last + 1,
+        spare,
+        keys: new Set(held.map((h) => h.key)),
+        // A paper that still holds `@ordinal` heads will be migrated to content keys, and the heads then take the bare
+        // key and the `.2`, `.3` of their identity in order. A new sibling has to come after them.
+        legacy: held.some((h) => resultKeyKind(h.key) === "ordinal"),
+      };
       papers.set(group, paper);
     }
     const same = !row.graphId && paper.spare.get(revisions.get(row.json!)!)?.shift();
@@ -474,7 +715,21 @@ export async function withHeads(client: RpcClient, rows: Row[], append = false) 
     else {
       row.expectedTail = paper.tail;
       row.ordinal = paper.next++;
-      if (!row.graphId) row.key = resultKey(group, row.ordinal);
+      // A new unnamed result is keyed by what it is, not where it landed, and never on a key the paper holds.
+      if (!row.graphId) {
+        const body = JSON.parse(row.json!);
+        if (paper.legacy) {
+          // The projection comes from the deployment, as content ids only: a stage-scoped author reads no body.
+          paper.entries ??= (await client<HeadIdentity[]>("identities", { kind, group })).map((h) => ({
+            id: h.contentId === null ? h.key.slice(group.length + 1) : undefined,
+            contentId: () => h.contentId!,
+          }));
+          paper.entries.push({ id: typeof body.id === "string" && body.id ? body.id : undefined, contentId: () => contentId(body) });
+          row.key = contentKeysFromIds(group, paper.entries).at(-1)!;
+          if (paper.keys.has(row.key)) throw Error(`A new result in ${group} would take a key the paper already holds: ${row.key}`);
+        } else row.key = contentResultKeys(group, [body], paper.keys)[0];
+      }
+      paper.keys.add(row.key);
     }
   }
   return rows;
@@ -483,7 +738,7 @@ export async function withHeads(client: RpcClient, rows: Row[], append = false) 
 type Stats = { inserted: number; existing: number; bodies: number; reported: number; checkMs: number; cpuMs: number };
 type Refusal = { ok: false; refused: unknown[]; refusedCount: number };
 export async function stage(client: RpcClient, plan: Plan, limit = 100, budget = 256 * 1024) {
-  const { key, author, schemaGitSha, baseEdition, rows } = plan;
+  const { key, author, schemaGitSha, baseEdition, expectedSeq, rows } = plan;
   const totals = { inserted: 0, existing: 0, bodies: 0, reported: 0, calls: 0, checkMs: 0, cpuMs: 0, slowestCpuMs: 0 };
   if (!rows.length) return { ok: true as const, state: "empty", ...totals };
   // Refuse a modified plan before opening a changeset, even when the bad row is in the last batch.
@@ -493,7 +748,7 @@ export async function stage(client: RpcClient, plan: Plan, limit = 100, budget =
     return rev;
   });
   let offset = 0;
-  await client("open", { key, author, schemaGitSha, ...(baseEdition != null && { baseEdition }) });
+  await client("open", { key, author, schemaGitSha, ...(baseEdition != null && { baseEdition }), ...(expectedSeq != null && { expectedSeq }) });
   for (const batch of batches(rows, limit, budget)) {
     const result = await client<Refusal | (Stats & { ok: true; revs: (string | null)[] })>("stage", {
       changeset: key,

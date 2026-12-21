@@ -641,8 +641,8 @@ function ArgumentGraphSearchBox({
     }
   }, [searchEvidence]);
 
-  const { hits, livePending } = useMemo(() => {
-    if (deferredQuery.length < 1) return { hits: [], livePending: false };
+  const { hits, livePending, evidenceIncomplete } = useMemo(() => {
+    if (deferredQuery.length < 1) return { hits: [], livePending: false, evidenceIncomplete: false };
 
     const claimsPool: ClaimRow[] = [];
     const liveClaimKeys = new Set<string>();
@@ -685,7 +685,8 @@ function ArgumentGraphSearchBox({
       ((wantsClaims && (rawQuery !== debounced || (Boolean(convexQ) && searchClaims === undefined))) ||
         (wantsEvidence && (rawQuery !== debounced || (Boolean(convexQ) && searchEvidence === undefined))));
 
-    return { hits: ranked, livePending: pending };
+    // The evidence search read only part of its index when it says so; a short or empty list is then not "no match".
+    return { hits: ranked, livePending: pending, evidenceIncomplete: Boolean(searchEvidence?.incomplete) };
   }, [
     deferredQuery,
     rawQuery,
@@ -905,7 +906,10 @@ function ArgumentGraphSearchBox({
             {hits.length === 0 && livePending ? (
               <div className="land-dropdown-status">Searching argument graph…</div>
             ) : hits.length === 0 ? (
-              <div className="land-dropdown-status">No argument-graph records matched “{rawQuery}”.</div>
+              <div className="land-dropdown-status">
+                No argument-graph records matched “{rawQuery}”.
+                {evidenceIncomplete && " The evidence search read only part of its index; narrow the search to be sure."}
+              </div>
             ) : (
               <>
                 <div className="land-dropdown-bar">
@@ -924,6 +928,11 @@ function ArgumentGraphSearchBox({
                     <kbd className="land-kbd">esc</kbd> close
                   </span>
                 </div>
+                {evidenceIncomplete && (
+                  <div className="land-dropdown-status">
+                    The evidence search read only part of its index, so these may not be every match; narrow the search to be sure.
+                  </div>
+                )}
                 {hits.map((hit, idx) => {
                   const Icon = ARGUMENT_ICONS[hit.iconKind] ?? FileCheck2;
                   const isActive = idx === activeIndex;

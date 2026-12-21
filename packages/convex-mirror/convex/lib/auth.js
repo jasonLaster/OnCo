@@ -4,13 +4,13 @@ import { sha256 } from "./canonical.js";
 export const SCOPES = ["stage", "promote", "export", "admin"];
 
 // The scopes that open each operation; `admin` opens them all. An author plans and stages and reads only what
-// planning needs (revisions and positions, never a body). A promoter makes a sealed changeset live and moves
+// planning needs (revisions, positions and the content id of an unnamed row, never a body). A promoter makes a sealed changeset live and moves
 // publication forward. An exporter reads everything and records the editions it cuts. Only an administrator
 // rolls publication back or runs the benchmark.
 const author = ["stage"], promoter = ["promote"], reader = ["export"], anyone = ["stage", "promote", "export"];
 export const OPERATIONS = {
   tip: anyone, changeset: anyone, history: anyone, review: anyone, published: anyone, edition: anyone,
-  heads: ["stage", "export"], live: ["stage", "export"], tail: author, group: author, revs: author,
+  heads: ["stage", "export"], live: ["stage", "export"], tail: author, group: author, identities: author, revs: author,
   open: author, stage: author, seal: author,
   promote: promoter, publish: promoter,
   kinds: reader, page: reader, bodies: reader, record: reader,

@@ -1,4 +1,5 @@
 import type {
+  ResultFacets,
   ClaimEvidenceItem,
   ClaimFacets,
   ClaimRow,
@@ -523,4 +524,157 @@ export function availableTabs(row: ClaimRow, hasArticle: boolean): { id: Inspect
   if (hasArticle) tabs.push({ id: "article", label: "Source text" });
   tabs.push({ id: "context", label: "Context" });
   return tabs;
+}
+
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Schema v3 facets and protocol summaries
+
+export type FacetTone = "decided" | "proposed" | "warn" | "plain";
+export interface FacetChip {
+  text: string;
+  tone: FacetTone;
+  /** Longer explanation for a tooltip. */
+  title?: string;
+}
+
+const CODE_FROM: Record<NonNullable<ResultFacets["endpointCodeFrom"]>, { text: string; tone: FacetTone; title: string }> = {
+  review: { text: "Reviewed", tone: "decided", title: "A reviewer read the paper and decided this canonical endpoint." },
+  label: { text: "From label", tone: "decided", title: "The canonical endpoint was read from the endpoint's label, with no reviewer decision." },
+  rule: { text: "Label rule", tone: "proposed", title: "A label rule proposed this canonical endpoint. No reviewer has confirmed it." },
+  suggested: { text: "Suggested", tone: "proposed", title: "A reviewer found no canonical endpoint for this label. The rule's match is only a suggestion." },
+};
+
+/** The canonical endpoint a row carries, and who said so. Null when the row has no code. */
+export function endpointFacet(f: ResultFacets | undefined): { code: string; family?: string; from: FacetChip } | null {
+  if (!f?.endpointCode || !f.endpointCodeFrom) return null;
+  const from = CODE_FROM[f.endpointCodeFrom];
+  if (!from) return null;
+  return { code: f.endpointCode, family: f.endpointFamily ? humanize(f.endpointFamily) : undefined, from };
+}
+
+/**
+ * What a recorded interaction-test gap says. A confirmed absence (the paper was read and prints no test) is not the same as
+ * evidence that could not be read: the second says nothing about whether a test exists. A gap with no recorded kind (rows
+ * synced before the kind was stored) claims only that no test is available here.
+ */
+export function interactionGapChip(kind: ResultFacets["interactionTestGapKind"]): FacetChip {
+  switch (kind) {
+    case "unreported":
+    case "no-interaction-test":
+      return { text: "No interaction test reported", tone: "warn", title: "The paper was read and prints no interaction test for these subgroups." };
+    case "inaccessible":
+      return { text: "Interaction test not accessible", tone: "warn", title: "The part of the paper where an interaction test would be printed could not be read, so it is not known whether one exists." };
+    case "figure-only":
+      return { text: "Interaction test only in a figure", tone: "warn", title: "Any interaction test is printed only in a figure that has not been read as data." };
+    case "supplement-only":
+      return { text: "Interaction test only in a supplement", tone: "warn", title: "Any interaction test is printed only in a supplement that has not been read as data." };
+    default:
+      return { text: "No interaction test available", tone: "warn", title: "No interaction test is recorded for these subgroups. Whether the paper prints one is not stated here." };
+  }
+}
+
+/**
+ * Subgroup chips. `bodyShowsSubgroup` is true where the row's own subgroup strip already prints when the family was
+ * formed and whether it was prespecified, so those are not printed twice.
+ */
+export function subgroupFacet(
+  f: ResultFacets | undefined,
+  bodyShowsSubgroup = false,
+): { family?: string; strata: string[]; chips: FacetChip[] } | null {
+  if (!f || (!f.hasSubgroup && !f.hasInteractionTest)) return null;
+  const chips: FacetChip[] = [];
+  if (f.hasInteractionTest) chips.push({ text: "Interaction test", tone: "plain" });
+  if (!bodyShowsSubgroup) {
+    if (f.subgroupFormedAt === "after-randomization") chips.push({ text: "Post-randomization", tone: "warn" });
+    if (f.subgroupFormedAt === "before-randomization") chips.push({ text: "Pre-randomization", tone: "plain" });
+    if (f.subgroupPrespecified === true) chips.push({ text: "Prespecified", tone: "plain" });
+    if (f.subgroupPrespecified === false) chips.push({ text: "Not stated as prespecified", tone: "warn" });
+  }
+  if (f.interactionTestGap) chips.push(interactionGapChip(f.interactionTestGapKind));
+  if (f.subgroupConflict) {
+    chips.push({ text: "Source conflict in subgroup", tone: "warn", title: "The source passage for this subgroup result carries a recorded conflict." });
+  }
+  return { family: f.subgroupFamily, strata: f.subgroupStrata ?? [], chips };
+}
+
+export interface ProtocolSummaryView {
+  specId: string;
+  authority: string;
+  gate: string;
+  consensus?: string;
+  supersededBy?: string;
+  /** The cohorts this spec covers: its bounds apply to them, not necessarily to every cohort of the trial. */
+  cohorts: string[];
+  eligibility: string[];
+  /** The protocol's own caveats, in its words: organ notes and limits that could not be read. */
+  caveats: string[];
+  therapyRules: { rule: string; phase: string; agent: string; timing?: string; note?: string }[];
+  therapyRuleCount: number;
+  biomarkerGateCount: number;
+  hasDiseaseGates: boolean;
+  amendmentCount: number;
+  sourceCount: number;
+}
+
+const GATE_LABEL: Record<string, string> = {
+  "trial-eligibility": "Trial eligibility",
+  "label-indication": "Label indication",
+  "safety-contraindication": "Safety contraindication",
+  "consensus-recommendation": "Consensus recommendation",
+  "conclusion-condition": "Conclusion condition",
+};
+const AUTHORITY_LABEL: Record<string, string> = {
+  "randomized-protocol": "Randomised trial protocol",
+  "single-arm-protocol": "Single-arm trial protocol",
+  "regulatory-label": "Regulatory label",
+  guideline: "Guideline",
+  "consensus-vote": "Consensus vote",
+  "observational-cohort": "Observational cohort",
+};
+const ORIGIN_LABEL: Record<string, string> = {
+  "wave15-envelope": "Enrolment envelope (wave 15)",
+  "wave16-envelope": "Enrolment envelope (wave 16)",
+  "cohort-protocol": "Cohort protocol",
+  "cohort-envelope": "Cohort envelope",
+  "prior-therapy-exclusion": "Prior-therapy exclusion",
+  authored: "Authored protocol spec",
+};
+
+const strings = (value: unknown): string[] => (Array.isArray(value) ? value.filter((x): x is string => typeof x === "string") : []);
+
+/** The protocol specs a trial entity carries (`payload.protocolSummaries`), tolerant of any malformed entry. */
+export function protocolSummariesOf(payload: Fields | null | undefined): ProtocolSummaryView[] {
+  const raw = payload?.protocolSummaries;
+  if (!Array.isArray(raw)) return [];
+  const out: ProtocolSummaryView[] = [];
+  for (const item of raw) {
+    const s = object(item);
+    const specId = text(s.specId);
+    const gate = text(s.gateStrength);
+    if (!specId || !gate) continue;
+    const authorityKind = text(s.authorityKind);
+    const consensus = text(s.consensusLevel);
+    out.push({
+      specId,
+      authority: authorityKind ? (AUTHORITY_LABEL[authorityKind] ?? humanize(authorityKind)) : (ORIGIN_LABEL[text(s.origin)] ?? humanize(text(s.origin))),
+      gate: GATE_LABEL[gate] ?? humanize(gate),
+      consensus: consensus ? humanize(consensus) : undefined,
+      supersededBy: text(s.supersededBySpecId) || undefined,
+      cohorts: strings(s.cohortIds),
+      eligibility: strings(s.eligibility),
+      caveats: strings(s.caveats),
+      therapyRules: (Array.isArray(s.therapyRules) ? s.therapyRules : []).map(object).flatMap(r =>
+        text(r.agentOrClass) && text(r.rule)
+          ? [{ rule: text(r.rule), phase: text(r.phase), agent: text(r.agentOrClass), timing: text(r.timing) || undefined, note: text(r.note) || undefined }]
+          : [],
+      ),
+      therapyRuleCount: typeof s.therapyRuleCount === "number" ? s.therapyRuleCount : 0,
+      biomarkerGateCount: typeof s.biomarkerGateCount === "number" ? s.biomarkerGateCount : 0,
+      hasDiseaseGates: s.hasDiseaseGates === true,
+      amendmentCount: typeof s.amendmentCount === "number" ? s.amendmentCount : 0,
+      sourceCount: typeof s.sourceCount === "number" ? s.sourceCount : 0,
+    });
+  }
+  return out;
 }

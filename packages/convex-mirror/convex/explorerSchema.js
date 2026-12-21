@@ -23,6 +23,31 @@ export const conflictFields = {
   conflictAffectsEstimate: v.optional(v.boolean()),
 };
 
+// Schema v3 facets of one paper result (src/explorer-facets.ts). All optional and additive: a row the version 3 registries
+// do not describe carries none. `endpointCodeFrom` says who decided the code. Only "review" and "label" are decisions;
+// "rule" is an unreviewed proposal and "suggested" awaits a reviewer. `facetSig` is a hash of the facets, so a sync
+// can see a changed facet that left the row body (and so its `rev`) untouched.
+export const resultFacetFields = {
+  endpointCode: v.optional(v.string()),
+  endpointFamily: v.optional(v.string()),
+  endpointCodeFrom: v.optional(v.union(v.literal("review"), v.literal("label"), v.literal("rule"), v.literal("suggested"))),
+  hasSubgroup: v.optional(v.boolean()),
+  subgroupFamily: v.optional(v.string()),
+  subgroupFormedAt: v.optional(v.string()),
+  subgroupPrespecified: v.optional(v.boolean()),
+  subgroupStrata: v.optional(v.array(v.string())),
+  hasInteractionTest: v.optional(v.boolean()),
+  interactionTestGap: v.optional(v.boolean()),
+  // What the gap says: "unreported" and "no-interaction-test" confirm the paper prints no test; "inaccessible",
+  // "figure-only" and "supplement-only" mean the place a test could be printed was not readable.
+  interactionTestGapKind: v.optional(
+    v.union(v.literal("unreported"), v.literal("no-interaction-test"), v.literal("inaccessible"), v.literal("figure-only"), v.literal("supplement-only")),
+  ),
+  subgroupConflict: v.optional(v.boolean()),
+  facetSig: v.optional(v.string()),
+};
+export const RESULT_FACET_NAMES = Object.keys(resultFacetFields).filter(name => name !== "facetSig");
+
 export const claimFacetFields = {
   ...conflictFields,
   interventionDrugs: v.optional(v.array(v.string())),
@@ -102,6 +127,7 @@ export const explorerTables = {
 
   explorerEvidenceIndex: defineTable({
     ...conflictFields,
+    ...resultFacetFields,
     kind: v.string(),
     key: v.string(),
     group: v.optional(v.string()),

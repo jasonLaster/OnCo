@@ -37,7 +37,7 @@ import {
 
 const HELP = `Usage: bun run shadow-sync.ts [--config FILE] [--allow-remote] COMMAND
   sync DUMP.tsv.gz --out DIR [--previous OLD.tsv.gz] [--git GIT.json]
-       [--commit SHA] [--allow-commit-mismatch] [--diff-rows N]
+       [--commit SHA] [--allow-commit-mismatch] [--historical-restore] [--full-snapshot] [--diff-rows N]
   restore EDITION_DIR --config TARGET.json --out DIR [--git GIT.json]
   delta OLD.tsv.gz NEW.tsv.gz
   phase3b --old OLD.tsv.gz --old-git OLD.json --old-commit SHA
@@ -45,6 +45,8 @@ const HELP = `Usage: bun run shadow-sync.ts [--config FILE] [--allow-remote] COM
 Options for sync and restore: [--rebuild | --rebuilt FILE] [--keep]
 Sync checks the dump stamp and any previous baseline, then stages, promotes, cuts,
 publishes and verifies the edition. Restore requires an explicit empty target.
+Sync refuses legacy PMID/@N paper keys unless --historical-restore says an old edition is being put back, and a dump
+that leaves live papers out (it would retire them) unless --full-snapshot says the dump is the whole corpus.
 Writes DIR/receipt.json. --keep retains the export at DIR/edition/a.
 Only loopback deployments are accepted by default.`;
 
@@ -54,7 +56,7 @@ export function clients(saved: Config, allowRemote = false): Scoped {
   return { stage: scoped("stage"), promote: scoped("promote"), export: scoped("export") };
 }
 type Options = { schema: string; out: string; git?: string; rebuild?: boolean; rebuilt?: string; keep?: boolean };
-type SyncOptions = Options & { commit?: string; previous?: string; diffRows?: number; allowCommitMismatch?: boolean };
+type SyncOptions = Options & { commit?: string; previous?: string; diffRows?: number; allowCommitMismatch?: boolean; historicalKeys?: boolean; fullSnapshot?: boolean };
 type Action = "add" | "change" | "move" | "retire";
 const words = { add: "added", change: "changed", move: "moved", retire: "retired" } as const;
 export function what(row: Row): Action {
@@ -344,11 +346,13 @@ async function integrate(scoped: Scoped, path: string, opts: SyncOptions, r: Rep
   if (prior && expected) r.deltaCheck = { previousSha256: prior.identity.sha256, deltaRecords: expected.size };
   const resumed = await resume(scoped);
   if (prior) {
-    const baseline = await time("baseline", () => planShadow(scoped.stage, prior.kinds, prior.rows));
+    const baseline = await time("baseline", () => planShadow(scoped.stage, prior.kinds, prior.rows, undefined, { fullSnapshot: true, historicalKeys: true }));
     r.deltaCheck!.baselineMatches = !baseline.dirty.length;
     if (baseline.dirty.length) throw Error(`The deployment differs from --previous by ${baseline.dirty.length} records`);
   }
-  const { dirty, counts } = await time("plan", () => planShadow(scoped.stage, kinds, rows));
+  // A plan from a dump retires every live paper the dump omits, so omissions need the word (--full-snapshot), and a legacy
+  // key in it is refused unless the run says it is putting an old edition back (--historical-restore).
+  const { dirty, counts } = await time("plan", () => planShadow(scoped.stage, kinds, rows, undefined, { fullSnapshot: opts.fullSnapshot, historicalKeys: opts.historicalKeys }));
   const delta = new Map(dirty.map((row) => [nameOf(row), what(row)]));
   if (expected) {
     r.deltaCheck!.planEqualsDelta = isDeepStrictEqual(delta, expected);
@@ -419,7 +423,8 @@ async function recover(scoped: Scoped, path: string, opts: Options, r: Report, t
   )
     throw Error("The deployment holds other records than this edition's");
   const resumed = await resume(scoped, key);
-  const { dirty } = await time("plan", () => planShadow(scoped.stage, kinds, rows));
+  // A restore puts an old edition back into an empty deployment, legacy keys and all.
+  const { dirty } = await time("plan", () => planShadow(scoped.stage, kinds, rows, undefined, { fullSnapshot: true, historicalKeys: true }));
   if (
     (dirty.length && (began?.state === "promoted" || began?.state === "conflicted" || dirty.length !== rows.length)) ||
     dirty.some((row) => what(row) !== "add")
@@ -526,11 +531,14 @@ export function restore(scoped: Scoped, path: string, opts: Options) {
 async function phase3b(
   source: Scoped,
   target: Scoped,
-  older: SyncOptions & { file: string },
-  newer: SyncOptions & { file: string },
+  older0: SyncOptions & { file: string },
+  newer0: SyncOptions & { file: string },
   base: Options,
   scopedTokens: Record<string, boolean>,
 ) {
+  // The drill puts two editions into empty disposable deployments, as a restore does: their legacy keys are expected.
+  const older = { ...older0, historicalKeys: true, fullSnapshot: true };
+  const newer = { ...newer0, historicalKeys: true, fullSnapshot: true };
   const { schema, out, rebuild } = base;
   const tip = (s: Scoped) => s.export<Tip>("tip");
   for (const s of [source, target]) {
@@ -638,6 +646,8 @@ export async function main(args: string[]) {
       git: str,
       commit: str,
       "allow-commit-mismatch": flag,
+      "historical-restore": flag,
+      "full-snapshot": flag,
       previous: str,
       "diff-rows": str,
       rebuild: flag,
@@ -708,6 +718,8 @@ export async function main(args: string[]) {
           previous: v.previous,
           commit: v.commit,
           allowCommitMismatch: v["allow-commit-mismatch"],
+          historicalKeys: v["historical-restore"],
+          fullSnapshot: v["full-snapshot"],
           diffRows: integer(v["diff-rows"] ?? "5000"),
         })
       : await restore(scoped, path, base);

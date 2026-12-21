@@ -11,6 +11,7 @@ import { deflateRawSync, inflateRawSync } from "node:zlib";
 import type { RawGraph } from "../../../scripts/convex/phase3-lib";
 import { convexEdition, encodeArtifact, loadEdition, readLock, type Edition, type EditionLock } from "../../../src/lib/convex-edition";
 import { canonical } from "../convex/lib/canonical.js";
+import { contentResultKeys } from "./result-key";
 import { COLLECTIONS } from "../convex/lib/collections.js";
 import { byteBatches, createPublicQueryClient, createRpcClient, DEFAULT_PUBLIC_CONVEX_URL, loadConfig, mapPool, REPO_ROOT, sha256Hex, type RpcClient } from "./client";
 import { EDITION_FORMAT, EVIDENCE_KINDS, fetchLiveHeads, type EditionSummary, type EvidenceKind, type LiveHead } from "./evidence";
@@ -69,9 +70,9 @@ async function gitCorpus() {
     [];
   return { reasoning, cohortProtocols, paperResults, entities: graph().entities };
 }
-type Corpus = Awaited<ReturnType<typeof gitCorpus>>;
+export type Corpus = Awaited<ReturnType<typeof gitCorpus>>;
 
-function rowsFromGit({ entities, paperResults, reasoning, cohortProtocols }: Corpus) {
+export function rowsFromGit({ entities, paperResults, reasoning, cohortProtocols }: Corpus) {
   const rows: Row[] = [];
   const seen = new Set<string>();
   function add(kind: Row["kind"], key: string, ordinal: number, value: unknown, group?: string, graphId?: string) {
@@ -98,10 +99,12 @@ function rowsFromGit({ entities, paperResults, reasoning, cohortProtocols }: Cor
     add("entity", e.id, i, { ...body, _editionOrder: fieldOrder([body, attached]) }, e.kind, e.id);
   });
   if (remaining.size) throw Error("Unattached results for " + [...remaining].join(", "));
-  for (const [pmid, results] of Object.entries(paperResults)) results.forEach((r, i) => {
-    const id = "id" in r ? r.id : undefined;
-    add("paper-result", pmid + "/" + (id ?? "@" + i), i, r, pmid, id);
-  });
+  // The same keys the Explorer sync writes (result-key.ts): a named row is `<pmid>/<id>`, an unnamed one is keyed by
+  // its content. Position-keyed `@N` rows would be retired and re-created by the next Explorer sync, and the reverse.
+  for (const [pmid, results] of Object.entries(paperResults)) {
+    const keys = contentResultKeys(pmid, results as readonly Record<string, unknown>[]);
+    results.forEach((r, i) => add("paper-result", keys[i], i, r, pmid, "id" in r ? r.id : undefined));
+  }
   const slices = reasoning.namedSlices as unknown as RawGraph["slices"];
   slices.forEach(([name, slice], i) => {
     add("slice", name, i, { collections: Object.keys(slice), _editionOrder: fieldOrder(slice) });

@@ -2,6 +2,7 @@ import { internalMutationGeneric as mutation, internalQueryGeneric as query, pag
 import { v } from "convex/values";
 import { canonical, decide, headRev, pick, sha256, utf8 } from "./lib/canonical.js";
 import { KINDS } from "./kinds.js";
+import { CONTENT_MARK, resultIdentity } from "./lib/resultIdentity.js";
 
 // docs/CONVEX-DATA-PROPOSAL.md: a changeset is staged, sealed and promoted. Git stays authoritative.
 const BODY_LIMIT = 512 * 1024;
@@ -24,7 +25,10 @@ const liveIn = (ctx, kind, group) => ctx.db.query("heads")
 const tailOf = async (ctx, kind, group) => (await liveIn(ctx, kind, group).order("desc").first())?.ordinal ?? null;
 
 export const open = mutation({
-  args: {key: v.string(), author: v.string(), schemaGitSha: v.string(), baseEdition: v.optional(v.number())},
+  args: {
+    key: v.string(), author: v.string(), schemaGitSha: v.string(), baseEdition: v.optional(v.number()),
+    expectedSeq: v.optional(v.number()),
+  },
   handler: async (ctx, args) => {
     if (!/^cs-[a-z0-9][a-z0-9.-]{0,95}$/.test(args.key)) throw Error("Invalid changeset key");
     const old = await byKey(ctx, args.key);
@@ -32,7 +36,8 @@ export const open = mutation({
       await ctx.db.insert("changesets", {...args, state: "open", rows: 0, invalid: 0});
       return {created: true, state: "open"};
     }
-    if (old.author !== args.author || old.schemaGitSha !== args.schemaGitSha || old.baseEdition !== args.baseEdition) {
+    if (old.author !== args.author || old.schemaGitSha !== args.schemaGitSha || old.baseEdition !== args.baseEdition ||
+      old.expectedSeq !== args.expectedSeq) {
       throw Error("Changeset exists with other metadata");
     }
     return {created: false, state: old.state};
@@ -168,6 +173,17 @@ export const promote = mutation({
     let counter = await sequence(ctx, "promotion");
     if (!counter) counter = await ctx.db.get("sequences", await ctx.db.insert("sequences", {name: "promotion", value: 0}));
     if (counter.inFlight && counter.inFlight !== changeset) return {done: false, ok: false, blockedBy: counter.inFlight};
+    // A plan that names the sequence it was made at lands only on that sequence. Every promotion moves it, so any other
+    // change since planning (a position that moved, a key that came or went, in any paper) refuses the whole changeset
+    // before a row is checked or written. This is the one check that does not depend on what the rows say.
+    if (cs.state === "sealed" && cs.expectedSeq !== undefined && cs.expectedSeq !== counter.value) {
+      const found = {
+        conflicts: [{kind: "changeset", key: changeset, expected: String(cs.expectedSeq), actual: String(counter.value)}],
+        conflictCount: 1,
+      };
+      await ctx.db.patch("changesets", cs._id, {state: "conflicted", ...found});
+      return {done: true, ok: false, ...found};
+    }
     const staged = ctx.db.query("staged").withIndex("by_changeset", q => q.eq("changeset", changeset));
 
     if (cs.state === "sealed" && cs.rows <= chunk) {
@@ -235,7 +251,7 @@ export const get = query({
   args: {key: v.string()},
   handler: async (ctx, {key}) => {
     const cs = await byKey(ctx, key);
-    return cs && pick(cs, ["key", "author", "schemaGitSha", "baseEdition", "state", "rows", "invalid", "reservedSeq",
+    return cs && pick(cs, ["key", "author", "schemaGitSha", "baseEdition", "expectedSeq", "state", "rows", "invalid", "reservedSeq",
       "promotedSeq", "written", "conflictCount", "conflicts"]);
   },
 });
@@ -274,6 +290,32 @@ export const group = query({
     const found = await liveIn(ctx, kind, group).take(GROUP_LIMIT + 1);
     if (found.length > GROUP_LIMIT) throw Error(`Group ${group} holds more than ${GROUP_LIMIT} records`);
     return found.map(head => ({key: head.key, rev: head.rev, ordinal: head.ordinal ?? null}));
+  },
+});
+
+// What a plan needs to name a new unnamed result in a paper that still holds `@ordinal` heads, without reading a body:
+// each live head in order, with the content id its identity gives it (null for a result that has an id of its own, which
+// the key itself says). A content id is a 12-digit hash of what the row is about, never a figure. A stage-scoped author
+// may read this; it may not read bodies (lib/auth.js).
+export const identities = query({
+  args: {kind: v.string(), group: v.string()},
+  handler: async (ctx, {kind, group}) => {
+    const found = await liveIn(ctx, kind, group).take(GROUP_LIMIT + 1);
+    if (found.length > GROUP_LIMIT) throw Error(`Group ${group} holds more than ${GROUP_LIMIT} records`);
+    const named = key => {
+      const tail = key.slice(key.indexOf("/") + 1);
+      return !tail.startsWith(CONTENT_MARK) && !/^@\d+$/.test(tail);
+    };
+    const rows = await Promise.all(found.map(async head => {
+      let contentId = null;
+      if (!named(head.key)) {
+        const body = await ctx.db.query("bodies").withIndex("by_rev", q => q.eq("rev", head.rev)).unique();
+        if (!body) throw Error("No body for " + head.key);
+        contentId = CONTENT_MARK + (await sha256(canonical(resultIdentity(JSON.parse(body.json))))).slice(0, 12);
+      }
+      return {key: head.key, rev: head.rev, ordinal: head.ordinal ?? null, contentId};
+    }));
+    return rows.sort((a, b) => (a.ordinal ?? 0) - (b.ordinal ?? 0));
   },
 });
 

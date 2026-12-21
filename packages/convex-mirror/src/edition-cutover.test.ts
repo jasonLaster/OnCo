@@ -1,4 +1,5 @@
-import { exportSequence, fieldOrder, promote, restoreOrder } from "./edition-cutover";
+import { exportSequence, fieldOrder, promote, restoreOrder, rowsFromGit, type Corpus } from "./edition-cutover";
+import { contentResultKeys, resultKeyKind } from "./result-key";
 import { sha256Hex, type RpcClient } from "./client";
 import { canonical } from "../convex/lib/canonical.js";
 import { KINDS } from "../convex/kinds.js";
@@ -53,4 +54,48 @@ test("staging respects the wire protocol and a refused batch never seals", async
   await expect(promote(rpc, [{ kind: "entity", key: "a", ordinal: 0, json: "{}", rev: sha256Hex("{}") }], "abc"))
     .rejects.toThrow(/Stage refused/);
   expect(calls.at(-1)).toBe("stage");
+});
+
+// The Explorer sync (explorer-sync.ts) and the edition cutover must key a paper's results the same way. If the cutover
+// kept writing `<pmid>/@N`, one run would retire what the other created, and the heads would flip between schemes.
+const paperRow = (endpoint: string, extra: Record<string, unknown> = {}) => ({
+  kind: "relative-effect", endpoint, population: "ITT", estimate: 0.7, source: { location: "Table 2", text: "HR 0.7" }, ...extra,
+});
+const fixture = () => {
+  const results = [paperRow("OS", { id: "os-hr" }), paperRow("PFS"), paperRow("DFS"), paperRow("PFS")];
+  return {
+    entities: [{ id: "paper-9", kind: "paper", pmid: "9", name: "Fixture", reportedResults: results }],
+    cohortProtocols: [], reasoning: { namedSlices: [] }, paperResults: { "9": results },
+  } as unknown as Corpus;
+};
+
+test("the cutover keys unnamed paper results by content, as the Explorer sync does", () => {
+  const corpus = fixture();
+  const rows = rowsFromGit(corpus).filter(r => r.kind === "paper-result");
+  const expected = contentResultKeys("9", corpus.paperResults["9"] as unknown as Record<string, unknown>[]);
+  expect(rows.map(r => r.key)).toEqual(expected);
+  expect(rows.map(r => resultKeyKind(r.key))).toEqual(["named", "content", "content", "content"]);
+  expect(rows.some(r => r.key.includes("/@"))).toBe(false);
+  // Paper order is still stored, and an identical sibling gets a suffix instead of colliding.
+  expect(rows.map(r => r.ordinal)).toEqual([0, 1, 2, 3]);
+  expect(rows[3].key).toBe(rows[1].key + ".2");
+});
+
+test("heads the Explorer sync already wrote are unchanged for the cutover: nothing is retired or re-created", async () => {
+  const rows = rowsFromGit(fixture());
+  // Heads as the Explorer sync writes them: its own keys, computed from the corpus rather than copied from the cutover.
+  const corpus = fixture();
+  const syncKeys = contentResultKeys("9", corpus.paperResults["9"] as unknown as Record<string, unknown>[]);
+  const headsOf = (kind: string) => rows.filter(r => r.kind === kind).map(({ key, rev, group, ordinal, graphId }) =>
+    ({ key: kind === "paper-result" ? syncKeys[ordinal] : key, rev, group, ordinal, graphId }));
+  const calls: string[] = [];
+  const rpc = (async (op: string, args: Record<string, unknown>) => {
+    calls.push(op);
+    if (op === "tip") return { seq: 5, published: 5, inFlight: null };
+    if (op === "live") return { rows: headsOf(args.kind as string), isDone: true, continueCursor: "" };
+    throw Error("Unexpected " + op);
+  }) as RpcClient;
+  await expect(promote(rpc, rows, "abc")).resolves.toMatchObject({ seq: 5 });
+  expect(calls).not.toContain("open");
+  expect(calls).not.toContain("stage");
 });

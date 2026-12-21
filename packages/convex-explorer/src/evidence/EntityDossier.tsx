@@ -20,6 +20,7 @@ import {
 } from "./entityModel";
 import { decisionHref, entitiesHref, entityHref, filterClaimsHref } from "./links";
 import { useSsrFallback } from "./ssr";
+import { ProtocolSummarySection } from "./V3Facets";
 
 const EDGE_KIND_ORDER = [
   "trial",
@@ -575,6 +576,8 @@ function TrialOverview({ data }: { data: EntityDetail }) {
           </div>
         </section>
       )}
+
+      <ProtocolSummarySection payload={p} />
 
       {participation && (
         <section className="section-block">
@@ -2040,7 +2043,6 @@ export function EntityDossierContent({
               type="button"
               role="tab"
               aria-selected={effectiveTab === t.id}
-              aria-pressed={effectiveTab === t.id}
               onClick={() => onTabChange(t.id)}
             >
               {t.label}

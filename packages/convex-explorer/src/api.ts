@@ -261,7 +261,26 @@ export type Edge = {
   relation: string;
 };
 export type Identity = { kind: string; key: string };
-export type Row = Identity & { rev: string; group?: string | null; body: Fields | null };
+/**
+ * Schema v3 facets of one paper result, read from the evidence index (`explorerEvidenceIndex`). Absent for a row the
+ * version 3 registries do not describe. `endpointCodeFrom` says who decided the canonical code: "review" (a reviewer) and
+ * "label" (version 2 read the label) are decisions; "rule" is an unreviewed label rule and "suggested" awaits a reviewer.
+ */
+export type ResultFacets = {
+  endpointCode?: string;
+  endpointFamily?: string;
+  endpointCodeFrom?: "review" | "label" | "rule" | "suggested";
+  hasSubgroup?: boolean;
+  subgroupFamily?: string;
+  subgroupFormedAt?: string;
+  subgroupPrespecified?: boolean;
+  subgroupStrata?: string[];
+  hasInteractionTest?: boolean;
+  interactionTestGap?: boolean;
+  interactionTestGapKind?: "unreported" | "no-interaction-test" | "inaccessible" | "figure-only" | "supplement-only";
+  subgroupConflict?: boolean;
+};
+export type Row = Identity & { rev: string; group?: string | null; body: Fields | null; facets?: ResultFacets };
 export type HeadRow = Row & { ordinal?: number; seq: number };
 export type Evidence = Row & {
   group: string | null;
@@ -488,7 +507,7 @@ export const api = {
   searchEvidence: makeFunctionReference<
     "query",
     SearchArgs & { group?: string; hasConflict?: boolean },
-    { items: Evidence[] }
+    { items: Evidence[]; incomplete?: boolean }
   >("explorer:searchEvidence"),
   searchClaims: makeFunctionReference<
     "query",

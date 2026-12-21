@@ -150,7 +150,8 @@ function dump(name: string, rows: string[]) {
   return file;
 }
 const run = (input: string, name: string, opts: Partial<Parameters<typeof sync>[2]> = {}, deployment = db) =>
-  sync(deployment.scopes, input, { out: path(name), schema, commit, ...opts });
+  // The fixtures are legacy-keyed dumps, so they are restores of an old edition unless a test says otherwise.
+  sync(deployment.scopes, input, { out: path(name), schema, commit, historicalKeys: true, fullSnapshot: true, ...opts });
 const recover = (source: string, name: string, target: Memory) => restore(target.scopes, source, { schema, out: path(name) });
 beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), "shadow-"));
@@ -168,6 +169,26 @@ test("dump stamp and dirty flag are independent of the schema checkout", async (
     expect(result).toMatchObject({ ok: true, commit, schemaGitSha: schema, dump: { commit, dirty: false } });
     expect(result).not.toHaveProperty("commitMismatchOverridden");
   }
+});
+test("a dump that leaves live papers out needs --full-snapshot; the flag is not implied by `sync`", async () => {
+  expect(await run(old, "both")).toMatchObject({ ok: true });
+  const seq = db.seq;
+  // One canonical-looking paper after a deployment holding two: the omitted paper would be retired and published.
+  const partial = dump("partial", [first[0], first[1]]);
+  const refused = await run(partial, "partial", { fullSnapshot: false });
+  expect(refused.stopped).toMatch(/whole paper-result kind.*no row for 1 live papers \(200\).*--full-snapshot.*Nothing was written/);
+  expect(db.seq).toBe(seq);
+  // Said out loud, the same dump is a complete corpus: paper 200 is retired and a new edition follows.
+  expect(await run(partial, "partial-said", { fullSnapshot: true })).toMatchObject({ ok: true });
+  expect(db.seq).toBe(seq + 1);
+});
+test("a dump with two papers' keys at one position stops before anything is staged", async () => {
+  // Two distinct rows at ordinal 0 of one paper: valid keys, an unreadable paper. It used to sync and publish.
+  const malformed = dump("malformed", [row("300", 0, { id: "a", n: 1 }, "a"), row("300", 0, { id: "b", n: 2 }, "b")]);
+  const seq = db.seq;
+  const stopped = (await run(malformed, "malformed")).stopped;
+  expect(stopped).toMatch(/do not hold positions 0\.\.n-1 once each \(300\).*Nothing was written/);
+  expect(db.seq).toBe(seq);
 });
 test("wrong commit stops before any RPC unless explicitly overridden", async () => {
   const file = dump("w72-abc.dump", first);
@@ -457,7 +478,7 @@ test("HTTP routing uses the correct bearer scope for each step including review 
   });
   try {
     const site = server.url.origin;
-    const r = await sync(clients({ site, tokens, token: tokens.admin }), old, { out: path("http"), schema });
+    const r = await sync(clients({ site, tokens, token: tokens.admin }), old, { out: path("http"), schema, historicalKeys: true, fullSnapshot: true });
     expect(r.ok).toBeTrue();
     expect(r.calls).toBe(db.asked.length);
     for (const [op, scope] of Object.entries({
@@ -564,7 +585,13 @@ test("evidence CLI runs a full scoped workflow through the HTTP route", async ()
     write(file, { site: server.url.origin, tokens });
     const plan = path("plan"),
       edition = path("edition/a");
-    expect((await cli("stage", "plan-shadow", old, "--changeset", "cs-test", "--out", plan)).rows).toBe(5);
+    // The fixture dump is a whole, legacy-keyed edition: its keys are refused unless the run says it restores one. The
+    // deployment is empty, so there is nothing for a missing --full-snapshot to retire (the unit tests cover that cell).
+    await expect(cli("stage", "plan-shadow", old, "--changeset", "cs-test", "--out", plan)).rejects.toThrow(/legacy @N keys/);
+    await expect(cli("stage", "plan-shadow", old, "--historical-restore", "--changeset", "cs-test", "--out", plan)).resolves.toBeDefined();
+    expect(
+      (await cli("stage", "plan-shadow", old, "--full-snapshot", "--historical-restore", "--changeset", "cs-test", "--out", plan)).rows,
+    ).toBe(5);
     expect((await cli("stage", "stage", plan, "--rows", "2")).calls).toBe(3);
     await expect(cli("stage", "promote", "cs-test")).rejects.toThrow("403");
     expect((await cli("promote", "promote", "cs-test")).written).toBe(5);

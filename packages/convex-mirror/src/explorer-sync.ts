@@ -14,7 +14,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { siteAuxObject } from "../../../src/lib/convex-site";
 import { parseArgs } from "node:util";
-import { convexEdition } from "../../../src/lib/convex-edition";
+import { convexEdition, readLock } from "../../../src/lib/convex-edition";
 import type { ArgumentGraph, AssumptionRef, AssumptionStatus, Claim, ModelInput } from "../../../src/lib/reasoning/argument";
 import { STRATEGY_COMPONENTS } from "../../../src/lib/reasoning/intervention";
 import { dimensionLabel, dimensionValueLabel } from "../../../src/lib/reasoning/reasoning-labels";
@@ -33,7 +33,11 @@ import {
   type RpcClient,
 } from "./client";
 import { fieldOrder } from "./edition-cutover";
-import { syncEvidenceRows, type EditionSummary, type EvidenceKind, type EvidenceRow } from "./evidence";
+import { contentResultKeys } from "./result-key";
+import { paperResultsV3Reader } from "../../../src/lib/paper-results-v3";
+import { buildProtocolSpecs, cohortProtocolToSpec, type CohortProtocolRow, type ProtocolSpec } from "../../../src/lib/reasoning/protocol-spec";
+import { protocolSummariesByTrial, resultFacets, trialLookup, type ProtocolSummary, type ResultFacets } from "./explorer-facets";
+import { reconcileSkippedEvidence, syncEvidenceRows, type EditionSummary, type EvidenceKind, type EvidenceRow } from "./evidence";
 
 export function resolveSyncEvidenceMode(opts: { skipEvidence?: boolean; promoteEvidence?: boolean }): boolean {
   if (opts.skipEvidence && opts.promoteEvidence) {
@@ -128,7 +132,9 @@ type ConflictFields = {
   conflictAffectsEstimate?: boolean;
 };
 
-export type EvidenceIndexDoc = ConflictFields & {
+export type EvidenceIndexDoc = ConflictFields & ResultFacets & {
+  /** Hash of the schema v3 facets, so a changed facet is synced when the row body did not change. */
+  facetSig?: string;
   kind: string;
   key: string;
   group?: string;
@@ -1240,6 +1246,49 @@ export async function buildCorpusInMemory() {
     convexEdition()?.graph.cohortProtocols ??
     [];
   const protocols = viaJson(rawProtocols) as Array<Record<string, unknown>>;
+
+  // Schema v3 ProtocolSpec summaries for trial pages: the authored pilot specs and every legacy envelope row (Wave 15 and
+  // 16 captures, cohort protocols, inline cohort envelopes), each placed on the corpus trial that its own links verify
+  // (explorer-facets.ts `resolveSpecTrial`). A spec that fails its own schema is left out and counted, never patched.
+  const { protocolSpecsPilot } = await import("../../../src/data/reasoning/protocol-specs-pilot");
+  const { enrolmentEnvelopesWave15 } = await import("../../../src/data/reasoning/enrolment-envelopes-wave15");
+  const { enrolmentEnvelopesWave16 } = await import("../../../src/data/reasoning/enrolment-envelopes-wave16");
+  const { PRIOR_THERAPY_EXCLUSIONS } = await import("../../../src/lib/reasoning/enrolment-envelope");
+  const argGraphForSpecs = reasoning.argumentGraph();
+  const protocolSpecs: ProtocolSpec[] = [...protocolSpecsPilot];
+  let protocolSpecsSkipped = 0;
+  const validProtocols: CohortProtocolRow[] = [];
+  for (const row of protocols) {
+    try {
+      cohortProtocolToSpec(row as unknown as CohortProtocolRow);
+      validProtocols.push(row as unknown as CohortProtocolRow);
+    } catch {
+      protocolSpecsSkipped++;
+    }
+  }
+  protocolSpecs.push(
+    ...buildProtocolSpecs({
+      wave15: enrolmentEnvelopesWave15,
+      wave16: enrolmentEnvelopesWave16,
+      cohortProtocols: validProtocols,
+      priorTherapyExclusions: PRIOR_THERAPY_EXCLUSIONS,
+      cohorts: argGraphForSpecs.cohorts.values(),
+    }).specs,
+  );
+  const specTrials = trialLookup({
+    trials: g.entities.flatMap(e =>
+      e.kind === "trial" ? [{ id: e.id, nct: extractNctId(e as unknown as Record<string, unknown>) }] : [],
+    ),
+    papers: g.entities.flatMap(e =>
+      e.kind === "paper" ? [{ pmid: e.pmid ? String(e.pmid) : undefined, trials: (e as { trials?: string[] }).trials }] : [],
+    ),
+    cohorts: argGraphForSpecs.cohorts.values(),
+  });
+  const protocolSummaries: Map<string, ProtocolSummary[]> = protocolSummariesByTrial(protocolSpecs, specTrials);
+  const v3Reader = paperResultsV3Reader(new Set<string>());
+  let facetPapers = 0;
+  let facetPapersSkipped = 0;
+  let facetRows = 0;
   const commit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: REPO_ROOT, encoding: "utf8" }).trim();
 
   // Map PMID -> entityId + result/conflict/fullText counters
@@ -1311,8 +1360,9 @@ export async function buildCorpusInMemory() {
       }
     }
 
+    const summaries = e.kind === "trial" ? protocolSummaries.get(e.id) : undefined;
     entities.push(
-      buildEntityDoc(e as unknown as Record<string, unknown>, {
+      buildEntityDoc(summaries ? { ...(e as unknown as Record<string, unknown>), protocolSummaries: summaries } : (e as unknown as Record<string, unknown>), {
         hasFullText,
         resultCount,
         conflictCount,
@@ -1350,10 +1400,24 @@ export async function buildCorpusInMemory() {
         : typeof pidFallback?.year === "number"
           ? pidFallback.year
           : undefined;
+    // The version 3 document of this paper, for per-row facets. Its results keep the stored order, so a different count
+    // means the registries describe some other list of rows: no facets then, rather than facets on the wrong row.
+    let v3doc: ReturnType<typeof v3Reader.get>;
+    try {
+      v3doc = v3Reader.get(pmid);
+    } catch {
+      v3doc = undefined;
+    }
+    if (v3doc && v3doc.results.length !== rows.length) v3doc = undefined;
+    if (v3doc) facetPapers++;
+    else facetPapersSkipped++;
+    // A named row is `<pmid>/<id>`. An unnamed one is keyed by its content (result-key.ts), not its position, so adding
+    // or removing a result no longer renames every unnamed row after it. `ordinal` still records paper order.
+    const resultKeys = contentResultKeys(pmid, rows);
     rows.forEach((row, ordinal) => {
       incEvidence("paper-result");
       const id = typeof row.id === "string" && row.id ? row.id : undefined;
-      const key = id ? `${pmid}/${id}` : `${pmid}/@${ordinal}`;
+      const key = resultKeys[ordinal];
       const body = canonical(row);
       const rev = sha256Hex(body);
       const evRow: EvidenceRow = {
@@ -1416,6 +1480,11 @@ export async function buildCorpusInMemory() {
       if (conflict?.note) entry.conflictNote = clip(conflict.note, 500);
       if (rKind) entry.resultKind = rKind;
       if (entityId) entry.entityId = entityId;
+      const facets = v3doc ? resultFacets(v3doc, ordinal, hasConflict) : undefined;
+      if (facets) {
+        facetRows++;
+        Object.assign(entry, facets, { facetSig: sha256Hex(canonical(facets)).slice(0, 16) });
+      }
       evidenceIndex.push(entry);
     });
   }
@@ -2338,6 +2407,11 @@ export async function buildCorpusInMemory() {
     claimCheckpointsJson: JSON.stringify(claimCheckpoints),
   };
 
+  console.log(
+    `[corpus] v3 facets: ${facetRows} rows over ${facetPapers} papers (${facetPapersSkipped} papers without a matching v3 document); ` +
+      `protocol summaries: ${[...protocolSummaries.values()].reduce((n, l) => n + l.length, 0)} on ${protocolSummaries.size} trials (${protocolSpecsSkipped} specs skipped)`,
+  );
+
   return {
     loadMs: Math.round(performance.now() - t0),
     commit,
@@ -2390,10 +2464,21 @@ async function cmdSync(opts: {
   if (!opts.skipEvidence) {
     evidenceSummary = await syncEvidenceRows(evidenceClient, corpus.evidenceRows, corpus.commit, opts.workers);
   } else {
+    // The heads are left alone, so the index must describe exactly the documents that are live (evidence.ts). Refused
+    // before any write when it cannot, and the live index entries stay as they are.
+    const lock = readLock(REPO_ROOT);
+    const reconciled = await reconcileSkippedEvidence(evidenceClient, corpus.evidenceIndex, {
+      seq: lock.seq,
+      manifestSha256: lock.manifestSha256,
+      contentSha256: lock.contentSha256,
+    });
+    corpus.evidenceIndex = reconciled.index;
+    console.log(`[evidence] skipped; ${reconciled.aliased} index rows follow their live legacy head keys`);
     evidenceSummary = {
       skipped: true,
-      published: await evidenceClient<EditionSummary | null>("published"),
-      tip: await evidenceClient("tip"),
+      indexRowsOnLegacyKeys: reconciled.aliased,
+      published: reconciled.published,
+      tip: reconciled.tip,
     };
   }
 
@@ -2446,7 +2531,7 @@ async function cmdSync(opts: {
 
   // 4. Searchable Evidence Index (incremental by rev)
   const tIdx = performance.now();
-  const existingIdxRows = await fetchAllPages<Pick<EvidenceIndexDoc, "kind" | "key" | "rev"> & ConflictFields>(
+  const existingIdxRows = await fetchAllPages<Pick<EvidenceIndexDoc, "kind" | "key" | "rev" | "facetSig"> & ConflictFields>(
     mirror,
     "explorerEvidenceRevs",
     2500,
@@ -2457,7 +2542,7 @@ async function cmdSync(opts: {
   const idxToUpsert = corpus.evidenceIndex.filter(r => {
     const old = existingIdx.get(`${r.kind}\0${r.key}`);
     return !old || old.rev !== r.rev || old.conflictKind !== r.conflictKind ||
-      old.conflictAffectsEstimate !== r.conflictAffectsEstimate;
+      old.conflictAffectsEstimate !== r.conflictAffectsEstimate || old.facetSig !== r.facetSig;
   });
   const idxStale = [...existingIdx.keys()]
     .filter(k => !desiredIdxKeys.has(k))
@@ -3004,7 +3089,8 @@ async function cmdVerify(opts: { config?: string; convexUrl?: string }) {
     detail: `hits=${payloadFilter.value.items.length}, first=${payloadFilter.value.items[0]?.key ?? "none"}`,
   });
 
-  const sampleKey = conf.value.items[0]?.key ?? "27283860/@0";
+  // No fixed fallback: result keys are content keys now, so a hard-coded `@0` row would not exist.
+  const sampleKey = conf.value.items[0]?.key ?? "";
   const rev = await queryPublic<{ head: { seq: number } | null; revisions: unknown[]; body: unknown }>(
     cfg.convexUrl,
     "explorer:getRevisionHistory",

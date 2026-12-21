@@ -45,10 +45,10 @@ test("an operation opens to its scope and to an administrator, and to no one els
   const can = (scope, op, args) => allowed(new Set([scope]), needed(op, args));
   assert.equal(needed("everything"), null);
   for (const op of Object.keys(OPERATIONS)) assert.ok(can("admin", op), op);
-  for (const op of ["open", "stage", "seal", "heads", "group", "revs", "live", "tip", "changeset"]) assert.ok(can("stage", op), op);
+  for (const op of ["open", "stage", "seal", "heads", "group", "identities", "revs", "live", "tip", "changeset"]) assert.ok(can("stage", op), op);
   for (const op of ["promote", "publish", "page", "kinds", "bodies", "record", "validate"]) assert.ok(!can("stage", op), op);
   for (const op of ["page", "kinds", "bodies", "record", "review", "history", "live", "tip"]) assert.ok(can("export", op), op);
-  for (const op of ["open", "stage", "seal", "promote", "publish", "validate", "group", "revs"]) assert.ok(!can("export", op), op);
+  for (const op of ["open", "stage", "seal", "promote", "publish", "validate", "group", "identities", "revs"]) assert.ok(!can("export", op), op);
   for (const op of ["promote", "publish", "tip", "changeset", "review"]) assert.ok(can("promote", op), op);
   for (const op of ["open", "stage", "seal", "page", "bodies", "record", "validate"]) assert.ok(!can("promote", op), op);
   // Moving publication back is an administrator's, whoever may move it forward.

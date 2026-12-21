@@ -176,10 +176,18 @@ export function Conflicts({ params }: { params: URLSearchParams }) {
       {!data ? (
         <Skeleton />
       ) : !data.items.length ? (
-        <Empty>No matching evidence. {only && "Turn off Conflicts only to include other rows."}</Empty>
+        <Empty>
+          {data.incomplete
+            ? "No current match in the part of the index that was read. Narrow the search by kind or paper."
+            : "No matching evidence."}{" "}
+          {only && "Turn off Conflicts only to include other rows."}
+        </Empty>
       ) : (
         <>
-          <p className="meta">{data.items.length} shown · Up to 80 matches</p>
+          <p className="meta">
+            {data.items.length} shown · Up to 80 matches
+            {data.incomplete && " · More may exist beyond the part of the index read; narrow the search"}
+          </p>
           {data.items.map(row => (
             <EvidenceCard key={row.kind + ":" + row.key} row={row} />
           ))}

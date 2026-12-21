@@ -22,6 +22,8 @@ export const evidenceTables = {
   }).index("by_kind_key_seq", ["kind", "key", "createdSeq"]).index("by_kind_seq", ["kind", "createdSeq"]),
   changesets: defineTable({
     key: v.string(), author: v.string(), schemaGitSha: v.string(), baseEdition: v.optional(v.number()),
+    // The promotion sequence its plan was made at. Promotion applies it only while the store is still there.
+    expectedSeq: v.optional(v.number()),
     state: v.union(v.literal("open"), v.literal("sealed"), v.literal("checking"), v.literal("applying"),
       v.literal("promoted"), v.literal("conflicted")),
     rows: v.number(), invalid: v.number(), reservedSeq: v.optional(v.number()), cursor: v.optional(v.string()),

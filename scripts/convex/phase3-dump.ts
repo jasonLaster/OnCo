@@ -29,6 +29,7 @@ const cohortProtocols = convexEdition()?.graph.cohortProtocols ?? [];
 import { cancerParentsFrom } from "@/lib/reasoning/argument";
 import { canonical } from "../../packages/convex-mirror/convex/lib/canonical.js";
 import { COLLECTIONS } from "../../packages/convex-mirror/convex/lib/collections.js";
+import { contentResultKeys } from "../../packages/convex-mirror/src/result-key";
 import { Corpus, undefinedKeys } from "./phase0-lib";
 import { MEMBER_SCHEMAS, asStored, fingerprints, isCollection, parsedSlices, viaJson, type Collection, type RawGraph } from "./phase3-lib";
 
@@ -79,8 +80,11 @@ for (const name of Object.keys(MEMBER_SCHEMAS) as Collection[]) {
 type Line = { kind: string; group: string; ordinal: number; key: string; graphId: string; value: unknown };
 const lines: Line[] = [];
 for (const [pmid, rows] of Object.entries(viaJson(paperResults) as Record<string, { id?: string }[]>)) {
+  // The keys the Explorer sync and the edition cutover write: a named row is `<pmid>/<id>`, an unnamed one is keyed by
+  // its content. A position key here would be a second, duplicate ordinal beside a content-keyed head.
+  const keys = contentResultKeys(pmid, rows as Record<string, unknown>[]);
   rows.forEach((row, ordinal) => lines.push({
-    kind: "paper-result", group: pmid, ordinal, key: row.id ? `${pmid}/${row.id}` : `${pmid}/@${ordinal}`, graphId: row.id ?? "", value: row,
+    kind: "paper-result", group: pmid, ordinal, key: keys[ordinal], graphId: row.id ?? "", value: row,
   }));
 }
 // What a member is known by within its slice, and the id other records cite it by, when it has one.

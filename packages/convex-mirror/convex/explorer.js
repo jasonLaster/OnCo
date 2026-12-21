@@ -5,10 +5,12 @@ import {
 } from "convex/server";
 import { v } from "convex/values";
 import { sequence } from "./changesets.js";
-import { claimFacetFields, conflictFields } from "./explorerSchema.js";
+import { RESULT_FACET_NAMES, claimFacetFields, conflictFields, resultFacetFields } from "./explorerSchema.js";
 import { pick } from "./lib/canonical.js";
+import { candidateWindow, describesLiveHead, joinFacets } from "./lib/facets.js";
 
 const conflictSummary = doc => pick(doc, ["conflictKind", "conflictAffectsEstimate"]);
+const facetSummary = doc => pick(doc, RESULT_FACET_NAMES);
 
 function summaryArray(json) {
   if (!json) return [];
@@ -54,6 +56,7 @@ const edgeFields = {
 
 const evidenceIndexFields = {
   ...conflictFields,
+  ...resultFacetFields,
   kind: v.string(),
   key: v.string(),
   group: v.optional(v.string()),
@@ -231,6 +234,16 @@ async function hydrateHeads(ctx, heads) {
     });
   }
   return out;
+}
+
+/** Attach each live paper-result row's schema v3 facets from the evidence index, in one indexed read per paper. Only an index row built from the row's own revision counts (lib/facets.js). */
+async function attachFacets(ctx, pmid, rows) {
+  if (!rows.length) return rows;
+  const docs = await ctx.db
+    .query("explorerEvidenceIndex")
+    .withIndex("by_kind_group", q => q.eq("kind", "paper-result").eq("group", pmid))
+    .take(2000);
+  return joinFacets(rows, docs, facetSummary);
 }
 
 // ---------- Public Read-Only Queries (called live by convex/react Explorer) ----------
@@ -556,7 +569,7 @@ export const getEntity = query({
         .query("heads")
         .withIndex("by_kind_group", q => q.eq("kind", "paper-result").eq("group", doc.pmid))
         .take(120);
-      paperResults = await hydrateHeads(ctx, heads);
+      paperResults = await attachFacets(ctx, doc.pmid, await hydrateHeads(ctx, heads));
     } else if (doc.kind === "trial") {
       // Find linked paper entities from edges, resolve their PMIDs, and pull top live results from `heads`+`bodies`
       const paperEdges = (grouped.paper ?? []).slice(0, 6);
@@ -569,7 +582,7 @@ export const getEntity = query({
           .query("heads")
           .withIndex("by_kind_group", q => q.eq("kind", "paper-result").eq("group", pmid))
           .take(40);
-        const rows = await hydrateHeads(ctx, heads);
+        const rows = await attachFacets(ctx, pmid, await hydrateHeads(ctx, heads));
         paperResults.push(...rows);
       }
     }
@@ -597,7 +610,7 @@ export const getPaperResults = query({
       .query("heads")
       .withIndex("by_kind_group", q => q.eq("kind", "paper-result").eq("group", pmid))
       .take(take);
-    let rows = await hydrateHeads(ctx, heads);
+    let rows = await attachFacets(ctx, pmid, await hydrateHeads(ctx, heads));
     if (onlyConflicts) {
       rows = rows.filter(r => r.body && typeof r.body === "object" && r.body.sourceConflict);
     }
@@ -620,6 +633,9 @@ export const searchEvidence = query({
   },
   handler: async (ctx, { q, kind, group, hasConflict, limit }) => {
     const take = Math.min(Math.max(limit ?? 30, 1), 80);
+    // Rows whose head has moved on are dropped below, so read a bounded window of candidates past the requested count
+    // and stop once enough current ones are found. A stale first hit must not hide the valid second one.
+    const candidates = candidateWindow(take);
     const text = (q ?? "").trim();
     let docs;
     if (text) {
@@ -632,7 +648,7 @@ export const searchEvidence = query({
           if (hasConflict !== undefined) builder = builder.eq("hasConflict", hasConflict);
           return builder;
         })
-        .take(take);
+        .take(candidates);
     } else if (hasConflict === true) {
       docs = await ctx.db
         .query("explorerEvidenceIndex")
@@ -642,44 +658,53 @@ export const searchEvidence = query({
           if (kind) return base.eq("kind", kind);
           return base;
         })
-        .take(take);
+        .take(candidates);
     } else if (kind && group) {
       docs = await ctx.db
         .query("explorerEvidenceIndex")
         .withIndex("by_kind_group", idx => idx.eq("kind", kind).eq("group", group))
-        .take(take);
+        .take(candidates);
     } else if (kind) {
       docs = await ctx.db
         .query("explorerEvidenceIndex")
         .withIndex("by_kind_group", idx => idx.eq("kind", kind))
-        .take(take);
+        .take(candidates);
     } else {
       docs = await ctx.db
         .query("explorerEvidenceIndex")
         .withIndex("by_conflict", idx => idx.eq("hasConflict", true))
-        .take(take);
+        .take(candidates);
     }
 
-    const hydrated = await Promise.all(
-      docs.map(async d => {
-        const body = await ctx.db.query("bodies").withIndex("by_rev", bq => bq.eq("rev", d.rev)).unique();
-        return {
-          kind: d.kind,
-          key: d.key,
-          group: d.group ?? null,
-          rev: d.rev,
-          title: d.title,
-          subtitle: d.subtitle ?? null,
-          hasConflict: d.hasConflict,
-          conflictNote: d.conflictNote ?? null,
-          ...conflictSummary(d),
-          resultKind: d.resultKind ?? null,
-          entityId: d.entityId ?? null,
-          body: body ? JSON.parse(body.json) : null,
-        };
-      }),
-    );
-    return { items: hydrated };
+    // Current results only: an index row whose head has moved on, or been retired, is dropped (lib/facets.js).
+    const items = [];
+    for (const d of docs) {
+      const head = await ctx.db
+        .query("heads")
+        .withIndex("by_kind_key", hq => hq.eq("kind", d.kind).eq("key", d.key))
+        .unique();
+      if (!describesLiveHead(head, d)) continue;
+      const body = await ctx.db.query("bodies").withIndex("by_rev", bq => bq.eq("rev", d.rev)).unique();
+      items.push({
+        kind: d.kind,
+        key: d.key,
+        group: d.group ?? null,
+        rev: d.rev,
+        title: d.title,
+        subtitle: d.subtitle ?? null,
+        hasConflict: d.hasConflict,
+        conflictNote: d.conflictNote ?? null,
+        ...conflictSummary(d),
+        resultKind: d.resultKind ?? null,
+        entityId: d.entityId ?? null,
+        ...(Object.keys(facetSummary(d)).length ? { facets: facetSummary(d) } : {}),
+        body: body ? JSON.parse(body.json) : null,
+      });
+      if (items.length >= take) break;
+    }
+    // A full window that did not yield enough current rows may hide valid ones beyond it. Say so instead of returning a
+    // short list as if it were everything.
+    return { items, incomplete: items.length < take && docs.length >= candidates };
   },
 });
 
@@ -2233,7 +2258,7 @@ export const evidenceIndexRevs = internalQuery({
       .query("explorerEvidenceIndex")
       .paginate({ cursor: cursor ?? null, numItems: Math.min(numItems ?? 2000, 3000) });
     return {
-      rows: page.page.map(d => ({ kind: d.kind, key: d.key, rev: d.rev, ...conflictSummary(d) })),
+      rows: page.page.map(d => ({ kind: d.kind, key: d.key, rev: d.rev, ...conflictSummary(d), ...pick(d, ["facetSig"]) })),
       isDone: page.isDone,
       continueCursor: page.continueCursor,
     };
@@ -2254,7 +2279,8 @@ export const upsertEvidenceIndex = internalMutation({
         inserted++;
       } else if (existing.rev !== entry.rev || existing.entityId !== entry.entityId ||
                  existing.conflictKind !== entry.conflictKind ||
-                 existing.conflictAffectsEstimate !== entry.conflictAffectsEstimate) {
+                 existing.conflictAffectsEstimate !== entry.conflictAffectsEstimate ||
+                 existing.facetSig !== entry.facetSig) {
         await ctx.db.replace(existing._id, entry);
         updated++;
       } else {

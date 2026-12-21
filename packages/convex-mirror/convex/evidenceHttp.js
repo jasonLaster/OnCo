@@ -4,6 +4,7 @@ import { allowed, granted, needed, OPERATIONS } from "./lib/auth.js";
 const QUERIES = {
   changeset: anyApi.changesets.get, heads: anyApi.changesets.heads, tail: anyApi.changesets.tail,
   history: anyApi.changesets.history, live: anyApi.changesets.live, group: anyApi.changesets.group,
+  identities: anyApi.changesets.identities,
   revs: anyApi.changesets.revs, review: anyApi.changesets.review,
   tip: anyApi.editions.tip, kinds: anyApi.editions.kinds, page: anyApi.editions.page, bodies: anyApi.editions.bodies,
   published: anyApi.editions.published, edition: anyApi.editions.edition,

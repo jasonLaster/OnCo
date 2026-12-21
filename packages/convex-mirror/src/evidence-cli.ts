@@ -29,6 +29,7 @@ import {
   materialise,
   materialiseGraph,
   nameOf,
+  planAssembled,
   planShadow,
   promote,
   publish,
@@ -48,12 +49,16 @@ import {
   type Row,
   type Tip,
 } from "./evidence";
+import { contentResultKeys } from "./result-key";
 
 const HELP = `Usage: bun run evidence-cli.ts [--config FILE] [--as stage|promote|export|admin] [--allow-remote] COMMAND
   enable-local                         Verify a token from stdin and save locally
   tokens                               Save scoped tokens and print only their hashes
   plan-pool FILE | plan-assembled TSV.gz | plan-shadow DUMP.tsv.gz
                                        --changeset KEY --out FILE
+                                       plan-shadow is whole-kind: it needs --full-snapshot (the dump is the whole corpus,
+                                       or it would retire every paper it leaves out) and refuses legacy @N paper keys
+                                       unless --historical-restore (restoring an old edition, never a forward import)
   plan-raw --out DIR                   Plan a first copy of each raw result file
   stage FILE [--rows N]                Open, stage and seal a changeset
   diff KEY [--stat] [--limit N] [--full] [--json]
@@ -124,12 +129,14 @@ function save(file: string, values: Config) {
 }
 export function poolRows(file: string, raw = false): Row[] {
   const pool: Record<string, { id?: string }[]> = JSON.parse(readFileSync(file, "utf8"));
-  return Object.entries(pool).flatMap(([group, results]) =>
-    results.map((result, ordinal): Row => {
+  return Object.entries(pool).flatMap(([group, results]) => {
+    // Unnamed results are keyed by content, not position (result-key.ts). Raw custody rows keep their position.
+    const keys = raw ? [] : contentResultKeys(group, results as Record<string, unknown>[]);
+    return results.map((result, ordinal): Row => {
       const id = result?.id;
       return {
         kind: raw ? "raw-result" : "paper-result",
-        key: raw ? `${basename(file)}#${group}#${ordinal}` : resultKey(group, ordinal, id),
+        key: raw ? `${basename(file)}#${group}#${ordinal}` : keys[ordinal],
         op: "put",
         group,
         ordinal,
@@ -137,8 +144,8 @@ export function poolRows(file: string, raw = false): Row[] {
         ...(id && { graphId: id }),
         ...(raw && { expectedHeadRev: null }),
       };
-    }),
-  );
+    });
+  });
 }
 const dataDir = join(REPO_ROOT, "src/data");
 const poolFile = join(dataDir, "paper-results-fulltext-pool373-w52-2026-12.json");
@@ -161,30 +168,54 @@ function* rawPlans(schemaGitSha: string): Generator<Plan> {
       rows: poolRows(file, true),
     };
 }
-function assembled(file: string, allowIndexOnly = false): Row[] {
-  return gunzipSync(readFileSync(file))
+export function assembled(file: string, allowIndexOnly = false): Row[] {
+  const rows = gunzipSync(readFileSync(file))
     .toString()
     .trimEnd()
     .split("\n")
     .map((line) => {
       const [group, index, id, rev, ordered, json] = line.split("\t");
       const ordinal = integer(index);
-      if (
-        !(allowIndexOnly && ordered === "-") &&
-        (sha256Hex(json) !== ordered || sha256Hex(canonical(JSON.parse(json))) !== rev)
-      )
+      const indexOnly = allowIndexOnly && ordered === "-";
+      if (!indexOnly && (sha256Hex(json) !== ordered || sha256Hex(canonical(JSON.parse(json))) !== rev))
         throw Error("Assembled revision mismatch: " + group + "#" + index);
-      return {
-        kind: "paper-result",
-        key: resultKey(group, ordinal, id),
-        ordinal,
-        group,
-        op: "put",
-        json,
-        rev,
-        ...(id && { graphId: id }),
-      };
+      return { group, ordinal, id, rev, json, indexOnly };
     });
+  // Keys come from the bodies of a whole paper, in paper order: an unnamed result is keyed by its content, never by its
+  // position (result-key.ts). A position key written here would sit beside the content-keyed head the Explorer sync
+  // and the edition cutover write, and promote as a duplicate ordinal.
+  const byGroup = new Map<string, typeof rows>();
+  for (const row of rows) (byGroup.get(row.group) ?? byGroup.set(row.group, []).get(row.group)!).push(row);
+  const keys = new Map<(typeof rows)[number], string>();
+  for (const [group, list] of byGroup) {
+    const ordered = [...list].sort((a, b) => a.ordinal - b.ordinal);
+    ordered.forEach((row, place) => {
+      if (row.ordinal !== place) throw Error("Assembled ordinals are not contiguous: " + group + "#" + row.ordinal);
+    });
+    if (ordered.some((row) => row.indexOnly)) {
+      // An index-only line has no body to key from. It is read for its revision, never written.
+      ordered.forEach((row) => keys.set(row, resultKey(group, row.ordinal, row.id)));
+      continue;
+    }
+    const bodies = ordered.map((row) => JSON.parse(row.json) as Record<string, unknown>);
+    ordered.forEach((row, place) => {
+      const named = typeof bodies[place].id === "string" && bodies[place].id ? (bodies[place].id as string) : "";
+      if ((row.id || "") !== named) throw Error("Assembled id differs from its body: " + group + "#" + row.ordinal);
+    });
+    contentResultKeys(group, bodies).forEach((key, place) => keys.set(ordered[place], key));
+  }
+  return rows.map(
+    (row): Row => ({
+      kind: "paper-result",
+      key: keys.get(row)!,
+      ordinal: row.ordinal,
+      group: row.group,
+      op: "put",
+      json: row.json,
+      rev: row.rev,
+      ...(row.id && { graphId: row.id }),
+    }),
+  );
 }
 export function compare(edition: Edition, file: string) {
   const tuple = (r: Row) => [r.group, r.ordinal, r.rev];
@@ -246,6 +277,8 @@ export async function main(args: string[]) {
       config: str,
       as: str,
       "allow-remote": flag,
+      "full-snapshot": flag,
+      "historical-restore": flag,
       changeset: str,
       out: str,
       chunk: str,
@@ -315,11 +348,21 @@ export async function main(args: string[]) {
       const key = required(v.changeset, "--changeset"),
         schemaGitSha = head();
       const shadow = action === "plan-shadow" ? dumpRows(input()) : null;
-      const planned = shadow ? await planShadow(client, shadow.kinds, shadow.rows) : null;
-      const rows =
-        planned?.dirty ??
-        (await withHeads(client, action === "plan-pool" ? poolRows(input()) : assembled(input()), action === "plan-pool"));
-      writeVerified(out(), canonical({ key, author: shadow ? "shadow" : "phase-0", schemaGitSha, rows }));
+      const planned = shadow
+        ? await planShadow(client, shadow.kinds, shadow.rows, undefined, {
+            fullSnapshot: v["full-snapshot"],
+            historicalKeys: v["historical-restore"],
+          })
+        : action === "plan-assembled"
+          ? await planAssembled(client, assembled(input()))
+          : null;
+      const rows = planned ? planned.dirty : await withHeads(client, poolRows(input()), true);
+      // An assembled plan names the sequence it was planned at; promotion lands it only while the store is still there.
+      const expectedSeq = planned && "expectedSeq" in planned ? planned.expectedSeq : undefined;
+      writeVerified(
+        out(),
+        canonical({ key, author: shadow ? "shadow" : "phase-0", schemaGitSha, ...(expectedSeq !== undefined && { expectedSeq }), rows }),
+      );
       return show({ changeset: key, rows: rows.length, kinds: planned?.counts });
     }
     case "stage":
@@ -478,14 +521,14 @@ async function phase0(client: RpcClient, schemaGitSha: string, out: string, step
     };
   });
   await step("assembledImport", async () => {
-    const [rows, planSeconds] = await timed(() => withHeads(client, assembled(file)));
-    const plan = { key: "cs-import-assembled-" + schemaGitSha.slice(0, 12), rows, schemaGitSha, author: "phase-0" };
+    const [{ dirty: rows, unchanged, expectedSeq }, planSeconds] = await timed(() => planAssembled(client, assembled(file)));
+    const plan = { key: "cs-import-assembled-" + schemaGitSha.slice(0, 12), rows, schemaGitSha, author: "phase-0", expectedSeq };
     const [staged, stageSeconds] = await timed(() => measuredStage(client, plan));
     const [retriedStage, retrySeconds] = await timed(() => measuredStage(client, plan));
     const [landed, promoteSeconds] = await timed(() => promote(client, plan.key));
     return {
       rows: rows.length,
-      alreadyAtHead: rows.filter((r) => r.expectedHeadRev).length,
+      alreadyAtHead: unchanged,
       planSeconds,
       stage: staged,
       stageSeconds,
@@ -575,7 +618,10 @@ async function phase3(client: RpcClient, schemaGitSha: string, out: string, step
   const sync = async (n: number, path = file) => {
     const key = `cs-shadow-${n}-${schemaGitSha.slice(0, 12)}`;
     const [dump, readSeconds] = await timed(() => dumpRows(path));
-    const [{ dirty, counts }, planSeconds] = await timed(() => planShadow(client, dump.kinds, dump.rows));
+    // A phase run restores a whole dump into an empty disposable deployment: it is a full snapshot, and may be historical.
+    const [{ dirty, counts }, planSeconds] = await timed(() =>
+      planShadow(client, dump.kinds, dump.rows, undefined, { fullSnapshot: true, historicalKeys: true }),
+    );
     const plan = { key, rows: dirty, author: "shadow", schemaGitSha };
     const [staged, stageSeconds] = await timed(() => measuredStage(client, plan));
     const [landed, promoteSeconds] = dirty.length ? await timed(() => promote(client, key)) : [null, 0];

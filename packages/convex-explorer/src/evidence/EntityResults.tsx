@@ -5,6 +5,7 @@ import { api, type EntityDetail, type Fields, type HeadRow } from "../api";
 import { classifyConflict, diffTokens } from "../conflict";
 import { estimateParts, label, object, text } from "../format";
 import { extractSubgroup } from "./model";
+import { ResultFacetStrip } from "./V3Facets";
 import { DiffText, SafetyTableBlock } from "./Inspector";
 import { ArticleView } from "./ArticleView";
 import type { Annotation } from "../annotations";
@@ -67,6 +68,7 @@ function PaperResultEditorialCard({
               )}
             </div>
           )}
+          <ResultFacetStrip facets={row.facets} bodyShowsSubgroup={Boolean(subgroup)} />
         </div>
       )}
 

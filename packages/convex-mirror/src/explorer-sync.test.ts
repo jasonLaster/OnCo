@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import schema from "../convex/schema.js";
+import { candidateWindow } from "../convex/lib/facets.js";
 import { searchClaims, searchEntities, searchEvidence, upsertClaims, upsertEvidenceIndex } from "../convex/explorer.js";
 import { byteBatches, deriveConvexUrl, isLoopbackUrl, mapPool, sha256Hex, type RpcClient } from "./client";
 import { diffShadow, promoteChangeset, stageChangeset, type EvidenceRow, type LiveHead } from "./evidence";
@@ -727,8 +728,11 @@ describe("Explorer claim facets and read model", () => {
 
   test("backfills the evidence index at unchanged body revision, then skips it", async () => {
     let row = { kind: "paper-result", key: "key", rev: "rev", hasConflict: true };
+    let head: { status: string; rev: string } | null = { status: "live", rev: "rev" };
     const ctx = { db: {
-      query: (table: string) => ({ withIndex: () => ({ unique: () => table === "bodies" ? null : row, take: () => [row] }) }),
+      query: (table: string) => ({
+        withIndex: () => ({ unique: () => table === "bodies" ? null : table === "heads" ? head : row, take: () => [row] }),
+      }),
       replace: (_id: string, entry: typeof row) => { row = entry; },
     } };
     const entries = [{ ...row, ...classifySourceConflict("Different p-value") }];
@@ -736,6 +740,65 @@ describe("Explorer claim facets and read model", () => {
     expect((await upsertEvidenceIndex._handler(ctx, { entries })).unchanged).toBe(1);
     const result = await searchEvidence._handler(ctx, { hasConflict: true });
     expect(result.items[0]).toMatchObject({ rev: "rev", conflictKind: "p-value", conflictAffectsEstimate: false });
+    // The head advanced past the index row (a partial sync): the previous body and its badge are not a current result.
+    head = { status: "live", rev: "newer" };
+    expect((await searchEvidence._handler(ctx, { hasConflict: true })).items).toEqual([]);
+    head = { status: "retired", rev: "rev" };
+    expect((await searchEvidence._handler(ctx, { hasConflict: true })).items).toEqual([]);
+    head = null;
+    expect((await searchEvidence._handler(ctx, { hasConflict: true })).items).toEqual([]);
+  });
+
+  test("SF2: stale hits do not use up the requested limit; the candidate read stays bounded", async () => {
+    // Index rows k0..k49 in order; heads for the even ones have moved on.
+    const index = Array.from({ length: 50 }, (_, i) => ({ kind: "paper-result", key: `k${i}`, rev: `r${i}`, hasConflict: true }));
+    const taken: number[] = [];
+    const current = (key: string) => Number(key.slice(1)) % 2 === 1;
+    const mk = (docs: typeof index) => ({
+      db: {
+        query: (table: string) => ({
+          withIndex: (_name: string, apply?: (b: Record<string, unknown>) => unknown) => {
+            const eqs: Record<string, string> = {};
+            const bounds: Record<string, unknown> = { eq: (f: string, value: string) => { eqs[f] = value; return bounds; } };
+            apply?.(bounds);
+            return {
+              take: (n: number) => { taken.push(n); return docs.slice(0, n); },
+              unique: () => {
+                if (table === "heads") return { status: "live", rev: current(eqs.key) ? "r" + eqs.key.slice(1) : "moved-on" };
+                return null;
+              },
+            };
+          },
+        }),
+      },
+    });
+    // limit=1 with a stale first hit (k0): the valid second hit (k1) is returned.
+    const one = await searchEvidence._handler(mk(index), { hasConflict: true, limit: 1 });
+    expect(one.items.map((i: { key: string }) => i.key)).toEqual(["k1"]);
+    // limit=3 collects the three current rows, in order, past the stale ones between them.
+    const three = await searchEvidence._handler(mk(index), { hasConflict: true, limit: 3 });
+    expect(three.items.map((i: { key: string }) => i.key)).toEqual(["k1", "k3", "k5"]);
+    // The read is bounded: never more than the candidate window, whatever the limit.
+    expect(Math.max(...taken)).toBeLessThanOrEqual(400);
+    expect(taken[0]).toBe(candidateWindow(1));
+    // When candidates run out, fewer than the limit come back and nothing is invented.
+    const few = await searchEvidence._handler(mk(index.slice(0, 4)), { hasConflict: true, limit: 10 });
+    expect(few.items.map((i: { key: string }) => i.key)).toEqual(["k1", "k3"]);
+    // Complete answers say so; the window running out says that too, instead of a short list posing as everything.
+    expect([one.incomplete, three.incomplete, few.incomplete]).toEqual([false, false, false]);
+    // The reviewer's probes: 25 stale rows then a valid one at limit=1, and 400 stale then a valid one at limit=80.
+    const behind = (stale: number) => [
+      ...Array.from({ length: stale }, (_, i) => ({ kind: "paper-result", key: `k${i * 2}`, rev: `r${i * 2}`, hasConflict: true })),
+      { kind: "paper-result", key: "k1", rev: "r1", hasConflict: true },
+    ];
+    for (const [stale, limit] of [[25, 1], [400, 80]]) {
+      const cut = await searchEvidence._handler(mk(behind(stale)), { hasConflict: true, limit });
+      expect(cut).toEqual({ items: [], incomplete: true });
+    }
+    // Inside the window the valid row is found, whatever precedes it.
+    expect((await searchEvidence._handler(mk(behind(24)), { hasConflict: true, limit: 1 })).items.map((i: { key: string }) => i.key)).toEqual(["k1"]);
+    // A window with no current head at all returns nothing.
+    expect((await searchEvidence._handler(mk(index.filter((_, i) => i % 2 === 0)), { hasConflict: true, limit: 5 })).items).toEqual([]);
   });
 
   test("searchEntities supports cursor pagination, faceted indexes, and entityIds batch lookup", async () => {

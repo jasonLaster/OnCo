@@ -39,10 +39,99 @@ The [edition writer](../../packages/convex-mirror/src/edition-cutover.ts#L84) st
 entity under its id, grouped by entity kind. The ordinal preserves its position in the catalogue.
 The writer detaches `reportedResults` from papers and stores the results as separate rows.
 The [result keys](../../packages/convex-mirror/src/edition-cutover.ts#L99) group rows by PubMed
-identifier (PMID) and use `PMID/id` when a result has an id, otherwise `PMID/@ordinal`. A slice records its
+identifier (PMID) and use `PMID/id` when a result has an id, otherwise `PMID/~<12 hex>`, a hash of what the row is about
+(`packages/convex-mirror/src/result-key.ts`: its identity fields and source location, never its figures). Rows that share an
+identity are numbered `.2`, `.3`. The older `PMID/@ordinal` form is read but no longer written as a head by the edition
+cutover, `--promote-evidence`, `plan-assembled`, `plan-pool` or a forward shadow dump; see the next two sections for the
+index and for what a legacy head still means. A slice records its
 position in the registry and its ordered collection names. Each member has a key prefixed by the slice id
 and a position in its collection. Bindings use the result id, consumers use `tool#card` and other members
 use their own id. A cohort protocol uses the trial id and the first cohort id.
+
+**Canonical keys and legacy aliases.** Key *generation* always produces the canonical forms: `PMID/id` for a named result and
+`PMID/~<12 hex>[.N]` for an unnamed one. A legacy `PMID/@N` head can still be *live* until its paper is migrated, and the
+Explorer index may then carry that key as an *alias* for the row's canonical key: with `--skip-evidence` (the default) the
+index describes the live head, so it follows the head's key, never a key the heads do not hold. A migration writes the
+canonical key and retires the `@N` head in one diff. Because a legacy head's migrated key is the bare content key or a `.N`
+sibling in order, a new unnamed append beside legacy heads reserves their projected keys first and takes the next free
+sibling number. A stage-scoped author reads those projected keys from `identities` (a content id per head, never a body).
+
+### Sync and import paths
+
+`explorer-sync.ts sync` **skips the evidence graph by default** (`--skip-evidence`): it writes the catalogue, the index and
+the stats and leaves the heads alone. `--promote-evidence` is the other mode: it stages, promotes, cuts and publishes the
+evidence graph first. The two cannot be combined.
+
+Four things decide whether a sync may write: the published edition (pointer and summary), the committed sequence
+(`tip.seq`), the local pin (`convex-edition.lock.json`) and the live heads. Each state below is handled or refused, and
+`packages/convex-mirror/src/evidence.test.ts` holds one test per cell (the IDs are in its comments).
+
+| State | `sync` (`--skip-evidence`, default) | `sync --promote-evidence` |
+| --- | --- | --- |
+| P0 starts from unpublished heads (committed sequence ahead of the published edition) | refuse | refuse before planning: the sync would publish another writer's changes |
+| P1 promotion in flight | refuse | refuse before planning, before cutting, and again after publishing |
+| P2 nothing published | refuse | cut and publish after promoting, then require it took (an empty store is the one exception) |
+| P3 committed sequence ahead of the published edition (unpublished heads) | refuse | as P0; after promoting, the cut is bound to the sequence this sync produced and the pointer it saw. A refused publication, or one that does not take, stops before the catalogue |
+| P4 published pointer ahead of the committed sequence | refuse | stop before the catalogue |
+| P5 published summary differs from the pointer | refuse | stop before the catalogue |
+| P6-P8 local pin differs (sequence, manifest hash, content hash) | refuse | not read; the Explorer build checks the pin |
+| P9 tip or publication moves during the run | refuse | the changeset is bound to the planning sequence, so a competing promotion conflicts; with nothing to write, a moved sequence is refused before anything is cut |
+| H1 head at the row's key and revision | index under that key | unchanged, skipped |
+| H2 legacy `@N` head, unchanged | index under the head's key (alias) | migrated: put the content key, retire `@N` |
+| H3 head at the row's key, other revision | refuse | put on the head it replaces |
+| H4 legacy head with a changed body | refuse | put the new key, retire the `@N` head |
+| H5 row with no live head | refuse | put |
+| H6 live head with no row | refuse | retire (the sync is whole-kind over the Explorer's evidence kinds) |
+| H7 mixed migrated and legacy paper | alias per row | each row diffed on its own key |
+| H8 identical legacy heads | pair in order | pair in order |
+| H9 a legacy and a content head for one row | refuse | the surplus head is retired |
+| `ONCO_POOL_OVERLAY` set | refuse (local rows no head holds) | the overlay rows are what is written |
+
+A refusal names its reason, says nothing was written and leaves the published edition, the heads and the index as they were.
+
+Writers that take a changeset to the heads do not run the sync's checks. They share one rule: **a plan is a proposal
+against the state it read.** A changeset may name the promotion sequence its plan was read at (`expectedSeq`, set when it is
+opened), and promotion applies it only while the store is still at that sequence. Row-level conditions say less than they
+seem to: a revision says nothing about position, so a key that moves, appears or vanishes since planning slips past them.
+
+| Path | What it plans | What stops a stale or concurrent plan | What it refuses outright |
+| --- | --- | --- | --- |
+| `plan-assembled`, `phase0` import | the complete diff of every paper the file names: puts, and retirements of replaced keys | bound to the sequence at the start of planning (`expectedSeq`): any other promotion since, in any paper, conflicts the whole changeset before a row is written. Plan again. Each row also keeps its revision condition | legacy `@N` keys; a plan made while a promotion is in flight or while the graph moved |
+| `sync --promote-evidence` | the whole Explorer evidence kinds | bound to the sequence it read; it publishes only the sequence it produced, against the pointer it saw | an unpublished or busy start (P0, P1) |
+| `plan-pool` | appends to papers (`withHeads`) | a row that appends names the paper's end (`expectedTail`) and lands only while the paper still ends there. This is weaker than `expectedSeq`: it does not see keys that move inside the paper | none; new unnamed rows are keyed from `identities` |
+| `plan-shadow` and `shadow-sync sync` (whole kind) | puts for what changed, retirements for every live head the dump lacks | revisions only | legacy `@N` keys (unless `--historical-restore`); a dump that leaves live papers out (unless `--full-snapshot`, which `sync` does not imply); a paper whose positions are not 0..n-1 once each |
+| `shadow-sync restore`, `phase3`, the phase 3B drill | a whole old edition into an empty, disposable deployment | the deployment must be empty | none: they set both flags |
+
+What this does not give. A refusal at planning or at the start of promotion writes nothing. Once a changeset larger than the
+promotion chunk (2000 rows by default, 400 in the Explorer sync) is applying, it is applied a page per call under an
+`inFlight` lock, and an interruption leaves the paper partly applied. That state can hold a position twice or leave a gap.
+There is no rollback of an in-flight changeset: resume it to the end (verify it is the same changeset first), then compensate
+with a new plan if the result is wrong. The writers are also frozen during the hosted cutover
+(`schema-v3-sync/RUNBOOK.md`), which remains the real protection against two writers.
+
+**Known limits.** These paths are not bound to the sequence they planned on. Until the follow-up that binds them lands
+(tracked as 4C), they are safe only while the writers are frozen:
+
+- `plan-pool` retries: `expectedTail` guards an append, not a key that moves inside the paper, and a retried plan is not
+  re-read against the store.
+- The generic `stage` path (`evidence-cli.ts stage`, and the stage step of any author that does not set `expectedSeq`):
+  it stages and promotes what it is given against revisions only.
+- Bundle promotion (`pool-promote.ts`): it stages a bundle's rows and promotes them without `expectedSeq`.
+- C1 `promote-all` (`edition-cutover.ts`): it plans the whole Git edition, stages it and promotes it without `expectedSeq`.
+  It is the bootstrap, and is safe only under the enforced writer freeze of the cutover.
+- A stale `plan-shadow` or `shadow-sync sync` plan: it is checked by revision only, so a promotion between planning and
+  applying can slip past it.
+- `shadow-sync restore`, `phase3` and the phase 3B drill check at the start that the deployment is empty. Nothing protects
+  them against a write that arrives afterwards. Restore does check that a changeset it finds is its own (`cs-restore-…`).
+- Resuming a foreign in-flight changeset: ordinary `shadow-sync sync` finishes whatever promotion is in flight, without
+  checking that it is the one it planned. Nothing else verifies that either.
+- Publication in `shadow-sync` reads the publication pointer immediately before it publishes. It does not compare it with the
+  pointer it saw at the start, so an administrator rollback made during a shadow sync can be republished over.
+
+Two checks cover the shadow paths today: a paper whose positions are not exactly 0..n-1 once each (a duplicate or a gap)
+is refused before anything is staged. The Explorer evidence sync (`explorer-sync.ts sync --promote-evidence`, not shadow
+sync) also refuses to publish if the publication pointer moved during its run, and publishes against the pointer it saw
+before planning.
 
 [collections.js](../../packages/convex-mirror/convex/lib/collections.js) maps each collection to its stored
 kind. [graphSchema.js](../../packages/convex-mirror/convex/graphSchema.js) imports the shared

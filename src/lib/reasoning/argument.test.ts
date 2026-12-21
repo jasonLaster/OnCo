@@ -1,6 +1,86 @@
 import { describe, expect, it, vi } from "vitest";
-import { ArgumentGraph, type CitedResult } from "./argument";
+import { ArgumentGraph, armsOf, ClaimSchema, ResultBindingSchema, type CitedResult } from "./argument";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
+import { protocolSpecsPilot } from "@/data/reasoning/protocol-specs-pilot";
+import { auditContradictions } from "./contradictions";
+import { buildReasoningAskIndex } from "./ask-reasoning-build";
+
+describe("graph admission", () => {
+  const spec = protocolSpecsPilot.find(s => s.specId === "pilot:aspria")!;
+  const population = { cancer: "breast-cancer" };
+  const resultId = "checkmate-067-pfs-hr-nivo-ipi-vs-nivo-2015";
+  const results = new Map([[resultId, argumentGraph().results.get(resultId)!]]);
+  const data = (patch = {}) => {
+    const base = { kind: "practice", situation: population, statement: "Synthetic admission fixture" };
+    const gate = {
+      id: "entry", authorityKind: spec.authorityKind, gateStrength: spec.gateStrength, specIds: [spec.specId],
+      resultIds: [resultId], claimIds: ["later"], branches: { met: "Inside", unmet: "Outside" },
+      reversalTriggers: [{ factKind: "organ-fitness", condition: { kind: "protocol", specId: spec.specId, path: "fitness.ecogMax" } }],
+      ...patch,
+    };
+    const claims = [ClaimSchema.parse({ ...base, id: "first", decisionGates: [gate] }), ClaimSchema.parse({ ...base, id: "later" })];
+    return { claims, bindings: [], cohorts: [], consumers: [], defeaters: [] };
+  };
+
+  it.each(["wave15:sclc-adriatic-all", "wave16:acc-adiuvo-itt"])("resolves %s against the site edition", specId => {
+    const condition = { kind: "protocol", specId, path: "fitness.ecogMax" };
+    const input = data({ specIds: [specId], authorityKind: "randomized-protocol", reversalTriggers: [{ factKind: "organ-fitness", condition }] });
+    expect(argumentGraph().derive(input).claims.size).toBe(2);
+  });
+
+  it("resolves forward references and rechecks the derived graph with its own claims and original specs", () => {
+    expect(argumentGraph().derive(data()).claims.has("first")).toBe(true);
+    const options = { protocolSpecs: new Map([[spec.specId, spec]]) };
+    const graph = new ArgumentGraph(data(), results, options);
+    expect(graph.derive(data()).claims.size).toBe(2);
+    expect(() => graph.derive({ ...data(), claims: data().claims.slice(0, 1) })).toThrow(/Unresolved evidence: later/);
+    expect(() => new ArgumentGraph(data(), results, { protocolSpecs: new Map() })).toThrow(/Unresolved evidence: pilot:aspria/);
+    expect(() => new ArgumentGraph(data(), new Map(), options)).toThrow(/Unresolved evidence: checkmate/);
+    const missing = { kind: "protocol", specId: spec.specId, path: "fitness.kpsMin" };
+    expect(() => graph.derive(data({ reversalTriggers: [{ factKind: "organ-fitness", condition: missing }] }))).toThrow(/Criterion absent/);
+  });
+});
+
+describe("shared background treatment", () => {
+  const population = { cancer: "melanoma" };
+  const endpoint = "overall-survival";
+  const explicit = { intervention: ["nivo", "ipi"], comparator: ["nivo"] };
+  const factored = { intervention: ["ipi"], comparator: [], background: ["nivo"] };
+  type Arms = typeof explicit & { background?: string[] };
+  const binding = (result: string, arms: Arms) => ResultBindingSchema.parse({
+    result, population, endpoint, comparatorKind: "active", ...arms,
+  });
+  const empty = { get: () => undefined, kind: () => [] };
+
+  it("expands both arms for applicability and contradiction checks", () => {
+    const claims = ["a", "b"].map(id => ClaimSchema.parse({
+      id, kind: "effect", statement: "Synthetic contrast", situation: population, outcome: { endpoint }, ...explicit,
+      evidence: [{ direction: "supports", result: id, inference: "randomized-comparison" }],
+    }));
+    const results = new Map(claims.map(({ id }) => [id, { pmid: id, result: {
+      kind: "relative-effect", measure: "hazard-ratio", estimate: id === "a" ? 0.7 : 1.2,
+      endpoint, group: "Treatment", referenceGroup: "Control",
+    } as CitedResult["result"] }]));
+    const compare = (arms: Arms) => {
+      const bindings = [binding("a", arms), binding("b", explicit)];
+      const graph = new ArgumentGraph({ claims, bindings, cohorts: [], consumers: [], defeaters: [] }, results);
+      return { gaps: graph.lineGaps(claims[0], claims[0].evidence[0]), findings: auditContradictions(graph, [], [], empty).findings };
+    };
+    expect(armsOf(binding("a", factored))).toEqual(explicit);
+    expect(compare(factored)).toEqual(compare(explicit));
+    expect(compare(factored)).toMatchObject({ gaps: [], findings: [{ category: "claim-vs-claim" }] });
+    expect(compare({ ...factored, background: ["other"] }).gaps.length).toBeGreaterThan(0);
+  });
+
+  it("indexes drugs present only in the binding background", () => {
+    const terms = (arms: Arms) => {
+      const graph = new ArgumentGraph({ claims: [], bindings: [binding("a", arms)], cohorts: [], consumers: [], defeaters: [] }, new Map());
+      return buildReasoningAskIndex(graph, [], { ...empty, get: id => ({ id, kind: "drug", name: id }) }).terms;
+    };
+    expect(terms(factored)).toEqual(terms(explicit));
+    expect(terms(factored).some(([, kind, id]) => kind === "drug" && id === "nivo")).toBe(true);
+  });
+});
 
 describe("independent confirmations", () => {
   const g = argumentGraph();

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { protocolSpecsPilot } from "@/data/reasoning/protocol-specs-pilot";
 import { ClaimSchema } from "./argument-schema";
 import { DecisionGateSchema, decisionGateFor } from "./decision-gate";
-import { classifyByPositivityRule, specPathValue } from "./protocol-spec";
+import { classifyByPositivityRule, specPathValue, waveEnvelopeToSpec } from "./protocol-spec";
 
 const specs = new Map(protocolSpecsPilot.map(s => [s.specId, s]));
 const checked = decisionGateFor({ specs, claims: new Map(), results: new Map() });
@@ -73,6 +73,47 @@ describe("decision gates", () => {
     }
   });
 
+  it("requires a nonblank quote for the exact criterion or a real descendant", () => {
+    const quote = asp.sources.find(s => s.supports?.includes(condition.path))!;
+    const accepts = (supports?: string[], text = quote.text) => decisionGateFor({
+      claims: new Map(), results: new Map(),
+      specs: new Map([[asp.specId, { ...asp, sources: [{ ...quote, supports, text }] }]]),
+    }).safeParse(gate).success;
+    expect(accepts(["biomarkerGates[0].positivityRule"])).toBe(true);
+    expect(accepts([condition.path], "  ")).toBe(false);
+    expect(accepts()).toBe(false);
+    for (const path of ["biomarkerGates[1]", "biomarkerGates[0].absent", "biomarkerGates[0]suffix", "fitness.ecogMax"]) {
+      expect(accepts([path])).toBe(false);
+    }
+  });
+
+  it("traces legacy ECOG support without assuming an adapted envelope recorded trial design", () => {
+    const quote = asp.sources.find(s => s.supports?.includes("fitness.ecogMax"))!;
+    const spec = waveEnvelopeToSpec({
+      cohortId: "example", nctId: asp.nctId!, ecogMax: 1, enrolled: {},
+      sources: [{ ...quote, supports: ["ecogMax"] }],
+    }, "wave16-envelope");
+    const validate = decisionGateFor({ claims: new Map(), results: new Map(), specs: new Map([[spec.specId, spec]]) });
+    const legacy = { ...gate, specIds: [spec.specId], reversalTriggers: [{
+      factKind: "organ-fitness", condition: { ...condition, specId: spec.specId, path: "fitness.ecogMax" },
+    }] };
+    expect(validate.parse(legacy).specIds).toEqual([spec.specId]);
+    expect(validate.safeParse({ ...legacy, authorityKind: "regulatory-label", gateStrength: "label-indication" }).success).toBe(false);
+  });
+
+  it("admits a recommendation only with a matching source authority", () => {
+    const spec = protocolSpecsPilot.find(s => s.authorityKind === "guideline")!;
+    const recommendation = {
+      ...gate, specIds: [spec.specId], authorityKind: spec.authorityKind, gateStrength: spec.gateStrength,
+      reversalTriggers: [{ factKind: "staging-imaging", condition: {
+        kind: "situation", dimension: "clinicalStage", met: ["I"], unmet: ["IV"],
+      } }],
+    };
+    expect(checked.parse(recommendation).gateStrength).toBe("consensus-recommendation");
+    expect(checked.safeParse({ ...recommendation, specIds: [], claimIds: ["example"] }).success).toBe(false);
+    expect(checked.safeParse({ ...recommendation, specIds: [asp.specId] }).success).toBe(false);
+  });
+
   it("requires disjoint known Situation values and evidence even without a protocol", () => {
     // Structural fixtures, no clinical recommendation.
     const predicate = { kind: "situation", dimension: "cnsMetastasisStatus", met: ["none"], unmet: ["active-untreated"] };
@@ -87,6 +128,6 @@ describe("decision gates", () => {
     for (const [authorityKind, gateStrength] of [
       ["regulatory-label", "label-indication"], ["regulatory-label", "safety-contraindication"],
       ["guideline", "safety-contraindication"], ["consensus-vote", "consensus-recommendation"],
-    ]) expect(test({}, { resultIds: ["example"], authorityKind, gateStrength })).toBe(true);
+    ]) expect(test({}, { resultIds: ["example"], authorityKind, gateStrength })).toBe(false);
   });
 });

@@ -8,6 +8,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { applyReviewBundles, loadPoolBundles, poolOverlayPaths } from "./pool-bundle";
 
 export const SITE_FORMAT = "onco-site-v1" as const;
 
@@ -283,6 +284,7 @@ const auxObjectCache = new Map<string, Record<string, unknown>>();
 const auxArrayCache = new Map<string, unknown[]>();
 const auxFilesCache = new Map<string, Array<{ name: string; data: unknown }>>();
 let paperResultReviewsCache: Array<{ pmid: string; decisionCount: number; payload: unknown }> | undefined;
+let overlaidReviews: { key: string; rows: Array<{ pmid: string; decisionCount: number; payload: unknown }> } | undefined;
 let enrolmentEnvelopesCache: Array<{ key: string; wave: string; trial?: string; payload: unknown }> | undefined;
 let regulatoryRecordsCache: Array<{ recordId: string; agency?: string; drug?: string; cancer?: string; payload: unknown }> | undefined;
 let rareDossiersCache:
@@ -317,6 +319,7 @@ export function resetSiteCache(): void {
   auxArrayCache.clear();
   auxFilesCache.clear();
   paperResultReviewsCache = undefined;
+  overlaidReviews = undefined;
   enrolmentEnvelopesCache = undefined;
   regulatoryRecordsCache = undefined;
   rareDossiersCache = undefined;
@@ -534,7 +537,12 @@ export function sitePaperResultReviews(): Array<{ pmid: string; decisionCount: n
       payload: JSON.parse(row.payloadJson),
     }));
   }
-  return paperResultReviewsCache;
+  // ONCO_POOL_OVERLAY (src/lib/pool-bundle.ts) applies a pool's reviews in memory. Unset, this is the verified cache.
+  const paths = poolOverlayPaths();
+  if (!paths.length) return paperResultReviewsCache;
+  const key = paths.join(",");
+  if (overlaidReviews?.key !== key) overlaidReviews = { key, rows: applyReviewBundles(paperResultReviewsCache, loadPoolBundles(paths)) };
+  return overlaidReviews.rows;
 }
 
 export function siteEnrolmentEnvelopes(): Array<{ key: string; wave: string; trial?: string; payload: unknown }> {

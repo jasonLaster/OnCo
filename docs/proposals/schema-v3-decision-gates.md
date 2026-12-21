@@ -15,11 +15,21 @@ the cut, ER at 10% fails the receptor criterion of [ASPRIA](https://clinicaltria
 and meets that of [ASCENT-05](https://clinicaltrials.gov/study/NCT05633654). This resolves only this
 criterion. Neither study's entry criteria establish a safety contraindication.
 
-The [strict schema](../../src/lib/reasoning/decision-gate.ts) checks authority against strength, requires
-evidence, rejects repeated triggers and requires protocol references in `specIds`. At admission,
-`decisionGateFor({ claims, results, specs })` additionally checks that the caller's edition contains
-the IDs and criteria and agrees on protocol authority. A structural parse alone cannot establish
-that a source supports a branch's wording. That remains a source review.
+The [strict schema](../../src/lib/reasoning/argument-schema.ts) checks authority against strength,
+rejects repeated triggers and requires a spec for label, safety and consensus gates. A trial result
+alone cannot establish those rules. Only a trial-eligibility gate may rely solely on claims or results.
+
+[Graph construction and derivation](../../src/lib/reasoning/argument.ts) index all claims before
+calling [decisionGateFor](../../src/lib/reasoning/decision-gate.ts). This permits forward references.
+Missing claim, result or spec IDs fail admission. The default catalog resolves authored pilot specs,
+inline cohort envelopes and cited Wave 15 and 16 envelopes. An explicit `protocolSpecs` map replaces
+that catalog for a particular edition and carries through derivation.
+
+A protocol criterion must exist and have a nonblank quotation whose `supports` names it or a field
+within it. For example, `biomarkerGates[2].positivityRule` supports `biomarkerGates[2]` alone.
+Adapted envelope fields such as `ecogMax` resolve through the legacy field map. The envelopes establish
+trial eligibility but may omit trial design. Checking the design and the wording of the two branches
+against the source remains a review task.
 
 ## Which comparisons can share a control
 
@@ -30,6 +40,8 @@ means no shared therapy. Placebo and observation remain distinct, and `none` sup
 An active control must name at least one component. The matcher compares all three complete regimens,
 including intervention kinds and qualifiers, and refuses self-comparisons.
 
+The graph uses `armsOf(binding)` for evidence gaps, overlap, contradictions, subgroup closure,
+the reasoner and Ask drug indexes, composition and indirect matching.
 The proportional-hazards composition counts shared baseline drugs as already given and removes shared
 components when checking which treatments a modifier adds. No corpus bindings were rewritten. A match
 alone does not establish exchangeability, independence, or clinical applicability.
@@ -43,8 +55,10 @@ already skipped unnamed controls. To measure the risk separately, the audit repl
 join that permits empty controls, then compares full arms on the same pinned edition (38).
 
 Run `npm run -s convex:materialize && npx tsx scripts/reasoning/indirect-backtest.ts --anchor-audit`
-on Modal. Each pair comprises two distinct experimental regimens against a common control in one cancer
-and endpoint. A loop additionally needs a direct contrast and must pass the back-test provenance checks.
+on Modal. Each pair comprises two distinct experimental regimens against a common control with the same
+cancer, endpoint and set of treatment phases across population branches. Phase order is immaterial.
+An unspecified phase matches only another unspecified phase. A loop additionally needs a direct
+contrast and must pass the back-test provenance checks.
 The audit counts an unsupported join when a leg has neither a named comparator nor a declared background.
 These counts measure missing evidence of control identity. The trials have not all been adjudicated.
 
@@ -57,22 +71,31 @@ legs can enter the join.
 
 | Matching rule | Legs | Pairs | Pairs using undocumented empty controls | Closed loops | Loops using undocumented empty controls |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Comparator key alone | 2,204 | 3,172 | 1,928 | 47 | 30 |
-| Complete arms and control kind | 1,697 | 929 | 0 | 17 | 0 |
+| Comparator key alone | 2,204 | 2,019 | 954 | 45 | 30 |
+| Complete arms and control kind | 1,697 | 820 | 0 | 15 | 0 |
 
-Complete-arm matching yields 2,243 fewer pairs. Of those, 1,928 used undocumented empty
-controls. The remaining difference of 315 reflects stricter control identity rules. Clinical validity
-for those pairs remains unchecked. The executable pre-change back-test already excluded
-empty controls and found 17 loops, zero through an undocumented empty control. That specific
-failure count therefore stays at zero in the executable back-test.
+With phase held fixed, complete-arm matching yields 1,199 fewer pairs. Of those, 954 used
+undocumented empty controls. The remaining difference of 245 reflects stricter control identity
+rules. Clinical validity for those pairs remains unchecked. The earlier executable rule that
+excluded unnamed controls also found 15 loops when given the same phase filter.
 
 The [refreshed report](indirect-backtest.md) separates control identity from outcome identity.
 Nine matches linked a direct emotional-function contrast to other quality-of-life scales within
 [one report](https://pubmed.ncbi.nlm.nih.gov/35653981/). Matching the recorded outcome text within
-this broad category removes those nine. Two [treated-population contrasts](https://pmc.ncbi.nlm.nih.gov/articles/PMC12980530/)
+this broad category removes those nine. All six phase-compatible, outcome-matched triples remain
+by result ID. Four are whole-population checks. Two [treated-population contrasts](https://pmc.ncbi.nlm.nih.gov/articles/PMC12980530/)
 remain visible separately because the study required at least one dose in its efficacy analysis.
 The third arm also opened partway through enrolment. The direct and indirect estimates differ.
-The whole-population arithmetic check keeps its original tolerance. Of the 17 previous triangles,
-all eight with matching outcomes remain by result ID
-(four whole-population checks, two restricted analyses and two cross-trial matches). The cross-trial
-matches remain unconfirmed. All six hand-specified candidate calculations keep their tested values.
+The whole-population arithmetic check keeps its original tolerance. All six hand-specified
+candidate calculations keep their tested values.
+
+### Why no cross-trial estimate remains
+
+The two former cross-trial rows fail the phase check in the [edition 38 bindings](../../convex-edition.lock.json).
+The [regression test](../../scripts/reasoning/indirect-backtest.test.ts) excludes both from the
+back-test. Neither contributes a hit or a miss.
+
+| Direct result | Direct phase | Left leg and phase | Right leg and phase |
+| --- | --- | --- | --- |
+| `36162037-os-hr-all` | Adjuvant after primary surgery | `checkmate-067-os-hr-nivo-ipi-vs-ipi-10y`, metastatic first line | `checkmate-238-os-hr-9y`, adjuvant after primary surgery |
+| `ftp02-s1400i-os-hr` | Metastatic later line | `39778121-os`, neoadjuvant | `p132-cm-os`, metastatic first line |

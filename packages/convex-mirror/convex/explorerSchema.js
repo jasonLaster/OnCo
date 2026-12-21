@@ -31,6 +31,7 @@ export const claimFacetFields = {
   isSingleArmDesign: v.optional(v.boolean()),
   substantiveOpenDefeatersCount: v.optional(v.number()),
   hasTypedAssumptions: v.optional(v.boolean()),
+  hasContestedAssumptions: v.optional(v.boolean()),
   assumptionsJson: v.optional(v.string()),
   compositionsJson: v.optional(v.string()),
 };
@@ -191,11 +192,15 @@ export const explorerTables = {
     .index("by_endpoint_newest", ["endpoint", "paperYearSort", "priorityScore", "claimKey"])
     .index("by_kind_priority", ["claimKind", "priorityScore", "claimKey"])
     .index("by_kind_newest", ["claimKind", "paperYearSort", "priorityScore", "claimKey"])
+    .index("by_transfer_priority", ["hasTypedAssumptions", "priorityScore", "claimKey"])
+    .index("by_transfer_newest", ["hasTypedAssumptions", "paperYearSort", "priorityScore", "claimKey"])
+    .index("by_contested_transfer_priority", ["hasContestedAssumptions", "priorityScore", "claimKey"])
+    .index("by_contested_transfer_newest", ["hasContestedAssumptions", "paperYearSort", "priorityScore", "claimKey"])
     .index("by_priority", ["priorityScore", "claimKey"])
     .index("by_newest", ["paperYearSort", "priorityScore", "claimKey"])
     .searchIndex("search_claims", {
       searchField: "searchText",
-      filterFields: ["cancer", "claimKind", "endpoint", "sliceId", "signal", "hasConflict", "inDecision"],
+      filterFields: ["cancer", "claimKind", "endpoint", "sliceId", "signal", "hasConflict", "inDecision", "hasTypedAssumptions", "hasContestedAssumptions"],
     }),
 
   explorerStats: defineTable({

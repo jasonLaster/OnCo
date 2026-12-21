@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Entity } from "./schema";
 import type { PaperResult } from "./paper-result";
+import { applyPoolBundles, loadPoolBundles, poolOverlayPaths } from "./pool-bundle";
 
 export const EDITION_FILES = ["entities.json", "paper-results.json", "graph.json"] as const;
 export type EditionLock = {
@@ -103,10 +104,13 @@ export function loadEdition(dir: string, lock: EditionLock): Edition {
 }
 
 let cached: Edition | undefined;
+let overlaid: { key: string; edition: Edition } | undefined;
 export function resetEditionCache() {
   cached = undefined;
+  overlaid = undefined;
 }
-export function convexEdition(): Edition | undefined {
+/** The SHA-256-verified edition alone, never overlaid. */
+export function convexEditionBase(): Edition | undefined {
   if (process.env.ONCO_CONTENT_SOURCE === "git") return;
   if (!cached) {
     const root = process.cwd();
@@ -118,4 +122,17 @@ export function convexEdition(): Edition | undefined {
     cached = loadEdition(dir, lock);
   }
   return cached;
+}
+/**
+ * The edition every reader sees. With ONCO_POOL_OVERLAY unset this is exactly the verified edition and no extra file
+ * is read. With it set (comma-separated bundle files or directories) the bundles are applied in memory, for a pool
+ * worker's local checks only: see src/lib/pool-bundle.ts.
+ */
+export function convexEdition(): Edition | undefined {
+  const base = convexEditionBase();
+  const paths = poolOverlayPaths();
+  if (!base || !paths.length) return base;
+  const key = paths.join(",");
+  if (overlaid?.key !== key) overlaid = { key, edition: applyPoolBundles(base, loadPoolBundles(paths)) };
+  return overlaid.edition;
 }

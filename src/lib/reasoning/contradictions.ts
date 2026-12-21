@@ -1,5 +1,5 @@
 import type { RegulatoryRecord } from "@/data/reasoning/regulatory";
-import { interventionKey, type ArgumentGraph, type Claim, type Defeater } from "./argument";
+import { armsOf, interventionKey, type ArgumentGraph, type Claim, type Defeater } from "./argument";
 import type { GradeTier } from "./reasoner";
 import { optionSituations, type DecisionModel, type DecisionOption } from "./decision";
 import { DIMENSIONS, DIMENSION_NAMES, cancerRelation, dimensionRelation, situationGaps, type DimensionGap, type Situation } from "./situation";
@@ -56,9 +56,12 @@ function points(g: ArgumentGraph, c: Claim): Point[] {
     if (!id || line.direction !== "supports" || g.supersededForEstimand(id)) continue;
     const r = g.results.get(id)?.result;
     const b = g.bindings.get(id);
-    if (!r || (b && (b.endpoint !== c.outcome?.endpoint ||
-      JSON.stringify(arm(b.intervention)) !== claimInt ||
-      JSON.stringify(arm(b.comparator)) !== claimComp))) continue;
+    if (!r) continue;
+    if (b) {
+      const { intervention, comparator } = armsOf(b);
+      if (b.endpoint !== c.outcome?.endpoint || JSON.stringify(arm(intervention)) !== claimInt ||
+          JSON.stringify(arm(comparator)) !== claimComp) continue;
+    }
     const add = (measure: string, estimate: number, neutral: number, interval: unknown) => {
       if (estimate !== neutral) out.push({ claim: c.id, result: id, measure, estimate, sign: Math.sign(estimate - neutral), spansNull: spans(interval, neutral) });
     };

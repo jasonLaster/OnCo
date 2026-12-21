@@ -106,6 +106,20 @@ describe("complete comparator identity", () => {
     expect(comparisonArms({ ...factored, background: binding.comparator })).toEqual(comparisonArms(binding));
   });
 
+  it("matches unordered phase sets on all three edges and on control pairs", () => {
+    const compare = (different = -1) => {
+      const bindings = [direct, left, right].map((id, i) => ({
+        ...g.bindings.get(id)!,
+        population: { cancer: "melanoma", phase: i === different ? ["neoadjuvant"] as const :
+          i === 0 ? ["metastatic-first-line", "metastatic-later-line"] as const :
+            ["metastatic-later-line", "metastatic-first-line"] as const },
+      }));
+      return anchorAudit(g.derive({ claims: [...g.claims.values()], bindings, cohorts: [...g.cohorts.values()], defeaters: [], consumers: [] }));
+    };
+    expect(compare().current).toMatchObject({ pairs: 1, loops: 1 });
+    for (const i of [0, 1, 2]) expect(compare(i).current).toMatchObject({ pairs: i === 0 ? 1 : 0, loops: 0 });
+  });
+
   it("needs a complete three-arm match, including the backbone on the direct contrast", () => {
     // Structural perturbations of a known triangle, never written to the source graph.
     const triangle = (a: Partial<ResultBinding>, b: Partial<ResultBinding>, c: Partial<ResultBinding>) => {
@@ -133,6 +147,9 @@ describe("the back-test on the live graph", () => {
     expect(audit.current.unsupportedPairs).toBe(0);
     expect(audit.current.unsupportedLoops).toBe(0);
     expect(audit.lost).toEqual([]);
+    for (const id of ["36162037-os-hr-all", "ftp02-s1400i-os-hr"]) {
+      expect(rows.some(t => t.direct === id)).toBe(false);
+    }
     expect(rows.some(t => t.direct === "35653981-eortc-emotional-triplet-vs-doublet-hr")).toBe(false);
   });
 

@@ -254,6 +254,7 @@ export type ExplorerClaimDoc = ConflictFields & {
   isExtrapolated: boolean;
   extrapolatedFrom?: string;
   hasTypedAssumptions?: boolean;
+  hasContestedAssumptions?: boolean;
   assumptionsJson?: string;
   compositionsJson?: string;
   rcbDirect: boolean;
@@ -1003,6 +1004,7 @@ export function buildClaimFacetDoc(
   );
   const searchText = tokensPrefix ? `${tokensPrefix} ${freeText}` : freeText;
 
+  const hasContestedAssumptions = Boolean(assumptions?.some(a => a.status === "contested"));
   const base = {
     claimKey: `${sliceId}/${claimId}`,
     sliceId,
@@ -1030,7 +1032,13 @@ export function buildClaimFacetDoc(
     premiseHasConflict,
     isExtrapolated,
     ...(extrapolatedFrom ? { extrapolatedFrom } : {}),
-    ...(assumptions?.length ? { hasTypedAssumptions: true, assumptionsJson: JSON.stringify(assumptions) } : {}),
+    ...(assumptions?.length
+      ? {
+          hasTypedAssumptions: true,
+          ...(hasContestedAssumptions ? { hasContestedAssumptions: true } : {}),
+          assumptionsJson: JSON.stringify(assumptions),
+        }
+      : {}),
     ...(compositions?.length ? { compositionsJson: JSON.stringify(compositions) } : {}),
     rcbDirect,
     priorityScore,
@@ -2113,6 +2121,10 @@ export async function buildCorpusInMemory() {
         clinical: clinicalPrio.length,
       },
       inDecision: { true: byPrioAll.length - decisionFalsePrio.length, false: decisionFalsePrio.length },
+      transfer: {
+        typed: byPrioAll.filter(c => Boolean(c.hasTypedAssumptions)).length,
+        contested: byPrioAll.filter(c => Boolean(c.hasContestedAssumptions)).length,
+      },
       hasConflict: { true: byPrioAll.length - conflictFalsePrio.length, false: conflictFalsePrio.length },
       nonZero: nonZeroPrio.length,
       claimKind: kindTotals,

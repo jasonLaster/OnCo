@@ -3,12 +3,18 @@ import { assertLocalCorpusScriptAllowed } from "../local-worker-guard";
 
 async function main() {
   const [flag, list, ...extra] = process.argv.slice(2);
-  if (flag !== "--pmids" || !list || !/^\d+(,\d+)*$/.test(list) || extra.length) {
-    console.error("Usage: npx tsx scripts/reasoning/pool-precheck.ts --pmids <a,b,c>");
+  // With ONCO_POOL_OVERLAY set and no arguments, check the PMIDs the overlaid pool bundles add results for.
+  const { poolOverlayPaths, loadPoolBundles } = await import("../../src/lib/pool-bundle");
+  const overlay = poolOverlayPaths();
+  const fromBundles = !flag && overlay.length
+    ? [...new Set(loadPoolBundles(overlay).flatMap(b => Object.keys(b.paperResults ?? {})))].sort() : [];
+  if (!fromBundles.length && (flag !== "--pmids" || !list || !/^\d+(,\d+)*$/.test(list) || extra.length)) {
+    console.error("Usage: npx tsx scripts/reasoning/pool-precheck.ts --pmids <a,b,c>\n"
+      + "       ONCO_POOL_OVERLAY=src/data/pool-bundles/pool-<N>.json npx tsx scripts/reasoning/pool-precheck.ts");
     return 2;
   }
   assertLocalCorpusScriptAllowed("tsx scripts/reasoning/pool-precheck.ts");
-  const pmids = new Set(list.split(","));
+  const pmids = new Set(fromBundles.length ? fromBundles : list.split(","));
   const { poolFindings, ratioReview, unreadableNotes } = await import("./gate-diagnostics");
   const { argumentGraph, decisionModels } = await import("@/data/reasoning");
   const g = argumentGraph();

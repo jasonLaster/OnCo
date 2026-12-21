@@ -20,6 +20,8 @@ import {
   type ResultBindingInput,
 } from "@/lib/reasoning/argument";
 import { DecisionModelSchema, type DecisionModel, type DecisionModelInput } from "@/lib/reasoning/decision";
+import { applyTranslationWaves } from "@/lib/reasoning/translation-wave";
+import { TRANSLATION_WAVES } from "./translation-waves";
 
 export type SliceAdditions = Record<
   string,
@@ -55,7 +57,10 @@ const edition = requireEdition();
 
 export const cohortProtocols = edition.graph.cohortProtocols;
 
-const selectedSlices = edition.graph.slices as unknown as readonly NamedSlice[];
+const selectedSlices = applyTranslationWaves(
+  edition.graph.slices as unknown as readonly NamedSlice[],
+  TRANSLATION_WAVES,
+) as readonly NamedSlice[];
 export { selectedSlices as namedSlices };
 const slices = selectedSlices.map(([, slice]) => slice);
 

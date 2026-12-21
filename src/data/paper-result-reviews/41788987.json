@@ -1,0 +1,70 @@
+{
+  "pmid": "41788987",
+  "reviewedBy": "gemini-4-neon",
+  "groups": {
+    "Breast cancer cases": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "Case-control status: histologically confirmed breast cancer patients."
+    },
+    "Healthy female controls": {
+      "decision": "characteristic",
+      "characteristic": "other",
+      "note": "Case-control status: age- and sex-matched healthy female controls."
+    },
+    "TNBC": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "HER2-enriched": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Luminal B": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "Luminal A": {
+      "decision": "characteristic",
+      "characteristic": "subtype"
+    },
+    "TP53-mutated": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TP53"
+    },
+    "TP53 wild-type": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "TP53"
+    },
+    "PIK3CA-mutated": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PIK3CA"
+    },
+    "PIK3CA wild-type": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "PIK3CA"
+    }
+  },
+  "endpoints": {
+    "Distinguishing breast cancer patients from healthy female controls": {
+      "decision": "none",
+      "note": "Diagnostic ROC discrimination task, not a canonical survival or response endpoint."
+    },
+    "Histologically confirmed breast cancer versus healthy female controls": {
+      "decision": "none",
+      "note": "Diagnostic reference standard for sensitivity/specificity at cfDNA threshold, not a canonical endpoint."
+    },
+    "Predicting TP53 mutation-positive breast cancer cases": {
+      "decision": "none",
+      "note": "Biomarker PR-curve prediction task, not a canonical clinical endpoint."
+    },
+    "Predicting PIK3CA mutation-positive breast cancer cases": {
+      "decision": "none",
+      "note": "Biomarker PR-curve prediction task, not a canonical clinical endpoint."
+    }
+  }
+}

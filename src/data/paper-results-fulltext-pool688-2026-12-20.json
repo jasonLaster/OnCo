@@ -1,0 +1,960 @@
+{
+  "25435541": [
+    {
+      "id": "25435541-brca-prevalence-ps-vs-fh",
+      "cohort": "p688-gcapps-itt",
+      "endpoint": "BRCA1/2 founder-mutation carrier detection",
+      "endpointDefinition": "Proportion of randomised participants identified as BRCA1 or BRCA2 founder-mutation carriers during the trial period in the population-screening arm versus the family-history arm.",
+      "endpointType": "biomarker",
+      "population": "GCaPPS randomised Ashkenazi Jewish adults older than 18 years (n = 1,034: 530 population screening, 504 family history)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-strategy",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "kind": "observed-proportion",
+      "assessment": "BRCA1/BRCA2 founder-mutation genetic testing during the trial period",
+      "nAnalysed": 1034,
+      "groups": [
+        {
+          "group": "Population screening (PS)",
+          "numerator": 13,
+          "denominator": 530,
+          "percent": 2.45,
+          "confidenceInterval": { "levelPercent": 95, "lower": 1.31, "upper": 4.16 }
+        },
+        {
+          "group": "Family history (FH)",
+          "numerator": 9,
+          "denominator": 504,
+          "percent": 1.79,
+          "confidenceInterval": { "levelPercent": 95, "lower": 0.82, "upper": 3.36 }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.522,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4301703/",
+        "location": "Results",
+        "text": "Thirteen (7BRCA1, 6BRCA2) carriers were detected in the PS arm (prevalence = 2.45%, 95% confidence interval [CI] = 1.31 to 4.16). Of these, only three had a clinically significant FH (FH-positive), indicating that 10/13 (77%) carriers in the PS arm would not have been detected by FH alone. Nine carriers (five BRCA1, four BRCA2) were detected in the FH arm (prevalence = 1.79%, 95% CI = 0.82% to 3.36%) (group difference: P = .522)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "1034 (691 women, 343 men) were randomly assigned to the PS (n = 530) or FH (n = 504) arms (Figure 1)."
+      }
+    },
+    {
+      "id": "25435541-brca-carriers-missed-by-fh",
+      "cohort": "p688-gcapps-carriers",
+      "endpoint": "BRCA1/2 carriers not fulfilling conventional family-history criteria",
+      "endpointDefinition": "Minimum proportion of all detected BRCA1/2 carriers in GCaPPS who did not fulfil standard family-history-based criteria for genetic testing.",
+      "endpointType": "biomarker",
+      "population": "All detected BRCA1/2 carriers in GCaPPS (n = 27), including 13 in the PS arm, 9 in the FH arm, and 5 detected among 210 FH-negative FH-arm participants tested after 3-year follow-up",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "observed-proportion",
+      "assessment": "Comparison of detected BRCA1/2 carriers against standard family-history criteria after partial 3-year testing of FH-negative controls",
+      "nAnalysed": 27,
+      "groups": [
+        {
+          "group": "Detected BRCA1/2 carriers",
+          "numerator": 15,
+          "denominator": 27,
+          "percent": 56
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4301703/",
+        "location": "Results",
+        "text": "This indicates that a minimum of 15 of 27 (56%) carriers in this population are not detectable by the conventional FH approach, and this figure will rise when the remaining 218 FH-negative participants reach three-year follow-up and are tested."
+      }
+    },
+    {
+      "id": "25435541-brca-prevalence-fh-negative",
+      "cohort": "p688-gcapps-fh-neg-tested",
+      "endpoint": "BRCA1/2 carrier prevalence among family-history-negative individuals",
+      "endpointDefinition": "Prevalence of BRCA1/2 founder mutations among tested participants not fulfilling family-history criteria (PS arm plus 210 FH-negative FH-arm participants tested at 3 years).",
+      "endpointType": "biomarker",
+      "population": "Tested family-history-negative GCaPPS participants (n = 740)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "observed-proportion",
+      "assessment": "BRCA1/2 founder-mutation testing among family-history-negative participants",
+      "nAnalysed": 740,
+      "groups": [
+        {
+          "group": "FH-negative tested participants",
+          "numerator": 15,
+          "denominator": 740,
+          "percent": 2.03,
+          "confidenceInterval": { "levelPercent": 95, "lower": 1.14, "upper": 3.32 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4301703/",
+        "location": "Results",
+        "text": "Five additional BRCA carriers (two BRCA1, three BRCA2) have been detected in these 210 participants, giving a total BRCA prevalence of 15 of 740 or 2.03% (95% CI = 1.14% to 3.32%) in FH-negative individuals."
+      }
+    },
+    {
+      "id": "25435541-brca-prevalence-overall-min",
+      "cohort": "p688-gcapps-itt",
+      "endpoint": "Minimum overall BRCA1/2 carrier prevalence detectable by population screening",
+      "endpointDefinition": "Minimum proportion of all 1,034 randomised participants carrying a BRCA1/2 founder mutation after including 5 additional carriers detected in 210 tested FH-negative controls.",
+      "endpointType": "biomarker",
+      "population": "GCaPPS randomised Ashkenazi Jewish adults (n = 1,034)",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "observed-proportion",
+      "assessment": "Cumulative BRCA1/2 founder-mutation detection across the study cohort",
+      "nAnalysed": 1034,
+      "groups": [
+        {
+          "group": "Overall study population",
+          "numerator": 27,
+          "denominator": 1034,
+          "percent": 2.61,
+          "confidenceInterval": { "levelPercent": 95, "lower": 1.73, "upper": 3.78 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4301703/",
+        "location": "Results",
+        "text": "The minimum proportion of carriers detectable by PS in the overall study population was therefore 27 of 1034 (prevalence = 2.61%, 95% CI = 1.73% to 3.78%)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Standard family-history-based clinical criteria for BRCA1/2 testing",
+      "referenceStandard": "Detected BRCA1/2 founder-mutation carrier status (27 carriers identified)",
+      "endpointDefinition": "Sensitivity of conventional family-history-based criteria for identifying BRCA1/2 founder-mutation carriers in the GCaPPS Ashkenazi Jewish cohort.",
+      "population": "GCaPPS randomised Ashkenazi Jewish adults with 27 detected BRCA1/2 carriers (n = 1,034)",
+      "analysisUnit": "patients",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 44.4,
+          "confidenceInterval": { "levelPercent": 95, "lower": 26.4, "upper": 63.9 }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4301703/",
+        "location": "Results",
+        "text": "For 27 BRCA carriers in the population, the sensitivity of an FH-based approach is 44.4% (95% CI = 26.4 to 63.9%), while the positive (PLR)- and negative-likelihood ratios (NLR) are 3.86 (95% CI = 2.2 to 5.81) and 0.63 (95% CI = 0.41 to 0.84), respectively."
+      }
+    },
+    {
+      "id": "25435541-hads-total-3m-means",
+      "cohort": "p688-gcapps-itt",
+      "endpoint": "HADS total score at 3 months",
+      "endpointDefinition": "Mean Hospital Anxiety and Depression Scale (HADS) total score at 3 months post-test result.",
+      "endpointType": "patient-reported",
+      "population": "GCaPPS randomised Ashkenazi Jewish adults (FH n = 504, PS n = 530)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-strategy",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "kind": "continuous-summary",
+      "measure": "HADS total score",
+      "measureUnit": "HADS points",
+      "groups": [
+        {
+          "group": "Family history (FH)",
+          "n": 504,
+          "summary": {
+            "statistic": "mean",
+            "value": 9.12,
+            "spread": { "type": "sd", "value": 6.16 }
+          }
+        },
+        {
+          "group": "Population screening (PS)",
+          "n": 530,
+          "summary": {
+            "statistic": "mean",
+            "value": 7.3,
+            "spread": { "type": "sd", "value": 5.23 }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4301703/",
+        "location": "Table 5, HADS total 3 mo (SD)",
+        "text": "HADS total 3 mo (SD) | 9.12 (6.16) | 7.3 (5.23)"
+      },
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Mean score | FH (n = 504) | PS (n = 530)"
+      }
+    },
+    {
+      "id": "25435541-sf12-mcs-3m-means",
+      "cohort": "p688-gcapps-itt",
+      "endpoint": "SF-12 mental component score at 3 months",
+      "endpointDefinition": "Mean SF-12 mental component scale (MCS) quality-of-life score at 3 months post-test result.",
+      "endpointType": "patient-reported",
+      "population": "GCaPPS randomised Ashkenazi Jewish adults (FH n = 504, PS n = 530)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-strategy",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "kind": "continuous-summary",
+      "measure": "SF-12 mental component score",
+      "measureUnit": "SF-12 points",
+      "groups": [
+        {
+          "group": "Family history (FH)",
+          "n": 504,
+          "summary": {
+            "statistic": "mean",
+            "value": 52.16,
+            "spread": { "type": "sd", "value": 5.08 }
+          }
+        },
+        {
+          "group": "Population screening (PS)",
+          "n": 530,
+          "summary": {
+            "statistic": "mean",
+            "value": 52.34,
+            "spread": { "type": "sd", "value": 4.95 }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4301703/",
+        "location": "Table 5, SF12 mental scale 3 mo (SD)",
+        "text": "SF12 mental scale 3 mo (SD) | 52.16 (5.08) | 52.34 (4.95)"
+      },
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Mean score | FH (n = 504) | PS (n = 530)"
+      }
+    },
+    {
+      "id": "25435541-sf12-pcs-3m-means",
+      "cohort": "p688-gcapps-itt",
+      "endpoint": "SF-12 physical component score at 3 months",
+      "endpointDefinition": "Mean SF-12 physical component scale (PCS) quality-of-life score at 3 months post-test result.",
+      "endpointType": "patient-reported",
+      "population": "GCaPPS randomised Ashkenazi Jewish adults (FH n = 504, PS n = 530)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-strategy",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "kind": "continuous-summary",
+      "measure": "SF-12 physical component score",
+      "measureUnit": "SF-12 points",
+      "groups": [
+        {
+          "group": "Family history (FH)",
+          "n": 504,
+          "summary": {
+            "statistic": "mean",
+            "value": 48.88,
+            "spread": { "type": "sd", "value": 5.41 }
+          }
+        },
+        {
+          "group": "Population screening (PS)",
+          "n": 530,
+          "summary": {
+            "statistic": "mean",
+            "value": 48.83,
+            "spread": { "type": "sd", "value": 5.46 }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4301703/",
+        "location": "Table 5, SF12 physical scale 3 mo (SD)",
+        "text": "SF12 physical scale 3 mo (SD) | 48.88 (5.41) | 48.83 (5.46)"
+      },
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Mean score | FH (n = 504) | PS (n = 530)"
+      }
+    },
+    {
+      "id": "25435541-hai-3m-means",
+      "cohort": "p688-gcapps-itt",
+      "endpoint": "Health Anxiety Inventory (vsHAI) score at 3 months",
+      "endpointDefinition": "Mean very short Health Anxiety Inventory (vsHAI) score at 3 months post-test result.",
+      "endpointType": "patient-reported",
+      "population": "GCaPPS randomised Ashkenazi Jewish adults (FH n = 504, PS n = 530)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-strategy",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "kind": "continuous-summary",
+      "measure": "Health Anxiety Inventory (vsHAI) score",
+      "measureUnit": "vsHAI points",
+      "groups": [
+        {
+          "group": "Family history (FH)",
+          "n": 504,
+          "summary": {
+            "statistic": "mean",
+            "value": 3.71,
+            "spread": { "type": "sd", "value": 2.61 }
+          }
+        },
+        {
+          "group": "Population screening (PS)",
+          "n": 530,
+          "summary": {
+            "statistic": "mean",
+            "value": 2.99,
+            "spread": { "type": "sd", "value": 2.47 }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4301703/",
+        "location": "Table 5, vsHAI score 3 mo (SD)",
+        "text": "vsHAI score 3 mo (SD) | 3.71 (2.61) | 2.99 (2.47)"
+      },
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Mean score | FH (n = 504) | PS (n = 530)"
+      }
+    },
+    {
+      "id": "25435541-micra-positive-exp-3m-means",
+      "cohort": "p688-gcapps-itt",
+      "endpoint": "MICRA positive experiences score at 3 months",
+      "endpointDefinition": "Mean Multidimensional Impact of Cancer Risk Assessment (MICRA) positive experiences score at 3 months post-test result.",
+      "endpointType": "patient-reported",
+      "population": "GCaPPS randomised Ashkenazi Jewish adults (FH n = 504, PS n = 530)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-strategy",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "kind": "continuous-summary",
+      "measure": "MICRA positive experiences score",
+      "measureUnit": "MICRA points",
+      "groups": [
+        {
+          "group": "Family history (FH)",
+          "n": 504,
+          "summary": {
+            "statistic": "mean",
+            "value": 7.42,
+            "spread": { "type": "sd", "value": 6.81 }
+          }
+        },
+        {
+          "group": "Population screening (PS)",
+          "n": 530,
+          "summary": {
+            "statistic": "mean",
+            "value": 9.06,
+            "spread": { "type": "sd", "value": 7.2 }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4301703/",
+        "location": "Table 5, MICRA positive experiences score 3 mo (SD)",
+        "text": "MICRA positive experiences score 3 mo (SD) | 7.42 (6.81) | 9.06 (7.2)"
+      },
+      "contextHeader": {
+        "location": "Table 5",
+        "text": "Mean score | FH (n = 504) | PS (n = 530)"
+      }
+    },
+    {
+      "id": "25435541-hads-total-interaction-3m",
+      "cohort": "p688-gcapps-analysed",
+      "endpoint": "HADS total score group-by-time interaction (baseline to 3 months)",
+      "endpointDefinition": "Random-effects model group-by-time interaction coefficient (PS vs FH, occasion 3 [3 months] vs baseline) for HADS total score.",
+      "endpointType": "patient-reported",
+      "population": "GCaPPS participants eligible for psychosocial analysis (n = 1,017)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-strategy",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "kind": "score-difference",
+      "instrument": "HADS",
+      "measureUnit": "HADS points",
+      "timepoint": "3 months vs baseline",
+      "group": "Population screening (PS)",
+      "referenceGroup": "Family history (FH)",
+      "difference": -0.881,
+      "confidenceInterval": { "levelPercent": 95, "lower": -2.331, "upper": 0.57 },
+      "hypothesisTest": {
+        "pValue": 0.234,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "model": {
+        "type": "longitudinal",
+        "name": "Random-effects model for HADS total",
+        "covariates": ["Group", "Occasion", "Group#Occasion", "Sex", "FH", "Age", "Income", "Marital status"]
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4301703/",
+        "location": "Table 3, Random effects model for HADS, Group#Occasion 1 3",
+        "text": "1 3 | −0.881 | 0.740 | 0.234 | −2.331 to 0.570"
+      },
+      "context": {
+        "location": "Table 3 footnote",
+        "text": "The group-by-time interaction was not statistically significant for any of the models. Reference categories for the following variables is denoted by*: *Group 0 = FH (family history); Group 1 = PS (population screening); *Occasion 1 = baseline; Occasion 2 = time point 2 (7 days post test result); Occasion 3 = time point 3 (three months post test result)"
+      }
+    },
+    {
+      "id": "25435541-sf12-mcs-interaction-3m",
+      "cohort": "p688-gcapps-analysed",
+      "endpoint": "SF-12 MCS score group-by-time interaction (baseline to 3 months)",
+      "endpointDefinition": "Random-effects model group-by-time interaction coefficient (PS vs FH, occasion 3 [3 months] vs baseline) for SF-12 mental component scale.",
+      "endpointType": "patient-reported",
+      "population": "GCaPPS participants eligible for psychosocial analysis (n = 1,017)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-strategy",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "kind": "score-difference",
+      "instrument": "SF-12 MCS",
+      "measureUnit": "SF-12 points",
+      "timepoint": "3 months vs baseline",
+      "group": "Population screening (PS)",
+      "referenceGroup": "Family history (FH)",
+      "difference": -0.058,
+      "confidenceInterval": { "levelPercent": 95, "lower": -1.496, "upper": 1.381 },
+      "hypothesisTest": {
+        "pValue": 0.937,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "model": {
+        "type": "longitudinal",
+        "name": "Random-effects model for SF12-MCS",
+        "covariates": ["Group", "Occasion", "Group#Occasion", "Sex", "FH", "Age", "Income", "Marital status"]
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4301703/",
+        "location": "Table 3, SF12-MCS, Group#Occasion 1 3",
+        "text": "1 3 | −0.058 | 0.734 | 0.937 | −1.496 to 1.381"
+      },
+      "context": {
+        "location": "Table 3 footnote",
+        "text": "The group-by-time interaction was not statistically significant for any of the models. Reference categories for the following variables is denoted by*: *Group 0 = FH (family history); Group 1 = PS (population screening); *Occasion 1 = baseline; Occasion 2 = time point 2 (7 days post test result); Occasion 3 = time point 3 (three months post test result)"
+      }
+    },
+    {
+      "id": "25435541-micra-positive-exp-interaction-3m",
+      "cohort": "p688-gcapps-analysed",
+      "endpoint": "MICRA positive experience group-by-time interaction (7 days to 3 months)",
+      "endpointDefinition": "Random-effects model group-by-time interaction coefficient (PS vs FH, occasion 3 [3 months] vs occasion 2 [7 days]) for MICRA positive experience score.",
+      "endpointType": "patient-reported",
+      "population": "GCaPPS participants eligible for psychosocial analysis (n = 1,017)",
+      "analysisUnit": "patients",
+      "groupBasis": "assigned-strategy",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "kind": "score-difference",
+      "instrument": "MICRA positive experience",
+      "measureUnit": "MICRA points",
+      "timepoint": "3 months vs 7 days",
+      "group": "Population screening (PS)",
+      "referenceGroup": "Family history (FH)",
+      "difference": 2.078,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.097, "upper": 4.059 },
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "model": {
+        "type": "longitudinal",
+        "name": "Random-effects model for MICRA positive experience",
+        "covariates": ["Group", "Occasion", "Group#Occasion", "Sex", "FH", "Age", "Income", "Marital status"]
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4301703/",
+        "location": "Table 4, MICRA positive Experience, Group#Occasion 1 3",
+        "text": "1 3 | 2.078 | 1.010 | 2.060 | 0.040 | 0.097 to 4.059"
+      },
+      "context": {
+        "location": "Table 4 footnote",
+        "text": "The group-by-time interaction was not significant for the Health Anxiety Inventory scale, the Multidimensional Impact of Cancer Risk Assessment scale (MICRA)–distress or MICRA-uncertainty models, but was of borderline significance for the MICRA-positive experience model."
+      }
+    }
+  ],
+  "41788987": [
+    {
+      "id": "41788987-baseline-cfdna-cases-vs-controls",
+      "cohort": "p688-solanki-case-control",
+      "endpoint": "Baseline plasma cfDNA concentration",
+      "endpointDefinition": "Baseline circulating cell-free DNA concentration (ng/mL) in breast cancer patients versus age- and sex-matched healthy female controls.",
+      "endpointType": "biomarker",
+      "population": "50 histologically confirmed breast cancer patients and 20 age- and sex-matched healthy female controls",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "kind": "continuous-summary",
+      "measure": "Baseline plasma cfDNA concentration",
+      "measureUnit": "ng/mL",
+      "groups": [
+        {
+          "group": "Breast cancer cases",
+          "n": 50,
+          "summary": {
+            "statistic": "median",
+            "value": 297,
+            "spread": { "type": "iqr", "lower": 148, "upper": 404 }
+          }
+        },
+        {
+          "group": "Healthy female controls",
+          "n": 20,
+          "summary": {
+            "statistic": "median",
+            "value": 77.25,
+            "spread": { "type": "iqr", "lower": 56.12, "upper": 107.62 }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Mann-Whitney U"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12956535/",
+        "location": "Results, Baseline cfDNA levels in cases vs. controls",
+        "text": "The median baseline cfDNA concentration [IQR] among cases was 297.00 [148.00–404.00] ng/mL, compared to 77.25 [56.12–107.62] ng/mL in controls. Mann–Whitney U test confirmed a significant difference (U = 960.00, p < 0.001)."
+      },
+      "context": {
+        "location": "Materials and methods, Clinical assessment",
+        "text": "A total of 50 histologically confirmed breast cancer patients and 20 age- and sex-matched healthy female controls were included in the study"
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Baseline plasma cfDNA concentration",
+      "predictionTask": "Distinguishing breast cancer patients from healthy female controls",
+      "endpointDefinition": "ROC Area Under the Curve (AUROC) of baseline plasma cfDNA concentration for discriminating breast cancer cases from healthy controls.",
+      "evaluationPopulation": "50 breast cancer patients and 20 age- and sex-matched healthy female controls",
+      "evaluationUnit": "patients",
+      "metric": "auroc",
+      "auroc": 0.97,
+      "confidenceInterval": { "levelPercent": 95, "lower": 0.89, "upper": 0.98 },
+      "validation": "apparent",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12956535/",
+        "location": "Results, Baseline cfDNA levels in cases vs. controls",
+        "text": "Receiver Operating Characteristic (ROC) curve analysis (Figure 3) yielded an Area Under the Curve (AUC) of 0.97 (95% CI: 0.89–0.98), indicating excellent diagnostic performance."
+      },
+      "context": {
+        "location": "Materials and methods, Clinical assessment",
+        "text": "A total of 50 histologically confirmed breast cancer patients and 20 age- and sex-matched healthy female controls were included in the study"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Baseline plasma cfDNA concentration at 137.0 ng/mL cut-off (Youden index)",
+      "referenceStandard": "Histologically confirmed breast cancer versus healthy female controls",
+      "endpointDefinition": "Sensitivity, specificity, PPV, and NPV of baseline plasma cfDNA at the Youden optimal cut-off of 137.0 ng/mL.",
+      "population": "50 breast cancer patients and 20 age- and sex-matched healthy female controls",
+      "analysisUnit": "patients",
+      "threshold": "137.0 ng/mL",
+      "validation": "apparent",
+      "measures": [
+        { "measure": "sensitivity", "percent": 91 },
+        { "measure": "specificity", "percent": 92 },
+        { "measure": "positive-predictive-value", "percent": 96 },
+        { "measure": "negative-predictive-value", "percent": 82 }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12956535/",
+        "location": "Results, Baseline cfDNA levels in cases vs. controls",
+        "text": "At the 137.0 ng/mL cfDNA threshold, the test achieved a sensitivity of 91%, specificity of 92%, positive predictive value (PPV) of 96%, and negative predictive value (NPV) of 82%."
+      },
+      "sourceConflict": {
+        "location": "Results, Baseline cfDNA levels in cases vs. controls",
+        "text": "Using the Youden Index, the optimal cut-off value of 137.0 ng/mL was identified, achieving a sensitivity of 91% and specificity of 92%, with a True Positive Rate (TPR) of 0.7647 and a False Positive Rate (FPR) of 0.15.",
+        "note": "The immediately preceding sentence prints TPR 0.7647 (76.47%) and FPR 0.15 (specificity 85%) alongside sensitivity 91% and specificity 92% at the same 137.0 ng/mL cut-off."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Baseline plasma cfDNA concentration",
+      "predictionTask": "Predicting TP53 mutation-positive breast cancer cases",
+      "endpointDefinition": "Precision-Recall average precision (AUPRC) of baseline cfDNA for distinguishing TP53 mutation-positive cases.",
+      "evaluationPopulation": "50 histologically confirmed breast cancer patients (5 TP53-mutated, 45 wild-type)",
+      "evaluationUnit": "patients",
+      "metric": "auprc",
+      "auprc": 0.72,
+      "validation": "apparent",
+      "n": 50,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12956535/",
+        "location": "Results, Baseline cfDNA levels in cases vs. controls",
+        "text": "Precision–Recall (PR) curve analysis (Figure 4) evaluated cfDNA’s ability to distinguish mutation-positive cases (TP53 and PIK3CA). The average precision (AP) was 0.72 for TP53 and 0.71 for PIK3CA."
+      },
+      "context": {
+        "location": "Results, Study population characteristics",
+        "text": "This study included a total of 50 histologically confirmed breast cancer patients"
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Baseline plasma cfDNA concentration",
+      "predictionTask": "Predicting PIK3CA mutation-positive breast cancer cases",
+      "endpointDefinition": "Precision-Recall average precision (AUPRC) of baseline cfDNA for distinguishing PIK3CA mutation-positive cases.",
+      "evaluationPopulation": "50 histologically confirmed breast cancer patients (18 PIK3CA-mutated, 32 wild-type)",
+      "evaluationUnit": "patients",
+      "metric": "auprc",
+      "auprc": 0.71,
+      "validation": "apparent",
+      "n": 50,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12956535/",
+        "location": "Results, Baseline cfDNA levels in cases vs. controls",
+        "text": "Precision–Recall (PR) curve analysis (Figure 4) evaluated cfDNA’s ability to distinguish mutation-positive cases (TP53 and PIK3CA). The average precision (AP) was 0.72 for TP53 and 0.71 for PIK3CA."
+      },
+      "context": {
+        "location": "Results, Study population characteristics",
+        "text": "This study included a total of 50 histologically confirmed breast cancer patients"
+      }
+    },
+    {
+      "id": "41788987-cfdna-by-subtype",
+      "cohort": "p688-solanki-bc-cases",
+      "endpoint": "Baseline plasma cfDNA concentration by molecular subtype",
+      "endpointDefinition": "Median baseline plasma cfDNA concentration (ng/mL) across breast cancer molecular subtypes.",
+      "endpointType": "biomarker",
+      "population": "50 histologically confirmed breast cancer patients (23 TNBC, 5 HER2-enriched, 14 Luminal B, 8 Luminal A)",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "analysis": "primary",
+      "kind": "continuous-summary",
+      "measure": "Baseline plasma cfDNA concentration",
+      "measureUnit": "ng/mL",
+      "groups": [
+        {
+          "group": "TNBC",
+          "n": 23,
+          "summary": { "statistic": "median", "value": 367 }
+        },
+        {
+          "group": "HER2-enriched",
+          "n": 5,
+          "summary": { "statistic": "median", "value": 345 }
+        },
+        {
+          "group": "Luminal B",
+          "n": 14,
+          "summary": { "statistic": "median", "value": 278 }
+        },
+        {
+          "group": "Luminal A",
+          "n": 8,
+          "summary": { "statistic": "median", "value": 125 }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0018,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Kruskal-Wallis"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12956535/",
+        "location": "Results, cfDNA in relation to tumor burden and biology",
+        "text": "Baseline cfDNA levels varied significantly across molecular subtypes (Kruskal–Wallis test, p = 0.0018). TNBC had the highest median concentration (367.0 ng/mL), followed by HER2-enriched (345.0 ng/mL), Luminal B (278.0 ng/mL), and Luminal A (125.0 ng/mL)."
+      },
+      "context": {
+        "location": "Results, Study population characteristics",
+        "text": "Molecular subtypes were categorized as follows: Luminal A (8 patients, 16%), Luminal B (14 patients, 28%), HER2-enriched (5 patients, 10%), and Triple Negative Breast Cancer (TNBC) (23 patients, 46%)."
+      }
+    },
+    {
+      "id": "41788987-tp53-mutation-prevalence",
+      "cohort": "p688-solanki-bc-cases",
+      "endpoint": "TP53 mutation prevalence",
+      "endpointDefinition": "Proportion of breast cancer patients with a TP53 mutation detected by real-time PCR.",
+      "endpointType": "biomarker",
+      "population": "50 histologically confirmed breast cancer patients",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Real-time PCR mutation detection in breast cancer cohort",
+      "nAnalysed": 50,
+      "groups": [
+        {
+          "group": "Breast cancer cases",
+          "numerator": 5,
+          "denominator": 50,
+          "percent": 10
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12956535/",
+        "location": "Results, Study population characteristics",
+        "text": "TP53 mutation was detected in 5 cases (10%), while PIK3CA mutations were found in 18 cases (36%), including E545K in 14 cases (28%), E542K in 3 cases (6%), and H1047K in 1 case (2%)."
+      },
+      "context": {
+        "location": "Results, Study population characteristics",
+        "text": "This study included a total of 50 histologically confirmed breast cancer patients"
+      }
+    },
+    {
+      "id": "41788987-pik3ca-mutation-prevalence",
+      "cohort": "p688-solanki-bc-cases",
+      "endpoint": "PIK3CA mutation prevalence",
+      "endpointDefinition": "Proportion of breast cancer patients with a PIK3CA mutation detected by real-time PCR.",
+      "endpointType": "biomarker",
+      "population": "50 histologically confirmed breast cancer patients",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Real-time PCR mutation detection in breast cancer cohort",
+      "nAnalysed": 50,
+      "groups": [
+        {
+          "group": "Breast cancer cases",
+          "numerator": 18,
+          "denominator": 50,
+          "percent": 36
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12956535/",
+        "location": "Results, Study population characteristics",
+        "text": "TP53 mutation was detected in 5 cases (10%), while PIK3CA mutations were found in 18 cases (36%), including E545K in 14 cases (28%), E542K in 3 cases (6%), and H1047K in 1 case (2%)."
+      },
+      "context": {
+        "location": "Results, Study population characteristics",
+        "text": "This study included a total of 50 histologically confirmed breast cancer patients"
+      },
+      "sourceConflict": {
+        "location": "Abstract",
+        "text": "PIK3CA mutations were observed in 36% of cases, predominantly E545K (28%), while H1047R was rare (2%).",
+        "note": "Abstract prints H1047R (2%) whereas Results section 3.1 prints H1047K in 1 case (2%)."
+      }
+    },
+    {
+      "id": "41788987-baseline-cfdna-tp53-status",
+      "cohort": "p688-solanki-bc-cases",
+      "endpoint": "Baseline plasma cfDNA concentration by TP53 mutation status",
+      "endpointDefinition": "Median baseline plasma cfDNA concentration (ng/mL) in TP53-mutated versus TP53 wild-type breast cancer cases.",
+      "endpointType": "biomarker",
+      "population": "50 histologically confirmed breast cancer patients (5 TP53-mutated, 45 TP53 wild-type)",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "kind": "continuous-summary",
+      "measure": "Baseline plasma cfDNA concentration",
+      "measureUnit": "ng/mL",
+      "groups": [
+        {
+          "group": "TP53-mutated",
+          "n": 5,
+          "summary": { "statistic": "median", "value": 350 }
+        },
+        {
+          "group": "TP53 wild-type",
+          "n": 45,
+          "summary": { "statistic": "median", "value": 119 }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0039,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Mann-Whitney U"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12956535/",
+        "location": "Results, cfDNA and mutation status (TP53, PIK3CA)",
+        "text": "At baseline, TP53-mutated cases had a median cfDNA level of 350.0 ng/mL versus 119.0 ng/mL in wild-type cases (U = 36.0, p = 0.0039; Cliff’s Delta = −0.72)."
+      },
+      "context": {
+        "location": "Results, Study population characteristics",
+        "text": "TP53 mutation was detected in 5 cases (10%)…The remaining patients exhibited wild-type profiles: 45 cases (90%) for TP53 and 32 cases (64%) for PIK3CA."
+      }
+    },
+    {
+      "id": "41788987-baseline-cfdna-pik3ca-status",
+      "cohort": "p688-solanki-bc-cases",
+      "endpoint": "Baseline plasma cfDNA concentration by PIK3CA mutation status",
+      "endpointDefinition": "Median baseline plasma cfDNA concentration (ng/mL) in PIK3CA-mutated versus PIK3CA wild-type breast cancer cases.",
+      "endpointType": "biomarker",
+      "population": "50 histologically confirmed breast cancer patients (18 PIK3CA-mutated, 32 PIK3CA wild-type)",
+      "analysisUnit": "patients",
+      "groupBasis": "measured-characteristic",
+      "analysis": "secondary",
+      "kind": "continuous-summary",
+      "measure": "Baseline plasma cfDNA concentration",
+      "measureUnit": "ng/mL",
+      "groups": [
+        {
+          "group": "PIK3CA-mutated",
+          "n": 18,
+          "summary": { "statistic": "median", "value": 300 }
+        },
+        {
+          "group": "PIK3CA wild-type",
+          "n": 32,
+          "summary": { "statistic": "median", "value": 297 }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.7688,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12956535/",
+        "location": "Results, cfDNA and mutation status (TP53, PIK3CA)",
+        "text": "In contrast, PIK3CA-mutated cases showed no significant difference in cfDNA levels compared to wild-type at baseline (300.0 ng/mL vs. 297.0 ng/mL; p = 0.7688) or follow-up (p = 0.7178)."
+      },
+      "context": {
+        "location": "Results, Study population characteristics",
+        "text": "PIK3CA mutations were found in 18 cases (36%)…The remaining patients exhibited wild-type profiles: 45 cases (90%) for TP53 and 32 cases (64%) for PIK3CA."
+      }
+    },
+    {
+      "id": "41788987-longitudinal-cfdna-change",
+      "cohort": "p688-solanki-paired",
+      "endpoint": "Post-treatment change in plasma cfDNA concentration",
+      "endpointDefinition": "Mean longitudinal change (follow-up minus baseline) in plasma cfDNA concentration among patients with paired samples.",
+      "endpointType": "biomarker",
+      "population": "32 breast cancer patients with paired baseline and post-treatment cfDNA samples (median interval approximately 6 months, range 3 to 9 months)",
+      "analysisUnit": "patients",
+      "groupBasis": "repeated-measurement",
+      "analysis": "primary",
+      "kind": "continuous-summary",
+      "measure": "Post-treatment change in plasma cfDNA concentration",
+      "measureUnit": "ng/mL",
+      "nAnalysed": 32,
+      "groups": [
+        {
+          "group": "Paired longitudinal cohort",
+          "n": 32,
+          "summary": {
+            "statistic": "mean",
+            "value": -66.27,
+            "spread": { "type": "range", "lower": -250, "upper": 361 }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Wilcoxon signed-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12956535/",
+        "location": "Results, Longitudinal changes in cfDNA and treatment response",
+        "text": "Among the 50 patients, 32 had paired cfDNA samples available for baseline and follow-up analysis. The mean change in cfDNA was −66.27 ng/mL (range: −250.0 to +361.0 ng/mL), with a significant overall decrease observed post-treatment (W = 127.0, p = 0.030; effect size, r = 0.384)."
+      }
+    },
+    {
+      "id": "41788987-longitudinal-cfdna-decrease-proportion",
+      "cohort": "p688-solanki-paired",
+      "endpoint": "Post-treatment cfDNA decrease",
+      "endpointDefinition": "Proportion of paired breast cancer patients whose plasma cfDNA decreased after therapy.",
+      "endpointType": "biomarker",
+      "population": "32 breast cancer patients with paired baseline and post-treatment cfDNA samples",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "observed-proportion",
+      "assessment": "Paired baseline versus follow-up plasma cfDNA comparison after therapy",
+      "nAnalysed": 32,
+      "groups": [
+        {
+          "group": "Paired longitudinal cohort",
+          "numerator": 23,
+          "denominator": 32,
+          "percent": 72
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12956535/",
+        "location": "Results, Longitudinal changes in cfDNA and treatment response",
+        "text": "After therapy, cfDNA levels decreased in 23 patients (72%), increased in 7 (22%), and remained unchanged in 2 (6%)."
+      },
+      "context": {
+        "location": "Results, Longitudinal changes in cfDNA and treatment response",
+        "text": "Among the 50 patients, 32 had paired cfDNA samples available for baseline and follow-up analysis."
+      }
+    },
+    {
+      "id": "41788987-cfdna-reduction-responders-vs-nonresponders",
+      "cohort": "p688-solanki-paired",
+      "endpoint": "Absolute post-treatment cfDNA reduction by clinical response",
+      "endpointDefinition": "Median absolute reduction in plasma cfDNA concentration (ng/mL) in clinical responders versus non-responders.",
+      "endpointType": "biomarker",
+      "population": "32 breast cancer patients with paired baseline and post-treatment cfDNA samples",
+      "analysisUnit": "patients",
+      "groupBasis": "observed-outcome",
+      "analysis": "secondary",
+      "kind": "continuous-summary",
+      "measure": "Absolute post-treatment cfDNA reduction",
+      "measureUnit": "ng/mL",
+      "nAnalysed": 32,
+      "groups": [
+        {
+          "group": "Responders",
+          "summary": { "statistic": "median", "value": 128.5 }
+        },
+        {
+          "group": "Non-responders",
+          "summary": { "statistic": "median", "value": 64.5 }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.284,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Mann-Whitney U"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12956535/",
+        "location": "Results, Longitudinal changes in cfDNA and treatment response",
+        "text": "The median absolute cfDNA reduction was greater among responders (128.5 ng/mL) compared to non-responders (64.5 ng/mL), though the difference was not statistically significant (p = 0.284, Mann–Whitney U test; Cliff’s Delta = 0.23)."
+      },
+      "context": {
+        "location": "Results, Longitudinal changes in cfDNA and treatment response",
+        "text": "Among the 50 patients, 32 had paired cfDNA samples available for baseline and follow-up analysis."
+      }
+    }
+  ]
+}

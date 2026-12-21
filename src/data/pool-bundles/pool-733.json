@@ -1,0 +1,225 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "733",
+  "wave": "90",
+  "entities": [
+    {
+      "id": "paper-wu-trop2-immune-exclusion-2026",
+      "kind": "paper",
+      "name": "TROP2/claudin program mediates immune exclusion to impede checkpoint blockade in breast cancer",
+      "aka": [],
+      "tldr": "High tumour TROP2 expression was associated with lower odds of treatment effect with pembrolizumab in two breast cancer patient cohorts, alongside preclinical evidence linking TROP2 to tight-junction immune exclusion.",
+      "summary": "Wu and colleagues investigated immune exclusion in triple-negative breast cancer using spatial transcriptomics of eight treatment-naïve biopsies, preclinical mouse models, and RNA sequencing from two breast cancer cohorts treated with pembrolizumab with or without chemotherapy. High pretreatment TROP2 expression was associated with lower odds of treatment effect in both patient cohorts, whereas EpCAM showed no significant association. Preclinical experiments linked TROP2 to claudin-7 tight-junction barriers limiting T-cell infiltration.",
+      "asOf": "2026-12-20",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13052784/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41932810/"
+        },
+        {
+          "label": "Journal for ImmunoTherapy of Cancer 2026",
+          "url": "https://doi.org/10.1136/jitc-2025-012265"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer",
+        "tnbc"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [
+        "trop2",
+        "pd1"
+      ],
+      "drugs": [
+        "pembrolizumab"
+      ],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [
+        "jitc"
+      ],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Journal for ImmunoTherapy of Cancer",
+      "year": 2026,
+      "doi": "10.1136/jitc-2025-012265",
+      "pmid": "41932810",
+      "authors": "Wu B, Thant W, Bitman E, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC13052784",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13052784/",
+        "accessed": "2026-12-20"
+      },
+      "paperType": "translational",
+      "studyRole": "primary-report",
+      "findings": [
+        "In Cohort 1 (GSE241876; pembrolizumab plus chemotherapy, bulk RNA-seq), high pretreatment TROP2 expression was negatively associated with tumour response (odds ratio 0.06, 95% CI 0.0 to 0.61).",
+        "In Cohort 2 (EGAD00001006608; pembrolizumab alone, pseudobulk RNA-seq), high pretreatment TROP2 expression was negatively associated with treatment effect (odds ratio 0.06, 95% CI 0.01 to 0.36); epithelial single-cell TROP2 expression gave an odds ratio of 0.15 (95% CI 0.02 to 0.84)."
+      ],
+      "whatItMeans": "These retrospective RNA-sequencing analyses support a hypothesis that high TROP2 expression marks breast tumours less likely to respond to anti-PD-1 therapy, but optimal cut-offs were chosen within small public cohorts without prospective clinical validation.",
+      "caveats": [
+        "Most of the paper consists of preclinical cell-line and mouse experiments; only the retrospective RNA-sequencing analyses of two published pembrolizumab-treated breast cancer cohorts (GSE241876 and EGAD00001006608) provide human clinical response estimates.",
+        "TROP2 cut-offs were chosen using the Youden index within each dataset, unadjusted logistic regression was used, and cohort sample sizes and exact p values were not printed in the results text.",
+        "In Cohort 2 (EGAD00001006608), treatment effect was defined by single-cell T-cell receptor clonotype expansion rather than clinical tumour regression."
+      ]
+    }
+  ],
+  "paperResults": {
+    "41932810": [
+      {
+        "id": "41932810-trop2-or-cohort1",
+        "cohort": "p733-wu-cohort1-gse241876",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "endpoint": "Treatment effect (partial or complete response vs stable or progressive disease)",
+        "endpointDefinition": "Non-responsive group includes progressive disease and stable disease, and responsive group includes partial responses and complete responses",
+        "endpointType": "surrogate",
+        "population": "Patients with breast cancer treated with pembrolizumab plus chemotherapy with pretreatment tumor bulk RNA-seq (Cohort 1, GSE241876)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "group": "High TROP2 expression (above Youden index cut-off)",
+        "referenceGroup": "Low TROP2 expression (at or below Youden index cut-off)",
+        "adjustment": "unadjusted",
+        "biomarker": "Pretreatment tumor TROP2 (TACSTD2) RNA expression (bulk RNA-seq)",
+        "estimate": 0.06,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0,
+          "upper": 0.61
+        },
+        "statedSignificance": "significant",
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13052784/",
+          "location": "Results (Figure 7A)",
+          "text": "We found that for both cohorts, high TROP2 expression was significantly negatively associated with treatment effect (OR for pembrolizumab plus chemotherapy Cohort 1: 0.06, 95% CI 0.0 to 0.61; OR for pembrolizumab alone Cohort 2: 0.06, 95% CI 0.01 to 0.36) (figure 7A)."
+        },
+        "context": {
+          "location": "Methods, Bioinformatic analysis",
+          "text": "For bulk RNA-seq analysis in GSE241876, the31 same edgeR-based methods as mentioned above for single cell were used to generate CPM expression matrix. For the calculation of ORs, samples were divided into two groups according to the CPM values of the gene. The OptimalCutpoints package was used to calculate the Youden index to determine the optimal cut-off value, and the logistic regression was then used to generate OR and 95% CI. Non-responsive group includes progressive disease and stable disease, and responsive group includes partial responses and complete responses."
+        }
+      },
+      {
+        "id": "41932810-trop2-or-cohort2",
+        "cohort": "p733-wu-cohort2-egad00001006608",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "endpoint": "Treatment effect (T-cell receptor clonotype expansion)",
+        "endpointDefinition": "T-cell receptor clonotype expansion or non-expansion categories were defined by the original paper through single-cell T-cell receptor sequencing",
+        "endpointType": "biomarker",
+        "population": "Patients with breast cancer treated with pembrolizumab alone with pretreatment tumor pseudobulk RNA-seq (Cohort 2, EGAD00001006608)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "group": "High TROP2 expression (above Youden index cut-off)",
+        "referenceGroup": "Low TROP2 expression (at or below Youden index cut-off)",
+        "adjustment": "unadjusted",
+        "biomarker": "Pretreatment tumor TROP2 (TACSTD2) RNA expression (pseudobulk RNA-seq)",
+        "estimate": 0.06,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.01,
+          "upper": 0.36
+        },
+        "statedSignificance": "significant",
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13052784/",
+          "location": "Results (Figure 7A)",
+          "text": "We found that for both cohorts, high TROP2 expression was significantly negatively associated with treatment effect (OR for pembrolizumab plus chemotherapy Cohort 1: 0.06, 95% CI 0.0 to 0.61; OR for pembrolizumab alone Cohort 2: 0.06, 95% CI 0.01 to 0.36) (figure 7A)."
+        },
+        "context": {
+          "location": "Methods, Bioinformatic analysis",
+          "text": "For single-cell data processing, original data were retrieved from European Genome-phenome Archive and Gene Expression Omnibus with data accession no. EGAD00001006608.30… For the calculation of ORs, samples were divided into two groups according to the CPM values of the gene. The OptimalCutpoints package was used to calculate the Youden index to determine the optimal cut-off value, and the logistic regression was then used to generate OR and 95% CI.… T-cell receptor clonotype expansion or non-expansion categories were defined by the original paper through single-cell T-cell receptor sequencing."
+        }
+      },
+      {
+        "id": "41932810-trop2-or-cohort2-epithelial",
+        "cohort": "p733-wu-cohort2-egad00001006608",
+        "kind": "relative-effect",
+        "measure": "odds-ratio",
+        "endpoint": "Treatment effect (T-cell receptor clonotype expansion)",
+        "endpointDefinition": "T-cell receptor clonotype expansion or non-expansion categories were defined by the original paper through single-cell T-cell receptor sequencing",
+        "endpointType": "biomarker",
+        "population": "Patients with breast cancer treated with pembrolizumab alone with pretreatment tumor epithelial single-cell RNA-seq (Cohort 2, EGAD00001006608)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "group": "High epithelial TROP2 expression (above Youden index cut-off)",
+        "referenceGroup": "Low epithelial TROP2 expression (at or below Youden index cut-off)",
+        "adjustment": "unadjusted",
+        "biomarker": "Pretreatment tumor epithelial TROP2 (TACSTD2) expression (scRNA-seq)",
+        "compartment": "tumour",
+        "estimate": 0.15,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 0.02,
+          "upper": 0.84
+        },
+        "statedSignificance": "significant",
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13052784/",
+          "location": "Results",
+          "text": "We also took advantage of Cohort 2 single-cell RNAseq (scRNAseq) data to demonstrate that TROP2 expression specifically among epithelial cells was negatively associated with treatment effect (OR: 0.15, 95% CI 0.02 to 0.84), while again EpCAM was not (online supplemental Figure S8A and B)."
+        },
+        "context": {
+          "location": "Methods, Bioinformatic analysis",
+          "text": "For single-cell data processing, original data were retrieved from European Genome-phenome Archive and Gene Expression Omnibus with data accession no. EGAD00001006608.30… For the calculation of ORs, samples were divided into two groups according to the CPM values of the gene. The OptimalCutpoints package was used to calculate the Youden index to determine the optimal cut-off value, and the logistic regression was then used to generate OR and 95% CI.… T-cell receptor clonotype expansion or non-expansion categories were defined by the original paper through single-cell T-cell receptor sequencing."
+        }
+      }
+    ]
+  },
+  "paperResultReviews": {
+    "41932810": {
+      "pmid": "41932810",
+      "reviewedBy": "Antigravity",
+      "groups": {
+        "High TROP2 expression (above Youden index cut-off)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "TROP2",
+          "evidence": "For the calculation of ORs, samples were divided into two groups according to the CPM values of the gene. The OptimalCutpoints package was used to calculate the Youden index to determine the optimal cut-off value, and the logistic regression was then used to generate OR and 95% CI."
+        },
+        "Low TROP2 expression (at or below Youden index cut-off)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "TROP2",
+          "evidence": "For the calculation of ORs, samples were divided into two groups according to the CPM values of the gene. The OptimalCutpoints package was used to calculate the Youden index to determine the optimal cut-off value, and the logistic regression was then used to generate OR and 95% CI."
+        },
+        "High epithelial TROP2 expression (above Youden index cut-off)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "TROP2",
+          "evidence": "We also took advantage of Cohort 2 single-cell RNAseq (scRNAseq) data to demonstrate that TROP2 expression specifically among epithelial cells was negatively associated with treatment effect (OR: 0.15, 95% CI 0.02 to 0.84), while again EpCAM was not (online supplemental Figure S8A and B)."
+        },
+        "Low epithelial TROP2 expression (at or below Youden index cut-off)": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "TROP2",
+          "evidence": "We also took advantage of Cohort 2 single-cell RNAseq (scRNAseq) data to demonstrate that TROP2 expression specifically among epithelial cells was negatively associated with treatment effect (OR: 0.15, 95% CI 0.02 to 0.84), while again EpCAM was not (online supplemental Figure S8A and B)."
+        }
+      },
+      "endpoints": {
+        "Treatment effect (partial or complete response vs stable or progressive disease)": {
+          "decision": "canonical",
+          "canonical": "orr",
+          "evidence": "Non-responsive group includes progressive disease and stable disease, and responsive group includes partial responses and complete responses."
+        }
+      }
+    }
+  }
+}

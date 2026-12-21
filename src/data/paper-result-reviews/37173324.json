@@ -1,0 +1,30 @@
+{
+  "pmid": "37173324",
+  "reviewedBy": "Codex",
+  "groups": {
+    "Genetic score plus mutation burden and checkpoint expression": {
+      "decision": "not-an-arm",
+      "note": "These are sets of model predictors."
+    },
+    "Mutation burden and checkpoint expression alone": {
+      "decision": "not-an-arm",
+      "note": "These are sets of model predictors."
+    },
+    "Top genetic risk decile": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "genetic risk"
+    },
+    "Bottom genetic risk decile": {
+      "decision": "characteristic",
+      "characteristic": "biomarker",
+      "biomarker": "genetic risk"
+    }
+  },
+  "endpoints": {
+    "Odds of melanoma": {
+      "decision": "none",
+      "note": "Case-control odds by risk score, not incident disease during follow-up."
+    }
+  }
+}

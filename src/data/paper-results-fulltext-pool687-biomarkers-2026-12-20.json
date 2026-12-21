@@ -1,0 +1,979 @@
+{
+  "39270646": [
+    {
+      "id": "39270646-vessels",
+      "cohort": "p687-autopsy",
+      "population": "Microscopic breast cancer deposits in rapid autopsy brain tissue",
+      "endpoint": "Spatial contact with brain vessels",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "kind": "stated-comparison",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12093277/",
+        "location": "Results",
+        "text": "We observed a tumor type-associated continuum of spatial engagement with the vasculature, and specifically, a notable presence of vessel-enwrapping cancer cells in the brain parenchyma from the two TNBC patients examined and a higher occurrence of vessel-touching cell clusters in that of the two HER2BC patients."
+      },
+      "groups": [
+        {
+          "group": "Triple-negative breast cancer"
+        },
+        {
+          "group": "HER2-positive breast cancer"
+        }
+      ],
+      "direction": "Vessel wrapping was prominent in triple-negative specimens and vessel-touching clusters were more frequent in HER2-positive specimens.",
+      "context": {
+        "location": "Results",
+        "text": "To explore the clinical relevance of our findings, we analyzed brain tissue specimens harboring microscopic metastatic foci obtained from rapid autopsy of two TNBC patients and two HER2BC patients (Table 1)."
+      }
+    },
+    {
+      "id": "39270646-microglia",
+      "cohort": "p687-surgery",
+      "population": "Surgically removed symptomatic brain metastases from breast cancer",
+      "endpoint": "Intermingling with microglia and macrophages",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "kind": "stated-comparison",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12093277/",
+        "location": "Results",
+        "text": "Although representing an advanced stage of brain colonization, these specimens showed a high degree of intermingling of cancer cells with IBA1+ microglia and macrophages in the TNBC cases (Figures 1F and S1F; Table S1) and a more segregated interaction in HER2BC cases, where large lesions manifested as aggregated carcinoma cell clusters lacking infiltrating microglia and macrophages (Figure 1C)."
+      },
+      "groups": [
+        {
+          "group": "Triple-negative breast cancer"
+        },
+        {
+          "group": "HER2-positive breast cancer"
+        }
+      ],
+      "direction": "More intermingling in triple-negative lesions and greater separation in HER2-positive lesions."
+    },
+    {
+      "id": "39270646-tnc",
+      "cohort": "p687-advanced",
+      "population": "Advanced breast cancer brain metastases in patient tissue",
+      "endpoint": "Tenascin C accumulation",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "kind": "stated-comparison",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12093277/",
+        "location": "Results",
+        "text": "Analysis of patient-derived advanced metastasis tissues also showed higher TNC accumulation in HER2BC lesions than in TNBC lesions (Figure 6C)."
+      },
+      "groups": [
+        {
+          "group": "Triple-negative breast cancer"
+        },
+        {
+          "group": "HER2-positive breast cancer"
+        }
+      ],
+      "direction": "Higher in HER2-positive lesions."
+    }
+  ],
+  "37173324": [
+    {
+      "id": "37173324-pics-renal",
+      "cohort": "p687-renal",
+      "population": "Clear cell renal carcinoma treated with immune checkpoint blockade",
+      "endpoint": "Polygenic immune checkpoint blockade score",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "kind": "stated-comparison",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10182072/",
+        "location": "Results",
+        "text": "In both cohorts, responders had significantly higher polygenic ICB scores (PICS) (Fig. 5A, B) and in ROC analysis the PICS achieved an area under the curve >0.7"
+      },
+      "groups": [
+        {
+          "group": "Responders"
+        },
+        {
+          "group": "Nonresponders"
+        }
+      ],
+      "direction": "Higher in responders. The reported area under the receiver operating characteristic curve exceeded 0.7.",
+      "nAnalysed": 68,
+      "context": {
+        "location": "Methods",
+        "text": "The final immunotherapy cohort consisted of 68 clear cell renal carcinoma, 279 melanoma and 34 non-small-cell lung cancer patients."
+      }
+    },
+    {
+      "id": "37173324-pics-lung",
+      "cohort": "p687-lung",
+      "population": "Non-small cell lung cancer treated with immune checkpoint blockade",
+      "endpoint": "Polygenic immune checkpoint blockade score",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "kind": "stated-comparison",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10182072/",
+        "location": "Results",
+        "text": "In both cohorts, responders had significantly higher polygenic ICB scores (PICS) (Fig. 5A, B) and in ROC analysis the PICS achieved an area under the curve >0.7"
+      },
+      "groups": [
+        {
+          "group": "Responders"
+        },
+        {
+          "group": "Nonresponders"
+        }
+      ],
+      "direction": "Higher in responders. The reported area under the receiver operating characteristic curve exceeded 0.7.",
+      "nAnalysed": 34,
+      "context": {
+        "location": "Methods",
+        "text": "The final immunotherapy cohort consisted of 68 clear cell renal carcinoma, 279 melanoma and 34 non-small-cell lung cancer patients."
+      }
+    },
+    {
+      "id": "37173324-variants",
+      "cohort": "p687-mel",
+      "population": "Four melanoma cohorts receiving checkpoint inhibitors",
+      "endpoint": "Association of individual inherited variants with checkpoint blockade response",
+      "endpointType": "biomarker",
+      "groupBasis": "observed-outcome",
+      "kind": "stated-comparison",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10182072/",
+        "location": "Results",
+        "text": "No individual eQTLs were significantly associated with ICB response after multiple testing correction (Supplementary Data 15)."
+      },
+      "groups": [
+        {
+          "group": "Responders"
+        },
+        {
+          "group": "Nonresponders"
+        }
+      ],
+      "direction": "No individual association reached significance after correction for multiple testing.",
+      "context": {
+        "location": "Results",
+        "text": "We conducted meta-analysis with METAL64 using the four melanoma ICB cohorts to evaluate SNP associations with ICB response."
+      }
+    },
+    {
+      "id": "37173324-variance",
+      "cohort": "p687-pics",
+      "population": "Checkpoint blockade cohorts with tumour mutation burden and immune checkpoint expression data",
+      "endpoint": "Variance explained in checkpoint blockade response",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "kind": "comparison-test",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10182072/",
+        "location": "Results",
+        "text": "Models that used PICS together with TMB and immune checkpoint gene expression had significantly higher variance explained compared to TMB and immune checkpoint gene expression alone (anova p < 0.007; Supplementary Fig."
+      },
+      "groups": [
+        "Genetic score plus mutation burden and checkpoint expression",
+        "Mutation burden and checkpoint expression alone"
+      ],
+      "direction": "Higher with the genetic score",
+      "hypothesisTest": {
+        "pValue": 0.007,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "37173324-melanoma-risk",
+      "cohort": "p687-risk",
+      "population": "MD Anderson melanoma cases and controls",
+      "endpoint": "Odds of melanoma",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "stated-comparison",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10182072/",
+        "location": "Results",
+        "text": "3A), but the odds of melanoma were significantly different in the top and bottom 10th quantile in the validation cohort"
+      },
+      "groups": [
+        {
+          "group": "Top genetic risk decile"
+        },
+        {
+          "group": "Bottom genetic risk decile"
+        }
+      ],
+      "direction": "The authors reported significantly different odds between the extreme deciles.",
+      "context": {
+        "location": "Results",
+        "text": "We validated the melanoma PRS in 3029 melanoma cases and controls from UT MD Anderson69."
+      }
+    }
+  ],
+  "36859416": [
+    {
+      "id": "36859416-cdk2-pfs",
+      "cohort": "p687-cdk2",
+      "population": "Advanced HR-positive, HER2-negative breast cancer on endocrine therapy with a CDK4/6 inhibitor, CDK-Validation-2 plasma tumour fraction at least 3%",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "location": "Results",
+        "text": "With a median follow-up of 12.3 months, the RB-LOH signature was significantly associated with worse PFS when evaluated as a continuous variable (hazard ratio=1.42 [1.03–1.96], p = 0.032), and using the previously defined cutoffs (i.e., tertiles) derived from the CDK-Validation-1 cohort"
+      },
+      "measure": "hazard-ratio",
+      "group": "Higher RB-LOH score",
+      "referenceGroup": "Lower RB-LOH score",
+      "estimate": 1.42,
+      "timeOrigin": "start-of-treatment",
+      "hypothesisTest": {
+        "pValue": 0.032,
+        "relation": "equal"
+      },
+      "nAnalysed": 65,
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 12.3
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.03,
+        "upper": 1.96
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Number of patients | 124 | 87 | 121 | 65"
+      }
+    },
+    {
+      "id": "36859416-low-pfs",
+      "cohort": "p687-low",
+      "population": "Advanced HR-positive, HER2-negative breast cancer on endocrine therapy with a CDK4/6 inhibitor, Plasma tumour fraction 3% to 10%",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "location": "Results",
+        "text": "Like the overall population, we observed a statistically significant association with both clinical endpoints (PFS: hazard ratio = 1.32, p = 0.023; OS: Hazard ratio = 1.54, p = 0.011), suggesting that our approach can work in patients with low TF (3–10%)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Higher RB-LOH score",
+      "referenceGroup": "Lower RB-LOH score",
+      "estimate": 1.32,
+      "timeOrigin": "start-of-treatment",
+      "hypothesisTest": {
+        "pValue": 0.023,
+        "relation": "equal"
+      },
+      "nAnalysed": 71,
+      "context": {
+        "location": "Results",
+        "text": "Moreover, we evaluated if the ctDNA-based RB-LOH was significantly associated with PFS and OS in 71 patients with a TF 3–10% before starting endocrine therapy in combination with a CDK4/6 inhibitor."
+      }
+    },
+    {
+      "id": "36859416-low-os",
+      "cohort": "p687-low",
+      "population": "Advanced HR-positive, HER2-negative breast cancer on endocrine therapy with a CDK4/6 inhibitor, Plasma tumour fraction 3% to 10%",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "location": "Results",
+        "text": "Like the overall population, we observed a statistically significant association with both clinical endpoints (PFS: hazard ratio = 1.32, p = 0.023; OS: Hazard ratio = 1.54, p = 0.011), suggesting that our approach can work in patients with low TF (3–10%)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Higher RB-LOH score",
+      "referenceGroup": "Lower RB-LOH score",
+      "estimate": 1.54,
+      "timeOrigin": "start-of-treatment",
+      "hypothesisTest": {
+        "pValue": 0.011,
+        "relation": "equal"
+      },
+      "nAnalysed": 71,
+      "context": {
+        "location": "Results",
+        "text": "Moreover, we evaluated if the ctDNA-based RB-LOH was significantly associated with PFS and OS in 71 patients with a TF 3–10% before starting endocrine therapy in combination with a CDK4/6 inhibitor."
+      }
+    },
+    {
+      "id": "36859416-msk-pfs",
+      "cohort": "p687-msk",
+      "population": "Advanced HR-positive, HER2-negative breast cancer on endocrine therapy with a CDK4/6 inhibitor, MSK tissue",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "location": "Results",
+        "text": "With a median follow-up of 71.0 months, the RB-LOH signature was significantly associated with PFS (hazard ratio = 1.41, 95% CI 1.21–1.64, p < 0.001)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Higher RB-LOH score",
+      "referenceGroup": "Lower RB-LOH score",
+      "estimate": 1.41,
+      "timeOrigin": "start-of-treatment",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "nAnalysed": 381,
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 71
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.21,
+        "upper": 1.64
+      },
+      "context": {
+        "location": "Results",
+        "text": "To provide more evidence of the prognostic value of the RB-LOH signature, we evaluated publicly available data from an independent cohort of 381 patients with advanced HR+/HER2- breast cancer treated with endocrine therapy and a CDK4/6 inhibitor at the Memorial Sloan Kettering Cancer Center (MSK)26."
+      }
+    },
+    {
+      "id": "36859416-msk-year-pfs",
+      "cohort": "p687-msk-year",
+      "population": "Advanced HR-positive, HER2-negative breast cancer on endocrine therapy with a CDK4/6 inhibitor, MSK tissue within one year of treatment",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "location": "Results",
+        "text": "Similar results were obtained in the subset of 223 patients where the MSK-IMPACT assay was performed in biopsies taken within 1 year of starting therapy (PFS hazard ratio = 1.61, 95% CI 1.32–1.96, p < 0.001)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Higher RB-LOH score",
+      "referenceGroup": "Lower RB-LOH score",
+      "estimate": 1.61,
+      "timeOrigin": "start-of-treatment",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "nAnalysed": 223,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.32,
+        "upper": 1.96
+      }
+    },
+    {
+      "id": "36859416-combined-pfs",
+      "cohort": "p687-combined",
+      "population": "Advanced HR-positive, HER2-negative breast cancer on endocrine therapy with a CDK4/6 inhibitor, Combined plasma cohorts",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "location": "Results",
+        "text": "Cluster 3, which has the highest ctDNA-based RB-LOH signature score (p < 0.001; Supplemental Fig. S21), was significantly associated with worse PFS and OS compared to Cluster 1 (PFS hazard ratio = 4.76, 2.29–9.91, p < 0.001; OS hazard ratio = 5.21, 1.68–16.19, p < 0.001)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cluster 3",
+      "referenceGroup": "Cluster 1",
+      "estimate": 4.76,
+      "timeOrigin": "start-of-treatment",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.29,
+        "upper": 9.91
+      },
+      "context": {
+        "location": "Results",
+        "text": "Next, we evaluated the prognostic value of the 4 ctDNA-based tumor groups in the CDK-Validation 1 and 2 cohorts combined (n = 152)."
+      }
+    },
+    {
+      "id": "36859416-combined-os",
+      "cohort": "p687-combined",
+      "population": "Advanced HR-positive, HER2-negative breast cancer on endocrine therapy with a CDK4/6 inhibitor, Combined plasma cohorts",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "location": "Results",
+        "text": "Cluster 3, which has the highest ctDNA-based RB-LOH signature score (p < 0.001; Supplemental Fig. S21), was significantly associated with worse PFS and OS compared to Cluster 1 (PFS hazard ratio = 4.76, 2.29–9.91, p < 0.001; OS hazard ratio = 5.21, 1.68–16.19, p < 0.001)"
+      },
+      "measure": "hazard-ratio",
+      "group": "Cluster 3",
+      "referenceGroup": "Cluster 1",
+      "estimate": 5.21,
+      "timeOrigin": "start-of-treatment",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.68,
+        "upper": 16.19
+      },
+      "context": {
+        "location": "Results",
+        "text": "Next, we evaluated the prognostic value of the 4 ctDNA-based tumor groups in the CDK-Validation 1 and 2 cohorts combined (n = 152)."
+      }
+    },
+    {
+      "id": "36859416-median-pfs",
+      "cohort": "p687-combined",
+      "population": "Advanced HR-positive, HER2-negative breast cancer on endocrine therapy with a CDK4/6 inhibitor, combined plasma cohorts",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "location": "Results",
+        "text": "Compared to Cluster 1 (median PFS = 18.3 months), Clusters 2, 3 and 4 were found significantly associated with worse PFS (median PFS of 10.2, 2.9, and 6.4 months, respectively)."
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 152,
+      "groups": [
+        {
+          "group": "Cluster 1",
+          "median": 18.3
+        },
+        {
+          "group": "Cluster 2",
+          "median": 10.2
+        },
+        {
+          "group": "Cluster 3",
+          "median": 2.9
+        },
+        {
+          "group": "Cluster 4",
+          "median": 6.4
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Next, we evaluated the prognostic value of the 4 ctDNA-based tumor groups in the CDK-Validation 1 and 2 cohorts combined (n = 152)."
+      }
+    },
+    {
+      "id": "36859416-median-os",
+      "cohort": "p687-combined",
+      "population": "Advanced HR-positive, HER2-negative breast cancer on endocrine therapy with a CDK4/6 inhibitor, combined plasma cohorts",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "location": "Results",
+        "text": "Median OS was not reached for Cluster 1 and 2, while median OS were 16.8 and 17.8 months for Clusters 3 and 4, respectively."
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 152,
+      "groups": [
+        {
+          "group": "Cluster 1",
+          "median": "not-reached"
+        },
+        {
+          "group": "Cluster 2",
+          "median": "not-reached"
+        },
+        {
+          "group": "Cluster 3",
+          "median": 16.8
+        },
+        {
+          "group": "Cluster 4",
+          "median": 17.8
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "Next, we evaluated the prognostic value of the 4 ctDNA-based tumor groups in the CDK-Validation 1 and 2 cohorts combined (n = 152)."
+      }
+    },
+    {
+      "id": "36859416-orr",
+      "cohort": "p687-combined",
+      "population": "Advanced HR-positive, HER2-negative breast cancer on endocrine therapy with a CDK4/6 inhibitor, plasma DNA clusters",
+      "endpoint": "Overall response rate",
+      "endpointType": "surrogate",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "location": "Results",
+        "text": "Regarding the relationship between clusters 1–4 and treatment response, we observed an overall response rate (ORR) of 52.7%, 34.0%, 7.1% and 16.7% in Cluster 1, Cluster 2, Cluster 3 and Cluster 4, respectively (p < 0.001)."
+      },
+      "assessment": "Response during combination treatment",
+      "groups": [
+        {
+          "group": "Cluster 1",
+          "percent": 52.7
+        },
+        {
+          "group": "Cluster 2",
+          "percent": 34
+        },
+        {
+          "group": "Cluster 3",
+          "percent": 7.1
+        },
+        {
+          "group": "Cluster 4",
+          "percent": 16.7
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "36859416-sensitivity",
+      "cohort": "p687-combined",
+      "population": "Advanced HR-positive, HER2-negative breast cancer on endocrine therapy with a CDK4/6 inhibitor, plasma DNA clusters",
+      "endpoint": "Prior endocrine sensitivity",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "location": "Results",
+        "text": "Regarding the relationship between cluster 1–4 and prior endocrine sensitivity, this was observed in 91.7%, 80.0%, 57.1%, and 55.6% in Cluster 1, Cluster 2, Cluster 3 and Cluster 4, respectively (p = 0.004)"
+      },
+      "assessment": "Prior endocrine therapy",
+      "groups": [
+        {
+          "group": "Cluster 1",
+          "percent": 91.7
+        },
+        {
+          "group": "Cluster 2",
+          "percent": 80
+        },
+        {
+          "group": "Cluster 3",
+          "percent": 57.1
+        },
+        {
+          "group": "Cluster 4",
+          "percent": 55.6
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.004,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "36859416-segment-61",
+      "cohort": "p687-cdk1",
+      "population": "Advanced HR-positive, HER2-negative breast cancer on endocrine therapy with a CDK4/6 inhibitor, CDK-Validation-1",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "comparison-test",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "location": "Results",
+        "text": "Indeed, the ctDNA signal of the individual 13q14.2 segment was not significantly associated with PFS (p = 0.061) but was significantly associated with better OS (p = 0.020), while the RB-LOH signature was strongly associated with PFS and OS in patients with advanced HR+/HER2-negative breast cancer treated with CDK4/6 inhibitors."
+      },
+      "groups": [
+        "Higher individual 13q14.2 signal",
+        "Lower individual 13q14.2 signal"
+      ],
+      "direction": "No statistically significant association",
+      "hypothesisTest": {
+        "pValue": 0.061,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 87,
+      "context": {
+        "location": "Table 2",
+        "text": "Number of patients | 124 | 87 | 121 | 65"
+      }
+    },
+    {
+      "id": "36859416-segment-20",
+      "cohort": "p687-cdk1",
+      "population": "Advanced HR-positive, HER2-negative breast cancer on endocrine therapy with a CDK4/6 inhibitor, CDK-Validation-1",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "comparison-test",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "location": "Results",
+        "text": "Indeed, the ctDNA signal of the individual 13q14.2 segment was not significantly associated with PFS (p = 0.061) but was significantly associated with better OS (p = 0.020), while the RB-LOH signature was strongly associated with PFS and OS in patients with advanced HR+/HER2-negative breast cancer treated with CDK4/6 inhibitors."
+      },
+      "groups": [
+        "Higher individual 13q14.2 signal",
+        "Lower individual 13q14.2 signal"
+      ],
+      "direction": "Associated with better survival",
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 87,
+      "context": {
+        "location": "Table 2",
+        "text": "Number of patients | 124 | 87 | 121 | 65"
+      }
+    },
+    {
+      "id": "36859416-rb",
+      "cohort": "p687-paired",
+      "population": "Advanced HR-positive, HER2-negative breast cancer on endocrine therapy with a CDK4/6 inhibitor, paired plasma samples",
+      "endpoint": "RB-LOH signature",
+      "endpointType": "biomarker",
+      "groupBasis": "repeated-measurement",
+      "kind": "stated-comparison",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "location": "Results",
+        "text": "As might be expected, enrichment of signatures tracking non-luminal/proliferation-related biological processes (e.g., RB-LOH) and luminal A-related biological processes were found significantly increased and decreased, respectively, in post-treatment samples compared to pre-treatment samples"
+      },
+      "groups": [
+        {
+          "group": "Before treatment"
+        },
+        {
+          "group": "After treatment"
+        }
+      ],
+      "direction": "Higher after treatment",
+      "nAnalysed": 7,
+      "context": {
+        "location": "Results",
+        "text": "Of note, TF did not significantly change between the two timepoints across the 7 patients"
+      }
+    },
+    {
+      "id": "36859416-luminal",
+      "cohort": "p687-paired",
+      "population": "Advanced HR-positive, HER2-negative breast cancer on endocrine therapy with a CDK4/6 inhibitor, paired plasma samples",
+      "endpoint": "Luminal A signature",
+      "endpointType": "biomarker",
+      "groupBasis": "repeated-measurement",
+      "kind": "stated-comparison",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "location": "Results",
+        "text": "As might be expected, enrichment of signatures tracking non-luminal/proliferation-related biological processes (e.g., RB-LOH) and luminal A-related biological processes were found significantly increased and decreased, respectively, in post-treatment samples compared to pre-treatment samples"
+      },
+      "groups": [
+        {
+          "group": "Before treatment"
+        },
+        {
+          "group": "After treatment"
+        }
+      ],
+      "direction": "Lower after treatment",
+      "nAnalysed": 7,
+      "context": {
+        "location": "Results",
+        "text": "Of note, TF did not significantly change between the two timepoints across the 7 patients"
+      }
+    },
+    {
+      "id": "36859416-fraction",
+      "cohort": "p687-paired",
+      "population": "Advanced HR-positive, HER2-negative breast cancer on endocrine therapy with a CDK4/6 inhibitor, paired plasma samples",
+      "endpoint": "Plasma tumour fraction",
+      "endpointType": "biomarker",
+      "groupBasis": "repeated-measurement",
+      "kind": "stated-comparison",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "location": "Results",
+        "text": "Of note, TF did not significantly change between the two timepoints across the 7 patients"
+      },
+      "groups": [
+        {
+          "group": "Before treatment"
+        },
+        {
+          "group": "After treatment"
+        }
+      ],
+      "direction": "No significant change after treatment",
+      "nAnalysed": 7
+    },
+    {
+      "id": "36859416-er",
+      "cohort": "p687-plasma",
+      "population": "Advanced breast cancer with tissue receptor status",
+      "endpoint": "Luminal signature enrichment",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "kind": "comparison-test",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "location": "Results",
+        "text": "As expected, ctDNA-based signatures tracking luminal biological processes (e.g., luminal_cluster_signature18 and GSEA_Median_GP7_Estrogen_signaling19) were found enriched in ER-positive (ER+) disease (p < 0.001; false discovery rate [FDR] < 1%; highest AUC = 0.77) compared to ER-negative disease."
+      },
+      "groups": [
+        "Oestrogen receptor positive",
+        "Oestrogen receptor negative"
+      ],
+      "direction": "Higher in receptor-positive disease",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "36859416-her2",
+      "cohort": "p687-plasma",
+      "population": "Advanced breast cancer with tissue receptor status",
+      "endpoint": "HER2 signature enrichment",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "kind": "comparison-test",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "location": "Results",
+        "text": "Similarly, ctDNA-based signatures tracking HER2 expression or amplification (e.g., HER2-signature15 and HER2-amplified-HER2-amplicon18) were found significantly enriched (p < 0.001; FDR < 1%; highest AUC = 0.72) in HER2+ disease compared to HER2- disease"
+      },
+      "groups": [
+        "HER2 positive",
+        "HER2 negative"
+      ],
+      "direction": "Higher in receptor-positive disease",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "36859416-tissue-165",
+      "cohort": "p687-pam",
+      "population": "Advanced breast cancer with paired plasma and tissue profiling",
+      "endpoint": "PAM50 non-luminal subtype",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "location": "Results",
+        "text": "As expected, Cluster 3 was enriched for tumors with a PAM50 non-luminal subtype (i.e., HER2-enriched or Basal-like) compared to the other clusters (85.7% versus 25%, p < 0.001)"
+      },
+      "assessment": "Tumour tissue profiling",
+      "groups": [
+        {
+          "group": "Cluster 3",
+          "percent": 85.7
+        },
+        {
+          "group": "Other clusters",
+          "percent": 25
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "36859416-tissue-169",
+      "cohort": "p687-pam",
+      "population": "Advanced breast cancer with paired plasma and tissue profiling",
+      "endpoint": "PAM50 luminal B subtype",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "location": "Results",
+        "text": "In addition, we observed that Cluster 2B was enriched for PAM50 Luminal B tumors compared to Cluster 2A (53.3% versus 18.8%, p = 0.044)."
+      },
+      "assessment": "Tumour tissue profiling",
+      "groups": [
+        {
+          "group": "Cluster 2B",
+          "percent": 53.3
+        },
+        {
+          "group": "Cluster 2A",
+          "percent": 18.8
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.044,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "36859416-tissue-194",
+      "cohort": "p687-metabric",
+      "population": "METABRIC breast tumour tissue",
+      "endpoint": "PAM50 non-luminal subtype",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "location": "Results",
+        "text": "Concordant with this finding, the PAM50 non-luminal subtypes in the METABRIC cohort were enriched in Cluster 3 compared to the other clusters (79.6% versus 11.6%, p < 0.001)"
+      },
+      "assessment": "Tumour tissue profiling",
+      "groups": [
+        {
+          "group": "Cluster 3",
+          "percent": 79.6
+        },
+        {
+          "group": "Other clusters",
+          "percent": 11.6
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "36859416-tissue-196",
+      "cohort": "p687-metabric",
+      "population": "METABRIC breast tumour tissue",
+      "endpoint": "Somatic TP53 mutation",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "location": "Results",
+        "text": "In addition, TP53 somatic mutations in METABRIC were also enriched in Cluster 3 compared to the other clusters (80.7% versus 51.2%, p < 0.001)"
+      },
+      "assessment": "Tumour tissue profiling",
+      "groups": [
+        {
+          "group": "Cluster 3",
+          "percent": 80.7
+        },
+        {
+          "group": "Other clusters",
+          "percent": 51.2
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "36859416-proliferation",
+      "cohort": "p687-rna",
+      "population": "Advanced HR-positive, HER2-negative breast cancer on endocrine therapy with a CDK4/6 inhibitor, paired tissue RNA samples",
+      "endpoint": "Proliferation signature",
+      "endpointType": "biomarker",
+      "groupBasis": "repeated-measurement",
+      "kind": "stated-comparison",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "location": "Results",
+        "text": "Specifically, PAM50 Luminal A and proliferation signatures were found significantly decreased and increased, respectively, in tumor tissue progressing to endocrine therapy and CDK4/6 inhibition."
+      },
+      "groups": [
+        {
+          "group": "Before treatment"
+        },
+        {
+          "group": "At progression"
+        }
+      ],
+      "direction": "Higher at progression",
+      "nAnalysed": 18,
+      "context": {
+        "location": "Results",
+        "text": "These biological changes identified in ctDNA are concordant with similar biological changes identified across 18 patients with paired tumor-based RNA expression before and at progression to endocrine therapy and a CDK4/6 inhibitor"
+      }
+    },
+    {
+      "id": "36859416-luminal-a",
+      "cohort": "p687-rna",
+      "population": "Advanced HR-positive, HER2-negative breast cancer on endocrine therapy with a CDK4/6 inhibitor, paired tissue RNA samples",
+      "endpoint": "PAM50 luminal A signature",
+      "endpointType": "biomarker",
+      "groupBasis": "repeated-measurement",
+      "kind": "stated-comparison",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977734/",
+        "location": "Results",
+        "text": "Specifically, PAM50 Luminal A and proliferation signatures were found significantly decreased and increased, respectively, in tumor tissue progressing to endocrine therapy and CDK4/6 inhibition."
+      },
+      "groups": [
+        {
+          "group": "Before treatment"
+        },
+        {
+          "group": "At progression"
+        }
+      ],
+      "direction": "Lower at progression",
+      "nAnalysed": 18,
+      "context": {
+        "location": "Results",
+        "text": "These biological changes identified in ctDNA are concordant with similar biological changes identified across 18 patients with paired tumor-based RNA expression before and at progression to endocrine therapy and a CDK4/6 inhibitor"
+      }
+    }
+  ]
+}

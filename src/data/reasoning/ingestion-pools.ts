@@ -511,3 +511,4 @@ import { pool682 } from "./ingestion-backfill-pool682-breast-mri-2026-12-20"; in
 import { pool683 } from "./ingestion-backfill-pool683-pdac-case-2026-12-20"; ingestionPools.push(pool683);
 import { pool685 } from "./ingestion-backfill-pool685-neoantigens-2026-12-20"; ingestionPools.push(pool685);
 import { pool686 } from "./ingestion-backfill-pool686-brca-immunogenicity-2026-12-20"; ingestionPools.push(pool686);
+import { pool687 } from "./ingestion-backfill-pool687-biomarkers-2026-12-20"; ingestionPools.push(pool687);

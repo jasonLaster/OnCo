@@ -543,3 +543,4 @@ import { pool724 } from "./ingestion-backfill-pool724-metabolism-2026-12-20"; in
 import { pool722 } from "./ingestion-backfill-pool722-hcc-2026-12-20"; ingestionPools.push(pool722);
 import { pool725 } from "./ingestion-backfill-pool725-glioblastoma-breast-2026-12-20"; ingestionPools.push(pool725);
 import { pool726 } from "./ingestion-backfill-pool726-breast-lymphoma-2026-12-20"; ingestionPools.push(pool726);
+import { pool729 } from "./ingestion-backfill-pool729-ecotyper-2026-12-20"; ingestionPools.push(pool729);

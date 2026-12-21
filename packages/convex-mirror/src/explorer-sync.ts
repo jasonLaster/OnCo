@@ -13,6 +13,8 @@ import { parseArgs } from "node:util";
 import type { ArgumentGraph, AssumptionRef, AssumptionStatus, Claim, ModelInput } from "../../../src/lib/reasoning/argument";
 import { STRATEGY_COMPONENTS } from "../../../src/lib/reasoning/intervention";
 import { dimensionLabel, dimensionValueLabel } from "../../../src/lib/reasoning/reasoning-labels";
+import { compileDecisionReport } from "../../../src/lib/reasoning/decision-report-schema";
+import { verifyDecisionNarrative } from "../../../src/lib/reasoning/decision-report-verify";
 import { canonical } from "../convex/lib/canonical.js";
 import { COLLECTIONS } from "../convex/lib/collections.js";
 import {
@@ -2135,6 +2137,135 @@ export async function buildCorpusInMemory() {
     nonZeroNewestMap,
   };
 
+  // 4c. Precomputed Decision Reports & Compiled Option Cards (all 77 models + 837 cards)
+  const { DECISION_REPORT_NARRATIVES } = await import("../../../src/data/reasoning/reports");
+  const { compiledToolConfig, COMPILED_MODEL_IDS } = await import("../../../src/lib/compiled-decision-tools");
+  const argGraph = reasoning.argumentGraph();
+  const modelToSlice = new Map<string, string>();
+  for (const [sId, data] of reasoning.namedSlices) {
+    for (const d of data.decisions ?? []) modelToSlice.set(d.id, sId);
+  }
+  const configForModel = (modelId: string) => {
+    const direct = compiledToolConfig(modelId);
+    if (direct) return direct;
+    for (const id of COMPILED_MODEL_IDS) {
+      const cfg = compiledToolConfig(id);
+      if (cfg?.models?.includes(modelId)) return cfg;
+    }
+    return undefined;
+  };
+
+  type ExplorerDecisionDoc = {
+    decisionId: string;
+    sliceId: string;
+    cancer: string;
+    title: string;
+    questionTitle: string;
+    narrativeStatus: string;
+    comparabilityMode: string;
+    optionCount: number;
+    headToHeadCount: number;
+    incomparableCount: number;
+    evidenceDigest: string;
+    searchText: string;
+    sha256: string;
+    payloadJson: string;
+  };
+  type ExplorerDecisionCardDoc = {
+    cardKey: string;
+    decisionId: string;
+    optionId: string;
+    sliceId: string;
+    label: string;
+    shortName: string;
+    tier: string;
+    tierDisplay: string;
+    studyLabel: string;
+    comparisonLabel: string;
+    searchText: string;
+    sha256: string;
+    payloadJson: string;
+  };
+
+  const decisionDocs: ExplorerDecisionDoc[] = [];
+  const decisionCardDocs: ExplorerDecisionCardDoc[] = [];
+
+  for (const model of reasoning.decisionModels) {
+    const sId = modelToSlice.get(model.id) ?? "unassigned";
+    const narrative = DECISION_REPORT_NARRATIVES[model.id];
+    if (narrative) {
+      const issues = verifyDecisionNarrative(argGraph, model, narrative);
+      if (issues.length > 0) {
+        throw new Error(`Decision report narrative verification failed for ${model.id}: ${JSON.stringify(issues)}`);
+      }
+    }
+    const compiled = compileDecisionReport(argGraph, model, sId, configForModel(model.id), narrative);
+    const { cards, ...reportMeta } = compiled;
+    const reportPayload = {
+      ...reportMeta,
+      cardOrder: cards.map(c => c.optionId),
+    };
+    const payloadJson = JSON.stringify(reportPayload);
+    const decDocBase = {
+      decisionId: compiled.decisionId,
+      sliceId: compiled.sliceId,
+      cancer: compiled.cancer,
+      title: compiled.title,
+      questionTitle: compiled.questionTitle,
+      narrativeStatus: compiled.narrativeStatus,
+      comparabilityMode: compiled.comparabilityMode,
+      optionCount: compiled.optionCount,
+      headToHeadCount: compiled.headToHeadCount,
+      incomparableCount: compiled.incomparableCount,
+      evidenceDigest: compiled.evidenceDigest,
+      searchText: cleanText(
+        [
+          compiled.decisionId,
+          compiled.sliceId,
+          compiled.cancer,
+          compiled.title,
+          compiled.questionTitle,
+          compiled.situationText,
+          ...cards.map(c => `${c.shortName} ${c.studyLabel}`),
+        ],
+        3500,
+      ),
+      payloadJson,
+    };
+    decisionDocs.push({ ...decDocBase, sha256: sha256Hex(canonical(decDocBase)) });
+
+    for (const card of cards) {
+      const cardJson = JSON.stringify(card);
+      const cardBase = {
+        cardKey: card.cardKey,
+        decisionId: card.decisionId,
+        optionId: card.optionId,
+        sliceId: card.sliceId,
+        label: card.label,
+        shortName: card.shortName,
+        tier: card.tier,
+        tierDisplay: card.tierDisplay,
+        studyLabel: card.studyLabel,
+        comparisonLabel: card.comparisonLabel,
+        searchText: cleanText(
+          [
+            card.cardKey,
+            card.shortName,
+            card.label,
+            card.studyLabel,
+            card.comparisonLabel,
+            card.cardSummary.text,
+            ...card.intervention,
+            ...card.claims.map(c => c.id),
+          ],
+          3000,
+        ),
+        payloadJson: cardJson,
+      };
+      decisionCardDocs.push({ ...cardBase, sha256: sha256Hex(canonical(cardBase)) });
+    }
+  }
+
   const stats: Record<string, unknown> = {
     commit,
     syncedAt: new Date().toISOString(),
@@ -2175,6 +2306,8 @@ export async function buildCorpusInMemory() {
     evidenceRows,
     evidenceIndex,
     claimDocs,
+    decisionDocs,
+    decisionCardDocs,
     stats,
   };
 }
@@ -2348,6 +2481,59 @@ async function cmdSync(opts: {
   console.log(
     `[catalog] claims index synced in ${((performance.now() - tClaims) / 1000).toFixed(1)}s ` +
       `(inserted=${claimsInserted}, updated=${claimsUpdated}, pruned=${claimsPruned})`,
+  );
+
+  // 4c. Precomputed Decision Reports & Compiled Option Cards (incremental by sha256)
+  const tDec = performance.now();
+  const existingDecRows = await fetchAllPages<{ decisionId: string; sha256: string }>(
+    mirror,
+    "explorerDecisionHashes",
+    500,
+  );
+  const existingDecs = new Map(existingDecRows.map(r => [r.decisionId, r.sha256]));
+  const desiredDecIds = new Set(corpus.decisionDocs.map(d => d.decisionId));
+  const decsToUpsert = corpus.decisionDocs.filter(d => existingDecs.get(d.decisionId) !== d.sha256);
+  const decsStale = [...existingDecs.keys()].filter(k => !desiredDecIds.has(k)).sort();
+
+  let decsInserted = 0;
+  let decsUpdated = 0;
+  for (const batch of byteBatches(decsToUpsert, 30, 750_000)) {
+    const res = await mirror<{ inserted: number; updated: number }>("explorerUpsertDecisions", { entries: batch });
+    decsInserted += res.inserted;
+    decsUpdated += res.updated;
+  }
+  let decsPruned = 0;
+  for (const batch of byteBatches(decsStale, 100, 200_000)) {
+    const res = await mirror<{ deleted: number }>("explorerPruneDecisions", { decisionIds: batch });
+    decsPruned += res.deleted;
+  }
+
+  const existingCardRows = await fetchAllPages<{ cardKey: string; sha256: string }>(
+    mirror,
+    "explorerDecisionCardHashes",
+    1000,
+  );
+  const existingCards = new Map(existingCardRows.map(r => [r.cardKey, r.sha256]));
+  const desiredCardKeys = new Set(corpus.decisionCardDocs.map(c => c.cardKey));
+  const cardsToUpsert = corpus.decisionCardDocs.filter(c => existingCards.get(c.cardKey) !== c.sha256);
+  const cardsStale = [...existingCards.keys()].filter(k => !desiredCardKeys.has(k)).sort();
+
+  let cardsInserted = 0;
+  let cardsUpdated = 0;
+  await mapPool(byteBatches(cardsToUpsert, 60, 750_000), opts.workers, async batch => {
+    const res = await mirror<{ inserted: number; updated: number }>("explorerUpsertDecisionCards", { entries: batch });
+    cardsInserted += res.inserted;
+    cardsUpdated += res.updated;
+  });
+  let cardsPruned = 0;
+  for (const batch of byteBatches(cardsStale, 150, 200_000)) {
+    const res = await mirror<{ deleted: number }>("explorerPruneDecisionCards", { cardKeys: batch });
+    cardsPruned += res.deleted;
+  }
+  console.log(
+    `[catalog] decision reports synced in ${((performance.now() - tDec) / 1000).toFixed(1)}s ` +
+      `(decisions=${corpus.decisionDocs.length} [ins=${decsInserted}, upd=${decsUpdated}, pruned=${decsPruned}], ` +
+      `cards=${corpus.decisionCardDocs.length} [ins=${cardsInserted}, upd=${cardsUpdated}, pruned=${cardsPruned}])`,
   );
 
   // 5. Atomic Stats Update

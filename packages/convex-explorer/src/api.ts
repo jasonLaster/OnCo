@@ -345,6 +345,126 @@ export type Article = {
   }[];
 };
 
+export type DecisionReportParagraph = {
+  text: string;
+  claims: string[];
+};
+
+export type DecisionReportGroup = {
+  id: string;
+  label: string;
+  summary?: string;
+  options: string[];
+};
+
+export type DecisionSituationAnswer = {
+  value: string;
+  label: string;
+  hint?: string;
+  set?: Record<string, string[]>;
+  cancer?: string;
+  drugs?: string[];
+  priorUnknown?: boolean;
+};
+
+export type DecisionSituationQuestion = {
+  id: string;
+  label: string;
+  hint?: string;
+  unknownValue?: string;
+  options: DecisionSituationAnswer[];
+};
+
+export type DecisionComparatorEntry = {
+  optionId: string;
+  leftLabel: string;
+  rightLabel: string;
+  studyLabel: string;
+  mode: "head-to-head" | "controlled" | "single-arm" | "guideline";
+  peerOptionIds: string[];
+  claimIds: string[];
+};
+
+export type DecisionCardClaim = {
+  id: string;
+  role: "for" | "against" | "uncertain";
+  summary: string;
+  statement: string;
+  kind: string;
+  tier: string;
+  tierDisplay: "high" | "moderate" | "low" | "very-low" | "guideline" | "untested";
+  downgrades: { domain: string; steps: number; reason: string }[];
+  openDoubts: number;
+  citedPmids: string[];
+  ongoingTrials: string[];
+};
+
+export type DecisionCardQuote = {
+  text: string;
+  sourceLabel: string;
+  sourceUrl: string;
+  claimId: string;
+  role: "for" | "against";
+};
+
+export type DecisionCardRow = {
+  cardKey: string;
+  decisionId: string;
+  optionId: string;
+  sliceId: string;
+  label: string;
+  shortName: string;
+  studyLabel: string;
+  comparisonLabel: string;
+  comparisonMode: DecisionComparatorEntry["mode"];
+  tier: string;
+  tierDisplay: DecisionCardClaim["tierDisplay"];
+  tierRule: string;
+  cardSummary: DecisionReportParagraph;
+  detailNarrative: DecisionReportParagraph;
+  watchFor?: DecisionReportParagraph;
+  branches: Record<string, string | string[]>[];
+  appliesTo: string[];
+  intervention: string[];
+  requiresPrior: string[];
+  conflictsWith: string[];
+  claims: DecisionCardClaim[];
+  openDefeaters: { id: string; kind: string; statement: string }[];
+  papers: { pmid: string; url: string }[];
+  trials: { nctId: string; url: string }[];
+  quotes: DecisionCardQuote[];
+  hasAuthoredNarrative: boolean;
+};
+
+export type DecisionReportRow = {
+  decisionId: string;
+  sliceId: string;
+  cancer: string;
+  title: string;
+  questionTitle: string;
+  situation: Record<string, string | string[]>;
+  situationText: string;
+  cancerParents: Record<string, string>;
+  narrativeStatus: "authored" | "compiled";
+  reviewedOn?: string;
+  evidenceDigest?: string;
+  lede: DecisionReportParagraph;
+  comparabilityMode: "head-to-head" | "mixed" | "incomparable" | "guideline";
+  comparabilityHeadline: string;
+  comparabilityNarrative: DecisionReportParagraph;
+  comparators: DecisionComparatorEntry[];
+  headToHeadCount: number;
+  incomparableCount: number;
+  optionGroups: DecisionReportGroup[];
+  questions: DecisionSituationQuestion[];
+  visitPrompt: string;
+  toolQuestions: string[];
+  notes: string[];
+  keyClaimIds: string[];
+  optionCount: number;
+  cards: DecisionCardRow[];
+};
+
 export const api = {
   getArticle: makeFunctionReference<"action", { pmid?: string; pmcid?: string; url?: string }, Article | null>(
     "articles:getArticle",

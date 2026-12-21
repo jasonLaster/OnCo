@@ -1,5 +1,7 @@
 import type {
   ClaimRow,
+  DecisionCardRow,
+  DecisionReportRow,
   Edge,
   EntityDetail,
   Fields,
@@ -13,7 +15,7 @@ import type { DecisionCitation, IndirectDecisionCitation } from "../sliceGraph";
 import { claimHref, decisionHref, entityHref } from "./links";
 import { claimStanding, type ClaimStanding } from "./model";
 
-export type AtlasNodeKind = "claim" | "decision" | "entity" | "result";
+export type AtlasNodeKind = "claim" | "decision" | "card" | "entity" | "result";
 
 export interface ParsedAtlasNode {
   raw: string;
@@ -22,6 +24,7 @@ export interface ParsedAtlasNode {
   sliceId?: string;
   claimId?: string;
   decisionId?: string;
+  optionId?: string;
 }
 
 export interface AtlasLabel {
@@ -65,6 +68,7 @@ export function humanizeAtlas(raw?: string | null): string {
 export function atlasKindLabel(type: string): string {
   if (type === "result") return "Paper result";
   if (type === "decision") return "Decision";
+  if (type === "card") return "Compiled card";
   if (type === "defeater") return "Objection";
   return humanizeAtlas(type) || type;
 }
@@ -134,6 +138,33 @@ export function parseAtlasNodeKey(raw: string, fallbackSliceId = ""): ParsedAtla
       decisionId: rest,
     };
   }
+  if (prefix === "card") {
+    const parts = rest.split("/").filter(Boolean);
+    if (parts.length >= 3) {
+      const [sliceId, decisionId, ...optParts] = parts;
+      const optionId = optParts.join("/");
+      return {
+        raw: `card:${sliceId}/${decisionId}/${optionId}`,
+        kind: "card",
+        id: `${decisionId}/${optionId}`,
+        sliceId,
+        decisionId,
+        optionId,
+      };
+    }
+    if (parts.length === 2) {
+      const [decisionId, optionId] = parts;
+      return {
+        raw: fallbackSliceId ? `card:${fallbackSliceId}/${decisionId}/${optionId}` : clean,
+        kind: "card",
+        id: `${decisionId}/${optionId}`,
+        sliceId: fallbackSliceId || undefined,
+        decisionId,
+        optionId,
+      };
+    }
+    return null;
+  }
   if (prefix === "result") {
     return { raw: clean, kind: "result", id: rest };
   }
@@ -183,7 +214,10 @@ export function pickDefaultSlice(slices: Slice[], routeSliceId: string): Slice |
     const exact = slices.find(s => s.id === routeSliceId);
     if (exact) return exact;
   }
-  // Prefer a rich slice with both claims and decision models so the first graph view has both left and right wires.
+  // Default landing slice: TNBC post-chemotherapy (capecitabine / olaparib / pembrolizumab decision model).
+  const flagship = slices.find(s => s.id === "tnbc-residual" && s.decisions > 0);
+  if (flagship) return flagship;
+  // Fallback: prefer a rich slice with both claims and decision models.
   const sorted = [...slices].sort(
     (a, b) =>
       Number(b.decisions > 0) - Number(a.decisions > 0) ||
@@ -379,19 +413,24 @@ export function buildDecisionSelection(
   decisionRow: Row,
   sliceId: string,
   sliceClaims: ClaimRow[],
+  report?: DecisionReportRow | null,
+  activeOptionIds?: ReadonlySet<string>,
 ): AtlasSelection {
   const b = decisionRow.body ?? {};
   const decisionId = text(b.id) || decisionRow.key.split("/").pop() || decisionRow.key;
-  const title = text(b.title) || humanizeAtlas(decisionId);
+  const title = report?.questionTitle || text(b.title) || humanizeAtlas(decisionId);
   const options = Array.isArray(b.options) ? b.options.map(object) : [];
   const claimMap = new Map(sliceClaims.map(c => [c.claimId, c]));
 
   const left: AtlasLabel[] = [];
   const right: AtlasLabel[] = [];
-  const interventionIds = new Set<string>();
+  const filteredOptions = activeOptionIds?.size
+    ? options.filter(o => activeOptionIds.has(text(o.id)))
+    : options;
 
-  for (const opt of options) {
-    const optLabel = text(opt.label) || humanizeAtlas(text(opt.id));
+  for (const opt of filteredOptions) {
+    const optId = text(opt.id);
+    const optLabel = text(opt.label) || humanizeAtlas(optId);
     const args: [string, string][] = [
       ["argumentsFor", "For"],
       ["argumentsAgainst", "Against"],
@@ -414,31 +453,25 @@ export function buildDecisionSelection(
         });
       }
     }
-    const ints = Array.isArray(opt.intervention) ? opt.intervention : [];
-    for (const rawInt of ints) {
-      const id = text(rawInt);
-      if (id && !interventionIds.has(id)) {
-        interventionIds.add(id);
-        right.push({
-          key: `entity:${id}`,
-          type: "drug",
-          title: humanizeAtlas(id),
-          detail: optLabel,
-          relation: "Option",
-          entityId: id,
-        });
-      }
-    }
-  }
 
-  const cancerId = text(object(b.situation).cancer);
-  if (cancerId) {
+    const compiledCard = report?.cards.find(c => c.optionId === optId);
+    const tierVal = compiledCard
+      ? compiledCard.tierDisplay === "guideline"
+        ? "Guideline"
+        : compiledCard.tierDisplay === "untested"
+          ? "Unmeasured"
+          : `${humanizeAtlas(compiledCard.tierDisplay)}`
+      : undefined;
     right.push({
-      key: `entity:${cancerId}`,
-      type: "cancer",
-      title: humanizeAtlas(cancerId),
-      relation: "Situation",
-      entityId: cancerId,
+      key: `card:${sliceId}/${decisionId}/${optId}`,
+      type: "card",
+      title: compiledCard?.shortName || optLabel,
+      detail: compiledCard
+        ? `${compiledCard.studyLabel} · ${compiledCard.comparisonLabel}`
+        : `${Array.isArray(opt.argumentsFor) ? opt.argumentsFor.length : 0} for · ${Array.isArray(opt.argumentsAgainst) ? opt.argumentsAgainst.length : 0} against`,
+      value: tierVal,
+      relation: "Compiled card",
+      sliceId,
     });
   }
 
@@ -447,7 +480,7 @@ export function buildDecisionSelection(
       key: `decision:${sliceId}/${decisionId}`,
       type: "decision",
       title,
-      detail: `${options.length} clinical ${options.length === 1 ? "option" : "options"} · ${sliceId}`,
+      detail: `${filteredOptions.length} compiled ${filteredOptions.length === 1 ? "card" : "cards"} · ${sliceId}`,
       sliceId,
     },
     left: dedupeByKey(left),
@@ -456,6 +489,73 @@ export function buildDecisionSelection(
     body: b,
     sliceId,
     dossierHref: decisionHref(sliceId, decisionId),
+    dossierLabel: "Open in Decisions",
+  };
+}
+
+export function buildCardSelection(
+  report: DecisionReportRow,
+  card: DecisionCardRow,
+  sliceClaims: ClaimRow[],
+): AtlasSelection {
+  const claimMap = new Map(sliceClaims.map(c => [c.claimId, c]));
+  const left: AtlasLabel[] = card.claims.map(c => {
+    const matched = claimMap.get(c.id);
+    const rel = c.role === "for" ? "For" : c.role === "against" ? "Against" : "Uncertain";
+    return {
+      key: `claim:${matched ? matched.key : `${card.sliceId}/${c.id}`}`,
+      type: "claim",
+      title: matched?.statement || c.statement || humanizeAtlas(c.id),
+      detail: c.summary || c.id,
+      value: c.tierDisplay === "guideline" ? "Guideline" : c.tierDisplay === "untested" ? "Unmeasured" : humanizeAtlas(c.tierDisplay),
+      relation: rel,
+      sliceId: matched?.sliceId || card.sliceId,
+    };
+  });
+
+  const right: AtlasLabel[] = [
+    {
+      key: `decision:${card.sliceId}/${card.decisionId}`,
+      type: "decision",
+      title: report.questionTitle || report.title,
+      detail: `Parent decision · ${report.optionCount} compiled cards`,
+      relation: "Decision",
+      sliceId: card.sliceId,
+    },
+  ];
+
+  for (const p of card.papers.slice(0, 6)) {
+    right.push({
+      key: `entity:${p.pmid}`,
+      type: "paper",
+      title: `PMID ${p.pmid}`,
+      detail: "Source publication",
+      relation: "Source",
+      pmid: p.pmid,
+    });
+  }
+
+  const tierWord =
+    card.tierDisplay === "guideline"
+      ? "Guideline pathway"
+      : card.tierDisplay === "untested"
+        ? "Unmeasured"
+        : `${humanizeAtlas(card.tierDisplay)} certainty`;
+
+  return {
+    label: {
+      key: `card:${card.sliceId}/${card.decisionId}/${card.optionId}`,
+      type: "card",
+      title: card.shortName,
+      detail: `${card.studyLabel} · ${card.comparisonLabel} · ${tierWord}`,
+      sliceId: card.sliceId,
+    },
+    left: dedupeByKey(left),
+    right: dedupeByKey(right),
+    siblings: [],
+    body: card as unknown as Fields,
+    sliceId: card.sliceId,
+    dossierHref: decisionHref(card.sliceId, card.decisionId),
     dossierLabel: "Open in Decisions",
   };
 }

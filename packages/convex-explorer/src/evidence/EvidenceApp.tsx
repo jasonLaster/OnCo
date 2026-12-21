@@ -1,6 +1,6 @@
 import { Component, useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { useQuery } from "convex/react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, Moon, Sun } from "lucide-react";
 import { api, type ClaimRow } from "../api";
 import { count } from "../format";
 import { AtlasGraphView } from "./AtlasGraph";
@@ -66,6 +66,38 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
   const [url, setUrl] = useState(
     () => new URL(initialUrl ?? (typeof location !== "undefined" ? location.href : "https://onco.jlast.io/claims")),
   );
+  const [dark, setDark] = useState(false);
+  const [themeReady, setThemeReady] = useState(false);
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("theme");
+      const attr = document.documentElement.dataset.theme;
+      const initial =
+        saved === "dark"
+          ? true
+          : saved === "light"
+            ? false
+            : attr === "dark"
+              ? true
+              : attr === "light"
+                ? false
+                : (window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false);
+      setDark(initial);
+      document.documentElement.dataset.theme = initial ? "dark" : "light";
+    } catch {
+      /* ignore */
+    }
+    setThemeReady(true);
+  }, []);
+  useEffect(() => {
+    if (!themeReady || typeof document === "undefined") return;
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch {
+      /* ignore */
+    }
+  }, [dark, themeReady]);
   const route = parseEvidencePath(url.pathname);
   const state = parseEvidenceParams(url.searchParams);
 
@@ -278,7 +310,18 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
             <a href="/evals">Evals</a>
             <a href="/ops">Ops</a>
           </div>
-          <Copier value={url.href} />
+          <div className="bar-actions">
+            <button
+              type="button"
+              className="theme-btn"
+              aria-label={dark ? "Use light mode" : "Use dark mode"}
+              title={dark ? "Switch to light mode" : "Switch to dark mode"}
+              onClick={() => setDark(d => !d)}
+            >
+              {dark ? <Sun size={16} /> : <Moon size={16} />}
+            </button>
+            <Copier value={url.href} />
+          </div>
         </nav>
       </header>
 

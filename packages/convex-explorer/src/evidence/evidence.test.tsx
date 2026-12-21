@@ -7,6 +7,8 @@ import { EntityDirectoryRow, PayloadsLensView } from "./EntitiesDirectory";
 import { EntityDossierContent, dedupeEdgesById } from "./EntityDossier";
 import { claimFilterForEntity, kindFromSlug, kindSlug, matchPayloadFamily, prevalenceMidpoint } from "./entityModel";
 import { AtlasBranch } from "./AtlasGraph";
+import { DecisionReport } from "./DecisionReport";
+import { buildClientDecisionReport, evaluateCardAgainstFilters } from "./decisionReportModel";
 import { ArgumentFlow } from "./GraphView";
 import { LedgerList } from "./Ledger";
 import { Inspector } from "./Inspector";
@@ -14,10 +16,13 @@ import { ArticleContent } from "./ArticleView";
 import { entitiesHref, entityHref } from "./links";
 import {
   atlasNodeHref,
+  buildCardSelection,
   buildClaimSelection,
+  buildDecisionSelection,
   buildEntitySelection,
   filterByType,
   parseAtlasNodeKey,
+  pickDefaultSlice,
   resolveAtlasNodeKey,
 } from "./atlasModel";
 import {
@@ -1179,5 +1184,102 @@ describe("Evidence reader rendering", () => {
     expect(optionsHtml).toContain("Option item 1");
     expect(optionsHtml).toContain("Option item 8");
     expect(optionsHtml).not.toContain("atlas-pager");
+  });
+
+  it("synthesizes Decision Report, filters by situation, renders card drill-down, and wires Compiled card graph nodes", () => {
+    // 1. Default landing slice prefers tnbc-residual
+    const slices: Slice[] = [
+      { id: "myeloma-treatment", title: "Myeloma", claims: 60, defeaters: 5, bindings: 10, cohorts: 5, decisions: 1, inputs: 0, consumers: 0 },
+      { id: "tnbc-residual", title: "TNBC after chemotherapy", claims: 45, defeaters: 8, bindings: 12, cohorts: 4, decisions: 2, inputs: 0, consumers: 0 },
+    ];
+    expect(pickDefaultSlice(slices, "")?.id).toBe("tnbc-residual");
+    expect(pickDefaultSlice(slices, "myeloma-treatment")?.id).toBe("myeloma-treatment");
+
+    // 2. Card node key parsing
+    const parsedCard = parseAtlasNodeKey("card:tnbc-residual/tnbc-residual-adjuvant-decision/opt-tnbc-adjuvant-capecitabine");
+    expect(parsedCard).toMatchObject({
+      kind: "card",
+      sliceId: "tnbc-residual",
+      decisionId: "tnbc-residual-adjuvant-decision",
+      optionId: "opt-tnbc-adjuvant-capecitabine",
+    });
+
+    // 3. Build report from a decision-model row + slice claims
+    const decisionRow: Row = {
+      kind: "decision-model",
+      key: "tnbc-residual/tnbc-residual-adjuvant-decision",
+      rev: "r1",
+      group: "tnbc-residual",
+      body: {
+        id: "tnbc-residual-adjuvant-decision",
+        title: "Adjuvant therapy for triple-negative breast cancer after neoadjuvant chemo-immunotherapy",
+        situation: { cancer: "breast-cancer", pathologicResponse: ["rcb-ii", "pcr"] },
+        options: [
+          {
+            id: "opt-tnbc-adjuvant-capecitabine",
+            label: "Add adjuvant capecitabine",
+            appliesTo: [{ cancer: "breast-cancer", pathologicResponse: ["rcb-ii"] }],
+            intervention: ["capecitabine"],
+            argumentsFor: [
+              { claim: "capecitabine-dfs-residual-tnbc-without-io", summary: "CREATE-X DFS benefit in chemo-only residual TNBC." },
+            ],
+            argumentsAgainst: [
+              { claim: "capecitabine-toxicity-cbcsg010", summary: "Hand-foot syndrome and neutropenia." },
+            ],
+            uncertainties: ["no-reported-rct-capecitabine-after-neoadjuvant-pembrolizumab"],
+          },
+          {
+            id: "opt-tnbc-pcr-continue-adjuvant-pembrolizumab",
+            label: "Continue adjuvant pembrolizumab after pCR",
+            appliesTo: [{ cancer: "breast-cancer", pathologicResponse: ["pcr"] }],
+            intervention: ["pembrolizumab"],
+            argumentsFor: [
+              { claim: "pembrolizumab-os-5y-whole-trial", summary: "KEYNOTE-522 whole-trial OS benefit." },
+            ],
+            argumentsAgainst: [],
+            uncertainties: ["no-rct-stopping-pembrolizumab-after-pcr"],
+          },
+        ],
+      },
+    };
+
+    const report = buildClientDecisionReport(decisionRow, "tnbc-residual", []);
+    expect(report).not.toBeNull();
+    expect(report!.narrativeStatus).toBe("authored");
+    expect(report!.cards).toHaveLength(2);
+    expect(report!.questions.some(q => q.id === "pathologicResponse")).toBe(true);
+
+    // 4. Situation filter narrows options cleanly
+    const capCard = report!.cards.find(c => c.optionId === "opt-tnbc-adjuvant-capecitabine")!;
+    const pcrCard = report!.cards.find(c => c.optionId === "opt-tnbc-pcr-continue-adjuvant-pembrolizumab")!;
+    expect(evaluateCardAgainstFilters(capCard, report!.questions, { pathologicResponse: "rcb-ii" })).toBe("applies");
+    expect(evaluateCardAgainstFilters(pcrCard, report!.questions, { pathologicResponse: "rcb-ii" })).toBe("ineligible");
+
+    // 5. Graph selection wires Compiled Option Cards on right for decision, and claims -> card -> decision on drill-down
+    const decSel = buildDecisionSelection(decisionRow, "tnbc-residual", [], report);
+    expect(decSel.right.every(r => r.type === "card")).toBe(true);
+    expect(decSel.right[0]?.key).toBe("card:tnbc-residual/tnbc-residual-adjuvant-decision/opt-tnbc-adjuvant-capecitabine");
+
+    const cardSel = buildCardSelection(report!, capCard, []);
+    expect(cardSel.label.type).toBe("card");
+    expect(cardSel.left.some(l => l.relation === "For")).toBe(true);
+    expect(cardSel.left.some(l => l.relation === "Against")).toBe(true);
+    expect(cardSel.right[0]?.type).toBe("decision");
+
+    // 6. Decision report overview renders up-front comparability verdict, comparator diagram, and option cards
+    const reportHtml = renderToStaticMarkup(<DecisionReport report={report!} />);
+    expect(reportHtml).toContain("What treatment after surgery for triple-negative breast cancer?");
+    expect(reportHtml).toContain("What each study actually compared");
+    expect(reportHtml).toContain("Adjuvant capecitabine");
+    expect(reportHtml).toContain("For your next conversation");
+
+    // 7. Single compiled card drill-down renders Back link without redundant option tab strip
+    const drillHtml = renderToStaticMarkup(
+      <DecisionReport report={report!} selectedOptionId="opt-tnbc-adjuvant-capecitabine" />,
+    );
+    expect(drillHtml).toContain("Back to decision report");
+    expect(drillHtml).toContain("Adjuvant capecitabine");
+    expect(drillHtml).toContain("Findings, caveats &amp; open questions");
+    expect(drillHtml).not.toContain("Switch compiled card");
   });
 });

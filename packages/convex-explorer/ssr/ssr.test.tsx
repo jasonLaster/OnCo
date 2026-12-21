@@ -302,11 +302,21 @@ describe("SSR handler & renderer", () => {
     });
     expect(graph.status).toBe(200);
     expect(graph.html).toContain("atlas-plot");
-    expect(graph.html).toContain("References");
-    expect(graph.html).toContain("Referenced by");
+    expect(graph.html).toContain("Decision report");
+    expect(graph.html).toContain("Compiled cards");
     expect(graph.html).toContain("Early TNBC systemic plan");
     expect(graph.html).toContain("Pembrolizumab improves EFS in stage II–III TNBC.");
-    expect(graph.html).toContain('rel="canonical" href="https://onco.jlast.io/graph?node=claim%3Abreast-tnbc%2Fk522-efs"');
+    expect(graph.html).toContain('rel="canonical" href="https://onco.jlast.io/graph?node=decision%3Abreast-tnbc%2Fearly-tnbc"');
+
+    const cardGraph = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/graph?node=card:breast-tnbc/early-tnbc/pembro-chemo",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn,
+    });
+    expect(cardGraph.status).toBe(200);
+    expect(cardGraph.html).toContain("Back to decision report");
+    expect(cardGraph.html).toContain("Neoadjuvant pembrolizumab + chemotherapy");
 
     const entityGraph = await renderEvidenceSsr({
       requestUrl: "https://onco.jlast.io/graph?node=entity:keynote-522",

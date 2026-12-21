@@ -19,11 +19,55 @@
   --serif: "Source Serif 4 Variable", Georgia, serif;
   --sans: "Public Sans Variable", system-ui, -apple-system, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color-scheme: light;
   font: 15px/1.55 var(--sans);
   color: var(--ink);
   background: var(--paper);
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #ececf4;
+  --dim: #a0a4b8;
+  --muted: #8489a0;
+  --blue: #818cf8;
+  --blue-hover: #a5b4fc;
+  --hair: #2d2d44;
+  --hair-soft: #222238;
+  --tint: #1e1b4b;
+  --paper: #0f0f1a;
+  --stone: #161625;
+  --rust: #fbbf24;
+  --rust-bg: #2a2117;
+  --rust-hair: #4f3a20;
+}
+
+:root[data-theme="dark"] .intro p {
+  color: var(--dim);
+}
+
+:root[data-theme="dark"] .search-wrap,
+:root[data-theme="dark"] .filters select,
+:root[data-theme="dark"] .extra-filters select,
+:root[data-theme="dark"] .u-card,
+:root[data-theme="dark"] .u-decision-card,
+:root[data-theme="dark"] .u-option,
+:root[data-theme="dark"] .ev-row,
+:root[data-theme="dark"] .entity-card,
+:root[data-theme="dark"] .dossier-bar {
+  background: var(--stone);
+  border-color: var(--hair);
+}
+
+:root[data-theme="dark"] .chip:hover {
+  background: #2b2768;
+}
+
+:root[data-theme="dark"] .kicker span,
+:root[data-theme="dark"] .dossier-kicker .sep {
+  color: #6b72a8;
 }
 
 body,
@@ -154,8 +198,31 @@ footer {
     0 7px var(--blue);
 }
 
-.copy-btn {
+.bar-actions {
   margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  color: var(--dim);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.theme-btn:hover {
+  background: var(--tint);
+  color: var(--blue);
+}
+
+.copy-btn {
   display: inline-flex;
   align-items: center;
   gap: 7px;

@@ -221,8 +221,13 @@ export async function renderEvidenceSsr(opts: {
         const activeSlice = (route.sliceId ? slices.find(s => s.id === route.sliceId) : undefined) ?? slices[0];
         if (activeSlice) {
           const sliceArgs = { sliceId: activeSlice.id, kind: "decision-model", limit: 150 };
-          const sliceData = await query("explorer:getSlice", sliceArgs);
+          const claimsArgs = { sliceId: activeSlice.id, sort: "priority" as const, limit: 80 };
+          const [sliceData, claimsData] = await Promise.all([
+            query("explorer:getSlice", sliceArgs),
+            query("explorer:searchClaims", claimsArgs),
+          ]);
           record("getSlice", sliceArgs, sliceData);
+          record("searchClaims", claimsArgs, claimsData);
           if (sliceData !== undefined) fetchedPrimary = true;
           meta = {
             title: `${activeSlice.title} · Clinical Decisions · OnCo`,
@@ -242,13 +247,29 @@ export async function renderEvidenceSsr(opts: {
         let focusedClaim: ClaimRow | undefined;
 
         if (!parsed && defaultSlice) {
-          const sliceClaimsArgs = { sliceId: defaultSlice.id, sort: "priority" as const, limit: 20 };
-          const sliceClaims = await query<{ items: ClaimRow[] }>("explorer:searchClaims", sliceClaimsArgs);
-          record("searchClaims", sliceClaimsArgs, sliceClaims);
-          if (sliceClaims !== undefined) fetchedPrimary = true;
-          const items = sliceClaims?.items ?? [];
-          focusedClaim = items.find(c => c.evidenceItems.length > 0 && c.decisions.length > 0) ?? items[0];
-          if (focusedClaim) parsed = parseAtlasNodeKey(`claim:${focusedClaim.key}`);
+          if (defaultSlice.decisions > 0) {
+            const decArgs = { sliceId: defaultSlice.id, kind: "decision-model", limit: 150 };
+            const decRes = await query<{ sliceId: string; sections: Record<string, Row[]> }>("explorer:getSlice", decArgs);
+            record("getSlice", decArgs, decRes);
+            if (decRes !== undefined) fetchedPrimary = true;
+            const rows = decRes?.sections["decision-model"] ?? [];
+            const chosen =
+              (defaultSlice.id === "tnbc-residual"
+                ? rows.find(r => text(r.body?.id) === "tnbc-residual-adjuvant-decision")
+                : undefined) ?? rows[0];
+            if (chosen) {
+              const decId = text(chosen.body?.id) || chosen.key.split("/").pop() || chosen.key;
+              parsed = parseAtlasNodeKey(`decision:${defaultSlice.id}/${decId}`);
+            }
+          } else {
+            const sliceClaimsArgs = { sliceId: defaultSlice.id, sort: "priority" as const, limit: 20 };
+            const sliceClaims = await query<{ items: ClaimRow[] }>("explorer:searchClaims", sliceClaimsArgs);
+            record("searchClaims", sliceClaimsArgs, sliceClaims);
+            if (sliceClaims !== undefined) fetchedPrimary = true;
+            const items = sliceClaims?.items ?? [];
+            focusedClaim = items.find(c => c.evidenceItems.length > 0 && c.decisions.length > 0) ?? items[0];
+            if (focusedClaim) parsed = parseAtlasNodeKey(`claim:${focusedClaim.key}`);
+          }
         }
 
         if (parsed?.kind === "claim") {
@@ -277,21 +298,33 @@ export async function renderEvidenceSsr(opts: {
               canonicalPath: `/graph?node=${encodeURIComponent(`claim:${focusedClaim.key}`)}`,
             };
           }
-        } else if (parsed?.kind === "decision") {
+        } else if (parsed?.kind === "decision" || parsed?.kind === "card") {
           const sliceId = parsed.sliceId || defaultSlice?.id || "";
           if (sliceId) {
             const decArgs = { sliceId, kind: "decision-model", limit: 150 };
-            const claimsArgs = { sliceId, sort: "priority" as const, limit: 80 };
+            const claimsArgs = { sliceId, sort: "priority" as const, limit: 120 };
+            const hasDec = Object.prototype.hasOwnProperty.call(
+              queries,
+              ssrQueryKey("getSlice", decArgs),
+            );
             const [decRes, claimsRes] = await Promise.all([
-              query<{ sliceId: string; sections: Record<string, Row[]> }>("explorer:getSlice", decArgs),
+              hasDec
+                ? Promise.resolve(undefined)
+                : query<{ sliceId: string; sections: Record<string, Row[]> }>("explorer:getSlice", decArgs),
               query("explorer:searchClaims", claimsArgs),
             ]);
-            record("getSlice", decArgs, decRes);
+            if (!hasDec) {
+              record("getSlice", decArgs, decRes);
+              if (decRes !== undefined) fetchedPrimary = true;
+            }
             record("searchClaims", claimsArgs, claimsRes);
-            if (decRes !== undefined) fetchedPrimary = true;
+            if (claimsRes !== undefined) fetchedPrimary = true;
             meta = {
-              title: `Decision Graph · ${sliceId} · OnCo`,
-              description: `Interactive clinical decision and argument graph for ${sliceId}.`,
+              title:
+                parsed.kind === "card"
+                  ? `Compiled Option Card · ${sliceId} · OnCo`
+                  : `Decision Report & Graph · ${sliceId} · OnCo`,
+              description: `Interactive clinical decision report and evidence graph for ${sliceId}.`,
               canonicalPath: `/graph?node=${encodeURIComponent(parsed.raw)}`,
             };
           }

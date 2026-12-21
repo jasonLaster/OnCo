@@ -223,4 +223,50 @@ export const explorerTables = {
     claimFacetsJson: v.optional(v.string()),
     claimCheckpointsJson: v.optional(v.string()),
   }).index("by_key", ["key"]),
+
+  explorerDecisions: defineTable({
+    decisionId: v.string(),
+    sliceId: v.string(),
+    cancer: v.string(),
+    title: v.string(),
+    questionTitle: v.string(),
+    narrativeStatus: v.string(),
+    comparabilityMode: v.string(),
+    optionCount: v.number(),
+    headToHeadCount: v.number(),
+    incomparableCount: v.number(),
+    evidenceDigest: v.string(),
+    searchText: v.string(),
+    sha256: v.string(),
+    payloadJson: v.string(),
+  })
+    .index("by_decision_id", ["decisionId"])
+    .index("by_slice_id", ["sliceId"])
+    .searchIndex("search_decisions", {
+      searchField: "searchText",
+      filterFields: ["cancer", "sliceId", "narrativeStatus"],
+    }),
+
+  explorerDecisionCards: defineTable({
+    cardKey: v.string(),
+    decisionId: v.string(),
+    optionId: v.string(),
+    sliceId: v.string(),
+    label: v.string(),
+    shortName: v.string(),
+    tier: v.string(),
+    tierDisplay: v.string(),
+    studyLabel: v.string(),
+    comparisonLabel: v.string(),
+    searchText: v.string(),
+    sha256: v.string(),
+    payloadJson: v.string(),
+  })
+    .index("by_card_key", ["cardKey"])
+    .index("by_decision_id", ["decisionId"])
+    .index("by_slice_id", ["sliceId"])
+    .searchIndex("search_decision_cards", {
+      searchField: "searchText",
+      filterFields: ["decisionId", "sliceId", "tierDisplay"],
+    }),
 };

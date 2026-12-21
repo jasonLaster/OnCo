@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useQuery } from "convex/react";
 import { ArrowRight, Search, X } from "lucide-react";
-import { api, type Row, type Slice, type Stats } from "../api";
+import { api, type ClaimRow, type Row, type Slice, type Stats } from "../api";
 import { count, text } from "../format";
 import { extractDecisionCitations } from "../sliceGraph";
 import { DecisionCard, parseDecisionModel } from "./Cards";
+import { DecisionReport } from "./DecisionReport";
+import { buildClientDecisionReport } from "./decisionReportModel";
 import { claimHref, decisionHref, graphHref } from "./links";
 import { useSsrFallback } from "./ssr";
 
@@ -30,6 +32,7 @@ export function DecisionsContent({
   slices,
   activeSlice,
   decisionRows,
+  sliceClaims,
   loading,
   decisionId,
   traceClaimId,
@@ -38,12 +41,16 @@ export function DecisionsContent({
   slices: Slice[];
   activeSlice: Slice | undefined;
   decisionRows: Row[] | undefined;
+  sliceClaims?: ClaimRow[];
   loading: boolean;
   decisionId: string;
   traceClaimId: string;
   onSelectSlice: (sliceId: string) => void;
 }) {
   const [filter, setFilter] = useState("");
+  const [viewMode, setViewMode] = useState<"report" | "model">(traceClaimId ? "model" : "report");
+  const [selectedOptionByDec, setSelectedOptionByDec] = useState<Record<string, string | null>>({});
+
   const visibleSlices = slices.filter(s =>
     (s.title + " " + s.id).toLowerCase().includes(filter.trim().toLowerCase()),
   );
@@ -54,6 +61,21 @@ export function DecisionsContent({
   const shownRows = selectedRow ? [selectedRow] : rows;
   const citations = traceClaimId ? extractDecisionCitations(shownRows, traceClaimId) : [];
   const totalTraceMatches = citations.reduce((n, c) => n + c.matches.length, 0);
+
+  const reports = useMemo(() => {
+    if (!activeSlice) return [];
+    const claims = sliceClaims ?? [];
+    return shownRows
+      .map(row => ({
+        row,
+        report: buildClientDecisionReport(row, activeSlice.id, claims),
+      }))
+      .filter((x): x is { row: Row; report: NonNullable<ReturnType<typeof buildClientDecisionReport>> } =>
+        Boolean(x.report),
+      );
+  }, [shownRows, activeSlice, sliceClaims]);
+
+  const effectiveMode = traceClaimId ? "model" : viewMode;
 
   return (
     <div className="workspace-wrap">
@@ -149,8 +171,26 @@ export function DecisionsContent({
                   </span>
                 </div>
                 <div className="dossier-bar-right">
+                  {!traceClaimId && (
+                    <div className="switch" role="group" aria-label="Decision view format">
+                      <button
+                        type="button"
+                        aria-pressed={effectiveMode === "report"}
+                        onClick={() => setViewMode("report")}
+                      >
+                        Report
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={effectiveMode === "model"}
+                        onClick={() => setViewMode("model")}
+                      >
+                        Model
+                      </button>
+                    </div>
+                  )}
                   <a className="u-link" href={graphHref(activeSlice.id, traceClaimId || undefined)}>
-                    Open slice graph <ArrowRight size={13} />
+                    Explore in Graph <ArrowRight size={13} />
                   </a>
                 </div>
               </div>
@@ -213,6 +253,24 @@ export function DecisionsContent({
                   </div>
                 ) : !shownRows.length ? (
                   <div className="empty">No decision models recorded in this slice.</div>
+                ) : effectiveMode === "report" && reports.length > 0 ? (
+                  <div className="u-stack">
+                    {reports.map(({ row, report }) => (
+                      <div key={row.key} style={{ paddingBottom: 24, borderBottom: reports.length > 1 ? "1px solid var(--hair)" : undefined }}>
+                        <DecisionReport
+                          report={report}
+                          selectedOptionId={selectedOptionByDec[report.decisionId] ?? null}
+                          onSelectOption={optId =>
+                            setSelectedOptionByDec(prev => ({ ...prev, [report.decisionId]: optId }))
+                          }
+                          onBackToReport={() =>
+                            setSelectedOptionByDec(prev => ({ ...prev, [report.decisionId]: null }))
+                          }
+                          claimLinkHref={cid => `/graph?node=${encodeURIComponent(`claim:${activeSlice.id}/${cid}`)}`}
+                        />
+                      </div>
+                    ))}
+                  </div>
                 ) : (
                   <div className="u-stack">
                     {shownRows.map(row => (
@@ -250,11 +308,16 @@ export function DecisionsView({
   const data = useSsrFallback(liveData, "getSlice", sliceArgs);
   const decisionRows = data?.sections["decision-model"];
 
+  const claimsArgs = activeSlice ? { sliceId: activeSlice.id, sort: "priority" as const, limit: 80 } : ("skip" as const);
+  const liveClaims = useQuery(api.searchClaims, claimsArgs);
+  const claimsData = useSsrFallback(liveClaims, "searchClaims", claimsArgs);
+
   return (
     <DecisionsContent
       slices={slices}
       activeSlice={activeSlice}
       decisionRows={decisionRows}
+      sliceClaims={claimsData?.items}
       loading={Boolean(activeSlice) && data === undefined}
       decisionId={decisionId}
       traceClaimId={traceClaimId}

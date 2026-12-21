@@ -1,0 +1,749 @@
+import { Fragment, useMemo, useState } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  ChevronRight,
+  RotateCcw,
+  ShieldAlert,
+  Sparkles,
+} from "lucide-react";
+import type {
+  DecisionCardClaim,
+  DecisionCardRow,
+  DecisionReportRow,
+} from "../api";
+import { humanize } from "../claimView";
+import {
+  evaluateCardAgainstFilters,
+  formatClaimCiteLabel,
+  formatClinicalLabel,
+} from "./decisionReportModel";
+import { claimHref } from "./links";
+import "./decisionReport.css";
+
+export interface DecisionReportProps {
+  report: DecisionReportRow;
+  /** When set, renders the single compiled option card drill-down (with clean `← Back to decision report`). */
+  selectedOptionId?: string | null;
+  /** Active situation filter answers (controlled by parent so graph left & report right stay in sync). */
+  situationAnswers?: Record<string, string>;
+  onSituationChange?: (next: Record<string, string>) => void;
+  /** Navigate to a compiled card (`card:<decisionId>/<optionId>`). */
+  onSelectOption?: (optionId: string) => void;
+  /** Return from a compiled card to the full decision report. */
+  onBackToReport?: () => void;
+  /** Optional href builder for compiled card links (for real `<a href>` navigation). */
+  optionHref?: (optionId: string) => string;
+  /** Optional href builder for back-to-decision link. */
+  decisionBackHref?: string;
+  /** Optional href builder for claim links (defaults to `/claims?claim=...`). */
+  claimLinkHref?: (claimId: string) => string;
+  /** Hover/click highlight callback to light up the wired claim node in the left graph. */
+  litClaimId?: string | null;
+  onHighlightClaim?: (claimId: string | null) => void;
+  /** Render mode: `"report"` (editorial HTML decision report) or `"evidence"` (structured GRADE ledger). */
+  mode?: "report" | "evidence";
+  /** Optional future patient/case evaluation context. */
+  evaluationContext?: {
+    label: string;
+    summaryParagraphs: string[];
+    originalQuestion?: string;
+  };
+}
+
+const TIER_LABELS: Record<DecisionCardClaim["tierDisplay"], string> = {
+  high: "High",
+  moderate: "Moderate",
+  low: "Low",
+  "very-low": "Very low",
+  guideline: "Guideline",
+  untested: "Unmeasured",
+};
+
+function TierBadge({ tier }: { tier: DecisionCardClaim["tierDisplay"] }) {
+  return <span className={"dr-tier is-" + tier}>{TIER_LABELS[tier] || humanize(tier)}</span>;
+}
+
+function ClaimCiteChips({
+  claims,
+  sliceId,
+  claimLinkHref,
+  litClaimId,
+  onHighlightClaim,
+}: {
+  claims: string[];
+  sliceId: string;
+  claimLinkHref?: (claimId: string) => string;
+  litClaimId?: string | null;
+  onHighlightClaim?: (claimId: string | null) => void;
+}) {
+  if (!claims.length) return null;
+  return (
+    <div className="dr-cite-row">
+      {claims.slice(0, 4).map(cid => {
+        const href = claimLinkHref ? claimLinkHref(cid) : claimHref({ claimId: cid, sliceId });
+        const isLit = litClaimId === cid;
+        return (
+          <a
+            key={cid}
+            href={href}
+            className={"dr-cite-chip" + (isLit ? " is-lit" : "")}
+            onMouseEnter={() => onHighlightClaim?.(cid)}
+            onMouseLeave={() => onHighlightClaim?.(null)}
+            title={`Inspect claim ${cid}`}
+          >
+            {formatClaimCiteLabel(cid)}
+            <ArrowUpRight size={11} />
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
+function CardDrillDown({
+  report,
+  card,
+  decisionBackHref,
+  onBackToReport,
+  claimLinkHref,
+  litClaimId,
+  onHighlightClaim,
+}: {
+  report: DecisionReportRow;
+  card: DecisionCardRow;
+  decisionBackHref?: string;
+  onBackToReport?: () => void;
+  claimLinkHref?: (claimId: string) => string;
+  litClaimId?: string | null;
+  onHighlightClaim?: (claimId: string | null) => void;
+}) {
+  const forClaims = card.claims.filter(c => c.role === "for");
+  const againstClaims = card.claims.filter(c => c.role === "against");
+  const uncertainClaims = card.claims.filter(c => c.role === "uncertain");
+
+  const renderClaimList = (list: DecisionCardClaim[], roleTone: "for" | "against" | "uncertain") =>
+    list.map(c => {
+      const href = claimLinkHref ? claimLinkHref(c.id) : claimHref({ claimId: c.id, sliceId: card.sliceId });
+      const isLit = litClaimId === c.id;
+      return (
+        <div
+          key={c.id + ":" + c.role}
+          className={`dr-ev-claim is-${roleTone}${isLit ? " is-lit" : ""}`}
+          onMouseEnter={() => onHighlightClaim?.(c.id)}
+          onMouseLeave={() => onHighlightClaim?.(null)}
+        >
+          <div className="dr-ev-claim-top">
+            <span className={`dr-role-pill is-${roleTone}`}>
+              {roleTone === "for" ? "For" : roleTone === "against" ? "Against" : "Open gap"}
+            </span>
+            <TierBadge tier={c.tierDisplay} />
+            <a className="dr-ev-claim-link" href={href}>
+              Inspect claim <ArrowUpRight size={12} />
+            </a>
+          </div>
+          <p className="dr-ev-claim-text">{c.statement}</p>
+          {c.downgrades.length > 0 && (
+            <div className="dr-downgrades">
+              {c.downgrades.map((d, idx) => (
+                <small key={d.domain + idx}>
+                  <strong>{humanize(d.domain)} (−{d.steps}):</strong> {d.reason}
+                </small>
+              ))}
+            </div>
+          )}
+        </div>
+      );
+    });
+
+  return (
+    <div className="dr dr-card-view">
+      {decisionBackHref ? (
+        <a
+          className="dr-back"
+          href={decisionBackHref}
+          onClick={e => {
+            if (onBackToReport && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+              e.preventDefault();
+              onBackToReport();
+            }
+          }}
+        >
+          <ArrowLeft size={15} /> Back to decision report
+        </a>
+      ) : (
+        <button type="button" className="dr-back" onClick={onBackToReport}>
+          <ArrowLeft size={15} /> Back to decision report
+        </button>
+      )}
+
+      <div className="dr-kicker">
+        <span>
+          {card.studyLabel} · {card.comparisonLabel}
+        </span>
+        <span className="dr-pill">Compiled option card</span>
+      </div>
+
+      <h1 className="dr-title">{card.shortName}</h1>
+      {card.label !== card.shortName && <p className="dr-subtitle">{card.label}</p>}
+
+      <p className="dr-prose">{card.detailNarrative.text}</p>
+
+      <div className="dr-tier-banner">
+        <div>
+          <small>Compiled standing</small>
+          <div className="dr-tier-banner-val">
+            <TierBadge tier={card.tierDisplay} />
+            <strong>
+              {card.tierDisplay === "guideline"
+                ? "Guideline pathway"
+                : card.tierDisplay === "untested"
+                  ? "Unmeasured"
+                  : `${TIER_LABELS[card.tierDisplay]} certainty`}
+            </strong>
+          </div>
+        </div>
+        <div className="dr-tier-rule">
+          <small>Rule</small>
+          <span>{humanize(card.tierRule)}</span>
+        </div>
+      </div>
+
+      {card.appliesTo.length > 0 && (
+        <div className="dr-elig-box">
+          <small>Who this option applies to</small>
+          <ul>
+            {card.appliesTo.slice(0, 2).map((line, i) => (
+              <li key={i}>{line}</li>
+            ))}
+          </ul>
+          {card.appliesTo.length > 2 && (
+            <details className="dr-elig-more">
+              <summary>
+                Show {card.appliesTo.length - 2} more matching{" "}
+                {card.appliesTo.length - 2 === 1 ? "combination" : "combinations"}
+              </summary>
+              <ul>
+                {card.appliesTo.slice(2).map((line, i) => (
+                  <li key={i + 2}>{line}</li>
+                ))}
+              </ul>
+            </details>
+          )}
+          {card.requiresPrior.length > 0 && (
+            <p className="dr-constraint">
+              <strong>Requires prior:</strong> {card.requiresPrior.map(r => formatClinicalLabel(r, false)).join(", ")}
+            </p>
+          )}
+        </div>
+      )}
+
+      {card.watchFor && (
+        <section className="dr-watch-box">
+          <div className="dr-watch-head">
+            <ShieldAlert size={14} />
+            <span>Key trade-offs &amp; safety caveats</span>
+          </div>
+          <p>{card.watchFor.text}</p>
+        </section>
+      )}
+
+      <details className="dr-fold" open>
+        <summary>
+          <span>
+            Findings, caveats &amp; open questions ({card.claims.length})
+          </span>
+          <span className="dr-fold-counts">
+            {forClaims.length} for · {againstClaims.length} against
+            {uncertainClaims.length ? ` · ${uncertainClaims.length} open` : ""}
+          </span>
+        </summary>
+        <div className="dr-fold-body">
+          {renderClaimList(forClaims, "for")}
+          {renderClaimList(againstClaims, "against")}
+          {renderClaimList(uncertainClaims, "uncertain")}
+        </div>
+      </details>
+
+      {card.quotes.length > 0 && (
+        <details className="dr-fold">
+          <summary>
+            <span>Verbatim source passages ({card.quotes.length})</span>
+          </summary>
+          <div className="dr-fold-body">
+            {card.quotes.map((q, idx) => (
+              <blockquote key={idx} className="dr-quote">
+                <p>“{q.text}”</p>
+                <footer>
+                  {q.sourceUrl ? (
+                    <a href={q.sourceUrl} target="_blank" rel="noreferrer">
+                      {q.sourceLabel} <ArrowUpRight size={11} />
+                    </a>
+                  ) : (
+                    <span>{q.sourceLabel}</span>
+                  )}
+                </footer>
+              </blockquote>
+            ))}
+          </div>
+        </details>
+      )}
+
+      {(card.papers.length > 0 || card.trials.length > 0) && (
+        <details className="dr-fold">
+          <summary>
+            <span>
+              Original publications &amp; trials ({card.papers.length + card.trials.length})
+            </span>
+          </summary>
+          <div className="dr-fold-body dr-source-chips">
+            {card.papers.map(p => (
+              <a key={p.pmid} href={p.url} target="_blank" rel="noreferrer" className="dr-source-chip">
+                PubMed · {p.pmid} <ArrowUpRight size={12} />
+              </a>
+            ))}
+            {card.trials.map(t => (
+              <a key={t.nctId} href={t.url} target="_blank" rel="noreferrer" className="dr-source-chip">
+                {t.nctId} <ArrowUpRight size={12} />
+              </a>
+            ))}
+          </div>
+        </details>
+      )}
+
+      {card.openDefeaters.length > 0 && (
+        <details className="dr-fold">
+          <summary>
+            <span>Open objections ({card.openDefeaters.length})</span>
+          </summary>
+          <div className="dr-fold-body">
+            {card.openDefeaters.map(d => (
+              <p key={d.id} className="dr-defeater-row">
+                <strong>{humanize(d.kind)}:</strong> {d.statement}
+              </p>
+            ))}
+          </div>
+        </details>
+      )}
+
+      <section className={"dr-verdict" + (report.comparabilityMode === "incomparable" ? " is-warn" : "")}>
+        <div className="dr-verdict-eyebrow">What this means for the decision</div>
+        <p className="dr-verdict-text">
+          {report.comparabilityMode === "incomparable"
+            ? `This study alone cannot establish whether ${card.shortName} works better than the other modelled options. Return to the decision report to view all eligible options side by side.`
+            : report.comparabilityMode === "guideline"
+              ? `${card.shortName} is part of a guideline-anchored clinical pathway. Return to the decision report to check which clinical gates select this route.`
+              : `${card.shortName} sits inside a decision with direct randomized comparisons. Return to the decision report to compare efficacy maturity against toxicity across eligible options.`}
+        </p>
+      </section>
+    </div>
+  );
+}
+
+function EvidenceLedgerView({
+  report,
+  activeCards,
+  selectedCard,
+  decisionBackHref,
+  onBackToReport,
+  claimLinkHref,
+  litClaimId,
+  onHighlightClaim,
+}: {
+  report: DecisionReportRow;
+  activeCards: DecisionCardRow[];
+  selectedCard: DecisionCardRow | null;
+  decisionBackHref?: string;
+  onBackToReport?: () => void;
+  claimLinkHref?: (claimId: string) => string;
+  litClaimId?: string | null;
+  onHighlightClaim?: (claimId: string | null) => void;
+}) {
+  const cards = selectedCard ? [selectedCard] : activeCards;
+  const totalClaims = cards.reduce((n, c) => n + c.claims.length, 0);
+
+  return (
+    <div className="dr dr-evidence-view">
+      {selectedCard && (
+        decisionBackHref ? (
+          <a
+            className="dr-back"
+            href={decisionBackHref}
+            onClick={e => {
+              if (onBackToReport && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                e.preventDefault();
+                onBackToReport();
+              }
+            }}
+          >
+            <ArrowLeft size={15} /> Back to decision report
+          </a>
+        ) : (
+          <button type="button" className="dr-back" onClick={onBackToReport}>
+            <ArrowLeft size={15} /> Back to decision report
+          </button>
+        )
+      )}
+
+      <div className="dr-kicker">
+        <span>Evidence standing ledger</span>
+        <span className="dr-pill">
+          {cards.length} {cards.length === 1 ? "card" : "cards"} · {totalClaims} claim bindings
+        </span>
+      </div>
+
+      <h1 className="dr-title is-compact">
+        {selectedCard ? `${selectedCard.shortName} — Evidence` : report.title}
+      </h1>
+      <p className="dr-lede">
+        Certainty tiers grade how sure the evidence is (GRADE), not how large a benefit is. Hover or click any claim to trace it in the graph.
+      </p>
+
+      {cards.map(card => (
+        <section key={card.optionId} className="dr-ev-card-block">
+          <div className="dr-ev-card-head">
+            <div>
+              <strong>{card.shortName}</strong>
+              <small>{card.studyLabel} · {card.comparisonLabel}</small>
+            </div>
+            <TierBadge tier={card.tierDisplay} />
+          </div>
+          {card.claims.map(c => {
+            const href = claimLinkHref ? claimLinkHref(c.id) : claimHref({ claimId: c.id, sliceId: card.sliceId });
+            const isLit = litClaimId === c.id;
+            return (
+              <div
+                key={card.optionId + ":" + c.id + ":" + c.role}
+                className={`dr-ev-claim is-${c.role}${isLit ? " is-lit" : ""}`}
+                onMouseEnter={() => onHighlightClaim?.(c.id)}
+                onMouseLeave={() => onHighlightClaim?.(null)}
+              >
+                <div className="dr-ev-claim-top">
+                  <span className={`dr-role-pill is-${c.role}`}>
+                    {c.role === "for" ? "For" : c.role === "against" ? "Against" : "Open gap"}
+                  </span>
+                  <TierBadge tier={c.tierDisplay} />
+                  <a className="dr-ev-claim-link" href={href}>
+                    {c.id} <ArrowRight size={11} />
+                  </a>
+                </div>
+                <p className="dr-ev-claim-text">{c.statement}</p>
+              </div>
+            );
+          })}
+        </section>
+      ))}
+    </div>
+  );
+}
+
+export function DecisionReport({
+  report,
+  selectedOptionId,
+  situationAnswers: controlledAnswers,
+  onSituationChange,
+  onSelectOption,
+  onBackToReport,
+  optionHref,
+  decisionBackHref,
+  claimLinkHref,
+  litClaimId,
+  onHighlightClaim,
+  mode = "report",
+  evaluationContext,
+}: DecisionReportProps) {
+  const [localAnswers, setLocalAnswers] = useState<Record<string, string>>({});
+  const answers = controlledAnswers ?? localAnswers;
+  const setAnswers = (next: Record<string, string>) => {
+    if (onSituationChange) onSituationChange(next);
+    else setLocalAnswers(next);
+  };
+
+  const activeFilterCount = Object.values(answers).filter(Boolean).length;
+
+  const cardById = useMemo(
+    () => new Map(report.cards.map(c => [c.optionId, c])),
+    [report.cards],
+  );
+
+  const eligibilityByOption = useMemo(() => {
+    const out = new Map<string, "applies" | "undetermined" | "ineligible">();
+    for (const card of report.cards) {
+      out.set(card.optionId, evaluateCardAgainstFilters(card, report.questions, answers));
+    }
+    return out;
+  }, [report.cards, report.questions, answers]);
+
+  const activeCards = useMemo(() => {
+    if (!activeFilterCount) return report.cards;
+    return report.cards.filter(c => eligibilityByOption.get(c.optionId) !== "ineligible");
+  }, [report.cards, activeFilterCount, eligibilityByOption]);
+
+  const activeOptionSet = useMemo(() => new Set(activeCards.map(c => c.optionId)), [activeCards]);
+  const selectedCard = selectedOptionId ? cardById.get(selectedOptionId) ?? null : null;
+
+  if (mode === "evidence") {
+    return (
+      <EvidenceLedgerView
+        report={report}
+        activeCards={activeCards}
+        selectedCard={selectedCard}
+        decisionBackHref={decisionBackHref}
+        onBackToReport={onBackToReport}
+        claimLinkHref={claimLinkHref}
+        litClaimId={litClaimId}
+        onHighlightClaim={onHighlightClaim}
+      />
+    );
+  }
+
+  if (selectedCard) {
+    return (
+      <CardDrillDown
+        report={report}
+        card={selectedCard}
+        decisionBackHref={decisionBackHref}
+        onBackToReport={onBackToReport}
+        claimLinkHref={claimLinkHref}
+        litClaimId={litClaimId}
+        onHighlightClaim={onHighlightClaim}
+      />
+    );
+  }
+
+  const activeComparators = report.comparators.filter(c => activeOptionSet.has(c.optionId));
+  const showDiagram = activeComparators.length > 0 && activeComparators.length <= 10;
+
+  // Group active cards according to authored `optionGroups`, falling back to a single clean group.
+  const visibleGroups = report.optionGroups
+    .map(g => ({
+      ...g,
+      cards: g.options
+        .filter(id => activeOptionSet.has(id))
+        .map(id => cardById.get(id))
+        .filter((c): c is DecisionCardRow => Boolean(c)),
+    }))
+    .filter(g => g.cards.length > 0);
+
+  const groupedIds = new Set(visibleGroups.flatMap(g => g.cards.map(c => c.optionId)));
+  const ungrouped = activeCards.filter(c => !groupedIds.has(c.optionId));
+  if (ungrouped.length) {
+    visibleGroups.push({
+      id: "other-options",
+      label: visibleGroups.length ? "Additional modelled options" : "Modelled options",
+      options: ungrouped.map(c => c.optionId),
+      cards: ungrouped,
+    });
+  }
+
+  const verdictWarn = report.comparabilityMode === "incomparable";
+
+  return (
+    <div className="dr">
+      <div className="dr-kicker">
+        <span>{humanize(report.cancer)} · Decision report</span>
+        <span className="dr-pill">
+          {report.narrativeStatus === "authored" ? (
+            <>
+              <Sparkles size={11} /> Authored + Compiled
+            </>
+          ) : (
+            "Compiled from graph"
+          )}
+        </span>
+      </div>
+
+      <h1 className="dr-title">{report.questionTitle}</h1>
+      <p className="dr-lede">{report.lede.text}</p>
+
+      {evaluationContext && (
+        <section className="dr-case-box">
+          <div className="dr-case-eyebrow">{evaluationContext.label}</div>
+          {evaluationContext.summaryParagraphs.map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+        </section>
+      )}
+
+      {report.questions.length > 0 && (
+        <section className="dr-sit-panel" aria-label="Filter options by clinical situation">
+          <div className="dr-sit-head">
+            <span className="dr-sit-title">
+              Tailor to situation
+              <small>
+                Showing {activeCards.length} of {report.optionCount}{" "}
+                {report.optionCount === 1 ? "option" : "options"}
+              </small>
+            </span>
+            {activeFilterCount > 0 && (
+              <button type="button" className="dr-sit-reset" onClick={() => setAnswers({})}>
+                <RotateCcw size={11} /> Reset
+              </button>
+            )}
+          </div>
+          <div className="dr-sit-rows">
+            {report.questions.slice(0, 3).map(q => (
+              <div key={q.id} className="dr-sit-row">
+                <span className="dr-sit-q">{q.label}</span>
+                <div className="dr-sit-chips" role="group" aria-label={q.label}>
+                  {q.options
+                    .filter(o => o.value !== q.unknownValue)
+                    .slice(0, 5)
+                    .map(opt => {
+                      const pressed = answers[q.id] === opt.value;
+                      return (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          className="dr-sit-chip"
+                          aria-pressed={pressed}
+                          onClick={() => {
+                            const next = { ...answers };
+                            if (pressed) delete next[q.id];
+                            else next[q.id] = opt.value;
+                            setAnswers(next);
+                          }}
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Up-front conclusion & comparability framing */}
+      <section className={"dr-verdict" + (verdictWarn ? " is-warn" : "")}>
+        <div className="dr-verdict-eyebrow">
+          {report.comparabilityMode === "incomparable"
+            ? "Comparability · Why no ranking is given"
+            : report.comparabilityMode === "guideline"
+              ? "Clinical pathway · How options are chosen"
+              : "Comparability · Direct randomized evidence"}
+        </div>
+        <h2 className="dr-verdict-headline">{report.comparabilityHeadline}</h2>
+        <p className="dr-verdict-text">{report.comparabilityNarrative.text}</p>
+        <ClaimCiteChips
+          claims={report.comparabilityNarrative.claims}
+          sliceId={report.sliceId}
+          claimLinkHref={claimLinkHref}
+          litClaimId={litClaimId}
+          onHighlightClaim={onHighlightClaim}
+        />
+      </section>
+
+      {/* Trial-arm comparator diagram */}
+      {showDiagram && (
+        <section className="dr-comp-diagram" aria-label="What each study compared">
+          <div className="dr-comp-title">What each study actually compared</div>
+          {activeComparators.map(comp => (
+            <div key={comp.optionId} className="dr-comp-row">
+              <span className="dr-comp-left">{comp.leftLabel}</span>
+              {comp.mode === "single-arm" ? (
+                <span className="dr-comp-tag is-single">single-arm</span>
+              ) : comp.mode === "guideline" ? (
+                <span className="dr-comp-tag is-guide">guideline</span>
+              ) : (
+                <span className="dr-comp-line" aria-hidden="true">
+                  <i className={"dr-comp-dot" + (comp.mode === "head-to-head" ? " is-h2h" : "")} />
+                  <i className={"dr-comp-bar" + (comp.mode === "head-to-head" ? " is-h2h" : "")} />
+                  <i
+                    className={
+                      "dr-comp-dot " + (comp.mode === "head-to-head" ? "is-h2h" : "is-ctrl")
+                    }
+                  />
+                </span>
+              )}
+              <span className={"dr-comp-right" + (comp.mode === "head-to-head" ? " is-h2h" : "")}>
+                {comp.rightLabel}
+              </span>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {/* Grouped compiled option cards */}
+      {visibleGroups.length === 0 ? (
+        <div className="dr-empty">
+          <p>No modelled option matches that exact combination of answers.</p>
+          <button type="button" className="dr-sit-reset" onClick={() => setAnswers({})}>
+            <RotateCcw size={12} /> Show all {report.optionCount} options
+          </button>
+        </div>
+      ) : (
+        visibleGroups.map(group => (
+          <Fragment key={group.id}>
+            <div className="dr-group-head">
+              <h2 className="dr-h2">{group.label}</h2>
+              {group.summary && <p className="dr-group-sub">{group.summary}</p>}
+            </div>
+            <div className="dr-opt-list">
+              {group.cards.map(card => {
+                const href = optionHref ? optionHref(card.optionId) : undefined;
+                const elig = eligibilityByOption.get(card.optionId);
+                const content = (
+                  <>
+                    <div className="dr-opt-main">
+                      <div className="dr-opt-top">
+                        <span className="dr-opt-name">{card.shortName}</span>
+                        <span className="dr-opt-study">· {card.studyLabel}</span>
+                        <TierBadge tier={card.tierDisplay} />
+                        {activeFilterCount > 0 && elig === "undetermined" && (
+                          <span className="dr-elig-tag">May apply</span>
+                        )}
+                      </div>
+                      <p className="dr-opt-desc">{card.cardSummary.text}</p>
+                    </div>
+                    <ChevronRight size={16} className="dr-opt-chev" />
+                  </>
+                );
+                if (href) {
+                  return (
+                    <a
+                      key={card.optionId}
+                      href={href}
+                      className="dr-opt-row"
+                      onClick={e => {
+                        if (onSelectOption && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                          e.preventDefault();
+                          onSelectOption(card.optionId);
+                        }
+                      }}
+                    >
+                      {content}
+                    </a>
+                  );
+                }
+                return (
+                  <button
+                    key={card.optionId}
+                    type="button"
+                    className="dr-opt-row"
+                    onClick={() => onSelectOption?.(card.optionId)}
+                  >
+                    {content}
+                  </button>
+                );
+              })}
+            </div>
+          </Fragment>
+        ))
+      )}
+
+      {/* Visit conversation prompt */}
+      <section className="dr-visit-box">
+        <small>For your next conversation</small>
+        <p>{report.visitPrompt}</p>
+      </section>
+
+      <p className="dr-footnote">
+        Compiled from cited claims and study results in OnCo’s argument graph
+        {report.reviewedOn ? ` · Narrative reviewed ${report.reviewedOn}` : ""}. Certainty tiers grade evidence confidence (GRADE), not effect size. Educational reference only — not medical advice.
+      </p>
+    </div>
+  );
+}

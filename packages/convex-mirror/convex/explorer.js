@@ -110,6 +110,39 @@ const claimFields = {
   searchText: v.string(),
 };
 
+const decisionFields = {
+  decisionId: v.string(),
+  sliceId: v.string(),
+  cancer: v.string(),
+  title: v.string(),
+  questionTitle: v.string(),
+  narrativeStatus: v.string(),
+  comparabilityMode: v.string(),
+  optionCount: v.number(),
+  headToHeadCount: v.number(),
+  incomparableCount: v.number(),
+  evidenceDigest: v.string(),
+  searchText: v.string(),
+  sha256: v.string(),
+  payloadJson: v.string(),
+};
+
+const decisionCardFields = {
+  cardKey: v.string(),
+  decisionId: v.string(),
+  optionId: v.string(),
+  sliceId: v.string(),
+  label: v.string(),
+  shortName: v.string(),
+  tier: v.string(),
+  tierDisplay: v.string(),
+  studyLabel: v.string(),
+  comparisonLabel: v.string(),
+  searchText: v.string(),
+  sha256: v.string(),
+  payloadJson: v.string(),
+};
+
 function facetToken(dim, value) {
   return "fx" + dim + String(value).toLowerCase().replace(/[^a-z0-9]+/g, "") + "x";
 }
@@ -1888,6 +1921,121 @@ export const getRevisionHistory = query({
   },
 });
 
+export const getDecisionReport = query({
+  args: {
+    decisionId: v.optional(v.string()),
+    sliceId: v.optional(v.string()),
+  },
+  handler: async (ctx, { decisionId, sliceId }) => {
+    let doc = null;
+    if (decisionId) {
+      doc = await ctx.db
+        .query("explorerDecisions")
+        .withIndex("by_decision_id", q => q.eq("decisionId", decisionId))
+        .unique();
+    } else if (sliceId) {
+      doc = await ctx.db
+        .query("explorerDecisions")
+        .withIndex("by_slice_id", q => q.eq("sliceId", sliceId))
+        .first();
+    }
+    if (!doc) return null;
+    const cardDocs = await ctx.db
+      .query("explorerDecisionCards")
+      .withIndex("by_decision_id", q => q.eq("decisionId", doc.decisionId))
+      .collect();
+    const cardMap = new Map();
+    for (const c of cardDocs) {
+      try {
+        cardMap.set(c.optionId, JSON.parse(c.payloadJson));
+      } catch {
+        /* ignore malformed card payload */
+      }
+    }
+    let report = null;
+    try {
+      report = JSON.parse(doc.payloadJson);
+    } catch {
+      return null;
+    }
+    const orderedIds = Array.isArray(report.cardOrder) ? report.cardOrder : [...cardMap.keys()];
+    const cards = orderedIds.map(id => cardMap.get(id)).filter(Boolean);
+    for (const [id, card] of cardMap) {
+      if (!orderedIds.includes(id)) cards.push(card);
+    }
+    return { ...report, cards };
+  },
+});
+
+export const getDecisionCard = query({
+  args: { cardKey: v.string() },
+  handler: async (ctx, { cardKey }) => {
+    const doc = await ctx.db
+      .query("explorerDecisionCards")
+      .withIndex("by_card_key", q => q.eq("cardKey", cardKey))
+      .unique();
+    if (!doc) return null;
+    let card = null;
+    try {
+      card = JSON.parse(doc.payloadJson);
+    } catch {
+      return null;
+    }
+    const decDoc = await ctx.db
+      .query("explorerDecisions")
+      .withIndex("by_decision_id", q => q.eq("decisionId", doc.decisionId))
+      .unique();
+    let decision = null;
+    if (decDoc) {
+      try {
+        decision = JSON.parse(decDoc.payloadJson);
+      } catch {
+        decision = null;
+      }
+    }
+    return { card, decision };
+  },
+});
+
+export const searchDecisions = query({
+  args: {
+    q: v.string(),
+    limit: v.optional(v.number()),
+  },
+  handler: async (ctx, { q, limit }) => {
+    const term = q.trim();
+    if (!term) return { decisions: [], cards: [] };
+    const take = Math.min(Math.max(limit ?? 6, 1), 20);
+    const decs = await ctx.db
+      .query("explorerDecisions")
+      .withSearchIndex("search_decisions", s => s.search("searchText", term))
+      .take(take);
+    const cards = await ctx.db
+      .query("explorerDecisionCards")
+      .withSearchIndex("search_decision_cards", s => s.search("searchText", term))
+      .take(take);
+    return {
+      decisions: decs.map(d => ({
+        decisionId: d.decisionId,
+        sliceId: d.sliceId,
+        title: d.title,
+        questionTitle: d.questionTitle,
+        optionCount: d.optionCount,
+        narrativeStatus: d.narrativeStatus,
+      })),
+      cards: cards.map(c => ({
+        cardKey: c.cardKey,
+        decisionId: c.decisionId,
+        optionId: c.optionId,
+        sliceId: c.sliceId,
+        shortName: c.shortName,
+        studyLabel: c.studyLabel,
+        tierDisplay: c.tierDisplay,
+      })),
+    };
+  },
+});
+
 // ---------- Authenticated Internal Sync Mutations (called via /mirror only) ----------
 
 export const entityHashes = internalQuery({
@@ -2073,6 +2221,116 @@ export const pruneClaims = internalMutation({
       const existing = await ctx.db
         .query("explorerClaims")
         .withIndex("by_claim_key", q => q.eq("claimKey", claimKey))
+        .unique();
+      if (existing) {
+        await ctx.db.delete(existing._id);
+        deleted++;
+      }
+    }
+    return { deleted };
+  },
+});
+
+export const decisionHashes = internalQuery({
+  args: { cursor: v.optional(v.string()), numItems: v.optional(v.number()) },
+  handler: async (ctx, { cursor, numItems }) => {
+    const page = await ctx.db
+      .query("explorerDecisions")
+      .paginate({ cursor: cursor ?? null, numItems: Math.min(numItems ?? 500, 1000) });
+    return {
+      rows: page.page.map(d => ({ decisionId: d.decisionId, sha256: d.sha256 })),
+      isDone: page.isDone,
+      continueCursor: page.continueCursor,
+    };
+  },
+});
+
+export const upsertDecisions = internalMutation({
+  args: { entries: v.array(v.object(decisionFields)) },
+  handler: async (ctx, { entries }) => {
+    let inserted = 0, updated = 0, unchanged = 0;
+    for (const entry of entries) {
+      const existing = await ctx.db
+        .query("explorerDecisions")
+        .withIndex("by_decision_id", q => q.eq("decisionId", entry.decisionId))
+        .unique();
+      if (!existing) {
+        await ctx.db.insert("explorerDecisions", entry);
+        inserted++;
+      } else if (existing.sha256 !== entry.sha256) {
+        await ctx.db.replace(existing._id, entry);
+        updated++;
+      } else {
+        unchanged++;
+      }
+    }
+    return { inserted, updated, unchanged };
+  },
+});
+
+export const pruneDecisions = internalMutation({
+  args: { decisionIds: v.array(v.string()) },
+  handler: async (ctx, { decisionIds }) => {
+    let deleted = 0;
+    for (const decisionId of decisionIds) {
+      const existing = await ctx.db
+        .query("explorerDecisions")
+        .withIndex("by_decision_id", q => q.eq("decisionId", decisionId))
+        .unique();
+      if (existing) {
+        await ctx.db.delete(existing._id);
+        deleted++;
+      }
+    }
+    return { deleted };
+  },
+});
+
+export const decisionCardHashes = internalQuery({
+  args: { cursor: v.optional(v.string()), numItems: v.optional(v.number()) },
+  handler: async (ctx, { cursor, numItems }) => {
+    const page = await ctx.db
+      .query("explorerDecisionCards")
+      .paginate({ cursor: cursor ?? null, numItems: Math.min(numItems ?? 1000, 2000) });
+    return {
+      rows: page.page.map(d => ({ cardKey: d.cardKey, sha256: d.sha256 })),
+      isDone: page.isDone,
+      continueCursor: page.continueCursor,
+    };
+  },
+});
+
+export const upsertDecisionCards = internalMutation({
+  args: { entries: v.array(v.object(decisionCardFields)) },
+  handler: async (ctx, { entries }) => {
+    let inserted = 0, updated = 0, unchanged = 0;
+    for (const entry of entries) {
+      const existing = await ctx.db
+        .query("explorerDecisionCards")
+        .withIndex("by_card_key", q => q.eq("cardKey", entry.cardKey))
+        .unique();
+      if (!existing) {
+        await ctx.db.insert("explorerDecisionCards", entry);
+        inserted++;
+      } else if (existing.sha256 !== entry.sha256) {
+        await ctx.db.replace(existing._id, entry);
+        updated++;
+      } else {
+        unchanged++;
+      }
+    }
+    return { inserted, updated, unchanged };
+  },
+});
+
+export const pruneDecisionCards = internalMutation({
+  args: { cardKeys: v.array(v.string()) },
+  handler: async (ctx, { cardKeys }) => {
+    let deleted = 0;
+    for (const cardKey of cardKeys) {
+      const existing = await ctx.db
+        .query("explorerDecisionCards")
+        .withIndex("by_card_key", q => q.eq("cardKey", cardKey))
         .unique();
       if (existing) {
         await ctx.db.delete(existing._id);

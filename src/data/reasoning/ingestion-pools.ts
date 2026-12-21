@@ -531,3 +531,4 @@ import { pool704 } from "./ingestion-backfill-pool704-immune-microenvironment-20
 import { pool707 } from "./ingestion-backfill-pool707-breast-ctc-2026-12-20"; ingestionPools.push(pool707);
 import { pool708 } from "./ingestion-backfill-pool708-breast-2026-12-20"; ingestionPools.push(pool708);
 import { pool709 } from "./ingestion-backfill-pool709-tnbc-2026-12-20"; ingestionPools.push(pool709);
+import { pool712 } from "./ingestion-backfill-pool712-tnbc-2026-12-20"; ingestionPools.push(pool712);

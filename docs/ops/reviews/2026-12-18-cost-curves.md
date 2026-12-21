@@ -1767,6 +1767,53 @@ with Ops, SEO footer, `/evals` sidebar, `/decisions` polish). `onco.jlast.io/bui
 2-hour live probe is due at 10:00 PM PT.
 
 
+## Delta, 20 December 10:00 PM PT
+
+**5 of 9** curves were **ok** in the 9:00 PM to 10:00 PM PT hour (only **4** Modal jobs total, **$0.0460** est, **0**
+failed — all four from a single green `t3/convex-cutover-integrate` gate run at `29d30ead5`), with **1 insufficient**
+(`Tokens per verified result`, 0 ledger merges in hour) and **3 small-sample regressions**: `CPU used %` (**71.8%** vs
+100.0% median, up from 61.5%, `validate` 53% and `merge_tests` 44% on 4 CPUs), `Mean job wall seconds` (**100.9 s** vs
+80.0 s, 3rd consecutive rise: 79.9 → 95.8 → 100.9 s on all-gates mix), and `Modal $ per job` (**$0.0115** vs $0.0090,
+down from $0.0130). `Estimated Modal $` (**$0.046** vs $0.716), `Failed jobs $` (**$0.000** vs $0.067), and `Failed
+share of Modal $` (**0.0%** vs 13.0%) all cleared their prior regressions. `Jobs over memory request` (**25.0%** vs
+24.0%, 2nd consecutive rise: 19.4% → 23.6% → 25.0%, still ok; 1/4 `validate` at 2,164 MB vs 2,048 MiB, 0 OOMs) and
+`Full-suite runs` (**0**) stayed ok. Notably, post-Convex-cutover `typecheck` on `29d30ead5` dropped to **134.1 s** and
+**4,259 MB** peak RSS (vs ~185 s and ~11.0 GB pre-cutover); once ~10 post-cutover runs accumulate, its 10,752 MiB
+request can be re-evaluated.
+
+| Curve | 8 PM PT | 9 PM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.72 | 0.05 | 0.72 | ok (cleared) |
+| Modal $ per job | 0.0130 | 0.0115 | 0.0090 | regressed (falling; n=4 all-gates cutover run) |
+| Failed jobs $ | 0.365 | 0.000 | 0.067 | ok (cleared) |
+| Failed share of Modal $ | 51.0% | 0.0% | 13.0% | ok (cleared 3-hr streak) |
+| CPU used of requested | 61.5% | 71.8% | 100.0% | regressed (rising; n=4 cutover run) |
+| Jobs over memory request | 23.6% | 25.0% | 24.0% | ok (2nd rise, within margin; 1/4 validate, 0 OOMs) |
+| Mean job wall seconds | 95.8 | 100.9 | 80.0 | regressed (3rd rise; n=4 all-gates mix) |
+| Tokens per verified result | 244,696 | — | 119,476 | insufficient (0 merges in hour) |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Ledger & pools.** No new pools or audit commits landed since 9:00 PM PT.
+
+**Budget pace, feedback, and opportunities.** Estimated Sunday 20 December PT Modal spend reached **$12.97** across
+1,785 jobs (`typecheck` 217 jobs = $4.48 = 34.6%), above the $8 hold and $10 daily cap; no Modal-heavy work is
+dispatched until midnight PT. Hosted ops feedback is unchanged at 3 open and 4 in-progress items (queue pending 0).
+Routing pools to Codex after the Monday 21 December 9:00 PM PT reset remains the largest token opportunity (~72.6M
+uncached tokens/week, 48.3% share); stopping failed jobs ($23.24/week upper bound, 21.6% share) and
+`@typescript/native-preview` (14–38 s, `fb-31e9b10077b2327be28c76ae`, awaiting owner) remain the largest Modal
+opportunities. Claude Fable 5.2 and `claudeAgent` weekly limits reset at 10:00 PM PT tonight.
+
+**Branches and 2-hour live probe.** `fork/main` (`29d30ead5`) is **22 commits ahead, 0 behind** local `main` and PR 571
+(`59862e0a6`): `a267668c1..29d30ead5` (Explorer `/docs` suite, WCAG AA contrast/typography and landing hero polish at
+`98fc0cb50`, plus Phase 1–3 Convex cutover pinning Edition 38 + 77 Convex decision reports and removing raw data files
+at `29d30ead5`). Full 2-hour live probe green at 10:00 PM PT: `onco.jlast.io/`, `/ops`, and `/build-id.txt` HTTP 200 at
+`98fc0cb50` (ancestor of `fork/main`, 0 `packages/convex-explorer/` changes since); hosted Convex `overview` (96.6 KB),
+`searchClaims` (`pembrolizumab`, 160.9 KB), and `searchEntities` (`breast`, 16.6 KB) all HTTP 200 `success`; five fixed
+`aiSearch` questions 5/5 `ai-gateway` (`google/gemini-2.5-flash`, 1.91–5.08 s, 0/5 fallbacks; HPV no wrong endpoint;
+ctDNA ok). Coordinator asked to fast-forward local `main` and PR 571 to `29d30ead5` and land this review delta. Next
+2-hour live probe is due at 12:00 AM PT.
+
+
 
 
 

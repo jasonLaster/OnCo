@@ -25,6 +25,8 @@ flowchart TD
   S[Situation vocabulary] --> G
   G --> R[Reasoner: grade, compare, validate, audit]
   G --> T[Transferability: typed assumptions, composed estimates]
+  G --> F[Refutation audit: refuters by tier, one status per claim]
+  F --> R
   S --> E[Eligibility: applies, ineligible, undetermined]
   E --> R
   R --> B[Tumour board: strata, pending, next tests]
@@ -42,6 +44,7 @@ flowchart TD
 | [argument.ts](../src/lib/reasoning/argument.ts) | `ArgumentGraph`. Holds the records and computes gaps, doubts and standing. Every reasoner function is also a method on it. |
 | [decision.ts](../src/lib/reasoning/decision.ts) | Three-valued eligibility of an option for a situation. |
 | [reasoner.ts](../src/lib/reasoning/reasoner.ts) | Headed "the semi-formal reasoner". Certainty grades, option comparison, plan validation, covariate overlap, what resolving a doubt would move, and the audits. |
+| [refutation.ts](../src/lib/reasoning/refutation.ts) | What the corpus holds against a claim, graded by the gap between the result and the claim, and whether the claim has answered it. |
 | [transferability.ts](../src/lib/reasoning/transferability.ts) | Typed assumptions, what each bridges, what fails if one is false, and composed estimates. |
 | [tumor-board.ts](../src/lib/reasoning/tumor-board.ts) | What may be said about one patient's options: strata, pending tests, unmet prerequisites, impossible situations. |
 | [patient-safety.ts](../src/lib/reasoning/patient-safety.ts) | Safety gates on stated patient facts, and the list of facts no option reads. |
@@ -68,6 +71,11 @@ includes no effect, a post hoc subgroup, an untested interaction, an immature an
 endpoint, an unblinded assessment, a confounded comparison, a later data cut. Each doubt has a key so
 a report counts it once. Authors add **defeaters** for objections the metadata cannot show.
 
+One doubt comes from outside the claim's own evidence. A result the claim does not cite that contradicts
+it on its own terms raises an open rebutting doubt, keyed `contradicted`. The
+[refutation audit](REFUTATION.md) decides what counts: the same people, comparison, endpoint and clock,
+from other people, by a design at least as strong.
+
 `standing` reports a claim the way eliminative argumentation does, by counting: how many doubts were
 identified, how many evidence resolved, how many are accepted and stated, how many are open.
 
@@ -83,6 +91,8 @@ GRADE. The rules, from the function's own description:
   tier when every line carries a concern in it. One clean line answers the doubt. Indirectness lowers
   two tiers when every line measured other people or other treatments.
 - An open or accepted defeater lowers its domain. A resolved one does not. No domain counts twice.
+- A contradiction the claim has not answered lowers it one tier for inconsistency. Citing the result as
+  a disputing line, or adding a defeater that rests on it, answers it.
 - The claim takes its most certain body of evidence. A new supporting line can add a route and never
   removes one, so adding evidence never lowers a claim.
 - A claim is never more certain than its weakest graded premise.
@@ -104,8 +114,9 @@ settle it.
 
 - **Verdict.** `ineligible` and `undetermined` come from eligibility. `contested` means an argument
   against is at least as certain as the best argument for. `supported` needs the best argument for, and
-  the best comparative argument for, at high or moderate with no open defeater. A single-arm response
-  rate is not comparative support. Anything else is `uncertain`.
+  the best comparative argument for, at high or moderate with no open defeater and no unanswered
+  contradiction of a claim it argues from. A single-arm response rate is not comparative support.
+  Anything else is `uncertain`.
 - **Pairs.** Two options are `head-to-head` only when an effect claim compares their interventions in
   people who could receive either. Otherwise they are `incomparable`: ordering them would be a
   cross-trial comparison. Options written for different settings of the disease, or for disjoint
@@ -161,6 +172,11 @@ for cycles, branches and links across cohorts. `auditCrossTrialFreshness` finds 
 that cite one trial's earlier data cut. `citeClosure` finds null strata of a trial that a positive
 effect claim cites and leaves out. `staleNotes` finds applicability notes that no longer answer a gap.
 
+`auditRefutations` asks the opposite question of every comparative claim: what does the rest of the
+corpus hold against it? It grades each result direct, scoped, indirect or insufficient, gives the claim
+one status from `contradicted` to `unchallenged`, and lists the claims options argue for that nothing
+in the corpus could have refuted. [The refutation audit](REFUTATION.md) is the reference.
+
 ### Projection: one view for every surface
 
 Before the projection kernel, each surface graded a claim, filtered its ledger and collected its open
@@ -181,7 +197,13 @@ These hold by construction or by test. The [gates](REASONING.md#the-gates) and t
 [evaluations](evals/README.md) check them.
 
 - **No number on belief.** Certainty is a tier reached by stated steps from a stated start.
-- **Monotone evidence.** Adding a supporting line never lowers a claim's tier.
+- **Monotone evidence.** Adding a supporting line never lowers a claim's tier. One step reads results
+  the claim does not cite: a contradiction. A first supporting ratio gives a claim a side, and a result
+  already in the corpus can then contradict it.
+- **A refutation is computed.** Its tier comes from the gap between two typed records. Nobody asserts
+  it, and only a result with no gap contradicts a claim.
+- **Unchallenged is not survived.** A claim with no refuter in the corpus is reported as untested
+  against one, never as having withstood one.
 - **Weakest premise.** No claim is more certain than a premise it rests on.
 - **Unknown is not no.** A dimension nobody stated yields `undetermined`, never `ineligible` or `applies`.
 - **No cross-trial ranking.** Options are ordered only where a claim compares them head to head.

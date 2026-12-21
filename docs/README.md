@@ -35,6 +35,7 @@ Repository entry points: [README](../README.md), [Contributing](../CONTRIBUTING.
 | [System architecture](ARCHITECTURE.md) | Start here. Map of the parts, build paths, browser data sources and the measured scale table with its commands |
 | [The argument graph](REASONING.md) | The records: results, cohorts, bindings, claims, typed assumptions, defeaters, decision models and gates |
 | [The reasoning kernel](KERNEL.md) | The program that reads the graph: gaps, doubts, certainty grades, eligibility, option comparison, safety gates and projection |
+| [The refutation audit](REFUTATION.md) | What the corpus holds against each claim, the four-tier rubric, what a contradiction does to a grade and a verdict, and how a search for refuters is recorded |
 | [The decision compiler](COMPILER.md) | How decision aids are compiled from decision models, what fails a compile, what the browser receives, and compiled safety rules |
 | [Ingestion](INGESTION.md) | Pools, the ledger, verification against the source text, the archive and the yield audit |
 | [Convex overview](convex/README.md) | What reads Convex and what the experiments established |

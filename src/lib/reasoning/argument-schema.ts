@@ -240,6 +240,32 @@ export const SearchSchema = z.strictObject({
   ongoingTrials: z.array(z.string().regex(/^NCT\d{8}$/, "ClinicalTrials.gov NCT id")).min(1).optional(),
 });
 
+/**
+ * A CHALLENGE (docs/REFUTATION.md): the record that someone searched the literature for a result against a claim. A
+ * claim with no refuter in the corpus reads the same whether nobody looked or a careful search found nothing, and this
+ * is what tells them apart (`challengeOf`: `searched` against `unchallenged`).
+ *
+ * `negation` states what was looked for, so a reader can judge whether the queries could have found it. `setAside`
+ * lists what the search read and did not ingest, each with the gap that keeps it from contradicting the claim, on the
+ * tiers of the refutation rubric. `direct` is not among them on purpose: a paper that contradicts the claim on its own
+ * terms is ingested as a quoted, bound result, and the kernel decides it is direct by computing that no gap remains
+ * (`directRefuters`). Nothing recorded here changes a grade.
+ *
+ * A search shows what its queries reached on its date. It never shows that no refuter exists.
+ */
+export const SET_ASIDE_TIERS = ["scoped", "indirect", "insufficient"] as const;
+export const ChallengeSchema = z.strictObject({
+  negation: z.string().min(1),
+  searches: z.array(SearchSchema).min(1),
+  setAside: z.array(z.strictObject({
+    pmid: z.string().regex(/^\d{1,9}$/, "PubMed id"),
+    tier: z.enum(SET_ASIDE_TIERS),
+    /** What the paper measured, and the premise missing between that and the claim's negation. */
+    gap: z.string().min(1),
+  })).min(1).refine(xs => new Set(xs.map(x => x.pmid)).size === xs.length, "A paper is set aside once").optional(),
+});
+export type ClaimChallenge = z.infer<typeof ChallengeSchema>;
+
 export const CLAIM_KINDS = ["effect", "prognosis", "rate", "safety", "absence", "practice", "translation"] as const;
 
 export const INPUT_BASES = ["claim", "judgment", "unsourced"] as const;
@@ -431,6 +457,11 @@ export const ClaimSchema = z.strictObject({
   /** Pivotal conditions on the claim, separate from the evidence lines that support it. */
   decisionGates: z.array(DecisionGateSchema).min(1).refine(gates => new Set(gates.map(g => g.id)).size === gates.length, "Duplicate decision gate").optional(),
   searches: z.array(SearchSchema).default([]),
+  /**
+   * The search of the literature for a result against the claim (`ChallengeSchema`). Optional and without a default,
+   * so a claim that has none parses exactly as it did before the field existed.
+   */
+  challenge: ChallengeSchema.optional(),
 }).refine(c => c.kind !== "absence" || c.searches.length > 0, "A claim that something does not exist needs the search that looked for it")
   .refine(c => c.assumption === undefined || c.assumptions === undefined, "A claim states its assumption as a sentence or typed, not both");
 export type Claim = z.infer<typeof ClaimSchema>;

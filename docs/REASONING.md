@@ -67,6 +67,9 @@ The [Convex store](convex/STORAGE.md#what-identifies-a-record) imports these sam
 - A **defeater** records a reason to doubt a claim, a result, a line or a typed assumption. Its kind is
   rebutting, undermining or undercutting, and it cites a basis. Its status is `open` if unanswered,
   `resolved` with a stated resolution, or `residual` if accepted and still present.
+- A **challenge** on a claim records a search of the literature for evidence against it: the negation
+  searched for, the dated searches, and the papers read and set aside with the gap each leaves.
+  [The refutation audit](REFUTATION.md) is the reference.
 - A **model input** names one number that a card prints or a planning model needs. Its basis is a
   claim, an explicit judgement (`judgment`) or `unsourced`. A **composition** on an input builds a
   figure from a landmark rate and hazard ratios under named assumptions.
@@ -109,6 +112,8 @@ how closely a situation fits the study population. It leaves option eligibility 
   no effect, a post hoc subgroup, an immature analysis or a later data cut.
 - **Standing and certainty.** It counts the doubts on a claim by status and grades the claim to a
   tier, with a ledger entry for every step down.
+- **Refutation.** It reads every other result on a claim's comparison, grades how far each goes against
+  the claim, and lowers a claim that a result contradicts on its own terms until the claim answers it.
 - **Decisions.** It evaluates each option's eligibility in three values, compares options only where a
   claim compares them head to head, and checks a proposed sequence against prerequisites and exclusions.
 
@@ -146,6 +151,9 @@ when a record does not parse. Together they enforce the following rules, among o
   assumption that carries a relative effect.
 - A composed estimate prints no interval or percentage that `composeEstimate` did not produce.
 - Every decision model resolves its claims, drugs, cancers and conflicts.
+
+[refutation.test.ts](../src/lib/reasoning/refutation.test.ts) adds one rule: no claim is contradicted
+by a result it does not name.
 
 Several rules are ratchets: a count that may fall and may not rise. The test names carry the count and
 the date it was set, for example the two translation claims still stated as an untyped sentence.
@@ -214,6 +222,8 @@ from a result.
 | Which argument patterns have missing parts? | `npx tsx scripts/reasoning/patterns.ts [pattern]` |
 | Do extracted results validate before merge? | `npx tsx scripts/reasoning/check-results.ts <file.json>` |
 | What supports a model input? | `npx tsx scripts/reasoning/inputs.ts [use]` |
+| What does the corpus hold against a claim? | `npx tsx scripts/reasoning/refutation-audit.ts --claim <id>` |
+| Which argued-for claims has nothing tested? | `npx tsx scripts/reasoning/refutation-audit.ts --queue [n]` |
 
 A claim-backed input is `traceable` when the claim carries the values or a `derivation` explains them
 and the supporting chain has no open doubts or defeaters. The scorecard can mark an input

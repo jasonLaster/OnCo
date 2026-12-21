@@ -285,6 +285,19 @@ function gradeBody(g: ArgumentGraph, claim: Claim, lines: EvidenceLine[], result
     taken.add("inconsistency");
   }
 
+  // A result the claim does not name that contradicts it on its own terms (`contradicted`, refutation.ts): the same
+  // domain, open until the claim answers it. The domain is lowered once, whether by a line the claim cites or by this.
+  const contradicted = doubts.filter(d => doubtSuffix(d) === "contradicted");
+  if (contradicted.length) {
+    const steps = taken.has("inconsistency") ? 0 : 1;
+    ledger.push({
+      domain: "inconsistency", steps, basis: contradicted.map(d => d.key.split("/")[1]), keys: contradicted.map(d => d.key),
+      reason: `${contradicted.length} result(s) the claim does not name contradict it on the same people, comparison and endpoint${steps ? "" : " (domain already lowered)"}: ${contradicted.map(d => d.key.split("/")[1]).join(", ")}`,
+      status: "open",
+    });
+    taken.add("inconsistency");
+  }
+
   addDefeaterEntries(g, claim, ledger, taken);
   // Randomized evidence that is only subgroups of trials is not high, however clean each subgroup is: no whole-trial
   // randomized line stands behind it (ICEMAN, GRADE's subgroup credibility). A cap, not a further step: a claim already
@@ -425,8 +438,8 @@ export type OptionComparison = {
    * ineligible: something the patient's situation states rules out every branch of `appliesTo`. undetermined: what
    * would decide eligibility is not yet known. contested: an argument against is at least as certain as the best
    * argument for. supported: the best argument for, and the best comparative (effect) argument for, are high or
-   * moderate, and no stated defeater is open: a single-arm response rate is not randomized comparative support.
-   * uncertain: anything else.
+   * moderate, no stated defeater is open, and no claim it argues from is contradicted by a result the claim does not
+   * name: a single-arm response rate is not randomized comparative support. uncertain: anything else.
    */
   verdict: "ineligible" | "undetermined" | "contested" | "supported" | "uncertain";
   /**
@@ -673,6 +686,16 @@ export function optionPairs(g: ArgumentGraph, model: DecisionModel, patient: Sit
   return pairs;
 }
 
+/**
+ * Whether a claim the option argues from, or one that claim rests on, is contradicted by a result it does not name
+ * (`contradicted`, refutation.ts). It weighs as an open stated defeater does: the option is not supported until the
+ * claim answers the result. A contradicted argument against the option is weaker for it and blocks nothing.
+ */
+function contradictedArgument(g: ArgumentGraph, o: { argumentsFor: { claim: string }[] }): boolean {
+  const cited = new Set(o.argumentsFor.flatMap(a => [a.claim, ...g.premisesOf(a.claim)]));
+  return [...cited].some(id => { const c = g.claims.get(id); return c !== undefined && g.doubts(c).some(d => doubtSuffix(d) === "contradicted"); });
+}
+
 export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: Situation, context: EvaluationContext = {}): { model: string; options: OptionComparison[]; ranking: string[]; pairs: OptionPair[] } {
   const advisory = (a: GradedArgument) => argumentTransferability(g, patient, a.claim);
   const graded = (args: { claim: string; summary: string; openDoubts: number; independentCohorts: number }[]): GradedArgument[] =>
@@ -686,7 +709,7 @@ export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: 
     const verdict: OptionComparison["verdict"] = o.eligibility === "ineligible" ? "ineligible"
       : o.eligibility === "undetermined" ? "undetermined"
         : against.length && tierIndex(strongestAgainst) <= tierIndex(strongestFor) ? "contested"
-          : tierIndex(strongestFor) <= 1 && tierIndex(strongestComparative) <= 1 && o.openDefeaters.length === 0 ? "supported" : "uncertain";
+          : tierIndex(strongestFor) <= 1 && tierIndex(strongestComparative) <= 1 && o.openDefeaters.length === 0 && !contradictedArgument(g, o) ? "supported" : "uncertain";
     return {
       id: o.id, label: o.label, applies: o.applies, eligibility: o.eligibility, missingDimensions: o.missingDimensions, eligibilityGaps: o.eligibilityGaps,
       for: forArgs, against, strongestFor, strongestAgainst, strongestComparative,

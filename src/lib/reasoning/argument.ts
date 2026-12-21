@@ -15,6 +15,7 @@ import { INFERENCES } from "./inferences";
 import { extractStatementNumbers } from "./number-parser";
 import * as reasoner from "./reasoner";
 import * as transfer from "./transferability";
+import * as refutation from "./refutation";
 import {
   NUMERIC_DIMENSIONS, cancerRelation, jointCoverageGaps, numericBands, situationBranches, situationGaps,
   type CoverageCell, type Dimension, type DimensionGap, type NumericDimension, type Situation, type SituationOrUnion,
@@ -56,7 +57,8 @@ export { INTERVENTION_KINDS, InterventionItemSchema, InterventionSchema, interve
 /** A doubt found by the program, keyed so a report can count it once. */
 export type Doubt = {
   key: string;
-  kind: "undermining" | "undercutting";
+  /** rebutting: another result in the corpus contradicts the claim on its own terms (`contradicted`, refutation.ts). */
+  kind: "undermining" | "undercutting" | "rebutting";
   on: { claim: string; result?: string };
   statement: string;
   /** residual when the line's author has stated it in an applicability or overlap note. */
@@ -556,6 +558,18 @@ export class ArgumentGraph {
         status: "open",
       });
     }
+    // A result elsewhere in the corpus that contradicts the claim on its own terms, from other people, by a design at
+    // least as strong, with no gap between what it measured and what the claim says (refutation.ts). It is open until
+    // the claim names the result, as a disputing line or by a defeater resting on it; after that the grade weighs the
+    // line or the defeater and this doubt is gone. No applicability note answers it: a note says how a line applies,
+    // and this is not one of the claim's lines.
+    for (const r of refutation.directRefuters(this, claim)) {
+      out.push({
+        key: `${claim.id}/${r.result}/contradicted`, kind: "rebutting", on: { claim: claim.id },
+        statement: `contradicted by ${r.result}, which the claim does not name: ${r.reading.measure} ${r.reading.estimate}${r.reading.interval ? ` (${r.reading.interval.lower} to ${r.reading.interval.upper})` : ""} on the same people, comparison and endpoint, from another study`,
+        status: "open",
+      });
+    }
     // A claim-level doubt for people no supporting line measured, cell by cell. Advisory, like an uncovered narrower
     // line: reported and counted, not yet owed a note. It is stated (residual) when every dimension the empty cells
     // turn on carries a note on some supporting line.
@@ -932,6 +946,18 @@ export class ArgumentGraph {
     // Additive: the typed assumptions under the input's claim, only when there are some.
     const assumptions = transfer.assumptionsUnder(this, claim.id).map(a => ({ ref: a.ref, status: a.status }));
     return { verdict, unsourcedValues, open, warnings, ...(assumptions.length ? { assumptions } : {}) };
+  }
+
+  // ------------------------------------------------------------------------------------------------------ refutation
+
+  /** What the corpus holds against a claim and whether the claim has answered it (`challengeOf`). */
+  challenge(claimId: string): refutation.Challenge | undefined {
+    return refutation.challengeOf(this, claimId);
+  }
+
+  /** The refutation audit over every effect claim (`auditRefutations`). */
+  auditRefutations(models: readonly DecisionModel[] = []): refutation.RefutationLedger {
+    return refutation.auditRefutations(this, models);
   }
 
   // ------------------------------------------------------------------------------------------------- transferability

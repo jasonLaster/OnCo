@@ -56,7 +56,7 @@ export default defineConfig({
             return next();
           }
 
-          if (/^\/(?:research|ops|ingest|editions|ask|design)(?:[/?]|$)/.test(url)) {
+          if (/^\/(?:research|ops|admin|ingest|editions|ask|design)(?:[/?]|$)/.test(url)) {
             req.url = "/legacy.html";
             return next();
           }

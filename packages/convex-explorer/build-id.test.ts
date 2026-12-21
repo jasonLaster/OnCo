@@ -111,6 +111,11 @@ describe("Explorer public reports", () => {
     expect(matches("/claims")[0]?.destination).toBe("/api/ssr?__ssr_path=/claims");
     expect(matches("/evals")[0]?.destination).toBe("/evals.html");
     expect(matches("/research")[0]?.destination).toBe("/legacy.html");
+    expect(matches("/ops")[0]?.destination).toBe("/legacy.html");
+    expect(matches("/ops/compute")[0]?.destination).toBe("/legacy.html");
+    expect(matches("/ops/feedback")[0]?.destination).toBe("/legacy.html");
+    expect(matches("/admin")[0]?.destination).toBe("/legacy.html");
+    expect(matches("/admin/quality")[0]?.destination).toBe("/legacy.html");
     expect(matches("/ask")[0]?.destination).toBe("/legacy.html");
     expect(matches("/reports/targets-other").map(r => r.destination)).toEqual(["/app.html"]);
   });

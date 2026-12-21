@@ -89,6 +89,18 @@ describe("URL routing", () => {
     expect(parseUrl(runPageUrl)).toMatchObject({ page: "evals", id: "runs/e2db2134" });
     expect(isAppPath(runPageUrl)).toBe(true);
   });
+  it("supports multi-segment /ops and /admin sub-pages with query params", () => {
+    for (const sub of ["compute", "tokens", "feedback", "ingest", "schema", "quality", "coverage"]) {
+      const opsUrl = buildUrl("ops", sub, { days: "30" });
+      expect(opsUrl).toBe(`/ops/${sub}?days=30`);
+      expect(parseUrl(opsUrl)).toMatchObject({ page: "ops", id: sub });
+      expect(isAppPath(opsUrl)).toBe(true);
+    }
+    expect(parseUrl("/admin")).toMatchObject({ page: "admin", id: "" });
+    expect(parseUrl("/admin/feedback?status=open")).toMatchObject({ page: "admin", id: "feedback" });
+    expect(parseUrl("/admin/ops/compute")).toMatchObject({ page: "admin", id: "ops/compute" });
+    expect(isAppPath("/admin/quality")).toBe(true);
+  });
   it("decodes only once", () => expect(parseUrl("/entity/%252F").id).toBe("%2F"));
   it("survives a damaged escape", () => expect(parseUrl("/entity/bad%2").id).toBe("bad%2"));
   it.each(["", "/", "/unknown", "#/unknown", "#/"])("falls back to overview for %s", input =>

@@ -11,12 +11,12 @@ The public site serves its content pages as a static Next.js export.
 
 ## Views and query limits
 
-The [router](../../packages/convex-explorer/src/router.ts) defines thirteen pages. Eleven are tabs in the
-header. Entity opens from the catalogue, and Design is a style reference with no data.
+The [router](../../packages/convex-explorer/src/router.ts) defines fourteen pages. Eleven are tabs in the
+header. Entity opens from the catalogue, Admin routes into the Operations hub, and Design is a style reference with no data.
 
 [DataView](../../packages/convex-explorer/src/main.tsx) subscribes to `explorer:overview` on every page
-except Ops, Research, Evals and Design, and shares the result with the views below. The revision drawer
-can open on any of those pages.
+except Research, Evals and Design, and shares the result with the views below (including the Admin & Ops
+schema, data quality and coverage pages). The revision drawer can open on any catalogue/evidence page.
 
 The limits come from the [server queries](../../packages/convex-mirror/convex/explorer.js).
 Where a query accepts `limit`, the minimum is 1.
@@ -36,7 +36,7 @@ Where a query accepts `limit`, the minimum is 1.
 | Conflicts `/conflicts` | `explorer:searchEvidence` | `explorerEvidenceIndex`, `bodies` | 80 matches, default 30. Each match uses the body at the indexed revision. |
 | Ingest `/ingest` | `ingestQueue:summary`, `ingestQueue:list` | `ingestQueueMeta`, `ingestQueue` | Precomputed counts, and a paged list of queued papers. |
 | Editions `/editions` | `explorer:overview` | `explorerStats`, `dataEditions`, `sequences` | Up to 50 latest immutable editions in descending sequence order. |
-| Ops `/ops` | `ops:dashboard` | The operations aggregates | Daily and hourly aggregates and a filtered selection of feedback fields. |
+| Ops & Admin `/ops`, `/ops/compute`, `/ops/tokens`, `/ops/feedback`, `/ops/ingest`, `/ops/schema`, `/ops/quality`, `/ops/coverage`, `/admin/*` | `ops:dashboard`, `ingestQueue:summary`, `ingestQueue:list`, `explorer:overview` | Operations aggregates, ingest queue, corpus stats | Dedicated Admin & Ops pages for Modal compute, token usage, filtered feedback, ingest pipeline, schema inventory, data quality and coverage. |
 | Evals `/evals` | `evals:catalog`, `evals:history`, `evals:detail`, `evals:cases`, `evals:checks`, `evals:inputs` | The `eval*` tables | Up to 128 suites. Runs, cases and file checks are paged. Two suites that hold out their cases return none. |
 | Revision drawer | `explorer:getRevisionHistory` | `heads`, `revisions`, `bodies` | The current head, its body if present and the newest 25 revision summaries for the exact kind and key. |
 

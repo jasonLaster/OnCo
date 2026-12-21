@@ -401,7 +401,91 @@ export function Setup({ children }: { children?: ReactNode }) {
   );
 }
 
-export function Ingest({ params }: { params?: URLSearchParams } = {}) {
+export function PipelineOverview({
+  data,
+  activeBucket,
+  onSelectBucket,
+}: {
+  data: IngestSummary;
+  activeBucket: BucketFilter;
+  onSelectBucket: (bucket: BucketFilter) => void;
+}) {
+  const { queue: q, ledger } = data;
+  const buckets = Object.entries(q.byBucket)
+    .filter(([, n]) => n > 0)
+    .sort((a, b) => b[1] - a[1]);
+  const maxBucket = Math.max(1, ...buckets.map(([, n]) => n));
+  const ledgerKinds = Object.entries(ledger.kinds).sort((a, b) => b[1] - a[1]);
+  return (
+    <div className="ing-overview">
+      <div className="panel ing-panel">
+        <div className="ing-panel-head">
+          <h2>Queue by source bucket</h2>
+          <span className="meta">{count(q.total)} total papers</span>
+        </div>
+        <div className="ing-buckets">
+          {buckets.map(([name, n]) => {
+            const filterable = BUCKET_FILTERS.some(([id]) => id === name);
+            const active = activeBucket === name;
+            return (
+              <div key={name} className="ing-bucket-row">
+                {filterable ? (
+                  <button
+                    type="button"
+                    className="text"
+                    aria-pressed={active}
+                    onClick={() => onSelectBucket(active ? "all" : (name as BucketFilter))}
+                  >
+                    {BUCKET_LABEL[name as QueueBucket] ?? name}
+                  </button>
+                ) : (
+                  <span className="meta">{BUCKET_LABEL[name as QueueBucket] ?? name}</span>
+                )}
+                <span className="ing-bar-rail" aria-hidden="true">
+                  <i style={{ width: `${Math.max(3, (100 * n) / maxBucket)}%` }} />
+                </span>
+                <strong>{count(n)}</strong>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="panel ing-panel">
+        <div className="ing-panel-head">
+          <h2>Recent ingestion waves</h2>
+          <span className="meta">{count(ledger.events)} recent ledger events</span>
+        </div>
+        {ledger.waves.length > 0 ? (
+          <ul className="ing-waves">
+            {ledger.waves.map(w => (
+              <li key={w.wave}>
+                <strong>{w.wave}</strong>
+                <span>
+                  {count(w.pools)} {w.pools === 1 ? "pool" : "pools"}
+                </span>
+                <span className="meta">{w.lastAt ? w.lastAt.slice(0, 16).replace("T", " ") + " UTC" : "—"}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="meta">No recent waves in the ledger.</p>
+        )}
+        {ledgerKinds.length > 0 && (
+          <div className="ing-event-mix">
+            {ledgerKinds.map(([kind, n]) => (
+              <span key={kind} className="ing-pill">
+                {kind}: {count(n)}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function Ingest({ params, embedded = false }: { params?: URLSearchParams; embedded?: boolean } = {}) {
   const data = useQuery(ingest.summary, {});
   const urlQ = params?.get("q") ?? "";
   const rawStatus = params?.get("status") ?? "all";
@@ -421,7 +505,9 @@ export function Ingest({ params }: { params?: URLSearchParams } = {}) {
   return (
     <div className="ingest">
       <style>{INGEST_CSS}</style>
-      <Heading>Ingest flow</Heading>
+      {!embedded && (
+        <Heading aside={<a href="/ops">Admin &amp; Ops →</a>}>Ingest flow</Heading>
+      )}
       {data === undefined ? (
         <Skeleton />
       ) : data === null ? (
@@ -429,6 +515,11 @@ export function Ingest({ params }: { params?: URLSearchParams } = {}) {
       ) : (
         <>
           <Funnel data={data} />
+          <PipelineOverview
+            data={data}
+            activeBucket={bucket}
+            onSelectBucket={next => setParams({ bucket: next === "all" ? undefined : next })}
+          />
           <div className="ing-filters">
             <SearchBox value={q} onChange={setQ} placeholder="PMID, DOI, title, journal, pool, wave…" />
             <div className="ing-rows">
@@ -505,6 +596,18 @@ export const INGEST_CSS = `
 .ingest .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ingest .ing-note{text-align:center;color:var(--muted);padding:26px}
 .ingest .ing-more{text-align:center;padding:14px}
-@media (max-width:1120px){.ingest .ing-kpis{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px}.ingest .ing-kpi:nth-child(5){border-left:0}}
+.ingest .ing-overview{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.ingest .ing-panel{padding:16px 18px;display:grid;gap:12px;align-content:start}
+.ingest .ing-panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ingest .ing-panel-head h2{font-size:15px}
+.ingest .ing-buckets{display:grid;gap:8px}
+.ingest .ing-bucket-row{display:grid;grid-template-columns:130px 1fr auto;align-items:center;gap:10px;font-size:13px}
+.ingest .ing-bucket-row button{justify-content:flex-start}
+.ingest .ing-bar-rail{display:block;height:8px;border-radius:999px;background:var(--tint);overflow:hidden}
+.ingest .ing-bar-rail i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+.ingest .ing-waves{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:13px}
+.ingest .ing-waves li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;padding:6px 10px;border-radius:7px;background:var(--bg)}
+.ingest .ing-event-mix{display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:1120px){.ingest .ing-kpis{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px}.ingest .ing-kpi:nth-child(5){border-left:0}.ingest .ing-overview{grid-template-columns:1fr}}
 @media (max-width:580px){.ingest .ing-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ingest .ing-kpi:nth-child(odd){border-left:0}.ingest .ing-flow span{margin-left:0}}
 `;

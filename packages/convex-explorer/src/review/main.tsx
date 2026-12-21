@@ -247,6 +247,7 @@ function App() {
             <a href="/evals" aria-current="page">
               Evals
             </a>
+            <a href="/ops">Ops</a>
           </div>
           <Copier key={url.href} value={url.href} title="Copy link" />
         </nav>

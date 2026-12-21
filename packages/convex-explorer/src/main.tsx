@@ -63,33 +63,36 @@ function Header({ page }: { page: Page }) {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     localStorage.setItem("theme", dark ? "dark" : "light");
   }, [dark]);
+  const isOpsSurface = page === "ops" || page === "admin" || page === "ingest";
   return (
     <header>
-      <div
-        role="status"
-        style={{
-          background: "#f4f2ec",
-          borderBottom: "1px solid #d9d9de",
-          color: "#222",
-          fontSize: "13px",
-          padding: "8px 16px",
-          textAlign: "center",
-        }}
-      >
-        Legacy Explorer (deprecated) — use the unified{" "}
-        <a href="/claims" style={{ color: "#203feb", textDecoration: "underline" }}>
-          Claims
-        </a>
-        ,{" "}
-        <a href="/entities" style={{ color: "#203feb", textDecoration: "underline" }}>
-          Entities
-        </a>
-        , and{" "}
-        <a href="/evals" style={{ color: "#203feb", textDecoration: "underline" }}>
-          Evals
-        </a>{" "}
-        reader.
-      </div>
+      {!isOpsSurface && (
+        <div
+          role="status"
+          style={{
+            background: "#f4f2ec",
+            borderBottom: "1px solid #d9d9de",
+            color: "#222",
+            fontSize: "13px",
+            padding: "8px 16px",
+            textAlign: "center",
+          }}
+        >
+          Legacy Explorer (deprecated) — use the unified{" "}
+          <a href="/claims" style={{ color: "#203feb", textDecoration: "underline" }}>
+            Claims
+          </a>
+          ,{" "}
+          <a href="/entities" style={{ color: "#203feb", textDecoration: "underline" }}>
+            Entities
+          </a>
+          , and{" "}
+          <a href="/evals" style={{ color: "#203feb", textDecoration: "underline" }}>
+            Evals
+          </a>{" "}
+          reader.
+        </div>
+      )}
       <div className="shell bar">
         <a className="brand" href="/">
           <Network size={26} />
@@ -100,7 +103,7 @@ function Header({ page }: { page: Page }) {
             <a
               key={path}
               href={buildUrl(path)}
-              aria-current={(page === "entity" ? "catalog" : page) === path ? "page" : undefined}
+              aria-current={(page === "entity" ? "catalog" : page === "admin" ? "ops" : page) === path ? "page" : undefined}
             >
               <Icon size={16} />
               {title}
@@ -135,8 +138,9 @@ function focusSearch() {
 }
 function DataView({ route }: { route: Route }) {
   const isEval = route.page === "evals";
+  const isOps = route.page === "ops" || route.page === "admin";
   const activeUrl = isEval ? evalUrl : url;
-  const data = useQuery(api.overview, isEval || route.page === "ops" || route.page === "research" || route.page === "design" ? "skip" : {});
+  const data = useQuery(api.overview, isEval || route.page === "research" || route.page === "design" ? "skip" : {});
   const { isWebSocketConnected: connected } = useConvexConnectionState();
   const [waiting, setWaiting] = useState(false);
   useEffect(() => {
@@ -166,8 +170,8 @@ function DataView({ route }: { route: Route }) {
           {data ? "Displayed data may be stale." : "Check the backend and VITE_CONVEX_URL."}
         </div>
       )}
-      {page === "ops" ? (
-        <Suspense fallback={<Skeleton />}><Ops /></Suspense>
+      {isOps ? (
+        <Suspense fallback={<Skeleton />}><Ops id={id} params={params} overview={data} /></Suspense>
       ) : page === "design" ? (
         <Design />
       ) : page === "research" ? (
@@ -240,7 +244,9 @@ function App({ client, evalClient }: { client: ConvexReactClient; evalClient: Co
       const href = anchor.getAttribute("href");
       if (!href || href.startsWith("#") || /^(?:mailto|tel|javascript):/i.test(href)) return;
       const dest = new URL(anchor.href, location.origin);
-      if (dest.origin !== location.origin || !isAppPath(dest.pathname)) return;
+      const firstSegment = dest.pathname.replace(/^\/+/, "").split("/")[0] ?? "";
+      const staysInShell = ["research", "ops", "admin", "ingest", "editions", "ask", "design"].includes(firstSegment);
+      if (dest.origin !== location.origin || !isAppPath(dest.pathname) || !staysInShell) return;
       e.preventDefault();
       navigate(dest.pathname + dest.search);
     }

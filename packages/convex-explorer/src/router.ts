@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-const pages = ["", "catalog", "entity", "claims", "ask", "slices", "research", "conflicts", "ingest", "editions", "ops", "evals", "design"] as const;
+const pages = ["", "catalog", "entity", "claims", "ask", "slices", "research", "conflicts", "ingest", "editions", "ops", "admin", "evals", "design"] as const;
 export type Page = (typeof pages)[number];
 export type Route = { page: Page; id: string; params: URLSearchParams };
 type Params = Record<string, string | undefined>;
@@ -10,7 +10,9 @@ export function buildUrl(page: Page, id = "", params: Params = {}) {
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) if (value) query.set(key, value);
   const encodedId = id
-    ? page === "evals" && (id === "reports" || id.startsWith("reports/") || id.startsWith("runs/"))
+    ? (page === "evals" && (id === "reports" || id.startsWith("reports/") || id.startsWith("runs/"))) ||
+      page === "ops" ||
+      page === "admin"
       ? id.split("/").map(encodeURIComponent).join("/")
       : encodeURIComponent(id)
     : "";
@@ -33,7 +35,10 @@ export function parseUrl(input: string): Route {
   const [path = "", query = ""] = raw.replace(/^#\/?|^\/+/, "").split(/\?(.*)/);
   const [name = "", ...rest] = path.split("/");
   const page = pages.find(item => item === name) ?? "";
-  const encodedId = page === "entity" || page === "slices" || page === "evals" || page === "research" ? rest.join("/") : "";
+  const encodedId =
+    page === "entity" || page === "slices" || page === "evals" || page === "research" || page === "ops" || page === "admin"
+      ? rest.join("/")
+      : "";
   let id = encodedId;
   try {
     id = decodeURIComponent(encodedId);

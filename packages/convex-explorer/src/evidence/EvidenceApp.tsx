@@ -283,6 +283,7 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
               Entities
             </a>
             <a href="/evals">Evals</a>
+            <a href="/ops">Ops</a>
           </div>
           <Copier value={url.href} />
         </nav>

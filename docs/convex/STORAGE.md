@@ -112,6 +112,11 @@ have their own revision history in `heads` and `revisions`.
 The sync counts defeaters whose status is `open` across the registered slices before any display limit.
 See the [dated counts](../ARCHITECTURE.md#measured-scale).
 
+[article-backfill.ts](../../packages/convex-mirror/src/article-backfill.ts) populates `explorerArticles` with PMC JATS
+XML, OA PDFs and parsed full text for verified result-bearing papers. Coordinators run it at batch landing with
+`--allow-remote`, `--pool-bundles` (or `ONCO_POOL_OVERLAY`) and `--pmids` for the batch's extracted papers; papers
+disposed as `--no-cancer-results` or `--dropped` are excluded, and mirror write tokens never enter pool-worker sandboxes.
+
 ## Ingest queue
 
 [ingestSchema.js](../../packages/convex-mirror/convex/ingestSchema.js) holds every public article the

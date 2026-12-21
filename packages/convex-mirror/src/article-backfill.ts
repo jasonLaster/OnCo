@@ -1,7 +1,9 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { siteAuxObject } from "../../../src/lib/convex-site";
 import { parseArgs } from "node:util";
+import { convexEditionBase } from "../../../src/lib/convex-edition";
+import { siteAuxObject } from "../../../src/lib/convex-site";
+import { applyPoolBundles, loadPoolBundles, poolOverlayPaths } from "../../../src/lib/pool-bundle";
 import { buildArticle } from "../convex/lib/jats.js";
 import { createRpcClient, isLoopbackUrl, loadConfig, mapPool, REPO_ROOT, sha256Hex, type RpcClient } from "./client";
 import {
@@ -38,6 +40,7 @@ export type PaperEntityLike = {
   pubmedIndex?: { pmid?: string; doi?: string; pmcid?: string };
   reading?: { pmcid?: string; url?: string };
   sources?: ReadonlyArray<{ url?: string }>;
+  links?: ReadonlyArray<{ url?: string }>;
 };
 export type PaperResultRowLike = { source: { url?: string } };
 export type PaperHints = { [pmid: string]: Omit<Paper, "pmid"> };
@@ -50,7 +53,8 @@ function entityHints(entity: PaperEntityLike, hints?: Omit<Paper, "pmid">): Omit
     entity.pubmedIndex?.pmcid ||
     entity.reading?.pmcid ||
     pmcHint(entity.reading?.url) ||
-    entity.sources?.map(s => pmcHint(s.url)).find(Boolean);
+    entity.sources?.map(s => pmcHint(s.url)).find(Boolean) ||
+    entity.links?.map(s => pmcHint(s.url)).find(Boolean);
   return {
     ...hints,
     ...(pmcid && { pmcid }),
@@ -59,6 +63,38 @@ function entityHints(entity: PaperEntityLike, hints?: Omit<Paper, "pmid">): Omit
     year: hints?.year ?? entity.year,
     journal: hints?.journal || entity.journal,
   };
+}
+
+/** Combine comma-separated pool bundle paths from CLI `--pool-bundles` and `ONCO_POOL_OVERLAY`. */
+export function resolveOverlayPaths(
+  cliValue?: string,
+  envValue: string | undefined = process.env.ONCO_POOL_OVERLAY,
+): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const path of [...poolOverlayPaths(envValue), ...poolOverlayPaths(cliValue)]) {
+    if (seen.has(path)) continue;
+    seen.add(path);
+    out.push(path);
+  }
+  return out;
+}
+
+/** Merge bibliographic hints (PMCID, DOI, title, year, journal) from overlaid pool bundles without clobbering existing hints. */
+export function poolBundleHints(
+  bundles: ReadonlyArray<{ entities?: ReadonlyArray<PaperEntityLike> }>,
+  baseHints: PaperHints = {},
+): PaperHints {
+  const merged: PaperHints = { ...baseHints };
+  for (const bundle of bundles) {
+    for (const entity of bundle.entities ?? []) {
+      if (entity.kind !== "paper") continue;
+      const pmid = entity.pmid ?? entity.pubmedIndex?.pmid;
+      if (!pmid || !PMID_RE.test(pmid)) continue;
+      merged[pmid] = entityHints(entity, merged[pmid]);
+    }
+  }
+  return merged;
 }
 
 export function resolveScope(options: { scope?: string; allPapers?: boolean }): PaperScope {
@@ -138,14 +174,30 @@ function readOptionalPaperHints(root = REPO_ROOT): PaperHints {
   return {};
 }
 
-export async function loadPapers(scope: PaperScope = "extracted"): Promise<Paper[]> {
-  // Like explorer-sync, load the reasoning pools before reading paperResults.
+export async function loadPapers(
+  scope: PaperScope = "extracted",
+  options: { overlayPaths?: string[] } = {},
+): Promise<Paper[]> {
+  const overlayPaths = options.overlayPaths ?? poolOverlayPaths();
+  const baseIds = readOptionalPaperHints();
+  const baseEdition = convexEditionBase();
+  if (baseEdition) {
+    const bundles = overlayPaths.length ? loadPoolBundles(overlayPaths) : [];
+    const edition = bundles.length ? applyPoolBundles(baseEdition, bundles) : baseEdition;
+    const ids = bundles.length ? poolBundleHints(bundles as ReadonlyArray<{ entities?: ReadonlyArray<PaperEntityLike> }>, baseIds) : baseIds;
+    if (scope === "extracted") return selectPapers("extracted", { paperResults: edition.paperResults, ids });
+    return selectPapers(scope, {
+      paperResults: edition.paperResults,
+      ids,
+      entities: edition.entities as ReadonlyArray<PaperEntityLike>,
+    });
+  }
+  // Fallback when ONCO_CONTENT_SOURCE=git is explicitly set.
   await import("../../../src/data/reasoning/index");
   const { paperResults } = await import("../../../src/data/paper-results");
-  const ids = readOptionalPaperHints();
-  if (scope === "extracted") return selectPapers("extracted", { paperResults, ids });
+  if (scope === "extracted") return selectPapers("extracted", { paperResults, ids: baseIds });
   const { graph } = await import("../../../src/lib/graph");
-  return selectPapers(scope, { paperResults, ids, entities: graph().entities });
+  return selectPapers(scope, { paperResults, ids: baseIds, entities: graph().entities });
 }
 
 export async function extractedPapers(): Promise<Paper[]> {
@@ -269,6 +321,7 @@ async function main() {
       "retry-pdf": { type: "boolean" },
       "retry-fulltext": { type: "boolean" },
       pmids: { type: "string" },
+      "pool-bundles": { type: "string" },
       status: { type: "boolean" },
       scope: { type: "string" },
       "all-papers": { type: "boolean" },
@@ -291,7 +344,8 @@ async function main() {
     return;
   }
   const rpc = createRpcClient(config.site, config.token, "/mirror", { allowRemote });
-  const papers = await loadPapers(scope);
+  const overlayPaths = resolveOverlayPaths(values["pool-bundles"], process.env.ONCO_POOL_OVERLAY);
+  const papers = await loadPapers(scope, { overlayPaths });
   const rows = await inventory(rpc);
   if (values.status) {
     console.log(JSON.stringify(coverage(papers, rows)));

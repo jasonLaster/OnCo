@@ -1,3 +1,6 @@
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { expect, test } from "bun:test";
 import { getFunctionName } from "convex/server";
 import * as cache from "../convex/articleCache.js";
@@ -7,6 +10,9 @@ import {
   backfillPaper,
   coverage,
   inventory,
+  loadPapers,
+  poolBundleHints,
+  resolveOverlayPaths,
   resolveScope,
   selectPapers,
   shouldBackfill,
@@ -579,4 +585,160 @@ test("DOI-only articles upsert, summarize without pmid, lookup by doi:, upgrade 
   const viaDoiIndex = await handlerOf(cache.read)(ctx, { key: "doi:10.1056/nejmoa2400001" });
   expect(viaDoiIndex).not.toBeNull();
   expect(JSON.parse((viaDoiIndex as { payloadJson: string }).payloadJson).pmid).toBe("39123456");
+});
+
+test("resolveOverlayPaths and poolBundleHints merge pool-bundle paper metadata without overriding base hints", () => {
+  expect(resolveOverlayPaths("a.json, b.json", "b.json, c.json")).toEqual(["b.json", "c.json", "a.json"]);
+  expect(resolveOverlayPaths(undefined, "")).toEqual([]);
+
+  const hints = poolBundleHints(
+    [
+      {
+        entities: [
+          {
+            kind: "paper",
+            pmid: "99990001",
+            doi: "10.1000/bundle-1",
+            name: "Bundle Trial Paper",
+            year: 2026,
+            journal: "NEJM",
+            links: [{ url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9999001/" }],
+          },
+          {
+            kind: "paper",
+            pmid: "99990002",
+            doi: "10.1000/should-not-override",
+            name: "Bundle Title",
+            reading: { pmcid: "PMC9999002" },
+          },
+          { kind: "trial", name: "Ignored non-paper" },
+        ],
+      },
+    ],
+    {
+      "99990002": { doi: "10.1000/base-wins", year: 2025 },
+    },
+  );
+
+  expect(hints["99990001"]).toMatchObject({
+    pmcid: "PMC9999001",
+    doi: "10.1000/bundle-1",
+    title: "Bundle Trial Paper",
+    year: 2026,
+    journal: "NEJM",
+  });
+  expect(hints["99990002"]).toMatchObject({
+    pmcid: "PMC9999002",
+    doi: "10.1000/base-wins",
+    title: "Bundle Title",
+    year: 2025,
+  });
+});
+
+test("loadPapers overlays pool bundles for extracted scope and excludes papers without results", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "onco-article-backfill-bundle-"));
+  try {
+    const bundlePath = join(dir, "pool-9999.json");
+    writeFileSync(
+      bundlePath,
+      JSON.stringify({
+        format: "onco-pool-bundle-v1",
+        pool: "9999",
+        wave: "90",
+        entities: [
+          {
+            id: "paper-test-99990001",
+            kind: "paper",
+            name: "Extracted Bundle Paper",
+            aka: [],
+            tldr: "Summary.",
+            summary: "Details.",
+            asOf: "2026-12-21",
+            links: [{ label: "Full text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9999001/" }],
+            tags: [],
+            related: [],
+            cancers: [],
+            sections: [],
+            technologies: [],
+            targets: [],
+            drugs: [],
+            companies: [],
+            institutions: [],
+            pathways: [],
+            terms: [],
+            trials: [],
+            people: [],
+            bottlenecks: [],
+            keyPapers: [],
+            journals: [],
+            dependsOn: [],
+            notes: [],
+            pmid: "99990001",
+            doi: "10.1000/test-99990001",
+            year: 2026,
+            journal: "JCO",
+          },
+          {
+            id: "paper-test-99990002",
+            kind: "paper",
+            name: "No Results Paper",
+            aka: [],
+            tldr: "No cancer results.",
+            summary: "Excluded.",
+            asOf: "2026-12-21",
+            links: [],
+            tags: [],
+            related: [],
+            cancers: [],
+            sections: [],
+            technologies: [],
+            targets: [],
+            drugs: [],
+            companies: [],
+            institutions: [],
+            pathways: [],
+            terms: [],
+            trials: [],
+            people: [],
+            bottlenecks: [],
+            keyPapers: [],
+            journals: [],
+            dependsOn: [],
+            notes: [],
+            pmid: "99990002",
+          },
+        ],
+        paperResults: {
+          "99990001": [
+            {
+              id: "99990001-orr",
+              population: "All patients",
+              endpoint: "Objective response rate",
+              estimate: "42%",
+              source: {
+                section: "full-text",
+                url: "https://pubmed.ncbi.nlm.nih.gov/99990001/",
+                quote: "Objective response rate was 42%.",
+              },
+            },
+          ],
+        },
+      }),
+    );
+
+    const papers = await loadPapers("extracted", { overlayPaths: [bundlePath] });
+    const included = papers.find(p => p.pmid === "99990001");
+    const excluded = papers.find(p => p.pmid === "99990002");
+    expect(included).toMatchObject({
+      pmid: "99990001",
+      pmcid: "PMC9999001",
+      doi: "10.1000/test-99990001",
+      title: "Extracted Bundle Paper",
+      year: 2026,
+      journal: "JCO",
+    });
+    expect(excluded).toBeUndefined();
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

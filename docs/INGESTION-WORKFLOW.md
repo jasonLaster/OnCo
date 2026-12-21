@@ -405,6 +405,19 @@ Run the same command with the changed filenames to isolate the batch. Preserve b
 - `src/lib/tone.test.ts` and `src/lib/corpus-rules.test.ts`: no em or en dash anywhere rendered, paper summaries
   included (write "to" for a range), and no trial or endpoint abbreviation in a `tldr` that the glossary does not
   define.
+- Upload verified result-bearing papers to Convex `explorerArticles` (PMC JATS XML, OA PDF, and parsed full text) at
+  Coordinator batch landing, right after the combined Modal verification batch passes and the batch lands on `main`:
+  ```sh
+  bun run packages/convex-mirror/src/article-backfill.ts \
+    --config packages/convex-mirror/.convex/onco-cloud.json \
+    --allow-remote \
+    --pool-bundles src/data/pool-bundles/pool-<N>.json,... \
+    --pmids <result-pmid-1>,<result-pmid-2>,...
+  ```
+  Run this only from the Coordinator (never inside pool-worker sandboxes, so mirror write credentials stay out of worker
+  environments). Exclude `--no-cancer-results` and `--dropped` papers; `"extracted"` scope rejects any PMID without
+  `paperResults` rows. Without `--pmids`, passing `--pool-bundles src/data/pool-bundles` backfills any remaining uncached
+  result-bearing papers (`--only-missing` defaults to `true`).
 
 ## Running ingestion in parallel, and auditing what it cost
 

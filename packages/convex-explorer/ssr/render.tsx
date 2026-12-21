@@ -121,13 +121,11 @@ export async function renderEvidenceSsr(opts: {
 
   try {
     if (route.view === "home") {
-      const [overview, ingestSummary, evalCatalog] = await Promise.all([
+      const [overview, evalCatalog] = await Promise.all([
         query<OverviewData>("explorer:overview", {}),
-        query("ingestQueue:summary", {}),
         query("evals:catalog", {}),
       ]);
       record("overview", {}, overview);
-      record("ingestQueue:summary", {}, ingestSummary);
       record("evals:catalog", {}, evalCatalog);
       if (overview?.stats) fetchedPrimary = true;
       meta = {

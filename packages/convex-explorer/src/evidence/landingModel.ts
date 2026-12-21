@@ -10,6 +10,7 @@ export interface EvalSuiteSummary {
   family?: string;
   count?: number;
   testCount?: number;
+  inputCount?: number;
 }
 
 export interface EntityGridItem {
@@ -137,43 +138,39 @@ export interface PipelineRow {
 export function summariseEvals(catalog: readonly EvalSuiteSummary[] | null | undefined) {
   if (!catalog || catalog.length === 0) return null;
   const families = new Set<string>();
-  let totalRuns = 0;
   let totalTests = 0;
+  let clinicalCases = 0;
   for (const suite of catalog) {
     if (suite.family) families.add(suite.family);
-    if (typeof suite.count === "number") totalRuns += suite.count;
     if (typeof suite.testCount === "number") totalTests += suite.testCount;
+    if (suite.id === "agent-ablation") {
+      clinicalCases = suite.testCount ?? suite.inputCount ?? 0;
+    }
   }
   return {
     suites: catalog.length,
     families: families.size,
-    totalRuns,
     totalTests,
+    clinicalCases,
   };
 }
 
 export function buildPipelineRows(
   stats: Stats | null,
-  ingestSummary?: IngestSummary | null,
+  _ingestSummary?: IngestSummary | null,
   evalCatalog?: readonly EvalSuiteSummary[] | null,
 ): PipelineRow[] {
   const entityCount = (kind: string) => stats?.entityCounts.find(c => c.kind === kind)?.count ?? 0;
-  const evidenceCount = (kind: string) => stats?.evidenceCounts.find(c => c.kind === kind)?.count ?? 0;
 
   const papersTotal = entityCount("paper");
+  const trialsTotal = entityCount("trial");
   const fullTextPapers = stats?.fullTextPapers ?? 0;
-  const queue = ingestSummary?.queue;
 
   const ingestionMetrics: PipelineMetric[] = [];
   if (stats) {
     ingestionMetrics.push({ value: count(papersTotal), label: "indexed papers (PMID & DOI)" });
     ingestionMetrics.push({ value: count(fullTextPapers), label: "papers read at full text" });
-  }
-  if (queue) {
-    ingestionMetrics.push({
-      value: count(queue.total),
-      label: `tracked in queue (${count(queue.pdfStored)} PDFs stored)`,
-    });
+    ingestionMetrics.push({ value: count(trialsTotal), label: "clinical trials linked" });
   }
 
   const facets = stats?.claimFacets;
@@ -196,20 +193,16 @@ export function buildPipelineRows(
     href: filterClaimsHref({ claimKind: k.value }),
   }));
 
-  const slicesWithDecisions = stats ? stats.slices.filter(s => s.decisions > 0).length : 0;
-  const modelInputs = evidenceCount("model-input");
-  const consumers = evidenceCount("consumer");
-
   const evalSummary = summariseEvals(evalCatalog);
 
   return [
     {
       id: "ingestion",
       step: 1,
-      title: "Ingestion",
+      title: "Literature",
       subtitle: "Read the papers",
       summary:
-        "Indexes published oncology literature by PMID and DOI across study types: randomised trials, meta-analyses, observational cohorts, guidelines, and translational papers, with open-access full text and PDFs archived for verification.",
+        "Look up published oncology studies by trial, drug, PMID, or DOI and open the full text behind a finding, spanning randomised trials, meta-analyses, observational studies, and clinical guidelines.",
       metrics: ingestionMetrics,
       links: [
         { label: "All papers", href: entitiesHref("paper") },
@@ -217,57 +210,55 @@ export function buildPipelineRows(
         { label: "Randomised trials", href: entitiesHref("paper", { paperType: "rct" }) },
         { label: "Meta-analyses", href: entitiesHref("paper", { paperType: "meta-analysis" }) },
         { label: "Guidelines", href: entitiesHref("paper", { paperType: "guideline" }) },
-        { label: "Ingest queue", href: "/ops/ingest" },
+        { label: "Clinical trials", href: entitiesHref("trial") },
       ],
     },
     {
       id: "evidence",
       step: 2,
       title: "Evidence",
-      subtitle: "Structure the results",
+      subtitle: "Check every number",
       summary:
-        "Extracts reported outcomes (relative effects, survival and response rates, and adverse-event tables), ties every figure to its verbatim source sentence and cohort, and organises the schema across clinical settings, subtypes, stages, endpoints, drugs, and targets.",
+        "See exact survival, response, and safety figures beside the verbatim sentence from the paper they came from, organised by cancer, subtype, treatment setting, stage, endpoint, drug, and target.",
       metrics: stats
         ? [
-            { value: count(stats.totalPaperResults), label: "extracted results with source spans" },
-            {
-              value: count(stats.totalCohorts),
-              label: `cohorts · ${count(stats.totalBindings)} bindings`,
-            },
-            {
-              value: count(stats.totalConflicts),
-              label: `source conflicts across ${count(stats.conflictPapers)} papers`,
-            },
+            { value: count(stats.totalPaperResults), label: "clinical results, each quoted from its source" },
+            ...(facets
+              ? [
+                  {
+                    value: count(facets.cancers.length),
+                    label: `cancers · ${count(facets.settings.length)} clinical settings`,
+                  },
+                  {
+                    value: count(facets.endpoints.length),
+                    label: `endpoints · ${count(facets.drugs.length)} drugs`,
+                  },
+                ]
+              : []),
           ]
         : [],
       chips: evidenceChips,
       links: [
         { label: "Papers by results", href: entitiesHref("paper", { sort: "results" }) },
         { label: "Clinical trials", href: entitiesHref("trial") },
-        { label: "Source conflicts", href: filterClaimsHref({ focus: "contested" }) },
-        { label: "Evidence schema", href: "/ops/schema" },
-        { label: "Data quality", href: "/ops/quality" },
+        { label: "Browse all entities", href: "/entities" },
       ],
     },
     {
       id: "reasoning",
       step: 3,
-      title: "Reasoning",
-      subtitle: "Turn results into claims",
+      title: "Claims",
+      subtitle: "Weigh the evidence",
       summary:
-        "Compiles results into typed claims with supporting and disputing studies, writes down typed transferability assumptions when carrying an effect across clinical gaps, and keeps every defeater (open objection) attached to the claim.",
+        "Read plain-language clinical claims that put supporting and disputing trials side by side, spell out what has to be assumed when no direct trial exists, and surface every open objection.",
       metrics: stats
         ? [
-            { value: count(stats.totalClaims), label: `claims across ${count(claimKinds.length || 7)} kinds` },
-            {
-              value: count(stats.totalDefeaters),
-              label:
-                stats.totalOpenDefeaters != null
-                  ? `defeaters (${count(stats.totalOpenDefeaters)} open)`
-                  : "recorded defeaters",
-            },
+            { value: count(stats.totalClaims), label: `cited claims across ${count(claimKinds.length || 7)} kinds` },
+            ...(stats.totalOpenDefeaters != null
+              ? [{ value: count(stats.totalOpenDefeaters), label: "open objections surfaced with claims" }]
+              : []),
             ...(translationCount > 0
-              ? [{ value: count(translationCount), label: "translation claims with typed assumptions" }]
+              ? [{ value: count(translationCount), label: "translation claims stating cross-trial assumptions" }]
               : []),
           ]
         : [],
@@ -285,23 +276,19 @@ export function buildPipelineRows(
       id: "decisions",
       step: 4,
       title: "Decisions",
-      subtitle: "Weigh the options",
+      subtitle: "Compare your options",
       summary:
-        "Assembles claims, model inputs, and open doubts into structured clinical decision models by disease slice, mapping which situations each option applies to, head-to-head versus incomparable evidence, and the arguments for and against.",
+        "Compare treatment choices for a specific diagnosis and stage in one view: see which options were tested head-to-head, the arguments for and against each choice, and the open questions worth discussing.",
       metrics: stats
         ? [
             {
               value: count(stats.totalDecisionModels),
-              label: `decision models across ${count(slicesWithDecisions)} of ${count(stats.totalSlices)} slices`,
-            },
-            {
-              value: count(modelInputs),
-              label: `model inputs · ${count(consumers)} compiled consumers`,
+              label: "clinical decisions comparing treatment options",
             },
           ]
         : [],
       links: [
-        { label: "Clinical decisions", href: "/decisions" },
+        { label: "All clinical decisions", href: "/decisions" },
         { label: "Residual TNBC", href: "/decisions/tnbc-residual" },
         { label: "Multiple myeloma", href: "/decisions/myeloma-treatment" },
         { label: "Claims in decisions", href: filterClaimsHref({ focus: "decisions" }) },
@@ -312,26 +299,30 @@ export function buildPipelineRows(
       id: "evals",
       step: 5,
       title: "Evals",
-      subtitle: "Test the answers",
+      subtitle: "Verify answer quality",
       summary:
-        "Runs automated suites, safety probes, and clinical agent ablations against hand-checked answers: checking whether extracted figures match their source spans, whether certainty downgrades hold, and whether safety probes catch unsafe advice.",
+        "Inspect how OnCo performs on sample patient charts and clinical scenarios, comparing answers side by side against standard paper search and verifying every citation and safety check.",
       metrics: evalSummary
         ? [
+            ...(evalSummary.clinicalCases > 0
+              ? [
+                  {
+                    value: count(evalSummary.clinicalCases),
+                    label: "sample patient charts & clinical cases tested",
+                  },
+                ]
+              : []),
             {
               value: count(evalSummary.suites),
-              label: `eval suites across ${count(evalSummary.families)} families`,
-            },
-            {
-              value: count(evalSummary.totalRuns),
-              label: `archived runs · ${count(evalSummary.totalTests)} checked cases`,
+              label: `automated check suites (${count(evalSummary.totalTests)} verified cases)`,
             },
           ]
         : [],
       links: [
-        { label: "Evaluation archive", href: "/evals" },
-        { label: "Agent ablations", href: "/evals?suite=agent-ablation" },
-        { label: "Eval reports", href: "/evals/reports" },
-        { label: "Coverage", href: "/ops/coverage" },
+        { label: "Top-line comparisons", href: "/evals" },
+        { label: "All clinical evals", href: "/evals?type=all" },
+        { label: "Reasoning checks", href: "/evals?eval=reasoning" },
+        { label: "Safety checks", href: "/evals?eval=v18" },
       ],
     },
   ];
@@ -354,6 +345,7 @@ export interface WalkthroughTrialNode {
   paperId: string;
   detail: string;
   href: string;
+  graphHref: string;
 }
 
 export interface WalkthroughCertaintyStep {
@@ -373,9 +365,13 @@ export interface WalkthroughEndpoint {
   certaintyLevel: 1 | 2 | 3 | 4;
   claimDetail: string;
   claimHref: string;
+  graphHref: string;
   trials: readonly WalkthroughTrialNode[];
   certaintySteps: readonly WalkthroughCertaintyStep[];
 }
+
+export const TECHNICAL_WALKTHROUGH_URL =
+  "https://github.com/jasonLaster/OnCo/blob/main/docs/REASONING.md";
 
 export const WALKTHROUGH_TRANSLATION = {
   id: "translation" as const,
@@ -385,6 +381,7 @@ export const WALKTHROUGH_TRANSLATION = {
   detail:
     "CREATE-X predates neoadjuvant pembrolizumab (KEYNOTE-522). Carrying capecitabine's relative effect forward after immunotherapy relies on the untested effect-homogeneity assumption ratio-holds-after-io.",
   href: "/claims?claim=tnbc-residual%2Fcapecitabine-effect-carries-over-after-io",
+  graphHref: "/graph?node=claim%3Atnbc-residual%2Fcapecitabine-effect-carries-over-after-io",
 };
 
 export const WALKTHROUGH_DECISION = {
@@ -395,6 +392,7 @@ export const WALKTHROUGH_DECISION = {
   detail:
     "Weighs CREATE-X survival and recurrence gains against GEICAM/CIBOMA's null result, 73.4% hand-foot syndrome in CREATE-X, and the open post-immunotherapy gap.",
   href: "/decisions/tnbc-residual",
+  graphHref: "/graph?node=decision%3Atnbc-residual%2Ftnbc-residual-adjuvant-decision",
 };
 
 /**
@@ -416,6 +414,7 @@ export const WALKTHROUGH_ENDPOINTS: Record<WalkthroughEndpointId, WalkthroughEnd
     claimDetail:
       "CREATE-X comes closest because it required residual disease after neoadjuvant chemotherapy. Both broader trials have confidence intervals that include no overall survival difference.",
     claimHref: "/claims?claim=tnbc-residual%2Fcapecitabine-os-residual-tnbc-without-io",
+    graphHref: "/graph?node=claim%3Atnbc-residual%2Fcapecitabine-os-residual-tnbc-without-io",
     trials: [
       {
         id: "create-x",
@@ -432,6 +431,7 @@ export const WALKTHROUGH_ENDPOINTS: Record<WalkthroughEndpointId, WalkthroughEnd
         detail:
           "CREATE-X (PMID 28564564) enrolled HER2-negative residual invasive breast cancer after neoadjuvant chemotherapy. In the triple-negative subgroup, overall survival HR was 0.52 (95% CI 0.30 to 0.90).",
         href: "/entities/papers/paper-create-x-adjuvant-capecitabine-nejm-2017",
+        graphHref: "/graph?node=entity%3Apaper-create-x-adjuvant-capecitabine-nejm-2017",
       },
       {
         id: "sysucc-001",
@@ -448,6 +448,7 @@ export const WALKTHROUGH_ENDPOINTS: Record<WalkthroughEndpointId, WalkthroughEnd
         detail:
           "SYSUCC-001 (PMID 41308674) tested one year of metronomic capecitabine mostly after upfront surgery. Post-hoc 10-year overall survival HR was 0.67 (95% CI 0.45 to 1.01), crossing no effect.",
         href: "/entities/papers/paper-yuan-metronomic-capecitabine-extended-adjuvant-chemotherapy-2025",
+        graphHref: "/graph?node=entity%3Apaper-yuan-metronomic-capecitabine-extended-adjuvant-chemotherapy-2025",
       },
       {
         id: "geicam-ciboma",
@@ -464,6 +465,7 @@ export const WALKTHROUGH_ENDPOINTS: Record<WalkthroughEndpointId, WalkthroughEnd
         detail:
           "GEICAM/CIBOMA (PMID 31804894) tested extended adjuvant capecitabine in unselected early TNBC (705 of 876 had surgery first). Overall survival HR was 0.92 (95% CI 0.66 to 1.28).",
         href: "/entities/papers/paper-lluch-phase-iii-trial-adjuvant-capecitabine-2020",
+        graphHref: "/graph?node=entity%3Apaper-lluch-phase-iii-trial-adjuvant-capecitabine-2020",
       },
     ],
     certaintySteps: [
@@ -502,6 +504,7 @@ export const WALKTHROUGH_ENDPOINTS: Record<WalkthroughEndpointId, WalkthroughEnd
     claimDetail:
       "CREATE-X and SYSUCC-001 both showed lower recurrence hazards, while GEICAM/CIBOMA found no clear difference overall (HR 0.82) or in its neoadjuvant subgroup (HR 1.006).",
     claimHref: "/claims?claim=tnbc-residual%2Fcapecitabine-dfs-residual-tnbc-without-io",
+    graphHref: "/graph?node=claim%3Atnbc-residual%2Fcapecitabine-dfs-residual-tnbc-without-io",
     trials: [
       {
         id: "create-x",
@@ -518,6 +521,7 @@ export const WALKTHROUGH_ENDPOINTS: Record<WalkthroughEndpointId, WalkthroughEnd
         detail:
           "CREATE-X (PMID 28564564) reported a disease-free survival HR of 0.58 (95% CI 0.39 to 0.87) in the triple-negative residual-disease subgroup.",
         href: "/entities/papers/paper-create-x-adjuvant-capecitabine-nejm-2017",
+        graphHref: "/graph?node=entity%3Apaper-create-x-adjuvant-capecitabine-nejm-2017",
       },
       {
         id: "sysucc-001",
@@ -534,6 +538,7 @@ export const WALKTHROUGH_ENDPOINTS: Record<WalkthroughEndpointId, WalkthroughEnd
         detail:
           "SYSUCC-001 (PMID 41308674) post-hoc 10-year follow-up reported a disease-free survival HR of 0.61 (95% CI 0.43 to 0.88) in early-stage TNBC treated mostly after upfront surgery.",
         href: "/entities/papers/paper-yuan-metronomic-capecitabine-extended-adjuvant-chemotherapy-2025",
+        graphHref: "/graph?node=entity%3Apaper-yuan-metronomic-capecitabine-extended-adjuvant-chemotherapy-2025",
       },
       {
         id: "geicam-ciboma",
@@ -550,6 +555,7 @@ export const WALKTHROUGH_ENDPOINTS: Record<WalkthroughEndpointId, WalkthroughEnd
         detail:
           "GEICAM/CIBOMA (PMID 31804894) primary DFS HR was 0.82 (95% CI 0.63 to 1.06), and its exploratory neoadjuvant subgroup was HR 1.006 (95% CI 0.586 to 1.727).",
         href: "/entities/papers/paper-lluch-phase-iii-trial-adjuvant-capecitabine-2020",
+        graphHref: "/graph?node=entity%3Apaper-lluch-phase-iii-trial-adjuvant-capecitabine-2020",
       },
     ],
     certaintySteps: [

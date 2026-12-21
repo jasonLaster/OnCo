@@ -3,6 +3,7 @@ import { useQuery } from "convex/react";
 import { makeFunctionReference } from "convex/server";
 import {
   ArrowRight,
+  ArrowUpRight,
   Atom,
   BookMarked,
   BookOpen,
@@ -31,10 +32,11 @@ import {
 } from "lucide-react";
 import { api, type OverviewData, type Stats } from "../api";
 import { count, label } from "../format";
-import type { IngestSummary } from "../Ingest";
 import { ClaimsWalkthrough } from "./ClaimsWalkthrough";
 import { kindLabel } from "./entityModel";
 import {
+  TECHNICAL_WALKTHROUGH_URL,
+  WALKTHROUGH_ENDPOINTS,
   buildEntityGrid,
   buildPipelineRows,
   type EvalSuiteSummary,
@@ -42,7 +44,6 @@ import {
 import { claimHref, decisionHref, entitiesHref, entityHref, filterClaimsHref } from "./links";
 import { useSsrFallback } from "./ssr";
 
-const ingestSummaryQuery = makeFunctionReference<"query", Record<string, never>, IngestSummary>("ingestQueue:summary");
 const evalsCatalogQuery = makeFunctionReference<"query", Record<string, never>, EvalSuiteSummary[]>("evals:catalog");
 
 const KIND_ICONS: Record<string, LucideIcon> = {
@@ -462,15 +463,13 @@ export function LandingPage({
   onNavigate: (to: string) => void;
 }) {
   const stats = overview?.stats ?? null;
-  const liveIngest = useQuery(ingestSummaryQuery, {});
-  const ingestSummary = useSsrFallback(liveIngest, "ingestQueue:summary", {});
   const liveEvals = useQuery(evalsCatalogQuery, {});
   const evalCatalog = useSsrFallback(liveEvals, "evals:catalog", {});
 
   const entityGrid = useMemo(() => buildEntityGrid(stats), [stats]);
   const pipelineRows = useMemo(
-    () => buildPipelineRows(stats, ingestSummary, evalCatalog),
-    [stats, ingestSummary, evalCatalog],
+    () => buildPipelineRows(stats, null, evalCatalog),
+    [stats, evalCatalog],
   );
 
   const publishedSeq = overview?.tip.published ?? stats?.editionSeq ?? null;
@@ -535,40 +534,43 @@ export function LandingPage({
       <section className="land-section land-engine" aria-labelledby="land-engine-title">
         <div className="shell">
           <div className="land-section-head">
-            <div className="kicker">The claims engine</div>
+            <div className="kicker">Problem statement</div>
             <h2 id="land-engine-title">There is rarely a trial for exactly your situation.</h2>
             <p className="land-lede">
               OnCo builds claims around your situation by translating the closest published trials.
               It writes down every step: who was studied, which outcomes were measured, and what has
               to be assumed to carry the results over to you.
             </p>
+            <div className="land-engine-ctas">
+              <a
+                href={TECHNICAL_WALKTHROUGH_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="land-action-link"
+              >
+                Technical walkthrough <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+              <a href={WALKTHROUGH_ENDPOINTS.os.graphHref} className="land-action-link is-secondary">
+                Open interactive reasoning graph <ArrowRight size={15} aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
           <ArgumentGraphSearchBox stats={stats} onNavigate={onNavigate} />
 
           <ClaimsWalkthrough />
-
-          <div className="land-walkthrough-links">
-            <a href="/graph/tnbc-residual" className="land-action-link">
-              Open interactive reasoning graph <ArrowRight size={15} aria-hidden="true" />
-            </a>
-            <a href="/decisions/tnbc-residual" className="land-action-link is-secondary">
-              Read the full clinical decision report <ArrowRight size={15} aria-hidden="true" />
-            </a>
-          </div>
         </div>
       </section>
 
-      {/* Section 3: Pipeline Roll-up Table ("From papers to decisions.") */}
+      {/* Section 3: User-focused Pipeline Roll-up Table ("From papers to decisions.") */}
       <section className="land-section land-pipeline" aria-labelledby="land-pipeline-title">
         <div className="shell">
           <div className="land-section-head">
-            <div className="kicker">What’s been built</div>
+            <div className="kicker">What you can inspect</div>
             <h2 id="land-pipeline-title">From papers to decisions.</h2>
             <p className="land-lede">
-              Every figure runs through the same five-stage pipeline: primary literature, structured
-              results, typed claims with open objections, clinical decision models, and continuous
-              evaluations.
+              Trace any clinical claim back to the trial that produced it, see where studies
+              disagree, and check how the evidence holds up on sample patient charts.
             </p>
           </div>
 
@@ -576,9 +578,9 @@ export function LandingPage({
             <table className="pipeline-table">
               <thead>
                 <tr>
-                  <th scope="col">Stage</th>
-                  <th scope="col">What it does</th>
-                  <th scope="col">Compiled</th>
+                  <th scope="col">Layer</th>
+                  <th scope="col">What you get</th>
+                  <th scope="col">Coverage</th>
                   <th scope="col">Explore</th>
                 </tr>
               </thead>

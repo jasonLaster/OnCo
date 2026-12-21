@@ -1586,12 +1586,13 @@ describe("Evidence reader rendering", () => {
     );
 
     expect(rows.map(r => r.id)).toEqual(["ingestion", "evidence", "reasoning", "decisions", "evals"]);
-    // Row 1 (Ingestion) focuses on papers & paper types, without extracted result counts
+    // Row 1 (Ingestion) focuses on papers & clinical trials, without extracted result counts or queue jargon
     expect(rows[0]!.metrics.some(m => m.label.includes("indexed papers"))).toBe(true);
+    expect(rows[0]!.metrics.some(m => m.label.includes("clinical trials"))).toBe(true);
     expect(rows[0]!.metrics.some(m => m.label.includes("extracted results"))).toBe(false);
     expect(rows[0]!.links.map(l => l.href)).toContain("/entities/papers?full=1");
     expect(rows[0]!.links.map(l => l.href)).toContain("/entities/papers?paperType=rct");
-    // Row 2 (Evidence) includes extracted results, schema facets, and conflicts
+    // Row 2 (Evidence) includes extracted results and schema facets without cohort/conflict jargon
     expect(rows[1]!.metrics[0]!.value).toBe("90,029");
     expect(rows[1]!.chips?.map(c => c.label)).toEqual([
       "cancers",
@@ -1602,14 +1603,14 @@ describe("Evidence reader rendering", () => {
       "drugs",
       "targets",
     ]);
-    // Row 3 (Reasoning) covers claims, defeaters, and translation claims
+    // Row 3 (Reasoning) covers claims, open objections, and translation claims
     expect(rows[2]!.metrics[0]!.value).toBe("37,919");
-    expect(rows[2]!.metrics[1]!.label).toContain("15,986 open");
+    expect(rows[2]!.metrics[1]!.value).toBe("15,986");
     expect(rows[2]!.chips?.map(c => c.label)).toEqual(["Effect", "Safety", "Translation"]);
-    // Row 4 (Decisions) and Row 5 (Evals)
+    // Row 4 (Decisions) and Row 5 (Evals: patient-chart cases + suites, no archived runs)
     expect(rows[3]!.metrics[0]!.value).toBe("77");
-    expect(rows[4]!.metrics[0]!.value).toBe("2");
-    expect(rows[4]!.metrics[1]!.value).toBe("102");
+    expect(rows[4]!.metrics[0]!.value).toBe("186");
+    expect(rows[4]!.metrics[1]!.value).toBe("2");
 
     const wtHtml = renderToStaticMarkup(<ClaimsWalkthrough />);
     expect(wtHtml).toContain("CREATE-X");
@@ -1619,5 +1620,8 @@ describe("Evidence reader rendering", () => {
     expect(wtHtml).toContain("Lower hazard of death with capecitabine");
     expect(wtHtml).toContain("Prior immunotherapy");
     expect(wtHtml).toContain("Adjuvant capecitabine");
+    expect(wtHtml).toContain("View record");
+    expect(wtHtml).toContain("View graph");
+    expect(wtHtml).toContain("/graph?node=claim%3Atnbc-residual%2Fcapecitabine-os-residual-tnbc-without-io");
   });
 });

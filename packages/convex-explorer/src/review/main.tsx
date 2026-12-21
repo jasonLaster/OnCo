@@ -2,7 +2,7 @@ import { useEffect, useState, type MouseEvent } from "react";
 import { createRoot } from "react-dom/client";
 import { ConvexProvider, ConvexReactClient, useAction, usePaginatedQuery, useQuery } from "convex/react";
 import { makeFunctionReference, type FunctionReference } from "convex/server";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown, Search } from "lucide-react";
 import "@fontsource-variable/public-sans";
 import "@fontsource-variable/source-serif-4";
 import "./style.css";
@@ -25,6 +25,8 @@ import {
   classifyRun,
   date,
   dev,
+  formatSuiteMetric,
+  groupOtherSuites,
   holdout,
   parseRunFilter,
   reportUrl,
@@ -68,30 +70,41 @@ function useReceipt(key: string, caseId?: string) {
   return value;
 }
 
-function buildRunsUrl(type: RunFilterId, model: string, term: string): string {
+function buildRunsUrl(type: RunFilterId, model: string, term: string, suiteId = "agent-ablation"): string {
   const next = new URLSearchParams();
-  if (type !== DEFAULT_RUN_FILTER) next.set("type", type);
-  if (model) next.set("model", model);
+  if (suiteId && suiteId !== "agent-ablation") {
+    next.set("eval", suiteId);
+  } else {
+    if (type !== DEFAULT_RUN_FILTER) next.set("type", type);
+    if (model) next.set("model", model);
+  }
   if (term.trim()) next.set("q", term.trim());
   const qs = next.toString();
-  return qs ? "/evals/runs?" + qs : "/evals/runs";
+  return qs ? "/evals?" + qs : "/evals";
 }
 
 function Archive({ q, replace }: { q: URLSearchParams; replace: (url: string) => void }) {
+  const catalog = useQuery(evals.catalog, {});
+  const suiteGroups = groupOtherSuites(catalog);
+  const requestedSuite = q.get("eval")?.trim() || "";
+  const activeSuiteMeta = requestedSuite ? catalog?.find((s) => s.id === requestedSuite) : undefined;
+  const activeSuite = activeSuiteMeta ? activeSuiteMeta.id : "agent-ablation";
+  const isAgentSuite = activeSuite === "agent-ablation";
+
   const { results, status, loadMore } = usePaginatedQuery(
     evals.history,
-    { suite: "agent-ablation" },
+    { suite: activeSuite },
     { initialNumItems: 75 },
   );
-  // Load remaining pages up to 250 items so category counts reflect the full archive.
+  // Load remaining pages up to 250 items for agent comparisons so sidebar counts reflect the full archive.
   useEffect(() => {
-    if (status === "CanLoadMore" && results.length < 250) {
+    if (isAgentSuite && status === "CanLoadMore" && results.length < 250) {
       loadMore(100);
     }
-  }, [status, results.length, loadMore]);
+  }, [isAgentSuite, status, results.length, loadMore]);
 
   const runType = parseRunFilter(q.get("type"));
-  const model = q.get("model") || "";
+  const model = isAgentSuite ? q.get("model") || "" : "";
   const [term, setTerm] = useState(() => q.get("q") || "");
 
   useEffect(() => {
@@ -99,140 +112,274 @@ function Archive({ q, replace }: { q: URLSearchParams; replace: (url: string) =>
     if (urlTerm !== term) setTerm(urlTerm);
   }, [q]);
 
-  const runs = results.filter((r) => !r.exclusion && r.status === "complete" && r.report);
+  const runs = isAgentSuite
+    ? results.filter((r) => !r.exclusion && r.status === "complete" && r.report)
+    : results.filter((r) => !r.exclusion);
 
   const counts = new Map<RunFilterId, number>();
   counts.set("all", runs.length);
-  for (const r of runs) {
-    const cat = classifyRun(r);
-    counts.set(cat, (counts.get(cat) ?? 0) + 1);
+  if (isAgentSuite) {
+    for (const r of runs) {
+      const cat = classifyRun(r);
+      counts.set(cat, (counts.get(cat) ?? 0) + 1);
+    }
   }
 
-  const byType = runType === "all" ? runs : runs.filter((r) => classifyRun(r) === runType);
-  const models = Array.from(new Set(runs.map((r) => r.variant).filter((v): v is string => !!v)));
+  const byType = !isAgentSuite || runType === "all" ? runs : runs.filter((r) => classifyRun(r) === runType);
+
+  const modelCounts = new Map<string, number>();
+  if (isAgentSuite) {
+    for (const r of byType) {
+      if (r.variant) modelCounts.set(r.variant, (modelCounts.get(r.variant) ?? 0) + 1);
+    }
+    // Keep any model currently selected in URL visible even if 0 matches in this category.
+    if (model && !modelCounts.has(model)) modelCounts.set(model, 0);
+  }
+  const models = [...modelCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
   const activeFilter = RUN_FILTERS.find((f) => f.id === runType) ?? RUN_FILTERS[0]!;
 
   const filtered = byType.filter((r) => {
     if (model && r.variant !== model) return false;
-    const cat = classifyRun(r);
-    const haystack = [r.mode, r.variant, r.key, r.at, runCategoryLabel(cat)].join(" ").toLowerCase();
-    return haystack.includes(term.trim().toLowerCase());
+    const needle = term.trim().toLowerCase();
+    if (!needle) return true;
+    const cat = isAgentSuite ? runCategoryLabel(classifyRun(r)) : activeSuiteMeta?.name ?? activeSuite;
+    const haystack = [r.mode, r.variant, r.key, r.at, r.commit, r.reference, cat].join(" ").toLowerCase();
+    return haystack.includes(needle);
   });
 
-  function updateFilters(nextType: RunFilterId, nextModel: string, nextTerm: string) {
+  function updateFilters(nextType: RunFilterId, nextModel: string, nextTerm: string, nextSuite = activeSuite) {
     setTerm(nextTerm);
-    replace(buildRunsUrl(nextType, nextModel, nextTerm));
+    replace(buildRunsUrl(nextType, nextModel, nextTerm, nextSuite));
   }
 
+  const hasNonDefault = !isAgentSuite || runType !== DEFAULT_RUN_FILTER || Boolean(model) || Boolean(term.trim());
+
   return (
-    <>
-      <div className="intro">
-        <div className="kicker">
-          Evaluations <span>/</span> Runs archive
+    <div className="runs-layout">
+      <aside className="runs-sidebar" aria-label="Evaluation filters">
+        <div className="runs-nav-group">
+          <div className="runs-nav-heading">Clinical evals</div>
+          <ul className="runs-nav-list">
+            {RUN_FILTERS.map((f) => {
+              const c = counts.get(f.id) ?? 0;
+              const active = isAgentSuite && f.id === runType;
+              return (
+                <li key={f.id}>
+                  <button
+                    type="button"
+                    className={"runs-nav-btn" + (active ? " is-active" : "")}
+                    aria-current={active ? "true" : undefined}
+                    onClick={() => updateFilters(f.id, model, term, "agent-ablation")}
+                  >
+                    <span>{f.label}</span>
+                    {isAgentSuite && <b>{c}</b>}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         </div>
-        <h1>Evaluation runs</h1>
-        <p>{activeFilter.description}</p>
-      </div>
 
-      <div className="run-type-bar" role="group" aria-label="Filter by run type">
-        {RUN_FILTERS.map((f) => {
-          const count = counts.get(f.id) ?? 0;
-          const active = f.id === runType;
-          return (
-            <button
-              key={f.id}
-              type="button"
-              className="type-pill"
-              aria-pressed={active}
-              onClick={() => updateFilters(f.id, model, term)}
-            >
-              <span>{f.label}</span>
-              <b>{count}</b>
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="filters">
-        <input
-          aria-label="Search runs"
-          value={term}
-          placeholder="Search by case set, model, date or run ID"
-          onChange={(e) => updateFilters(runType, model, e.target.value)}
-        />
-        <select
-          aria-label="Filter by model"
-          value={model}
-          onChange={(e) => updateFilters(runType, e.target.value, term)}
-        >
-          <option value="">All models</option>
-          {models.map((v) => (
-            <option key={v} value={v}>
-              {v}
-            </option>
-          ))}
-        </select>
-        {(runType !== DEFAULT_RUN_FILTER || model || term) && (
-          <button
-            type="button"
-            className="filter-reset"
-            onClick={() => updateFilters(DEFAULT_RUN_FILTER, "", "")}
-          >
-            Reset
-          </button>
+        {isAgentSuite && models.length > 0 && (
+          <div className="runs-nav-group">
+            <div className="runs-nav-heading">Models</div>
+            <ul className="runs-nav-list">
+              <li>
+                <button
+                  type="button"
+                  className={"runs-nav-btn" + (!model ? " is-active" : "")}
+                  aria-current={!model ? "true" : undefined}
+                  onClick={() => updateFilters(runType, "", term, "agent-ablation")}
+                >
+                  <span>All models</span>
+                  <b>{byType.length}</b>
+                </button>
+              </li>
+              {models.map(([name, c]) => {
+                const active = model === name;
+                return (
+                  <li key={name}>
+                    <button
+                      type="button"
+                      className={"runs-nav-btn" + (active ? " is-active" : "")}
+                      aria-current={active ? "true" : undefined}
+                      onClick={() => updateFilters(runType, active ? "" : name, term, "agent-ablation")}
+                    >
+                      <span>{name}</span>
+                      <b>{c}</b>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         )}
-      </div>
 
-      <div className="run-list">
-        {filtered.map((r) => {
-          const cat = classifyRun(r);
-          const badges = runArmSummary(r);
-          return (
-            <a className="run" key={r.key} href={runUrl(r.key)}>
-              <div className="run-main">
-                <div className="run-title-row">
-                  <strong>{r.mode || "Model comparison"}</strong>
-                  <span className={"run-badge run-badge-" + cat}>{runCategoryLabel(cat)}</span>
-                </div>
-                {badges.length > 0 && (
-                  <div className="run-scores">
-                    {badges.map((b) => (
-                      <span key={b.arm} className={b.highlight ? "score-chip highlight" : "score-chip"}>
-                        {b.label} <b>{b.score}</b>
+        {suiteGroups.length > 0 && (
+          <div className="runs-nav-group">
+            <div className="runs-nav-heading">Other suites</div>
+            <div className="runs-families">
+              {suiteGroups.map((group) => {
+                const containsActive = group.suites.some((s) => s.id === activeSuite);
+                return (
+                  <details key={group.family} className="runs-family" open={containsActive}>
+                    <summary>
+                      <span>{group.family}</span>
+                      <span className="runs-family-meta">
+                        <b>{group.suites.length}</b>
+                        <ChevronDown size={14} aria-hidden="true" />
                       </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-              <span className="run-model">{r.variant}</span>
-              <span className="run-count">{r.cases} answers</span>
-              <time>{date(r.at)}</time>
-              <ArrowRight />
-            </a>
-          );
-        })}
-      </div>
+                    </summary>
+                    <ul className="runs-nav-list">
+                      {group.suites.map((s) => {
+                        const active = activeSuite === s.id;
+                        return (
+                          <li key={s.id}>
+                            <button
+                              type="button"
+                              className={"runs-nav-btn" + (active ? " is-active" : "")}
+                              aria-current={active ? "true" : undefined}
+                              onClick={() => updateFilters(runType, "", "", s.id)}
+                            >
+                              <span>{s.name}</span>
+                              <b>{s.count}</b>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </details>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </aside>
 
-      {status === "CanLoadMore" ? (
-        <button className="load-more" onClick={() => loadMore(100)}>
-          Load more
-        </button>
-      ) : status !== "Exhausted" ? (
-        <Loading />
-      ) : !filtered.length ? (
-        <p className="note">
-          No matching runs in <b>{activeFilter.label}</b>.{" "}
-          {runType !== "all" && (
-            <button type="button" onClick={() => updateFilters("all", model, term)}>
-              Show all run types
+      <div className="runs-main">
+        <div className="runs-head">
+          <div className="kicker">
+            Evaluations <span>/</span> {isAgentSuite ? activeFilter.label : activeSuiteMeta?.family ?? "Suite"}
+          </div>
+          <h1>{isAgentSuite ? activeFilter.label : activeSuiteMeta?.name ?? activeSuite}</h1>
+          <p>{isAgentSuite ? activeFilter.description : activeSuiteMeta?.description ?? "Archived suite runs."}</p>
+        </div>
+
+        <div className="runs-toolbar">
+          <label className="runs-search">
+            <Search size={15} aria-hidden="true" />
+            <input
+              type="search"
+              aria-label="Search runs"
+              value={term}
+              placeholder={
+                isAgentSuite
+                  ? "Search by case set, model, date or run ID…"
+                  : "Search by mode, commit, date or run ID…"
+              }
+              onChange={(e) => updateFilters(runType, model, e.target.value, activeSuite)}
+            />
+          </label>
+          {hasNonDefault && (
+            <button
+              type="button"
+              className="filter-reset"
+              onClick={() => updateFilters(DEFAULT_RUN_FILTER, "", "", "agent-ablation")}
+            >
+              Reset
             </button>
           )}
+        </div>
+
+        <div className="run-list">
+          {isAgentSuite
+            ? filtered.map((r) => {
+                const cat = classifyRun(r);
+                const badges = runArmSummary(r);
+                const linkedReport = findEditorialReportByRunKey(r.key);
+                return (
+                  <a className="run" key={r.key} href={runUrl(r.key)}>
+                    <div className="run-main">
+                      <div className="run-title-row">
+                        <strong>{r.mode || "Model comparison"}</strong>
+                        {runType === "all" && (
+                          <span className={"run-badge run-badge-" + cat}>{runCategoryLabel(cat)}</span>
+                        )}
+                        {linkedReport && (
+                          <span className="run-report-tag">Report {linkedReport.number}</span>
+                        )}
+                      </div>
+                      {badges.length > 0 && (
+                        <div className="run-scores">
+                          {badges.map((b) => (
+                            <span key={b.arm} className={b.highlight ? "score-chip highlight" : "score-chip"}>
+                              {b.label} <b>{b.score}</b>
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                    <span className="run-model">{r.variant}</span>
+                    <span className="run-count">{r.cases} answers</span>
+                    <time>{date(r.at)}</time>
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </a>
+                );
+              })
+            : filtered.map((r) => {
+                const ok = r.exit === 0 && (r.misses ?? 0) === 0;
+                const metrics = (r.metrics ?? []).slice(0, 4);
+                return (
+                  <div className="run run-suite-row" key={r.key}>
+                    <div className="run-main">
+                      <div className="run-title-row">
+                        <strong>{r.mode || r.variant || activeSuiteMeta?.name || activeSuite}</strong>
+                        <span className={"run-status-pill" + (ok ? " is-pass" : " is-warn")}>
+                          {ok ? "Pass" : r.misses ? `${r.misses} misses` : `Exit ${r.exit ?? "?"}`}
+                        </span>
+                      </div>
+                      {metrics.length > 0 && (
+                        <div className="run-scores">
+                          {metrics.map((m) => (
+                            <span key={m.name} className="score-chip">
+                              {m.name} <b>{formatSuiteMetric(m)}</b>
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                    <span className="run-model">{r.variant || r.source || "—"}</span>
+                    <span className="run-count">{r.cases ? `${r.cases} cases` : r.commit ? r.commit.slice(0, 7) : "—"}</span>
+                    <time>{date(r.at)}</time>
+                    <span aria-hidden="true" />
+                  </div>
+                );
+              })}
+        </div>
+
+        {status === "CanLoadMore" ? (
+          <button className="load-more" onClick={() => loadMore(100)}>
+            Load more
+          </button>
+        ) : status !== "Exhausted" ? (
+          <Loading />
+        ) : !filtered.length ? (
+          <p className="note">
+            No matching runs in <b>{isAgentSuite ? activeFilter.label : activeSuiteMeta?.name ?? activeSuite}</b>.{" "}
+            {isAgentSuite && runType !== "all" && (
+              <button type="button" onClick={() => updateFilters("all", model, term, "agent-ablation")}>
+                Show all agent runs
+              </button>
+            )}
+          </p>
+        ) : null}
+        <p className="note">
+          Showing {filtered.length} of {runs.length}{" "}
+          {isAgentSuite ? "completed runs with archived reports" : "archived runs"}.
         </p>
-      ) : null}
-      <p className="note">
-        Showing {filtered.length} of {runs.length} completed runs with archived reports.
-      </p>
-    </>
+      </div>
+    </div>
   );
 }
 
@@ -313,7 +460,7 @@ function Study({
       ) : (
         <div className="intro">
           <div className="run-detail-crumbs">
-            <a href="/evals/runs">← All runs</a>
+            <a href="/evals">← All runs</a>
             {runCategory && (
               <span className={"run-badge run-badge-" + runCategory}>{runCategoryLabel(runCategory)}</span>
             )}
@@ -359,10 +506,10 @@ function App() {
   });
   const path = url.pathname.replace(/\/$/, "");
   const id = url.searchParams.get("case");
-  const isReportsIndex = path === "/evals" || path === "/evals/reports";
+  const isRunsArchive = path === "/evals" || path === "/evals/runs";
+  const isReportsIndex = path === "/evals/reports";
   const reportSlug = path.startsWith("/evals/reports/") ? path.slice("/evals/reports/".length) : undefined;
   const activeReport = reportSlug ? findEditorialReport(reportSlug) : undefined;
-  const isReportView = isReportsIndex || !!reportSlug;
 
   useEffect(() => {
     const back = () => {
@@ -381,15 +528,15 @@ function App() {
   useEffect(() => {
     const title = id
       ? id
-      : isReportsIndex
-        ? "Evaluation reports"
-        : activeReport
-          ? activeReport.title
-          : path === "/evals/runs"
-            ? "Evaluation runs"
+      : isRunsArchive
+        ? "Evaluation runs"
+        : isReportsIndex
+          ? "Evaluation reports"
+          : activeReport
+            ? activeReport.title
             : "Evaluation run";
     document.title = title + " · OnCo";
-  }, [path, id, isReportsIndex, activeReport]);
+  }, [path, id, isRunsArchive, isReportsIndex, activeReport]);
 
   function change(to: string) {
     history.pushState(null, "", to);
@@ -430,41 +577,44 @@ function App() {
             OnCo
           </a>
           <div className="nav-links">
+            <a href="/entities">Entities</a>
+            <span className="nav-sep" aria-hidden="true">·</span>
             <a href="/claims">Claims</a>
             <a href="/decisions">Decisions</a>
+            <span className="nav-sep" aria-hidden="true">·</span>
             <a href="/graph">Graph</a>
-            <a href="/entities">Entities</a>
             <a href="/evals" aria-current="page">
               Evals
             </a>
-            <a href="/ops">Ops</a>
           </div>
-          <Copier key={url.href} value={url.href} title="Copy link" />
+          <div className="nav-actions">
+            <a
+              href="https://github.com/judegomila/OnCo"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-icon-link"
+              aria-label="OnCo on GitHub"
+              title="OnCo on GitHub"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" />
+              </svg>
+            </a>
+            <Copier key={url.href} value={url.href} title="Copy link" />
+          </div>
         </nav>
       </header>
       <main tabIndex={-1}>
-        {!id && (
-          <div className="review-subbar">
-            <div className="switch" role="navigation" aria-label="Evaluations views">
-              <a href="/evals" className="switch-link" aria-current={isReportView ? "page" : undefined}>
-                Reports
-              </a>
-              <a href="/evals/runs" className="switch-link" aria-current={!isReportView ? "page" : undefined}>
-                Runs
-              </a>
-            </div>
-          </div>
-        )}
-        {isReportsIndex ? (
-          <ReportsIndex />
-        ) : path === "/evals/runs" ? (
+        {isRunsArchive ? (
           <Archive q={url.searchParams} replace={replace} />
+        ) : isReportsIndex ? (
+          <ReportsIndex />
         ) : reportSlug && !activeReport ? (
           <div className="intro">
             <div className="kicker">Evaluations / Reports</div>
             <h1>Report not found</h1>
             <p>No published evaluation report matches “{reportSlug}”.</p>
-            <a href="/evals">← Back to reports</a>
+            <a href="/evals">← Back to runs</a>
           </div>
         ) : (
           <Study key={path + "/" + id} report={activeReport} path={path} q={url.searchParams} change={change} />

@@ -298,22 +298,35 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
             OnCo
           </a>
           <div className="nav-links">
+            <a href="/entities" aria-current={route.view === "entities" ? "page" : undefined}>
+              Entities
+            </a>
+            <span className="nav-sep" aria-hidden="true">·</span>
             <a href="/claims" aria-current={route.view === "claims" ? "page" : undefined}>
               Claims
             </a>
             <a href="/decisions" aria-current={route.view === "decisions" ? "page" : undefined}>
               Decisions
             </a>
+            <span className="nav-sep" aria-hidden="true">·</span>
             <a href="/graph" aria-current={route.view === "graph" ? "page" : undefined}>
               Graph
             </a>
-            <a href="/entities" aria-current={route.view === "entities" ? "page" : undefined}>
-              Entities
-            </a>
             <a href="/evals">Evals</a>
-            <a href="/ops">Ops</a>
           </div>
           <div className="bar-actions">
+            <a
+              href="https://github.com/judegomila/OnCo"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="theme-btn"
+              aria-label="OnCo on GitHub"
+              title="OnCo on GitHub"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.5 9.5 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" />
+              </svg>
+            </a>
             <button
               type="button"
               className="theme-btn"

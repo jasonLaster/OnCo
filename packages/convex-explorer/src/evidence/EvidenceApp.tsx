@@ -3,11 +3,11 @@ import { useQuery } from "convex/react";
 import { Check, Copy } from "lucide-react";
 import { api, type ClaimRow } from "../api";
 import { count } from "../format";
+import { AtlasGraphView } from "./AtlasGraph";
 import { DecisionsView } from "./DecisionsView";
 import { EntitiesDirectory } from "./EntitiesDirectory";
 import { EntityDossier } from "./EntityDossier";
 import { kindLabel, parseEntitiesParams } from "./entityModel";
-import { GRAPH_SECTIONS, GraphView, type GraphSection } from "./GraphView";
 import { Inspector } from "./Inspector";
 import { FilterBar, LedgerList } from "./Ledger";
 import {
@@ -17,10 +17,8 @@ import {
   searchArgsFromState,
   type InspectorTab,
 } from "./model";
-import { decisionHref, graphHref } from "./links";
+import { decisionHref } from "./links";
 import { useSsrFallback } from "./ssr";
-
-const VALID_GRAPH_SECTIONS = new Set<string>(GRAPH_SECTIONS.map(s => s.id));
 
 function Copier({ value }: { value: string }) {
   const [copied, setCopied] = useState(false);
@@ -213,11 +211,6 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
   const wideBar = showSplit || route.view === "decisions" || route.view === "graph";
   const entitiesState = parseEntitiesParams(url.searchParams);
 
-  const graphSectionRaw = url.searchParams.get("section") ?? "graph";
-  const graphSection: GraphSection = VALID_GRAPH_SECTIONS.has(graphSectionRaw)
-    ? (graphSectionRaw as GraphSection)
-    : "graph";
-
   const backToLedgerHref = buildEvidenceUrl(url.searchParams, {
     claim: undefined,
     claimId: undefined,
@@ -328,13 +321,11 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
               Reading reasoning graph…
             </div>
           ) : (
-            <GraphView
+            <AtlasGraphView
               stats={stats}
-              sliceId={route.sliceId}
-              claimId={url.searchParams.get("claim") ?? ""}
-              section={graphSection}
-              onSelectSlice={sId => go(graphHref(sId))}
-              onFocusClaim={(sId, cId) => go(graphHref(sId, cId))}
+              routeSliceId={route.sliceId}
+              params={url.searchParams}
+              onNavigate={go}
             />
           )
         ) : showFullDossier ? (
@@ -430,17 +421,17 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
         )}
       </main>
 
-      <footer>
-        OnCo ·{" "}
-        {route.view === "entities"
-          ? "Entities"
-          : route.view === "decisions"
-            ? "Decisions"
-            : route.view === "graph"
-              ? "Graph"
+      {route.view !== "graph" && (
+        <footer>
+          OnCo ·{" "}
+          {route.view === "entities"
+            ? "Entities"
+            : route.view === "decisions"
+              ? "Decisions"
               : "Claims"}{" "}
-        <span>Cited clinical claims, records &amp; decisions · Research only</span>
-      </footer>
+          <span>Cited clinical claims, records &amp; decisions · Research only</span>
+        </footer>
+      )}
     </div>
   );
 }

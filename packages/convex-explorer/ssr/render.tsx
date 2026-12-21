@@ -1,9 +1,13 @@
 import { renderToString } from "react-dom/server";
 import { ConvexProvider, ConvexReactClient } from "convex/react";
-import type { ClaimRow, EntityDetail, OverviewData, Row } from "../src/api";
+import type { ClaimRow, EntityDetail, HistoryData, OverviewData, Row } from "../src/api";
 import { EvidenceApp, ErrorBoundary } from "../src/evidence/EvidenceApp";
 import { entityDirectoryQueryArgs } from "../src/evidence/EntitiesDirectory";
-import { GRAPH_SECTIONS, type GraphSection } from "../src/evidence/GraphView";
+import {
+  parseAtlasNodeKey,
+  pickDefaultSlice,
+  resolveAtlasNodeKey,
+} from "../src/evidence/atlasModel";
 import {
   claimFilterForEntity,
   kindLabel,
@@ -13,9 +17,9 @@ import {
 } from "../src/evidence/entityModel";
 import { parseEvidenceParams, parseEvidencePath, searchArgsFromState } from "../src/evidence/model";
 import { SsrProvider, ssrQueryKey, type SsrPayload } from "../src/evidence/ssr";
+import { text } from "../src/format";
 import { createConvexHttpQuery, type ConvexQueryFn } from "./convexHttp";
 
-const VALID_GRAPH_SECTIONS = new Set<string>(GRAPH_SECTIONS.map(s => s.id));
 const DEFAULT_ORIGIN = "https://onco.jlast.io";
 
 interface SsrMeta {
@@ -231,73 +235,127 @@ export async function renderEvidenceSsr(opts: {
       const overview = await query<OverviewData>("explorer:overview", {});
       record("overview", {}, overview);
       const stats = overview?.stats;
-      const graphSectionRaw = url.searchParams.get("section") ?? "graph";
-      const section: GraphSection = VALID_GRAPH_SECTIONS.has(graphSectionRaw)
-        ? (graphSectionRaw as GraphSection)
-        : "graph";
-
       if (stats) {
-        const slices = [...stats.slices].sort((a, b) => b.claims - a.claims || a.id.localeCompare(b.id));
-        const slice = (route.sliceId ? slices.find(s => s.id === route.sliceId) : undefined) ?? slices[0];
-        if (slice) {
-          const sliceClaimsArgs = { sliceId: slice.id, sort: "priority" as const, limit: 60 };
-          const fetches: Promise<void>[] = [];
-          let sliceClaimsItems: ClaimRow[] = [];
+        const defaultSlice = pickDefaultSlice(stats.slices, route.sliceId);
+        const explicitKey = resolveAtlasNodeKey(route.sliceId, url.searchParams);
+        let parsed = explicitKey ? parseAtlasNodeKey(explicitKey, defaultSlice?.id || "") : null;
+        let focusedClaim: ClaimRow | undefined;
 
-          fetches.push(
-            query<{ items: ClaimRow[] }>("explorer:searchClaims", sliceClaimsArgs).then(res => {
-              record("searchClaims", sliceClaimsArgs, res);
-              if (res !== undefined) {
-                fetchedPrimary = true;
-                sliceClaimsItems = res.items ?? [];
-              }
-            }),
-          );
-          if ((section === "graph" || section === "decision-model") && slice.decisions > 0) {
-            const decArgs = { sliceId: slice.id, kind: "decision-model", limit: 150 };
-            fetches.push(
-              query<{ sliceId: string; sections: Record<string, Row[]> }>("explorer:getSlice", decArgs).then(
-                res => {
-                  record("getSlice", decArgs, res);
-                },
-              ),
-            );
-          }
-          if (section === "defeater" || section === "cohort" || section === "binding") {
-            const secArgs = { sliceId: slice.id, kind: section, limit: 150 };
-            fetches.push(
-              query("explorer:getSlice", secArgs).then(res => {
-                record("getSlice", secArgs, res);
-              }),
-            );
-          }
-          await Promise.all(fetches);
+        if (!parsed && defaultSlice) {
+          const sliceClaimsArgs = { sliceId: defaultSlice.id, sort: "priority" as const, limit: 20 };
+          const sliceClaims = await query<{ items: ClaimRow[] }>("explorer:searchClaims", sliceClaimsArgs);
+          record("searchClaims", sliceClaimsArgs, sliceClaims);
+          if (sliceClaims !== undefined) fetchedPrimary = true;
+          const items = sliceClaims?.items ?? [];
+          focusedClaim = items.find(c => c.evidenceItems.length > 0 && c.decisions.length > 0) ?? items[0];
+          if (focusedClaim) parsed = parseAtlasNodeKey(`claim:${focusedClaim.key}`);
+        }
 
-          const requestedClaimId = url.searchParams.get("claim") ?? "";
-          const activeClaimId = requestedClaimId || sliceClaimsItems[0]?.claimId || "";
-          const secondary: Promise<void>[] = [];
-          if (activeClaimId && !sliceClaimsItems.some(c => c.claimId === activeClaimId)) {
-            const directArgs = { sliceId: slice.id, claimId: activeClaimId, limit: 1 };
-            secondary.push(
-              query("explorer:searchClaims", directArgs).then(res => {
-                record("searchClaims", directArgs, res);
-              }),
-            );
+        if (parsed?.kind === "claim") {
+          const lookupArgs =
+            parsed.sliceId && parsed.claimId
+              ? { claimKey: `${parsed.sliceId}/${parsed.claimId}`, limit: 1 }
+              : { claimId: parsed.claimId || parsed.id, limit: 1 };
+          if (!focusedClaim) {
+            const lookup = await query<{ items: ClaimRow[] }>("explorer:searchClaims", lookupArgs);
+            record("searchClaims", lookupArgs, lookup);
+            if (lookup !== undefined) fetchedPrimary = true;
+            focusedClaim = lookup?.items?.[0];
           }
-          if (section === "graph" && activeClaimId) {
-            const downArgs = { sliceId: slice.id, q: activeClaimId, limit: 50 };
-            secondary.push(
-              query("explorer:searchClaims", downArgs).then(res => {
-                record("searchClaims", downArgs, res);
-              }),
-            );
+          if (focusedClaim) {
+            const downArgs = { sliceId: focusedClaim.sliceId, q: focusedClaim.claimId, limit: 50 };
+            const decArgs = { sliceId: focusedClaim.sliceId, kind: "decision-model", limit: 150 };
+            const [downRes, decRes] = await Promise.all([
+              query("explorer:searchClaims", downArgs),
+              query("explorer:getSlice", decArgs),
+            ]);
+            record("searchClaims", downArgs, downRes);
+            record("getSlice", decArgs, decRes);
+            meta = {
+              title: `${focusedClaim.statement.slice(0, 64)} · Graph · OnCo`,
+              description: focusedClaim.statement,
+              canonicalPath: `/graph?node=${encodeURIComponent(`claim:${focusedClaim.key}`)}`,
+            };
           }
-          if (secondary.length) await Promise.all(secondary);
-
+        } else if (parsed?.kind === "decision") {
+          const sliceId = parsed.sliceId || defaultSlice?.id || "";
+          if (sliceId) {
+            const decArgs = { sliceId, kind: "decision-model", limit: 150 };
+            const claimsArgs = { sliceId, sort: "priority" as const, limit: 80 };
+            const [decRes, claimsRes] = await Promise.all([
+              query<{ sliceId: string; sections: Record<string, Row[]> }>("explorer:getSlice", decArgs),
+              query("explorer:searchClaims", claimsArgs),
+            ]);
+            record("getSlice", decArgs, decRes);
+            record("searchClaims", claimsArgs, claimsRes);
+            if (decRes !== undefined) fetchedPrimary = true;
+            meta = {
+              title: `Decision Graph · ${sliceId} · OnCo`,
+              description: `Interactive clinical decision and argument graph for ${sliceId}.`,
+              canonicalPath: `/graph?node=${encodeURIComponent(parsed.raw)}`,
+            };
+          }
+        } else if (parsed?.kind === "entity") {
+          const entityArgs = { entityId: parsed.id };
+          const entity = await query<EntityDetail | null>("explorer:getEntity", entityArgs);
+          record("getEntity", entityArgs, entity);
+          if (entity !== undefined) fetchedPrimary = true;
+          if (entity) {
+            const e = entity.entity;
+            const secondary: Promise<void>[] = [];
+            if (e.kind === "paper" && e.pmid) {
+              const prArgs = { pmid: e.pmid, onlyConflicts: false, limit: 200 };
+              secondary.push(
+                query("explorer:getPaperResults", prArgs).then(res => record("getPaperResults", prArgs, res)),
+              );
+            }
+            const cArgs =
+              e.kind === "paper" && e.pmid
+                ? { pmid: e.pmid, limit: 40 }
+                : e.kind === "drug"
+                  ? { drug: e.entityId, limit: 40 }
+                  : e.kind === "target"
+                    ? { target: e.entityId, limit: 40 }
+                    : e.kind === "cancer"
+                      ? { cancer: e.entityId, limit: 40 }
+                      : e.kind === "trial" && entity.linkedPmids.length
+                        ? { pmids: entity.linkedPmids.slice(0, 10), limit: 40 }
+                        : null;
+            if (cArgs) {
+              secondary.push(
+                query("explorer:searchClaims", cArgs).then(res => record("searchClaims", cArgs, res)),
+              );
+            }
+            if (secondary.length) await Promise.all(secondary);
+            meta = {
+              title: `${e.name} · Graph · OnCo`,
+              description: e.tldr || `Explore references and backlinks for ${e.name} in the OnCo Graph.`,
+              canonicalPath: `/graph?node=${encodeURIComponent(`entity:${e.entityId}`)}`,
+            };
+          }
+        } else if (parsed?.kind === "result") {
+          const revArgs = { kind: "paper-result", key: parsed.id };
+          const rev = await query<HistoryData>("explorer:getRevisionHistory", revArgs);
+          record("getRevisionHistory", revArgs, rev);
+          if (rev !== undefined) fetchedPrimary = true;
+          const pmid = text(rev?.body?.pmid) || parsed.id.split("/")[0] || "";
+          if (pmid) {
+            const paperArgs = { entityId: pmid };
+            const prArgs = { pmid, onlyConflicts: false, limit: 150 };
+            const claimsArgs = { pmid, limit: 40 };
+            const [pRes, prRes, cRes] = await Promise.all([
+              query("explorer:getEntity", paperArgs),
+              query("explorer:getPaperResults", prArgs),
+              query("explorer:searchClaims", claimsArgs),
+            ]);
+            record("getEntity", paperArgs, pRes);
+            record("getPaperResults", prArgs, prRes);
+            record("searchClaims", claimsArgs, cRes);
+          }
           meta = {
-            title: `${slice.title} · Reasoning Graph · OnCo`,
-            description: `Explore upstream evidence, claims, objections, and downstream clinical decisions for ${slice.title}.`,
-            canonicalPath: `/graph/${encodeURIComponent(slice.id)}`,
+            title: `${text(rev?.body?.endpoint) || "Paper result"} · Graph · OnCo`,
+            description: text(rev?.body?.population) || "Inspect paper result evidence links in the OnCo Graph.",
+            canonicalPath: `/graph?node=${encodeURIComponent(parsed.raw)}`,
           };
         }
       }

@@ -301,9 +301,30 @@ describe("SSR handler & renderer", () => {
       queryFn,
     });
     expect(graph.status).toBe(200);
-    expect(graph.html).toContain("01 / Upstream");
+    expect(graph.html).toContain("atlas-plot");
+    expect(graph.html).toContain("References");
+    expect(graph.html).toContain("Referenced by");
     expect(graph.html).toContain("Early TNBC systemic plan");
-    expect(graph.html).toContain('rel="canonical" href="https://onco.jlast.io/graph/breast-tnbc"');
+    expect(graph.html).toContain("Pembrolizumab improves EFS in stage II–III TNBC.");
+    expect(graph.html).toContain('rel="canonical" href="https://onco.jlast.io/graph?node=claim%3Abreast-tnbc%2Fk522-efs"');
+
+    const entityGraph = await renderEvidenceSsr({
+      requestUrl: "https://onco.jlast.io/graph?node=entity:keynote-522",
+      template: TEMPLATE,
+      convexUrl: "https://expert-gazelle-103.convex.cloud",
+      queryFn: async (path, args) => {
+        if (path === "explorer:overview") return SAMPLE_OVERVIEW as never;
+        if (path === "explorer:getEntity" && args.entityId === "keynote-522") return SAMPLE_TRIAL as never;
+        if (path === "explorer:searchClaims") {
+          return { items: [SAMPLE_CLAIM], totalMatched: 1, offset: 0, hasMore: false, truncated: false } as never;
+        }
+        return undefined;
+      },
+    });
+    expect(entityGraph.status).toBe(200);
+    expect(entityGraph.html).toContain("atlas-plot");
+    expect(entityGraph.html).toContain("KEYNOTE-522");
+    expect(entityGraph.html).toContain('rel="canonical" href="https://onco.jlast.io/graph?node=entity%3Akeynote-522"');
   });
 
   it("falls back gracefully to the plain SPA template with no-store when Convex fails", async () => {

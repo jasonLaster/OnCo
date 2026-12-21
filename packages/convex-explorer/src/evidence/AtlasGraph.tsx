@@ -1,0 +1,1346 @@
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
+import { useQuery } from "convex/react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Braces,
+  ChartNoAxesColumn,
+  FileText,
+  FlaskConical,
+  GitFork,
+  MessagesSquare,
+  PanelRight,
+  Search,
+  ShieldQuestion,
+} from "lucide-react";
+import { api, type ClaimRow, type Stats } from "../api";
+import { isDesignDefeater } from "../claimView";
+import { object, text } from "../format";
+import {
+  extractDecisionCitations,
+  extractIndirectDecisionCitations,
+  findDownstreamClaims,
+} from "../sliceGraph";
+import {
+  atlasKindLabel,
+  atlasNodeHref,
+  buildClaimSelection,
+  buildDecisionSelection,
+  buildEntitySelection,
+  buildResultSelection,
+  filterByType,
+  humanizeAtlas,
+  parseAtlasNodeKey,
+  pickDefaultSlice,
+  resolveAtlasNodeKey,
+  type AtlasLabel,
+  type AtlasSelection,
+} from "./atlasModel";
+import { useSsrFallback } from "./ssr";
+import "./atlas.css";
+
+const SIDE_STORAGE_KEY = "onco.atlas.side";
+
+const KIND_ICONS: Record<string, typeof Search> = {
+  paper: FileText,
+  trial: FlaskConical,
+  result: ChartNoAxesColumn,
+  claim: MessagesSquare,
+  decision: GitFork,
+  defeater: ShieldQuestion,
+  assumption: ShieldQuestion,
+};
+
+function KindBadge({ type }: { type: string }) {
+  const Icon = KIND_ICONS[type] || BookOpen;
+  return (
+    <span className={"atlas-kind " + type}>
+      <Icon size={14} />
+      {atlasKindLabel(type)}
+    </span>
+  );
+}
+
+function TypeFilter({
+  title,
+  total,
+  shown,
+  types,
+  value,
+  onChange,
+  ariaLabel,
+}: {
+  title: string;
+  total: number;
+  shown: number;
+  types: readonly [string, number][];
+  value: string;
+  onChange: (type: string) => void;
+  ariaLabel: string;
+}) {
+  if (types.length < 2) {
+    return (
+      <>
+        {title} <b>{total}</b>
+      </>
+    );
+  }
+  return (
+    <>
+      <label className={value ? "atlas-type-filter active" : "atlas-type-filter"}>
+        {title}
+        <b>{value ? `${atlasKindLabel(value)} · ${shown}` : total}</b>
+        <select aria-label={ariaLabel} value={value} onChange={e => onChange(e.target.value)}>
+          <option value="">All types ({total})</option>
+          {types.map(([t, n]) => (
+            <option key={t} value={t}>
+              {atlasKindLabel(t)} ({n})
+            </option>
+          ))}
+        </select>
+      </label>
+      {value && (
+        <button
+          type="button"
+          className="atlas-type-clear"
+          aria-label={"Clear " + ariaLabel}
+          onClick={() => onChange("")}
+        >
+          ×
+        </button>
+      )}
+    </>
+  );
+}
+
+function roleLabel(i: AtlasLabel): string {
+  const rel = i.relation || "";
+  if (
+    !rel ||
+    [i.type, humanizeAtlas(i.type), i.type + "s", "Source", "From", "Model", "Cites"].includes(rel)
+  ) {
+    return "";
+  }
+  return humanizeAtlas(rel);
+}
+
+function formatContext(raw?: string): string {
+  if (!raw) return "";
+  return humanizeAtlas(raw.replace(/\b(intention[- ]to[- ]treat|itt)\b/gi, "ITT"));
+}
+
+function resultIdentity(i: AtlasLabel, items: AtlasLabel[]): string {
+  if (
+    !i.study ||
+    !items.some(l => l.key !== i.key && l.study === i.study && l.title === i.title)
+  ) {
+    return i.study || "";
+  }
+  if (
+    items.some(
+      l => l.key !== i.key && l.study === i.study && l.cohort === i.cohort && l.title === i.title,
+    )
+  ) {
+    return [i.study, i.year].filter(Boolean).join(" · ");
+  }
+  return [i.study, i.year, i.cohort ? humanizeAtlas(i.cohort) : ""].filter(Boolean).join(" · ");
+}
+
+function AtlasWires({ nodeKey, viewKey }: { nodeKey: string; viewKey: string }) {
+  const ref = useRef<SVGSVGElement>(null);
+  const [paths, setPaths] = useState<{ d: string; relation?: string; opacity: number }[]>([]);
+
+  useLayoutEffect(() => {
+    const svg = ref.current;
+    const el = svg?.parentElement;
+    if (!el || typeof window === "undefined") return;
+    const stack = el.querySelector<HTMLElement>(".backlinks");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const desktop = window.matchMedia("(min-width: 701px)");
+
+    let paint = () => {};
+    const measure = () => {
+      const centerEl = el.querySelector(".center");
+      if (!centerEl) return;
+      const box = el.getBoundingClientRect();
+      const center = centerEl.getBoundingClientRect();
+      const top = (stack?.getBoundingClientRect().top ?? 0) - box.top;
+      const height = stack?.clientHeight ?? 0;
+      const max = (stack?.scrollHeight ?? 0) - height;
+
+      const nodes = Array.from(el.querySelectorAll<HTMLElement>(".atlas-stack .atlas-node"), node => {
+        const link = node.parentElement!;
+        const r = link.getBoundingClientRect();
+        const left = r.left < center.left;
+        const moves = stack !== null && stack === link.parentElement;
+        return {
+          node,
+          moves,
+          x: (left ? r.right : r.left) - box.left,
+          base: r.top + r.height / 2 - box.top + (moves ? stack.scrollTop : 0),
+          u: (left ? center.left : center.right) - box.left,
+          v: center.top + center.height / 2 - box.top,
+        };
+      });
+
+      paint = () => {
+        const offset = stack?.scrollTop ?? 0;
+        const band = Math.min(240, height * 0.4);
+        if (stack) {
+          stack.style.setProperty("--fade-top", `${Math.min(32, offset)}px`);
+          stack.style.setProperty("--fade-bottom", `${Math.min(32, Math.max(0, max - offset))}px`);
+        }
+        const next: { d: string; relation?: string; opacity: number }[] = [];
+        for (const { node, moves, x, base, u, v } of nodes) {
+          const y = base - (moves ? offset : 0);
+          let opacity = 1;
+          if (moves && desktop.matches && band > 0) {
+            const edge = Math.min(y - top, top + height - y);
+            if (edge < -band) continue;
+            const depth = reduced.matches
+              ? 0
+              : Math.max(
+                  0,
+                  Math.min(1, (band - y + top) / band, offset / band),
+                  Math.min(1, (band + y - top - height) / band, (max - offset) / band),
+                );
+            opacity = (1 - 0.84 * depth * depth) * (reduced.matches ? 1 : Math.min(1, edge / 32));
+            node.style.setProperty("--depth", String(depth * depth));
+            if (edge < 0) continue;
+          }
+          const m = (x + u) / 2;
+          next.push({
+            d: `M${x} ${y} C${m} ${y} ${m} ${v} ${u} ${v}`,
+            relation: node.dataset.relation,
+            opacity: Math.max(0, Math.min(1, opacity)),
+          });
+        }
+        setPaths(next);
+      };
+      paint();
+    };
+
+    const onScroll = () => paint();
+    measure();
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    if (observer) {
+      observer.observe(el);
+      if (stack) observer.observe(stack);
+      el.querySelectorAll(".atlas-node").forEach(e => observer.observe(e));
+    }
+    stack?.addEventListener("scroll", onScroll);
+    reduced.addEventListener("change", onScroll);
+    return () => {
+      observer?.disconnect();
+      stack?.removeEventListener("scroll", onScroll);
+      reduced.removeEventListener("change", onScroll);
+    };
+  }, [nodeKey, viewKey]);
+
+  return (
+    <svg className="atlas-wires" ref={ref} aria-hidden="true">
+      {paths.map((p, k) => (
+        <path key={k} d={p.d} opacity={p.opacity} data-relation={p.relation} />
+      ))}
+    </svg>
+  );
+}
+
+function AtlasBranch({
+  items,
+  side,
+  page,
+  changePage,
+  local,
+  type,
+  chooseType,
+  filter,
+  chooseFilter,
+  params,
+}: {
+  items: AtlasLabel[];
+  side: string;
+  page: number;
+  changePage: (n: number) => void;
+  local: boolean;
+  type: string;
+  chooseType: (s: string) => void;
+  filter: string;
+  chooseFilter: (s: string) => void;
+  params: URLSearchParams;
+}) {
+  const size = 4;
+  const [types, activeType, typed] = filterByType(items, type);
+  const endpoints = Array.from(new Set(typed.filter(i => i.type === "result").map(i => i.title)));
+  const activeFilter = endpoints.includes(filter) ? filter : "";
+  const visible = activeFilter ? typed.filter(i => i.title === activeFilter) : typed;
+  const scroll = side === "Referenced by" && visible.length > size;
+  const safePage = Math.min(page, Math.max(0, Math.ceil(visible.length / size) - 1));
+  const shownItems = scroll ? visible : visible.slice(safePage * size, safePage * size + size);
+  const hasPager = !scroll && visible.length > size;
+
+  return (
+    <section className={"atlas-branch" + (hasPager ? " has-pager" : "")}>
+      <div className="atlas-caption">
+        <TypeFilter
+          title={side}
+          total={items.length}
+          shown={typed.length}
+          types={types}
+          value={activeType}
+          onChange={chooseType}
+          ariaLabel={side + " type"}
+        />
+      </div>
+
+      {endpoints.length > 1 && typed.length > size && (
+        <select
+          aria-label={"Filter " + side + " outcomes"}
+          value={activeFilter}
+          onChange={e => chooseFilter(e.target.value)}
+        >
+          <option value="">All outcomes</option>
+          {endpoints.map(t => (
+            <option key={t} value={t}>
+              {t}
+            </option>
+          ))}
+        </select>
+      )}
+
+      <div
+        key={activeType + ":" + activeFilter}
+        className={scroll ? "atlas-stack backlinks" : "atlas-stack"}
+        role={scroll ? "region" : undefined}
+        aria-label={scroll ? side : undefined}
+        tabIndex={scroll ? 0 : undefined}
+      >
+        {shownItems.map(i => {
+          const isDefeater = i.type === "defeater";
+          const href = isDefeater ? atlasNodeHref(i.key.split("#")[0]!, params) : atlasNodeHref(i.key, params);
+          return (
+            <a key={i.key + ":" + (i.relation || "")} href={href} title={i.detail || i.title}>
+              <div className="atlas-node" data-record={i.key} data-relation={i.relation}>
+                <div>
+                  <KindBadge type={i.type} />
+                  <small>{local && i.type === "result" ? i.value : roleLabel(i) || i.value}</small>
+                </div>
+                <strong>{local ? i.title : resultIdentity(i, items) || i.title}</strong>
+                {i.study ? (
+                  <span>
+                    {local ? (
+                      formatContext(i.context)
+                    ) : (
+                      <>
+                        {i.title}
+                        {i.value ? ` · ${i.value}` : ""}
+                      </>
+                    )}
+                  </span>
+                ) : i.detail ? (
+                  <span>{i.detail}</span>
+                ) : null}
+              </div>
+            </a>
+          );
+        })}
+
+        {!visible.length && (
+          <span className="atlas-quiet">
+            {side === "References" ? "No linked sources" : "No additional backlinks"}
+          </span>
+        )}
+      </div>
+
+      {hasPager && (
+        <div className="atlas-pager">
+          <button
+            type="button"
+            disabled={!safePage}
+            aria-label={"Previous " + side}
+            onClick={() => changePage(safePage - 1)}
+          >
+            <ArrowLeft size={14} />
+          </button>
+          {safePage * size + 1}–{Math.min((safePage + 1) * size, visible.length)} of {visible.length}
+          <button
+            type="button"
+            disabled={(safePage + 1) * size >= visible.length}
+            aria-label={"Next " + side}
+            onClick={() => changePage(safePage + 1)}
+          >
+            <ArrowRight size={14} />
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function AtlasLinksList({
+  title,
+  list,
+  params,
+}: {
+  title: string;
+  list: AtlasLabel[];
+  params: URLSearchParams;
+}) {
+  const [max, setMax] = useState(6);
+  const [type, setType] = useState("");
+  if (!list.length) return null;
+  const [types, activeType, visible] = filterByType(list, type);
+
+  return (
+    <section className="atlas-links">
+      <h3>
+        <TypeFilter
+          title={title}
+          total={list.length}
+          shown={visible.length}
+          types={types}
+          value={activeType}
+          onChange={next => {
+            setType(next);
+            setMax(6);
+          }}
+          ariaLabel={title + " list type"}
+        />
+      </h3>
+      {visible.slice(0, max).map(i => {
+        const href =
+          i.type === "defeater" ? atlasNodeHref(i.key.split("#")[0]!, params) : atlasNodeHref(i.key, params);
+        return (
+          <a key={i.key + ":" + (i.relation || "")} href={href} title={i.detail || i.title}>
+            <span>
+              {i.study && title === "References" ? resultIdentity(i, list) || i.title : i.title}
+              <small data-relation={i.relation}>
+                {i.type === "result"
+                  ? title === "References"
+                    ? i.title
+                    : formatContext(i.context) || i.title
+                  : atlasKindLabel(i.type)}
+                {roleLabel(i) ? " · " + roleLabel(i) : ""}
+              </small>
+            </span>
+            {i.value && <em>{i.value}</em>}
+            <ArrowRight size={13} />
+          </a>
+        );
+      })}
+      {visible.length > max && (
+        <button type="button" className="atlas-more-btn" onClick={() => setMax(max + 12)}>
+          Show more ({visible.length - max} remaining)
+        </button>
+      )}
+    </section>
+  );
+}
+
+const JSON_HINTS: Record<string, string> = {
+  estimate: "Point estimate reported for this comparison.",
+  confidenceInterval: "Interval around the estimate at the reported confidence level.",
+  cohort: "Group of participants included in this analysis.",
+  evidence: "Paper results and how they relate to the claim.",
+  source: "Verbatim excerpt and location recorded for this result.",
+  premises: "Other claims used to derive this one.",
+  assumptions: "Conditions the inference depends on.",
+  direction: "Whether this result supports or disputes the claim.",
+  situation: "Population and treatment setting for this claim.",
+  referenceGroup: "Comparator arm for the reported effect.",
+  endpoint: "Outcome measured in the study.",
+  intervention: "Treatment or strategy being evaluated.",
+};
+
+function SyntaxJson({ data }: { data: unknown }) {
+  const source = JSON.stringify(data, null, 2);
+  const parts: ReactNode[] = [];
+  let offset = 0;
+  const tokens = /"(?:[^"\\]|\\.)*"|\b(?:true|false|null)\b|-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/g;
+  for (const match of source.matchAll(tokens)) {
+    const start = match.index!;
+    const token = match[0];
+    parts.push(source.slice(offset, start));
+    offset = start + token.length;
+    const field = token.slice(1, -1);
+    parts.push(
+      source[offset] === ":" ? (
+        <b
+          key={start}
+          title={
+            JSON_HINTS[field] ||
+            humanizeAtlas(field.replace(/[A-Z]/g, v => " " + v.toLowerCase()))
+          }
+        >
+          {token}
+        </b>
+      ) : (
+        <span key={start} className={token.startsWith('"') ? "string" : "number"}>
+          {token}
+        </span>
+      ),
+    );
+  }
+  return (
+    <pre className="atlas-json">
+      {parts}
+      {source.slice(offset)}
+    </pre>
+  );
+}
+
+function ClaimReferencesGrouped({
+  selection,
+  params,
+}: {
+  selection: AtlasSelection;
+  params: URLSearchParams;
+}) {
+  const groups = new Map<string, AtlasLabel[]>();
+  for (const link of selection.left) {
+    const name =
+      link.relation === "Premise"
+        ? "Premises"
+        : link.type === "result"
+          ? link.title
+          : atlasKindLabel(link.type);
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name)!.push(link);
+  }
+  if (!selection.left.length) return null;
+
+  return (
+    <section className="atlas-links">
+      <h3>
+        References <b>{selection.left.length}</b>
+      </h3>
+      {[...groups].map(([name, links]) => (
+        <div key={name} className="atlas-cs-group">
+          <h4>{name}</h4>
+          {links.map(l => (
+            <div key={l.key} className="atlas-cs-row">
+              <a href={atlasNodeHref(l.key, params)}>
+                <span>{l.type === "result" ? l.study || l.title : l.title}</span>
+                {l.value && <strong>{l.value}</strong>}
+              </a>
+              {l.type === "result" && (l.relation || l.context) && (
+                <small>{[l.relation, formatContext(l.context)].filter(Boolean).join(" · ")}</small>
+              )}
+              {l.type !== "result" && l.detail && <small>{l.detail}</small>}
+            </div>
+          ))}
+        </div>
+      ))}
+    </section>
+  );
+}
+
+function DecisionOptionsInspector({
+  selection,
+  optionId,
+  onPickOption,
+  params,
+}: {
+  selection: AtlasSelection;
+  optionId: string;
+  onPickOption: (id: string) => void;
+  params: URLSearchParams;
+}) {
+  const options = Array.isArray(selection.body?.options) ? selection.body.options.map(object) : [];
+  if (!options.length) return null;
+
+  return (
+    <div>
+      {options.map(opt => {
+        const id = text(opt.id);
+        const optLabel = text(opt.label) || humanizeAtlas(id);
+        const isOpen = optionId === id;
+        const groups: [string, unknown][] = [
+          ["For", opt.argumentsFor],
+          ["Against", opt.argumentsAgainst],
+          ["Uncertain", opt.uncertainties],
+        ];
+        return (
+          <details key={id} className="atlas-details" open={isOpen}>
+            <summary
+              onClick={e => {
+                e.preventDefault();
+                onPickOption(isOpen ? "" : id);
+              }}
+            >
+              {optLabel}
+            </summary>
+            {groups.map(([grpLabel, rawArgs]) => {
+              const list = Array.isArray(rawArgs) ? rawArgs : [];
+              if (!list.length) return null;
+              return (
+                <div key={grpLabel} className="atlas-opt-group">
+                  <h4>{grpLabel}</h4>
+                  {list.map((rawArg, idx) => {
+                    const argObj = typeof rawArg === "string" ? { claim: rawArg, summary: "" } : object(rawArg);
+                    const cId = text(argObj.claim);
+                    const matched = selection.left.find(
+                      l => l.key === `claim:${selection.sliceId}/${cId}` || l.key.endsWith("/" + cId),
+                    );
+                    if (matched) {
+                      return (
+                        <a key={matched.key + idx} href={atlasNodeHref(matched.key, params)}>
+                          <span>{text(argObj.summary) || matched.title}</span>
+                          <ArrowRight size={13} />
+                        </a>
+                      );
+                    }
+                    return <p key={cId || idx}>{text(argObj.summary) || humanizeAtlas(cId)}</p>;
+                  })}
+                </div>
+              );
+            })}
+          </details>
+        );
+      })}
+    </div>
+  );
+}
+
+function AtlasFinder({
+  params,
+  onNavigate,
+}: {
+  params: URLSearchParams;
+  onNavigate: (href: string) => void;
+}) {
+  const [term, setTerm] = useState("");
+  const [open, setOpen] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const trimmed = term.trim();
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        inputRef.current?.focus();
+        setOpen(true);
+      } else if (e.key === "Escape" && document.activeElement === inputRef.current) {
+        inputRef.current?.blur();
+        setOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const entityHits = useQuery(
+    api.searchEntities,
+    open && trimmed.length >= 2 ? { q: trimmed, limit: 8 } : "skip",
+  );
+  const claimHits = useQuery(
+    api.searchClaims,
+    open && trimmed.length >= 2 ? { q: trimmed, limit: 6 } : "skip",
+  );
+
+  const entities = entityHits?.items ?? [];
+  const claims = claimHits?.items ?? [];
+
+  return (
+    <div
+      className="atlas-finder"
+      onBlur={e => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
+      <Search size={16} />
+      <input
+        ref={inputRef}
+        type="search"
+        aria-label="Search graph nodes"
+        value={term}
+        onFocus={() => setOpen(true)}
+        onChange={e => setTerm(e.target.value)}
+        onKeyDown={e => {
+          if (e.key === "Enter") {
+            const firstHref = entities[0]
+              ? atlasNodeHref(`entity:${entities[0].entityId}`, params)
+              : claims[0]
+                ? atlasNodeHref(`claim:${claims[0].key}`, params)
+                : "";
+            if (firstHref) {
+              e.preventDefault();
+              setOpen(false);
+              onNavigate(firstHref);
+            }
+          }
+        }}
+        placeholder="Search trials, papers, drugs, claims…"
+      />
+      <kbd>⌘K</kbd>
+
+      {open && trimmed.length >= 2 && (
+        <div className="atlas-matches" role="listbox" aria-label="Search matches">
+          {entities.length > 0 && (
+            <>
+              <div className="atlas-matches-group">Entities</div>
+              {entities.map(ent => (
+                <a
+                  key={ent.entityId}
+                  href={atlasNodeHref(`entity:${ent.entityId}`, params)}
+                  onClick={() => setOpen(false)}
+                >
+                  <KindBadge type={ent.kind} />
+                  <span>{ent.name}</span>
+                </a>
+              ))}
+            </>
+          )}
+          {claims.length > 0 && (
+            <>
+              <div className="atlas-matches-group">Claims</div>
+              {claims.map(c => (
+                <a
+                  key={c.key}
+                  href={atlasNodeHref(`claim:${c.key}`, params)}
+                  onClick={() => setOpen(false)}
+                >
+                  <KindBadge type="claim" />
+                  <span>{c.statement}</span>
+                </a>
+              ))}
+            </>
+          )}
+          {entityHits !== undefined && claimHits !== undefined && !entities.length && !claims.length && (
+            <div className="atlas-matches-empty">No matching trials, papers, entities, or claims.</div>
+          )}
+          {(entityHits === undefined || claimHits === undefined) && (
+            <div className="atlas-matches-empty">Searching live index…</div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function SidebarDivider({ onResize }: { onResize: (px: number) => void }) {
+  const dragRef = useRef<{ startX: number; startW: number } | null>(null);
+
+  const clampApply = (raw: number) => {
+    const min = 310;
+    const max = typeof window !== "undefined" ? Math.max(min, window.innerWidth - 580) : 560;
+    onResize(Math.min(max, Math.max(min, Math.round(raw))));
+  };
+
+  return (
+    <div
+      className="atlas-divider"
+      role="separator"
+      tabIndex={0}
+      aria-label="Resize inspector sidebar"
+      aria-orientation="vertical"
+      onPointerDown={e => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        const el = e.currentTarget;
+        el.setPointerCapture(e.pointerId);
+        dragRef.current = { startX: e.clientX, startW: el.parentElement?.clientWidth || 400 };
+      }}
+      onPointerMove={e => {
+        if (!dragRef.current || !e.currentTarget.hasPointerCapture(e.pointerId)) return;
+        clampApply(dragRef.current.startW + (dragRef.current.startX - e.clientX));
+      }}
+      onLostPointerCapture={() => {
+        dragRef.current = null;
+      }}
+      onDoubleClick={() => {
+        if (typeof window !== "undefined") clampApply(window.innerWidth * 0.31);
+      }}
+      onKeyDown={e => {
+        const diff = e.key === "ArrowLeft" ? 24 : e.key === "ArrowRight" ? -24 : 0;
+        if (!diff) return;
+        e.preventDefault();
+        clampApply((e.currentTarget.parentElement?.clientWidth || 400) + diff);
+      }}
+    />
+  );
+}
+
+export function AtlasGraphView({
+  stats,
+  routeSliceId,
+  params,
+  onNavigate,
+}: {
+  stats: Stats;
+  routeSliceId: string;
+  params: URLSearchParams;
+  onNavigate: (dest: string, replace?: boolean) => void;
+}) {
+  const [sideWidth, setSideWidth] = useState<number | undefined>(() => {
+    if (typeof window === "undefined") return undefined;
+    try {
+      const v = Number(localStorage.getItem(SIDE_STORAGE_KEY));
+      return Number.isFinite(v) && v >= 300 ? v : undefined;
+    } catch {
+      return undefined;
+    }
+  });
+
+  const handleResize = (px: number) => {
+    setSideWidth(px);
+    try {
+      localStorage.setItem(SIDE_STORAGE_KEY, String(px));
+    } catch {
+      /* ignore */
+    }
+  };
+
+  const slices = useMemo(
+    () =>
+      [...stats.slices].sort(
+        (a, b) =>
+          Number(b.decisions > 0) - Number(a.decisions > 0) ||
+          b.claims - a.claims ||
+          a.id.localeCompare(b.id),
+      ),
+    [stats.slices],
+  );
+  const defaultSlice = pickDefaultSlice(slices, routeSliceId);
+  const explicitKey = resolveAtlasNodeKey(routeSliceId, params);
+  const parsedExplicit = explicitKey ? parseAtlasNodeKey(explicitKey, defaultSlice?.id || "") : null;
+
+  // When no explicit node is given, load top claims from the default slice to select its focal claim.
+  const defaultSliceClaimsArgs =
+    !parsedExplicit && defaultSlice
+      ? { sliceId: defaultSlice.id, sort: "priority" as const, limit: 20 }
+      : ("skip" as const);
+  const liveDefaultSliceClaims = useQuery(api.searchClaims, defaultSliceClaimsArgs);
+  const defaultSliceClaims = useSsrFallback(liveDefaultSliceClaims, "searchClaims", defaultSliceClaimsArgs);
+
+  const defaultClaim = useMemo(() => {
+    const list = defaultSliceClaims?.items ?? [];
+    return list.find(c => c.evidenceItems.length > 0 && c.decisions.length > 0) ?? list[0];
+  }, [defaultSliceClaims]);
+
+  const parsed = useMemo(() => {
+    if (parsedExplicit) return parsedExplicit;
+    if (defaultClaim) return parseAtlasNodeKey(`claim:${defaultClaim.key}`);
+    return null;
+  }, [parsedExplicit, defaultClaim]);
+
+  // --- Claim queries ---
+  const isClaim = parsed?.kind === "claim";
+  const claimLookupArgs = isClaim
+    ? parsed.sliceId && parsed.claimId
+      ? { claimKey: `${parsed.sliceId}/${parsed.claimId}`, limit: 1 }
+      : { claimId: parsed.claimId || parsed.id, limit: 1 }
+    : ("skip" as const);
+  const liveClaimLookup = useQuery(api.searchClaims, claimLookupArgs);
+  const claimLookup = useSsrFallback(liveClaimLookup, "searchClaims", claimLookupArgs);
+
+  const focusedClaim: ClaimRow | undefined = isClaim
+    ? claimLookup?.items?.[0] ?? (defaultClaim && parsed?.id === defaultClaim.key ? defaultClaim : undefined)
+    : undefined;
+
+  const activeSliceId =
+    focusedClaim?.sliceId ||
+    (parsed?.kind === "decision" ? parsed.sliceId : undefined) ||
+    defaultSlice?.id ||
+    "";
+
+  const claimDownArgs =
+    isClaim && focusedClaim
+      ? { sliceId: focusedClaim.sliceId, q: focusedClaim.claimId, limit: 50 }
+      : ("skip" as const);
+  const liveClaimDown = useQuery(api.searchClaims, claimDownArgs);
+  const claimDown = useSsrFallback(liveClaimDown, "searchClaims", claimDownArgs);
+
+  const sliceDecisionsArgs =
+    (isClaim && focusedClaim) || (parsed?.kind === "decision" && activeSliceId)
+      ? { sliceId: isClaim && focusedClaim ? focusedClaim.sliceId : activeSliceId, kind: "decision-model", limit: 150 }
+      : ("skip" as const);
+  const liveSliceDecisions = useQuery(api.getSlice, sliceDecisionsArgs);
+  const sliceDecisions = useSsrFallback(liveSliceDecisions, "getSlice", sliceDecisionsArgs);
+
+  // --- Decision queries ---
+  const isDecision = parsed?.kind === "decision";
+  const decisionSliceClaimsArgs =
+    isDecision && activeSliceId ? { sliceId: activeSliceId, sort: "priority" as const, limit: 80 } : ("skip" as const);
+  const liveDecisionSliceClaims = useQuery(api.searchClaims, decisionSliceClaimsArgs);
+  const decisionSliceClaims = useSsrFallback(liveDecisionSliceClaims, "searchClaims", decisionSliceClaimsArgs);
+
+  // --- Entity queries ---
+  const isEntity = parsed?.kind === "entity";
+  const entityArgs = isEntity ? { entityId: parsed.id } : ("skip" as const);
+  const liveEntity = useQuery(api.getEntity, entityArgs);
+  const entityDetail = useSsrFallback(liveEntity, "getEntity", entityArgs);
+
+  const entityPaperResultsArgs =
+    isEntity && entityDetail?.entity.kind === "paper" && entityDetail.entity.pmid
+      ? { pmid: entityDetail.entity.pmid, onlyConflicts: false, limit: 200 }
+      : ("skip" as const);
+  const liveEntityPaperResults = useQuery(api.getPaperResults, entityPaperResultsArgs);
+  const entityPaperResults = useSsrFallback(liveEntityPaperResults, "getPaperResults", entityPaperResultsArgs);
+
+  const entityClaimsArgs = useMemo(() => {
+    if (!isEntity || !entityDetail) return "skip" as const;
+    const e = entityDetail.entity;
+    if (e.kind === "paper" && e.pmid) return { pmid: e.pmid, limit: 40 };
+    if (e.kind === "drug") return { drug: e.entityId, limit: 40 };
+    if (e.kind === "target") return { target: e.entityId, limit: 40 };
+    if (e.kind === "cancer") return { cancer: e.entityId, limit: 40 };
+    if (e.kind === "trial" && entityDetail.linkedPmids.length) {
+      return { pmids: entityDetail.linkedPmids.slice(0, 10), limit: 40 };
+    }
+    return "skip" as const;
+  }, [isEntity, entityDetail]);
+  const liveEntityClaims = useQuery(api.searchClaims, entityClaimsArgs);
+  const entityClaims = useSsrFallback(liveEntityClaims, "searchClaims", entityClaimsArgs);
+
+  // --- Paper result queries ---
+  const isResult = parsed?.kind === "result";
+  const resultRevArgs = isResult ? { kind: "paper-result", key: parsed.id } : ("skip" as const);
+  const liveResultRev = useQuery(api.getRevisionHistory, resultRevArgs);
+  const resultRev = useSsrFallback(liveResultRev, "getRevisionHistory", resultRevArgs);
+
+  const resultPmid = isResult
+    ? text(resultRev?.body?.pmid) || parsed.id.split("/")[0] || ""
+    : "";
+  const resultPaperArgs = isResult && resultPmid ? { entityId: resultPmid } : ("skip" as const);
+  const liveResultPaper = useQuery(api.getEntity, resultPaperArgs);
+  const resultPaper = useSsrFallback(liveResultPaper, "getEntity", resultPaperArgs);
+
+  const resultSiblingsArgs =
+    isResult && resultPmid ? { pmid: resultPmid, onlyConflicts: false, limit: 150 } : ("skip" as const);
+  const liveResultSiblings = useQuery(api.getPaperResults, resultSiblingsArgs);
+  const resultSiblings = useSsrFallback(liveResultSiblings, "getPaperResults", resultSiblingsArgs);
+
+  const resultClaimsArgs = isResult && resultPmid ? { pmid: resultPmid, limit: 40 } : ("skip" as const);
+  const liveResultClaims = useQuery(api.searchClaims, resultClaimsArgs);
+  const resultClaims = useSsrFallback(liveResultClaims, "searchClaims", resultClaimsArgs);
+
+  // --- Build unified AtlasSelection ---
+  const selection: AtlasSelection | null = useMemo(() => {
+    if (!parsed) return null;
+    if (parsed.kind === "claim") {
+      if (!focusedClaim) return null;
+      const downstream = findDownstreamClaims(claimDown?.items ?? [], focusedClaim.claimId);
+      const decisionRows = sliceDecisions?.sections["decision-model"] ?? [];
+      const direct = extractDecisionCitations(decisionRows, focusedClaim.claimId);
+      const indirect = extractIndirectDecisionCitations(decisionRows, downstream);
+      return buildClaimSelection(focusedClaim, downstream, direct, indirect);
+    }
+    if (parsed.kind === "decision") {
+      const decisionRows = sliceDecisions?.sections["decision-model"] ?? [];
+      const targetId = parsed.decisionId || parsed.id;
+      const row = decisionRows.find(
+        r => r.key === parsed.id || r.key.endsWith("/" + targetId) || text(r.body?.id) === targetId,
+      );
+      if (!row) return null;
+      return buildDecisionSelection(row, activeSliceId, decisionSliceClaims?.items ?? []);
+    }
+    if (parsed.kind === "entity") {
+      if (!entityDetail) return null;
+      return buildEntitySelection(entityDetail, entityClaims?.items ?? [], entityPaperResults?.rows);
+    }
+    if (parsed.kind === "result") {
+      if (!resultRev?.body) return null;
+      const citing = (resultClaims?.items ?? []).filter(
+        c =>
+          c.evidenceKey === parsed.id ||
+          c.evidenceItems.some(ev => ev.key === parsed.id || ev.resultId === parsed.id),
+      );
+      return buildResultSelection(
+        parsed.id,
+        resultRev.body,
+        resultPaper,
+        citing,
+        resultSiblings?.rows ?? [],
+      );
+    }
+    return null;
+  }, [
+    parsed,
+    focusedClaim,
+    claimDown,
+    sliceDecisions,
+    activeSliceId,
+    decisionSliceClaims,
+    entityDetail,
+    entityClaims,
+    entityPaperResults,
+    resultRev,
+    resultPaper,
+    resultClaims,
+    resultSiblings,
+  ]);
+
+  const loading =
+    (!parsed && defaultSliceClaims === undefined) ||
+    (isClaim && claimLookup === undefined && !focusedClaim) ||
+    (isDecision && sliceDecisions === undefined) ||
+    (isEntity && entityDetail === undefined) ||
+    (isResult && resultRev === undefined);
+
+  const updateParam = (changes: Record<string, string | undefined>) => {
+    const next = new URLSearchParams(params);
+    if (selection && !next.get("node")) next.set("node", selection.label.key);
+    for (const [k, v] of Object.entries(changes)) {
+      if (!v) next.delete(k);
+      else next.set(k, v);
+    }
+    const qs = next.toString();
+    onNavigate(qs ? `/graph?${qs}` : "/graph", true);
+  };
+
+  const optionId = params.get("option") || "";
+  const selectedOption =
+    selection?.label.type === "decision" && optionId && Array.isArray(selection.body?.options)
+      ? selection.body.options.map(object).find(o => text(o.id) === optionId)
+      : undefined;
+
+  const leftItems: AtlasLabel[] = useMemo(() => {
+    if (!selection) return [];
+    if (!selectedOption) return selection.left;
+    const fields: [string, string][] = [
+      ["argumentsFor", "For"],
+      ["argumentsAgainst", "Against"],
+      ["uncertainties", "Uncertain"],
+    ];
+    const items: AtlasLabel[] = [];
+    for (const [field, rel] of fields) {
+      const list = Array.isArray(selectedOption[field]) ? selectedOption[field] : [];
+      for (const rawArg of list) {
+        const argObj = typeof rawArg === "string" ? { claim: rawArg, summary: "" } : object(rawArg);
+        const cId = text(argObj.claim);
+        const link = selection.left.find(
+          l => l.key === `claim:${selection.sliceId}/${cId}` || l.key.endsWith("/" + cId),
+        );
+        if (link) {
+          items.push({
+            ...link,
+            relation: rel,
+            title: text(argObj.summary) || link.title,
+          });
+        }
+      }
+    }
+    return items;
+  }, [selection, selectedOption]);
+
+  const isJsonTab = params.get("tab") === "json";
+  const viewKey = [
+    selection?.label.key,
+    params.get("before"),
+    params.get("beforeType"),
+    params.get("beforeFilter"),
+    params.get("after"),
+    params.get("afterType"),
+    params.get("afterFilter"),
+    optionId,
+    leftItems.length,
+    selection?.right.length,
+  ].join("|");
+
+  const style = sideWidth ? ({ "--atlas-side": `${sideWidth}px` } as CSSProperties) : undefined;
+  const openDefeaters =
+    selection?.claimRow?.defeaters.filter(d => d.status === "open" && !isDesignDefeater(d)) ?? [];
+  const body = selection?.body ?? {};
+  const bPmid = text(body.pmid) || selection?.pmid || "";
+  const bNct = text(body.nct) || text(body.nctId) || selection?.entityDetail?.entity.nctId || "";
+  const bPhase = text(body.phase) || selection?.entityDetail?.entity.phase || "";
+
+  return (
+    <div className="atlas" style={style}>
+      <div className="atlas-bar">
+        <div className="atlas-nav-btns">
+          <button
+            type="button"
+            className="atlas-btn"
+            aria-label="Back"
+            onClick={() => typeof window !== "undefined" && window.history.back()}
+          >
+            <ArrowLeft size={16} />
+          </button>
+          <button
+            type="button"
+            className="atlas-btn"
+            aria-label="Forward"
+            onClick={() => typeof window !== "undefined" && window.history.forward()}
+          >
+            <ArrowRight size={16} />
+          </button>
+        </div>
+
+        <AtlasFinder params={params} onNavigate={dest => onNavigate(dest)} />
+
+        {slices.length > 0 && (
+          <div className="atlas-slice-jump">
+            <select
+              aria-label="Jump to clinical slice"
+              value={selection?.sliceId || activeSliceId}
+              onChange={e => {
+                if (e.target.value) onNavigate(`/graph/${encodeURIComponent(e.target.value)}`);
+              }}
+            >
+              <option value="">Jump to slice…</option>
+              {slices.map(s => (
+                <option key={s.id} value={s.id}>
+                  {s.title} ({s.claims})
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+      </div>
+
+      {loading ? (
+        <div className="atlas-status" role="status">
+          Opening graph record…
+        </div>
+      ) : !selection ? (
+        <div className="atlas-status" role="status">
+          Record not found in the live index. Use search above or pick a clinical slice.
+        </div>
+      ) : (
+        <div className="atlas-workspace">
+          <div className="atlas-canvas">
+            <div className="atlas-map-scroll">
+              <div className="atlas-plot">
+                <AtlasWires nodeKey={selection.label.key} viewKey={viewKey} />
+
+                <AtlasBranch
+                  key={selection.label.key + ":before"}
+                  items={leftItems}
+                  side={selectedOption ? "Option inputs" : "References"}
+                  local={selection.label.type === "paper"}
+                  page={Math.max(0, parseInt(params.get("before") || "0", 10) || 0)}
+                  changePage={n => updateParam({ before: n ? String(n) : undefined })}
+                  type={params.get("beforeType") || ""}
+                  chooseType={t =>
+                    updateParam({
+                      before: undefined,
+                      beforeType: t || undefined,
+                      beforeFilter: t && t !== "result" ? undefined : params.get("beforeFilter") || undefined,
+                    })
+                  }
+                  filter={params.get("beforeFilter") || ""}
+                  chooseFilter={s => updateParam({ before: undefined, beforeFilter: s || undefined })}
+                  params={params}
+                />
+
+                <section className="atlas-branch middle">
+                  <div className="atlas-caption">Selected</div>
+                  <div
+                    data-record={selection.label.key}
+                    className={"atlas-node center " + selection.label.type}
+                  >
+                    <KindBadge type={selection.label.type} />
+                    <strong>
+                      {selection.label.study && `${selection.label.study} · `}
+                      {selectedOption ? text(selectedOption.label) || selection.label.title : selection.label.title}
+                    </strong>
+                    {selection.standing ? (
+                      <span className={"atlas-standing is-" + selection.standing.tone}>
+                        {selection.standing.label} · {selection.standing.detail}
+                      </span>
+                    ) : selection.label.type === "result" ? (
+                      <span>
+                        {[selection.label.value, formatContext(selection.label.context)]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </span>
+                    ) : (
+                      selection.label.detail && <span>{selection.label.detail}</span>
+                    )}
+                  </div>
+                </section>
+
+                <AtlasBranch
+                  key={selection.label.key + ":after"}
+                  items={selection.right}
+                  side={selection.label.type === "decision" ? "Options & scope" : "Referenced by"}
+                  local={selection.label.type === "paper"}
+                  page={Math.max(0, parseInt(params.get("after") || "0", 10) || 0)}
+                  changePage={n => updateParam({ after: n ? String(n) : undefined })}
+                  type={params.get("afterType") || ""}
+                  chooseType={t =>
+                    updateParam({
+                      after: undefined,
+                      afterType: t || undefined,
+                      afterFilter: t && t !== "result" ? undefined : params.get("afterFilter") || undefined,
+                    })
+                  }
+                  filter={params.get("afterFilter") || ""}
+                  chooseFilter={s => updateParam({ after: undefined, afterFilter: s || undefined })}
+                  params={params}
+                />
+              </div>
+            </div>
+
+            <div className="atlas-origin">
+              <div className="atlas-origin-left">
+                <BookOpen size={15} />
+                <span>Convex · {atlasKindLabel(selection.label.type)}</span>
+                <code>{selection.label.key}</code>
+                {stats.commit && <span>· {stats.commit.slice(0, 9)}</span>}
+              </div>
+              {selection.dossierHref && (
+                <a className="atlas-origin-cta" href={selection.dossierHref}>
+                  {selection.dossierLabel || "Open dossier"} <ArrowRight size={14} />
+                </a>
+              )}
+            </div>
+          </div>
+
+          <aside className="atlas-aside" aria-label="Selected record inspector">
+            <SidebarDivider onResize={handleResize} />
+            <div className="atlas-aside-nav">
+              <button
+                type="button"
+                aria-pressed={!isJsonTab}
+                onClick={() => updateParam({ tab: undefined })}
+              >
+                <PanelRight size={15} />
+                Summary
+              </button>
+              <button
+                type="button"
+                aria-pressed={isJsonTab}
+                onClick={() => updateParam({ tab: "json" })}
+              >
+                <Braces size={15} />
+                JSON
+              </button>
+            </div>
+
+            <article className="atlas-article" key={selection.label.key + ":" + String(isJsonTab)}>
+              <div className="atlas-kinds">
+                <KindBadge type={selection.label.type} />
+                {selection.standing && (
+                  <span className={"atlas-standing is-" + selection.standing.tone}>
+                    {selection.standing.label}
+                  </span>
+                )}
+              </div>
+
+              <h1 className={selection.label.title.length > 84 ? "long" : ""}>{selection.label.title}</h1>
+
+              {isJsonTab ? (
+                <>
+                  <small>Convex · {selection.label.key}</small>
+                  <SyntaxJson data={selection.body ?? selection.label} />
+                </>
+              ) : (
+                <>
+                  {selection.dossierHref && (
+                    <a className="atlas-dossier-btn" href={selection.dossierHref}>
+                      {selection.dossierLabel || "Open full dossier"} <ArrowRight size={14} />
+                    </a>
+                  )}
+
+                  {selection.label.type === "result" && (
+                    <>
+                      <p>
+                        {[selection.label.study, text(body.group), text(body.referenceGroup) && `vs ${text(body.referenceGroup)}`]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </p>
+                      <div className="atlas-metric">
+                        {selection.label.value || selection.label.title}
+                        {selection.label.context && <small>{formatContext(selection.label.context)}</small>}
+                        {(() => {
+                          const ci = object(body.confidenceInterval);
+                          return ci.lower != null && ci.upper != null ? (
+                            <small>
+                              {String(ci.levelPercent ?? 95)}% CI {String(ci.lower)}–{String(ci.upper)}
+                            </small>
+                          ) : null;
+                        })()}
+                      </div>
+                      {text(body.population) && <p>{text(body.population)}</p>}
+                      {text(object(body.source).text) && (
+                        <details className="atlas-details" open>
+                          <summary>Paper excerpt</summary>
+                          <blockquote>{text(object(body.source).text)}</blockquote>
+                        </details>
+                      )}
+                    </>
+                  )}
+
+                  {bPmid && (
+                    <a
+                      className="atlas-pub"
+                      href={`https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(bPmid)}/`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {[text(body.journal) || selection.entityDetail?.entity.journal, text(body.year) || selection.entityDetail?.entity.year, `PMID ${bPmid}`]
+                        .filter(Boolean)
+                        .join(" · ")}{" "}
+                      <ArrowUpRight size={13} />
+                    </a>
+                  )}
+
+                  {bNct && (
+                    <p>
+                      {bNct}
+                      {bPhase ? ` · Phase ${bPhase}` : ""}
+                    </p>
+                  )}
+
+                  {text(body.tldr) && text(body.tldr) !== selection.label.title && <p>{text(body.tldr)}</p>}
+                  {text(body.summary) && (
+                    <details className="atlas-details">
+                      <summary>Full summary</summary>
+                      <p>{text(body.summary)}</p>
+                    </details>
+                  )}
+
+                  {openDefeaters.length > 0 && (
+                    <div className="atlas-defeater-box">
+                      <h3>Open objections ({openDefeaters.length})</h3>
+                      {openDefeaters.map(d => (
+                        <p key={d.id}>
+                          <strong>{humanizeAtlas(d.kind)}:</strong> {d.statement}
+                        </p>
+                      ))}
+                    </div>
+                  )}
+
+                  {selection.label.type === "decision" && (
+                    <DecisionOptionsInspector
+                      selection={selection}
+                      optionId={optionId}
+                      onPickOption={id => updateParam({ before: undefined, option: id || undefined })}
+                      params={params}
+                    />
+                  )}
+
+                  {selection.label.type === "claim" ? (
+                    <ClaimReferencesGrouped selection={selection} params={params} />
+                  ) : (
+                    <AtlasLinksList title="References" list={selection.left} params={params} />
+                  )}
+
+                  <AtlasLinksList
+                    title="Other results in this paper"
+                    list={selection.siblings}
+                    params={params}
+                  />
+                  <AtlasLinksList title="Referenced by" list={selection.right} params={params} />
+                </>
+              )}
+            </article>
+          </aside>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -12,6 +12,14 @@ import { Inspector } from "./Inspector";
 import { ArticleContent } from "./ArticleView";
 import { entitiesHref, entityHref } from "./links";
 import {
+  atlasNodeHref,
+  buildClaimSelection,
+  buildEntitySelection,
+  filterByType,
+  parseAtlasNodeKey,
+  resolveAtlasNodeKey,
+} from "./atlasModel";
+import {
   buildEvidencePath,
   buildEvidenceUrl,
   claimOverline,
@@ -605,6 +613,66 @@ describe("Evidence reader rendering", () => {
     expect(entitiesHref("payloads")).toBe("/entities/payloads");
     expect(entityHref("keynote-522", "trial")).toBe("/entities/trials/keynote-522");
     expect(entityHref("keynote-522")).toBe("/entities/id/keynote-522");
+
+    expect(parseAtlasNodeKey("claim:breast-tnbc/k522-efs")).toEqual({
+      raw: "claim:breast-tnbc/k522-efs",
+      kind: "claim",
+      id: "breast-tnbc/k522-efs",
+      sliceId: "breast-tnbc",
+      claimId: "k522-efs",
+    });
+    expect(resolveAtlasNodeKey("breast-tnbc", new URLSearchParams("claim=k522-efs"))).toBe(
+      "claim:breast-tnbc/k522-efs",
+    );
+    expect(atlasNodeHref("entity:keynote-522", new URLSearchParams("tab=json"))).toBe(
+      "/graph?tab=json&node=entity%3Akeynote-522",
+    );
+
+    const claimSel = buildClaimSelection(makeClaim(), [], [], []);
+    expect(claimSel.label.type).toBe("claim");
+    expect(claimSel.left.some(l => l.type === "result")).toBe(true);
+    expect(claimSel.left.some(l => l.type === "paper")).toBe(true);
+    expect(claimSel.right.some(r => r.type === "decision")).toBe(true);
+    expect(claimSel.dossierHref).toBe("/claims?claim=breast-tnbc%2Fk522-efs");
+
+    const [types, active, filtered] = filterByType(claimSel.left, "paper");
+    expect(types.length).toBeGreaterThanOrEqual(2);
+    expect(active).toBe("paper");
+    expect(filtered.every(i => i.type === "paper")).toBe(true);
+
+    const entSel = buildEntitySelection(
+      {
+        entity: {
+          entityId: "keynote-522",
+          kind: "trial",
+          name: "KEYNOTE-522",
+          tldr: "TNBC trial",
+          hasFullText: true,
+          resultCount: 1,
+          conflictCount: 0,
+          edgeCount: 2,
+          tags: [],
+        },
+        payload: { id: "keynote-522" },
+        edgesByKind: {
+          paper: [
+            { toId: "k522-2024", toKind: "paper", toName: "KEYNOTE-522 OS", direction: "out", relation: "reported_by" },
+            { toId: "k522-2024", toKind: "paper", toName: "KEYNOTE-522 OS", direction: "in", relation: "reports" },
+          ],
+          drug: [
+            { toId: "pembrolizumab", toKind: "drug", toName: "Pembrolizumab", direction: "out", relation: "evaluates" },
+          ],
+        },
+        totalEdgesLoaded: 3,
+        linkedPmids: [],
+        paperResults: [],
+      },
+      [makeClaim()],
+    );
+    // Reciprocal paper edge on a trial stays downstream in Referenced by, while drug stays in References.
+    expect(entSel.left.map(l => l.key)).toEqual(["entity:pembrolizumab"]);
+    expect(entSel.right.map(r => r.key)).toContain("entity:k522-2024");
+    expect(entSel.right.map(r => r.key)).toContain("claim:breast-tnbc/k522-efs");
 
     expect(kindSlug("paper")).toBe("papers");
     expect(kindFromSlug("key-papers")).toBe("paper");

@@ -1,0 +1,539 @@
+{
+  "34385340": [
+    {
+      "id": "34385340-recist-orr",
+      "cohort": "p698-ferdinandus-recist",
+      "kind": "observed-proportion",
+      "endpoint": "Radiologic overall response rate (RECIST v1.1)",
+      "endpointType": "surrogate",
+      "endpointDefinition": "Complete or partial response per RECIST version 1.1 on CT among evaluable patients.",
+      "population": "Ferdinandus and colleagues compassionate-access case series: extensively pretreated patients with progressive advanced FAP-positive solid tumours (sarcoma or pancreatic cancer) receiving 90Y-FAPI-46 radioligand therapy, RECIST-evaluable subset (n = 8)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "Best overall radiologic response per RECIST v1.1 on follow-up CT (median 16 d, IQR 15–41 d after cycle 1)",
+      "groups": [
+        {
+          "group": "90Y-FAPI-46 radioligand therapy",
+          "numerator": 0,
+          "denominator": 8,
+          "percent": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051597/",
+        "location": "TABLE 4., ORR (%)",
+        "text": "ORR (%) |  |  | 0/8 (0%) |  |  | 1/7 (14%) |  | "
+      },
+      "contextHeader": {
+        "location": "TABLE 4.",
+        "text": "Patient no. | CT target response | CT nontarget response | RECIST response | PET target response | PET nontarget response | PERCIST response | SUVmax 18 F-FDG baseline | SUVmax 18 F-FDG follow-up"
+      },
+      "context": {
+        "location": "RESULTS › Response Evaluation",
+        "text": "Radiologic response as per RECIST (version 1.1) was available for 8 patients. The median time between imaging and the first cycle of 90Y-FAPI-46 was 16 d (IQR, 15–41 d). Disease control (stable disease) was noted in 4 of 8 patients (50%). No responses had been observed by the time of analysis."
+      }
+    },
+    {
+      "id": "34385340-recist-dcr",
+      "cohort": "p698-ferdinandus-recist",
+      "kind": "observed-proportion",
+      "endpoint": "Radiologic disease control rate (RECIST v1.1)",
+      "endpointType": "surrogate",
+      "endpointDefinition": "Complete response, partial response, or stable disease per RECIST version 1.1 on CT among evaluable patients.",
+      "population": "Ferdinandus and colleagues compassionate-access case series: extensively pretreated patients with progressive advanced FAP-positive solid tumours (sarcoma or pancreatic cancer) receiving 90Y-FAPI-46 radioligand therapy, RECIST-evaluable subset (n = 8)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "Best overall radiologic disease control (stable disease) per RECIST v1.1 on follow-up CT (median 16 d, IQR 15–41 d after cycle 1)",
+      "groups": [
+        {
+          "group": "90Y-FAPI-46 radioligand therapy",
+          "numerator": 4,
+          "denominator": 8,
+          "percent": 50
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051597/",
+        "location": "RESULTS › Response Evaluation",
+        "text": "Radiologic response as per RECIST (version 1.1) was available for 8 patients. The median time between imaging and the first cycle of 90Y-FAPI-46 was 16 d (IQR, 15–41 d). Disease control (stable disease) was noted in 4 of 8 patients (50%)."
+      }
+    },
+    {
+      "id": "34385340-percist-orr",
+      "cohort": "p698-ferdinandus-percist",
+      "kind": "observed-proportion",
+      "endpoint": "Metabolic overall response rate (PERCIST v1.0)",
+      "endpointType": "surrogate",
+      "endpointDefinition": "Complete or partial metabolic response per PERCIST version 1.0 on 18F-FDG PET/CT among evaluable patients.",
+      "population": "Ferdinandus and colleagues compassionate-access case series: extensively pretreated patients with progressive advanced FAP-positive solid tumours (sarcoma or pancreatic cancer) receiving 90Y-FAPI-46 radioligand therapy, PERCIST-evaluable subset (n = 7)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "Best overall metabolic response per PERCIST v1.0 on 18F-FDG PET/CT performed 2 weeks after cycle 1",
+      "groups": [
+        {
+          "group": "90Y-FAPI-46 radioligand therapy",
+          "numerator": 1,
+          "denominator": 7,
+          "percent": 14
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051597/",
+        "location": "TABLE 4., ORR (%)",
+        "text": "ORR (%) |  |  | 0/8 (0%) |  |  | 1/7 (14%) |  | "
+      },
+      "contextHeader": {
+        "location": "TABLE 4.",
+        "text": "Patient no. | CT target response | CT nontarget response | RECIST response | PET target response | PET nontarget response | PERCIST response | SUVmax 18 F-FDG baseline | SUVmax 18 F-FDG follow-up"
+      },
+      "context": {
+        "location": "RESULTS › Response Evaluation",
+        "text": "Metabolic response as per PERCIST (version 1.0) was available for 7 patients. Disease control was noted in 2 of 7 patients (29%), consisting of stable metabolic disease in one patient (14%; Supplemental Fig. 3) and partial metabolic response in the other (14%; Supplemental Fig. 9)."
+      }
+    },
+    {
+      "id": "34385340-percist-dcr",
+      "cohort": "p698-ferdinandus-percist",
+      "kind": "observed-proportion",
+      "endpoint": "Metabolic disease control rate (PERCIST v1.0)",
+      "endpointType": "surrogate",
+      "endpointDefinition": "Complete metabolic response, partial metabolic response, or stable metabolic disease per PERCIST version 1.0 on 18F-FDG PET/CT among evaluable patients.",
+      "population": "Ferdinandus and colleagues compassionate-access case series: extensively pretreated patients with progressive advanced FAP-positive solid tumours (sarcoma or pancreatic cancer) receiving 90Y-FAPI-46 radioligand therapy, PERCIST-evaluable subset (n = 7)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "assessment": "Best overall metabolic disease control per PERCIST v1.0 on 18F-FDG PET/CT performed 2 weeks after cycle 1",
+      "groups": [
+        {
+          "group": "90Y-FAPI-46 radioligand therapy",
+          "numerator": 2,
+          "denominator": 7,
+          "percent": 29
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051597/",
+        "location": "RESULTS › Response Evaluation",
+        "text": "Metabolic response as per PERCIST (version 1.0) was available for 7 patients. Disease control was noted in 2 of 7 patients (29%), consisting of stable metabolic disease in one patient (14%; Supplemental Fig. 3) and partial metabolic response in the other (14%; Supplemental Fig. 9)."
+      }
+    },
+    {
+      "id": "34385340-new-g34-lab-ae",
+      "cohort": "p698-ferdinandus-all",
+      "kind": "observed-proportion",
+      "endpoint": "New grade 3 or 4 laboratory adverse events (CTCAE v5.0)",
+      "endpointType": "safety",
+      "endpointDefinition": "Patients developing any new grade 3 or grade 4 laboratory adverse event per CTCAE version 5.0 after onset of 90Y-FAPI-46 treatment, related or unrelated.",
+      "population": "Ferdinandus and colleagues compassionate-access case series: extensively pretreated patients with progressive advanced FAP-positive solid tumours (6 sarcoma, 3 pancreatic cancer) treated with 90Y-FAPI-46 radioligand therapy (n = 9)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "During follow-up after onset of 90Y-FAPI-46 treatment (median follow-up 44 d, IQR 36–83.5 d), graded per CTCAE v5.0",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "90Y-FAPI-46 radioligand therapy",
+          "numerator": 4,
+          "denominator": 9,
+          "percent": 44
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051597/",
+        "location": "Abstract",
+        "text": "New laboratory G3 or G4 toxicities were noted in 4 patients (44%, n = 2 patients with thrombocytopenia only, n = 2 patients with new onset of thrombocytopenia and anemia)."
+      },
+      "context": {
+        "location": "RESULTS › Patient Characteristics; RESULTS › Adverse Events and Follow-up",
+        "text": "Nine patients either with metastatic soft-tissue or bone sarcoma (n = 6) or with pancreatic cancer (n = 3) were treated between June 2020 and March 2021 (Table 1). … During follow-up, 4 patients showed new grade 3 or grade 4 laboratory toxicities (Table 3; Fig. 3). These 4 new adverse events were grade 3 thrombocytopenia (n = 4) possibly related to 90Y-FAPI-46 and were also in temporal relation to either tumor progression or initiation of other concomitant systemic therapy (Fig. 3). One patient showed new grade 3 anemia, and 2 patients showed new increases of hepatic or pancreatobiliary serum markers greater than or equal to grade 3 (Table 3)."
+      },
+      "sourceConflict": {
+        "location": "RESULTS › Adverse Events and Follow-up",
+        "text": "One patient showed new grade 3 anemia, and 2 patients showed new increases of hepatic or pancreatobiliary serum markers greater than or equal to grade 3 (Table 3).",
+        "note": "The abstract states n = 2 patients had new onset of thrombocytopenia and anemia, whereas Results and Table 3 report only 1 patient (11%) with new grade 3 anemia (2 other patients already had grade 3 anemia at baseline)."
+      }
+    },
+    {
+      "id": "34385340-new-g3-thrombocytopenia",
+      "cohort": "p698-ferdinandus-all",
+      "kind": "observed-proportion",
+      "endpoint": "New grade 3 thrombocytopenia (CTCAE v5.0)",
+      "endpointType": "safety",
+      "endpointDefinition": "New grade 3 thrombocytopenia (platelets) per CTCAE version 5.0 during follow-up, rated possibly related to 90Y-FAPI-46.",
+      "population": "Ferdinandus and colleagues compassionate-access case series: extensively pretreated patients with progressive advanced FAP-positive solid tumours (6 sarcoma, 3 pancreatic cancer) treated with 90Y-FAPI-46 radioligand therapy (n = 9)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "safety",
+      "assessment": "During follow-up after onset of 90Y-FAPI-46 treatment (median follow-up 44 d, IQR 36–83.5 d), graded per CTCAE v5.0",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "groups": [
+        {
+          "group": "90Y-FAPI-46 radioligand therapy",
+          "numerator": 4,
+          "denominator": 9,
+          "percent": 44
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051597/",
+        "location": "TABLE 3., Any new G3/G4 AE (%)",
+        "text": " | Any new G3/G4 AE (%) | — |  | — |  | 1 (11%) |  | 4 (44%) |  | — |  | 1 (11%) |  | 1 (11%) |  | 1 (11%) |  | 2 (22%) |  | — |  | — |  | "
+      },
+      "contextHeader": {
+        "location": "TABLE 3.",
+        "text": " |  | WBCs | ANC | Hb | PLTs | sCr | T Bil | AST | ALT | GGT | ALP | Amylase | New G3/G4 AE (laboratory)"
+      },
+      "context": {
+        "location": "RESULTS › Patient Characteristics; RESULTS › Adverse Events and Follow-up",
+        "text": "Nine patients either with metastatic soft-tissue or bone sarcoma (n = 6) or with pancreatic cancer (n = 3) were treated between June 2020 and March 2021 (Table 1). … These 4 new adverse events were grade 3 thrombocytopenia (n = 4) possibly related to 90Y-FAPI-46 and were also in temporal relation to either tumor progression or initiation of other concomitant systemic therapy (Fig. 3)."
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "Ferdinandus and colleagues compassionate-access case series: extensively pretreated patients with progressive advanced FAP-positive solid tumours (6 sarcoma, 3 pancreatic cancer) treated with 90Y-FAPI-46 radioligand therapy (n = 9)",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "gradingSystem": "CTCAE v5.0",
+      "attribution": "any-cause",
+      "groups": [
+        {
+          "group": "90Y-FAPI-46 radioligand therapy",
+          "denominator": 9
+        }
+      ],
+      "events": [
+        {
+          "term": "White blood cell count decreased (any new grade)",
+          "counts": [{ "group": "90Y-FAPI-46 radioligand therapy", "n": 1, "percent": 11 }]
+        },
+        {
+          "term": "Absolute neutrophil count decreased (any new grade)",
+          "counts": [{ "group": "90Y-FAPI-46 radioligand therapy", "n": 1, "percent": 11 }]
+        },
+        {
+          "term": "Anemia / hemoglobin decreased (any new grade)",
+          "counts": [{ "group": "90Y-FAPI-46 radioligand therapy", "n": 3, "percent": 33 }]
+        },
+        {
+          "term": "Thrombocytopenia / platelet count decreased (any new grade)",
+          "counts": [{ "group": "90Y-FAPI-46 radioligand therapy", "n": 6, "percent": 67 }]
+        },
+        {
+          "term": "Serum creatinine increased (any new grade)",
+          "counts": [{ "group": "90Y-FAPI-46 radioligand therapy", "n": 3, "percent": 33 }]
+        },
+        {
+          "term": "Total bilirubin increased (any new grade)",
+          "counts": [{ "group": "90Y-FAPI-46 radioligand therapy", "n": 3, "percent": 33 }]
+        },
+        {
+          "term": "Aspartate transaminase increased (any new grade)",
+          "counts": [{ "group": "90Y-FAPI-46 radioligand therapy", "n": 3, "percent": 33 }]
+        },
+        {
+          "term": "Alanine transaminase increased (any new grade)",
+          "counts": [{ "group": "90Y-FAPI-46 radioligand therapy", "n": 1, "percent": 11 }]
+        },
+        {
+          "term": "Gamma-glutamyltransferase increased (any new grade)",
+          "counts": [{ "group": "90Y-FAPI-46 radioligand therapy", "n": 3, "percent": 33 }]
+        },
+        {
+          "term": "Alkaline phosphatase increased (any new grade)",
+          "counts": [{ "group": "90Y-FAPI-46 radioligand therapy", "n": 1, "percent": 11 }]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051597/",
+        "location": "TABLE 3., Any new AE (%)",
+        "text": " | Any new AE (%) | 1 (11%) |  | 1 (11%) |  | 3 (33%) |  | 6 (67%) |  | 3 (33%) |  | 3 (33%) |  | 3 (33%) |  | 1 (11%) |  | 3 (33%) |  | 1 (11%) |  | — |  | "
+      },
+      "contextHeader": {
+        "location": "TABLE 3.",
+        "text": " |  | WBCs | ANC | Hb | PLTs | sCr | T Bil | AST | ALT | GGT | ALP | Amylase | New G3/G4 AE (laboratory)"
+      },
+      "context": {
+        "location": "RESULTS › Patient Characteristics",
+        "text": "Nine patients either with metastatic soft-tissue or bone sarcoma (n = 6) or with pancreatic cancer (n = 3) were treated between June 2020 and March 2021 (Table 1)."
+      }
+    },
+    {
+      "kind": "adverse-event-table",
+      "population": "Ferdinandus and colleagues compassionate-access case series: extensively pretreated patients with progressive advanced FAP-positive solid tumours (6 sarcoma, 3 pancreatic cancer) treated with 90Y-FAPI-46 radioligand therapy (n = 9)",
+      "analysisSet": "safety",
+      "groupBasis": "single-group",
+      "gradingSystem": "CTCAE v5.0",
+      "attribution": "any-cause",
+      "groups": [
+        {
+          "group": "90Y-FAPI-46 radioligand therapy",
+          "denominator": 9
+        }
+      ],
+      "events": [
+        {
+          "term": "Anemia / hemoglobin decreased (new grade 3/4)",
+          "adverseEventGrade": { "minimum": 3, "maximum": 4 },
+          "counts": [{ "group": "90Y-FAPI-46 radioligand therapy", "n": 1, "percent": 11 }]
+        },
+        {
+          "term": "Thrombocytopenia / platelet count decreased (new grade 3/4)",
+          "adverseEventGrade": { "minimum": 3, "maximum": 4 },
+          "counts": [{ "group": "90Y-FAPI-46 radioligand therapy", "n": 4, "percent": 44 }]
+        },
+        {
+          "term": "Total bilirubin increased (new grade 3/4)",
+          "adverseEventGrade": { "minimum": 3, "maximum": 4 },
+          "counts": [{ "group": "90Y-FAPI-46 radioligand therapy", "n": 1, "percent": 11 }]
+        },
+        {
+          "term": "Aspartate transaminase increased (new grade 3/4)",
+          "adverseEventGrade": { "minimum": 3, "maximum": 4 },
+          "counts": [{ "group": "90Y-FAPI-46 radioligand therapy", "n": 1, "percent": 11 }]
+        },
+        {
+          "term": "Alanine transaminase increased (new grade 3/4)",
+          "adverseEventGrade": { "minimum": 3, "maximum": 4 },
+          "counts": [{ "group": "90Y-FAPI-46 radioligand therapy", "n": 1, "percent": 11 }]
+        },
+        {
+          "term": "Gamma-glutamyltransferase increased (new grade 3/4)",
+          "adverseEventGrade": { "minimum": 3, "maximum": 4 },
+          "counts": [{ "group": "90Y-FAPI-46 radioligand therapy", "n": 2, "percent": 22 }]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051597/",
+        "location": "TABLE 3., Any new G3/G4 AE (%)",
+        "text": " | Any new G3/G4 AE (%) | — |  | — |  | 1 (11%) |  | 4 (44%) |  | — |  | 1 (11%) |  | 1 (11%) |  | 1 (11%) |  | 2 (22%) |  | — |  | — |  | "
+      },
+      "contextHeader": {
+        "location": "TABLE 3.",
+        "text": " |  | WBCs | ANC | Hb | PLTs | sCr | T Bil | AST | ALT | GGT | ALP | Amylase | New G3/G4 AE (laboratory)"
+      },
+      "context": {
+        "location": "RESULTS › Patient Characteristics",
+        "text": "Nine patients either with metastatic soft-tissue or bone sarcoma (n = 6) or with pancreatic cancer (n = 3) were treated between June 2020 and March 2021 (Table 1)."
+      }
+    },
+    {
+      "id": "34385340-deaths-followup",
+      "cohort": "p698-ferdinandus-all",
+      "kind": "event-count",
+      "endpoint": "Deaths during follow-up (all attributed to tumour progression)",
+      "endpointType": "clinical",
+      "population": "Ferdinandus and colleagues compassionate-access case series: extensively pretreated patients with progressive advanced FAP-positive solid tumours (6 sarcoma, 3 pancreatic cancer) treated with 90Y-FAPI-46 radioligand therapy (n = 9)",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "as-treated",
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 9,
+      "followUp": {
+        "statistic": "median",
+        "value": 44,
+        "unit": "days",
+        "spread": {
+          "type": "iqr",
+          "lower": 36,
+          "upper": 83.5
+        }
+      },
+      "groups": [
+        {
+          "group": "90Y-FAPI-46 radioligand therapy",
+          "events": 5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051597/",
+        "location": "RESULTS › Adverse Events and Follow-up",
+        "text": "The median follow-up time was 44 d (IQR, 36–83.5 d). Three patients are still receiving RLT and had received 2 or 3 cycles at that point. Five patients died during follow-up. All 5 deaths were considered to be due to tumor progression and not related to 90Y-FAPI-46 (Tables 1 and 3)."
+      },
+      "context": {
+        "location": "RESULTS › Patient Characteristics",
+        "text": "Nine patients either with metastatic soft-tissue or bone sarcoma (n = 6) or with pancreatic cancer (n = 3) were treated between June 2020 and March 2021 (Table 1)."
+      }
+    },
+    {
+      "id": "34385340-ttp-progressed",
+      "cohort": "p698-ferdinandus-all",
+      "kind": "continuous-summary",
+      "endpoint": "Time until progression or death (among patients with progression)",
+      "endpointType": "clinical",
+      "population": "Ferdinandus and colleagues compassionate-access case series: subset of 90Y-FAPI-46-treated patients who experienced progression",
+      "groupBasis": "observed-outcome",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "measure": "Time until progression or death",
+      "measureUnit": "days",
+      "groups": [
+        {
+          "group": "Patients with progression",
+          "summary": {
+            "statistic": "median",
+            "value": 18.5,
+            "spread": {
+              "type": "iqr",
+              "lower": 14.8,
+              "upper": 38.5
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051597/",
+        "location": "RESULTS › Adverse Events and Follow-up",
+        "text": "In patients with progression, the median time until progression or death was 18.5 d (IQR, 14.8–38.5 d)."
+      }
+    },
+    {
+      "id": "34385340-uptake-scintigraphy",
+      "cohort": "p698-ferdinandus-all",
+      "kind": "observed-proportion",
+      "endpoint": "Sufficient focal 90Y-FAPI-46 tumour uptake on posttreatment bremsstrahlung scintigraphy",
+      "endpointType": "biomarker",
+      "population": "Ferdinandus and colleagues compassionate-access case series: extensively pretreated patients with progressive advanced FAP-positive solid tumours (6 sarcoma, 3 pancreatic cancer) treated with 90Y-FAPI-46 radioligand therapy (n = 9)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "as-treated",
+      "assessment": "Posttreatment 90Y-FAPI-46 bremsstrahlung scintigraphy performed approximately 24 h (or 0.5 h) after cycle 1",
+      "groups": [
+        {
+          "group": "90Y-FAPI-46 radioligand therapy",
+          "numerator": 7,
+          "denominator": 9,
+          "percent": 78
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051597/",
+        "location": "Abstract",
+        "text": "Posttreatment 90Y-FAPI-46 bremsstrahlung scintigraphy demonstrated sufficient 90Y-FAPI-46 uptake in tumor lesions in 7 of 9 patients (78%)."
+      }
+    },
+    {
+      "id": "34385340-dosimetry-kidney",
+      "cohort": "p698-ferdinandus-all",
+      "kind": "continuous-summary",
+      "endpoint": "Renal absorbed radiation dose per cycle",
+      "endpointType": "biomarker",
+      "population": "Ferdinandus and colleagues compassionate-access case series: patients undergoing posttreatment renal PET dosimetry (n = 4)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "measure": "Renal absorbed radiation dose per cycle",
+      "measureUnit": "Gy/GBq",
+      "nAnalysed": 4,
+      "groups": [
+        {
+          "group": "90Y-FAPI-46 radioligand therapy (renal dosimetry)",
+          "n": 4,
+          "summary": {
+            "statistic": "median",
+            "value": 0.52,
+            "spread": {
+              "type": "iqr",
+              "lower": 0.41,
+              "upper": 0.65
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051597/",
+        "location": "RESULTS › Treatment and Dosimetry",
+        "text": "Median renal absorbed dose was 0.52 Gy/GBq (IQR, 0.41–0.65 Gy/GBq; n = 4) per cycle."
+      }
+    },
+    {
+      "id": "34385340-dosimetry-marrow",
+      "cohort": "p698-ferdinandus-all",
+      "kind": "continuous-summary",
+      "endpoint": "Bone marrow absorbed radiation dose over all cycles",
+      "endpointType": "biomarker",
+      "population": "Ferdinandus and colleagues compassionate-access case series: patients undergoing blood-based bone marrow dosimetry (n = 5)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "measure": "Bone marrow absorbed radiation dose over all cycles",
+      "measureUnit": "Gy/GBq",
+      "nAnalysed": 5,
+      "groups": [
+        {
+          "group": "90Y-FAPI-46 radioligand therapy (bone marrow dosimetry)",
+          "n": 5,
+          "summary": {
+            "statistic": "median",
+            "value": 0.04,
+            "spread": {
+              "type": "iqr",
+              "lower": 0.03,
+              "upper": 0.06
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051597/",
+        "location": "RESULTS › Treatment and Dosimetry",
+        "text": "A median bone marrow absorbed dose of 0.04 Gy/GBq (IQR, 0.03–0.06 Gy/GBq; n = 5) was observed over all cycles."
+      }
+    },
+    {
+      "id": "34385340-dosimetry-tumor",
+      "cohort": "p698-ferdinandus-all",
+      "kind": "continuous-summary",
+      "endpoint": "Target tumour lesion absorbed radiation dose after cycle 1",
+      "endpointType": "biomarker",
+      "population": "Ferdinandus and colleagues compassionate-access case series: target tumour lesions with available PET dosimetry after cycle 1 (9 lesions in 6 patients)",
+      "analysisUnit": "lesions",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "measure": "Target tumour lesion absorbed radiation dose after cycle 1",
+      "measureUnit": "Gy/GBq",
+      "groups": [
+        {
+          "group": "Target tumour lesions (cycle 1)",
+          "summary": {
+            "statistic": "median",
+            "value": 1.28,
+            "spread": {
+              "type": "iqr",
+              "lower": 0.83,
+              "upper": 1.71
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9051597/",
+        "location": "RESULTS › Treatment and Dosimetry",
+        "text": "Lesion dosimetry was available for 9 lesions in 6 patients, exemplarily shown for patient 2 (Fig. 2). Median tumor effective half-life was 8.7 h (range, 5.5−18 h). Median dose absorbed by tumor lesions after the first cycle was 1.28 Gy/GBq (IQR, 0.83–1.71 Gy/GBq) per cycle for target lesions and 0.95 Gy/GBq (IQR, 0.74–1.32 Gy/GBq) for secondary lesions."
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "pmid": "34385340",
+  "reviewedBy": "gemini-4-neon (pool 698)",
+  "endpoints": {
+    "Radiologic overall response rate (RECIST v1.1)": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "For overall response rate, response was defined as complete (metabolic) response or partial (metabolic) response."
+    },
+    "Radiologic disease control rate (RECIST v1.1)": {
+      "decision": "canonical",
+      "canonical": "dcr",
+      "evidence": "Disease control was defined as complete (metabolic) response, partial (metabolic) response, or stable (metabolic) disease."
+    },
+    "Metabolic overall response rate (PERCIST v1.0)": {
+      "decision": "canonical",
+      "canonical": "orr",
+      "evidence": "For overall response rate, response was defined as complete (metabolic) response or partial (metabolic) response."
+    },
+    "Metabolic disease control rate (PERCIST v1.0)": {
+      "decision": "canonical",
+      "canonical": "dcr",
+      "evidence": "Disease control was defined as complete (metabolic) response, partial (metabolic) response, or stable (metabolic) disease."
+    },
+    "New grade 3 or 4 laboratory adverse events (CTCAE v5.0)": {
+      "decision": "canonical",
+      "canonical": "adverse-events",
+      "evidence": "During follow-up, 4 patients showed new grade 3 or grade 4 laboratory toxicities (Table 3; Fig. 3)."
+    },
+    "New grade 3 thrombocytopenia (CTCAE v5.0)": {
+      "decision": "canonical",
+      "canonical": "adverse-event-term",
+      "evidence": "These 4 new adverse events were grade 3 thrombocytopenia (n = 4) possibly related to 90Y-FAPI-46 and were also in temporal relation to either tumor progression or initiation of other concomitant systemic therapy (Fig. 3)."
+    },
+    "Deaths during follow-up (all attributed to tumour progression)": {
+      "decision": "none",
+      "note": "Raw count of deaths attributed to tumour progression during short follow-up in a 9-patient case series, not a survival curve or mortality rate."
+    },
+    "Time until progression or death (among patients with progression)": {
+      "decision": "none",
+      "note": "Descriptive median time until progression or death restricted to the observed subset of patients who progressed, not cohort-level PFS or TTP."
+    }
+  }
+}

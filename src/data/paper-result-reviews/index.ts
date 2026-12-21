@@ -1068,6 +1068,7 @@ export { default as r34379443 } from "./34379443.json";
 export { default as r34380643 } from "./34380643.json";
 export { default as r34380663 } from "./34380663.json";
 export { default as r34382385 } from "./34382385.json";
+export { default as r34385340 } from "./34385340.json";
 export { default as r34388698 } from "./34388698.json";
 export { default as r34389273 } from "./34389273.json";
 export { default as r34407342 } from "./34407342.json";

@@ -8,6 +8,7 @@ export const holdout = "e2db2134b1ef9d622e146b0a83ec334ef839d66d3c364fea9e1212f1
 export const dev = "62ce620f3567e3d07125afbb2eacc8c33535afcb28687e1627e9902b11104db1";
 export const plans = "74b4e53f97974c4382efa1a6ebf5083447b59096b605ed9612ce9155d173eebd";
 export const oneQuestionRun = "0921ae641f7fc1048fe5a763a44ef25889e8bb92132ce40ac22b4136f0cc4878";
+export const oneQuestionEvidenceRun = "34157749e141ee2e1577738c67f879ba728b585217e2e7cfb35917a7b9d59b75";
 export const opusEvidenceRun = "b5b450877d23be1d0e787e6998e113c96c6a39f326247b49ea3dee4766884282";
 export const opusOpenResearchRun = "8ee51e5ae61769ea9944742b720d890b73e635f7c7ca90b65176fbfd02db8769";
 export const opusNewStudiesRun = "7166b05f785eb1e1998e50d5ca84cfcfd0d36f8596461f76f26389d6e08ca05b";
@@ -18,6 +19,7 @@ export const opusComplexRun = "03afbdfd8c013e82bea85f75d7f1def34a3858863148279b2
 export const REPORT_01_SLUG = "complex-charts-graph-skill";
 export const REPORT_02_SLUG = "one-question-blind-selection";
 export const REPORT_03_SLUG = "opus-structured-benchmarks";
+export const REPORT_04_SLUG = "one-question-evidence-grounding";
 
 export const runUrl = (key: string) => "/evals/" + key;
 export const reportUrl = (slug: string) => "/evals/reports/" + slug;

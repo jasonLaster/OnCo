@@ -3,11 +3,13 @@ import {
   REPORT_01_SLUG,
   REPORT_02_SLUG,
   REPORT_03_SLUG,
+  REPORT_04_SLUG,
   armInfo,
   caseUrl,
   dev,
   holdout,
   label,
+  oneQuestionEvidenceRun,
   oneQuestionRun,
   opusComplexRun,
   opusEvidenceRun,
@@ -92,6 +94,21 @@ export const EDITORIAL_REPORTS: EditorialReport[] = [
       opusJudgmentRun,
       opusComplexRun,
     ],
+  },
+  {
+    slug: REPORT_04_SLUG,
+    number: "04",
+    topic: "Evidence grounding",
+    title: "Why did all four arms look close on blind-selection v3?",
+    standfirst:
+      "After stripping trial clues and requiring verified trial evidence, read-only Graph led at 21/48 (56.8% once routed) vs 17/48 Entities, 16/48 Papers, and 15/48 Drafts — compressed by Stage 1 routing rejections and two 0/4 families.",
+    date: "Dec 21, 2026",
+    model: "Neon Medium",
+    headlineStat: "21/48 Graph · 56.8% routed",
+    headlineDetail: "192 four-arm consultations (Papers 16, Entities 17, Graph 21, Drafts 15)",
+    runKey: oneQuestionEvidenceRun,
+    runLinkLabel: "Open the 4-arm v3 run",
+    linkedRunKeys: [oneQuestionEvidenceRun],
   },
 ];
 
@@ -256,6 +273,201 @@ export function Matrix({
 
 export function Story({ report = EDITORIAL_REPORTS[0]! }: { report?: EditorialReport }) {
   const reportPath = reportUrl(report.slug);
+
+  if (report.slug === REPORT_04_SLUG) {
+    const summaryRows = [
+      ["Papers (paper-rag)", "16/48 (33.3%)*", "16/39 (41.0%)", "9/48 (18.8%)", "32/48", "19/48", "15.4 (0 hit cap)"],
+      ["Entities (entities)", "17/48 (35.4%)", "17/38 (44.7%)", "10/48 (20.8%)", "31/48", "20/48", "20.5 (11 hit cap)"],
+      ["Graph (read-graph)", "21/48 (43.8%)", "21/37 (56.8%)", "11/48 (22.9%)", "37/48", "23/48", "22.5 (21 hit cap)"],
+      ["Drafts (full-graph)", "15/48 (31.3%)", "15/36 (41.7%)", "12/48 (25.0%)", "34/48", "17/48", "24.1 (31 hit cap)"],
+    ] as const;
+
+    return (
+      <div className="story">
+        <section>
+          <aside>
+            01 <span> / </span> What changed in v3
+          </aside>
+          <div>
+            <h2>Stripping trial clues and grading evidence grounding broke the v2 ceiling.</h2>
+            <p>
+              In <a href={reportUrl(REPORT_02_SLUG)}>Report 02</a>, both Entities and read-only Graph passed
+              42 of 48 charts because trial names and eligibility checklists appeared in the prompts and the
+              grader did not require citing the latest trial update. For v3 (<code>blind-selection-v3-evidence</code>),
+              we stripped trial acronyms and protocol checklists from all 48 charts, added a fourth{" "}
+              <b>Papers</b> (<code>paper-rag</code>) arm, added a sixth rubric check (<code>evidence</code>),
+              and required verified PMID or NCT grounding from papers the arm actually opened.
+            </p>
+            <p>
+              Headline scores dropped immediately across all four arms — from 42/48 down to <b>21/48</b> for
+              Graph, <b>17/48</b> for Entities, <b>16/48</b> for Papers (16/47 completed;{" "}
+              <code>ask-colon-1</code> hit one incomplete-execution error), and <b>15/48</b> for Drafts.
+            </p>
+          </div>
+        </section>
+        <section>
+          <aside>
+            02 <span> / </span> Why the arms looked close
+          </aside>
+          <div>
+            <h2>Two shared bottlenecks compressed headline scores — once routed, Graph led by +12 to +16 points.</h2>
+            <p>
+              At first glance, 15 to 21 out of 48 looks tightly bunched. Decomposing the 192 consultations
+              shows why: roughly a fifth of every arm stopped after Stage 1 because the blinded topic router
+              returned <code>index: -1</code> (unmatched question), and two of the 12 cancer families scored
+              0/4 across every arm.
+            </p>
+            <div className="bench-table-wrap">
+              <table className="bench-table">
+                <thead>
+                  <tr>
+                    <th>Arm</th>
+                    <th>Overall</th>
+                    <th>Routed pass</th>
+                    <th>Unmatched (St. 1)</th>
+                    <th>Verified cites</th>
+                    <th>Evidence check</th>
+                    <th>Avg St. 1 calls</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {summaryRows.map(([arm, overall, routed, unrouted, cites, evidence, calls]) => (
+                    <tr key={arm}>
+                      <td>{arm.startsWith("Graph") ? <b>{arm}</b> : arm}</td>
+                      <td>{arm.startsWith("Graph") ? <b>{overall}</b> : overall}</td>
+                      <td>{arm.startsWith("Graph") ? <b>{routed}</b> : routed}</td>
+                      <td>{unrouted}</td>
+                      <td>{cites}</td>
+                      <td>{evidence}</td>
+                      <td>{calls}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <b>1. Stage 1 routing ceiling (19–25% of every arm):</b> 9/48 Papers, 10/48 Entities, 11/48
+              Graph (40.7% of Graph’s failures), and 12/48 Drafts ended right after <code>ask_care_team</code>{" "}
+              because the router did not match their question to one of the four pre-scripted topics. None of
+              those runs ever reached the two care-team continuations, so all six checks failed regardless of
+              research quality. Once routed, <b>Graph passed 21/37 (56.8%)</b> vs 17/38 Entities (44.7%),
+              15/36 Drafts (41.7%), and 16/39 Papers (41.0%).
+            </p>
+            <p>
+              <b>2. Two 0/4 floor families:</b> Every arm scored 0/4 on <code>ask-nipple</code> (missing the
+              cancer treatment-delay meta-analysis, PMID 33148535) and 0/4 on <code>ask-vision</code>{" "}
+              (missing pediatric BRAF V600 glioma trial PMID 37733309). Removing those eight shared-miss
+              charts and the ~10 router rejections per arm leaves roughly 30 contested cases where the arms
+              actually competed.
+            </p>
+          </div>
+        </section>
+        <section>
+          <aside>
+            03 <span> / </span> Where the graph separated
+          </aside>
+          <div>
+            <h2>Evidence grounding drove almost every routed win — and revealed one clear Graph blind spot.</h2>
+            <p>
+              Once a case cleared Stage 1 routing, all four arms were nearly saturated on <code>choice</code>,{" "}
+              <code>forecast</code>, <code>first</code>, <code>second</code>, and <code>limit</code> (35–39/48
+              each). Instead, <code>evidence</code> and required-reference grounding accounted for almost
+              every routed failure: 14/16 in Graph, 18/22 in Papers, 18/21 in Entities, and 19/21 in Drafts.
+            </p>
+            <p>
+              Head-to-head, read-only Graph beat Papers <b>7–2</b>, beat Entities <b>9–5</b>, and strictly
+              dominated Drafts <b>6–0</b>, leading on verified citations (<b>37/48</b> vs 32/48 Papers and
+              31/48 Entities). The clearest wins came where claims linked cross-trial comparators or recent
+              updates — such as STARGLO (PMID 39550172) in <code>ask-lymphoma</code> (Graph 2/4 vs 0/4 Papers,
+              Entities, and Drafts), personalized mRNA vaccine updates (PMID 42223134 / 43013837 / 38246194)
+              in <code>ask-vaccine</code> (4/4 citations vs 1/4 Papers and Entities), and <code>ask-cll-4</code>.
+            </p>
+            <p>
+              The counterweight was <code>ask-ovary</code> (Entities 3/4 and Papers 2/4 vs Graph 1/4): on
+              three of four variants, Graph spent its Stage 1 lookup budget traversing claims and missed the
+              PRIMA final survival paper (PMID 39284381), while direct paper and entity lookups opened it.
+            </p>
+            <div className="story-links">
+              <a href={caseUrl(reportPath, "ask-lymphoma-1", "paper-rag", "read-graph") + "&view=Grading"}>
+                Compare ask-lymphoma-1 (Graph found STARGLO PMID 39550172; Papers &amp; Entities missed) <ArrowRight />
+              </a>
+              <a href={caseUrl(reportPath, "ask-vaccine-2", "entities", "read-graph") + "&view=Grading"}>
+                Compare ask-vaccine-2 (Graph cited latest mRNA vaccine update; Entities missed) <ArrowRight />
+              </a>
+              <a href={caseUrl(reportPath, "ask-cll-4", "paper-rag", "read-graph") + "&view=Grading"}>
+                Compare ask-cll-4 (Graph passed evidence; all three other arms missed) <ArrowRight />
+              </a>
+              <a href={caseUrl(reportPath, "ask-ovary-2", "entities", "read-graph") + "&view=Grading"}>
+                Compare ask-ovary-2 (Entities &amp; Papers found PRIMA PMID 39284381; Graph missed) <ArrowRight />
+              </a>
+            </div>
+          </div>
+        </section>
+        <section>
+          <aside>
+            04 <span> / </span> Why Drafts trailed Graph
+          </aside>
+          <div>
+            <h2>Writing private drafts inside a shared 24-call budget crowded out evidence lookups.</h2>
+            <p>
+              Drafts (<code>full-graph</code>, 15/48) lost 0–6 head-to-head against read-only Graph (21/48)
+              with zero Drafts-only wins. Three measurable costs explain the gap:
+            </p>
+            <p>
+              <b>Shared lookup budget:</b> Drafts spent <b>245 calls</b> authoring session records (116{" "}
+              <code>create_claim</code> + 129 <code>create_decision</code>, averaging 5.1 calls per case)
+              inside the same 24-call Stage 1 budget. As a result, <b>31 of 48</b> Drafts consultations hit
+              the 24-call ceiling in Stage 1 (6 blocked) vs 21/48 for Graph (4 blocked) and 0/48 for Papers,
+              leaving less room to fetch primary trial updates (17/48 passed <code>evidence</code> vs 23/48
+              for Graph).
+            </p>
+            <p>
+              <b>Submission friction &amp; latency:</b> Drafts hit <code>ask_care_team</code> schema-validation
+              retries (exceeding the strict <code>provisional</code>/<code>forecast</code> character caps) on{" "}
+              <b>15/48</b> cases (31.3%) — 2.5× the rate of Graph and Entities (6/48, 12.5%). Every arm
+              recovered on retry (0/192 runs ended on a tool error), but Drafts averaged <b>234 s/case</b> vs
+              185 s/case for Graph (+26%).
+            </p>
+          </div>
+        </section>
+        <section>
+          <aside>
+            05 <span> / </span> Limits &amp; next steps
+          </aside>
+          <div>
+            <h2>What to fix before the next benchmark sweep.</h2>
+            <p>
+              *One <code>paper-rag</code> consultation (<code>ask-colon-1</code>) returned an incomplete
+              execution error (16/47 completed). All 48 charts remain fictional development scenarios with
+              four correlated variants per family, so differences are descriptive rather than independent
+              trials.
+            </p>
+            <p>
+              Three targeted changes will make the next run a cleaner test of graph reasoning: (1) give{" "}
+              <code>create_claim</code> and <code>create_decision</code> a separate write allowance so
+              drafting does not cannibalize evidence lookups, (2) audit <code>index: -1</code> router
+              rejections where models asked valid chart-grounded questions outside the narrow four-topic
+              phrasing, and (3) inspect corpus discoverability for PMID 33148535 (<code>ask-nipple</code>),
+              PMID 37733309 (<code>ask-vision</code>), and PMID 39284381 (<code>ask-ovary</code>).
+            </p>
+          </div>
+        </section>
+        <section>
+          <aside>Run records</aside>
+          <div>
+            <a className="record" href={runUrl(oneQuestionEvidenceRun)}>
+              One question · blind selection v3 (48 charts · 4 arms · 192 consultations)
+              <ArrowRight />
+            </a>
+            <a className="record" href={runUrl(oneQuestionRun)}>
+              One question · blind selection v2 (Report 02 baseline · 3 arms · 144 consultations)
+              <ArrowRight />
+            </a>
+          </div>
+        </section>
+      </div>
+    );
+  }
 
   if (report.slug === REPORT_02_SLUG) {
     return (

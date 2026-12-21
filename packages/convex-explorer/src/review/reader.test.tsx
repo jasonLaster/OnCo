@@ -5,6 +5,7 @@ import {
   REPORT_01_SLUG,
   REPORT_02_SLUG,
   REPORT_03_SLUG,
+  REPORT_04_SLUG,
   caseUrl,
   citedLines,
   classifyRun,
@@ -12,6 +13,7 @@ import {
   formatSuiteMetric,
   groupOtherSuites,
   holdout,
+  oneQuestionEvidenceRun,
   parseRunFilter,
   plans,
   reportUrl,
@@ -22,7 +24,13 @@ import {
   totals,
   type Scenario,
 } from "./model";
-import { Matrix, ReportsIndex } from "./Report";
+import {
+  Matrix,
+  ReportsIndex,
+  Story,
+  findEditorialReport,
+  findEditorialReportByRunKey,
+} from "./Report";
 import { Reader } from "./Reader";
 import { RunJudgeSummaryCard } from "./JudgeSummary";
 import { buildCaseJudgeSummary, buildRunJudgeSummary } from "./summary";
@@ -118,6 +126,7 @@ describe("Evaluation reader", () => {
     expect(resolveLegacyEvalRedirect(`https://onco.jlast.io/evals/reports/${REPORT_01_SLUG}`)).toBeNull();
     expect(resolveLegacyEvalRedirect(`https://onco.jlast.io/evals/reports/${REPORT_02_SLUG}`)).toBeNull();
     expect(resolveLegacyEvalRedirect(`https://onco.jlast.io/evals/reports/${REPORT_03_SLUG}`)).toBeNull();
+    expect(resolveLegacyEvalRedirect(`https://onco.jlast.io/evals/reports/${REPORT_04_SLUG}`)).toBeNull();
     expect(resolveLegacyEvalRedirect("https://onco.jlast.io/evals/runs")).toBeNull();
     expect(resolveLegacyEvalRedirect(`https://onco.jlast.io/evals/${holdout}`)).toBeNull();
   });
@@ -397,8 +406,17 @@ it("renders the editorial Reports index linking to each published report and the
   expect(html).toContain(`href="/evals/reports/${REPORT_01_SLUG}"`);
   expect(html).toContain(`href="/evals/reports/${REPORT_02_SLUG}"`);
   expect(html).toContain(`href="/evals/reports/${REPORT_03_SLUG}"`);
+  expect(html).toContain(`href="/evals/reports/${REPORT_04_SLUG}"`);
   expect(html).toContain("Does the graph change the answer?");
+  expect(html).toContain("Why did all four arms look close on blind-selection v3?");
   expect(html).toContain('href="/evals/runs"');
+  expect(findEditorialReport(REPORT_04_SLUG)?.runKey).toBe(oneQuestionEvidenceRun);
+  expect(findEditorialReportByRunKey(oneQuestionEvidenceRun)?.slug).toBe(REPORT_04_SLUG);
+  const storyHtml = renderToStaticMarkup(<Story report={findEditorialReport(REPORT_04_SLUG)!} />);
+  expect(storyHtml).toContain("21/37 (56.8%)");
+  expect(storyHtml).toContain("ask-lymphoma-1");
+  expect(storyHtml).toContain("ask-ovary-2");
+  expect(storyHtml).toContain(oneQuestionEvidenceRun);
 });
 
 it("classifies run types and defaults to Graph + Skill vs RAG model comparison", () => {

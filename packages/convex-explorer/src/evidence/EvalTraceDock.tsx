@@ -154,7 +154,7 @@ export function TraceDockDivider({
         el.setPointerCapture?.(e.pointerId);
         dragRef.current = {
           startY: e.clientY,
-          startH: el.parentElement?.clientHeight || height || TRACE_DEFAULT_HEIGHT,
+          startH: el.parentElement?.offsetHeight || height || TRACE_DEFAULT_HEIGHT,
         };
         setDragging(true);
       }}
@@ -187,7 +187,7 @@ export function TraceDockDivider({
         onReset();
       }}
       onKeyDown={e => {
-        const current = e.currentTarget.parentElement?.clientHeight || height || TRACE_DEFAULT_HEIGHT;
+        const current = e.currentTarget.parentElement?.offsetHeight || height || TRACE_DEFAULT_HEIGHT;
         const next = nextTraceDockHeightForKey(current, e.key, e.shiftKey, getCanvasHeight(e.currentTarget));
         if (next === null) return;
         e.preventDefault();
@@ -284,7 +284,7 @@ export function EvalTraceDockBody({
     const canvasH = getCanvasHeight();
     const targetTall = clampTraceDockHeight(canvasH ? canvasH * 0.75 : 540, canvasH);
     const cutoff = Math.min(420, Math.round(maxTraceDockHeight(canvasH) * 0.85));
-    const currentRendered = dockRef.current?.clientHeight || dockHeight || TRACE_DEFAULT_HEIGHT;
+    const currentRendered = dockRef.current?.offsetHeight || dockHeight || TRACE_DEFAULT_HEIGHT;
     if (currentRendered >= cutoff) {
       const prev = restoreHeightRef.current;
       restoreHeightRef.current = undefined;

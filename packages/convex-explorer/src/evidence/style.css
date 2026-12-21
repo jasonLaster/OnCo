@@ -3512,42 +3512,69 @@ details.fold[open] > summary svg {
 }
 
 .land-hero {
-  padding: 52px 0 46px;
+  position: relative;
+  padding: 56px 0 48px;
   border-bottom: 1px solid var(--hair);
-  background: linear-gradient(180deg, var(--paper) 0%, var(--stone) 100%);
+  background: var(--paper);
+}
+
+.land-hero > .shell {
+  position: relative;
+  z-index: 1;
+}
+
+.land-hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(700px 380px at 84% 12%, rgba(32, 63, 235, 0.085) 0%, transparent 70%),
+    radial-gradient(560px 320px at 14% 6%, rgba(154, 66, 15, 0.05) 0%, transparent 68%),
+    linear-gradient(180deg, var(--paper) 0%, var(--stone) 100%);
+}
+
+.land-hero-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(23, 24, 29, 0.14) 1px, transparent 1.15px),
+    linear-gradient(to right, rgba(32, 63, 235, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(32, 63, 235, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px, 28px 28px, 28px 28px;
+  background-position: -0.5px -0.5px, 0 0, 0 0;
+  -webkit-mask-image: radial-gradient(
+    ellipse 96% 88% at 72% 18%,
+    #000 0%,
+    rgba(0, 0, 0, 0.72) 48%,
+    rgba(0, 0, 0, 0.16) 78%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 96% 88% at 72% 18%,
+    #000 0%,
+    rgba(0, 0, 0, 0.72) 48%,
+    rgba(0, 0, 0, 0.16) 78%,
+    transparent 100%
+  );
+}
+
+.land-hero-motif {
+  position: absolute;
+  top: -8px;
+  right: max(0px, calc((100% - 1120px) / 2 - 48px));
+  width: min(680px, 66vw);
+  height: auto;
+  color: var(--blue);
+  opacity: 0.75;
+  -webkit-mask-image: linear-gradient(250deg, #000 28%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
+  mask-image: linear-gradient(250deg, #000 28%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
 }
 
 .land-hero-copy {
   max-width: 780px;
-}
-
-.land-hero-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.land-hero-github {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  border: 1px solid var(--hair);
-  background: var(--paper);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 560;
-  white-space: nowrap;
-  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
-}
-
-.land-hero-github:hover {
-  border-color: var(--blue);
-  color: var(--blue);
-  background: var(--tint);
 }
 
 /* Rich multi-column SEO footer (onco.cc style) */
@@ -3687,7 +3714,12 @@ footer.site-footer {
 .land-lede {
   font: 400 clamp(17px, 1.8vw, 20px)/1.5 var(--serif);
   color: var(--dim);
-  max-width: 680px;
+  max-width: 720px;
+}
+
+.land-lede strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .land-section {
@@ -5100,7 +5132,26 @@ input[type="search"]::-webkit-search-results-decoration {
 
 /* Dark theme overrides for Landing page */
 :root[data-theme="dark"] .land-hero {
-  background: linear-gradient(180deg, #131324 0%, var(--paper) 100%);
+  background: var(--paper);
+}
+
+:root[data-theme="dark"] .land-hero-bg {
+  background:
+    radial-gradient(720px 380px at 84% 12%, rgba(99, 102, 241, 0.18) 0%, transparent 70%),
+    radial-gradient(540px 300px at 14% 6%, rgba(56, 189, 248, 0.065) 0%, transparent 68%),
+    linear-gradient(180deg, #131324 0%, var(--paper) 100%);
+}
+
+:root[data-theme="dark"] .land-hero-bg::before {
+  background-image:
+    radial-gradient(circle, rgba(199, 210, 254, 0.18) 1px, transparent 1.15px),
+    linear-gradient(to right, rgba(129, 140, 248, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(129, 140, 248, 0.09) 1px, transparent 1px);
+}
+
+:root[data-theme="dark"] .land-hero-motif {
+  color: #818cf8;
+  opacity: 0.7;
 }
 
 :root[data-theme="dark"] .land-search-field {
@@ -5319,6 +5370,12 @@ input[type="search"]::-webkit-search-results-decoration {
 @media (max-width: 600px) {
   .land-hero {
     padding: 36px 0 32px;
+  }
+
+  .land-hero-motif {
+    width: 96vw;
+    right: -18vw;
+    opacity: 0.32;
   }
 
   .land-section {

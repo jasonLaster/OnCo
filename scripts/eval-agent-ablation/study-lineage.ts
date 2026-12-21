@@ -184,8 +184,8 @@ async function links(): Promise<GraphIndex> {
   type RegistryEnvelopeRow = {
     cohortId: string;
     nctId: string;
-    notes?: string;
-    unverified?: unknown;
+    notes?: Record<string, string>;
+    unverified?: Record<string, string>;
     qtcFMaxMs?: unknown;
     sources: Array<{ url: string }>;
   };
@@ -204,7 +204,7 @@ async function links(): Promise<GraphIndex> {
     const { sources = [], ...bounds } = (found?.envelope ?? {}) as Record<string, unknown> & { sources?: { url: string }[] };
     const protocols = rows.map(({ nctId, notes, unverified, ...row }) => ({
       nctId,
-      ...(typeof notes === "string" && notes ? { notes } : {}),
+      ...(notes ? { notes } : {}),
       ...(unverified ? { unverified } : {}),
       ...("qtcFMaxMs" in row && row.qtcFMaxMs ? { qtcFMaxMs: row.qtcFMaxMs } : {}),
     }));

@@ -1,0 +1,47 @@
+{
+  "35756843": [
+    {
+      "id": "35756843-mediola-sting-ifn",
+      "cohort": "p690-mediola-paired",
+      "kind": "observed-proportion",
+      "endpoint": "Increase in both STING and type I interferon pathway activity",
+      "endpointType": "surrogate",
+      "population": "MEDIOLA patients with BRCA-mutated breast cancer and paired tumour biopsies",
+      "groupBasis": "single-group",
+      "assessment": "Gene set variation analysis of tumour RNA before and after four weeks of olaparib alone in five patients, or eight weeks of olaparib alone followed by four weeks with durvalumab in one patient",
+      "groups": [
+        {
+          "group": "Patients with paired biopsies",
+          "numerator": 5,
+          "denominator": 6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9225208/",
+        "text": "RNA was isolated from paired biopsies from five patients before and after 4-week 300 mg bid olaparib monotherapy treatment (P1 to P5) or one patient before and after 8 weeks of olaparib monotherapy plus 4 weeks of olaparib in combination with durvalumab (P6). GSVA analysis from whole transcriptome RNA-seq revealed that five of the six patients showed an increase of STING and IFN-I pathway activity following olaparib treatment (Figure 7, S10), although this was minimal for one patient who already had high baseline expression."
+      }
+    },
+    {
+      "kind": "correlation",
+      "variables": [
+        "STING gene signature",
+        "CD8 T-cell gene signature"
+      ],
+      "population": "The Cancer Genome Atlas pan-cancer tumour samples",
+      "coefficient": "not-stated",
+      "value": 0.53,
+      "hypothesisTest": {
+        "pValue": 2.2e-16,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9225208/",
+        "text": "Interestingly, we observed a broad correlation of the STING gene signature with a CD8 T-cell gene signature (corr = 0.53, pval < 2.2e-16), consistent with its reported role in immune priming.48"
+      }
+    }
+  ]
+}

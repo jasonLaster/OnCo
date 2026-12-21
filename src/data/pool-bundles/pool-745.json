@@ -1,0 +1,1133 @@
+{
+  "format": "onco-pool-bundle-v1",
+  "pool": "745",
+  "wave": "90",
+  "entities": [
+    {
+      "id": "paper-kuerer-image-guided-biopsy-pcr-breast-cancer-ann-surg-2018",
+      "kind": "paper",
+      "name": "A Clinical Feasibility Trial for Identification of Exceptional Responders in Whom Breast Cancer Surgery Can Be Eliminated Following Neoadjuvant Systemic Therapy",
+      "aka": [],
+      "tldr": "In a single-center prospective feasibility trial of 40 patients with triple-negative or HER2-positive breast cancer after neoadjuvant systemic therapy, combined image-guided fine-needle aspiration and vacuum-assisted core biopsy identified residual breast cancer with 98% accuracy and a 5% false-negative rate, with only grade 1 biopsy adverse events.",
+      "summary": "Kuerer and colleagues conducted a prospective single-center clinical feasibility trial (NCT02455791) enrolling 40 patients with clinical T1-3N0-3 triple-negative (65%) or HER2-positive (35%) invasive ductal breast cancer receiving standard neoadjuvant systemic therapy (NST) with planned surgery between 2015 and 2016. Prior to definitive surgery, patients underwent ultrasound- or stereotactic-guided combined fine-needle aspiration (FNA) and 9G vacuum-assisted core biopsy (VACB) of the tumor bed, compared against final surgical pathology. Overall breast pCR (ypT0) was 47.5% (19 of 40) and breast-and-nodal pCR (ypT0N0) was 45% (18 of 40), with 97.5% concordance between breast and axillary nodal pathologic response. Combined FNA/VACB achieved 98% accuracy (95% CI, 87%-100%), 95% sensitivity, 100% specificity, 5% false-negative rate (95% CI, 0%-24%), and 95% negative predictive value (95% CI, 75%-100%), outperforming FNA alone (accuracy 73%; VACB vs FNA P = 0.012) and breast imaging alone. Biopsy-related adverse events occurred in 8 patients (20%) and were exclusively grade 1.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6051523/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28549010/"
+        },
+        {
+          "label": "Annals of Surgery 2018",
+          "url": "https://doi.org/10.1097/SLA.0000000000002313"
+        },
+        {
+          "label": "NCT02455791",
+          "url": "https://clinicaltrials.gov/study/NCT02455791"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer",
+        "tnbc"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Annals of Surgery",
+      "year": 2018,
+      "doi": "10.1097/SLA.0000000000002313",
+      "pmid": "28549010",
+      "authors": "Kuerer HM, Rauch GM, Krishnamurthy S, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC6051523",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6051523/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "nonrandomized-trial",
+      "studyRole": "primary-report",
+      "participants": 40,
+      "registrations": [
+        {
+          "registry": "ClinicalTrials.gov",
+          "id": "NCT02455791",
+          "url": "https://clinicaltrials.gov/study/NCT02455791"
+        }
+      ],
+      "findings": [
+        "Overall breast pathologic complete response (ypT0) occurred in 19 of 40 patients (47.5%): 13 of 26 (50%) with triple-negative breast cancer and 6 of 14 (42.9%) with HER2-positive breast cancer (P = 0.78); breast and nodal pCR (ypT0N0) occurred in 18 of 40 (45%).",
+        "Combined image-guided FNA and VACB achieved 98% accuracy (95% CI, 87%-100%), 95% sensitivity (76%-100%), 100% specificity (82%-100%), 5% false-negative rate (0%-24%), and 95% negative predictive value (75%-100%) in predicting residual breast disease.",
+        "VACB alone achieved 95% accuracy (95% CI, 83%-99%) and 10% false-negative rate (1%-30%), significantly more accurate than FNA alone (73% accuracy, 52% false-negative rate; P = 0.012 in Results text, P = 0.011 in Abstract).",
+        "Biopsy-related adverse events occurred in 8 of 40 patients (20%: bleeding at puncture site in 4, hematoma in 3, bruising in 1) and none exceeded grade 1."
+      ],
+      "whatItMeans": "Image-guided vacuum-assisted core biopsy combined with fine-needle aspiration can identify residual breast cancer after neoadjuvant systemic therapy with high accuracy in selected triple-negative and HER2-positive patients, supporting prospective trials testing surgery omission, though the small sample size leaves a wide confidence interval around the false-negative rate.",
+      "caveats": [
+        "Single-center feasibility study with 40 patients; the 95% CI for the combined FNA/VACB false-negative rate spans 0% to 24%.",
+        "Every patient underwent standard definitive surgery; this trial evaluated diagnostic accuracy and did not test oncologic safety or survival outcomes of omitting surgery.",
+        "The two false-negative VACB cases had only 4 and 6 biopsy cores obtained compared with a median of 12 cores, indicating sampling dependence.",
+        "Minor reporting discrepancies exist between sections: the abstract reports P = 0.011 for VACB vs FNA accuracy while the Results text reports P = 0.012, and Table 1 prints 1 (2.9%) for grade 1 bruising out of 40 patients."
+      ]
+    },
+    {
+      "id": "paper-almendro-tumor-evolution-breast-cancer-chemotherapy-cell-rep-2014",
+      "kind": "paper",
+      "name": "Inference of tumor evolution during chemotherapy by computational modeling and in situ analysis of cellular diversity for genetic and phenotypic features",
+      "aka": [],
+      "tldr": "In 47 breast cancer patients treated with neoadjuvant chemotherapy, 4 achieved a pathologic complete response; overall intratumor genetic diversity remained stable in partial or non-responders while older age correlated with opposite diversity shifts in triple-negative versus HER2-positive tumors.",
+      "summary": "Almendro and colleagues analyzed matched pre- and post-treatment tumor biopsies from 47 breast cancer patients undergoing neoadjuvant chemotherapy (13 luminal A, 11 luminal B, 11 HER2+, and 12 triple-negative) using immunoFISH (8q24.3, 10p13, 16p13.3, 20q13.31) and immunofluorescence (CD44, CD24, Ki67) combined with spatial topology analysis and stochastic computational modeling. Four of 47 patients achieved a pathologic complete response (pCR) and therefore had no residual post-treatment tumor tissue for paired analysis. Tumors with pCR had the lowest pretreatment genetic diversity in analyses incorporating 8q24 copy number, whereas overall genetic diversity did not change significantly during chemotherapy in tumors with partial response or stable disease. Older age at diagnosis correlated with a decrease in genetic diversity during treatment in TNBC (p = 0.025) and an increase in HER2+ tumors (p = 0.038).",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3928845/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24462293/"
+        },
+        {
+          "label": "Cell Reports 2014",
+          "url": "https://doi.org/10.1016/j.celrep.2013.12.041"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "breast-cancer",
+        "tnbc"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Cell Reports",
+      "year": 2014,
+      "doi": "10.1016/j.celrep.2013.12.041",
+      "pmid": "24462293",
+      "authors": "Almendro V, Cheng YK, Randles A, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC3928845",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3928845/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "translational",
+      "studyRole": "primary-report",
+      "participants": 47,
+      "findings": [
+        "Four of 47 breast cancer patients undergoing neoadjuvant chemotherapy achieved a pathologic complete response (pCR).",
+        "Older age at diagnosis correlated with a decrease in intratumor genetic diversity during neoadjuvant chemotherapy in TNBC (p = 0.025) and an increase in HER2+ breast tumors (p = 0.038)."
+      ],
+      "whatItMeans": "In this small translational cohort, low pretreatment intratumor genetic diversity was associated with pathologic complete response to neoadjuvant chemotherapy, while overall genetic diversity changed little in residual tumors.",
+      "caveats": [
+        "Small observational cohort (47 patients across four breast cancer subtypes, with only 4 achieving pCR); chemotherapy regimens were heterogeneous and not randomized.",
+        "Exact Shannon diversity values and p-values comparing pCR versus partial response or stable disease were presented in Figure 7 and Supplementary Table S5 rather than printed in the main article text.",
+        "Correlation coefficients for age versus change in genetic diversity were not printed alongside the permutation p-values in the main text."
+      ]
+    },
+    {
+      "id": "paper-newman-intratumoral-seasonal-flu-vaccine-pnas-2020",
+      "kind": "paper",
+      "name": "Intratumoral injection of the seasonal flu shot converts immunologically cold tumors to hot and serves as an immunotherapy for cancer",
+      "aka": [],
+      "tldr": "Primarily a preclinical mouse study of intratumoral seasonal influenza vaccination, with an accompanying SEER-Medicare observational analysis of over 34,000 lung cancer patients reporting prolonged time to 25% lung cancer-specific mortality (+12 months) and overall mortality (+19 months) among patients with influenza hospitalizations.",
+      "summary": "Newman and colleagues investigated whether local influenza infection or intratumoral injection of inactivated seasonal influenza vaccine converts immunologically cold tumors to hot in mouse models (B16-F10 melanoma and 4T1 breast cancer), and surveyed the SEER-Medicare linked database of lung cancer patients followed for 100 months (n = 34,277 for lung cancer-specific mortality; n = 34,529 for overall mortality) for clinical correlation. In the SEER-Medicare cohort, patients with one or more hospitalizations for influenza virus infection during their lung cancer course had prolonged time to 25% lung cancer-specific mortality by 12 months and prolonged time to 25% overall mortality by 19 months compared with patients without recorded influenza hospitalizations. All intratumoral vaccine efficacy, checkpoint blockade synergy, and adjuvant comparisons were conducted solely in mouse models.",
+      "asOf": "2026-12-21",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6969546/"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31888983/"
+        },
+        {
+          "label": "PNAS 2020",
+          "url": "https://doi.org/10.1073/pnas.1904022116"
+        }
+      ],
+      "tags": [],
+      "related": [],
+      "cancers": [
+        "nsclc"
+      ],
+      "sections": [],
+      "technologies": [],
+      "targets": [],
+      "drugs": [],
+      "companies": [],
+      "institutions": [],
+      "pathways": [],
+      "terms": [],
+      "trials": [],
+      "people": [],
+      "bottlenecks": [],
+      "keyPapers": [],
+      "journals": [],
+      "dependsOn": [],
+      "notes": [],
+      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+      "year": 2020,
+      "doi": "10.1073/pnas.1904022116",
+      "pmid": "31888983",
+      "authors": "Newman JH, Chesson CB, Herzog NL, et al.",
+      "reading": {
+        "version": "published",
+        "source": "PubMed Central",
+        "pmcid": "PMC6969546",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6969546/",
+        "accessed": "2026-12-21"
+      },
+      "paperType": "translational",
+      "studyRole": "primary-report",
+      "participants": 34529,
+      "findings": [
+        "In the SEER-Medicare linked lung cancer cohort (n = 34,277, followed for 100 months), time to 25% lung cancer-specific mortality was prolonged by 12 months in patients with one or more hospitalizations for influenza virus infection during their lung cancer course compared with those without.",
+        "In the SEER-Medicare linked lung cancer cohort (n = 34,529, followed for 100 months), time to 25% overall mortality was prolonged by 19 months in patients with one or more hospitalizations for influenza virus infection during their lung cancer course compared with those without."
+      ],
+      "whatItMeans": "The SEER-Medicare association between influenza hospitalization during lung cancer and longer time to 25% mortality is strictly hypothesis-generating because exposure occurred after diagnosis and is vulnerable to immortal time bias and confounding; the intratumoral flu-vaccine findings are preclinical mouse experiments only.",
+      "caveats": [
+        "Most of the study consists of preclinical mouse experiments; only the retrospective SEER-Medicare database analysis (Figure 1D-G) reports human clinical cancer outcomes.",
+        "Exposure (one or more hospitalizations for influenza virus infection during the lung cancer course) is defined after diagnosis, which introduces immortal time bias because patients must survive long enough to be hospitalized with influenza.",
+        "No multivariable-adjusted hazard ratios, confidence intervals, exact per-group P25 times, or exact p-values were printed in the main article text for the SEER-Medicare analyses."
+      ]
+    }
+  ],
+  "paperResults": {
+    "28549010": [
+      {
+        "id": "28549010-breast-pcr-ypt0-overall",
+        "cohort": "p745-kuerer-nct02455791",
+        "kind": "observed-proportion",
+        "endpoint": "Breast pathologic complete response (ypT0)",
+        "endpointDefinition": "no residual invasive or in situ breast carcinoma",
+        "endpointType": "surrogate",
+        "population": "Patients with T1-3N0-3 triple-negative or HER2-positive invasive ductal breast cancer completing NST and image-guided biopsy prior to surgery (NCT02455791)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "assessment": "At definitive surgery following neoadjuvant systemic therapy",
+        "groups": [
+          {
+            "group": "All patients receiving NST",
+            "numerator": 19,
+            "denominator": 40,
+            "percent": 47.5
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6051523/",
+          "location": "Results, Response to NST",
+          "text": "Nineteen patients (47.5%) had a pCR in the breast defined as no residual invasive or in situ breast carcinoma."
+        },
+        "context": {
+          "location": "Results, Patient and Tumor Characteristics",
+          "text": "Table 1 lists patients and tumor characteristics and protocol outcome measures for the 40 patients with invasive ductal carcinoma who enrolled in and completed the study."
+        }
+      },
+      {
+        "id": "28549010-breast-pcr-ypt0-by-subtype",
+        "cohort": "p745-kuerer-nct02455791",
+        "kind": "observed-proportion",
+        "endpoint": "Breast pathologic complete response (ypT0)",
+        "endpointDefinition": "no residual invasive or in situ breast carcinoma",
+        "endpointType": "surrogate",
+        "population": "Patients with T1-3N0-3 triple-negative or HER2-positive invasive ductal breast cancer completing NST (NCT02455791)",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "assessment": "At definitive surgery following neoadjuvant systemic therapy",
+        "groups": [
+          {
+            "group": "Triple-negative breast cancer",
+            "numerator": 13,
+            "denominator": 26,
+            "percent": 50
+          },
+          {
+            "group": "HER2-positive breast cancer",
+            "numerator": 6,
+            "denominator": 14,
+            "percent": 42.9
+          }
+        ],
+        "hypothesisTest": {
+          "pValue": 0.78,
+          "relation": "equal",
+          "sidedness": "two-sided"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6051523/",
+          "location": "Results, Response to NST",
+          "text": "A pCR in the breast occurred in 13 of 26 patients (50%) with triple-negative tumors and 6 of 14 patients (42.9%) with HER2-positive tumors (P = 0.78)."
+        },
+        "context": {
+          "location": "Methods, Statistical Analysis",
+          "text": "All tests were 2-sided with statistical significance conferred at the 0.05 level."
+        }
+      },
+      {
+        "id": "28549010-breast-pcr-ypt0-her2-by-er",
+        "cohort": "p745-kuerer-nct02455791",
+        "kind": "reported-percentage",
+        "endpoint": "Breast pathologic complete response (ypT0)",
+        "endpointDefinition": "no residual invasive or in situ breast carcinoma",
+        "endpointType": "surrogate",
+        "population": "Patients with HER2-positive breast cancer completing NST (NCT02455791)",
+        "groupBasis": "measured-characteristic",
+        "subgroup": {
+          "definition": "HER2-positive breast cancer",
+          "basis": "measured-characteristic"
+        },
+        "analysis": "exploratory",
+        "assessment": "At definitive surgery following neoadjuvant systemic therapy",
+        "groups": [
+          {
+            "group": "HER2-positive and ER-negative",
+            "percent": 80
+          },
+          {
+            "group": "HER2-positive and ER-positive",
+            "percent": 22
+          }
+        ],
+        "hypothesisTest": {
+          "pValue": 0.09,
+          "relation": "equal",
+          "sidedness": "two-sided"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6051523/",
+          "location": "Results, Response to NST",
+          "text": "Patients with HER2 and ER-negative cancers were more likely to have a pCR in the breast compared with patients with HER2 and ER-positive cancers, although this did not reach statistical significance (80% vs. 22%, respectively; P = 0.09)."
+        },
+        "context": {
+          "location": "Methods, Statistical Analysis",
+          "text": "All tests were 2-sided with statistical significance conferred at the 0.05 level."
+        }
+      },
+      {
+        "id": "28549010-breast-pcr-ypt0tis-overall",
+        "cohort": "p745-kuerer-nct02455791",
+        "kind": "observed-proportion",
+        "endpoint": "Breast pathologic complete response (ypT0/Tis)",
+        "endpointDefinition": "no residual invasive but with residual DCIS",
+        "endpointType": "surrogate",
+        "population": "Patients with T1-3N0-3 triple-negative or HER2-positive invasive ductal breast cancer completing NST (NCT02455791)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "assessment": "At definitive surgery following neoadjuvant systemic therapy",
+        "groups": [
+          {
+            "group": "All patients receiving NST",
+            "numerator": 21,
+            "denominator": 40,
+            "percent": 52.5
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6051523/",
+          "location": "Table 1",
+          "tableHeader": "Characteristic | Value",
+          "text": "Overall | 21 (52.5)"
+        },
+        "context": {
+          "location": "Results, Patient and Tumor Characteristics",
+          "text": "Table 1 lists patients and tumor characteristics and protocol outcome measures for the 40 patients with invasive ductal carcinoma who enrolled in and completed the study."
+        }
+      },
+      {
+        "id": "28549010-breast-nodal-pcr-ypt0n0-overall",
+        "cohort": "p745-kuerer-nct02455791",
+        "kind": "observed-proportion",
+        "endpoint": "Breast and nodal pathologic complete response (ypT0N0)",
+        "endpointDefinition": "no residual invasive or in situ breast carcinoma and no nodal metastases (ypT0N0)",
+        "endpointType": "surrogate",
+        "population": "Patients with T1-3N0-3 triple-negative or HER2-positive invasive ductal breast cancer completing NST (NCT02455791)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "assessment": "At definitive surgery following neoadjuvant systemic therapy",
+        "groups": [
+          {
+            "group": "All patients receiving NST",
+            "numerator": 18,
+            "denominator": 40,
+            "percent": 45
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6051523/",
+          "location": "Table 1",
+          "tableHeader": "Characteristic | Value",
+          "text": "Overall | 18 (45)"
+        },
+        "context": {
+          "location": "Results, Patient and Tumor Characteristics",
+          "text": "Table 1 lists patients and tumor characteristics and protocol outcome measures for the 40 patients with invasive ductal carcinoma who enrolled in and completed the study."
+        }
+      },
+      {
+        "id": "28549010-breast-nodal-concordance",
+        "cohort": "p745-kuerer-nct02455791",
+        "kind": "observed-proportion",
+        "endpoint": "Concordance of breast pathologic response and pathologic nodal status",
+        "endpointType": "surrogate",
+        "population": "Patients with T1-3N0-3 triple-negative or HER2-positive invasive ductal breast cancer completing NST (NCT02455791)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "assessment": "At definitive surgery following neoadjuvant systemic therapy",
+        "groups": [
+          {
+            "group": "All patients receiving NST",
+            "numerator": 39,
+            "denominator": 40,
+            "percent": 97.5
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6051523/",
+          "location": "Results, Response to NST",
+          "text": "Thirty-nine of 40 patients (97.5%) had concordant breast pathologic response and pathologic nodal status; 1 patient with a breast pCR had a single positive lymph node with micrometastases (1 mm) on final pathologic evaluation."
+        }
+      },
+      {
+        "id": "28549010-radiologic-cr-breast",
+        "cohort": "p745-kuerer-nct02455791",
+        "kind": "observed-proportion",
+        "endpoint": "Radiologic complete response in the breast",
+        "endpointDefinition": "no residual imaging abnormality other than the presence of the clip placed in the cancer at the time of the initial biopsy",
+        "endpointType": "surrogate",
+        "population": "Patients with T1-3N0-3 triple-negative or HER2-positive invasive ductal breast cancer completing NST (NCT02455791)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "assessment": "After neoadjuvant systemic therapy prior to surgery",
+        "groups": [
+          {
+            "group": "All patients receiving NST",
+            "numerator": 8,
+            "denominator": 40,
+            "percent": 20
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6051523/",
+          "location": "Results, Response to NST",
+          "text": "Eight patients (20%) had a radiologic complete response in the breast."
+        },
+        "context": {
+          "location": "Results, Patient and Tumor Characteristics",
+          "text": "Table 1 lists patients and tumor characteristics and protocol outcome measures for the 40 patients with invasive ductal carcinoma who enrolled in and completed the study."
+        }
+      },
+      {
+        "id": "28549010-pcr-without-radiologic-cr",
+        "cohort": "p745-kuerer-nct02455791",
+        "kind": "observed-proportion",
+        "endpoint": "Lack of radiologic complete response in the breast",
+        "endpointType": "surrogate",
+        "population": "Patients with breast pathologic complete response after NST (NCT02455791)",
+        "groupBasis": "observed-outcome",
+        "analysis": "exploratory",
+        "assessment": "After neoadjuvant systemic therapy prior to surgery",
+        "groups": [
+          {
+            "group": "Patients with breast pCR",
+            "numerator": 12,
+            "denominator": 19,
+            "percent": 63.2
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6051523/",
+          "location": "Results, Response to NST",
+          "text": "Importantly, 12 of 19 patients (63.2%) who had a breast pCR did not have a radiologic complete response in the breast."
+        }
+      },
+      {
+        "id": "28549010-accuracy-biopsy-modalities",
+        "cohort": "p745-kuerer-nct02455791",
+        "kind": "reported-percentage",
+        "endpoint": "Diagnostic accuracy for predicting residual breast disease",
+        "endpointType": "surrogate",
+        "population": "Patients with T1-3N0-3 triple-negative or HER2-positive breast cancer after NST (n = 40; NCT02455791)",
+        "groupBasis": "repeated-measurement",
+        "analysis": "primary",
+        "assessment": "Preoperative image-guided biopsy compared with surgical specimen pathology",
+        "groups": [
+          {
+            "group": "FNA alone",
+            "percent": 73,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 56,
+              "upper": 85
+            }
+          },
+          {
+            "group": "VACB alone",
+            "percent": 95,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 83,
+              "upper": 99
+            }
+          },
+          {
+            "group": "Combined FNA and VACB",
+            "percent": 98,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 87,
+              "upper": 100
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6051523/",
+          "location": "Table 2",
+          "tableHeader": "FNA | VACB | Combination",
+          "text": "Accuracy, % | 73 (56–85) | 95 (83–99) | 98 (87–100)"
+        },
+        "context": {
+          "location": "Table 2 footnote",
+          "text": "* Values in parentheses are 95% CIs."
+        }
+      },
+      {
+        "id": "28549010-sensitivity-biopsy-modalities",
+        "cohort": "p745-kuerer-nct02455791",
+        "kind": "reported-percentage",
+        "endpoint": "Sensitivity for predicting residual breast disease",
+        "endpointType": "surrogate",
+        "population": "Patients with T1-3N0-3 triple-negative or HER2-positive breast cancer after NST (n = 40; NCT02455791)",
+        "groupBasis": "repeated-measurement",
+        "analysis": "primary",
+        "assessment": "Preoperative image-guided biopsy compared with surgical specimen pathology",
+        "groups": [
+          {
+            "group": "FNA alone",
+            "percent": 48,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 26,
+              "upper": 70
+            }
+          },
+          {
+            "group": "VACB alone",
+            "percent": 90,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 70,
+              "upper": 99
+            }
+          },
+          {
+            "group": "Combined FNA and VACB",
+            "percent": 95,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 76,
+              "upper": 100
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6051523/",
+          "location": "Table 2",
+          "tableHeader": "FNA | VACB | Combination",
+          "text": "Sensitivity, % | 48 (26–70) | 90 (70–99) | 95 (76–100)"
+        },
+        "context": {
+          "location": "Table 2 footnote",
+          "text": "* Values in parentheses are 95% CIs."
+        }
+      },
+      {
+        "id": "28549010-specificity-biopsy-modalities",
+        "cohort": "p745-kuerer-nct02455791",
+        "kind": "reported-percentage",
+        "endpoint": "Specificity for predicting residual breast disease",
+        "endpointType": "surrogate",
+        "population": "Patients with T1-3N0-3 triple-negative or HER2-positive breast cancer after NST (n = 40; NCT02455791)",
+        "groupBasis": "repeated-measurement",
+        "analysis": "primary",
+        "assessment": "Preoperative image-guided biopsy compared with surgical specimen pathology",
+        "groups": [
+          {
+            "group": "FNA alone",
+            "percent": 100,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 82,
+              "upper": 100
+            }
+          },
+          {
+            "group": "VACB alone",
+            "percent": 100,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 82,
+              "upper": 100
+            }
+          },
+          {
+            "group": "Combined FNA and VACB",
+            "percent": 100,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 82,
+              "upper": 100
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6051523/",
+          "location": "Table 2",
+          "tableHeader": "FNA | VACB | Combination",
+          "text": "Specificity, % | 100 (82–100) | 100 (82–100) | 100 (82–100)"
+        },
+        "context": {
+          "location": "Table 2 footnote",
+          "text": "* Values in parentheses are 95% CIs."
+        }
+      },
+      {
+        "id": "28549010-fnr-biopsy-modalities",
+        "cohort": "p745-kuerer-nct02455791",
+        "kind": "reported-percentage",
+        "endpoint": "False-negative rate for predicting residual breast disease",
+        "endpointType": "surrogate",
+        "population": "Patients with T1-3N0-3 triple-negative or HER2-positive breast cancer after NST (n = 40; NCT02455791)",
+        "groupBasis": "repeated-measurement",
+        "analysis": "primary",
+        "assessment": "Preoperative image-guided biopsy compared with surgical specimen pathology",
+        "groups": [
+          {
+            "group": "FNA alone",
+            "percent": 52,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 30,
+              "upper": 74
+            }
+          },
+          {
+            "group": "VACB alone",
+            "percent": 10,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 1,
+              "upper": 30
+            }
+          },
+          {
+            "group": "Combined FNA and VACB",
+            "percent": 5,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 0,
+              "upper": 24
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6051523/",
+          "location": "Table 2",
+          "tableHeader": "FNA | VACB | Combination",
+          "text": "False-negative rate, % | 52 (30–74) | 10 (1–30) | 5 (0–24)"
+        },
+        "context": {
+          "location": "Table 2 footnote",
+          "text": "* Values in parentheses are 95% CIs."
+        }
+      },
+      {
+        "id": "28549010-ppv-biopsy-modalities",
+        "cohort": "p745-kuerer-nct02455791",
+        "kind": "reported-percentage",
+        "endpoint": "Positive predictive value for predicting residual breast disease",
+        "endpointType": "surrogate",
+        "population": "Patients with T1-3N0-3 triple-negative or HER2-positive breast cancer after NST (n = 40; NCT02455791)",
+        "groupBasis": "repeated-measurement",
+        "analysis": "primary",
+        "assessment": "Preoperative image-guided biopsy compared with surgical specimen pathology",
+        "groups": [
+          {
+            "group": "FNA alone",
+            "percent": 100,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 69,
+              "upper": 100
+            }
+          },
+          {
+            "group": "VACB alone",
+            "percent": 100,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 82,
+              "upper": 100
+            }
+          },
+          {
+            "group": "Combined FNA and VACB",
+            "percent": 100,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 83,
+              "upper": 100
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6051523/",
+          "location": "Table 2",
+          "tableHeader": "FNA | VACB | Combination",
+          "text": "Positive-predictive value, % | 100 (69–100) | 100 (82–100) | 100 (83–100)"
+        },
+        "context": {
+          "location": "Table 2 footnote",
+          "text": "* Values in parentheses are 95% CIs."
+        }
+      },
+      {
+        "id": "28549010-npv-biopsy-modalities",
+        "cohort": "p745-kuerer-nct02455791",
+        "kind": "reported-percentage",
+        "endpoint": "Negative predictive value for predicting residual breast disease",
+        "endpointType": "surrogate",
+        "population": "Patients with T1-3N0-3 triple-negative or HER2-positive breast cancer after NST (n = 40; NCT02455791)",
+        "groupBasis": "repeated-measurement",
+        "analysis": "primary",
+        "assessment": "Preoperative image-guided biopsy compared with surgical specimen pathology",
+        "groups": [
+          {
+            "group": "FNA alone",
+            "percent": 63,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 44,
+              "upper": 80
+            }
+          },
+          {
+            "group": "VACB alone",
+            "percent": 90,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 70,
+              "upper": 99
+            }
+          },
+          {
+            "group": "Combined FNA and VACB",
+            "percent": 95,
+            "confidenceInterval": {
+              "levelPercent": 95,
+              "lower": 75,
+              "upper": 100
+            }
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6051523/",
+          "location": "Table 2",
+          "tableHeader": "FNA | VACB | Combination",
+          "text": "Negative predictive value, % | 63 (44–80) | 90 (70–99) | 95 (75–100)"
+        },
+        "context": {
+          "location": "Table 2 footnote",
+          "text": "* Values in parentheses are 95% CIs."
+        }
+      },
+      {
+        "id": "28549010-vacb-vs-fna-accuracy-test",
+        "cohort": "p745-kuerer-nct02455791",
+        "kind": "comparison-test",
+        "endpoint": "Diagnostic accuracy for predicting residual breast disease",
+        "endpointType": "surrogate",
+        "population": "Patients with T1-3N0-3 triple-negative or HER2-positive breast cancer after NST (n = 40; NCT02455791)",
+        "groupBasis": "repeated-measurement",
+        "analysis": "primary",
+        "groups": [
+          "VACB alone",
+          "FNA alone"
+        ],
+        "referenceGroup": "FNA alone",
+        "direction": "VACB alone more accurate than FNA alone",
+        "hypothesisTest": {
+          "pValue": 0.012,
+          "relation": "equal",
+          "sidedness": "two-sided",
+          "test": "exact McNemar test"
+        },
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6051523/",
+          "location": "Results, Accuracy of Image-guided Biopsy in the Detection of Residual Carcinoma",
+          "text": "VACB alone was significantly more accurate than FNA alone (P = 0.012)."
+        },
+        "context": {
+          "location": "Methods, Statistical Analysis",
+          "text": "The exact McNemar test was applied to test for marginal homogeneity11 among the paired assessment based on FNA alone and VACB alone. All tests were 2-sided with statistical significance conferred at the 0.05 level."
+        },
+        "sourceConflict": {
+          "location": "Abstract, Results",
+          "text": "VACB alone was more accurate than FNA alone (P = 0.011).",
+          "note": "Abstract prints P = 0.011 while the Results text prints P = 0.012."
+        }
+      },
+      {
+        "id": "28549010-biopsy-adverse-events-any-grade1",
+        "cohort": "p745-kuerer-nct02455791",
+        "kind": "observed-proportion",
+        "endpoint": "Any biopsy-related adverse event (grade 1)",
+        "endpointType": "safety",
+        "population": "Patients undergoing image-guided FNA and VACB after NST (NCT02455791)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "assessment": "Following image-guided FNA/VACB procedure, graded per NCI CTCAE v4.0",
+        "adverseEventGrade": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "groups": [
+          {
+            "group": "All patients undergoing image-guided biopsy",
+            "numerator": 8,
+            "denominator": 40,
+            "percent": 20
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6051523/",
+          "location": "Results, Biopsy-related Adverse Events",
+          "text": "Adverse events of image-guided biopsy occurred in 8 patients (20%; bleeding at puncture site in 4, hematoma in 3, and bruising in 1) and did not exceed grade 1 in any patient."
+        },
+        "context": {
+          "location": "Results, Patient and Tumor Characteristics",
+          "text": "Table 1 lists patients and tumor characteristics and protocol outcome measures for the 40 patients with invasive ductal carcinoma who enrolled in and completed the study."
+        }
+      },
+      {
+        "id": "28549010-biopsy-ae-bleeding",
+        "cohort": "p745-kuerer-nct02455791",
+        "kind": "observed-proportion",
+        "endpoint": "Bleeding at puncture site (grade 1)",
+        "endpointType": "safety",
+        "population": "Patients undergoing image-guided FNA and VACB after NST (NCT02455791)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "assessment": "Following image-guided FNA/VACB procedure, graded per NCI CTCAE v4.0",
+        "adverseEventGrade": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "groups": [
+          {
+            "group": "All patients undergoing image-guided biopsy",
+            "numerator": 4,
+            "denominator": 40,
+            "percent": 10
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6051523/",
+          "location": "Table 1",
+          "tableHeader": "Characteristic | Value",
+          "text": "Bleeding at puncture site, grade 1 resolved | 4 (10)"
+        },
+        "context": {
+          "location": "Results, Patient and Tumor Characteristics",
+          "text": "Table 1 lists patients and tumor characteristics and protocol outcome measures for the 40 patients with invasive ductal carcinoma who enrolled in and completed the study."
+        }
+      },
+      {
+        "id": "28549010-biopsy-ae-hematoma",
+        "cohort": "p745-kuerer-nct02455791",
+        "kind": "observed-proportion",
+        "endpoint": "Hematoma (grade 1)",
+        "endpointType": "safety",
+        "population": "Patients undergoing image-guided FNA and VACB after NST (NCT02455791)",
+        "groupBasis": "single-group",
+        "analysis": "secondary",
+        "assessment": "Following image-guided FNA/VACB procedure, graded per NCI CTCAE v4.0",
+        "adverseEventGrade": {
+          "minimum": 1,
+          "maximum": 1
+        },
+        "groups": [
+          {
+            "group": "All patients undergoing image-guided biopsy",
+            "numerator": 3,
+            "denominator": 40,
+            "percent": 7.5
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6051523/",
+          "location": "Table 1",
+          "tableHeader": "Characteristic | Value",
+          "text": "Hematoma, grade 1 resolved | 3 (7.5)"
+        },
+        "context": {
+          "location": "Results, Patient and Tumor Characteristics",
+          "text": "Table 1 lists patients and tumor characteristics and protocol outcome measures for the 40 patients with invasive ductal carcinoma who enrolled in and completed the study."
+        }
+      }
+    ],
+    "24462293": [
+      {
+        "id": "24462293-pcr-overall",
+        "cohort": "p745-almendro-nac-breast-47",
+        "kind": "observed-proportion",
+        "endpoint": "Pathologic complete response (pCR)",
+        "endpointType": "surrogate",
+        "population": "Breast cancer patients undergoing neoadjuvant chemotherapy across luminal A (n = 13), luminal B (n = 11), HER2+ (n = 11), and TNBC (n = 12) subtypes",
+        "groupBasis": "single-group",
+        "analysis": "exploratory",
+        "assessment": "At surgery after neoadjuvant chemotherapy",
+        "groups": [
+          {
+            "group": "All breast cancer patients undergoing neoadjuvant chemotherapy",
+            "numerator": 4,
+            "denominator": 47
+          }
+        ],
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3928845/",
+          "location": "Results, Tumor subtype- and cancer cell type-specific differences in genetic diversity",
+          "text": "To investigate relationships between intratumor heterogeneity and cancer therapy, we analyzed pre- and post-treatment tumor biopsies from 47 breast cancer patients undergoing neoadjuvant chemotherapy (Table S1). These included 13 luminal A, 11 luminal B, 11 HER2+, and 12 TNBC (triple negative breast cancer) tumors representing each of the major breast tumor subtypes (Perou et al., 2000). Four patients showed complete pathologic response (pCR) to treatment; thus, in these cases post-treatment samples could not be analyzed."
+        }
+      }
+    ],
+    "31888983": [
+      {
+        "id": "31888983-seer-lung-cancer-specific-mortality-p25",
+        "cohort": "p745-newman-seer-medicare-lung",
+        "kind": "continuous-summary",
+        "endpoint": "Time to 25% lung cancer-specific mortality (P25)",
+        "endpointType": "clinical",
+        "population": "Patients with lung cancer in the SEER-Medicare linked database followed for 100 months",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "nAnalysed": 34277,
+        "measure": "Time to lung cancer-specific mortality in 25% of patients (P25)",
+        "measureUnit": "months",
+        "difference": {
+          "value": 12,
+          "direction": "increase",
+          "comparison": "One or more hospitalizations for influenza virus infection (FLU dx) vs no recorded hospitalization for influenza virus infection (No FLU dx)"
+        },
+        "statedSignificance": "significant",
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6969546/",
+          "location": "Results, Active Influenza Virus Infection in the Lung Improves Outcomes in Mice and Patients with Tumors in the Lung",
+          "text": "We found that patients who had 1 or more hospitalizations for influenza virus infection during their lung cancer course exhibited decreased lung cancer-specific and overall mortality (Fig. 1 D and E), in agreement with our mouse model observations. Importantly, the time to lung cancer-specific mortality and overall mortality in 25% of each population was prolonged 12 and 19 mo, respectively, for patients with 1 or more hospitalizations for influenza virus infection during their lung cancer course (Fig. 1 F and G)."
+        },
+        "context": {
+          "location": "Figure 1 legend",
+          "text": "(D) Curves of lung cancer-specific mortality in patients with lung cancer included in the SEER-Medicare linked database and followed for 100 mo, who had a recorded hospitalization for influenza virus infection (FLU dx) or not (No FLU dx) during the course of their lung cancer. n = 34,277 patients."
+        }
+      },
+      {
+        "id": "31888983-seer-overall-mortality-p25",
+        "cohort": "p745-newman-seer-medicare-lung",
+        "kind": "continuous-summary",
+        "endpoint": "Time to 25% overall mortality (P25)",
+        "endpointType": "clinical",
+        "population": "Patients with lung cancer in the SEER-Medicare linked database followed for 100 months",
+        "groupBasis": "measured-characteristic",
+        "analysis": "exploratory",
+        "nAnalysed": 34529,
+        "measure": "Time to overall mortality in 25% of patients (P25)",
+        "measureUnit": "months",
+        "difference": {
+          "value": 19,
+          "direction": "increase",
+          "comparison": "One or more hospitalizations for influenza virus infection (FLU dx) vs no recorded hospitalization for influenza virus infection (No FLU dx)"
+        },
+        "statedSignificance": "significant",
+        "source": {
+          "section": "full-text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6969546/",
+          "location": "Results, Active Influenza Virus Infection in the Lung Improves Outcomes in Mice and Patients with Tumors in the Lung",
+          "text": "We found that patients who had 1 or more hospitalizations for influenza virus infection during their lung cancer course exhibited decreased lung cancer-specific and overall mortality (Fig. 1 D and E), in agreement with our mouse model observations. Importantly, the time to lung cancer-specific mortality and overall mortality in 25% of each population was prolonged 12 and 19 mo, respectively, for patients with 1 or more hospitalizations for influenza virus infection during their lung cancer course (Fig. 1 F and G)."
+        },
+        "context": {
+          "location": "Figure 1 legend",
+          "text": "(D) Curves of lung cancer-specific mortality in patients with lung cancer included in the SEER-Medicare linked database and followed for 100 mo, who had a recorded hospitalization for influenza virus infection (FLU dx) or not (No FLU dx) during the course of their lung cancer. n = 34,277 patients. (E) As in D, but assessing overall mortality. n = 34,529 patients."
+        }
+      }
+    ]
+  },
+  "paperResultReviews": {
+    "28549010": {
+      "pmid": "28549010",
+      "reviewedBy": "Antigravity (pool 745)",
+      "groups": {
+        "Triple-negative breast cancer": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "Triple-negative receptor status",
+          "evidence": "A pCR in the breast occurred in 13 of 26 patients (50%) with triple-negative tumors and 6 of 14 patients (42.9%) with HER2-positive tumors (P = 0.78)."
+        },
+        "HER2-positive breast cancer": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "HER2",
+          "evidence": "A pCR in the breast occurred in 13 of 26 patients (50%) with triple-negative tumors and 6 of 14 patients (42.9%) with HER2-positive tumors (P = 0.78)."
+        },
+        "HER2-positive and ER-negative": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "HER2 and ER status",
+          "evidence": "Patients with HER2 and ER-negative cancers were more likely to have a pCR in the breast compared with patients with HER2 and ER-positive cancers, although this did not reach statistical significance (80% vs. 22%, respectively; P = 0.09)."
+        },
+        "HER2-positive and ER-positive": {
+          "decision": "characteristic",
+          "characteristic": "biomarker",
+          "biomarker": "HER2 and ER status",
+          "evidence": "Patients with HER2 and ER-negative cancers were more likely to have a pCR in the breast compared with patients with HER2 and ER-positive cancers, although this did not reach statistical significance (80% vs. 22%, respectively; P = 0.09)."
+        }
+      },
+      "endpoints": {
+        "Breast pathologic complete response (ypT0)": {
+          "decision": "canonical",
+          "canonical": "pcr",
+          "evidence": "A pCR (ypT0) was defined as no evidence of residual invasive or in situ carcinoma in the breast surgical and biopsy specimen"
+        },
+        "Breast pathologic complete response (ypT0/Tis)": {
+          "decision": "canonical",
+          "canonical": "pcr",
+          "evidence": "Breast pCR (ypT0/Tis) (no residual invasive but with residual DCIS), no. (%)"
+        },
+        "Breast and nodal pathologic complete response (ypT0N0)": {
+          "decision": "canonical",
+          "canonical": "pcr",
+          "evidence": "Breast and nodal pCR (ypT0N0), no. (%)"
+        },
+        "Concordance of breast pathologic response and pathologic nodal status": {
+          "decision": "none",
+          "note": "Pathologic concordance between breast and axillary nodal response at surgery; no canonical endpoint."
+        },
+        "Radiologic complete response in the breast": {
+          "decision": "none",
+          "note": "Imaging-defined radiologic complete response prior to surgery, distinct from pathologic complete response or RECIST ORR."
+        },
+        "Lack of radiologic complete response in the breast": {
+          "decision": "none",
+          "note": "Absence of radiologic complete response among patients achieving breast pCR; no canonical endpoint."
+        },
+        "Diagnostic accuracy for predicting residual breast disease": {
+          "decision": "none",
+          "note": "Diagnostic accuracy of preoperative image-guided biopsy relative to surgical pathology."
+        },
+        "Sensitivity for predicting residual breast disease": {
+          "decision": "none",
+          "note": "Diagnostic sensitivity of preoperative image-guided biopsy relative to surgical pathology."
+        },
+        "Specificity for predicting residual breast disease": {
+          "decision": "none",
+          "note": "Diagnostic specificity of preoperative image-guided biopsy relative to surgical pathology."
+        },
+        "False-negative rate for predicting residual breast disease": {
+          "decision": "none",
+          "note": "Diagnostic false-negative rate of preoperative image-guided biopsy relative to surgical pathology."
+        },
+        "Positive predictive value for predicting residual breast disease": {
+          "decision": "none",
+          "note": "Diagnostic positive predictive value of preoperative image-guided biopsy relative to surgical pathology."
+        },
+        "Negative predictive value for predicting residual breast disease": {
+          "decision": "none",
+          "note": "Diagnostic negative predictive value of preoperative image-guided biopsy relative to surgical pathology."
+        },
+        "Any biopsy-related adverse event (grade 1)": {
+          "decision": "canonical",
+          "canonical": "adverse-events",
+          "evidence": "Adverse events of image-guided biopsy occurred in 8 patients (20%; bleeding at puncture site in 4, hematoma in 3, and bruising in 1) and did not exceed grade 1 in any patient."
+        },
+        "Bleeding at puncture site (grade 1)": {
+          "decision": "canonical",
+          "canonical": "adverse-event-term",
+          "evidence": "Bleeding at puncture site, grade 1 resolved | 4 (10)"
+        },
+        "Hematoma (grade 1)": {
+          "decision": "canonical",
+          "canonical": "adverse-event-term",
+          "evidence": "Hematoma, grade 1 resolved | 3 (7.5)"
+        }
+      }
+    },
+    "24462293": {
+      "pmid": "24462293",
+      "reviewedBy": "Antigravity (pool 745)"
+    },
+    "31888983": {
+      "pmid": "31888983",
+      "reviewedBy": "Antigravity (pool 745)",
+      "endpoints": {
+        "Time to 25% lung cancer-specific mortality (P25)": {
+          "decision": "none",
+          "note": "Difference in time to 25% cumulative lung cancer-specific mortality (P25) in months; not a standard canonical median or landmark endpoint."
+        },
+        "Time to 25% overall mortality (P25)": {
+          "decision": "none",
+          "note": "Difference in time to 25% cumulative overall mortality (P25) in months; not a standard canonical median or landmark endpoint."
+        }
+      }
+    }
+  }
+}

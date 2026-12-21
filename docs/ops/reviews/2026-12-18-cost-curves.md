@@ -2009,3 +2009,50 @@ spend, down from 34.6% on Sunday 20 December), well under the $8 hold and $10 ca
 questions returned **0/5 fallbacks** (all `ai-gateway` `google/gemini-2.5-flash`, 2.35–5.42 s; HPV no wrong endpoint,
 ctDNA ok). Local `main`, `fork/main`, and PR 571 are all equal at `047800f26` (0/0). Next 2-hour live probe is due at
 4:00 AM PT.
+
+## Delta, 21 December 3:00 AM PT
+
+**6 of 9** curves were **ok** in the 2:00 AM to 3:00 AM PT hour (**202** Modal jobs, **$1.3273** est, **49** failed =
+**$0.2961**), with **3 regressions**: `Failed jobs $` (**$0.2961** vs $0.1437 median; 1st regressed hour after clearing
+in 1:00 AM PT), `Failed share of Modal $` (**22.3%** vs 15.2% median; 1st regressed hour), and `Tokens per verified
+result` (**418,481** vs 132,510 median; 3rd consecutive regressed hour, falling from 476,968). No curve rose for two
+consecutive runs: `Mean job wall seconds` fell to **96.7 s** (ending its 3-run rise), `CPU used %` ticked up to
+**72.9%** (ending its 2-run fall), `Jobs over memory request` hit a new low of **0.0%** (0/202 jobs, 0 OOMs), `Modal $
+per job` fell to **$0.0066** (vs $0.0070 median), and `Full-suite runs` stayed at **0**.
+
+| Curve | 1 AM PT | 2 AM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.99 | 1.33 | 0.72 | ok (rate-gated: $/job $0.0066 vs $0.0070) |
+| Modal $ per job | 0.0070 | 0.0066 | 0.0070 | ok (falling) |
+| Failed jobs $ | 0.144 | 0.296 | 0.144 | regressed (1st hr; 48/49 Step 1 bundle schema) |
+| Failed share of Modal $ | 14.4% | 22.3% | 15.2% | regressed (1st hr; 49/202 jobs) |
+| CPU used of requested | 71.8% | 72.9% | 81.0% | ok (cleared 2-run fall) |
+| Jobs over memory request | 0.7% | 0.0% | 23.5% | ok (new low; 0/202 jobs, 13/13 typecheck <=3.99 GB) |
+| Mean job wall seconds | 101.7 | 96.7 | 84.7 | ok (cleared 3-run rise) |
+| Tokens per verified result | 476,968 | 418,481 | 132,510 | regressed (3rd hr, falling; Tier-2 Neon/Sonnet) |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Step 1 parallel bundle-schema failures explain 97% of failed dollars.** Forty-eight of 49 failed jobs (**$0.2871** of
+$0.2961) were Step 1 checks (`eval` 11/$0.068, `pre` 11/$0.061, `reviews` 10/$0.057, `audit` 8/$0.047, `validate`
+5/$0.035, `spans` 3/$0.019) across pools 788–804 where a single bundle schema error caused 5–6 parallel Step 1 sandboxes
+to fail together (`pool-788` `model.type`, `pool-792` missing string `id`, `pool-798` invalid setting, `pool-801` missing
+`assessment`). Step 2 stayed clean: **0/13** `typecheck` failures and **1/13** `gates` failure (`pool-801`, $0.0090).
+Watching one more hour before escalating to avoid serializing passing pools' wall time unnecessarily.
+
+**Ledger, pools, and token ratio.** Batches 10–11 (`d163246a4`, `8d0b92536`) landed 12 Wave 90 Obsidian Tier-2 pools
+(`781, 782, 788–796, 799`) on `main`; all 12/12 carry complete `assign`/`run`/`merge` events and bare `t3/pool-NNN`
+branches. Four pools yielded 0 cancer results (`789, 790, 793, 799`); the 8 result-bearing pools yielded 105 verified
+results (9–18/pool) across 4 Gemini Neon runs (175K–326K total tokens/result, 13.2–18.5 min/pool) and 4 Claude Sonnet
+5.5 runs (309K–920K total tokens/result, 10.4–22.1 min/pool) while Codex stays held until Monday 21 December 9:00 PM PT.
+
+**Budget pace, feedback, and opportunities.** Across 13 passing `typecheck` jobs at `5,120 MiB`, peak RSS stayed at
+**<=3,995 MB** with median wall **114.8 s** and 0 OOMs. Monday 21 December PT Modal spend is **$3.34** across 502 jobs
+(`typecheck` 43 jobs = **$0.49** = **14.8%**), well under the $8 hold and $10 cap. Hosted ops feedback is unchanged (3
+open, 4 in-progress; queue pending 0). Routing pools to Codex after the Monday 21 December 9:00 PM PT reset remains the
+largest token opportunity (~72.6M uncached tokens/week, 48.3% share); stopping failed jobs ($23.24/week upper bound,
+21.6% share) and `@typescript/native-preview` (`fb-31e9b10077b2327be28c76ae`, awaiting owner) remain the largest Modal
+opportunities.
+
+**Branches and live build.** Local `main`, `fork/main`, and PR 571 are all equal at `8d0b92536` (0/0), with 0
+`packages/convex-explorer/` or `packages/convex-mirror/convex/` changes since live build `f863be9d8`. Coordinator asked
+to land this review delta. Next 2-hour live probe is due at 4:00 AM PT.

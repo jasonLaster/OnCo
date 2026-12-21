@@ -181,7 +181,10 @@ export async function handle(arm: Arm, line: string, log?: string, budget?: Retu
       const tool = typeof params.name === "string" ? params.name : "";
       const args = params.arguments ?? {};
       let draftRead = false;
-      let matches: { id: string; kind: string; statement: string }[] | undefined;
+      let matches:
+        | { id: string; kind: string; statement: string }[]
+        | { pmid: string; title: string; year?: number }[]
+        | undefined;
       let text: string, originalBytes: number | undefined, isError = false, found = false;
       const asking = consult && tool === "ask_care_team";
       const blocked = !asking && budget?.remaining === 0;
@@ -203,6 +206,13 @@ export async function handle(arm: Arm, line: string, log?: string, budget?: Retu
         // Keep the ranked search projection separate from identifiers actually read.
         if (log && tool === "search_claims" && Array.isArray(value)) {
           matches = value.map(({ id, kind, statement }) => ({ id, kind, statement }));
+        } else if (log && tool === "search_papers" && typeof value === "string") {
+          const { searchPapers } = await import("./corpus");
+          matches = searchPapers(args as import("./corpus").Args).map(p => ({
+            pmid: p.pmid!,
+            title: p.name,
+            ...(typeof p.year === "number" && Number.isFinite(p.year) ? { year: p.year } : {}),
+          }));
         }
         found = value != null && value !== "" && !(Array.isArray(value) && !value.length) &&
           !(tool === "get_paper_results" && value.paper?.returned === 0) &&

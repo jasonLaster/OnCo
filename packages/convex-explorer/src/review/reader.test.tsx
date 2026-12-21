@@ -250,6 +250,31 @@ it("shows ranked search results, filters and only successful later opens in this
   expect(html).not.toMatch(/Opened at step [13]|claimId=m|catalog\?q=my|entities\?q=my/);
 });
 
+it("shows paper search match counts and the papers opened later in this arm", () => {
+  const tool = "search_papers";
+  const first = { pmid: "111", title: "First paper", year: 2021 };
+  const matches = [first, { pmid: "222", title: "Second paper" }];
+  const toolSteps = [
+    { tool, target: { query: "paper query" }, matches, replayed: true },
+    { tool: "read_paper", target: { pmid: "111" }, found: true },
+    { tool, target: { query: "one" }, matches: [first] },
+    { tool, target: { query: "none" }, matches: [] },
+    { tool, target: { query: "bare" } },
+  ].map((s, i) => ({ ...s, index: i + 1, readIds: [] }));
+  const item = {
+    ...cases[0]!,
+    arms: [{ arm: "paper-rag", modelIds: [], isError: false, result: "",
+      telemetry: { toolNames: [], readIds: [], toolSteps } }],
+  };
+  const html = renderToStaticMarkup(
+    <Reader cases={cases} item={item} path="/evals" q={new URLSearchParams("view=Tools")} change={() => {}} />,
+  );
+  for (const text of ["paper query", "2 matches", "1 opened later", "First paper", "Second paper",
+    "Paper · 2021", "Opened at step 2", "1 match", "No matches", "Results unavailable", "Replayed"])
+    expect(html).toContain(text);
+  expect(html).not.toMatch(/Opened at step [13-5]/);
+});
+
 it("routes reference set PMIDs and readIds to /entities instead of Classic /catalog", () => {
   const item = {
     ...cases[0]!,

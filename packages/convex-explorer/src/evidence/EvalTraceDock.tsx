@@ -709,10 +709,27 @@ export function EvalTraceDockBody({
                     {activeStep.matches && activeStep.matches.length > 0 && (
                       <div className="trace-matches-box">
                         <div className="trace-sublabel">
-                          Ranked matches ({activeStep.matches.length}) — click any claim or model to focus in Graph
+                          {activeStep.tool === "search_papers"
+                            ? `Ranked paper matches (${activeStep.matches.length})`
+                            : `Ranked matches (${activeStep.matches.length}) — click any claim or model to focus in Graph`}
                         </div>
                         <ol className="trace-match-list">
                           {activeStep.matches.map((m, idx) => {
+                            if ("pmid" in m) {
+                              const cleanPmid = m.pmid.trim().replace(/^PMID\s*/i, "");
+                              return (
+                                <li key={idx}>
+                                  <a
+                                    href={atlasNodeHref(`entity:${cleanPmid}`, params, { step: String(activeStep.index) })}
+                                    className="trace-match-link"
+                                  >
+                                    <span className="trace-match-kind">{m.year ? `paper · ${m.year}` : "paper"}</span>
+                                    <strong>PMID {cleanPmid}</strong>
+                                    <span>{m.title}</span>
+                                  </a>
+                                </li>
+                              );
+                            }
                             const matchNodeKey =
                               m.kind === "model"
                                 ? fallbackSliceId

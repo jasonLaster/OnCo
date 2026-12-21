@@ -52,15 +52,17 @@ type Call = {
   tool: string; isError: boolean; found: boolean; args?: Record<string, unknown>; blocked?: boolean;
   resultBytes: number; originalBytes?: number; readIds?: string[];
   draftRead?: boolean;
-  matches?: { id: string; kind: string; statement: string }[];
+  matches?: { id: string; kind: string; statement: string }[] | { pmid: string; title: string; year?: number }[];
 };
 const TARGET_KEYS = ["claimId", "modelId", "cohortId", "entityId", "resultId", "pmid", "sliceId", "kind", "view", "query", "q", "id"] as const;
 function pickTarget({ args, tool }: Call) {
   if (!args || typeof args !== "object") return undefined;
-  const search = tool === "search_claims";
+  const search = tool === "search_claims" || tool === "search_papers";
   const out: Record<string, string | number> = {};
   if (search && typeof args.limit === "number") out.limit = args.limit;
-  for (const key of search ? ["query", "kind", "drug", "cancer"] : TARGET_KEYS) {
+  const keys = tool === "search_claims" ? ["query", "kind", "drug", "cancer"]
+    : tool === "search_papers" ? ["query"] : TARGET_KEYS;
+  for (const key of keys) {
     const val = args[key];
     if (typeof val === "string" && val.trim()) {
       out[key === "q" ? "query" : key] = val.trim().slice(0, search ? 500 : 180);
@@ -87,7 +89,7 @@ export function toolAudit(condition: Condition, calls: Call[]) {
       target: pickTarget(c),
       ...(c.draftRead && { draftRead: true }),
       ...(writesDraft(c.tool) && c.found && !c.isError ? { draft: c.args } : {}),
-      ...(c.tool === "search_claims" && c.matches && !c.isError ? { matches: c.matches } : {}),
+      ...((c.tool === "search_claims" || c.tool === "search_papers") && c.matches && !c.isError ? { matches: c.matches } : {}),
       ...(c.readIds?.length ? { readIds: c.readIds } : {}),
       resultBytes: c.resultBytes,
     })),

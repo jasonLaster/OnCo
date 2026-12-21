@@ -2,7 +2,13 @@ import { useState } from "react";
 import Markdown from "react-markdown";
 import gfm from "remark-gfm";
 import { ArrowLeft, ArrowRight, Copy, Check, ChevronDown, GitFork } from "lucide-react";
-import type { InspectedCaseDetail, InspectedArm, InspectedToolStep } from "../EvalRunPage";
+import type {
+  InspectedCaseDetail,
+  InspectedArm,
+  InspectedToolStep,
+  InspectedClaimMatch,
+  InspectedPaperMatch,
+} from "../EvalRunPage";
 import type { EvalInput } from "../evalData";
 import { graphLinksForCase } from "../evalGraphLinks";
 import { claimHref, decisionHref } from "../evidence/links";
@@ -266,6 +272,14 @@ function DraftRecord({
   );
 }
 
+function isClaimMatch(m: InspectedClaimMatch | InspectedPaperMatch): m is InspectedClaimMatch {
+  return "id" in m && "kind" in m && "statement" in m;
+}
+
+function isPaperMatch(m: InspectedClaimMatch | InspectedPaperMatch): m is InspectedPaperMatch {
+  return "pmid" in m && "title" in m;
+}
+
 function ClaimSearch({
   step,
   steps,
@@ -276,13 +290,14 @@ function ClaimSearch({
   arm: string;
 }) {
   const { target, matches, replayed } = step;
+  const claimMatches = matches?.filter(isClaimMatch);
   const filters = [
     target?.kind && "Kind · " + target.kind,
     target?.cancer && "Cancer · " + target.cancer,
     target?.drug && "Drug · " + target.drug,
     target?.limit && "Limit · " + target.limit,
   ].filter(Boolean);
-  const hits = matches?.map((hit) => {
+  const hits = claimMatches?.map((hit) => {
     const opened = steps.find((s) => {
       if (s.index <= step.index || s.isError || s.blocked || s.found === false) return false;
       if (hit.kind === "model") return s.tool === "evaluate_decision" && s.target?.modelId === hit.id;
@@ -357,6 +372,99 @@ function ClaimSearch({
                 )}
               </div>
               <p>{statement}</p>
+            </li>
+          ))}
+        </ol>
+      )}
+    </details>
+  );
+}
+
+function PaperSearch({
+  step,
+  steps,
+  arm,
+}: {
+  step: InspectedToolStep;
+  steps: InspectedToolStep[];
+  arm: string;
+}) {
+  const { target, matches, replayed } = step;
+  const paperMatches = matches?.filter(isPaperMatch);
+  const filters = [target?.limit && "Limit · " + target.limit].filter(Boolean);
+  const hits = paperMatches?.map((hit) => {
+    const cleanPmid = hit.pmid.trim().replace(/^PMID\s*/i, "");
+    const opened = steps.find((s) => {
+      if (s.index <= step.index || s.isError || s.blocked || s.found === false) return false;
+      if (s.tool !== "read_paper" && s.tool !== "get_paper_results") return false;
+      const targetPmid = s.target?.pmid?.trim().replace(/^PMID\s*/i, "");
+      return targetPmid === cleanPmid;
+    });
+    return { ...hit, cleanPmid, opened };
+  });
+  const opened = hits?.filter((hit) => hit.opened).length;
+  const heading = (
+    <div className="search-head-main">
+      <div className="trace-step-head">
+        <span className="trace-tool-pill is-search">Search papers</span>
+        {filters.map((f) => (
+          <span key={f} className="trace-param-chip">
+            {f}
+          </span>
+        ))}
+      </div>
+      {target?.query && <div className="search-query">“{target.query}”</div>}
+    </div>
+  );
+  if (!hits || step.blocked || step.isError) {
+    return (
+      <div className="trace-step-card">
+        <div className="trace-step-row-top">
+          {heading}
+          <span className="trace-status-tag is-warn">
+            {step.blocked
+              ? "Blocked"
+              : step.isError
+                ? "Error"
+                : step.found === false
+                  ? "Empty"
+                  : "Results unavailable"}
+          </span>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <details className="claim-search">
+      <summary>
+        {heading}
+        <span className="match-count">
+          <b>{hits.length === 0 ? "No matches" : hits.length === 1 ? "1 match" : hits.length + " matches"}</b>
+          {!!opened && <span>{opened} opened later</span>}
+        </span>
+        <ChevronDown size={15} />
+      </summary>
+      <div className="search-origin">
+        {replayed
+          ? "Replayed on the original corpus revision. Response matched the archived log."
+          : "Recorded during the run."}
+      </div>
+      {hits.length > 0 && (
+        <ol>
+          {hits.map(({ cleanPmid, title, year, opened }, i) => (
+            <li key={i}>
+              <div className="hit-kind">
+                <span className="hit-kind-pill">{year ? `Paper · ${year}` : "Paper"}</span>
+                {opened && (
+                  <StepLink arm={arm} index={opened.index} label={"Opened at step " + opened.index + " ↓"} />
+                )}
+              </div>
+              <div className="hit-id">
+                <RecordLink id={cleanPmid} href={entityRecordHref(cleanPmid)}>
+                  {formatRecordLabel(cleanPmid)}
+                </RecordLink>
+              </div>
+              <p>{title}</p>
             </li>
           ))}
         </ol>
@@ -456,7 +564,7 @@ function Trace({
               const knownClaims = new Map<string, { statement: string; kind: string }>();
               for (const st of t.toolSteps) {
                 for (const m of st.matches ?? []) {
-                  if (m.id && m.statement && !knownClaims.has(m.id)) {
+                  if (isClaimMatch(m) && m.id && m.statement && !knownClaims.has(m.id)) {
                     knownClaims.set(m.id, { statement: m.statement, kind: m.kind });
                   }
                 }
@@ -478,6 +586,15 @@ function Trace({
                       {stepNum}
                       <div className="trace-step-content">
                         <ClaimSearch step={s} steps={steps} arm={a.arm} />
+                      </div>
+                    </li>
+                  );
+                if (s.tool === "search_papers")
+                  return (
+                    <li key={i} className="trace-step" id={a.arm + "-step-" + s.index} tabIndex={-1}>
+                      {stepNum}
+                      <div className="trace-step-content">
+                        <PaperSearch step={s} steps={steps} arm={a.arm} />
                       </div>
                     </li>
                   );
@@ -522,7 +639,7 @@ function Trace({
                           {statusBadge && <span className="trace-status-tag is-warn">{statusBadge}</span>}
                         </div>
 
-                        {s.tool === "search_entities" || s.tool === "search_papers" ? (
+                        {s.tool === "search_entities" ? (
                           s.target?.query && (
                             <div className="trace-step-target">
                               {href ? (

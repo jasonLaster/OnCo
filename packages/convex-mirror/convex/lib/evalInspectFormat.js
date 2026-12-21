@@ -53,6 +53,21 @@ function cleanMatches(rows) {
   return { matches: rows.map(({ id, kind, statement }) => ({ id, kind, statement })) };
 }
 
+function cleanPaperMatches(rows) {
+  // Preserve rank. An incomplete projection must not turn into a zero-hit search.
+  if (!Array.isArray(rows) || rows.length > 30 || !rows.every(r =>
+    isSafeString(r?.pmid) && /^\d{1,9}$/.test(r.pmid.trim()) &&
+    isSafeString(r.title) && r.title.length <= 600 &&
+    (r.year === undefined || (Number.isInteger(r.year) && r.year >= 1800 && r.year <= 2100)))) return {};
+  return {
+    matches: rows.map(({ pmid, title, year }) => ({
+      pmid: pmid.trim(),
+      title: title.trim(),
+      ...(year !== undefined ? { year } : {}),
+    })),
+  };
+}
+
 function cleanEvidence(evidence) {
   if (!evidence || typeof evidence !== "object" || Array.isArray(evidence)) return undefined;
   const out = {};
@@ -147,7 +162,7 @@ function cleanToolSteps(row, sessionGraph) {
     const originalBytes =
       typeof sz?.originalBytes === "number" && Number.isFinite(sz.originalBytes) ? sz.originalBytes : undefined;
     const stepReads = flattenIds(Array.isArray(tr?.readIds) ? tr.readIds : Array.isArray(rawReads[i]) ? rawReads[i] : typeof rawReads[i] === "string" ? [rawReads[i]] : [], 24);
-    const target = cleanTarget(tr?.target, tool === "search_claims");
+    const target = cleanTarget(tr?.target, tool === "search_claims" || tool === "search_papers");
     const draft = sessionGraph && tr?.found && !tr.isError && !tr.blocked && cleanDraft(tool, tr.draft, decisions);
     const draftRead = sessionGraph && tr?.draftRead === true;
     if (tool === "get_claim" && !draftRead && target?.id && !target.claimId) target.claimId = target.id;
@@ -164,6 +179,7 @@ function cleanToolSteps(row, sessionGraph) {
       ...(draft ? { draft } : {}),
       ...(draftRead ? { draftRead: true } : {}),
       ...(tool === "search_claims" && !tr?.isError && !tr?.blocked ? cleanMatches(tr?.matches) : {}),
+      ...(tool === "search_papers" && !tr?.isError && !tr?.blocked ? cleanPaperMatches(tr?.matches) : {}),
     });
   }
   return steps;
@@ -249,12 +265,18 @@ export function extractPublicRunReport(raw, caseId, claims = []) {
     for (const [id, arm, index, entry] of claims) {
       if (id !== caseId) continue;
       const step = arms.find(a => a.arm === arm)?.telemetry.toolSteps?.find(s => s.index === index);
-      if (!step || step.target || step.matches || step.blocked || step.isError) continue;
-      if (step.tool === "get_claim" && typeof entry === "string" && /^[a-zA-Z0-9_.:-]{1,180}$/.test(entry)) {
+      if (!step || step.matches || step.blocked || step.isError) continue;
+      if (step.tool === "get_claim" && !step.target && typeof entry === "string" && /^[a-zA-Z0-9_.:-]{1,180}$/.test(entry)) {
         step.target = { claimId: entry };
-      } else if (step.tool === "search_claims") {
+      } else if (step.tool === "search_claims" && !step.target) {
         const target = cleanTarget(entry?.target, true);
         const { matches } = cleanMatches(entry?.matches);
+        if (target && matches) Object.assign(step, { target, matches, replayed: true, found: matches.length > 0 });
+      } else if (step.tool === "search_papers") {
+        const target = step.target
+          ? { ...step.target, ...(Number.isInteger(entry?.target?.limit) && entry.target.limit > 0 && entry.target.limit <= 30 && !step.target.limit ? { limit: entry.target.limit } : {}) }
+          : cleanTarget(entry?.target, true);
+        const { matches } = cleanPaperMatches(entry?.matches);
         if (target && matches) Object.assign(step, { target, matches, replayed: true, found: matches.length > 0 });
       }
     }

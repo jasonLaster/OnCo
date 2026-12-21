@@ -60,6 +60,9 @@ export type InspectedToolTarget = {
   id?: string;
 };
 
+export type InspectedClaimMatch = { id: string; kind: string; statement: string };
+export type InspectedPaperMatch = { pmid: string; title: string; year?: number };
+
 export type InspectedToolStep = {
   index: number;
   tool: string;
@@ -70,7 +73,7 @@ export type InspectedToolStep = {
   isError?: boolean;
   blocked?: boolean;
   target?: InspectedToolTarget;
-  matches?: { id: string; kind: string; statement: string }[];
+  matches?: (InspectedClaimMatch | InspectedPaperMatch)[];
   replayed?: boolean;
   draftRead?: boolean;
   draft?:

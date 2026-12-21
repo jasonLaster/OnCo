@@ -394,6 +394,33 @@ test("search details are bounded, scoped to the step and distinguish replay from
   assert.ok(!JSON.stringify(extractPublicRunReport(raw)).includes("matches"));
 });
 
+test("paper searches keep bounded ranked matches and accept a replayed supplement", async () => {
+  const { extractPublicRunReport } = await import("../convex/lib/evalInspectFormat.js");
+  const tool = "search_papers";
+  const hit = { pmid: "123", title: "A paper", year: 2020 };
+  const raw = { results: [{ id: "q", arm: "paper-rag", toolTrace: [
+    { tool, target: { query: "one", extra: true }, matches: [{ ...hit, private: "secret" }] },
+    { tool, target: { query: "two" } },
+    { tool, target: { query: "three" }, matches: [{ ...hit, pmid: "not-a-pmid" }] },
+    { tool, isError: true, matches: [hit] },
+    { tool, target: { query: "five" }, matches: Array(31).fill(hit) },
+  ] }] };
+  const entry = { target: { query: "two", limit: 10 }, matches: [hit, { pmid: "9", title: "Other" }] };
+  const detail = extractPublicRunReport(raw, "q", [2, 3, 4].map(i => ["q", "paper-rag", i, entry]));
+  const steps = detail.caseDetail.arms[0].telemetry.toolSteps;
+  assert.deepEqual(steps[0].target, { query: "one" });
+  assert.deepEqual(steps[0].matches, [hit]);
+  assert.equal(steps[0].replayed, undefined);
+  assert.deepEqual(steps[1].matches, [hit, { pmid: "9", title: "Other" }]);
+  assert.equal(steps[1].replayed, true);
+  assert.equal(steps[1].target.limit, 10);
+  assert.equal(steps[1].found, true);
+  assert.equal(steps[2].matches?.length, 2);
+  assert.ok(!steps[3].matches);
+  assert.ok(!steps[4].matches);
+  assert.ok(!JSON.stringify(detail).includes("secret"));
+});
+
 test("session drafts appear only in synthetic Graph traces and never expose a session key", async () => {
   const { extractPublicRunReport } = await import("../convex/lib/evalInspectFormat.js");
   const data = { id: "draft-a", statement: "Inference", limitation: "Unknown", premises: ["source"] };

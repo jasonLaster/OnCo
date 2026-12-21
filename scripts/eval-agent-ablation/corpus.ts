@@ -393,17 +393,21 @@ async function paperResultsReply(arm: Arm, args: Args, protocol: string | undefi
   return render("index", DEFAULT_INDEX_NOTE, graphArm);
 }
 
+export function searchPapers(args: Args) {
+  const papers = graph().kind("paper").filter(p => p.pmid);
+  // Search only the same public fields the reader can see. Never rank by hidden annotations.
+  return rank(papers, args, p => [p.pmid, p.name, p.authors, p.tldr].join(" "));
+}
+
 export async function lookup(arm: Arm, name: string, args: Args, protocols = false, session?: GraphSession) {
   const g = graph();
   const note = (id: string) => protocols ? methods.get(id) : undefined;
   const pmid = args.pmid ?? "";
   if (arm === "paper-rag") {
-    const papers = g.kind("paper").filter(p => p.pmid);
-    // Search only the same public fields the reader can see. Never rank by hidden annotations.
     if (name === "search_papers") {
-      return rank(papers, args, p => [p.pmid, p.name, p.authors, p.tldr].join(" "))
-        .map(p => [p.pmid, p.name, p.tldr].join("\n")).join("\n\n");
+      return searchPapers(args).map(p => [p.pmid, p.name, p.tldr].join("\n")).join("\n\n");
     }
+    const papers = g.kind("paper").filter(p => p.pmid);
     if (name !== "read_paper") throw new Error("Tool unavailable");
     const p = papers.find(p => p.pmid === pmid);
     const excerpts = rows(pmid).flatMap(r => [

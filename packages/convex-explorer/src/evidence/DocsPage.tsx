@@ -23,6 +23,7 @@ import {
   type DocPageMeta,
 } from "./docsData";
 import { DOCS_HTML_BY_SLUG, type DocSectionHeading } from "./docsHtml";
+import { SkillDoc } from "./docsSkill";
 
 const SCROLL_SPY_OFFSET = 148;
 const ZOOM_LEVELS = ["fit", "100", "150", "200"] as const;
@@ -235,7 +236,18 @@ function DiagramModal({
   );
 }
 
-function DocsPin({ source }: { source?: string }) {
+function DocsPin({ source, sourceHref }: { source?: string; sourceHref?: string }) {
+  // A page rendered from a live file is not pinned to DOCS_COMMIT.
+  if (source && sourceHref)
+    return (
+      <p className="cd-pin">
+        Rendered from{" "}
+        <a href={sourceHref}>
+          <code>{source}</code>
+        </a>{" "}
+        at build time.
+      </p>
+    );
   return (
     <p className="cd-pin">
       Pinned to OnCo{" "}
@@ -252,7 +264,7 @@ function DocsPin({ source }: { source?: string }) {
           {" "}
           Source:{" "}
           <a
-            href={`${DOCS_REPO_URL}/blob/${DOCS_COMMIT}/${source}`}
+            href={sourceHref ?? `${DOCS_REPO_URL}/blob/${DOCS_COMMIT}/${source}`}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -302,11 +314,11 @@ function DocsIndex() {
               <code>{page.source}</code>
               {" · "}
               <a
-                href={`${DOCS_REPO_URL}/blob/${DOCS_COMMIT}/${page.source}`}
+                href={page.sourceHref ?? `${DOCS_REPO_URL}/blob/${DOCS_COMMIT}/${page.source}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Source on GitHub
+                {page.sourceHref ? "Raw source" : "Source on GitHub"}
               </a>
             </span>
           </li>
@@ -452,6 +464,7 @@ function DocsArticle({
           {isArchitecture && <ArchitectureWalkthrough />}
           {isKernel && <KernelArchitectureSection />}
           {isCompiler && <CompilerArchitectureSection />}
+          {doc.slug === "skill" && <SkillDoc />}
           {!isArchitecture && html && (
             <div dangerouslySetInnerHTML={{ __html: html }} />
           )}
@@ -483,7 +496,7 @@ function DocsArticle({
           )}
         </nav>
 
-        <DocsPin source={doc.source} />
+        <DocsPin source={doc.source} sourceHref={doc.sourceHref} />
       </article>
 
       {diagram && <DiagramModal diagram={diagram} onClose={() => setDiagram(null)} />}
@@ -560,8 +573,8 @@ export function DocsPage({ slug, hash = "" }: { slug: string; hash?: string }) {
             </p>
             <h1 id="doc-missing-title">Documentation page not found</h1>
             <p className="cd-lede">
-              There is no documentation page at <code>/docs/{slug}</code>. Choose one of the seven
-              technical guides from the sidebar or return to the{" "}
+              There is no documentation page at <code>/docs/{slug}</code>. Choose one of the
+              guides from the sidebar or return to the{" "}
               <a href="/docs">documentation index</a>.
             </p>
           </article>

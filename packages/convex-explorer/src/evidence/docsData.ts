@@ -1,4 +1,5 @@
 import { DOCS_HTML_HEADINGS, type DocSectionHeading } from "./docsHtml";
+import { SKILL_DOC_TITLE, SKILL_HEADINGS } from "./docsSkill";
 
 export const DOCS_COMMIT = "36f4e04d4";
 export const DOCS_FULL_COMMIT = "36f4e04d47e05e76a63b8727974ad7c6ec5d7f08";
@@ -15,6 +16,8 @@ export interface DocPageMeta {
   readonly title: string;
   readonly summary: string;
   readonly sections: readonly DocSectionHeading[];
+  /** Where the source link points when the page is not pinned to DOCS_COMMIT. */
+  readonly sourceHref?: string;
 }
 
 export const ARCHITECTURE_HEADINGS: readonly DocSectionHeading[] = [
@@ -84,6 +87,15 @@ export const DOCS_PAGES: readonly DocPageMeta[] = [
     summary:
       "Every evaluation command, its fixture, the floor it enforces and what it misses. Floors only rise.",
     sections: DOCS_HTML_HEADINGS["evals"] ?? [],
+  },
+  {
+    slug: "skill",
+    source: "packages/convex-explorer/public/skill.md",
+    sourceHref: "/skill.md",
+    title: SKILL_DOC_TITLE,
+    summary:
+      "The agent skill: connect to the public MCP server, search claims and objections, and save a session graph of draft claims and decisions.",
+    sections: SKILL_HEADINGS,
   },
 ];
 

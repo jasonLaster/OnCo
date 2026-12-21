@@ -23,9 +23,9 @@ Explorer has zero `src/data` imports, holds no static corpus snapshot, carries n
 ## Quick start (Bun)
 
 1. Ensure a Convex deployment is running (for local development, `npm run mirror:local` runs the local Convex backend on `http://127.0.0.1:3210`).
-2. Populate Convex from the repository root with the single-process in-memory Bun sync:
+2. If the deployment has no matching published edition, set it up first with the edition bootstrap in [Convex operations](convex/OPERATIONS.md#build-from-an-edition). Then, from the repository root, populate the Explorer tables with the single-process in-memory sync. It runs on Node through tsx, never Bun ([why](convex/OPERATIONS.md#runtime-for-revision-writers)). The default sync writes derived tables only and refuses unless the deployment's published edition matches the repository pin; **write operation, not run here**:
    ```sh
-   bun run packages/convex-mirror/src/explorer-sync.ts sync
+   npx tsx packages/convex-mirror/src/explorer-sync.ts sync
    ```
 3. Start the Explorer from `packages/convex-explorer/`:
    ```sh

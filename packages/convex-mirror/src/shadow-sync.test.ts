@@ -21,6 +21,9 @@ class Memory {
   fail = "";
   corruptReview = false;
   inFlight: string | null = null;
+  // Runs as each call arrives (before it is answered), with the call's number: another writer's move, between two of ours.
+  hook: ((op: string, n: number) => void) | null = null;
+  counts: Record<string, number> = {};
   rpc = Object.assign(async (op: string, args = {}) => this.dispatch(op, args), {
     endpoint: "/evidence",
     site: "memory",
@@ -28,6 +31,7 @@ class Memory {
   scopes = { stage: this.rpc, promote: this.rpc, export: this.rpc };
   dispatch(op: string, args: Record<string, unknown>) {
     this.asked.push(op);
+    this.hook?.(op, (this.counts[op] = (this.counts[op] ?? 0) + 1));
     if (this.fail === op) {
       this.fail = "";
       throw Error(op + ": HTTP 500 connection dropped");
@@ -44,6 +48,7 @@ class Memory {
         return held ? { ...held, staged: undefined } : null;
       case "open":
         if (!held) this.plans.set(key, { ...(args as Receipt), state: "open", rows: 0, invalid: 0, staged: new Map() });
+        else if (held.expectedSeq !== args.expectedSeq) throw Error("Changeset exists with other metadata");
         return { state: this.plans.get(key)!.state };
       case "stage": {
         let inserted = 0,
@@ -75,7 +80,13 @@ class Memory {
       case "promote": {
         if (held.state === "promoted")
           return { done: true, ok: true, seq: held.promotedSeq, written: held.written, repeated: true };
+        if (held.state === "conflicted") return { done: true, ok: false, conflictCount: held.conflictCount };
         expect(held.state).toBe("sealed");
+        // As promote does: a plan that names the sequence it was read at lands only there.
+        if (held.expectedSeq !== undefined && held.expectedSeq !== this.seq) {
+          Object.assign(held, { state: "conflicted", conflictCount: 1 });
+          return { done: true, ok: false, conflictCount: 1 };
+        }
         for (const [id, r] of held.staged)
           if ((this.heads.get(id)?.rev ?? null) !== r.expectedHeadRev) return { done: true, ok: false, conflictCount: 1 };
         this.seq++;
@@ -604,4 +615,117 @@ test("evidence CLI runs a full scoped workflow through the HTTP route", async ()
   } finally {
     server.stop(true);
   }
+});
+
+// ---- 4C: a run is bound to the state it planned on -------------------------------------------------------------------
+// The fake enforces `expectedSeq` as the deployment does. Each test lets another writer promote (or roll the publication
+// pointer back) between this run's reads and its writes, and checks that nothing of the run lands or is published.
+const another = (db: Memory) => {
+  db.seq++; // a promotion by someone else
+};
+test("4C (5) a stale sync plan is refused: a promotion between staging and promoting conflicts it and nothing is published", async () => {
+  await run(old, "first");
+  const heads = [...db.heads.keys()].sort(),
+    seq = db.seq,
+    published = db.published;
+  db.hook = (op) => op === "promote" && another(db);
+  const stopped = (await run(next, "stale")).stopped;
+  expect(stopped).toMatch(/Promotion did not land/);
+  expect([...db.heads.keys()].sort()).toEqual(heads); // none of the plan's rows were applied
+  expect(db.published).toBe(published);
+  expect(db.seq).toBe(seq + 1); // only the other writer's
+  // Planned again on the sequence the other writer left, the same dump lands under a new changeset.
+  db.hook = null;
+  expect(await run(next, "again")).toMatchObject({ ok: true });
+  expect(db.seq).toBe(seq + 2);
+  expect([...db.plans.values()].filter((c) => c.state === "promoted")).toHaveLength(2);
+});
+test("4C (5) a sync whose plan the store has moved past before staging is refused before it writes", async () => {
+  await run(old, "first");
+  const seq = db.seq,
+    changesets = db.plans.size;
+  // begin, resume and the plan read the tip three times; the staging check is the fifth call (the plan reads it twice).
+  db.counts = {};
+  db.hook = (op, n) => op === "tip" && n === 5 && another(db);
+  expect((await run(next, "late")).stopped).toMatch(/Refusing to stage cs-shadow-.*planned at promotion sequence 1 and the store is at 2/);
+  expect(db.plans.size).toBe(changesets);
+  expect(db.seq).toBe(seq + 1);
+});
+test("4C (5) a sync whose reads straddle a promotion stops before it stages", async () => {
+  await run(old, "first");
+  const changesets = db.plans.size;
+  db.counts = {};
+  db.hook = (op, n) => op === "live" && n === 1 && another(db);
+  expect((await run(next, "straddle")).stopped).toMatch(/moved while it was read \(seq 1 -> 2\).*Nothing was written/);
+  expect(db.plans.size).toBe(changesets);
+});
+test("4C (6) restore: a write that arrives after the emptiness check conflicts the restore, and a drill step stops on one", async () => {
+  await run(old, "one", { keep: true });
+  const dir = path("one/edition/a"),
+    target = new Memory();
+  target.hook = (op) => op === "promote" && another(target);
+  const r = await recover(dir, "raced", target);
+  expect(r.stopped).toMatch(/Promotion did not land/);
+  expect([...target.heads.keys()]).toEqual([]);
+  expect(target.published).toBeNull();
+  // A drill that owns its deployment names the sequence its last step left, and stops before it plans if it is anywhere else.
+  const owned = new Memory();
+  another(owned);
+  owned.asked = [];
+  expect((await restore(owned.scopes, dir, { schema, out: path("owned"), atSeq: 0 })).stopped).toMatch(/Refusing to start: the deployment is at sequence 1.*not 0/);
+  expect(owned.asked).toEqual(["tip"]);
+  const synced = new Memory();
+  await run(old, "owned-one", {}, synced);
+  another(synced);
+  expect((await run(next, "owned-two", { atSeq: 1 }, synced)).stopped).toMatch(/Refusing to start: the deployment is at sequence 2.*not 1/);
+  expect(synced.published).toBe(1);
+});
+const foreignInFlight = (author: string, staged: Row[] = []) => {
+  const key = "cs-shadow-foreign";
+  db.plans.set(key, {
+    key, author, schemaGitSha: schema, state: "applying", rows: staged.length, invalid: 0,
+    staged: new Map(staged.map((r) => [nameOf(r), r as never])),
+  } as never);
+  db.inFlight = key;
+  return key;
+};
+test("4C (7) a foreign promotion in flight is left alone: sync neither finishes it nor plans on it", async () => {
+  await run(old, "first");
+  const seq = db.seq;
+  // Another author's changeset.
+  foreignInFlight("pool-promote");
+  db.asked = [];
+  expect((await run(next, "foreign")).stopped).toMatch(/Another promotion is in flight and it is not this sync's: cs-shadow-foreign \(not written by a shadow sync\)/);
+  expect(db.asked).not.toContain("promote");
+  expect(db.seq).toBe(seq);
+  // A shadow changeset that is not this dump's: a row the dump does not hold at that revision.
+  const stray: Row = { kind: "paper-result", key: "100/@0", op: "put", rev: "a".repeat(64), expectedHeadRev: null, group: "100", ordinal: 0 };
+  foreignInFlight("shadow", [stray]);
+  db.asked = [];
+  expect((await run(next, "stray")).stopped).toMatch(/not this sync's.*paper-result 100\/@0 is not what the dump holds/);
+  expect(db.asked).not.toContain("promote");
+  expect(db.published).toBe(1);
+});
+test("4C (7) a promotion in flight that is this dump's own plan is finished, as before", async () => {
+  db.fail = "promote";
+  await run(old, "fail");
+  const key = [...db.plans.keys()][0];
+  db.inFlight = key;
+  expect(await run(old, "recover")).toMatchObject({ ok: true, changeset: { resumed: key } });
+});
+test("4C (8) a publication pointer moved during the sync (a rollback) is not republished over", async () => {
+  await run(old, "first");
+  expect(db.published).toBe(1);
+  // An administrator rolls the pointer back while the sync cuts: the sequence did not move, the pointer did.
+  db.hook = (op) => op === "record" && (db.published = 0);
+  db.asked = [];
+  const r = await run(next, "rollback");
+  expect(r.stopped).toMatch(/publication pointer was 1 when this run began and is 0 now.*Nothing was published/);
+  expect(db.asked).not.toContain("publish");
+  expect(db.published).toBe(0);
+  // The pointer a rollback moved during the plan stops the run before it stages.
+  const quiet = new Memory();
+  await run(old, "q", {}, quiet);
+  quiet.hook = (op, n) => op === "live" && n === 1 && (quiet.published = 0);
+  expect((await run(next, "q2", {}, quiet)).stopped).toMatch(/moved while it was read.*published 1 -> 0/);
 });

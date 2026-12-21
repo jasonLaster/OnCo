@@ -69,8 +69,12 @@ export function loadConfig(configPath?: string, explicitConvexUrl?: string): Con
 }
 
 export function sha256Hex(text: string | Uint8Array): string {
-  if (typeof Bun !== "undefined" && typeof Bun.CryptoHasher === "function") {
-    const hasher = new Bun.CryptoHasher("sha256");
+  // Read Bun off globalThis so the file typechecks without the Bun type package; Node falls through.
+  const bun = (globalThis as {
+    Bun?: { CryptoHasher?: new (algorithm: string) => { update(data: string | Uint8Array): void; digest(encoding: "hex"): string } };
+  }).Bun;
+  if (bun && typeof bun.CryptoHasher === "function") {
+    const hasher = new bun.CryptoHasher("sha256");
     hasher.update(text);
     return hasher.digest("hex");
   }

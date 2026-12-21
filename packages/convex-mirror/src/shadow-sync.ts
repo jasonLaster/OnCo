@@ -17,7 +17,9 @@ import {
   materialise,
   materialiseGraph,
   nameOf,
+  pages,
   PLACE,
+  planOnBasis,
   planShadow,
   promote,
   publishEdition,
@@ -31,6 +33,7 @@ import {
   type Edition,
   type Plan,
   type Receipt,
+  type ReviewRow,
   type Row,
   type Tip,
 } from "./evidence";
@@ -55,7 +58,11 @@ export function clients(saved: Config, allowRemote = false): Scoped {
   const scoped = (scope: string) => evidenceClient(saved, saved.tokens ? scope : undefined, allowRemote);
   return { stage: scoped("stage"), promote: scoped("promote"), export: scoped("export") };
 }
-type Options = { schema: string; out: string; git?: string; rebuild?: boolean; rebuilt?: string; keep?: boolean };
+/**
+ * `atSeq`: a run inside a drill that owns its deployment says the sequence its own steps left. If the store is anywhere else
+ * a write arrived from elsewhere, and the run stops before it plans.
+ */
+type Options = { schema: string; out: string; git?: string; rebuild?: boolean; rebuilt?: string; keep?: boolean; atSeq?: number };
 type SyncOptions = Options & { commit?: string; previous?: string; diffRows?: number; allowCommitMismatch?: boolean; historicalKeys?: boolean; fullSnapshot?: boolean };
 type Action = "add" | "change" | "move" | "retire";
 const words = { add: "added", change: "changed", move: "moved", retire: "retired" } as const;
@@ -77,9 +84,13 @@ export function tally(delta: Map<string, Action>) {
     }
   return out;
 }
-export function planKey(prefix: string, rows: Row[]) {
+/**
+ * A plan's changeset key. With `seq` the sequence it was read at is part of the key, so the same rows planned again after
+ * the store moved are a new changeset and not the dead one a stale plan left (its metadata cannot be reopened).
+ */
+export function planKey(prefix: string, rows: Row[], seq?: number) {
   const said = rows.map((r) => [r.kind, r.key, r.op, r.rev, r.expectedHeadRev, ...PLACE.map((k) => r[k])]);
-  return prefix + "-" + sha256Hex(JSON.stringify(said)).slice(0, 12);
+  return prefix + "-" + sha256Hex(JSON.stringify(seq === undefined ? said : [seq, said])).slice(0, 12);
 }
 export function rowDelta(old: Row[], rows: Row[]) {
   const before = new Map(old.map((r) => [nameOf(r), r]));
@@ -248,13 +259,58 @@ export function compareEditions(source: Edition, restored: Edition) {
   };
 }
 type Timer = <T>(name: string, run: () => T | Promise<T>) => Promise<T>;
-async function resume(scoped: Scoped, mine?: string) {
+/** What a run learns as it goes: the state it saw before it did anything, and the sequence it left. */
+type Left = { start?: Tip; seq?: number };
+/**
+ * What this run saw before it wrote anything: the sequence, the publication pointer and whether a promotion was running.
+ * The pointer is compared with it at the moment of publication, so a rollback made during the run is not republished over.
+ * A run inside a drill that owns its deployment also names the sequence the last step left (`atSeq`), and stops if the store
+ * is anywhere else: a write arrived from elsewhere.
+ */
+async function begin(scoped: Scoped, opts: Options, left: Left) {
+  const start = (left.start = await scoped.export<Tip>("tip"));
+  if (opts.atSeq !== undefined && (start.seq !== opts.atSeq || start.inFlight)) {
+    throw Error(
+      `Refusing to start: the deployment is at sequence ${start.seq}${start.inFlight ? ` with ${start.inFlight} in flight` : ""}, ` +
+        `not ${opts.atSeq} where the last step left it, so a write arrived from elsewhere. Nothing was written.`,
+    );
+  }
+  return start;
+}
+/**
+ * Finishes the promotion in flight, if there is one, so the plan is read from a store at rest. Only a promotion that is
+ * this run's own is finished: `own` is its key (a restore, whose changeset is named by the edition) or a check that
+ * throws unless the changeset is the one this run would have planned. Finishing someone else's would publish their rows
+ * under this run's name.
+ */
+async function resume(scoped: Scoped, own: string | ((key: string) => Promise<void>)) {
   const { inFlight } = await scoped.stage<Tip>("tip");
   if (!inFlight) return null;
-  if (mine && inFlight !== mine) throw Error("Another promotion is in flight: " + inFlight);
+  if (typeof own === "string") {
+    if (inFlight !== own) throw Error("Another promotion is in flight: " + inFlight);
+  } else await own(inFlight);
   if (!(await promote(scoped.promote, inFlight)).ok)
     throw Error("The promotion in flight could not be finished: " + inFlight);
   return inFlight;
+}
+/**
+ * A sync resumes only a changeset it could have planned from this dump: written by a shadow sync, and every row it
+ * stages is a put of the dump's own row (same revision and place) or a retirement of a record the dump does not hold, in
+ * the kinds the dump covers. Anything else is another writer's promotion, and it is left alone.
+ */
+async function ownsDump(scoped: Scoped, key: string, kinds: string[], rows: Row[]) {
+  const foreign = (why: string) => Error(`Another promotion is in flight and it is not this sync's: ${key} (${why}). It was left alone.`);
+  const receipt = await scoped.export<Receipt | null>("changeset", { key });
+  if (!receipt || receipt.author !== "shadow" || !key.startsWith("cs-shadow-")) throw foreign("not written by a shadow sync");
+  const wanted = new Map(rows.map((row) => [nameOf(row), row]));
+  const staged = await pages<ReviewRow>(scoped.export, "review", { changeset: key }, 500);
+  if (staged.length !== receipt.rows) throw foreign(`${staged.length} staged rows read, ${receipt.rows} expected`);
+  for (const row of staged) {
+    const mine = wanted.get(nameOf(row));
+    if (!kinds.includes(row.kind)) throw foreign(`it covers ${row.kind}, which the dump does not`);
+    if (row.op === "put" ? !mine || mine.rev !== row.rev || PLACE.some((k) => mine[k] !== row[k]) : mine)
+      throw foreign(`${nameOf(row)} is not what the dump holds`);
+  }
 }
 async function land(scoped: Scoped, plan: Plan, time: Timer) {
   const result = await time("stage", () => stage(scoped.stage, plan, 500, 1024 * 1024));
@@ -331,7 +387,7 @@ type Report = {
   seconds: Record<string, number>;
   calls: number;
 };
-async function integrate(scoped: Scoped, path: string, opts: SyncOptions, r: Report, time: Timer) {
+async function integrate(scoped: Scoped, path: string, opts: SyncOptions, r: Report, time: Timer, left: Left) {
   const dump = await time("read", () => readDump(path, opts.git));
   const { identity, kinds, rows } = dump;
   r.dump = { ...identity, rows: rows.length, kinds };
@@ -344,22 +400,38 @@ async function integrate(scoped: Scoped, path: string, opts: SyncOptions, r: Rep
   const prior = opts.previous ? readDump(opts.previous, metadata(opts.previous)) : null;
   const expected = prior ? await time("delta", () => rowDelta(prior.rows, rows)) : null;
   if (prior && expected) r.deltaCheck = { previousSha256: prior.identity.sha256, deltaRecords: expected.size };
-  const resumed = await resume(scoped);
-  if (prior) {
-    const baseline = await time("baseline", () => planShadow(scoped.stage, prior.kinds, prior.rows, undefined, { fullSnapshot: true, historicalKeys: true }));
-    r.deltaCheck!.baselineMatches = !baseline.dirty.length;
-    if (baseline.dirty.length) throw Error(`The deployment differs from --previous by ${baseline.dirty.length} records`);
-  }
+  await begin(scoped, opts, left);
+  const resumed = await resume(scoped, (key) => ownsDump(scoped, key, kinds, rows));
+  // The baseline and the plan are read from one state: if a promotion, a publication or a rollback lands in between, the
+  // run stops before it stages anything. The plan names the sequence it was read at, and promotion lands it only there.
   // A plan from a dump retires every live paper the dump omits, so omissions need the word (--full-snapshot), and a legacy
   // key in it is refused unless the run says it is putting an old edition back (--historical-restore).
-  const { dirty, counts } = await time("plan", () => planShadow(scoped.stage, kinds, rows, undefined, { fullSnapshot: opts.fullSnapshot, historicalKeys: opts.historicalKeys }));
+  const {
+    value: { dirty, counts },
+    basis,
+  } = await planOnBasis(scoped.stage, async () => {
+    if (prior) {
+      const baseline = await time("baseline", () => planShadow(scoped.stage, prior.kinds, prior.rows, undefined, { fullSnapshot: true, historicalKeys: true }));
+      r.deltaCheck!.baselineMatches = !baseline.dirty.length;
+      if (baseline.dirty.length) throw Error(`The deployment differs from --previous by ${baseline.dirty.length} records`);
+    }
+    return time("plan", () => planShadow(scoped.stage, kinds, rows, undefined, { fullSnapshot: opts.fullSnapshot, historicalKeys: opts.historicalKeys }));
+  });
   const delta = new Map(dirty.map((row) => [nameOf(row), what(row)]));
   if (expected) {
     r.deltaCheck!.planEqualsDelta = isDeepStrictEqual(delta, expected);
     if (!r.deltaCheck!.planEqualsDelta) throw Error("The plan differs from the delta against --previous");
   }
-  const key = planKey("cs-shadow-" + commit.slice(0, 12), dirty);
-  const result = await land(scoped, { key, rows: dirty, author: "shadow", schemaGitSha: opts.schema }, time);
+  // The same rows planned again after the store moved are a new plan: a changeset of that name left by a stale one names
+  // another sequence and cannot be reopened, so the sequence goes into the key.
+  const prefix = "cs-shadow-" + commit.slice(0, 12);
+  let key = planKey(prefix, dirty);
+  if (dirty.length) {
+    const earlier = await scoped.export<Receipt | null>("changeset", { key });
+    if (earlier && earlier.expectedSeq !== basis.seq) key = planKey(prefix, dirty, basis.seq);
+  }
+  const result = await land(scoped, { key, rows: dirty, author: "shadow", schemaGitSha: opts.schema, expectedSeq: basis.seq }, time);
+  left.seq = "seq" in result && result.written ? result.seq : basis.seq;
   const puts = dirty.filter((r) => r.op === "put").length;
   r.changeset = {
     ...result,
@@ -396,7 +468,7 @@ async function integrate(scoped: Scoped, path: string, opts: SyncOptions, r: Rep
     r.changeset.diff = { skipped: `${dirty.length} rows; bun run evidence-cli.ts diff ${key} --limit N prints them` };
   return dump;
 }
-async function recover(scoped: Scoped, path: string, opts: Options, r: Report, time: Timer) {
+async function recover(scoped: Scoped, path: string, opts: Options, r: Report, time: Timer, left: Left) {
   const edition = await time("read", () => readEdition(path));
   const {
     manifest: { seq, contentSha256, files },
@@ -412,7 +484,7 @@ async function recover(scoped: Scoped, path: string, opts: Options, r: Report, t
     kinds: Object.fromEntries(files.map((f) => [f.kind, f.rows])),
   };
   const key = "cs-restore-" + contentSha256.slice(0, 16);
-  const tip = await scoped.export<Tip>("tip"),
+  const tip = await begin(scoped, opts, left),
     began = await scoped.export<Receipt | null>("changeset", { key });
   const held = await scoped.export<string[]>("kinds");
   if ((tip.seq || tip.inFlight || held.length || tip.published != null) && (!began || began.author !== "restore"))
@@ -423,19 +495,26 @@ async function recover(scoped: Scoped, path: string, opts: Options, r: Report, t
   )
     throw Error("The deployment holds other records than this edition's");
   const resumed = await resume(scoped, key);
-  // A restore puts an old edition back into an empty deployment, legacy keys and all.
-  const { dirty } = await time("plan", () => planShadow(scoped.stage, kinds, rows, undefined, { fullSnapshot: true, historicalKeys: true }));
+  // A restore puts an old edition back into an empty deployment, legacy keys and all. The deployment was empty (or held
+  // this restore) at the start; the plan names the sequence it was read at, so a write that arrives afterwards conflicts.
+  const {
+    value: { dirty },
+    basis,
+  } = await time("plan", () =>
+    planOnBasis(scoped.stage, () => planShadow(scoped.stage, kinds, rows, undefined, { fullSnapshot: true, historicalKeys: true })),
+  );
   if (
     (dirty.length && (began?.state === "promoted" || began?.state === "conflicted" || dirty.length !== rows.length)) ||
     dirty.some((row) => what(row) !== "add")
   )
     throw Error(`The deployment holds other records than this edition's: ${dirty.length} differ`);
   r.changeset = {
-    ...(await land(scoped, { key, rows: dirty, author: "restore", schemaGitSha: opts.schema }, time)),
+    ...(await land(scoped, { key, rows: dirty, author: "restore", schemaGitSha: opts.schema, expectedSeq: basis.seq }, time)),
     key,
     resumed,
     repeat: !dirty.length,
   };
+  left.seq = "seq" in r.changeset && r.changeset.written ? r.changeset.seq : basis.seq;
   return edition;
 }
 
@@ -464,10 +543,15 @@ async function run(scoped: Scoped, path: string, opts: SyncOptions, restoring: b
   // Own only this run's scratch files. Never remove a pre-existing edition or the input directory.
   const scratch = mkdtempSync(join(out, ".shadow-"));
   try {
-    const source = restoring ? await recover(scoped, path, opts, r, time) : null;
-    const dump = source ? null : await integrate(scoped, path, opts, r, time);
+    const left: Left = {};
+    const source = restoring ? await recover(scoped, path, opts, r, time, left) : null;
+    const dump = source ? null : await integrate(scoped, path, opts, r, time, left);
     const edition = await time("export", () => cut(scoped.export, scratch, false, true));
     r.edition = shown(edition);
+    // The edition cut is the one this run left. Another promotion between this run's and the cut would put its rows in.
+    if (edition.seq !== left.seq) {
+      throw Error(`Refusing to publish: the edition cut is sequence ${edition.seq}, not ${left.seq} where this run left the store, so another promotion landed in between`);
+    }
     const directory = join(scratch, "a");
     const exported = readEdition(directory);
     if (exported.digest !== edition.manifestSha256) throw Error("Exported manifest changed");
@@ -478,8 +562,16 @@ async function run(scoped: Scoped, path: string, opts: SyncOptions, restoring: b
     });
     if (!r.verify.match)
       throw Error(source ? "The restored edition is not the source edition" : "The edition is not the dump");
-    const { published } = await scoped.promote<Tip>("tip");
-    r.publication = await publishEdition(scoped.promote, edition, published);
+    const start = left.start!;
+    const now = await scoped.promote<Tip>("tip");
+    if (now.inFlight || now.published !== start.published) {
+      throw Error(
+        `Refusing to publish: the publication pointer was ${start.published} when this run began and is ${now.published} now` +
+          `${now.inFlight ? `, with ${now.inFlight} in flight` : ""} (an administrator's rollback or another publisher). Nothing was published.`,
+      );
+    }
+    // Compare-and-set against the pointer seen at the start, not the one read just now.
+    r.publication = await publishEdition(scoped.promote, edition, start.published);
     if (!r.publication.ok) throw Error("Publication did not move: " + JSON.stringify(r.publication));
     const kinds = source ? source.manifest.files.map((f) => f.kind) : dump!.kinds;
     const files = await time("materialise", () => {
@@ -565,7 +657,7 @@ async function phase3b(
   }
   async function again(name: string, opts: typeof older, before: Report) {
     const seq = (await tip(source)).seq;
-    const r = await sync(source, opts.file, { ...opts, out: opts.out + "-again", rebuild: false, keep: false });
+    const r = await sync(source, opts.file, { ...opts, out: opts.out + "-again", rebuild: false, keep: false, atSeq: before.edition!.seq });
     step(name, r, {
       noChangeset: r.changeset?.key === null,
       nothingWritten: r.changeset?.written === 0,
@@ -577,10 +669,12 @@ async function phase3b(
       sameMaterialisedFiles: isDeepStrictEqual(r.materialised, before.materialised),
     });
   }
-  const first = step("syncOld", await sync(source, older.file, older));
+  // The drill owns both deployments, empty at the start. Each run names the sequence the one before it left and stops if
+  // the store is anywhere else, so a write that arrives from elsewhere is refused instead of being synced over.
+  const first = step("syncOld", await sync(source, older.file, { ...older, atSeq: 0 }));
   await again("syncOldAgain", older, first);
   const delta = dumpDelta(older.file, newer.file);
-  const second = await sync(source, newer.file, { ...newer, previous: older.file, keep: true, diffRows: 20000 });
+  const second = await sync(source, newer.file, { ...newer, previous: older.file, keep: true, diffRows: 20000, atSeq: first.edition!.seq });
   const rows = second.ok && second.changeset?.key ? (await review(source.export, second.changeset.key)).rows : [];
   step(
     "syncNew",
@@ -601,7 +695,7 @@ async function phase3b(
   await again("syncNewAgain", newer, second);
   const path = join(newer.out, "edition/a"),
     restoreOut = join(out, "restore");
-  const restored = await restore(target, path, { out: restoreOut, schema, git: newer.git, rebuild, keep: true });
+  const restored = await restore(target, path, { out: restoreOut, schema, git: newer.git, rebuild, keep: true, atSeq: 0 });
   const counts = (r: Report) => Object.entries(r.edition?.kinds ?? {}).map(([k, v]) => [k, v.rows]);
   const hashes = (r: Report) => Object.entries(r.materialised ?? {}).map(([k, v]) => [k, "sha256" in v ? v.sha256 : null]);
   step("restore", restored, {
@@ -612,7 +706,7 @@ async function phase3b(
     sameFingerprints: isDeepStrictEqual(restored.fingerprints?.lines, second.fingerprints?.lines),
   });
   const seq = (await tip(target)).seq;
-  const repeat = await restore(target, path, { out: restoreOut + "-again", schema });
+  const repeat = await restore(target, path, { out: restoreOut + "-again", schema, atSeq: restored.edition!.seq });
   step("restoreAgain", repeat, {
     nothingWritten: repeat.changeset?.written === 0,
     repeat: repeat.changeset?.repeat === true,

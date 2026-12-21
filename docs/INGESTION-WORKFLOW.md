@@ -421,6 +421,16 @@ Run the same command with the changed filenames to isolate the batch. Preserve b
   edition, run `npm run -s convex:materialize` and retry. Without `--pmids`, passing `--pool-bundles
   src/data/pool-bundles` backfills any remaining uncached result-bearing papers (`--only-missing` defaults to `true`).
 
+- Promoting a bundle's evidence rows to Convex (`packages/convex-mirror/src/pool-promote.ts --bundle FILE --apply`) checks, from one
+  read of the live store, that the papers and slices the bundle writes to are what the pinned edition held (same rows, positions and
+  revisions) and that no other paper uses a result id it writes. It refuses with what moved named. Separate invocations proceed only
+  if their placements are independent: different PMIDs alone do not ensure that, because new entities and slices share global
+  positions and papers can share a slice. Put bundles whose additions overlap in one invocation (several `--bundle` arguments share one
+  placement and one promotion). A second bundle on the same paper needs an edition that already holds the first. `plan-pool`
+  refuses a plan that adds a result, and a field it adds to an existing result leaves the whole store unable to reconstruct until
+  the owner is rewritten, so route additions and shape changes through bundles. See
+  [Applying a pool bundle](convex/OPERATIONS.md#applying-a-pool-bundle).
+
 ## Running ingestion in parallel, and auditing what it cost
 
 A wave of pools is planned, briefed, recorded and reported through `scripts/reasoning/ingestion-ledger.ts`, which

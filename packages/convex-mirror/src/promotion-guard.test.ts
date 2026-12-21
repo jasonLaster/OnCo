@@ -1,11 +1,14 @@
 // The deployment's own handlers (convex/changesets.js) run against an in-memory database, so what a plan relies on is
 // enforced here the way promotion enforces it, not simulated. Two assembled plans made from one paper must not both land.
 import { expect, test } from "bun:test";
-import { identities, live, open, promote as promoteMutation, seal, stage as stageMutation } from "../convex/changesets.js";
+import { get as changeset, group, heads, identities, live, open, revs, promote as promoteMutation, seal, stage as stageMutation } from "../convex/changesets.js";
 import { canonical } from "../convex/lib/canonical.js";
 import { sha256Hex as sha, type RpcClient } from "./client";
-import { planAssembled, promote, stage, withHeads, type Row } from "./evidence";
-import { poolRows } from "./evidence-cli";
+import { confirmBasis, planAssembled, planOnBasis, planPool, planShadowBound, promote, stage, withHeads, without, type Row } from "./evidence";
+import { promote as cutoverPromote } from "./edition-cutover";
+import type { Edition } from "../../../src/lib/convex-edition";
+import { followUp, placementRefusal, planPromotion, poolChangesetKey, promoteRows } from "./pool-promote";
+import { poolRows, refuseAdditions } from "./evidence-cli";
 import { contentId, contentResultKeys } from "./result-key";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -113,7 +116,7 @@ function database() {
 
 type Handler = { _handler: (ctx: unknown, args: never) => unknown };
 const handlers: Record<string, Handler> = {
-  open, stage: stageMutation, seal, promote: promoteMutation, live, identities,
+  open, stage: stageMutation, seal, promote: promoteMutation, live, identities, changeset, heads, group, revs,
 } as unknown as Record<string, Handler>;
 
 function deployment() {
@@ -131,13 +134,21 @@ function deployment() {
     const text = canonical(body);
     const rev = sha(text);
     if (!store.tables.bodies?.some(b => b.rev === rev)) await store.db.insert("bodies", { rev, json: text, bytes: text.length });
-    const revision = await store.db.insert("revisions", { kind: "paper-result", key, group, ordinal, op: "put", rev, bytes: text.length, createdSeq: 1, changeset: "seed", author: "seed" });
-    await store.db.insert("heads", { kind: "paper-result", key, group, ordinal, rev, seq: 1, revision, status: "live" });
+    const graphId = typeof body.id === "string" ? { graphId: body.id } : {};
+    const revision = await store.db.insert("revisions", { kind: "paper-result", key, group, ordinal, op: "put", rev, bytes: text.length, createdSeq: 1, changeset: "seed", author: "seed", ...graphId });
+    await store.db.insert("heads", { kind: "paper-result", key, group, ordinal, rev, seq: 1, revision, status: "live", ...graphId });
+    if (!counter()) await store.db.insert("sequences", { name: "promotion", value: 1 });
+  };
+  // A live head of any kind whose body the test does not need.
+  const seedHead = async (kind: string, key: string, group: string | undefined, ordinal: number, rev: string, graphId?: string) => {
+    const extra = { ...(group !== undefined && { group }), ...(graphId !== undefined && { graphId }) };
+    const revision = await store.db.insert("revisions", { kind, key, ordinal, op: "put", rev, bytes: 1, createdSeq: 1, changeset: "seed", author: "seed", ...extra });
+    await store.db.insert("heads", { kind, key, ordinal, rev, seq: 1, revision, status: "live", ...extra });
     if (!counter()) await store.db.insert("sequences", { name: "promotion", value: 1 });
   };
   const liveOrdinals = (group: string) =>
     store.tables.heads.filter(h => h.group === group && h.status === "live").map(h => Number(h.ordinal)).sort((a, b) => a - b);
-  return { client, seed, store, liveOrdinals };
+  return { client, seed, seedHead, store, liveOrdinals };
 }
 
 const row = (group: string, ordinal: number, body: Record<string, unknown>): Row => {
@@ -148,14 +159,24 @@ const endpoints = ["OS", "PFS", "DFS"].map(endpoint => pr(endpoint));
 async function paperAt(d: ReturnType<typeof deployment>, group: string) {
   for (const [i, body] of endpoints.entries()) await d.seed(group, i, row(group, i, body).key, body);
 }
-const land = async (client: RpcClient, key: string, rows: Row[], expectedSeq?: number) => {
-  const staged = await stage(client, { key, author: "test", schemaGitSha: "s", rows, expectedSeq });
+// Staged without the client's early refusal, so a stale plan reaches the deployment and its own check is what is tested.
+// The early refusal has its own tests below.
+const land = async (client: RpcClient, key: string, rows: Row[], expectedSeq: number) => {
+  const staged = await stage(client, { key, author: "test", schemaGitSha: "s", rows, expectedSeq }, 100, 256 * 1024, false);
   if (!staged.ok) throw Error(JSON.stringify(staged.refused));
   return promote(client, key);
 };
 type Plan = Awaited<ReturnType<typeof planAssembled>>;
+// What the deployment does with a plan that names no sequence. The client refuses to send one (tested below), so this goes
+// around it: the server stays backward compatible, and the checks that follow are the client's.
+const landUnbound = async (client: RpcClient, key: string, rows: Row[]) => {
+  await client("open", { key, author: "test", schemaGitSha: "s" });
+  await client("stage", { changeset: key, rows: rows.map(row => without(row, "rev")) });
+  await client("seal", { changeset: key, rows: rows.length });
+  return promote(client, key);
+};
 const landPlan = (client: RpcClient, key: string, plan: Plan, bound = true) =>
-  land(client, key, plan.dirty as Row[], bound ? plan.expectedSeq : undefined);
+  bound ? land(client, key, plan.dirty as Row[], plan.expectedSeq) : landUnbound(client, key, plan.dirty as Row[]);
 
 // B1 (rounds 4 and 5). A complete-paper import is bound to the promotion sequence its plan was read at. Row-level checks
 // (a revision, the paper's tail) cannot hold the line: a key that moves, appears or vanishes since planning slips past
@@ -307,4 +328,460 @@ test("B3: a stage-scoped pool author appends against legacy heads with identitie
   expect(unnamed.map(r => r.key)).toEqual(["7/@0", `7/${contentId(os)}.2`]);
   expect(calls.filter(c => c === "identities")).toHaveLength(1);
   expect(calls).not.toContain("bodies");
+});
+
+
+// ---- 4C: every evidence writer carries the sequence it planned on, or is refused ----------------------------------------
+//
+// Each test below plans against a deployment (the deployment's own handlers, as above), lets another writer promote between
+// planning and applying, and checks that the stale plan is refused and nothing of it is written. Staged without the client's
+// early refusal (the helper `land` above), the deployment's own check conflicts the changeset: both layers are tested.
+const changesets = (d: ReturnType<typeof deployment>) => d.store.tables.changesets ?? [];
+const moves = async (d: ReturnType<typeof deployment>, key: string, group = "9", ...bodies: Record<string, unknown>[]) => {
+  // Another writer's promotion: a complete paper plan that rewrites the paper, made and landed on the current sequence.
+  const plan = await planAssembled(d.client, paper(group, ...bodies));
+  expect(await landPlan(d.client, key, plan)).toMatchObject({ ok: true });
+};
+
+test("4C (2) the generic stage path refuses a plan with no sequence, and a plan the store has moved past, before it writes", async () => {
+  const d = deployment();
+  await paperAt(d, "9");
+  const rows = paper("9", A, B, C, D);
+  // Nothing names a sequence: refused, and no changeset is opened.
+  await expect(stage(d.client, { key: "cs-hand", author: "t", schemaGitSha: "s", rows } as never)).rejects.toThrow(/names no promotion sequence/);
+  expect(changesets(d)).toHaveLength(0);
+  // A plan read at the current sequence, then another promotion: refused at staging, nothing opened for it.
+  const planned = await planAssembled(d.client, rows);
+  await moves(d, "cs-other", "9", A, B, C, X);
+  await expect(stage(d.client, { key: "cs-late", author: "t", schemaGitSha: "s", rows: planned.dirty, expectedSeq: planned.expectedSeq })).rejects.toThrow(
+    /planned at promotion sequence 1 and the store is at 2/,
+  );
+  expect(changesets(d).map(c => c.key)).toEqual(["cs-other"]);
+  // A retry of a plan that already landed is the same plan finishing, not a stale one.
+  const fresh = await planAssembled(d.client, paper("9", A, B, C, D));
+  const plan = { key: "cs-fresh", author: "t", schemaGitSha: "s", rows: fresh.dirty as Row[], expectedSeq: fresh.expectedSeq };
+  expect((await stage(d.client, plan)).ok).toBeTrue();
+  expect(await promote(d.client, "cs-fresh")).toMatchObject({ ok: true });
+  expect((await stage(d.client, plan)).ok).toBeTrue();
+  expect(await promote(d.client, "cs-fresh")).toMatchObject({ ok: true, repeated: true });
+});
+
+test("4C (1) plan-pool: a plan is read at rest and names its sequence; a key that moves inside the paper conflicts it, and a retry re-reads", async () => {
+  const d = deployment();
+  await paperAt(d, "9");
+  const append = () => [{ kind: "paper-result", key: "9/g", op: "put", group: "9", ordinal: 0, graphId: "g", json: canonical(pr("ORR", { id: "g" })) } as Row];
+  const first = await planPool(d.client, append());
+  expect(first).toMatchObject({ expectedSeq: 1, published: null });
+  expect(first.rows[0]).toMatchObject({ ordinal: 3, expectedTail: 2, expectedHeadRev: null });
+  // Staged against the deployment now (no promotion yet) ...
+  const staged = await stage(d.client, { key: "cs-pool-a", author: "t", schemaGitSha: "s", rows: first.rows, expectedSeq: first.expectedSeq });
+  expect(staged.ok).toBeTrue();
+  // ... and then another writer rewrites the paper in place: the key B moves to position 0. The paper still ends at position 2,
+  // so the append's `expectedTail` is satisfied, and only the sequence can tell that the plan was read from another paper.
+  await moves(d, "cs-moves", "9", B, A, C);
+  expect(await promote(d.client, "cs-pool-a")).toMatchObject({ ok: false, conflictCount: 1 });
+  expect(await d.client("changeset", { key: "cs-pool-a" })).toMatchObject({ state: "conflicted", expectedSeq: 1 });
+  expect(d.store.tables.heads.some(h => h.key === "9/g")).toBeFalse();
+  // The retry is a new plan: it re-reads the paper as it stands, and lands.
+  const retried = await planPool(d.client, append());
+  expect(retried.expectedSeq).toBe(2);
+  expect(retried.rows[0]).toMatchObject({ ordinal: 3, expectedTail: 2 });
+  expect(await land(d.client, "cs-pool-b", retried.rows, retried.expectedSeq)).toMatchObject({ ok: true });
+  expect(positions(d)).toEqual([0, 1, 2, 3]);
+});
+
+test("4C (1, 5) a plan is refused while a promotion is in flight, and when its reads straddle a promotion or a publication", async () => {
+  const d = deployment();
+  await paperAt(d, "9");
+  const counter = d.store.tables.sequences[0];
+  counter.inFlight = "cs-big";
+  await expect(planPool(d.client, [])).rejects.toThrow(/promotion cs-big is in flight/);
+  delete counter.inFlight;
+  const wobbling = (change: (n: number) => { seq: number; published: number | null }) => {
+    let tips = 0;
+    return (async (op: string, args: unknown) => (op === "tip" && ++tips === 2 ? { ...change(tips), inFlight: null } : d.client(op, args as Record<string, unknown>))) as unknown as RpcClient;
+  };
+  await expect(planOnBasis(wobbling(() => ({ seq: 2, published: null })), async () => 0)).rejects.toThrow(/moved while it was read \(seq 1 -> 2\)/);
+  // A rollback or a publication during the read moves the pointer and not the sequence: the plan is refused all the same.
+  await expect(planOnBasis(wobbling(() => ({ seq: 1, published: 1 })), async () => 0)).rejects.toThrow(/published null -> 1/);
+  await expect(planShadowBound(wobbling(() => ({ seq: 1, published: 7 })), ["paper-result"], paper("9", A, B, C), undefined, { fullSnapshot: true })).rejects.toThrow(/published null -> 7/);
+});
+
+test("4C (5) plan-shadow: a whole-kind plan names the sequence it read; a promotion since conflicts it before and at promotion", async () => {
+  const d = deployment();
+  await paperAt(d, "9");
+  const planned = await planShadowBound(d.client, ["paper-result"], paper("9", A, B, C, D), undefined, { fullSnapshot: true });
+  expect(planned.expectedSeq).toBe(1);
+  expect(planned.dirty.map(r => r.op)).toEqual(["put"]);
+  const stale = { key: "cs-shadow-a", author: "shadow", schemaGitSha: "s", rows: planned.dirty as Row[], expectedSeq: planned.expectedSeq };
+  // Staged before the other writer promotes: the deployment's own check refuses it at promotion.
+  expect((await stage(d.client, stale)).ok).toBeTrue();
+  await moves(d, "cs-other", "9", A, B, C, X);
+  expect(await promote(d.client, "cs-shadow-a")).toMatchObject({ ok: false, conflictCount: 1 });
+  expect(positions(d)).toEqual([0, 1, 2, 3]);
+  expect(d.store.tables.heads.filter(h => h.status === "live" && h.group === "9").map(h => h.key)).not.toContain(planned.dirty[0].key);
+  // Staged after: the client refuses it before a changeset is opened.
+  await expect(stage(d.client, { ...stale, key: "cs-shadow-b" })).rejects.toThrow(/planned at promotion sequence 1 and the store is at 2/);
+  expect(changesets(d).map(c => c.key)).not.toContain("cs-shadow-b");
+});
+
+// Bundle promotion. A bundle's placement (the position of each appended result) comes from the pinned edition, before any read of the
+// store. The store may have moved on since: only the papers the bundle writes to matter. `placedOn(group, ...bodies)` is what the
+// pinned edition held for one paper, and `bundle(group, placed, ...appended)` a plan placed against it that appends `appended` after `at`.
+const placedOn = (group: string, ...bodies: Record<string, unknown>[]) => {
+  const held = paper(group, ...bodies);
+  return {
+    rows: Object.fromEntries(held.map(r => ["paper-result\t" + r.key, { ordinal: r.ordinal as number, rev: r.rev!, group }])),
+    scopes: [{ kind: "paper-result", group, keys: Object.fromEntries(held.map(r => [r.key, { ordinal: r.ordinal as number, rev: r.rev! }])) }],
+  };
+};
+const bundle = (group: string, held: Record<string, unknown>[], ...appended: Record<string, unknown>[]) => ({
+  bundles: [{ file: "f", pool: "901", wave: "w" }],
+  rows: appended.map((body, i) => row(group, held.length + i, body)).map(r => ({ ...r, ordinal: r.ordinal as number })),
+  reviews: [], counts: {}, problems: [], assumed: placedOn(group, ...held),
+}) as unknown as Parameters<typeof promoteRows>[0];
+// A hook that runs another writer's work as the nth call of `op` arrives.
+const between = (op: string, d: ReturnType<typeof deployment>, then: () => Promise<void>, nth = 1) => {
+  let seen = 0;
+  return (async (name: string, args: Record<string, unknown>) => {
+    if (name === op && ++seen === nth) await then();
+    return d.client(name, args);
+  }) as unknown as RpcClient;
+};
+const liveKeys = (d: ReturnType<typeof deployment>, group: string) => d.store.tables.heads.filter(h => h.status === "live" && h.group === group).map(h => h.key);
+
+// The reviewer's scratch reproduction: the bundle places D at position 3 of a paper that reads ABC at sequence 1, and another
+// writer appends X at 3 before the bundle's first tip read. Its heads, read at rest at sequence 2, are consistent with themselves, and a
+// revision check on a head the bundle never saw cannot tell. Only the paper's membership against what the placement assumed can.
+test("4C (3) bundle promotion refuses a paper that moved since the pinned edition, before it opens anything", async () => {
+  const d = deployment();
+  await paperAt(d, "9");
+  await moves(d, "cs-other", "9", A, B, C, X);
+  await expect(promoteRows(bundle("9", [A, B, C], D), d.client, d.client, "s")).rejects.toThrow(
+    /Refusing to promote the bundle: paper 9 moved since the pinned edition.*re-materialize and replan.*No evidence rows were applied and no changeset was opened/);
+  expect(positions(d)).toEqual([0, 1, 2, 3]);
+  expect(changesets(d).map(c => c.key)).toEqual(["cs-other"]);
+  expect(liveKeys(d, "9")).toContain(paper("9", A, B, C, X)[3].key);
+  expect(liveKeys(d, "9")).not.toContain(paper("9", A, B, C, D)[3].key);
+  // A paper that lost a row, or whose rows sit elsewhere, is as moved as one that gained a row.
+  const e = deployment();
+  await paperAt(e, "9");
+  await moves(e, "cs-other", "9", A, C, B);
+  await expect(promoteRows(bundle("9", [A, B, C], D), e.client, e.client, "s")).rejects.toThrow(/paper 9 moved since the pinned edition/);
+  // A plan that does not say what it was placed against is refused too.
+  await expect(promoteRows({ ...bundle("9", [A, B, C], D), assumed: undefined }, e.client, e.client, "s")).rejects.toThrow(/does not say which edition it was placed against/);
+});
+
+test("4C (3) another paper moving does not block a bundle, and neither does the sequence having advanced before its read", async () => {
+  const d = deployment();
+  await paperAt(d, "9");
+  await paperAt(d, "8");
+  await moves(d, "cs-other", "8", A, B, C, X);
+  expect(await promoteRows(bundle("9", [A, B, C], D), d.client, d.client, "s")).toMatchObject({ expectedSeq: 2, promotedSeq: 3 });
+  expect(positions(d)).toEqual([0, 1, 2, 3]);
+  expect(d.liveOrdinals("8")).toEqual([0, 1, 2, 3]);
+});
+
+test("4C (3) bundles on different papers apply back to back, with no publication between them", async () => {
+  const d = deployment();
+  await paperAt(d, "9");
+  await paperAt(d, "8");
+  expect(await promoteRows(bundle("9", [A, B, C], D), d.client, d.client, "s")).toMatchObject({ expectedSeq: 1, promotedSeq: 2 });
+  expect(await promoteRows(bundle("8", [A, B, C], X), d.client, d.client, "s")).toMatchObject({ expectedSeq: 2, promotedSeq: 3 });
+  expect(positions(d)).toEqual([0, 1, 2, 3]);
+  expect(d.liveOrdinals("8")).toEqual([0, 1, 2, 3]);
+});
+
+test("4C (3) a second bundle on the same paper lands only if it was placed on an edition that holds the first", async () => {
+  const d = deployment();
+  await paperAt(d, "9");
+  expect(await promoteRows(bundle("9", [A, B, C], D), d.client, d.client, "s")).toMatchObject({ expectedSeq: 1, promotedSeq: 2 });
+  // Placed on an edition that does not hold the first bundle's D: X would take D's position.
+  await expect(promoteRows(bundle("9", [A, B, C], X), d.client, d.client, "s")).rejects.toThrow(/paper 9 moved since the pinned edition.*re-materialize and replan/);
+  expect(positions(d)).toEqual([0, 1, 2, 3]);
+  expect(changesets(d).map(c => String(c.key)).filter(k => k.startsWith("cs-pool"))).toHaveLength(1);
+  // Placed on an edition that already contains it, the same bundle lands after D.
+  expect(await promoteRows(bundle("9", [A, B, C, D], X), d.client, d.client, "s")).toMatchObject({ expectedSeq: 2, promotedSeq: 3 });
+  expect(positions(d)).toEqual([0, 1, 2, 3, 4]);
+});
+
+test("4C (3) a row the plan supersedes must be as the pinned edition had it, and the lists that run across a kind are checked by position", () => {
+  const head = (key: string, ordinal: number, rev: string, group?: string) => ({ key, ordinal, rev, group });
+  const live = (kind: string, ...heads: ReturnType<typeof head>[]) => new Map([[kind, new Map(heads.map(h => [h.key, h]))]]);
+  const put = (kind: string, key: string, ordinal: number, group?: string) => ({ kind, key, op: "put" as const, ordinal, group, json: "{}" });
+  const assumed = { rows: { "entity\tp1": { ordinal: 4, rev: "r1", group: "paper" } }, scopes: [] };
+  // The edition had p1 at 4 with revision r1.
+  expect(placementRefusal({ rows: [put("entity", "p1", 4, "paper")], assumed }, live("entity", head("p1", 4, "r1", "paper")))).toBeUndefined();
+  expect(placementRefusal({ rows: [put("entity", "p1", 4, "paper")], assumed }, live("entity", head("p1", 4, "r2", "paper")))).toMatch(/entity p1 moved since the pinned edition \(p1 was changed or moved\)/);
+  expect(placementRefusal({ rows: [put("entity", "p1", 4, "paper")], assumed }, live("entity")))
+    .toMatch(/p1 is no longer live/);
+  // A new entity takes the next position of the whole list: another writer holding it is a collision, anywhere in the kind.
+  const append = { rows: [put("entity", "p2", 5, "paper")], assumed };
+  expect(placementRefusal(append, live("entity", head("p1", 4, "r1", "paper")))).toBeUndefined();
+  expect(placementRefusal(append, live("entity", head("p1", 4, "r1", "paper"), head("d9", 5, "x", "drug")))).toMatch(/d9 holds position 5, which the plan takes/);
+  // ... and a key the edition did not have is already live.
+  expect(placementRefusal(append, live("entity", head("p1", 4, "r1", "paper"), head("p2", 7, "x", "paper")))).toMatch(/p2 is now live, and the edition did not have it/);
+  // Rows of other papers or other groups are not looked at.
+  expect(placementRefusal(append, live("entity", head("p1", 4, "r1", "paper"), head("z", 9, "x", "drug")))).toBeUndefined();
+});
+
+// Whatever the bundle's read saw, a promotion that lands later changes the sequence, and the server will not apply a changeset bound to
+// a sequence the store has left. Three moments: before the changeset opens, after it is staged, and after the client's own last check.
+test("4C (3) bundle promotion: a writer landing after the live read applies none of the bundle's rows", async () => {
+  const keyOf = (d: ReturnType<typeof deployment>) => changesets(d).map(c => String(c.key)).find(k => k.startsWith("cs-pool"));
+  // Before open: the client's early check refuses, and no changeset of the bundle's exists.
+  let d = deployment();
+  await paperAt(d, "9");
+  let view = between("tip", d, () => moves(d, "cs-other-1", "9", A, B, C, X), 3);
+  await expect(promoteRows(bundle("9", [A, B, C], D), view, view, "s")).rejects.toThrow(/planned at promotion sequence 1 and the store is at 2.*changeset key cs-pool-901-\d+-[0-9a-f]{8}: no record was opened; no evidence rows applied by this bundle/);
+  expect(changesets(d).map(c => c.key)).toEqual(["cs-other-1"]);
+  expect(positions(d)).toEqual([0, 1, 2, 3]);
+  // Between the early check and open: the bundle is opened and staged, and the client's check before promotion refuses it.
+  d = deployment();
+  await paperAt(d, "9");
+  view = between("open", d, () => moves(d, "cs-other-2", "9", A, B, C, X));
+  await expect(promoteRows(bundle("9", [A, B, C], D), view, view, "s")).rejects.toThrow(/Not promoted: Refusing to promote the bundle: it was planned at sequence 1.*store is at 2.*changeset key cs-pool-901-\d+-[0-9a-f]{8}: the record is sealed; no evidence rows applied by this bundle/);
+  expect(changesets(d).find(c => c.key === keyOf(d))).toMatchObject({ state: "sealed" });
+  expect(liveKeys(d, "9")).not.toContain(paper("9", A, B, C, D)[3].key);
+  // After the client's last check, immediately before the promotion mutation: the server conflicts the changeset.
+  d = deployment();
+  await paperAt(d, "9");
+  view = between("promote", d, () => moves(d, "cs-other-3", "9", A, B, C, X));
+  await expect(promoteRows(bundle("9", [A, B, C], D), view, view, "s")).rejects.toThrow(/Promotion conflicted.*changeset key cs-pool-901-\d+-[0-9a-f]{8}: the record is conflicted; no evidence rows applied by this bundle/);
+  expect(changesets(d).find(c => c.key === keyOf(d))).toMatchObject({ state: "conflicted" });
+  expect(positions(d)).toEqual([0, 1, 2, 3]);
+  expect(liveKeys(d, "9")).not.toContain(paper("9", A, B, C, D)[3].key);
+  // A rollback of the publication pointer since the read is refused too: the sequence is the same, the pointer is not.
+  d = deployment();
+  await paperAt(d, "9");
+  let tips = 0;
+  const rolledBack = (async (name: string, args: Record<string, unknown>) =>
+    name === "tip" && ++tips >= 4 ? { seq: 1, published: 0, inFlight: null } : d.client(name, args)) as unknown as RpcClient;
+  await expect(promoteRows(bundle("9", [A, B, C], D), rolledBack, rolledBack, "s")).rejects.toThrow(/Not promoted: Refusing to promote the bundle: it was planned at sequence 1 \(published null\).*published 0/);
+  expect(liveKeys(d, "9")).toHaveLength(3);
+});
+
+// The production planner and the guard together, over an edition, as the CLI runs them. A paper's unnamed results are stored under keys the
+// allocator derives from their content (`~hash`, and `.2` for a repeated identity), so the pinned edition's keys must come from the same
+// allocation over the whole ordered paper, not from the results' ids.
+const loaded = (b: Record<string, unknown>) => ({ format: "onco-pool-bundle-v1", pool: "901", wave: "w", file: "pool-901.json", ...b }) as unknown as Parameters<typeof planPromotion>[1][number];
+const edition = (papers: Record<string, Record<string, unknown>[]>): Edition => ({
+  entities: Object.keys(papers).map(pmid => ({ id: `paper-${pmid}`, kind: "paper", pmid, title: "T", name: "T", tldr: "t", summary: "s", asOf: "2026-01-01", journal: "J", year: 2026, authors: "A", paperType: "rct", whatItMeans: "w" })) as unknown as Edition["entities"],
+  paperResults: papers as unknown as Edition["paperResults"],
+  graph: { slices: [], cohortProtocols: [] },
+});
+// A deployment that holds exactly an edition's papers: the results under the keys the allocator gives them, and each paper's entity at the
+// revision the planner computes for it.
+async function seedEdition(d: ReturnType<typeof deployment>, ed: Edition) {
+  for (const [pmid, results] of Object.entries(ed.paperResults)) {
+    const keys = contentResultKeys(pmid, results as unknown as Record<string, unknown>[]);
+    for (const [i, r] of results.entries()) await d.seed(pmid, i, keys[i], r as unknown as Record<string, unknown>);
+  }
+  const probe = planPromotion(ed, [loaded({ paperResults: Object.fromEntries(Object.keys(ed.paperResults).map(p => [p, [{ ...pr("PROBE"), id: `${p}-probe` }]])) })]);
+  for (const [i, e] of ed.entities.entries()) await d.seedHead("entity", e.id, e.kind, i, probe.assumed!.rows["entity\t" + e.id].rev, e.id);
+}
+const A2 = pr("OS", { groups: [{ group: "A", numerator: 5, denominator: 12 }] });
+
+test("4C (3) a paper with unnamed results, mixed and repeated, is placed against under the keys the store gives them", async () => {
+  const ed = edition({ "7": [A, A2, B] });
+  const keys = contentResultKeys("7", [A, A2, B]);
+  expect(keys[1]).toBe(keys[0] + ".2");
+  expect(keys[2]).toMatch(/^7\/~[0-9a-f]{12}$/);
+  const d = deployment();
+  await seedEdition(d, ed);
+  const plan = planPromotion(ed, [loaded({ paperResults: { "7": [{ ...pr("ORR"), id: "7-new" }] } })]);
+  expect(plan.problems).toEqual([]);
+  expect(plan.assumed!.scopes[0].keys).toEqual({ [keys[0]]: expect.anything(), [keys[1]]: expect.anything(), [keys[2]]: expect.anything() });
+  expect(await promoteRows(plan, d.client, d.client, "s")).toMatchObject({ expectedSeq: 1, promotedSeq: 2 });
+  expect(liveKeys(d, "7").sort()).toEqual([...keys, "7/7-new"].sort());
+  // The same plan against a paper that lost a repeated sibling is refused, naming the paper.
+  const e = deployment();
+  await seedEdition(e, edition({ "7": [A, B] }));
+  await expect(promoteRows(plan, e.client, e.client, "s")).rejects.toThrow(/paper 7 moved since the pinned edition/);
+  // A paper still keyed by position (`@N`) cannot be placed against: refuse with that said, not with a missing key.
+  const f = deployment();
+  for (const [i, body] of [A, A2, B].entries()) await f.seed("7", i, `7/@${i}`, body);
+  await f.seedHead("entity", "paper-7", "paper", 0, plan.assumed!.rows["entity\tpaper-7"].rev, "paper-7");
+  await expect(promoteRows(plan, f.client, f.client, "s")).rejects.toThrow(/paper 7 still holds legacy position-keyed \(@N\) rows.*rekey it with an edition-aware writer first/);
+});
+
+test("4C (3) a result id names one result in the whole graph: two papers cannot take it, from one pin or in one invocation", async () => {
+  const ed = edition({ "5": [A], "4": [B] });
+  const shared = (pmid: string) => loaded({ pool: pmid, paperResults: { [pmid]: [{ ...pr("ORR"), id: "shared" }] } });
+  const d = deployment();
+  await seedEdition(d, ed);
+  // Two bundles planned from the same pin: the second sees the first's head and refuses before it opens anything.
+  const first = planPromotion(ed, [shared("5")]);
+  const second = planPromotion(ed, [shared("4")]);
+  expect(await promoteRows(first, d.client, d.client, "s")).toMatchObject({ promotedSeq: 2 });
+  await expect(promoteRows(second, d.client, d.client, "s")).rejects.toThrow(/result id shared is already used by 5\/shared.*a result id names one result in the whole graph/);
+  expect(changesets(d).map(c => String(c.key)).filter(k => k.startsWith("cs-pool"))).toHaveLength(1);
+  expect(liveKeys(d, "4")).not.toContain("4/shared");
+  // One invocation with both: the planner says so, and so does the guard if it is handed such a plan.
+  const both = planPromotion(ed, [shared("5"), shared("4")]);
+  expect(both.problems.join()).toContain("Result id shared is written to two papers (5/shared and 4/shared)");
+  const e = deployment();
+  await seedEdition(e, ed);
+  await expect(promoteRows({ ...both, problems: [] }, e.client, e.client, "s")).rejects.toThrow(/result id shared is already used by 5\/shared/);
+  // Ids are scoped by kind: a binding of that result, in another kind, is not a second owner.
+  const kinds = { assumed: { rows: {}, scopes: [] }, rows: [
+    { kind: "paper-result", key: "5/r1", op: "put" as const, ordinal: 1, group: "5", graphId: "r1", json: "{}" },
+    { kind: "binding", key: "s/r1", op: "put" as const, ordinal: 0, group: "s", graphId: "r1", json: "{}" },
+  ] };
+  expect(placementRefusal(kinds, new Map())).toBeUndefined();
+});
+
+// The owner's recorded field order (`_editionOrder`) is computed from the bodies of everything it covers. A result changed in place,
+// at the same key and position, makes the order the next bundle would write stale.
+test("4C (3) a result corrected in place by plan-pool, then a bundle appending from the earlier edition, is refused", async () => {
+  const u = { ...pr("OS"), id: "u" }, y = { ...pr("PFS"), id: "y" }, v = { ...pr("ORR"), id: "v" };
+  const ed = edition({ "8": [u, y] });
+  const d = deployment();
+  await seedEdition(d, ed);
+  const stale = planPromotion(ed, [loaded({ paperResults: { "8": [v] } })]);
+  // The correction goes through the routine plan-pool path: one row changes at its own position, and no owner is rewritten.
+  const corrected = { ...u, source: { ...u.source, location: "Table 2" } };
+  const planned = await planPool(d.client, [{ kind: "paper-result", key: "8/u", op: "put", group: "8", ordinal: 0, graphId: "u", json: canonical(corrected) } as Row]);
+  expect(await land(d.client, "cs-correction", planned.rows, planned.expectedSeq)).toMatchObject({ ok: true });
+  await expect(promoteRows(stale, d.client, d.client, "s")).rejects.toThrow(/paper 8 moved since the pinned edition \(8\/u was changed or moved/);
+  expect(liveKeys(d, "8").sort()).toEqual(["8/u", "8/y"]);
+  expect(changesets(d).map(c => String(c.key)).filter(k => k.startsWith("cs-pool"))).toEqual([]);
+  // Even placed on an edition that holds the correction, the paper's entity row still records the field order from before it: the guard
+  // refuses rather than write over it, until an edition-aware writer rewrites the owner (see Known limits in STORAGE.md).
+  const current = planPromotion(edition({ "8": [corrected, y] }), [loaded({ paperResults: { "8": [v] } })]);
+  await expect(promoteRows(current, d.client, d.client, "s")).rejects.toThrow(/entity paper-8 moved since the pinned edition/);
+  expect(liveKeys(d, "8").sort()).toEqual(["8/u", "8/y"]);
+});
+
+test("4C (3) an entity-only bundle on a paper compares that paper's results too", async () => {
+  const u = { ...pr("OS"), id: "u" }, y = { ...pr("PFS"), id: "y" };
+  const ed = edition({ "8": [u, y] });
+  const d = deployment();
+  await seedEdition(d, ed);
+  const entityOnly = (e: Edition) => planPromotion(e, [loaded({ entities: [{ ...e.entities[0], title: "Corrected title" }] })]);
+  const plan = entityOnly(ed);
+  // The scope is the paper's results, though the bundle writes none of them.
+  expect(plan.rows.map(r => r.kind)).toEqual(["entity"]);
+  expect(plan.assumed!.scopes.map(s => `${s.kind}:${s.group}`)).toEqual(["paper-result:8"]);
+  // A result corrected by plan-pool since the edition makes the order the owner would record stale: refuse, naming it.
+  const corrected = { ...u, source: { ...u.source, location: "Table 2" } };
+  const planned = await planPool(d.client, [{ kind: "paper-result", key: "8/u", op: "put", group: "8", ordinal: 0, graphId: "u", json: canonical(corrected) } as Row]);
+  expect(await land(d.client, "cs-correction", planned.rows, planned.expectedSeq)).toMatchObject({ ok: true });
+  await expect(promoteRows(plan, d.client, d.client, "s")).rejects.toThrow(/paper 8 moved since the pinned edition \(8\/u was changed or moved/);
+  // And on an untouched paper it lands.
+  const e = deployment();
+  await seedEdition(e, ed);
+  expect(await promoteRows(plan, e.client, e.client, "s")).toMatchObject({ promotedSeq: 2 });
+});
+
+test("4C (3) plan-pool refuses a plan that adds a result, and lets a value-only correction through", async () => {
+  const d = deployment();
+  await paperAt(d, "9");
+  const added = await planPool(d.client, [{ kind: "paper-result", key: "9/g", op: "put", group: "9", ordinal: 0, graphId: "g", json: canonical(pr("ORR", { id: "g" })) } as Row]);
+  expect(() => refuseAdditions(added.rows)).toThrow(/Refusing plan-pool: 1 row\(s\) would add a result to a paper \(first: 9\/g\).*Stale edition field order.*pool bundle.*Nothing was staged or promoted/);
+  // A correction of a named result the paper already holds keeps its key and position, and reconstructs.
+  const named = pr("ORR", { id: "g" });
+  await d.seed("9", 3, "9/g", named);
+  const corrected = await planPool(d.client, [{ kind: "paper-result", key: "9/g", op: "put", group: "9", ordinal: 3, graphId: "g", json: canonical({ ...named, population: "Study, corrected" }) } as Row]);
+  expect(corrected.rows[0].expectedHeadRev).toBeTruthy();
+  expect(() => refuseAdditions(corrected.rows)).not.toThrow();
+  // The same result, once it is on the store, is no longer an addition.
+  const again = await planPool(d.client, [{ kind: "paper-result", key: "9/g", op: "put", group: "9", ordinal: 3, graphId: "g", json: canonical(named) } as Row]);
+  expect(() => refuseAdditions(again.rows)).not.toThrow();
+});
+
+test("4C (3) a slice's order covers all of its collections, and a superseded head must keep its group and graph id", () => {
+  const live = (...heads: { kind: string; key: string; ordinal: number; rev: string; group?: string; graphId?: string }[]) => {
+    const out = new Map<string, Map<string, (typeof heads)[number]>>();
+    for (const h of heads) (out.get(h.kind) ?? out.set(h.kind, new Map()).get(h.kind)!).set(h.key, h);
+    return out;
+  };
+  const slice = { kind: "slice", key: "s", op: "put" as const, ordinal: 0, json: "{}" };
+  // Rewriting slice `s` covers its decisions too, though the bundle writes none: one of them edited in place refuses.
+  const assumed = { rows: { "slice\ts": { ordinal: 0, rev: "sl" } }, scopes: [{ kind: "decision-model", group: "s", keys: { "s/d1": { ordinal: 0, rev: "r1" } } }] };
+  const sameLive = live({ kind: "slice", key: "s", ordinal: 0, rev: "sl" }, { kind: "decision-model", key: "s/d1", ordinal: 0, rev: "r1", group: "s" });
+  expect(placementRefusal({ rows: [slice], assumed }, sameLive)).toBeUndefined();
+  const edited = live({ kind: "slice", key: "s", ordinal: 0, rev: "sl" }, { kind: "decision-model", key: "s/d1", ordinal: 0, rev: "r2", group: "s" });
+  expect(placementRefusal({ rows: [slice], assumed }, edited)).toMatch(/decision-model rows of slice s moved since the pinned edition \(s\/d1 was changed or moved/);
+  // A superseded head with another group or graph id is another row.
+  const row = { kind: "binding", key: "s/r", op: "put" as const, ordinal: 0, group: "s", graphId: "r", json: "{}" };
+  const seen = { rows: { "binding\ts/r": { ordinal: 0, rev: "b", group: "s", graphId: "r" } }, scopes: [] };
+  expect(placementRefusal({ rows: [row], assumed: seen }, live({ kind: "binding", key: "s/r", ordinal: 0, rev: "b", group: "s", graphId: "r" }))).toBeUndefined();
+  expect(placementRefusal({ rows: [row], assumed: seen }, live({ kind: "binding", key: "s/r", ordinal: 0, rev: "b", group: "other", graphId: "r" }))).toMatch(/was changed or moved/);
+  expect(placementRefusal({ rows: [row], assumed: seen }, live({ kind: "binding", key: "s/r", ordinal: 0, rev: "b", group: "s", graphId: "z" }))).toMatch(/was changed or moved/);
+});
+
+test("4C (3) the generated changeset key stays inside the server's grammar for any number of pools", () => {
+  const grammar = /^cs-[a-z0-9][a-z0-9.-]{0,95}$/;
+  const pools = (n: number) => Array.from({ length: n }, (_, i) => String(901 + i));
+  for (const n of [1, 17, 18, 40]) {
+    const key = poolChangesetKey(pools(n), 1797889323692, "9bf8e209-0000");
+    expect(key.length).toBeLessThanOrEqual(99);
+    expect(key).toMatch(grammar);
+    expect(key.endsWith("-1797889323692-9bf8e209")).toBeTrue();
+  }
+  expect(poolChangesetKey(pools(17), 1797889323692, "9bf8e209")).toContain("901-902-903");
+  // Anything else in a pool name is sanitized, and an empty name still gives a key.
+  expect(poolChangesetKey(["Pool_A/9", "ÅÅ"], 1, "abcdef01")).toMatch(grammar);
+  expect(poolChangesetKey([""], 1, "abcdef01")).toBe("cs-pool-x-1-abcdef01");
+});
+
+test("4C (3) the bundle command says which state the receipt is in: refused while staging, sealed and blocked, or conflicted", async () => {
+  // Refused while staging: the body is not a paper result, the deployment refuses it, and the record is left open.
+  let d = deployment();
+  await paperAt(d, "9");
+  const bad = { ...bundle("9", [A, B, C], D), rows: [{ kind: "paper-result", key: "9/bad", op: "put", group: "9", ordinal: 3, json: canonical({ bogus: 1 }) }] } as unknown as Parameters<typeof promoteRows>[0];
+  await expect(promoteRows(bad, d.client, d.client, "s")).rejects.toThrow(/Refused while staging.*changeset key cs-pool-901-\d+-[0-9a-f]{8}: the record is open; no evidence rows applied by this bundle/);
+  // Blocked: another promotion started after the client's last check. The bundle is sealed and waiting, not conflicted.
+  d = deployment();
+  await paperAt(d, "9");
+  const blocked = between("promote", d, async () => { d.store.tables.sequences[0].inFlight = "cs-big"; });
+  await expect(promoteRows(bundle("9", [A, B, C], D), blocked, blocked, "s")).rejects.toThrow(/Promotion blocked by "cs-big": the bundle is waiting, not conflicted \(changeset key cs-pool-901-\d+-[0-9a-f]{8}: the record is sealed/);
+  expect(changesets(d).find(c => String(c.key).startsWith("cs-pool"))).toMatchObject({ state: "sealed" });
+});
+
+test("4C (3) what to do after an apply: evidence advice only when the sequence advanced, site advice only for reviews", () => {
+  expect(followUp({ promotedSeq: 7, changeset: "cs-pool-901-1" }).join("\n")).toMatch(/Evidence promoted at sequence 7.*not published.*different paper.*same paper must be placed against an edition that already holds this one/);
+  expect(followUp({ promotedSeq: 7, changeset: "cs-pool-901-1" }).join("\n")).not.toContain("site lock");
+  expect(followUp({ changeset: "cs-pool-901-1", unchangedRows: 2 }).join("\n")).not.toContain("Evidence promoted");
+  expect(followUp({ reviews: { inserted: 1 } }).join("\n")).toContain("site-materialize.ts");
+});
+
+test("4C (4) promote-all (C1) opens bound to the sequence it read, and a promotion between its plan and its apply refuses it", async () => {
+  const rows = paper("9", A, B, C).map(r => ({ ...r, ordinal: r.ordinal as number, rev: r.rev! })) as Parameters<typeof cutoverPromote>[1];
+  // An empty deployment (the cutover rehearsal): bound to zero.
+  let d = deployment();
+  expect(await cutoverPromote(d.client, rows, "abc")).toMatchObject({ seq: 1, expected: null });
+  expect(changesets(d)[0]).toMatchObject({ author: "edition-cutover", expectedSeq: 0, state: "promoted" });
+  // A populated one is bound to its own sequence, and another writer's promotion after the changeset is staged conflicts it.
+  d = deployment();
+  await paperAt(d, "9");
+  let raced = false;
+  const racing = (async (name: string, args: unknown) => {
+    if (name === "seal" && !raced) {
+      raced = true;
+      await moves(d, "cs-other", "9", A, B, C, X);
+    }
+    return d.client(name, args as Record<string, unknown>);
+  }) as unknown as RpcClient;
+  await expect(cutoverPromote(racing, rows.slice(0, 2), "abc")).rejects.toThrow(/Promotion refused/);
+  expect(changesets(d).find(c => c.author === "edition-cutover")).toMatchObject({ expectedSeq: 1, state: "conflicted" });
+  expect(positions(d)).toEqual([0, 1, 2, 3]);
+  // A promotion while the plan is read: refused before anything is opened.
+  d = deployment();
+  await paperAt(d, "9");
+  let lives = 0;
+  const reading = (async (name: string, args: unknown) => {
+    if (name === "live" && ++lives === 2) await moves(d, "cs-other", "9", A, B, C, X);
+    return d.client(name, args as Record<string, unknown>);
+  }) as unknown as RpcClient;
+  await expect(cutoverPromote(reading, rows, "abc")).rejects.toThrow(/moved while it was read \(seq 1 -> 2/);
+  expect(changesets(d).map(c => c.key)).toEqual(["cs-other"]);
+});
+
+test("4C: confirmBasis passes at rest and names what moved", async () => {
+  const d = deployment();
+  await paperAt(d, "9");
+  await confirmBasis(d.client, { seq: 1, published: null }, "do it");
+  await expect(confirmBasis(d.client, { seq: 0, published: null }, "do it")).rejects.toThrow(/Refusing to do it: it was planned at sequence 0/);
 });

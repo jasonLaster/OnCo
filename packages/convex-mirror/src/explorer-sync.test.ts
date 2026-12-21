@@ -91,6 +91,7 @@ describe("evidence diffShadow", () => {
     const rev = sha256Hex("{}");
     const client: RpcClient = async <T,>(op: string, args: Record<string, unknown> = {}): Promise<T> => {
       calls.push({ op, args });
+      if (op === "tip") return { seq: 7, published: 7, inFlight: null } as T;
       if (op === "open") return { created: true, state: "open" } as T;
       if (op === "stage") {
         const rows = args.rows as Array<Record<string, unknown>>;
@@ -102,9 +103,11 @@ describe("evidence diffShadow", () => {
       throw new Error(`Unexpected op ${op}`);
     };
     const row: EvidenceRow = { kind: "slice", key: "melanoma-io", op: "put", ordinal: 0, rev, json: "{}", expectedHeadRev: null };
-    const staged = await stageChangeset(client, "cs-test-1", [row], "abc1234");
+    const staged = await stageChangeset(client, "cs-test-1", [row], "abc1234", undefined, 7);
     expect(staged.state).toBe("sealed");
     expect(calls.find(c => c.op === "seal")?.args).toEqual({ changeset: "cs-test-1", rows: 1 });
+    // The changeset is opened bound to the sequence the plan was read at.
+    expect(calls.find(c => c.op === "open")?.args).toMatchObject({ key: "cs-test-1", expectedSeq: 7 });
 
     const promoted = await promoteChangeset(client, "cs-test-1", 500);
     expect(promoted.seq).toBe(1);

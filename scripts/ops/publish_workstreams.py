@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "packages/convex-explorer/src/ops/workstreams.generated.ts"
 PREFIX = "export const snapshot = "
 PUBLIC = ("schema", "translation", "ingestion", "evals", "reasoning",
-          "explorer", "marketing", "research", "ops")
+          "explorer", "marketing", "research", "ops", "schema4")
 STATES = dict(run="running", idle="idle", snooze="snoozed", done="done")
 PRIVATE = re.compile(
     r"t3code:|t3-thread|/Users/|mcp:|webhook|quota|diana|obsidian|other projects|"
@@ -48,6 +48,7 @@ def basis(item):
     if "weakest-flagged claims" in text and " h," in text:
         return "Review sample: " + text.split(": read ")[1].split(" h,")[0] + " h)."
     for start, end in [("Measured 65 pools", "resumes."),
+                       ("Estimate 0.4 h =", "rebase and landing."),
                        ("Estimate unchanged", "a further one."),
                        ("Estimate, not measured", "quality assurance"),
                        ("No measured final reconciliation", "queue."),
@@ -70,7 +71,7 @@ def build(home):
     for key in PUBLIC:
         w, report = rows[key], prd[key]
         path = portfolio / "milestones" / (key+".json")
-        plan = json.loads(path.read_text()) if key in PUBLIC[:3] else {}
+        plan = json.loads(path.read_text()) if key in ("schema", "translation", "ingestion") else {}
         milestones = {m["id"]: m for m in plan.get("milestones", [])}
         unit = plan.get("unit", "wall-clock hours")
         goals, linked = [], {}
@@ -87,7 +88,7 @@ def build(home):
         if key == "ops" and "Without a manager, workstreams stall" in problem:
             problem = "Without a manager, workstreams stall and nobody can see where things stand."
         exclusions = [s.split(": held at")[0].replace("takes quota from", "takes resources from")
-                      for s in report["nonGoals"] if "snooze" not in s]
+                      for s in report["nonGoals"] if "snooze" not in s and not (key == "schema4" and s.startswith("Spending "))]
         facts = [dict(label=k, value=v, date=source["asOf"].split()[0])
                  for k, v in w["facts"] if k not in ("Next", "Active slices") and not PRIVATE.search(k+" "+v)]
         result.append(dict(name=w["name"], priority=w["priority"], state=STATES[states[key]],

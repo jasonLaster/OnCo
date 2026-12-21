@@ -1,11 +1,11 @@
-/** Run from the repository root with bun run packages/convex-mirror/src/edition-cutover.ts.
- * promote-all is the Git bootstrap. Materialization only needs the /evidence exporter scope.
+/** Run from the repository root with npx tsx packages/convex-mirror/src/edition-cutover.ts <command>.
+ * promote-all is the Git bootstrap and must run on Node, not Bun (revision-runtime.ts).
+ * Materialization only needs the /evidence exporter scope.
  */
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { mkdirSync, renameSync, writeFileSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual, parseArgs } from "node:util";
 import { deflateRawSync, inflateRawSync } from "node:zlib";
 import type { RawGraph } from "../../../scripts/convex/phase3-lib";
@@ -15,6 +15,7 @@ import { contentResultKeys } from "./result-key";
 import { COLLECTIONS } from "../convex/lib/collections.js";
 import { byteBatches, createPublicQueryClient, createRpcClient, DEFAULT_PUBLIC_CONVEX_URL, loadConfig, mapPool, REPO_ROOT, sha256Hex, type RpcClient } from "./client";
 import { EDITION_FORMAT, EVIDENCE_KINDS, fetchLiveHeads, type EditionSummary, type EvidenceKind, type LiveHead } from "./evidence";
+import { assertRevisionRuntime, isEntryPoint } from "./revision-runtime";
 
 const kinds = ["entity", ...EVIDENCE_KINDS].sort();
 type Row = LiveHead & { kind: EvidenceKind | "entity"; json: string; ordinal: number };
@@ -40,6 +41,15 @@ export function fieldOrder(value: unknown) {
   }
   visit(value);
   return deflateRawSync(JSON.stringify(negativeZeros.length ? { lists, negativeZeros } : lists)).toString("base64");
+}
+
+/**
+ * The body of a slice's registry row. The edition writer (`rowsFromGit`) and the Explorer sync both build the slice
+ * revision from this, so the Explorer index revision is the head revision. Pass the slice exactly as authored: keys
+ * whose value is explicitly undefined are part of the recorded field order, and a JSON round trip would drop them.
+ */
+export function sliceEvidenceBody(slice: Record<string, unknown[]>) {
+  return { collections: Object.keys(slice), _editionOrder: fieldOrder(slice) };
 }
 
 export function restoreOrder<T>(value: T, order: string): T {
@@ -107,7 +117,7 @@ export function rowsFromGit({ entities, paperResults, reasoning, cohortProtocols
   }
   const slices = reasoning.namedSlices as unknown as RawGraph["slices"];
   slices.forEach(([name, slice], i) => {
-    add("slice", name, i, { collections: Object.keys(slice), _editionOrder: fieldOrder(slice) });
+    add("slice", name, i, sliceEvidenceBody(slice));
     for (const [collection, members] of Object.entries(slice)) {
       if (!Object.hasOwn(COLLECTIONS, collection)) throw Error("Unknown collection " + collection);
       const kind = COLLECTIONS[collection as keyof typeof COLLECTIONS] as EvidenceKind;
@@ -140,6 +150,18 @@ export async function promote(client: RpcClient, rows: Row[], commit: string) {
   for (const [kind, heads] of live) for (const [key, old] of heads) {
     dirty.push({ kind, key, op: "retire", expectedHeadRev: old.rev });
   }
+  // The plan above is read from live heads in pages, not one snapshot. It is a proposal against the sequence read first, and
+  // it is refused here if the store moved while it was read (a promotion, or a publication or rollback), so it never names
+  // a sequence it did not read. Promotion then lands it only while the store is still at that sequence.
+  if (!tip.inFlight) {
+    const end = await client<Tip>("tip");
+    if (end.inFlight || end.seq !== tip.seq || end.published !== tip.published) {
+      throw Error(
+        `Refusing the plan: the evidence graph moved while it was read (seq ${tip.seq} -> ${end.seq}, published ${tip.published} -> ${end.published}` +
+          `${end.inFlight ? `, ${end.inFlight} in flight` : ""}). Nothing was written.`,
+      );
+    }
+  }
   // The timestamp identifies when this edition cut began, even on a later export.
   const key = "cs-edition-" + Date.now() + "-" + randomUUID();
   let seq = tip.seq;
@@ -149,7 +171,9 @@ export async function promote(client: RpcClient, rows: Row[], commit: string) {
       const current = await client<{schemaGitSha: string}>("changeset", { key: changeset });
       if (!changeset.startsWith("cs-edition-") || current.schemaGitSha !== commit) throw Error("Busy: " + changeset);
     } else {
-      await client("open", { key, author: "edition-cutover", schemaGitSha: commit });
+      // Bound to the sequence the plan was read at: the empty deployment of a rehearsal reads 0, and any other writer's promotion
+      // since then conflicts the whole changeset before a row is written.
+      await client("open", { key, author: "edition-cutover", schemaGitSha: commit, expectedSeq: tip.seq });
       const batches = byteBatches(dirty, 400, 1024 * 1024);
       console.log("Staging", dirty.length, "changes in", batches.length, "batches", key);
       for (const [i, batch] of batches.entries()) {
@@ -241,6 +265,7 @@ export async function exportSequence(client: RpcClient, seq: number, desired?: R
 }
 
 async function promoteAll(client: RpcClient) {
+  assertRevisionRuntime("promote-all");
   const head = () => execFileSync("git", ["rev-parse", "HEAD"], { cwd: REPO_ROOT, encoding: "utf8" }).trim();
   const commit = head();
   const rows = rowsFromGit(await gitCorpus());
@@ -248,6 +273,12 @@ async function promoteAll(client: RpcClient) {
   const { seq, expected } = await promote(client, rows, commit);
   const { summary, records } = await exportSequence(client, seq, rows);
   reconstruct(records); // Never publish an edition that the reader cannot assemble.
+  // The edition about to be published is the one this run produced, and it is still the newest: another promotion since
+  // would leave the pointer on an older edition than the heads.
+  const now = await client<Tip>("tip");
+  if (now.inFlight || now.seq !== seq) {
+    throw Error(`Refusing to publish: the committed sequence is ${now.seq}${now.inFlight ? ` with ${now.inFlight} in flight` : ""}, not ${seq} where this run left it. Nothing was published.`);
+  }
   await client("record", summary);
   const result = await client<{ok: boolean}>("publish", { seq, expected, manifestSha256: summary.manifestSha256 });
   if (!result.ok) throw Error("Publication refused: " + JSON.stringify(result));
@@ -417,6 +448,7 @@ async function main() {
     return verifyParity(resolve(values.dir));
   }
   if (cmd === "promote-all") {
+    assertRevisionRuntime("promote-all");
     const cfg = loadConfig(values.config);
     const client = createRpcClient(cfg.site, cfg.token, "/evidence", { allowRemote: values["allow-remote"] });
     return promoteAll(client);
@@ -435,8 +467,7 @@ async function main() {
   return materialize(client, seq, values.out, Boolean(values["write-lock"]), Boolean(values.force));
 }
 
-const isMain = import.meta.main || (Boolean(process.argv[1]) && resolve(process.argv[1]) === fileURLToPath(import.meta.url));
-if (isMain) main().then(result => console.log(JSON.stringify(result, null, 2))).catch(error => {
+if (isEntryPoint(import.meta)) main().then(result => console.log(JSON.stringify(result, null, 2))).catch(error => {
   console.error(error);
   process.exitCode = 1;
 });

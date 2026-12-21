@@ -321,18 +321,20 @@ test("stage omits rev, checks the server, seals by count, and skips empty plans"
   const sent: unknown[] = [];
   const client = (async (op: string, args: object) => {
     sent.push([op, args]);
+    if (op === "tip") return { seq: 0, published: null, inFlight: null };
     return op === "stage"
       ? { ok: true, revs: [sha("{}")], inserted: 1, existing: 0, bodies: 1, reported: 0, checkMs: 0, cpuMs: 0 }
       : { state: "sealed" };
   }) as RpcClient;
   const r: Row = { kind: "claim", key: "k", op: "put", json: "{}", expectedHeadRev: null, rev: sha("{}") };
-  const plan = { key: "cs-x", author: "test", schemaGitSha: "0".repeat(40), rows: [r] };
+  const plan = { key: "cs-x", author: "test", schemaGitSha: "0".repeat(40), expectedSeq: 0, rows: [r] };
   expect((await stage(client, plan)).ok).toBeTrue();
-  expect(sent[1]).toEqual([
+  expect(sent[1]).toEqual(["open", { key: "cs-x", author: "test", schemaGitSha: "0".repeat(40), expectedSeq: 0 }]);
+  expect(sent[2]).toEqual([
     "stage",
     { changeset: "cs-x", rows: [{ kind: "claim", key: "k", op: "put", json: "{}", expectedHeadRev: null }] },
   ]);
-  expect(sent[2]).toEqual(["seal", { changeset: "cs-x", rows: 1 }]);
+  expect(sent[3]).toEqual(["seal", { changeset: "cs-x", rows: 1 }]);
   r.json = "[]";
   r.rev = sha("[]");
   await expect(stage(client, plan)).rejects.toThrow("the server");

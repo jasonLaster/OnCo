@@ -1632,3 +1632,45 @@ to fast-forward local `main` and PR 571 to `fork/main` and land this review delt
 8:00 PM PT.
 
 
+## Delta, 20 December 7:00 PM PT
+
+**8 of 9** curves were **ok** in the 6:00 PM to 7:00 PM PT hour (165 Modal jobs across 14 branches, $0.9861 est, 13
+failed), with **1 regression** (`Tokens per verified result` at **142,418** against the 109,876 active-hour median;
+first regressed hour, not 2 in a row). `Estimated Modal $` rose a second consecutive hour ($0.08 → $0.56 → $0.99) purely
+from higher job volume (7 → 85 → 165 jobs), while `Modal $ per job` fell a second hour ($0.0110 → $0.0065 → **$0.0060**),
+`Jobs over memory request` fell to **21.8%** (0 OOMs), and `Mean job wall seconds` fell to **66.7 s**.
+
+| Curve | 5 PM PT | 6 PM PT | Active-hour median | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| Estimated Modal $ | 0.56 | 0.99 | 0.51 | ok (volume; 2-hr total rise, rate fell) |
+| Modal $ per job | 0.0065 | 0.0060 | 0.0110 | ok (falling) |
+| Failed jobs $ | 0.005 | 0.067 | 0.029 | ok (11 Step 1 + 2 Step 2 gates) |
+| Failed share of Modal $ | 0.9% | 6.8% | 8.9% | ok |
+| CPU used of requested | 109.5% | 110.4% | 100.0% | ok |
+| Jobs over memory request | 23.5% | 21.8% | 33.3% | ok (18 typecheck + 18 gates; 0 OOMs) |
+| Mean job wall seconds | 71.6 | 66.7 | 90.6 | ok (falling) |
+| Tokens per verified result | 100,098 | 142,418 | 109,876 | regressed (1st hr; low-yield pools) |
+| Full-suite runs | 0 | 0 | 0 | at target |
+
+**Job & ledger breakdown.** Ten pools (`690–699`) landed on `main` with full ledger events (`234` verified results across
+9 pools with results; Pool `699` had 4 dispositions / 0 results). All 9 result-bearing pools carried both `usage` and
+`verification` blocks. The `Tokens per verified result` spike was driven by low-yield pools (`690`: 2 results, 1.07M
+tot/res; `694`: 11 results, 370K; `698`: 14 results, 317K), while larger pools stayed lean (`693`: 58 results, 60.5K;
+`697`: 55 results, 64.4K). Failed jobs (13/165, $0.0670) were 11 cheap Step 1 checks ($0.0343) plus 2 Step 2 `gates`
+failures (`t3/pool-693` $0.0191, `t3/pool-694` $0.0136; 0 `typecheck` failures).
+
+**Budget pace, feedback, and opportunities.** Estimated Sunday 20 December PT Modal spend reached **$10.53** across 1,540
+jobs (`typecheck` 188 jobs = $3.89 = 36.9%), above the $8 hold and $10 daily cap; the loop launches no Modal-heavy work
+until midnight PT. Hosted ops feedback is unchanged at 131 items (123 done, 4 in_progress, 3 open, 1 rejected; queue
+pending 0). Routing pools to Codex after the Monday 21 December 9:00 PM PT reset remains the largest token opportunity
+(~72.6M uncached tokens/week, 48.3% share); `@typescript/native-preview` (14–38 s, `fb-31e9b10077b2327be28c76ae`,
+awaiting owner) and stopping failed jobs ($23.24/week upper bound, 21.6% share) remain the largest Modal opportunities.
+
+**Branches and live build.** `fork/main` (`1d72b5ca9`) is **2 commits ahead, 0 behind** local `main` and PR 571
+(`fbf1b7d50`): `6162b9d6c` (one-question evals + paper-rag arm) and `1d72b5ca9` (72 remaining decision report narratives,
+77/77 authored; `product 0, data 69, neither 11`). `onco.jlast.io/build-id.txt` already serves HTTP 200 at `1d72b5ca9`.
+Coordinator is actively integrating Pools `700–703, 705–706` on top of `1d72b5ca9` and was asked to land this review
+delta. Next 2-hour live probe is due at 8:00 PM PT.
+
+
+

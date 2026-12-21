@@ -243,7 +243,11 @@ export function EvidenceApp({ initialUrl }: { initialUrl?: string } = {}) {
   const inspecting = Boolean(selectedRow);
   const showFullDossier = isClaims && inspecting && state.full;
   const showSplit = isClaims && inspecting && !state.full;
-  const wideBar = showSplit || route.view === "decisions" || route.view === "graph";
+  const wideBar =
+    showSplit ||
+    route.view === "decisions" ||
+    route.view === "graph" ||
+    (route.view === "entities" && !route.entityId);
   const entitiesState = parseEntitiesParams(url.searchParams);
 
   const backToLedgerHref = buildEvidenceUrl(url.searchParams, {

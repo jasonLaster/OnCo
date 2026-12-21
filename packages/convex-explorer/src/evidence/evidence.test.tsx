@@ -5,9 +5,20 @@ import { annotation } from "../annotations";
 import { ClaimsWalkthrough } from "./ClaimsWalkthrough";
 import { buildEntityGrid, buildPipelineRows } from "./landingModel";
 import { DecisionCard, UnifiedBindingCard, UnifiedCohortCard, parseDecisionModel } from "./Cards";
-import { EntityDirectoryRow, PayloadsLensView } from "./EntitiesDirectory";
+import { EntityDirectoryRow, EntityKindSidebar, PayloadsLensView, entityDirectoryQueryArgs } from "./EntitiesDirectory";
 import { EntityDossierContent, dedupeEdgesById } from "./EntityDossier";
-import { claimFilterForEntity, kindFromSlug, kindSlug, matchPayloadFamily, prevalenceMidpoint } from "./entityModel";
+import {
+  ENTITY_KINDS,
+  ENTITY_SIDEBAR_GROUPS,
+  claimFilterForEntity,
+  displayEntityTags,
+  kindDirectoryConfig,
+  kindFromSlug,
+  kindSlug,
+  matchPayloadFamily,
+  parseEntitiesParams,
+  prevalenceMidpoint,
+} from "./entityModel";
 import { AtlasBranch } from "./AtlasGraph";
 import { DecisionReport } from "./DecisionReport";
 import { buildClientDecisionReport, evaluateCardAgainstFilters } from "./decisionReportModel";
@@ -732,6 +743,113 @@ describe("Evidence reader rendering", () => {
     expect(trialRowHtml).toContain("/entities/trials/keynote-522");
     expect(trialRowHtml).toContain("Phase 3");
     expect(trialRowHtml).toContain("84 results");
+
+    // Sidebar covers every single one of the 21 corpus entity kinds plus Payloads with zero duplicates.
+    const sidebarKinds = ENTITY_SIDEBAR_GROUPS.flatMap(g => [...g.kinds]);
+    expect(new Set(sidebarKinds).size).toBe(ENTITY_KINDS.length + 1);
+    for (const meta of ENTITY_KINDS) {
+      expect(sidebarKinds).toContain(meta.kind);
+    }
+    expect(sidebarKinds).toContain("payloads");
+
+    const sidebarHtml = renderToStaticMarkup(
+      <EntityKindSidebar
+        stats={{
+          commit: "abc",
+          syncedAt: "2026-12-20T00:00:00Z",
+          editionSeq: 1,
+          editionManifestSha256: null,
+          editionContentSha256: null,
+          totalEntities: 27857,
+          totalEdges: 0,
+          totalEvidenceRows: 0,
+          totalPaperResults: 0,
+          totalClaims: 0,
+          totalDefeaters: 0,
+          totalBindings: 0,
+          totalCohorts: 0,
+          totalDecisionModels: 0,
+          totalSlices: 0,
+          totalConflicts: 0,
+          conflictPapers: 0,
+          fullTextPapers: 0,
+          entityCounts: [
+            { kind: "trial", count: 7285 },
+            { kind: "drug", count: 1770 },
+            { kind: "cancer", count: 476 },
+          ],
+          evidenceCounts: [],
+          slices: [],
+        }}
+        activeKind="drug"
+        mobileOpen={false}
+        onToggleMobile={() => {}}
+        onSelectKind={() => {}}
+      />,
+    );
+    expect(sidebarHtml).toContain("Core Clinical");
+    expect(sidebarHtml).toContain("Biology &amp; Tech");
+    expect(sidebarHtml).toContain("Literature &amp; Data");
+    expect(sidebarHtml).toContain("Field &amp; Direction");
+    expect(sidebarHtml).toContain('href="/entities/drugs"');
+    expect(sidebarHtml).toContain("1,770");
+    expect(sidebarHtml).toContain("7,285");
+    expect(sidebarHtml).toContain("ADC Payloads");
+
+    // Per-kind directory configs & query args
+    expect(kindDirectoryConfig("trial").defaultSort).toBe("results");
+    expect(kindDirectoryConfig("paper").defaultSort).toBe("results");
+    expect(kindDirectoryConfig("drug").defaultSort).toBe("edges");
+    expect(kindDirectoryConfig("cancer").defaultSort).toBe("edges");
+    expect(kindDirectoryConfig("year").defaultSort).toBe("year");
+
+    const parsedDrugParams = parseEntitiesParams(new URLSearchParams("status=approved&tag=generic&sort=edges"));
+    const drugQuery = entityDirectoryQueryArgs("drug", parsedDrugParams);
+    expect(drugQuery.isPayloads).toBe(false);
+    expect(drugQuery.listArgs).toMatchObject({
+      kind: "drug",
+      status: "approved",
+      tag: "generic",
+      sort: "edges",
+    });
+
+    const parsedTrialParams = parseEntitiesParams(new URLSearchParams("phase=3&results=1&full=1"));
+    const trialQuery = entityDirectoryQueryArgs("trial", parsedTrialParams);
+    expect(trialQuery.listArgs).toMatchObject({
+      kind: "trial",
+      phase: "3",
+      hasResults: true,
+      hasFullText: true,
+      sort: "results",
+    });
+
+    // Clean tag filtering strips internal ingestion tags
+    expect(displayEntityTags(["ctgov-ingest", "gap-fill", "adc-target", "kinase", "target"], "target")).toEqual([
+      "adc-target",
+      "kinase",
+    ]);
+
+    const drugRowHtml = renderToStaticMarkup(
+      <EntityDirectoryRow
+        showKind={false}
+        entity={{
+          entityId: "trastuzumab-deruxtecan",
+          kind: "drug",
+          name: "Trastuzumab deruxtecan (T-DXd)",
+          tldr: "HER2-directed ADC with DXd payload.",
+          status: "approved",
+          hasFullText: false,
+          resultCount: 0,
+          conflictCount: 0,
+          edgeCount: 184,
+          tags: ["ctgov-ingest", "nci-list", "frontier"],
+        }}
+      />,
+    );
+    expect(drugRowHtml).toContain("Approved");
+    expect(drugRowHtml).toContain("184 connections");
+    expect(drugRowHtml).toContain("NCI list");
+    expect(drugRowHtml).not.toContain("ctgov-ingest");
 
     const payloadsHtml = renderToStaticMarkup(
       <PayloadsLensView

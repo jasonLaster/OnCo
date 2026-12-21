@@ -292,21 +292,26 @@ export const searchEntities = query({
     q: v.optional(v.string()),
     kind: v.optional(v.string()),
     hasFullText: v.optional(v.boolean()),
+    hasResults: v.optional(v.boolean()),
     onlyConflicts: v.optional(v.boolean()),
     phase: v.optional(v.string()),
     paperType: v.optional(v.string()),
     status: v.optional(v.string()),
-    sort: v.optional(v.union(v.literal("name"), v.literal("results"), v.literal("conflicts"), v.literal("year"))),
+    tag: v.optional(v.string()),
+    sort: v.optional(
+      v.union(v.literal("name"), v.literal("results"), v.literal("conflicts"), v.literal("year"), v.literal("edges")),
+    ),
     cursor: v.optional(v.string()),
     entityIds: v.optional(v.array(v.string())),
     limit: v.optional(v.number()),
   },
   handler: async (
     ctx,
-    { q, kind, hasFullText, onlyConflicts, phase, paperType, status, sort, cursor, entityIds, limit },
+    { q, kind, hasFullText, hasResults, onlyConflicts, phase, paperType, status, tag, sort, cursor, entityIds, limit },
   ) => {
     const take = Math.min(Math.max(limit ?? 40, 1), 100);
     const text = (q ?? "").trim();
+    const cleanTag = (tag ?? "").trim();
 
     // Direct batch lookup by entityId (e.g. payload terms / pinned sets)
     if (entityIds && entityIds.length > 0) {
@@ -327,10 +332,12 @@ export const searchEntities = query({
 
     const matchesExtra = doc => {
       if (hasFullText !== undefined && doc.hasFullText !== hasFullText) return false;
+      if (hasResults && !(doc.resultCount > 0)) return false;
       if (onlyConflicts && !(doc.conflictCount > 0)) return false;
       if (phase && doc.phase !== phase) return false;
       if (paperType && doc.paperType !== paperType) return false;
       if (status && doc.status !== status) return false;
+      if (cleanTag && !(Array.isArray(doc.tags) && doc.tags.includes(cleanTag))) return false;
       return true;
     };
 
@@ -358,7 +365,7 @@ export const searchEntities = query({
         }
       }
 
-      const hasPostFilter = Boolean(onlyConflicts || phase || paperType || status);
+      const hasPostFilter = Boolean(onlyConflicts || hasResults || phase || paperType || status || cleanTag);
       const docs = await ctx.db
         .query("explorerEntities")
         .withSearchIndex("search_entities", sq => {
@@ -367,7 +374,7 @@ export const searchEntities = query({
           if (hasFullText !== undefined) builder = builder.eq("hasFullText", hasFullText);
           return builder;
         })
-        .take(hasPostFilter ? Math.min(take * 3, 200) : take);
+        .take(hasPostFilter ? Math.min(take * 4, 240) : take);
 
       const seen = new Set(exactHits.map(x => x.entityId));
       const merged = [...exactHits, ...docs.filter(d => !seen.has(d.entityId) && matchesExtra(d))].slice(0, take);
@@ -375,82 +382,142 @@ export const searchEntities = query({
     }
 
     const activeKind = kind || "cancer";
-    const order = sort ?? (activeKind === "paper" || activeKind === "trial" ? "results" : "name");
+    const defaultOrder =
+      activeKind === "paper" || activeKind === "trial"
+        ? "results"
+        : activeKind === "year"
+          ? "year"
+          : "edges";
+    const order = sort ?? defaultOrder;
 
-    let primary = "default";
-    let queryBuilder;
-    if (onlyConflicts) {
-      primary = "conflicts";
-      queryBuilder = ctx.db
-        .query("explorerEntities")
-        .withIndex("by_kind_conflicts", idx => idx.eq("kind", activeKind).gt("conflictCount", 0))
-        .order("desc");
-    } else if (phase) {
-      primary = "phase";
-      queryBuilder = ctx.db
-        .query("explorerEntities")
-        .withIndex("by_kind_phase_results", idx => idx.eq("kind", activeKind).eq("phase", phase))
-        .order("desc");
-    } else if (paperType) {
-      primary = "paperType";
-      queryBuilder = ctx.db
-        .query("explorerEntities")
-        .withIndex("by_kind_paper_type_results", idx => idx.eq("kind", activeKind).eq("paperType", paperType))
-        .order("desc");
-    } else if (status) {
-      primary = "status";
-      queryBuilder = ctx.db
-        .query("explorerEntities")
-        .withIndex("by_kind_status_results", idx => idx.eq("kind", activeKind).eq("status", status))
-        .order("desc");
-    } else if (hasFullText !== undefined) {
-      primary = "hasFullText";
-      queryBuilder = ctx.db
-        .query("explorerEntities")
-        .withIndex("by_kind_fulltext_results", idx => idx.eq("kind", activeKind).eq("hasFullText", hasFullText))
-        .order("desc");
-    } else if (order === "results") {
-      queryBuilder = ctx.db
-        .query("explorerEntities")
-        .withIndex("by_kind_results", idx => idx.eq("kind", activeKind))
-        .order("desc");
-    } else if (order === "conflicts") {
-      queryBuilder = ctx.db
-        .query("explorerEntities")
-        .withIndex("by_kind_conflicts", idx => idx.eq("kind", activeKind))
-        .order("desc");
+    const activeFilterCount =
+      (onlyConflicts ? 1 : 0) +
+      (hasResults ? 1 : 0) +
+      (hasFullText !== undefined ? 1 : 0) +
+      (phase ? 1 : 0) +
+      (paperType ? 1 : 0) +
+      (status ? 1 : 0) +
+      (cleanTag ? 1 : 0);
+
+    // Native single-index pagination fast path when no array/tag or cross-facet/sort filter is needed.
+    let directQuery = null;
+    if (activeFilterCount === 0) {
+      if (order === "results") {
+        directQuery = ctx.db.query("explorerEntities").withIndex("by_kind_results", idx => idx.eq("kind", activeKind)).order("desc");
+      } else if (order === "edges") {
+        directQuery = ctx.db.query("explorerEntities").withIndex("by_kind_edges", idx => idx.eq("kind", activeKind)).order("desc");
+      } else if (order === "conflicts") {
+        directQuery = ctx.db.query("explorerEntities").withIndex("by_kind_conflicts", idx => idx.eq("kind", activeKind)).order("desc");
+      } else if (order === "year") {
+        directQuery = ctx.db.query("explorerEntities").withIndex("by_kind_year", idx => idx.eq("kind", activeKind)).order("desc");
+      } else {
+        directQuery = ctx.db.query("explorerEntities").withIndex("by_kind_name", idx => idx.eq("kind", activeKind)).order("asc");
+      }
+    } else if (activeFilterCount === 1 && !cleanTag) {
+      if (onlyConflicts && (!sort || sort === "conflicts")) {
+        directQuery = ctx.db
+          .query("explorerEntities")
+          .withIndex("by_kind_conflicts", idx => idx.eq("kind", activeKind).gt("conflictCount", 0))
+          .order("desc");
+      } else if (phase && (!sort || sort === "results")) {
+        directQuery = ctx.db
+          .query("explorerEntities")
+          .withIndex("by_kind_phase_results", idx => idx.eq("kind", activeKind).eq("phase", phase))
+          .order("desc");
+      } else if (paperType && (!sort || sort === "results")) {
+        directQuery = ctx.db
+          .query("explorerEntities")
+          .withIndex("by_kind_paper_type_results", idx => idx.eq("kind", activeKind).eq("paperType", paperType))
+          .order("desc");
+      } else if (status && order === "edges") {
+        directQuery = ctx.db
+          .query("explorerEntities")
+          .withIndex("by_kind_status_edges", idx => idx.eq("kind", activeKind).eq("status", status))
+          .order("desc");
+      } else if (status && (!sort || sort === "results")) {
+        directQuery = ctx.db
+          .query("explorerEntities")
+          .withIndex("by_kind_status_results", idx => idx.eq("kind", activeKind).eq("status", status))
+          .order("desc");
+      } else if (hasFullText !== undefined && (!sort || sort === "results")) {
+        directQuery = ctx.db
+          .query("explorerEntities")
+          .withIndex("by_kind_fulltext_results", idx => idx.eq("kind", activeKind).eq("hasFullText", hasFullText))
+          .order("desc");
+      } else if (hasResults && (!sort || sort === "results")) {
+        directQuery = ctx.db
+          .query("explorerEntities")
+          .withIndex("by_kind_results", idx => idx.eq("kind", activeKind).gt("resultCount", 0))
+          .order("desc");
+      }
+    }
+
+    if (directQuery && (!cursor || !cursor.startsWith("offset:"))) {
+      const result = await directQuery.paginate({ numItems: take, cursor: cursor ?? null });
+      return {
+        items: result.page.map(summaryOf),
+        mode: "browse",
+        continueCursor: result.isDone ? null : result.continueCursor,
+        isDone: result.isDone,
+      };
+    }
+
+    // Bounded streaming path for tag filters, combined facets, or explicit sort overrides alongside facets.
+    let streamQuery;
+    if (order === "name") {
+      streamQuery = ctx.db.query("explorerEntities").withIndex("by_kind_name", idx => idx.eq("kind", activeKind)).order("asc");
     } else if (order === "year") {
-      queryBuilder = ctx.db
-        .query("explorerEntities")
-        .withIndex("by_kind_year", idx => idx.eq("kind", activeKind))
-        .order("desc");
+      streamQuery = ctx.db.query("explorerEntities").withIndex("by_kind_year", idx => idx.eq("kind", activeKind)).order("desc");
+    } else if (order === "edges") {
+      streamQuery = status
+        ? ctx.db.query("explorerEntities").withIndex("by_kind_status_edges", idx => idx.eq("kind", activeKind).eq("status", status)).order("desc")
+        : ctx.db.query("explorerEntities").withIndex("by_kind_edges", idx => idx.eq("kind", activeKind)).order("desc");
+    } else if (order === "conflicts" || (onlyConflicts && !sort)) {
+      streamQuery = onlyConflicts
+        ? ctx.db.query("explorerEntities").withIndex("by_kind_conflicts", idx => idx.eq("kind", activeKind).gt("conflictCount", 0)).order("desc")
+        : ctx.db.query("explorerEntities").withIndex("by_kind_conflicts", idx => idx.eq("kind", activeKind)).order("desc");
+    } else if (phase) {
+      streamQuery = ctx.db.query("explorerEntities").withIndex("by_kind_phase_results", idx => idx.eq("kind", activeKind).eq("phase", phase)).order("desc");
+    } else if (paperType) {
+      streamQuery = ctx.db.query("explorerEntities").withIndex("by_kind_paper_type_results", idx => idx.eq("kind", activeKind).eq("paperType", paperType)).order("desc");
+    } else if (status) {
+      streamQuery = ctx.db.query("explorerEntities").withIndex("by_kind_status_results", idx => idx.eq("kind", activeKind).eq("status", status)).order("desc");
+    } else if (hasFullText !== undefined) {
+      streamQuery = ctx.db.query("explorerEntities").withIndex("by_kind_fulltext_results", idx => idx.eq("kind", activeKind).eq("hasFullText", hasFullText)).order("desc");
+    } else if (hasResults) {
+      streamQuery = ctx.db.query("explorerEntities").withIndex("by_kind_results", idx => idx.eq("kind", activeKind).gt("resultCount", 0)).order("desc");
     } else {
-      queryBuilder = ctx.db
-        .query("explorerEntities")
-        .withIndex("by_kind_name", idx => idx.eq("kind", activeKind))
-        .order("asc");
+      streamQuery = ctx.db.query("explorerEntities").withIndex("by_kind_results", idx => idx.eq("kind", activeKind)).order("desc");
     }
 
-    // Apply any secondary filter predicates not covered by the chosen index
-    if (hasFullText !== undefined && primary !== "hasFullText") {
-      queryBuilder = queryBuilder.filter(f => f.eq(f.field("hasFullText"), hasFullText));
-    }
-    if (phase && primary !== "phase") {
-      queryBuilder = queryBuilder.filter(f => f.eq(f.field("phase"), phase));
-    }
-    if (paperType && primary !== "paperType") {
-      queryBuilder = queryBuilder.filter(f => f.eq(f.field("paperType"), paperType));
-    }
-    if (status && primary !== "status") {
-      queryBuilder = queryBuilder.filter(f => f.eq(f.field("status"), status));
+    const skip = cursor?.startsWith("offset:") ? Math.max(0, Number.parseInt(cursor.slice(7), 10) || 0) : 0;
+    const collected = [];
+    let matched = 0;
+    let scanned = 0;
+    let hasMore = false;
+    const need = skip + take + 1;
+    const maxScan = 3500;
+
+    for await (const doc of streamQuery) {
+      scanned++;
+      if (matchesExtra(doc)) {
+        if (matched >= skip && collected.length < take) {
+          collected.push(doc);
+        }
+        matched++;
+        if (matched >= need) {
+          hasMore = true;
+          break;
+        }
+      }
+      if (scanned >= maxScan) break;
     }
 
-    const result = await queryBuilder.paginate({ numItems: take, cursor: cursor ?? null });
     return {
-      items: result.page.map(summaryOf),
+      items: collected.map(summaryOf),
       mode: "browse",
-      continueCursor: result.isDone ? null : result.continueCursor,
-      isDone: result.isDone,
+      continueCursor: hasMore ? `offset:${skip + collected.length}` : null,
+      isDone: !hasMore,
     };
   },
 });
